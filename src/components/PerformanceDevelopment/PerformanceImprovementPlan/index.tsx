@@ -12,7 +12,7 @@ import { useDispatch } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
-import { createPIPPlan } from '../../../action/performanceImprovementPlan';
+import { createPIPPlan, getPipListingData } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 
 export const PerformanceImprovementPlan = (props: any) => {
@@ -431,6 +431,21 @@ export const PerformanceImprovementPlan = (props: any) => {
 		setOpenCreatePipForm(false);
 	};
 
+	const [performanceImprovementList, setPerformanceImprovementList] = useState<any[]>([]);
+
+	useEffect(() => {
+		setPipListing();
+	}, []);
+
+	const setPipListing = async () => {
+		const response: any = await dispatch(getPipListingData(''));
+		// console.log(response);
+		if (response.status === 200) {
+			setPerformanceImprovementList(response.data.entityList);
+		} else {
+			//	setListLoader(false);
+		}
+	};
 	/**
 	 * Create Pip related Details End Here
 	 */
@@ -460,7 +475,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				) : (
 					<Box className='pip-header-area'>
 						<Box className='pip-header-left'>
-							<Typography variant='h2'>My(1)</Typography>
+							<Typography variant='h2'>My({performanceImprovementList.length})</Typography>
 						</Box>
 						<Box className='pip-header-right'>
 							<OKRButton
@@ -496,8 +511,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 						</div>
 					) : (
 						<>
-							<ViewPip {...props} />
-							<PipMyList loader={loader} setLoader={setLoader} />
+							{/* <ViewPip {...props} /> */}
+							<PipMyList
+								loader={loader}
+								setLoader={setLoader}
+								performanceImprovementList={performanceImprovementList}
+								setPerformanceImprovementList={setPerformanceImprovementList}
+							/>
 						</>
 					)}
 				</Box>

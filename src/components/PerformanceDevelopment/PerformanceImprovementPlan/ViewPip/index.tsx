@@ -9,6 +9,8 @@ import {
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
+	Tab,
+	Tabs,
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
@@ -18,6 +20,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../../../config/svg/PersonalFeedbackSvg';
 import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
 import {
+	CompletedDateIcon,
 	CreatedDateIcon,
 	DeleteIcon,
 	DownloadIcon,
@@ -30,14 +33,26 @@ import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 import { AttachmentList } from './AttachmentList';
 import { LinkedFeedbackList } from './LinkedFeedbackList';
+import { Enums } from '../../../../config/enums';
+import { PipViewTabs } from './PipViewTabs';
 
 export const ViewPip = (props: any) => {
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
+	const handleTabChange = (event: any, newValue: number) => {
+		setSelect1on1Tab(newValue);
+	};
+	function a11yProps(index: number) {
+		return {
+			id: `user-tab-${index}`,
+			'aria-controls': `user-tab-tabpanel-${index}`,
+		};
+	}
 	return (
 		<Box className='pip-view-mode'>
 			<Box className='pip-view-sub-head'>
@@ -106,11 +121,13 @@ export const ViewPip = (props: any) => {
 					<Box className='full-rectangular-card pip-view-details'>
 						<Box className='pip-status'>
 							<Chip className='lagging-chip' label={t('activeLabel')} />
+							<Chip className='on-track-chip' label={t('Successfully cleared')} />
+							<Chip className='review-chip' label={t('Review・Behavioural')} />
 						</Box>
 						<Typography variant='h4'>
 							Cultivating a Positive Workplace Culture: A Behavioral Improvement Plan
 						</Typography>
-						<Box className='feedback-date-range'>
+						<Box className='feedback-date-range pip-status'>
 							<Typography variant='h6'>
 								<CreatedDateIcon /> May 2, 2023
 							</Typography>
@@ -118,6 +135,11 @@ export const ViewPip = (props: any) => {
 								<CalendarIcon />
 								Aug 15, 2023 - Dec 31, 2023
 							</Typography>
+							<Typography variant='h6'>
+								<CompletedDateIcon />
+								Dec 5, 2023
+							</Typography>
+							<Chip className='grey-chip' label={t('Timeframe Changed')} />
 						</Box>
 
 						<ReadMore
@@ -128,6 +150,7 @@ export const ViewPip = (props: any) => {
 							isHtmlContent={true}
 						/>
 					</Box>
+					<PipViewTabs {...props} />
 				</Box>
 				<Box className='pip-view-content-right'>
 					<Box className='pip-reviewers-box full-rectangular-card'>
