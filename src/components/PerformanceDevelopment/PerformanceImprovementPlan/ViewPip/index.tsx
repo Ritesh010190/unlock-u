@@ -26,6 +26,7 @@ import {
 	DownloadIcon,
 	EditIcon,
 	ExtendTimeframeIcon,
+	ResolveIcon,
 } from '../../../../config/svg/CommonSvg';
 import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../../../Goals/Cfr/ReadMore';
@@ -87,7 +88,7 @@ export const ViewPip = (props: any) => {
 						icon={<ExtendTimeframeIcon />}
 						text={t('extendTimeframe')}
 					/>
-					<OKRButton className='btn-link-type1 font-weight-bold' icon={<RequestOneOnOneIcon2 />} text={t('resolve')} />
+					<OKRButton className='btn-link-type1 font-weight-bold' icon={<ResolveIcon />} text={t('resolve')} />
 					<PopperMenu
 						className={'user-menu-btn'}
 						anchorEl={anchorEl}

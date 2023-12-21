@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pip-view-mode.scss';
-
+import NofoundImg from '../../../../images/no-found-conversation.svg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { ReviewerCommentForm } from './ReviewerCommentForm';
 import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 
 export const ReviewersComment = (props: any) => {
 	const { t } = useTranslation();
@@ -148,6 +149,20 @@ export const ReviewersComment = (props: any) => {
 							</Box>
 						</Box>
 					</Box>
+				</Box>
+				{/* No Record content */}
+				<Box className='user-no-record'>
+					<Typography variant='h2'>No comments yet. Be the first one to initiate</Typography>
+					<Typography variant='h4' className='font-weight-normal'>
+						Be the first one to add a comment and share your ideas to make the review successful.
+					</Typography>
+					<AnimatedIcon
+						className=''
+						width='230'
+						type='image/svg+xml'
+						alt={t('globalSearchNoRecord')}
+						imagePath={NofoundImg}
+					/>
 				</Box>
 			</Box>
 		</Box>
