@@ -594,7 +594,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 										handlePIPItemClick={handlePIPItemClick}
 									/>
 									<>
-										<Box className='pip-header-left'>
+										<Box className='pip-others-header'>
 											{performanceImprovementList && performanceImprovementList.length ? (
 												<Typography variant='h2'>Other({performanceImprovementList.length})</Typography>
 											) : (

@@ -249,7 +249,6 @@ export const ReviewDates = (props: any) => {
 										{reviewerList?.length ? (
 											<UserAvatarGroup
 												{...props}
-												avatarGroupClassName='reviewers-avatar-group'
 												contributorClassName={'contributor-details-popover'}
 												isButtonVisible={false}
 												handleAddUserClick={() => {}}
@@ -263,6 +262,7 @@ export const ReviewDates = (props: any) => {
 												//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
 												//handleUserAvatarClick={handleUserAvatarClick}
 												isDisabled={pipFormType === 'View' ? true : false}
+												viewType='pipReviewers'
 											/>
 										) : (
 											<Box className='review-others-placeholder'>
