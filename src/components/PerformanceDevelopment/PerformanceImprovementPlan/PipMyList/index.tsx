@@ -86,10 +86,10 @@ export const PipMyList = (props: any) => {
 												/>
 											</Box>
 										</Box>
-										<Box className='pip-card-footer-right'>
-											<OKRButton icon={<CommentIcon />} text={'2'} />
-											<OKRButton icon={<AttachmentIcon />} text={'1'} />
-										</Box>
+									</Box>
+									<Box className='pip-card-footer-right'>
+										<OKRButton icon={<CommentIcon />} text={'2'} />
+										<OKRButton icon={<AttachmentIcon />} text={'1'} />
 									</Box>
 								</Box>
 							</Box>
