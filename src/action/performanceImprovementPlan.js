@@ -1,4 +1,10 @@
-import { createPIPPlanAPI, getPIPNomineeSearchAPI, uploadPIPDocumentAPI, getPIPListing } from '../services/performanceImprovementPlan';
+import {
+	createPIPPlanAPI,
+	getPIPNomineeSearchAPI,
+	uploadPIPDocumentAPI,
+	getPIPListing,
+	getPIPDetailsForViewAPI,
+} from '../services/performanceImprovementPlan';
 
 export const getPIPNomineeSearch = (data) => {
 	return () => {
@@ -19,5 +25,11 @@ export const getPipListingData = (data) => {
 export const uploadPIPDocument = (data) => {
 	return () => {
 		return uploadPIPDocumentAPI(data);
+	};
+};
+
+export const getPIPDetailsForView = (data) => {
+	return () => {
+		return getPIPDetailsForViewAPI(data);
 	};
 };
