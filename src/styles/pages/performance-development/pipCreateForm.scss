@@ -357,6 +357,22 @@
 		&:last-child {
 			margin-right: 0px;
 		}
+		&.alert-field {
+			color: $color-text-info;
+			.alert-icon {
+				@include flex;
+				svg {
+					path {
+						fill: $color-white;
+					}
+				}
+			}
+			svg {
+				path {
+					fill: $color-text-info;
+				}
+			}
+		}
 	}
 	svg {
 		margin-right: 5px;
@@ -428,11 +444,13 @@
 		}
 	}
 }
-.pip-attachments-box {
-	.user-no-record {
-		padding: 0px;
-		.MuiTypography-h4 {
-			margin-bottom: 0px;
+#page-perform-dev-subheader {
+	.okr-tabs {
+		.MuiTab-root {
+			.badge-icon {
+				margin-top: -18px;
+				margin-left: 3px;
+			}
 		}
 	}
 }
