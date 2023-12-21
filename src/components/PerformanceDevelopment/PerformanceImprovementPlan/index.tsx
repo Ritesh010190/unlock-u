@@ -15,6 +15,7 @@ import AlertDialog from '../../Common/Dialog';
 import { createPIPPlan, deletePIPPlan, getPipListingData } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { getOkrMasterData } from '../../../action/myGoal';
+import { CommonFilters } from '../CommonFilters';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
@@ -536,7 +537,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 								<></>
 							)}
 						</Box>
-						<Box className='pip-header-right'>
+						<Box className='pip-header-right task-list-area'>
+							<CommonFilters {...props} />
 							{isUserHavePIPPermission() ? (
 								<OKRButton
 									className='add-btn'

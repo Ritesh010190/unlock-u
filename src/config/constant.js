@@ -526,3 +526,31 @@ export const globalTaskDaysNewFilterLabels = {
 	5: 'This Week',
 	6: 'Delayed',
 };
+
+export const pipFiltersLabels = [
+	{
+		label: 'start',
+		key:'start',
+		values: [
+			{ key: 1, value: 'My' },
+			{ key: 2, value: "Other's" },
+		],
+	},
+	{
+		label: 'status',
+		key:'status',
+		values: [
+			{ key: 1, value: 'Active' },
+			{ key: 2, value: 'Not Started' },
+			{ key: 3, value: 'Resolved' },
+		],
+	},
+	{
+		label: 'resolvedStatus',
+		key:'resolvedStatus',
+		values: [
+			{ key: 1, value: 'Successfully Cleared' },
+			{ key: 2, value: 'Terminated' },
+		],
+	},
+];
