@@ -39,8 +39,8 @@ export const AttachmentList = (props: any) => {
 			</>
 			{/* No Record content */}
 			<Box className='user-no-record'>
-				<Typography variant='h4'>No Attachments</Typography>
-				<Typography className='font-weight-normal'>No attachments is upload</Typography>
+				<Typography variant='h4'>No Attachments uploaded.</Typography>
+				<Typography className='font-weight-normal'>Edit plan to upload attachments</Typography>
 				<AnimatedIcon
 					className=''
 					width='188'

@@ -1496,7 +1496,7 @@
 	"strategicObjPlaceholder":"Add Strategic Objective Name",
 	"strategicObjectiveSetting":"Strategic Objectives Settings",
 	"perspectiveSO":"Dimension",
-	"timeframeLabel":"Timeframe",
+	"timeFrameText":"Timeframe",
 	"createTimeframe":"Create Timeframe",
 	"watchingOrgStrategicObj": "You are watching Organizational Strategic Objectives",
 	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you",
@@ -1836,5 +1836,6 @@
 	"commentEditMessage":"Comment cannot be edited, once submitted.",
 	"extendTimeframe":"Extend Timeframe",
 	"resolve":"Resolve",
-	"postLabel":"Post"
+	"postLabel":"Post",
+	"timeFramePassed":"Timeframe passed"
 }

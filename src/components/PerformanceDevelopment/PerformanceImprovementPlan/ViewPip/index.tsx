@@ -20,6 +20,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../../../config/svg/PersonalFeedbackSvg';
 import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
 import {
+	AlertInfoIcon,
 	CompletedDateIcon,
 	CreatedDateIcon,
 	DeleteIcon,
@@ -162,9 +163,14 @@ export const ViewPip = (props: any) => {
 									<CreatedDateIcon /> May 2, 2023
 								</Typography>
 							</Tooltip>
-							<Tooltip title={t('timeframeLabel')} arrow>
-								<Typography variant='h6'>
+							<Tooltip title={t('timeFrameText') || t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+								<Typography variant='h6' className='alert-field'>
+									<span className='alert-icon'>
+										<AlertInfoIcon />{' '}
+									</span>
+
 									<CalendarIcon />
+
 									{pipItem?.timeframeStartDate && pipItem?.timeframeEndDate ? (
 										`${getMonthDateYearTime(pipItem?.timeframeStartDate)} - ${getMonthDateYearTime(
 											pipItem?.timeframeEndDate
@@ -180,7 +186,29 @@ export const ViewPip = (props: any) => {
 									Dec 5, 2023
 								</Typography>
 							</Tooltip>
-							<Chip className='grey-chip' label={t('Timeframe Changed')} />
+							<Tooltip
+								classes={{ popper: 'timeframe-tooltip' }}
+								title={
+									<>
+										{t('Timeframe extended on:')}
+										<List>
+											<ListItem>
+												<span>20 Nov</span>
+												<span>Nov 26, 2023 - May 30, 2024</span>
+												<span>Plan changed</span>
+											</ListItem>
+											<ListItem>
+												<span>9 Dec</span>
+												<span>Nov 26, 2023 - Jun 28, 2024</span>
+												<span>Extended</span>
+											</ListItem>
+										</List>
+									</>
+								}
+								arrow
+							>
+								<Chip className='grey-chip' label={t('Timeframe Changed')} />
+							</Tooltip>
 						</Box>
 
 						<ReadMore text={pipItem?.summary || ''} isHtmlContent={true} />

@@ -172,7 +172,7 @@ export const PipDetails = (props: any) => {
 				<Box className='pip-input-field' id='pip_time_frame_container'>
 					<FormLabel id='pip-timeframe' component='legend'>
 						<CalendarIcon />
-						{t('timeframeLabel')}
+						{t('timeFrameText')}
 						<i style={{ color: 'red' }}>*</i>
 					</FormLabel>
 					<ReactDateRangePicker
