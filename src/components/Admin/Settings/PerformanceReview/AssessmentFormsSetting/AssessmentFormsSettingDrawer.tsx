@@ -186,12 +186,11 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 													</Box>
 												))}
 												{nonRatingQuestion ? (
-													<Box className='score-row'>
+													<Box className='score-row trap-row'>
 														<Box className='col-1'>
 															<Typography variant='h5'>{nonRatingQuestion.name}</Typography>
 														</Box>
 														<Box className='col-2'>
-														<Box className='weightage-head'>
 															<Box className='weightage-wrap'>
 																<TextField
 																	className='field-col2 '
@@ -227,7 +226,6 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 																		</Box>
 																	</ClickAwayListener>
 																</Popper>
-															</Box>
 															</Box>
 														</Box>
 													</Box>
