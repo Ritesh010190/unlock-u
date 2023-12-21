@@ -1837,5 +1837,7 @@
 	"extendTimeframe":"Extend Timeframe",
 	"resolve":"Resolve",
 	"postLabel":"Post",
-	"timeFramePassed":"Timeframe passed"
+	"timeFramePassed":"Timeframe passed",
+	"reasonNote":"Select reason for changing dates.",
+	"undoLabel":"Undo"
 }
