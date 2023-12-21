@@ -1837,5 +1837,6 @@
 	"extendTimeframe":"Extend Timeframe",
 	"resolve":"Resolve",
 	"postLabel":"Post",
-	"timeFramePassed":"Timeframe passed"
+	"timeFramePassed":"Timeframe passed",
+	"noQuestionSection":"Cannot be weighed as there is no rating based questions in this section."
 }
