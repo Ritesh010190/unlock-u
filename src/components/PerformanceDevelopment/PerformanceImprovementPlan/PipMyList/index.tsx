@@ -5,7 +5,7 @@ import '../../../../styles/pages/performance-development/pipList.scss';
 import { AttachmentIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
-import { CommentIcon } from '../../../../config/svg/CommonSvg';
+import { AlertInfoIcon, CommentIcon } from '../../../../config/svg/CommonSvg';
 import { getPipListingData } from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
 import { getMonthDateYear, getUserName } from '../../../../config/utils';
@@ -51,10 +51,15 @@ export const PipMyList = (props: any) => {
 										<ListItem>
 											<Typography variant='h4'>{item.title}</Typography>
 											<Box className='feedback-date-range'>
-												<Typography variant='h6'>
-													<CalendarIcon />
-													{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
-												</Typography>
+												<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+													<Typography variant='h6' className='alert-field'>
+														<span className='alert-icon'>
+															<AlertInfoIcon />
+														</span>
+														<CalendarIcon />
+														{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
+													</Typography>
+												</Tooltip>
 											</Box>
 										</ListItem>
 									</List>
@@ -81,10 +86,10 @@ export const PipMyList = (props: any) => {
 												/>
 											</Box>
 										</Box>
-									</Box>
-									<Box className='pip-card-footer-right'>
-										<OKRButton icon={<CommentIcon />} text={'2'} />
-										<OKRButton icon={<AttachmentIcon />} text={'1'} />
+										<Box className='pip-card-footer-right'>
+											<OKRButton icon={<CommentIcon />} text={'2'} />
+											<OKRButton icon={<AttachmentIcon />} text={'1'} />
+										</Box>
 									</Box>
 								</Box>
 							</Box>

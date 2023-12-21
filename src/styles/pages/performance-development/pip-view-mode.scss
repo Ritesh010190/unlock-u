@@ -325,3 +325,27 @@
 		}
 	}
 }
+/**timeframe tooltip css start here**/
+.timeframe-tooltip {
+	.MuiTooltip-tooltip {
+		min-width: auto;
+		max-width: max-content !important;
+	}
+	ul {
+		padding: 0;
+		li {
+			@include flex;
+			padding: 0;
+			span {
+				min-width: 40px;
+				margin-right: 15px;
+				&:nth-child(2) {
+					min-width: 160px;
+				}
+				&:last-child {
+					margin-right: 0px;
+				}
+			}
+		}
+	}
+}

@@ -1496,7 +1496,7 @@
 	"strategicObjPlaceholder":"Add Strategic Objective Name",
 	"strategicObjectiveSetting":"Strategic Objectives Settings",
 	"perspectiveSO":"Dimension",
-	"timeframeLabel":"Timeframe",
+	"timeFrameText":"Timeframe",
 	"createTimeframe":"Create Timeframe",
 	"watchingOrgStrategicObj": "You are watching Organizational Strategic Objectives",
 	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you",
@@ -1837,5 +1837,8 @@
 	"extendTimeframe":"Extend Timeframe",
 	"resolve":"Resolve",
 	"postLabel":"Post",
+	"timeFramePassed":"Timeframe passed",
+	"reasonNote":"Select reason for changing dates.",
+	"undoLabel":"Undo",
 	"noQuestionSection":"Cannot be weighed as there is no rating based questions in this section."
 }

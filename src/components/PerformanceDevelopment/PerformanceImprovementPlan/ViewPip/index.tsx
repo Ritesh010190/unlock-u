@@ -20,6 +20,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../../../config/svg/PersonalFeedbackSvg';
 import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
 import {
+	AlertInfoIcon,
 	CompletedDateIcon,
 	CreatedDateIcon,
 	DeleteIcon,
@@ -42,7 +43,8 @@ import { getPIPDetailsForView } from '../../../../action/performanceImprovementP
 import { useSnackbar } from 'notistack';
 
 export const ViewPip = (props: any) => {
-	const { pipFormType, loader, setLoader, handleBackToListClick, pipItem } = props;
+	const { pipFormType, loader, setLoader, handleBackToListClick, pipItem, isUserHavePIPPermission, handleDeletePip } =
+		props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -171,7 +173,10 @@ export const ViewPip = (props: any) => {
 									<ListItemAvatar>
 										<DeleteIcon />
 									</ListItemAvatar>
-									<ListItemText primary={t('delete')} />
+									<ListItemText
+										primary={t('delete')}
+										onClick={(event: any) => handleDeletePip(event, pipDetails, pipFormType)}
+									/>
 								</ListItem>
 							</>
 						}
@@ -203,8 +208,12 @@ export const ViewPip = (props: any) => {
 									<CreatedDateIcon /> May 2, 2023
 								</Typography>
 							</Tooltip>
-							<Tooltip title={t('timeframeLabel')} arrow>
-								<Typography variant='h6'>
+							<Tooltip title={t('timeFrameText') || t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+								<Typography variant='h6' className='alert-field'>
+									<span className='alert-icon'>
+										<AlertInfoIcon />{' '}
+									</span>
+
 									<CalendarIcon />
 									{pipDetails?.timeframeStartDate && pipDetails?.timeframeEndDate ? (
 										`${getMonthDateYearTime(pipDetails?.timeframeStartDate)} - ${getMonthDateYearTime(
@@ -221,7 +230,29 @@ export const ViewPip = (props: any) => {
 									Dec 5, 2023
 								</Typography>
 							</Tooltip>
-							<Chip className='grey-chip' label={t('Timeframe Changed')} />
+							<Tooltip
+								classes={{ popper: 'timeframe-tooltip' }}
+								title={
+									<>
+										{t('Timeframe extended on:')}
+										<List>
+											<ListItem>
+												<span>20 Nov</span>
+												<span>Nov 26, 2023 - May 30, 2024</span>
+												<span>Plan changed</span>
+											</ListItem>
+											<ListItem>
+												<span>9 Dec</span>
+												<span>Nov 26, 2023 - Jun 28, 2024</span>
+												<span>Extended</span>
+											</ListItem>
+										</List>
+									</>
+								}
+								arrow
+							>
+								<Chip className='grey-chip' label={t('Timeframe Changed')} />
+							</Tooltip>
 						</Box>
 
 						<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />

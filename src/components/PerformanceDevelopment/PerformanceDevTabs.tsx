@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs, Badge } from '@material-ui/core';
+import { Box, Tab, Tabs, Badge, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 import { useSelector } from 'react-redux';
@@ -41,7 +41,18 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
 			<Tab value={0} label={<>{t('feedbackLabel')}</>} {...a11yProps(0)} />
-			<Tab label={<>{t('prsImprovementPlan')}</>} value={1} {...a11yProps(1)} />
+			<Tab
+				label={
+					<>
+						{t('prsImprovementPlan')}
+						<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+							<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}></Badge>
+						</Tooltip>
+					</>
+				}
+				value={1}
+				{...a11yProps(1)}
+			/>
 		</Tabs>
 	);
 };

@@ -32,6 +32,9 @@
 			@include justify-content(space-between);
 			.pip-details-left {
 				width: calc(100% - 380px);
+				.error-field {
+					z-index: 1;
+				}
 			}
 			.pip-details-right {
 				width: 350px;
@@ -210,6 +213,16 @@
 			padding-top: 40px;
 			padding-bottom: 15px;
 		}
+		.pip-input-field-two-col {
+			@include flex;
+			.pip-input-field {
+				width: calc(100% - 30px);
+				margin-right: 30px;
+				&:last-child {
+					margin-right: 0;
+				}
+			}
+		}
 	}
 }
 
@@ -361,6 +374,22 @@
 		&:last-child {
 			margin-right: 0px;
 		}
+		&.alert-field {
+			color: $color-text-info;
+			.alert-icon {
+				@include flex;
+				svg {
+					path {
+						fill: $color-white;
+					}
+				}
+			}
+			svg {
+				path {
+					fill: $color-text-info;
+				}
+			}
+		}
 	}
 	svg {
 		margin-right: 5px;
@@ -432,11 +461,13 @@
 		}
 	}
 }
-.pip-attachments-box {
-	.user-no-record {
-		padding: 0px;
-		.MuiTypography-h4 {
-			margin-bottom: 0px;
+#page-perform-dev-subheader {
+	.okr-tabs {
+		.MuiTab-root {
+			.badge-icon {
+				margin-top: -18px;
+				margin-left: 3px;
+			}
 		}
 	}
 }

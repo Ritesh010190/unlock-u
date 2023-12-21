@@ -12,7 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
-import { createPIPPlan, getPipListingData } from '../../../action/performanceImprovementPlan';
+import { createPIPPlan, deletePIPPlan, getPipListingData } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { getOkrMasterData } from '../../../action/myGoal';
 
@@ -55,17 +55,18 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [pipFormDetails, setPIPFormDetails] = useState<any>(defaultPIPFormDetails);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
 	const [performanceImprovementList, setPerformanceImprovementList] = useState<any>(null);
+	const [performanceImprovementPlanPermission, setPerformanceImprovementPlanPermission] = useState<any>(null);
 
 	useEffect(() => {
 		setPipListing();
+		dispatch(getOkrMasterData());
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	useEffect(() => {
-		if (okrMasterData) {
-			console.log('okrMasterData ===>', okrMasterData);
-		} else {
-			dispatch(getOkrMasterData());
+		if (okrMasterData && okrMasterData?.performanceImprovementPlanPermission) {
+			// console.log('okrMasterData ===>', okrMasterData, okrMasterData?.performanceImprovementPlanPermission);
+			setPerformanceImprovementPlanPermission(okrMasterData?.performanceImprovementPlanPermission);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [okrMasterData]);
@@ -92,7 +93,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 			//
 		}
 	};
-
+	const isUserHavePIPPermission = () => {
+		return Boolean(performanceImprovementPlanPermission?.isAddingPipAllowed);
+	};
 	const handleChange = (event: any, newExpanded: any) => {
 		let updatedExpanded = [...expanded];
 		if (updatedExpanded.includes(newExpanded)) {
@@ -412,6 +415,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 					clonedNativeEvent.initEvent('click', true, false);
 					target.dispatchEvent(clonedNativeEvent);
 				}
+			} else if (modalProps?.type === 'DeletePIP') {
+				const { pipItem, pipFormType } = modalProps?.details || {};
+				deletePIPApiCall(pipItem, pipFormType);
 			}
 		}
 		setModalProps({ open: false, event: null, message: '' });
@@ -461,6 +467,43 @@ export const PerformanceImprovementPlan = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleDeletePip = (event: any, pipItem: any, pipFormType: string) => {
+		setModalProps({
+			open: true,
+			event: null,
+			details: { pipItem, pipFormType },
+			type: 'DeletePIP',
+			message: t('Are you sure you want to delete this PIP?'),
+		});
+	};
+	const deletePIPApiCall = async (pipItem: any, pipFormType = 'View') => {
+		try {
+			if (pipItem?.performanceImprovementPlanId) {
+				setLoader(true);
+				const requestParam = `performanceImprovementPlanId=${pipItem?.performanceImprovementPlanId}`;
+				const response: any = await dispatch(deletePIPPlan(requestParam));
+				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+					handleBackToListClick(pipFormType);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					enqueueSnackbar(messages || `Error occurred while deleting personal development plan.`, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.log(error);
+			enqueueSnackbar(`Some Error occurred`, {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setLoader(false);
+		}
+	};
 
 	return (
 		<>
@@ -494,12 +537,16 @@ export const PerformanceImprovementPlan = (props: any) => {
 							)}
 						</Box>
 						<Box className='pip-header-right'>
-							<OKRButton
-								className='add-btn'
-								icon={<AddIconSvg />}
-								title={'Create PIP'}
-								handleClick={handleCreatePIPClick}
-							/>
+							{isUserHavePIPPermission() ? (
+								<OKRButton
+									className='add-btn'
+									icon={<AddIconSvg />}
+									title={'Create PIP'}
+									handleClick={handleCreatePIPClick}
+								/>
+							) : (
+								<></>
+							)}
 						</Box>
 					</Box>
 				)}
@@ -534,6 +581,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 									setLoader={setLoader}
 									pipItem={openViewPipForm?.pipItem || null}
 									handleBackToListClick={handleBackToListClick}
+									isUserHavePIPPermission={isUserHavePIPPermission}
+									handleDeletePip={handleDeletePip}
 								/>
 							) : (
 								<>

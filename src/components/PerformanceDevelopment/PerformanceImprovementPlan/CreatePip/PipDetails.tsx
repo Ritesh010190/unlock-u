@@ -1,7 +1,13 @@
 import React, { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
-import { CalendarIcon, DocumentIcon, NameRenameIcon } from '../../../../config/svg/CommonSvgIcon';
+import { Box, ClickAwayListener, FormLabel, List, ListItem, TextField, Typography } from '@material-ui/core';
+import {
+	BottomArrowIcon,
+	CalendarIcon,
+	DocumentIcon,
+	NameRenameIcon,
+	ReasonIcon,
+} from '../../../../config/svg/CommonSvgIcon';
 import { UploadDocuments } from '../../Common/UploadDocuments';
 import { MultiSelect } from '../../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../Admin/CommonComponent/NoSearchRecord';
@@ -13,6 +19,7 @@ import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { LinkToFeedbackDropdown } from '../../Common/LinkToFeedbackDropdown';
 import { ReviewDates } from './ReviewDates';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const PipDetails = (props: any) => {
 	const {
@@ -36,6 +43,14 @@ export const PipDetails = (props: any) => {
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 	});
+	const [openReasonDropdown, setOpenReasonDropdown] = React.useState<Boolean>(false);
+
+	const handleReasonDropdown = () => {
+		setOpenReasonDropdown((prev: Boolean) => !prev);
+	};
+	const handleReasonClickAway = () => {
+		setOpenReasonDropdown(false);
+	};
 
 	const searchReportingTo = async (value: string) => {
 		if (value.length >= 3) {
@@ -190,47 +205,90 @@ export const PipDetails = (props: any) => {
 						}
 					/>
 				</Box>
-				<Box className='pip-input-field helperText-bottom' id='pip_time_frame_container'>
-					<FormLabel id='pip-timeframe' component='legend'>
-						<CalendarIcon />
-						{t('timeframeLabel')}
-						<i style={{ color: 'red' }}>*</i>
-					</FormLabel>
-					<ReactDateRangePicker
-						type={'ContributorList'}
-						selectedCycleDetails={{}}
-						startDateValue={pipFormDetails?.timeframeStartDate || null}
-						endDateValue={pipFormDetails?.timeframeEndDate || null}
-						minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-						maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-							range && handleDateOverlapCheck(range, start, end);
-						}}
-						isDateRangeTextFieldVisible={true}
-						isOnlyDueDateVisible={false}
-						allCycleDetails={[]}
-						isCycleVisible={false}
-						isEndOfMonthVisible={false}
-						numberOfCalendars={Enums.TWO}
-						selectionType={'range'}
-						selectedDateRange={selectedDateRange}
-						setSelectedDateRange={setSelectedDateRange}
-						placeholderText={t('selectedDateRange')}
-						isDatePickerDisable={false}
-						// {
-						// 	type === 'View' || (type === 'Edit' && pipFormDetails.performanceImprovementPlanStatusId === Enums.TWO)
-						// 		? true
-						// 		: false
-						// }
-					/>
-					{pipFormDetails?.timeFrameError ? (
-						<Typography className='error-field'>
-							<ErrorIcon /> {pipFormDetails?.timeFrameError}
+				<Box className='pip-input-field-two-col'>
+					<Box className='pip-input-field ' id='pip_time_frame_container'>
+						<Box className='helperText-bottom'>
+							<FormLabel id='pip-timeframe' component='legend'>
+								<CalendarIcon />
+								{t('timeFrameText')}
+								<i style={{ color: 'red' }}>*</i>
+							</FormLabel>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								selectedCycleDetails={{}}
+								startDateValue={pipFormDetails?.timeframeStartDate || null}
+								endDateValue={pipFormDetails?.timeframeEndDate || null}
+								minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									range && handleDateOverlapCheck(range, start, end);
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.TWO}
+								selectionType={'range'}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
+								placeholderText={t('selectedDateRange')}
+								isDatePickerDisable={false}
+								// {
+								// 	type === 'View' || (type === 'Edit' && pipFormDetails.performanceImprovementPlanStatusId === Enums.TWO)
+								// 		? true
+								// 		: false
+								// }
+							/>
+							{pipFormDetails?.timeFrameError ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {pipFormDetails?.timeFrameError}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
+						<Box className='input-label-pad '>
+							<OKRButton className='btn-link-type1' text={t('undoLabel')} />
+						</Box>
+					</Box>
+					<Box className='pip-input-field '>
+						<Box className='helperText-bottom'>
+							<FormLabel id='pip-reason' component='legend'>
+								<ReasonIcon />
+								{t('Reason')}
+								<i style={{ color: 'red' }}>*</i>
+							</FormLabel>
+							<Box className={`ques-type-selection custom-type-dropdown-top ${openReasonDropdown ? 'active' : ''}`}>
+								<OKRButton
+									className={'dropdown-button button-placeholder'}
+									text={'- Select -'}
+									icon={<BottomArrowIcon />}
+									handleClick={() => handleReasonDropdown()}
+								></OKRButton>
+
+								{openReasonDropdown && (
+									<ClickAwayListener onClickAway={handleReasonClickAway}>
+										<Box className='ques-type-dropdown'>
+											<List component='div' disablePadding>
+												<ListItem component='div' className={''}>
+													<Typography>Timeframe extension</Typography>
+												</ListItem>
+												<ListItem component='div' className={''}>
+													<Typography>Change of Plan.</Typography>
+												</ListItem>
+											</List>
+										</Box>
+									</ClickAwayListener>
+								)}
+							</Box>
+						</Box>
+						<Typography variant='h6' className='input-label-pad'>
+							{t('reasonNote')}
 						</Typography>
-					) : (
-						<></>
-					)}
+					</Box>
 				</Box>
+
 				<Box className='pip-input-field helperText-bottom'>
 					<FormLabel id='pip-review-dates' component='legend'>
 						<CalendarIcon />
