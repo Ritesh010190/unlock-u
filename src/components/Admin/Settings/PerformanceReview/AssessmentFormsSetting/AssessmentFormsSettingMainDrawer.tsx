@@ -29,6 +29,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 		ratingFormName: '',
 		ratingFormSectionResponse: [],
 	});
+	const [nonRatingQuestion, setNonRatingQuestion] = useState<any>(null);
 	const [toggleClick, setToggleClick] = useState<boolean>(false);
 	const [errorMsg, setErrorMsg] = useState<boolean>(false);
 
@@ -50,7 +51,19 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 				{},
 				assessmentFormSetting[openAssessmentSettingForm.data.performanceRoleId][openAssessmentSettingForm.type]
 			);
-			setFormObjectData({ ...formObjectData, ...copyObj });
+			let finalObject = { ...formObjectData, ...copyObj };
+			let formObjectDataCopy: any[] = [];
+			let nonRaitingQuestion: any = null;
+			finalObject?.ratingFormSectionResponse.forEach((element: any) => {
+				if (element['isRatingQuestion'] !== undefined && !element.isRatingQuestion) {
+					nonRaitingQuestion = element;
+				} else {
+					formObjectDataCopy.push(element);
+				}
+			});
+			setNonRatingQuestion(nonRaitingQuestion);
+			finalObject.ratingFormSectionResponse = formObjectDataCopy;
+			setFormObjectData(finalObject);
 			setToggleClick(copyObj.isScoreCalculatedWithWeightage);
 		}
 	}, []);
@@ -93,6 +106,9 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 					};
 				}),
 			};
+			if (nonRatingQuestion) {
+				dataToSet[selectionType].ratingFormSectionResponse.push({ ...nonRatingQuestion, weightagePercentage: 0 });
+			}
 			assessmentFormSettingCopy[openAssessmentSettingForm.data.performanceRoleId] = dataToSet;
 			setAssessmentFormSetting(assessmentFormSettingCopy);
 			setOpenAssessmentSettingForm({ open: false });
@@ -139,6 +155,8 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 							errorMsg={errorMsg}
 							setErrorMsg={setErrorMsg}
 							setIsFormEdited={setIsFormEdited}
+							nonRatingQuestion={nonRatingQuestion}
+							setNonRatingQuestion={setNonRatingQuestion}
 						/>
 					</Box>
 				}
