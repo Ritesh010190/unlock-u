@@ -536,13 +536,31 @@ export const PerformanceImprovementPlan = (props: any) => {
 									handleBackToListClick={handleBackToListClick}
 								/>
 							) : (
-								<PipMyList
-									loader={loader}
-									setLoader={setLoader}
-									performanceImprovementList={performanceImprovementList}
-									setPerformanceImprovementList={setPerformanceImprovementList}
-									handlePIPItemClick={handlePIPItemClick}
-								/>
+								<>
+									<PipMyList
+										loader={loader}
+										setLoader={setLoader}
+										performanceImprovementList={performanceImprovementList}
+										setPerformanceImprovementList={setPerformanceImprovementList}
+										handlePIPItemClick={handlePIPItemClick}
+									/>
+									<>
+										<Box className='pip-header-left'>
+											{performanceImprovementList && performanceImprovementList.length ? (
+												<Typography variant='h2'>Other({performanceImprovementList.length})</Typography>
+											) : (
+												<></>
+											)}
+										</Box>
+										<PipMyList
+											loader={loader}
+											setLoader={setLoader}
+											performanceImprovementList={performanceImprovementList}
+											setPerformanceImprovementList={setPerformanceImprovementList}
+											handlePIPItemClick={handlePIPItemClick}
+										/>
+									</>
+								</>
 							)}
 						</>
 					)}
