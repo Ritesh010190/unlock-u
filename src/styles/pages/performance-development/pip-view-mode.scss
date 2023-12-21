@@ -51,28 +51,45 @@
 		@include flex;
 		@include justify-content(space-between);
 		.pip-view-details {
-			.default-orange-chip {
+			.pip-status {
 				margin-bottom: 5px;
-			}
-			.pip-view-details-timeframe {
-				@include flex;
-				@include align-items(center);
-				margin-top: 10px;
-				.MuiTypography-h6 {
-					@include flex;
-					@include align-items(center);
-					color: $color-secondary1;
-					margin-right: 15px;
-					svg {
-						width: 14px;
-						height: 14px;
-						margin-right: 5px;
-						path {
-							fill: $color-secondary1;
-						}
-					}
+				.MuiChip-root {
+					margin-right: 5px;
 					&:last-child {
 						margin-right: 0px;
+					}
+				}
+			}
+			.feedback-date-range {
+				margin-top: 10px;
+				margin-bottom: 20px;
+			}
+			.truncate {
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
+				display: -webkit-box;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				overflow-wrap: break-word;
+			}
+			.btn-link {
+				height: auto;
+				font-size: $font-size-h6;
+				line-height: $line-height5;
+				font-weight: $font-weight-bold;
+				color: $color-primary1;
+				text-decoration: none !important;
+				margin: 0px;
+				&.disabled,
+				&.Mui-disabled {
+					pointer-events: none;
+					opacity: 0.8;
+					color: rgba($color-primary2, 0.5);
+					svg {
+						opacity: 0.6;
+						path {
+							fill: rgba($color-primary2, 0.7);
+						}
 					}
 				}
 			}
@@ -126,6 +143,180 @@
 								&:hover {
 									background: $color-hover;
 								}
+							}
+						}
+					}
+				}
+			}
+			.user-no-record {
+				padding: 0px;
+				.MuiTypography-h4 {
+					margin-bottom: 0px;
+				}
+			}
+		}
+		.pip-view-tabs {
+			.pip-view-tab-head {
+				padding: 10px 0;
+				.okr-tab-button {
+					min-height: auto !important;
+					.MuiTab-root {
+						min-width: auto;
+						&.arrow-tab {
+							.MuiBadge-dot {
+								top: -8px;
+							}
+							.arrowIcon {
+								margin-left: 5px;
+							}
+						}
+					}
+				}
+			}
+			.pip-view-tab-content {
+				.pip-improvements-area {
+					.long-text {
+						padding: 10px;
+						@include border-radius(6px);
+						border: 1.4px solid rgba($color-input-field, 0.5);
+					}
+				}
+				.pip-view-resolve {
+					.form-label {
+						svg {
+							width: 14px;
+							min-width: 14px;
+							height: 14px;
+							margin-right: 5px;
+						}
+					}
+					.custom-type-dropdown-top {
+						max-width: 355px;
+						margin-bottom: 30px;
+					}
+					.action-btn {
+						margin-top: 10px;
+						@include flex;
+						@include justify-content(flex-end);
+					}
+					.resolve-read-mode {
+						.user-info {
+							display: block;
+							margin-bottom: 15px;
+							.MuiTypography-h6 {
+								margin-top: 5px;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+.pip-tabs-dropdown {
+	margin: 0px !important;
+	max-width: 213px !important;
+	.MuiPaper-root {
+		margin-top: 0px;
+		&::before,
+		&::after {
+			right: 10px !important;
+		}
+		ul {
+			li {
+				.MuiTypography-root {
+					font-weight: normal;
+					@include flex;
+					@include align-items(center);
+					@include justify-content(space-between);
+					.MuiBadge-root {
+						margin-right: 10px;
+					}
+				}
+			}
+		}
+	}
+}
+/**reviewers comment css start here**/
+.reviewers-comment {
+	.reviewer-info {
+		margin-bottom: 30px;
+		.pip-reviewers-list {
+			margin-top: 5px;
+		}
+	}
+	.reviewers-post-comment {
+		.reviewers-comment-top {
+			@include flex;
+			margin-bottom: 20px;
+			.user-info {
+				margin-top: 0px;
+			}
+			.add-comment-field {
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+			.reviewer-post-editor-box {
+				flex: 1 1;
+				.reviewer-post-action {
+					margin-top: 10px;
+					@include flex;
+					@include justify-content(flex-end);
+					@include align-items(center);
+					.btn-link {
+						margin: 0px;
+					}
+				}
+			}
+		}
+		.cmt-count {
+			margin-bottom: 5px;
+		}
+		.reviewers-post-comment-list {
+			.reviewers-post-comment-row {
+				@include flex;
+				margin-bottom: 10px;
+				.user-info {
+					.user-img {
+						margin-top: 15px;
+					}
+				}
+				.reviewers-post-box {
+					background: $color-bg-form;
+					padding: 20px;
+					@include border-radius(6px);
+					.post-content-head {
+						@include flex;
+						@include justify-content(space-between);
+
+						margin-bottom: 15px;
+						.MuiTypography-h6 {
+							margin-top: 5px;
+						}
+						.user-menu-btn {
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							opacity: 1;
+							svg {
+								width: 14px;
+								height: 14px;
+								min-width: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+					}
+					&:hover {
+						.post-content-head {
+							.user-menu-btn {
+								opacity: 1;
 							}
 						}
 					}

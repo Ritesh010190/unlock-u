@@ -324,6 +324,13 @@
 				color: $color-secondary1;
 			}
 		}
+		&.grey-chip {
+			background: $color-not-started;
+			border: 1px solid $color-not-started;
+			.MuiChip-label {
+				color: $color-primary2;
+			}
+		}
 	}
 }
 .pip-feedback-list {
@@ -418,6 +425,14 @@
 				padding-bottom: 0;
 				border-bottom: 0px;
 			}
+		}
+	}
+}
+.pip-attachments-box {
+	.user-no-record {
+		padding: 0px;
+		.MuiTypography-h4 {
+			margin-bottom: 0px;
 		}
 	}
 }

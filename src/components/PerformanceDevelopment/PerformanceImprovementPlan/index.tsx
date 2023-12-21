@@ -8,18 +8,20 @@ import { ViewPip } from './ViewPip';
 import { PipMyList } from './PipMyList';
 import { OKRButton } from '../../Common/OKRButton';
 import { checkUnSavePopUpVisible } from '../../../config/utils';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
-import { createPIPPlan } from '../../../action/performanceImprovementPlan';
+import { createPIPPlan, getPipListingData } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
+import { getOkrMasterData } from '../../../action/myGoal';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	/**
 	 * Create Pip related Details Start Here
@@ -36,46 +38,37 @@ export const PerformanceImprovementPlan = (props: any) => {
 		areaOfImprovements: '',
 		performanceImprovementPlanStatusId: Enums.ONE, // Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5
 		feedbackIds: [], // [1, 2]
-		performanceImprovementPlanReviewDates: [
-			// {
-			// 	performanceImprovementPlanReviewDateId: 0,
-			// 	reviewDate: '',
-			// 	reviewerIds: [], // [1, 2, 3]
-			// },
-		],
-		documents: [
-			// {
-			// 	uploadFileName: '',
-			// 	filePath: '',
-			// 	storageFileName: '',
-			// },
-		],
-		tasks: [
-			// {
-			// 	taskId: Enums.ZERO,
-			// 	goalTypeId: Enums.ZERO,
-			// 	goalId: Enums.ZERO,
-			// 	taskName: 'TaskName PIP',
-			// 	isCompleted: false,
-			// 	taskType: Enums.FIVE,
-			// 	assignedTo: Enums.ZERO,
-			// 	startDate: '',
-			// 	dueDate: '',
-			// 	priority: Enums.ONE,
-			// 	sourceMappingId: Enums.ZERO,
-			// 	reviewerIds: [620],
-			// 	isCheckedInLinked: true,
-			// },
-		],
+		performanceImprovementPlanReviewDates: [],
+		documents: [],
+		tasks: [],
 	};
+
 	const [expanded, setExpanded] = useState<any>([1]);
 	const [openCreatePipForm, setOpenCreatePipForm] = useState<boolean>(false);
+	const [openViewPipForm, setOpenViewPipForm] = useState<any>({
+		open: false,
+		pipItem: null,
+	});
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [pipFormDetails, setPIPFormDetails] = useState<any>(defaultPIPFormDetails);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
+	const [performanceImprovementList, setPerformanceImprovementList] = useState<any>(null);
 
+	useEffect(() => {
+		setPipListing();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
+		if (okrMasterData) {
+			console.log('okrMasterData ===>', okrMasterData);
+		} else {
+			dispatch(getOkrMasterData());
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [okrMasterData]);
 	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
 	// useEffect(() => {
 	// 	document.addEventListener('click', handleClickOutside, true);
@@ -329,23 +322,29 @@ export const PerformanceImprovementPlan = (props: any) => {
 
 						return data;
 					});
-				// updatedPipFormDetails.tasks = [
-				// 	{
-				// 		taskId: Enums.ZERO,
-				// 		goalTypeId: Enums.ZERO,
-				// 		goalId: Enums.ZERO,
-				// 		taskName: 'TaskName PIP',
-				// 		isCompleted: false,
-				// 		taskType: Enums.FIVE,
-				// 		assignedTo: Enums.ZERO,
-				// 		startDate: '',
-				// 		dueDate: '',
-				// 		priority: Enums.ONE,
-				// 		sourceMappingId: Enums.ZERO,
-				// 		reviewerIds: [620],
-				// 		isCheckedInLinked: true,
-				// 	},
-				// ];
+
+				updatedPipFormDetails.tasks =
+					allTaskList && allTaskList?.length
+						? allTaskList?.map((item: any) => {
+								const task = { ...item };
+								const newTask = {
+									taskId: Enums.ZERO,
+									goalTypeId: task?.goalTypeId || Enums.ZERO,
+									goalId: task?.goalId || Enums.ZERO,
+									taskName: task?.taskName || '',
+									isCompleted: task?.isCompleted || false,
+									taskType: task?.taskTypeId || Enums.FIVE,
+									assignedTo: task?.assignedTo?.employeeId || Enums.ZERO,
+									dueDate: task?.dueDate || '',
+									priority: task?.priorityId || Enums.ONE,
+									sourceMappingId: Enums.ZERO, // We have to send PIP ID at time of edit
+									isCheckedInLinked: task?.isCheckedInLinked || false,
+									// reviewerIds: [620], // ============
+									// startDate: '', // ============
+								};
+								return newTask;
+						  })
+						: [];
 				updatedPipFormDetails.performanceImprovementPlanStatusId = status || Enums.ONE;
 				const requestPayload = { ...updatedPipFormDetails };
 				const response: any = await dispatch(createPIPPlan(requestPayload));
@@ -362,7 +361,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					// );
 					setPIPFormDetails(defaultPIPFormDetails);
 					setLoader(false);
-					handleBackToListClick();
+					handleBackToListClick('Add');
 					window.scrollTo(0, 0);
 				} else {
 					const { messageList } = response?.data || {};
@@ -380,7 +379,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const handleClearAssessmentForm = (e: any) => {
+	const handleClearPIPForm = (e: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
@@ -389,7 +388,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					open: true,
 					event: null,
 					type: 'ClearForm',
-					message: t('clearAssessmentForm'),
+					message: t('Clear Form? <br />This will reset four form and cannot be undone.'),
 				});
 			} else {
 				setPIPFormDetails(defaultPIPFormDetails);
@@ -421,23 +420,57 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const handleCreatePIPClick = (e: any) => {
 		setOpenCreatePipForm(true);
 	};
-	const handleBackToListClick = () => {
+	const handleBackToListClick = (formType: string) => {
 		setOpenCreatePipForm(false);
+		setOpenViewPipForm({
+			open: false,
+			pipItem: null,
+		});
+		setPipListing();
 	};
 
 	/**
 	 * Create Pip related Details End Here
 	 */
 
+	const setPipListing = async () => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(getPipListingData(''));
+			if (response?.status === 200) {
+				const { entityList } = response?.data || {};
+				setPerformanceImprovementList(entityList || []);
+				setLoader(false);
+			} else {
+				setPerformanceImprovementList([]);
+				setLoader(false);
+			}
+		} catch (error) {
+			setPerformanceImprovementList([]);
+			setLoader(false);
+		}
+	};
+
+	const handlePIPItemClick = (event: any, pipItem: any) => {
+		try {
+			setOpenViewPipForm({
+				open: true,
+				pipItem,
+			});
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<>
 			<Box className='pip-area'>
-				{openCreatePipForm ? (
+				{openCreatePipForm && !openViewPipForm?.open ? (
 					<Box className='pip-header-area'>
 						<Box className='pip-header-left'>
 							<Box className='back-to-main'>
 								<Typography variant='body2'>
-									<Link id='back-btn' onClick={handleBackToListClick}>
+									<Link id='back-btn' onClick={() => handleBackToListClick('Add')}>
 										<BackArrow /> {t('back')}
 									</Link>
 								</Typography>
@@ -449,12 +482,16 @@ export const PerformanceImprovementPlan = (props: any) => {
 				) : (
 					<></>
 				)}
-				{openCreatePipForm ? (
+				{openCreatePipForm || openViewPipForm?.open ? (
 					<></>
 				) : (
 					<Box className='pip-header-area'>
 						<Box className='pip-header-left'>
-							<Typography variant='h2'>My(1)</Typography>
+							{performanceImprovementList && performanceImprovementList.length ? (
+								<Typography variant='h2'>My({performanceImprovementList.length})</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 						<Box className='pip-header-right'>
 							<OKRButton
@@ -467,7 +504,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					</Box>
 				)}
 				<Box className='pip-content-area'>
-					{openCreatePipForm ? (
+					{openCreatePipForm && !openViewPipForm?.open ? (
 						<div ref={ref}>
 							<CreatePip
 								pipFormType={'Add'}
@@ -481,7 +518,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 								setPIPFormDetails={setPIPFormDetails}
 								updatePipFormDetails={updatePipFormDetails}
 								isFormEdited={isFormEdited}
-								handleClearAssessmentForm={handleClearAssessmentForm}
+								handleClearPIPForm={handleClearPIPForm}
 								handleSaveAsDraftPIPForm={handleSaveAsDraftPIPForm}
 								handleSubmitPIPForm={handleSubmitPIPForm}
 								allTaskList={allTaskList}
@@ -490,8 +527,41 @@ export const PerformanceImprovementPlan = (props: any) => {
 						</div>
 					) : (
 						<>
-							<ViewPip {...props} />
-							<PipMyList loader={loader} setLoader={setLoader} />
+							{!openCreatePipForm && openViewPipForm?.open ? (
+								<ViewPip
+									pipFormType={'View'}
+									loader={loader}
+									setLoader={setLoader}
+									pipItem={openViewPipForm?.pipItem || null}
+									handleBackToListClick={handleBackToListClick}
+								/>
+							) : (
+								<>
+									<PipMyList
+										loader={loader}
+										setLoader={setLoader}
+										performanceImprovementList={performanceImprovementList}
+										setPerformanceImprovementList={setPerformanceImprovementList}
+										handlePIPItemClick={handlePIPItemClick}
+									/>
+									<>
+										<Box className='pip-header-left'>
+											{performanceImprovementList && performanceImprovementList.length ? (
+												<Typography variant='h2'>Other({performanceImprovementList.length})</Typography>
+											) : (
+												<></>
+											)}
+										</Box>
+										<PipMyList
+											loader={loader}
+											setLoader={setLoader}
+											performanceImprovementList={performanceImprovementList}
+											setPerformanceImprovementList={setPerformanceImprovementList}
+											handlePIPItemClick={handlePIPItemClick}
+										/>
+									</>
+								</>
+							)}
 						</>
 					)}
 				</Box>
