@@ -100,7 +100,14 @@ export const PipDetails = (props: any) => {
 						selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
 						selectClassNamePrefix={'react-select'}
 						error={Boolean(pipFormDetails?.nomineeError)}
-						helperText={pipFormDetails?.nomineeError || ''}
+						helperText={
+							Boolean(pipFormDetails?.nomineeError) && (
+								<Fragment>
+									<ErrorIcon />
+									{pipFormDetails?.nomineeError || ''}
+								</Fragment>
+							)
+						}
 					/>
 				</Box>
 				<Box className='pip-input-field' id='pip_title_container'>
@@ -131,8 +138,15 @@ export const PipDetails = (props: any) => {
 							const { value, name } = event?.target || {};
 							updatePipFormDetails(name, value || '');
 						}}
-						error={Boolean(pipFormDetails?.titleError)}
-						helperText={pipFormDetails?.titleError || ''}
+						//error={Boolean(pipFormDetails?.titleError)}
+						helperText={
+							Boolean(pipFormDetails?.titleError) && (
+								<Fragment>
+									<ErrorIcon />
+									{pipFormDetails?.titleError || ''}
+								</Fragment>
+							)
+						}
 					/>
 					<Typography variant='h6' className='input-label-pad'>
 						{getRemainingCharacter(pipFormDetails?.title || '', 50)} {t('charactersRemaining')}
@@ -165,11 +179,18 @@ export const PipDetails = (props: any) => {
 							const { value, name } = event?.target || {};
 							updatePipFormDetails(name, value || '');
 						}}
-						error={Boolean(pipFormDetails?.summaryError)}
-						helperText={pipFormDetails?.summaryError || ''}
+						//error={Boolean(pipFormDetails?.summaryError)}
+						helperText={
+							Boolean(pipFormDetails?.summaryError) && (
+								<Fragment>
+									<ErrorIcon />
+									{pipFormDetails?.summaryError || ''}
+								</Fragment>
+							)
+						}
 					/>
 				</Box>
-				<Box className='pip-input-field' id='pip_time_frame_container'>
+				<Box className='pip-input-field helperText-bottom' id='pip_time_frame_container'>
 					<FormLabel id='pip-timeframe' component='legend'>
 						<CalendarIcon />
 						{t('timeframeLabel')}
@@ -210,7 +231,7 @@ export const PipDetails = (props: any) => {
 						<></>
 					)}
 				</Box>
-				<Box className='pip-input-field'>
+				<Box className='pip-input-field helperText-bottom'>
 					<FormLabel id='pip-review-dates' component='legend'>
 						<CalendarIcon />
 						{t('reviewDates')}

@@ -55,9 +55,34 @@
 					grid-gap: 10px;
 				}
 				.review-date-box {
+					position: relative;
 					padding: 20px;
 					background: $color-bg-form;
 					@include border-radius(6px);
+					.review-date-action {
+						position: absolute;
+						right: 10px;
+						top: 10px;
+						@include flex;
+						@include align-items(center);
+						button {
+							margin-left: 15px;
+							padding: 0;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+							&:hover {
+								background: transparent;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
+					}
 					.set-timeline-area {
 						margin-bottom: 20px;
 						margin-left: 0;
@@ -66,6 +91,7 @@
 							.calendar-btn {
 								button {
 									.MuiButton-label {
+										line-height: 1;
 										min-width: auto;
 									}
 								}
@@ -197,6 +223,12 @@
 	.review-others {
 		@include flex;
 		@include align-items(center);
+		.review-others-placeholder {
+			@include flex;
+			svg {
+				margin-right: 5px;
+			}
+		}
 		.contributors {
 			margin-right: 5px;
 			.contributors-avatar-group {
@@ -211,6 +243,43 @@
 			svg {
 				width: 10px;
 				height: 10px;
+			}
+		}
+		.contributors {
+			.contributor-list {
+				margin-right: 0;
+				.MuiAvatarGroup-avatar {
+					margin-right: 3px;
+					&.MuiAvatar-colorDefault,
+					&.MuiAvatarGroup-avatar {
+						&:nth-child(3) {
+							z-index: 2 !important;
+						}
+						&:nth-child(4) {
+							z-index: 3 !important;
+						}
+						&:nth-child(5) {
+							margin-right: 0;
+							z-index: 4 !important;
+							width: 18px;
+							height: 18px;
+							background-color: $color-primary1;
+							color: $color-white;
+							font-size: $font-size-subtitle2;
+							font-weight: $font-weight-bold;
+							border: 0px;
+						}
+						&.removeBlue:nth-child(5) {
+							background: $color-bg-info;
+							color: $color-tags;
+							font-size: $font-size-h6;
+							width: 30px;
+							height: 30px;
+							@include border-radius(50%!important);
+							border: 1.4px solid $color-bg-teamstag !important;
+						}
+					}
+				}
 			}
 		}
 	}
@@ -356,6 +425,14 @@
 				padding-bottom: 0;
 				border-bottom: 0px;
 			}
+		}
+	}
+}
+.pip-attachments-box {
+	.user-no-record {
+		padding: 0px;
+		.MuiTypography-h4 {
+			margin-bottom: 0px;
 		}
 	}
 }
