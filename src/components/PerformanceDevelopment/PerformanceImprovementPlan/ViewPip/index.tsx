@@ -188,15 +188,15 @@ export const ViewPip = (props: any) => {
 					<Box className='full-rectangular-card pip-view-details'>
 						<Box className='pip-status'>
 							{pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ? (
-								<Chip className='draft-chip' label={t('draft')} />
+								<Chip className='draft-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
-								<Chip className='lagging-chip' label={t('activeLabel')} />
+								<Chip className='lagging-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
-								<Chip className='on-track-chip' label={t('Successfully cleared')} />
+								<Chip className='on-track-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ? (
-								<Chip className='review-chip' label={t('Review・Behavioural')} />
+								<Chip className='review-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
-								<Chip className='review-chip' label={'Terminate'} />
+								<Chip className='review-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : (
 								<></>
 							)}
@@ -205,7 +205,7 @@ export const ViewPip = (props: any) => {
 						<Box className='feedback-date-range pip-status'>
 							<Tooltip title={t('createOnLabel')} arrow>
 								<Typography variant='h6'>
-									<CreatedDateIcon /> May 2, 2023
+									<CreatedDateIcon /> {pipDetails?.createdOn ? getMonthDateYearTime(pipDetails?.createdOn) : ''}
 								</Typography>
 							</Tooltip>
 							<Tooltip title={t('timeFrameText') || t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
@@ -224,35 +224,43 @@ export const ViewPip = (props: any) => {
 									)}
 								</Typography>
 							</Tooltip>
-							<Tooltip title={t('Resolved On')} arrow>
-								<Typography variant='h6'>
-									<CompletedDateIcon />
-									Dec 5, 2023
-								</Typography>
-							</Tooltip>
-							<Tooltip
-								classes={{ popper: 'timeframe-tooltip' }}
-								title={
-									<>
-										{t('Timeframe extended on:')}
-										<List>
-											<ListItem>
-												<span>20 Nov</span>
-												<span>Nov 26, 2023 - May 30, 2024</span>
-												<span>Plan changed</span>
-											</ListItem>
-											<ListItem>
-												<span>9 Dec</span>
-												<span>Nov 26, 2023 - Jun 28, 2024</span>
-												<span>Extended</span>
-											</ListItem>
-										</List>
-									</>
-								}
-								arrow
-							>
-								<Chip className='grey-chip' label={t('Timeframe Changed')} />
-							</Tooltip>
+							{pipDetails?.resolvedOn ? (
+								<Tooltip title={t('Resolved On')} arrow>
+									<Typography variant='h6'>
+										<CompletedDateIcon />
+										{pipDetails?.resolvedOn ? getMonthDateYearTime(pipDetails?.resolvedOn) : ''}
+									</Typography>
+								</Tooltip>
+							) : (
+								<></>
+							)}
+							{pipDetails?.extendTimeframes && pipDetails?.extendTimeframes?.length ? (
+								<Tooltip
+									classes={{ popper: 'timeframe-tooltip' }}
+									title={
+										<>
+											{t('Timeframe extended on:')}
+											<List>
+												<ListItem>
+													<span>20 Nov</span>
+													<span>Nov 26, 2023 - May 30, 2024</span>
+													<span>Plan changed</span>
+												</ListItem>
+												<ListItem>
+													<span>9 Dec</span>
+													<span>Nov 26, 2023 - Jun 28, 2024</span>
+													<span>Extended</span>
+												</ListItem>
+											</List>
+										</>
+									}
+									arrow
+								>
+									<Chip className='grey-chip' label={t('Timeframe Changed')} />
+								</Tooltip>
+							) : (
+								<></>
+							)}
 						</Box>
 
 						<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
