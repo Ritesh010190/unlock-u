@@ -15,87 +15,88 @@ export const PipMyList = (props: any) => {
 	const { t } = useTranslation();
 	return (
 		<Box className='pip-list-area'>
-			{performanceImprovementList && performanceImprovementList?.length ? (
-				performanceImprovementList?.map((item: any) => (
-					<Box className='pip-card-panel' onClick={(event: any) => handlePIPItemClick(event, item)}>
-						<Box className='pip-card-header'>
-							<Box className='user-info'>
-								<Box className='user-img'>
-									<Box className='user-info'>
-										<Box className='user-img'>
-											<Avatar
-												className='avatar-default'
-												key={`user-icon-${item.employeeId}`}
-												src={item.nomineeDetails.imagePath || ''}
-											>
-												{getUserName({
-													firstName: item.nomineeDetails.firstName || '',
-													lastName: item.nomineeDetails.lastName || '',
-													fullName: item.nomineeDetails.fullName || '',
-												})}
-											</Avatar>
-										</Box>
+			<Box className='pip-card-panel-list'>
+				{performanceImprovementList && performanceImprovementList?.length ? (
+					performanceImprovementList?.map((item: any) => (
+						<Box className='pip-card-panel' onClick={(event: any) => handlePIPItemClick(event, item)}>
+							<Box className='pip-card-header'>
+								<Box className='user-info'>
+									<Box className='user-img'>
+										<Avatar
+											className='avatar-default'
+											key={`user-icon-${item.employeeId}`}
+											src={item.nomineeDetails.imagePath || ''}
+										>
+											{getUserName({
+												firstName: item.nomineeDetails.firstName || '',
+												lastName: item.nomineeDetails.lastName || '',
+												fullName: item.nomineeDetails.fullName || '',
+											})}
+										</Avatar>
+									</Box>
+									<Box className='user-info-details'>
+										<Typography variant='h4' className='font-weight-normal'>
+											{item.nomineeDetails.fullName}
+										</Typography>
 									</Box>
 								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='h4' className='font-weight-normal'>
-										{item.nomineeDetails.fullName}
-									</Typography>
+								<Box className='pip-status'>
+									<Chip className='draft-chip' label={t('draft')} />
+									<Chip className='lagging-chip' label={t('activeLabel')} />
 								</Box>
 							</Box>
-							<Box className='pip-status'>
-								<Chip className='draft-chip' label={t('draft')} />
-								<Chip className='lagging-chip' label={t('activeLabel')} />
+							<Box className='pip-card-content'>
+								<Box className='pip-feedback-list'>
+									<List disablePadding>
+										<ListItem>
+											<Typography variant='h4'>{item.title}</Typography>
+											<Box className='feedback-date-range'>
+												<Typography variant='h6'>
+													<CalendarIcon />
+													{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
+												</Typography>
+											</Box>
+										</ListItem>
+									</List>
+								</Box>
 							</Box>
-						</Box>
-						<Box className='pip-card-content'>
-							<Box className='pip-feedback-list'>
-								<List disablePadding>
-									<ListItem>
-										<Typography variant='h4'>{item.title}</Typography>
-										<Box className='feedback-date-range'>
-											<Typography variant='h6'>
-												<CalendarIcon />
-												{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
-											</Typography>
-										</Box>
-									</ListItem>
-								</List>
-							</Box>
-						</Box>
-						<Box className='pip-card-footer'>
-							<Typography variant='body2'>Reviewers</Typography>
-							<Box className='pip-card-footer-content'>
-								<Box className='pip-card-footer-left'>
-									<Box className='pip-reviewers-list'>
-										<Box className='review-initiator'>
-											<Tooltip arrow title={'Navin Pratap Sengar'}>
-												<Avatar className='avatar-default' src='' />
-											</Tooltip>
-										</Box>
-										<Box className='review-others'>
-											<UserAvatarGroup
-												{...props}
-												contributorClassName={'contributor-details-popover'}
-												isButtonVisible={true}
-												isOnHoverVisible={true}
-												assignedUserDetails={[]}
-												max={4}
-											/>
+							<Box className='pip-card-footer'>
+								<Typography variant='body2'>Reviewers</Typography>
+								<Box className='pip-card-footer-content'>
+									<Box className='pip-card-footer-left'>
+										<Box className='pip-reviewers-list'>
+											<Box className='review-initiator'>
+												<Tooltip arrow title={'Navin Pratap Sengar'}>
+													<Avatar className='avatar-default' src='' />
+												</Tooltip>
+											</Box>
+											<Box className='review-others'>
+												<UserAvatarGroup
+													{...props}
+													contributorClassName={'contributor-details-popover'}
+													isButtonVisible={true}
+													isOnHoverVisible={true}
+													assignedUserDetails={[]}
+													max={4}
+												/>
+											</Box>
 										</Box>
 									</Box>
-								</Box>
-								<Box className='pip-card-footer-right'>
-									<OKRButton icon={<CommentIcon />} text={'2'} />
-									<OKRButton icon={<AttachmentIcon />} text={'1'} />
+									<Box className='pip-card-footer-right'>
+										<OKRButton icon={<CommentIcon />} text={'2'} />
+										<OKRButton icon={<AttachmentIcon />} text={'1'} />
+									</Box>
 								</Box>
 							</Box>
 						</Box>
-					</Box>
-				))
-			) : (
-				<></>
-			)}
+					))
+				) : (
+					<></>
+				)}
+			</Box>
+			<Box className='load-more-box'>
+				<OKRButton className='load-more-btn' text={t('loadMore')} />
+			</Box>
 		</Box>
 	);
 };
