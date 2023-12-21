@@ -387,7 +387,21 @@ export const CloneIcon = () => (
 		/>
 	</svg>
 );
-
+export const CloneIcon2 = () => (
+	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<g clip-path='url(#clip0_5913_264654)'>
+			<path
+				d='M21.1363 0H4.77268C3.27268 0 2.04541 1.22727 2.04541 2.72727V21.8182H4.77268V2.72727H21.1363V0ZM25.2272 5.45455H10.2272C8.72723 5.45455 7.49996 6.68182 7.49996 8.18182V27.2727C7.49996 28.7727 8.72723 30 10.2272 30H25.2272C26.7272 30 27.9545 28.7727 27.9545 27.2727V8.18182C27.9545 6.68182 26.7272 5.45455 25.2272 5.45455ZM25.2272 27.2727H10.2272V8.18182H25.2272V27.2727Z'
+				fill='#292929'
+			/>
+		</g>
+		<defs>
+			<clipPath id='clip0_5913_264654'>
+				<rect width='30' height='30' fill='white' />
+			</clipPath>
+		</defs>
+	</svg>
+);
 export const DeleteIcon = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
