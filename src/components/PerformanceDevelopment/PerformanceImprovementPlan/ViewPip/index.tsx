@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Avatar,
@@ -38,26 +38,67 @@ import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { Enums } from '../../../../config/enums';
 import { PipViewTabs } from './PipViewTabs';
 import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
+import { useDispatch } from 'react-redux';
+import { getPIPDetailsForView } from '../../../../action/performanceImprovementPlan';
+import { useSnackbar } from 'notistack';
 
 export const ViewPip = (props: any) => {
 	const { pipFormType, loader, setLoader, handleBackToListClick, pipItem } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
+
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
-	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+	// const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+	const [pipDetails, setPipDetails] = useState<any>(null);
+
+	useEffect(() => {
+		getPIPViewDetails(pipItem);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const getPIPViewDetails = async (pipItemDetails: any) => {
+		try {
+			if (pipItemDetails?.performanceImprovementPlanId) {
+				setLoader(true);
+				const requestParam = `${pipItemDetails?.performanceImprovementPlanId || Enums.ZERO}`;
+				const response: any = await dispatch(getPIPDetailsForView(requestParam));
+				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+					console.log(response);
+					setPipDetails(response?.data?.entity || null);
+					setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					setPipDetails(null);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	const handleTabChange = (event: any, newValue: number) => {
-		setSelect1on1Tab(newValue);
-	};
-	function a11yProps(index: number) {
-		return {
-			id: `user-tab-${index}`,
-			'aria-controls': `user-tab-tabpanel-${index}`,
-		};
-	}
-	console.log('pipItem ===> ', pipItem);
+	// const handleTabChange = (event: any, newValue: number) => {
+	// 	setSelect1on1Tab(newValue);
+	// };
+	// function a11yProps(index: number) {
+	// 	return {
+	// 		id: `user-tab-${index}`,
+	// 		'aria-controls': `user-tab-tabpanel-${index}`,
+	// 	};
+	// }
+	console.log('pipItem ===> ', pipDetails);
 
 	return (
 		<Box className='pip-view-mode'>
@@ -72,16 +113,16 @@ export const ViewPip = (props: any) => {
 					</Box>
 					<Box className='user-info'>
 						<Box className='user-img'>
-							{pipItem?.nomineeDetails ? (
+							{pipDetails?.nomineeDetails ? (
 								<>
-									{pipItem?.nomineeDetails?.imagePath ? (
-										<Avatar className='avatar-default' src={pipItem?.nomineeDetails.imagePath} />
+									{pipDetails?.nomineeDetails?.imagePath ? (
+										<Avatar className='avatar-default' src={pipDetails?.nomineeDetails.imagePath} />
 									) : (
 										<Avatar className={'avatar-default'}>
 											{getUserName({
-												firstName: pipItem?.nomineeDetails?.firstName || '',
-												lastName: pipItem?.nomineeDetails?.lastName || '',
-												fullName: pipItem?.nomineeDetails?.fullName || '',
+												firstName: pipDetails?.nomineeDetails?.firstName || '',
+												lastName: pipDetails?.nomineeDetails?.lastName || '',
+												fullName: pipDetails?.nomineeDetails?.fullName || '',
 											})}
 										</Avatar>
 									)}
@@ -92,8 +133,8 @@ export const ViewPip = (props: any) => {
 						</Box>
 
 						<Box className='user-info-details'>
-							<Typography variant='h4'>{`${pipItem?.nomineeDetails?.firstName || ''} ${
-								pipItem?.nomineeDetails?.lastName || ''
+							<Typography variant='h4'>{`${pipDetails?.nomineeDetails?.firstName || ''} ${
+								pipDetails?.nomineeDetails?.lastName || ''
 							}`}</Typography>
 						</Box>
 					</Box>
@@ -142,21 +183,21 @@ export const ViewPip = (props: any) => {
 				<Box className='pip-view-content-left'>
 					<Box className='full-rectangular-card pip-view-details'>
 						<Box className='pip-status'>
-							{pipItem?.status === Enums.ONE ? (
+							{pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ? (
 								<Chip className='draft-chip' label={t('draft')} />
-							) : pipItem?.status === Enums.TWO ? (
+							) : pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
 								<Chip className='lagging-chip' label={t('activeLabel')} />
-							) : pipItem?.status === Enums.THREE ? (
+							) : pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 								<Chip className='on-track-chip' label={t('Successfully cleared')} />
-							) : pipItem?.status === Enums.FOUR ? (
+							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ? (
 								<Chip className='review-chip' label={t('Review・Behavioural')} />
-							) : pipItem?.status === Enums.FIVE ? (
+							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
 								<Chip className='review-chip' label={'Terminate'} />
 							) : (
 								<></>
 							)}
 						</Box>
-						<Typography variant='h4'>{pipItem?.title || ''}</Typography>
+						<Typography variant='h4'>{pipDetails?.title || ''}</Typography>
 						<Box className='feedback-date-range pip-status'>
 							<Tooltip title={t('createOnLabel')} arrow>
 								<Typography variant='h6'>
@@ -170,10 +211,9 @@ export const ViewPip = (props: any) => {
 									</span>
 
 									<CalendarIcon />
-
-									{pipItem?.timeframeStartDate && pipItem?.timeframeEndDate ? (
-										`${getMonthDateYearTime(pipItem?.timeframeStartDate)} - ${getMonthDateYearTime(
-											pipItem?.timeframeEndDate
+									{pipDetails?.timeframeStartDate && pipDetails?.timeframeEndDate ? (
+										`${getMonthDateYearTime(pipDetails?.timeframeStartDate)} - ${getMonthDateYearTime(
+											pipDetails?.timeframeEndDate
 										)}`
 									) : (
 										<></>
@@ -211,9 +251,9 @@ export const ViewPip = (props: any) => {
 							</Tooltip>
 						</Box>
 
-						<ReadMore text={pipItem?.summary || ''} isHtmlContent={true} />
+						<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
 					</Box>
-					<PipViewTabs pipItem={pipItem} />
+					<PipViewTabs pipDetails={pipDetails} />
 				</Box>
 				<Box className='pip-view-content-right'>
 					<Box className='pip-reviewers-box full-rectangular-card'>

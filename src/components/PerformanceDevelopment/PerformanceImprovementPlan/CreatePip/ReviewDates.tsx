@@ -12,6 +12,7 @@ import { Enums } from '../../../../config/enums';
 import AlertDialog from '../../../Common/Dialog';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
+import { CloneIcon2, DeleteIcon } from '../../../../config/svg/CommonSvgIcon';
 
 export const ReviewDates = (props: any) => {
 	const { t, pipFormType, pipFormDetails, updatePipFormDetails, minDateValue, maxDateValue } = props;
@@ -157,6 +158,26 @@ export const ReviewDates = (props: any) => {
 
 						return (
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`}>
+								<Box className='review-date-action'>
+									{reviewDetail?.reviewDate ? (
+										<OKRButton
+											title={t('clone')}
+											icon={<CloneIcon2 />}
+											handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
+										/>
+									) : (
+										<></>
+									)}
+									{reviewDateDetails?.length > 1 ? (
+										<OKRButton
+											title={t('delete')}
+											icon={<DeleteIcon />}
+											handleClick={(event: any) => handleReviewItemDeleteClick(event, indexVal, reviewDetail)}
+										/>
+									) : (
+										<></>
+									)}
+								</Box>
 								<Box className='set-timeline-area'>
 									<Box className='calender-date'>
 										<Box className='timeline-field'>
@@ -201,24 +222,6 @@ export const ReviewDates = (props: any) => {
 													<></>
 												)}
 											</Box>
-											<Box>
-												{reviewDetail?.reviewDate ? (
-													<OKRButton
-														text='Clone'
-														handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
-													/>
-												) : (
-													<></>
-												)}
-												{reviewDateDetails?.length > 1 ? (
-													<OKRButton
-														text='Delete'
-														handleClick={(event: any) => handleReviewItemDeleteClick(event, indexVal, reviewDetail)}
-													/>
-												) : (
-													<></>
-												)}
-											</Box>
 										</Box>
 									</Box>
 								</Box>
@@ -246,21 +249,25 @@ export const ReviewDates = (props: any) => {
 										{reviewerList?.length ? (
 											<UserAvatarGroup
 												{...props}
+												avatarGroupClassName='reviewers-avatar-group'
 												contributorClassName={'contributor-details-popover'}
 												isButtonVisible={false}
 												handleAddUserClick={() => {}}
+												contributorDetailsType={true}
 												isOnHoverVisible={true}
 												contributorDetails={reviewerList || []}
 												isUserPlaceholder={true}
 												subTitle={' '}
 												helpText={' '}
-												max={4}
+												max={5}
 												//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
 												//handleUserAvatarClick={handleUserAvatarClick}
 												isDisabled={pipFormType === 'View' ? true : false}
 											/>
 										) : (
-											<UserCirclePlaceholderIcon />
+											<Box className='review-others-placeholder'>
+												<UserCirclePlaceholderIcon />
+											</Box>
 										)}
 
 										<OKRButton
