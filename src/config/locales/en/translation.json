@@ -1839,5 +1839,6 @@
 	"postLabel":"Post",
 	"timeFramePassed":"Timeframe passed",
 	"reasonNote":"Select reason for changing dates.",
-	"undoLabel":"Undo"
+	"undoLabel":"Undo",
+	"noQuestionSection":"Cannot be weighed as there is no rating based questions in this section."
 }

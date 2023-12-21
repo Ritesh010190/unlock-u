@@ -43,7 +43,8 @@ import { getPIPDetailsForView } from '../../../../action/performanceImprovementP
 import { useSnackbar } from 'notistack';
 
 export const ViewPip = (props: any) => {
-	const { pipFormType, loader, setLoader, handleBackToListClick, pipItem } = props;
+	const { pipFormType, loader, setLoader, handleBackToListClick, pipItem, isUserHavePIPPermission, handleDeletePip } =
+		props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -172,7 +173,10 @@ export const ViewPip = (props: any) => {
 									<ListItemAvatar>
 										<DeleteIcon />
 									</ListItemAvatar>
-									<ListItemText primary={t('delete')} />
+									<ListItemText
+										primary={t('delete')}
+										onClick={(event: any) => handleDeletePip(event, pipDetails, pipFormType)}
+									/>
 								</ListItem>
 							</>
 						}
