@@ -188,9 +188,10 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 												{nonRatingQuestion ? (
 													<Box className='score-row'>
 														<Box className='col-1'>
-															<Typography variant='h5'>{nonRatingQuestion.name} ICON</Typography>
+															<Typography variant='h5'>{nonRatingQuestion.name}</Typography>
 														</Box>
 														<Box className='col-2'>
+														<Box className='weightage-head'>
 															<Box className='weightage-wrap'>
 																<TextField
 																	className='field-col2 '
@@ -203,6 +204,30 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 																	}}
 																	InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
 																/>
+															</Box>
+															<Box
+																aria-owns={open ? 'mouse-over-popover' : undefined}
+																aria-haspopup='true'
+																onClick={handleOpen}
+																//onMouseLeave={handleClose}
+																component={'div'}
+																className='filter-info-box'
+															>
+																<OKRButton id={'btnId'} icon={<ReportsTooltipIcon />} className={'info-icon'} />
+																<Popper
+																	className={'role-description-popup point-tooltip'}
+																	open={open}
+																	anchorEl={anchorEl}
+																	transition
+																	placement={'bottom-end'}
+																>
+																	<ClickAwayListener onClickAway={handleClose}>
+																		<Box className='textarea-expand generate-okr-filter-selected'>
+																			<Typography variant='body1'>{t('noQuestionSection')}</Typography>
+																		</Box>
+																	</ClickAwayListener>
+																</Popper>
+															</Box>
 															</Box>
 														</Box>
 													</Box>
