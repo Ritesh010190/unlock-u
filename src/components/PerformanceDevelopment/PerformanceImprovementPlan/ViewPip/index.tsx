@@ -54,6 +54,7 @@ export const ViewPip = (props: any) => {
 		isUserHavePIPPermission,
 		handleDeletePip,
 		handleOneOnOneClick,
+		userDetails,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -103,8 +104,19 @@ export const ViewPip = (props: any) => {
 			const response: any = await dispatch(getReviewerDates(requestParam));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = response?.data || {};
-				const defaultDate = entityList && entityList?.length ? entityList[0] : null;
-				getPipCommentsApiCall(defaultDate?.performanceImprovementPlanReviewDateId, pipViewDetails, entityList);
+				const updatedEntityList =
+					entityList && entityList?.length
+						? entityList?.map((item: any, index: number) => {
+								if (index === 0) {
+									item.isActive = true;
+								} else {
+									item.isActive = false;
+								}
+								return item;
+						  })
+						: [];
+				let defaultDate = updatedEntityList && updatedEntityList?.length ? updatedEntityList[0] : null;
+				getPipCommentsApiCall(defaultDate?.performanceImprovementPlanReviewDateId, pipViewDetails, updatedEntityList);
 				// setPipDetails(pipViewDetails || null);
 				// setLoader(false);
 			} else {
@@ -217,42 +229,49 @@ export const ViewPip = (props: any) => {
 						className='btn-link-type1 font-weight-bold'
 						icon={<ExtendTimeframeIcon />}
 						text={t('extendTimeframe')}
+						disabled={pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission()}
 					/>
 					<OKRButton
 						className='btn-link-type1 font-weight-bold'
 						icon={<ResolveIcon />}
 						text={t('resolve')}
+						disabled={pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission()}
 						handleClick={handleResolveClick}
 					/>
-					<PopperMenu
-						className={'user-menu-btn'}
-						anchorEl={anchorEl}
-						handleClose={handleClose}
-						includeKebabMenu={true}
-						menuClicked={popperMenuClicked}
-						setPopperMenuClicked={setPopperMenuClicked}
-						btnId={`more-btn-c`}
-						{...props}
-						children={
-							<>
-								<ListItem id={`edit-user-`}>
-									<ListItemAvatar>
-										<EditIcon />
-									</ListItemAvatar>
-									<ListItemText primary={t('editLabel')} />
-								</ListItem>
-								<ListItem id={`delete-user-`}>
-									<ListItemAvatar>
-										<DeleteIcon />
-									</ListItemAvatar>
-									<ListItemText
-										primary={t('delete')}
-										onClick={(event: any) => handleDeletePip(event, pipDetails, pipFormType)}
-									/>
-								</ListItem>
-							</>
-						}
-					></PopperMenu>
+					{pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission() ? (
+						<></>
+					) : (
+						<PopperMenu
+							className={'user-menu-btn'}
+							anchorEl={anchorEl}
+							handleClose={handleClose}
+							includeKebabMenu={true}
+							menuClicked={popperMenuClicked}
+							setPopperMenuClicked={setPopperMenuClicked}
+							btnId={`more-btn-c`}
+							{...props}
+							children={
+								<>
+									<ListItem id={`edit-user-`}>
+										<ListItemAvatar>
+											<EditIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('editLabel')} />
+									</ListItem>
+
+									<ListItem id={`delete-user-`}>
+										<ListItemAvatar>
+											<DeleteIcon />
+										</ListItemAvatar>
+										<ListItemText
+											primary={t('delete')}
+											onClick={(event: any) => handleDeletePip(event, pipDetails, pipFormType)}
+										/>
+									</ListItem>
+								</>
+							}
+						></PopperMenu>
+					)}
 				</Box>
 			</Box>
 			<Box className='pip-view-content'>
@@ -356,11 +375,17 @@ export const ViewPip = (props: any) => {
 						<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
 					</Box>
 					<PipViewTabs
+						loader={loader}
+						setLoader={setLoader}
 						pipDetails={pipDetails}
 						select1on1Tab={select1on1Tab}
 						setSelect1on1Tab={setSelect1on1Tab}
 						reviewDates={reviewDates}
+						setReviewDates={setReviewDates}
 						reviewDateComments={reviewDateComments}
+						getPipCommentsApiCall={getPipCommentsApiCall}
+						userDetails={userDetails}
+						isUserHavePIPPermission={isUserHavePIPPermission}
 					/>
 				</Box>
 				<Box className='pip-view-content-right'>

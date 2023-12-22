@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Accordion,
@@ -29,13 +29,39 @@ import { ReviewersComment } from './ReviewersComment';
 import { getMonthDateYearTime } from '../../../../config/utils';
 
 export const PipViewTabs = (props: any) => {
-	const { pipDetails, select1on1Tab, setSelect1on1Tab, reviewDates, reviewDateComments } = props;
+	const {
+		pipDetails,
+		select1on1Tab,
+		setSelect1on1Tab,
+		reviewDates,
+		setReviewDates,
+		reviewDateComments,
+		getPipCommentsApiCall,
+		loader,
+		setLoader,
+		isUserHavePIPPermission,
+		userDetails,
+	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<any>({ show: false, type: null });
+	const [reviewDateDetails, setReviewDateDetails] = useState<any>(null);
+	const [reviewDateTabLabel, setReviewDateTabLabel] = useState<string>('');
+
+	useEffect(() => {
+		if (reviewDates && reviewDates?.length) {
+			getSelectedReviewDate(reviewDates);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [reviewDates]);
+	useEffect(() => {
+		setReviewDateDetails(reviewDateComments);
+	}, [reviewDateComments]);
 
 	const handleTabChange = (event: any, newValue: number) => {
-		setSelect1on1Tab(newValue);
+		if (newValue !== Enums.TWO) {
+			setSelect1on1Tab(newValue);
+		}
 	};
 	function a11yProps(index: number) {
 		return {
@@ -52,12 +78,42 @@ export const PipViewTabs = (props: any) => {
 		setAnchorEl(null);
 		setOpen({ show: false, type: null });
 	};
-	const getSelectedReviewDate = () => {
+	const getSelectedReviewDate = (reviewDatesData: any) => {
 		let selectedReviewDate =
-			reviewDates && reviewDates?.length ? reviewDates?.find((item: any) => item?.isActive) : null;
-		selectedReviewDate = selectedReviewDate || (reviewDates && reviewDates?.length) ? reviewDates[0] : null;
-		return selectedReviewDate?.reviewDate ? getMonthDateYearTime(selectedReviewDate?.reviewDate) : null;
+			reviewDatesData && reviewDatesData?.length ? reviewDatesData?.find((item: any) => item?.isActive) : '';
+		selectedReviewDate = selectedReviewDate
+			? selectedReviewDate
+			: reviewDatesData && reviewDatesData?.length
+			? reviewDatesData[0]
+			: '';
+		setReviewDateTabLabel(
+			`Reviews (${selectedReviewDate?.reviewDate ? getMonthDateYearTime(selectedReviewDate?.reviewDate) : ''})`
+		);
 	};
+	const handleReviewDateSelection = (e: any, date: any, dateIndex: number) => {
+		try {
+			if (date?.performanceImprovementPlanReviewDateId) {
+				let updatedReviewDates = [...reviewDates];
+				updatedReviewDates = updatedReviewDates?.map((item: any) => {
+					const data = { ...item };
+					if (data?.performanceImprovementPlanReviewDateId === date?.performanceImprovementPlanReviewDateId) {
+						data.isActive = true;
+					} else {
+						data.isActive = false;
+					}
+					return data;
+				});
+				getSelectedReviewDate(updatedReviewDates);
+				getPipCommentsApiCall(date?.performanceImprovementPlanReviewDateId, pipDetails, updatedReviewDates);
+				handleClose(e);
+				setSelect1on1Tab(Enums.TWO);
+				setLoader(true);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	console.log('reviewDateDetails ==>', reviewDateDetails, reviewDateTabLabel);
 
 	return (
 		<Box className='pip-view-tabs'>
@@ -83,7 +139,7 @@ export const PipViewTabs = (props: any) => {
 						label={
 							<>
 								<DueDateIcon />
-								{`Reviews (${getSelectedReviewDate()})`}
+								{reviewDateTabLabel}
 								{/* <Tooltip arrow title={'New Comment'} classes={{ popper: 'tooltip-alert' }} placement='top'>
 									<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
 								</Tooltip> */}
@@ -140,8 +196,9 @@ export const PipViewTabs = (props: any) => {
 													reviewDates?.map((date: any, dateIndex: number) => {
 														return (
 															<ListItem
-																className={date?.sActive || dateIndex === 0 ? 'active' : ''}
+																className={date?.isActive ? 'active' : ''}
 																key={date?.performanceImprovementPlanReviewDateId}
+																onClick={(e: any) => handleReviewDateSelection(e, date, dateIndex)}
 															>
 																<ListItemAvatar>
 																	<CalendarIcon />
@@ -207,7 +264,7 @@ export const PipViewTabs = (props: any) => {
 				)}
 				{select1on1Tab === Enums.TWO && (
 					<>
-						<ReviewersComment {...props} />
+						<ReviewersComment {...props} reviewDateDetails={reviewDateDetails} />
 					</>
 				)}
 				{select1on1Tab === Enums.THREE && (

@@ -18,7 +18,7 @@ export const LinkedFeedbackList = (props: any) => {
 	};
 	return (
 		<Box className='pip-linked-feedback-box full-rectangular-card'>
-			<>
+			{/* <>
 				<Typography variant='h6'>Linked Feedback (1)</Typography>
 				<Box className='pip-feedback-list'>
 					<List disablePadding>
@@ -54,7 +54,7 @@ export const LinkedFeedbackList = (props: any) => {
 						</ListItem>
 					</List>
 				</Box>
-			</>
+			</> */}
 			{/* No Record content */}
 			<Box className='user-no-record'>
 				<Typography variant='h4'>No Feedback Linked</Typography>
