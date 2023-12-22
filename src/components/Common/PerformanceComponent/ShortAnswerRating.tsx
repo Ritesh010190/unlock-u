@@ -209,7 +209,7 @@ export const ShortAnswerRating = (props: any) => {
 								<Box className='user-assess-ques-right'>
 									{isViewMode && getDetailsBasedOnKey('ratingValue') ? (
 										<Box
-											className='long-text'
+											className='view-only-comment long-text'
 											dangerouslySetInnerHTML={{
 												__html: getDetailsBasedOnKey('ratingValue') || 'No response',
 											}}
