@@ -11,13 +11,16 @@ import {
 	PIP_GET_REVIEWER_DATE,
 	PIP_RESOLVE_STATUS,
 	PIP_RESOLVE_PLAN_STATUS,
+	PIP_MY_LISTING,
+	PIP_OTHERS_LISTING,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
 export const createPIPPlanAPI = (data) => postRequest(`${PIP_CREATE_PIP_PLAN}`, data);
 export const updatePIPPlanAPI = (data) => putRequest(`${PIP_CREATE_PIP_PLAN}`, data);
 export const uploadPIPDocumentAPI = (data) => postRequest(`${UPLOAD_CONVERSATION_FILES}?type=4`, data);
-export const getPIPListing = (data) => getRequest(`${PIP_LISTING}?${data}`, data);
+export const getPIPListing = (data) => postRequest(`${PIP_MY_LISTING}`, data);
+export const getOtherPIPListing = (data) => postRequest(`${PIP_OTHERS_LISTING}`, data);
 export const getPIPDetailsForViewAPI = (data) => getRequest(`${PIP_VIEW_PIP_PLAN}/${data}`, data);
 export const deletePIPPlanAPI = (data) => deleteRequest(`${PIP_CREATE_PIP_PLAN}?${data}`, data);
 
