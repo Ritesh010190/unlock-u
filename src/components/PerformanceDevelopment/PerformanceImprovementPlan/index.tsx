@@ -12,7 +12,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
-import { createPIPPlan, deletePIPPlan, getPipListingData } from '../../../action/performanceImprovementPlan';
+import {
+	createPIPPlan,
+	deletePIPPlan,
+	getOtherPipListingData,
+	getPipListingData,
+	reloadPIPList,
+} from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { CommonFilters } from '../Common/CommonFilters';
@@ -26,6 +32,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const userDetails = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	const { reloadPIP } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 	let defaultFinalSettings = {
 		...{
 			resolvedStatus: [],
@@ -35,6 +42,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 		},
 	};
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
+	const [myLoader, setMyLoader] = useState<boolean>(false);
+	const [otherLoader, setOtherLoader] = useState<boolean>(false);
 
 	/**
 	 * Create Pip related Details Start Here
@@ -68,15 +77,23 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [pipFormDetails, setPIPFormDetails] = useState<any>(defaultPIPFormDetails);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
 	const [performanceImprovementList, setPerformanceImprovementList] = useState<any>(null);
+	const [performanceOthersImprovementList, setPerformanceOthersImprovementList] = useState<any>(null);
 	const [performanceImprovementPlanPermission, setPerformanceImprovementPlanPermission] = useState<any>(null);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
 	useEffect(() => {
-		setPipListing();
+		dispatch(reloadPIPList(true));
 		dispatch(getOkrMasterData());
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	useEffect(() => {
+		if (reloadPIP) {
+			getAllPipData();
+			dispatch(reloadPIPList(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [reloadPIP]);
 	useEffect(() => {
 		if (okrMasterData && okrMasterData?.performanceImprovementPlanPermission) {
 			// console.log('okrMasterData ===>', okrMasterData, okrMasterData?.performanceImprovementPlanPermission);
@@ -446,7 +463,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			open: false,
 			pipItem: null,
 		});
-		setPipListing();
+		getAllPipData();
 	};
 
 	const [searchValue, setSearchValue] = useState('');
@@ -454,25 +471,48 @@ export const PerformanceImprovementPlan = (props: any) => {
 	 * Create Pip related Details End Here
 	 */
 
-	const setPipListing = async (searchText = '') => {
+	const getAllPipData = async () => {
 		try {
-			let filters = '';
-			let searchDate = '';
+			let payload = {
+				finder: [],
+				pageIndex: 1,
+				pageSize: 10,
+			};
 			setLoader(true);
-			const response: any = await dispatch(
-				getPipListingData('searchText=' + searchText + '&filters=' + filters + '&searchDate=' + searchDate)
-			);
-			if (response?.status === 200) {
-				const { entityList } = response?.data || {};
+			setMyLoader(true);
+			setOtherLoader(true);
+			const [myResp, otherResp]: any = await Promise.allSettled([
+				dispatch(getPipListingData(payload)),
+				dispatch(getOtherPipListingData(payload)),
+			]);
+			console.log(myResp, otherResp);
+			let loaded = true;
+			if (myResp.value && myResp.value?.status === 200) {
+				const { entityList } = myResp.value?.data || {};
 				setPerformanceImprovementList(entityList || []);
-				setLoader(false);
+				setMyLoader(false);
 			} else {
 				setPerformanceImprovementList([]);
-				setLoader(false);
+				setMyLoader(false);
+				loaded = false;
 			}
+
+			if (otherResp.value && otherResp.value?.status === 200) {
+				const { entityList } = otherResp.value?.data || {};
+				setPerformanceOthersImprovementList(entityList || []);
+				setOtherLoader(false);
+			} else {
+				setPerformanceOthersImprovementList([]);
+				setOtherLoader(false);
+				loaded = false;
+			}
+			loaded && setLoader(false);
 		} catch (error) {
+			setPerformanceOthersImprovementList([]);
 			setPerformanceImprovementList([]);
+			setMyLoader(false);
 			setLoader(false);
+			setOtherLoader(false);
 		}
 	};
 
@@ -564,11 +604,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
 	const handleSearchText = (searchText: any) => {
 		//perform search
-		setPipListing(searchText);
+		dispatch(reloadPIPList(true));
 	};
 
 	const applyFilter = () => {
-		console.log(finalFilterCondition);
 		if (finalFilterCondition.start) {
 		}
 	};
@@ -578,11 +617,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 
 	useEffect(() => {
-		applyFilter();
+		//applyFilter();
 	}, [finalFilterCondition]);
 
 	useEffect(() => {
-		applyDateFilter();
+		//applyDateFilter();
 	}, [selectedFilterDateRange]);
 	return (
 		<>
@@ -608,13 +647,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					<></>
 				) : (
 					<Box className='pip-header-area'>
-						<Box className='pip-header-left'>
-							{performanceImprovementList && performanceImprovementList.length ? (
-								<Typography variant='h2'>My({performanceImprovementList.length})</Typography>
-							) : (
-								<></>
-							)}
-						</Box>
+						<Box className='pip-header-left'></Box>
 						<Box className='pip-header-right task-list-area'>
 							<CommonFilters
 								{...props}
@@ -676,27 +709,26 @@ export const PerformanceImprovementPlan = (props: any) => {
 								/>
 							) : (
 								<>
-									<PipMyList
-										loader={loader}
-										setLoader={setLoader}
-										performanceImprovementList={performanceImprovementList}
-										setPerformanceImprovementList={setPerformanceImprovementList}
-										handlePIPItemClick={handlePIPItemClick}
-									/>
 									<>
-										<Box className='pip-others-header'>
-											{performanceImprovementList && performanceImprovementList.length ? (
-												<Typography variant='h2'>Other({performanceImprovementList.length})</Typography>
-											) : (
-												<></>
-											)}
-										</Box>
 										<PipMyList
-											loader={loader}
-											setLoader={setLoader}
-											performanceImprovementList={performanceImprovementList}
-											setPerformanceImprovementList={setPerformanceImprovementList}
+											loader={myLoader}
+											setLoader={setMyLoader}
+											performanceData={performanceImprovementList}
+											setPerformanceData={setPerformanceImprovementList}
 											handlePIPItemClick={handlePIPItemClick}
+											headingLabel={'My'}
+											showLoadMore={false}
+										/>
+									</>
+									<>
+										<PipMyList
+											loader={otherLoader}
+											setLoader={setOtherLoader}
+											performanceData={performanceOthersImprovementList}
+											setPerformanceData={setPerformanceOthersImprovementList}
+											handlePIPItemClick={handlePIPItemClick}
+											headingLabel={'Other'}
+											showLoadMore={false}
 										/>
 									</>
 								</>

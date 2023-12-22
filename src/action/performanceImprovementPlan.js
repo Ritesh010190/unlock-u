@@ -3,6 +3,7 @@ import {
 	getPIPNomineeSearchAPI,
 	uploadPIPDocumentAPI,
 	getPIPListing,
+	getOtherPIPListing,
 	getPIPDetailsForViewAPI,
 	deletePIPPlanAPI,
 	pipResolveStatusAPI,
@@ -12,7 +13,7 @@ import {
 	savePipCommentsAPI,
 	updatePIPPlanAPI,
 } from '../services/performanceImprovementPlan';
-
+import { RELOAD_PIP_LIST } from '../action/actionTypes';
 export const getPIPNomineeSearch = (data) => {
 	return () => {
 		return getPIPNomineeSearchAPI(data);
@@ -23,9 +24,21 @@ export const createPIPPlan = (data) => {
 		return createPIPPlanAPI(data);
 	};
 };
+
+export const reloadPIPList = (reload = false) => {
+	return {
+		type: RELOAD_PIP_LIST,
+		payload: reload,
+	};
+};
 export const getPipListingData = (data) => {
 	return () => {
 		return getPIPListing(data);
+	};
+};
+export const getOtherPipListingData = (data) => {
+	return () => {
+		return getOtherPIPListing(data);
 	};
 };
 
