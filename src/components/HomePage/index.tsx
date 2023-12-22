@@ -414,14 +414,14 @@ const Home: React.FC<any> = (props: any) => {
 													feebackData?.feedbackRequestPending > 1 ? t('Feedback Requests') : t('Feedback Request')
 												}
 												subHead={''}
-												description={feebackData.totalFeedbackRequest +' requests in 90 days'}
+												description={feebackData.totalFeedbackRequest + ' requests in 90 days'}
 												feebackData={feebackData}
 												isAssessment={false}
 												type={'feedBackRequest'}
 												bgColor={'white-color'}
 												handleCardClick={handleCardClick}
 												customClassName={
-													widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay ||
+													widgetAssessmentData?.managerDashboardWidget?.isSelfTileDisplay ||
 													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
 														? 'half-box-rectangle-info'
 														: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
@@ -442,7 +442,7 @@ const Home: React.FC<any> = (props: any) => {
 												bgColor={'white-color'}
 												handleCardClick={handleCardClick}
 												customClassName={
-													widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay ||
+													widgetAssessmentData?.managerDashboardWidget?.isSelfTileDisplay ||
 													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
 														? 'half-box-rectangle-info'
 														: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&

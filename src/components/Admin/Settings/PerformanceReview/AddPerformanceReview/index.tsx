@@ -364,6 +364,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					setLoader(false);
 					setPerformanceFormData({
 						...staticPerformDataObj,
+						scoreCalculatedUponRadio: 5,
+						scoreCalculatedUpon: 5,
+						scoreCalculatedUponText: 5,
 						excludedUsersList: records || [],
 						excludedEmployeeId: records && records.length > 0 ? records.map((item: any) => item.employeeId) : [],
 					});
@@ -374,13 +377,27 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					setIsDraftCreated(false);
 				} else {
 					setLoader(false);
-					setPerformanceFormData({ ...staticPerformDataObj, excludedUsersList: [], excludedEmployeeId: [] });
+					setPerformanceFormData({
+						...staticPerformDataObj,
+						scoreCalculatedUponRadio: 5,
+						scoreCalculatedUpon: 5,
+						scoreCalculatedUponText: 5,
+						excludedUsersList: [],
+						excludedEmployeeId: [],
+					});
 					setExcludedUseList(staticData);
 					setIsDraftCreated(false);
 				}
 			} else {
 				setLoader(false);
-				setPerformanceFormData({ ...staticPerformDataObj, excludedUsersList: [], excludedEmployeeId: [] });
+				setPerformanceFormData({
+					...staticPerformDataObj,
+					scoreCalculatedUponRadio: 5,
+					scoreCalculatedUpon: 5,
+					scoreCalculatedUponText: 5,
+					excludedUsersList: [],
+					excludedEmployeeId: [],
+				});
 				setExcludedUseList(staticData);
 				setIsDraftCreated(false);
 			}
@@ -796,6 +813,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			statusType !== 1
 		) {
 			setCalculatedError(true);
+			returnFlag = false;
 		}
 		let validData: any = validateRoleForm();
 		if (statusType === 2 && !validData.valid) {
