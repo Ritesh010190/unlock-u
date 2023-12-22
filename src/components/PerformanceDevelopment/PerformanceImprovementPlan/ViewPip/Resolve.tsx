@@ -71,6 +71,7 @@ export const Resolve = (props: any) => {
 			statusName: statusData?.name,
 		});
 		setStatusSelectionError('');
+		handleFeedbackClickAway();
 	};
 	const handleCancelClick = () => {
 		setResolveStatusData(statusDataObj);
@@ -156,9 +157,6 @@ export const Resolve = (props: any) => {
 											</ListItem>
 										);
 									})}
-									<ListItem component='div' className={''}>
-										<Typography>Terminate</Typography>
-									</ListItem>
 								</List>
 							</Box>
 						</ClickAwayListener>

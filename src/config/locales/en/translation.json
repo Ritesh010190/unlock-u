@@ -1840,5 +1840,7 @@
 	"timeFramePassed":"Timeframe passed",
 	"reasonNote":"Select reason for changing dates.",
 	"undoLabel":"Undo",
-	"noQuestionSection":"Cannot be weighed as there is no rating based questions in this section."
+	"performancePeriodCheck":"We've identified another performance cycle with overlapping dates. Are you sure you want to proceed?",
+	"noQuestionSection":"Cannot be weighed as there is no rating based questions in this section.",
+	"prsResponseModifyNote":"You can modify your responses multiple times before submitting the final rating."
 }

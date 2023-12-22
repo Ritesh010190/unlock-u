@@ -86,7 +86,7 @@ export const MultiChoiceRating = (props: any) => {
 								<></>
 							)}
 							{/* {!isMultipleUserAssessment ? ( */}
-							<Typography>
+							<Typography variant='h4' className='font-weight-normal'>
 								{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 								{question?.questionsName || ''}{' '}
 								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}

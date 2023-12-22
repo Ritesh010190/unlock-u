@@ -153,16 +153,22 @@ export const PipViewTabs = (props: any) => {
 						onClick={(e) => handleClick(e, 1)}
 						{...a11yProps(Enums.TWO)}
 					/>
-					<Tab
-						label={
-							<>
-								<ResolveIcon />
-								{t('resolve')}
-							</>
-						}
-						value={Enums.THREE}
-						{...a11yProps(Enums.THREE)}
-					/>
+					{pipDetails?.createdBy !== userDetails?.employeeId &&
+					!isUserHavePIPPermission() &&
+					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
+						<Tab
+							label={
+								<>
+									<ResolveIcon />
+									{t('resolve')}
+								</>
+							}
+							value={Enums.THREE}
+							{...a11yProps(Enums.THREE)}
+						/>
+					) : (
+						<></>
+					)}
 				</Tabs>
 				{open.show && open.type === 1 ? (
 					<Popper
