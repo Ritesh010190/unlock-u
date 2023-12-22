@@ -1091,26 +1091,6 @@
 						margin-right: 5px;
 					}
 				}
-				.filter-info-box {
-					margin-left: 10px;
-					@include flex;
-					.info-icon {
-						padding: 0;
-						background: none;
-						margin-top: 0px;
-						margin-left: 0px;
-						svg {
-							width: 16px;
-							height: 16px;
-							path {
-								fill: $color-primary1;
-							}
-						}
-						.MuiTouchRipple-root {
-							display: none;
-						}
-					}
-				}
 			}
 		}
 
@@ -1161,6 +1141,32 @@
 						top: auto;
 						margin-top: 0px;
 					}
+				}
+			}
+			&.trap-row {
+				.col-2 {
+					@include flex;
+					@include align-items(center);
+				}
+			}
+		}
+		.filter-info-box {
+			margin-left: 10px;
+			@include flex;
+			.info-icon {
+				padding: 0;
+				background: none;
+				margin-top: 0px;
+				margin-left: 0px;
+				svg {
+					width: 16px;
+					height: 16px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+				.MuiTouchRipple-root {
+					display: none;
 				}
 			}
 		}
