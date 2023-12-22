@@ -29,6 +29,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		completeByError,
 		setCompleteByError,
 		handleDateOverlapCheck,
+		handlePerformancePeriodDateOverlapCheck,
 		type,
 		editableDetails,
 		minDateValue,
@@ -290,14 +291,15 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 									if (range) {
-										setPerformancePeriodByError({
+										handlePerformancePeriodDateOverlapCheck(range,start,end)
+										/*setPerformancePeriodByError({
 											error: '',
 											helperText: '',
 											type: '',
 										});
 										// setCompleteBy(range);
 										// setIsPerformanceFormEdited(true);
-										setSelectedPerformacePeriodDateRange(range);
+										setSelectedPerformacePeriodDateRange(range);*/
 									}
 								}}
 								isDateRangeTextFieldVisible={true}
