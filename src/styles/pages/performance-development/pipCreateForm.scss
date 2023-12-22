@@ -348,6 +348,13 @@
 				color: $color-primary2;
 			}
 		}
+		&.at-risk-chip {
+			background: $color-text-info;
+			border: 1px solid $color-text-info;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
 	}
 }
 .pip-feedback-list {
