@@ -39,20 +39,30 @@ import { Enums } from '../../../../config/enums';
 import { PipViewTabs } from './PipViewTabs';
 import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
-import { getPIPDetailsForView } from '../../../../action/performanceImprovementPlan';
+import { getPIPDetailsForView, getPipComments, getReviewerDates } from '../../../../action/performanceImprovementPlan';
 import { useSnackbar } from 'notistack';
 
 export const ViewPip = (props: any) => {
-	const { pipFormType, loader, setLoader, handleBackToListClick, pipItem, isUserHavePIPPermission, handleDeletePip } =
-		props;
+	const {
+		pipFormType,
+		loader,
+		setLoader,
+		handleBackToListClick,
+		pipItem,
+		isUserHavePIPPermission,
+		handleDeletePip,
+		handleOneOnOneClick,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
-	// const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 	const [pipDetails, setPipDetails] = useState<any>(null);
+	const [reviewDates, setReviewDates] = useState<any>(null);
+	const [reviewDateComments, setReviewDatesComments] = useState<any>(null);
 
 	useEffect(() => {
 		getPIPViewDetails(pipItem);
@@ -66,9 +76,7 @@ export const ViewPip = (props: any) => {
 				const requestParam = `${pipItemDetails?.performanceImprovementPlanId || Enums.ZERO}`;
 				const response: any = await dispatch(getPIPDetailsForView(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-					console.log(response);
-					setPipDetails(response?.data?.entity || null);
-					setLoader(false);
+					getReviewerDatesAPICall(pipItemDetails?.performanceImprovementPlanId || Enums.ZERO, response?.data?.entity);
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
@@ -87,19 +95,75 @@ export const ViewPip = (props: any) => {
 		}
 	};
 
+	const getReviewerDatesAPICall = async (performanceImprovementPlanId: any, pipViewDetails: any) => {
+		try {
+			const requestParam = `performanceImprovementPlanId=${performanceImprovementPlanId || Enums.ZERO}`;
+			const response: any = await dispatch(getReviewerDates(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				const defaultDate = entityList && entityList?.length ? entityList[0] : null;
+				getPipCommentsApiCall(defaultDate?.performanceImprovementPlanReviewDateId, pipViewDetails, entityList);
+				// setPipDetails(pipViewDetails || null);
+				// setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setReviewDates(null);
+				setPipDetails(pipViewDetails || null);
+				// setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setReviewDates(null);
+			setPipDetails(pipViewDetails || null);
+			setLoader(false);
+		}
+	};
+	const getPipCommentsApiCall = async (reviewersDateId: any, pipViewDetails: any, reviewDatesData: any) => {
+		try {
+			const requestParam = `reviewersDateId=${reviewersDateId || Enums.ZERO}&pageIndex=${1}&pageSize=${
+				Enums.MAX_USER_SIZE
+			}&moduleId=${5}`;
+			const response: any = await dispatch(getPipComments(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				setReviewDatesComments(response?.data?.entity || null);
+				setReviewDates(reviewDatesData || null);
+				setPipDetails(pipViewDetails || null);
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while fetching comments`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setReviewDatesComments(null);
+				setReviewDates(reviewDatesData || null);
+				setPipDetails(pipViewDetails || null);
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setReviewDatesComments(null);
+			setReviewDates(reviewDatesData || null);
+			setPipDetails(pipViewDetails || null);
+			setLoader(false);
+		}
+	};
+
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	// const handleTabChange = (event: any, newValue: number) => {
-	// 	setSelect1on1Tab(newValue);
-	// };
-	// function a11yProps(index: number) {
-	// 	return {
-	// 		id: `user-tab-${index}`,
-	// 		'aria-controls': `user-tab-tabpanel-${index}`,
-	// 	};
-	// }
-	console.log('pipItem ===> ', pipDetails);
+	const handleResolveClick = () => {
+		setSelect1on1Tab(Enums.THREE);
+	};
+	console.log('ViewPip ===> ', pipDetails, reviewDates, reviewDateComments);
 
 	return (
 		<Box className='pip-view-mode'>
@@ -145,13 +209,19 @@ export const ViewPip = (props: any) => {
 						className='btn-link-type1 font-weight-bold'
 						icon={<RequestOneOnOneIcon2 />}
 						text={t('requestOnetoOne')}
+						handleClick={(event: any) => handleOneOnOneClick(event, 'ViewPip', pipDetails?.nomineeDetails?.employeeId)}
 					/>
 					<OKRButton
 						className='btn-link-type1 font-weight-bold'
 						icon={<ExtendTimeframeIcon />}
 						text={t('extendTimeframe')}
 					/>
-					<OKRButton className='btn-link-type1 font-weight-bold' icon={<ResolveIcon />} text={t('resolve')} />
+					<OKRButton
+						className='btn-link-type1 font-weight-bold'
+						icon={<ResolveIcon />}
+						text={t('resolve')}
+						handleClick={handleResolveClick}
+					/>
 					<PopperMenu
 						className={'user-menu-btn'}
 						anchorEl={anchorEl}
@@ -265,7 +335,13 @@ export const ViewPip = (props: any) => {
 
 						<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
 					</Box>
-					<PipViewTabs pipDetails={pipDetails} />
+					<PipViewTabs
+						pipDetails={pipDetails}
+						select1on1Tab={select1on1Tab}
+						setSelect1on1Tab={setSelect1on1Tab}
+						reviewDates={reviewDates}
+						reviewDateComments={reviewDateComments}
+					/>
 				</Box>
 				<Box className='pip-view-content-right'>
 					<Box className='pip-reviewers-box full-rectangular-card'>

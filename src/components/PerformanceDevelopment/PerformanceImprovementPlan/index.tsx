@@ -7,7 +7,7 @@ import { CreatePip } from './CreatePip';
 import { ViewPip } from './ViewPip';
 import { PipMyList } from './PipMyList';
 import { OKRButton } from '../../Common/OKRButton';
-import { checkUnSavePopUpVisible } from '../../../config/utils';
+import { checkUnSavePopUpVisible, getUserDetails } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
@@ -15,11 +15,14 @@ import AlertDialog from '../../Common/Dialog';
 import { createPIPPlan, deletePIPPlan, getPipListingData } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { getOkrMasterData } from '../../../action/myGoal';
+import { globalSearchAPIWithTeam } from '../../../action/search';
+import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const userDetails = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
@@ -56,6 +59,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [allTaskList, setAllTaskList] = useState<any>(null);
 	const [performanceImprovementList, setPerformanceImprovementList] = useState<any>(null);
 	const [performanceImprovementPlanPermission, setPerformanceImprovementPlanPermission] = useState<any>(null);
+	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
 	useEffect(() => {
 		setPipListing();
@@ -504,6 +508,43 @@ export const PerformanceImprovementPlan = (props: any) => {
 			setLoader(false);
 		}
 	};
+	const handleOneOnOneClick = (e: any, clickType: string, empId: any) => {
+		const { reportingTo } = userDetails || {};
+		let employeeId = reportingTo || 0;
+		if (clickType === 'ViewPip') {
+			employeeId = empId || 0;
+		}
+		if (clickType && employeeId) {
+			const redirectInfo = { employeeId: employeeId, employeeInfo: null, redirectFrom: 'PIP' };
+
+			getRedirectedEmployeeData(redirectInfo);
+		}
+	};
+
+	const getRedirectedEmployeeData = async (details: any) => {
+		setLoader(true);
+		const { employeeId } = details || {};
+		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 999999, 1));
+		setLoader(false);
+		if (resp && resp?.data && resp?.data?.status === 200) {
+			let list = resp?.data?.entityList;
+			list = list && list.filter((item: any) => item.employeeId !== userDetails.employeeId);
+			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
+			if (employeeInfo) {
+				handleRequestOneOnOneCall({}, employeeInfo);
+			} else {
+				handleClickRequestOneOnOneCreate({});
+			}
+		} else {
+			handleClickRequestOneOnOneCreate({});
+		}
+	};
+	const handleRequestOneOnOneCall = (event: any, empRecord: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Direct', details: '', empInfo: empRecord });
+	};
+	const handleClickRequestOneOnOneCreate = (event: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Add' });
+	};
 
 	return (
 		<>
@@ -583,6 +624,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									handleBackToListClick={handleBackToListClick}
 									isUserHavePIPPermission={isUserHavePIPPermission}
 									handleDeletePip={handleDeletePip}
+									handleOneOnOneClick={handleOneOnOneClick}
 								/>
 							) : (
 								<>
@@ -622,6 +664,14 @@ export const PerformanceImprovementPlan = (props: any) => {
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
 				/>
+			)}
+			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
+				<CreateOneOnOne
+					requestOneOnOneDrawer={requestOneOnOneDrawer}
+					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
+				/>
+			) : (
+				<></>
 			)}
 		</>
 	);
