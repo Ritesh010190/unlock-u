@@ -15,7 +15,7 @@ import AlertDialog from '../../Common/Dialog';
 import { createPIPPlan, deletePIPPlan, getPipListingData } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { getOkrMasterData } from '../../../action/myGoal';
-import { CommonFilters } from '../CommonFilters';
+import { CommonFilters } from '../Common/CommonFilters';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
@@ -23,6 +23,15 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	let defaultFinalSettings = {
+		...{
+			resolvedStatus: [],
+			status: [],
+			start: [],
+			filterData: [],
+		},
+	};
+	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
 
 	/**
 	 * Create Pip related Details Start Here
@@ -436,14 +445,19 @@ export const PerformanceImprovementPlan = (props: any) => {
 		setPipListing();
 	};
 
+	const [searchValue, setSearchValue] = useState('');
 	/**
 	 * Create Pip related Details End Here
 	 */
 
-	const setPipListing = async () => {
+	const setPipListing = async (searchText = '') => {
 		try {
+			let filters = '';
+			let searchDate = '';
 			setLoader(true);
-			const response: any = await dispatch(getPipListingData(''));
+			const response: any = await dispatch(
+				getPipListingData('searchText=' + searchText + '&filters=' + filters + '&searchDate=' + searchDate)
+			);
 			if (response?.status === 200) {
 				const { entityList } = response?.data || {};
 				setPerformanceImprovementList(entityList || []);
@@ -506,6 +520,29 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 	};
 
+	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
+	const handleSearchText = (searchText: any) => {
+		//perform search
+		setPipListing(searchText);
+	};
+
+	const applyFilter = () => {
+		console.log(finalFilterCondition);
+		if (finalFilterCondition.start) {
+		}
+	};
+
+	const applyDateFilter = () => {
+		//perform search
+	};
+
+	useEffect(() => {
+		applyFilter();
+	}, [finalFilterCondition]);
+
+	useEffect(() => {
+		applyDateFilter();
+	}, [selectedFilterDateRange]);
 	return (
 		<>
 			<Box className='pip-area'>
@@ -538,7 +575,15 @@ export const PerformanceImprovementPlan = (props: any) => {
 							)}
 						</Box>
 						<Box className='pip-header-right task-list-area'>
-							<CommonFilters {...props} />
+							<CommonFilters
+								{...props}
+								searchValue={searchValue}
+								setSearchValue={setSearchValue}
+								defaultFinalSettings={defaultFinalSettings}
+								finalFilterCondition={finalFilterCondition}
+								setFinalFilterCondition={setFinalFilterCondition}
+								handleSearchText={handleSearchText}
+							/>
 							{isUserHavePIPPermission() ? (
 								<OKRButton
 									className='add-btn'
