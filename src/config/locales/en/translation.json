@@ -1822,6 +1822,7 @@
 	"isCommentsMandatory":"is comments mandatory",
 	"visibleTo":"visible to",
 	"commentEditMessage":"Comment cannot be edited, once submitted.",
+	"performancePeriodCheck":"We've identified another performance cycle with overlapping dates. Are you sure you want to proceed?",
 	"noQuestionSection":"Cannot be weighed as there is no rating based questions in this section.",
 	"prsResponseModifyNote":"You can modify your responses multiple times before submitting the final rating."
 }
