@@ -62,7 +62,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	};
 
 	const handleDateChange = (range: any, key: string, skip = false) => {
-		if (type === 'Edit' && !skip && !modalDateChanged.isShown) {
+		if (0 && type === 'Edit' && !skip && !modalDateChanged.isShown) {
 			setModalDateChanged({
 				open: true,
 				message: 'Please note that adjusting the dates will automatically update the grace period as well.',
