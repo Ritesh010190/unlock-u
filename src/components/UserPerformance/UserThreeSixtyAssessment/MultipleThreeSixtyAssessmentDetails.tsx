@@ -178,7 +178,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 							<></>
 						)}
 					</Box>
-					{callingType !== 'MyTeamAssessment' ? (
+					{/* {callingType !== 'MyTeamAssessment' ? (
 						<Box className='sub-head-right'>
 							<FormControlLabel
 								control={<Switch disabled checked={true} name='isActive' inputProps={{ 'aria-label': 'controlled' }} />}
@@ -189,7 +189,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 						</Box>
 					) : (
 						<></>
-					)}
+					)} */}
 				</Box>
 			) : (
 				<></>

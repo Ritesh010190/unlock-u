@@ -730,7 +730,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 														<Box className={`user-assess-ques-panel light-blue-panel multi-user-assess`}>
 															<Box className={'user-assess-ques-type user-assess-ques-rating'}>
 																<Box className='user-assess-ques-title'>
-																	<Typography>
+																	<Typography variant='h4' className='font-weight-normal'>
 																		{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 																		{question?.questionsName || ''}{' '}
 																		{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
@@ -1072,7 +1072,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 						<>
 							<Box className='user-assessment-notes-txt'>
 								<Typography variant='subtitle2'>
-									Note: You can modify your responses multiple times before submitting.
+									{t('note')} {t('prsResponseModifyNote')}
 								</Typography>
 							</Box>
 							<Box className='user-assessment-action multiple-assessment-action'>

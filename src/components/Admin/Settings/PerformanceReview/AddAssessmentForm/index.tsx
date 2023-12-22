@@ -930,10 +930,10 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					data.sectionNameErrorMessage = null;
 				}
 				// Added check for Section Description
-				if (!data?.description || (data?.description && data?.description?.trim() === '')) {
-					data.isSectionDescriptionError = true;
-					data.sectionDescriptionErrorMessage = null;
-				}
+				// if (!data?.description || (data?.description && data?.description?.trim() === '')) {
+				// 	data.isSectionDescriptionError = true;
+				// 	data.sectionDescriptionErrorMessage = null;
+				// }
 
 				return data;
 			});
@@ -950,10 +950,10 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 					moveScrollToBox(`form_section_item_index_${index}`);
 				}
 				// Added check for Section Description
-				if (data?.isSectionDescriptionError && index === firstDescriptionErrorIndex) {
-					data.sectionDescriptionErrorMessage = 'Section description is mandatory';
-					moveScrollToBox(`form_section_item_index_${index}`);
-				}
+				// if (data?.isSectionDescriptionError && index === firstDescriptionErrorIndex) {
+				// 	data.sectionDescriptionErrorMessage = 'Section description is mandatory';
+				// 	moveScrollToBox(`form_section_item_index_${index}`);
+				// }
 				// Duplicate label description
 
 				return data;
@@ -1502,16 +1502,16 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 																											)}
 																											value={section?.description || ''}
 																											// name={t('sectionDes')}
-																											error={section?.isSectionDescriptionError || false}
-																											helperText={
-																												section?.isSectionDescriptionError &&
-																												section?.sectionDescriptionErrorMessage ? (
-																													<>
-																														<ErrorIcon />{' '}
-																														{section?.sectionDescriptionErrorMessage || ''}
-																													</>
-																												) : null
-																											}
+																											// error={section?.isSectionDescriptionError || false}
+																											// helperText={
+																											// 	section?.isSectionDescriptionError &&
+																											// 	section?.sectionDescriptionErrorMessage ? (
+																											// 		<>
+																											// 			<ErrorIcon />{' '}
+																											// 			{section?.sectionDescriptionErrorMessage || ''}
+																											// 		</>
+																											// 	) : null
+																											// }
 																											onChange={(e: any) =>
 																												handleFormSectionDescriptionChange(e, section)
 																											}

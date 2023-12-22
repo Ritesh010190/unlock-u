@@ -10,6 +10,7 @@ import {
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import {
+	getCurrentCycleListWithQuarters,
 	getDueDays,
 	getRandomBackgroundColor,
 	getRandomColor,
@@ -80,6 +81,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
+	const [allCycleList, setAllCycleList] = useState<any>(cycleDetail);
 	const [selectionType, setSelectionType] = useState<any>('range');
 	const initialCallout = defaultCalloutProps;
 	const calloutsData = calloutsDataForObjective;
@@ -105,6 +107,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					setIsCurrentCycle({ ...currentQuarterDetails, year: cycleDetails?.year });
 				}
 			});
+			setAllCycleList(getCurrentCycleListWithQuarters(allCycleDetails));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [allCycleDetails]);
@@ -1001,7 +1004,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									dateChangeHandler(range, start, end, selectionType, isCycleChanged, selectedQuarterData);
 								}}
 								bottomChildComponent={<></>}
-								allCycleDetails={allCycleDetails}
+								allCycleDetails={allCycleList}
 								selectedCycleDetails={selectedCycleDetails}
 								setSelectedCycleDetails={setSelectedCycleDetails}
 								isCurrentCycle={isCurrentCycle}
