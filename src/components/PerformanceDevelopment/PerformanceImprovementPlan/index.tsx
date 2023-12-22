@@ -625,6 +625,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									isUserHavePIPPermission={isUserHavePIPPermission}
 									handleDeletePip={handleDeletePip}
 									handleOneOnOneClick={handleOneOnOneClick}
+									userDetails={userDetails}
 								/>
 							) : (
 								<>
