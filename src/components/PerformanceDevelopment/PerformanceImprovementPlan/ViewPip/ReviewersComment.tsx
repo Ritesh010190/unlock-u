@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pip-view-mode.scss';
@@ -15,6 +15,18 @@ export const ReviewersComment = (props: any) => {
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [creatorDetailsVal, setCreatorDetailsVal] = useState<any>(null);
+	const [reviewerDetailsVal, setReviewerDetailsVal] = useState<any>([]);
+
+	useEffect(() => {
+		if (reviewDateDetails?.reviewersResponses && reviewDateDetails?.reviewersResponses?.length) {
+			let reviewersResponses = [...reviewDateDetails?.reviewersResponses];
+			const creatorDetails = reviewDateDetails?.reviewersResponses[0];
+			reviewersResponses.shift();
+			setCreatorDetailsVal(creatorDetails);
+			setReviewerDetailsVal(reviewersResponses);
+		}
+	}, [reviewDateDetails]);
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
@@ -25,18 +37,50 @@ export const ReviewersComment = (props: any) => {
 				<Typography variant='h6'>Reviewers in this review</Typography>
 				<Box className='pip-reviewers-list'>
 					<Box className='review-initiator'>
-						<Tooltip arrow title={'Navin Pratap Sengar'}>
+						{/* <Tooltip arrow title={'Navin Pratap Sengar'}>
 							<Avatar className='avatar-default' src='' />
-						</Tooltip>
+						</Tooltip> */}
+						{creatorDetailsVal ? (
+							<Tooltip arrow title={`${creatorDetailsVal?.firstName || ''} ${creatorDetailsVal?.lastName || ''}`}>
+								{creatorDetailsVal?.imagePath ? (
+									<Avatar className='avatar-default' src={creatorDetailsVal.imagePath} />
+								) : (
+									<Avatar className={'avatar-default'}>
+										{getUserName({
+											firstName: creatorDetailsVal?.firstName || '',
+											lastName: creatorDetailsVal?.lastName || '',
+											fullName: creatorDetailsVal?.fullName || '',
+										})}
+									</Avatar>
+								)}
+							</Tooltip>
+						) : (
+							<></>
+						)}
 					</Box>
 					<Box className='review-others'>
 						<UserAvatarGroup
 							{...props}
 							contributorClassName={'contributor-details-popover'}
-							isButtonVisible={true}
+							isButtonVisible={false}
+							handleAddUserClick={() => {}}
+							contributorDetailsType={true}
 							isOnHoverVisible={true}
-							assignedUserDetails={[]}
-							max={4}
+							contributorDetails={
+								creatorDetailsVal && reviewerDetailsVal && reviewerDetailsVal?.length
+									? [creatorDetailsVal, ...reviewerDetailsVal]
+									: reviewerDetailsVal && reviewerDetailsVal?.length
+									? [...reviewerDetailsVal]
+									: []
+							}
+							isUserPlaceholder={true}
+							subTitle={' '}
+							helpText={' '}
+							max={5}
+							//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+							//handleUserAvatarClick={handleUserAvatarClick}
+							isDisabled={true}
+							viewType='pipReviewers'
 						/>
 					</Box>
 				</Box>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, ClickAwayListener, FormLabel, List, ListItem, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pip-view-mode.scss';
@@ -6,16 +6,116 @@ import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { OKRButton } from '../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 import { StatusIcon } from '../../../../config/svg/CommonSvg';
+import { useDispatch } from 'react-redux';
+import { getResolveStatus, pipResolveStatus } from '../../../../action/performanceImprovementPlan';
+import { Enums } from '../../../../config/enums';
+import { useSnackbar } from 'notistack';
 
 export const Resolve = (props: any) => {
+	const { pipDetails, setLoader } = props;
 	const { t } = useTranslation();
-	const [openStatusDropdown, setOpenStatusDropdown] = React.useState<Boolean>(false);
+	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 
+	const statusDataObj = {
+		performanceImprovementPlanId: 0,
+		statusComment: '',
+		performanceImprovementPlanStatusId: 0,
+	};
+
+	const [openStatusDropdown, setOpenStatusDropdown] = React.useState<Boolean>(false);
+	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
+	const [resolveStatusData, setResolveStatusData] = useState<any>(statusDataObj);
+	const [statusSelectionError, setStatusSelectionError] = useState<string>('');
+	const [commentError, setCommentError] = useState<string>('');
+
+	useEffect(() => {
+		getResolveStatusAPICall();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const getResolveStatusAPICall = async () => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(getResolveStatus());
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				console.log(entityList);
+				setResolveStatusTypes(entityList && entityList?.length ? entityList : []);
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
 	const handleFeedbackDropdown = () => {
 		setOpenStatusDropdown((prev: Boolean) => !prev);
 	};
 	const handleFeedbackClickAway = () => {
 		setOpenStatusDropdown(false);
+	};
+	const handleResolveDropdownSelection = (event: any, statusData: any) => {
+		setResolveStatusData({
+			...resolveStatusData,
+			performanceImprovementPlanStatusId: statusData?.performanceImprovementPlanStatusId,
+			statusName: statusData?.name,
+		});
+		setStatusSelectionError('');
+	};
+	const handleCancelClick = () => {
+		setResolveStatusData(statusDataObj);
+	};
+	const handleSubmitClick = async () => {
+		try {
+			if (resolveStatusData?.performanceImprovementPlanStatusId) {
+				if (resolveStatusData?.statusComment) {
+					setLoader(true);
+					const requestPayload = {
+						...resolveStatusData,
+						performanceImprovementPlanId: pipDetails?.performanceImprovementPlanId || 0,
+					};
+					delete requestPayload.statusName;
+					const response: any = await dispatch(pipResolveStatus(requestPayload));
+					if (response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						enqueueSnackbar(messages || `Personal development plan status updated successfully`, {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+						setResolveStatusData(statusDataObj);
+						setLoader(false);
+					} else {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+						setLoader(false);
+					}
+				} else {
+					setCommentError('Please enter resolve comment');
+				}
+			} else {
+				setStatusSelectionError('Please select resolve status');
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
 	};
 
 	return (
@@ -29,18 +129,33 @@ export const Resolve = (props: any) => {
 				<Box className={`ques-type-selection custom-type-dropdown-top ${openStatusDropdown ? 'active' : ''}`}>
 					<OKRButton
 						className={'dropdown-button button-placeholder'}
-						text={'- Select -'}
+						text={resolveStatusData?.statusName || '- Select -'}
 						icon={<BottomArrowIcon />}
 						handleClick={() => handleFeedbackDropdown()}
 					></OKRButton>
+					{statusSelectionError ? <Typography>{statusSelectionError || ''}</Typography> : <></>}
 
 					{openStatusDropdown && (
 						<ClickAwayListener onClickAway={handleFeedbackClickAway}>
 							<Box className='ques-type-dropdown'>
 								<List component='div' disablePadding>
-									<ListItem component='div' className={''}>
-										<Typography>Successfully Cleared</Typography>
-									</ListItem>
+									{resolveStatusTypes?.map((item: any) => {
+										return (
+											<ListItem
+												component='div'
+												className={
+													resolveStatusData?.performanceImprovementPlanStatusId ===
+													item?.performanceImprovementPlanStatusId
+														? 'active'
+														: ''
+												}
+												key={`resolve_status_${item?.performanceImprovementPlanStatusId}`}
+												onClick={(e: any) => handleResolveDropdownSelection(e, item)}
+											>
+												<Typography>{item?.name || ''}</Typography>
+											</ListItem>
+										);
+									})}
 									<ListItem component='div' className={''}>
 										<Typography>Terminate</Typography>
 									</ListItem>
@@ -49,10 +164,24 @@ export const Resolve = (props: any) => {
 						</ClickAwayListener>
 					)}
 				</Box>
-				<CkEditor placeholder={t('expectationsAndPlan')} showEmoticons={true} value={''} />
+				<CkEditor
+					placeholder={t('expectationsAndPlan')}
+					showEmoticons={true}
+					value={resolveStatusData?.statusComment || ''}
+					handleEditorChange={(value: string) => {
+						if (resolveStatusData?.statusComment !== value) {
+							setResolveStatusData({
+								...resolveStatusData,
+								statusComment: value,
+							});
+							setCommentError('');
+						}
+					}}
+				/>
+				{commentError ? <Typography>{commentError || ''}</Typography> : <></>}
 				<Box className='action-btn'>
-					<OKRButton className={'btn-link'} id={'btn-cancel'} text={t('cancelBtn')} />
-					<OKRButton className={'btn-primary'} id={'btn-publish'} text={t('submit')} />
+					<OKRButton className={'btn-link'} id={'btn-cancel'} text={t('cancelBtn')} handleClick={handleCancelClick} />
+					<OKRButton className={'btn-primary'} id={'btn-publish'} text={t('submit')} handleClick={handleSubmitClick} />
 				</Box>
 			</Box>
 			<Box className='resolve-read-mode'>

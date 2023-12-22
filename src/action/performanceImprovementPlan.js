@@ -11,6 +11,7 @@ import {
 	deletePipCommentAPI,
 	savePipCommentsAPI,
 	updatePIPPlanAPI,
+	getResolveStatusAPI,
 } from '../services/performanceImprovementPlan';
 
 export const getPIPNomineeSearch = (data) => {
@@ -74,5 +75,10 @@ export const pipResolveStatus = (data) => {
 export const updatePIPPlan = (data) => {
 	return () => {
 		return updatePIPPlanAPI(data);
+	};
+};
+export const getResolveStatus = (data) => {
+	return () => {
+		return getResolveStatusAPI(data);
 	};
 };
