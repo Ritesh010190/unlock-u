@@ -149,6 +149,21 @@
 						}
 					}
 				}
+				&.pip-attachments-box {
+					.pip-attachments-list {
+						ul {
+							width: calc(100% + 20px);
+							margin-left: -10px;
+							li {
+								padding: 10px;
+								cursor: pointer;
+								&:hover {
+									background: $color-hover;
+								}
+							}
+						}
+					}
+				}
 			}
 			.user-no-record {
 				padding: 0px;

@@ -741,6 +741,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 																		multipleRatingAssessmentDetail.map((employee: any, employeeIndex: number) => {
 																			return (
 																				<Box
+																					className='user-multiple-row-wrap'
 																					key={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_${employee?.employeeId}`}
 																					id={`section_question_index_value_${performanceRoleLinkedFormSectionId}_${question?.performanceRoleLinkedFormDetailsId}_${question?.performanceRoleLinkedFormScaleId}_${employee?.employeeId}`}
 																				>

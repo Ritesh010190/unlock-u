@@ -5,17 +5,24 @@ import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 import NofoundImg from '../../../../images/no-feedback.svg';
 import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { LinkFeedbackPopup } from '../../Common/LinkFeedbackPopup';
 
 export const LinkedFeedbackList = (props: any) => {
 	const { t } = useTranslation();
-
+	const [linkFeedbackPopup, setLinkFeedbackPopup] = useState<any>({ open: false, details: null });
+	const handlePopupClick = (e: any, details: any) => {
+		setLinkFeedbackPopup({ open: true, details: details });
+	};
+	const handleCloseDialog = () => {
+		setLinkFeedbackPopup({ open: false, details: null });
+	};
 	return (
 		<Box className='pip-linked-feedback-box full-rectangular-card'>
 			{/* <>
 				<Typography variant='h6'>Linked Feedback (1)</Typography>
 				<Box className='pip-feedback-list'>
 					<List disablePadding>
-						<ListItem>
+						<ListItem onClick={(e) => handlePopupClick(e, true)}>
 							<Box className='pip-status'>
 								<Chip className='lagging-chip' label={t('activeLabel')} />
 								<Tooltip arrow title={<>Review・Behavioural</>} placement='top'>
@@ -60,6 +67,16 @@ export const LinkedFeedbackList = (props: any) => {
 					imagePath={NofoundImg}
 				/>
 			</Box>
+			{linkFeedbackPopup && linkFeedbackPopup?.open ? (
+				<LinkFeedbackPopup
+					setLinkFeedbackPopup={setLinkFeedbackPopup}
+					linkFeedbackPopup={linkFeedbackPopup}
+					handleCloseDialog={handleCloseDialog}
+					{...props}
+				/>
+			) : (
+				<></>
+			)}
 		</Box>
 	);
 };
