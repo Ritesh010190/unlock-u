@@ -53,6 +53,8 @@
 		.pip-view-details {
 			.pip-status {
 				margin-bottom: 5px;
+				@include flex;
+				@include align-items(center);
 				.MuiChip-root {
 					margin-right: 5px;
 					&:last-child {
@@ -347,5 +349,15 @@
 				}
 			}
 		}
+	}
+}
+.timeframe-animation {
+	position: relative;
+	object {
+		width: 150px;
+		margin-left: -75px;
+		position: absolute;
+		left: 50%;
+		margin-top: -40px;
 	}
 }

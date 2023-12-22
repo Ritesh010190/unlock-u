@@ -44,6 +44,7 @@ import { start } from 'repl';
 import { AnimatedIcon } from './AnimatedIcon';
 import clapAnim from '../../images/clapAnim.svg';
 import { GroupTargetIcon } from '../../config/svg/MyGoalSvg';
+import { CancelIcon } from '../../config/svg/Action';
 
 interface ContributorDetailsProps {
 	employeeId: String | Number;
@@ -262,6 +263,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					? 'contributor-details-popover virtual-contributors-list'
 					: props.viewType === 'okrList'
 					? 'contributor-details-popover obj-contributors-list'
+					: props.viewType === 'pipReviewers'
+					? 'contributor-details-popover reviewers-details-popover'
 					: 'contributor-details-popover'
 			}
 			open={open}
@@ -289,7 +292,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='contributor-details-inner' onKeyDown={handleListKeyDown} style={scaleStyle}>
-					{props.viewType && props.viewType !== 'okrList' && (
+					{props.viewType && props.viewType !== 'okrList' && props.viewType !== 'pipReviewers' && (
 						<Box className='contributors-details-head'>
 							{popupView === 1 && (
 								<OKRButton
@@ -774,8 +777,18 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															<Typography variant='h6'>{t('notSubmitted')}</Typography>
 														</Box>
 													) : (
-														props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)
+														props.viewType !== 'okrList' &&
+														hideScore !== true &&
+														props.viewType !== 'pipReviewers' &&
+														getScoreDetails(item)
 													))}
+												{props.viewType === 'pipReviewers' ? (
+													<Box className='contributordetails-right'>
+														<OKRButton className='remove-reviewer-btn' title='Remove' icon={<CancelIcon />} />
+													</Box>
+												) : (
+													<></>
+												)}
 											</MenuItem>
 										)
 								)
