@@ -29,4 +29,4 @@ export const deletePipCommentAPI = (data) => deleteRequest(`${PIP_DELETE_COMMENT
 export const getPipCommentsAPI = (data) => getRequest(`${PIP_GET_COMMENT}?${data}`, data);
 export const getReviewerDatesAPI = (data) => getRequest(`${PIP_GET_REVIEWER_DATE}?${data}`, data);
 export const pipResolveStatusAPI = (data) => putRequest(`${PIP_RESOLVE_STATUS}`, data);
-export const getResolveStatusAPI = (data) => getRequest(`${PIP_RESOLVE_PLAN_STATUS}?${data}`, data);
+export const getResolveStatusAPI = (data) => getRequest(`${PIP_RESOLVE_PLAN_STATUS}`, data);

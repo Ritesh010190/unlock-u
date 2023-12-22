@@ -225,22 +225,28 @@ export const ViewPip = (props: any) => {
 						text={t('requestOnetoOne')}
 						handleClick={(event: any) => handleOneOnOneClick(event, 'ViewPip', pipDetails?.nomineeDetails?.employeeId)}
 					/>
-					<OKRButton
-						className='btn-link-type1 font-weight-bold'
-						icon={<ExtendTimeframeIcon />}
-						text={t('extendTimeframe')}
-						disabled={pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission()}
-					/>
-					<OKRButton
-						className='btn-link-type1 font-weight-bold'
-						icon={<ResolveIcon />}
-						text={t('resolve')}
-						disabled={pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission()}
-						handleClick={handleResolveClick}
-					/>
-					{pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission() ? (
-						<></>
+					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPPermission()) &&
+					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
+						<>
+							<OKRButton
+								className='btn-link-type1 font-weight-bold'
+								icon={<ExtendTimeframeIcon />}
+								text={t('extendTimeframe')}
+								// disabled={pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission()}
+							/>
+							<OKRButton
+								className='btn-link-type1 font-weight-bold'
+								icon={<ResolveIcon />}
+								text={t('resolve')}
+								// disabled={pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission()}
+								handleClick={handleResolveClick}
+							/>
+						</>
 					) : (
+						<></>
+					)}
+					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPPermission()) &&
+					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 						<PopperMenu
 							className={'user-menu-btn'}
 							anchorEl={anchorEl}
@@ -271,6 +277,8 @@ export const ViewPip = (props: any) => {
 								</>
 							}
 						></PopperMenu>
+					) : (
+						<></>
 					)}
 				</Box>
 			</Box>
@@ -278,11 +286,14 @@ export const ViewPip = (props: any) => {
 				<Box className='pip-view-content-left'>
 					<Box className='full-rectangular-card pip-view-details'>
 						<Box className='pip-status'>
+							{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
 							{pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ? (
 								<Chip className='draft-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
 								<Chip className='lagging-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
+								<Chip className='lagging-chip' label={pipDetails?.performanceImprovementPlanStatus} />
+							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ? (
 								<Box className='timeframe-animation'>
 									<AnimatedIcon
 										className=''
@@ -293,10 +304,8 @@ export const ViewPip = (props: any) => {
 									/>
 									<Chip className='on-track-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 								</Box>
-							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ? (
-								<Chip className='review-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
-								<Chip className='review-chip' label={pipDetails?.performanceImprovementPlanStatus} />
+								<Chip className='at-risk-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : (
 								<></>
 							)}
@@ -308,11 +317,19 @@ export const ViewPip = (props: any) => {
 									<CreatedDateIcon /> {pipDetails?.createdOn ? getMonthDateYearTime(pipDetails?.createdOn) : ''}
 								</Typography>
 							</Tooltip>
-							<Tooltip title={t('timeFrameText') || t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-								<Typography variant='h6' className='alert-field'>
-									<span className='alert-icon'>
-										<AlertInfoIcon />{' '}
-									</span>
+							<Tooltip
+								title={pipDetails?.isTimeFrameAlert ? t('timeFramePassed') : t('timeFrameText')}
+								arrow
+								classes={pipDetails?.isTimeFrameAlert ? { popper: 'tooltip-alert' } : {}}
+							>
+								<Typography variant='h6' className={pipDetails?.isTimeFrameAlert ? 'alert-field' : ''}>
+									{pipDetails?.isTimeFrameAlert ? (
+										<span className='alert-icon'>
+											<AlertInfoIcon />{' '}
+										</span>
+									) : (
+										<></>
+									)}
 
 									<CalendarIcon />
 									{pipDetails?.timeframeStartDate && pipDetails?.timeframeEndDate ? (
