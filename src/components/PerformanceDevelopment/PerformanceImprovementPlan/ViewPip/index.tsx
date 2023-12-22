@@ -41,6 +41,8 @@ import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { getPIPDetailsForView, getPipComments, getReviewerDates } from '../../../../action/performanceImprovementPlan';
 import { useSnackbar } from 'notistack';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import animatedTag from '../../../../images/tag_animation.svg';
 
 export const ViewPip = (props: any) => {
 	const {
@@ -281,7 +283,16 @@ export const ViewPip = (props: any) => {
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
 								<Chip className='lagging-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
-								<Chip className='on-track-chip' label={pipDetails?.performanceImprovementPlanStatus} />
+								<Box className='timeframe-animation'>
+									<AnimatedIcon
+										className=''
+										width='480'
+										type='image/svg+xml'
+										alt={t('globalSearchNoRecord')}
+										imagePath={animatedTag}
+									/>
+									<Chip className='on-track-chip' label={pipDetails?.performanceImprovementPlanStatus} />
+								</Box>
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ? (
 								<Chip className='review-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
@@ -345,7 +356,16 @@ export const ViewPip = (props: any) => {
 									}
 									arrow
 								>
-									<Chip className='grey-chip' label={t('Timeframe Changed')} />
+									<Box className='timeframe-animation'>
+										<AnimatedIcon
+											className=''
+											width='480'
+											type='image/svg+xml'
+											alt={t('globalSearchNoRecord')}
+											imagePath={animatedTag}
+										/>
+										<Chip className='grey-chip' label={t('Timeframe Changed ')} />
+									</Box>
 								</Tooltip>
 							) : (
 								<></>
