@@ -433,7 +433,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											variant='h5'
 											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
 										></Typography>
-										{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 2) ||
+										{/*((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 2) ||
 											props.currentRoute !== PERFORM) && (
 											<Badge
 												invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
@@ -441,7 +441,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												className='dot-bubble'
 												overlap='circular'
 											></Badge>
-										)}
+											)*/}
 									</ListItem>
 								</List>
 							}
