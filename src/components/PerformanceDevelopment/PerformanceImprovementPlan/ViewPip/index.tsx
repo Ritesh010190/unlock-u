@@ -39,22 +39,32 @@ import { Enums } from '../../../../config/enums';
 import { PipViewTabs } from './PipViewTabs';
 import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
-import { getPIPDetailsForView } from '../../../../action/performanceImprovementPlan';
+import { getPIPDetailsForView, getPipComments, getReviewerDates } from '../../../../action/performanceImprovementPlan';
 import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
 
 export const ViewPip = (props: any) => {
-	const { pipFormType, loader, setLoader, handleBackToListClick, pipItem, isUserHavePIPPermission, handleDeletePip } =
-		props;
+	const {
+		pipFormType,
+		loader,
+		setLoader,
+		handleBackToListClick,
+		pipItem,
+		isUserHavePIPPermission,
+		handleDeletePip,
+		handleOneOnOneClick,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
-	// const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 	const [pipDetails, setPipDetails] = useState<any>(null);
+	const [reviewDates, setReviewDates] = useState<any>(null);
+	const [reviewDateComments, setReviewDatesComments] = useState<any>(null);
 
 	useEffect(() => {
 		getPIPViewDetails(pipItem);
@@ -68,9 +78,7 @@ export const ViewPip = (props: any) => {
 				const requestParam = `${pipItemDetails?.performanceImprovementPlanId || Enums.ZERO}`;
 				const response: any = await dispatch(getPIPDetailsForView(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-					console.log(response);
-					setPipDetails(response?.data?.entity || null);
-					setLoader(false);
+					getReviewerDatesAPICall(pipItemDetails?.performanceImprovementPlanId || Enums.ZERO, response?.data?.entity);
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
@@ -89,19 +97,75 @@ export const ViewPip = (props: any) => {
 		}
 	};
 
+	const getReviewerDatesAPICall = async (performanceImprovementPlanId: any, pipViewDetails: any) => {
+		try {
+			const requestParam = `performanceImprovementPlanId=${performanceImprovementPlanId || Enums.ZERO}`;
+			const response: any = await dispatch(getReviewerDates(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				const defaultDate = entityList && entityList?.length ? entityList[0] : null;
+				getPipCommentsApiCall(defaultDate?.performanceImprovementPlanReviewDateId, pipViewDetails, entityList);
+				// setPipDetails(pipViewDetails || null);
+				// setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setReviewDates(null);
+				setPipDetails(pipViewDetails || null);
+				// setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setReviewDates(null);
+			setPipDetails(pipViewDetails || null);
+			setLoader(false);
+		}
+	};
+	const getPipCommentsApiCall = async (reviewersDateId: any, pipViewDetails: any, reviewDatesData: any) => {
+		try {
+			const requestParam = `reviewersDateId=${reviewersDateId || Enums.ZERO}&pageIndex=${1}&pageSize=${
+				Enums.MAX_USER_SIZE
+			}&moduleId=${5}`;
+			const response: any = await dispatch(getPipComments(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				setReviewDatesComments(response?.data?.entity || null);
+				setReviewDates(reviewDatesData || null);
+				setPipDetails(pipViewDetails || null);
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while fetching comments`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setReviewDatesComments(null);
+				setReviewDates(reviewDatesData || null);
+				setPipDetails(pipViewDetails || null);
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setReviewDatesComments(null);
+			setReviewDates(reviewDatesData || null);
+			setPipDetails(pipViewDetails || null);
+			setLoader(false);
+		}
+	};
+
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	// const handleTabChange = (event: any, newValue: number) => {
-	// 	setSelect1on1Tab(newValue);
-	// };
-	// function a11yProps(index: number) {
-	// 	return {
-	// 		id: `user-tab-${index}`,
-	// 		'aria-controls': `user-tab-tabpanel-${index}`,
-	// 	};
-	// }
-	console.log('pipItem ===> ', pipDetails);
+	const handleResolveClick = () => {
+		setSelect1on1Tab(Enums.THREE);
+	};
+	console.log('ViewPip ===> ', pipDetails, reviewDates, reviewDateComments);
 
 	return (
 		<Box className='pip-view-mode'>
@@ -147,13 +211,19 @@ export const ViewPip = (props: any) => {
 						className='btn-link-type1 font-weight-bold'
 						icon={<RequestOneOnOneIcon2 />}
 						text={t('requestOnetoOne')}
+						handleClick={(event: any) => handleOneOnOneClick(event, 'ViewPip', pipDetails?.nomineeDetails?.employeeId)}
 					/>
 					<OKRButton
 						className='btn-link-type1 font-weight-bold'
 						icon={<ExtendTimeframeIcon />}
 						text={t('extendTimeframe')}
 					/>
-					<OKRButton className='btn-link-type1 font-weight-bold' icon={<ResolveIcon />} text={t('resolve')} />
+					<OKRButton
+						className='btn-link-type1 font-weight-bold'
+						icon={<ResolveIcon />}
+						text={t('resolve')}
+						handleClick={handleResolveClick}
+					/>
 					<PopperMenu
 						className={'user-menu-btn'}
 						anchorEl={anchorEl}
@@ -190,9 +260,9 @@ export const ViewPip = (props: any) => {
 					<Box className='full-rectangular-card pip-view-details'>
 						<Box className='pip-status'>
 							{pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ? (
-								<Chip className='draft-chip' label={t('draft')} />
+								<Chip className='draft-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
-								<Chip className='lagging-chip' label={t('activeLabel')} />
+								<Chip className='lagging-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 								<Box className='timeframe-animation'>
 									<AnimatedIcon
@@ -202,12 +272,12 @@ export const ViewPip = (props: any) => {
 										alt={t('globalSearchNoRecord')}
 										imagePath={animatedTag}
 									/>
-									<Chip className='on-track-chip' label={t('Successfully cleared')} />
+									<Chip className='on-track-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 								</Box>
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ? (
-								<Chip className='review-chip' label={t('Review・Behavioural')} />
+								<Chip className='review-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
-								<Chip className='review-chip' label={'Terminate'} />
+								<Chip className='review-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 							) : (
 								<></>
 							)}
@@ -216,7 +286,7 @@ export const ViewPip = (props: any) => {
 						<Box className='feedback-date-range pip-status'>
 							<Tooltip title={t('createOnLabel')} arrow>
 								<Typography variant='h6'>
-									<CreatedDateIcon /> May 2, 2023
+									<CreatedDateIcon /> {pipDetails?.createdOn ? getMonthDateYearTime(pipDetails?.createdOn) : ''}
 								</Typography>
 							</Tooltip>
 							<Tooltip title={t('timeFrameText') || t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
@@ -235,49 +305,63 @@ export const ViewPip = (props: any) => {
 									)}
 								</Typography>
 							</Tooltip>
-							<Tooltip title={t('Resolved On')} arrow>
-								<Typography variant='h6'>
-									<CompletedDateIcon />
-									Dec 5, 2023
-								</Typography>
-							</Tooltip>
-							<Tooltip
-								classes={{ popper: 'timeframe-tooltip' }}
-								title={
-									<>
-										{t('Timeframe extended on:')}
-										<List>
-											<ListItem>
-												<span>20 Nov</span>
-												<span>Nov 26, 2023 - May 30, 2024</span>
-												<span>Plan changed</span>
-											</ListItem>
-											<ListItem>
-												<span>9 Dec</span>
-												<span>Nov 26, 2023 - Jun 28, 2024</span>
-												<span>Extended</span>
-											</ListItem>
-										</List>
-									</>
-								}
-								arrow
-							>
-								<Box className='timeframe-animation'>
-									<AnimatedIcon
-										className=''
-										width='480'
-										type='image/svg+xml'
-										alt={t('globalSearchNoRecord')}
-										imagePath={animatedTag}
-									/>
-									<Chip className='grey-chip' label={t('Timeframe Changed ')} />
-								</Box>
-							</Tooltip>
+							{pipDetails?.resolvedOn ? (
+								<Tooltip title={t('Resolved On')} arrow>
+									<Typography variant='h6'>
+										<CompletedDateIcon />
+										{pipDetails?.resolvedOn ? getMonthDateYearTime(pipDetails?.resolvedOn) : ''}
+									</Typography>
+								</Tooltip>
+							) : (
+								<></>
+							)}
+							{pipDetails?.extendTimeframes && pipDetails?.extendTimeframes?.length ? (
+								<Tooltip
+									classes={{ popper: 'timeframe-tooltip' }}
+									title={
+										<>
+											{t('Timeframe extended on:')}
+											<List>
+												<ListItem>
+													<span>20 Nov</span>
+													<span>Nov 26, 2023 - May 30, 2024</span>
+													<span>Plan changed</span>
+												</ListItem>
+												<ListItem>
+													<span>9 Dec</span>
+													<span>Nov 26, 2023 - Jun 28, 2024</span>
+													<span>Extended</span>
+												</ListItem>
+											</List>
+										</>
+									}
+									arrow
+								>
+									<Box className='timeframe-animation'>
+										<AnimatedIcon
+											className=''
+											width='480'
+											type='image/svg+xml'
+											alt={t('globalSearchNoRecord')}
+											imagePath={animatedTag}
+										/>
+										<Chip className='grey-chip' label={t('Timeframe Changed ')} />
+									</Box>
+								</Tooltip>
+							) : (
+								<></>
+							)}
 						</Box>
 
 						<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
 					</Box>
-					<PipViewTabs pipDetails={pipDetails} />
+					<PipViewTabs
+						pipDetails={pipDetails}
+						select1on1Tab={select1on1Tab}
+						setSelect1on1Tab={setSelect1on1Tab}
+						reviewDates={reviewDates}
+						reviewDateComments={reviewDateComments}
+					/>
 				</Box>
 				<Box className='pip-view-content-right'>
 					<Box className='pip-reviewers-box full-rectangular-card'>

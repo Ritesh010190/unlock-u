@@ -26,11 +26,11 @@ import { AreasImprovementsIcon, DueDateIcon, ResolveIcon } from '../../../../con
 import { BottomArrowIcon, CalendarIcon, RightArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 import { Resolve } from './Resolve';
 import { ReviewersComment } from './ReviewersComment';
+import { getMonthDateYearTime } from '../../../../config/utils';
 
 export const PipViewTabs = (props: any) => {
-	const { pipItem } = props;
+	const { pipDetails, select1on1Tab, setSelect1on1Tab, reviewDates, reviewDateComments } = props;
 	const { t } = useTranslation();
-	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<any>({ show: false, type: null });
 
@@ -52,6 +52,13 @@ export const PipViewTabs = (props: any) => {
 		setAnchorEl(null);
 		setOpen({ show: false, type: null });
 	};
+	const getSelectedReviewDate = () => {
+		let selectedReviewDate =
+			reviewDates && reviewDates?.length ? reviewDates?.find((item: any) => item?.isActive) : null;
+		selectedReviewDate = selectedReviewDate || (reviewDates && reviewDates?.length) ? reviewDates[0] : null;
+		return selectedReviewDate?.reviewDate ? getMonthDateYearTime(selectedReviewDate?.reviewDate) : null;
+	};
+
 	return (
 		<Box className='pip-view-tabs'>
 			<Box className='pip-view-tab-head'>
@@ -76,10 +83,10 @@ export const PipViewTabs = (props: any) => {
 						label={
 							<>
 								<DueDateIcon />
-								{'Reviews (Nov 25, 2023)'}
-								<Tooltip arrow title={'New Comment'} classes={{ popper: 'tooltip-alert' }} placement='top'>
+								{`Reviews (${getSelectedReviewDate()})`}
+								{/* <Tooltip arrow title={'New Comment'} classes={{ popper: 'tooltip-alert' }} placement='top'>
 									<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-								</Tooltip>
+								</Tooltip> */}
 
 								<span className='arrowIcon'>
 									<BottomArrowIcon />
@@ -129,46 +136,37 @@ export const PipViewTabs = (props: any) => {
 									>
 										<Box className='popper-menu-inner'>
 											<List>
-												<ListItem className={'active'}>
-													<ListItemAvatar>
-														<CalendarIcon />
-													</ListItemAvatar>
-													<ListItemText
-														primary={
-															<>
-																{'Dec 20, 2023'}
-																<Tooltip
-																	arrow
-																	title={'New Comment'}
-																	classes={{ popper: 'tooltip-alert' }}
-																	placement='top'
-																>
-																	<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-																</Tooltip>
-															</>
-														}
-													/>
-												</ListItem>
-												<ListItem className={''}>
-													<ListItemAvatar>
-														<CalendarIcon />
-													</ListItemAvatar>
-													<ListItemText
-														primary={
-															<>
-																{'Dec 20, 2023'}
-																<Tooltip
-																	arrow
-																	title={'New Comment'}
-																	classes={{ popper: 'tooltip-alert' }}
-																	placement='top'
-																>
-																	<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-																</Tooltip>
-															</>
-														}
-													/>
-												</ListItem>
+												{reviewDates && reviewDates?.length ? (
+													reviewDates?.map((date: any, dateIndex: number) => {
+														return (
+															<ListItem
+																className={date?.sActive || dateIndex === 0 ? 'active' : ''}
+																key={date?.performanceImprovementPlanReviewDateId}
+															>
+																<ListItemAvatar>
+																	<CalendarIcon />
+																</ListItemAvatar>
+																<ListItemText
+																	primary={
+																		<>
+																			{date?.reviewDate ? getMonthDateYearTime(date?.reviewDate) : date?.reviewDate}
+																			{/* <Tooltip
+																				arrow
+																				title={'New Comment'}
+																				classes={{ popper: 'tooltip-alert' }}
+																				placement='top'
+																			>
+																				<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+																			</Tooltip> */}
+																		</>
+																	}
+																/>
+															</ListItem>
+														);
+													})
+												) : (
+													<></>
+												)}
 											</List>
 										</Box>
 									</ClickAwayListener>
@@ -190,10 +188,7 @@ export const PipViewTabs = (props: any) => {
 							<AccordionDetails>
 								<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
 									<Box className='long-text'>
-										Focus on implementing a holistic approach to sales that includes a deep understanding of the sales
-										process, effective pipeline management, and the ability to consistently achieve or surpass sales
-										targets. Develop a comprehensive strategy that involves setting realistic goals, creating a
-										systematic sales plan, and executing it with persistence and adaptability.
+										<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.areaOfImprovements || '' }}></Typography>
 									</Box>
 								</Box>
 							</AccordionDetails>

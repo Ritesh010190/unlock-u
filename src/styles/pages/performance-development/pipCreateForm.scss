@@ -209,6 +209,10 @@
 				line-height: 22px;
 			}
 		}
+		.pip-others-header {
+			padding-top: 40px;
+			padding-bottom: 15px;
+		}
 		.pip-input-field-two-col {
 			@include flex;
 			.pip-input-field {
@@ -466,6 +470,40 @@
 			.badge-icon {
 				margin-top: -18px;
 				margin-left: 3px;
+			}
+		}
+	}
+}
+/* Reveiwers list popover*/
+.contributor-details-popover {
+	&.reviewers-details-popover {
+		min-width: 332px;
+		max-width: 332px;
+		ul {
+			&.contributor-details-list {
+				&:before {
+					display: none;
+				}
+				li {
+					.contributordetails-right {
+						.remove-reviewer-btn {
+							padding: 0;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+							&:hover {
+								background: transparent;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
+					}
+				}
 			}
 		}
 	}
