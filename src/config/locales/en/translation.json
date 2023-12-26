@@ -1809,6 +1809,7 @@
 	"threeSixtyNote":"Score to be calculated upon {{count}}",
 	"threeSixtyNote1":"The score may not be visible immediately due to admin settings",
 	"threeSixtyNote2":"Some team members cannot be selected for final rating, because their manager assessment is pending",
+	"threeSixtyNote3":"Final assessment can be taken/will be enabled, after self-assessment is completed by user.",
 	"selfLabel":"Self",
 	"managerLabel":"Manager",
 	"FinalLabel":"Final",
