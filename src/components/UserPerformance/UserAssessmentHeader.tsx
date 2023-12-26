@@ -254,14 +254,12 @@ export const UserAssessmentHeader = (props: any) => {
 
 							{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
 								<Box
-									className={`assessment-box  ${activeTile === 3 && 'active'} ${
-										selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible ? 'enable-box' : ''
-									}`}
-									onClick={() => {
+									className={'assessment-box'}
+									/* onClick={() => {
 										if (selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible) {
 											show360Rating();
 										}
-									}}
+									}} */
 								>
 									<Box className='box-outer-head'>
 										<Box className='box-head'>
@@ -289,6 +287,7 @@ export const UserAssessmentHeader = (props: any) => {
 														selfAssessmentVisibilityData?.threeSixtyAssessment?.nomineeTotalCount
 													} Assessed`}
 													icon={''}
+													disabled={true}
 												/>
 											</Box>
 										</Box>
@@ -316,7 +315,6 @@ export const UserAssessmentHeader = (props: any) => {
 									</Box>
 								</Box>
 							)}
-							{/* {selfAssessmentVisibilityData.committedOkrAssessment.isManagerTileDisplay &&*/}
 							{selfAssessmentVisibilityData?.committedOkrAssessment?.isOkrTileDisplay && (
 								<Box className='assessment-box  '>
 									<Box className='box-outer-head'>

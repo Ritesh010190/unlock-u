@@ -99,93 +99,51 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 					</List>
 				</Box>
 				<Box className='assessment-form-role-listing'>
-					{
-						<Box className='assessment-form-role-item'>
-							<List disablePadding>
-								<ListItem className='assessment-form-role-col1'>
-									<Box>
-										<Typography>{t('selfRatingScore')}</Typography>
-									</Box>
-								</ListItem>
-								<ListItem className='assessment-form-role-col2'>
-									<Box>
-										<Typography>{isSelfRatingOn() ? t('afterSelfRating') : t('Input stream off')}</Typography>
-									</Box>
-								</ListItem>
-								<ListItem className='assessment-form-role-col3'>
-									{isSelfRatingOn() ? (
-										<VisibilitySettingDropdown
-											{...props}
-											handleDropdownChange={(name: string, item: any) => {
-												handleDropdownChange(name, item.id, 2);
-											}}
-											selectedValue={getValue('selfScoreVisibilty', 2)}
-											itemData={[
-												{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
-												{ id: EnumPerformanceScoreVisibilitySettings.AfterSelfRating, label: t('afterSelfRating') },
-												{
-													id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
-													label: t('afterFinalManagerRating'),
-												},
-
-												{
-													id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
-													label: t('afterFinalScorePublishes'),
-												},
-											]}
-											isDisabled={editableDetails?.status === Enums.THREE}
-											name={'selfScoreVisibilty'}
-										/>
-									) : (
-										t('Input stream off')
-									)}
-								</ListItem>
-								{isThreeSixtyOn() ? (
-									<ListItem className='assessment-form-role-col4'>
-										<Box>
-											<Typography>{isSelfRatingOn() ? t('hide') : t('Input stream off')}</Typography>
-										</Box>
-									</ListItem>
-								) : (
-									<ListItem className='assessment-form-role-col4'>
-										<Box>
-											<Typography>{t('Input stream off')}</Typography>
-										</Box>
-									</ListItem>
-								)}
-							</List>
-						</Box>
-					}
 					<Box className='assessment-form-role-item'>
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>
 								<Box>
-									<Typography>{t('managerRatingScore')}</Typography>
+									<Typography>{t('selfRatingScore')}</Typography>
 								</Box>
 							</ListItem>
-							{isSelfRatingOn() ? (
-								<ListItem className='assessment-form-role-col2'>
+							<ListItem className='assessment-form-role-col2'>
+								<Box>
+									<Typography>{isSelfRatingOn() ? t('afterSelfRating') : t('Input stream off')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col3'>
+								{isSelfRatingOn() ? (
 									<VisibilitySettingDropdown
 										{...props}
 										handleDropdownChange={(name: string, item: any) => {
-											handleDropdownChange(name, item.id, 1);
+											handleDropdownChange(name, item.id, 2);
 										}}
-										selectedValue={getValue('managerScoreVisibilty', 1)}
+										selectedValue={getValue('selfScoreVisibilty', 2)}
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
-											{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
+											{ id: EnumPerformanceScoreVisibilitySettings.AfterSelfRating, label: t('afterSelfRating') },
 											{
 												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
 												label: t('afterFinalManagerRating'),
 											},
+
 											{
 												id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
 												label: t('afterFinalScorePublishes'),
 											},
 										]}
 										isDisabled={editableDetails?.status === Enums.THREE}
-										name={'managerScoreVisibilty'}
+										name={'selfScoreVisibilty'}
 									/>
+								) : (
+									t('Input stream off')
+								)}
+							</ListItem>
+							{isThreeSixtyOn() ? (
+								<ListItem className='assessment-form-role-col4'>
+									<Box>
+										<Typography>{isSelfRatingOn() ? t('hide') : t('Input stream off')}</Typography>
+									</Box>
 								</ListItem>
 							) : (
 								<ListItem className='assessment-form-role-col4'>
@@ -194,6 +152,39 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									</Box>
 								</ListItem>
 							)}
+						</List>
+					</Box>
+
+					<Box className='assessment-form-role-item'>
+						<List disablePadding>
+							<ListItem className='assessment-form-role-col1'>
+								<Box>
+									<Typography>{t('managerRatingScore')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col2'>
+								<VisibilitySettingDropdown
+									{...props}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 1);
+									}}
+									selectedValue={getValue('managerScoreVisibilty', 1)}
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+											label: t('afterFinalManagerRating'),
+										},
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									isDisabled={editableDetails?.status === Enums.THREE}
+									name={'managerScoreVisibilty'}
+								/>
+							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
 								<Box>
 									<Typography>{t('afterManagerRating')}</Typography>
@@ -214,86 +205,78 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							)}
 						</List>
 					</Box>
-					{
-						<Box className='assessment-form-role-item'>
-							<List disablePadding>
-								<ListItem className='assessment-form-role-col1'>
-									<Box>
-										<Typography dangerouslySetInnerHTML={{ __html: t('threeSixtyRatingScore') }}></Typography>
-									</Box>
-								</ListItem>
-								{isSelfRatingOn() && isThreeSixtyOn() ? (
-									<ListItem className='assessment-form-role-col2'>
-										<VisibilitySettingDropdown
-											{...props}
-											handleDropdownChange={(name: string, item: any) => {
-												handleDropdownChange(name, item.id, 1);
-											}}
-											selectedValue={getValue('threeSixtyScoreVisibilty', 1)}
-											itemData={[
-												{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
-												{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
-												{
-													id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
-													label: t('afterFinalManagerRating'),
-												},
-												{
-													id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
-													label: t('afterFinalScorePublishes'),
-												},
-											]}
-											isDisabled={editableDetails?.status === Enums.THREE}
-											name={'threeSixtyScoreVisibilty'}
-										/>
-									</ListItem>
+
+					<Box className='assessment-form-role-item'>
+						<List disablePadding>
+							<ListItem className='assessment-form-role-col1'>
+								<Box>
+									<Typography dangerouslySetInnerHTML={{ __html: t('threeSixtyRatingScore') }}></Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='assessment-form-role-col2'>
+								<VisibilitySettingDropdown
+									{...props}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 1);
+									}}
+									selectedValue={getValue('threeSixtyScoreVisibilty', 1)}
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+											label: t('afterFinalManagerRating'),
+										},
+										{
+											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+											label: t('afterFinalScorePublishes'),
+										},
+									]}
+									isDisabled={editableDetails?.status === Enums.THREE}
+									name={'threeSixtyScoreVisibilty'}
+								/>
+							</ListItem>
+							<ListItem className='assessment-form-role-col3'>
+								{isThreeSixtyOn() ? (
+									<VisibilitySettingDropdown
+										{...props}
+										handleDropdownChange={(name: string, item: any) => {
+											handleDropdownChange(name, item.id, 2);
+										}}
+										selectedValue={getValue('threeSixtyScoreVisibilty', 2)}
+										itemData={[
+											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+											{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+											{
+												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+												label: t('afterFinalManagerRating'),
+											},
+											{
+												id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+												label: t('afterFinalScorePublishes'),
+											},
+										]}
+										isDisabled={editableDetails?.status === Enums.THREE}
+										name={'threeSixtyScoreVisibilty'}
+									/>
 								) : (
-									<ListItem className='assessment-form-role-col4'>
-										<Box>
-											<Typography>{t('Input stream off')}</Typography>
-										</Box>
-									</ListItem>
+									t('Input stream off')
 								)}
-								<ListItem className='assessment-form-role-col3'>
-									{isThreeSixtyOn() ? (
-										<VisibilitySettingDropdown
-											{...props}
-											handleDropdownChange={(name: string, item: any) => {
-												handleDropdownChange(name, item.id, 2);
-											}}
-											selectedValue={getValue('threeSixtyScoreVisibilty', 2)}
-											itemData={[
-												{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
-												{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
-												{
-													id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
-													label: t('afterFinalManagerRating'),
-												},
-												{
-													id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
-													label: t('afterFinalScorePublishes'),
-												},
-											]}
-											isDisabled={editableDetails?.status === Enums.THREE}
-											name={'threeSixtyScoreVisibilty'}
-										/>
-									) : (
-										t('Input stream off')
-									)}
-								</ListItem>
-								<ListItem className='assessment-form-role-col4'>
-									<Box>
-										<Typography>
-											{isThreeSixtyOn() ? (
-												<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
-											) : (
-												t('Input stream off')
-											)}
-										</Typography>
-									</Box>
-								</ListItem>
-							</List>
-						</Box>
-					}
+							</ListItem>
+							<ListItem className='assessment-form-role-col4'>
+								<Box>
+									<Typography>
+										{isThreeSixtyOn() ? (
+											<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
+										) : (
+											t('Input stream off')
+										)}
+									</Typography>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+
 					<Box className='assessment-form-role-item'>
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>

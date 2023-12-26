@@ -859,10 +859,13 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			returnFlag = false;
 		}
 		if (
-			(performanceFormData.scoreCalculatedUponText > 100 || performanceFormData.scoreCalculatedUponText < 5) &&
+			(performanceFormData.scoreCalculatedUpon > 100 || performanceFormData.scoreCalculatedUpon < 5) &&
 			statusType !== 1
 		) {
 			setCalculatedError(true);
+			if (returnFlag) {
+				moveScrollToBox('performance_input_stream_scroll');
+			}
 			returnFlag = false;
 		}
 		let validData: any = validateRoleForm();
@@ -1052,7 +1055,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				let element = Object.assign({}, item);
 
 				if (!performanceFormData.isSelfRatingPercentage && element.assessmentType === 1) {
-					element = {
+					/*element = {
 						...{
 							assessmentType: 1,
 							selfScoreVisibilty: 2,
@@ -1062,7 +1065,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							finalScoreVisibleFrom: null,
 						},
 						finalScoreVisibleFrom: item.finalScoreVisibleFrom,
-					};
+					};*/
 					performanceVisibilityFinalData.push(element);
 				} else if (!performanceFormData.isThreeSixtyEnabled && element.assessmentType === 3) {
 					element = {
