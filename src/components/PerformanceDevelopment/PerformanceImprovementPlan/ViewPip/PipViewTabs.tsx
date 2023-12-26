@@ -41,12 +41,14 @@ export const PipViewTabs = (props: any) => {
 		setLoader,
 		isUserHavePIPPermission,
 		userDetails,
+		showMsg,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<any>({ show: false, type: null });
 	const [reviewDateDetails, setReviewDateDetails] = useState<any>(null);
 	const [reviewDateTabLabel, setReviewDateTabLabel] = useState<string>('');
+	const [selectedReviewDateData, setSelectedReviewDateData] = useState<any>(null);
 
 	useEffect(() => {
 		if (reviewDates && reviewDates?.length) {
@@ -60,6 +62,7 @@ export const PipViewTabs = (props: any) => {
 
 	const handleTabChange = (event: any, newValue: number) => {
 		if (newValue !== Enums.TWO) {
+			setSelectedReviewDateData(null);
 			setSelect1on1Tab(newValue);
 		}
 	};
@@ -103,8 +106,9 @@ export const PipViewTabs = (props: any) => {
 					}
 					return data;
 				});
+				setSelectedReviewDateData(date);
 				getSelectedReviewDate(updatedReviewDates);
-				getPipCommentsApiCall(date?.performanceImprovementPlanReviewDateId, pipDetails, updatedReviewDates);
+				refreshCommentList(date?.performanceImprovementPlanReviewDateId, updatedReviewDates);
 				handleClose(e);
 				setSelect1on1Tab(Enums.TWO);
 				setLoader(true);
@@ -113,7 +117,10 @@ export const PipViewTabs = (props: any) => {
 			console.error(error);
 		}
 	};
-	console.log('reviewDateDetails ==>', reviewDateDetails, reviewDateTabLabel);
+	const refreshCommentList = (reviewDateId: any, reviewDatesData: any) => {
+		getPipCommentsApiCall(reviewDateId, pipDetails, reviewDatesData);
+	};
+	// console.log('reviewDateDetails ==>', reviewDateDetails, reviewDateTabLabel);
 
 	return (
 		<Box className='pip-view-tabs'>
@@ -153,8 +160,7 @@ export const PipViewTabs = (props: any) => {
 						onClick={(e) => handleClick(e, 1)}
 						{...a11yProps(Enums.TWO)}
 					/>
-					{pipDetails?.createdBy !== userDetails?.employeeId &&
-					!isUserHavePIPPermission() &&
+					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPPermission()) &&
 					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 						<Tab
 							label={
@@ -270,7 +276,14 @@ export const PipViewTabs = (props: any) => {
 				)}
 				{select1on1Tab === Enums.TWO && (
 					<>
-						<ReviewersComment {...props} reviewDateDetails={reviewDateDetails} />
+						<ReviewersComment
+							{...props}
+							reviewDateDetails={reviewDateDetails}
+							showMsg={showMsg}
+							selectedReviewDateData={selectedReviewDateData}
+							reviewDates={reviewDates}
+							refreshCommentList={refreshCommentList}
+						/>
 					</>
 				)}
 				{select1on1Tab === Enums.THREE && (

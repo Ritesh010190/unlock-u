@@ -147,6 +147,13 @@ export const ReviewDates = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleRemoveReviewer = (e: any, selectedUserItem: any) => {
+		try {
+			console.log('handleRemoveReviewer ==> ', selectedUserItem);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	return (
 		<>
@@ -263,6 +270,7 @@ export const ReviewDates = (props: any) => {
 												//handleUserAvatarClick={handleUserAvatarClick}
 												isDisabled={pipFormType === 'View' ? true : false}
 												viewType='pipReviewers'
+												handleRemoveReviewer={handleRemoveReviewer}
 											/>
 										) : (
 											<Box className='review-others-placeholder'>
