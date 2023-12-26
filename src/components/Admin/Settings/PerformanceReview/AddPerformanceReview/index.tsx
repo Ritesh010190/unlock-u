@@ -409,7 +409,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	const handleRatingInputStreamsCheckClick = (e: any, name: any, checked: any) => {
 		e.preventDefault();
-		if (type === 'Add' || type === 'Clone' || (type === 'Edit' && editableDetails?.status === Enums.ONE)) {
+		if (type === 'Add' || type === 'Clone' || (type === 'Edit' && (editableDetails?.status === Enums.ONE || editableDetails?.status === Enums.FOUR))) {
 			const totalValue = 100;
 			let count = 0;
 			let updatedData = { ...performanceFormData, [name]: checked };
@@ -805,7 +805,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const validateVisibility = () => {
 		let valid = true;
-		console.log(performanceFormData, performanceVisibility);
 		if (performanceFormData.isSelfRatingPercentage) {
 			let selfData = performanceVisibility?.filter((item: any) => item.assessmentType === 1);
 			if (selfData.length > 0) {
@@ -1462,28 +1461,28 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									>
 										<FormControlLabel
 											value={5}
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && (editableDetails?.status !== Enums.ONE && editableDetails?.status !== Enums.FOUR)}
 											control={<Radio />}
 											label='5'
 											checked={performanceFormData.scoreCalculatedUponRadio === 5}
 										/>
 										<FormControlLabel
 											value={10}
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && (editableDetails?.status !== Enums.ONE && editableDetails?.status !== Enums.FOUR)}
 											control={<Radio />}
 											label='10'
 											checked={performanceFormData.scoreCalculatedUponRadio === 10}
 										/>
 										<FormControlLabel
 											value={15}
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && (editableDetails?.status !== Enums.ONE && editableDetails?.status !== Enums.FOUR)}
 											control={<Radio />}
 											label='15'
 											checked={performanceFormData.scoreCalculatedUponRadio === 15}
 										/>
 										<FormControlLabel
 											value={20}
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && (editableDetails?.status !== Enums.ONE && editableDetails?.status !== Enums.FOUR)}
 											control={<Radio />}
 											label='20'
 											checked={performanceFormData.scoreCalculatedUponRadio === 20}
@@ -1494,7 +1493,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											id='other'
 											value={performanceFormData?.scoreCalculatedUponText}
 											fullWidth
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={editableDetails && (editableDetails?.status !== Enums.ONE && editableDetails?.status !== Enums.FOUR)}
 											placeholder={t('other')}
 											//error={''}
 											helperText={
