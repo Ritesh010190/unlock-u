@@ -148,7 +148,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							) : (
 								<ListItem className='assessment-form-role-col4'>
 									<Box>
-										<Typography>{t('Input stream off')}</Typography>
+										<Typography>{t('hide')}</Typography>
 									</Box>
 								</ListItem>
 							)}
@@ -199,7 +199,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							) : (
 								<ListItem className='assessment-form-role-col4'>
 									<Box>
-										<Typography>{t('Input stream off')}</Typography>
+										<Typography>{t('hide')}</Typography>
 									</Box>
 								</ListItem>
 							)}
@@ -214,27 +214,31 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
-								<VisibilitySettingDropdown
-									{...props}
-									handleDropdownChange={(name: string, item: any) => {
-										handleDropdownChange(name, item.id, 1);
-									}}
-									selectedValue={getValue('threeSixtyScoreVisibilty', 1)}
-									itemData={[
-										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
-										{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
-										{
-											id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
-											label: t('afterFinalManagerRating'),
-										},
-										{
-											id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
-											label: t('afterFinalScorePublishes'),
-										},
-									]}
-									isDisabled={editableDetails?.status === Enums.THREE}
-									name={'threeSixtyScoreVisibilty'}
-								/>
+								{isThreeSixtyOn() ? (
+									<VisibilitySettingDropdown
+										{...props}
+										handleDropdownChange={(name: string, item: any) => {
+											handleDropdownChange(name, item.id, 1);
+										}}
+										selectedValue={getValue('threeSixtyScoreVisibilty', 1)}
+										itemData={[
+											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+											{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+											{
+												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
+												label: t('afterFinalManagerRating'),
+											},
+											{
+												id: EnumPerformanceScoreVisibilitySettings.AfterFinalScorePublishes,
+												label: t('afterFinalScorePublishes'),
+											},
+										]}
+										isDisabled={editableDetails?.status === Enums.THREE}
+										name={'threeSixtyScoreVisibilty'}
+									/>
+								) : (
+									t('Input stream off')
+								)}
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
 								{isThreeSixtyOn() ? (
@@ -269,7 +273,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										{isThreeSixtyOn() ? (
 											<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
 										) : (
-											t('Input stream off')
+											t('hide')
 										)}
 									</Typography>
 								</Box>
