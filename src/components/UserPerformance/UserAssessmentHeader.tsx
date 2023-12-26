@@ -369,7 +369,6 @@ export const UserAssessmentHeader = (props: any) => {
 												)}
 												<Typography variant='h6' className='overall-txt'>
 													{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
-													selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
 													selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId
 														? selfAssessmentVisibilityData?.finalRatingAssessment.finalRatingLabel
 														: ''}

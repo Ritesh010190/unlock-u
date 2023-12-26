@@ -1065,6 +1065,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					};
 					performanceVisibilityFinalData.push(element);
 				} else if (!performanceFormData.isThreeSixtyEnabled && element.assessmentType === 3) {
+					element = {
+						...{
+							assessmentType: 3,
+							selfScoreVisibilty: 1,
+							managerScoreVisibilty: 1,
+							threeSixtyScoreVisibilty: 4,
+							finalScoreVisibilty: 1,
+						},
+					};
+					performanceVisibilityFinalData.push(element);
 				} else {
 					if (!performanceFormData.isSelfRatingPercentage) {
 						delete element['selfScoreVisibilty'];
