@@ -127,6 +127,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const isUserHavePIPPermission = () => {
 		return Boolean(performanceImprovementPlanPermission?.isAddingPipAllowed);
 	};
+	const isUserHavePIPEditPermission = () => {
+		return Boolean(performanceImprovementPlanPermission?.allowReviewersToEditPIP);
+	};
+	// const isUserHavePIPPermission = () => {
+	// 	return Boolean(performanceImprovementPlanPermission?.isPIPVisibleToRM);
+	// };
 	const handleChange = (event: any, newExpanded: any) => {
 		let updatedExpanded = [...expanded];
 		if (updatedExpanded.includes(newExpanded)) {
@@ -703,9 +709,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 									pipItem={openViewPipForm?.pipItem || null}
 									handleBackToListClick={handleBackToListClick}
 									isUserHavePIPPermission={isUserHavePIPPermission}
+									isUserHavePIPEditPermission={isUserHavePIPEditPermission}
 									handleDeletePip={handleDeletePip}
 									handleOneOnOneClick={handleOneOnOneClick}
 									userDetails={userDetails}
+									allTaskList={allTaskList}
+									setAllTaskList={setAllTaskList}
 								/>
 							) : (
 								<>

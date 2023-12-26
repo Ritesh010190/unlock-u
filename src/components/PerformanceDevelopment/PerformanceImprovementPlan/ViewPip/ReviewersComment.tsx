@@ -26,6 +26,8 @@ export const ReviewersComment = (props: any) => {
 		selectedReviewDateData,
 		reviewDates,
 		refreshCommentList,
+		isUserHavePIPPermission,
+		isUserHavePIPEditPermission,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();

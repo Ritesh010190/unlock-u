@@ -52,9 +52,12 @@ export const ViewPip = (props: any) => {
 		handleBackToListClick,
 		pipItem,
 		isUserHavePIPPermission,
+		isUserHavePIPEditPermission,
 		handleDeletePip,
 		handleOneOnOneClick,
 		userDetails,
+		allTaskList,
+		setAllTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -236,7 +239,7 @@ export const ViewPip = (props: any) => {
 						text={t('requestOnetoOne')}
 						handleClick={(event: any) => handleOneOnOneClick(event, 'ViewPip', pipDetails?.nomineeDetails?.employeeId)}
 					/>
-					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPPermission()) &&
+					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
 					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 						<>
 							<OKRButton
@@ -256,7 +259,7 @@ export const ViewPip = (props: any) => {
 					) : (
 						<></>
 					)}
-					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPPermission()) &&
+					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
 					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 						<PopperMenu
 							className={'user-menu-btn'}
@@ -403,6 +406,7 @@ export const ViewPip = (props: any) => {
 						<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
 					</Box>
 					<PipViewTabs
+						pipFormType={pipFormType}
 						loader={loader}
 						setLoader={setLoader}
 						pipDetails={pipDetails}
@@ -414,7 +418,11 @@ export const ViewPip = (props: any) => {
 						getPipCommentsApiCall={getPipCommentsApiCall}
 						userDetails={userDetails}
 						isUserHavePIPPermission={isUserHavePIPPermission}
+						isUserHavePIPEditPermission={isUserHavePIPEditPermission}
 						showMsg={showMsg}
+						handleBackToListClick={handleBackToListClick}
+						allTaskList={allTaskList}
+						setAllTaskList={setAllTaskList}
 					/>
 				</Box>
 				<Box className='pip-view-content-right'>
@@ -468,7 +476,7 @@ export const ViewPip = (props: any) => {
 						</Box>
 					</Box>
 					<LinkedFeedbackList {...props} />
-					<AttachmentList {...props} />
+					<AttachmentList pipFormType={pipFormType} loader={loader} pipDetails={pipDetails} showMsg={showMsg} />
 				</Box>
 			</Box>
 		</Box>

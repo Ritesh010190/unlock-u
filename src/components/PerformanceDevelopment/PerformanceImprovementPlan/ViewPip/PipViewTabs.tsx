@@ -27,6 +27,7 @@ import { BottomArrowIcon, CalendarIcon, RightArrowIcon } from '../../../../confi
 import { Resolve } from './Resolve';
 import { ReviewersComment } from './ReviewersComment';
 import { getMonthDateYearTime } from '../../../../config/utils';
+import { PipTaskDetails } from '../CreatePip/PipTaskDetails';
 
 export const PipViewTabs = (props: any) => {
 	const {
@@ -40,8 +41,13 @@ export const PipViewTabs = (props: any) => {
 		loader,
 		setLoader,
 		isUserHavePIPPermission,
+		isUserHavePIPEditPermission,
 		userDetails,
 		showMsg,
+		handleBackToListClick,
+		pipFormType,
+		allTaskList,
+		setAllTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -160,7 +166,7 @@ export const PipViewTabs = (props: any) => {
 						onClick={(e) => handleClick(e, 1)}
 						{...a11yProps(Enums.TWO)}
 					/>
-					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPPermission()) &&
+					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
 					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 						<Tab
 							label={
@@ -269,7 +275,19 @@ export const PipViewTabs = (props: any) => {
 								</Typography>
 							</AccordionSummary>
 							<AccordionDetails>
-								<Box className='pip-tasks-area'>{t('tasksLabel')}</Box>
+								<Box className='pip-tasks-area'>
+									<PipTaskDetails
+										t={t}
+										pipFormType={pipFormType}
+										loader={loader}
+										setLoader={setLoader}
+										// pipFormDetails={pipFormDetails}
+										// setPIPFormDetails={setPIPFormDetails}
+										// updatePipFormDetails={updatePipFormDetails}
+										allTaskList={allTaskList}
+										setAllTaskList={setAllTaskList}
+									/>
+								</Box>
 							</AccordionDetails>
 						</Accordion>
 					</>
@@ -277,18 +295,31 @@ export const PipViewTabs = (props: any) => {
 				{select1on1Tab === Enums.TWO && (
 					<>
 						<ReviewersComment
-							{...props}
 							reviewDateDetails={reviewDateDetails}
 							showMsg={showMsg}
 							selectedReviewDateData={selectedReviewDateData}
 							reviewDates={reviewDates}
 							refreshCommentList={refreshCommentList}
+							userDetails={userDetails}
+							loader={loader}
+							setLoader={setLoader}
+							isUserHavePIPPermission={isUserHavePIPPermission}
+							isUserHavePIPEditPermission={isUserHavePIPEditPermission}
 						/>
 					</>
 				)}
 				{select1on1Tab === Enums.THREE && (
 					<>
-						<Resolve {...props} />
+						<Resolve
+							loader={loader}
+							pipDetails={pipDetails}
+							setLoader={setLoader}
+							isUserHavePIPPermission={isUserHavePIPPermission}
+							isUserHavePIPEditPermission={isUserHavePIPEditPermission}
+							handleBackToListClick={handleBackToListClick}
+							pipFormType={pipFormType}
+							handleTabChange={handleTabChange}
+						/>
 					</>
 				)}
 			</Box>
