@@ -417,8 +417,8 @@ export const UserThreeSixtyList = (props: any) => {
 				<>
 					<Box className='assessment-no-record'>
 						<Box className='no-record-message'>
-							<Typography variant='h2'>{t('assessmentYetToBegin1')}</Typography>
-							<Typography>{t('assessmentYetToBegin2')}</Typography>
+							<Typography variant='h2'>{t('threeSixtyPerformCycleNotStartedTitle')}</Typography>
+							<Typography>{t('threeSixtyPerformCycleNotStartedSubTitle')}</Typography>
 							<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentYetToBegin} />
 						</Box>
 					</Box>
