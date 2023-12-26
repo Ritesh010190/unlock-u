@@ -137,7 +137,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [minDateValue, setMinDateValue] = useState<any>(null);
 	const [completeByMinDateValue, setCompleteByMinDateValue] = useState<any>(new Date());
 	const [competencyRatingFormError, setCompetencyRatingFormError] = useState<any>(staticErrorObj);
-	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
 	const [excludedUseList, setExcludedUseList] = useState<any>(staticData);
 	const [isAssessmentVisibilitySettingSelected, setIsAssessmentVisibilitySettingSelected] = useState<boolean>(false);
 	const [minDateValueForAssessmentInputs, setMinDateValueForAssessmentInputs] = useState<any>(new Date());
@@ -690,6 +690,56 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
+	const handlePerformancePeriodDateOverlapCheck = async (range: any, start: any, end: any) => {
+		if (range && start && end) {
+			setLoader(true);
+			setCycleDurationError(staticErrorObj);
+			const diff = moment(new Date(formatDate(end))).diff(new Date(formatDate(new Date()))) >= 0;
+
+			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}&performanceCycleId=${
+				editableDetails?.performanceCycleId || 0
+			}&isOkrPeriod=true`;
+			const response: any = await dispatch(cycleDateOverlap(queryParams));
+			if (response) {
+				if (response?.data && response?.data?.status === 200) {
+					const { entity, isSuccess } = response?.data || {};
+					if (entity && isSuccess) {
+						setPerformancePeriodByError({
+							error: '',
+							helperText: '',
+							type: '',
+						});
+						setSelectedPerformacePeriodDateRange(range);
+						setIsPerformanceFormEdited(true);
+					} else {
+						setModalProps({
+							open: true,
+							message: t('performancePeriodCheck'),
+							details: '',
+							type: 'performancePeriod',
+							data: {
+								range: range,
+							},
+						});
+					}
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || t('commonErrorMsg'), {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				enqueueSnackbar(t('commonErrorMsg'), {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+			setLoader(false);
+		}
+	};
 	const moveScrollToBox = (elementId: string) => {
 		const element = document.getElementById(elementId);
 		if (element) {
@@ -1015,6 +1065,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					};
 					performanceVisibilityFinalData.push(element);
 				} else if (!performanceFormData.isThreeSixtyEnabled && element.assessmentType === 3) {
+					element = {
+						...{
+							assessmentType: 3,
+							selfScoreVisibilty: 1,
+							managerScoreVisibilty: 1,
+							threeSixtyScoreVisibilty: 4,
+							finalScoreVisibilty: 1,
+						},
+					};
+					performanceVisibilityFinalData.push(element);
 				} else {
 					if (!performanceFormData.isSelfRatingPercentage) {
 						delete element['selfScoreVisibilty'];
@@ -1165,7 +1225,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const handleBackButtonOnClick = () => {
 		// console.log('handleBackButtonOnClick ===>', isPerformanceFormEdited);
 		if (isPerformanceFormEdited) {
-			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: '' });
 		} else {
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
@@ -1182,19 +1242,36 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			setCycleDurationError(staticErrorObj);
-			setCompleteByError(staticErrorObj);
-			setPerformancePeriodByError(staticErrorObj);
-			setCompetencyRatingFormError(staticErrorObj);
-			setSelfRatingDurationError(staticErrorObj);
-			setManagerRatingDurationError(staticErrorObj);
-			setThreeSixtyRatingDurationError(staticErrorObj);
-			setFinalRatingDurationError(staticErrorObj);
-			setIsPerformanceFormEdited(false);
-			handleBackButtonClick();
-			setModalProps({ open: false, message: '', details: '' });
+			if (modalProps.type === 'performancePeriod') {
+				setSelectedPerformacePeriodDateRange(modalProps.data.range);
+				setIsPerformanceFormEdited(true);
+				setPerformancePeriodByError({
+					error: '',
+					helperText: '',
+					type: '',
+				});
+			} else {
+				setCycleDurationError(staticErrorObj);
+				setCompleteByError(staticErrorObj);
+				setPerformancePeriodByError(staticErrorObj);
+				setCompetencyRatingFormError(staticErrorObj);
+				setSelfRatingDurationError(staticErrorObj);
+				setManagerRatingDurationError(staticErrorObj);
+				setThreeSixtyRatingDurationError(staticErrorObj);
+				setFinalRatingDurationError(staticErrorObj);
+				setIsPerformanceFormEdited(false);
+				handleBackButtonClick();
+			}
+			setModalProps({ open: false, message: '', details: '', type: '' });
 		} else {
-			setModalProps({ open: false, message: '', details: '' });
+			if (modalProps.type === 'performancePeriod') {
+				setPerformancePeriodByError({
+					error: t('completeByErrorMsg'),
+					helperText: t('performancePeriodErrorMsg'),
+					type: 'performancePeriod',
+				});
+			}
+			setModalProps({ open: false, message: '', details: '', type: '' });
 		}
 	};
 	const handleCompleteByDateChange = (range: any, start: any) => {
@@ -1336,6 +1413,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								selectedDateRange={selectedDateRange}
 								setSelectedDateRange={setSelectedDateRange}
 								handleDateOverlapCheck={handleDateOverlapCheck}
+								handlePerformancePeriodDateOverlapCheck={handlePerformancePeriodDateOverlapCheck}
 								completeByDate={completeByDate}
 								setCompleteBy={setCompleteBy}
 								currentCycleDetails={currentCycleDetails}
