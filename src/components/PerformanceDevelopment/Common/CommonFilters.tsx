@@ -155,7 +155,6 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 	const handleFilterChanged = (key: any, value: number) => {
 		let filterData: any = { ...localFilterCondition };
 		let indexParent = filterData[key].indexOf(value);
-		console.log(indexParent);
 		if (indexParent === -1) {
 			filterData[key].push(value);
 		} else {
