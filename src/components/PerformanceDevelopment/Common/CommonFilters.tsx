@@ -19,7 +19,7 @@ import {
 	Typography,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
@@ -31,6 +31,7 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { pipFiltersLabels } from '../../../config/constant';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import _ from 'lodash';
+import { setPipFiltersList } from '../../../action/performanceImprovementPlan';
 
 export const CommonFilters: React.FC<any> = (props: any) => {
 	const {
@@ -55,6 +56,36 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 	startDateValue.setMonth(startDateValue.getMonth() - 6);
 
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<any>(null);
+
+	const { statusFilterList, pipFiltersList } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
+	useEffect(() => {
+		if (statusFilterList) {
+			if (pipFiltersList && pipFiltersList.length > 0) {
+				const selectedCycleIndex = pipFiltersList.findIndex(
+					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
+				);
+				if (selectedCycleIndex === -1) {
+					let pipFiltersListCopy: any[] = pipFiltersList.map((item: any) => item);
+					pipFiltersListCopy.push({
+						label: 'By Resolved Status',
+						performanceImprovementPlanStatusId: 'resolvedStatus',
+						values: statusFilterList,
+					});
+					dispatch(setPipFiltersList(pipFiltersListCopy));
+				}
+			} else {
+				let pipFiltersListCopy: any[] = Object.assign([], pipFiltersLabels);
+				pipFiltersListCopy.push({
+					label: 'By Resolved Status',
+					performanceImprovementPlanStatusId: 'resolvedStatus',
+					values: statusFilterList,
+				});
+				dispatch(setPipFiltersList(pipFiltersListCopy));
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [statusFilterList]);
+
 	const dateChanged = (range: any) => {
 		range && setIsDateRangeChanged(true);
 		range && setSelectedFilterDateRange(range);
@@ -113,7 +144,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 	};
 	const handleCloseChip = (value: any) => {
 		let filterData: any = { ...localFilterCondition };
-		let indexParent = filterData[value.type].indexOf(value.key);
+		let indexParent = filterData[value.type].indexOf(value.performanceImprovementPlanStatusId);
 		if (indexParent !== -1) {
 			filterData[value.type].splice(indexParent, 1);
 		}
@@ -124,10 +155,11 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 	const handleFilterChanged = (key: any, value: number) => {
 		let filterData: any = { ...localFilterCondition };
 		let indexParent = filterData[key].indexOf(value);
+		console.log(indexParent);
 		if (indexParent === -1) {
 			filterData[key].push(value);
 		} else {
-			filterData[key].splice(value, 1);
+			filterData[key].splice(indexParent, 1);
 		}
 		setLocalFilterCondition(filterData);
 	};
@@ -143,11 +175,16 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 			start: [],
 			filterData: [],
 		};
-		pipFiltersLabels.forEach((item: any) => {
+		pipFiltersList.forEach((item: any) => {
 			item.values.map((value: any, index: number) => {
-				if (filtersData[item.key].indexOf(value.key) !== -1) {
-					filters[item.key].push({ ...value, type: item.key });
-					filters.filterData.push({ ...value, type: item.key });
+				if (
+					filtersData[item.performanceImprovementPlanStatusId].indexOf(value.performanceImprovementPlanStatusId) !== -1
+				) {
+					filters[item.performanceImprovementPlanStatusId].push({
+						...value,
+						type: item.performanceImprovementPlanStatusId,
+					});
+					filters.filterData.push({ ...value, type: item.performanceImprovementPlanStatusId });
 				}
 			});
 		});
@@ -211,8 +248,8 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 								<>
 									{finalFilterCondition.filterData.slice(0, 1).map((item: any, index: any) => (
 										<ListItem key={index}>
-											<Tooltip arrow title={item.value}>
-												<Typography variant='body2'>{item.value}</Typography>
+											<Tooltip arrow title={item.name}>
+												<Typography variant='body2'>{item.name}</Typography>
 											</Tooltip>
 											<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
 												<CancelIcon />
@@ -253,28 +290,37 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 								<Paper>
 									<Box className='task-filter-wrap'>
 										<Box className='task-filter-wrap-inner'>
-											{pipFiltersLabels.map((item: any) => (
+											{pipFiltersList.map((item: any) => (
 												<Box className='task-priority-filter'>
 													<Typography variant='body2'>
 														{t('priorityLabel')}: {item.label}
 													</Typography>
-													{console.log(item)}
 													<List>
 														{item.values.map((value: any, index: number) => {
 															return (
-																<ListItem key={`type-filter-date-list-${value.key}`}>
+																<ListItem key={`type-filter-date-list-${value.performanceImprovementPlanStatusId}`}>
 																	<FormControlLabel
 																		control={
 																			<Checkbox
 																				icon={<BorderCheckboxIcon />}
 																				checkedIcon={<CheckedIcon />}
-																				checked={localFilterCondition[item.key].includes(value.key)}
-																				value={value.key}
-																				onChange={(e) => handleFilterChanged(item.key, value.key)}
+																				checked={
+																					localFilterCondition &&
+																					localFilterCondition[item.performanceImprovementPlanStatusId].includes(
+																						value.performanceImprovementPlanStatusId
+																					)
+																				}
+																				value={value.performanceImprovementPlanStatusId}
+																				onChange={(e) =>
+																					handleFilterChanged(
+																						item.performanceImprovementPlanStatusId,
+																						value.performanceImprovementPlanStatusId
+																					)
+																				}
 																				color='primary'
 																			/>
 																		}
-																		label={value.value}
+																		label={value.name}
 																	/>
 																</ListItem>
 															);

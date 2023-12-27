@@ -17,6 +17,7 @@ import {
 	deletePIPPlan,
 	getOtherPipListingData,
 	getPipListingData,
+	getPipListingFilter,
 	reloadPIPList,
 } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
@@ -44,6 +45,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
 	const [myLoader, setMyLoader] = useState<boolean>(false);
 	const [otherLoader, setOtherLoader] = useState<boolean>(false);
+	const [noRecords, setNoRecords] = useState<boolean>(false);
 
 	/**
 	 * Create Pip related Details Start Here
@@ -71,6 +73,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		open: false,
 		pipItem: null,
 	});
+	const [visiblePip, setVisiblePip] = useState<number>(0);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
@@ -84,6 +87,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	useEffect(() => {
 		dispatch(reloadPIPList(true));
 		dispatch(getOkrMasterData());
+		dispatch(getPipListingFilter(''));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -471,6 +475,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 		});
 		getAllPipData();
 	};
+	const pageSize = 3;
+	const otherPageSize = 6;
 
 	const [searchValue, setSearchValue] = useState('');
 	/**
@@ -479,40 +485,68 @@ export const PerformanceImprovementPlan = (props: any) => {
 
 	const getAllPipData = async () => {
 		try {
-			let payload = {
+			let payload: any = {
 				finder: [],
 				pageIndex: 1,
-				pageSize: 10,
+				pageSize: pageSize,
+				/*isTimeFrameChanged: 0, // new in filters list default - NO=0, Yes=1 
+				isDateFilterAdded: true, //default = false, send true when date filter is changed
+				timeframeStartDate: '2023-12-27T10:44:40.889Z',// by default today's date
+				timeframeEndDate: '2023-12-27T10:44:40.889Z', //by default today's date
+				status: [],// Not started = 0 /api/PerformanceImprovementPlanStatus
+				*/
 			};
+			if (searchValue !== '') {
+				payload.finder.push(searchValue);
+			}
+			let statusIds: any[] = [];
+			if (finalFilterCondition?.status && finalFilterCondition?.status.length > 0) {
+				finalFilterCondition.status.forEach((item: any) => {
+					statusIds.push(item.performanceImprovementPlanStatusId);
+				});
+			}
+			if (finalFilterCondition?.resolvedStatus && finalFilterCondition?.resolvedStatus.length > 0) {
+				finalFilterCondition.resolvedStatus.forEach((item: any) => {
+					statusIds.push(item.performanceImprovementPlanStatusId);
+				});
+			}
+			let vPip = 0;
+			if (finalFilterCondition?.start && finalFilterCondition?.start.length === 1) {
+				if (finalFilterCondition?.start[0].performanceImprovementPlanStatusId === 1) {
+					vPip = 1;
+				} else if (finalFilterCondition?.start[0].performanceImprovementPlanStatusId === 2) {
+					vPip = 2;
+				}
+			}
+			setVisiblePip(vPip);
+			if (statusIds.length > 0) {
+				payload.status = statusIds;
+			}
 			setLoader(true);
-			setMyLoader(true);
-			setOtherLoader(true);
 			const [myResp, otherResp]: any = await Promise.allSettled([
 				dispatch(getPipListingData(payload)),
 				dispatch(getOtherPipListingData(payload)),
 			]);
-			console.log(myResp, otherResp);
 			let loaded = true;
+			let hasData = false;
 			if (myResp.value && myResp.value?.status === 200) {
 				const { entityList } = myResp.value?.data || {};
 				setPerformanceImprovementList(entityList || []);
-				setMyLoader(false);
+				hasData = hasData || entityList?.length > 0;
 			} else {
 				setPerformanceImprovementList([]);
-				setMyLoader(false);
 				loaded = false;
 			}
-
 			if (otherResp.value && otherResp.value?.status === 200) {
 				const { entityList } = otherResp.value?.data || {};
 				setPerformanceOthersImprovementList(entityList || []);
-				setOtherLoader(false);
+				hasData = hasData || entityList?.length > 0;
 			} else {
 				setPerformanceOthersImprovementList([]);
-				setOtherLoader(false);
 				loaded = false;
 			}
-			loaded && setLoader(false);
+			setLoader(false);
+			setNoRecords(!hasData);
 		} catch (error) {
 			setPerformanceOthersImprovementList([]);
 			setPerformanceImprovementList([]);
@@ -613,9 +647,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 		dispatch(reloadPIPList(true));
 	};
 
-	const applyFilter = () => {
-		if (finalFilterCondition.start) {
-		}
+	const applyFilter = (filterData: any) => {
+		setFinalFilterCondition(filterData);
+		dispatch(reloadPIPList(true));
 	};
 
 	const applyDateFilter = () => {
@@ -661,7 +695,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 								setSearchValue={setSearchValue}
 								defaultFinalSettings={defaultFinalSettings}
 								finalFilterCondition={finalFilterCondition}
-								setFinalFilterCondition={setFinalFilterCondition}
+								setFinalFilterCondition={applyFilter}
 								handleSearchText={handleSearchText}
 							/>
 							{isUserHavePIPPermission() ? (
@@ -716,29 +750,35 @@ export const PerformanceImprovementPlan = (props: any) => {
 									allTaskList={allTaskList}
 									setAllTaskList={setAllTaskList}
 								/>
+							) : loader ? (
+								<>Loading...</>
+							) : noRecords ? (
+								<>No Records</>
 							) : (
 								<>
 									<>
-										<PipMyList
-											loader={myLoader}
-											setLoader={setMyLoader}
-											performanceData={performanceImprovementList}
-											setPerformanceData={setPerformanceImprovementList}
-											handlePIPItemClick={handlePIPItemClick}
-											headingLabel={'My'}
-											showLoadMore={false}
-										/>
+										{visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 && (
+											<PipMyList
+												performanceData={performanceImprovementList}
+												setPerformanceData={setPerformanceImprovementList}
+												handlePIPItemClick={handlePIPItemClick}
+												headingLabel={'My'}
+												showLoadMore={false}
+											/>
+										)}
 									</>
 									<>
-										<PipMyList
-											loader={otherLoader}
-											setLoader={setOtherLoader}
-											performanceData={performanceOthersImprovementList}
-											setPerformanceData={setPerformanceOthersImprovementList}
-											handlePIPItemClick={handlePIPItemClick}
-											headingLabel={'Other'}
-											showLoadMore={false}
-										/>
+										{visiblePip !== 1 &&
+											performanceOthersImprovementList &&
+											performanceOthersImprovementList.length > 0 && (
+												<PipMyList
+													performanceData={performanceOthersImprovementList}
+													setPerformanceData={setPerformanceOthersImprovementList}
+													handlePIPItemClick={handlePIPItemClick}
+													headingLabel={'Other'}
+													showLoadMore={false}
+												/>
+											)}
 									</>
 								</>
 							)}
