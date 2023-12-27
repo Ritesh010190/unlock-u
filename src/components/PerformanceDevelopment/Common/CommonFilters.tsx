@@ -148,7 +148,6 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 		if (indexParent !== -1) {
 			filterData[value.type].splice(indexParent, 1);
 		}
-		console.log(filterData);
 		setLocalFilterCondition(filterData);
 		handleApplyFilterClick(filterData);
 	};
