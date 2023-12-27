@@ -8,8 +8,17 @@ import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { OKRButton } from '../../../Common/OKRButton';
 
 export const ReviewerCommentForm = (props: any) => {
+	const {
+		loader,
+		reviewFormData,
+		handleChangeCommentValue,
+		handleCancelCommentClick,
+		handleSubmitCommentClick,
+		showEditor,
+		setShowEditor,
+	} = props;
 	const { t } = useTranslation();
-	const [showEditor, setShowEditor] = React.useState<boolean>(false);
+
 	return (
 		<>
 			{!showEditor && (
@@ -38,26 +47,47 @@ export const ReviewerCommentForm = (props: any) => {
 						<Box className='editor-pane'>
 							<Box className='cfr-control-section' id='rteImage'>
 								<CkEditor
-									{...props}
-									enableTagging={true}
-									focusOnLoad={true}
-									placeholder={''}
-									handleEditorChange={(value: string) => {}}
-									//value={postText}
-									//setImageList={setImageList}
-									//imageList={imageList}
-									uploadCase={'CONVERSATION'}
-									uploadType={'3'}
-									//removedPlugins={enableTaggingWithImage}
-									uploadImage={true}
+									// {...props}
+									// enableTagging={true}
+									// focusOnLoad={true}
+									// placeholder={''}
+									// handleEditorChange={(value: string) => {}}
+									// uploadCase={'CONVERSATION'}
+									// uploadType={'3'}
+									// uploadImage={true}
+									// showEmoticons={true}
+
+									placeholder={t('Write your comment')}
 									showEmoticons={true}
-									//globalSearchAPIWithTeam={searchCustomEmployee}
+									value={reviewFormData?.comments || ''}
+									handleEditorChange={(value: string) => {
+										if (reviewFormData?.comments !== value) {
+											handleChangeCommentValue(value);
+										}
+									}}
 								/>
+								{reviewFormData?.commentsError ? (
+									<Typography variant='body2' className='helperText-bottom'>
+										{reviewFormData?.commentsError}
+									</Typography>
+								) : (
+									<></>
+								)}
 							</Box>
 						</Box>
 						<Box className='reviewer-post-action'>
-							<OKRButton className='btn-link' text={t('cancelBtn')} />
-							<OKRButton className='btn-primary' text={t('postLabel')} />
+							<OKRButton
+								disabled={Boolean(loader)}
+								className='btn-link'
+								text={t('cancelBtn')}
+								handleClick={handleCancelCommentClick}
+							/>
+							<OKRButton
+								disabled={Boolean(loader)}
+								className='btn-primary'
+								text={t('postLabel')}
+								handleClick={handleSubmitCommentClick}
+							/>
 						</Box>
 					</Box>
 				</>

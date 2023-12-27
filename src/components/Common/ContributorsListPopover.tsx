@@ -75,6 +75,7 @@ interface ContributorDetailsProps {
 	ownStartValue?: string;
 	ownTargetValue?: string;
 	isActive?: boolean;
+	handleRemoveReviewer?: (event: any, user: any) => void;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -104,6 +105,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		handlePraise,
 		krObj,
 		fullEmailId = false,
+		handleRemoveReviewer = () => {},
 	} = props;
 
 	const handleClose = () => {
@@ -782,9 +784,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														props.viewType !== 'pipReviewers' &&
 														getScoreDetails(item)
 													))}
-												{props.viewType === 'pipReviewers' ? (
+												{props.viewType === 'pipReviewers' && !props?.isDisabled ? (
 													<Box className='contributordetails-right'>
-														<OKRButton className='remove-reviewer-btn' title='Remove' icon={<CancelIcon />} />
+														<OKRButton
+															className='remove-reviewer-btn'
+															title='Remove'
+															icon={<CancelIcon />}
+															handleClick={(e: any) => handleRemoveReviewer(e, item)}
+														/>
 													</Box>
 												) : (
 													<></>

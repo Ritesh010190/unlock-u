@@ -12,7 +12,16 @@ import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
 
 export const Resolve = (props: any) => {
-	const { pipDetails, setLoader } = props;
+	const {
+		loader,
+		pipDetails,
+		setLoader,
+		isUserHavePIPPermission,
+		isUserHavePIPEditPermission,
+		handleBackToListClick,
+		pipFormType,
+		handleTabChange,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -73,8 +82,9 @@ export const Resolve = (props: any) => {
 		setStatusSelectionError('');
 		handleFeedbackClickAway();
 	};
-	const handleCancelClick = () => {
+	const handleCancelClick = (e: any) => {
 		setResolveStatusData(statusDataObj);
+		handleTabChange(e, Enums.ONE);
 	};
 	const handleSubmitClick = async () => {
 		try {
@@ -96,6 +106,7 @@ export const Resolve = (props: any) => {
 							autoHideDuration: 3000,
 						});
 						setResolveStatusData(statusDataObj);
+						handleBackToListClick(pipFormType);
 						setLoader(false);
 					} else {
 						const { messageList } = response?.data || {};
@@ -178,8 +189,20 @@ export const Resolve = (props: any) => {
 				/>
 				{commentError ? <Typography>{commentError || ''}</Typography> : <></>}
 				<Box className='action-btn'>
-					<OKRButton className={'btn-link'} id={'btn-cancel'} text={t('cancelBtn')} handleClick={handleCancelClick} />
-					<OKRButton className={'btn-primary'} id={'btn-publish'} text={t('submit')} handleClick={handleSubmitClick} />
+					<OKRButton
+						disabled={Boolean(loader)}
+						className={'btn-link'}
+						id={'btn-cancel'}
+						text={t('cancelBtn')}
+						handleClick={handleCancelClick}
+					/>
+					<OKRButton
+						disabled={Boolean(loader)}
+						className={'btn-primary'}
+						id={'btn-publish'}
+						text={t('submit')}
+						handleClick={handleSubmitClick}
+					/>
 				</Box>
 			</Box>
 			<Box className='resolve-read-mode'>

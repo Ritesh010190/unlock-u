@@ -248,45 +248,53 @@ export const PipDetails = (props: any) => {
 								<></>
 							)}
 						</Box>
-						<Box className='input-label-pad '>
-							<OKRButton className='btn-link-type1' text={t('undoLabel')} />
-						</Box>
-					</Box>
-					<Box className='pip-input-field '>
-						<Box className='helperText-bottom'>
-							<FormLabel id='pip-reason' component='legend'>
-								<ReasonIcon />
-								{t('Reason')}
-								<i style={{ color: 'red' }}>*</i>
-							</FormLabel>
-							<Box className={`ques-type-selection custom-type-dropdown-top ${openReasonDropdown ? 'active' : ''}`}>
-								<OKRButton
-									className={'dropdown-button button-placeholder'}
-									text={'- Select -'}
-									icon={<BottomArrowIcon />}
-									handleClick={() => handleReasonDropdown()}
-								></OKRButton>
-
-								{openReasonDropdown && (
-									<ClickAwayListener onClickAway={handleReasonClickAway}>
-										<Box className='ques-type-dropdown'>
-											<List component='div' disablePadding>
-												<ListItem component='div' className={''}>
-													<Typography>Timeframe extension</Typography>
-												</ListItem>
-												<ListItem component='div' className={''}>
-													<Typography>Change of Plan.</Typography>
-												</ListItem>
-											</List>
-										</Box>
-									</ClickAwayListener>
-								)}
+						{pipFormType !== 'Add' ? (
+							<Box className='input-label-pad '>
+								<OKRButton className='btn-link-type1' text={t('undoLabel')} />
 							</Box>
-						</Box>
-						<Typography variant='h6' className='input-label-pad'>
-							{t('reasonNote')}
-						</Typography>
+						) : (
+							<></>
+						)}
 					</Box>
+					{pipFormType !== 'Add' ? (
+						<Box className='pip-input-field '>
+							<Box className='helperText-bottom'>
+								<FormLabel id='pip-reason' component='legend'>
+									<ReasonIcon />
+									{t('Reason')}
+									<i style={{ color: 'red' }}>*</i>
+								</FormLabel>
+								<Box className={`ques-type-selection custom-type-dropdown-top ${openReasonDropdown ? 'active' : ''}`}>
+									<OKRButton
+										className={'dropdown-button button-placeholder'}
+										text={'- Select -'}
+										icon={<BottomArrowIcon />}
+										handleClick={() => handleReasonDropdown()}
+									></OKRButton>
+
+									{openReasonDropdown && (
+										<ClickAwayListener onClickAway={handleReasonClickAway}>
+											<Box className='ques-type-dropdown'>
+												<List component='div' disablePadding>
+													<ListItem component='div' className={''}>
+														<Typography>Timeframe extension</Typography>
+													</ListItem>
+													<ListItem component='div' className={''}>
+														<Typography>Change of Plan.</Typography>
+													</ListItem>
+												</List>
+											</Box>
+										</ClickAwayListener>
+									)}
+								</Box>
+							</Box>
+							<Typography variant='h6' className='input-label-pad'>
+								{t('reasonNote')}
+							</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
 
 				<Box className='pip-input-field helperText-bottom'>

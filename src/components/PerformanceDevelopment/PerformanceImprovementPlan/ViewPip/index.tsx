@@ -52,9 +52,12 @@ export const ViewPip = (props: any) => {
 		handleBackToListClick,
 		pipItem,
 		isUserHavePIPPermission,
+		isUserHavePIPEditPermission,
 		handleDeletePip,
 		handleOneOnOneClick,
 		userDetails,
+		allTaskList,
+		setAllTaskList,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -66,7 +69,21 @@ export const ViewPip = (props: any) => {
 	const [pipDetails, setPipDetails] = useState<any>(null);
 	const [reviewDates, setReviewDates] = useState<any>(null);
 	const [reviewDateComments, setReviewDatesComments] = useState<any>(null);
+	const [creatorDetailsVal, setCreatorDetailsVal] = useState<any>(null);
+	const [reviewerDetailsVal, setReviewerDetailsVal] = useState<any>([]);
 
+	useEffect(() => {
+		if (
+			pipDetails?.distinctPerformanceImprovementPlanReviewers &&
+			pipDetails?.distinctPerformanceImprovementPlanReviewers?.length
+		) {
+			let distinctPerformanceImprovementPlanReviewers = [...pipDetails?.distinctPerformanceImprovementPlanReviewers];
+			const creatorDetails = pipDetails?.distinctPerformanceImprovementPlanReviewers[0];
+			distinctPerformanceImprovementPlanReviewers.shift();
+			setCreatorDetailsVal(creatorDetails);
+			setReviewerDetailsVal(distinctPerformanceImprovementPlanReviewers);
+		}
+	}, [pipDetails]);
 	useEffect(() => {
 		getPIPViewDetails(pipItem);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -84,10 +101,7 @@ export const ViewPip = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
-						variant: 'error',
-						autoHideDuration: 3000,
-					});
+					showMsg('error', messages || `Error occurred while fetching personal development plan.`);
 					setPipDetails(null);
 					setLoader(false);
 				}
@@ -123,10 +137,7 @@ export const ViewPip = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				showMsg('error', messages || `Error occurred while fetching personal development plan.`);
 				setReviewDates(null);
 				setPipDetails(pipViewDetails || null);
 				// setLoader(false);
@@ -142,7 +153,7 @@ export const ViewPip = (props: any) => {
 		try {
 			const requestParam = `reviewersDateId=${reviewersDateId || Enums.ZERO}&pageIndex=${1}&pageSize=${
 				Enums.MAX_USER_SIZE
-			}&moduleId=${5}`;
+			}&moduleId=${3}`;
 			const response: any = await dispatch(getPipComments(requestParam));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				setReviewDatesComments(response?.data?.entity || null);
@@ -153,10 +164,7 @@ export const ViewPip = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Error occurred while fetching comments`, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				showMsg('error', messages || `Error occurred while fetching comments`);
 				setReviewDatesComments(null);
 				setReviewDates(reviewDatesData || null);
 				setPipDetails(pipViewDetails || null);
@@ -177,7 +185,13 @@ export const ViewPip = (props: any) => {
 	const handleResolveClick = () => {
 		setSelect1on1Tab(Enums.THREE);
 	};
-	console.log('ViewPip ===> ', pipDetails, reviewDates, reviewDateComments);
+	const showMsg = (variant: any, messages: any) => {
+		enqueueSnackbar(messages || `Error occurred while fetching comments`, {
+			variant: variant || 'success',
+			autoHideDuration: 3000,
+		});
+	};
+	// console.log('ViewPip ===> ', pipDetails, reviewDates, reviewDateComments);
 
 	return (
 		<Box className='pip-view-mode'>
@@ -225,7 +239,7 @@ export const ViewPip = (props: any) => {
 						text={t('requestOnetoOne')}
 						handleClick={(event: any) => handleOneOnOneClick(event, 'ViewPip', pipDetails?.nomineeDetails?.employeeId)}
 					/>
-					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPPermission()) &&
+					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
 					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 						<>
 							<OKRButton
@@ -245,7 +259,7 @@ export const ViewPip = (props: any) => {
 					) : (
 						<></>
 					)}
-					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPPermission()) &&
+					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
 					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 						<PopperMenu
 							className={'user-menu-btn'}
@@ -392,6 +406,7 @@ export const ViewPip = (props: any) => {
 						<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
 					</Box>
 					<PipViewTabs
+						pipFormType={pipFormType}
 						loader={loader}
 						setLoader={setLoader}
 						pipDetails={pipDetails}
@@ -403,6 +418,11 @@ export const ViewPip = (props: any) => {
 						getPipCommentsApiCall={getPipCommentsApiCall}
 						userDetails={userDetails}
 						isUserHavePIPPermission={isUserHavePIPPermission}
+						isUserHavePIPEditPermission={isUserHavePIPEditPermission}
+						showMsg={showMsg}
+						handleBackToListClick={handleBackToListClick}
+						allTaskList={allTaskList}
+						setAllTaskList={setAllTaskList}
 					/>
 				</Box>
 				<Box className='pip-view-content-right'>
@@ -410,24 +430,53 @@ export const ViewPip = (props: any) => {
 						<Typography variant='h6'>Reviewers</Typography>
 						<Box className='pip-reviewers-list'>
 							<Box className='review-initiator'>
-								<Tooltip arrow title={'Navin Pratap Sengar'}>
-									<Avatar className='avatar-default' src='' />
-								</Tooltip>
+								{creatorDetailsVal ? (
+									<>
+										{creatorDetailsVal?.imagePath ? (
+											<Avatar className='avatar-default' src={creatorDetailsVal.imagePath} />
+										) : (
+											<Avatar className={'avatar-default'}>
+												{getUserName({
+													firstName: creatorDetailsVal?.firstName || '',
+													lastName: creatorDetailsVal?.lastName || '',
+													fullName: creatorDetailsVal?.fullName || '',
+												})}
+											</Avatar>
+										)}
+									</>
+								) : (
+									<></>
+								)}
 							</Box>
 							<Box className='review-others'>
 								<UserAvatarGroup
 									{...props}
 									contributorClassName={'contributor-details-popover'}
-									isButtonVisible={true}
+									isButtonVisible={false}
+									handleAddUserClick={() => {}}
+									contributorDetailsType={true}
 									isOnHoverVisible={true}
-									assignedUserDetails={[]}
-									max={4}
+									contributorDetails={
+										creatorDetailsVal && reviewerDetailsVal && reviewerDetailsVal?.length
+											? [creatorDetailsVal, ...reviewerDetailsVal]
+											: reviewerDetailsVal && reviewerDetailsVal?.length
+											? [...reviewerDetailsVal]
+											: []
+									}
+									isUserPlaceholder={true}
+									subTitle={' '}
+									helpText={' '}
+									max={5}
+									//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+									//handleUserAvatarClick={handleUserAvatarClick}
+									isDisabled={true}
+									viewType='pipReviewers'
 								/>
 							</Box>
 						</Box>
 					</Box>
 					<LinkedFeedbackList {...props} />
-					<AttachmentList {...props} />
+					<AttachmentList pipFormType={pipFormType} loader={loader} pipDetails={pipDetails} showMsg={showMsg} />
 				</Box>
 			</Box>
 		</Box>
