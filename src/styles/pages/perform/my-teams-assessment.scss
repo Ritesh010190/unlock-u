@@ -222,7 +222,7 @@
 				min-height: 62px;
 				background: $color-white;
 				&:first-child {
-					border-radius: 6px 0 0 6px;
+					@include border-radius(6px 0 0 6px);
 					border-left: 1.4px solid $color-border-tile;
 				}
 

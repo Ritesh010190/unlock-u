@@ -68,6 +68,7 @@ import Home from '../components/HomePage';
 import { Perform } from '../components/Perform';
 import { Recognize } from '../components/Recognize';
 import { GlobalTask } from '../components/GlobalTask';
+import { UserPerformance } from '../components/UserPerformance';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -451,7 +452,6 @@ export default function AppRoutes(props) {
 						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'page-container main-wrapper'}>
 							{props.children}
-							
 						</main>
 					</div>
 				) : (
@@ -533,7 +533,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
 				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
 				<PrivateRoute path={ENGAGE} exact component={Engagement} />
-				<PrivateRoute path={PERFORM} exact component={Perform} />
+				<PrivateRoute path={PERFORM} exact component={UserPerformance} />
 				<PrivateRoute path={RECOGNIZE} exact component={Recognize} />
 				<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
 			</RenderRoute>

@@ -118,6 +118,7 @@ import {
 	DELETE_CHECKINDATA,
 	CHECKINALREADY_ADDED,
 	TENANT_DOWNTIME,
+	GET_ASSESSMENT_VISIBILITY,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -255,6 +256,7 @@ export const getEmployeesFinalRatingAPI = (data) => postRequest(`${GET_EMPLOYEES
 export const updateEmployeesFinalRatingAPI = (data) => postRequest(`${SAVE_EMPLOYEES_FINAL_RATING}`, data);
 export const getThreeSixtyAssessmentListAPI = (data) => postRequest(`${GET_THREE_SIXTY_ASSESSMENT_LIST}`, data);
 export const validateIsNomineeDeletedAPI = (data) => getRequest(`${VALIDATE_IS_NOMINEE_DELETED}?${data}`, data);
+export const getAssessmentVisibility = (data) => getRequest(`${GET_ASSESSMENT_VISIBILITY}?${data}`, data);
 
 export const multipleEmployeesManagerRatingAPI = (data) =>
 	postRequest(`${SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT}`, data);

@@ -305,19 +305,43 @@
 			&.committed-okr-box {
 				.committed-okr-des-box {
 					margin-top: 20px;
+					&.align-cycle-completion {
+						.MuiFormControlLabel-root {
+							margin-top: -7px;
+							margin-left: -9px;
+							margin-right: 0;
+						}
+						.MuiButtonBase-root {
+						}
+						.MuiTypography-body1 {
+							font-size: $font-size-h6;
+							font-weight: $font-weight-bold;
+							color: $color-secondary1;
+							line-height: $line-height5;
+						}
+					}
 				}
 			}
 		}
 	}
-	.half-rectangular-card {
-		.setting-blue-box {
-			width: 50%;
-			min-height: 200px;
-		}
-	}
-	&.email-other-setting-card {
+	&.email-and-other-setting-card {
 		@include flex;
 		@include justify-content(space-between);
+		.setting-blue-box {
+			min-height: 200px;
+		}
+		.trigger-for-email-area {
+			width: calc(75% - 5px);
+			.setting-blue-box {
+				width: 33.33%;
+			}
+		}
+		.other-settings-area {
+			width: calc(25% - 5px);
+			.setting-blue-box {
+				width: 100%;
+			}
+		}
 	}
 }
 .engage-setting-card {

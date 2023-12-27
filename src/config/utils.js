@@ -38,6 +38,7 @@ import {
 } from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
+import { MultiChoiceIcon, RadioTypeIcon, SliderIcon, StarTypeIcon, ShortAnswerIcon } from './svg/CommonSvgIcon';
 
 const signalR = require('@microsoft/signalr');
 
@@ -1469,14 +1470,14 @@ export const checkIsInitialListCall = (defaultTaskListRequest, globalTaskRequest
 
 export const validateFilterSelection = (updatedFilter, staticFilterValue) => {
 	if (
-		updatedFilter?.finder?.length === staticFilterValue?.finder?.length ||
-		updatedFilter?.taskFilter?.dueDate?.length === staticFilterValue?.taskFilter?.dueDate?.length ||
-		updatedFilter?.taskFilter?.priority?.length === staticFilterValue?.taskFilter?.priority?.length ||
+		updatedFilter?.finder?.length === staticFilterValue?.finder?.length &&
+		updatedFilter?.taskFilter?.dueDate?.length === staticFilterValue?.taskFilter?.dueDate?.length &&
+		updatedFilter?.taskFilter?.priority?.length === staticFilterValue?.taskFilter?.priority?.length &&
 		updatedFilter?.taskFilter?.taskType?.length === staticFilterValue?.taskFilter?.taskType?.length
 	) {
-		return false;
-	} else {
 		return true;
+	} else {
+		return false;
 	}
 };
 
@@ -1549,6 +1550,74 @@ export const groupArrayByProperty = (arr, property) => {
 	}, {});
 };
 
+export const getRemainingCharacter = (currentValue = '', maxLimit = 0) => {
+	const remaining = Math.max(maxLimit - currentValue.length, 0);
+	return remaining;
+	// const curLength = currentValue?.length;
+	// if (curLength > maxLimit) {
+	// 	return 0;
+	// } else {
+	// 	return maxLimit - curLength;
+	// }
+};
+
+export const getScaleNameBasedOnType = (scaleTypeId = Enums.ONE, scaleType = '') => {
+	const scaleTypeName = {
+		[Enums.TWO]: 'Option',
+		[Enums.THREE]: 'Slide',
+	};
+
+	return scaleTypeName[scaleTypeId] || 'Star';
+};
+
+export const getScaleNamePlaceholderBasedOnType = (scaleTypeId = Enums.ONE, scaleType = '') => {
+	const scaleTypeName = {
+		[Enums.TWO]: 'multi choice',
+		[Enums.THREE]: 'slide',
+	};
+
+	return scaleTypeName[scaleTypeId] || 'star';
+};
+
+export const numberOnly = (inputVal = '') => {
+	const numericRegex = /^[0-9]*$/;
+
+	return numericRegex.test(inputVal);
+};
+
+export const getScaleTypeIcon = (scaleTypeId = 1) => {
+	const scaleTypeIcons = {
+		[Enums.TWO]: <RadioTypeIcon />,
+		[Enums.THREE]: <SliderIcon />,
+		[Enums.FOUR]: <ShortAnswerIcon />,
+	};
+
+	return scaleTypeIcons[scaleTypeId] || <StarTypeIcon />;
+};
+
+export const findDuplicateNames = (arr, keyName) => {
+	const nameSet = new Set();
+	const duplicateNames = arr.reduce((duplicates, obj) => {
+		if (nameSet.has(obj[keyName].trim())) {
+			duplicates.push(obj[keyName]);
+		} else {
+			nameSet.add(obj[keyName].trim());
+		}
+		return duplicates;
+	}, []);
+
+	return [...new Set(duplicateNames)];
+};
+
+export const getLabelDescNumber = (item) => {
+	const { manageScaleDetailResponses } = item || {};
+	let labelDescDetails = '';
+	if (manageScaleDetailResponses && manageScaleDetailResponses?.length) {
+		labelDescDetails = `(1-${manageScaleDetailResponses.length})`;
+	}
+	return labelDescDetails;
+};
+
 export const sortArrayByOrder = (arrayOfObjects, keyName, order) => {
 	if (order === 'desc') {
 		return arrayOfObjects.sort((a, b) => {
@@ -1575,4 +1644,48 @@ export const sortArrayByOrder = (arrayOfObjects, keyName, order) => {
 			return 0;
 		});
 	}
+};
+
+export const getServerUrl = () => {
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
+	if (tenantData?.learnUrl) {
+		const BaseUnlockU = tenantData?.learnUrl ? `${tenantData?.learnUrl}/${process.env.REACT_APP_UNLOCK_U_SERVER}` : '';
+		return BaseUnlockU;
+	} else {
+		getServerUrl();
+	}
+};
+export const getLearningUUrl = () => {
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
+	if (tenantData?.learnUrl) {
+		const BaseUnlockU = tenantData?.learnUrl ? `${tenantData?.learnUrl}/${process.env.REACT_APP_LEARNINGU}` : '';
+		return BaseUnlockU;
+	} else {
+		getLearningUUrl();
+	}
+};
+
+export const getCurrentCycleListWithQuarters = (allCycleDetails) => {
+	let cycle = Object.assign({},allCycleDetails);
+	let cycleList = [];
+	let currectCycleData = null;
+	cycle.cycleDetails.forEach((cycleDetails) => {
+		if (cycleDetails.isCurrentYear) {
+			currectCycleData = cycleDetails;
+			let quarterData = null;
+			let quarterList = [];
+			cycleDetails.quarterDetails.forEach((quarterDetails) => {
+				if (quarterDetails.isCurrentQuarter) {
+					quarterData = quarterDetails;
+					quarterList.push(quarterDetails);
+				}
+				if (!quarterData) {
+					quarterList.push(quarterDetails);
+				}
+			});
+			cycleDetails.quarterDetails = quarterList;
+		}
+		currectCycleData && cycleList.push(cycleDetails);
+	});
+	return { ...cycle, cycleDetails: cycleList };
 };

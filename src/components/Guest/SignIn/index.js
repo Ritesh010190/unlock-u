@@ -32,6 +32,7 @@ export default function Login(props) {
 	const paramState = window.location.search.split('state=');
 	const paramsCode = window.location.search.split('?code=');
 	const [loadingMessage, setLoadingMessage] = useState('');
+	const [isInActiveDomain, setIsInActiveDomain] = useState(false);
 
 	useEffect(() => {
 		let queryString = props.location.search.split('?code=');
@@ -131,6 +132,8 @@ export default function Login(props) {
 								removeLocalStorageItem('isStorageClear');
 							}
 						}
+					} else {
+						setIsInActiveDomain(true);
 					}
 				});
 		} else if (
@@ -380,6 +383,15 @@ export default function Login(props) {
 		setLocalStorageItem('authEmailId', auth.user?.profile.email);
 		setLocalStorageItem('authName', auth.user?.profile.name);
 		authenticatedTenantAPI(auth.user?.profile.email);
+	}
+	if (isInActiveDomain) {
+		return (
+			<section className='sign-in-area'>
+				<h5 className='card-title'>
+					Domain inactive. Contact Administrator for assistance in unlocking and reactivating the domain access.
+				</h5>
+			</section>
+		);
 	}
 
 	if (auth.isLoading || getLastParamFromCurrentUrl() === 'secretlogin') {

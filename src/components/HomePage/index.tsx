@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router-dom';
-import { getOrdinalSuffix, getUserDetails } from '../../config/utils';
+import { useHistory, withRouter } from 'react-router-dom';
+import { getMonthDateYearTime, getOrdinalSuffix, getUserDetails } from '../../config/utils';
 import '../../styles/pages/landing/landing-page.scss';
 import { RecognizeBadges } from '../Common/RecognizeBadges';
 import { useTranslation } from 'react-i18next';
@@ -10,10 +10,13 @@ import { CheckinWidget } from './CheckinWidget';
 import { DashboardMyProgress } from './DashboardMyProgress';
 import { DashboardPillerBox } from './DashboardPillerBox';
 import {
+	Assessment360DegreeIcon,
 	DirectReportColorIcon,
 	FeedbackColorIcon,
 	FinalAssessmentIcon,
+	ManagerAssessmentIcon,
 	RequestColorIcon,
+	SelfAssessmentIcon,
 } from '../../config/svg/AssessmentSvg';
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
@@ -29,6 +32,7 @@ import {
 	showLoader,
 	updateRoute,
 	getTenantDowntime,
+	getDashboardAssessmentData,
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
 import { ENGAGE, HOME, PERFORM, RECOGNIZE, REPORTS } from '../../config/app-url';
@@ -45,6 +49,7 @@ import { PraiseWallWidget } from './PraiseWallWidget';
 import { praiseRecognizeId } from '../../action/recognize';
 import { ReportsTooltipIcon } from '../../config/svg/CommonSvgIcon';
 import { ChatBot } from '../ChatBot';
+import { OKRButton } from '../Common/OKRButton';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -55,6 +60,7 @@ const Home: React.FC<any> = (props: any) => {
 	const [checkInData, setCheckInData] = useState<any>({});
 	const [badges, setBadges] = useState([]);
 	const [widgetData, setWidgetData] = useState<any>({});
+	const [widgetAssessmentData, setWidgetAssessmentData] = useState<any>({});
 	const [feebackData, setFeebackData] = useState<any>({});
 	const [isDataLoaded, setIsDataLoaded] = useState(false);
 	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
@@ -142,14 +148,19 @@ const Home: React.FC<any> = (props: any) => {
 		const wallOfFameResponse: any = await dispatch(getMywalloffamedashboard());
 		const apiRes: any = await dispatch(checkDetailsDashboard(data));
 		const widgetData: any = await dispatch(getDashboardWidgetsData());
+		const widgetAssessmentData: any = await dispatch(getDashboardAssessmentData());
+
 		if (wallOfFameResponse && wallOfFameResponse.data.status === 200 && apiRes && apiRes.data.status === 200) {
 			setCheckInData(apiRes.data.entity);
 			setBadges(wallOfFameResponse.data.entity.recognitionImageMappings);
 			setWidgetData(widgetData.data.entity);
+			setWidgetAssessmentData(widgetAssessmentData.data.entity);
 			dispatch(showLoader(false));
+			console.log(widgetAssessmentData);
 			setIsDataLoaded(true);
 		}
 	};
+
 	const resetCycleDetails = () => {
 		const curCycle = localStorage.getItem('currentCycle');
 		const curCycleData = curCycle ? JSON.parse(curCycle) : null;
@@ -317,6 +328,13 @@ const Home: React.FC<any> = (props: any) => {
 			});
 		}
 	};
+	const history = useHistory();
+	const handlePerformNotification = (tab: number) => {
+		dispatch(currentDashboardTabForSO(false));
+		dispatch(currentDashboardTab(tab));
+		dispatch(updateRoute(PERFORM));
+		history.push(PERFORM);
+	};
 	return (
 		<Box key={userDetail?.employeeId}>
 			{downTimeData && (
@@ -386,7 +404,186 @@ const Home: React.FC<any> = (props: any) => {
 												: 'landing-page-row landing-page-row-2'
 										}`}
 									>
-										<Box
+										<Box className={`middle-widget-wrap`}>
+											{checkInData && (
+												<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
+											)}
+											<DashboardPillerBox
+												icon={<FeedbackColorIcon />}
+												mainHead={
+													feebackData?.feedbackRequestPending > 1 ? t('Feedback Requests') : t('Feedback Request')
+												}
+												subHead={''}
+												description={feebackData.totalFeedbackRequest + ' requests in 90 days'}
+												feebackData={feebackData}
+												isAssessment={false}
+												type={'feedBackRequest'}
+												bgColor={'white-color'}
+												handleCardClick={handleCardClick}
+												customClassName={
+													widgetAssessmentData?.managerDashboardWidget?.isSelfTileDisplay ||
+													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+														? 'half-box-rectangle-info'
+														: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
+														  !widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+														  !widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+														? 'half-box-rectangle-info'
+														: ''
+												}
+											/>
+											<DashboardPillerBox
+												icon={<RequestColorIcon />}
+												mainHead={feebackData?.request1On1 > 1 ? t('1-on-1 Requests') : t('1-on-1 Request')}
+												subHead={''}
+												description={feebackData.totalRequest1On1 + ' requested in 90 days'}
+												feebackData={feebackData}
+												isAssessment={false}
+												type={'requestOneOnOne'}
+												bgColor={'white-color'}
+												handleCardClick={handleCardClick}
+												customClassName={
+													widgetAssessmentData?.managerDashboardWidget?.isSelfTileDisplay ||
+													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+														? 'half-box-rectangle-info'
+														: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
+														  !widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+														  !widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+														? 'half-box-rectangle-info'
+														: ''
+												}
+											/>
+											{
+												//here
+											}
+											{widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay && (
+												<DashboardPillerBox
+													icon={<SelfAssessmentIcon />}
+													mainHead={t('selfAssessment') || ''}
+													subHead={''} //widgetData?.performanceCycleName
+													description={`${getMonthDateYearTime(
+														widgetAssessmentData?.selfDashboardWidget?.selfRatingStartDate
+													)} to ${getMonthDateYearTime(widgetAssessmentData?.selfDashboardWidget?.selfRatingEndDate)}`}
+													bgColor={'white-color'}
+													feebackData={feebackData}
+													isAssessment={true}
+													takeAssessmentText={
+														widgetAssessmentData?.selfDashboardWidget?.isSelfAssessmentDone ? (
+															<>
+																<Typography variant='h2'>
+																	{widgetAssessmentData?.selfDashboardWidget?.selfAssessmentScore}
+																</Typography>
+															</>
+														) : (
+															<>
+																<OKRButton
+																	className={`btn-link take-assessment`}
+																	text={
+																		widgetAssessmentData?.selfDashboardWidget?.selfAssessmentStatus === 1
+																			? t('resumeAssessment')
+																			: t('takeAssessment')
+																	}
+																	icon={''}
+																/>
+															</>
+														)
+													}
+													type={'assessment'}
+													widgetData={widgetData}
+													assessmentText={widgetData?.finalScore || 0}
+													handleCardClick={() => {
+														handlePerformNotification(0);
+													}}
+													isDirectReports={true}
+													assessmentFinalRatingText={widgetData?.finalRating || '--'}
+													customClassName={''}
+												/>
+											)}
+											{widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay && (
+												<DashboardPillerBox
+													icon={<ManagerAssessmentIcon />}
+													mainHead={t('teamAssessmentText')}
+													subHead={''} //t('performanceAssessment')
+													description={`${getMonthDateYearTime(
+														widgetAssessmentData?.managerDashboardWidget?.managerRatingStartDate
+													)} to ${getMonthDateYearTime(
+														widgetAssessmentData?.managerDashboardWidget?.managerRatingEndDate
+													)}`}
+													bgColor={'white-color'}
+													feebackData={feebackData}
+													isAssessment={true}
+													takeAssessmentText={
+														widgetAssessmentData?.managerDashboardWidget?.isManagerAssessmentDone ? (
+															<>
+																<Typography variant='h2'>Done</Typography>
+															</>
+														) : (
+															<>
+																<OKRButton
+																	className={`btn-link take-assessment`}
+																	text={t('takeAssessment')}
+																	icon={''}
+																/>
+															</>
+														)
+													}
+													type={'assessment'}
+													widgetData={widgetData}
+													isDirectReports={true}
+													handleCardClick={() => {
+														handlePerformNotification(1);
+													}}
+													customClassName={
+														widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+														widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+															? 'half-box-rectangle-info'
+															: ''
+													}
+												/>
+											)}
+											{widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay && (
+												<DashboardPillerBox
+													icon={<Assessment360DegreeIcon />}
+													mainHead={t('assessment360degree')}
+													subHead={''} //t('performanceAssessment')
+													description={`${getMonthDateYearTime(
+														widgetAssessmentData?.threeSixtyDashboardWidget?.threeSixtyStartDate
+													)} to ${getMonthDateYearTime(
+														widgetAssessmentData?.threeSixtyDashboardWidget?.threeSixtyEndDate
+													)}`}
+													bgColor={'white-color'}
+													feebackData={feebackData}
+													isAssessment={true}
+													takeAssessmentText={
+														widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone ? (
+															<>
+																<Typography variant='h2'>Done</Typography>
+															</>
+														) : (
+															<>
+																<OKRButton
+																	className={`btn-link take-assessment`}
+																	text={t('takeAssessment')}
+																	icon={''}
+																/>
+															</>
+														)
+													}
+													type={'assessment'}
+													widgetData={widgetData}
+													isDirectReports={true}
+													handleCardClick={() => {
+														handlePerformNotification(2);
+													}}
+													customClassName={
+														widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+														widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+															? 'half-box-rectangle-info'
+															: ''
+													}
+												/>
+											)}
+										</Box>
+										{/* <Box
 											className={`middle-widget-wrap ${
 												widgetData?.isActiveCycle && widgetData?.isSelfRatingPercentage && widgetData?.isDirectReportees
 													? 'no-direct-report'
@@ -461,7 +658,7 @@ const Home: React.FC<any> = (props: any) => {
 													{widgetData?.isDirectReportees && (
 														<DashboardPillerBox
 															icon={<DirectReportColorIcon />}
-															mainHead={t('directReportPending')}
+															mainHead={t('teamAssessmentText')}
 															subHead={''} //t('performanceAssessment')
 															description={''}
 															bgColor={'white-color'}
@@ -507,7 +704,7 @@ const Home: React.FC<any> = (props: any) => {
 													{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
 														<DashboardPillerBox
 															icon={<DirectReportColorIcon />}
-															mainHead={t('directReportPending')}
+															mainHead={t('teamAssessmentText')}
 															subHead={''} //t('performanceAssessment')
 															description={''}
 															bgColor={'white-color'}
@@ -521,7 +718,7 @@ const Home: React.FC<any> = (props: any) => {
 													)}
 												</>
 											)}
-										</Box>
+										</Box> */}
 									</Box>
 								)}
 

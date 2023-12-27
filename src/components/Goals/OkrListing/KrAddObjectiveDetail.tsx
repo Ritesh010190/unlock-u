@@ -8,16 +8,11 @@ import { getMonthDate } from '../../../config/utils';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 
 export const KrAddObjectiveDetail: React.FC<any> = (props) => {
-	const { standAloneKRDetail, goalList, selectedGoalDetail, onHandleSelectGoal, onHandleCreateGoalWithKR } = props;
+	const { t, standAloneKRDetail, goalList, selectedGoalDetail, onHandleSelectGoal, onHandleCreateGoalWithKR } = props;
 	const { okr } = standAloneKRDetail;
 	const keyData = clone(okr);
 
-	const filterGoal =
-		goalList &&
-		clone(goalList).filter(
-			(goal: any) =>
-				goal.assignmentTypeId !== 1
-		);
+	const filterGoal = goalList && clone(goalList).filter((goal: any) => goal.assignmentTypeId !== 1);
 
 	return (
 		<Box className='okr-drawer-content'>
@@ -72,8 +67,8 @@ export const KrAddObjectiveDetail: React.FC<any> = (props) => {
 						<OKRButton
 							className='create-obj-btn'
 							icon={<AddIconSvg />}
-							text={'Create New Objective to associate with.'}
-							title={'Align with Goal or Create new'}
+							text={t('createNewObjAssociateWith')}
+							title={t('alignWithGoal')}
 							handleClick={(event: any) => onHandleCreateGoalWithKR(event, keyData)}
 						/>
 					</Box>

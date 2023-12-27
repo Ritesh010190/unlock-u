@@ -6,6 +6,7 @@ import {
 	confidenceIcon,
 	getCurrentUserDetails,
 	getOkrProgressDetails,
+	getPercentageUpperValue,
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserName,
@@ -79,7 +80,7 @@ const CustomNodeContent = (props: any) => {
 
 	const getProgressColor = (krData: any) => {
 		const { color } = getOkrProgressDetails({
-			value: krData.krScore,
+			value: krData.realScore,
 			dueDate: krData.dueDate,
 		});
 		return color;
@@ -266,7 +267,7 @@ const CustomNodeContent = (props: any) => {
 						<Box className='kr-col3'>
 							<Box className='progress-value'>
 								<Typography variant='body2' style={{ color: getProgressColor(krData) }}>
-									{krData.krScore || 0}%
+									{getPercentageUpperValue(krData.realScore || 0)}%
 								</Typography>
 							</Box>
 						</Box>

@@ -16,6 +16,13 @@ import {
 	PERFORMANCE_ROLE_DETAIL,
 	IS_NEW_PERFORMANCE_ROLE,
 	USER_DEPARTMENT_LIST,
+	QUESTION_TYPE_MASTER,
+	ADD_UPDATE_SCALE,
+	MANAGE_SCALE_LIST,
+	PERFORMANCE_TAB_COUNT,
+	DELETE_MANAGE_SCALE,
+	UPDATE_MANAGE_SCALE_STATUS,
+	ADMIN_PREVIEW_FORM,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -33,6 +40,8 @@ export const publishPerformanceCycleAPI = (data, queryParams) =>
 export const performanceCycleCycleAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_CYCLE}`, data);
 export const performanceCycleActiveCycleAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_ACTIVE_CYCLE}`, data);
 export const isNewPerformanceRoleAPI = (data) => getRequest(`${IS_NEW_PERFORMANCE_ROLE}?${data}`, data);
+export const performPreviewForm = (data) => getRequest(`${ADMIN_PREVIEW_FORM}?${data}`, data);
+
 
 export const ratingFormListAPI = (data) => postRequest(`${RATING_FORM_LIST}`, data);
 export const cycleDateOverlapAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_OVERLAP}?${data}`, data);
@@ -40,3 +49,13 @@ export const ratingFormCreateAPI = (data) => postRequest(`${RATING_FORM}`, data)
 export const ratingFormUpdateAPI = (data) => putRequest(`${RATING_FORM}`, data);
 export const ratingFormDeleteAPI = (data) => deleteRequest(`${RATING_FORM}?${data}`, data);
 export const ratingFormDetailsDeleteAPI = (data) => deleteRequest(`${RATING_FORM_DETAILS}`, data);
+
+// Manage Scale
+export const getQuestionTypeMasterDataAPI = (data) => getRequest(`${QUESTION_TYPE_MASTER}`, data);
+export const getManageScaleListAPI = (data) => postRequest(`${MANAGE_SCALE_LIST}`, data);
+export const addScaleDetailsAPI = (data) => postRequest(`${ADD_UPDATE_SCALE}`, data);
+export const updateScaleDetailsAPI = (data) => putRequest(`${ADD_UPDATE_SCALE}`, data);
+export const getPerformanceTabCountAPI = (data) => getRequest(PERFORMANCE_TAB_COUNT, data);
+export const updateManageScaleStatusAPI = (data, queryParams) =>
+	putRequest(`${UPDATE_MANAGE_SCALE_STATUS}?${queryParams}`, data);
+export const deleteManageScaleAPI = (data) => deleteRequest(`${DELETE_MANAGE_SCALE}?${data}`, data);

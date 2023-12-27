@@ -4,7 +4,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { TimeIcon } from '../../config/svg/CommonSvgIcon';
 import { BackArrow, GreyLogo, Logo } from '../../config/svg/GlobalSvg';
-import { getUserDetails, openPost, unlockEncryptString } from '../../config/utils';
+import { getLearningUUrl, getServerUrl, getUserDetails, openPost, unlockEncryptString } from '../../config/utils';
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
@@ -42,7 +42,8 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		data.append('wsrestformat', 'json');
 		data.append('username', loginUser.emailId);
 		// data.append('typeflag', 0);
-		fetch(UnlockUServer, {
+		const finalUrl = UnlockUServer ? UnlockUServer : getServerUrl() || '';
+		fetch(finalUrl, {
 			body: data,
 			method: 'post',
 		})
@@ -96,8 +97,9 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		const course_accesslink = unlockEncryptString(encodeURI(courseLink));
 		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&course_link=${course_accesslink}`;
 		const params: any = [];
+		const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 		params['requestParams'] = payloadToSend;
-		openPost(LEARNINGU, params);
+		openPost(finalUrl, params);
 	};
 	const handleNavigateToUnlockU = () => {
 		let username = unlockEncryptString(tenantData.userEmail);
@@ -111,9 +113,9 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 
 		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&action=${action}`;
 		const params: any = [];
-
+		const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 		params['requestParams'] = payloadToSend;
-		openPost(LEARNINGU, params);
+		openPost(finalUrl, params);
 	};
 
 	return (

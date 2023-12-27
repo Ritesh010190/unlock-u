@@ -33,7 +33,13 @@ import {
 	RECOGNIZE,
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
-import { OrgReportsIcon, Perform360Icon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
+import {
+	OrgReportsIcon,
+	Perform360Icon,
+	ReportsIcon,
+	TeamReportsIcon,
+	TeamUserIcon,
+} from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -58,6 +64,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 	const userDetail = getUserDetails();
+	const [menuOpen, setMenuOpen] = React.useState('');
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string, typeForSO?: any) => {
 		if (okrCreationInProgress) {
@@ -359,9 +366,18 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnTooltip={t('performanceLabel')}
 							btnId={'perform-link'}
 							isActive={props.currentRoute === PERFORM}
+							menuOpen={menuOpen}
+							setMenuOpen={setMenuOpen}
 							btnText={
 								<Badge
-									invisible={performanceAlert && !performanceAlert?.isAlert}
+									invisible={
+										(performanceAlert &&
+											!performanceAlert?.isManagerAssessmentAlert &&
+											!performanceAlert?.isSelfAssessmentAlert &&
+											!performanceAlert?.isThreeSixtyAssessmentAlert) ||
+										props.currentRoute === PERFORM ||
+										menuOpen === 'perform-link'
+									}
 									variant='dot'
 									className='dot-bubble'
 									overlap='circular'
@@ -377,12 +393,15 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<SelfReviewIcon />
 
 										<Typography variant='h5'>{t('myAssessment')}</Typography>
-										<Badge
-											invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-											variant='dot'
-											className='dot-bubble'
-											overlap='circular'
-										></Badge>
+										{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 0) ||
+											props.currentRoute !== PERFORM) && (
+											<Badge
+												invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+												variant='dot'
+												className='dot-bubble'
+												overlap='circular'
+											></Badge>
+										)}
 									</ListItem>
 									{props?.userDetail?.directReports && (
 										<ListItem
@@ -390,14 +409,18 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
 											onClick={(e) => handleMenuClick(e, 1, PERFORM)}
 										>
-											<TeamReviewIcon />
+											<TeamUserIcon />
+
 											<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
-											<Badge
-												invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-												variant='dot'
-												className='dot-bubble'
-												overlap='circular'
-											></Badge>
+											{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 1) ||
+												props.currentRoute !== PERFORM) && (
+												<Badge
+													invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
+													variant='dot'
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
+											)}
 										</ListItem>
 									)}
 									<ListItem
@@ -410,6 +433,15 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											variant='h5'
 											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
 										></Typography>
+										{/*((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 2) ||
+											props.currentRoute !== PERFORM) && (
+											<Badge
+												invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
+												variant='dot'
+												className='dot-bubble'
+												overlap='circular'
+											></Badge>
+											)*/}
 									</ListItem>
 								</List>
 							}

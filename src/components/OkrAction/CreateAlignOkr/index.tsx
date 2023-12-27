@@ -15,7 +15,7 @@ import {
 import { AddIconSvg, GenerateOKRColorIcon } from '../../../config/svg/CommonSvg';
 import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
-import { USER_VIEW, HOME } from '../../../config/app-url';
+import { USER_VIEW, HOME, TEAM_VIEW } from '../../../config/app-url';
 import { removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle, GAevent, isTrialVersion } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
@@ -71,14 +71,18 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				props.resetOkr();
 				props.history.push(USER_VIEW);
 				props.updateRoute(USER_VIEW);
-			} else {
-				if (selected[0]?.searchType && selected[0]?.searchType === 2) {
-					setLocalStorageItem('currentSearchedTeam', JSON.stringify(selected[0]));
-					setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
-					setLocalStorageItem('currentSearchedTeamData', JSON.stringify(selected[0]));
-					props.resetOkr();
-					props.history.push(HOME);
-					props.updateRoute(HOME);
+				} else {
+					if (selected[0]?.searchType && selected[0]?.searchType === 2) {
+						setLocalStorageItem('currentOrganisation', JSON.stringify(selected[0]));
+						setLocalStorageItem(
+							'backUrl',
+							JSON.stringify({
+								url: HOME,
+							})
+			      );
+						props.resetOkr();
+						props.history.push(TEAM_VIEW);
+						props.updateRoute(TEAM_VIEW);
 				} else {
 					setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
 					props.resetOkr();
