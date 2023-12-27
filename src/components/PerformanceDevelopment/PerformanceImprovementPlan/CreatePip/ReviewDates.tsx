@@ -23,7 +23,7 @@ export const ReviewDates = (props: any) => {
 		performanceImprovementPlanReviewDateId: Enums.ZERO,
 		reviewDate: null, // formatDate(new Date())
 		reviewerIds: [userDetail?.employeeId || Enums.ZERO], // [1, 2, 3]
-		reviewerDetails: [{ ...userDetail, isCreator: true }],
+		performanceImprovementPlanReviewers: [{ ...userDetail, isCreator: true }],
 		reviewDateRange: null,
 	};
 	const [addReviewerAnchorEl, setAddReviewerAnchorEl] = useState<HTMLElement | null>(null);
@@ -78,17 +78,17 @@ export const ReviewDates = (props: any) => {
 			const selectedUserDetails = selected[0];
 			let updatedReviewDateDetails = reviewDateDetails?.length ? [...reviewDateDetails] : [];
 			const contributors: any =
-				updatedReviewDateDetails[selectedReviewItemIndex]?.reviewerDetails &&
-				updatedReviewDateDetails[selectedReviewItemIndex]?.reviewerDetails?.length
-					? updatedReviewDateDetails[selectedReviewItemIndex]?.reviewerDetails
+				updatedReviewDateDetails[selectedReviewItemIndex]?.performanceImprovementPlanReviewers &&
+				updatedReviewDateDetails[selectedReviewItemIndex]?.performanceImprovementPlanReviewers?.length
+					? updatedReviewDateDetails[selectedReviewItemIndex]?.performanceImprovementPlanReviewers
 					: [];
 			const isExist =
 				contributors && contributors.length
 					? contributors.find((item: any) => item.employeeId === selectedUserDetails.employeeId)
 					: null;
 			if (!isExist) {
-				updatedReviewDateDetails[selectedReviewItemIndex].reviewerDetails = [
-					...updatedReviewDateDetails[selectedReviewItemIndex].reviewerDetails,
+				updatedReviewDateDetails[selectedReviewItemIndex].performanceImprovementPlanReviewers = [
+					...updatedReviewDateDetails[selectedReviewItemIndex].performanceImprovementPlanReviewers,
 					{ ...selectedUserDetails },
 				];
 				updatedReviewDateDetails[selectedReviewItemIndex].reviewerIds = [
@@ -160,8 +160,10 @@ export const ReviewDates = (props: any) => {
 			<Box className='review-date-area'>
 				{reviewDateDetails && reviewDateDetails?.length ? (
 					reviewDateDetails?.map((reviewDetail: any, indexVal: number) => {
-						const reviewerList = reviewDetail?.reviewerDetails?.filter((rec: any) => !rec?.isCreator);
-						const creatorDetail = reviewDetail?.reviewerDetails?.find((rec: any) => rec?.isCreator);
+						const reviewerList = reviewDetail?.performanceImprovementPlanReviewers?.filter(
+							(rec: any) => !rec?.isCreator
+						);
+						const creatorDetail = reviewDetail?.performanceImprovementPlanReviewers?.find((rec: any) => rec?.isCreator);
 
 						return (
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`}>

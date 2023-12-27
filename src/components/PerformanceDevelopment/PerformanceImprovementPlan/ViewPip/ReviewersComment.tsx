@@ -18,6 +18,7 @@ import CkEditor from '../../../Common/CkEditor/CkEditor';
 
 export const ReviewersComment = (props: any) => {
 	const {
+		pipDetails,
 		reviewDateDetails,
 		userDetails,
 		showMsg,
@@ -303,39 +304,43 @@ export const ReviewersComment = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='reviewers-post-comment'>
-					<Box className='reviewers-comment-top'>
-						<Box className='user-info'>
-							<Box className='user-img'>
-								{/* <Avatar className='avatar-default'>DF</Avatar> */}
-								{userDetails ? (
-									<Tooltip arrow title={`${userDetails?.firstName || ''} ${userDetails?.lastName || ''}`}>
-										{userDetails?.imagePath ? (
-											<Avatar className='avatar-default' src={userDetails.imagePath} />
-										) : (
-											<Avatar className={'avatar-default'}>
-												{getUserName({
-													firstName: userDetails?.firstName || '',
-													lastName: userDetails?.lastName || '',
-													fullName: userDetails?.fullName || '',
-												})}
-											</Avatar>
-										)}
-									</Tooltip>
-								) : (
-									<></>
-								)}
+					{userDetails?.employeeId !== pipDetails?.nomineeDetails?.employeeId ? (
+						<Box className='reviewers-comment-top'>
+							<Box className='user-info'>
+								<Box className='user-img'>
+									{/* <Avatar className='avatar-default'>DF</Avatar> */}
+									{userDetails ? (
+										<Tooltip arrow title={`${userDetails?.firstName || ''} ${userDetails?.lastName || ''}`}>
+											{userDetails?.imagePath ? (
+												<Avatar className='avatar-default' src={userDetails.imagePath} />
+											) : (
+												<Avatar className={'avatar-default'}>
+													{getUserName({
+														firstName: userDetails?.firstName || '',
+														lastName: userDetails?.lastName || '',
+														fullName: userDetails?.fullName || '',
+													})}
+												</Avatar>
+											)}
+										</Tooltip>
+									) : (
+										<></>
+									)}
+								</Box>
 							</Box>
+							<ReviewerCommentForm
+								loader={loader}
+								reviewFormData={reviewFormData}
+								handleChangeCommentValue={handleChangeCommentValue}
+								handleCancelCommentClick={handleCancelCommentClick}
+								handleSubmitCommentClick={(e: any) => handleSubmitCommentClick(e, reviewFormData, 'Add')}
+								showEditor={showEditor}
+								setShowEditor={setShowEditor}
+							/>
 						</Box>
-						<ReviewerCommentForm
-							loader={loader}
-							reviewFormData={reviewFormData}
-							handleChangeCommentValue={handleChangeCommentValue}
-							handleCancelCommentClick={handleCancelCommentClick}
-							handleSubmitCommentClick={(e: any) => handleSubmitCommentClick(e, reviewFormData, 'Add')}
-							showEditor={showEditor}
-							setShowEditor={setShowEditor}
-						/>
-					</Box>
+					) : (
+						<></>
+					)}
 					<Box className='reviewers-post-comment-list'>
 						{reviewDateDetails?.commentCount ? (
 							<Typography variant='h6' className='cmt-count'>
@@ -387,13 +392,23 @@ export const ReviewersComment = (props: any) => {
 															{...props}
 															children={
 																<>
-																	<ListItem onClick={(e: any) => handleEditCommentClick(e, comment)}>
+																	<ListItem
+																		onClick={(e: any) => {
+																			handleClose();
+																			handleEditCommentClick(e, comment);
+																		}}
+																	>
 																		<ListItemAvatar>
 																			<EditIcon />
 																		</ListItemAvatar>
 																		<ListItemText primary={t('editLabel')} />
 																	</ListItem>
-																	<ListItem onClick={(e: any) => handleDeleteCommentClick(e, comment)}>
+																	<ListItem
+																		onClick={(e: any) => {
+																			handleClose();
+																			handleDeleteCommentClick(e, comment);
+																		}}
+																	>
 																		<ListItemAvatar>
 																			<DeleteIcon />
 																		</ListItemAvatar>

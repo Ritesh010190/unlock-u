@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, ClickAwayListener, FormLabel, List, ListItem, Typography } from '@material-ui/core';
+import { Avatar, Box, ClickAwayListener, FormLabel, List, ListItem, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -10,6 +10,7 @@ import { useDispatch } from 'react-redux';
 import { getResolveStatus, pipResolveStatus } from '../../../../action/performanceImprovementPlan';
 import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
+import { getGlobalTaskListDueDate, getTime, getUserName } from '../../../../config/utils';
 
 export const Resolve = (props: any) => {
 	const {
@@ -208,21 +209,47 @@ export const Resolve = (props: any) => {
 				</Box>
 			) : pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
 			  pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
-				<Box className='resolve-read-mode'>
-					<Box className='user-info'>
-						<Typography variant='h4' className='font-weight-normal'>
-							Natalie Smith
-						</Typography>
-						<Typography variant='h6' className='font-weight-normal'>
-							Second ago
-						</Typography>
-					</Box>
-					<Box className='long-text'>
-						Congratulations on your dedication and hard work to address the concerns raised in the feedback. Your
-						commitment to improvement has not gone unnoticed. Keep up the positive momentum, and we're confident that
-						you'll continue to excel. Your resilience and growth are truly commendable.
-					</Box>
-				</Box>
+				<>
+					{pipDetails?.resolveDetails ? (
+						<Box className='resolve-read-mode'>
+							<Box className='user-info'>
+								<Box className='user-img'>
+									{pipDetails?.resolveDetails?.imagePath ? (
+										<Avatar className='avatar-default' src={pipDetails?.resolveDetails?.imagePath} />
+									) : (
+										<Avatar className={'avatar-default'}>
+											{getUserName({
+												firstName: pipDetails?.resolveDetails?.firstName || '',
+												lastName: pipDetails?.resolveDetails?.lastName || '',
+												fullName: pipDetails?.resolveDetails?.fullName || '',
+											})}
+										</Avatar>
+									)}
+								</Box>
+								<Typography variant='h4' className='font-weight-normal'>
+									{`${pipDetails?.resolveDetails?.firstName || ''} ${pipDetails?.resolveDetails?.lastName || ''}`}
+								</Typography>
+
+								{pipDetails?.resolvedOn ? (
+									<Typography variant='h6' className='font-weight-normal'>
+										{`${getGlobalTaskListDueDate(pipDetails?.resolvedOn)} ${getTime(pipDetails?.resolvedOn)}`}
+									</Typography>
+								) : (
+									<></>
+								)}
+							</Box>
+							<Box className='long-text'>
+								<Box
+									dangerouslySetInnerHTML={{
+										__html: pipDetails?.resolveDetails?.statusComment || '',
+									}}
+								></Box>
+							</Box>
+						</Box>
+					) : (
+						<></>
+					)}
+				</>
 			) : (
 				<></>
 			)}

@@ -102,6 +102,7 @@ export const PipDetails = (props: any) => {
 							setReportingToOptions([]);
 							setEmptyRecords({ ...emptyRecords, reportingTo: false });
 						}}
+						disabled={pipFormType !== 'Add'}
 						isMulti={true}
 						customFilter={() => {}}
 						placeHolder={t('Search Nominee')}

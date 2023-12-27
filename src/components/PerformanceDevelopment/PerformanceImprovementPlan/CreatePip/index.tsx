@@ -8,6 +8,7 @@ import { RightArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { PipTaskDetails } from './PipTaskDetails';
+import { Enums } from '../../../../config/enums';
 
 export const CreatePip = (props: any) => {
 	const {
@@ -133,19 +134,23 @@ export const CreatePip = (props: any) => {
 					/>
 				</Box>
 				<Box>
-					<OKRButton
-						className={'btn-link'}
-						id='pip_create_saveAsDraft_form'
-						text={t('saveDraft')}
-						disabled={loader}
-						handleClick={handleSaveAsDraftPIPForm}
-					/>
+					{pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE || pipFormType === 'Add' ? (
+						<OKRButton
+							className={'btn-link'}
+							id='pip_create_saveAsDraft_form'
+							text={t('saveDraft')}
+							disabled={loader}
+							handleClick={(e: any) => handleSaveAsDraftPIPForm(e, pipFormType)}
+						/>
+					) : (
+						<></>
+					)}
 					<OKRButton
 						className={'btn-primary'}
 						id='pip_create_submit_form'
 						text={t('Submit')}
 						disabled={loader}
-						handleClick={handleSubmitPIPForm}
+						handleClick={(e: any) => handleSubmitPIPForm(e, pipFormType)}
 					/>
 				</Box>
 			</Box>

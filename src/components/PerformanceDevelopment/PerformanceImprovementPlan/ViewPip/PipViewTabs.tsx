@@ -297,6 +297,7 @@ export const PipViewTabs = (props: any) => {
 				{select1on1Tab === Enums.TWO && (
 					<>
 						<ReviewersComment
+							pipDetails={pipDetails}
 							reviewDateDetails={reviewDateDetails}
 							showMsg={showMsg}
 							selectedReviewDateData={selectedReviewDateData}
