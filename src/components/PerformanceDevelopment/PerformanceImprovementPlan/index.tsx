@@ -19,6 +19,7 @@ import {
 	getPipListingData,
 	getPipListingFilter,
 	reloadPIPList,
+	updatePIPPlan,
 } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { getOkrMasterData } from '../../../action/myGoal';
@@ -66,7 +67,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 
 	const [expanded, setExpanded] = useState<any>([1]);
-	const [openCreatePipForm, setOpenCreatePipForm] = useState<boolean>(false);
+	const [openCreatePipForm, setOpenCreatePipForm] = useState<any>({
+		open: false,
+		pipFormEditDetails: null,
+	});
 	const [openViewPipForm, setOpenViewPipForm] = useState<any>({
 		open: false,
 		pipItem: null,
@@ -187,13 +191,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 		}, 100);
 	};
-	const handleSaveAsDraftPIPForm = async (e: any) => {
+	const handleSaveAsDraftPIPForm = async (e: any, formType: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
 			setLoader(true);
 			if (checkPIPFormValidation(Enums.ONE)) {
-				handleSavePIPFormAPICall(Enums.ONE);
+				handleSavePIPFormAPICall(Enums.ONE, formType);
 			} else {
 				setLoader(false);
 			}
@@ -202,14 +206,14 @@ export const PerformanceImprovementPlan = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const handleSubmitPIPForm = async (e: any) => {
+	const handleSubmitPIPForm = async (e: any, formType: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
 			setLoader(true);
 			if (checkPIPFormValidation(Enums.TWO)) {
 				// if (assessmentFormDetails && assessmentFormDetails?.length) {
-				handleSavePIPFormAPICall(Enums.TWO);
+				handleSavePIPFormAPICall(Enums.TWO, formType);
 				// } else {
 				// 	setLoader(false);
 				// }
@@ -344,7 +348,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			return isFormValidated;
 		}
 	};
-	const handleSavePIPFormAPICall = async (status: any) => {
+	const handleSavePIPFormAPICall = async (status: any, formType: any) => {
 		try {
 			setLoader(true);
 			if (pipFormDetails) {
@@ -389,7 +393,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 						: [];
 				updatedPipFormDetails.performanceImprovementPlanStatusId = status || Enums.ONE;
 				const requestPayload = { ...updatedPipFormDetails };
-				const response: any = await dispatch(createPIPPlan(requestPayload));
+				let response: any = null;
+				if (formType === 'Add') {
+					response = await dispatch(createPIPPlan(requestPayload));
+				} else if (formType === 'Edit') {
+					response = await dispatch(updatePIPPlan(requestPayload));
+				}
+
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					// const { messageList } = response?.data || {};
 					// const keys = messageList ? Object.keys(messageList) : [];
@@ -403,7 +413,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					// );
 					setPIPFormDetails(defaultPIPFormDetails);
 					setLoader(false);
-					handleBackToListClick('Add');
+					handleBackToListClick(formType);
 					window.scrollTo(0, 0);
 				} else {
 					const { messageList } = response?.data || {};
@@ -463,10 +473,21 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 
 	const handleCreatePIPClick = (e: any) => {
-		setOpenCreatePipForm(true);
+		setOpenCreatePipForm({
+			open: true,
+			pipFormEditDetails: null,
+		});
+		setOpenViewPipForm({
+			open: false,
+			pipItem: null,
+		});
 	};
 	const handleBackToListClick = (formType: string) => {
-		setOpenCreatePipForm(false);
+		setPIPFormDetails(defaultPIPFormDetails);
+		setOpenCreatePipForm({
+			open: false,
+			pipFormEditDetails: null,
+		});
 		setOpenViewPipForm({
 			open: false,
 			pipItem: null,
@@ -608,6 +629,55 @@ export const PerformanceImprovementPlan = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleEditPip = (event: any, pipItem: any, pipFormType: string) => {
+		try {
+			const defaultPipEditInfo = {
+				nomineeId: pipItem?.nomineeDetails?.employeeId || Enums.ZERO,
+				nomineeInfo: pipItem?.nomineeDetails
+					? [
+							{
+								...pipItem?.nomineeDetails,
+								label: `${pipItem?.nomineeDetails?.firstName || ''} ${pipItem?.nomineeDetails?.lastName || ''}`,
+								value: pipItem?.nomineeDetails?.employeeId || Enums.ZERO,
+								secondaryText: pipItem?.nomineeDetails?.designation || '',
+							},
+					  ]
+					: null, // for local use
+				title: pipItem?.title || '',
+				summary: pipItem?.summary || '',
+				timeframeStartDate: pipItem?.timeframeStartDate || '',
+				timeframeEndDate: pipItem?.timeframeEndDate || '',
+				areaOfImprovements: pipItem?.areaOfImprovements || '',
+				performanceImprovementPlanStatusId: pipItem?.performanceImprovementPlanStatusId || Enums.ONE,
+				feedbackIds: [],
+				performanceImprovementPlanReviewDates:
+					pipItem?.performanceImprovementPlanReviewDates?.map((item: any) => {
+						const data = { ...item };
+						let ids: any[] = [];
+						data?.performanceImprovementPlanReviewers.forEach((it: any) => {
+							ids.push(it?.reviewerId || 0);
+						});
+						data.reviewerIds = ids;
+						return data;
+					}) || [],
+				documents: pipItem?.documents || [],
+				tasks: [],
+			};
+			// console.log(pipItem, pipFormType, defaultPipEditInfo);
+			setAllTaskList(null);
+			setPIPFormDetails(defaultPipEditInfo);
+			setOpenCreatePipForm({
+				open: true,
+				pipFormEditDetails: defaultPipEditInfo,
+			});
+			setOpenViewPipForm({
+				open: false,
+				pipItem: null,
+			});
+		} catch (error) {
+			console.log(error);
+		}
+	};
 	const handleDeletePip = (event: any, pipItem: any, pipFormType: string) => {
 		setModalProps({
 			open: true,
@@ -708,7 +778,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	return (
 		<>
 			<Box className='pip-area'>
-				{openCreatePipForm && !openViewPipForm?.open ? (
+				{openCreatePipForm?.open && !openViewPipForm?.open ? (
 					<Box className='pip-header-area'>
 						<Box className='pip-header-left'>
 							<Box className='back-to-main'>
@@ -725,7 +795,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				) : (
 					<></>
 				)}
-				{openCreatePipForm || openViewPipForm?.open ? (
+				{openCreatePipForm?.open || openViewPipForm?.open ? (
 					<></>
 				) : (
 					<Box className='pip-header-area'>
@@ -758,10 +828,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 					</Box>
 				)}
 				<Box className='pip-content-area'>
-					{openCreatePipForm && !openViewPipForm?.open ? (
+					{openCreatePipForm?.open && !openViewPipForm?.open ? (
 						<div ref={ref}>
 							<CreatePip
-								pipFormType={'Add'}
+								pipFormType={openCreatePipForm?.pipFormEditDetails ? 'Edit' : 'Add'}
 								loader={loader}
 								setLoader={setLoader}
 								expanded={expanded}
@@ -781,7 +851,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						</div>
 					) : (
 						<>
-							{!openCreatePipForm && openViewPipForm?.open ? (
+							{!openCreatePipForm?.open && openViewPipForm?.open ? (
 								<ViewPip
 									pipFormType={'View'}
 									loader={loader}
@@ -791,6 +861,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									isUserHavePIPPermission={isUserHavePIPPermission}
 									isUserHavePIPEditPermission={isUserHavePIPEditPermission}
 									handleDeletePip={handleDeletePip}
+									handleEditPip={handleEditPip}
 									handleOneOnOneClick={handleOneOnOneClick}
 									userDetails={userDetails}
 									allTaskList={allTaskList}

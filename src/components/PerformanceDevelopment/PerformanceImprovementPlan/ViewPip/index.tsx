@@ -54,6 +54,7 @@ export const ViewPip = (props: any) => {
 		isUserHavePIPPermission,
 		isUserHavePIPEditPermission,
 		handleDeletePip,
+		handleEditPip,
 		handleOneOnOneClick,
 		userDetails,
 		allTaskList,
@@ -272,21 +273,30 @@ export const ViewPip = (props: any) => {
 							{...props}
 							children={
 								<>
-									<ListItem id={`edit-user-`}>
+									<ListItem
+										id='edit_pip_details'
+										onClick={(event: any) => {
+											handleClose();
+											handleEditPip(event, pipDetails, pipFormType);
+										}}
+									>
 										<ListItemAvatar>
 											<EditIcon />
 										</ListItemAvatar>
 										<ListItemText primary={t('editLabel')} />
 									</ListItem>
 
-									<ListItem id={`delete-user-`}>
+									<ListItem
+										id='delete_pip_details'
+										onClick={(event: any) => {
+											handleClose();
+											handleDeletePip(event, pipDetails, pipFormType);
+										}}
+									>
 										<ListItemAvatar>
 											<DeleteIcon />
 										</ListItemAvatar>
-										<ListItemText
-											primary={t('delete')}
-											onClick={(event: any) => handleDeletePip(event, pipDetails, pipFormType)}
-										/>
+										<ListItemText primary={t('delete')} />
 									</ListItem>
 								</>
 							}
