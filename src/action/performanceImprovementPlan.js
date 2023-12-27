@@ -14,7 +14,13 @@ import {
 	updatePIPPlanAPI,
 	getResolveStatusAPI,
 } from '../services/performanceImprovementPlan';
-import { RELOAD_PIP_LIST } from '../action/actionTypes';
+import {
+	RELOAD_PIP_LIST,
+	GET_PIP_LISTING_FILTER_PENDING,
+	GET_PIP_LISTING_FILTER_SUCCESS,
+	GET_PIP_LISTING_FILTER_FAILED,
+	SET_PIP_FILTERS_LIST,
+} from '../action/actionTypes';
 export const getPIPNomineeSearch = (data) => {
 	return () => {
 		return getPIPNomineeSearchAPI(data);
@@ -93,5 +99,39 @@ export const updatePIPPlan = (data) => {
 export const getResolveStatus = (data) => {
 	return () => {
 		return getResolveStatusAPI(data);
+	};
+};
+const fetchPipFilterPending = () => ({
+	type: GET_PIP_LISTING_FILTER_PENDING,
+});
+const fetchPipFilterCompleted = (payload) => ({
+	type: GET_PIP_LISTING_FILTER_SUCCESS,
+	payload,
+});
+const fetchPipFilterFailed = (error) => ({
+	type: GET_PIP_LISTING_FILTER_FAILED,
+	error,
+});
+export const getPipListingFilter = (data) => {
+	return (dispatch) => {
+		dispatch(fetchPipFilterPending());
+		return getResolveStatusAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchPipFilterCompleted(response.data));
+				} else {
+					dispatch(fetchPipFilterFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchPipFilterFailed(error));
+			});
+	};
+};
+
+export const setPipFiltersList = (reload = []) => {
+	return {
+		type: SET_PIP_FILTERS_LIST,
+		payload: reload,
 	};
 };
