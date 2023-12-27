@@ -87,6 +87,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [performanceOthersImprovementList, setPerformanceOthersImprovementList] = useState<any>(null);
 	const [performanceImprovementPlanPermission, setPerformanceImprovementPlanPermission] = useState<any>(null);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
+	const [isExtendTimeFrameClicked, setIsExtendTimeFrameClicked] = useState<boolean>(false);
 
 	useEffect(() => {
 		dispatch(reloadPIPList(true));
@@ -362,6 +363,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 				delete updatedPipFormDetails.areaOfImprovementsError;
 				delete updatedPipFormDetails.nomineeInfo;
 				delete updatedPipFormDetails.reviewDatesError;
+
+				delete updatedPipFormDetails.historyTimeframeStartDate;
+				delete updatedPipFormDetails.historyTimeframeEndDate;
+				delete updatedPipFormDetails.isTimeFrameChanged;
+
 				updatedPipFormDetails.performanceImprovementPlanReviewDates =
 					updatedPipFormDetails?.performanceImprovementPlanReviewDates?.map((rec: any) => {
 						const data = { ...rec };
@@ -485,6 +491,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		});
 	};
 	const handleBackToListClick = (formType: string) => {
+		setIsExtendTimeFrameClicked(false);
 		setPIPFormDetails(defaultPIPFormDetails);
 		setOpenCreatePipForm({
 			open: false,
@@ -588,8 +595,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleEditPip = (event: any, pipItem: any, pipFormType: string) => {
+	const handleEditPip = (event: any, pipItem: any, pipFormType: string, isTimeFrameExtendClick: boolean) => {
 		try {
+			setLoader(true);
 			const defaultPipEditInfo = {
 				nomineeId: pipItem?.nomineeDetails?.employeeId || Enums.ZERO,
 				nomineeInfo: pipItem?.nomineeDetails
@@ -606,6 +614,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				summary: pipItem?.summary || '',
 				timeframeStartDate: pipItem?.timeframeStartDate || '',
 				timeframeEndDate: pipItem?.timeframeEndDate || '',
+				historyTimeframeStartDate: pipItem?.timeframeStartDate || '',
+				historyTimeframeEndDate: pipItem?.timeframeEndDate || '',
 				areaOfImprovements: pipItem?.areaOfImprovements || '',
 				performanceImprovementPlanStatusId: pipItem?.performanceImprovementPlanStatusId || Enums.ONE,
 				feedbackIds: [],
@@ -624,6 +634,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			};
 			// console.log(pipItem, pipFormType, defaultPipEditInfo);
 			setAllTaskList(null);
+			setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
 			setPIPFormDetails(defaultPipEditInfo);
 			setOpenCreatePipForm({
 				open: true,
@@ -633,8 +644,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				open: false,
 				pipItem: null,
 			});
+			setLoader(false);
 		} catch (error) {
 			console.log(error);
+			setLoader(false);
 		}
 	};
 	const handleDeletePip = (event: any, pipItem: any, pipFormType: string) => {
@@ -802,6 +815,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 								handleSubmitPIPForm={handleSubmitPIPForm}
 								allTaskList={allTaskList}
 								setAllTaskList={setAllTaskList}
+								isExtendTimeFrameClicked={isExtendTimeFrameClicked}
+								scrollTo={scrollTo}
 							/>
 						</div>
 					) : (
