@@ -467,10 +467,7 @@ export const TeamsAssessment = (props: any) => {
 		setShowAssessment(true);
 		setIsFinalRating(finalRating);
 		dispatch(setTeamUserDataCompleted(user));
-		if (
-			finalRating ||
-			(user?.isManagerAssessmentCompleted && user?.isSelfAssessmentCompleted)
-		) {
+		if (finalRating || (user?.isManagerAssessmentCompleted && user?.isSelfAssessmentCompleted)) {
 			fetchFinalAssessment(user?.employeeId);
 		}
 	};
@@ -596,7 +593,6 @@ export const TeamsAssessment = (props: any) => {
 						getTeamAssessList={getTeamAssessList}
 						selectedUserAssessment={selectedUserAssessment}
 						setSelectedUserAssessment={setSelectedUserAssessment}
-
 						managerRatingDateExceeded={managerRatingDateExceeded}
 						handleSnapshot={handleSnapshot}
 						getSelfAssessmentDetails={getSelfAssessmentDetails}
@@ -1162,7 +1158,9 @@ export const TeamsAssessment = (props: any) => {
 																	<TableCell className='user-col5 col-small'>
 																		<Box className='cell-wrap'>
 																			{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen ? (
-																				user.isManagerAssessmentCompleted && (user.isSelfAssessmentCompleted || !teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible) ? (
+																				user.isManagerAssessmentCompleted &&
+																				(user.isSelfAssessmentCompleted ||
+																					!teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible) ? (
 																					user.finalRatingId <= 0 ? (
 																						<Box className='text-wrap-box'>
 																							{/* <Box className='btn-wrap-box '>
@@ -1205,7 +1203,9 @@ export const TeamsAssessment = (props: any) => {
 																							onClick={(e) => teamTakeAssessment(e, user, true)}
 																						>
 																							<Box className='btn-wrap-box '>
-																								<Typography className='cursor-pointer clickable-text'>{user.finalScore} </Typography>
+																								<Typography className='cursor-pointer clickable-text'>
+																									{user.finalScore}{' '}
+																								</Typography>
 																							</Box>
 																							<Box className='btn-wrap-box '>
 																								<span className='short-text'>{user.finalRating}</span>
@@ -1279,15 +1279,17 @@ export const TeamsAssessment = (props: any) => {
 																	{t('Due dates for assessments')}:
 																</Typography>
 																<Box className='note-list'>
-																	{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible &&<Typography variant='h6' className='font-weight-normal'>
-																		{t('selfLabel')}
-																		<span className='dash'> - </span>
-																		{`${getMonthDateYear(
-																			teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate
-																		)} to ${getMonthDateYear(
-																			teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate
-																		)}`}
-																	</Typography>}
+																	{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
+																		<Typography variant='h6' className='font-weight-normal'>
+																			{t('selfLabel')}
+																			<span className='dash'> - </span>
+																			{`${getMonthDateYear(
+																				teamAssessmentResponse?.myTeamsAssessment?.selfRatingStartDate
+																			)} to ${getMonthDateYear(
+																				teamAssessmentResponse?.myTeamsAssessment?.selfRatingEndDate
+																			)}`}
+																		</Typography>
+																	)}
 																	<Typography variant='h6' className='font-weight-normal'>
 																		{t('managerLabel')}
 																		<span className='dash'> - </span>
@@ -1297,22 +1299,24 @@ export const TeamsAssessment = (props: any) => {
 																			teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate
 																		)}`}
 																	</Typography>
-																	{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible &&<Typography variant='h6' className='font-weight-normal'>
-																		<Typography
-																			component={'span'}
-																			variant='h6'
-																			className='font-weight-normal'
-																			dangerouslySetInnerHTML={{
-																				__html: t('threeSixty'),
-																			}}
-																		></Typography>
-																		<span className='dash'> - </span>
-																		{`${getMonthDateYear(
-																			teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate
-																		)} to ${getMonthDateYear(
-																			teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate
-																		)}`}
-																	</Typography>}
+																	{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible && (
+																		<Typography variant='h6' className='font-weight-normal'>
+																			<Typography
+																				component={'span'}
+																				variant='h6'
+																				className='font-weight-normal'
+																				dangerouslySetInnerHTML={{
+																					__html: t('threeSixty'),
+																				}}
+																			></Typography>
+																			<span className='dash'> - </span>
+																			{`${getMonthDateYear(
+																				teamAssessmentResponse?.myTeamsAssessment?.threeSixtyStartDate
+																			)} to ${getMonthDateYear(
+																				teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate
+																			)}`}
+																		</Typography>
+																	)}
 																	<Typography variant='h6' className='font-weight-normal'>
 																		{t('FinalLabel')}
 																		<span className='dash'> - </span>
@@ -1347,6 +1351,11 @@ export const TeamsAssessment = (props: any) => {
 													<ListItem>
 														<Typography variant='h6' className='font-weight-normal'>
 															{t('threeSixtyNote2')}
+														</Typography>
+													</ListItem>
+													<ListItem>
+														<Typography variant='h6' className='font-weight-normal'>
+															{t('threeSixtyNote3')}
 														</Typography>
 													</ListItem>
 												</List>

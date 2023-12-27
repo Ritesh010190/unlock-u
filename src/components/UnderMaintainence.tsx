@@ -11,7 +11,7 @@ export const UnderMaintainence: React.FC<any> = (props) => {
 						<div>
 							<p>
 								Sorry for the inconvenience but we're performing some maintenance at the moment. If you need to you can
-								always <a href='mailto:support@unlockokr.com'>contact us</a>, otherwise we'll be back online shortly!
+								always <a href='mailto:support@unlocku.com'>contact us</a>, otherwise we'll be back online shortly!
 							</p>
 							<p>- UnlockOKR Support</p>
 						</div>
