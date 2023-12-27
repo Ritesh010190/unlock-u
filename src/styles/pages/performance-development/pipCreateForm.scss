@@ -18,6 +18,79 @@
 		> .MuiTypography-body2 {
 			color: rgba($color-primary2, 0.5);
 		}
+		.pip-header-right {
+			.pip-header-right-actions {
+				margin-right: 15px;
+				@include flex;
+				@include align-items(center);
+				.range-selector-calender {
+					margin: 0 10px;
+					position: relative;
+					display: flex;
+					align-items: center;
+					.form-control {
+						width: 150px;
+						cursor: pointer;
+						height: 32px;
+						padding: 0 10px 0 28px;
+						font-size: $font-size-h5;
+						border: 1.4px solid $color-border-tile;
+						@include border-radius(30px);
+						background-color: $color-bg-filterbtn;
+						background-image: url(../../../images/calendarSmall.svg);
+						background-repeat: no-repeat;
+						background-position: 10px center;
+						background-size: 13px;
+					}
+				}
+				.goal-okr-filter {
+					.filter-chip {
+						ul {
+							li {
+								&.clear-all {
+									margin-right: 5px;
+								}
+							}
+						}
+					}
+				}
+				.list-filter-btn,
+				.task-sorting-btn {
+					padding: 6px 8px 6px 16px;
+					font-size: $font-size-h5;
+					background: $color-bg-form;
+					border: 1.4px solid $color-border-tile;
+					@include border-radius(43px);
+					order: 2;
+					margin-right: 15px;
+					svg {
+						width: 12px;
+						height: 12px;
+						margin-right: 10px;
+					}
+					&:hover,
+					&.active {
+						background: $color-white;
+						@include default-shadow;
+					}
+					.filter-txt {
+						@include flex;
+						@include align-items(center);
+						svg {
+							margin-left: 10px;
+						}
+					}
+				}
+				.user-search {
+					.MuiInputBase-root {
+						height: 31px;
+					}
+					.user-search-chip {
+						position: static;
+					}
+				}
+			}
+		}
 	}
 	.pip-content-area {
 		.pip-details-area,

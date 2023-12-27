@@ -157,205 +157,197 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 		});
 	};
 	return (
-		<Box>
-			<Box className='task-list-head'>
-				<Box className='task-list-head-left'></Box>
-
-				<Box className='task-list-head-right'>
-					<Box className='range-selector-calender'>
-						<ReactDateRangePicker
-							type={'ContributorList'}
-							selectedCycleDetails={curCycleData || {}}
-							startDateValue={null}
-							endDateValue={null}
-							minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								dateChanged(range);
-							}}
-							isDateRangeTextFieldVisible={true}
-							isOnlyDueDateVisible={false}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.TWO}
-							selectionType={'range'}
-							selectedDateRange={selectedFilterDateRange}
-							setSelectedDateRange={setSelectedFilterDateRange}
-							placeholderText={'Select date range'}
-						/>
-						{selectedFilterDateRange ? (
-							<OKRButton
-								className='btn-circle-blue reset-btn'
-								icon={<ResetIcon />}
-								title={'Reset Dates'}
-								handleClick={(e: any) => resetCalendarDate()}
-							/>
-						) : (
-							<></>
-						)}
-					</Box>
-					<>
-						<Box className='goal-okr-filter alignment-map-filter'>
-							<OKRButton
-								className={`list-filter-btn ${openFilter ? 'active' : ''}`}
-								icon={<NewFilterIcon />}
-								text={
-									<span className='filter-txt'>
-										{t('filterLabel')}
-										{openFilter ? <UpArrowIcon /> : <DownArrowIcon />}
-									</span>
-								}
-								handleClick={handleToggleFilter}
-								id='dashboard-filter-btn'
-							/>
-							<Box className={`filter-chip `}>
-								{appliedFilter && (
-									<List>
-										{finalFilterCondition && finalFilterCondition.filterData.length > 0 ? (
-											<>
-												{finalFilterCondition.filterData.slice(0, 1).map((item: any, index: any) => (
-													<ListItem key={index}>
-														<Tooltip arrow title={item.value}>
-															<Typography variant='body2'>{item.value}</Typography>
-														</Tooltip>
-														<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
-															<CancelIcon />
-														</Button>
-													</ListItem>
-												))}
-												{finalFilterCondition.filterData.length > 1 && (
-													<ListItem className='more-filter-count'>
-														<Typography variant='body2'>+{finalFilterCondition.filterData.length - 1}</Typography>
-													</ListItem>
-												)}
-
-												<ListItem className='clear-all'>
-													<Link onClick={clearFilter}>{t('clearAll')}</Link>
-												</ListItem>
-											</>
-										) : (
-											<></>
-										)}
-									</List>
-								)}
-							</Box>
-							<Popper
-								className={`okr-filter alignmentmap-filter-list task-filter-popup ${'task-drawer-filter-popup'}`}
-								open={openFilter}
-								anchorEl={anchorEl}
-								id='filtersPopper'
-								placement={'bottom-start'}
-								modifiers={{
-									flip: {
-										enabled: false,
-									},
-								}}
-							>
-								{({ TransitionProps }) => (
-									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={handleClose}>
-											<Paper>
-												<Box className='task-filter-wrap'>
-													<Box className='task-filter-wrap-inner'>
-														{pipFiltersLabels.map((item: any) => (
-															<Box className='task-priority-filter'>
-																<Typography variant='body2'>
-																	{t('priorityLabel')}: {item.label}
-																</Typography>
-																{console.log(item)}
-																<List>
-																	{item.values.map((value: any, index: number) => {
-																		return (
-																			<ListItem key={`type-filter-date-list-${value.key}`}>
-																				<FormControlLabel
-																					control={
-																						<Checkbox
-																							icon={<BorderCheckboxIcon />}
-																							checkedIcon={<CheckedIcon />}
-																							checked={localFilterCondition[item.key].includes(value.key)}
-																							value={value.key}
-																							onChange={(e) => handleFilterChanged(item.key, value.key)}
-																							color='primary'
-																						/>
-																					}
-																					label={value.value}
-																				/>
-																			</ListItem>
-																		);
-																	})}
-																</List>
-															</Box>
-														))}
-													</Box>
-													<Box className='task-filter-actions'>
-														<OKRButton
-															className='apply-btn btn-primary'
-															text={t('applyLabel')}
-															handleClick={(e: any) => {
-																handleClose(e);
-																handleApplyFilterClick(localFilterCondition);
-															}}
-														/>
-													</Box>
-												</Box>
-											</Paper>
-										</ClickAwayListener>
-									</Grow>
-								)}
-							</Popper>
-						</Box>
-					</>
-					<Box className='user-search'>
-						<TextField
-							className='search-text-field'
-							id='user-src-field'
-							placeholder={t('searchPeople')}
-							fullWidth
-							value={searchValue}
-							onChange={(e: any) => handleInputThrottled(e.target.value)}
-							onKeyDown={(e: any) => searchClicked(e)}
-							InputProps={{
-								startAdornment: (
-									<InputAdornment position='start'>
-										<SearchIcon />
-									</InputAdornment>
-								),
-							}}
-						/>
-						{searchTextArray && (
-							<Box className='user-search-chip'>
-								<List>
-									<ListItem>
-										{searchTextArray.length > 20 ? (
-											<Tooltip title={searchTextArray} arrow>
-												<Chip
-													label={searchTextArray.substring(0, 20) + '...'}
-													onDelete={clearSearch}
-													deleteIcon={
-														<span>
-															<CrossIcon />
-														</span>
-													}
-												/>
+		<Box className='pip-header-right-actions'>
+			<Box className='range-selector-calender'>
+				<ReactDateRangePicker
+					type={'ContributorList'}
+					selectedCycleDetails={curCycleData || {}}
+					startDateValue={null}
+					endDateValue={null}
+					minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+					maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+					handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+						dateChanged(range);
+					}}
+					isDateRangeTextFieldVisible={true}
+					isOnlyDueDateVisible={false}
+					allCycleDetails={[]}
+					isCycleVisible={false}
+					isEndOfMonthVisible={false}
+					numberOfCalendars={Enums.TWO}
+					selectionType={'range'}
+					selectedDateRange={selectedFilterDateRange}
+					setSelectedDateRange={setSelectedFilterDateRange}
+					placeholderText={'Select date range'}
+				/>
+				{selectedFilterDateRange ? (
+					<OKRButton
+						className='btn-circle-blue reset-btn'
+						icon={<ResetIcon />}
+						title={'Reset Dates'}
+						handleClick={(e: any) => resetCalendarDate()}
+					/>
+				) : (
+					<></>
+				)}
+			</Box>
+			<Box className='goal-okr-filter alignment-map-filter'>
+				<OKRButton
+					className={`list-filter-btn ${openFilter ? 'active' : ''}`}
+					icon={<NewFilterIcon />}
+					text={
+						<span className='filter-txt'>
+							{t('filterLabel')}
+							{openFilter ? <UpArrowIcon /> : <DownArrowIcon />}
+						</span>
+					}
+					handleClick={handleToggleFilter}
+					id='dashboard-filter-btn'
+				/>
+				<Box className={`filter-chip `}>
+					{appliedFilter && (
+						<List>
+							{finalFilterCondition && finalFilterCondition.filterData.length > 0 ? (
+								<>
+									{finalFilterCondition.filterData.slice(0, 1).map((item: any, index: any) => (
+										<ListItem key={index}>
+											<Tooltip arrow title={item.value}>
+												<Typography variant='body2'>{item.value}</Typography>
 											</Tooltip>
-										) : (
-											<Chip
-												label={searchTextArray}
-												onDelete={clearSearch}
-												deleteIcon={
-													<span>
-														<CrossIcon />
-													</span>
-												}
-											/>
-										)}
+											<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
+												<CancelIcon />
+											</Button>
+										</ListItem>
+									))}
+									{finalFilterCondition.filterData.length > 1 && (
+										<ListItem className='more-filter-count'>
+											<Typography variant='body2'>+{finalFilterCondition.filterData.length - 1}</Typography>
+										</ListItem>
+									)}
+
+									<ListItem className='clear-all'>
+										<Link onClick={clearFilter}>{t('clearAll')}</Link>
 									</ListItem>
-								</List>
-							</Box>
-						)}
-					</Box>
+								</>
+							) : (
+								<></>
+							)}
+						</List>
+					)}
 				</Box>
+				<Popper
+					className={`okr-filter alignmentmap-filter-list task-filter-popup ${'task-drawer-filter-popup'}`}
+					open={openFilter}
+					anchorEl={anchorEl}
+					id='filtersPopper'
+					placement={'bottom-start'}
+					modifiers={{
+						flip: {
+							enabled: false,
+						},
+					}}
+				>
+					{({ TransitionProps }) => (
+						<Grow {...TransitionProps}>
+							<ClickAwayListener onClickAway={handleClose}>
+								<Paper>
+									<Box className='task-filter-wrap'>
+										<Box className='task-filter-wrap-inner'>
+											{pipFiltersLabels.map((item: any) => (
+												<Box className='task-priority-filter'>
+													<Typography variant='body2'>
+														{t('priorityLabel')}: {item.label}
+													</Typography>
+													{console.log(item)}
+													<List>
+														{item.values.map((value: any, index: number) => {
+															return (
+																<ListItem key={`type-filter-date-list-${value.key}`}>
+																	<FormControlLabel
+																		control={
+																			<Checkbox
+																				icon={<BorderCheckboxIcon />}
+																				checkedIcon={<CheckedIcon />}
+																				checked={localFilterCondition[item.key].includes(value.key)}
+																				value={value.key}
+																				onChange={(e) => handleFilterChanged(item.key, value.key)}
+																				color='primary'
+																			/>
+																		}
+																		label={value.value}
+																	/>
+																</ListItem>
+															);
+														})}
+													</List>
+												</Box>
+											))}
+										</Box>
+										<Box className='task-filter-actions'>
+											<OKRButton
+												className='apply-btn btn-primary'
+												text={t('applyLabel')}
+												handleClick={(e: any) => {
+													handleClose(e);
+													handleApplyFilterClick(localFilterCondition);
+												}}
+											/>
+										</Box>
+									</Box>
+								</Paper>
+							</ClickAwayListener>
+						</Grow>
+					)}
+				</Popper>
+			</Box>
+			<Box className='user-search'>
+				<TextField
+					className='search-text-field'
+					id='user-src-field'
+					placeholder={t('searchPeople')}
+					fullWidth
+					value={searchValue}
+					onChange={(e: any) => handleInputThrottled(e.target.value)}
+					onKeyDown={(e: any) => searchClicked(e)}
+					InputProps={{
+						startAdornment: (
+							<InputAdornment position='start'>
+								<SearchIcon />
+							</InputAdornment>
+						),
+					}}
+				/>
+				{searchTextArray && (
+					<Box className='user-search-chip'>
+						<List>
+							<ListItem>
+								{searchTextArray.length > 20 ? (
+									<Tooltip title={searchTextArray} arrow>
+										<Chip
+											label={searchTextArray.substring(0, 20) + '...'}
+											onDelete={clearSearch}
+											deleteIcon={
+												<span>
+													<CrossIcon />
+												</span>
+											}
+										/>
+									</Tooltip>
+								) : (
+									<Chip
+										label={searchTextArray}
+										onDelete={clearSearch}
+										deleteIcon={
+											<span>
+												<CrossIcon />
+											</span>
+										}
+									/>
+								)}
+							</ListItem>
+						</List>
+					</Box>
+				)}
 			</Box>
 		</Box>
 	);
