@@ -132,94 +132,100 @@ export const Resolve = (props: any) => {
 
 	return (
 		<Box className='full-rectangular-card pip-view-resolve'>
-			<Box className='resolve-edit-mode'>
-				<FormLabel id='link-feedback' component='legend' className='form-label'>
-					<StatusIcon />
-					{t('Status')}
-					<i style={{ color: '#ff0000' }}>*</i>
-				</FormLabel>
-				<Box className={`ques-type-selection custom-type-dropdown-top ${openStatusDropdown ? 'active' : ''}`}>
-					<OKRButton
-						className={'dropdown-button button-placeholder'}
-						text={resolveStatusData?.statusName || '- Select -'}
-						icon={<BottomArrowIcon />}
-						handleClick={() => handleFeedbackDropdown()}
-					></OKRButton>
-					{statusSelectionError ? <Typography>{statusSelectionError || ''}</Typography> : <></>}
+			{pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
+				<Box className='resolve-edit-mode'>
+					<FormLabel id='link-feedback' component='legend' className='form-label'>
+						<StatusIcon />
+						{t('Status')}
+						<i style={{ color: '#ff0000' }}>*</i>
+					</FormLabel>
+					<Box className={`ques-type-selection custom-type-dropdown-top ${openStatusDropdown ? 'active' : ''}`}>
+						<OKRButton
+							className={'dropdown-button button-placeholder'}
+							text={resolveStatusData?.statusName || '- Select -'}
+							icon={<BottomArrowIcon />}
+							handleClick={() => handleFeedbackDropdown()}
+						></OKRButton>
+						{statusSelectionError ? <Typography>{statusSelectionError || ''}</Typography> : <></>}
 
-					{openStatusDropdown && (
-						<ClickAwayListener onClickAway={handleFeedbackClickAway}>
-							<Box className='ques-type-dropdown'>
-								<List component='div' disablePadding>
-									{resolveStatusTypes?.map((item: any) => {
-										return (
-											<ListItem
-												component='div'
-												className={
-													resolveStatusData?.performanceImprovementPlanStatusId ===
-													item?.performanceImprovementPlanStatusId
-														? 'active'
-														: ''
-												}
-												key={`resolve_status_${item?.performanceImprovementPlanStatusId}`}
-												onClick={(e: any) => handleResolveDropdownSelection(e, item)}
-											>
-												<Typography>{item?.name || ''}</Typography>
-											</ListItem>
-										);
-									})}
-								</List>
-							</Box>
-						</ClickAwayListener>
-					)}
-				</Box>
-				<CkEditor
-					placeholder={t('expectationsAndPlan')}
-					showEmoticons={true}
-					value={resolveStatusData?.statusComment || ''}
-					handleEditorChange={(value: string) => {
-						if (resolveStatusData?.statusComment !== value) {
-							setResolveStatusData({
-								...resolveStatusData,
-								statusComment: value,
-							});
-							setCommentError('');
-						}
-					}}
-				/>
-				{commentError ? <Typography>{commentError || ''}</Typography> : <></>}
-				<Box className='action-btn'>
-					<OKRButton
-						disabled={Boolean(loader)}
-						className={'btn-link'}
-						id={'btn-cancel'}
-						text={t('cancelBtn')}
-						handleClick={handleCancelClick}
+						{openStatusDropdown && (
+							<ClickAwayListener onClickAway={handleFeedbackClickAway}>
+								<Box className='ques-type-dropdown'>
+									<List component='div' disablePadding>
+										{resolveStatusTypes?.map((item: any) => {
+											return (
+												<ListItem
+													component='div'
+													className={
+														resolveStatusData?.performanceImprovementPlanStatusId ===
+														item?.performanceImprovementPlanStatusId
+															? 'active'
+															: ''
+													}
+													key={`resolve_status_${item?.performanceImprovementPlanStatusId}`}
+													onClick={(e: any) => handleResolveDropdownSelection(e, item)}
+												>
+													<Typography>{item?.name || ''}</Typography>
+												</ListItem>
+											);
+										})}
+									</List>
+								</Box>
+							</ClickAwayListener>
+						)}
+					</Box>
+					<CkEditor
+						placeholder={t('expectationsAndPlan')}
+						showEmoticons={true}
+						value={resolveStatusData?.statusComment || ''}
+						handleEditorChange={(value: string) => {
+							if (resolveStatusData?.statusComment !== value) {
+								setResolveStatusData({
+									...resolveStatusData,
+									statusComment: value,
+								});
+								setCommentError('');
+							}
+						}}
 					/>
-					<OKRButton
-						disabled={Boolean(loader)}
-						className={'btn-primary'}
-						id={'btn-publish'}
-						text={t('submit')}
-						handleClick={handleSubmitClick}
-					/>
+					{commentError ? <Typography>{commentError || ''}</Typography> : <></>}
+					<Box className='action-btn'>
+						<OKRButton
+							disabled={Boolean(loader)}
+							className={'btn-link'}
+							id={'btn-cancel'}
+							text={t('cancelBtn')}
+							handleClick={handleCancelClick}
+						/>
+						<OKRButton
+							disabled={Boolean(loader)}
+							className={'btn-primary'}
+							id={'btn-publish'}
+							text={t('submit')}
+							handleClick={handleSubmitClick}
+						/>
+					</Box>
 				</Box>
-			</Box>
-			<Box className='resolve-read-mode'>
-				<Box className='user-info'>
-					<Typography variant='h4' className='font-weight-normal'>
-						Natalie Smith
-					</Typography>
-					<Typography variant='h6' className='font-weight-normal'>
-						Second ago
-					</Typography>
+			) : pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
+			  pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
+				<Box className='resolve-read-mode'>
+					<Box className='user-info'>
+						<Typography variant='h4' className='font-weight-normal'>
+							Natalie Smith
+						</Typography>
+						<Typography variant='h6' className='font-weight-normal'>
+							Second ago
+						</Typography>
+					</Box>
+					<Box className='long-text'>
+						Congratulations on your dedication and hard work to address the concerns raised in the feedback. Your
+						commitment to improvement has not gone unnoticed. Keep up the positive momentum, and we're confident that
+						you'll continue to excel. Your resilience and growth are truly commendable.
+					</Box>
 				</Box>
-				<Box className='long-text'>
-					Congratulations on your dedication and hard work to address the concerns raised in the feedback. Your
-					commitment to improvement has not gone unnoticed. Keep up the positive momentum, and we're confident that
-					you'll continue to excel. Your resilience and growth are truly commendable.
-				</Box>
-			</Box>
+			) : (
+				<></>
+			)}
 		</Box>
 	);
 };

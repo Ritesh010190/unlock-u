@@ -167,7 +167,9 @@ export const PipViewTabs = (props: any) => {
 						{...a11yProps(Enums.TWO)}
 					/>
 					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
-					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
+					(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
+						pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
+						pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) ? (
 						<Tab
 							label={
 								<>
@@ -281,7 +283,7 @@ export const PipViewTabs = (props: any) => {
 										pipFormType={pipFormType}
 										loader={loader}
 										setLoader={setLoader}
-										// pipFormDetails={pipFormDetails}
+										pipFormDetails={pipDetails}
 										// setPIPFormDetails={setPIPFormDetails}
 										// updatePipFormDetails={updatePipFormDetails}
 										allTaskList={allTaskList}

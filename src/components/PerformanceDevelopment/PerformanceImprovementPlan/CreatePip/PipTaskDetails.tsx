@@ -24,18 +24,8 @@ import {
 import { getKrListing } from '../../../../action/myGoal';
 
 export const PipTaskDetails = (props: any) => {
-	const {
-		t,
-		pipFormType,
-		loader,
-		setLoader,
-		pipFormDetails,
-		setPIPFormDetails,
-		updatePipFormDetails,
-		allTaskList,
-		setAllTaskList,
-	} = props;
-
+	const { t, pipFormType, loader, setLoader, pipFormDetails, allTaskList, setAllTaskList } = props;
+	// console.log('PipTaskDetails ===> ', pipFormType, pipFormDetails?.performanceImprovementPlanStatusId);
 	const userDetail = getUserDetails();
 	const dispatch = useDispatch();
 	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
@@ -112,7 +102,7 @@ export const PipTaskDetails = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
-		if (pipFormType !== 'Add') {
+		if (pipFormType !== 'Add' && pipFormDetails?.performanceImprovementPlanStatusId) {
 			dispatch(fetchGlobalTaskPending());
 			fetchGlobalTask(Enums.ZERO);
 			getRecentSearchesList();
@@ -122,7 +112,7 @@ export const PipTaskDetails = (props: any) => {
 			dispatch(getKrListing(data));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [pipFormDetails]);
 	useEffect(() => {
 		if (pipFormType !== 'Add') {
 			if (globalTaskListStatus) {
@@ -147,7 +137,8 @@ export const PipTaskDetails = (props: any) => {
 		}
 		const data = {
 			...globalTaskRequest,
-			moduleItemKeyId: formDetails?.oneToOneDetailId || Enums.ZERO,
+			moduleItemKeyId:
+				pipFormDetails?.performanceImprovementPlanStatusId || formDetails?.oneToOneDetailId || Enums.ZERO,
 			employeeId: getEmployeeId(Enums.ONE),
 			pageIndex: pageIndex + 1,
 			isMyTask: getMyTaskDetails(),
