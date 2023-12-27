@@ -9,7 +9,7 @@ import { AlertInfoIcon, CommentIcon } from '../../../../config/svg/CommonSvg';
 import { getMonthDateYear, getUserName } from '../../../../config/utils';
 
 export const PipBlock = (props: any) => {
-	const { performanceData, handlePIPItemClick, showLoadMore } = props;
+	const { performanceData, handlePIPItemClick, showLoadMore, loadMore } = props;
 	const { t } = useTranslation();
 	return (
 		<Box className='pip-list-area'>
@@ -69,18 +69,42 @@ export const PipBlock = (props: any) => {
 									<Box className='pip-card-footer-left'>
 										<Box className='pip-reviewers-list'>
 											<Box className='review-initiator'>
-												<Tooltip arrow title={'Navin Pratap Sengar'}>
-													<Avatar className='avatar-default' src='' />
-												</Tooltip>
+												{item.reviewerDetails && item.reviewerDetails.length > 0 ? (
+													<>
+														{item.reviewerDetails[0]?.imagePath ? (
+															<Avatar className='avatar-default' src={item.reviewerDetails[0].imagePath} />
+														) : (
+															<Avatar className={'avatar-default'}>
+																{getUserName({
+																	firstName: item.reviewerDetails[0]?.firstName || '',
+																	lastName: item.reviewerDetails[0]?.lastName || '',
+																	fullName: item.reviewerDetails[0]?.fullName || '',
+																})}
+															</Avatar>
+														)}
+													</>
+												) : (
+													<></>
+												)}
 											</Box>
 											<Box className='review-others'>
 												<UserAvatarGroup
 													{...props}
 													contributorClassName={'contributor-details-popover'}
-													isButtonVisible={true}
+													isButtonVisible={false}
+													handleAddUserClick={() => {}}
+													contributorDetailsType={true}
 													isOnHoverVisible={true}
-													assignedUserDetails={[]}
-													max={4}
+													contributorDetails={item.reviewerDetails}
+													isUserPlaceholder={true}
+													subTitle={' '}
+													helpText={' '}
+													t={t}
+													max={5}
+													//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+													//handleUserAvatarClick={handleUserAvatarClick}
+													isDisabled={true}
+													viewType='pipReviewers'
 												/>
 											</Box>
 										</Box>
@@ -99,7 +123,7 @@ export const PipBlock = (props: any) => {
 			</Box>
 			{showLoadMore && (
 				<Box className='load-more-box'>
-					<OKRButton className='load-more-btn' text={t('loadMore')} />
+					<OKRButton className='load-more-btn' text={t('loadMore')} handleClick={loadMore}/>
 				</Box>
 			)}
 		</Box>
