@@ -1804,7 +1804,6 @@
 	"snapshotInfomsg":"The data being displayed is for current and immediate past cycles, except for OKR Progress (last 4 cycles), Performance score (Last 2 Performance cycles) & Direct Report count (If applicable, then, as on today)",
 	"chatButtonDisabled": "Please submit after the previous request is completed.",
 	"chatErrorMessage": "Apologies, it appears there's an error at the moment. How may I further assist you with your next query?",
-	"tellMeWhatYouWant":"Tell me what you want?",
 	"threeSixtyDuedates":"Due dates for assessments: 360&#176; - {{dueDate}}",
 	"threeSixtyNote":"Score to be calculated upon {{count}}",
 	"threeSixtyNote1":"The score may not be visible immediately due to admin settings",
@@ -1827,5 +1826,6 @@
 	"noQuestionSection":"Cannot be weighed as there is no rating based questions in this section.",
 	"prsResponseModifyNote":"You can modify your responses multiple times before submitting the final rating.",
 	"threeSixtyPerformCycleNotStartedTitle":"The users for whom you have been nominated to score as a 360 reviewer will be seen here once the Performance Cycle starts.",
-	"threeSixtyPerformCycleNotStartedSubTitle":"However, currently Performance Cycle may not be created or may have been created for future date."
+	"threeSixtyPerformCycleNotStartedSubTitle":"However, currently Performance Cycle may not be created or may have been created for future date.",
+	"tellMeWhatYouWant":"Tell me what you want?"
 }
