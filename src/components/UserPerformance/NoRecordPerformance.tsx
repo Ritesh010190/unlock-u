@@ -31,13 +31,7 @@ export const NoRecordPerformance: React.FC<any> = (props: any) => {
 					<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
 				</Box>
 			</Box>
-			<Box className='assessment-no-record'>
-				<Box className='no-record-message'>
-					<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
-					<Typography>{t('assessmentNoData2')}</Typography>
-					<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
-				</Box>
-			</Box>
+		
 		</>
 	);
 };
