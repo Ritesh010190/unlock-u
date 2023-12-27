@@ -346,7 +346,15 @@ export const Tasks: React.FC<any> = (props) => {
 				finalTaskList = updatedTaskListings || [];
 			} else {
 				if (allTaskList && allTaskList.length) {
-					finalTaskList = [...allTaskList, ...updatedTaskListings];
+					const fullList = [...allTaskList, ...updatedTaskListings];
+					let filterData: any[] = [];
+					fullList?.forEach((rec: any) => {
+						const sf = filterData?.find((it: any) => it?.taskId === rec?.taskId);
+						if (!sf) {
+							filterData.push({ ...rec });
+						}
+					});
+					setAllTaskList(filterData);
 				} else {
 					finalTaskList = [...updatedTaskListings] || [];
 				}
@@ -816,6 +824,8 @@ export const Tasks: React.FC<any> = (props) => {
 			const requestParams = `taskId=${taskDetails?.taskId}`;
 			const deleteTaskResponse: any = await dispatch(deleteGlobalTask(requestParams));
 			if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
+				const updatedAllTaskList = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+				setAllTaskList(updatedAllTaskList?.filter((rec: any) => rec.taskId !== taskDetails?.taskId));
 				const data = { ...globalTaskRequest };
 				// dispatch(getAllGlobalTask(data, false));
 				getAllTask(data);

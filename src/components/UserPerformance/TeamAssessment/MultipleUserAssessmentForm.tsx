@@ -702,9 +702,9 @@ export const MultipleUserAssessmentForm = (props: any) => {
 						</Typography>
 					</Box>
 					<Typography variant='h6'>Your are taking manager assessment</Typography>
-					<Typography className='alert-text' variant='h6'>
+					{/* <Typography className='alert-text' variant='h6'>
 						<AlertInfoIcon /> {`7 days Remaining`}
-					</Typography>
+					</Typography> */}
 				</Box>
 				<div ref={ref1}>
 					{/* <Box className='sub-head-right'>

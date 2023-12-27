@@ -26,6 +26,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { formatDate, getUserDetails, getMonthDateYear, getUserName } from '../../../config/utils';
 import { getOkrMasterData } from '../../../action/myGoal';
 
+import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import {
 	getMultipleAssessment,
 	getMultipleAssessmentForThreeSixty,
@@ -412,7 +413,17 @@ export const UserThreeSixtyList = (props: any) => {
 
 	return (
 		<>
-			{showAssessment ? (
+			{(!cycleData || !cycleData.performanceCycleId) && !loader ? (
+				<>
+					<Box className='assessment-no-record'>
+						<Box className='no-record-message'>
+							<Typography variant='h2'>{t('threeSixtyPerformCycleNotStartedTitle')}</Typography>
+							<Typography>{t('threeSixtyPerformCycleNotStartedSubTitle')}</Typography>
+							<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentYetToBegin} />
+						</Box>
+					</Box>
+				</>
+			) : showAssessment ? (
 				<ThreeSixtyAssessmentDetail
 					performanceCycle={performanceCycle}
 					setLoader={setLoader}

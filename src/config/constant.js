@@ -463,7 +463,7 @@ export const FreeTrialCredentials = {
 export const LEARNING = 'https://academy.unlockokr.com/login/login.php';
 
 export const unlockLearnChangeUrlForDomains = {
-	1: 'compunnel',
+	1: 'infoprolearning',
 };
 // Constant for UnlockU redirection ************
 const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
