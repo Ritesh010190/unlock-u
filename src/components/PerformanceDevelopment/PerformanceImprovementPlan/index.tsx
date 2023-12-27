@@ -654,7 +654,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				) : (
 					<Box className='pip-header-area'>
 						<Box className='pip-header-left'></Box>
-						<Box className='pip-header-right task-list-area'>
+						<Box className='pip-header-right'>
 							<CommonFilters
 								{...props}
 								searchValue={searchValue}
