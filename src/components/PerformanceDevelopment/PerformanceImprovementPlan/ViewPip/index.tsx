@@ -434,6 +434,7 @@ export const ViewPip = (props: any) => {
 						handleBackToListClick={handleBackToListClick}
 						allTaskList={allTaskList}
 						setAllTaskList={setAllTaskList}
+						getPIPViewDetails={getPIPViewDetails}
 					/>
 				</Box>
 				<Box className='pip-view-content-right'>

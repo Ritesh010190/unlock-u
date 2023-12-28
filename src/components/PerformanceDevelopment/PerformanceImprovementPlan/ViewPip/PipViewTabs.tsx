@@ -48,6 +48,7 @@ export const PipViewTabs = (props: any) => {
 		pipFormType,
 		allTaskList,
 		setAllTaskList,
+		getPIPViewDetails,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -322,6 +323,7 @@ export const PipViewTabs = (props: any) => {
 							handleBackToListClick={handleBackToListClick}
 							pipFormType={pipFormType}
 							handleTabChange={handleTabChange}
+							getPIPViewDetails={getPIPViewDetails}
 						/>
 					</>
 				)}
