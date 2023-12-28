@@ -30,6 +30,7 @@ export const CreatePip = (props: any) => {
 		setAllTaskList,
 		isExtendTimeFrameClicked,
 		scrollTo,
+		timeFrameChangeReasonTypes,
 	} = props;
 	const { t } = useTranslation();
 
@@ -60,6 +61,7 @@ export const CreatePip = (props: any) => {
 						setLoader={setLoader}
 						isExtendTimeFrameClicked={isExtendTimeFrameClicked}
 						scrollTo={scrollTo}
+						timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 					/>
 				</AccordionDetails>
 			</Accordion>
@@ -113,17 +115,21 @@ export const CreatePip = (props: any) => {
 				</AccordionSummary>
 				<AccordionDetails>
 					<Box className='pip-tasks-area'>
-						<PipTaskDetails
-							t={t}
-							pipFormType={pipFormType}
-							loader={loader}
-							setLoader={setLoader}
-							pipFormDetails={pipFormDetails}
-							setPIPFormDetails={setPIPFormDetails}
-							updatePipFormDetails={updatePipFormDetails}
-							allTaskList={allTaskList}
-							setAllTaskList={setAllTaskList}
-						/>
+						{(pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId) || pipFormType === 'Add' ? (
+							<PipTaskDetails
+								t={t}
+								pipFormType={pipFormType}
+								loader={loader}
+								setLoader={setLoader}
+								pipFormDetails={pipFormDetails}
+								setPIPFormDetails={setPIPFormDetails}
+								updatePipFormDetails={updatePipFormDetails}
+								allTaskList={allTaskList}
+								setAllTaskList={setAllTaskList}
+							/>
+						) : (
+							<></>
+						)}
 					</Box>
 				</AccordionDetails>
 			</Accordion>

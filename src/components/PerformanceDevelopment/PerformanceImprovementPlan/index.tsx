@@ -18,6 +18,8 @@ import {
 	getOtherPipListingData,
 	getPipListingData,
 	getPipListingFilter,
+	getPlanReason,
+	getResolveStatus,
 	reloadPIPList,
 	updatePIPPlan,
 } from '../../../action/performanceImprovementPlan';
@@ -86,8 +88,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [performanceImprovementPlanPermission, setPerformanceImprovementPlanPermission] = useState<any>(null);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 	const [isExtendTimeFrameClicked, setIsExtendTimeFrameClicked] = useState<boolean>(false);
+	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
+	const [timeFrameChangeReasonTypes, settimeFrameChangeReasonTypes] = useState<any[]>([]);
 
 	useEffect(() => {
+		getResolveStatusAPICall();
+		getTimeFrameReasonAPICall();
 		dispatch(reloadPIPList(true));
 		dispatch(getOkrMasterData());
 		dispatch(getPipListingFilter(''));
@@ -129,6 +135,61 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 		} else {
 			//
+		}
+	};
+
+	const getResolveStatusAPICall = async () => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(getResolveStatus());
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				setResolveStatusTypes(entityList && entityList?.length ? entityList : []);
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Some error occurred`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			enqueueSnackbar(`Some error occurred`, {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setLoader(false);
+		}
+	};
+	const getTimeFrameReasonAPICall = async () => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(getPlanReason());
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				settimeFrameChangeReasonTypes(entityList && entityList?.length ? entityList : []);
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Some error occurred`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			enqueueSnackbar(`Some error occurred`, {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+			setLoader(false);
 		}
 	};
 	const isUserHavePIPPermission = () => {
@@ -645,6 +706,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		try {
 			setLoader(true);
 			const defaultPipEditInfo = {
+				performanceImprovementPlanId: pipItem?.performanceImprovementPlanId || Enums.ZERO,
 				nomineeId: pipItem?.nomineeDetails?.employeeId || Enums.ZERO,
 				nomineeInfo: pipItem?.nomineeDetails
 					? [
@@ -868,6 +930,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 								setAllTaskList={setAllTaskList}
 								isExtendTimeFrameClicked={isExtendTimeFrameClicked}
 								scrollTo={scrollTo}
+								timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 							/>
 						</div>
 					) : (
@@ -887,6 +950,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									userDetails={userDetails}
 									allTaskList={allTaskList}
 									setAllTaskList={setAllTaskList}
+									resolveStatusTypes={resolveStatusTypes}
 								/>
 							) : loader ? (
 								<Box className='loading-center-global'>

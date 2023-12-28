@@ -114,7 +114,7 @@ export const PipTaskDetails = (props: any) => {
 			dispatch(getKrListing(data));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [pipFormDetails]);
+	}, []);
 	useEffect(() => {
 		if (pipFormType !== 'Add') {
 			if (globalTaskListStatus) {

@@ -7,7 +7,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 import { StatusIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
-import { getResolveStatus, pipResolveStatus } from '../../../../action/performanceImprovementPlan';
+import { pipResolveStatus } from '../../../../action/performanceImprovementPlan';
 import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { getGlobalTaskListDueDate, getTime, getUserName } from '../../../../config/utils';
@@ -19,12 +19,13 @@ export const Resolve = (props: any) => {
 		loader,
 		pipDetails,
 		setLoader,
-		isUserHavePIPPermission,
-		isUserHavePIPEditPermission,
-		handleBackToListClick,
-		pipFormType,
+		// isUserHavePIPPermission,
+		// isUserHavePIPEditPermission,
+		// handleBackToListClick,
+		// pipFormType,
 		handleTabChange,
 		getPIPViewDetails,
+		resolveStatusTypes,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -37,41 +38,41 @@ export const Resolve = (props: any) => {
 	};
 
 	const [openStatusDropdown, setOpenStatusDropdown] = React.useState<Boolean>(false);
-	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
+	// const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [resolveStatusData, setResolveStatusData] = useState<any>(statusDataObj);
 	const [statusSelectionError, setStatusSelectionError] = useState<string>('');
 	const [commentError, setCommentError] = useState<string>('');
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 
-	useEffect(() => {
-		getResolveStatusAPICall();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	// useEffect(() => {
+	// 	getResolveStatusAPICall();
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, []);
 
-	const getResolveStatusAPICall = async () => {
-		try {
-			setLoader(true);
-			const response: any = await dispatch(getResolveStatus());
-			if (response?.data?.status === Enums.STATUS_SUCCESS) {
-				const { entityList } = response?.data || {};
-				console.log(entityList);
-				setResolveStatusTypes(entityList && entityList?.length ? entityList : []);
-				setLoader(false);
-			} else {
-				const { messageList } = response?.data || {};
-				const keys = messageList ? Object.keys(messageList) : [];
-				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
-				setLoader(false);
-			}
-		} catch (error) {
-			console.error(error);
-			setLoader(false);
-		}
-	};
+	// const getResolveStatusAPICall = async () => {
+	// 	try {
+	// 		setLoader(true);
+	// 		const response: any = await dispatch(getResolveStatus());
+	// 		if (response?.data?.status === Enums.STATUS_SUCCESS) {
+	// 			const { entityList } = response?.data || {};
+	// 			console.log(entityList);
+	// 			setResolveStatusTypes(entityList && entityList?.length ? entityList : []);
+	// 			setLoader(false);
+	// 		} else {
+	// 			const { messageList } = response?.data || {};
+	// 			const keys = messageList ? Object.keys(messageList) : [];
+	// 			const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+	// 			enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
+	// 				variant: 'error',
+	// 				autoHideDuration: 3000,
+	// 			});
+	// 			setLoader(false);
+	// 		}
+	// 	} catch (error) {
+	// 		console.error(error);
+	// 		setLoader(false);
+	// 	}
+	// };
 	const handleFeedbackDropdown = () => {
 		setOpenStatusDropdown((prev: Boolean) => !prev);
 	};

@@ -33,6 +33,7 @@ export const PipDetails = (props: any) => {
 		isExtendTimeFrameClicked,
 		scrollTo,
 		setLoader,
+		timeFrameChangeReasonTypes,
 	} = props;
 
 	const { t } = useTranslation();
@@ -63,7 +64,9 @@ export const PipDetails = (props: any) => {
 	const handleReasonClickAway = () => {
 		setOpenReasonDropdown(false);
 	};
-	const handleReasonSelect = (selectionType: number) => {};
+	const handleReasonSelect = (reasonType: any) => {
+		console.log('handleReasonSelect ===> ', reasonType);
+	};
 	const handleTimeFrameUndoClick = () => {
 		const historyTimeframeStartDate = pipFormDetails?.historyTimeframeStartDate || null;
 		const historyTimeframeEndDate = pipFormDetails?.historyTimeframeEndDate || null;
@@ -111,16 +114,18 @@ export const PipDetails = (props: any) => {
 			setSelectedDateRange(range);
 			let extendedTimeFrameData = {};
 			if (pipFormType !== 'Add') {
+				const newTimeFrameChange = {
+					performanceImprovementPlanTimeframeId: 0,
+					extendTimeframeStartDate: start,
+					extendTimeframeEndDate: end,
+					performanceImprovementPlanReasonId: 1,
+				};
 				extendedTimeFrameData = {
 					isTimeFrameChanged: true,
-					extendTimeframes: [
-						{
-							performanceImprovementPlanTimeframeId: 0,
-							extendTimeframeStartDate: start,
-							extendTimeframeEndDate: end,
-							performanceImprovementPlanReasonId: 1,
-						},
-					],
+					extendTimeframes:
+						pipFormDetails?.historyExtendTimeframe && pipFormDetails?.historyExtendTimeframe?.length
+							? [...pipFormDetails?.historyExtendTimeframe, { ...newTimeFrameChange }]
+							: [{ ...newTimeFrameChange }],
 				};
 			}
 			updatePipFormDetails('timeFrameDates', {
@@ -356,7 +361,7 @@ export const PipDetails = (props: any) => {
 								<></>
 							)}
 						</Box>
-						{pipFormType !== 'Add' ? (
+						{pipFormType !== 'Add' && pipFormDetails?.isTimeFrameChanged ? (
 							<Box className='pip-input-field '>
 								<Box className='helperText-bottom'>
 									<FormLabel id='pip-reason' component='legend'>
@@ -384,7 +389,28 @@ export const PipDetails = (props: any) => {
 											<ClickAwayListener onClickAway={handleReasonClickAway}>
 												<Box className='ques-type-dropdown'>
 													<List component='div' disablePadding>
-														<ListItem
+														{timeFrameChangeReasonTypes && timeFrameChangeReasonTypes?.length ? (
+															timeFrameChangeReasonTypes?.map((item: any, reasonIndex: number) => {
+																return (
+																	<ListItem
+																		component='div'
+																		className={
+																			pipFormDetails?.extendTimeframes?.length &&
+																			pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId ===
+																				item?.performanceImprovementPlanReasonId
+																				? 'active'
+																				: ''
+																		}
+																		onClick={() => handleReasonSelect(item)}
+																	>
+																		<Typography>{item?.name || ''}</Typography>
+																	</ListItem>
+																);
+															})
+														) : (
+															<></>
+														)}
+														{/* <ListItem
 															component='div'
 															className={
 																pipFormDetails?.extendTimeframes?.length &&
@@ -407,7 +433,7 @@ export const PipDetails = (props: any) => {
 															onClick={() => handleReasonSelect(2)}
 														>
 															<Typography>Change of Plan.</Typography>
-														</ListItem>
+														</ListItem> */}
 													</List>
 												</Box>
 											</ClickAwayListener>
