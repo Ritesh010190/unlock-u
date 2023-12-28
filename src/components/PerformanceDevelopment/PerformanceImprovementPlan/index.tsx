@@ -706,6 +706,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		try {
 			setLoader(true);
 			const defaultPipEditInfo = {
+				performanceImprovementPlanId: pipItem?.performanceImprovementPlanId || Enums.ZERO,
 				nomineeId: pipItem?.nomineeDetails?.employeeId || Enums.ZERO,
 				nomineeInfo: pipItem?.nomineeDetails
 					? [
