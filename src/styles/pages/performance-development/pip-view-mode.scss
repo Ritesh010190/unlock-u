@@ -281,6 +281,7 @@
 			.reviewer-post-editor-box {
 				flex: 1 1;
 				.reviewer-post-action {
+					width: 100%;
 					margin-top: 10px;
 					@include flex;
 					@include justify-content(flex-end);
@@ -307,6 +308,7 @@
 					background: $color-bg-form;
 					padding: 20px;
 					@include border-radius(6px);
+					flex: 1 1;
 					.post-content-head {
 						@include flex;
 						@include justify-content(space-between);
@@ -335,6 +337,19 @@
 							.user-menu-btn {
 								opacity: 1;
 							}
+						}
+					}
+				}
+				.reviewer-post-editor-box {
+					flex: 1 1;
+					.reviewer-post-action {
+						width: 100%;
+						margin-top: 10px;
+						@include flex;
+						@include justify-content(flex-end);
+						@include align-items(center);
+						.btn-link {
+							margin: 0px;
 						}
 					}
 				}
