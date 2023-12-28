@@ -213,7 +213,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 					selectionType={'range'}
 					selectedDateRange={selectedFilterDateRange}
 					setSelectedDateRange={setSelectedFilterDateRange}
-					placeholderText={'Select date range'}
+					placeholderText={t('dateRangeText')}
 				/>
 				{selectedFilterDateRange ? (
 					<OKRButton
@@ -271,7 +271,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 				<Popper
-					className={`okr-filter alignmentmap-filter-list task-filter-popup ${'task-drawer-filter-popup'}`}
+					className={`okr-filter alignmentmap-filter-list task-filter-popup`}
 					open={openFilter}
 					anchorEl={anchorEl}
 					id='filtersPopper'

@@ -883,7 +883,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 									setAllTaskList={setAllTaskList}
 								/>
 							) : loader ? (
-								<>Loading...</>
+								<Box className='loading-center-global'>
+									<Typography>Loading...</Typography>
+								</Box>
 							) : noRecords ? (
 								<>No Records</>
 							) : (

@@ -29,18 +29,22 @@
 					display: flex;
 					align-items: center;
 					.form-control {
-						width: 150px;
+						width: auto;
+						min-width: 150px;
 						cursor: pointer;
 						height: 32px;
-						padding: 0 10px 0 28px;
+						padding: 0 10px 0 33px;
 						font-size: $font-size-h5;
 						border: 1.4px solid $color-border-tile;
 						@include border-radius(30px);
 						background-color: $color-bg-filterbtn;
-						background-image: url(../../../images/calendarSmall.svg);
+						background-image: url(../../../images/calendar-small-black.svg);
 						background-repeat: no-repeat;
 						background-position: 10px center;
 						background-size: 13px;
+						&::-webkit-input-placeholder {
+							opacity: 1;
+						}
 					}
 				}
 				.goal-okr-filter {
@@ -83,7 +87,9 @@
 				}
 				.user-search {
 					.MuiInputBase-root {
+						max-width: 185px;
 						height: 31px;
+						border: 1px solid rgba($color-input-field, 0.5);
 					}
 					.user-search-chip {
 						position: static;

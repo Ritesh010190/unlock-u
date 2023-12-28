@@ -1845,5 +1845,6 @@
 	"prsResponseModifyNote":"You can modify your responses multiple times before submitting the final rating.",
 	"threeSixtyPerformCycleNotStartedTitle":"The users for whom you have been nominated to score as a 360 reviewer will be seen here once the Performance Cycle starts.",
 	"threeSixtyPerformCycleNotStartedSubTitle":"However, currently Performance Cycle may not be created or may have been created for future date.",
-	"tellMeWhatYouWant":"Tell me what you want?"
+	"tellMeWhatYouWant":"Tell me what you want?",
+	"dateRangeText":"Date range"
 }
