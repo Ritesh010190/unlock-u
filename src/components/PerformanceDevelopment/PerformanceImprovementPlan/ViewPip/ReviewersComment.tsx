@@ -89,9 +89,9 @@ export const ReviewersComment = (props: any) => {
 	};
 	const handleSubmitCommentClick = async (event: any, reviewFormDataDetails: any, type = 'Add') => {
 		try {
-			setLoader(true);
 			if (selectedReviewDateData?.performanceImprovementPlanReviewDateId) {
 				if (reviewFormDataDetails?.comments) {
+					setLoader(true);
 					const requestPayload = {
 						commentDetailsId: reviewFormDataDetails?.commentDetailsId || Enums.ZERO,
 						comments: reviewFormDataDetails?.comments || '',
@@ -115,14 +115,14 @@ export const ReviewersComment = (props: any) => {
 					}
 				} else {
 					if (type === 'Add') {
-						setReviewFormData({ ...reviewFormData, commentsError: 'Please enter comment' });
+						setReviewFormData({ ...reviewFormData, commentsError: 'Comment is required to Resolve PIP' });
 					} else if (type === 'View') {
 						let updatedCommentListDetails =
 							commentListDetails && commentListDetails?.length ? [...commentListDetails] : [];
 						updatedCommentListDetails = updatedCommentListDetails?.map((item: any) => {
 							const data = { ...item };
 							if (item?.commentDetailsId === reviewFormDataDetails?.commentDetailsId) {
-								data.commentsError = 'Please enter comment';
+								data.commentsError = 'Comment is required to Resolve PIP';
 							}
 							return data;
 						});
@@ -185,7 +185,7 @@ export const ReviewersComment = (props: any) => {
 			updatedCommentListDetails = updatedCommentListDetails?.map((item: any) => {
 				const data = { ...item };
 				if (item?.commentDetailsId === commentData?.commentDetailsId) {
-					data.commentsError = 'Please enter comment';
+					data.commentsError = 'Comment is required to Resolve PIP';
 				}
 				return data;
 			});

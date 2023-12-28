@@ -364,6 +364,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 
 				delete updatedPipFormDetails.historyTimeframeStartDate;
 				delete updatedPipFormDetails.historyTimeframeEndDate;
+				delete updatedPipFormDetails.historyExtendTimeframe;
 				delete updatedPipFormDetails.isTimeFrameChanged;
 
 				updatedPipFormDetails.performanceImprovementPlanReviewDates =
@@ -657,6 +658,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				timeframeEndDate: pipItem?.timeframeEndDate || '',
 				historyTimeframeStartDate: pipItem?.timeframeStartDate || '',
 				historyTimeframeEndDate: pipItem?.timeframeEndDate || '',
+				historyExtendTimeframe: pipItem?.extendTimeframes || '',
 				areaOfImprovements: pipItem?.areaOfImprovements || '',
 				performanceImprovementPlanStatusId: pipItem?.performanceImprovementPlanStatusId || Enums.ONE,
 				feedbackIds: [],

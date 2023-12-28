@@ -61,7 +61,22 @@ export const PipDetails = (props: any) => {
 		setOpenReasonDropdown(false);
 	};
 	const handleReasonSelect = (selectionType: number) => {};
-
+	const handleTimeFrameUndoClick = () => {
+		const historyTimeframeStartDate = pipFormDetails?.historyTimeframeStartDate || null;
+		const historyTimeframeEndDate = pipFormDetails?.historyTimeframeEndDate || null;
+		const extendedTimeFrameData = {
+			isTimeFrameChanged: false,
+			extendTimeframes:
+				pipFormDetails?.historyExtendTimeframe && pipFormDetails?.historyExtendTimeframe?.length
+					? pipFormDetails?.historyExtendTimeframe
+					: [],
+		};
+		updatePipFormDetails('timeFrameDates', {
+			...extendedTimeFrameData,
+			timeframeStartDate: historyTimeframeStartDate,
+			timeframeEndDate: historyTimeframeEndDate,
+		});
+	};
 	const searchReportingTo = async (value: string) => {
 		if (value.length >= 3) {
 			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
@@ -280,7 +295,7 @@ export const PipDetails = (props: any) => {
 						</Box>
 						{pipFormType !== 'Add' && pipFormDetails?.isTimeFrameChanged ? (
 							<Box className='input-label-pad '>
-								<OKRButton className='btn-link-type1' text={t('undoLabel')} />
+								<OKRButton className='btn-link-type1' text={t('undoLabel')} handleClick={handleTimeFrameUndoClick} />
 							</Box>
 						) : (
 							<></>
