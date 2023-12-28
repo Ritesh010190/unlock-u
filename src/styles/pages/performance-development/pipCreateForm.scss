@@ -20,11 +20,10 @@
 		}
 		.pip-header-right {
 			.pip-header-right-actions {
-				margin-right: 15px;
 				@include flex;
 				@include align-items(center);
 				.range-selector-calender {
-					margin: 0 10px;
+					margin: 0 15px;
 					position: relative;
 					display: flex;
 					align-items: center;
@@ -51,6 +50,9 @@
 					.filter-chip {
 						ul {
 							li {
+								&:first-child {
+									margin-left: 0;
+								}
 								&.clear-all {
 									margin-right: 5px;
 								}
@@ -96,6 +98,9 @@
 					}
 				}
 			}
+			.add-btn {
+				margin-left: 15px;
+			}
 		}
 	}
 	.pip-content-area {
@@ -104,6 +109,14 @@
 		.pip-tasks-area {
 			width: 100%;
 			margin-top: 20px;
+			.welcome-content {
+				margin-top: 20px;
+			}
+			.create-task-block {
+				.MuiInputBase-root {
+					background: $color-white;
+				}
+			}
 		}
 		.pip-details-area {
 			margin-top: 20px;
@@ -225,11 +238,11 @@
 					@include border-radius(6px);
 					font-family: $font-family-lato;
 				}
-				&:last-child {
-					margin-bottom: 0;
-				}
 				.pip-reviewers-notes {
 					margin-top: 10px;
+				}
+				&.review-dates-field {
+					margin-bottom: 0;
 				}
 			}
 			.form-details-right {

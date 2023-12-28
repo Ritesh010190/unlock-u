@@ -22,6 +22,8 @@ import {
 	getRecentAssignee,
 } from '../../../../action/globalTask';
 import { getKrListing } from '../../../../action/myGoal';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import NotesImg from '../../../../images/no-found-notes.svg';
 
 export const PipTaskDetails = (props: any) => {
 	const { t, pipFormType, loader, setLoader, pipFormDetails, allTaskList, setAllTaskList } = props;
@@ -849,8 +851,7 @@ export const PipTaskDetails = (props: any) => {
 	};
 
 	return (
-		<Box className={`user-content-row one-on-one-task task-left-col`} id={'my_task_list'}>
-			<Typography variant='h4'>{t('tasksLabel')}</Typography>
+		<Box className={`user-content-row task-left-col`} id={'my_task_list'}>
 			<CreateTask
 				loader={loader}
 				setLoader={setLoader}
@@ -884,18 +885,17 @@ export const PipTaskDetails = (props: any) => {
 			!completedTaskCount &&
 			!toDoTaskCount &&
 			checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
-				<Box className='welcome-content no-task-create'>
+				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography variant='h6'>{t('noTasksCreated')}</Typography>
-						{/* <Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
-												<Typography>{t('noTaskFoundSubTitle')}</Typography>
-												<AnimatedIcon
-													className='no-task-image'
-													width='323px'
-													type='image/svg+xml'
-													alt={t('noTaskHead')}
-													imagePath={NotesImg}
-												/> */}
+						<Typography variant='h2'>{t('noTaskHead')}</Typography>
+						<Typography>{t('noTaskMessage')}</Typography>
+						<AnimatedIcon
+							className='no-task-image'
+							width='323px'
+							type='image/svg+xml'
+							alt={t('noTaskHead')}
+							imagePath={NotesImg}
+						/>
 					</Box>
 				</Box>
 			) : (
