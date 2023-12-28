@@ -2671,5 +2671,29 @@ body {
 				text-transform: uppercase;
 			}
 		}
+		&.default-blue-chip {
+			background: $color-secondary2;
+			color: $color-secondary1;
+			.MuiChip-label {
+				color: $color-secondary1;
+			}
+		}
+		&.default-red-chip {
+			background: $color-bg-info;
+			color: $color-tags;
+			.MuiChip-label {
+				color: $color-tags;
+				text-transform: none;
+			}
+		}
+		&.default-orange-chip {
+			background: $color-lagging;
+			color: $color-white;
+			min-width: auto;
+			.MuiChip-label {
+				color: $color-white;
+				text-transform: uppercase;
+			}
+		}
 	}
 }

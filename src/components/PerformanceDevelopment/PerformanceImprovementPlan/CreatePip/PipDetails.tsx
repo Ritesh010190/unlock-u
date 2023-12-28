@@ -1,0 +1,474 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Box, ClickAwayListener, FormLabel, List, ListItem, TextField, Typography } from '@material-ui/core';
+import {
+	BottomArrowIcon,
+	CalendarIcon,
+	DocumentIcon,
+	NameRenameIcon,
+	ReasonIcon,
+} from '../../../../config/svg/CommonSvgIcon';
+import { UploadDocuments } from '../../Common/UploadDocuments';
+import { MultiSelect } from '../../../Admin/CommonComponent/MultiSelect';
+import { NoSearchRecord } from '../../../Admin/CommonComponent/NoSearchRecord';
+import { useDispatch } from 'react-redux';
+import { checkPipNomineeExist, getPIPNomineeSearch } from '../../../../action/performanceImprovementPlan';
+import { Enums } from '../../../../config/enums';
+import { getRemainingCharacter, getUserDetails } from '../../../../config/utils';
+import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
+import { ErrorIcon } from '../../../../config/svg/formElementIcons';
+import { LinkToFeedbackDropdown } from '../../Common/LinkToFeedbackDropdown';
+import { ReviewDates } from './ReviewDates';
+import { OKRButton } from '../../../Common/OKRButton';
+import AlertDialog from '../../../Common/Dialog';
+
+export const PipDetails = (props: any) => {
+	const {
+		pipFormDetails,
+		// setPIPFormDetails,
+		updatePipFormDetails,
+		pipFormType,
+		selectedDateRange,
+		setSelectedDateRange,
+		isExtendTimeFrameClicked,
+		scrollTo,
+		setLoader,
+	} = props;
+
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const userDetail = getUserDetails();
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 60);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+
+	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const [emptyRecords, setEmptyRecords] = useState<any>({
+		reportingTo: false,
+	});
+	const [openReasonDropdown, setOpenReasonDropdown] = useState<Boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, details: null, message: '' });
+
+	useEffect(() => {
+		if (isExtendTimeFrameClicked) {
+			scrollTo('pip_time_frame_container');
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isExtendTimeFrameClicked]);
+
+	const handleReasonDropdown = () => {
+		setOpenReasonDropdown(true);
+	};
+	const handleReasonClickAway = () => {
+		setOpenReasonDropdown(false);
+	};
+	const handleReasonSelect = (selectionType: number) => {};
+	const handleTimeFrameUndoClick = () => {
+		const historyTimeframeStartDate = pipFormDetails?.historyTimeframeStartDate || null;
+		const historyTimeframeEndDate = pipFormDetails?.historyTimeframeEndDate || null;
+		const extendedTimeFrameData = {
+			isTimeFrameChanged: false,
+			extendTimeframes:
+				pipFormDetails?.historyExtendTimeframe && pipFormDetails?.historyExtendTimeframe?.length
+					? pipFormDetails?.historyExtendTimeframe
+					: [],
+		};
+		updatePipFormDetails('timeFrameDates', {
+			...extendedTimeFrameData,
+			timeframeStartDate: historyTimeframeStartDate,
+			timeframeEndDate: historyTimeframeEndDate,
+		});
+	};
+	const searchReportingTo = async (value: string) => {
+		if (value.length >= 3) {
+			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
+			const resp: any = await dispatch(getPIPNomineeSearch(requestParam));
+			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = resp?.data || {};
+				let list = entityList && entityList?.length ? [...entityList] : [];
+				list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+				if (list && list.length > 0) {
+					setReportingToOptions(
+						list.map((userData: any) => {
+							return {
+								...userData,
+								label: userData.firstName + ' ' + userData.lastName,
+								value: userData.employeeId,
+								secondaryText: userData.designation,
+							};
+						})
+					);
+				} else {
+					setReportingToOptions([]);
+					setEmptyRecords({ ...emptyRecords, reportingTo: true });
+				}
+			}
+		}
+	};
+	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
+		if (range && start && end) {
+			setSelectedDateRange(range);
+			let extendedTimeFrameData = {};
+			if (pipFormType !== 'Add') {
+				extendedTimeFrameData = {
+					isTimeFrameChanged: true,
+					extendTimeframes: [
+						{
+							performanceImprovementPlanTimeframeId: 0,
+							extendTimeframeStartDate: start,
+							extendTimeframeEndDate: end,
+							performanceImprovementPlanReasonId: 1,
+						},
+					],
+				};
+			}
+			updatePipFormDetails('timeFrameDates', {
+				...extendedTimeFrameData,
+				timeframeStartDate: start,
+				timeframeEndDate: end,
+			});
+		}
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'NomineeSearch') {
+				updatePipFormDetails('nomineeId', modalProps?.details);
+			}
+		} else {
+			if (modalProps?.type === 'NomineeSearch') {
+				updatePipFormDetails('nomineeId', null);
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', details: null });
+	};
+	const handleUserSelectionClick = async (value: any) => {
+		try {
+			if (value && value.length > Enums.ZERO) {
+				const { isExist, message } = await checkPipNomineeExistApiCall(value);
+				setLoader(false);
+				if (isExist) {
+					updatePipFormDetails('nomineeId', value);
+				} else {
+					setModalProps({
+						open: true,
+						type: 'NomineeSearch',
+						message: message,
+						details: value,
+					});
+				}
+			} else {
+				updatePipFormDetails('nomineeId', null);
+			}
+			setReportingToOptions([]);
+			setEmptyRecords({ ...emptyRecords, reportingTo: false });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const checkPipNomineeExistApiCall = async (selectedUser: any) => {
+		try {
+			setLoader(true);
+			const empId = selectedUser && selectedUser?.length ? selectedUser[0]?.employeeId : Enums.ZERO;
+			const response: any = await dispatch(checkPipNomineeExist(empId));
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				return { isExist: !Boolean(response.data?.entity), message: messages };
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				return { isExist: !Boolean(response.data?.entity), message: messages };
+			}
+		} catch (error) {
+			console.error(error);
+			const messages = 'Some Error occurred';
+			return { isExist: false, message: messages };
+		}
+	};
+	// console.log('pipFormDetails ===>', pipFormDetails);
+
+	return (
+		<>
+			<Box className='pip-details-area'>
+				<Box className='pip-details-left'>
+					<Box className='pip-input-field helperText-bottom' id='pip_nominee_container'>
+						<MultiSelect
+							id='pip_nominee_dropdown'
+							selectedOptions={pipFormDetails?.nomineeInfo || null}
+							optionsList={reportingToOptions}
+							onSelectOption={(value: any) => handleUserSelectionClick(value)}
+							disabled={pipFormType !== 'Add'}
+							isMulti={true}
+							customFilter={() => {}}
+							placeHolder={t('Search Nominee')}
+							noOptionsMessage={<NoSearchRecord />}
+							showNoOptions={emptyRecords.reportingTo === true}
+							fetchAsyncData={true}
+							isSingleSelection={true}
+							performSearch={searchReportingTo}
+							closeMenuOnSelect={true}
+							labelTemplate={'avatarLabel'}
+							selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
+							selectClassNamePrefix={'react-select'}
+							error={Boolean(pipFormDetails?.nomineeError)}
+							helperText={
+								Boolean(pipFormDetails?.nomineeError) && (
+									<Fragment>
+										<ErrorIcon />
+										{pipFormDetails?.nomineeError || ''}
+									</Fragment>
+								)
+							}
+						/>
+					</Box>
+					<Box className='pip-input-field' id='pip_title_container'>
+						<TextField
+							id='pip_title'
+							label={
+								<Fragment>
+									<NameRenameIcon />
+									{t('titleLabel')}
+									<i style={{ color: 'red' }}>*</i>
+								</Fragment>
+							}
+							className='helperText-bottom'
+							maxRows={3}
+							multiline
+							placeholder={t('enterTitleText')}
+							inputProps={{ maxLength: 50 }}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							InputProps={{
+								'aria-label': t('titleLabel'),
+								disableUnderline: true,
+							}}
+							name={'title'}
+							value={pipFormDetails?.title || ''}
+							onChange={(event: any) => {
+								const { value, name } = event?.target || {};
+								updatePipFormDetails(name, value || '');
+							}}
+							//error={Boolean(pipFormDetails?.titleError)}
+							helperText={
+								Boolean(pipFormDetails?.titleError) && (
+									<Fragment>
+										<ErrorIcon />
+										{pipFormDetails?.titleError || ''}
+									</Fragment>
+								)
+							}
+						/>
+						<Typography variant='h6' className='input-label-pad'>
+							{getRemainingCharacter(pipFormDetails?.title || '', 50)} {t('charactersRemaining')}
+						</Typography>
+					</Box>
+					<Box className='pip-input-field' id='pip_summary_container'>
+						<TextField
+							id='pip_summary'
+							label={
+								<Fragment>
+									<DocumentIcon />
+									{t('summaryLabel')}
+								</Fragment>
+							}
+							className='helperText-bottom'
+							maxRows={3}
+							multiline
+							placeholder={t('explainReasonText')}
+							// inputProps={{ maxLength: 150 }}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							InputProps={{
+								'aria-label': t('summaryLabel'),
+								disableUnderline: true,
+							}}
+							name={'summary'}
+							value={pipFormDetails?.summary || ''}
+							onChange={(event: any) => {
+								const { value, name } = event?.target || {};
+								updatePipFormDetails(name, value || '');
+							}}
+							//error={Boolean(pipFormDetails?.summaryError)}
+							helperText={
+								Boolean(pipFormDetails?.summaryError) && (
+									<Fragment>
+										<ErrorIcon />
+										{pipFormDetails?.summaryError || ''}
+									</Fragment>
+								)
+							}
+						/>
+					</Box>
+					<Box className='pip-input-field-two-col'>
+						<Box className='pip-input-field ' id='pip_time_frame_container'>
+							<Box className='helperText-bottom'>
+								<FormLabel id='pip-timeframe' component='legend'>
+									<CalendarIcon />
+									{t('timeFrameText')}
+									<i style={{ color: 'red' }}>*</i>
+								</FormLabel>
+								<ReactDateRangePicker
+									type={'ContributorList'}
+									selectedCycleDetails={{}}
+									startDateValue={pipFormDetails?.timeframeStartDate || null}
+									endDateValue={pipFormDetails?.timeframeEndDate || null}
+									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+										range && handleDateOverlapCheck(range, start, end);
+									}}
+									isDateRangeTextFieldVisible={true}
+									isOnlyDueDateVisible={false}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.TWO}
+									selectionType={'range'}
+									selectedDateRange={selectedDateRange}
+									setSelectedDateRange={setSelectedDateRange}
+									placeholderText={t('selectedDateRange')}
+									isDatePickerDisable={false}
+									// {
+									// 	type === 'View' || (type === 'Edit' && pipFormDetails.performanceImprovementPlanStatusId === Enums.TWO)
+									// 		? true
+									// 		: false
+									// }
+								/>
+								{pipFormDetails?.timeFrameError ? (
+									<Typography className='error-field'>
+										<ErrorIcon /> {pipFormDetails?.timeFrameError}
+									</Typography>
+								) : (
+									<></>
+								)}
+							</Box>
+							{pipFormType !== 'Add' && pipFormDetails?.isTimeFrameChanged ? (
+								<Box className='input-label-pad '>
+									<OKRButton className='btn-link-type1' text={t('undoLabel')} handleClick={handleTimeFrameUndoClick} />
+								</Box>
+							) : (
+								<></>
+							)}
+						</Box>
+						{pipFormType !== 'Add' ? (
+							<Box className='pip-input-field '>
+								<Box className='helperText-bottom'>
+									<FormLabel id='pip-reason' component='legend'>
+										<ReasonIcon />
+										{t('Reason')}
+										<i style={{ color: 'red' }}>*</i>
+									</FormLabel>
+									<Box className={`ques-type-selection custom-type-dropdown-top ${openReasonDropdown ? 'active' : ''}`}>
+										<OKRButton
+											className={'dropdown-button button-placeholder'}
+											text={
+												pipFormDetails?.extendTimeframes?.length
+													? pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 1
+														? 'Timeframe extension'
+														: pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 2
+														? 'Change of Plan.'
+														: '- Select -'
+													: '- Select -'
+											}
+											icon={<BottomArrowIcon />}
+											handleClick={() => handleReasonDropdown()}
+										></OKRButton>
+
+										{openReasonDropdown && (
+											<ClickAwayListener onClickAway={handleReasonClickAway}>
+												<Box className='ques-type-dropdown'>
+													<List component='div' disablePadding>
+														<ListItem
+															component='div'
+															className={
+																pipFormDetails?.extendTimeframes?.length &&
+																pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 1
+																	? 'active'
+																	: ''
+															}
+															onClick={() => handleReasonSelect(1)}
+														>
+															<Typography>Timeframe extension</Typography>
+														</ListItem>
+														<ListItem
+															component='div'
+															className={
+																pipFormDetails?.extendTimeframes?.length &&
+																pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 2
+																	? 'active'
+																	: ''
+															}
+															onClick={() => handleReasonSelect(2)}
+														>
+															<Typography>Change of Plan.</Typography>
+														</ListItem>
+													</List>
+												</Box>
+											</ClickAwayListener>
+										)}
+									</Box>
+								</Box>
+								<Typography variant='h6' className='input-label-pad'>
+									{t('reasonNote')}
+								</Typography>
+							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
+
+					<Box className='pip-input-field helperText-bottom'>
+						<FormLabel id='pip-review-dates' component='legend'>
+							<CalendarIcon />
+							{t('reviewDates')}
+							<i style={{ color: 'red' }}>*</i>
+						</FormLabel>
+						{pipFormDetails?.reviewDatesError ? (
+							<Typography className='error-field'>
+								<ErrorIcon /> {pipFormDetails?.reviewDatesError}
+							</Typography>
+						) : (
+							<></>
+						)}
+
+						{/* Review Dates  */}
+						<ReviewDates
+							t={t}
+							pipFormType={pipFormType}
+							pipFormDetails={pipFormDetails}
+							updatePipFormDetails={updatePipFormDetails}
+							minDateValue={minDateValue}
+							maxDateValue={maxDateValue}
+						/>
+
+						<Box className='pip-reviewers-notes'>
+							<Typography variant='h6'>
+								Reviewers may change for each review, and both the initiator and reviewers can edit the performance
+								improvement plan and add comments.
+							</Typography>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='pip-details-right'>
+					<Box className='form-details-right'>
+						<LinkToFeedbackDropdown {...props} />
+						<UploadDocuments {...props} />
+					</Box>
+				</Box>
+			</Box>
+			{modalProps?.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
+	);
+};

@@ -13,7 +13,7 @@ import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { ForwardArrow } from '../../config/svg/ArrowSvg';
-import { AlertInfoIcon, DueDateIcon, EditIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, DueDateIcon, EditIcon, MeetingDays } from '../../config/svg/CommonSvg';
 import { CancelIcon } from '../../config/svg/Action';
 
 // Not in use for now == below commented code is used for End Of month buttons
@@ -317,7 +317,19 @@ export default function ReactDateRangePicker(props) {
 	};
 	return (
 		<>
-			{type === 'FutureCheckIns' && (
+			{type === 'PipReviewDates' && (
+				<>
+					<OKRButton
+						icon={<MeetingDays />}
+						title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('Select date')}
+						text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('Select date')}
+						handleClick={(e) => {
+							handleCalenderToggle(e);
+						}}
+					/>
+				</>
+			)}
+			{type !== 'PipReviewDates' && type === 'FutureCheckIns' && (
 				<>
 					{futureCheckInsDisplayDate ? (
 						<Tooltip title={'View Check-in weeks'} classes={{ popper: 'future-week-tooltip' }} arrow>
@@ -362,7 +374,7 @@ export default function ReactDateRangePicker(props) {
 					)}
 				</>
 			)}
-			{type !== 'FutureCheckIns' && type === 'EditSOTimeFrame' && (
+			{type !== 'PipReviewDates' && type !== 'FutureCheckIns' && type === 'EditSOTimeFrame' && (
 				<OKRButton
 					title={t('editTimeFrame')}
 					icon={<EditIcon />}
@@ -372,7 +384,7 @@ export default function ReactDateRangePicker(props) {
 					}}
 				/>
 			)}
-			{type !== 'FutureCheckIns' && type !== 'EditSOTimeFrame' && type === 'SO' && (
+			{type !== 'PipReviewDates' && type !== 'FutureCheckIns' && type !== 'EditSOTimeFrame' && type === 'SO' && (
 				<OKRButton
 					className={customClassName || ''}
 					icon={<CalendarIcon />}
@@ -383,7 +395,7 @@ export default function ReactDateRangePicker(props) {
 					}}
 				/>
 			)}
-			{type !== 'FutureCheckIns' && type !== 'EditSOTimeFrame' && type === 'GlobalTask' && (
+			{type !== 'PipReviewDates' && type !== 'FutureCheckIns' && type !== 'EditSOTimeFrame' && type === 'GlobalTask' && (
 				<>
 					{selectedDateRange ? (
 						<Box className={`selected-item selected-due-on ${openCalender ? 'active-popup' : ''}`}>
@@ -462,7 +474,7 @@ export default function ReactDateRangePicker(props) {
 				// 	}}
 				// />
 			)}
-			{type !== 'FutureCheckIns' && type !== 'EditSOTimeFrame' && type === 'OneOnOneTask' && (
+			{type !== 'PipReviewDates' && type !== 'FutureCheckIns' && type !== 'EditSOTimeFrame' && type === 'OneOnOneTask' && (
 				<OKRButton
 					icon={<CalendarIcon />}
 					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
@@ -472,7 +484,8 @@ export default function ReactDateRangePicker(props) {
 					}}
 				/>
 			)}
-			{type !== 'FutureCheckIns' &&
+			{type !== 'PipReviewDates' &&
+				type !== 'FutureCheckIns' &&
 				type !== 'EditSOTimeFrame' &&
 				type !== 'SO' &&
 				type !== 'GlobalTask' &&
@@ -504,7 +517,8 @@ export default function ReactDateRangePicker(props) {
 						</Box>
 					</Box>
 				)}
-			{type !== 'FutureCheckIns' &&
+			{type !== 'PipReviewDates' &&
+				type !== 'FutureCheckIns' &&
 				type !== 'EditSOTimeFrame' &&
 				type !== 'SO' &&
 				type !== 'GlobalTask' &&
@@ -547,7 +561,8 @@ export default function ReactDateRangePicker(props) {
 						/>
 					</Tooltip>
 				)}
-			{type !== 'FutureCheckIns' &&
+			{type !== 'PipReviewDates' &&
+				type !== 'FutureCheckIns' &&
 				type !== 'EditSOTimeFrame' &&
 				type !== 'SO' &&
 				type !== 'GlobalTask' &&

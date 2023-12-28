@@ -1,0 +1,144 @@
+import {
+	createPIPPlanAPI,
+	getPIPNomineeSearchAPI,
+	uploadPIPDocumentAPI,
+	getPIPListing,
+	getOtherPIPListing,
+	getPIPDetailsForViewAPI,
+	deletePIPPlanAPI,
+	pipResolveStatusAPI,
+	getReviewerDatesAPI,
+	getPipCommentsAPI,
+	deletePipCommentAPI,
+	savePipCommentsAPI,
+	updatePIPPlanAPI,
+	getResolveStatusAPI,
+	checkPipNomineeExistAPI,
+} from '../services/performanceImprovementPlan';
+import {
+	RELOAD_PIP_LIST,
+	GET_PIP_LISTING_FILTER_PENDING,
+	GET_PIP_LISTING_FILTER_SUCCESS,
+	GET_PIP_LISTING_FILTER_FAILED,
+	SET_PIP_FILTERS_LIST,
+} from '../action/actionTypes';
+export const getPIPNomineeSearch = (data) => {
+	return () => {
+		return getPIPNomineeSearchAPI(data);
+	};
+};
+export const createPIPPlan = (data) => {
+	return () => {
+		return createPIPPlanAPI(data);
+	};
+};
+
+export const reloadPIPList = (reload = false) => {
+	return {
+		type: RELOAD_PIP_LIST,
+		payload: reload,
+	};
+};
+export const getPipListingData = (data) => {
+	return () => {
+		return getPIPListing(data);
+	};
+};
+export const getOtherPipListingData = (data) => {
+	return () => {
+		return getOtherPIPListing(data);
+	};
+};
+
+export const uploadPIPDocument = (data) => {
+	return () => {
+		return uploadPIPDocumentAPI(data);
+	};
+};
+
+export const getPIPDetailsForView = (data) => {
+	return () => {
+		return getPIPDetailsForViewAPI(data);
+	};
+};
+
+export const deletePIPPlan = (data) => {
+	return () => {
+		return deletePIPPlanAPI(data);
+	};
+};
+export const savePipComments = (data) => {
+	return () => {
+		return savePipCommentsAPI(data);
+	};
+};
+export const deletePipComment = (data) => {
+	return () => {
+		return deletePipCommentAPI(data);
+	};
+};
+export const getPipComments = (data) => {
+	return () => {
+		return getPipCommentsAPI(data);
+	};
+};
+export const getReviewerDates = (data) => {
+	return () => {
+		return getReviewerDatesAPI(data);
+	};
+};
+export const pipResolveStatus = (data) => {
+	return () => {
+		return pipResolveStatusAPI(data);
+	};
+};
+export const updatePIPPlan = (data) => {
+	return () => {
+		return updatePIPPlanAPI(data);
+	};
+};
+export const getResolveStatus = (data) => {
+	return () => {
+		return getResolveStatusAPI(data);
+	};
+};
+export const checkPipNomineeExist = (data) => {
+	return () => {
+		return checkPipNomineeExistAPI(data);
+	};
+};
+
+const fetchPipFilterPending = () => ({
+	type: GET_PIP_LISTING_FILTER_PENDING,
+});
+const fetchPipFilterCompleted = (payload) => ({
+	type: GET_PIP_LISTING_FILTER_SUCCESS,
+	payload,
+});
+const fetchPipFilterFailed = (error) => ({
+	type: GET_PIP_LISTING_FILTER_FAILED,
+	error,
+});
+export const getPipListingFilter = (data) => {
+	return (dispatch) => {
+		dispatch(fetchPipFilterPending());
+		return getResolveStatusAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchPipFilterCompleted(response.data));
+				} else {
+					dispatch(fetchPipFilterFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchPipFilterFailed(error));
+			});
+	};
+};
+
+export const setPipFiltersList = (reload = []) => {
+	return {
+		type: SET_PIP_FILTERS_LIST,
+		payload: reload,
+	};
+};

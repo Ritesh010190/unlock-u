@@ -1,0 +1,34 @@
+import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
+import {
+	PIP_NOMINEE_SEARCH,
+	PIP_CREATE_PIP_PLAN,
+	UPLOAD_CONVERSATION_FILES,
+	PIP_LISTING,
+	PIP_VIEW_PIP_PLAN,
+	PIP_SAVE_COMMENT,
+	PIP_DELETE_COMMENT,
+	PIP_GET_COMMENT,
+	PIP_GET_REVIEWER_DATE,
+	PIP_RESOLVE_STATUS,
+	PIP_RESOLVE_PLAN_STATUS,
+	PIP_MY_LISTING,
+	PIP_OTHERS_LISTING,
+	PIP_CHECK_NOMINEE_EXISTS,
+} from '../config/api-url';
+
+export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
+export const createPIPPlanAPI = (data) => postRequest(`${PIP_CREATE_PIP_PLAN}`, data);
+export const updatePIPPlanAPI = (data) => putRequest(`${PIP_CREATE_PIP_PLAN}`, data);
+export const uploadPIPDocumentAPI = (data) => postRequest(`${UPLOAD_CONVERSATION_FILES}?type=4`, data);
+export const getPIPListing = (data) => postRequest(`${PIP_MY_LISTING}`, data);
+export const getOtherPIPListing = (data) => postRequest(`${PIP_OTHERS_LISTING}`, data);
+export const getPIPDetailsForViewAPI = (data) => getRequest(`${PIP_VIEW_PIP_PLAN}/${data}`, data);
+export const deletePIPPlanAPI = (data) => deleteRequest(`${PIP_CREATE_PIP_PLAN}?${data}`, data);
+
+export const savePipCommentsAPI = (data) => postRequest(`${PIP_SAVE_COMMENT}`, data);
+export const deletePipCommentAPI = (data) => deleteRequest(`${PIP_DELETE_COMMENT}?${data}`, data);
+export const getPipCommentsAPI = (data) => getRequest(`${PIP_GET_COMMENT}?${data}`, data);
+export const getReviewerDatesAPI = (data) => getRequest(`${PIP_GET_REVIEWER_DATE}?${data}`, data);
+export const pipResolveStatusAPI = (data) => putRequest(`${PIP_RESOLVE_STATUS}`, data);
+export const getResolveStatusAPI = (data) => getRequest(`${PIP_RESOLVE_PLAN_STATUS}`, data);
+export const checkPipNomineeExistAPI = (data) => getRequest(`${PIP_CHECK_NOMINEE_EXISTS}/${data}`, data);

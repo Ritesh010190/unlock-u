@@ -37,7 +37,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 			<Box className='drawer-input-field helperText-bottom drawer-date-field'>
 				<FormLabel id='set-a-duration' component='legend'>
 					<CalendarIcon />
-					{t('timeframeLabel')} <span className='asterisk'>*</span>
+					{t('timeFrameText')} <span className='asterisk'>*</span>
 				</FormLabel>
 				{soDetailsDrawer && soOkrTimeframeList && soOkrTimeframeList.length ? (
 					<TimeFrameDropdown
