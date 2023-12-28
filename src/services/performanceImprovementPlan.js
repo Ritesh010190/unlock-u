@@ -3,7 +3,6 @@ import {
 	PIP_NOMINEE_SEARCH,
 	PIP_CREATE_PIP_PLAN,
 	UPLOAD_CONVERSATION_FILES,
-	PIP_LISTING,
 	PIP_VIEW_PIP_PLAN,
 	PIP_SAVE_COMMENT,
 	PIP_DELETE_COMMENT,
@@ -14,6 +13,7 @@ import {
 	PIP_MY_LISTING,
 	PIP_OTHERS_LISTING,
 	PIP_CHECK_NOMINEE_EXISTS,
+	PIP_PLAN_REASON,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
@@ -31,4 +31,5 @@ export const getPipCommentsAPI = (data) => getRequest(`${PIP_GET_COMMENT}?${data
 export const getReviewerDatesAPI = (data) => getRequest(`${PIP_GET_REVIEWER_DATE}?${data}`, data);
 export const pipResolveStatusAPI = (data) => putRequest(`${PIP_RESOLVE_STATUS}`, data);
 export const getResolveStatusAPI = (data) => getRequest(`${PIP_RESOLVE_PLAN_STATUS}`, data);
+export const getPlanReasonAPI = (data) => getRequest(`${PIP_PLAN_REASON}`, data);
 export const checkPipNomineeExistAPI = (data) => getRequest(`${PIP_CHECK_NOMINEE_EXISTS}/${data}`, data);
