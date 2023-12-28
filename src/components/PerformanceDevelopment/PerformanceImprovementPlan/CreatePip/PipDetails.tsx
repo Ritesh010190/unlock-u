@@ -449,7 +449,7 @@ export const PipDetails = (props: any) => {
 						)}
 					</Box>
 
-					<Box className='pip-input-field helperText-bottom'>
+					<Box className='pip-input-field review-dates-field helperText-bottom'>
 						<FormLabel id='pip-review-dates' component='legend'>
 							<CalendarIcon />
 							{t('reviewDates')}

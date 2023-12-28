@@ -427,7 +427,7 @@ export const ReviewersComment = (props: any) => {
 													<>
 														<Box className='reviewer-post-editor-box'>
 															<Box className='editor-pane'>
-																<Box className='cfr-control-section' id='rteImage'>
+																<Box className='cfr-control-section helperText-bottom' id='rteImage'>
 																	<CkEditor
 																		placeholder={t('Write your comment')}
 																		showEmoticons={true}
@@ -439,9 +439,7 @@ export const ReviewersComment = (props: any) => {
 																		}}
 																	/>
 																	{comment?.commentsError ? (
-																		<Typography variant='body2' className='helperText-bottom'>
-																			{comment?.commentsError}
-																		</Typography>
+																		<Typography className='error-field'>{comment?.commentsError}</Typography>
 																	) : (
 																		<></>
 																	)}

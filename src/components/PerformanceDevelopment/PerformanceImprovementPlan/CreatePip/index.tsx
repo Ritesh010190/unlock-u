@@ -115,17 +115,21 @@ export const CreatePip = (props: any) => {
 				</AccordionSummary>
 				<AccordionDetails>
 					<Box className='pip-tasks-area'>
-						<PipTaskDetails
-							t={t}
-							pipFormType={pipFormType}
-							loader={loader}
-							setLoader={setLoader}
-							pipFormDetails={pipFormDetails}
-							setPIPFormDetails={setPIPFormDetails}
-							updatePipFormDetails={updatePipFormDetails}
-							allTaskList={allTaskList}
-							setAllTaskList={setAllTaskList}
-						/>
+						{(pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId) || pipFormType === 'Add' ? (
+							<PipTaskDetails
+								t={t}
+								pipFormType={pipFormType}
+								loader={loader}
+								setLoader={setLoader}
+								pipFormDetails={pipFormDetails}
+								setPIPFormDetails={setPIPFormDetails}
+								updatePipFormDetails={updatePipFormDetails}
+								allTaskList={allTaskList}
+								setAllTaskList={setAllTaskList}
+							/>
+						) : (
+							<></>
+						)}
 					</Box>
 				</AccordionDetails>
 			</Accordion>
