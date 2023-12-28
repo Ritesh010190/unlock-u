@@ -291,7 +291,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 											{pipFiltersList.map((item: any) => (
 												<Box className='task-priority-filter'>
 													<Typography variant='body2'>
-														{t('priorityLabel')}: {item.label}
+														{item.label}
 													</Typography>
 													<List>
 														{item.values.map((value: any, index: number) => {

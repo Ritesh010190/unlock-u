@@ -8,6 +8,9 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { AlertInfoIcon, CommentIcon } from '../../../../config/svg/CommonSvg';
 import { getMonthDateYear, getUserName } from '../../../../config/utils';
 import { PipSkeleton } from './PipSkeleton';
+import { Enums } from '../../../../config/enums';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import animatedTag from '../../../../images/tag_animation.svg';
 
 export const PipBlock = (props: any) => {
 	const { performanceData, handlePIPItemClick, showLoadMore, loadMore } = props;
@@ -41,8 +44,29 @@ export const PipBlock = (props: any) => {
 										</Box>
 									</Box>
 									<Box className='pip-status'>
-										<Chip className='draft-chip' label={t('draft')} />
-										<Chip className='lagging-chip' label={t('activeLabel')} />
+										{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
+										{item?.status === Enums.ONE ? (
+											<Chip className='draft-chip' label={item?.statusName} />
+										) : item?.status === Enums.TWO ? (
+											<Chip className='lagging-chip' label={item?.statusName} />
+										) : item?.status === Enums.THREE ? (
+											<Chip className='lagging-chip' label={item?.statusName} />
+										) : item?.status === Enums.FOUR ? (
+											<Box className='timeframe-animation'>
+												<AnimatedIcon
+													className=''
+													width='480'
+													type='image/svg+xml'
+													alt={t('globalSearchNoRecord')}
+													imagePath={animatedTag}
+												/>
+												<Chip className='on-track-chip' label={item?.statusName} />
+											</Box>
+										) : item?.status === Enums.FIVE ? (
+											<Chip className='at-risk-chip' label={item?.statusName} />
+										) : (
+											<></>
+										)}
 									</Box>
 								</Box>
 								<Box className='pip-card-content'>
@@ -52,10 +76,12 @@ export const PipBlock = (props: any) => {
 												<Typography variant='h4'>{item.title}</Typography>
 												<Box className='feedback-date-range'>
 													<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-														<Typography variant='h6' className='alert-field'>
-															<span className='alert-icon'>
-																<AlertInfoIcon />
-															</span>
+														<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-icon' : ''}>
+															{item.isTimeFrameAlert && (
+																<span className='alert-icon'>
+																	<AlertInfoIcon />
+																</span>
+															)}
 															<CalendarIcon />
 															{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
 														</Typography>
@@ -112,8 +138,8 @@ export const PipBlock = (props: any) => {
 											</Box>
 										</Box>
 										<Box className='pip-card-footer-right'>
-											<OKRButton icon={<CommentIcon />} text={'2'} />
-											<OKRButton icon={<AttachmentIcon />} text={'1'} />
+											{item.commentCount > 0 && <OKRButton icon={<CommentIcon />} text={item.commentCount} />}
+											{item.attachmentCount > 0 && <OKRButton icon={<AttachmentIcon />} text={item.attachmentCount} />}
 										</Box>
 									</Box>
 								</Box>
