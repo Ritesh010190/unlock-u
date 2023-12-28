@@ -426,10 +426,14 @@ export const PerformanceImprovementPlan = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || `Error occurred while updating personal development plan.`, {
-						variant: 'error',
-						autoHideDuration: 3000,
-					});
+					enqueueSnackbar(
+						messages ||
+							`Error occurred while ${formType === 'Add' ? 'creating' : 'updating'} personal development plan.`,
+						{
+							variant: 'error',
+							autoHideDuration: 3000,
+						}
+					);
 					setLoader(false);
 				}
 			}
