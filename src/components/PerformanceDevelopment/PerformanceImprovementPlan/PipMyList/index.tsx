@@ -5,8 +5,7 @@ import '../../../../styles/pages/performance-development/pipList.scss';
 import { PipBlock } from './PipBlock';
 
 export const PipMyList = (props: any) => {
-	const { loader, setLoader, performanceData, setPerformanceData, handlePIPItemClick, headingLabel, showLoadMore } =
-		props;
+	const { performanceData, setPerformanceData, handlePIPItemClick, headingLabel, showLoadMore, loadMore } = props;
 	const { t } = useTranslation();
 	return (
 		<Box className='pip-main-content-section'>
@@ -19,20 +18,13 @@ export const PipMyList = (props: any) => {
 					<></>
 				)}
 			</Box>
-			{loader ? (
-				<>Loading...</>
-			) : performanceData && performanceData.length ? (
-				<PipBlock
-					loader={loader}
-					setLoader={setLoader}
-					performanceData={performanceData}
-					setPerformanceData={setPerformanceData}
-					handlePIPItemClick={handlePIPItemClick}
-					showLoadMore={showLoadMore}
-				/>
-			) : (
-				<>No Records</>
-			)}
+			<PipBlock
+				performanceData={performanceData}
+				setPerformanceData={setPerformanceData}
+				handlePIPItemClick={handlePIPItemClick}
+				showLoadMore={showLoadMore}
+				loadMore={loadMore}
+			/>
 		</Box>
 	);
 };

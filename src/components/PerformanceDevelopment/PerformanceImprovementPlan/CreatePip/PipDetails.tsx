@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, ClickAwayListener, FormLabel, List, ListItem, TextField, Typography } from '@material-ui/core';
 import {
@@ -29,6 +29,8 @@ export const PipDetails = (props: any) => {
 		pipFormType,
 		selectedDateRange,
 		setSelectedDateRange,
+		isExtendTimeFrameClicked,
+		scrollTo,
 	} = props;
 
 	const { t } = useTranslation();
@@ -43,14 +45,22 @@ export const PipDetails = (props: any) => {
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 	});
-	const [openReasonDropdown, setOpenReasonDropdown] = React.useState<Boolean>(false);
+	const [openReasonDropdown, setOpenReasonDropdown] = useState<Boolean>(false);
+
+	useEffect(() => {
+		if (isExtendTimeFrameClicked) {
+			scrollTo('pip_time_frame_container');
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isExtendTimeFrameClicked]);
 
 	const handleReasonDropdown = () => {
-		setOpenReasonDropdown((prev: Boolean) => !prev);
+		setOpenReasonDropdown(true);
 	};
 	const handleReasonClickAway = () => {
 		setOpenReasonDropdown(false);
 	};
+	const handleReasonSelect = (selectionType: number) => {};
 
 	const searchReportingTo = async (value: string) => {
 		if (value.length >= 3) {
@@ -81,9 +91,28 @@ export const PipDetails = (props: any) => {
 	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
 		if (range && start && end) {
 			setSelectedDateRange(range);
-			updatePipFormDetails('timeFrameDates', { timeframeStartDate: start, timeframeEndDate: end });
+			let extendedTimeFrameData = {};
+			if (pipFormType !== 'Add') {
+				extendedTimeFrameData = {
+					isTimeFrameChanged: true,
+					extendTimeframes: [
+						{
+							performanceImprovementPlanTimeframeId: 0,
+							extendTimeframeStartDate: start,
+							extendTimeframeEndDate: end,
+							performanceImprovementPlanReasonId: 1,
+						},
+					],
+				};
+			}
+			updatePipFormDetails('timeFrameDates', {
+				...extendedTimeFrameData,
+				timeframeStartDate: start,
+				timeframeEndDate: end,
+			});
 		}
 	};
+	// console.log('pipFormDetails ===>', pipFormDetails);
 
 	return (
 		<Box className='pip-details-area'>
@@ -249,7 +278,7 @@ export const PipDetails = (props: any) => {
 								<></>
 							)}
 						</Box>
-						{pipFormType !== 'Add' ? (
+						{pipFormType !== 'Add' && pipFormDetails?.isTimeFrameChanged ? (
 							<Box className='input-label-pad '>
 								<OKRButton className='btn-link-type1' text={t('undoLabel')} />
 							</Box>
@@ -268,7 +297,15 @@ export const PipDetails = (props: any) => {
 								<Box className={`ques-type-selection custom-type-dropdown-top ${openReasonDropdown ? 'active' : ''}`}>
 									<OKRButton
 										className={'dropdown-button button-placeholder'}
-										text={'- Select -'}
+										text={
+											pipFormDetails?.extendTimeframes?.length
+												? pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 1
+													? 'Timeframe extension'
+													: pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 2
+													? 'Change of Plan.'
+													: '- Select -'
+												: '- Select -'
+										}
 										icon={<BottomArrowIcon />}
 										handleClick={() => handleReasonDropdown()}
 									></OKRButton>
@@ -277,10 +314,28 @@ export const PipDetails = (props: any) => {
 										<ClickAwayListener onClickAway={handleReasonClickAway}>
 											<Box className='ques-type-dropdown'>
 												<List component='div' disablePadding>
-													<ListItem component='div' className={''}>
+													<ListItem
+														component='div'
+														className={
+															pipFormDetails?.extendTimeframes?.length &&
+															pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 1
+																? 'active'
+																: ''
+														}
+														onClick={() => handleReasonSelect(1)}
+													>
 														<Typography>Timeframe extension</Typography>
 													</ListItem>
-													<ListItem component='div' className={''}>
+													<ListItem
+														component='div'
+														className={
+															pipFormDetails?.extendTimeframes?.length &&
+															pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 2
+																? 'active'
+																: ''
+														}
+														onClick={() => handleReasonSelect(2)}
+													>
 														<Typography>Change of Plan.</Typography>
 													</ListItem>
 												</List>

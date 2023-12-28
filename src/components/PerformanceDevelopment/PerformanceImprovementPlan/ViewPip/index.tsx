@@ -247,6 +247,7 @@ export const ViewPip = (props: any) => {
 								className='btn-link-type1 font-weight-bold'
 								icon={<ExtendTimeframeIcon />}
 								text={t('extendTimeframe')}
+								handleClick={(event: any) => handleEditPip(event, pipDetails, pipFormType, true)}
 								// disabled={pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission()}
 							/>
 							<OKRButton
@@ -277,7 +278,7 @@ export const ViewPip = (props: any) => {
 										id='edit_pip_details'
 										onClick={(event: any) => {
 											handleClose();
-											handleEditPip(event, pipDetails, pipFormType);
+											handleEditPip(event, pipDetails, pipFormType, false);
 										}}
 									>
 										<ListItemAvatar>

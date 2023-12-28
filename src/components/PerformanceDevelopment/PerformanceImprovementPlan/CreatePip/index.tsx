@@ -28,6 +28,8 @@ export const CreatePip = (props: any) => {
 		handleSubmitPIPForm,
 		allTaskList,
 		setAllTaskList,
+		isExtendTimeFrameClicked,
+		scrollTo,
 	} = props;
 	const { t } = useTranslation();
 
@@ -56,6 +58,8 @@ export const CreatePip = (props: any) => {
 						updatePipFormDetails={updatePipFormDetails}
 						loader={loader}
 						setLoader={setLoader}
+						isExtendTimeFrameClicked={isExtendTimeFrameClicked}
+						scrollTo={scrollTo}
 					/>
 				</AccordionDetails>
 			</Accordion>

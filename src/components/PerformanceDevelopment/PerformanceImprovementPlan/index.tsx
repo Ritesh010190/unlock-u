@@ -7,7 +7,7 @@ import { CreatePip } from './CreatePip';
 import { ViewPip } from './ViewPip';
 import { PipMyList } from './PipMyList';
 import { OKRButton } from '../../Common/OKRButton';
-import { checkUnSavePopUpVisible, getUserDetails } from '../../../config/utils';
+import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
@@ -17,6 +17,7 @@ import {
 	deletePIPPlan,
 	getOtherPipListingData,
 	getPipListingData,
+	getPipListingFilter,
 	reloadPIPList,
 	updatePIPPlan,
 } from '../../../action/performanceImprovementPlan';
@@ -43,8 +44,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		},
 	};
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
-	const [myLoader, setMyLoader] = useState<boolean>(false);
-	const [otherLoader, setOtherLoader] = useState<boolean>(false);
+	const [noRecords, setNoRecords] = useState<boolean>(false);
 
 	/**
 	 * Create Pip related Details Start Here
@@ -75,6 +75,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		open: false,
 		pipItem: null,
 	});
+	const [visiblePip, setVisiblePip] = useState<number>(0);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
@@ -84,10 +85,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [performanceOthersImprovementList, setPerformanceOthersImprovementList] = useState<any>(null);
 	const [performanceImprovementPlanPermission, setPerformanceImprovementPlanPermission] = useState<any>(null);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
+	const [isExtendTimeFrameClicked, setIsExtendTimeFrameClicked] = useState<boolean>(false);
 
 	useEffect(() => {
 		dispatch(reloadPIPList(true));
 		dispatch(getOkrMasterData());
+		dispatch(getPipListingFilter(''));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -358,6 +361,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 				delete updatedPipFormDetails.areaOfImprovementsError;
 				delete updatedPipFormDetails.nomineeInfo;
 				delete updatedPipFormDetails.reviewDatesError;
+
+				delete updatedPipFormDetails.historyTimeframeStartDate;
+				delete updatedPipFormDetails.historyTimeframeEndDate;
+				delete updatedPipFormDetails.isTimeFrameChanged;
+
 				updatedPipFormDetails.performanceImprovementPlanReviewDates =
 					updatedPipFormDetails?.performanceImprovementPlanReviewDates?.map((rec: any) => {
 						const data = { ...rec };
@@ -481,6 +489,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		});
 	};
 	const handleBackToListClick = (formType: string) => {
+		setIsExtendTimeFrameClicked(false);
 		setPIPFormDetails(defaultPIPFormDetails);
 		setOpenCreatePipForm({
 			open: false,
@@ -490,57 +499,130 @@ export const PerformanceImprovementPlan = (props: any) => {
 			open: false,
 			pipItem: null,
 		});
-
-		getAllPipData();
 	};
+	const pageSize = 3;
+	const otherPageSize = 6;
 
 	const [searchValue, setSearchValue] = useState('');
+	const [myPagingInfo, setMyPagingInfo] = useState({
+		pageIndex: 1,
+		pageSize: 3,
+		totalPages: 0,
+		totalRecords: 0,
+	});
+	const [otherPagingInfo, setOtherPagingInfo] = useState({
+		pageIndex: 1,
+		pageSize: 3,
+		totalPages: 0,
+		totalRecords: 0,
+	});
 	/**
 	 * Create Pip related Details End Here
 	 */
-
+	const getFilters = (type = '') => {
+		let payload: any = {
+			finder: [],
+			pageIndex: 1,
+			pageSize: pageSize,
+		};
+		if (searchValue !== '') {
+			payload.finder.push(searchValue);
+		}
+		let statusIds: any[] = [];
+		if (selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d) {
+			payload.isDateFilterAdded = true;
+			payload.timeframeStartDate = selectedFilterDateRange?.start?._d
+				? formatFeedbackDate(selectedFilterDateRange?.start?._d)
+				: '';
+			payload.timeframeEndDate = selectedFilterDateRange?.end?._d
+				? formatFeedbackDate(selectedFilterDateRange?.end?._d)
+				: '';
+		}
+		if (finalFilterCondition?.status && finalFilterCondition?.status.length > 0) {
+			finalFilterCondition.status.forEach((item: any) => {
+				statusIds.push(item.performanceImprovementPlanStatusId);
+			});
+		}
+		if (finalFilterCondition?.resolvedStatus && finalFilterCondition?.resolvedStatus.length > 0) {
+			finalFilterCondition.resolvedStatus.forEach((item: any) => {
+				statusIds.push(item.performanceImprovementPlanStatusId);
+			});
+		}
+		let visiblePipIndex = 0;
+		if (finalFilterCondition?.start && finalFilterCondition?.start.length === 1) {
+			if (finalFilterCondition?.start[0].performanceImprovementPlanStatusId === 1) {
+				visiblePipIndex = 1;
+			} else if (finalFilterCondition?.start[0].performanceImprovementPlanStatusId === 2) {
+				visiblePipIndex = 2;
+			}
+		}
+		setVisiblePip(visiblePipIndex);
+		if (statusIds.length > 0) {
+			payload.status = statusIds;
+		}
+		return payload;
+	};
+	const loadMoreMyRecords = async (pageIndex = 1) => {
+		try {
+			let payload = getFilters();
+			payload.pageIndex = pageIndex;
+			const myResp: any = await dispatch(getPipListingData(payload));
+			if (myResp && myResp?.status === 200) {
+				let options = Object.assign([], performanceImprovementList);
+				const { entityList } = myResp?.data || {};
+				let finalOptions = options.concat(entityList);
+				setPerformanceImprovementList(finalOptions);
+			}
+		} catch (error) {}
+	};
+	const loadMoreOtherRecords = async (pageIndex = 1) => {
+		try {
+			let payload = getFilters();
+			payload.pageIndex = pageIndex;
+			const otherResp: any = await dispatch(getOtherPipListingData(payload));
+			if (otherResp && otherResp?.status === 200) {
+				let options = Object.assign([], performanceOthersImprovementList);
+				const { entityList, pageInfo } = otherResp?.data || {};
+				let finalOptions = options.concat(entityList);
+				setPerformanceOthersImprovementList(finalOptions);
+				setOtherPagingInfo(pageInfo);
+			}
+		} catch (error) {}
+	};
 	const getAllPipData = async () => {
 		try {
-			let payload = {
-				finder: [],
-				pageIndex: 1,
-				pageSize: 10,
-			};
+			let payload = getFilters();
 			setLoader(true);
-			setMyLoader(true);
-			setOtherLoader(true);
 			const [myResp, otherResp]: any = await Promise.allSettled([
 				dispatch(getPipListingData(payload)),
 				dispatch(getOtherPipListingData(payload)),
 			]);
-			console.log(myResp, otherResp);
 			let loaded = true;
+			let hasData = false;
 			if (myResp.value && myResp.value?.status === 200) {
-				const { entityList } = myResp.value?.data || {};
+				const { entityList, pageInfo } = myResp.value?.data || {};
 				setPerformanceImprovementList(entityList || []);
-				setMyLoader(false);
+				setMyPagingInfo(pageInfo);
+				hasData = hasData || entityList?.length > 0;
 			} else {
 				setPerformanceImprovementList([]);
-				setMyLoader(false);
 				loaded = false;
 			}
-
 			if (otherResp.value && otherResp.value?.status === 200) {
-				const { entityList } = otherResp.value?.data || {};
+				const { entityList, pageInfo } = otherResp.value?.data || {};
 				setPerformanceOthersImprovementList(entityList || []);
-				setOtherLoader(false);
+				setOtherPagingInfo(pageInfo);
+				hasData = hasData || entityList?.length > 0;
 			} else {
 				setPerformanceOthersImprovementList([]);
-				setOtherLoader(false);
 				loaded = false;
 			}
-			loaded && setLoader(false);
+			setLoader(false);
+			setNoRecords(!hasData);
 		} catch (error) {
 			setPerformanceOthersImprovementList([]);
 			setPerformanceImprovementList([]);
-			setMyLoader(false);
 			setLoader(false);
-			setOtherLoader(false);
 		}
 	};
 
@@ -554,8 +636,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleEditPip = (event: any, pipItem: any, pipFormType: string) => {
+	const handleEditPip = (event: any, pipItem: any, pipFormType: string, isTimeFrameExtendClick: boolean) => {
 		try {
+			setLoader(true);
 			const defaultPipEditInfo = {
 				nomineeId: pipItem?.nomineeDetails?.employeeId || Enums.ZERO,
 				nomineeInfo: pipItem?.nomineeDetails
@@ -572,6 +655,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				summary: pipItem?.summary || '',
 				timeframeStartDate: pipItem?.timeframeStartDate || '',
 				timeframeEndDate: pipItem?.timeframeEndDate || '',
+				historyTimeframeStartDate: pipItem?.timeframeStartDate || '',
+				historyTimeframeEndDate: pipItem?.timeframeEndDate || '',
 				areaOfImprovements: pipItem?.areaOfImprovements || '',
 				performanceImprovementPlanStatusId: pipItem?.performanceImprovementPlanStatusId || Enums.ONE,
 				feedbackIds: [],
@@ -590,6 +675,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			};
 			// console.log(pipItem, pipFormType, defaultPipEditInfo);
 			setAllTaskList(null);
+			setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
 			setPIPFormDetails(defaultPipEditInfo);
 			setOpenCreatePipForm({
 				open: true,
@@ -599,8 +685,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				open: false,
 				pipItem: null,
 			});
+			setLoader(false);
 		} catch (error) {
 			console.log(error);
+			setLoader(false);
 		}
 	};
 	const handleDeletePip = (event: any, pipItem: any, pipFormType: string) => {
@@ -684,22 +772,22 @@ export const PerformanceImprovementPlan = (props: any) => {
 		dispatch(reloadPIPList(true));
 	};
 
-	const applyFilter = () => {
-		if (finalFilterCondition.start) {
-		}
+	const applyFilter = (filterData: any) => {
+		setFinalFilterCondition(filterData);
+		dispatch(reloadPIPList(true));
 	};
 
-	const applyDateFilter = () => {
-		//perform search
+	const applyDateFilter = (range: any) => {
+		setSelectedFilterDateRange(range);
+		dispatch(reloadPIPList(true));
 	};
 
-	useEffect(() => {
-		//applyFilter();
-	}, [finalFilterCondition]);
-
-	useEffect(() => {
-		//applyDateFilter();
-	}, [selectedFilterDateRange]);
+	const myLoadMore = () => {
+		loadMoreMyRecords(myPagingInfo.pageIndex + 1);
+	};
+	const otherLoadMore = () => {
+		loadMoreOtherRecords(otherPagingInfo.pageIndex + 1);
+	};
 	return (
 		<>
 			<Box className='pip-area'>
@@ -732,8 +820,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 								setSearchValue={setSearchValue}
 								defaultFinalSettings={defaultFinalSettings}
 								finalFilterCondition={finalFilterCondition}
-								setFinalFilterCondition={setFinalFilterCondition}
+								setFinalFilterCondition={applyFilter}
 								handleSearchText={handleSearchText}
+								setSelectedFilterDateRange={applyDateFilter}
+								selectedFilterDateRange={selectedFilterDateRange}
+								minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+								maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
 							/>
 							{isUserHavePIPPermission() ? (
 								<OKRButton
@@ -768,6 +860,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 								handleSubmitPIPForm={handleSubmitPIPForm}
 								allTaskList={allTaskList}
 								setAllTaskList={setAllTaskList}
+								isExtendTimeFrameClicked={isExtendTimeFrameClicked}
+								scrollTo={scrollTo}
 							/>
 						</div>
 					) : (
@@ -788,29 +882,37 @@ export const PerformanceImprovementPlan = (props: any) => {
 									allTaskList={allTaskList}
 									setAllTaskList={setAllTaskList}
 								/>
+							) : loader ? (
+								<>Loading...</>
+							) : noRecords ? (
+								<>No Records</>
 							) : (
 								<>
 									<>
-										<PipMyList
-											loader={myLoader}
-											setLoader={setMyLoader}
-											performanceData={performanceImprovementList}
-											setPerformanceData={setPerformanceImprovementList}
-											handlePIPItemClick={handlePIPItemClick}
-											headingLabel={'My'}
-											showLoadMore={false}
-										/>
+										{visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 && (
+											<PipMyList
+												performanceData={performanceImprovementList}
+												setPerformanceData={setPerformanceImprovementList}
+												handlePIPItemClick={handlePIPItemClick}
+												headingLabel={'My'}
+												showLoadMore={myPagingInfo.pageIndex !== myPagingInfo.totalPages}
+												loadMore={myLoadMore}
+											/>
+										)}
 									</>
 									<>
-										<PipMyList
-											loader={otherLoader}
-											setLoader={setOtherLoader}
-											performanceData={performanceOthersImprovementList}
-											setPerformanceData={setPerformanceOthersImprovementList}
-											handlePIPItemClick={handlePIPItemClick}
-											headingLabel={'Other'}
-											showLoadMore={false}
-										/>
+										{visiblePip !== 1 &&
+											performanceOthersImprovementList &&
+											performanceOthersImprovementList.length > 0 && (
+												<PipMyList
+													performanceData={performanceOthersImprovementList}
+													setPerformanceData={setPerformanceOthersImprovementList}
+													handlePIPItemClick={handlePIPItemClick}
+													headingLabel={'Other'}
+													showLoadMore={!(otherPagingInfo.pageIndex === otherPagingInfo.totalPages)}
+													loadMore={otherLoadMore}
+												/>
+											)}
 									</>
 								</>
 							)}
