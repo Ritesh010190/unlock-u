@@ -59,6 +59,7 @@ export const ViewPip = (props: any) => {
 		userDetails,
 		allTaskList,
 		setAllTaskList,
+		resolveStatusTypes,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -435,6 +436,7 @@ export const ViewPip = (props: any) => {
 						allTaskList={allTaskList}
 						setAllTaskList={setAllTaskList}
 						getPIPViewDetails={getPIPViewDetails}
+						resolveStatusTypes={resolveStatusTypes}
 					/>
 				</Box>
 				<Box className='pip-view-content-right'>

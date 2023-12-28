@@ -49,6 +49,7 @@ export const PipViewTabs = (props: any) => {
 		allTaskList,
 		setAllTaskList,
 		getPIPViewDetails,
+		resolveStatusTypes,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -324,6 +325,7 @@ export const PipViewTabs = (props: any) => {
 							pipFormType={pipFormType}
 							handleTabChange={handleTabChange}
 							getPIPViewDetails={getPIPViewDetails}
+							resolveStatusTypes={resolveStatusTypes}
 						/>
 					</>
 				)}

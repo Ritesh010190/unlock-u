@@ -14,6 +14,7 @@ import {
 	updatePIPPlanAPI,
 	getResolveStatusAPI,
 	checkPipNomineeExistAPI,
+	getPlanReasonAPI,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -107,7 +108,11 @@ export const checkPipNomineeExist = (data) => {
 		return checkPipNomineeExistAPI(data);
 	};
 };
-
+export const getPlanReason = (data) => {
+	return () => {
+		return getPlanReasonAPI(data);
+	};
+};
 const fetchPipFilterPending = () => ({
 	type: GET_PIP_LISTING_FILTER_PENDING,
 });

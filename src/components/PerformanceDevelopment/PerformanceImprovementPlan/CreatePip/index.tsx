@@ -30,6 +30,7 @@ export const CreatePip = (props: any) => {
 		setAllTaskList,
 		isExtendTimeFrameClicked,
 		scrollTo,
+		timeFrameChangeReasonTypes,
 	} = props;
 	const { t } = useTranslation();
 
@@ -60,6 +61,7 @@ export const CreatePip = (props: any) => {
 						setLoader={setLoader}
 						isExtendTimeFrameClicked={isExtendTimeFrameClicked}
 						scrollTo={scrollTo}
+						timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 					/>
 				</AccordionDetails>
 			</Accordion>
