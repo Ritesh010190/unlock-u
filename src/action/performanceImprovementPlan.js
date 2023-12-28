@@ -13,6 +13,7 @@ import {
 	savePipCommentsAPI,
 	updatePIPPlanAPI,
 	getResolveStatusAPI,
+	checkPipNomineeExistAPI,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -101,6 +102,12 @@ export const getResolveStatus = (data) => {
 		return getResolveStatusAPI(data);
 	};
 };
+export const checkPipNomineeExist = (data) => {
+	return () => {
+		return checkPipNomineeExistAPI(data);
+	};
+};
+
 const fetchPipFilterPending = () => ({
 	type: GET_PIP_LISTING_FILTER_PENDING,
 });
