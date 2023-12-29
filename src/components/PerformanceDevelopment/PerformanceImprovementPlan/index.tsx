@@ -595,7 +595,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		if (searchValue !== '') {
 			payload.finder.push(searchValue);
 		}
-		let statusIds: any[] = [];
+
 		if (selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d) {
 			payload.isDateFilterAdded = true;
 			payload.timeframeStartDate = selectedFilterDateRange?.start?._d
@@ -606,17 +606,21 @@ export const PerformanceImprovementPlan = (props: any) => {
 				: '';
 		}
 		if (finalFilterCondition?.status && finalFilterCondition?.status.length > 0) {
+			let statusIds: any[] = [];
 			finalFilterCondition.status.forEach((item: any) => {
 				statusIds.push(item.performanceImprovementPlanStatusId);
 			});
+			payload.status = statusIds;
 		}
 		if (finalFilterCondition?.resolvedStatus && finalFilterCondition?.resolvedStatus.length > 0) {
+			let resolvedStatusIds: any[] = [];
 			finalFilterCondition.resolvedStatus.forEach((item: any) => {
-				statusIds.push(item.performanceImprovementPlanStatusId);
+				resolvedStatusIds.push(item.performanceImprovementPlanStatusId);
 			});
+			payload.resolvedStatus = resolvedStatusIds;
 		}
 		if (finalFilterCondition?.timeframe && finalFilterCondition?.timeframe.length === 1) {
-			//payload.isTimeFrameChanged = finalFilterCondition?.timeframe[0].performanceImprovementPlanStatusId === 1;
+			payload.isTimeFrameChanged = finalFilterCondition?.timeframe[0].performanceImprovementPlanStatusId === 1 ? 1 : 2;
 		}
 		let visiblePipIndex = 0;
 		if (finalFilterCondition?.start && finalFilterCondition?.start.length === 1) {
@@ -627,9 +631,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 		}
 		setVisiblePip(visiblePipIndex);
-		if (statusIds.length > 0) {
-			payload.status = statusIds;
-		}
 		return payload;
 	};
 	const loadMoreMyRecords = async (pageIndex = 1) => {
