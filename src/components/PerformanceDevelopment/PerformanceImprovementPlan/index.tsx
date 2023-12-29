@@ -43,7 +43,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			status: [],
 			start: [],
 			filterData: [],
-			timeframe:[]
+			timeframe: [],
 		},
 	};
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
