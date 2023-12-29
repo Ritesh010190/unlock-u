@@ -16,7 +16,7 @@ export const PipBlock = (props: any) => {
 	const { performanceData, handlePIPItemClick, showLoadMore, loadMore } = props;
 	const { t } = useTranslation();
 	const getReviewers = (reviewersList: any[]) => {
-		let list = reviewersList && reviewersList.length > 0 ? reviewersList.slice(1, -1) : [];
+		let list = reviewersList && reviewersList.length > 0 ? reviewersList.slice(1) : [];
 		return list;
 	};
 	return (
@@ -50,13 +50,13 @@ export const PipBlock = (props: any) => {
 										</Box>
 										<Box className='pip-status'>
 											{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
-											{item?.status === Enums.ONE ? (
-												<Chip className='draft-chip' label={item?.statusName} />
-											) : item?.status === Enums.TWO ? (
-												<Chip className='lagging-chip' label={item?.statusName} />
-											) : item?.status === Enums.THREE ? (
-												<Chip className='lagging-chip' label={item?.statusName} />
-											) : item?.status === Enums.FOUR ? (
+											{item?.performanceImprovementPlanId === Enums.ONE ? (
+												<Chip className='draft-chip' label={item?.performanceImprovementPlanStatus} />
+											) : item?.performanceImprovementPlanId === Enums.TWO ? (
+												<Chip className='lagging-chip' label={item?.performanceImprovementPlanStatus} />
+											) : item?.performanceImprovementPlanId === Enums.THREE ? (
+												<Chip className='lagging-chip' label={item?.performanceImprovementPlanStatus} />
+											) : item?.performanceImprovementPlanId === Enums.FOUR ? (
 												<Box className='timeframe-animation'>
 													<AnimatedIcon
 														className=''
@@ -65,10 +65,10 @@ export const PipBlock = (props: any) => {
 														alt={t('globalSearchNoRecord')}
 														imagePath={animatedTag}
 													/>
-													<Chip className='on-track-chip' label={item?.statusName} />
+													<Chip className='on-track-chip' label={item?.performanceImprovementPlanStatus} />
 												</Box>
-											) : item?.status === Enums.FIVE ? (
-												<Chip className='at-risk-chip' label={item?.statusName} />
+											) : item?.performanceImprovementPlanId === Enums.FIVE ? (
+												<Chip className='at-risk-chip' label={item?.performanceImprovementPlanStatus} />
 											) : (
 												<></>
 											)}
@@ -122,24 +122,26 @@ export const PipBlock = (props: any) => {
 														)}
 													</Box>
 													<Box className='review-others'>
-														<UserAvatarGroup
-															{...props}
-															contributorClassName={'contributor-details-popover'}
-															isButtonVisible={false}
-															handleAddUserClick={() => {}}
-															contributorDetailsType={true}
-															isOnHoverVisible={true}
-															contributorDetails={getReviewers(item.reviewerDetails)}
-															isUserPlaceholder={true}
-															subTitle={' '}
-															helpText={' '}
-															t={t}
-															max={5}
-															//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
-															//handleUserAvatarClick={handleUserAvatarClick}
-															isDisabled={true}
-															viewType='pipReviewers'
-														/>
+														{item.reviewerDetails.length > 1 && (
+															<UserAvatarGroup
+																{...props}
+																contributorClassName={'contributor-details-popover'}
+																isButtonVisible={false}
+																handleAddUserClick={() => {}}
+																contributorDetailsType={true}
+																isOnHoverVisible={true}
+																contributorDetails={getReviewers(item.reviewerDetails)}
+																isUserPlaceholder={true}
+																subTitle={' '}
+																helpText={' '}
+																t={t}
+																max={5}
+																//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+																//handleUserAvatarClick={handleUserAvatarClick}
+																isDisabled={true}
+																viewType='pipReviewers'
+															/>
+														)}
 													</Box>
 												</Box>
 											</Box>

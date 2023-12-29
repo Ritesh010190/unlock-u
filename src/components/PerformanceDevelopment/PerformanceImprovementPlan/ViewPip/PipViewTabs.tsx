@@ -168,7 +168,10 @@ export const PipViewTabs = (props: any) => {
 						onClick={(e) => handleClick(e, 1)}
 						{...a11yProps(Enums.TWO)}
 					/>
-					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
+					{(pipDetails?.distinctPerformanceImprovementPlanReviewers?.find(
+						(rec: any) => rec?.reviewerId === userDetails?.employeeId
+					) ||
+						isUserHavePIPEditPermission()) &&
 					(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
 						pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
 						pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) ? (
