@@ -529,25 +529,38 @@ export const globalTaskDaysNewFilterLabels = {
 
 export const pipFiltersLabels = [
 	{
-		label: 'start',
+		label: 'Type',
 		performanceImprovementPlanStatusId: 'start',
 		values: [
 			{ performanceImprovementPlanStatusId: 1, name: 'My' },
 			{ performanceImprovementPlanStatusId: 2, name: "Other's" },
 		],
+		order: 0,
 	},
 	{
-		label: 'status',
+		label: 'By Status',
 		performanceImprovementPlanStatusId: 'status',
 		values: [
+			{ performanceImprovementPlanStatusId: 3, name: 'Draft' },
 			{ performanceImprovementPlanStatusId: 1, name: 'Active' },
 			{ performanceImprovementPlanStatusId: 0, name: 'Not Started' },
 			{ performanceImprovementPlanStatusId: 2, name: 'Resolved' },
 		],
-	} /*
+		order: 1,
+	},
 	{
 		label: 'By Resolved Status',
-		key:'resolvedStatus',
+		performanceImprovementPlanStatusId: 'resolvedStatus',
 		values: [],
-	},*/,
+		order: 3,
+	},
+	{
+		label: 'Timeframe changed?',
+		performanceImprovementPlanStatusId: 'timeframe',
+		values: [
+			{ performanceImprovementPlanStatusId: 1, name: 'Yes' },
+			{ performanceImprovementPlanStatusId: 0, name: 'No' },
+		],
+		order: 3,
+	},
 ];

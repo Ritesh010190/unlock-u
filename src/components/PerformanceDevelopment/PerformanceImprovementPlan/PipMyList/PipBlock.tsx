@@ -8,119 +8,155 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { AlertInfoIcon, CommentIcon } from '../../../../config/svg/CommonSvg';
 import { getMonthDateYear, getUserName } from '../../../../config/utils';
 import { PipSkeleton } from './PipSkeleton';
+import { Enums } from '../../../../config/enums';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import animatedTag from '../../../../images/tag_animation.svg';
 
 export const PipBlock = (props: any) => {
 	const { performanceData, handlePIPItemClick, showLoadMore, loadMore } = props;
 	const { t } = useTranslation();
+	const getReviewers = (reviewersList: any[]) => {
+		let list = reviewersList && reviewersList.length > 0 ? reviewersList.slice(1, -1) : [];
+		return list;
+	};
 	return (
 		<Box className='pip-list-area'>
 			<Box className='pip-card-panel-list'>
 				{performanceData && performanceData?.length ? (
-					performanceData?.map((item: any) => (
-						<>
-							<Box className='pip-card-panel' onClick={(event: any) => handlePIPItemClick(event, item)}>
-								<Box className='pip-card-header'>
-									<Box className='user-info'>
-										<Box className='user-img'>
-											<Avatar
-												className='avatar-default'
-												key={`user-icon-${item.employeeId}`}
-												src={item.nomineeDetails.imagePath || ''}
-											>
-												{getUserName({
-													firstName: item.nomineeDetails.firstName || '',
-													lastName: item.nomineeDetails.lastName || '',
-													fullName: item.nomineeDetails.fullName || '',
-												})}
-											</Avatar>
-										</Box>
-										<Box className='user-info-details'>
-											<Typography variant='h4' className='font-weight-normal'>
-												{item.nomineeDetails.fullName}
-											</Typography>
-										</Box>
-									</Box>
-									<Box className='pip-status'>
-										<Chip className='draft-chip' label={t('draft')} />
-										<Chip className='lagging-chip' label={t('activeLabel')} />
-									</Box>
-								</Box>
-								<Box className='pip-card-content'>
-									<Box className='pip-feedback-list'>
-										<List disablePadding>
-											<ListItem>
-												<Typography variant='h4'>{item.title}</Typography>
-												<Box className='feedback-date-range'>
-													<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-														<Typography variant='h6' className='alert-field'>
-															<span className='alert-icon'>
-																<AlertInfoIcon />
-															</span>
-															<CalendarIcon />
-															{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
-														</Typography>
-													</Tooltip>
-												</Box>
-											</ListItem>
-										</List>
-									</Box>
-								</Box>
-								<Box className='pip-card-footer'>
-									<Typography variant='body2'>Reviewers</Typography>
-									<Box className='pip-card-footer-content'>
-										<Box className='pip-card-footer-left'>
-											<Box className='pip-reviewers-list'>
-												<Box className='review-initiator'>
-													{item.reviewerDetails && item.reviewerDetails.length > 0 ? (
-														<>
-															{item.reviewerDetails[0]?.imagePath ? (
-																<Avatar className='avatar-default' src={item.reviewerDetails[0].imagePath} />
-															) : (
-																<Avatar className={'avatar-default'}>
-																	{getUserName({
-																		firstName: item.reviewerDetails[0]?.firstName || '',
-																		lastName: item.reviewerDetails[0]?.lastName || '',
-																		fullName: item.reviewerDetails[0]?.fullName || '',
-																	})}
-																</Avatar>
-															)}
-														</>
-													) : (
-														<></>
-													)}
-												</Box>
-												<Box className='review-others'>
-													<UserAvatarGroup
-														{...props}
-														contributorClassName={'contributor-details-popover'}
-														isButtonVisible={false}
-														handleAddUserClick={() => {}}
-														contributorDetailsType={true}
-														isOnHoverVisible={true}
-														contributorDetails={item.reviewerDetails}
-														isUserPlaceholder={true}
-														subTitle={' '}
-														helpText={' '}
-														t={t}
-														max={5}
-														//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
-														//handleUserAvatarClick={handleUserAvatarClick}
-														isDisabled={true}
-														viewType='pipReviewers'
-													/>
-												</Box>
+					<>
+						{performanceData?.map((item: any) => (
+							<>
+								<Box className='pip-card-panel' onClick={(event: any) => handlePIPItemClick(event, item)}>
+									<Box className='pip-card-header'>
+										<Box className='user-info'>
+											<Box className='user-img'>
+												<Avatar
+													className='avatar-default'
+													key={`user-icon-${item.employeeId}`}
+													src={item.nomineeDetails.imagePath || ''}
+												>
+													{getUserName({
+														firstName: item.nomineeDetails.firstName || '',
+														lastName: item.nomineeDetails.lastName || '',
+														fullName: item.nomineeDetails.fullName || '',
+													})}
+												</Avatar>
+											</Box>
+											<Box className='user-info-details'>
+												<Typography variant='h4' className='font-weight-normal'>
+													{item.nomineeDetails.fullName}
+												</Typography>
 											</Box>
 										</Box>
-										<Box className='pip-card-footer-right'>
-											<OKRButton icon={<CommentIcon />} text={'2'} />
-											<OKRButton icon={<AttachmentIcon />} text={'1'} />
+										<Box className='pip-status'>
+											{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
+											{item?.status === Enums.ONE ? (
+												<Chip className='draft-chip' label={item?.statusName} />
+											) : item?.status === Enums.TWO ? (
+												<Chip className='lagging-chip' label={item?.statusName} />
+											) : item?.status === Enums.THREE ? (
+												<Chip className='lagging-chip' label={item?.statusName} />
+											) : item?.status === Enums.FOUR ? (
+												<Box className='timeframe-animation'>
+													<AnimatedIcon
+														className=''
+														width='480'
+														type='image/svg+xml'
+														alt={t('globalSearchNoRecord')}
+														imagePath={animatedTag}
+													/>
+													<Chip className='on-track-chip' label={item?.statusName} />
+												</Box>
+											) : item?.status === Enums.FIVE ? (
+												<Chip className='at-risk-chip' label={item?.statusName} />
+											) : (
+												<></>
+											)}
+										</Box>
+									</Box>
+									<Box className='pip-card-content'>
+										<Box className='pip-feedback-list'>
+											<List disablePadding>
+												<ListItem>
+													<Typography variant='h4'>{item.title}</Typography>
+													<Box className='feedback-date-range'>
+														<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+															<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-icon' : ''}>
+																{item.isTimeFrameAlert && (
+																	<span className='alert-icon'>
+																		<AlertInfoIcon />
+																	</span>
+																)}
+																<CalendarIcon />
+																{getMonthDateYear(item?.timeframeStartDate)} -{' '}
+																{getMonthDateYear(item?.timeframeEndDate)}
+															</Typography>
+														</Tooltip>
+													</Box>
+												</ListItem>
+											</List>
+										</Box>
+									</Box>
+									<Box className='pip-card-footer'>
+										<Typography variant='body2'>Reviewers</Typography>
+										<Box className='pip-card-footer-content'>
+											<Box className='pip-card-footer-left'>
+												<Box className='pip-reviewers-list'>
+													<Box className='review-initiator'>
+														{item.reviewerDetails && item.reviewerDetails.length > 0 ? (
+															<>
+																{item.reviewerDetails[0]?.imagePath ? (
+																	<Avatar className='avatar-default' src={item.reviewerDetails[0].imagePath} />
+																) : (
+																	<Avatar className={'avatar-default'}>
+																		{getUserName({
+																			firstName: item.reviewerDetails[0]?.firstName || '',
+																			lastName: item.reviewerDetails[0]?.lastName || '',
+																			fullName: item.reviewerDetails[0]?.fullName || '',
+																		})}
+																	</Avatar>
+																)}
+															</>
+														) : (
+															<></>
+														)}
+													</Box>
+													<Box className='review-others'>
+														<UserAvatarGroup
+															{...props}
+															contributorClassName={'contributor-details-popover'}
+															isButtonVisible={false}
+															handleAddUserClick={() => {}}
+															contributorDetailsType={true}
+															isOnHoverVisible={true}
+															contributorDetails={getReviewers(item.reviewerDetails)}
+															isUserPlaceholder={true}
+															subTitle={' '}
+															helpText={' '}
+															t={t}
+															max={5}
+															//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+															//handleUserAvatarClick={handleUserAvatarClick}
+															isDisabled={true}
+															viewType='pipReviewers'
+														/>
+													</Box>
+												</Box>
+											</Box>
+											<Box className='pip-card-footer-right'>
+												{item.commentCount > 0 && <OKRButton icon={<CommentIcon />} text={item.commentCount} />}
+												{item.attachmentCount > 0 && (
+													<OKRButton icon={<AttachmentIcon />} text={item.attachmentCount} />
+												)}
+											</Box>
 										</Box>
 									</Box>
 								</Box>
-							</Box>
-							<PipSkeleton />
-						</>
-					))
+							</>
+						))}
+						{performanceData?.length < 3 && <PipSkeleton />}
+						{performanceData?.length < 2 && <PipSkeleton />}
+					</>
 				) : (
 					<></>
 				)}
