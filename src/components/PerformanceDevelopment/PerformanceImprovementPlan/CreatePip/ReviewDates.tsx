@@ -147,9 +147,27 @@ export const ReviewDates = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleRemoveReviewer = (e: any, selectedUserItem: any) => {
+	const handleRemoveReviewer = (e: any, selectedUserItem: any, reviewDetail: any, indexVal: number) => {
 		try {
-			console.log('handleRemoveReviewer ==> ', selectedUserItem);
+			const selectedUserDetails = selectedUserItem;
+			let updatedReviewDateDetails = reviewDateDetails?.length ? [...reviewDateDetails] : [];
+			const contributors: any =
+				updatedReviewDateDetails[indexVal]?.performanceImprovementPlanReviewers &&
+				updatedReviewDateDetails[indexVal]?.performanceImprovementPlanReviewers?.length
+					? updatedReviewDateDetails[indexVal]?.performanceImprovementPlanReviewers
+					: [];
+			const filterData =
+				contributors && contributors.length
+					? contributors.filter((item: any) => item.employeeId !== selectedUserDetails.employeeId)
+					: null;
+			updatedReviewDateDetails[indexVal].performanceImprovementPlanReviewers = [...filterData];
+			updatedReviewDateDetails[indexVal].reviewerIds =
+				updatedReviewDateDetails[indexVal].reviewerIds && updatedReviewDateDetails[indexVal].reviewerIds?.length
+					? updatedReviewDateDetails[indexVal].reviewerIds?.filter(
+							(rec: any) => rec !== selectedUserDetails?.employeeId
+					  )
+					: [];
+			setReviewDateDetails([...updatedReviewDateDetails]);
 		} catch (error) {
 			console.error(error);
 		}
@@ -205,7 +223,7 @@ export const ReviewDates = (props: any) => {
 														_isCycleChanged: any
 													) => {
 														if (range) {
-															console.log('handleDateSelection ===> ', range, start);
+															// console.log('handleDateSelection ===> ', range, start);
 															handleReviewDateSelection(range, start, reviewDetail, indexVal);
 														}
 													}}
@@ -272,7 +290,9 @@ export const ReviewDates = (props: any) => {
 												//handleUserAvatarClick={handleUserAvatarClick}
 												isDisabled={pipFormType === 'View' ? true : false}
 												viewType='pipReviewers'
-												handleRemoveReviewer={handleRemoveReviewer}
+												handleRemoveReviewer={(e: any, selectedUserData: any) =>
+													handleRemoveReviewer(e, selectedUserData, reviewDetail, indexVal)
+												}
 											/>
 										) : (
 											<Box className='review-others-placeholder'>

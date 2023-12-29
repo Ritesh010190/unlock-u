@@ -45,7 +45,7 @@ export const ReviewerCommentForm = (props: any) => {
 					<Box className='reviewer-post-editor-box'>
 						{' '}
 						<Box className='editor-pane'>
-							<Box className='cfr-control-section' id='rteImage'>
+							<Box className='cfr-control-section helperText-bottom' id='rteImage'>
 								<CkEditor
 									// {...props}
 									// enableTagging={true}
@@ -67,9 +67,7 @@ export const ReviewerCommentForm = (props: any) => {
 									}}
 								/>
 								{reviewFormData?.commentsError ? (
-									<Typography variant='body2' className='helperText-bottom'>
-										{reviewFormData?.commentsError}
-									</Typography>
+									<Typography className='error-field'>{reviewFormData?.commentsError}</Typography>
 								) : (
 									<></>
 								)}

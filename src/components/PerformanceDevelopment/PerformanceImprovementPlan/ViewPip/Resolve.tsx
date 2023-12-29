@@ -12,6 +12,7 @@ import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { getGlobalTaskListDueDate, getTime, getUserName } from '../../../../config/utils';
 import AlertDialog from '../../../Common/Dialog';
+import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 
 export const Resolve = (props: any) => {
 	const {
@@ -173,14 +174,25 @@ export const Resolve = (props: any) => {
 							{t('Status')}
 							<i style={{ color: '#ff0000' }}>*</i>
 						</FormLabel>
-						<Box className={`ques-type-selection custom-type-dropdown-top ${openStatusDropdown ? 'active' : ''}`}>
+						<Box
+							className={`ques-type-selection custom-type-dropdown-top helperText-bottom ${
+								openStatusDropdown ? 'active' : ''
+							}`}
+						>
 							<OKRButton
 								className={'dropdown-button button-placeholder'}
 								text={resolveStatusData?.statusName || '- Select -'}
 								icon={<BottomArrowIcon />}
 								handleClick={() => handleFeedbackDropdown()}
 							></OKRButton>
-							{statusSelectionError ? <Typography>{statusSelectionError || ''}</Typography> : <></>}
+							{statusSelectionError ? (
+								<Typography className='error-field'>
+									<ErrorIcon />
+									{statusSelectionError || ''}
+								</Typography>
+							) : (
+								<></>
+							)}
 
 							{openStatusDropdown && (
 								<ClickAwayListener onClickAway={handleFeedbackClickAway}>
@@ -208,21 +220,23 @@ export const Resolve = (props: any) => {
 								</ClickAwayListener>
 							)}
 						</Box>
-						<CkEditor
-							placeholder={t('expectationsAndPlan')}
-							showEmoticons={true}
-							value={resolveStatusData?.statusComment || ''}
-							handleEditorChange={(value: string) => {
-								if (resolveStatusData?.statusComment !== value) {
-									setResolveStatusData({
-										...resolveStatusData,
-										statusComment: value,
-									});
-									setCommentError('');
-								}
-							}}
-						/>
-						{commentError ? <Typography>{commentError || ''}</Typography> : <></>}
+						<Box className='helperText-bottom'>
+							<CkEditor
+								placeholder={t('expectationsAndPlan')}
+								showEmoticons={true}
+								value={resolveStatusData?.statusComment || ''}
+								handleEditorChange={(value: string) => {
+									if (resolveStatusData?.statusComment !== value) {
+										setResolveStatusData({
+											...resolveStatusData,
+											statusComment: value,
+										});
+										setCommentError('');
+									}
+								}}
+							/>
+							{commentError ? <Typography className='error-field'>{commentError || ''}</Typography> : <></>}
+						</Box>
 						<Box className='action-btn'>
 							<OKRButton
 								disabled={Boolean(loader)}

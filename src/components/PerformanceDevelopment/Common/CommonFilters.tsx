@@ -47,6 +47,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 		defaultFinalSettings,
 		searchValue,
 		setSearchValue,
+		defaultLocalSettings,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -64,23 +65,28 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 				const selectedCycleIndex = pipFiltersList.findIndex(
 					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
 				);
-				if (selectedCycleIndex === -1) {
-					let pipFiltersListCopy: any[] = pipFiltersList.map((item: any) => item);
-					pipFiltersListCopy.push({
-						label: 'By Resolved Status',
-						performanceImprovementPlanStatusId: 'resolvedStatus',
-						values: statusFilterList,
-					});
+				if (
+					selectedCycleIndex &&
+					pipFiltersList[selectedCycleIndex] &&
+					pipFiltersList[selectedCycleIndex].values.length === 0
+				) {
+					let pipFiltersListCopy: any[] = Object.assign([], pipFiltersList);
+					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
 					dispatch(setPipFiltersList(pipFiltersListCopy));
 				}
 			} else {
 				let pipFiltersListCopy: any[] = Object.assign([], pipFiltersLabels);
-				pipFiltersListCopy.push({
-					label: 'By Resolved Status',
-					performanceImprovementPlanStatusId: 'resolvedStatus',
-					values: statusFilterList,
-				});
-				dispatch(setPipFiltersList(pipFiltersListCopy));
+				const selectedCycleIndex = pipFiltersListCopy.findIndex(
+					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
+				);
+				if (
+					selectedCycleIndex &&
+					pipFiltersListCopy[selectedCycleIndex] &&
+					pipFiltersListCopy[selectedCycleIndex].values.length === 0
+				) {
+					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
+					dispatch(setPipFiltersList(pipFiltersListCopy));
+				}
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -125,13 +131,6 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
-	let defaultLocalSettings = {
-		...{
-			resolvedStatus: [],
-			status: [],
-			start: [],
-		},
-	};
 	const [localFilterCondition, setLocalFilterCondition] = useState<any>(defaultLocalSettings);
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -168,10 +167,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 
 	const handleApplyFilterClick = (filtersData: any) => {
 		let filters: any = {
-			resolvedStatus: [],
-			status: [],
-			start: [],
-			filterData: [],
+			...defaultLocalSettings,
 		};
 		pipFiltersList.forEach((item: any) => {
 			item.values.map((value: any, index: number) => {
@@ -290,9 +286,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 										<Box className='task-filter-wrap-inner'>
 											{pipFiltersList.map((item: any) => (
 												<Box className='task-priority-filter'>
-													<Typography variant='body2'>
-														{t('priorityLabel')}: {item.label}
-													</Typography>
+													<Typography variant='body2'>{item.label}</Typography>
 													<List>
 														{item.values.map((value: any, index: number) => {
 															return (

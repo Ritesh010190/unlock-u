@@ -131,10 +131,14 @@ export const ViewPip = (props: any) => {
 								return item;
 						  })
 						: [];
-				let defaultDate = updatedEntityList && updatedEntityList?.length ? updatedEntityList[0] : null;
-				getPipCommentsApiCall(defaultDate?.performanceImprovementPlanReviewDateId, pipViewDetails, updatedEntityList);
-				// setPipDetails(pipViewDetails || null);
-				// setLoader(false);
+				if (updatedEntityList && updatedEntityList?.length) {
+					let defaultDate = updatedEntityList && updatedEntityList?.length ? updatedEntityList[0] : null;
+					getPipCommentsApiCall(defaultDate?.performanceImprovementPlanReviewDateId, pipViewDetails, updatedEntityList);
+				} else {
+					setReviewDates(null);
+					setPipDetails(pipViewDetails || null);
+					setLoader(false);
+				}
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
@@ -142,7 +146,7 @@ export const ViewPip = (props: any) => {
 				showMsg('error', messages || `Error occurred while fetching personal development plan.`);
 				setReviewDates(null);
 				setPipDetails(pipViewDetails || null);
-				// setLoader(false);
+				setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);

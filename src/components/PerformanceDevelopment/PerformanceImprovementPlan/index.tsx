@@ -43,6 +43,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			status: [],
 			start: [],
 			filterData: [],
+			timeframe:[]
 		},
 	};
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
@@ -614,6 +615,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				statusIds.push(item.performanceImprovementPlanStatusId);
 			});
 		}
+		if (finalFilterCondition?.timeframe && finalFilterCondition?.timeframe.length === 1) {
+			//payload.isTimeFrameChanged = finalFilterCondition?.timeframe[0].performanceImprovementPlanStatusId === 1;
+		}
 		let visiblePipIndex = 0;
 		if (finalFilterCondition?.start && finalFilterCondition?.start.length === 1) {
 			if (finalFilterCondition?.start[0].performanceImprovementPlanStatusId === 1) {
@@ -894,6 +898,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 								selectedFilterDateRange={selectedFilterDateRange}
 								minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
 								maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+								defaultLocalSettings={defaultFinalSettings}
 							/>
 							{isUserHavePIPPermission() ? (
 								<OKRButton
