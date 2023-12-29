@@ -28,6 +28,8 @@ import { getOkrMasterData } from '../../../action/myGoal';
 import { CommonFilters } from '../Common/CommonFilters';
 import { globalSearchAPIWithTeam } from '../../../action/search';
 import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import WelcomeImage from '../../../images/my-goal-bg.svg';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
@@ -957,7 +959,19 @@ export const PerformanceImprovementPlan = (props: any) => {
 									<Typography>Loading...</Typography>
 								</Box>
 							) : noRecords ? (
-								<>No Records</>
+								<Box className='welcome-content pip-welcome' id='pip-welcome'>
+									<Box textAlign='center' className='pad-container'>
+										<Typography variant='h2'>{t('NoPipMsg1')}</Typography>
+										<Typography>{t('NoPipMsg2')}</Typography>
+										<AnimatedIcon
+											className=''
+											width='516'
+											type='image/svg+xml'
+											alt='WelcomeImage'
+											imagePath={WelcomeImage}
+										/>
+									</Box>
+								</Box>
 							) : (
 								<>
 									<>

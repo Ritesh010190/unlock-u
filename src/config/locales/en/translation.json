@@ -1846,5 +1846,7 @@
 	"threeSixtyPerformCycleNotStartedTitle":"The users for whom you have been nominated to score as a 360 reviewer will be seen here once the Performance Cycle starts.",
 	"threeSixtyPerformCycleNotStartedSubTitle":"However, currently Performance Cycle may not be created or may have been created for future date.",
 	"tellMeWhatYouWant":"Tell me what you want?",
-	"dateRangeText":"Date range"
+	"dateRangeText":"Date range",
+	"NoPipMsg1":"No Performance Improvement Plan Exists",
+	"NoPipMsg2":"No Performance Improvement Plans created for you, by you or for your review OR you may not have rights to view."
 }
