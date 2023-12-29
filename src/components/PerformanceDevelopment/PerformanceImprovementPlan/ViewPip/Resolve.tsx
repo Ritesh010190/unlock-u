@@ -273,17 +273,19 @@ export const Resolve = (props: any) => {
 											</Avatar>
 										)}
 									</Box>
-									<Typography variant='h4' className='font-weight-normal'>
-										{`${pipDetails?.resolveDetails?.firstName || ''} ${pipDetails?.resolveDetails?.lastName || ''}`}
-									</Typography>
-
-									{pipDetails?.resolvedOn ? (
-										<Typography variant='h6' className='font-weight-normal'>
-											{`${getGlobalTaskListDueDate(pipDetails?.resolvedOn)} ${getTime(pipDetails?.resolvedOn)}`}
+									<Box className='user-info-details'>
+										<Typography variant='h4' className='font-weight-normal'>
+											{`${pipDetails?.resolveDetails?.firstName || ''} ${pipDetails?.resolveDetails?.lastName || ''}`}
 										</Typography>
-									) : (
-										<></>
-									)}
+
+										{pipDetails?.resolvedOn ? (
+											<Typography variant='h6' className='font-weight-normal'>
+												{`${getGlobalTaskListDueDate(pipDetails?.resolvedOn)} ${getTime(pipDetails?.resolvedOn)}`}
+											</Typography>
+										) : (
+											<></>
+										)}
+									</Box>
 								</Box>
 								<Box className='long-text'>
 									<Box

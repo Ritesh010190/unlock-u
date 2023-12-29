@@ -218,7 +218,7 @@
 					}
 					.resolve-read-mode {
 						.user-info {
-							display: block;
+							@include flex;
 							margin-bottom: 15px;
 							.MuiTypography-h6 {
 								margin-top: 5px;
