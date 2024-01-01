@@ -50,13 +50,13 @@ export const PipBlock = (props: any) => {
 										</Box>
 										<Box className='pip-status'>
 											{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
-											{item?.performanceImprovementPlanId === Enums.ONE ? (
+											{item?.performanceImprovementPlanStatusId === Enums.ONE ? (
 												<Chip className='draft-chip' label={item?.performanceImprovementPlanStatus} />
-											) : item?.performanceImprovementPlanId === Enums.TWO ? (
+											) : item?.performanceImprovementPlanStatusId === Enums.TWO ? (
 												<Chip className='lagging-chip' label={item?.performanceImprovementPlanStatus} />
-											) : item?.performanceImprovementPlanId === Enums.THREE ? (
+											) : item?.performanceImprovementPlanStatusId === Enums.THREE ? (
 												<Chip className='lagging-chip' label={item?.performanceImprovementPlanStatus} />
-											) : item?.performanceImprovementPlanId === Enums.FOUR ? (
+											) : item?.performanceImprovementPlanStatusId === Enums.FOUR ? (
 												<Box className='timeframe-animation'>
 													<AnimatedIcon
 														className=''
@@ -67,7 +67,7 @@ export const PipBlock = (props: any) => {
 													/>
 													<Chip className='on-track-chip' label={item?.performanceImprovementPlanStatus} />
 												</Box>
-											) : item?.performanceImprovementPlanId === Enums.FIVE ? (
+											) : item?.performanceImprovementPlanStatusId === Enums.FIVE ? (
 												<Chip className='at-risk-chip' label={item?.performanceImprovementPlanStatus} />
 											) : (
 												<></>
