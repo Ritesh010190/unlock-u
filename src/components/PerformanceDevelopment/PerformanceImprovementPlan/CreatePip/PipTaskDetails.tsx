@@ -27,7 +27,7 @@ import NotesImg from '../../../../images/no-found-notes.svg';
 
 export const PipTaskDetails = (props: any) => {
 	const { t, pipFormType, loader, setLoader, pipFormDetails, allTaskList, setAllTaskList } = props;
-	// console.log('PipTaskDetails ===> ', pipFormType, pipFormDetails?.performanceImprovementPlanStatusId);
+	// console.log('PipTaskDetails ===> ', pipFormType, pipFormDetails?.performanceImprovementPlanId);
 	const userDetail = getUserDetails();
 	const dispatch = useDispatch();
 	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
@@ -104,7 +104,7 @@ export const PipTaskDetails = (props: any) => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
-		if (pipFormType !== 'Add' && pipFormDetails?.performanceImprovementPlanStatusId) {
+		if (pipFormType !== 'Add' && pipFormDetails?.performanceImprovementPlanId) {
 			dispatch(fetchGlobalTaskPending());
 			fetchGlobalTask(Enums.ZERO);
 			getRecentSearchesList();
@@ -137,11 +137,11 @@ export const PipTaskDetails = (props: any) => {
 				endDate: formatOneOnOneRequestDate(endDate),
 			};
 		}
+		// console.log('PIP-TASK-DETAILS === pipFormDetails', pipFormDetails);
 		const data = {
 			...globalTaskRequest,
-			moduleItemKeyId:
-				pipFormDetails?.performanceImprovementPlanStatusId || formDetails?.oneToOneDetailId || Enums.ZERO,
-			employeeId: getEmployeeId(Enums.ONE),
+			moduleItemKeyId: pipFormDetails?.performanceImprovementPlanId || formDetails?.oneToOneDetailId || Enums.ZERO,
+			employeeId: pipFormDetails?.nomineeDetails?.employeeId || pipFormDetails?.nomineeId || getEmployeeId(Enums.ONE),
 			pageIndex: pageIndex + 1,
 			isMyTask: getMyTaskDetails(),
 			...dateData,

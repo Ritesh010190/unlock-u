@@ -37,6 +37,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		hideEmailId = false,
 		notFoundTextType1 = false,
 		defaultFocusSetTime = false,
+		nomineeId = 0,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -149,6 +150,9 @@ export const SearchUsers: React.FC<any> = (props) => {
 			list =
 				entityList &&
 				entityList.filter((item: any) => item.searchType === 2 || item.employeeId !== userDetail.employeeId);
+		}
+		if (nomineeId) {
+			list = list && list.filter((item: any) => item.employeeId !== nomineeId);
 		}
 
 		setLoading(false);

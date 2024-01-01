@@ -115,7 +115,7 @@ export const CreatePip = (props: any) => {
 				</AccordionSummary>
 				<AccordionDetails>
 					<Box className='pip-tasks-area'>
-						{(pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId) || pipFormType === 'Add' ? (
+						{(pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanId) || pipFormType === 'Add' ? (
 							<PipTaskDetails
 								t={t}
 								pipFormType={pipFormType}

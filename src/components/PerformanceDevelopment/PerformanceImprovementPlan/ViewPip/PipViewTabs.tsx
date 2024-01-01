@@ -283,17 +283,21 @@ export const PipViewTabs = (props: any) => {
 							</AccordionSummary>
 							<AccordionDetails>
 								<Box className='pip-tasks-area'>
-									<PipTaskDetails
-										t={t}
-										pipFormType={pipFormType}
-										loader={loader}
-										setLoader={setLoader}
-										pipFormDetails={pipDetails}
-										// setPIPFormDetails={setPIPFormDetails}
-										// updatePipFormDetails={updatePipFormDetails}
-										allTaskList={allTaskList}
-										setAllTaskList={setAllTaskList}
-									/>
+									{pipDetails?.performanceImprovementPlanId ? (
+										<PipTaskDetails
+											t={t}
+											pipFormType={pipFormType}
+											loader={loader}
+											setLoader={setLoader}
+											pipFormDetails={pipDetails}
+											// setPIPFormDetails={setPIPFormDetails}
+											// updatePipFormDetails={updatePipFormDetails}
+											allTaskList={allTaskList}
+											setAllTaskList={setAllTaskList}
+										/>
+									) : (
+										<></>
+									)}
 								</Box>
 							</AccordionDetails>
 						</Accordion>
