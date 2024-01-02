@@ -71,6 +71,7 @@ import { Recognize } from '../components/Recognize';
 import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
+import { setPipImprovementId } from '../action/performanceImprovementPlan';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -270,6 +271,9 @@ export default function AppRoutes(props) {
 		} else if (urlType === 'perform') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'perform-development') {
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'recognize') {
 			let recognitionId = 0;
 			let commentDetailsId = 0;
@@ -339,6 +343,7 @@ export default function AppRoutes(props) {
 
 			const urlItem = redirectUrl.split('/');
 			const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
+			console.log(urlType);
 			if (
 				urlType === 'organization' &&
 				Boolean(userDetail) &&
@@ -407,6 +412,18 @@ export default function AppRoutes(props) {
 						store.dispatch(updateRoute(PERFORM));
 					}, 3000);
 					history.push(PERFORM);
+				} else if (urlType === 'perform-development') {
+					const pipId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+
+					setTimeout(() => {
+						if (pipId) {
+							console.log(1, pipId);
+							store.dispatch(setPipImprovementId(pipId));
+						}
+						//store.dispatch(currentDashboardTab(1));
+						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));
+					}, 3000);
+					history.push(PERFORM_DEVELOPMENT);
 				} else if (urlType === 'recognize') {
 					setTimeout(() => {
 						store.dispatch(currentDashboardTabForSO(false));

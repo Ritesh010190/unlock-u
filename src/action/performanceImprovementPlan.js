@@ -26,6 +26,7 @@ import {
 	GET_PIP_ALERT_PENDING,
 	GET_PIP_ALERT_SUCCESS,
 	GET_PIP_ALERT_FAILED,
+	SET_PIP_IMPROVEMENT_ID,
 } from '../action/actionTypes';
 export const getPIPNomineeSearch = (data) => {
 	return () => {
@@ -177,5 +178,12 @@ export const getPipAlertData = (data) => {
 			.catch((error) => {
 				dispatch(fetchPipAlertFailed(error));
 			});
+	};
+};
+
+export const setPipImprovementId = (reload = 0) => {
+	return {
+		type: SET_PIP_IMPROVEMENT_ID,
+		payload: reload,
 	};
 };
