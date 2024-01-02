@@ -5,6 +5,7 @@ const INITIAL_STATE = {
 	statusFilterPending: false,
 	statusFilterList: null,
 	pipFiltersList: [],
+	pipAlert:null,
 };
 
 export default function performanceImprovementPlanReducer(state = INITIAL_STATE, action) {
@@ -37,6 +38,21 @@ export default function performanceImprovementPlanReducer(state = INITIAL_STATE,
 				statusFilterPending: false,
 				statusFilterList: null,
 				//listOkrError: action.error,
+			};
+		case actionTypes.GET_PIP_ALERT_PENDING:
+			return {
+				...state,
+				pipAlert: null,
+			};
+		case actionTypes.GET_PIP_ALERT_SUCCESS:
+			return {
+				...state,
+				pipAlert: action.payload.entity,
+			};
+		case actionTypes.GET_PIP_ALERT_FAILED:
+			return {
+				...state,
+				pipAlert: null,
 			};
 		default:
 			return state;
