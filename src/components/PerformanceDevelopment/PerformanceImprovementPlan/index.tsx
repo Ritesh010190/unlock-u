@@ -840,7 +840,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 			list = list && list.filter((item: any) => item.employeeId !== userDetails.employeeId);
 			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
 			if (employeeInfo) {
-				handleRequestOneOnOneCall({}, employeeInfo);
+				handleClickRequestOneOnOneCreate({});
+				// handleRequestOneOnOneCall({}, employeeInfo);
 			} else {
 				handleClickRequestOneOnOneCreate({});
 			}
@@ -1067,6 +1068,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				<CreateOneOnOne
 					requestOneOnOneDrawer={requestOneOnOneDrawer}
 					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
+					isDirect={1}
 				/>
 			) : (
 				<></>
