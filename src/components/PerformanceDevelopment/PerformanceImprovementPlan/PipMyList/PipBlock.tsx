@@ -6,7 +6,7 @@ import { AttachmentIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIc
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { AlertInfoIcon, CommentIcon } from '../../../../config/svg/CommonSvg';
-import { getMonthDateYear, getUserName } from '../../../../config/utils';
+import { getDateMonthTime, getMonthDateYear, getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { PipSkeleton } from './PipSkeleton';
 import { Enums } from '../../../../config/enums';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
@@ -28,7 +28,7 @@ export const PipBlock = (props: any) => {
 							<>
 								<Box className='pip-card-panel' onClick={(event: any) => handlePIPItemClick(event, item)}>
 									<Box className='pip-card-header'>
-										<Box className='user-info terminated-user-info'>
+										<Box className={`user-info ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}>
 											<Box className='user-img'>
 												<Avatar
 													className='avatar-default'
@@ -47,29 +47,6 @@ export const PipBlock = (props: any) => {
 													{item.nomineeDetails.fullName}
 												</Typography>
 											</Box>
-											<Tooltip
-												classes={{ popper: 'timeframe-tooltip' }}
-												title={
-													<>
-														{t('Timeframe extended on:')}
-														<List>
-															<ListItem>
-																<span>30 May</span>
-																<span>May 30, 2024 - May 30, 2024</span>
-																<span>Plan changed</span>
-															</ListItem>
-															<ListItem>
-																<span>30 May</span>
-																<span>May 30, 2024 - May 30, 2024</span>
-																<span>Extended</span>
-															</ListItem>
-														</List>
-													</>
-												}
-												arrow
-											>
-												<Chip className='grey-chip' label={t('Extended: May 30, 2024')} />
-											</Tooltip>
 										</Box>
 										<Box className='pip-status'>
 											{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
@@ -103,19 +80,64 @@ export const PipBlock = (props: any) => {
 												<ListItem>
 													<Typography variant='h4'>{item.title}</Typography>
 													<Box className='feedback-date-range'>
-														<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-															<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-field' : ''}>
-																{item.isTimeFrameAlert && (
+														<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-field' : ''}>
+															{item.isTimeFrameAlert && (
+																<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
 																	<span className='alert-icon'>
 																		<AlertInfoIcon />
 																	</span>
-																)}
-																<CalendarIcon />
-																{getMonthDateYear(item?.timeframeStartDate)} -{' '}
-																{getMonthDateYear(item?.timeframeEndDate)}
-															</Typography>
-														</Tooltip>
+																</Tooltip>
+															)}
+															<CalendarIcon />
+															{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
+														</Typography>
 													</Box>
+													{item.timeFrameChangedCount === 1 && (
+														<Chip className='grey-chip' label={'Timeframe changed'} />
+													)}
+
+													{item.timeFrameChangedCount > 1 && (
+														<Tooltip
+															classes={{ popper: 'timeframe-tooltip' }}
+															title={
+																<>
+																	{t('Timeframe extended on:')}
+																	<List>
+																		{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
+																			<>
+																				<ListItem>
+																					<span>
+																						{extendedDate?.extendTimeframeChangeDate
+																							? getDateMonthTime(extendedDate?.extendTimeframeChangeDate)
+																							: ''}
+																					</span>
+																					<span>
+																						{extendedDate?.extendTimeframeStartDate &&
+																						extendedDate?.extendTimeframeEndDate ? (
+																							`${getMonthDateYearTime(
+																								extendedDate?.extendTimeframeStartDate
+																							)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
+																						) : (
+																							<></>
+																						)}
+																					</span>
+																					<span>NAME</span>
+																				</ListItem>
+																			</>
+																		))}
+																		{/* <ListItem>
+																		<span>30 May</span>
+																		<span>May 30, 2024 - May 30, 2024</span>
+																		<span>Extended</span>
+																	</ListItem> */}
+																	</List>
+																</>
+															}
+															arrow
+														>
+															<Chip className='grey-chip' label={t('Extended: May 30, 2024')} />
+														</Tooltip>
+													)}
 												</ListItem>
 											</List>
 										</Box>

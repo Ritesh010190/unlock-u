@@ -14,6 +14,7 @@ import {
 	PIP_OTHERS_LISTING,
 	PIP_CHECK_NOMINEE_EXISTS,
 	PIP_PLAN_REASON,
+	PIP_ALERT
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
@@ -33,3 +34,5 @@ export const pipResolveStatusAPI = (data) => putRequest(`${PIP_RESOLVE_STATUS}`,
 export const getResolveStatusAPI = (data) => getRequest(`${PIP_RESOLVE_PLAN_STATUS}`, data);
 export const getPlanReasonAPI = (data) => getRequest(`${PIP_PLAN_REASON}`, data);
 export const checkPipNomineeExistAPI = (data) => getRequest(`${PIP_CHECK_NOMINEE_EXISTS}/${data}`, data);
+export const getPipAlertApi = (data) => getRequest(`${PIP_ALERT}`, data);
+
