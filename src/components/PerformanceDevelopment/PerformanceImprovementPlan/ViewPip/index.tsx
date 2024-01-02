@@ -477,7 +477,7 @@ export const ViewPip = (props: any) => {
 						<Typography variant='h6'>Reviewers</Typography>
 						<Box className='pip-reviewers-list'>
 							<Box className='review-initiator'>
-								{creatorDetailsVal ? (
+								{/* {creatorDetailsVal ? (
 									<>
 										{creatorDetailsVal?.imagePath ? (
 											<Avatar className='avatar-default' src={creatorDetailsVal.imagePath} />
@@ -493,7 +493,7 @@ export const ViewPip = (props: any) => {
 									</>
 								) : (
 									<></>
-								)}
+								)} */}
 							</Box>
 							<Box className='review-others'>
 								<UserAvatarGroup
@@ -503,13 +503,8 @@ export const ViewPip = (props: any) => {
 									handleAddUserClick={() => {}}
 									contributorDetailsType={true}
 									isOnHoverVisible={true}
-									contributorDetails={
-										creatorDetailsVal && reviewerDetailsVal && reviewerDetailsVal?.length
-											? [creatorDetailsVal, ...reviewerDetailsVal]
-											: reviewerDetailsVal && reviewerDetailsVal?.length
-											? [...reviewerDetailsVal]
-											: []
-									}
+									loginUserAvatar={creatorDetailsVal}
+									contributorDetails={reviewerDetailsVal && reviewerDetailsVal?.length ? [...reviewerDetailsVal] : []}
 									isUserPlaceholder={true}
 									subTitle={' '}
 									helpText={' '}

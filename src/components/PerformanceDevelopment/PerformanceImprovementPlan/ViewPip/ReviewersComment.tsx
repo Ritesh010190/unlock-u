@@ -250,14 +250,7 @@ export const ReviewersComment = (props: any) => {
 				<Box className='reviewer-info '>
 					<Typography variant='h6'>Reviewers in this review</Typography>
 					<Box className='pip-reviewers-list'>
-						<Box className='review-initiator'>
-							{/* <Tooltip arrow title={'Navin Pratap Sengar'}>
-							<Avatar className='avatar-default' src='' />
-						</Tooltip> */}
-							{/* 
-							<Tooltip arrow title={`${creatorDetailsVal?.firstName || ''} ${creatorDetailsVal?.lastName || ''}`}> 
-							</Tooltip>
-						 */}
+						{/* <Box className='review-initiator'>
 							{creatorDetailsVal ? (
 								<>
 									{creatorDetailsVal?.imagePath ? (
@@ -275,7 +268,7 @@ export const ReviewersComment = (props: any) => {
 							) : (
 								<></>
 							)}
-						</Box>
+						</Box> */}
 						<Box className='review-others'>
 							<UserAvatarGroup
 								{...props}
@@ -284,13 +277,8 @@ export const ReviewersComment = (props: any) => {
 								handleAddUserClick={() => {}}
 								contributorDetailsType={true}
 								isOnHoverVisible={true}
-								contributorDetails={
-									creatorDetailsVal && reviewerDetailsVal && reviewerDetailsVal?.length
-										? [creatorDetailsVal, ...reviewerDetailsVal]
-										: reviewerDetailsVal && reviewerDetailsVal?.length
-										? [...reviewerDetailsVal]
-										: []
-								}
+								loginUserAvatar={creatorDetailsVal}
+								contributorDetails={reviewerDetailsVal && reviewerDetailsVal?.length ? [...reviewerDetailsVal] : []}
 								isUserPlaceholder={true}
 								subTitle={' '}
 								helpText={' '}

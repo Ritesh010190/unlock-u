@@ -430,6 +430,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				delete updatedPipFormDetails.historyTimeframeEndDate;
 				delete updatedPipFormDetails.historyExtendTimeframe;
 				delete updatedPipFormDetails.isTimeFrameChanged;
+				delete updatedPipFormDetails.createdBy;
 
 				updatedPipFormDetails.performanceImprovementPlanReviewDates =
 					updatedPipFormDetails?.performanceImprovementPlanReviewDates?.map((rec: any) => {
@@ -445,7 +446,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						? allTaskList?.map((item: any) => {
 								const task = { ...item };
 								const newTask = {
-									taskId: Enums.ZERO,
+									taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId || Enums.ZERO,
 									goalTypeId: task?.goalTypeId || Enums.ZERO,
 									goalId: task?.goalId || Enums.ZERO,
 									taskName: task?.taskName || '',
@@ -761,6 +762,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					}) || [],
 				documents: pipItem?.documents || [],
 				tasks: [],
+				createdBy: pipItem?.createdBy,
 			};
 			// console.log(pipItem, pipFormType, defaultPipEditInfo);
 			setAllTaskList(null);
