@@ -524,11 +524,23 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														)
 													) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
 														<Fragment>
-															<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+															{props?.viewType === 'pipReviewers' ? (
+																<Typography variant='inherit'>Creator</Typography>
+															) : (
+																<>
+																	<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+																</>
+															)}
 														</Fragment>
 													) : (
 														<Fragment>
-															<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+															{props?.viewType === 'pipReviewers' ? (
+																<Typography variant='inherit'>Creator</Typography>
+															) : (
+																<>
+																	<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+																</>
+															)}
 														</Fragment>
 													)
 												}
@@ -784,7 +796,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														props.viewType !== 'pipReviewers' &&
 														getScoreDetails(item)
 													))}
-												{props.viewType === 'pipReviewers' && !props?.isDisabled ? (
+												{/* {console.log(userDetail, item, props.viewType, props?.isDisabled)} */}
+												{props.viewType === 'pipReviewers' &&
+												!props?.isDisabled &&
+												userDetail.employeeId !== item.employeeId ? (
 													<Box className='contributordetails-right'>
 														<OKRButton
 															className='remove-reviewer-btn'

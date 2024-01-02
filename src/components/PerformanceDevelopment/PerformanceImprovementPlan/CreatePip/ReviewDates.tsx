@@ -175,10 +175,22 @@ export const ReviewDates = (props: any) => {
 			<Box className='review-date-area'>
 				{reviewDateDetails && reviewDateDetails?.length ? (
 					reviewDateDetails?.map((reviewDetail: any, indexVal: number) => {
-						const reviewerList = reviewDetail?.performanceImprovementPlanReviewers?.filter(
-							(rec: any) => !rec?.isCreator
+						const userList =
+							reviewDetail?.performanceImprovementPlanReviewers &&
+							reviewDetail?.performanceImprovementPlanReviewers?.length
+								? reviewDetail?.performanceImprovementPlanReviewers?.map((item: any) => {
+										const data = { ...item };
+										data.employeeId = data.reviewerId;
+										return data;
+								  })
+								: [];
+						const reviewerList = userList?.filter(
+							(rec: any) => (pipFormType === 'Add' && !rec?.isCreator) || pipFormDetails?.createdBy !== rec?.reviewerId
 						);
-						const creatorDetail = reviewDetail?.performanceImprovementPlanReviewers?.find((rec: any) => rec?.isCreator);
+						const creatorDetail = userList?.find(
+							(rec: any) => (pipFormType === 'Add' && rec?.isCreator) || pipFormDetails?.createdBy === rec?.reviewerId
+						);
+						console.log(reviewerList);
 
 						return (
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`}>
@@ -250,7 +262,7 @@ export const ReviewDates = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='pip-reviewers-list'>
-									<Box className='review-initiator'>
+									{/* <Box className='review-initiator'>
 										{creatorDetail ? (
 											<Tooltip arrow title={`${creatorDetail?.firstName || ''} ${creatorDetail?.lastName || ''}`}>
 												{creatorDetail?.imagePath ? (
@@ -268,7 +280,7 @@ export const ReviewDates = (props: any) => {
 										) : (
 											<></>
 										)}
-									</Box>
+									</Box> */}
 									<Box className='review-others'>
 										{reviewerList?.length ? (
 											<UserAvatarGroup
@@ -278,7 +290,8 @@ export const ReviewDates = (props: any) => {
 												handleAddUserClick={() => {}}
 												contributorDetailsType={true}
 												isOnHoverVisible={true}
-												contributorDetails={reviewerList || []}
+												loginUserAvatar={creatorDetail}
+												contributorDetails={reviewerList}
 												isUserPlaceholder={true}
 												subTitle={' '}
 												helpText={' '}

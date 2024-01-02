@@ -258,26 +258,6 @@
 					.error-field {
 						top: calc(100% - 42px);
 						bottom: auto;
-						// left: 0;
-						// top: auto;
-						// bottom: calc(100% - 20px);
-						// width: 235px;
-						// &::before,
-						// &::after {
-						// 	margin-right: -3px;
-						// 	right: 50%;
-						// 	border-left: 6px solid transparent;
-						// 	border-right: 6px solid transparent;
-						// 	@include transform(rotate(0deg));
-						// }
-						// &::before {
-						// 	top: calc(100% - 1.4px);
-						// 	border-top: 8px solid $color-bg-info;
-						// }
-						// &::after {
-						// 	top: 100%;
-						// 	border-top: 8px solid $color-border-info;
-						// }
 					}
 				}
 			}

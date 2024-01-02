@@ -13,6 +13,7 @@ import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
 import {
+	checkPipNomineeExist,
 	createPIPPlan,
 	deletePIPPlan,
 	getOtherPipListingData,
@@ -256,6 +257,28 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 		}, 100);
 	};
+	const checkPipNomineeExistApiCall = async (employeeId: any) => {
+		try {
+			setLoader(true);
+			const empId = employeeId || Enums.ZERO;
+			const response: any = await dispatch(checkPipNomineeExist(empId));
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				return { isExist: !Boolean(response.data?.entity), message: messages };
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				return { isExist: !Boolean(response.data?.entity), message: messages };
+			}
+		} catch (error) {
+			console.error(error);
+			const messages = 'Some Error occurred';
+			return { isExist: false, message: messages };
+		}
+	};
 	const handleSaveAsDraftPIPForm = async (e: any, formType: any) => {
 		try {
 			e.preventDefault();
@@ -275,15 +298,32 @@ export const PerformanceImprovementPlan = (props: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			setLoader(true);
 			if (checkPIPFormValidation(Enums.TWO)) {
 				// if (assessmentFormDetails && assessmentFormDetails?.length) {
-				handleSavePIPFormAPICall(Enums.TWO, formType);
+				if (formType === 'Add' || pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
+					if (pipFormDetails?.nomineeId) {
+						const { isExist, message } = await checkPipNomineeExistApiCall(pipFormDetails?.nomineeId);
+						if (isExist) {
+							setLoader(true);
+							handleSavePIPFormAPICall(Enums.TWO, formType);
+						} else {
+							setModalProps({
+								open: true,
+								type: 'NomineeSearch',
+								message: message,
+								details: formType,
+							});
+						}
+					}
+				} else {
+					setLoader(true);
+					handleSavePIPFormAPICall(Enums.TWO, formType);
+				}
 				// } else {
 				// 	setLoader(false);
 				// }
 			} else {
-				setLoader(false);
+				// setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
@@ -430,6 +470,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				delete updatedPipFormDetails.historyTimeframeEndDate;
 				delete updatedPipFormDetails.historyExtendTimeframe;
 				delete updatedPipFormDetails.isTimeFrameChanged;
+				delete updatedPipFormDetails.createdBy;
 
 				updatedPipFormDetails.performanceImprovementPlanReviewDates =
 					updatedPipFormDetails?.performanceImprovementPlanReviewDates?.map((rec: any) => {
@@ -445,7 +486,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						? allTaskList?.map((item: any) => {
 								const task = { ...item };
 								const newTask = {
-									taskId: Enums.ZERO,
+									taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId || Enums.ZERO,
 									goalTypeId: task?.goalTypeId || Enums.ZERO,
 									goalId: task?.goalId || Enums.ZERO,
 									taskName: task?.taskName || '',
@@ -542,6 +583,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 			} else if (modalProps?.type === 'DeletePIP') {
 				const { pipItem, pipFormType } = modalProps?.details || {};
 				deletePIPApiCall(pipItem, pipFormType);
+			} else if (modalProps?.type === 'NomineeSearch') {
+				handleSavePIPFormAPICall(Enums.TWO, modalProps?.details);
 			}
 		}
 		setModalProps({ open: false, event: null, message: '' });
@@ -590,12 +633,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 	 */
 	const getFilters = (type = '') => {
 		let payload: any = {
-			finder: [],
+			finder: '',
 			pageIndex: 1,
 			pageSize: pageSize,
 		};
 		if (searchValue !== '') {
-			payload.finder.push(searchValue);
+			payload.finder = searchValue;
 		}
 
 		if (selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d) {
@@ -761,6 +804,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					}) || [],
 				documents: pipItem?.documents || [],
 				tasks: [],
+				createdBy: pipItem?.createdBy,
 			};
 			// console.log(pipItem, pipFormType, defaultPipEditInfo);
 			setAllTaskList(null);
@@ -840,7 +884,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 			list = list && list.filter((item: any) => item.employeeId !== userDetails.employeeId);
 			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
 			if (employeeInfo) {
-				handleRequestOneOnOneCall({}, employeeInfo);
+				handleClickRequestOneOnOneCreate({});
+				// handleRequestOneOnOneCall({}, employeeInfo);
 			} else {
 				handleClickRequestOneOnOneCreate({});
 			}
@@ -963,6 +1008,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 								isExtendTimeFrameClicked={isExtendTimeFrameClicked}
 								scrollTo={scrollTo}
 								timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
+								checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
 							/>
 						</div>
 					) : (
@@ -1067,6 +1113,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				<CreateOneOnOne
 					requestOneOnOneDrawer={requestOneOnOneDrawer}
 					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
+					isDirect={1}
 				/>
 			) : (
 				<></>

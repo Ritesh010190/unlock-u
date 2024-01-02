@@ -34,6 +34,7 @@ export const PipDetails = (props: any) => {
 		scrollTo,
 		setLoader,
 		timeFrameChangeReasonTypes,
+		checkPipNomineeExistApiCall,
 	} = props;
 
 	const { t } = useTranslation();
@@ -177,7 +178,8 @@ export const PipDetails = (props: any) => {
 	const handleUserSelectionClick = async (value: any) => {
 		try {
 			if (value && value.length > Enums.ZERO) {
-				const { isExist, message } = await checkPipNomineeExistApiCall(value);
+				const empId = value && value?.length ? value[0]?.employeeId : Enums.ZERO;
+				const { isExist, message } = await checkPipNomineeExistApiCall(empId);
 				setLoader(false);
 				if (isExist) {
 					updatePipFormDetails('nomineeId', value);
@@ -198,29 +200,6 @@ export const PipDetails = (props: any) => {
 			console.error(error);
 		}
 	};
-	const checkPipNomineeExistApiCall = async (selectedUser: any) => {
-		try {
-			setLoader(true);
-			const empId = selectedUser && selectedUser?.length ? selectedUser[0]?.employeeId : Enums.ZERO;
-			const response: any = await dispatch(checkPipNomineeExist(empId));
-			if (response?.data?.status === Enums.STATUS_SUCCESS) {
-				const { messageList } = response?.data || {};
-				const keys = messageList ? Object.keys(messageList) : [];
-				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				return { isExist: !Boolean(response.data?.entity), message: messages };
-			} else {
-				const { messageList } = response?.data || {};
-				const keys = messageList ? Object.keys(messageList) : [];
-				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				return { isExist: !Boolean(response.data?.entity), message: messages };
-			}
-		} catch (error) {
-			console.error(error);
-			const messages = 'Some Error occurred';
-			return { isExist: false, message: messages };
-		}
-	};
-	// console.log('pipFormDetails ===>', pipFormDetails);
 
 	return (
 		<>
