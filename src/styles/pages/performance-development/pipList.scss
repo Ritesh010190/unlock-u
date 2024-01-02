@@ -17,6 +17,9 @@
 				@include align-items(center);
 				.user-info {
 					@include align-items(center);
+					&.terminated-user-info {
+						opacity: 0.5;
+					}
 				}
 			}
 			.pip-card-content {
