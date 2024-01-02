@@ -59,10 +59,7 @@ export const ReviewDates = (props: any) => {
 		setAddReviewerOpen(true);
 	};
 	const handleReviewItemCloneClick = (event: any, indexVal: number, reviewItem: any) => {
-		setReviewDateDetails([
-			...reviewDateDetails,
-			{ ...reviewItem, performanceImprovementPlanReviewDateId: Enums.ZERO, reviewDate: null },
-		]);
+		setReviewDateDetails([...reviewDateDetails, { ...reviewItem, performanceImprovementPlanReviewDateId: Enums.ZERO }]);
 	};
 	const handleReviewItemDeleteClick = (event: any, indexVal: number, reviewItem: any) => {
 		setModalProps({
@@ -337,6 +334,7 @@ export const ReviewDates = (props: any) => {
 						isOwnerSearch={true}
 						globalSearchAPIWithTeam={globalSearchAPIForReviewers}
 						updatePage={updatePageForReviewers}
+						nomineeId={pipFormDetails?.nomineeId}
 					/>
 				)}
 			</Box>

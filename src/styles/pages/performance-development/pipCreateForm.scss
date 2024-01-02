@@ -117,6 +117,18 @@
 					background: $color-white;
 				}
 			}
+			.task-list-area {
+				.task-list-panel-area {
+					margin-top: 25px;
+					&.full-rectangular-card {
+						padding: 0;
+						border: none;
+					}
+					.task-list-panel-head {
+						padding-left: 0;
+					}
+				}
+			}
 		}
 		.pip-details-area {
 			margin-top: 20px;
@@ -243,6 +255,30 @@
 				}
 				&.review-dates-field {
 					margin-bottom: 0;
+					.error-field {
+						top: calc(100% - 42px);
+						bottom: auto;
+						// left: 0;
+						// top: auto;
+						// bottom: calc(100% - 20px);
+						// width: 235px;
+						// &::before,
+						// &::after {
+						// 	margin-right: -3px;
+						// 	right: 50%;
+						// 	border-left: 6px solid transparent;
+						// 	border-right: 6px solid transparent;
+						// 	@include transform(rotate(0deg));
+						// }
+						// &::before {
+						// 	top: calc(100% - 1.4px);
+						// 	border-top: 8px solid $color-bg-info;
+						// }
+						// &::after {
+						// 	top: 100%;
+						// 	border-top: 8px solid $color-border-info;
+						// }
+					}
 				}
 			}
 			.form-details-right {
@@ -312,6 +348,36 @@
 				margin-right: 30px;
 				&:last-child {
 					margin-right: 0;
+				}
+			}
+		}
+		.pip-welcome {
+			object {
+				margin-top: 50px;
+				margin-bottom: 0;
+			}
+		}
+		.pip-improvements-area {
+			.error-field {
+				left: 0;
+				top: auto;
+				bottom: 100%;
+				width: 235px;
+				&::before,
+				&::after {
+					margin-right: -3px;
+					right: 50%;
+					border-left: 6px solid transparent;
+					border-right: 6px solid transparent;
+					@include transform(rotate(0deg));
+				}
+				&::before {
+					top: calc(100% - 1.4px);
+					border-top: 8px solid $color-bg-info;
+				}
+				&::after {
+					top: 100%;
+					border-top: 8px solid $color-border-info;
 				}
 			}
 		}

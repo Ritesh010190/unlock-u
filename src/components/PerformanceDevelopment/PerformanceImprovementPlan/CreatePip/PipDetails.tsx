@@ -50,6 +50,7 @@ export const PipDetails = (props: any) => {
 	});
 	const [openReasonDropdown, setOpenReasonDropdown] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, details: null, message: '' });
+	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
 
 	useEffect(() => {
 		if (isExtendTimeFrameClicked) {
@@ -57,6 +58,20 @@ export const PipDetails = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isExtendTimeFrameClicked]);
+	useEffect(() => {
+		if (
+			pipFormDetails?.performanceImprovementPlanReviewDates &&
+			pipFormDetails?.performanceImprovementPlanReviewDates?.length
+		) {
+			let allIds: any = [];
+			pipFormDetails?.performanceImprovementPlanReviewDates?.forEach((item: any) => {
+				if (item?.reviewerIds?.length > 0) {
+					allIds = new Set([...allIds, ...item?.reviewerIds]);
+				}
+			});
+			setAllReviewersList([...allIds]);
+		}
+	}, [pipFormDetails]);
 
 	const handleReasonDropdown = () => {
 		setOpenReasonDropdown(true);
@@ -83,14 +98,25 @@ export const PipDetails = (props: any) => {
 			timeframeEndDate: historyTimeframeEndDate,
 		});
 	};
-	const searchReportingTo = async (value: string) => {
+	const searchReportingTo = async (
+		value: string,
+		// finder: any,
+		// pageIndex: any,
+		// pageSize: any,
+		allReviewersListValue: any
+	) => {
 		if (value.length >= 3) {
 			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
 			const resp: any = await dispatch(getPIPNomineeSearch(requestParam));
 			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = resp?.data || {};
+				// console.log(allReviewersListValue);
 				let list = entityList && entityList?.length ? [...entityList] : [];
-				list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+				list =
+					list &&
+					list.filter(
+						(item: any) => item.employeeId !== userDetail.employeeId && !allReviewersListValue.includes(item.employeeId)
+					);
 				if (list && list.length > 0) {
 					setReportingToOptions(
 						list.map((userData: any) => {
@@ -228,6 +254,9 @@ export const PipDetails = (props: any) => {
 									</Fragment>
 								)
 							}
+							// hideLoggedIn={true}
+							// loggedInUserIds={allReviewersList}
+							allReviewersList={allReviewersList}
 						/>
 					</Box>
 					<Box className='pip-input-field' id='pip_title_container'>
