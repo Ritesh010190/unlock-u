@@ -324,14 +324,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<RequestOneOnOneIcon />
 									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
 								</ListItem> */}
-									<ListItem
+									{/* <ListItem
 										id='feedback-link'
 										className={props.currentRoute === ENGAGE && currentEngageTab === 1 ? 'active' : ''}
 										onClick={(e) => handleMenuClick(e, 1, ENGAGE)}
 									>
 										<GiveFeedbackIcon />
 										<Typography variant='h5'>{t('feedbackLabel')}</Typography>
-									</ListItem>
+									</ListItem> */}
 									{!props.isFutureCycle && (
 										<ListItem
 											id='check-ins-link'

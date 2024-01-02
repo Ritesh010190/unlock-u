@@ -632,6 +632,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				visiblePipIndex = 2;
 			}
 		}
+		payload.visiblePipIndex = visiblePipIndex;
 		setVisiblePip(visiblePipIndex);
 		return payload;
 	};
@@ -652,6 +653,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 		try {
 			let payload = getFilters();
 			payload.pageIndex = pageIndex;
+			if (performanceImprovementList.length === 0) {
+				payload.pageSize = otherPageSize;
+			}
 			const otherResp: any = await dispatch(getOtherPipListingData(payload));
 			if (otherResp && otherResp?.status === 200) {
 				let options = Object.assign([], performanceOthersImprovementList);
@@ -672,9 +676,15 @@ export const PerformanceImprovementPlan = (props: any) => {
 			]);
 			let loaded = true;
 			let hasData = false;
+			let entityListCount = 0;
 			if (myResp.value && myResp.value?.status === 200) {
 				const { entityList, pageInfo } = myResp.value?.data || {};
-				setPerformanceImprovementList(entityList || []);
+				if (payload.visiblePipIndex !== 2) {
+					setPerformanceImprovementList(entityList || []);
+					entityListCount = entityList.length;
+				} else {
+					setPerformanceImprovementList([]);
+				}
 				setMyPagingInfo(pageInfo);
 				hasData = hasData || entityList?.length > 0;
 			} else {
@@ -686,6 +696,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				setPerformanceOthersImprovementList(entityList || []);
 				setOtherPagingInfo(pageInfo);
 				hasData = hasData || entityList?.length > 0;
+				if (entityListCount === 0 && entityList.length > 0) {
+					loadMoreOtherRecords(2);
+				}
 			} else {
 				setPerformanceOthersImprovementList([]);
 				loaded = false;
@@ -729,6 +742,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				summary: pipItem?.summary || '',
 				timeframeStartDate: pipItem?.timeframeStartDate || '',
 				timeframeEndDate: pipItem?.timeframeEndDate || '',
+				extendTimeframes: pipItem?.extendTimeframes,
 				historyTimeframeStartDate: pipItem?.timeframeStartDate || '',
 				historyTimeframeEndDate: pipItem?.timeframeEndDate || '',
 				historyExtendTimeframe: pipItem?.extendTimeframes || '',
@@ -826,7 +840,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 			list = list && list.filter((item: any) => item.employeeId !== userDetails.employeeId);
 			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
 			if (employeeInfo) {
-				handleRequestOneOnOneCall({}, employeeInfo);
+				handleClickRequestOneOnOneCreate({});
+				// handleRequestOneOnOneCall({}, employeeInfo);
 			} else {
 				handleClickRequestOneOnOneCreate({});
 			}
@@ -887,7 +902,17 @@ export const PerformanceImprovementPlan = (props: any) => {
 					<></>
 				) : (
 					<Box className='pip-header-area'>
-						<Box className='pip-header-left'></Box>
+						<Box className='pip-header-left'>
+							{visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 ? (
+								<Typography variant='h2'>My ({performanceImprovementList.length})</Typography>
+							) : visiblePip !== 1 &&
+							  performanceOthersImprovementList &&
+							  performanceOthersImprovementList.length > 0 ? (
+								<Typography variant='h2'>Other ({performanceOthersImprovementList.length})</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
 						<Box className='pip-header-right'>
 							<CommonFilters
 								{...props}
@@ -959,6 +984,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									allTaskList={allTaskList}
 									setAllTaskList={setAllTaskList}
 									resolveStatusTypes={resolveStatusTypes}
+									timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 								/>
 							) : loader ? (
 								<Box className='loading-center-global'>
@@ -968,6 +994,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 								<Box className='welcome-content pip-welcome' id='pip-welcome'>
 									<Box textAlign='center' className='pad-container'>
 										<Typography variant='h2'>{t('NoPipMsg1')}</Typography>
+										{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
+											? 'No Date Records'
+											: 'No Filter record'}
+
 										<Typography>{t('NoPipMsg2')}</Typography>
 										<AnimatedIcon
 											className=''
@@ -982,28 +1012,42 @@ export const PerformanceImprovementPlan = (props: any) => {
 								<>
 									<>
 										{visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 && (
-											<PipMyList
-												performanceData={performanceImprovementList}
-												setPerformanceData={setPerformanceImprovementList}
-												handlePIPItemClick={handlePIPItemClick}
-												headingLabel={'My'}
-												showLoadMore={myPagingInfo.pageIndex !== myPagingInfo.totalPages}
-												loadMore={myLoadMore}
-											/>
+											<>
+												<PipMyList
+													performanceData={performanceImprovementList}
+													setPerformanceData={setPerformanceImprovementList}
+													handlePIPItemClick={handlePIPItemClick}
+													headingLabel={'My'}
+													showLoadMore={myPagingInfo.pageIndex !== myPagingInfo.totalPages}
+													loadMore={myLoadMore}
+												/>
+											</>
 										)}
 									</>
 									<>
 										{visiblePip !== 1 &&
 											performanceOthersImprovementList &&
 											performanceOthersImprovementList.length > 0 && (
-												<PipMyList
-													performanceData={performanceOthersImprovementList}
-													setPerformanceData={setPerformanceOthersImprovementList}
-													handlePIPItemClick={handlePIPItemClick}
-													headingLabel={'Other'}
-													showLoadMore={!(otherPagingInfo.pageIndex === otherPagingInfo.totalPages)}
-													loadMore={otherLoadMore}
-												/>
+												<>
+													{performanceOthersImprovementList &&
+													performanceImprovementList &&
+													performanceImprovementList.length > 0 &&
+													performanceOthersImprovementList.length ? (
+														<Box className='pip-others-header'>
+															<Typography variant='h2'>Other ({performanceOthersImprovementList.length})</Typography>
+														</Box>
+													) : (
+														<></>
+													)}
+													<PipMyList
+														performanceData={performanceOthersImprovementList}
+														setPerformanceData={setPerformanceOthersImprovementList}
+														handlePIPItemClick={handlePIPItemClick}
+														headingLabel={'Other'}
+														showLoadMore={!(otherPagingInfo.pageIndex === otherPagingInfo.totalPages)}
+														loadMore={otherLoadMore}
+													/>
+												</>
 											)}
 									</>
 								</>
@@ -1024,6 +1068,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				<CreateOneOnOne
 					requestOneOnOneDrawer={requestOneOnOneDrawer}
 					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
+					isDirect={1}
 				/>
 			) : (
 				<></>

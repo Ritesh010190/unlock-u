@@ -40,6 +40,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		loggedInUserIds,
 		setEmptyRecords = () => {},
 		emptyRecords = {},
+		allReviewersList = [],
 	} = props;
 	const { t } = useTranslation();
 
@@ -189,9 +190,15 @@ export const MultiSelect: React.FC<any> = (props) => {
 				);
 		}
 	};
-	const performInternalSearch = async (finder = '', pageIndex = 1, pageSize = 6, append = false) => {
+	const performInternalSearch = async (
+		finder = '',
+		pageIndex = 1,
+		pageSize = 6,
+		append = false,
+		allReviewersListVal = []
+	) => {
 		if (!isLoadMore) {
-			performSearch(finder);
+			performSearch(finder, allReviewersListVal);
 		} else {
 			performLoadMoreSearch(finder, pageIndex, pageSize, append);
 		}
@@ -202,7 +209,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 			'finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize,
 			finder,
 			pageIndex,
-			pageSize
+			pageSize,
+			allReviewersList
 		);
 		if (response.data.status === 200) {
 			let options = Object.assign([], optionsList);
@@ -248,20 +256,20 @@ export const MultiSelect: React.FC<any> = (props) => {
 	};
 
 	const loadMore = () => {
-		performInternalSearch(searchText, paggingInfo.page + 1, paggingInfo.pageSize, true);
+		performInternalSearch(searchText, paggingInfo.page + 1, paggingInfo.pageSize, true, allReviewersList);
 	};
 
-	const handleSearchThrottled = (value: any) => {
-		delayedQuery(value);
+	const handleSearchThrottled = (value: any, allReviewersListVal: any) => {
+		delayedQuery(value, allReviewersListVal);
 	};
 	const delayedQuery = useCallback(
-		_.debounce((q) => _handleSearch(q), 500),
+		_.debounce((q, allReviewersListVal) => _handleSearch(q, allReviewersListVal), 500),
 		[]
 	);
-	const _handleSearch = async (value: string) => {
+	const _handleSearch = async (value: string, allReviewersListVal: any) => {
 		if (value.trim() !== '') {
 			setSearchText(value);
-			performInternalSearch(value, 1, paggingInfo.pageSize);
+			performInternalSearch(value, 1, paggingInfo.pageSize, false, allReviewersListVal);
 		}
 	};
 
@@ -349,7 +357,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				onChange={updateSelection}
 				onInputChange={(value) => {
 					setEmptyRecords({ ...emptyRecords, reportingTo: false });
-					handleSearchThrottled(value);
+					handleSearchThrottled(value, allReviewersList);
 				}}
 				filterOption={(option: any, searchText: any) => {
 					if (fetchAsyncData === true) {

@@ -9,15 +9,7 @@ export const PipMyList = (props: any) => {
 	const { t } = useTranslation();
 	return (
 		<Box className='pip-main-content-section'>
-			<Box className='pip-others-header'>
-				{performanceData && performanceData.length ? (
-					<Typography variant='h2'>
-						{headingLabel}({performanceData.length})
-					</Typography>
-				) : (
-					<></>
-				)}
-			</Box>
+			
 			<PipBlock
 				performanceData={performanceData}
 				setPerformanceData={setPerformanceData}

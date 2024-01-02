@@ -37,7 +37,7 @@ import { AttachmentList } from './AttachmentList';
 import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { Enums } from '../../../../config/enums';
 import { PipViewTabs } from './PipViewTabs';
-import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
+import { getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { getPIPDetailsForView, getPipComments, getReviewerDates } from '../../../../action/performanceImprovementPlan';
 import { useSnackbar } from 'notistack';
@@ -60,6 +60,7 @@ export const ViewPip = (props: any) => {
 		allTaskList,
 		setAllTaskList,
 		resolveStatusTypes,
+		timeFrameChangeReasonTypes,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -196,6 +197,15 @@ export const ViewPip = (props: any) => {
 			variant: variant || 'success',
 			autoHideDuration: 3000,
 		});
+	};
+	const getTimeFrameChangeReasonName = (timeFrame: any) => {
+		const reasonDetail =
+			timeFrameChangeReasonTypes && timeFrameChangeReasonTypes?.length
+				? timeFrameChangeReasonTypes?.find(
+						(rec: any) => rec?.performanceImprovementPlanReasonId === timeFrame?.performanceImprovementPlanReasonId
+				  )
+				: null;
+		return reasonDetail ? reasonDetail?.name || '' : '';
 	};
 	// console.log('ViewPip ===> ', pipDetails, reviewDates, reviewDateComments);
 
@@ -388,16 +398,35 @@ export const ViewPip = (props: any) => {
 										<>
 											{t('Timeframe extended on:')}
 											<List>
-												<ListItem>
-													<span>20 Nov</span>
-													<span>Nov 26, 2023 - May 30, 2024</span>
-													<span>Plan changed</span>
-												</ListItem>
-												<ListItem>
+												{pipDetails?.extendTimeframes?.map((item: any, index: number) => {
+													return (
+														<>
+															<ListItem>
+																<span>
+																	{item?.extendTimeframeChangeDate
+																		? getDateMonthTime(item?.extendTimeframeChangeDate)
+																		: ''}
+																</span>
+																<span>
+																	{item?.extendTimeframeStartDate && item?.extendTimeframeEndDate ? (
+																		`${getMonthDateYearTime(item?.extendTimeframeStartDate)} - ${getMonthDateYearTime(
+																			item?.extendTimeframeEndDate
+																		)}`
+																	) : (
+																		<></>
+																	)}
+																</span>
+																<span>{getTimeFrameChangeReasonName(item)}</span>
+															</ListItem>
+														</>
+													);
+												})}
+
+												{/* <ListItem>
 													<span>9 Dec</span>
 													<span>Nov 26, 2023 - Jun 28, 2024</span>
 													<span>Extended</span>
-												</ListItem>
+												</ListItem> */}
 											</List>
 										</>
 									}
