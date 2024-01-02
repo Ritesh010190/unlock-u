@@ -591,12 +591,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 	 */
 	const getFilters = (type = '') => {
 		let payload: any = {
-			finder: [],
+			finder: '',
 			pageIndex: 1,
 			pageSize: pageSize,
 		};
 		if (searchValue !== '') {
-			payload.finder.push(searchValue);
+			payload.finder=searchValue;
 		}
 
 		if (selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d) {
