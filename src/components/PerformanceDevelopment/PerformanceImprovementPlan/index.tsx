@@ -742,6 +742,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				summary: pipItem?.summary || '',
 				timeframeStartDate: pipItem?.timeframeStartDate || '',
 				timeframeEndDate: pipItem?.timeframeEndDate || '',
+				extendTimeframes: pipItem?.extendTimeframes,
 				historyTimeframeStartDate: pipItem?.timeframeStartDate || '',
 				historyTimeframeEndDate: pipItem?.timeframeEndDate || '',
 				historyExtendTimeframe: pipItem?.extendTimeframes || '',
