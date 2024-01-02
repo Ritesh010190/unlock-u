@@ -141,7 +141,8 @@ export const PipTaskDetails = (props: any) => {
 		const data = {
 			...globalTaskRequest,
 			moduleItemKeyId: pipFormDetails?.performanceImprovementPlanId || formDetails?.oneToOneDetailId || Enums.ZERO,
-			employeeId: pipFormDetails?.nomineeDetails?.employeeId || pipFormDetails?.nomineeId || getEmployeeId(Enums.ONE),
+			employeeId: getEmployeeId(Enums.ONE),
+			// employeeId: pipFormDetails?.nomineeDetails?.employeeId || pipFormDetails?.nomineeId || getEmployeeId(Enums.ONE),
 			pageIndex: pageIndex + 1,
 			isMyTask: getMyTaskDetails(),
 			...dateData,
