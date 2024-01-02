@@ -160,6 +160,10 @@ export const getGlobalTaskListDueDate = (date) => {
 	return inputDate.format('MMM D, YYYY');
 };
 
+export const getDateMonthTime = (date) => {
+	return moment(new Date(date)).format('D MMM');
+};
+
 export const getMonthDateYearTime = (date) => {
 	return moment(new Date(date)).format('MMM D, YYYY');
 };
@@ -1666,7 +1670,7 @@ export const getLearningUUrl = () => {
 };
 
 export const getCurrentCycleListWithQuarters = (allCycleDetails) => {
-	let cycle = Object.assign({},allCycleDetails);
+	let cycle = Object.assign({}, allCycleDetails);
 	let cycleList = [];
 	let currectCycleData = null;
 	cycle.cycleDetails.forEach((cycleDetails) => {

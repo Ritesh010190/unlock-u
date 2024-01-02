@@ -37,7 +37,7 @@ import { AttachmentList } from './AttachmentList';
 import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { Enums } from '../../../../config/enums';
 import { PipViewTabs } from './PipViewTabs';
-import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
+import { getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { getPIPDetailsForView, getPipComments, getReviewerDates } from '../../../../action/performanceImprovementPlan';
 import { useSnackbar } from 'notistack';
@@ -404,7 +404,7 @@ export const ViewPip = (props: any) => {
 															<ListItem>
 																<span>
 																	{item?.extendTimeframeChangeDate
-																		? getMonthDateYearTime(item?.extendTimeframeChangeDate)
+																		? getDateMonthTime(item?.extendTimeframeChangeDate)
 																		: ''}
 																</span>
 																<span>
