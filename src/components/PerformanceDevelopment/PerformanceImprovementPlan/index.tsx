@@ -982,6 +982,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									allTaskList={allTaskList}
 									setAllTaskList={setAllTaskList}
 									resolveStatusTypes={resolveStatusTypes}
+									timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 								/>
 							) : loader ? (
 								<Box className='loading-center-global'>
