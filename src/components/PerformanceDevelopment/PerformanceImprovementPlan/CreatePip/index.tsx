@@ -31,6 +31,7 @@ export const CreatePip = (props: any) => {
 		isExtendTimeFrameClicked,
 		scrollTo,
 		timeFrameChangeReasonTypes,
+		checkPipNomineeExistApiCall,
 	} = props;
 	const { t } = useTranslation();
 
@@ -62,6 +63,7 @@ export const CreatePip = (props: any) => {
 						isExtendTimeFrameClicked={isExtendTimeFrameClicked}
 						scrollTo={scrollTo}
 						timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
+						checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
 					/>
 				</AccordionDetails>
 			</Accordion>
