@@ -35,6 +35,7 @@ function a11yProps(index: number) {
 
 export const PerformanceDevTabs: React.FC<any> = (props) => {
 	const { tabSelected = 0, handleTabChange } = props;
+	const { pipAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
 
 	const { t } = useTranslation();
 
@@ -46,7 +47,14 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 					<>
 						{t('prsImprovementPlan')}
 						<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-							<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}></Badge>
+							{
+								<Badge
+									className='badge-icon'
+									invisible={(pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert) || tabSelected === 1}
+									overlap='rectangular'
+									badgeContent={<AlertInfoIcon />}
+								></Badge>
+							}
 						</Tooltip>
 					</>
 				}

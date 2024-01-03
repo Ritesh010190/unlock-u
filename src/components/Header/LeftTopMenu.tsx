@@ -51,6 +51,7 @@ import { currentDashboardTabForSO, currentEngageTabs, showOnCreatePopup } from '
 import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
+import { getPipAlertData } from '../../action/performanceImprovementPlan';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
@@ -65,6 +66,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const currentUser: any = getCurrentUserDetails();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
+	const { pipAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
 	const userDetail = getUserDetails();
 	const [menuOpen, setMenuOpen] = React.useState('');
 
@@ -127,6 +129,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		) {
 			const confidenceData = `cycle=${cycleId}`;
 			dispatch(getPerfomanceAlert());
+			dispatch(getPipAlertData());
 			props.isCheckinSubmitted();
 			props.getConfidenceAlertDetails(confidenceData);
 		}
@@ -139,6 +142,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 
 		if (!performanceAlert) {
 			dispatch(getPerfomanceAlert());
+		}
+
+		if (!pipAlert) {
+			dispatch(getPipAlertData());
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 		if (props.checkInResult && Object.keys(props.checkInResult).length === 0) {
@@ -381,8 +388,12 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										(performanceAlert &&
 											!performanceAlert?.isManagerAssessmentAlert &&
 											!performanceAlert?.isSelfAssessmentAlert &&
-											!performanceAlert?.isThreeSixtyAssessmentAlert) ||
+											!performanceAlert?.isThreeSixtyAssessmentAlert &&
+											pipAlert &&
+											!pipAlert?.isNewComment &&
+											!pipAlert?.isTimeFrameAlert) ||
 										props.currentRoute === PERFORM ||
+										props.currentRoute === PERFORM_DEVELOPMENT ||
 										menuOpen === 'perform-link'
 									}
 									variant='dot'
@@ -414,6 +425,12 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											>
 												<PerformanceAssessmentIcon />
 												<Typography variant='h5'>{t('prsImprovementPlan')}</Typography>
+												<Badge
+													invisible={pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert}
+													variant='dot'
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
 											</ListItem>
 										</List>
 									</Box>

@@ -1848,5 +1848,16 @@
 	"tellMeWhatYouWant":"Tell me what you want?",
 	"dateRangeText":"Date range",
 	"NoPipMsg1":"No Performance Improvement Plan Exists",
-	"NoPipMsg2":"No Performance Improvement Plans created for you, by you or for your review OR you may not have rights to view."
+	"NoPipMsg2":"No Performance Improvement Plans created for you, by you or for your review OR you may not have rights to view.",
+	"reviewersLabel":"Reviewers",
+	"reviewersListLabel":"Reviewers in this review",
+	"writeYourComment":"Write your comment",
+	"noCommentsYet":"No comments yet. Be the first one to initiate",
+	"firstReviewerComment":"Be the first one to add a comment and share your ideas to make the review successful.",
+	"resolvedOn":"Resolved On",
+	"reasonLabel":"Reason",
+	"timeframeExtension":"Timeframe extension",
+	"changeOfPlan":"Change of Plan",
+	"reviewersNoteText":"Reviewers may change for each review, and both the initiator and reviewers can edit the performance improvement plan and add comments.",
+	"resetDates":"Reset Dates"
 }

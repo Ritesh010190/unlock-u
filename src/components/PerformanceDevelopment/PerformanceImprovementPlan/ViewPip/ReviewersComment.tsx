@@ -248,7 +248,7 @@ export const ReviewersComment = (props: any) => {
 		<>
 			<Box className='full-rectangular-card reviewers-comment'>
 				<Box className='reviewer-info '>
-					<Typography variant='h6'>Reviewers in this review</Typography>
+					<Typography variant='h6'>{t('reviewersListLabel')}</Typography>
 					<Box className='pip-reviewers-list'>
 						{/* <Box className='review-initiator'>
 							{creatorDetailsVal ? (
@@ -417,7 +417,7 @@ export const ReviewersComment = (props: any) => {
 															<Box className='editor-pane'>
 																<Box className='cfr-control-section helperText-bottom' id='rteImage'>
 																	<CkEditor
-																		placeholder={t('Write your comment')}
+																		placeholder={t('writeYourComment')}
 																		showEmoticons={true}
 																		value={comment?.comments || ''}
 																		handleEditorChange={(value: string) => {
@@ -468,9 +468,9 @@ export const ReviewersComment = (props: any) => {
 					{/* No Record content */}
 					{!reviewDateDetails?.commentCount && !reviewDateDetails?.commentResponses?.results?.length ? (
 						<Box className='user-no-record'>
-							<Typography variant='h2'>No comments yet. Be the first one to initiate</Typography>
+							<Typography variant='h2'>{t('noCommentsYet')}</Typography>
 							<Typography variant='h4' className='font-weight-normal'>
-								Be the first one to add a comment and share your ideas to make the review successful.
+								{t('firstReviewerComment')}
 							</Typography>
 							<AnimatedIcon
 								className=''

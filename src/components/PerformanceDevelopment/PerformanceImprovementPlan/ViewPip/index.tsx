@@ -351,7 +351,7 @@ export const ViewPip = (props: any) => {
 							)}
 						</Box>
 						<Typography variant='h4'>{pipDetails?.title || ''}</Typography>
-						<Box className='feedback-date-range pip-status'>
+						<Box className='feedback-date-range'>
 							<Tooltip title={t('createOnLabel')} arrow>
 								<Typography variant='h6'>
 									<CreatedDateIcon /> {pipDetails?.createdOn ? getMonthDateYearTime(pipDetails?.createdOn) : ''}
@@ -474,27 +474,8 @@ export const ViewPip = (props: any) => {
 				</Box>
 				<Box className='pip-view-content-right'>
 					<Box className='pip-reviewers-box full-rectangular-card'>
-						<Typography variant='h6'>Reviewers</Typography>
+						<Typography variant='h6'>{t('reviewersLabel')}</Typography>
 						<Box className='pip-reviewers-list'>
-							<Box className='review-initiator'>
-								{/* {creatorDetailsVal ? (
-									<>
-										{creatorDetailsVal?.imagePath ? (
-											<Avatar className='avatar-default' src={creatorDetailsVal.imagePath} />
-										) : (
-											<Avatar className={'avatar-default'}>
-												{getUserName({
-													firstName: creatorDetailsVal?.firstName || '',
-													lastName: creatorDetailsVal?.lastName || '',
-													fullName: creatorDetailsVal?.fullName || '',
-												})}
-											</Avatar>
-										)}
-									</>
-								) : (
-									<></>
-								)} */}
-							</Box>
 							<Box className='review-others'>
 								<UserAvatarGroup
 									{...props}

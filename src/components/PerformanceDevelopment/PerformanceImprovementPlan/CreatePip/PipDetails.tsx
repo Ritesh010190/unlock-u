@@ -374,7 +374,7 @@ export const PipDetails = (props: any) => {
 								<Box className='helperText-bottom'>
 									<FormLabel id='pip-reason' component='legend'>
 										<ReasonIcon />
-										{t('Reason')}
+										{t('reasonLabel')}
 										<i style={{ color: 'red' }}>*</i>
 									</FormLabel>
 									<Box className={`ques-type-selection custom-type-dropdown-top ${openReasonDropdown ? 'active' : ''}`}>
@@ -383,9 +383,9 @@ export const PipDetails = (props: any) => {
 											text={
 												pipFormDetails?.extendTimeframes?.length
 													? pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 1
-														? 'Timeframe extension'
+														? t('timeframeExtension')
 														: pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 2
-														? 'Change of Plan.'
+														? t('changeOfPlan')
 														: '- Select -'
 													: '- Select -'
 											}
@@ -482,10 +482,7 @@ export const PipDetails = (props: any) => {
 						/>
 
 						<Box className='pip-reviewers-notes'>
-							<Typography variant='h6'>
-								Reviewers may change for each review, and both the initiator and reviewers can edit the performance
-								improvement plan and add comments.
-							</Typography>
+							<Typography variant='h6'>{t('reviewersNoteText')}</Typography>
 						</Box>
 					</Box>
 				</Box>
