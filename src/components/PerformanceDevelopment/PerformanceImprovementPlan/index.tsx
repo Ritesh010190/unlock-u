@@ -32,6 +32,7 @@ import { globalSearchAPIWithTeam } from '../../../action/search';
 import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
@@ -84,6 +85,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	});
 	const [visiblePip, setVisiblePip] = useState<number>(0);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [pipFormDetails, setPIPFormDetails] = useState<any>(defaultPIPFormDetails);
@@ -802,8 +804,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 					pipItem?.performanceImprovementPlanReviewDates?.map((item: any) => {
 						const data = { ...item };
 						let ids: any[] = [];
-						data?.performanceImprovementPlanReviewers.forEach((it: any) => {
-							ids.push(it?.reviewerId || 0);
+						data.performanceImprovementPlanReviewers = data?.performanceImprovementPlanReviewers.map((it: any) => {
+							const rec = { ...it };
+							ids.push(rec?.reviewerId || 0);
+							rec.employeeId = rec.reviewerId;
+
+							return rec;
 						});
 						data.reviewerIds = ids;
 						return data;
@@ -830,13 +836,32 @@ export const PerformanceImprovementPlan = (props: any) => {
 			setLoader(false);
 		}
 	};
+
+	const handleTwoFactorCloseModal = async (e: any, type: any) => {
+		if (type === 1) {
+			const { pipItem, pipFormType } = modalProps?.details || {};
+			deletePIPApiCall(pipItem, pipFormType);
+		} else {
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
+		}
+	};
 	const handleDeletePip = (event: any, pipItem: any, pipFormType: string) => {
-		setModalProps({
+		// setModalProps({
+		// 	open: true,
+		// 	event: null,
+		// 	details: { pipItem, pipFormType },
+		// 	type: 'DeletePIP',
+		// 	message: t('Are you sure you want to delete this PIP?'),
+		// });
+		setTwoFactorModalProps({
 			open: true,
-			event: null,
+			message: {
+				headingText: '', // t('Deleting the Performance Improvement Plan?'),
+				subHeading: t(
+					'Deleting the Performance Improvement Plan will delete all reviews and tasks details (if any) and data cannot be recovered.'
+				),
+			},
 			details: { pipItem, pipFormType },
-			type: 'DeletePIP',
-			message: t('Are you sure you want to delete this PIP?'),
 		});
 	};
 	const deletePIPApiCall = async (pipItem: any, pipFormType = 'View') => {
@@ -1103,7 +1128,18 @@ export const PerformanceImprovementPlan = (props: any) => {
 					)}
 				</Box>
 			</Box>
-
+			{/* Delete user dialog */}
+			{twoFactorModalProps && twoFactorModalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={twoFactorModalProps.open}
+					handleCloseModal={(e: any) => handleTwoFactorCloseModal(e, 2)}
+					matchString={Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleTwoFactorCloseModal(e, 1)}
+					headingText={twoFactorModalProps?.message?.headingText}
+					subHeading={twoFactorModalProps?.message?.subHeading}
+				/>
+			)}
 			{modalProps?.open && (
 				<AlertDialog
 					message={modalProps?.message || ''}

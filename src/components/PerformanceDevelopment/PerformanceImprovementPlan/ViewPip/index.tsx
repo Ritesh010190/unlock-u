@@ -269,10 +269,7 @@ export const ViewPip = (props: any) => {
 					) : (
 						<></>
 					)}
-					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
-					(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
-						pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ||
-						pipDetails?.performanceImprovementPlanStatusId === Enums.TWO) ? (
+					{pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission() ? (
 						<PopperMenu
 							className={'user-menu-btn'}
 							anchorEl={anchorEl}
@@ -284,18 +281,24 @@ export const ViewPip = (props: any) => {
 							{...props}
 							children={
 								<>
-									<ListItem
-										id='edit_pip_details'
-										onClick={(event: any) => {
-											handleClose();
-											handleEditPip(event, pipDetails, pipFormType, false);
-										}}
-									>
-										<ListItemAvatar>
-											<EditIcon />
-										</ListItemAvatar>
-										<ListItemText primary={t('editLabel')} />
-									</ListItem>
+									{pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
+									pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ||
+									pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
+										<ListItem
+											id='edit_pip_details'
+											onClick={(event: any) => {
+												handleClose();
+												handleEditPip(event, pipDetails, pipFormType, false);
+											}}
+										>
+											<ListItemAvatar>
+												<EditIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('editLabel')} />
+										</ListItem>
+									) : (
+										<></>
+									)}
 
 									<ListItem
 										id='delete_pip_details'
