@@ -618,7 +618,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		});
 	};
 	const pageSize = 3;
-	const otherPageSize = 6;
 
 	const [searchValue, setSearchValue] = useState('');
 	const [myPagingInfo, setMyPagingInfo] = useState({
@@ -697,22 +696,23 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 		} catch (error) {}
 	};
-	const loadMoreOtherRecords = async (pageIndex = 1) => {
-		try {
-			let payload = getFilters();
-			payload.pageIndex = pageIndex;
-			if (performanceImprovementList.length === 0) {
-				payload.pageSize = otherPageSize;
+	const loadMoreOtherRecords = async (pageIndex = 1, pageSize = 3, existingData = null) => {
+		let payload = getFilters();
+		payload.pageIndex = pageIndex;
+		payload.pageSize = pageSize;
+		const otherResp: any = await dispatch(getOtherPipListingData(payload));
+		if (otherResp && otherResp?.status === 200) {
+			let options: any = [];
+			if (existingData !== null) {
+				options = Object.assign([], existingData);
+			} else {
+				options = Object.assign([], performanceOthersImprovementList);
 			}
-			const otherResp: any = await dispatch(getOtherPipListingData(payload));
-			if (otherResp && otherResp?.status === 200) {
-				let options = Object.assign([], performanceOthersImprovementList);
-				const { entityList, pageInfo } = otherResp?.data || {};
-				let finalOptions = options.concat(entityList);
-				setPerformanceOthersImprovementList(finalOptions);
-				setOtherPagingInfo(pageInfo);
-			}
-		} catch (error) {}
+			const { entityList, pageInfo } = otherResp?.data || {};
+			let finalOptions = options.concat(entityList);
+			setPerformanceOthersImprovementList(finalOptions);
+			setOtherPagingInfo(pageInfo);
+		}
 	};
 	const getAllPipData = async () => {
 		try {
@@ -741,11 +741,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 			if (otherResp.value && otherResp.value?.status === 200) {
 				const { entityList, pageInfo } = otherResp.value?.data || {};
-				setPerformanceOthersImprovementList(entityList || []);
-				setOtherPagingInfo(pageInfo);
-				hasData = hasData || entityList?.length > 0;
-				if (entityListCount === 0 && entityList.length > 0) {
-					loadMoreOtherRecords(2);
+				hasData = hasData || otherResp.value?.data?.entityList.length > 0;
+				if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
+					loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
+				} else {
+					setPerformanceOthersImprovementList(entityList || []);
+					setOtherPagingInfo(pageInfo);
 				}
 			} else {
 				setPerformanceOthersImprovementList([]);
