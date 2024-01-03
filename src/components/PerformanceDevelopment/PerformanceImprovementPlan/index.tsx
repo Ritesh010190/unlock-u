@@ -132,18 +132,35 @@ export const PerformanceImprovementPlan = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [okrMasterData]);
 	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
-	// useEffect(() => {
-	// 	document.addEventListener('click', handleClickOutside, true);
-	// 	return () => {
-	// 		document.removeEventListener('click', handleClickOutside, true);
-	// 	};
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [isFormEdited]);
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormEdited]);
 
 	const handleClickOutside = (event: any) => {
 		// ref1.current?.contains(event.target) ||
 		// ref2.current?.contains(event.target) ||
-		if (ref.current && !ref.current?.contains(event.target) && checkUnSavePopUpVisible(event) && isFormEdited) {
+		const priorityPopup = document.getElementById('priorityPopup');
+		const krDelegatePopup = document.getElementById('krDelegatePopup');
+		const taskCalenderPopup = document.getElementById('taskCalenderPopup');
+		const krLinkPopup = document.getElementById('krLinkPopup');
+		const taskLinkTextPopup = document.getElementById('taskLinkTextPopup');
+		const calenderDiv = document.getElementsByClassName('calender-control-popover');
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isFormEdited &&
+			!priorityPopup &&
+			!krDelegatePopup &&
+			!taskCalenderPopup &&
+			!krLinkPopup &&
+			!taskLinkTextPopup &&
+			!calenderDiv.length
+		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0) {
 				event.preventDefault();
