@@ -152,7 +152,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 			//
 		}
 	};
-
+	const showMsg = (variant: any, messages: any) => {
+		enqueueSnackbar(messages || `Error occurred while fetching comments`, {
+			variant: variant || 'success',
+			autoHideDuration: 3000,
+		});
+	};
 	const getResolveStatusAPICall = async () => {
 		try {
 			setLoader(true);
@@ -165,18 +170,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Some error occurred`, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				showMsg('error', messages || `Some error occurred`);
 				setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
-			enqueueSnackbar(`Some error occurred`, {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
+			showMsg('error', `Some error occurred`);
 			setLoader(false);
 		}
 	};
@@ -192,18 +191,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Some error occurred`, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				showMsg('error', messages || `Some error occurred`);
 				setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
-			enqueueSnackbar(`Some error occurred`, {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
+			showMsg('error', `Some error occurred`);
 			setLoader(false);
 		}
 	};
@@ -496,6 +489,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 					allTaskList && allTaskList?.length
 						? allTaskList?.map((item: any) => {
 								const task = { ...item };
+								let formTaskLink: any[] = [];
+								task?.link?.forEach((linkArray: any) => {
+									formTaskLink.push(linkArray.link);
+								});
 								const newTask = {
 									taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId || Enums.ZERO,
 									goalTypeId: task?.goalTypeId || Enums.ZERO,
@@ -508,6 +505,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									priority: task?.priorityId || Enums.ONE,
 									sourceMappingId: Enums.ZERO, // We have to send PIP ID at time of edit
 									isCheckedInLinked: task?.isCheckedInLinked || false,
+									link: formTaskLink,
 									// reviewerIds: [620], // ============
 									// startDate: '', // ============
 								};
@@ -527,12 +525,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 					// const { messageList } = response?.data || {};
 					// const keys = messageList ? Object.keys(messageList) : [];
 					// const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					// enqueueSnackbar(
-					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`,
-					// 	{
-					// 		variant: 'success',
-					// 		autoHideDuration: 3000,
-					// 	}
+					// showMsg(
+					// 	'error',
+					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`
 					// );
 					setPIPFormDetails(defaultPIPFormDetails);
 					setLoader(false);
@@ -542,13 +537,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(
+					showMsg(
+						'error',
 						messages ||
-							`Error occurred while ${formType === 'Add' ? 'creating' : 'updating'} personal development plan.`,
-						{
-							variant: 'error',
-							autoHideDuration: 3000,
-						}
+							`Error occurred while ${formType === 'Add' ? 'creating' : 'updating'} personal development plan.`
 					);
 					setLoader(false);
 				}
@@ -602,6 +594,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 
 	const handleCreatePIPClick = (e: any) => {
+		setAllTaskList([]);
 		setOpenCreatePipForm({
 			open: true,
 			pipFormEditDetails: null,
@@ -614,6 +607,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const handleBackToListClick = (formType: string) => {
 		setIsExtendTimeFrameClicked(false);
 		setPIPFormDetails(defaultPIPFormDetails);
+		setAllTaskList([]);
 		setOpenCreatePipForm({
 			open: false,
 			pipFormEditDetails: null,
@@ -856,19 +850,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || `Error occurred while deleting personal development plan.`, {
-						variant: 'error',
-						autoHideDuration: 3000,
-					});
+					showMsg('error', messages || `Error occurred while deleting personal development plan.`);
 					setLoader(false);
 				}
 			}
 		} catch (error) {
 			console.log(error);
-			enqueueSnackbar(`Some Error occurred`, {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
+			showMsg('error', `Some error occurred`);
 			setLoader(false);
 		}
 	};
@@ -1020,6 +1008,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 								scrollTo={scrollTo}
 								timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 								checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
+								showMsg={showMsg}
 							/>
 						</div>
 					) : (
@@ -1041,6 +1030,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									setAllTaskList={setAllTaskList}
 									resolveStatusTypes={resolveStatusTypes}
 									timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
+									showMsg={showMsg}
 								/>
 							) : loader ? (
 								<Box className='loading-center-global'>

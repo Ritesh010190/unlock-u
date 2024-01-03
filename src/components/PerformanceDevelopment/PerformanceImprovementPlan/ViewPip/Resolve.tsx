@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, ClickAwayListener, FormLabel, List, ListItem, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pip-view-mode.scss';
@@ -9,7 +9,6 @@ import { StatusIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
 import { pipResolveStatus } from '../../../../action/performanceImprovementPlan';
 import { Enums } from '../../../../config/enums';
-import { useSnackbar } from 'notistack';
 import { getGlobalTaskListDueDate, getTime, getUserName } from '../../../../config/utils';
 import AlertDialog from '../../../Common/Dialog';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
@@ -26,10 +25,10 @@ export const Resolve = (props: any) => {
 		handleTabChange,
 		getPIPViewDetails,
 		resolveStatusTypes,
+		showMsg,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const { enqueueSnackbar } = useSnackbar();
 
 	const statusDataObj = {
 		performanceImprovementPlanId: 0,
@@ -38,41 +37,11 @@ export const Resolve = (props: any) => {
 	};
 
 	const [openStatusDropdown, setOpenStatusDropdown] = React.useState<Boolean>(false);
-	// const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [resolveStatusData, setResolveStatusData] = useState<any>(statusDataObj);
 	const [statusSelectionError, setStatusSelectionError] = useState<string>('');
 	const [commentError, setCommentError] = useState<string>('');
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 
-	// useEffect(() => {
-	// 	getResolveStatusAPICall();
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, []);
-
-	// const getResolveStatusAPICall = async () => {
-	// 	try {
-	// 		setLoader(true);
-	// 		const response: any = await dispatch(getResolveStatus());
-	// 		if (response?.data?.status === Enums.STATUS_SUCCESS) {
-	// 			const { entityList } = response?.data || {};
-	// 			console.log(entityList);
-	// 			setResolveStatusTypes(entityList && entityList?.length ? entityList : []);
-	// 			setLoader(false);
-	// 		} else {
-	// 			const { messageList } = response?.data || {};
-	// 			const keys = messageList ? Object.keys(messageList) : [];
-	// 			const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-	// 			enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
-	// 				variant: 'error',
-	// 				autoHideDuration: 3000,
-	// 			});
-	// 			setLoader(false);
-	// 		}
-	// 	} catch (error) {
-	// 		console.error(error);
-	// 		setLoader(false);
-	// 	}
-	// };
 	const handleFeedbackDropdown = () => {
 		setOpenStatusDropdown((prev: Boolean) => !prev);
 	};
@@ -134,10 +103,7 @@ export const Resolve = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Personal development plan status updated successfully`, {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				showMsg('error', messages || `Personal development plan status updated successfully`);
 				setResolveStatusData(statusDataObj);
 				getPIPViewDetails(pipDetails);
 				// handleBackToListClick(pipFormType);
@@ -146,10 +112,7 @@ export const Resolve = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Error occurred while fetching personal development plan.`, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				showMsg('error', messages || `Error occurred while fetching personal development plan.`);
 				setLoader(false);
 			}
 			// 	} else {
