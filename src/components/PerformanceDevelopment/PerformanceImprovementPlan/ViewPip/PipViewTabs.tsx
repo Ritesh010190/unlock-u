@@ -294,6 +294,7 @@ export const PipViewTabs = (props: any) => {
 											// updatePipFormDetails={updatePipFormDetails}
 											allTaskList={allTaskList}
 											setAllTaskList={setAllTaskList}
+											showMsg={showMsg}
 										/>
 									) : (
 										<></>
@@ -333,6 +334,7 @@ export const PipViewTabs = (props: any) => {
 							handleTabChange={handleTabChange}
 							getPIPViewDetails={getPIPViewDetails}
 							resolveStatusTypes={resolveStatusTypes}
+							showMsg={showMsg}
 						/>
 					</>
 				)}

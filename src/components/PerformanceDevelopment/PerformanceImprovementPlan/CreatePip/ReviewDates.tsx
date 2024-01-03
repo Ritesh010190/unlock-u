@@ -190,7 +190,6 @@ export const ReviewDates = (props: any) => {
 						const creatorDetail = userList?.find(
 							(rec: any) => (pipFormType === 'Add' && rec?.isCreator) || pipFormDetails?.createdBy === rec?.reviewerId
 						);
-						console.log(reviewerList);
 
 						return (
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`}>

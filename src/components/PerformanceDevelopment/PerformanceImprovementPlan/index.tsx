@@ -32,6 +32,7 @@ import { globalSearchAPIWithTeam } from '../../../action/search';
 import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
@@ -84,6 +85,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	});
 	const [visiblePip, setVisiblePip] = useState<number>(0);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [pipFormDetails, setPIPFormDetails] = useState<any>(defaultPIPFormDetails);
@@ -152,7 +154,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 			//
 		}
 	};
-
+	const showMsg = (variant: any, messages: any) => {
+		enqueueSnackbar(messages || `Error occurred while fetching comments`, {
+			variant: variant || 'success',
+			autoHideDuration: 3000,
+		});
+	};
 	const getResolveStatusAPICall = async () => {
 		try {
 			setLoader(true);
@@ -165,18 +172,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Some error occurred`, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				showMsg('error', messages || `Some error occurred`);
 				setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
-			enqueueSnackbar(`Some error occurred`, {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
+			showMsg('error', `Some error occurred`);
 			setLoader(false);
 		}
 	};
@@ -192,18 +193,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || `Some error occurred`, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				showMsg('error', messages || `Some error occurred`);
 				setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
-			enqueueSnackbar(`Some error occurred`, {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
+			showMsg('error', `Some error occurred`);
 			setLoader(false);
 		}
 	};
@@ -496,6 +491,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 					allTaskList && allTaskList?.length
 						? allTaskList?.map((item: any) => {
 								const task = { ...item };
+								let formTaskLink: any[] = [];
+								task?.link?.forEach((linkArray: any) => {
+									formTaskLink.push(linkArray.link);
+								});
 								const newTask = {
 									taskId: task?.isTaskAddedNew ? Enums.ZERO : task?.taskId || Enums.ZERO,
 									goalTypeId: task?.goalTypeId || Enums.ZERO,
@@ -508,6 +507,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									priority: task?.priorityId || Enums.ONE,
 									sourceMappingId: Enums.ZERO, // We have to send PIP ID at time of edit
 									isCheckedInLinked: task?.isCheckedInLinked || false,
+									link: formTaskLink,
 									// reviewerIds: [620], // ============
 									// startDate: '', // ============
 								};
@@ -527,12 +527,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 					// const { messageList } = response?.data || {};
 					// const keys = messageList ? Object.keys(messageList) : [];
 					// const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					// enqueueSnackbar(
-					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`,
-					// 	{
-					// 		variant: 'success',
-					// 		autoHideDuration: 3000,
-					// 	}
+					// showMsg(
+					// 	'error',
+					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`
 					// );
 					setPIPFormDetails(defaultPIPFormDetails);
 					setLoader(false);
@@ -542,13 +539,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(
+					showMsg(
+						'error',
 						messages ||
-							`Error occurred while ${formType === 'Add' ? 'creating' : 'updating'} personal development plan.`,
-						{
-							variant: 'error',
-							autoHideDuration: 3000,
-						}
+							`Error occurred while ${formType === 'Add' ? 'creating' : 'updating'} personal development plan.`
 					);
 					setLoader(false);
 				}
@@ -602,6 +596,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 
 	const handleCreatePIPClick = (e: any) => {
+		setAllTaskList([]);
 		setOpenCreatePipForm({
 			open: true,
 			pipFormEditDetails: null,
@@ -614,6 +609,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const handleBackToListClick = (formType: string) => {
 		setIsExtendTimeFrameClicked(false);
 		setPIPFormDetails(defaultPIPFormDetails);
+		setAllTaskList([]);
 		setOpenCreatePipForm({
 			open: false,
 			pipFormEditDetails: null,
@@ -624,7 +620,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		});
 	};
 	const pageSize = 3;
-	const otherPageSize = 6;
 
 	const [searchValue, setSearchValue] = useState('');
 	const [myPagingInfo, setMyPagingInfo] = useState({
@@ -703,22 +698,23 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 		} catch (error) {}
 	};
-	const loadMoreOtherRecords = async (pageIndex = 1) => {
-		try {
-			let payload = getFilters();
-			payload.pageIndex = pageIndex;
-			if (performanceImprovementList.length === 0) {
-				payload.pageSize = otherPageSize;
+	const loadMoreOtherRecords = async (pageIndex = 1, pageSize = 3, existingData = null) => {
+		let payload = getFilters();
+		payload.pageIndex = pageIndex;
+		payload.pageSize = pageSize;
+		const otherResp: any = await dispatch(getOtherPipListingData(payload));
+		if (otherResp && otherResp?.status === 200) {
+			let options: any = [];
+			if (existingData !== null) {
+				options = Object.assign([], existingData);
+			} else {
+				options = Object.assign([], performanceOthersImprovementList);
 			}
-			const otherResp: any = await dispatch(getOtherPipListingData(payload));
-			if (otherResp && otherResp?.status === 200) {
-				let options = Object.assign([], performanceOthersImprovementList);
-				const { entityList, pageInfo } = otherResp?.data || {};
-				let finalOptions = options.concat(entityList);
-				setPerformanceOthersImprovementList(finalOptions);
-				setOtherPagingInfo(pageInfo);
-			}
-		} catch (error) {}
+			const { entityList, pageInfo } = otherResp?.data || {};
+			let finalOptions = options.concat(entityList);
+			setPerformanceOthersImprovementList(finalOptions);
+			setOtherPagingInfo(pageInfo);
+		}
 	};
 	const getAllPipData = async () => {
 		try {
@@ -747,11 +743,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 			if (otherResp.value && otherResp.value?.status === 200) {
 				const { entityList, pageInfo } = otherResp.value?.data || {};
-				setPerformanceOthersImprovementList(entityList || []);
-				setOtherPagingInfo(pageInfo);
-				hasData = hasData || entityList?.length > 0;
-				if (entityListCount === 0 && entityList.length > 0) {
-					loadMoreOtherRecords(2);
+				hasData = hasData || otherResp.value?.data?.entityList.length > 0;
+				if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
+					loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
+				} else {
+					setPerformanceOthersImprovementList(entityList || []);
+					setOtherPagingInfo(pageInfo);
 				}
 			} else {
 				setPerformanceOthersImprovementList([]);
@@ -807,8 +804,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 					pipItem?.performanceImprovementPlanReviewDates?.map((item: any) => {
 						const data = { ...item };
 						let ids: any[] = [];
-						data?.performanceImprovementPlanReviewers.forEach((it: any) => {
-							ids.push(it?.reviewerId || 0);
+						data.performanceImprovementPlanReviewers = data?.performanceImprovementPlanReviewers.map((it: any) => {
+							const rec = { ...it };
+							ids.push(rec?.reviewerId || 0);
+							rec.employeeId = rec.reviewerId;
+
+							return rec;
 						});
 						data.reviewerIds = ids;
 						return data;
@@ -835,13 +836,32 @@ export const PerformanceImprovementPlan = (props: any) => {
 			setLoader(false);
 		}
 	};
+
+	const handleTwoFactorCloseModal = async (e: any, type: any) => {
+		if (type === 1) {
+			const { pipItem, pipFormType } = modalProps?.details || {};
+			deletePIPApiCall(pipItem, pipFormType);
+		} else {
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
+		}
+	};
 	const handleDeletePip = (event: any, pipItem: any, pipFormType: string) => {
-		setModalProps({
+		// setModalProps({
+		// 	open: true,
+		// 	event: null,
+		// 	details: { pipItem, pipFormType },
+		// 	type: 'DeletePIP',
+		// 	message: t('Are you sure you want to delete this PIP?'),
+		// });
+		setTwoFactorModalProps({
 			open: true,
-			event: null,
+			message: {
+				headingText: '', // t('Deleting the Performance Improvement Plan?'),
+				subHeading: t(
+					'Deleting the Performance Improvement Plan will delete all reviews and tasks details (if any) and data cannot be recovered.'
+				),
+			},
 			details: { pipItem, pipFormType },
-			type: 'DeletePIP',
-			message: t('Are you sure you want to delete this PIP?'),
 		});
 	};
 	const deletePIPApiCall = async (pipItem: any, pipFormType = 'View') => {
@@ -856,19 +876,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					enqueueSnackbar(messages || `Error occurred while deleting personal development plan.`, {
-						variant: 'error',
-						autoHideDuration: 3000,
-					});
+					showMsg('error', messages || `Error occurred while deleting personal development plan.`);
 					setLoader(false);
 				}
 			}
 		} catch (error) {
 			console.log(error);
-			enqueueSnackbar(`Some Error occurred`, {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
+			showMsg('error', `Some error occurred`);
 			setLoader(false);
 		}
 	};
@@ -1020,6 +1034,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 								scrollTo={scrollTo}
 								timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 								checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
+								showMsg={showMsg}
 							/>
 						</div>
 					) : (
@@ -1041,6 +1056,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									setAllTaskList={setAllTaskList}
 									resolveStatusTypes={resolveStatusTypes}
 									timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
+									showMsg={showMsg}
 								/>
 							) : loader ? (
 								<Box className='loading-center-global'>
@@ -1112,7 +1128,18 @@ export const PerformanceImprovementPlan = (props: any) => {
 					)}
 				</Box>
 			</Box>
-
+			{/* Delete user dialog */}
+			{twoFactorModalProps && twoFactorModalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={twoFactorModalProps.open}
+					handleCloseModal={(e: any) => handleTwoFactorCloseModal(e, 2)}
+					matchString={Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleTwoFactorCloseModal(e, 1)}
+					headingText={twoFactorModalProps?.message?.headingText}
+					subHeading={twoFactorModalProps?.message?.subHeading}
+				/>
+			)}
 			{modalProps?.open && (
 				<AlertDialog
 					message={modalProps?.message || ''}

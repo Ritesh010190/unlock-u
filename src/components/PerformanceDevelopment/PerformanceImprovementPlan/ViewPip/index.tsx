@@ -40,7 +40,6 @@ import { PipViewTabs } from './PipViewTabs';
 import { getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { getPIPDetailsForView, getPipComments, getReviewerDates } from '../../../../action/performanceImprovementPlan';
-import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
 
@@ -61,10 +60,10 @@ export const ViewPip = (props: any) => {
 		setAllTaskList,
 		resolveStatusTypes,
 		timeFrameChangeReasonTypes,
+		showMsg,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const { enqueueSnackbar } = useSnackbar();
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -192,12 +191,6 @@ export const ViewPip = (props: any) => {
 	const handleResolveClick = () => {
 		setSelect1on1Tab(Enums.THREE);
 	};
-	const showMsg = (variant: any, messages: any) => {
-		enqueueSnackbar(messages || `Error occurred while fetching comments`, {
-			variant: variant || 'success',
-			autoHideDuration: 3000,
-		});
-	};
 	const getTimeFrameChangeReasonName = (timeFrame: any) => {
 		const reasonDetail =
 			timeFrameChangeReasonTypes && timeFrameChangeReasonTypes?.length
@@ -276,8 +269,7 @@ export const ViewPip = (props: any) => {
 					) : (
 						<></>
 					)}
-					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
-					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
+					{pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission() ? (
 						<PopperMenu
 							className={'user-menu-btn'}
 							anchorEl={anchorEl}
@@ -289,18 +281,24 @@ export const ViewPip = (props: any) => {
 							{...props}
 							children={
 								<>
-									<ListItem
-										id='edit_pip_details'
-										onClick={(event: any) => {
-											handleClose();
-											handleEditPip(event, pipDetails, pipFormType, false);
-										}}
-									>
-										<ListItemAvatar>
-											<EditIcon />
-										</ListItemAvatar>
-										<ListItemText primary={t('editLabel')} />
-									</ListItem>
+									{pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
+									pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ||
+									pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
+										<ListItem
+											id='edit_pip_details'
+											onClick={(event: any) => {
+												handleClose();
+												handleEditPip(event, pipDetails, pipFormType, false);
+											}}
+										>
+											<ListItemAvatar>
+												<EditIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('editLabel')} />
+										</ListItem>
+									) : (
+										<></>
+									)}
 
 									<ListItem
 										id='delete_pip_details'
