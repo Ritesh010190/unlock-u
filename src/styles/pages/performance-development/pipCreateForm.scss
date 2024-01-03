@@ -483,7 +483,7 @@
 			background: $color-not-started;
 			border: 1px solid $color-not-started;
 			.MuiChip-label {
-				color: $color-primary2;
+				color: rgba($color-primary2, 0.7);
 			}
 		}
 		&.at-risk-chip {
@@ -545,6 +545,24 @@
 		height: 14px;
 		path {
 			fill: $color-hint-help-text;
+		}
+	}
+	.MuiChip-root {
+		height: auto;
+		padding: 0px;
+		.MuiChip-label {
+			font-size: $font-size-subtitle2 !important;
+			font-weight: $font-weight-bold;
+			line-height: $line-height5;
+			text-transform: uppercase;
+			padding: 0 7px !important;
+		}
+		&.grey-chip {
+			background: $color-not-started;
+			border: 1px solid $color-not-started;
+			.MuiChip-label {
+				color: rgba($color-primary2, 0.7);
+			}
 		}
 	}
 }

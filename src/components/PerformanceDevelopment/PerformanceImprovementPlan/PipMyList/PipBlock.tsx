@@ -91,53 +91,53 @@ export const PipBlock = (props: any) => {
 															<CalendarIcon />
 															{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
 														</Typography>
-													</Box>
-													{item.timeFrameChangedCount === 1 && (
-														<Chip className='grey-chip' label={'Timeframe changed'} />
-													)}
+														{item.timeFrameChangedCount === 1 && (
+															<Chip className='grey-chip' label={'Timeframe changed'} />
+														)}
 
-													{item.timeFrameChangedCount > 1 && (
-														<Tooltip
-															classes={{ popper: 'timeframe-tooltip' }}
-															title={
-																<>
-																	{t('Timeframe extended on:')}
-																	<List>
-																		{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
-																			<>
-																				<ListItem>
-																					<span>
-																						{extendedDate?.extendTimeframeChangeDate
-																							? getDateMonthTime(extendedDate?.extendTimeframeChangeDate)
-																							: ''}
-																					</span>
-																					<span>
-																						{extendedDate?.extendTimeframeStartDate &&
-																						extendedDate?.extendTimeframeEndDate ? (
-																							`${getMonthDateYearTime(
-																								extendedDate?.extendTimeframeStartDate
-																							)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
-																						) : (
-																							<></>
-																						)}
-																					</span>
-																					<span>NAME</span>
-																				</ListItem>
-																			</>
-																		))}
-																		{/* <ListItem>
+														{item.timeFrameChangedCount > 1 && (
+															<Tooltip
+																classes={{ popper: 'timeframe-tooltip' }}
+																title={
+																	<>
+																		{t('Timeframe extended on:')}
+																		<List>
+																			{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
+																				<>
+																					<ListItem>
+																						<span>
+																							{extendedDate?.extendTimeframeChangeDate
+																								? getDateMonthTime(extendedDate?.extendTimeframeChangeDate)
+																								: ''}
+																						</span>
+																						<span>
+																							{extendedDate?.extendTimeframeStartDate &&
+																							extendedDate?.extendTimeframeEndDate ? (
+																								`${getMonthDateYearTime(
+																									extendedDate?.extendTimeframeStartDate
+																								)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
+																							) : (
+																								<></>
+																							)}
+																						</span>
+																						<span>NAME</span>
+																					</ListItem>
+																				</>
+																			))}
+																			{/* <ListItem>
 																		<span>30 May</span>
 																		<span>May 30, 2024 - May 30, 2024</span>
 																		<span>Extended</span>
 																	</ListItem> */}
-																	</List>
-																</>
-															}
-															arrow
-														>
-															<Chip className='grey-chip' label={t('Extended: May 30, 2024')} />
-														</Tooltip>
-													)}
+																		</List>
+																	</>
+																}
+																arrow
+															>
+																<Chip className='grey-chip' label={t('Extended: May 30, 2024')} />
+															</Tooltip>
+														)}
+													</Box>
 												</ListItem>
 											</List>
 										</Box>
