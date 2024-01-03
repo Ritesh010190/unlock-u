@@ -41,7 +41,7 @@ export const PipDetails = (props: any) => {
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const minDateValue = new Date();
-	minDateValue.setMonth(minDateValue.getMonth() - 60);
+	minDateValue.setMonth(minDateValue.getMonth() - 120);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 

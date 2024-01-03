@@ -18,6 +18,8 @@ export const ReviewDates = (props: any) => {
 	const { t, pipFormType, pipFormDetails, updatePipFormDetails, minDateValue, maxDateValue } = props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
+	const reviewChangeMessage =
+		'You are editing a past review date or reviewers list. If review comments are added, the same will still show with the dates/reviewers replaced';
 
 	const reviewDateStaticObj = {
 		performanceImprovementPlanReviewDateId: Enums.ZERO,
@@ -126,6 +128,15 @@ export const ReviewDates = (props: any) => {
 					(rec: any, index: number) => index !== reviewItemIndex
 				);
 				setReviewDateDetails([...updatedReviewDateDetails]);
+			} else if (modalProps?.type === 'ReviewDateChange') {
+				const { range, start, reviewDetail, indexVal } = modalProps?.details || {};
+				handleReviewDateSelection(range, start, reviewDetail, indexVal);
+			} else if (modalProps?.type === 'ReviewerChange') {
+				const { selected } = modalProps?.details || {};
+				onSelectedUser(selected);
+			} else if (modalProps?.type === 'ReviewerRemove') {
+				const { e, selectedUserData, reviewDetail, indexVal } = modalProps?.details || {};
+				handleRemoveReviewer(e, selectedUserData, reviewDetail, indexVal);
 			}
 		}
 		setModalProps({ open: false, type: null, message: '', details: null });
@@ -232,7 +243,16 @@ export const ReviewDates = (props: any) => {
 													) => {
 														if (range) {
 															// console.log('handleDateSelection ===> ', range, start);
-															handleReviewDateSelection(range, start, reviewDetail, indexVal);
+															if (pipFormType === 'Edit') {
+																setModalProps({
+																	open: true,
+																	type: 'ReviewDateChange',
+																	message: reviewChangeMessage,
+																	details: { range, start, reviewDetail, indexVal },
+																});
+															} else {
+																handleReviewDateSelection(range, start, reviewDetail, indexVal);
+															}
 														}
 													}}
 													isDateRangeTextFieldVisible={true}
@@ -299,9 +319,18 @@ export const ReviewDates = (props: any) => {
 												//handleUserAvatarClick={handleUserAvatarClick}
 												isDisabled={pipFormType === 'View' ? true : false}
 												viewType='pipReviewers'
-												handleRemoveReviewer={(e: any, selectedUserData: any) =>
-													handleRemoveReviewer(e, selectedUserData, reviewDetail, indexVal)
-												}
+												handleRemoveReviewer={(e: any, selectedUserData: any) => {
+													if (pipFormType === 'Edit') {
+														setModalProps({
+															open: true,
+															type: 'ReviewerRemove',
+															message: reviewChangeMessage,
+															details: { e, selectedUserData, reviewDetail, indexVal },
+														});
+													} else {
+														handleRemoveReviewer(e, selectedUserData, reviewDetail, indexVal);
+													}
+												}}
 											/>
 										) : (
 											<Box className='review-others-placeholder'>
@@ -339,7 +368,18 @@ export const ReviewDates = (props: any) => {
 						setAddContributorOpen={setAddReviewerOpen}
 						setAddContributorAnchorEl={setAddReviewerAnchorEl}
 						isCustomStyle={customStyle}
-						onSelectedUser={onSelectedUser}
+						onSelectedUser={(selected: any) => {
+							if (pipFormType === 'Edit') {
+								setModalProps({
+									open: true,
+									type: 'ReviewerChange',
+									message: reviewChangeMessage,
+									details: { selected },
+								});
+							} else {
+								onSelectedUser(selected);
+							}
+						}}
 						handleSearchUserInputChange={handleSearchUserInputChange}
 						popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
 						customId={'role-card-src-field'}
