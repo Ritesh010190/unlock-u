@@ -215,7 +215,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 					<OKRButton
 						className='btn-circle-blue reset-btn'
 						icon={<ResetIcon />}
-						title={'Reset Dates'}
+						title={t('resetDates')}
 						handleClick={(e: any) => resetCalendarDate()}
 					/>
 				) : (

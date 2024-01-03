@@ -624,6 +624,8 @@
 	&.reviewers-details-popover {
 		min-width: 332px;
 		max-width: 332px;
+		margin-top: -45px;
+		margin-left: -12px;
 		ul {
 			&.contributor-details-list {
 				&:before {
@@ -645,6 +647,19 @@
 							}
 							.MuiTouchRipple-root {
 								display: none;
+							}
+						}
+					}
+					.contributordetails-left {
+						.MuiListItemAvatar-root {
+							&.parent-avatar {
+								min-width: auto;
+								width: 36px;
+								height: 36px;
+								@include flex;
+								@include align-items(center);
+								border: 2px solid $color-primary1;
+								@include border-radius(100%);
 							}
 						}
 					}

@@ -47,29 +47,6 @@ export const PipBlock = (props: any) => {
 													{item.nomineeDetails.fullName}
 												</Typography>
 											</Box>
-											<Tooltip
-												classes={{ popper: 'timeframe-tooltip' }}
-												title={
-													<>
-														{t('Timeframe extended on:')}
-														<List>
-															<ListItem>
-																<span>30 May</span>
-																<span>May 30, 2024 - May 30, 2024</span>
-																<span>Plan changed</span>
-															</ListItem>
-															<ListItem>
-																<span>30 May</span>
-																<span>May 30, 2024 - May 30, 2024</span>
-																<span>Extended</span>
-															</ListItem>
-														</List>
-													</>
-												}
-												arrow
-											>
-												<Chip className='grey-chip' label={t('Extended: May 30, 2024')} />
-											</Tooltip>
 										</Box>
 										<Box className='pip-status'>
 											{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
@@ -121,7 +98,7 @@ export const PipBlock = (props: any) => {
 										</Box>
 									</Box>
 									<Box className='pip-card-footer'>
-										<Typography variant='body2'>Reviewers</Typography>
+										<Typography variant='body2'>{t('reviewersLabel')}</Typography>
 										<Box className='pip-card-footer-content'>
 											<Box className='pip-card-footer-left'>
 												<Box className='pip-reviewers-list'>
