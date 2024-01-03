@@ -181,7 +181,7 @@ export const getPipAlertData = (data) => {
 	};
 };
 
-export const setPipImprovementId = (reload = 0) => {
+export const setPipImprovementData = (reload = null) => {
 	return {
 		type: SET_PIP_IMPROVEMENT_ID,
 		payload: reload,
