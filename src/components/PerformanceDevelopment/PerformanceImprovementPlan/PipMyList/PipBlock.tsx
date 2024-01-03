@@ -91,52 +91,59 @@ export const PipBlock = (props: any) => {
 															<CalendarIcon />
 															{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
 														</Typography>
-														{item.timeFrameChangedCount === 1 && (
-															<Chip className='grey-chip' label={'Timeframe changed'} />
-														)}
 
-														{item.timeFrameChangedCount > 1 && (
-															<Tooltip
-																classes={{ popper: 'timeframe-tooltip' }}
-																title={
-																	<>
-																		{t('Timeframe extended on:')}
-																		<List>
-																			{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
-																				<>
-																					<ListItem>
-																						<span>
-																							{extendedDate?.extendTimeframeChangeDate
-																								? getDateMonthTime(extendedDate?.extendTimeframeChangeDate)
-																								: ''}
-																						</span>
-																						<span>
-																							{extendedDate?.extendTimeframeStartDate &&
-																							extendedDate?.extendTimeframeEndDate ? (
-																								`${getMonthDateYearTime(
-																									extendedDate?.extendTimeframeStartDate
-																								)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
-																							) : (
-																								<></>
-																							)}
-																						</span>
-																						<span>NAME</span>
-																					</ListItem>
-																				</>
-																			))}
-																			{/* <ListItem>
+														{item.timeFrameChangedCount === 1 ||
+															(item.timeFrameChangedCount > 1 && (
+																<Tooltip
+																	classes={{ popper: 'timeframe-tooltip' }}
+																	title={
+																		<>
+																			{t('Timeframe extended on:')}
+																			<List>
+																				{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
+																					<>
+																						<ListItem>
+																							<span>
+																								{extendedDate?.createdOn
+																									? getDateMonthTime(extendedDate?.createdOn)
+																									: ''}
+																							</span>
+																							<span>
+																								{extendedDate?.extendTimeframeStartDate &&
+																								extendedDate?.extendTimeframeEndDate ? (
+																									`${getMonthDateYearTime(
+																										extendedDate?.extendTimeframeStartDate
+																									)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
+																								) : (
+																									<></>
+																								)}
+																							</span>
+																							<span>{extendedDate?.performanceImprovementPlanReasonName}</span>
+																						</ListItem>
+																					</>
+																				))}
+																				{/* <ListItem>
 																		<span>30 May</span>
 																		<span>May 30, 2024 - May 30, 2024</span>
 																		<span>Extended</span>
 																	</ListItem> */}
-																		</List>
-																	</>
-																}
-																arrow
-															>
-																<Chip className='grey-chip' label={t('Extended: May 30, 2024')} />
-															</Tooltip>
-														)}
+																			</List>
+																		</>
+																	}
+																	arrow
+																>
+																	<Chip
+																		className='grey-chip'
+																		label={
+																			item.timeFrameChangedCount === 1
+																				? 'Timeframe changed'
+																				: item.timeFrameChangedCount > 1
+																				? 'Extended: ' + getMonthDateYearTime(item.extendTimeframeEndDate)
+																				: ''
+																		}
+																	/>
+																</Tooltip>
+															))}
 													</Box>
 												</ListItem>
 											</List>
@@ -147,46 +154,27 @@ export const PipBlock = (props: any) => {
 										<Box className='pip-card-footer-content'>
 											<Box className='pip-card-footer-left'>
 												<Box className='pip-reviewers-list'>
-													<Box className='review-initiator'>
-														{item.reviewerDetails && item.reviewerDetails.length > 0 ? (
-															<>
-																{item.reviewerDetails[0]?.imagePath ? (
-																	<Avatar className='avatar-default' src={item.reviewerDetails[0].imagePath} />
-																) : (
-																	<Avatar className={'avatar-default'}>
-																		{getUserName({
-																			firstName: item.reviewerDetails[0]?.firstName || '',
-																			lastName: item.reviewerDetails[0]?.lastName || '',
-																			fullName: item.reviewerDetails[0]?.fullName || '',
-																		})}
-																	</Avatar>
-																)}
-															</>
-														) : (
-															<></>
-														)}
-													</Box>
 													<Box className='review-others'>
-														{item.reviewerDetails.length > 1 && (
-															<UserAvatarGroup
-																{...props}
-																contributorClassName={'contributor-details-popover'}
-																isButtonVisible={false}
-																handleAddUserClick={() => {}}
-																contributorDetailsType={true}
-																isOnHoverVisible={true}
-																contributorDetails={getReviewers(item.reviewerDetails)}
-																isUserPlaceholder={true}
-																subTitle={' '}
-																helpText={' '}
-																t={t}
-																max={5}
-																//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
-																//handleUserAvatarClick={handleUserAvatarClick}
-																isDisabled={true}
-																viewType='pipReviewers'
-															/>
-														)}
+														<UserAvatarGroup
+															{...props}
+															contributorClassName={'contributor-details-popover'}
+															isButtonVisible={false}
+															handleAddUserClick={() => {}}
+															contributorDetailsType={true}
+															isOnHoverVisible={true}
+															loginUserAvatar={
+																item.reviewerDetails && item.reviewerDetails.length > 0 ? item.reviewerDetails[0] : {}
+															}
+															contributorDetails={getReviewers(item.reviewerDetails)}
+															isUserPlaceholder={true}
+															subTitle={' '}
+															helpText={' '}
+															max={5}
+															//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+															//handleUserAvatarClick={handleUserAvatarClick}
+															isDisabled={true}
+															viewType='pipReviewers'
+														/>
 													</Box>
 												</Box>
 											</Box>
