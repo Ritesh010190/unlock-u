@@ -314,6 +314,7 @@ export const PipDetails = (props: any) => {
 								<Fragment>
 									<DocumentIcon />
 									{t('summaryLabel')}
+									<i style={{ color: 'red' }}>*</i>
 								</Fragment>
 							}
 							className='helperText-bottom'
@@ -468,13 +469,13 @@ export const PipDetails = (props: any) => {
 							{t('reviewDates')}
 							<i style={{ color: 'red' }}>*</i>
 						</FormLabel>
-						{pipFormDetails?.reviewDatesError ? (
+						{/* {pipFormDetails?.reviewDatesError ? (
 							<Typography className='error-field'>
 								<ErrorIcon /> {pipFormDetails?.reviewDatesError}
 							</Typography>
 						) : (
 							<></>
-						)}
+						)} */}
 
 						{/* Review Dates  */}
 						<ReviewDates
