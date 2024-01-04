@@ -28,6 +28,7 @@ import { Resolve } from './Resolve';
 import { ReviewersComment } from './ReviewersComment';
 import { getMonthDateYearTime } from '../../../../config/utils';
 import { PipTaskDetails } from '../CreatePip/PipTaskDetails';
+import AlertDialog from '../../../Common/Dialog';
 
 export const PipViewTabs = (props: any) => {
 	const {
@@ -50,6 +51,8 @@ export const PipViewTabs = (props: any) => {
 		setAllTaskList,
 		getPIPViewDetails,
 		resolveStatusTypes,
+		setIsFormEdited,
+		isFormEdited,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -58,6 +61,7 @@ export const PipViewTabs = (props: any) => {
 	const [reviewDateTabLabel, setReviewDateTabLabel] = useState<string>('');
 	const [selectedReviewDateData, setSelectedReviewDateData] = useState<any>(null);
 	const [expanded, setExpanded] = useState<any>([1]);
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 
 	useEffect(() => {
 		if (reviewDates && reviewDates?.length) {
@@ -71,8 +75,18 @@ export const PipViewTabs = (props: any) => {
 
 	const handleTabChange = (event: any, newValue: number) => {
 		if (newValue !== Enums.TWO) {
-			setSelectedReviewDateData(null);
-			setSelect1on1Tab(newValue);
+			if (isFormEdited) {
+				setModalProps({
+					open: true,
+					details: { newValue, type: 'direct' },
+					type: 'UnSaveTabChanges',
+					message: t('checkinUnsavedMessage'),
+				});
+			} else {
+				setSelectedReviewDateData(null);
+				setSelect1on1Tab(newValue);
+				setIsFormEdited(false);
+			}
 		}
 	};
 	function a11yProps(index: number) {
@@ -104,6 +118,23 @@ export const PipViewTabs = (props: any) => {
 	};
 	const handleReviewDateSelection = (e: any, date: any, dateIndex: number) => {
 		try {
+			if (isFormEdited) {
+				setModalProps({
+					open: true,
+					details: { newValue: Enums.TWO, type: 'dateChange', e, date, dateIndex },
+					type: 'UnSaveTabChanges',
+					message: t('checkinUnsavedMessage'),
+				});
+			} else {
+				handleReviewDateSelectionUpdate(e, date, dateIndex);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const handleReviewDateSelectionUpdate = (e: any, date: any, dateIndex: number) => {
+		try {
 			if (date?.performanceImprovementPlanReviewDateId) {
 				let updatedReviewDates = [...reviewDates];
 				updatedReviewDates = updatedReviewDates?.map((item: any) => {
@@ -120,6 +151,7 @@ export const PipViewTabs = (props: any) => {
 				refreshCommentList(date?.performanceImprovementPlanReviewDateId, updatedReviewDates);
 				handleClose(e);
 				setSelect1on1Tab(Enums.TWO);
+				setIsFormEdited(false);
 				setLoader(true);
 			}
 		} catch (error) {
@@ -138,111 +170,132 @@ export const PipViewTabs = (props: any) => {
 		}
 		setExpanded(updatedExpanded);
 	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'UnSaveTabChanges') {
+				const { newValue, type } = modalProps?.details || {};
+				if (newValue) {
+					if (type === 'direct') {
+						setSelectedReviewDateData(null);
+						setSelect1on1Tab(newValue);
+						setIsFormEdited(false);
+					} else if (type === 'dateChange') {
+						const { e, date, dateIndex } = modalProps?.details || {};
+						handleReviewDateSelectionUpdate(e, date, dateIndex);
+					}
+				}
+			}
+		}
+		setModalProps({ open: false, event: null, message: '' });
+	};
 	// console.log('reviewDateDetails ==>', reviewDateDetails, reviewDateTabLabel);
 
 	return (
-		<Box className='pip-view-tabs'>
-			<Box className='pip-view-tab-head'>
-				<Tabs
-					className='okr-tab-button okr-tab-white-button'
-					value={select1on1Tab}
-					onChange={handleTabChange}
-					aria-label='User Tabs'
-				>
-					<Tab
-						label={
-							<>
-								<AreasImprovementsIcon />
-								{t('areaOfImprovements')}
-							</>
-						}
-						value={Enums.ONE}
-						{...a11yProps(Enums.ONE)}
-					/>
-					<Tab
-						className='arrow-tab'
-						label={
-							<>
-								<DueDateIcon />
-								{reviewDateTabLabel}
-								{/* <Tooltip arrow title={'New Comment'} classes={{ popper: 'tooltip-alert' }} placement='top'>
-									<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-								</Tooltip> */}
-
-								<span className='arrowIcon'>
-									<BottomArrowIcon />
-								</span>
-							</>
-						}
-						value={Enums.TWO}
-						onClick={(e) => handleClick(e, 1)}
-						{...a11yProps(Enums.TWO)}
-					/>
-					{(pipDetails?.distinctPerformanceImprovementPlanReviewers?.find(
-						(rec: any) => rec?.reviewerId === userDetails?.employeeId
-					) ||
-						isUserHavePIPEditPermission()) &&
-					(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
-						pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
-						pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) ? (
+		<>
+			<Box className='pip-view-tabs'>
+				<Box className='pip-view-tab-head'>
+					<Tabs
+						className='okr-tab-button okr-tab-white-button'
+						value={select1on1Tab}
+						onChange={handleTabChange}
+						aria-label='User Tabs'
+					>
 						<Tab
 							label={
 								<>
-									<ResolveIcon />
-									{t('resolve')}
+									<AreasImprovementsIcon />
+									{t('areaOfImprovements')}
 								</>
 							}
-							value={Enums.THREE}
-							{...a11yProps(Enums.THREE)}
+							value={Enums.ONE}
+							{...a11yProps(Enums.ONE)}
 						/>
-					) : (
-						<></>
-					)}
-				</Tabs>
-				{open.show && open.type === 1 ? (
-					<Popper
-						className={'popper-menu tabs-dropdown-menu pip-tabs-dropdown'}
-						open={open.show ? true : false}
-						anchorEl={anchorEl}
-						placement={'bottom-end'}
-						modifiers={{
-							preventOverflow: {
-								enabled: false,
-								boundariesElement: window,
-							},
+						<Tab
+							className='arrow-tab'
+							label={
+								<>
+									<DueDateIcon />
+									{reviewDateTabLabel}
+									{/* <Tooltip arrow title={'New Comment'} classes={{ popper: 'tooltip-alert' }} placement='top'>
+									<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+								</Tooltip> */}
 
-							flip: {
-								enabled: false, // true by default
-							},
-						}}
-						transition
-					>
-						{({ TransitionProps }) => (
-							<Grow {...TransitionProps}>
-								<Paper>
-									<ClickAwayListener
-										onClickAway={(e) => {
-											handleClose(e);
-										}}
-									>
-										<Box className='popper-menu-inner'>
-											<List>
-												{reviewDates && reviewDates?.length ? (
-													reviewDates?.map((date: any, dateIndex: number) => {
-														return (
-															<ListItem
-																className={date?.isActive ? 'active' : ''}
-																key={date?.performanceImprovementPlanReviewDateId}
-																onClick={(e: any) => handleReviewDateSelection(e, date, dateIndex)}
-															>
-																<ListItemAvatar>
-																	<CalendarIcon />
-																</ListItemAvatar>
-																<ListItemText
-																	primary={
-																		<>
-																			{date?.reviewDate ? getMonthDateYearTime(date?.reviewDate) : date?.reviewDate}
-																			{/* <Tooltip
+									<span className='arrowIcon'>
+										<BottomArrowIcon />
+									</span>
+								</>
+							}
+							value={Enums.TWO}
+							onClick={(e) => handleClick(e, 1)}
+							{...a11yProps(Enums.TWO)}
+						/>
+						{(pipDetails?.distinctPerformanceImprovementPlanReviewers?.find(
+							(rec: any) => rec?.reviewerId === userDetails?.employeeId
+						) ||
+							isUserHavePIPEditPermission()) &&
+						(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
+							pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
+							pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) ? (
+							<Tab
+								label={
+									<>
+										<ResolveIcon />
+										{t('resolve')}
+									</>
+								}
+								value={Enums.THREE}
+								{...a11yProps(Enums.THREE)}
+							/>
+						) : (
+							<></>
+						)}
+					</Tabs>
+					{open.show && open.type === 1 ? (
+						<Popper
+							className={'popper-menu tabs-dropdown-menu pip-tabs-dropdown'}
+							id={'reviewer_date_tab_dropdown'}
+							open={open.show ? true : false}
+							anchorEl={anchorEl}
+							placement={'bottom-end'}
+							modifiers={{
+								preventOverflow: {
+									enabled: false,
+									boundariesElement: window,
+								},
+
+								flip: {
+									enabled: false, // true by default
+								},
+							}}
+							transition
+						>
+							{({ TransitionProps }) => (
+								<Grow {...TransitionProps}>
+									<Paper>
+										<ClickAwayListener
+											onClickAway={(e) => {
+												handleClose(e);
+											}}
+										>
+											<Box className='popper-menu-inner'>
+												<List>
+													{reviewDates && reviewDates?.length ? (
+														reviewDates?.map((date: any, dateIndex: number) => {
+															return (
+																<ListItem
+																	className={date?.isActive ? 'active' : ''}
+																	key={date?.performanceImprovementPlanReviewDateId}
+																	onClick={(e: any) => handleReviewDateSelection(e, date, dateIndex)}
+																>
+																	<ListItemAvatar>
+																		<CalendarIcon />
+																	</ListItemAvatar>
+																	<ListItemText
+																		primary={
+																			<>
+																				{date?.reviewDate ? getMonthDateYearTime(date?.reviewDate) : date?.reviewDate}
+																				{/* <Tooltip
 																				arrow
 																				title={'New Comment'}
 																				classes={{ popper: 'tooltip-alert' }}
@@ -250,115 +303,128 @@ export const PipViewTabs = (props: any) => {
 																			>
 																				<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
 																			</Tooltip> */}
-																		</>
-																	}
-																/>
-															</ListItem>
-														);
-													})
-												) : (
-													<></>
-												)}
-											</List>
+																			</>
+																		}
+																	/>
+																</ListItem>
+															);
+														})
+													) : (
+														<></>
+													)}
+												</List>
+											</Box>
+										</ClickAwayListener>
+									</Paper>
+								</Grow>
+							)}
+						</Popper>
+					) : null}
+				</Box>
+				<Box className='pip-view-tab-content'>
+					{select1on1Tab === Enums.ONE && (
+						<>
+							<Accordion
+								className='pip-accordion-panel full-rectangular-card'
+								square
+								expanded={expanded.includes(1)}
+								onChange={(e: any) => handleChange(e, 1)}
+							>
+								<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel2d-content' id='panel2d-header'>
+									<Typography className='font-weight-normal' variant='h4'>
+										{t('areaOfImprovements')}
+									</Typography>
+								</AccordionSummary>
+								<AccordionDetails>
+									<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
+										<Box className='long-text'>
+											<Typography
+												dangerouslySetInnerHTML={{ __html: pipDetails?.areaOfImprovements || '' }}
+											></Typography>
 										</Box>
-									</ClickAwayListener>
-								</Paper>
-							</Grow>
-						)}
-					</Popper>
-				) : null}
-			</Box>
-			<Box className='pip-view-tab-content'>
-				{select1on1Tab === Enums.ONE && (
-					<>
-						<Accordion
-							className='pip-accordion-panel full-rectangular-card'
-							square
-							expanded={expanded.includes(1)}
-							onChange={(e: any) => handleChange(e, 1)}
-						>
-							<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel2d-content' id='panel2d-header'>
-								<Typography className='font-weight-normal' variant='h4'>
-									{t('areaOfImprovements')}
-								</Typography>
-							</AccordionSummary>
-							<AccordionDetails>
-								<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
-									<Box className='long-text'>
-										<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.areaOfImprovements || '' }}></Typography>
 									</Box>
-								</Box>
-							</AccordionDetails>
-						</Accordion>
-						<Accordion
-							className='pip-accordion-panel full-rectangular-card'
-							square
-							expanded={expanded.includes(2)}
-							onChange={(e: any) => handleChange(e, 2)}
-						>
-							<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel3d-content' id='panel3d-header'>
-								<Typography className='font-weight-normal' variant='h4'>
-									{t('tasksLabel')}
-								</Typography>
-							</AccordionSummary>
-							<AccordionDetails>
-								<Box className='pip-tasks-area'>
-									{pipDetails?.performanceImprovementPlanId ? (
-										<PipTaskDetails
-											t={t}
-											pipFormType={pipFormType}
-											loader={loader}
-											setLoader={setLoader}
-											pipFormDetails={pipDetails}
-											// setPIPFormDetails={setPIPFormDetails}
-											// updatePipFormDetails={updatePipFormDetails}
-											allTaskList={allTaskList}
-											setAllTaskList={setAllTaskList}
-											showMsg={showMsg}
-										/>
-									) : (
-										<></>
-									)}
-								</Box>
-							</AccordionDetails>
-						</Accordion>
-					</>
-				)}
-				{select1on1Tab === Enums.TWO && (
-					<>
-						<ReviewersComment
-							pipDetails={pipDetails}
-							reviewDateDetails={reviewDateDetails}
-							showMsg={showMsg}
-							selectedReviewDateData={selectedReviewDateData}
-							reviewDates={reviewDates}
-							refreshCommentList={refreshCommentList}
-							userDetails={userDetails}
-							loader={loader}
-							setLoader={setLoader}
-							isUserHavePIPPermission={isUserHavePIPPermission}
-							isUserHavePIPEditPermission={isUserHavePIPEditPermission}
-						/>
-					</>
-				)}
-				{select1on1Tab === Enums.THREE && (
-					<>
-						<Resolve
-							loader={loader}
-							pipDetails={pipDetails}
-							setLoader={setLoader}
-							isUserHavePIPPermission={isUserHavePIPPermission}
-							isUserHavePIPEditPermission={isUserHavePIPEditPermission}
-							handleBackToListClick={handleBackToListClick}
-							pipFormType={pipFormType}
-							handleTabChange={handleTabChange}
-							getPIPViewDetails={getPIPViewDetails}
-							resolveStatusTypes={resolveStatusTypes}
-							showMsg={showMsg}
-						/>
-					</>
-				)}
+								</AccordionDetails>
+							</Accordion>
+							<Accordion
+								className='pip-accordion-panel full-rectangular-card'
+								square
+								expanded={expanded.includes(2)}
+								onChange={(e: any) => handleChange(e, 2)}
+							>
+								<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel3d-content' id='panel3d-header'>
+									<Typography className='font-weight-normal' variant='h4'>
+										{t('tasksLabel')}
+									</Typography>
+								</AccordionSummary>
+								<AccordionDetails>
+									<Box className='pip-tasks-area'>
+										{pipDetails?.performanceImprovementPlanId ? (
+											<PipTaskDetails
+												t={t}
+												pipFormType={pipFormType}
+												loader={loader}
+												setLoader={setLoader}
+												pipFormDetails={pipDetails}
+												// setPIPFormDetails={setPIPFormDetails}
+												// updatePipFormDetails={updatePipFormDetails}
+												allTaskList={allTaskList}
+												setAllTaskList={setAllTaskList}
+												showMsg={showMsg}
+											/>
+										) : (
+											<></>
+										)}
+									</Box>
+								</AccordionDetails>
+							</Accordion>
+						</>
+					)}
+					{select1on1Tab === Enums.TWO && (
+						<>
+							<ReviewersComment
+								pipDetails={pipDetails}
+								reviewDateDetails={reviewDateDetails}
+								showMsg={showMsg}
+								selectedReviewDateData={selectedReviewDateData}
+								reviewDates={reviewDates}
+								refreshCommentList={refreshCommentList}
+								userDetails={userDetails}
+								loader={loader}
+								setLoader={setLoader}
+								isUserHavePIPPermission={isUserHavePIPPermission}
+								isUserHavePIPEditPermission={isUserHavePIPEditPermission}
+								setIsFormEdited={setIsFormEdited}
+							/>
+						</>
+					)}
+					{select1on1Tab === Enums.THREE && (
+						<>
+							<Resolve
+								loader={loader}
+								pipDetails={pipDetails}
+								setLoader={setLoader}
+								isUserHavePIPPermission={isUserHavePIPPermission}
+								isUserHavePIPEditPermission={isUserHavePIPEditPermission}
+								handleBackToListClick={handleBackToListClick}
+								pipFormType={pipFormType}
+								handleTabChange={handleTabChange}
+								getPIPViewDetails={getPIPViewDetails}
+								resolveStatusTypes={resolveStatusTypes}
+								showMsg={showMsg}
+								setIsFormEdited={setIsFormEdited}
+							/>
+						</>
+					)}
+				</Box>
 			</Box>
-		</Box>
+
+			{modalProps?.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
 	);
 };

@@ -167,7 +167,7 @@ export const PipDetails = (props: any) => {
 		if (range && start && end) {
 			setSelectedDateRange(range);
 			let extendedTimeFrameData = {};
-			if (pipFormType !== 'Add') {
+			if (pipFormType !== 'Add' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE) {
 				const newTimeFrameChange = {
 					performanceImprovementPlanTimeframeId: Enums.ZERO,
 					extendTimeframeStartDate: start,
@@ -388,7 +388,9 @@ export const PipDetails = (props: any) => {
 									<></>
 								)}
 							</Box>
-							{pipFormType !== 'Add' && pipFormDetails?.isTimeFrameChanged ? (
+							{pipFormType !== 'Add' &&
+							pipFormDetails?.isTimeFrameChanged &&
+							pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE ? (
 								<Box className='input-label-pad '>
 									<OKRButton className='btn-link-type1' text={t('undoLabel')} handleClick={handleTimeFrameUndoClick} />
 								</Box>
@@ -396,7 +398,9 @@ export const PipDetails = (props: any) => {
 								<></>
 							)}
 						</Box>
-						{pipFormType !== 'Add' && pipFormDetails?.isTimeFrameChanged ? (
+						{pipFormType !== 'Add' &&
+						pipFormDetails?.isTimeFrameChanged &&
+						pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE ? (
 							<Box className='pip-input-field '>
 								<Box className='helperText-bottom'>
 									<FormLabel id='pip-reason' component='legend'>
