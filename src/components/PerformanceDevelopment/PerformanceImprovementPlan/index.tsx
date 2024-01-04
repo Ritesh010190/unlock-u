@@ -53,7 +53,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
 	const [noRecords, setNoRecords] = useState<boolean>(false);
-
 	/**
 	 * Create Pip related Details Start Here
 	 */
@@ -128,7 +127,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 	}, [pipImprovementData]);
 	useEffect(() => {
 		if (okrMasterData && okrMasterData?.performanceImprovementPlanPermission) {
-			// console.log('okrMasterData ===>', okrMasterData, okrMasterData?.performanceImprovementPlanPermission);
 			setPerformanceImprovementPlanPermission(okrMasterData?.performanceImprovementPlanPermission);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -768,12 +766,16 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 			if (otherResp.value && otherResp.value?.status === 200) {
 				const { entityList, pageInfo } = otherResp.value?.data || {};
-				hasData = hasData || otherResp.value?.data?.entityList.length > 0;
-				if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
-					loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
+				if (payload.visiblePipIndex !== 1) {
+					hasData = hasData || otherResp.value?.data?.entityList.length > 0;
+					if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
+						loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
+					} else {
+						setPerformanceOthersImprovementList(entityList || []);
+						setOtherPagingInfo(pageInfo);
+					}
 				} else {
-					setPerformanceOthersImprovementList(entityList || []);
-					setOtherPagingInfo(pageInfo);
+					setPerformanceOthersImprovementList([]);
 				}
 			} else {
 				setPerformanceOthersImprovementList([]);
@@ -972,214 +974,247 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const otherLoadMore = () => {
 		loadMoreOtherRecords(otherPagingInfo.pageIndex + 1);
 	};
+
+	const showPermissionMessage = () => {
+		if (okrMasterData && typeof okrMasterData === 'object') {
+			return okrMasterData?.performanceImprovementPlanPermission?.isAddingPipAllowed !== false;
+		}
+		return true;
+	};
 	return (
 		<>
-			<Box className='pip-area'>
-				{openCreatePipForm?.open && !openViewPipForm?.open ? (
-					<Box className='pip-header-area'>
-						<Box className='pip-header-left'>
-							<Box className='back-to-main'>
-								<Typography variant='body2'>
-									<Link id='back-btn' onClick={() => handleBackToListClick('Add')}>
-										<BackArrow /> {t('back')}
-									</Link>
-								</Typography>
-							</Box>
-							<Typography variant='body2'>{t('createPipLabel')}</Typography>
-						</Box>
-						<Box className='pip-header-right'></Box>
-					</Box>
-				) : (
-					<></>
-				)}
-				{openCreatePipForm?.open || openViewPipForm?.open ? (
-					<></>
-				) : (
-					<Box className='pip-header-area'>
-						<Box className='pip-header-left'>
-							{visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 ? (
-								<Typography variant='h2'>My ({performanceImprovementList.length})</Typography>
-							) : visiblePip !== 1 &&
-							  performanceOthersImprovementList &&
-							  performanceOthersImprovementList.length > 0 ? (
-								<Typography variant='h2'>Other ({performanceOthersImprovementList.length})</Typography>
-							) : (
-								<></>
-							)}
-						</Box>
-						<Box className='pip-header-right'>
-							<CommonFilters
-								{...props}
-								searchValue={searchValue}
-								setSearchValue={setSearchValue}
-								defaultFinalSettings={defaultFinalSettings}
-								finalFilterCondition={finalFilterCondition}
-								setFinalFilterCondition={applyFilter}
-								handleSearchText={handleSearchText}
-								setSelectedFilterDateRange={applyDateFilter}
-								selectedFilterDateRange={selectedFilterDateRange}
-								minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
-								maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
-								defaultLocalSettings={defaultFinalSettings}
-							/>
-							{isUserHavePIPPermission() ? (
-								<OKRButton
-									className='add-btn'
-									icon={<AddIconSvg />}
-									title={'Create PIP'}
-									handleClick={handleCreatePIPClick}
-								/>
-							) : (
-								<></>
-							)}
-						</Box>
-					</Box>
-				)}
-				<Box className='pip-content-area'>
-					{openCreatePipForm?.open && !openViewPipForm?.open ? (
-						<div ref={ref}>
-							<CreatePip
-								pipFormType={openCreatePipForm?.pipFormEditDetails ? 'Edit' : 'Add'}
-								loader={loader}
-								setLoader={setLoader}
-								expanded={expanded}
-								handleChange={handleChange}
-								selectedDateRange={selectedDateRange}
-								setSelectedDateRange={setSelectedDateRange}
-								pipFormDetails={pipFormDetails}
-								setPIPFormDetails={setPIPFormDetails}
-								updatePipFormDetails={updatePipFormDetails}
-								isFormEdited={isFormEdited}
-								handleClearPIPForm={handleClearPIPForm}
-								handleSaveAsDraftPIPForm={handleSaveAsDraftPIPForm}
-								handleSubmitPIPForm={handleSubmitPIPForm}
-								allTaskList={allTaskList}
-								setAllTaskList={setAllTaskList}
-								isExtendTimeFrameClicked={isExtendTimeFrameClicked}
-								scrollTo={scrollTo}
-								timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
-								checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
-								showMsg={showMsg}
-							/>
-						</div>
-					) : (
-						<>
-							{!openCreatePipForm?.open && openViewPipForm?.open ? (
-								<ViewPip
-									pipFormType={'View'}
-									loader={loader}
-									setLoader={setLoader}
-									pipItem={openViewPipForm?.pipItem || null}
-									handleBackToListClick={handleBackToListClick}
-									isUserHavePIPPermission={isUserHavePIPPermission}
-									isUserHavePIPEditPermission={isUserHavePIPEditPermission}
-									handleDeletePip={handleDeletePip}
-									handleEditPip={handleEditPip}
-									handleOneOnOneClick={handleOneOnOneClick}
-									userDetails={userDetails}
-									allTaskList={allTaskList}
-									setAllTaskList={setAllTaskList}
-									resolveStatusTypes={resolveStatusTypes}
-									timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
-									showMsg={showMsg}
-								/>
-							) : loader ? (
-								<Box className='loading-center-global'>
-									<Typography>Loading...</Typography>
-								</Box>
-							) : noRecords ? (
-								<Box className='welcome-content pip-welcome' id='pip-welcome'>
-									<Box textAlign='center' className='pad-container'>
-										<Typography variant='h2'>{t('NoPipMsg1')}</Typography>
-										{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
-											? 'No Date Records'
-											: 'No Filter record'}
-
-										<Typography>{t('NoPipMsg2')}</Typography>
-										<AnimatedIcon
-											className=''
-											width='516'
-											type='image/svg+xml'
-											alt='WelcomeImage'
-											imagePath={WelcomeImage}
-										/>
+			{' '}
+			{!showPermissionMessage() ? (
+				<>You do not have permission</>
+			) : (
+				<>
+					<Box className='pip-area'>
+						{openCreatePipForm?.open && !openViewPipForm?.open ? (
+							<Box className='pip-header-area'>
+								<Box className='pip-header-left'>
+									<Box className='back-to-main'>
+										<Typography variant='body2'>
+											<Link id='back-btn' onClick={() => handleBackToListClick('Add')}>
+												<BackArrow /> {t('back')}
+											</Link>
+										</Typography>
 									</Box>
+									<Typography variant='body2'>{t('createPipLabel')}</Typography>
 								</Box>
+								<Box className='pip-header-right'></Box>
+							</Box>
+						) : (
+							<></>
+						)}
+						{openCreatePipForm?.open || openViewPipForm?.open ? (
+							<></>
+						) : (
+							<Box className='pip-header-area'>
+								<Box className='pip-header-left'>
+									{visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 ? (
+										<Typography variant='h2'>My ({myPagingInfo.totalRecords})</Typography>
+									) : visiblePip !== 1 &&
+									  performanceOthersImprovementList &&
+									  performanceOthersImprovementList.length > 0 ? (
+										<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+									) : (
+										<></>
+									)}
+								</Box>
+								<Box className='pip-header-right'>
+									<CommonFilters
+										{...props}
+										searchValue={searchValue}
+										setSearchValue={setSearchValue}
+										defaultFinalSettings={defaultFinalSettings}
+										finalFilterCondition={finalFilterCondition}
+										setFinalFilterCondition={applyFilter}
+										handleSearchText={handleSearchText}
+										setSelectedFilterDateRange={applyDateFilter}
+										selectedFilterDateRange={selectedFilterDateRange}
+										minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+										maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+										defaultLocalSettings={defaultFinalSettings}
+									/>
+									{isUserHavePIPPermission() ? (
+										<OKRButton
+											className='add-btn'
+											icon={<AddIconSvg />}
+											title={'Create PIP'}
+											handleClick={handleCreatePIPClick}
+										/>
+									) : (
+										<></>
+									)}
+								</Box>
+							</Box>
+						)}
+						<Box className='pip-content-area'>
+							{openCreatePipForm?.open && !openViewPipForm?.open ? (
+								<div ref={ref}>
+									<CreatePip
+										pipFormType={openCreatePipForm?.pipFormEditDetails ? 'Edit' : 'Add'}
+										loader={loader}
+										setLoader={setLoader}
+										expanded={expanded}
+										handleChange={handleChange}
+										selectedDateRange={selectedDateRange}
+										setSelectedDateRange={setSelectedDateRange}
+										pipFormDetails={pipFormDetails}
+										setPIPFormDetails={setPIPFormDetails}
+										updatePipFormDetails={updatePipFormDetails}
+										isFormEdited={isFormEdited}
+										handleClearPIPForm={handleClearPIPForm}
+										handleSaveAsDraftPIPForm={handleSaveAsDraftPIPForm}
+										handleSubmitPIPForm={handleSubmitPIPForm}
+										allTaskList={allTaskList}
+										setAllTaskList={setAllTaskList}
+										isExtendTimeFrameClicked={isExtendTimeFrameClicked}
+										scrollTo={scrollTo}
+										timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
+										checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
+										showMsg={showMsg}
+									/>
+								</div>
 							) : (
 								<>
-									<>
-										{visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 && (
-											<>
-												<PipMyList
-													performanceData={performanceImprovementList}
-													setPerformanceData={setPerformanceImprovementList}
-													handlePIPItemClick={handlePIPItemClick}
-													headingLabel={'My'}
-													showLoadMore={myPagingInfo.pageIndex !== myPagingInfo.totalPages}
-													loadMore={myLoadMore}
+									{!openCreatePipForm?.open && openViewPipForm?.open ? (
+										<ViewPip
+											pipFormType={'View'}
+											loader={loader}
+											setLoader={setLoader}
+											pipItem={openViewPipForm?.pipItem || null}
+											handleBackToListClick={handleBackToListClick}
+											isUserHavePIPPermission={isUserHavePIPPermission}
+											isUserHavePIPEditPermission={isUserHavePIPEditPermission}
+											handleDeletePip={handleDeletePip}
+											handleEditPip={handleEditPip}
+											handleOneOnOneClick={handleOneOnOneClick}
+											userDetails={userDetails}
+											allTaskList={allTaskList}
+											setAllTaskList={setAllTaskList}
+											resolveStatusTypes={resolveStatusTypes}
+											timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
+											showMsg={showMsg}
+										/>
+									) : loader ? (
+										<Box className='loading-center-global'>
+											<Typography>Loading...</Typography>
+										</Box>
+									) : noRecords ? (
+										<Box className='welcome-content pip-welcome' id='pip-welcome'>
+											<Box textAlign='center' className='pad-container'>
+												<Typography variant='h2'>
+													{selectedFilterDateRange &&
+													selectedFilterDateRange?.start?._d &&
+													selectedFilterDateRange?.end?._d
+														? 'No Date Records'
+														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
+														? 'No Filter record'
+														: t('NoPipMsg1')}
+												</Typography>
+												<Typography>
+													{selectedFilterDateRange &&
+													selectedFilterDateRange?.start?._d &&
+													selectedFilterDateRange?.end?._d
+														? 'No Date Records'
+														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
+														? 'No Filter record'
+														: t('NoPipMsg2')}
+												</Typography>
+												<AnimatedIcon
+													className=''
+													width='516'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={WelcomeImage}
 												/>
+											</Box>
+										</Box>
+									) : (
+										<>
+											<>
+												{visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 && (
+													<>
+														<PipMyList
+															performanceData={performanceImprovementList}
+															setPerformanceData={setPerformanceImprovementList}
+															handlePIPItemClick={handlePIPItemClick}
+															headingLabel={'My'}
+															showLoadMore={
+																myPagingInfo.pageIndex !== myPagingInfo.totalPages &&
+																myPagingInfo.pageIndex <= myPagingInfo.totalPages
+															}
+															loadMore={myLoadMore}
+														/>
+													</>
+												)}
 											</>
-										)}
-									</>
-									<>
-										{visiblePip !== 1 &&
-											performanceOthersImprovementList &&
-											performanceOthersImprovementList.length > 0 && (
-												<>
-													{performanceOthersImprovementList &&
-													performanceImprovementList &&
-													performanceImprovementList.length > 0 &&
-													performanceOthersImprovementList.length ? (
-														<Box className='pip-others-header'>
-															<Typography variant='h2'>Other ({performanceOthersImprovementList.length})</Typography>
-														</Box>
-													) : (
-														<></>
+											<>
+												{visiblePip !== 1 &&
+													performanceOthersImprovementList &&
+													performanceOthersImprovementList.length > 0 && (
+														<>
+															{performanceOthersImprovementList &&
+															performanceImprovementList &&
+															performanceImprovementList.length > 0 &&
+															performanceOthersImprovementList.length ? (
+																<Box className='pip-others-header'>
+																	<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+																</Box>
+															) : (
+																<></>
+															)}
+															<PipMyList
+																performanceData={performanceOthersImprovementList}
+																setPerformanceData={setPerformanceOthersImprovementList}
+																handlePIPItemClick={handlePIPItemClick}
+																headingLabel={'Other'}
+																showLoadMore={
+																	otherPagingInfo.pageIndex !== otherPagingInfo.totalPages &&
+																	otherPagingInfo.pageIndex <= otherPagingInfo.totalPages
+																	//(otherPagingInfo.pageIndex === otherPagingInfo.totalPages)
+																}
+																loadMore={otherLoadMore}
+															/>
+														</>
 													)}
-													<PipMyList
-														performanceData={performanceOthersImprovementList}
-														setPerformanceData={setPerformanceOthersImprovementList}
-														handlePIPItemClick={handlePIPItemClick}
-														headingLabel={'Other'}
-														showLoadMore={!(otherPagingInfo.pageIndex === otherPagingInfo.totalPages)}
-														loadMore={otherLoadMore}
-													/>
-												</>
-											)}
-									</>
+											</>
+										</>
+									)}
 								</>
 							)}
-						</>
+						</Box>
+					</Box>
+					{/* Delete user dialog */}
+					{twoFactorModalProps && twoFactorModalProps.open && (
+						<DialogComponent
+							module='confirmation'
+							modalOpen={twoFactorModalProps.open}
+							handleCloseModal={(e: any) => handleTwoFactorCloseModal(e, 2)}
+							matchString={Enums.DELETE_TEXT}
+							handleConfirmClick={(e: any) => handleTwoFactorCloseModal(e, 1)}
+							headingText={twoFactorModalProps?.message?.headingText}
+							subHeading={twoFactorModalProps?.message?.subHeading}
+						/>
 					)}
-				</Box>
-			</Box>
-			{/* Delete user dialog */}
-			{twoFactorModalProps && twoFactorModalProps.open && (
-				<DialogComponent
-					module='confirmation'
-					modalOpen={twoFactorModalProps.open}
-					handleCloseModal={(e: any) => handleTwoFactorCloseModal(e, 2)}
-					matchString={Enums.DELETE_TEXT}
-					handleConfirmClick={(e: any) => handleTwoFactorCloseModal(e, 1)}
-					headingText={twoFactorModalProps?.message?.headingText}
-					subHeading={twoFactorModalProps?.message?.subHeading}
-				/>
-			)}
-			{modalProps?.open && (
-				<AlertDialog
-					message={modalProps?.message || ''}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
-			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
-				<CreateOneOnOne
-					requestOneOnOneDrawer={requestOneOnOneDrawer}
-					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
-					isDirect={1}
-				/>
-			) : (
-				<></>
+					{modalProps?.open && (
+						<AlertDialog
+							message={modalProps?.message || ''}
+							handleCloseModal={handleCloseModal}
+							modalOpen={modalProps.open}
+						/>
+					)}
+					{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
+						<CreateOneOnOne
+							requestOneOnOneDrawer={requestOneOnOneDrawer}
+							setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
+							isDirect={1}
+						/>
+					) : (
+						<></>
+					)}
+				</>
 			)}
 		</>
 	);
