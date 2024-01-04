@@ -41,7 +41,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
-			<Tab value={0} label={<>{t('feedbackLabel')}</>} {...a11yProps(0)} disabled />
+			<Tab value={0} label={<>{t('feedbackLabel')}</>} {...a11yProps(0)} />
 			<Tab
 				label={
 					<>
