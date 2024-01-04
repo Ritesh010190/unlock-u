@@ -1,11 +1,15 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DocumentIcon, NameRenameIcon, ReviewersIcon, ScaleType } from '../../../../config/svg/CommonSvgIcon';
+import {
+	CalendarIcon,
+	CategoryIcon,
+	DocumentIcon,
+	NameRenameIcon,
+	ReviewersIcon,
+	ScaleType,
+} from '../../../../config/svg/CommonSvgIcon';
 import { FeedbackTypeDropdown } from './FeedbackTypeDropdown';
-import { SearchPeopleIcon } from '../../../../config/svg/MyGoalSvg';
-import { TeamIcon } from '../../../../config/svg/CommonSvg';
-import { TeamsIcon } from '../../../../config/svg/formElementIcons';
 import { UploadDocuments } from '../../Common/UploadDocuments';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
@@ -18,13 +22,35 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 					<Box className='drawer-input-field'></Box>
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-form-fields-group'>
-							<Box className='drawer-input-field'>
-								<FormLabel id='scale-type' component='legend'>
-									<ScaleType />
-									{t('typeLabel')}
-									<i style={{ color: 'red' }}>*</i>
-								</FormLabel>
-								<FeedbackTypeDropdown />
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<Box>
+									<FormLabel id='scale-type' component='legend'>
+										<ScaleType />
+										{t('typeLabel')}
+										<i style={{ color: 'red' }}>*</i>
+									</FormLabel>
+									<FeedbackTypeDropdown />
+								</Box>
+								<Box>
+									<FormLabel id='scale-type' component='legend'>
+										<CategoryIcon />
+										{t('categoryLevel')}
+										<i style={{ color: 'red' }}>*</i>
+									</FormLabel>
+									<FeedbackTypeDropdown />
+									<Typography variant='h6' className='input-label-pad'>
+										25 days review period
+									</Typography>
+								</Box>
+							</Box>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<Box className='helperText-bottom'>
+									<FormLabel id='pip-timeframe' component='legend'>
+										<CalendarIcon />
+										{t('timeFrameText')}
+										<i style={{ color: 'red' }}>*</i>
+									</FormLabel>
+								</Box>
 							</Box>
 							<Box className='drawer-input-field'>
 								<TextField

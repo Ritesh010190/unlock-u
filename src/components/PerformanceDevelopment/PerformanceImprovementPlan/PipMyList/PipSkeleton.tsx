@@ -1,7 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Chip, List, ListItem, Typography } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pipList.scss';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Skeleton } from '@material-ui/lab';
 import SkeletonAvatar from '../../../Common/SkeletonAvatar';

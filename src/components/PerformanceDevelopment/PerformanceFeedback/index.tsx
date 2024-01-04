@@ -16,6 +16,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { formatFeedbackDate } from '../../../config/utils';
 import { FeedbackMyList } from './FeedbackMyList';
+import { ViewFeedback } from './ViewFeedback';
 
 export const PerformanceFeedback = (props: any) => {
 	const { loader, setLoader } = props;
@@ -237,7 +238,9 @@ export const PerformanceFeedback = (props: any) => {
 						/>
 					</Box>
 				</Box>
-				<Box className='pip-content-area'></Box>
+				<Box className='pip-content-area'>
+					<ViewFeedback />
+				</Box>
 			</Box>
 			{openFeedbackDrawer ? (
 				<CreateFeedback

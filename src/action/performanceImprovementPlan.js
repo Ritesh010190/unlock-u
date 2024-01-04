@@ -17,6 +17,7 @@ import {
 	getPlanReasonAPI,
 	getPipAlertApi,
 	getFeedbackListing,
+	getNomineeFeedbackListAPI,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -199,5 +200,13 @@ export const setPipImprovementData = (reload = null) => {
 	return {
 		type: SET_PIP_IMPROVEMENT_ID,
 		payload: reload,
+	};
+};
+
+// Feedback Tab actions
+
+export const getNomineeFeedbackList = (data) => {
+	return () => {
+		return getNomineeFeedbackListAPI(data);
 	};
 };

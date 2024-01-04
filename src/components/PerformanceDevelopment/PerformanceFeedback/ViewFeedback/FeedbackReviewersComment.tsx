@@ -1,0 +1,154 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
+
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { FeedbackReviewerCommentForm } from './FeedbackReviewerCommentForm';
+import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
+import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
+
+export const FeedbackReviewersComment = (props: any) => {
+	const { t } = useTranslation();
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
+	return (
+		<Box className='full-rectangular-card reviewers-comment'>
+			<Box className='reviewer-info '>
+				<Typography variant='h6'>Reviewers in this review</Typography>
+				<Box className='pip-reviewers-list'>
+					<Box className='review-initiator'>
+						<Tooltip arrow title={'Navin Pratap Sengar'}>
+							<Avatar className='avatar-default' src='' />
+						</Tooltip>
+					</Box>
+					<Box className='review-others'>
+						<UserAvatarGroup
+							{...props}
+							contributorClassName={'contributor-details-popover'}
+							isButtonVisible={true}
+							isOnHoverVisible={true}
+							assignedUserDetails={[]}
+							max={4}
+						/>
+					</Box>
+				</Box>
+			</Box>
+			<Box className='reviewers-post-comment'>
+				<Box className='reviewers-comment-top'>
+					<Box className='user-info'>
+						<Box className='user-img'>
+							<Avatar className='avatar-default'>DF</Avatar>
+						</Box>
+					</Box>
+					<FeedbackReviewerCommentForm />
+				</Box>
+				<Box className='reviewers-post-comment-list'>
+					<Typography variant='h6' className='cmt-count'>
+						3 Comments
+					</Typography>
+					<Box className='reviewers-post-comment-row'>
+						<Box className='user-info'>
+							<Box className='user-img'>
+								<Avatar className='avatar-default'>DF</Avatar>
+							</Box>
+						</Box>
+						<Box className='reviewers-post-box'>
+							<Box className='post-content-head'>
+								<Box className='post-content-head-left'>
+									<Typography>User Name</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										Yesterday 13:52
+									</Typography>
+								</Box>
+								<Box className='post-content-head-right'>
+									<PopperMenu
+										className={'user-menu-btn'}
+										anchorEl={anchorEl}
+										handleClose={handleClose}
+										includeKebabMenu={true}
+										menuClicked={popperMenuClicked}
+										setPopperMenuClicked={setPopperMenuClicked}
+										{...props}
+										children={
+											<>
+												<ListItem>
+													<ListItemAvatar>
+														<EditIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('editLabel')} />
+												</ListItem>
+
+												<ListItem>
+													<ListItemAvatar>
+														<DeleteIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('delete')} />
+												</ListItem>
+											</>
+										}
+									/>
+								</Box>
+							</Box>
+							<Box className='post-content long-text'>
+								Everyone faces challenges, and we're here to support you. If you're encountering obstacles, please don't
+								hesitate to reach out to your team or utilize available resources for guidance and training.
+							</Box>
+						</Box>
+					</Box>
+					<Box className='reviewers-post-comment-row'>
+						<Box className='user-info'>
+							<Box className='user-img'>
+								<Avatar className='avatar-default'>DF</Avatar>
+							</Box>
+						</Box>
+						<Box className='reviewers-post-box'>
+							<Box className='post-content-head'>
+								<Box className='post-content-head-left'>
+									<Typography>User Name</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										Yesterday 13:52
+									</Typography>
+								</Box>
+								<Box className='post-content-head-right'>
+									<PopperMenu
+										className={'user-menu-btn'}
+										anchorEl={anchorEl}
+										handleClose={handleClose}
+										includeKebabMenu={true}
+										menuClicked={popperMenuClicked}
+										setPopperMenuClicked={setPopperMenuClicked}
+										{...props}
+										children={
+											<>
+												<ListItem>
+													<ListItemAvatar>
+														<EditIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('editLabel')} />
+												</ListItem>
+
+												<ListItem>
+													<ListItemAvatar>
+														<DeleteIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('delete')} />
+												</ListItem>
+											</>
+										}
+									/>
+								</Box>
+							</Box>
+							<Box className='post-content long-text'>
+								Everyone faces challenges, and we're here to support you. If you're encountering obstacles, please don't
+								hesitate to reach out to your team or utilize available resources for guidance and training.
+							</Box>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+		</Box>
+	);
+};

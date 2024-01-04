@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Box, FormLabel, Link, List, ListItem, ListItemText, Typography } from '@material-ui/core';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 import UploadImg from '../../../images/upload-img-new.svg';
-import '../../../styles/pages/performance-development/upload-documents.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { useDispatch } from 'react-redux';
