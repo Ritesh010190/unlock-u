@@ -24,7 +24,7 @@ export const LinkToFeedbackDropdown = (props: any) => {
 	const [openFeedbackDropdown, setOpenFeedbackDropdown] = React.useState<Boolean>(false);
 
 	const handleFeedbackDropdown = () => {
-		// setOpenFeedbackDropdown((prev: Boolean) => !prev);
+		setOpenFeedbackDropdown((prev: Boolean) => !prev);
 	};
 	const handleFeedbackClickAway = () => {
 		setOpenFeedbackDropdown(false);
@@ -37,12 +37,12 @@ export const LinkToFeedbackDropdown = (props: any) => {
 				{t('Link to Feedback')}
 			</FormLabel>
 			<Box className={`ques-type-selection custom-type-dropdown-top ${openFeedbackDropdown ? 'active' : ''}`}>
-				{/* <OKRButton
+				<OKRButton
 					className={'dropdown-button button-placeholder'}
 					text={'- Select -'}
 					icon={<BottomArrowIcon />}
 					handleClick={() => handleFeedbackDropdown()}
-				></OKRButton> */}
+				></OKRButton>
 				<Box
 					className={`dropdown-button button-placeholder ${openFeedbackDropdown ? 'active' : ''}`}
 					onClick={() => handleFeedbackDropdown()}
@@ -52,7 +52,7 @@ export const LinkToFeedbackDropdown = (props: any) => {
 					</span>
 					<Typography className='placeholder-txt'>- Select -</Typography>
 					<Box className='selected-chip'>
-						{/* <Chip
+						<Chip
 							className='default-gray-chip default-red-chip'
 							label={'Sales Boost: Accelerating Performance Result'}
 						/>
@@ -61,13 +61,13 @@ export const LinkToFeedbackDropdown = (props: any) => {
 							className='default-gray-chip default-red-chip'
 							label={'Sales Boost: Accelerating Performance Result'}
 						/>
-						<span className='btn-count'>+2</span> */}
+						<span className='btn-count'>+2</span>
 					</Box>
 				</Box>
 				{openFeedbackDropdown && (
 					<ClickAwayListener onClickAway={handleFeedbackClickAway}>
 						<Box className='ques-type-dropdown'>
-							{/* <List component='div' disablePadding>
+							<List component='div' disablePadding>
 								<ListItem component='div' className={''}>
 									<ListItemIcon>
 										<Checkbox icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} id={`feedback-checkbox-`} />
@@ -96,7 +96,7 @@ export const LinkToFeedbackDropdown = (props: any) => {
 										</Box>
 									</ListItemText>
 								</ListItem>
-							</List> */}
+							</List>
 						</Box>
 					</ClickAwayListener>
 				)}

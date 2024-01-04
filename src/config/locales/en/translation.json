@@ -1867,5 +1867,6 @@
 	"typeLabel":"Type",
 	"selectLabel":"-- Select --",
 	"feedbackReviewersNotes":"Initiator and reviewers can edit the feedback and add comments.",
-	"createPipButtonLabel":"Create Performance Improvement Plan"
+	"createPipButtonLabel":"Create Performance Improvement Plan",
+	"newComment":"New comment"
 }
