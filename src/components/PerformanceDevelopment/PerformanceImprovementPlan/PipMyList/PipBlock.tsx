@@ -80,17 +80,22 @@ export const PipBlock = (props: any) => {
 												<ListItem>
 													<Typography variant='h4'>{item.title}</Typography>
 													<Box className='feedback-date-range'>
-														<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-field' : ''}>
-															{item.isTimeFrameAlert && (
-																<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-																	<span className='alert-icon'>
-																		<AlertInfoIcon />
-																	</span>
-																</Tooltip>
-															)}
-															<CalendarIcon />
-															{getMonthDateYear(item?.timeframeStartDate)} - {getMonthDateYear(item?.timeframeEndDate)}
-														</Typography>
+														{item?.timeframeStartDate && item?.timeframeEndDate ? (
+															<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-field' : ''}>
+																{item.isTimeFrameAlert && (
+																	<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+																		<span className='alert-icon'>
+																			<AlertInfoIcon />
+																		</span>
+																	</Tooltip>
+																)}
+																<CalendarIcon />
+																{getMonthDateYear(item?.timeframeStartDate)} -{' '}
+																{getMonthDateYear(item?.timeframeEndDate)}
+															</Typography>
+														) : (
+															<></>
+														)}
 
 														{item.timeFrameChangedCount === 1 ||
 															(item.timeFrameChangedCount > 1 && (
