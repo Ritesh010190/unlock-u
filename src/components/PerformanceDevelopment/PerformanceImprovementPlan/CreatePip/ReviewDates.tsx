@@ -27,6 +27,7 @@ export const ReviewDates = (props: any) => {
 		reviewerIds: [userDetail?.employeeId || Enums.ZERO], // [1, 2, 3]
 		performanceImprovementPlanReviewers: [{ ...userDetail, isCreator: true }],
 		reviewDateRange: null,
+		reviewDateError: '',
 	};
 	const [addReviewerAnchorEl, setAddReviewerAnchorEl] = useState<HTMLElement | null>(null);
 	const [addReviewerOpen, setAddReviewerOpen] = useState<boolean>(false);
@@ -201,9 +202,12 @@ export const ReviewDates = (props: any) => {
 						const creatorDetail = userList?.find(
 							(rec: any) => (pipFormType === 'Add' && rec?.isCreator) || pipFormDetails?.createdBy === rec?.reviewerId
 						);
+						const reviewDateError = pipFormDetails?.performanceImprovementPlanReviewDates?.length
+							? pipFormDetails?.performanceImprovementPlanReviewDates[indexVal]?.reviewDateError
+							: '';
 
 						return (
-							<Box className='review-date-box' key={`pip_review_date_${indexVal}`}>
+							<Box className='review-date-box' key={`pip_review_date_${indexVal}`} id={`pip_review_date_${indexVal}`}>
 								<Box className='review-date-action'>
 									{reviewDetail?.reviewDate ? (
 										<OKRButton
@@ -269,9 +273,9 @@ export const ReviewDates = (props: any) => {
 													placeholderText={t('selectedDate')}
 													isDatePickerDisable={false}
 												/>
-												{reviewDetail?.reviewDateError ? (
+												{reviewDateError ? (
 													<Typography className='error-field'>
-														<ErrorIcon /> reviewDetail?.reviewDateError
+														<ErrorIcon /> {reviewDateError}
 													</Typography>
 												) : (
 													<></>
@@ -281,25 +285,29 @@ export const ReviewDates = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='pip-reviewers-list'>
-									{/* <Box className='review-initiator'>
-										{creatorDetail ? (
-											<Tooltip arrow title={`${creatorDetail?.firstName || ''} ${creatorDetail?.lastName || ''}`}>
-												{creatorDetail?.imagePath ? (
-													<Avatar className='avatar-default' src={creatorDetail.imagePath} />
-												) : (
-													<Avatar className={'avatar-default'}>
-														{getUserName({
-															firstName: creatorDetail?.firstName || '',
-															lastName: creatorDetail?.lastName || '',
-															fullName: creatorDetail?.fullName || '',
-														})}
-													</Avatar>
-												)}
-											</Tooltip>
-										) : (
-											<></>
-										)}
-									</Box> */}
+									{!reviewerList?.length ? (
+										<Box className='review-initiator'>
+											{creatorDetail ? (
+												<Tooltip arrow title={`${creatorDetail?.firstName || ''} ${creatorDetail?.lastName || ''}`}>
+													{creatorDetail?.imagePath ? (
+														<Avatar className='avatar-default' src={creatorDetail.imagePath} />
+													) : (
+														<Avatar className={'avatar-default'}>
+															{getUserName({
+																firstName: creatorDetail?.firstName || '',
+																lastName: creatorDetail?.lastName || '',
+																fullName: creatorDetail?.fullName || '',
+															})}
+														</Avatar>
+													)}
+												</Tooltip>
+											) : (
+												<></>
+											)}
+										</Box>
+									) : (
+										<></>
+									)}
 									<Box className='review-others'>
 										{reviewerList?.length ? (
 											<UserAvatarGroup

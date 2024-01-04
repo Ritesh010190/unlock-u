@@ -361,6 +361,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const checkPIPFormValidation = (status: any) => {
 		let isFormValidated = true;
 		let scrollToPosition = 0;
+		let reviewDateIndexNum = 0;
 		let updatedPipFormDetails = pipFormDetails ? { ...pipFormDetails } : {};
 		if (status === Enums.ONE) {
 			// Draft
@@ -374,6 +375,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 			} else {
 				updatedPipFormDetails.nomineeError = '';
 			}
+
+			scrollTo('pip_nominee_container');
+
 			setPIPFormDetails(updatedPipFormDetails);
 
 			return isFormValidated;
@@ -423,19 +427,23 @@ export const PerformanceImprovementPlan = (props: any) => {
 				updatedPipFormDetails.timeFrameError = '';
 			}
 
-			if (
-				updatedPipFormDetails?.performanceImprovementPlanReviewDates &&
-				!updatedPipFormDetails?.performanceImprovementPlanReviewDates?.length
-			) {
-				updatedPipFormDetails.reviewDatesError = 'Please add review dates';
-				isFormValidated = false;
-			} else if (updatedPipFormDetails?.performanceImprovementPlanReviewDates?.length) {
+			// if (
+			// 	updatedPipFormDetails?.performanceImprovementPlanReviewDates &&
+			// 	!updatedPipFormDetails?.performanceImprovementPlanReviewDates?.length
+			// ) {
+			// 	updatedPipFormDetails.reviewDatesError = 'Please add review dates';
+			// 	isFormValidated = false;
+			// } else
+			if (updatedPipFormDetails?.performanceImprovementPlanReviewDates?.length) {
 				const isAnyErrorWithReviewDates = [...updatedPipFormDetails?.performanceImprovementPlanReviewDates]?.map(
-					(item: any) => {
+					(item: any, indexNum: number) => {
 						const rec = { ...item };
 						if (!rec?.reviewDate) {
 							isFormValidated = false;
 							rec.reviewDateError = 'Please select review date';
+							if (!reviewDateIndexNum) {
+								reviewDateIndexNum = indexNum + 1;
+							}
 						}
 						if (rec?.reviewerIds?.length === Enums.ZERO) {
 							isFormValidated = false;
@@ -444,9 +452,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 						return rec;
 					}
 				);
-				const isErrorExist = isAnyErrorWithReviewDates?.find((rec: any) => rec.reviewDateError);
+				// const isErrorExist = isAnyErrorWithReviewDates?.find((rec: any) => rec.reviewDateError);
 				updatedPipFormDetails.performanceImprovementPlanReviewDates = isAnyErrorWithReviewDates;
-				updatedPipFormDetails.reviewDatesError = isErrorExist ? 'Please add review dates' : '';
+				// updatedPipFormDetails.reviewDatesError = isErrorExist ? 'Please add review dates' : '';
+				if (!scrollToPosition) {
+					scrollToPosition = 6;
+				}
 			}
 
 			if (!updatedPipFormDetails?.areaOfImprovements || updatedPipFormDetails?.areaOfImprovements?.trim() === '') {
@@ -476,6 +487,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				scrollTo('pip_time_frame_container');
 			} else if (scrollToPosition === 5) {
 				scrollTo('pip_area_of_improvements_container');
+			} else if (scrollToPosition === 6) {
+				scrollTo(`pip_review_date_${reviewDateIndexNum ? reviewDateIndexNum - 1 : reviewDateIndexNum}`);
 			}
 
 			setPIPFormDetails(updatedPipFormDetails);
@@ -860,7 +873,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			});
 			setLoader(false);
 		} catch (error) {
-			console.log(error);
+			console.error(error);
 			setLoader(false);
 		}
 	};
@@ -909,7 +922,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				}
 			}
 		} catch (error) {
-			console.log(error);
+			console.error(error);
 			showMsg('error', `Some error occurred`);
 			setLoader(false);
 		}
