@@ -863,13 +863,13 @@ export const PipTaskDetails = (props: any) => {
 				const responseAPI = deleteTaskResponse?.data?.messageList || {};
 				const keys = Object.keys(responseAPI);
 				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-				console.log('handleConfirmDeleteTaskClick ===> Error ', messages);
+				console.error('handleConfirmDeleteTaskClick ===> Error ', messages);
 				// showApiMsgs(`${messages} `, 'error');
 				setLoader(false);
 			}
 		} catch (error) {
 			// showApiMsgs(t('someErrorOccurred'), 'error');
-			console.log('handleConfirmDeleteTaskClick ===> Error ', error);
+			console.error('handleConfirmDeleteTaskClick ===> Error ', error);
 			setLoader(false);
 		}
 	};
