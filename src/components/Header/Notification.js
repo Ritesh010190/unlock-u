@@ -56,9 +56,7 @@ import {
 	showOnCreatePopup,
 	notificationOkrCycle,
 } from '../../action/common';
-import {
-	setPipImprovementId
-} from '../../action/performanceImprovementPlan';
+import { setPipImprovementData } from '../../action/performanceImprovementPlan';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
 import { GLOBAL_Task } from '../../config/app-url';
@@ -419,11 +417,14 @@ export default function Notification(props) {
 		const { url } = item || {};
 		const urlValues = url && url.includes('/') ? url.split('/') : [];
 		const pipId = urlValues[1] ? parseInt(urlValues[1]) : 0;
-
+		let pipData = {
+			pipId: pipId,
+			reviewerId: urlValues[2] || 0,
+			commentId: urlValues[3] || 0,
+		};
 		handleReadNotification(item);
-
 		if (pipId) {
-			dispatch(setPipImprovementId(pipId));
+			dispatch(setPipImprovementData(pipData));
 		}
 		dispatch(currentDashboardTab(1));
 		handleNotificationClose();
@@ -1205,6 +1206,19 @@ export default function Notification(props) {
 		return false;
 	};
 
+	const checkPipCommentsNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (notification.url && notification.url.includes('Comments/')) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
 	const checkPipNotification = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
@@ -1525,7 +1539,7 @@ export default function Notification(props) {
 								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
-					) : checkPipNotification(item) ? (
+					) : checkPipNotification(item) || checkPipCommentsNotification(item) ? (
 						<ListItemText onClick={(e) => handlePipNotification(item)}>
 							<Typography
 								id={`notification-msg-${item.id}`}

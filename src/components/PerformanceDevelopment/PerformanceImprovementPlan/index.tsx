@@ -22,7 +22,7 @@ import {
 	getPlanReason,
 	getResolveStatus,
 	reloadPIPList,
-	setPipImprovementId,
+	setPipImprovementData,
 	updatePIPPlan,
 } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
@@ -41,7 +41,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const userDetails = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
-	const { reloadPIP, pipImprovementId } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
+	const { reloadPIP, pipImprovementData } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 	let defaultFinalSettings = {
 		...{
 			resolvedStatus: [],
@@ -115,15 +115,17 @@ export const PerformanceImprovementPlan = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [reloadPIP]);
 	useEffect(() => {
-		if (pipImprovementId) {
+		if (pipImprovementData && pipImprovementData?.pipId) {
 			setOpenViewPipForm({
 				open: true,
-				pipItem: { performanceImprovementPlanId: pipImprovementId },
+				pipItem: { performanceImprovementPlanId: pipImprovementData?.pipId },
 			});
-			dispatch(setPipImprovementId(0));
+			if (!pipImprovementData.reviewerId) {
+				dispatch(setPipImprovementData(null));
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [pipImprovementId]);
+	}, [pipImprovementData]);
 	useEffect(() => {
 		if (okrMasterData && okrMasterData?.performanceImprovementPlanPermission) {
 			// console.log('okrMasterData ===>', okrMasterData, okrMasterData?.performanceImprovementPlanPermission);
