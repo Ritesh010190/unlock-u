@@ -38,8 +38,14 @@ import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { Enums } from '../../../../config/enums';
 import { PipViewTabs } from './PipViewTabs';
 import { checkUnSavePopUpVisible, getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
-import { useDispatch } from 'react-redux';
-import { getPIPDetailsForView, getPipComments, getReviewerDates } from '../../../../action/performanceImprovementPlan';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	getPIPDetailsForView,
+	getPipComments,
+	getReviewerDates,
+	setPipImprovementData,
+} from '../../../../action/performanceImprovementPlan';
+import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
 import AlertDialog from '../../../Common/Dialog';
@@ -80,6 +86,7 @@ export const ViewPip = (props: any) => {
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 
+	const { pipImprovementData } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 	useEffect(() => {
 		if (
 			pipDetails?.distinctPerformanceImprovementPlanReviewers &&
@@ -193,7 +200,15 @@ export const ViewPip = (props: any) => {
 						: [];
 				if (updatedEntityList && updatedEntityList?.length) {
 					let defaultDate = updatedEntityList && updatedEntityList?.length ? updatedEntityList[0] : null;
-					getPipCommentsApiCall(defaultDate?.performanceImprovementPlanReviewDateId, pipViewDetails, updatedEntityList);
+					if (pipImprovementData?.reviewerId) {
+						getPipCommentsApiCall(pipImprovementData?.reviewerId, pipViewDetails, updatedEntityList, true);
+					} else {
+						getPipCommentsApiCall(
+							defaultDate?.performanceImprovementPlanReviewDateId,
+							pipViewDetails,
+							updatedEntityList
+						);
+					}
 				} else {
 					setReviewDates(null);
 					setPipDetails(pipViewDetails || null);
@@ -215,7 +230,12 @@ export const ViewPip = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const getPipCommentsApiCall = async (reviewersDateId: any, pipViewDetails: any, reviewDatesData: any) => {
+	const getPipCommentsApiCall = async (
+		reviewersDateId: any,
+		pipViewDetails: any,
+		reviewDatesData: any,
+		highlight = false
+	) => {
 		try {
 			const requestParam = `reviewersDateId=${reviewersDateId || Enums.ZERO}&pageIndex=${1}&pageSize=${
 				Enums.MAX_USER_SIZE
@@ -226,6 +246,12 @@ export const ViewPip = (props: any) => {
 				setReviewDates(reviewDatesData || null);
 				setPipDetails(pipViewDetails || null);
 				setLoader(false);
+				if (highlight) {
+					setSelect1on1Tab(Enums.TWO);
+					setTimeout(() => {
+						dispatch(setPipImprovementData(null));
+					}, 7000);
+				}
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];

@@ -10,7 +10,7 @@ import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { getFullName, getGlobalTaskListDueDate, getUserName, getTime, getUserDetails } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { deletePipComment, savePipComments } from '../../../../action/performanceImprovementPlan';
 import AlertDialog from '../../../Common/Dialog';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -33,6 +33,8 @@ export const ReviewersComment = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+
+	const { pipImprovementData } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 
 	const reviewFormStaticDataObj = {
 		commentDetailsId: Enums.ZERO,
@@ -347,7 +349,11 @@ export const ReviewersComment = (props: any) => {
 						{commentListDetails && commentListDetails?.length ? (
 							commentListDetails?.map((comment: any, commentIndex: number) => {
 								return (
-									<Box className='reviewers-post-comment-row'>
+									<Box
+										className={`reviewers-post-comment-row ${
+											pipImprovementData?.commentId == comment.commentDetailsId ? 'active' : ''
+										}`}
+									>
 										<Box className='user-info'>
 											<Box className='user-img'>
 												{comment?.imagePath ? (
