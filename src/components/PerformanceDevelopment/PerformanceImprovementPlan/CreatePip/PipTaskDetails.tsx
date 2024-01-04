@@ -233,10 +233,6 @@ export const PipTaskDetails = (props: any) => {
 	const directCallSaveTaskAPI = async (taskDetails: any, isEdit = false) => {
 		try {
 			setLoader(true);
-			let formTaskLink: any[] = [];
-			taskDetails?.link?.forEach((linkArray: any) => {
-				formTaskLink.push(linkArray.link);
-			});
 			const requestPayload = {
 				taskId: taskDetails?.isTaskAddedNew ? Enums.ZERO : taskDetails?.taskId || Enums.ZERO,
 				goalTypeId: taskDetails?.goalTypeId || Enums.ZERO,
@@ -245,9 +241,9 @@ export const PipTaskDetails = (props: any) => {
 				isCompleted: taskDetails?.isCompleted,
 				taskType: taskDetails?.taskTypeId || Enums.ZERO,
 				assignedTo: taskDetails?.assignedTo?.employeeId || Enums.ZERO,
-				dueDate: taskDetails?.dueDate,
+				dueDate: taskDetails?.dueDate ? formatOneOnOneRequestDate(new Date(taskDetails?.dueDate)) : null,
 				priority: taskDetails?.priorityId,
-				link: formTaskLink,
+				link: taskDetails?.link,
 				isCheckedInLinked: taskDetails?.isCheckedInLinked,
 				status: pipFormDetails?.performanceImprovementPlanStatusId || Enums.ZERO, // PIP status
 				sourceMappingId: pipFormDetails?.performanceImprovementPlanId || Enums.ZERO, // PIP Id

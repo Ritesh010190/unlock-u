@@ -29,6 +29,7 @@ export const ReviewersComment = (props: any) => {
 		refreshCommentList,
 		isUserHavePIPPermission,
 		isUserHavePIPEditPermission,
+		setIsFormEdited,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -77,10 +78,12 @@ export const ReviewersComment = (props: any) => {
 	};
 
 	const handleChangeCommentValue = (value: any) => {
+		setIsFormEdited(true);
 		setReviewFormData({ ...reviewFormData, comments: value });
 	};
 	const handleCancelCommentClick = (event: any) => {
 		try {
+			setIsFormEdited(false);
 			setReviewFormData(reviewFormStaticDataObj);
 			setShowEditor(false);
 		} catch (error) {
@@ -113,6 +116,7 @@ export const ReviewersComment = (props: any) => {
 						showMsg('error', messages || `Error occurred while adding comment.`);
 						setLoader(false);
 					}
+					setIsFormEdited(false);
 				} else {
 					if (type === 'Add') {
 						setReviewFormData({ ...reviewFormData, commentsError: 'Comment is required to Resolve PIP' });
@@ -150,6 +154,7 @@ export const ReviewersComment = (props: any) => {
 				}
 				return data;
 			});
+			setIsFormEdited(true);
 			setCommentListDetails(updatedCommentListDetails);
 		} catch (error) {
 			console.error(error);
@@ -163,6 +168,7 @@ export const ReviewersComment = (props: any) => {
 			updatedCommentListDetails[commentIndex].comments = value;
 			updatedCommentListDetails[commentIndex].commentsError = '';
 		}
+		setIsFormEdited(true);
 		setCommentListDetails(updatedCommentListDetails);
 	};
 	const handleCancelCommentClickOnEdit = (e: any, commentData: any, commentIndex: number) => {
@@ -176,6 +182,7 @@ export const ReviewersComment = (props: any) => {
 			return data;
 		});
 		setCommentListDetails(updatedCommentListDetails);
+		setIsFormEdited(false);
 	};
 	const handleSubmitCommentClickOnEdit = (e: any, commentData: any, commentIndex: number) => {
 		if (commentData?.comments) {

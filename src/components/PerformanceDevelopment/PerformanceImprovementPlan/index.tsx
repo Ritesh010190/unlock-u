@@ -149,26 +149,30 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const krLinkPopup = document.getElementById('krLinkPopup');
 		const taskLinkTextPopup = document.getElementById('taskLinkTextPopup');
 		const calenderDiv = document.getElementsByClassName('calender-control-popover');
-		if (
-			ref.current &&
-			!ref.current?.contains(event.target) &&
-			checkUnSavePopUpVisible(event) &&
-			isFormEdited &&
-			!priorityPopup &&
-			!krDelegatePopup &&
-			!taskCalenderPopup &&
-			!krLinkPopup &&
-			!taskLinkTextPopup &&
-			!calenderDiv.length
-		) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0) {
-				event.preventDefault();
-				event.stopPropagation();
-				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
-			}
-		} else {
+		if (event?.target?.download) {
 			//
+		} else {
+			if (
+				ref.current &&
+				!ref.current?.contains(event.target) &&
+				checkUnSavePopUpVisible(event) &&
+				isFormEdited &&
+				!priorityPopup &&
+				!krDelegatePopup &&
+				!taskCalenderPopup &&
+				!krLinkPopup &&
+				!taskLinkTextPopup &&
+				!calenderDiv.length
+			) {
+				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+				if (dialogDiv.length === 0) {
+					event.preventDefault();
+					event.stopPropagation();
+					setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+				}
+			} else {
+				//
+			}
 		}
 	};
 	const showMsg = (variant: any, messages: any) => {

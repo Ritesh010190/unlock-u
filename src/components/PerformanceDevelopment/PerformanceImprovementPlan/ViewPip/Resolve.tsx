@@ -26,6 +26,7 @@ export const Resolve = (props: any) => {
 		getPIPViewDetails,
 		resolveStatusTypes,
 		showMsg,
+		setIsFormEdited,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -49,15 +50,17 @@ export const Resolve = (props: any) => {
 		setOpenStatusDropdown(false);
 	};
 	const handleResolveDropdownSelection = (event: any, statusData: any) => {
+		handleFeedbackClickAway();
 		setResolveStatusData({
 			...resolveStatusData,
 			performanceImprovementPlanStatusId: statusData?.performanceImprovementPlanStatusId,
 			statusName: statusData?.name,
 		});
 		setStatusSelectionError('');
-		handleFeedbackClickAway();
+		setIsFormEdited(true);
 	};
 	const handleCancelClick = (e: any) => {
+		setIsFormEdited(false);
 		setResolveStatusData(statusDataObj);
 		handleTabChange(e, Enums.ONE);
 	};
@@ -115,6 +118,7 @@ export const Resolve = (props: any) => {
 				showMsg('error', messages || `Error occurred while fetching personal development plan.`);
 				setLoader(false);
 			}
+			setIsFormEdited(false);
 			// 	} else {
 			// 		setCommentError('Comment is required to Resolve PIP');
 			// 	}
@@ -195,6 +199,7 @@ export const Resolve = (props: any) => {
 											statusComment: value,
 										});
 										setCommentError('');
+										setIsFormEdited(true);
 									}
 								}}
 							/>
