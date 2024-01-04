@@ -455,7 +455,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (!scrollToPosition) {
 					scrollToPosition = 5;
 				}
-				handleChange({}, 2);
+				// handleChange({}, 2);
+				let updatedExpanded = [...expanded];
+				setExpanded([...updatedExpanded, 2]);
 
 				isFormValidated = false;
 			} else if (

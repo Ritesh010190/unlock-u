@@ -9,8 +9,6 @@ import {
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
-	Tab,
-	Tabs,
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
@@ -24,7 +22,6 @@ import {
 	CompletedDateIcon,
 	CreatedDateIcon,
 	DeleteIcon,
-	DownloadIcon,
 	EditIcon,
 	ExtendTimeframeIcon,
 	ResolveIcon,
@@ -32,7 +29,6 @@ import {
 import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../../../Goals/Cfr/ReadMore';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-
 import { AttachmentList } from './AttachmentList';
 import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { Enums } from '../../../../config/enums';
@@ -45,7 +41,6 @@ import {
 	getReviewerDates,
 	setPipImprovementData,
 } from '../../../../action/performanceImprovementPlan';
-import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
 import AlertDialog from '../../../Common/Dialog';
