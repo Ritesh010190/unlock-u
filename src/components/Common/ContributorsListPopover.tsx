@@ -525,7 +525,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
 														<Fragment>
 															{props?.viewType === 'pipReviewers' ? (
-																<Typography variant='inherit'>Creator</Typography>
+																<Typography variant='inherit'>Initiator</Typography>
 															) : (
 																<>
 																	<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
@@ -535,7 +535,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													) : (
 														<Fragment>
 															{props?.viewType === 'pipReviewers' ? (
-																<Typography variant='inherit'>Creator</Typography>
+																<Typography variant='inherit'>Initiator</Typography>
 															) : (
 																<>
 																	<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
@@ -610,7 +610,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													className={`contributordetails-left ${item.isActive === false ? 'disabled' : ''}`}
 													onClick={() => onSelectedUser(item)}
 												>
-													<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
+													<ListItemAvatar
+														className={
+															item.employeeId === userDetail.employeeId && props?.viewType !== 'pipReviewers'
+																? 'owner-avatar'
+																: ''
+														}
+													>
 														<>
 															{item.imagePath || item.image ? (
 																<Avatar
