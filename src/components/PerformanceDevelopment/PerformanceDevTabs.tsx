@@ -46,7 +46,11 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 				label={
 					<>
 						{t('prsImprovementPlan')}
-						<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+						<Tooltip
+							title={pipAlert?.isNewComment && pipAlert?.isTimeFrameAlert ? <>{t('timeFramePassed')} <br/> {t('newComment')}</>
+								: pipAlert?.isNewComment ? t('newComment') : pipAlert?.isTimeFrameAlert ? t('timeFramePassed') : <></>
+							}
+						>
 							{
 								<Badge
 									className='badge-icon'

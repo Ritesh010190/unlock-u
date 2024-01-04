@@ -1859,5 +1859,6 @@
 	"timeframeExtension":"Timeframe extension",
 	"changeOfPlan":"Change of Plan",
 	"reviewersNoteText":"Reviewers may change for each review, and both the initiator and reviewers can edit the performance improvement plan and add comments.",
-	"resetDates":"Reset Dates"
+	"resetDates":"Reset Dates",
+	"newComment":"New comment"
 }
