@@ -16,6 +16,7 @@ import {
 	checkPipNomineeExistAPI,
 	getPlanReasonAPI,
 	getPipAlertApi,
+	getFeedbackListing,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -27,6 +28,7 @@ import {
 	GET_PIP_ALERT_SUCCESS,
 	GET_PIP_ALERT_FAILED,
 	SET_PIP_IMPROVEMENT_ID,
+	RELOAD_FEEDBACK_LIST,
 } from '../action/actionTypes';
 export const getPIPNomineeSearch = (data) => {
 	return () => {
@@ -164,6 +166,18 @@ const fetchPipAlertFailed = (error) => ({
 	type: GET_PIP_ALERT_FAILED,
 	error,
 });
+export const getFeedbackListingData = (data) => {
+	return () => {
+		return getFeedbackListing(data);
+	};
+};
+
+export const reloadFeedbackList = (reload = false) => {
+	return {
+		type: RELOAD_FEEDBACK_LIST,
+		payload: reload,
+	};
+};
 export const getPipAlertData = (data) => {
 	return (dispatch) => {
 		dispatch(fetchPipAlertPending());
