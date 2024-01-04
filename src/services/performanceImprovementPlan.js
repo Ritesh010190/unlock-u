@@ -15,6 +15,7 @@ import {
 	PIP_CHECK_NOMINEE_EXISTS,
 	PIP_PLAN_REASON,
 	PIP_ALERT,
+	FEEDBACK_MY_LISTING,
 	NOMINEE_FEEDBACK_LIST,
 } from '../config/api-url';
 
@@ -37,5 +38,8 @@ export const getPlanReasonAPI = (data) => getRequest(`${PIP_PLAN_REASON}`, data)
 export const checkPipNomineeExistAPI = (data) => getRequest(`${PIP_CHECK_NOMINEE_EXISTS}/${data}`, data);
 export const getPipAlertApi = (data) => getRequest(`${PIP_ALERT}`, data);
 
+
+
 // Feedback Tab API calls
 export const getNomineeFeedbackListAPI = (data) => getRequest(`${NOMINEE_FEEDBACK_LIST}/${data}`, data);
+export const getFeedbackListing = (data) => postRequest(`${FEEDBACK_MY_LISTING}`, data);
