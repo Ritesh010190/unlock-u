@@ -299,6 +299,9 @@
 			.reviewers-post-comment-row {
 				@include flex;
 				margin-bottom: 10px;
+				&.highlight-row {
+					background-color: $color-okr-highlighter;
+				}
 				.user-info {
 					.user-img {
 						margin-top: 15px;

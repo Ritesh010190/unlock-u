@@ -533,7 +533,7 @@ export const pipFiltersLabels = [
 		performanceImprovementPlanStatusId: 'start',
 		values: [
 			{ performanceImprovementPlanStatusId: 1, name: 'My' },
-			{ performanceImprovementPlanStatusId: 2, name: "Other's" },
+			{ performanceImprovementPlanStatusId: 2, name: "All nominations" },
 		],
 		order: 0,
 	},
