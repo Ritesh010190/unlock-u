@@ -344,7 +344,7 @@ export const ReviewersComment = (props: any) => {
 								return (
 									<Box
 										className={`reviewers-post-comment-row ${
-											pipImprovementData?.commentId == comment.commentDetailsId ? 'active' : ''
+											pipImprovementData?.commentId == comment.commentDetailsId ? 'highlight-row' : ''
 										}`}
 									>
 										<Box className='user-info'>
