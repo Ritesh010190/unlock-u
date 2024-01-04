@@ -985,7 +985,23 @@ export const PerformanceImprovementPlan = (props: any) => {
 		<>
 			{' '}
 			{!showPermissionMessage() ? (
-				<>You do not have permission</>
+				<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
+				<Box textAlign='center' className='pad-container'>
+					<Typography variant='h2'>
+						{ t('NoPipMsg1')}
+					</Typography>
+					<Typography>
+						{ t('NoPipMsg2')}
+					</Typography>
+					<AnimatedIcon
+						className=''
+						width='516'
+						type='image/svg+xml'
+						alt='WelcomeImage'
+						imagePath={WelcomeImage}
+					/>
+				</Box>
+			</Box>
 			) : (
 				<>
 					<Box className='pip-area'>
@@ -1108,18 +1124,18 @@ export const PerformanceImprovementPlan = (props: any) => {
 													{selectedFilterDateRange &&
 													selectedFilterDateRange?.start?._d &&
 													selectedFilterDateRange?.end?._d
-														? 'No Date Records'
+														? t('NoPipMsg1')
 														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-														? 'No Filter record'
+														? t('NoPipMsg1')
 														: t('NoPipMsg1')}
 												</Typography>
 												<Typography>
 													{selectedFilterDateRange &&
 													selectedFilterDateRange?.start?._d &&
 													selectedFilterDateRange?.end?._d
-														? 'No Date Records'
+														? 'No records match the selected criteria. You may want to try any other criteria to view data.'
 														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-														? 'No Filter record'
+														? 'No records match the selected criteria. You may want to try any other criteria to view data.'
 														: t('NoPipMsg2')}
 												</Typography>
 												<AnimatedIcon
