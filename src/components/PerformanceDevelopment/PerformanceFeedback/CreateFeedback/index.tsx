@@ -2,9 +2,9 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../../Admin/CommonComponent/MainDrawer';
-import { useSnackbar } from 'notistack';
+import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
 
-export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
+export const CreateFeedback: React.FC<any> = (props: any) => {
 	const { openFeedbackDrawer, setOpenFeedbackDrawer } = props;
 
 	const { t } = useTranslation();
@@ -16,14 +16,14 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		<MainDrawer
 			open={openFeedbackDrawer}
 			transitionDuration={{ enter: 500, exit: 1000 }}
-			headerTitle={<Typography>Feedback</Typography>}
+			headerTitle={<Typography variant='h2'>Feedback</Typography>}
 			rightCloseBtn={false}
-			drawerClassName={'main-drawer-panel '}
+			drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 			//loader={loader}
-			saveButtonText={t('Save')}
+			saveButtonText={t('saveBtn')}
 			children={
 				<Box className='drawer-inner-content'>
-					<Typography>Test</Typography>
+					<CreateFeedbackDrawer />
 				</Box>
 			}
 			handleDrawerClose={(event: any) => handleFeedbackDrawerClose(event, 'close')}

@@ -1080,7 +1080,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 									handleClick={handleClearAssessmentForm}
 									className={'btn-link'}
 									id={'btn-delete'}
-									text={t('Clear Form')}
+									text={t('clearForm')}
 									disabled={loader || !isFormEdited}
 								/>
 								<Box className={'action-right'}>
@@ -1095,7 +1095,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 									<OKRButton
 										className={'btn-primary'}
 										id={'btn-submit'}
-										text={t('Submit')}
+										text={t('submit')}
 										disabled={loader}
 										handleClick={handleSubmitAssessmentForm}
 									/>

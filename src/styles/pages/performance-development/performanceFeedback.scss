@@ -1,0 +1,20 @@
+@import '../../../styles/sass-utils/variables';
+
+.feedback-reviewers-notes {
+	margin-top: 10px;
+}
+.okr-team-dropdown {
+	&.feedback-type-dropdown {
+		.dropdown-button {
+			background: $color-white;
+			&:hover {
+				background: $color-white;
+			}
+		}
+		&.active {
+			.dropdown-button {
+				background: transparent;
+			}
+		}
+	}
+}

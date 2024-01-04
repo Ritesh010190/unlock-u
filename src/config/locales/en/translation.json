@@ -1861,5 +1861,10 @@
 	"reviewersNoteText":"Reviewers may change for each review, and both the initiator and reviewers can edit the performance improvement plan and add comments.",
 	"resetDates":"Reset Dates",
 	"createPip":"Create PIP",
-	"createFeedback":"Create Feedback"
+	"createFeedback":"Create Feedback",
+	"clearForm":"Clear Form",
+	"feedbackSummaryPlaceholder":"Explain the feedback",
+	"typeLabel":"Type",
+	"selectLabel":"-- Select --",
+	"feedbackReviewersNotes":"Initiator and reviewers can edit the feedback and add comments."
 }

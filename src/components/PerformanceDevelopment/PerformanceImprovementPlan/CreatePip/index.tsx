@@ -140,7 +140,7 @@ export const CreatePip = (props: any) => {
 					<OKRButton
 						className={'btn-link'}
 						id='pip_create_clear_form'
-						text={t('Clear Form')}
+						text={t('clearForm')}
 						disabled={loader || !isFormEdited}
 						handleClick={handleClearPIPForm}
 					/>
@@ -160,7 +160,7 @@ export const CreatePip = (props: any) => {
 					<OKRButton
 						className={'btn-primary'}
 						id='pip_create_submit_form'
-						text={t('Submit')}
+						text={t('submit')}
 						disabled={loader}
 						handleClick={(e: any) => handleSubmitPIPForm(e, pipFormType)}
 					/>

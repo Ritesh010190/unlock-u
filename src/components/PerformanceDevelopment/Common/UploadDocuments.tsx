@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, FormLabel, Link, List, ListItem, ListItemText, Typography } from '@material-ui/core';
-import { DeleteIcon, DownloadIcon } from '../../../config/svg/CommonSvg';
-import UploadIcon from '../../../images/upload-img-new.svg';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import UploadImg from '../../../images/upload-img-new.svg';
 import '../../../styles/pages/performance-development/upload-documents.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
@@ -10,6 +10,7 @@ import { useDispatch } from 'react-redux';
 import { uploadPIPDocument } from '../../../action/performanceImprovementPlan';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
+import { DownloadIcon, UploadIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const UploadDocuments = (props: any) => {
 	const { loader, setLoader, updatePipFormDetails, pipFormDetails } = props;
@@ -157,7 +158,7 @@ export const UploadDocuments = (props: any) => {
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} />
 			<Box className='upload-documents pip-attachments-box'>
 				<FormLabel id='upload-document' component='legend' className='form-label'>
-					<DownloadIcon />
+					<UploadIcon />
 					{t('uploadDocuments')}
 				</FormLabel>
 				<Box
@@ -167,7 +168,7 @@ export const UploadDocuments = (props: any) => {
 					}}
 				>
 					<Box className='upload-file-inner'>
-						<img src={UploadIcon} alt='Upload File' className='upload-img' />
+						<img src={UploadImg} alt='Upload File' className='upload-img' />
 						<Box className='upload-right'>
 							<Typography variant='h5'>
 								{t('uploadText')}

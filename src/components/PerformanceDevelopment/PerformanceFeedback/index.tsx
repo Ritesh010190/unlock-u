@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
-import { CreateFeedbackDrawer } from './CreateFeedback';
+import { CreateFeedback } from './CreateFeedback';
+import '../../../styles/pages/performance-development/performanceFeedback.scss';
 
 export const PerformanceFeedback = (props: any) => {
 	const { t } = useTranslation();
@@ -23,7 +24,7 @@ export const PerformanceFeedback = (props: any) => {
 						<OKRButton
 							className='add-btn'
 							icon={<AddIconSvg />}
-							title={'createFeedback'}
+							title={t('createFeedback')}
 							handleClick={handleCreateFeedbackClick}
 						/>
 					</Box>
@@ -31,7 +32,7 @@ export const PerformanceFeedback = (props: any) => {
 				<Box className='pip-content-area'></Box>
 			</Box>
 			{openFeedbackDrawer && (
-				<CreateFeedbackDrawer
+				<CreateFeedback
 					{...props}
 					openFeedbackDrawer={openFeedbackDrawer}
 					setOpenFeedbackDrawer={setOpenFeedbackDrawer}
