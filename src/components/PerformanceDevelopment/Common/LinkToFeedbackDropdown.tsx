@@ -14,7 +14,6 @@ import {
 	ListItemText,
 	Typography,
 } from '@material-ui/core';
-import '../../../styles/pages/performance-development/upload-documents.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { BottomArrowIcon, CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 import { GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';

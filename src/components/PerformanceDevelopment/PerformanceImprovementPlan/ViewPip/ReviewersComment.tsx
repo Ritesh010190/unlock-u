@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 import NofoundImg from '../../../../images/no-found-conversation.svg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { ReviewerCommentForm } from './ReviewerCommentForm';

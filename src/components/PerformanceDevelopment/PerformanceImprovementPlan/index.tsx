@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Link, Typography } from '@material-ui/core';
-import '../../../styles/pages/performance-development/pipCreateForm.scss';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { CreatePip } from './CreatePip';
 import { ViewPip } from './ViewPip';
@@ -988,22 +987,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 			{' '}
 			{!showPermissionMessage() ? (
 				<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
-				<Box textAlign='center' className='pad-container'>
-					<Typography variant='h2'>
-						{ t('NoPipMsg1')}
-					</Typography>
-					<Typography>
-						{ t('NoPipMsg2')}
-					</Typography>
-					<AnimatedIcon
-						className=''
-						width='516'
-						type='image/svg+xml'
-						alt='WelcomeImage'
-						imagePath={WelcomeImage}
-					/>
+					<Box textAlign='center' className='pad-container'>
+						<Typography variant='h2'>{t('NoPipMsg1')}</Typography>
+						<Typography>{t('NoPipMsg2')}</Typography>
+						<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
+					</Box>
 				</Box>
-			</Box>
 			) : (
 				<>
 					<Box className='pip-area'>

@@ -1866,5 +1866,6 @@
 	"feedbackSummaryPlaceholder":"Explain the feedback",
 	"typeLabel":"Type",
 	"selectLabel":"-- Select --",
-	"feedbackReviewersNotes":"Initiator and reviewers can edit the feedback and add comments."
+	"feedbackReviewersNotes":"Initiator and reviewers can edit the feedback and add comments.",
+	"createPipButtonLabel":"Create Performance Improvement Plan"
 }

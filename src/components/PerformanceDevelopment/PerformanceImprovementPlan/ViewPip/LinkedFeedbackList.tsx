@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Chip, List, ListItem, Tooltip, Typography } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 import NofoundImg from '../../../../images/no-feedback.svg';
 import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';

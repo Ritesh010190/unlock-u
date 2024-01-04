@@ -12,7 +12,6 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 import { BackArrow } from '../../../../config/svg/GlobalSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../../../config/svg/PersonalFeedbackSvg';

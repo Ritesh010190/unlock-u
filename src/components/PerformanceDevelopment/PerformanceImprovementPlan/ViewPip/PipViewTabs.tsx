@@ -19,7 +19,6 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 
 import { Enums } from '../../../../config/enums';
 import { AreasImprovementsIcon, DueDateIcon, ResolveIcon } from '../../../../config/svg/CommonSvg';

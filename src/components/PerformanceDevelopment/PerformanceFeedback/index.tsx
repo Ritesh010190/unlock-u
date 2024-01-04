@@ -4,7 +4,7 @@ import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { CreateFeedback } from './CreateFeedback';
-import '../../../styles/pages/performance-development/performanceFeedback.scss';
+import { ViewFeedback } from './ViewFeedback';
 
 export const PerformanceFeedback = (props: any) => {
 	const { t } = useTranslation();
@@ -29,7 +29,9 @@ export const PerformanceFeedback = (props: any) => {
 						/>
 					</Box>
 				</Box>
-				<Box className='pip-content-area'></Box>
+				<Box className='pip-content-area'>
+					<ViewFeedback />
+				</Box>
 			</Box>
 			{openFeedbackDrawer && (
 				<CreateFeedback
