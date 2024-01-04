@@ -57,6 +57,7 @@ export const PipViewTabs = (props: any) => {
 	const [reviewDateDetails, setReviewDateDetails] = useState<any>(null);
 	const [reviewDateTabLabel, setReviewDateTabLabel] = useState<string>('');
 	const [selectedReviewDateData, setSelectedReviewDateData] = useState<any>(null);
+	const [expanded, setExpanded] = useState<any>([1]);
 
 	useEffect(() => {
 		if (reviewDates && reviewDates?.length) {
@@ -127,6 +128,15 @@ export const PipViewTabs = (props: any) => {
 	};
 	const refreshCommentList = (reviewDateId: any, reviewDatesData: any) => {
 		getPipCommentsApiCall(reviewDateId, pipDetails, reviewDatesData);
+	};
+	const handleChange = (event: any, newExpanded: any) => {
+		let updatedExpanded = [...expanded];
+		if (updatedExpanded.includes(newExpanded)) {
+			updatedExpanded = updatedExpanded?.filter((rec: any) => rec !== newExpanded);
+		} else {
+			updatedExpanded = [...updatedExpanded, newExpanded];
+		}
+		setExpanded(updatedExpanded);
 	};
 	// console.log('reviewDateDetails ==>', reviewDateDetails, reviewDateTabLabel);
 
@@ -261,7 +271,12 @@ export const PipViewTabs = (props: any) => {
 			<Box className='pip-view-tab-content'>
 				{select1on1Tab === Enums.ONE && (
 					<>
-						<Accordion className='pip-accordion-panel full-rectangular-card' square expanded={true}>
+						<Accordion
+							className='pip-accordion-panel full-rectangular-card'
+							square
+							expanded={expanded.includes(1)}
+							onChange={(e: any) => handleChange(e, 1)}
+						>
 							<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel2d-content' id='panel2d-header'>
 								<Typography className='font-weight-normal' variant='h4'>
 									{t('areaOfImprovements')}
@@ -275,7 +290,12 @@ export const PipViewTabs = (props: any) => {
 								</Box>
 							</AccordionDetails>
 						</Accordion>
-						<Accordion className='pip-accordion-panel full-rectangular-card' square expanded={true}>
+						<Accordion
+							className='pip-accordion-panel full-rectangular-card'
+							square
+							expanded={expanded.includes(2)}
+							onChange={(e: any) => handleChange(e, 2)}
+						>
 							<AccordionSummary expandIcon={<RightArrowIcon />} aria-controls='panel3d-content' id='panel3d-header'>
 								<Typography className='font-weight-normal' variant='h4'>
 									{t('tasksLabel')}
@@ -294,6 +314,7 @@ export const PipViewTabs = (props: any) => {
 											// updatePipFormDetails={updatePipFormDetails}
 											allTaskList={allTaskList}
 											setAllTaskList={setAllTaskList}
+											showMsg={showMsg}
 										/>
 									) : (
 										<></>
@@ -333,6 +354,7 @@ export const PipViewTabs = (props: any) => {
 							handleTabChange={handleTabChange}
 							getPIPViewDetails={getPIPViewDetails}
 							resolveStatusTypes={resolveStatusTypes}
+							showMsg={showMsg}
 						/>
 					</>
 				)}
