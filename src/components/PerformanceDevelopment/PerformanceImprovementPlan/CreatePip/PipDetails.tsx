@@ -41,7 +41,7 @@ export const PipDetails = (props: any) => {
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const minDateValue = new Date();
-	minDateValue.setMonth(minDateValue.getMonth() - 60);
+	minDateValue.setMonth(minDateValue.getMonth() - 120);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
@@ -80,8 +80,35 @@ export const PipDetails = (props: any) => {
 	const handleReasonClickAway = () => {
 		setOpenReasonDropdown(false);
 	};
+	const getSelectedReasonLabelName = () => {
+		const selectedItem =
+			pipFormDetails?.extendTimeframes && pipFormDetails?.extendTimeframes?.length
+				? pipFormDetails?.extendTimeframes.find(
+						(item: any) => item?.performanceImprovementPlanTimeframeId === Enums.ZERO
+				  )
+				: null;
+		return selectedItem?.performanceImprovementPlanReasonId || Enums.ONE;
+	};
 	const handleReasonSelect = (reasonType: any) => {
-		console.log('handleReasonSelect ===> ', reasonType);
+		const extendedTimeFrameData = {
+			isTimeFrameChanged: true,
+			extendTimeframes:
+				pipFormDetails?.extendTimeframes && pipFormDetails?.extendTimeframes?.length
+					? pipFormDetails?.extendTimeframes?.map((rec: any) => {
+							const item = { ...rec };
+							if (item?.performanceImprovementPlanTimeframeId === Enums.ZERO) {
+								item.performanceImprovementPlanReasonId = reasonType?.performanceImprovementPlanReasonId;
+							}
+							return item;
+					  })
+					: [],
+		};
+		handleReasonClickAway();
+		updatePipFormDetails('timeFrameDates', {
+			...extendedTimeFrameData,
+			timeframeStartDate: pipFormDetails?.timeframeStartDate,
+			timeframeEndDate: pipFormDetails?.timeframeEndDate,
+		});
 	};
 	const handleTimeFrameUndoClick = () => {
 		const historyTimeframeStartDate = pipFormDetails?.historyTimeframeStartDate || null;
@@ -142,10 +169,10 @@ export const PipDetails = (props: any) => {
 			let extendedTimeFrameData = {};
 			if (pipFormType !== 'Add') {
 				const newTimeFrameChange = {
-					performanceImprovementPlanTimeframeId: 0,
+					performanceImprovementPlanTimeframeId: Enums.ZERO,
 					extendTimeframeStartDate: start,
 					extendTimeframeEndDate: end,
-					performanceImprovementPlanReasonId: 1,
+					performanceImprovementPlanReasonId: Enums.ONE,
 				};
 				extendedTimeFrameData = {
 					isTimeFrameChanged: true,
@@ -382,9 +409,9 @@ export const PipDetails = (props: any) => {
 											className={'dropdown-button button-placeholder'}
 											text={
 												pipFormDetails?.extendTimeframes?.length
-													? pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 1
+													? getSelectedReasonLabelName() === Enums.ONE
 														? t('timeframeExtension')
-														: pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 2
+														: getSelectedReasonLabelName() === Enums.TWO
 														? t('changeOfPlan')
 														: '- Select -'
 													: '- Select -'
@@ -403,9 +430,7 @@ export const PipDetails = (props: any) => {
 																	<ListItem
 																		component='div'
 																		className={
-																			pipFormDetails?.extendTimeframes?.length &&
-																			pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId ===
-																				item?.performanceImprovementPlanReasonId
+																			getSelectedReasonLabelName() === item?.performanceImprovementPlanReasonId
 																				? 'active'
 																				: ''
 																		}
@@ -418,30 +443,6 @@ export const PipDetails = (props: any) => {
 														) : (
 															<></>
 														)}
-														{/* <ListItem
-															component='div'
-															className={
-																pipFormDetails?.extendTimeframes?.length &&
-																pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 1
-																	? 'active'
-																	: ''
-															}
-															onClick={() => handleReasonSelect(1)}
-														>
-															<Typography>Timeframe extension</Typography>
-														</ListItem>
-														<ListItem
-															component='div'
-															className={
-																pipFormDetails?.extendTimeframes?.length &&
-																pipFormDetails?.extendTimeframes[0]?.performanceImprovementPlanReasonId === 2
-																	? 'active'
-																	: ''
-															}
-															onClick={() => handleReasonSelect(2)}
-														>
-															<Typography>Change of Plan.</Typography>
-														</ListItem> */}
 													</List>
 												</Box>
 											</ClickAwayListener>

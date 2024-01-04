@@ -32,6 +32,7 @@ export const CreatePip = (props: any) => {
 		scrollTo,
 		timeFrameChangeReasonTypes,
 		checkPipNomineeExistApiCall,
+		showMsg,
 	} = props;
 	const { t } = useTranslation();
 
@@ -128,6 +129,7 @@ export const CreatePip = (props: any) => {
 								updatePipFormDetails={updatePipFormDetails}
 								allTaskList={allTaskList}
 								setAllTaskList={setAllTaskList}
+								showMsg={showMsg}
 							/>
 						) : (
 							<></>

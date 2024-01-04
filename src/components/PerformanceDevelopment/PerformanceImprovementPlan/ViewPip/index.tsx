@@ -38,8 +38,13 @@ import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { Enums } from '../../../../config/enums';
 import { PipViewTabs } from './PipViewTabs';
 import { getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
-import { useDispatch } from 'react-redux';
-import { getPIPDetailsForView, getPipComments, getReviewerDates } from '../../../../action/performanceImprovementPlan';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	getPIPDetailsForView,
+	getPipComments,
+	getReviewerDates,
+	setPipImprovementData,
+} from '../../../../action/performanceImprovementPlan';
 import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
@@ -61,10 +66,10 @@ export const ViewPip = (props: any) => {
 		setAllTaskList,
 		resolveStatusTypes,
 		timeFrameChangeReasonTypes,
+		showMsg,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const { enqueueSnackbar } = useSnackbar();
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -75,6 +80,7 @@ export const ViewPip = (props: any) => {
 	const [creatorDetailsVal, setCreatorDetailsVal] = useState<any>(null);
 	const [reviewerDetailsVal, setReviewerDetailsVal] = useState<any>([]);
 
+	const { pipImprovementData } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 	useEffect(() => {
 		if (
 			pipDetails?.distinctPerformanceImprovementPlanReviewers &&
@@ -134,7 +140,15 @@ export const ViewPip = (props: any) => {
 						: [];
 				if (updatedEntityList && updatedEntityList?.length) {
 					let defaultDate = updatedEntityList && updatedEntityList?.length ? updatedEntityList[0] : null;
-					getPipCommentsApiCall(defaultDate?.performanceImprovementPlanReviewDateId, pipViewDetails, updatedEntityList);
+					if (pipImprovementData?.reviewerId) {
+						getPipCommentsApiCall(pipImprovementData?.reviewerId, pipViewDetails, updatedEntityList, true);
+					} else {
+						getPipCommentsApiCall(
+							defaultDate?.performanceImprovementPlanReviewDateId,
+							pipViewDetails,
+							updatedEntityList
+						);
+					}
 				} else {
 					setReviewDates(null);
 					setPipDetails(pipViewDetails || null);
@@ -156,7 +170,12 @@ export const ViewPip = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const getPipCommentsApiCall = async (reviewersDateId: any, pipViewDetails: any, reviewDatesData: any) => {
+	const getPipCommentsApiCall = async (
+		reviewersDateId: any,
+		pipViewDetails: any,
+		reviewDatesData: any,
+		highlight = false
+	) => {
 		try {
 			const requestParam = `reviewersDateId=${reviewersDateId || Enums.ZERO}&pageIndex=${1}&pageSize=${
 				Enums.MAX_USER_SIZE
@@ -167,6 +186,12 @@ export const ViewPip = (props: any) => {
 				setReviewDates(reviewDatesData || null);
 				setPipDetails(pipViewDetails || null);
 				setLoader(false);
+				if (highlight) {
+					setSelect1on1Tab(Enums.TWO);
+					setTimeout(() => {
+						dispatch(setPipImprovementData(null));
+					}, 7000);
+				}
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
@@ -191,12 +216,6 @@ export const ViewPip = (props: any) => {
 	};
 	const handleResolveClick = () => {
 		setSelect1on1Tab(Enums.THREE);
-	};
-	const showMsg = (variant: any, messages: any) => {
-		enqueueSnackbar(messages || `Error occurred while fetching comments`, {
-			variant: variant || 'success',
-			autoHideDuration: 3000,
-		});
 	};
 	const getTimeFrameChangeReasonName = (timeFrame: any) => {
 		const reasonDetail =
@@ -276,8 +295,7 @@ export const ViewPip = (props: any) => {
 					) : (
 						<></>
 					)}
-					{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
-					pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
+					{pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission() ? (
 						<PopperMenu
 							className={'user-menu-btn'}
 							anchorEl={anchorEl}
@@ -289,18 +307,24 @@ export const ViewPip = (props: any) => {
 							{...props}
 							children={
 								<>
-									<ListItem
-										id='edit_pip_details'
-										onClick={(event: any) => {
-											handleClose();
-											handleEditPip(event, pipDetails, pipFormType, false);
-										}}
-									>
-										<ListItemAvatar>
-											<EditIcon />
-										</ListItemAvatar>
-										<ListItemText primary={t('editLabel')} />
-									</ListItem>
+									{pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
+									pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ||
+									pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
+										<ListItem
+											id='edit_pip_details'
+											onClick={(event: any) => {
+												handleClose();
+												handleEditPip(event, pipDetails, pipFormType, false);
+											}}
+										>
+											<ListItemAvatar>
+												<EditIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('editLabel')} />
+										</ListItem>
+									) : (
+										<></>
+									)}
 
 									<ListItem
 										id='delete_pip_details'

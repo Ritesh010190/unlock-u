@@ -71,7 +71,7 @@ import { Recognize } from '../components/Recognize';
 import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
-import { setPipImprovementId } from '../action/performanceImprovementPlan';
+import { setPipImprovementData } from '../action/performanceImprovementPlan';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -414,11 +414,14 @@ export default function AppRoutes(props) {
 					history.push(PERFORM);
 				} else if (urlType === 'perform-development') {
 					const pipId = urlItem[1] ? parseInt(urlItem[1]) : 0;
-
+					let pipData = {
+						pipId: pipId,
+						reviewerId: urlItem[2] || 0,
+						commentId: urlItem[3] || 0,
+					};
 					setTimeout(() => {
 						if (pipId) {
-							console.log(1, pipId);
-							store.dispatch(setPipImprovementId(pipId));
+							store.dispatch(setPipImprovementData(pipData));
 						}
 						//store.dispatch(currentDashboardTab(1));
 						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));
