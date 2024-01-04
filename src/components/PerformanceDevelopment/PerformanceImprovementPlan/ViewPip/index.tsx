@@ -232,7 +232,7 @@ export const ViewPip = (props: any) => {
 		highlight = false
 	) => {
 		try {
-			const requestParam = `reviewersDateId=${reviewersDateId || Enums.ZERO}&pageIndex=${1}&pageSize=${
+			const requestParam = `moduleDetailsId=${reviewersDateId || Enums.ZERO}&pageIndex=${1}&pageSize=${
 				Enums.MAX_USER_SIZE
 			}&moduleId=${3}`;
 			const response: any = await dispatch(getPipComments(requestParam));

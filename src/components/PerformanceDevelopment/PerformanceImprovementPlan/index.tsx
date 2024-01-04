@@ -151,6 +151,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const krLinkPopup = document.getElementById('krLinkPopup');
 		const taskLinkTextPopup = document.getElementById('taskLinkTextPopup');
 		const calenderDiv = document.getElementsByClassName('calender-control-popover');
+		const searchUserInner = document.getElementsByClassName('search-user-inner');
 		if (event?.target?.download) {
 			//
 		} else {
@@ -164,7 +165,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!taskCalenderPopup &&
 				!krLinkPopup &&
 				!taskLinkTextPopup &&
-				!calenderDiv.length
+				!calenderDiv.length &&
+				!searchUserInner.length
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0) {
