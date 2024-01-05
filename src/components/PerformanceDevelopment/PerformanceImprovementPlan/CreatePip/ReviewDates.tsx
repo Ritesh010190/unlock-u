@@ -231,7 +231,7 @@ export const ReviewDates = (props: any) => {
 								<Box className='set-timeline-area'>
 									<Box className='calender-date'>
 										<Box className='timeline-field'>
-											<Box className='calendar-btn'>
+											<Box className='calendar-btn helperText-bottom'>
 												<ReactDateRangePicker
 													type={'PipReviewDates'}
 													startDateValue={reviewDetail?.reviewDate || ''}
