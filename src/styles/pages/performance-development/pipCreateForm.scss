@@ -262,7 +262,8 @@
 				&.review-dates-field {
 					margin-bottom: 0;
 					.error-field {
-						top: calc(100% - 42px);
+						left: -20px;
+						top: calc(100% + 10px);
 						bottom: auto;
 					}
 				}
