@@ -585,7 +585,7 @@ export const ViewPip = (props: any) => {
 							</Box>
 						</Box>
 						<div ref={ref1}>
-							<LinkedFeedbackList {...props} />
+							<LinkedFeedbackList pipDetails={pipDetails} />
 							<AttachmentList pipFormType={pipFormType} loader={loader} pipDetails={pipDetails} showMsg={showMsg} />
 						</div>
 					</Box>

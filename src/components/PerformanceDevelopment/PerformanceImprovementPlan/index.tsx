@@ -15,6 +15,7 @@ import {
 	checkPipNomineeExist,
 	createPIPPlan,
 	deletePIPPlan,
+	getNomineeFeedbackList,
 	getOtherPipListingData,
 	getPipListingData,
 	getPipListingFilter,
@@ -95,6 +96,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [isExtendTimeFrameClicked, setIsExtendTimeFrameClicked] = useState<boolean>(false);
 	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [timeFrameChangeReasonTypes, settimeFrameChangeReasonTypes] = useState<any[]>([]);
+	const [selectedNomineeFeedbackList, setSelectedNomineeFeedbackList] = useState<any[]>([]);
 
 	useEffect(() => {
 		getResolveStatusAPICall();
@@ -256,6 +258,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 			} else if (keyName === 'timeFrameDates') {
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, ...value, timeFrameError: '' });
+			} else if (keyName === 'feedbackIds') {
+				setIsFormEdited(true);
+				setPIPFormDetails({ ...pipFormDetails, [keyName]: value });
 			} else {
 				if (keyName !== 'performanceImprovementPlanReviewDates') {
 					setIsFormEdited(true);
@@ -840,7 +845,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				historyExtendTimeframe: pipItem?.extendTimeframes || '',
 				areaOfImprovements: pipItem?.areaOfImprovements || '',
 				performanceImprovementPlanStatusId: pipItem?.performanceImprovementPlanStatusId || Enums.ONE,
-				feedbackIds: [],
+				feedbackIds: pipItem?.linkedFeedbacks?.length ? pipItem?.linkedFeedbacks.map((rec: any) => rec.feedbackId) : [],
 				performanceImprovementPlanReviewDates:
 					pipItem?.performanceImprovementPlanReviewDates?.map((item: any) => {
 						const data = { ...item };
@@ -860,6 +865,14 @@ export const PerformanceImprovementPlan = (props: any) => {
 				createdBy: pipItem?.createdBy,
 			};
 			// console.log(pipItem, pipFormType, defaultPipEditInfo);
+			setSelectedNomineeFeedbackList(
+				pipItem?.linkedFeedbacks?.length
+					? pipItem?.linkedFeedbacks.map((rec: any) => {
+							const data = { ...rec };
+							return data;
+					  })
+					: []
+			);
 			setAllTaskList(null);
 			setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
 			setPIPFormDetails(defaultPipEditInfo);
@@ -995,6 +1008,32 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 		return true;
 	};
+	const getNomineeFeedbackListAPICall = async (nomineeId = 0) => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(getNomineeFeedbackList(nomineeId));
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
+				updatePipFormDetails('feedbackIds', []);
+				setSelectedNomineeFeedbackList(response?.data?.entityList || []);
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				showMsg('error', messages || `Some error occurred`);
+				updatePipFormDetails('feedbackIds', []);
+				setSelectedNomineeFeedbackList([]);
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			showMsg('error', `Some error occurred`);
+			updatePipFormDetails('feedbackIds', []);
+			setSelectedNomineeFeedbackList([]);
+			setLoader(false);
+		}
+	};
+
 	return (
 		<>
 			{' '}
@@ -1094,6 +1133,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 										timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 										checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
 										showMsg={showMsg}
+										getNomineeFeedbackList={getNomineeFeedbackListAPICall}
+										selectedNomineeFeedbackList={selectedNomineeFeedbackList}
 									/>
 								</div>
 							) : (

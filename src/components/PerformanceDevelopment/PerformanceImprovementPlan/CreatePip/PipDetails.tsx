@@ -35,6 +35,8 @@ export const PipDetails = (props: any) => {
 		setLoader,
 		timeFrameChangeReasonTypes,
 		checkPipNomineeExistApiCall,
+		getNomineeFeedbackList,
+		selectedNomineeFeedbackList,
 	} = props;
 
 	const { t } = useTranslation();
@@ -50,7 +52,14 @@ export const PipDetails = (props: any) => {
 		reportingTo: false,
 	});
 	const [openReasonDropdown, setOpenReasonDropdown] = useState<Boolean>(false);
-	const [modalProps, setModalProps] = useState<any>({ open: false, details: null, message: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', details: null, message: '' });
+	const [modalFeedbackProps, setModalFeedbackProps] = useState<any>({
+		open: false,
+		details: null,
+		type: '',
+		message: '',
+		isCancel: false,
+	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
 
 	useEffect(() => {
@@ -189,18 +198,46 @@ export const PipDetails = (props: any) => {
 			});
 		}
 	};
-	const handleCloseModal = (e: any, type: any) => {
+	const handleCloseFeedbackModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalFeedbackProps?.type === 'NomineeFeedbackList') {
+				const { empId } = modalFeedbackProps?.details || {};
+				getNomineeFeedbackList(empId);
+			}
+		} else {
+			//
+		}
+		setModalFeedbackProps({ open: false, type: '', message: '', details: null, isCancel: false });
+	};
+	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps?.type === 'NomineeSearch') {
-				updatePipFormDetails('nomineeId', modalProps?.details);
+				const value = modalProps?.details || {};
+				const empId = value && value?.length ? value[0]?.employeeId : Enums.ZERO;
+				if (pipFormDetails?.feedbackIds?.length) {
+					setModalProps({ open: false, type: '', message: '', details: null });
+					setModalFeedbackProps({
+						open: true,
+						type: 'NomineeFeedbackList',
+						message: 'The Feedbacks linked to the old nominee have been removed.',
+						details: { empId },
+						isCancel: true,
+					});
+					updatePipFormDetails('nomineeId', modalProps?.details);
+				} else {
+					await getNomineeFeedbackList(empId);
+					updatePipFormDetails('nomineeId', modalProps?.details);
+					setModalProps({ open: false, type: '', message: '', details: null });
+				}
 			}
 		} else {
 			if (modalProps?.type === 'NomineeSearch') {
 				updatePipFormDetails('nomineeId', null);
 			}
+			setModalProps({ open: false, type: '', message: '', details: null });
 		}
-		setModalProps({ open: false, type: '', message: '', details: null });
 	};
 	const handleUserSelectionClick = async (value: any) => {
 		try {
@@ -209,7 +246,20 @@ export const PipDetails = (props: any) => {
 				const { isExist, message } = await checkPipNomineeExistApiCall(empId);
 				setLoader(false);
 				if (isExist) {
-					updatePipFormDetails('nomineeId', value);
+					if (pipFormDetails?.feedbackIds?.length) {
+						setModalFeedbackProps({
+							open: true,
+							type: 'NomineeFeedbackList',
+							message: 'The Feedbacks linked to the old nominee have been removed.',
+							details: null,
+							isCancel: true,
+						});
+						await getNomineeFeedbackList(empId);
+						updatePipFormDetails('nomineeId', value);
+					} else {
+						await getNomineeFeedbackList(empId);
+						updatePipFormDetails('nomineeId', value);
+					}
 				} else {
 					setModalProps({
 						open: true,
@@ -226,6 +276,9 @@ export const PipDetails = (props: any) => {
 		} catch (error) {
 			console.error(error);
 		}
+	};
+	const handleFeedbackSelection = (selectedFeedbackData: any) => {
+		updatePipFormDetails('feedbackIds', selectedFeedbackData);
 	};
 
 	return (
@@ -494,7 +547,12 @@ export const PipDetails = (props: any) => {
 				</Box>
 				<Box className='pip-details-right'>
 					<Box className='form-details-right'>
-						<LinkToFeedbackDropdown {...props} />
+						<LinkToFeedbackDropdown
+							selectedNomineeFeedbackList={selectedNomineeFeedbackList}
+							pipFormType={pipFormType}
+							pipFormDetails={pipFormDetails}
+							handleFeedbackSelection={handleFeedbackSelection}
+						/>
 						<UploadDocuments {...props} />
 					</Box>
 				</Box>
@@ -504,6 +562,14 @@ export const PipDetails = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+			{modalFeedbackProps?.open && (
+				<AlertDialog
+					message={modalFeedbackProps?.message || ''}
+					handleCloseModal={handleCloseFeedbackModal}
+					modalOpen={modalFeedbackProps.open}
+					isCancel={modalFeedbackProps.isCancel}
 				/>
 			)}
 		</>
