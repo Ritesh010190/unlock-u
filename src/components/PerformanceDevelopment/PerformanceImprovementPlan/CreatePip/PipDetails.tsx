@@ -241,7 +241,7 @@ export const PipDetails = (props: any) => {
 							disabled={pipFormType !== 'Add'}
 							isMulti={true}
 							customFilter={() => {}}
-							placeHolder={t('Search Nominee')}
+							placeHolder={t('searchColleagueToNominate')}
 							noOptionsMessage={<NoSearchRecord />}
 							showNoOptions={emptyRecords.reportingTo === true}
 							fetchAsyncData={true}
@@ -314,6 +314,7 @@ export const PipDetails = (props: any) => {
 								<Fragment>
 									<DocumentIcon />
 									{t('summaryLabel')}
+									<i style={{ color: 'red' }}>*</i>
 								</Fragment>
 							}
 							className='helperText-bottom'
