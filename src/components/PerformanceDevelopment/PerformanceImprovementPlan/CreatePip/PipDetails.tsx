@@ -294,7 +294,7 @@ export const PipDetails = (props: any) => {
 							disabled={pipFormType !== 'Add'}
 							isMulti={true}
 							customFilter={() => {}}
-							placeHolder={t('Search Nominee')}
+							placeHolder={t('searchColleagueToNominate')}
 							noOptionsMessage={<NoSearchRecord />}
 							showNoOptions={emptyRecords.reportingTo === true}
 							fetchAsyncData={true}
@@ -516,7 +516,7 @@ export const PipDetails = (props: any) => {
 						)}
 					</Box>
 
-					<Box className='pip-input-field review-dates-field helperText-bottom'>
+					<Box className='pip-input-field review-dates-field'>
 						<FormLabel id='pip-review-dates' component='legend'>
 							<CalendarIcon />
 							{t('reviewDates')}

@@ -1868,5 +1868,6 @@
 	"selectLabel":"-- Select --",
 	"feedbackReviewersNotes":"Initiator and reviewers can edit the feedback and add comments.",
 	"createPipButtonLabel":"Create Performance Improvement Plan",
-	"newComment":"New comment"
+	"newComment":"New comment",
+	"searchColleagueToNominate":"Search a colleague to nominate"
 }

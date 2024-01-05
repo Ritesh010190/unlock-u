@@ -262,7 +262,8 @@
 				&.review-dates-field {
 					margin-bottom: 0;
 					.error-field {
-						top: calc(100% - 42px);
+						left: -20px;
+						top: calc(100% + 10px);
 						bottom: auto;
 					}
 				}
@@ -337,15 +338,6 @@
 				}
 			}
 		}
-		.pip-welcome {
-			object {
-				margin-top: 50px;
-				margin-bottom: 0;
-			}
-			&.pip-no-permission {
-				margin-top: 100px;
-			}
-		}
 		.pip-improvements-area {
 			.error-field {
 				left: 0;
@@ -370,6 +362,15 @@
 				}
 			}
 		}
+	}
+}
+.pip-welcome {
+	object {
+		margin-top: 30px;
+		margin-bottom: 0;
+	}
+	&.pip-no-permission {
+		margin-top: 60px;
 	}
 }
 
