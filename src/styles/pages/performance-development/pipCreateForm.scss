@@ -337,15 +337,6 @@
 				}
 			}
 		}
-		.pip-welcome {
-			object {
-				margin-top: 50px;
-				margin-bottom: 0;
-			}
-			&.pip-no-permission {
-				margin-top: 100px;
-			}
-		}
 		.pip-improvements-area {
 			.error-field {
 				left: 0;
@@ -370,6 +361,15 @@
 				}
 			}
 		}
+	}
+}
+.pip-welcome {
+	object {
+		margin-top: 30px;
+		margin-bottom: 0;
+	}
+	&.pip-no-permission {
+		margin-top: 60px;
 	}
 }
 
