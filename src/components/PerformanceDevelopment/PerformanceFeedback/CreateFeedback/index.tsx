@@ -5,16 +5,19 @@ import { MainDrawer } from '../../../Admin/CommonComponent/MainDrawer';
 import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
 
 export const CreateFeedback: React.FC<any> = (props: any) => {
-	const { openFeedbackDrawer, setOpenFeedbackDrawer } = props;
+	const { feedbackFormType, loader, setLoader, pipFormEditDetails, openCreatePipForm, setOpenFeedbackDrawer } = props;
 
 	const { t } = useTranslation();
 	const handleFeedbackDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
-		setOpenFeedbackDrawer(false);
+		setOpenFeedbackDrawer({
+			open: false,
+			pipFormEditDetails: null,
+		});
 	};
 	return (
 		<MainDrawer
-			open={openFeedbackDrawer}
+			open={openCreatePipForm?.open}
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			headerTitle={<Typography variant='h2'>Feedback</Typography>}
 			rightCloseBtn={false}

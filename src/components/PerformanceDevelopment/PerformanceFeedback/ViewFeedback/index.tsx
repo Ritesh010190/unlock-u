@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Avatar,
@@ -16,7 +16,14 @@ import { BackArrow } from '../../../../config/svg/GlobalSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../../../config/svg/PersonalFeedbackSvg';
 import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
-import { CreatedDateIcon, DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
+import {
+	AlertInfoIcon,
+	CompletedDateIcon,
+	CreatedDateIcon,
+	DeleteIcon,
+	EditIcon,
+	ResolveIcon,
+} from '../../../../config/svg/CommonSvg';
 import { CalendarIcon, PipIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../../../Goals/Cfr/ReadMore';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -24,22 +31,94 @@ import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { FeedbackAttachmentList } from './FeedbackAttachmentList';
 import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { FeedbackViewTabs } from './FeedbackViewTabs';
+import { useDispatch } from 'react-redux';
+import { Enums } from '../../../../config/enums';
+import { getFeedbackDetailsForView } from '../../../../action/performanceImprovementPlan';
+import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import animatedTag from '../../../../images/tag_animation.svg';
 
 export const ViewFeedback = (props: any) => {
+	const {
+		backClicked,
+		feedbackFormType,
+		feedbackItem,
+		loader,
+		setLoader,
+		showMsg,
+		handleOneOnOneClick,
+		setIsFormEdited,
+		userDetails,
+		isUserHaveFeedbackEditPermission,
+		resolveStatusTypes,
+		handleDeletePip,
+	} = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
+
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [feedbackDetails, setFeedbackDetails] = useState<any>(null);
+	const [creatorDetailsVal, setCreatorDetailsVal] = useState<any>(null);
+	const [reviewerDetailsVal, setReviewerDetailsVal] = useState<any>([]);
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+
+	useEffect(() => {
+		if (feedbackDetails?.feedbackReviewerResponse && feedbackDetails?.feedbackReviewerResponse?.length) {
+			let feedbackReviewerResponse = [...feedbackDetails?.feedbackReviewerResponse];
+			const creatorDetails = feedbackDetails?.feedbackReviewerResponse[0];
+			feedbackReviewerResponse.shift();
+			setCreatorDetailsVal(creatorDetails);
+			setReviewerDetailsVal(feedbackReviewerResponse);
+		}
+	}, [feedbackDetails]);
+	useEffect(() => {
+		getFeedbackViewDetails(feedbackItem);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const getFeedbackViewDetails = async (feedbackItemDetails: any) => {
+		try {
+			if (feedbackItemDetails?.feedbackId) {
+				setLoader(true);
+				const requestParam = `${feedbackItemDetails?.feedbackId || Enums.ZERO}`;
+				const response: any = await dispatch(getFeedbackDetailsForView(requestParam));
+				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+					setFeedbackDetails(response?.data?.entity);
+					setLoader(false);
+					// getReviewerDatesAPICall(feedbackItemDetails?.feedbackId || Enums.ZERO, response?.data?.entity);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Error occurred while fetching personal development plan.`);
+					setFeedbackDetails(null);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
+	const handleResolveClick = () => {
+		setSelect1on1Tab(Enums.TWO);
+	};
+
+	console.log('feedbackDetails===>', feedbackDetails);
+
 	return (
 		<Box className='pip-view-mode'>
 			<Box className='pip-view-sub-head'>
 				<Box className='pip-view-sub-head-left'>
 					<Box className='back-to-main'>
-						<Typography variant='body2' onClick={() => props.backClicked(false)}>
+						<Typography variant='body2' onClick={() => backClicked(false)}>
 							<Link id='back-btn'>
 								<BackArrow /> {t('back')}
 							</Link>
@@ -47,13 +126,29 @@ export const ViewFeedback = (props: any) => {
 					</Box>
 					<Box className='user-info'>
 						<Box className='user-img'>
-							<Avatar className='avatar-default' key={`user-icon-`} src={''}>
-								DJ
-							</Avatar>
+							{feedbackDetails?.nomineeDetails ? (
+								<>
+									{feedbackDetails?.nomineeDetails?.imagePath ? (
+										<Avatar className='avatar-default' src={feedbackDetails?.nomineeDetails.imagePath} />
+									) : (
+										<Avatar className={'avatar-default'}>
+											{getUserName({
+												firstName: feedbackDetails?.nomineeDetails?.firstName || '',
+												lastName: feedbackDetails?.nomineeDetails?.lastName || '',
+												fullName: feedbackDetails?.nomineeDetails?.fullName || '',
+											})}
+										</Avatar>
+									)}
+								</>
+							) : (
+								<></>
+							)}
 						</Box>
 
 						<Box className='user-info-details'>
-							<Typography variant='h4'>Dennis James</Typography>
+							<Typography variant='h4'>{`${feedbackDetails?.nomineeDetails?.firstName || ''} ${
+								feedbackDetails?.nomineeDetails?.lastName || ''
+							}`}</Typography>
 						</Box>
 					</Box>
 				</Box>
@@ -62,9 +157,18 @@ export const ViewFeedback = (props: any) => {
 						className='btn-link-type1 font-weight-bold'
 						icon={<RequestOneOnOneIcon2 />}
 						text={t('requestOnetoOne')}
+						handleClick={(event: any) =>
+							handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
+						}
 					/>
-					<OKRButton className='btn-link-type1 font-weight-bold' icon={<RequestOneOnOneIcon2 />} text={t('resolve')} />
+					<OKRButton
+						className='btn-link-type1 font-weight-bold'
+						icon={<ResolveIcon />}
+						text={t('resolve')}
+						handleClick={handleResolveClick}
+					/>
 					<OKRButton className='btn-link-type1 font-weight-bold' icon={<PipIcon />} text={t('createPipButtonLabel')} />
+					{/* {isUserHaveFeedbackEditPermission() ? ( */}
 					<PopperMenu
 						className={'user-menu-btn'}
 						anchorEl={anchorEl}
@@ -82,7 +186,13 @@ export const ViewFeedback = (props: any) => {
 									</ListItemAvatar>
 									<ListItemText primary={t('editLabel')} />
 								</ListItem>
-								<ListItem id={`delete-user-`}>
+								<ListItem
+									id={`delete_feedback_details`}
+									onClick={(event: any) => {
+										handleClose();
+										handleDeletePip(event, feedbackDetails, feedbackFormType);
+									}}
+								>
 									<ListItemAvatar>
 										<DeleteIcon />
 									</ListItemAvatar>
@@ -91,39 +201,105 @@ export const ViewFeedback = (props: any) => {
 							</>
 						}
 					></PopperMenu>
+					{/* ) : (
+						<></>
+					)} */}
 				</Box>
 			</Box>
 			<Box className='pip-view-content'>
 				<Box className='pip-view-content-left'>
 					<Box className='full-rectangular-card pip-view-details'>
 						<Box className='pip-status'>
-							<Chip className='lagging-chip' label={'Active'} />
+							{/* <Chip className='lagging-chip' label={'Active'} /> */}
+							{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
+							{feedbackDetails?.feedbackStatusId === Enums.ONE ? (
+								<Chip className='draft-chip' label={feedbackDetails?.feedbackStatusName} />
+							) : feedbackDetails?.feedbackStatusId === Enums.TWO ? (
+								<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatusName} />
+							) : feedbackDetails?.feedbackStatusId === Enums.THREE ? (
+								<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatusName} />
+							) : feedbackDetails?.feedbackStatusId === Enums.FOUR ? (
+								<Box className='timeframe-animation'>
+									<AnimatedIcon
+										className=''
+										width='480'
+										type='image/svg+xml'
+										alt={t('globalSearchNoRecord')}
+										imagePath={animatedTag}
+									/>
+									<Chip className='on-track-chip' label={feedbackDetails?.feedbackStatusName} />
+								</Box>
+							) : feedbackDetails?.feedbackStatusId === Enums.FIVE ? (
+								<Chip className='at-risk-chip' label={feedbackDetails?.feedbackStatusName} />
+							) : (
+								<></>
+							)}
 						</Box>
-						<Typography variant='h4'>
-							Cultivating a Positive Workplace Culture: A Behavioral Improvement Plan
-						</Typography>
+						<Typography variant='h4'>{feedbackDetails?.title || ''}</Typography>
 						<Box className='feedback-date-range'>
 							<Tooltip title={t('createOnLabel')} arrow>
 								<Typography variant='h6'>
-									<CreatedDateIcon /> May 2, 2023
+									<CreatedDateIcon />{' '}
+									{feedbackDetails?.createdOn ? getMonthDateYearTime(feedbackDetails?.createdOn) : ''}
 								</Typography>
 							</Tooltip>
-							<Tooltip title={t('timeFrameText')} arrow classes={{ popper: 'tooltip-alert' }}>
+							<Tooltip
+								title={feedbackDetails?.isTimeFrameAlert ? t('timeFramePassed') : t('timeFrameText')}
+								arrow
+								classes={feedbackDetails?.isTimeFrameAlert ? { popper: 'tooltip-alert' } : {}}
+							>
+								<Typography variant='h6' className={feedbackDetails?.isTimeFrameAlert ? 'alert-field' : ''}>
+									{feedbackDetails?.isTimeFrameAlert ? (
+										<span className='alert-icon'>
+											<AlertInfoIcon />{' '}
+										</span>
+									) : (
+										<></>
+									)}
+
+									<CalendarIcon />
+									{feedbackDetails?.timeframeStartDate && feedbackDetails?.timeframeEndDate ? (
+										`${getMonthDateYearTime(feedbackDetails?.timeframeStartDate)} - ${getMonthDateYearTime(
+											feedbackDetails?.timeframeEndDate
+										)}`
+									) : (
+										<></>
+									)}
+								</Typography>
+							</Tooltip>
+							{feedbackDetails?.resolvedOn ? (
+								<Tooltip title={t('Resolved On')} arrow>
+									<Typography variant='h6'>
+										<CompletedDateIcon />
+										{feedbackDetails?.resolvedOn ? getMonthDateYearTime(feedbackDetails?.resolvedOn) : ''}
+									</Typography>
+								</Tooltip>
+							) : (
+								<></>
+							)}
+							{/* <Tooltip title={t('timeFrameText')} arrow classes={{ popper: 'tooltip-alert' }}>
 								<Typography variant='h6'>
 									<CalendarIcon /> Aug 15, 2023 - Sept 25, 2023
 								</Typography>
-							</Tooltip>
+							</Tooltip> */}
 						</Box>
-						<ReadMore
-							{...props}
-							text={
-								' is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.'
-							}
-							isHtmlContent={true}
-						/>
+						<ReadMore {...props} text={feedbackDetails?.summary || ''} isHtmlContent={true} />
 					</Box>
 					<div ref={ref}>
-						<FeedbackViewTabs />
+						<FeedbackViewTabs
+							feedbackDetails={feedbackDetails}
+							creatorDetailsVal={creatorDetailsVal}
+							reviewerDetailsVal={reviewerDetailsVal}
+							loader={loader}
+							setIsFormEdited={setIsFormEdited}
+							setLoader={setLoader}
+							showMsg={showMsg}
+							userDetails={userDetails}
+							resolveStatusTypes={resolveStatusTypes}
+							getFeedbackViewDetails={getFeedbackViewDetails}
+							select1on1Tab={select1on1Tab}
+							setSelect1on1Tab={setSelect1on1Tab}
+						/>
 					</div>
 				</Box>
 				<Box className='pip-view-content-right'>
@@ -134,16 +310,39 @@ export const ViewFeedback = (props: any) => {
 								<UserAvatarGroup
 									{...props}
 									contributorClassName={'contributor-details-popover'}
+									isButtonVisible={false}
+									handleAddUserClick={() => {}}
+									contributorDetailsType={true}
+									isOnHoverVisible={true}
+									loginUserAvatar={creatorDetailsVal}
+									contributorDetails={reviewerDetailsVal && reviewerDetailsVal?.length ? [...reviewerDetailsVal] : []}
+									isUserPlaceholder={true}
+									subTitle={' '}
+									helpText={' '}
+									max={5}
+									//isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+									//handleUserAvatarClick={handleUserAvatarClick}
+									isDisabled={true}
+									viewType='pipReviewers'
+								/>
+								{/* <UserAvatarGroup
+									{...props}
+									contributorClassName={'contributor-details-popover'}
 									isButtonVisible={true}
 									isOnHoverVisible={true}
 									assignedUserDetails={[]}
 									max={4}
-								/>
+								/> */}
 							</Box>
 						</Box>
 					</Box>
 					<div ref={ref1}>
-						<FeedbackAttachmentList {...props} />
+						<FeedbackAttachmentList
+							pipFormType={feedbackFormType}
+							loader={loader}
+							pipDetails={feedbackDetails}
+							showMsg={showMsg}
+						/>
 					</div>
 				</Box>
 			</Box>

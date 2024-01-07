@@ -8,8 +8,22 @@ import { FeedbackResolve } from './FeedbackResolve';
 import { FeedbackReviewersComment } from './FeedbackReviewersComment';
 
 export const FeedbackViewTabs = (props: any) => {
+	const {
+		feedbackDetails,
+		creatorDetailsVal,
+		reviewerDetailsVal,
+		loader,
+		setIsFormEdited,
+		setLoader,
+		showMsg,
+		userDetails,
+		resolveStatusTypes,
+		getFeedbackViewDetails,
+		select1on1Tab,
+		setSelect1on1Tab,
+	} = props;
 	const { t } = useTranslation();
-	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+
 	const handleTabChange = (event: any, newValue: number) => {
 		setSelect1on1Tab(newValue);
 	};
@@ -19,6 +33,7 @@ export const FeedbackViewTabs = (props: any) => {
 			'aria-controls': `user-tab-tabpanel-${index}`,
 		};
 	}
+
 	return (
 		<Box className='pip-view-tabs'>
 			<Box className='pip-view-tab-head'>
@@ -53,12 +68,30 @@ export const FeedbackViewTabs = (props: any) => {
 			<Box className='pip-view-tab-content'>
 				{select1on1Tab === Enums.ONE && (
 					<>
-						<FeedbackReviewersComment />
+						<FeedbackReviewersComment
+							loader={loader}
+							feedbackDetails={feedbackDetails}
+							creatorDetailsVal={creatorDetailsVal}
+							reviewerDetailsVal={reviewerDetailsVal}
+							setIsFormEdited={setIsFormEdited}
+							setLoader={setLoader}
+							showMsg={showMsg}
+							userDetails={userDetails}
+						/>
 					</>
 				)}
 				{select1on1Tab === Enums.TWO && (
 					<>
-						<FeedbackResolve {...props} />
+						<FeedbackResolve
+							setIsFormEdited={setIsFormEdited}
+							loader={loader}
+							setLoader={setLoader}
+							showMsg={showMsg}
+							resolveStatusTypes={resolveStatusTypes}
+							handleTabChange={handleTabChange}
+							feedbackDetails={feedbackDetails}
+							getFeedbackViewDetails={getFeedbackViewDetails}
+						/>
 					</>
 				)}
 			</Box>

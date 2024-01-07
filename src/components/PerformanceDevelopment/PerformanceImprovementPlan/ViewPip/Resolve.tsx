@@ -105,7 +105,7 @@ export const Resolve = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				showMsg('error', messages || `Personal development plan status updated successfully`);
+				showMsg('success', messages || `Personal development plan status updated successfully`);
 				setResolveStatusData(statusDataObj);
 				getPIPViewDetails(pipDetails);
 				// handleBackToListClick(pipFormType);
