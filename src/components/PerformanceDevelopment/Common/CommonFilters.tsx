@@ -191,7 +191,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 		<Box className='pip-header-right-actions'>
 			<Box className='range-selector-calender'>
 				<ReactDateRangePicker
-					type={'ContributorList'}
+					type={'PipDateRange'}
 					selectedCycleDetails={curCycleData || {}}
 					startDateValue={null}
 					endDateValue={null}
@@ -339,22 +339,24 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 				</Popper>
 			</Box>
 			<Box className='user-search'>
-				<TextField
-					className='search-text-field'
-					id='user-src-field'
-					placeholder={t('searchPeople')}
-					fullWidth
-					value={searchValue}
-					onChange={(e: any) => handleInputThrottled(e.target.value)}
-					onKeyDown={(e: any) => searchClicked(e)}
-					InputProps={{
-						startAdornment: (
-							<InputAdornment position='start'>
-								<SearchIcon />
-							</InputAdornment>
-						),
-					}}
-				/>
+				<Tooltip title={t('searchUserForPip')} arrow>
+					<TextField
+						className='search-text-field'
+						id='user-src-field'
+						placeholder={t('searchByNominee')}
+						fullWidth
+						value={searchValue}
+						onChange={(e: any) => handleInputThrottled(e.target.value)}
+						onKeyDown={(e: any) => searchClicked(e)}
+						InputProps={{
+							startAdornment: (
+								<InputAdornment position='start'>
+									<SearchIcon />
+								</InputAdornment>
+							),
+						}}
+					/>
+				</Tooltip>
 				{searchTextArray && (
 					<Box className='user-search-chip'>
 						<List>
