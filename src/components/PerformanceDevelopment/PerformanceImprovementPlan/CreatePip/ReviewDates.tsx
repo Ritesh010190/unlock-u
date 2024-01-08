@@ -192,7 +192,7 @@ export const ReviewDates = (props: any) => {
 							reviewDetail?.performanceImprovementPlanReviewers?.length
 								? reviewDetail?.performanceImprovementPlanReviewers?.map((item: any) => {
 										const data = { ...item };
-										data.employeeId = data.reviewerId;
+										data.employeeId = data?.reviewerId || data?.employeeId;
 										return data;
 								  })
 								: [];

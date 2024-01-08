@@ -154,7 +154,7 @@ export const UploadDocuments = (props: any) => {
 
 	return (
 		<>
-			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} />
+			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={false} />
 			<Box className='upload-documents pip-attachments-box'>
 				<FormLabel id='upload-document' component='legend' className='form-label'>
 					<DownloadIcon />
