@@ -60,6 +60,7 @@
 				}
 			}
 			&.pip-card-panel-skeleton {
+				cursor: default;
 				border: 1.4px solid rgba($color-border-tile, 0.3);
 				background: rgba($color-white, 0.3);
 				.MuiSkeleton-root {
