@@ -192,7 +192,7 @@ export const ReviewDates = (props: any) => {
 							reviewDetail?.performanceImprovementPlanReviewers?.length
 								? reviewDetail?.performanceImprovementPlanReviewers?.map((item: any) => {
 										const data = { ...item };
-										data.employeeId = data.reviewerId;
+										data.employeeId = data?.reviewerId || data?.employeeId;
 										return data;
 								  })
 								: [];
@@ -391,7 +391,7 @@ export const ReviewDates = (props: any) => {
 						handleSearchUserInputChange={handleSearchUserInputChange}
 						popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
 						customId={'role-card-src-field'}
-						isOwnerSearch={true}
+						isOwnerSearch={false}
 						globalSearchAPIWithTeam={globalSearchAPIForReviewers}
 						updatePage={updatePageForReviewers}
 						nomineeId={pipFormDetails?.nomineeId}

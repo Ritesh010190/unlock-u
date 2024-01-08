@@ -291,7 +291,7 @@ export const PipDetails = (props: any) => {
 							selectedOptions={pipFormDetails?.nomineeInfo || null}
 							optionsList={reportingToOptions}
 							onSelectOption={(value: any) => handleUserSelectionClick(value)}
-							disabled={pipFormType !== 'Add'}
+							disabled={pipFormType !== 'Add' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE}
 							isMulti={true}
 							customFilter={() => {}}
 							placeHolder={t('searchColleagueToNominate')}

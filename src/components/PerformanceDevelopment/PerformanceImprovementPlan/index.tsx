@@ -17,6 +17,7 @@ import {
 	deletePIPPlan,
 	getNomineeFeedbackList,
 	getOtherPipListingData,
+	getPIPDetailsForView,
 	getPipListingData,
 	getPipListingFilter,
 	getPlanReason,
@@ -151,6 +152,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const taskLinkTextPopup = document.getElementById('taskLinkTextPopup');
 		const calenderDiv = document.getElementsByClassName('calender-control-popover');
 		const searchUserInner = document.getElementsByClassName('search-user-inner');
+		const reviewersDetailsPopover = document.getElementsByClassName('reviewers-details-popover');
 		if (event?.target?.download) {
 			//
 		} else {
@@ -165,7 +167,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!krLinkPopup &&
 				!taskLinkTextPopup &&
 				!calenderDiv.length &&
-				!searchUserInner.length
+				!searchUserInner.length &&
+				!reviewersDetailsPopover.length
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0) {
@@ -573,10 +576,20 @@ export const PerformanceImprovementPlan = (props: any) => {
 					// 	'error',
 					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`
 					// );
-					setPIPFormDetails(defaultPIPFormDetails);
-					setLoader(false);
-					handleBackToListClick(formType);
-					window.scrollTo(0, 0);
+					if (status === Enums.ONE && response?.data?.entity) {
+						const pipItem: any = await getPIPViewDetails(response?.data?.entity);
+						handleEditPip({}, pipItem, formType, false);
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						console.log(messages);
+						showMsg('success', 'Draft saved successfully');
+					} else {
+						setPIPFormDetails(defaultPIPFormDetails);
+						setLoader(false);
+						handleBackToListClick(formType);
+						window.scrollTo(0, 0);
+					}
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
@@ -592,6 +605,30 @@ export const PerformanceImprovementPlan = (props: any) => {
 		} catch (error) {
 			console.error(error);
 			setLoader(false);
+		}
+	};
+	const getPIPViewDetails = async (performanceImprovementPlanId: any) => {
+		try {
+			if (performanceImprovementPlanId) {
+				// setLoader(true);
+				const requestParam = `${performanceImprovementPlanId || Enums.ZERO}`;
+				const response: any = await dispatch(getPIPDetailsForView(requestParam));
+				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+					setLoader(false);
+					return response?.data?.entity;
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Error occurred while fetching personal development plan.`);
+					setLoader(false);
+					return null;
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+			return null;
 		}
 	};
 	const handleClearPIPForm = (e: any) => {
