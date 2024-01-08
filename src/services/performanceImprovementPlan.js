@@ -18,7 +18,11 @@ import {
 	FEEDBACK_MY_LISTING,
 	NOMINEE_FEEDBACK_LIST,
 	FEEDBACK_VIEW_PIP_PLAN,
+	FEEDBACK_OTHERS_LISTING,
+	FEEDBACK_CATEGORY,
 	FEEDBACK_STATUS,
+	FEEDBACK_TYPE,
+	POST_FEEDBACK,
 	FEEDBACK_RESOLVE_STATUS,
 	FEEDBACK_CREATE_FEEDBACK_PLAN,
 } from '../config/api-url';
@@ -26,7 +30,7 @@ import {
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
 export const createPIPPlanAPI = (data) => postRequest(`${PIP_CREATE_PIP_PLAN}`, data);
 export const updatePIPPlanAPI = (data) => putRequest(`${PIP_CREATE_PIP_PLAN}`, data);
-export const uploadPIPDocumentAPI = (data) => postRequest(`${UPLOAD_CONVERSATION_FILES}?type=4`, data);
+export const uploadPIPDocumentAPI = (data, type) => postRequest(`${UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
 export const getPIPListing = (data) => postRequest(`${PIP_MY_LISTING}`, data);
 export const getOtherPIPListing = (data) => postRequest(`${PIP_OTHERS_LISTING}`, data);
 export const getPIPDetailsForViewAPI = (data) => getRequest(`${PIP_VIEW_PIP_PLAN}/${data}`, data);
@@ -46,6 +50,12 @@ export const getPipAlertApi = (data) => getRequest(`${PIP_ALERT}`, data);
 export const getNomineeFeedbackListAPI = (data) => getRequest(`${NOMINEE_FEEDBACK_LIST}/${data}`, data);
 export const getFeedbackListing = (data) => postRequest(`${FEEDBACK_MY_LISTING}`, data);
 export const getFeedbackDetailsForViewAPI = (data) => getRequest(`${FEEDBACK_VIEW_PIP_PLAN}/${data}`, data);
+export const getOtherFeedbackListing = (data) => postRequest(`${FEEDBACK_OTHERS_LISTING}`, data);
+export const getFeedbackCategory = (data) => getRequest(`${FEEDBACK_CATEGORY}?${data}`, data);
+export const getFeedbackStatus = (data) => getRequest(`${FEEDBACK_STATUS}?${data}`, data);
+export const getFeedbackType = (data) => getRequest(`${FEEDBACK_TYPE}?${data}`, data);
+export const postFeedbackAPI = (data) => postRequest(`${POST_FEEDBACK}`, data);
+export const putFeedbackAPI = (data) => putRequest(`${POST_FEEDBACK}`, data);
 export const getFeedbackStatusDetailsAPI = (data) => getRequest(`${FEEDBACK_STATUS}`, data);
 export const feedbackResolveStatusAPI = (data) => putRequest(`${FEEDBACK_RESOLVE_STATUS}`, data);
 export const deleteFeedbackPlanAPI = (data) => deleteRequest(`${FEEDBACK_CREATE_FEEDBACK_PLAN}?${data}`, data);

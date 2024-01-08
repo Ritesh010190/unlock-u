@@ -49,6 +49,7 @@ export const ViewFeedback = (props: any) => {
 		userDetails,
 		isUserHaveFeedbackEditPermission,
 		resolveStatusTypes,
+		handleDeletePip,
 		handleDeleteFeedback,
 		handleEditFeedback,
 	} = props;

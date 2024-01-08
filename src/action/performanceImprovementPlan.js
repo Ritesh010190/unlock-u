@@ -19,6 +19,12 @@ import {
 	getFeedbackListing,
 	getNomineeFeedbackListAPI,
 	getFeedbackDetailsForViewAPI,
+	getOtherFeedbackListing,
+	getFeedbackCategory,
+	getFeedbackStatus,
+	getFeedbackType,
+	postFeedbackAPI,
+	putFeedbackAPI,
 	getFeedbackStatusDetailsAPI,
 	feedbackResolveStatusAPI,
 	deleteFeedbackPlanAPI,
@@ -63,9 +69,9 @@ export const getOtherPipListingData = (data) => {
 	};
 };
 
-export const uploadPIPDocument = (data) => {
+export const uploadPIPDocument = (data, type) => {
 	return () => {
-		return uploadPIPDocumentAPI(data);
+		return uploadPIPDocumentAPI(data, type);
 	};
 };
 
@@ -136,6 +142,11 @@ const fetchPipFilterFailed = (error) => ({
 	type: GET_PIP_LISTING_FILTER_FAILED,
 	error,
 });
+export const getOtherFeedbackListingData = (data) => {
+	return () => {
+		return getOtherFeedbackListing(data);
+	};
+};
 export const getPipListingFilter = (data) => {
 	return (dispatch) => {
 		dispatch(fetchPipFilterPending());
@@ -176,7 +187,32 @@ export const getFeedbackListingData = (data) => {
 		return getFeedbackListing(data);
 	};
 };
+export const getFeedbackCategoryData = (data) => {
+	return () => {
+		return getFeedbackCategory(data);
+	};
+};
+export const getFeedbackStatusData = (data) => {
+	return () => {
+		return getFeedbackStatus(data);
+	};
+};
+export const getFeedbackTypeData = (data) => {
+	return () => {
+		return getFeedbackType(data);
+	};
+};
 
+export const postFeedback = (data) => {
+	return () => {
+		return postFeedbackAPI(data);
+	};
+};
+export const putFeedback = (data) => {
+	return () => {
+		return putFeedbackAPI(data);
+	};
+};
 export const reloadFeedbackList = (reload = false) => {
 	return {
 		type: RELOAD_FEEDBACK_LIST,

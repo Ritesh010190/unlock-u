@@ -3,17 +3,158 @@ import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../../Admin/CommonComponent/MainDrawer';
 import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
+import { Enums } from '../../../../config/enums';
+import { formatFeedbackDate } from '../../../../config/utils';
+import { postFeedback, putFeedback, reloadFeedbackList } from '../../../../action/performanceImprovementPlan';
+import { useDispatch } from 'react-redux';
 
 export const CreateFeedback: React.FC<any> = (props: any) => {
-	const { feedbackFormType, loader, setLoader, pipFormEditDetails, openCreatePipForm, setOpenFeedbackDrawer } = props;
+	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 
+	const defaultFeedbackFormDetails = {
+		nomineeId: Enums.ZERO,
+		title: '',
+		summary: '',
+		timeframeStartDate: '',
+		timeframeEndDate: '',
+		areaOfImprovements: '',
+		performanceImprovementPlanStatusId: Enums.ONE, // Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5
+		feedbackIds: [], // [1, 2]
+		performanceImprovementPlanReviewDates: [],
+		documents: [],
+		tasks: [],
+	};
+	const [feedbackFormDetails, setFeedbackFormDetails] = useState<any>(defaultFeedbackFormDetails);
+	useEffect(() => {
+		if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
+			console.log(openCreatePipForm);
+			let formData: any = { ...openCreatePipForm.feedbackFormEditDetails };
+			formData.timeFrame = {
+				start: openCreatePipForm.feedbackFormEditDetails.timeframeStartDate,
+				end: openCreatePipForm.feedbackFormEditDetails.timeframeEndDate,
+			};
+
+			formData.performanceImprovementPlanReviewDates = [
+				{
+					performanceImprovementPlanReviewers: openCreatePipForm.feedbackFormEditDetails.feedbackReviewerResponse,
+					reviewerIds: openCreatePipForm.feedbackFormEditDetails.feedbackReviewerResponse.map(
+						(item: any) => item.reviewerId
+					),
+				},
+			];
+			formData.nomineeId = openCreatePipForm.feedbackFormEditDetails.nomineeDetails
+				? openCreatePipForm.feedbackFormEditDetails.nomineeDetails?.employeeId
+				: Enums.ZERO;
+			formData.nomineeError = '';
+			formData.nomineeDetails = openCreatePipForm?.feedbackFormEditDetails?.nomineeDetails
+				? [
+						{
+							...openCreatePipForm?.feedbackFormEditDetails?.nomineeDetails,
+							label: openCreatePipForm?.feedbackFormEditDetails?.nomineeDetails.fullName,
+						},
+				  ]
+				: null;
+			formData.feedbackType = {
+				name: openCreatePipForm.feedbackFormEditDetails.feedbackType,
+				feedbackTypeId: openCreatePipForm.feedbackFormEditDetails.feedbackTypeId,
+			};
+			formData.feedbackCategory = {
+				name: openCreatePipForm.feedbackFormEditDetails.feedbackCategory,
+				feedbackCategoryId: openCreatePipForm.feedbackFormEditDetails.feedbackCategoryId,
+			};
+			setFeedbackFormDetails(formData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [openCreatePipForm]);
 	const { t } = useTranslation();
 	const handleFeedbackDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
-		setOpenFeedbackDrawer({
-			open: false,
-			pipFormEditDetails: null,
-		});
+
+		if (type === 'save') {
+			let postData: any = {
+				nomineeId: feedbackFormDetails.nomineeId,
+				feedbackTypeId: feedbackFormDetails.feedbackType?.feedbackTypeId,
+				feedbackCategoryId: feedbackFormDetails.feedbackCategory?.feedbackCategoryId,
+				title: feedbackFormDetails.title,
+				summary: feedbackFormDetails.summary,
+				timeframeStartDate: feedbackFormDetails?.timeFrame?.start?._d
+					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.start?._d)
+					: '',
+				timeframeEndDate: feedbackFormDetails?.timeFrame?.end?._d
+					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.end?._d)
+					: '',
+				reviewerIds: [],
+			};
+			if (feedbackFormDetails?.performanceImprovementPlanReviewDates.length > 0) {
+				postData.reviewerIds = feedbackFormDetails?.performanceImprovementPlanReviewDates[0].reviewerIds;
+			}
+			if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
+				postData.feedbackId = feedbackFormDetails.feedbackId;
+			}
+			saveFeedback(postData);
+		} else {
+			if (isFormEdited === true) {
+			}
+			setOpenFeedbackDrawer({
+				open: false,
+				feedbackFormEditDetails: null,
+				type: 'Add',
+			});
+		}
+	};
+	const dispatch = useDispatch();
+	const saveFeedback = async (payload: any) => {
+		let resp: any = null;
+		if (payload.feedbackId) {
+			resp = await dispatch(putFeedback(payload));
+		} else {
+			resp = await dispatch(postFeedback(payload));
+		}
+		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+			dispatch(reloadFeedbackList(true));
+
+			setOpenFeedbackDrawer({
+				open: false,
+				feedbackFormEditDetails: null,
+				type: 'Add',
+			});
+		}
+	};
+
+	const updateFeedbackFormDetails = (keyName: string, value: any) => {
+		try {
+			if (keyName === 'nomineeId') {
+				const nomineeDetails = {
+					nomineeId: value ? value[0]?.employeeId : Enums.ZERO,
+					nomineeDetails: value || null,
+					nomineeError: '',
+				};
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, ...nomineeDetails });
+			} else if (keyName === 'timeFrameDates') {
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, ...value, timeFrameError: '' });
+			} else if (keyName === 'feedbackIds') {
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
+			} else {
+				if (keyName !== 'performanceImprovementPlanReviewDates') {
+					setIsFormEdited(true);
+				}
+				const errorObj =
+					keyName === 'title'
+						? { titleError: '' }
+						: keyName === 'summary'
+						? { summaryError: '' }
+						: keyName === 'areaOfImprovements'
+						? { areaOfImprovementsError: '' }
+						: {};
+				setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
+			}
+		} catch (error) {
+			console.error(error);
+		}
 	};
 	return (
 		<MainDrawer
@@ -26,7 +167,12 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			saveButtonText={t('saveBtn')}
 			children={
 				<Box className='drawer-inner-content'>
-					<CreateFeedbackDrawer />
+					<CreateFeedbackDrawer
+						{...props}
+						feedbackFormDetails={feedbackFormDetails}
+						updateFeedbackFormDetails={updateFeedbackFormDetails}
+						feedbackFormType={openCreatePipForm.type}
+					/>
 				</Box>
 			}
 			handleDrawerClose={(event: any) => handleFeedbackDrawerClose(event, 'close')}
