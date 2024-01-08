@@ -1861,5 +1861,10 @@
 	"reviewersNoteText":"Reviewers may change for each review, and both the initiator and reviewers can edit the performance improvement plan and add comments.",
 	"resetDates":"Reset Dates",
 	"newComment":"New comment",
-	"searchColleagueToNominate":"Search a colleague to nominate"
+	"searchColleagueToNominate":"Search a colleague to nominate",
+	"searchByNominee":"Search by nominee",
+	"searchUserForPip":"Search user nominated for Improvement Plan",
+	"totalComments":"Total comments",
+	"attachedFiles":"Attached files",
+	"PipListDateRangeText":"View plans where timeline falls in the selected date range"
 }
