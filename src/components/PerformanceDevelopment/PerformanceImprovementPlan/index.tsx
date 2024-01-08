@@ -261,9 +261,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, ...value, timeFrameError: '' });
 			} else {
-				if (keyName !== 'performanceImprovementPlanReviewDates') {
-					setIsFormEdited(true);
-				}
+				// if (keyName !== 'performanceImprovementPlanReviewDates') {
+				// 	setIsFormEdited(true);
+				// }
+				setIsFormEdited(true);
 				const errorObj =
 					keyName === 'title'
 						? { titleError: '' }
@@ -580,6 +581,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 						console.log(messages);
 						showMsg('success', 'Draft saved successfully');
+						setIsFormEdited(false);
 					} else {
 						setPIPFormDetails(defaultPIPFormDetails);
 						setLoader(false);
