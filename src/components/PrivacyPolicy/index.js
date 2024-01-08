@@ -20,8 +20,8 @@ export default function PrivacyPolicy() {
 						Infopro Learning, Inc. ("Infopro", "we", "our", or "us"), doing business as Unlock, is committed to
 						protecting your privacy. This Privacy Policy governs the manner in which we collect, use, maintain, and
 						disclose information collected from users (each, a "User") of the website{' '}
-						<a target='_blank' rel='noopener noreferrer' href='https://unlockokr.com/'>
-							www.unlockokr.com
+						<a target='_blank' rel='noopener noreferrer' href='https://www.unlocku.com/'>
+							www.unlocku.com
 						</a>{' '}
 						(the "Site") and all products and services, including the Unlock:U SaaS platform (the "Services").
 					</Typography>
@@ -85,7 +85,7 @@ export default function PrivacyPolicy() {
 						receive it. Although we make every effort to ensure the security of User information, it's important to note
 						that no electronic or email transmission or digital storage mechanism is ever fully secure or error-free. If
 						you have any questions about security on our website or application, you can contact us at
-						<a href='mailto:support@unlockokr.com'> support@unlockokr.com</a>.
+						<a href='mailto:support@unlocku.com'> support@unlocku.com</a>.
 					</Typography>
 					<Typography>
 						To learn more about current practices and policies regarding security, confidentiality, backups, and client
@@ -247,7 +247,7 @@ export default function PrivacyPolicy() {
 						Infopro Learning, Inc.
 						<br /> 103 Morgan Lane, Suite # 102, <br />
 						Plainsboro, NJ 08536.
-						<br /> <a href='mailto:support@unlockokr.com'> support@unlockokr.com</a>
+						<br /> <a href='mailto:support@unlocku.com'> support@unlocku.com</a>
 					</Typography>
 					<Typography variant='h3'>Policy on Information Collected from Children</Typography>
 					<Typography>
@@ -255,7 +255,7 @@ export default function PrivacyPolicy() {
 						under 16 submits personal information to us and we learn that the personal information is the information of
 						a child under 16, we will attempt to delete the information as soon as possible. If you believe that we
 						might have any personal information from a child under 16, please contact us at:
-						<a href='mailto:support@unlockokr.com'> support@unlockokr.com</a>
+						<a href='mailto:support@unlocku.com'> support@unlocku.com</a>
 					</Typography>
 				</Box>
 			</Box>

@@ -250,7 +250,7 @@ export const UserAssessmentForm = (props: any) => {
 				<>
 					<Box className='user-assessment-notes-txt'>
 						<Typography variant='subtitle2'>
-							Note: You can modify your responses multiple times before submitting.
+							{t('note')} {t('prsResponseModifyNote')}
 						</Typography>
 					</Box>
 					<Box className='user-assessment-action'>

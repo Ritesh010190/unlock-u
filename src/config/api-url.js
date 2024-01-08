@@ -517,3 +517,23 @@ export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/S
 export const PERFORMANCE_SNAPSHOT_ENGAGEMENT = `${UserManagement}/PerformanceSnapshot/Engagement`;
 export const PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS = `${UserManagement}/PerformanceSnapshot/PerformanceSnapshotDetails`;
 export const PERFORMANCE_SNAPSHOT_PROCESS = `${UserManagement}/PerformanceSnapshot/PerformanceSnapshotScore`;
+
+/**
+ * User PIP API Endpoint
+ */
+export const PIP_NOMINEE_SEARCH = `${OkrUserManagement}/users/NomineeSearch`;
+export const PIP_CREATE_PIP_PLAN = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan`;
+export const PIP_LISTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan`;
+export const PIP_MY_LISTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/GetMyPerformanceImprovementPlanList`;
+export const PIP_OTHERS_LISTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/GetOtherPerformanceImprovementPlanList`;
+export const PIP_VIEW_PIP_PLAN = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/Details`;
+export const PIP_SAVE_COMMENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/Comments`;
+export const PIP_DELETE_COMMENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/DeleteComments`;
+export const PIP_GET_COMMENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/GetComments`;
+export const PIP_GET_REVIEWER_DATE = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/ReviewersDate`;
+export const PIP_RESOLVE_STATUS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/ResolveStatus`;
+export const PIP_RESOLVE_PLAN_STATUS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanStatus`;
+export const PIP_PLAN_REASON = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanReason`;
+export const PIP_CHECK_NOMINEE_EXISTS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/IsNomineeExists`;
+export const PIP_ALERT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/RedDotAlert`;
+

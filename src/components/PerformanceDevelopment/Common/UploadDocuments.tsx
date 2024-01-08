@@ -1,0 +1,250 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Box, FormLabel, Link, List, ListItem, ListItemText, Typography } from '@material-ui/core';
+import { DeleteIcon, DownloadIcon } from '../../../config/svg/CommonSvg';
+import UploadIcon from '../../../images/upload-img-new.svg';
+import '../../../styles/pages/performance-development/upload-documents.scss';
+import { OKRButton } from '../../Common/OKRButton';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import { useDispatch } from 'react-redux';
+import { uploadPIPDocument } from '../../../action/performanceImprovementPlan';
+import { Enums } from '../../../config/enums';
+import { useSnackbar } from 'notistack';
+
+export const UploadDocuments = (props: any) => {
+	const { loader, setLoader, updatePipFormDetails, pipFormDetails } = props;
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
+
+	const [uploadFileData, setUploadFileData] = useState<any>(pipFormDetails?.documents || []);
+	const inputFileRef = useRef<HTMLInputElement>(null);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: null });
+	const preventDefault = (event: any) => event.preventDefault();
+
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+
+	/**
+	 * handle upload browse File
+	 */
+	const uploadFile = (e: any) => {
+		if (inputFileRef) {
+			inputFileRef?.current?.click();
+		}
+	};
+
+	/**
+	 * handle Upload Bulk Team API response
+	 */
+	const validateBulkTeam = async (file: any) => {
+		try {
+			const formData = new FormData();
+			formData.append('UploadFiles', file.filePath);
+			formData.append('featureListType', '2');
+
+			setLoader(true);
+			const response: any = await dispatch(uploadPIPDocument(formData));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const s3Url = response?.data?.entity || '';
+				const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
+				const uploadedFiles = [
+					...uploadFileData,
+					{
+						filePath: s3Url,
+						uploadFileName: file.uploadFileName,
+						storageFileName: storageFileName || file.uploadFileName,
+					},
+				];
+				setLoader(false);
+				setUploadFileData(uploadedFiles);
+				updatePipFormDetails('documents', uploadedFiles);
+				// const responseAPI = response.data.messageList;
+				// const keys = Object.keys(responseAPI);
+				// const messages = keys.map((item) => responseAPI[item]);
+				// showApiMsgs(`${messages} `, 'success');
+			} else if (response?.data?.status === 400 || response?.data?.errors?.status === 400) {
+				const responseAPI = response?.data?.messageList || response?.data?.errors?.UploadFiles || {};
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				showApiMsgs(`${messages} `, 'error');
+				setLoader(false);
+			}
+		} catch (error) {
+			showApiMsgs(`An error occurred`, 'error');
+			setLoader(false);
+		}
+	};
+
+	/**
+	 * handle uploaded browse file
+	 */
+	const handleFileChange = async (e: any) => {
+		const file = e.target.files[0];
+		e.target.value = '';
+		const fSize = file.size;
+		const size = Math.round(fSize / 1024);
+		// const fileType = file.type;
+		if (size <= 5000) {
+			// console.log('FileDetails ==> ', size, fileType);
+			const fileObj = { filePath: file, uploadFileName: file.name };
+			validateBulkTeam(fileObj);
+		} else {
+			showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
+		}
+	};
+	/**
+	 * handle delete file
+	 */
+	const removeFile = (selectedFile: any) => {
+		let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
+		updatedUploadFileData = updatedUploadFileData?.filter(
+			(rec: any, index: number) => index !== selectedFile?.fileIndex
+		);
+		setUploadFileData(updatedUploadFileData);
+		updatePipFormDetails('documents', updatedUploadFileData);
+	};
+	const handleUploadedFileDownload = async (e: any, file: any) => {
+		try {
+			const s3Url = file?.filePath || '';
+			if (s3Url) {
+				const response = await fetch(s3Url);
+				const blob = await response.blob();
+
+				// Create a link element and simulate a click to trigger the download
+				const link = document.createElement('a');
+				link.href = window.URL.createObjectURL(blob);
+				link.download = file?.uploadFileName || 'performance-improvement-development'; // Set the desired file name
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			} else {
+				showApiMsgs(`An error occurred`, 'error');
+			}
+		} catch (error) {
+			showApiMsgs(`An error occurred`, 'error');
+			// Handle error accordingly
+		}
+	};
+	const handleUploadedFileDeletion = (e: any, file: any) => {
+		setModalProps({
+			open: true,
+			module: 'delete',
+			type: 'deleteFile',
+			details: { ...file },
+			message: t('UsersBulkUploadDeleteFile'),
+		});
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'deleteFile') {
+				const { details } = modalProps;
+				if (details) {
+					removeFile(details);
+				}
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', module: '', details: null });
+	};
+
+	return (
+		<>
+			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={false} />
+			<Box className='upload-documents pip-attachments-box'>
+				<FormLabel id='upload-document' component='legend' className='form-label'>
+					<DownloadIcon />
+					{t('uploadDocuments')}
+				</FormLabel>
+				<Box
+					className='upload-file'
+					onClick={(event: any) => {
+						uploadFile(event);
+					}}
+				>
+					<Box className='upload-file-inner'>
+						<img src={UploadIcon} alt='Upload File' className='upload-img' />
+						<Box className='upload-right'>
+							<Typography variant='h5'>
+								{t('uploadText')}
+								<Link id={'browse-btn'} href='#' onClick={preventDefault}>
+									{t('UsersBulkUploadBrowseFile')}
+								</Link>
+							</Typography>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='file-des'>
+					<Typography variant='h6'>
+						Only .doc, .zip, .ppt, .pdf files are allowed Individual file upload size limit 5 MB
+					</Typography>
+				</Box>
+				<Box className='pip-attachments-list'>
+					<List>
+						{uploadFileData && uploadFileData?.length ? (
+							uploadFileData?.map((file: any, index: number) => {
+								return (
+									<ListItem>
+										<span className='count'>{index + 1}</span>
+										<Box className='file-name'>
+											<Typography>{file?.uploadFileName}</Typography>
+											<Box className='attachment-action'>
+												<OKRButton
+													icon={<DownloadIcon />}
+													title={t('Download')}
+													handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
+													className='btn'
+												/>
+												<OKRButton
+													icon={<DeleteIcon />}
+													title={t('Delete')}
+													handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
+													className='btn'
+												/>
+											</Box>
+										</Box>
+									</ListItem>
+								);
+							})
+						) : (
+							<></>
+						)}
+						{/* <ListItem>
+							<span className='count'>1</span>
+							<Box className='file-name'>
+								<Typography>Infopro_learning_sales.pptx</Typography>
+								<Box className='action-btn'>
+									<OKRButton icon={<DownloadIcon />} className='editIcon' />
+									<OKRButton icon={<DeleteIcon />} handleClick={handleUploadedFileDeletion} className='editIcon' />
+								</Box>
+							</Box>
+						</ListItem>
+						<ListItem>
+							<span className='count'>2</span>
+							<Box className='file-name'>
+								<Typography>Infopro_learning_sales.pptx</Typography>
+								<Box className='action-btn'>
+									<OKRButton icon={<DownloadIcon />} className='editIcon' />
+									<OKRButton icon={<DeleteIcon />} className='editIcon' />
+								</Box>
+							</Box>
+						</ListItem> */}
+					</List>
+				</Box>
+			</Box>
+
+			{modalProps.open && (
+				<DialogComponent
+					module='information'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
+	);
+};

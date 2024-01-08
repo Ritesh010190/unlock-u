@@ -113,6 +113,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		isVisibleOnlyFinalIfFinalCompleted: false,
 		isVisibleThreeSixtyCompleted: true,
 		scoreCalculatedUponRadio: 5,
+		scoreCalculatedUponText: '',
 		scoreCalculatedUpon: 5,
 		isFinalCommentMandatory: false,
 	};
@@ -137,7 +138,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [minDateValue, setMinDateValue] = useState<any>(null);
 	const [completeByMinDateValue, setCompleteByMinDateValue] = useState<any>(new Date());
 	const [competencyRatingFormError, setCompetencyRatingFormError] = useState<any>(staticErrorObj);
-	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '', type: '' });
 	const [excludedUseList, setExcludedUseList] = useState<any>(staticData);
 	const [isAssessmentVisibilitySettingSelected, setIsAssessmentVisibilitySettingSelected] = useState<boolean>(false);
 	const [minDateValueForAssessmentInputs, setMinDateValueForAssessmentInputs] = useState<any>(new Date());
@@ -364,6 +365,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					setLoader(false);
 					setPerformanceFormData({
 						...staticPerformDataObj,
+						scoreCalculatedUponRadio: 5,
+						scoreCalculatedUpon: 5,
+						scoreCalculatedUponText: 5,
 						excludedUsersList: records || [],
 						excludedEmployeeId: records && records.length > 0 ? records.map((item: any) => item.employeeId) : [],
 					});
@@ -374,13 +378,27 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					setIsDraftCreated(false);
 				} else {
 					setLoader(false);
-					setPerformanceFormData({ ...staticPerformDataObj, excludedUsersList: [], excludedEmployeeId: [] });
+					setPerformanceFormData({
+						...staticPerformDataObj,
+						scoreCalculatedUponRadio: 5,
+						scoreCalculatedUpon: 5,
+						scoreCalculatedUponText: 5,
+						excludedUsersList: [],
+						excludedEmployeeId: [],
+					});
 					setExcludedUseList(staticData);
 					setIsDraftCreated(false);
 				}
 			} else {
 				setLoader(false);
-				setPerformanceFormData({ ...staticPerformDataObj, excludedUsersList: [], excludedEmployeeId: [] });
+				setPerformanceFormData({
+					...staticPerformDataObj,
+					scoreCalculatedUponRadio: 5,
+					scoreCalculatedUpon: 5,
+					scoreCalculatedUponText: 5,
+					excludedUsersList: [],
+					excludedEmployeeId: [],
+				});
 				setExcludedUseList(staticData);
 				setIsDraftCreated(false);
 			}
@@ -392,7 +410,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	const handleRatingInputStreamsCheckClick = (e: any, name: any, checked: any) => {
 		e.preventDefault();
-		if (type === 'Add' || type === 'Clone' || (type === 'Edit' && editableDetails?.status === Enums.ONE)) {
+		if (
+			type === 'Add' ||
+			type === 'Clone' ||
+			(type === 'Edit' && (editableDetails?.status === Enums.ONE || editableDetails?.status === Enums.FOUR))
+		) {
 			const totalValue = 100;
 			let count = 0;
 			let updatedData = { ...performanceFormData, [name]: checked };
@@ -570,6 +592,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			isVisibleOnlyFinalIfFinalCompleted: cycleDetails?.isVisibleOnlyFinalIfFinalCompleted || false,
 			isVisibleThreeSixtyCompleted: cycleDetails?.isVisibleThreeSixtyCompleted || false,
 			scoreCalculatedUponText: cycleDetails?.scoreCalculatedUpon,
+			scoreCalculatedUpon: cycleDetails?.scoreCalculatedUpon,
 			isFinalCommentMandatory: cycleDetails?.isFinalCommentMandatory,
 		});
 		setExcludedUseList({
@@ -673,6 +696,56 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
+	const handlePerformancePeriodDateOverlapCheck = async (range: any, start: any, end: any) => {
+		if (range && start && end) {
+			setLoader(true);
+			setCycleDurationError(staticErrorObj);
+			const diff = moment(new Date(formatDate(end))).diff(new Date(formatDate(new Date()))) >= 0;
+
+			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}&performanceCycleId=${
+				editableDetails?.performanceCycleId || 0
+			}&isOkrPeriod=true`;
+			const response: any = await dispatch(cycleDateOverlap(queryParams));
+			if (response) {
+				if (response?.data && response?.data?.status === 200) {
+					const { entity, isSuccess } = response?.data || {};
+					if (entity && isSuccess) {
+						setPerformancePeriodByError({
+							error: '',
+							helperText: '',
+							type: '',
+						});
+						setSelectedPerformacePeriodDateRange(range);
+						setIsPerformanceFormEdited(true);
+					} else {
+						setModalProps({
+							open: true,
+							message: t('performancePeriodCheck'),
+							details: '',
+							type: 'performancePeriod',
+							data: {
+								range: range,
+							},
+						});
+					}
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || t('commonErrorMsg'), {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				enqueueSnackbar(t('commonErrorMsg'), {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+			setLoader(false);
+		}
+	};
 	const moveScrollToBox = (elementId: string) => {
 		const element = document.getElementById(elementId);
 		if (element) {
@@ -738,7 +811,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const validateVisibility = () => {
 		let valid = true;
-		console.log(performanceFormData, performanceVisibility);
 		if (performanceFormData.isSelfRatingPercentage) {
 			let selfData = performanceVisibility?.filter((item: any) => item.assessmentType === 1);
 			if (selfData.length > 0) {
@@ -792,10 +864,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			returnFlag = false;
 		}
 		if (
-			(performanceFormData.scoreCalculatedUponText > 100 || performanceFormData.scoreCalculatedUponText < 5) &&
+			(!performanceFormData.scoreCalculatedUpon ||
+				performanceFormData.scoreCalculatedUpon > 100 ||
+				performanceFormData.scoreCalculatedUpon < 5) &&
 			statusType !== 1
 		) {
 			setCalculatedError(true);
+			if (returnFlag) {
+				moveScrollToBox('performance_input_stream_scroll');
+			}
+			returnFlag = false;
 		}
 		let validData: any = validateRoleForm();
 		if (statusType === 2 && !validData.valid) {
@@ -984,7 +1062,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				let element = Object.assign({}, item);
 
 				if (!performanceFormData.isSelfRatingPercentage && element.assessmentType === 1) {
-					element = {
+					/*element = {
 						...{
 							assessmentType: 1,
 							selfScoreVisibilty: 2,
@@ -994,9 +1072,19 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							finalScoreVisibleFrom: null,
 						},
 						finalScoreVisibleFrom: item.finalScoreVisibleFrom,
-					};
+					};*/
 					performanceVisibilityFinalData.push(element);
 				} else if (!performanceFormData.isThreeSixtyEnabled && element.assessmentType === 3) {
+					element = {
+						...{
+							assessmentType: 3,
+							selfScoreVisibilty: 1,
+							managerScoreVisibilty: 1,
+							threeSixtyScoreVisibilty: 4,
+							finalScoreVisibilty: 1,
+						},
+					};
+					performanceVisibilityFinalData.push(element);
 				} else {
 					if (!performanceFormData.isSelfRatingPercentage) {
 						delete element['selfScoreVisibilty'];
@@ -1147,7 +1235,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const handleBackButtonOnClick = () => {
 		// console.log('handleBackButtonOnClick ===>', isPerformanceFormEdited);
 		if (isPerformanceFormEdited) {
-			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: '' });
 		} else {
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
@@ -1164,19 +1252,36 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			setCycleDurationError(staticErrorObj);
-			setCompleteByError(staticErrorObj);
-			setPerformancePeriodByError(staticErrorObj);
-			setCompetencyRatingFormError(staticErrorObj);
-			setSelfRatingDurationError(staticErrorObj);
-			setManagerRatingDurationError(staticErrorObj);
-			setThreeSixtyRatingDurationError(staticErrorObj);
-			setFinalRatingDurationError(staticErrorObj);
-			setIsPerformanceFormEdited(false);
-			handleBackButtonClick();
-			setModalProps({ open: false, message: '', details: '' });
+			if (modalProps.type === 'performancePeriod') {
+				setSelectedPerformacePeriodDateRange(modalProps.data.range);
+				setIsPerformanceFormEdited(true);
+				setPerformancePeriodByError({
+					error: '',
+					helperText: '',
+					type: '',
+				});
+			} else {
+				setCycleDurationError(staticErrorObj);
+				setCompleteByError(staticErrorObj);
+				setPerformancePeriodByError(staticErrorObj);
+				setCompetencyRatingFormError(staticErrorObj);
+				setSelfRatingDurationError(staticErrorObj);
+				setManagerRatingDurationError(staticErrorObj);
+				setThreeSixtyRatingDurationError(staticErrorObj);
+				setFinalRatingDurationError(staticErrorObj);
+				setIsPerformanceFormEdited(false);
+				handleBackButtonClick();
+			}
+			setModalProps({ open: false, message: '', details: '', type: '' });
 		} else {
-			setModalProps({ open: false, message: '', details: '' });
+			if (modalProps.type === 'performancePeriod') {
+				setPerformancePeriodByError({
+					error: t('completeByErrorMsg'),
+					helperText: t('performancePeriodErrorMsg'),
+					type: 'performancePeriod',
+				});
+			}
+			setModalProps({ open: false, message: '', details: '', type: '' });
 		}
 	};
 	const handleCompleteByDateChange = (range: any, start: any) => {
@@ -1318,6 +1423,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								selectedDateRange={selectedDateRange}
 								setSelectedDateRange={setSelectedDateRange}
 								handleDateOverlapCheck={handleDateOverlapCheck}
+								handlePerformancePeriodDateOverlapCheck={handlePerformancePeriodDateOverlapCheck}
 								completeByDate={completeByDate}
 								setCompleteBy={setCompleteBy}
 								currentCycleDetails={currentCycleDetails}
@@ -1363,28 +1469,44 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									>
 										<FormControlLabel
 											value={5}
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={
+												editableDetails &&
+												editableDetails?.status !== Enums.ONE &&
+												editableDetails?.status !== Enums.FOUR
+											}
 											control={<Radio />}
 											label='5'
 											checked={performanceFormData.scoreCalculatedUponRadio === 5}
 										/>
 										<FormControlLabel
 											value={10}
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={
+												editableDetails &&
+												editableDetails?.status !== Enums.ONE &&
+												editableDetails?.status !== Enums.FOUR
+											}
 											control={<Radio />}
 											label='10'
 											checked={performanceFormData.scoreCalculatedUponRadio === 10}
 										/>
 										<FormControlLabel
 											value={15}
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={
+												editableDetails &&
+												editableDetails?.status !== Enums.ONE &&
+												editableDetails?.status !== Enums.FOUR
+											}
 											control={<Radio />}
 											label='15'
 											checked={performanceFormData.scoreCalculatedUponRadio === 15}
 										/>
 										<FormControlLabel
 											value={20}
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={
+												editableDetails &&
+												editableDetails?.status !== Enums.ONE &&
+												editableDetails?.status !== Enums.FOUR
+											}
 											control={<Radio />}
 											label='20'
 											checked={performanceFormData.scoreCalculatedUponRadio === 20}
@@ -1395,7 +1517,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											id='other'
 											value={performanceFormData?.scoreCalculatedUponText}
 											fullWidth
-											disabled={editableDetails && editableDetails?.status !== Enums.ONE}
+											disabled={
+												editableDetails &&
+												editableDetails?.status !== Enums.ONE &&
+												editableDetails?.status !== Enums.FOUR
+											}
 											placeholder={t('other')}
 											//error={''}
 											helperText={

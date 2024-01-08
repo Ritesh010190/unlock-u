@@ -143,7 +143,7 @@ export const TeamAssessmentHeader = (props: any) => {
 													<Typography variant='h2'>Done</Typography>
 												) : (
 													<Typography variant='h2' className='blank-text'>
-														- -
+														--
 													</Typography>
 												)}
 											</Box>
@@ -239,7 +239,7 @@ export const TeamAssessmentHeader = (props: any) => {
 													<Typography variant='h2'>{takeAssessmentData.threeSixtyScore}</Typography>
 												) : (
 													<Typography variant='h2' className='blank-text'>
-														- -
+														--
 													</Typography>
 												)}
 												<OKRButton
@@ -333,7 +333,7 @@ export const TeamAssessmentHeader = (props: any) => {
 														takeAssessmentData.finalScore
 													) : (
 														<Typography variant='h2' className='blank-text'>
-															- -
+															--
 														</Typography>
 													)}
 												</Typography>

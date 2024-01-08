@@ -24,14 +24,15 @@ export const Engagement = (props) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
-	const [tabSelected, setTabSelected] = useState(1);
+	const [tabSelected, setTabSelected] = useState(2);
 
 	const handleTabChange = (event, newValue) => {
 		dispatch(currentEngageTabs(newValue));
 		setTabSelected(newValue);
 	};
 	useEffect(() => {
-		setTabSelected(currentEngageTab);
+		const tabVal = !currentEngageTab || currentEngageTab === 0 || currentEngageTab === 1 ? 2 : currentEngageTab;
+		setTabSelected(tabVal);
 	}, [currentEngageTab]);
 
 	useEffect(() => {
@@ -76,12 +77,12 @@ export const Engagement = (props) => {
 				</Box>
 			</Box>
 			<Box className='pad-container'>
-				<EngagementTabPanel value={tabSelected} index={0}>
+				{/* <EngagementTabPanel value={tabSelected} index={0}>
 					<></>
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={1}>
 					{<Feedback {...props} />}
-				</EngagementTabPanel>
+				</EngagementTabPanel> */}
 				<EngagementTabPanel value={tabSelected} index={2}>
 					<WeeklyCheckIns checkInResult={checkInData} />
 				</EngagementTabPanel>

@@ -57,7 +57,7 @@ export const ShortAnswerRating = (props: any) => {
 								<></>
 							)}
 							{/* {!isMultipleUserAssessment ? ( */}
-							<Typography>
+							<Typography variant='h4' className='font-weight-normal'>
 								{getQuestionNumber(section, question, sectionIndex, questionIndex)}
 								{question?.questionsName || ''}{' '}
 								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
@@ -209,7 +209,7 @@ export const ShortAnswerRating = (props: any) => {
 								<Box className='user-assess-ques-right'>
 									{isViewMode && getDetailsBasedOnKey('ratingValue') ? (
 										<Box
-											className='long-text'
+											className='view-only-comment long-text'
 											dangerouslySetInnerHTML={{
 												__html: getDetailsBasedOnKey('ratingValue') || 'No response',
 											}}

@@ -70,6 +70,19 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 
 	const handleDrawerAssessmentClose = (event: any, type: string) => {
 		if (type === 'save') {
+			let selectionType = openAssessmentSettingForm.type;
+			let dataToSet: any = {};
+			let assessmentFormSettingCopy = Object.assign({}, assessmentFormSetting);
+			if (assessmentFormSettingCopy[openAssessmentSettingForm.data.performanceRoleId]) {
+				dataToSet = Object.assign({}, assessmentFormSettingCopy[openAssessmentSettingForm.data.performanceRoleId]);
+			}
+			if (!formObjectData.ratingFormId) {
+				delete dataToSet[selectionType];
+				assessmentFormSettingCopy[openAssessmentSettingForm.data.performanceRoleId] = dataToSet;
+				setAssessmentFormSetting(assessmentFormSettingCopy);
+				setOpenAssessmentSettingForm({ open: false });
+				return;
+			}
 			setIsPerformanceFormEdited(true);
 			let weightage = 0;
 			formObjectData.ratingFormSectionResponse.forEach((element: any) => {
@@ -83,12 +96,6 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 			let weightValue = abbreviateNumber(100 / (formObjectData.ratingFormSectionResponse.length || 1), 2);
 			let roleId = openAssessmentSettingForm.data.performanceRoleId;
 			let roleName = openAssessmentSettingForm.data.performanceRoleName;
-			let selectionType = openAssessmentSettingForm.type;
-			let dataToSet: any = {};
-			let assessmentFormSettingCopy = Object.assign({}, assessmentFormSetting);
-			if (assessmentFormSettingCopy[openAssessmentSettingForm.data.performanceRoleId]) {
-				dataToSet = Object.assign({}, assessmentFormSettingCopy[openAssessmentSettingForm.data.performanceRoleId]);
-			}
 			dataToSet[selectionType] = {
 				performanceRoleLinkedFormId: 0,
 				performanceRoleId: openAssessmentSettingForm.data.performanceRoleId,

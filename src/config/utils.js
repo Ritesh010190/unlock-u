@@ -160,6 +160,10 @@ export const getGlobalTaskListDueDate = (date) => {
 	return inputDate.format('MMM D, YYYY');
 };
 
+export const getDateMonthTime = (date) => {
+	return moment(new Date(date)).format('D MMM');
+};
+
 export const getMonthDateYearTime = (date) => {
 	return moment(new Date(date)).format('MMM D, YYYY');
 };
@@ -1663,4 +1667,29 @@ export const getLearningUUrl = () => {
 	} else {
 		getLearningUUrl();
 	}
+};
+
+export const getCurrentCycleListWithQuarters = (allCycleDetails) => {
+	let cycle = Object.assign({}, allCycleDetails);
+	let cycleList = [];
+	let currectCycleData = null;
+	cycle.cycleDetails.forEach((cycleDetails) => {
+		if (cycleDetails.isCurrentYear) {
+			currectCycleData = cycleDetails;
+			let quarterData = null;
+			let quarterList = [];
+			cycleDetails.quarterDetails.forEach((quarterDetails) => {
+				if (quarterDetails.isCurrentQuarter) {
+					quarterData = quarterDetails;
+					quarterList.push(quarterDetails);
+				}
+				if (!quarterData) {
+					quarterList.push(quarterDetails);
+				}
+			});
+			cycleDetails.quarterDetails = quarterList;
+		}
+		currectCycleData && cycleList.push(cycleDetails);
+	});
+	return { ...cycle, cycleDetails: cycleList };
 };

@@ -11,7 +11,7 @@ import { getUserDetails, urlPatternValidation } from '../../../config/utils';
 import { createOneOneRequest } from '../../../action/oneOnOneRequest';
 
 export const CreateOneOnOne: React.FC<any> = (props) => {
-	const { requestOneOnOneDrawer, setRequestOneOnOneDrawer } = props;
+	const { requestOneOnOneDrawer, setRequestOneOnOneDrawer, isDirect = 0 } = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
@@ -194,7 +194,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 							setOneToOneMeetingLinkError={setOneToOneMeetingLinkError}
 							isEdit={false}
 							editableDetails={null}
-							isDirect={true}
+							isDirect={isDirect ? false : true}
 							directEmpDetails={requestOneOnOneDrawer?.empInfo || null}
 							staticTitleText={staticTitleText}
 							userDetail={userDetail}

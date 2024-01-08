@@ -1,0 +1,70 @@
+import React, { useState } from 'react';
+import PropTypes from 'prop-types';
+import { Box, Tab, Tabs, Badge, Tooltip } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { AlertInfoIcon } from '../../config/svg/CommonSvg';
+import { useSelector } from 'react-redux';
+
+export const PerformanceDevTabPanel: React.FC<any> = (props: any) => {
+	const { children, value, index, ...other } = props;
+	return (
+		<Box
+			role='tabpanel'
+			hidden={value !== index}
+			id={`performance-dev-tabpanel-${index}`}
+			aria-labelledby={`performance-dev-tab-${index}`}
+			{...other}
+		>
+			{value === index && <Box p={0}>{children}</Box>}
+		</Box>
+	);
+};
+
+PerformanceDevTabPanel.propTypes = {
+	children: PropTypes.node,
+	index: PropTypes.any.isRequired,
+	value: PropTypes.any.isRequired,
+};
+
+function a11yProps(index: number) {
+	return {
+		id: `performance-dev-tab-${index}`,
+		'aria-controls': `performance-dev-tabpanel-${index}`,
+	};
+}
+
+export const PerformanceDevTabs: React.FC<any> = (props) => {
+	const { tabSelected = 0, handleTabChange } = props;
+	const { pipAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
+
+	const { t } = useTranslation();
+
+	return (
+		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
+			<Tab value={0} label={<>{t('feedbackLabel')}</>} {...a11yProps(0)} disabled />
+			<Tab
+				label={
+					<>
+						{t('prsImprovementPlan')}
+						<Tooltip
+							title={pipAlert?.isNewComment && pipAlert?.isTimeFrameAlert ? <>{t('timeFramePassed')} <br/> {t('newComment')}</>
+								: pipAlert?.isNewComment ? t('newComment') : pipAlert?.isTimeFrameAlert ? t('timeFramePassed') : <></>
+							}
+						>
+							{
+								<Badge
+									className='badge-icon'
+									invisible={(pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert) || tabSelected === 1}
+									overlap='rectangular'
+									badgeContent={<AlertInfoIcon />}
+								></Badge>
+							}
+						</Tooltip>
+					</>
+				}
+				value={1}
+				{...a11yProps(1)}
+			/>
+		</Tabs>
+	);
+};

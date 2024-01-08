@@ -779,8 +779,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
-	const expandKeyResult = (e: any, okr: any, expand: any) => {
-		if (!errorOpen) {
+	const expandKeyResult = (e: any, okr: any, expand: any, errorCheck = true) => {
+		if (!(errorOpen && errorCheck)) {
 			if (e) {
 				e.preventDefault();
 				e.stopPropagation();
@@ -810,7 +810,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		} else if (localStorage.getItem('lastSavedGoal') !== null) {
 			let currentOpened = JSON.parse(localStorage.getItem('lastSavedGoal') || '{}');
 			if (currentOpened.goalObjectiveId === goal.goalObjectiveId) {
-				expandKeyResult(null, goal, 'expand');
+				expandKeyResult(null, goal, 'expand', false);
 				setTimeout(() => {
 					removeLocalStorageItem('lastSavedGoal');
 				}, 5000);

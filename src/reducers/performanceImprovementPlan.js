@@ -1,0 +1,66 @@
+import * as actionTypes from './../action/actionTypes';
+
+const INITIAL_STATE = {
+	reloadPIP: false,
+	statusFilterPending: false,
+	statusFilterList: null,
+	pipFiltersList: [],
+	pipAlert: null,
+	pipImprovementData: {},
+};
+
+export default function performanceImprovementPlanReducer(state = INITIAL_STATE, action) {
+	switch (action.type) {
+		case actionTypes.RELOAD_PIP_LIST:
+			return {
+				...state,
+				reloadPIP: action.payload,
+			};
+		case actionTypes.SET_PIP_FILTERS_LIST:
+			return {
+				...state,
+				pipFiltersList: action.payload,
+			};
+		case actionTypes.GET_PIP_LISTING_FILTER_PENDING:
+			return {
+				...state,
+				statusFilterPending: true,
+				statusFilterList: null,
+			};
+		case actionTypes.GET_PIP_LISTING_FILTER_SUCCESS:
+			return {
+				...state,
+				statusFilterPending: false,
+				statusFilterList: action.payload.entityList,
+			};
+		case actionTypes.GET_PIP_LISTING_FILTER_FAILED:
+			return {
+				...state,
+				statusFilterPending: false,
+				statusFilterList: null,
+				//listOkrError: action.error,
+			};
+		case actionTypes.GET_PIP_ALERT_PENDING:
+			return {
+				...state,
+				pipAlert: null,
+			};
+		case actionTypes.GET_PIP_ALERT_SUCCESS:
+			return {
+				...state,
+				pipAlert: action.payload.entity,
+			};
+		case actionTypes.GET_PIP_ALERT_FAILED:
+			return {
+				...state,
+				pipAlert: null,
+			};
+		case actionTypes.SET_PIP_IMPROVEMENT_ID:
+			return {
+				...state,
+				pipImprovementData: action.payload,
+			};
+		default:
+			return state;
+	}
+}

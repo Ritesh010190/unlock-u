@@ -55,13 +55,13 @@ export const CreateCommentForm = (props: any) => {
 	const handleCancel = () => {
 		setShowEditor(false);
 		setEditEditId(0);
-		setPostText('')
+		setPostText('');
 	};
 	const cancelComment = () => {
 		if (isFormEdited) {
 			setModalOpen({ open: true, message: t('unSavedItemAlert'), type: 'unsaved' });
 		} else {
-			handleCancel()
+			handleCancel();
 		}
 	};
 	const saveComment = async () => {
@@ -201,7 +201,7 @@ export const CreateCommentForm = (props: any) => {
 								className='btn-primary'
 								text={'Cancel'}
 								handleClick={cancelComment}
-							//disabled={!postText || saveClicked ? true : false}
+								//disabled={!postText || saveClicked ? true : false}
 							/>
 							<OKRButton
 								className='btn-primary'
@@ -224,7 +224,6 @@ export const CreateCommentForm = (props: any) => {
 			) : (
 				<></>
 			)}
-
 		</>
 	);
 };

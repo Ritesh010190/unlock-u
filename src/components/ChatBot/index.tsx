@@ -91,7 +91,7 @@ export const ChatBot: React.FC<any> = (props: any) => {
 			setChatData(chatDataCopy);
 			setLoading(true);
 			let data = {
-				tenantid: 'UzKobEkelgKT6PuWqGg',
+				tenantid: '6lnUyLOcUUylp3sxtddFA',
 				subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
 				useremailid: userDetails.emailId,
 				prompt: chatString,

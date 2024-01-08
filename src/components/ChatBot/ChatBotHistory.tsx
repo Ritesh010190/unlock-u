@@ -71,7 +71,7 @@ export const ChatBotHistory: React.FC<any> = (props) => {
 	const chatBotResponse = async () => {
 		setLoading(true);
 		let data: any = {
-			tenantid: 'UzKobEkelgKT6PuWqGg',
+			tenantid: '6lnUyLOcUUylp3sxtddFA',
 			subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
 			useremailid: userDetails.emailId,
 		};

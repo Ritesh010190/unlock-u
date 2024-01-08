@@ -44,6 +44,7 @@ import { start } from 'repl';
 import { AnimatedIcon } from './AnimatedIcon';
 import clapAnim from '../../images/clapAnim.svg';
 import { GroupTargetIcon } from '../../config/svg/MyGoalSvg';
+import { CancelIcon } from '../../config/svg/Action';
 
 interface ContributorDetailsProps {
 	employeeId: String | Number;
@@ -74,6 +75,7 @@ interface ContributorDetailsProps {
 	ownStartValue?: string;
 	ownTargetValue?: string;
 	isActive?: boolean;
+	handleRemoveReviewer?: (event: any, user: any) => void;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -103,6 +105,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		handlePraise,
 		krObj,
 		fullEmailId = false,
+		handleRemoveReviewer = () => {},
 	} = props;
 
 	const handleClose = () => {
@@ -262,6 +265,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					? 'contributor-details-popover virtual-contributors-list'
 					: props.viewType === 'okrList'
 					? 'contributor-details-popover obj-contributors-list'
+					: props.viewType === 'pipReviewers'
+					? 'contributor-details-popover reviewers-details-popover'
 					: 'contributor-details-popover'
 			}
 			open={open}
@@ -289,7 +294,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		>
 			<ClickAwayListener onClickAway={handleClose}>
 				<Box className='contributor-details-inner' onKeyDown={handleListKeyDown} style={scaleStyle}>
-					{props.viewType && props.viewType !== 'okrList' && (
+					{props.viewType && props.viewType !== 'okrList' && props.viewType !== 'pipReviewers' && (
 						<Box className='contributors-details-head'>
 							{popupView === 1 && (
 								<OKRButton
@@ -519,11 +524,23 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														)
 													) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
 														<Fragment>
-															<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+															{props?.viewType === 'pipReviewers' ? (
+																<Typography variant='inherit'>Initiator</Typography>
+															) : (
+																<>
+																	<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+																</>
+															)}
 														</Fragment>
 													) : (
 														<Fragment>
-															<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+															{props?.viewType === 'pipReviewers' ? (
+																<Typography variant='inherit'>Initiator</Typography>
+															) : (
+																<>
+																	<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+																</>
+															)}
 														</Fragment>
 													)
 												}
@@ -593,7 +610,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													className={`contributordetails-left ${item.isActive === false ? 'disabled' : ''}`}
 													onClick={() => onSelectedUser(item)}
 												>
-													<ListItemAvatar className={item.employeeId === userDetail.employeeId ? 'owner-avatar' : ''}>
+													<ListItemAvatar
+														className={
+															item.employeeId === userDetail.employeeId && props?.viewType !== 'pipReviewers'
+																? 'owner-avatar'
+																: ''
+														}
+													>
 														<>
 															{item.imagePath || item.image ? (
 																<Avatar
@@ -774,8 +797,26 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															<Typography variant='h6'>{t('notSubmitted')}</Typography>
 														</Box>
 													) : (
-														props.viewType !== 'okrList' && hideScore !== true && getScoreDetails(item)
+														props.viewType !== 'okrList' &&
+														hideScore !== true &&
+														props.viewType !== 'pipReviewers' &&
+														getScoreDetails(item)
 													))}
+												{/* {console.log(userDetail, item, props.viewType, props?.isDisabled)} */}
+												{props.viewType === 'pipReviewers' &&
+												!props?.isDisabled &&
+												userDetail.employeeId !== item.employeeId ? (
+													<Box className='contributordetails-right'>
+														<OKRButton
+															className='remove-reviewer-btn'
+															title='Remove'
+															icon={<CancelIcon />}
+															handleClick={(e: any) => handleRemoveReviewer(e, item)}
+														/>
+													</Box>
+												) : (
+													<></>
+												)}
 											</MenuItem>
 										)
 								)

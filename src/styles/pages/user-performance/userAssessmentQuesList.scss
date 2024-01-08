@@ -205,6 +205,12 @@
 				position: relative;
 				.assess-comments-btn {
 					text-transform: unset !important;
+					.MuiButton-label {
+						@include flex;
+						@include align-items(center);
+						@include justify-content(center);
+						line-height: 1;
+					}
 					svg {
 						margin-right: 5px;
 						width: 14px;
@@ -285,7 +291,7 @@
 .assessment-slider-box {
 	padding-bottom: 40px;
 	.MuiSlider-root {
-		width: calc(100% - 20px);
+		width: calc(100% - 35px);
 		padding: 0;
 		height: 10px;
 		display: block;
