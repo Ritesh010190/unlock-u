@@ -233,6 +233,15 @@ export const PipTaskDetails = (props: any) => {
 	const directCallSaveTaskAPI = async (taskDetails: any, isEdit = false) => {
 		try {
 			setLoader(true);
+			let formTaskLink: any[] = [];
+			if (taskDetails?.link?.length && taskDetails?.link[0]?.link) {
+				taskDetails?.link?.forEach((linkArray: any) => {
+					formTaskLink.push(linkArray.link);
+				});
+			} else {
+				formTaskLink = taskDetails?.link;
+			}
+			// console.log('formTaskLink ===>', formTaskLink, taskDetails?.link);
 			const requestPayload = {
 				taskId: taskDetails?.isTaskAddedNew ? Enums.ZERO : taskDetails?.taskId || Enums.ZERO,
 				goalTypeId: taskDetails?.goalTypeId || Enums.ZERO,
@@ -243,7 +252,7 @@ export const PipTaskDetails = (props: any) => {
 				assignedTo: taskDetails?.assignedTo?.employeeId || Enums.ZERO,
 				dueDate: taskDetails?.dueDate ? formatOneOnOneRequestDate(new Date(taskDetails?.dueDate)) : null,
 				priority: taskDetails?.priorityId,
-				link: taskDetails?.link,
+				link: formTaskLink,
 				isCheckedInLinked: taskDetails?.isCheckedInLinked,
 				status: pipFormDetails?.performanceImprovementPlanStatusId || Enums.ZERO, // PIP status
 				sourceMappingId: pipFormDetails?.performanceImprovementPlanId || Enums.ZERO, // PIP Id
@@ -787,6 +796,34 @@ export const PipTaskDetails = (props: any) => {
 			// callUpdateOthersTaskDetailsAPI(requestPayload, 'assignedTo');
 		}
 	};
+	const handleTaskCompleteDataUpdate = (task: any, key1: any, key2: any) => {
+		if (task?.taskId) {
+			let tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
+			tasksCopy = tasksCopy.map((taskVal: any) => {
+				if (taskVal.taskId === task.taskId) {
+					// taskVal = data;
+					taskVal.isEditMode = false;
+					if (key1) {
+						if (key1 === 'assignedTo' && !task[key1]) {
+							taskVal[key1] = task?.assignedBy || null;
+						} else {
+							taskVal[key1] = task[key1];
+						}
+					}
+					if (key2) {
+						if (key2 === 'isAnimated') {
+							taskVal[key2] = task?.isCompleted;
+						} else {
+							taskVal[key2] = task[key2];
+						}
+					}
+				}
+				return taskVal;
+			});
+
+			updateTaskList(tasksCopy, select1on1Tab);
+		}
+	};
 	const handleCompleteTaskOnEdit = async (e: any, task: any, type: number) => {
 		try {
 			const { checked } = e.target;
@@ -794,11 +831,11 @@ export const PipTaskDetails = (props: any) => {
 			// updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
 
 			if (task?.taskId && task?.isTaskAddedNew) {
-				callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted', 'isAnimated');
+				handleTaskCompleteDataUpdate(updatedTaskDetails, 'isCompleted', 'isAnimated');
 			} else {
 				setLoader(true);
 				if (type === Enums.ONE) {
-					callUpdateTaskDetailsAPI(updatedTaskDetails, 'isCompleted', 'isAnimated');
+					handleTaskCompleteDataUpdate(updatedTaskDetails, 'isCompleted', 'isAnimated');
 				} else {
 					// callUpdateOthersTaskDetailsAPI(updatedTaskDetails, 'isCompleted', 'isAnimated');
 				}
@@ -807,19 +844,21 @@ export const PipTaskDetails = (props: any) => {
 				if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 					// const data = { ...globalTaskRequest };
 					// getAllTask(data);
+					fetchGlobalTask(Enums.ZERO);
 					setLoader(false);
 				} else {
-					// const responseAPI = taskCompleteResponse?.data?.messageList || {};
-					// const keys = Object.keys(responseAPI);
-					// const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+					const responseAPI = taskCompleteResponse?.data?.messageList || {};
+					const keys = Object.keys(responseAPI);
+					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
 					// console.error('handleCompleteTaskOnEdit ===> Error ', messages);
 					// showApiMsgs(`${messages} `, 'error');
+					showMsg('error', messages);
 					setLoader(false);
 				}
 			}
 		} catch (error) {
 			// console.error('handleCompleteTaskOnEdit ===> Error ', error);
-			// showApiMsgs(t('someErrorOccurred'), 'error');
+			showMsg('error', t('someErrorOccurred'));
 		}
 	};
 	const handleDeleteTaskOnEdit = (e: any, task: any) => {
