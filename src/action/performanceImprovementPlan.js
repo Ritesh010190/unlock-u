@@ -19,6 +19,7 @@ import {
 	getFeedbackListing,
 	getNomineeFeedbackListAPI,
 	getFeedbackDetailsForViewAPI,
+	getOtherFeedbackListing
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -133,6 +134,11 @@ const fetchPipFilterFailed = (error) => ({
 	type: GET_PIP_LISTING_FILTER_FAILED,
 	error,
 });
+export const getOtherFeedbackListingData = (data) => {
+	return () => {
+		return getOtherFeedbackListing(data);
+	};
+};
 export const getPipListingFilter = (data) => {
 	return (dispatch) => {
 		dispatch(fetchPipFilterPending());
