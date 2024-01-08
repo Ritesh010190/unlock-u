@@ -9,6 +9,7 @@ import {
 	EngageIcon,
 	LearningPlusIcon,
 	LearnLinkIcon,
+	LearnLinkIconWhite,
 	OrgChartIcon,
 	PerformanceIcon,
 	ReportsLinkIcon,
@@ -16,7 +17,7 @@ import {
 	SelfReviewIcon,
 	StrategicObjIcon,
 	TeamIcon,
-	TeamReviewIcon,
+	TeamReviewIcon
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
@@ -30,7 +31,8 @@ import {
 	FEEDBACK,
 	ENGAGE,
 	PERFORM,
-	RECOGNIZE,
+	RECOGNIZE
+
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import {
@@ -49,6 +51,7 @@ import { currentDashboardTabForSO, currentEngageTabs, showOnCreatePopup } from '
 import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
+import LetterGen from '../LetterGen/LetterGen';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
@@ -93,6 +96,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(RECOGNIZE);
 			props.switchUser(e, 'user', RECOGNIZE);
+		} else if (routeToOpen === LETTER_GEN) {
+			dispatch(currentDashboardTabForSO(false));
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute(LETTER_GEN);
+			props.switchUser(e, 'user', LETTER_GEN);
 		} else {
 			removeLocalStorageItem('backUrl');
 			if (tabToOpen === 0 && routeToOpen === HOME && typeForSO === 'SO') {
@@ -395,13 +403,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<Typography variant='h5'>{t('myAssessment')}</Typography>
 										{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 0) ||
 											props.currentRoute !== PERFORM) && (
-											<Badge
-												invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-												variant='dot'
-												className='dot-bubble'
-												overlap='circular'
-											></Badge>
-										)}
+												<Badge
+													invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+													variant='dot'
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
+											)}
 									</ListItem>
 									{props?.userDetail?.directReports && (
 										<ListItem
@@ -414,13 +422,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
 											{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 1) ||
 												props.currentRoute !== PERFORM) && (
-												<Badge
-													invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
-													variant='dot'
-													className='dot-bubble'
-													overlap='circular'
-												></Badge>
-											)}
+													<Badge
+														invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+													></Badge>
+												)}
 										</ListItem>
 									)}
 									<ListItem
@@ -435,13 +443,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										></Typography>
 										{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 2) ||
 											props.currentRoute !== PERFORM) && (
-											<Badge
-												invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
-												variant='dot'
-												className='dot-bubble'
-												overlap='circular'
-											></Badge>
-										)}
+												<Badge
+													invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
+													variant='dot'
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
+											)}
 									</ListItem>
 								</List>
 							}
@@ -466,20 +474,20 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{checkSupportPermission(supportModuleLearn) ? (
-					<ListItem>
-						<OKRButton
-							icon={<LearnLinkIcon />}
-							title={t('learnLabel')}
-							tooltipPlacement={'right'}
-							handleClick={(e) => {
-								props.handleNavigateToUnlockU(e);
-							}}
-						/>
-					</ListItem>
-				) : (
-					<></>
-				)}
+
+				{/* <ListItem>
+					<OKRButton
+						icon={<LetterIcon />}
+						title='Letter Generation'
+						tooltipPlacement={'right'}
+						id={'letter-link'}
+						handleClick={(e) => {
+							handleMenuClick(e, 1, LETTER_GEN);
+						}}
+						className={`${props.currentRoute === LETTER_GEN ? 'active' : ''}`}
+					/>
+				</ListItem> */}
+				
 				{/* {checkSupportPermission(supportModuleLearn) && (
 					<>
 						{tenantData && tenantData.paidServiceTypeId > 0 && (
@@ -545,9 +553,9 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
 								</ListItem>
 								{props?.userDetail?.isTeamLeader ||
-								props?.userDetail?.directReports ||
-								props?.userDetail?.roleId === 1 ||
-								props?.userDetail?.roleId === 2 ? (
+									props?.userDetail?.directReports ||
+									props?.userDetail?.roleId === 1 ||
+									props?.userDetail?.roleId === 2 ? (
 									<ListItem
 										className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
 										onClick={(e) => {
@@ -566,6 +574,25 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						}
 					/>
 				</ListItem>
+
+				<hr className='menu_divider' />
+
+				{checkSupportPermission(supportModuleLearn) ? (
+					<ListItem className='learn_skills'>
+						<OKRButton
+							icon={<LearnLinkIconWhite />}
+							title={t('learnLabel')}
+							tooltipPlacement={'right'}
+							handleClick={(e) => {
+								props.handleNavigateToUnlockU(e);
+							}}
+						/>
+					</ListItem>
+				) : (
+					<></>
+				)}
+
+
 			</List>
 		</Box>
 	);
