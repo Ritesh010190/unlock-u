@@ -19,7 +19,12 @@ import {
 	getFeedbackListing,
 	getNomineeFeedbackListAPI,
 	getFeedbackDetailsForViewAPI,
-	getOtherFeedbackListing
+	getOtherFeedbackListing,
+	getFeedbackCategory,
+	getFeedbackStatus,
+	getFeedbackType,
+	postFeedbackAPI,
+	putFeedbackAPI,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -61,9 +66,9 @@ export const getOtherPipListingData = (data) => {
 	};
 };
 
-export const uploadPIPDocument = (data) => {
+export const uploadPIPDocument = (data, type) => {
 	return () => {
-		return uploadPIPDocumentAPI(data);
+		return uploadPIPDocumentAPI(data, type);
 	};
 };
 
@@ -179,7 +184,32 @@ export const getFeedbackListingData = (data) => {
 		return getFeedbackListing(data);
 	};
 };
+export const getFeedbackCategoryData = (data) => {
+	return () => {
+		return getFeedbackCategory(data);
+	};
+};
+export const getFeedbackStatusData = (data) => {
+	return () => {
+		return getFeedbackStatus(data);
+	};
+};
+export const getFeedbackTypeData = (data) => {
+	return () => {
+		return getFeedbackType(data);
+	};
+};
 
+export const postFeedback = (data) => {
+	return () => {
+		return postFeedbackAPI(data);
+	};
+};
+export const putFeedback = (data) => {
+	return () => {
+		return putFeedbackAPI(data);
+	};
+};
 export const reloadFeedbackList = (reload = false) => {
 	return {
 		type: RELOAD_FEEDBACK_LIST,

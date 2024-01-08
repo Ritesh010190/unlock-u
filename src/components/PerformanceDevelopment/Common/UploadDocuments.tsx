@@ -12,7 +12,7 @@ import { useSnackbar } from 'notistack';
 import { DownloadIcon, UploadIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const UploadDocuments = (props: any) => {
-	const { loader, setLoader, updatePipFormDetails, pipFormDetails } = props;
+	const { loader, setLoader, updatePipFormDetails, pipFormDetails, featureListType = 4 } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -48,7 +48,7 @@ export const UploadDocuments = (props: any) => {
 			formData.append('featureListType', '2');
 
 			setLoader(true);
-			const response: any = await dispatch(uploadPIPDocument(formData));
+			const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				const s3Url = response?.data?.entity || '';
 				const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;

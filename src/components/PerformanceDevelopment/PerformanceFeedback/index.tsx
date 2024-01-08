@@ -10,6 +10,7 @@ import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { CommonFilters } from '../Common/CommonFilters';
 import {
 	getFeedbackListingData,
+	getOtherFeedbackListingData,
 	getPipListingFilter,
 	getResolveStatus,
 	reloadFeedbackList,
@@ -64,7 +65,8 @@ export const PerformanceFeedback = (props: any) => {
 	});
 	const [openCreatePipForm, setOpenCreatePipForm] = useState<any>({
 		open: false,
-		pipFormEditDetails: null,
+		feedbackFormEditDetails: null,
+		type: 'Add',
 	});
 	const [openViewFeedbackForm, setOpenViewFeedbackForm] = useState<any>({
 		open: false,
@@ -189,13 +191,16 @@ export const PerformanceFeedback = (props: any) => {
 		try {
 			let payload = getFilters();
 			setLoader(true);
-			const [myResp]: any = await Promise.allSettled([dispatch(getFeedbackListingData(payload))]);
+			const [myResp, otherResp]: any = await Promise.allSettled([
+				dispatch(getFeedbackListingData(payload)),
+				dispatch(getOtherFeedbackListingData(payload)),
+			]);
 			let loaded = true;
 			let hasData = false;
 			let entityListCount = 0;
 			if (myResp.value && myResp.value?.status === 200) {
 				const { entityList, pageInfo } = myResp.value?.data || {};
-				if (payload.visibleFeedbackIndex !== 2) {
+				if (payload.visiblePipIndex !== 2) {
 					setPerformanceImprovementList(entityList || []);
 					entityListCount = entityList.length;
 				} else {
@@ -207,17 +212,55 @@ export const PerformanceFeedback = (props: any) => {
 				setPerformanceImprovementList([]);
 				loaded = false;
 			}
+			if (otherResp.value && otherResp.value?.status === 200) {
+				const { entityList, pageInfo } = otherResp.value?.data || {};
+				if (payload.visiblePipIndex !== 1) {
+					hasData = hasData || otherResp.value?.data?.entityList.length > 0;
+					if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
+						loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
+					} else {
+						setPerformanceOthersImprovementList(entityList || []);
+						setOtherPagingInfo(pageInfo);
+					}
+				} else {
+					setPerformanceOthersImprovementList([]);
+				}
+			} else {
+				setPerformanceOthersImprovementList([]);
+				loaded = false;
+			}
 			setLoader(false);
 			setNoRecords(!hasData);
 		} catch (error) {
+			setPerformanceOthersImprovementList([]);
 			setPerformanceImprovementList([]);
 			setLoader(false);
+		}
+	};
+
+	const loadMoreOtherRecords = async (pageIndex = 1, pageSize = 3, existingData = null) => {
+		let payload = getFilters();
+		payload.pageIndex = pageIndex;
+		payload.pageSize = pageSize;
+		const otherResp: any = await dispatch(getOtherFeedbackListingData(payload));
+		if (otherResp && otherResp?.status === 200) {
+			let options: any = [];
+			if (existingData !== null) {
+				options = Object.assign([], existingData);
+			} else {
+				options = Object.assign([], performanceOthersImprovementList);
+			}
+			const { entityList, pageInfo } = otherResp?.data || {};
+			let finalOptions = options.concat(entityList);
+			setPerformanceOthersImprovementList(finalOptions);
+			setOtherPagingInfo(pageInfo);
 		}
 	};
 	const handleCreateFeedbackClick = (event: any) => {
 		setOpenCreatePipForm({
 			open: true,
-			pipFormEditDetails: null,
+			feedbackFormEditDetails: null,
+			type: 'Add',
 		});
 	};
 
@@ -263,7 +306,7 @@ export const PerformanceFeedback = (props: any) => {
 		loadMoreMyRecords(myPagingInfo.pageIndex + 1);
 	};
 	const otherLoadMore = () => {
-		//loadMoreOtherRecords(otherPagingInfo.pageIndex + 1);
+		loadMoreOtherRecords(otherPagingInfo.pageIndex + 1);
 	};
 	const backClicked = (backType: any) => {
 		setOpenViewFeedbackForm({
@@ -272,7 +315,8 @@ export const PerformanceFeedback = (props: any) => {
 		});
 		setOpenCreatePipForm({
 			open: false,
-			pipFormEditDetails: null,
+			feedbackFormEditDetails: null,
+			type: 'Add',
 		});
 	};
 	const handleOneOnOneClick = (e: any, clickType: string, empId: any) => {
@@ -364,6 +408,13 @@ export const PerformanceFeedback = (props: any) => {
 		});
 	};
 
+	const handleEditFeedback = (feedbackItem: any) => {
+		setOpenCreatePipForm({
+			open: true,
+			feedbackFormEditDetails: feedbackItem,
+			type: 'edit',
+		});
+	};
 	return (
 		<>
 			<Box className='pip-area'>
@@ -372,17 +423,15 @@ export const PerformanceFeedback = (props: any) => {
 				) : (
 					<Box className='pip-header-area'>
 						<Box className='pip-header-left'>
-							<Typography variant='h2'>
-								{visibleFeedback !== 2 && performanceImprovementList && performanceImprovementList.length > 0 ? (
-									<Typography variant='h2'>My ({myPagingInfo.totalRecords})</Typography>
-								) : visibleFeedback !== 1 &&
-								  performanceOthersImprovementList &&
-								  performanceOthersImprovementList.length > 0 ? (
-									<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
-								) : (
-									<></>
-								)}
-							</Typography>
+							{visibleFeedback !== 2 && performanceImprovementList && performanceImprovementList.length > 0 ? (
+								<Typography variant='h2'>My ({myPagingInfo.totalRecords})</Typography>
+							) : visibleFeedback !== 1 &&
+							  performanceOthersImprovementList &&
+							  performanceOthersImprovementList.length > 0 ? (
+								<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 						<Box className='pip-header-right'>
 							<CommonFilters
@@ -423,20 +472,21 @@ export const PerformanceFeedback = (props: any) => {
 							isUserHaveFeedbackEditPermission={isUserHaveFeedbackEditPermission}
 							resolveStatusTypes={resolveStatusTypes}
 							handleDeletePip={handleDeletePip}
+							handleEditFeedback={handleEditFeedback}
 						/>
 					</Box>
 				) : (
 					<></>
 				)}
 			</Box>
-			{openCreatePipForm?.open && !openViewFeedbackForm?.open ? (
+			{openCreatePipForm?.open ? (
 				<CreateFeedback
 					{...props}
-					feedbackFormType={openCreatePipForm?.pipFormEditDetails ? 'Edit' : 'Add'}
+					feedbackFormType={openCreatePipForm?.feedbackFormEditDetails ? 'Edit' : 'Add'}
 					loader={loader}
 					setLoader={setLoader}
-					openCreatePipForm={openCreatePipForm?.open}
-					pipFormEditDetails={openCreatePipForm?.pipFormEditDetails || null}
+					openCreatePipForm={openCreatePipForm}
+					feedbackFormEditDetails={openCreatePipForm?.feedbackFormEditDetails || null}
 					setOpenFeedbackDrawer={setOpenCreatePipForm}
 				/>
 			) : !openViewFeedbackForm?.open && loader ? (

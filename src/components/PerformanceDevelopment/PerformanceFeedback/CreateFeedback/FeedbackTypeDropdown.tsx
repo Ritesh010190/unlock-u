@@ -5,6 +5,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 
 export const FeedbackTypeDropdown: React.FC<any> = (props: any) => {
+	const { feedbackTypesOptions, setSelectedValue, selectedValue } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 
@@ -14,6 +15,10 @@ export const FeedbackTypeDropdown: React.FC<any> = (props: any) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
+	const handleSelection = (selectedValue: any) => {
+		handleClickAway();
+		setSelectedValue(selectedValue);
+	};
 
 	return (
 		<Box className={`okr-team-dropdown feedback-type-dropdown  ${open ? 'active' : ''} `}>
@@ -22,30 +27,30 @@ export const FeedbackTypeDropdown: React.FC<any> = (props: any) => {
 				disabled={false}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
-				text={t('selectLabel')}
+				text={selectedValue && selectedValue?.name ? selectedValue?.name : t('selectLabel')}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box className='team-dropdown'>
 						<Box className='team-dropdown-inner'>
 							<Box className='dropdown-multi-list-sub-panel'>
-								<List component='div' disablePadding>
-									<ListItem
-										component='div'
-										className={'active'}
-										onClick={() => {
-											handleClickAway();
-										}}
-									>
-										<ListItemText>Feedback Type 1</ListItemText>
-									</ListItem>
-									<ListItem component='div'>
-										<ListItemText>Feedback Type 2</ListItemText>
-									</ListItem>
-									<ListItem component='div'>
-										<ListItemText>Feedback Type 3</ListItemText>
-									</ListItem>
-								</List>
+								{feedbackTypesOptions.length > 0 ? (
+									<List component='div' disablePadding>
+										{feedbackTypesOptions?.map((item: any) => (
+											<ListItem
+												component='div'
+												className={'active'}
+												onClick={() => {
+													handleSelection(item);
+												}}
+											>
+												<ListItemText>{item.name}</ListItemText>
+											</ListItem>
+										))}
+									</List>
+								) : (
+									<></>
+								)}
 							</Box>
 						</Box>
 					</Box>

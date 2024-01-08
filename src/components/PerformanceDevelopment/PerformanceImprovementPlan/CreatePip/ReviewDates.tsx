@@ -15,7 +15,8 @@ import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { CloneIcon2, DeleteIcon } from '../../../../config/svg/CommonSvgIcon';
 
 export const ReviewDates = (props: any) => {
-	const { t, pipFormType, pipFormDetails, updatePipFormDetails, minDateValue, maxDateValue } = props;
+	const { t, pipFormType, pipFormDetails, updatePipFormDetails, minDateValue, maxDateValue, hideDate, hideMoreDated } =
+		props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const reviewChangeMessage =
@@ -228,62 +229,64 @@ export const ReviewDates = (props: any) => {
 										<></>
 									)}
 								</Box>
-								<Box className='set-timeline-area'>
-									<Box className='calender-date'>
-										<Box className='timeline-field'>
-											<Box className='calendar-btn helperText-bottom'>
-												<ReactDateRangePicker
-													type={'PipReviewDates'}
-													startDateValue={reviewDetail?.reviewDate || ''}
-													selectedCycleDetails={{}}
-													minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-													maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-													handleDateSelection={(
-														range: any,
-														start: any,
-														_end: any,
-														_selectionType: any,
-														_isCycleChanged: any
-													) => {
-														if (range) {
-															// console.log('handleDateSelection ===> ', range, start);
-															if (pipFormType === 'Edit') {
-																setModalProps({
-																	open: true,
-																	type: 'ReviewDateChange',
-																	message: reviewChangeMessage,
-																	details: { range, start, reviewDetail, indexVal },
-																});
-															} else {
-																handleReviewDateSelection(range, start, reviewDetail, indexVal);
+								{!hideDate && (
+									<Box className='set-timeline-area'>
+										<Box className='calender-date'>
+											<Box className='timeline-field'>
+												<Box className='calendar-btn helperText-bottom'>
+													<ReactDateRangePicker
+														type={'PipReviewDates'}
+														startDateValue={reviewDetail?.reviewDate || ''}
+														selectedCycleDetails={{}}
+														minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+														maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+														handleDateSelection={(
+															range: any,
+															start: any,
+															_end: any,
+															_selectionType: any,
+															_isCycleChanged: any
+														) => {
+															if (range) {
+																// console.log('handleDateSelection ===> ', range, start);
+																if (pipFormType === 'Edit') {
+																	setModalProps({
+																		open: true,
+																		type: 'ReviewDateChange',
+																		message: reviewChangeMessage,
+																		details: { range, start, reviewDetail, indexVal },
+																	});
+																} else {
+																	handleReviewDateSelection(range, start, reviewDetail, indexVal);
+																}
 															}
+														}}
+														isDateRangeTextFieldVisible={true}
+														isOnlyDueDateVisible={false}
+														allCycleDetails={[]}
+														isCycleVisible={false}
+														isEndOfMonthVisible={false}
+														numberOfCalendars={Enums.ONE}
+														selectionType={'single'}
+														selectedDateRange={reviewDetail?.reviewDateRange || null}
+														setSelectedDateRange={(range: any) =>
+															handleReviewDateSelection(range, null, reviewDetail, indexVal)
 														}
-													}}
-													isDateRangeTextFieldVisible={true}
-													isOnlyDueDateVisible={false}
-													allCycleDetails={[]}
-													isCycleVisible={false}
-													isEndOfMonthVisible={false}
-													numberOfCalendars={Enums.ONE}
-													selectionType={'single'}
-													selectedDateRange={reviewDetail?.reviewDateRange || null}
-													setSelectedDateRange={(range: any) =>
-														handleReviewDateSelection(range, null, reviewDetail, indexVal)
-													}
-													placeholderText={t('selectedDate')}
-													isDatePickerDisable={false}
-												/>
-												{reviewDateError ? (
-													<Typography className='error-field'>
-														<ErrorIcon /> {reviewDateError}
-													</Typography>
-												) : (
-													<></>
-												)}
+														placeholderText={t('selectedDate')}
+														isDatePickerDisable={false}
+													/>
+													{reviewDateError ? (
+														<Typography className='error-field'>
+															<ErrorIcon /> {reviewDateError}
+														</Typography>
+													) : (
+														<></>
+													)}
+												</Box>
 											</Box>
 										</Box>
 									</Box>
-								</Box>
+								)}
 								<Box className='pip-reviewers-list'>
 									{!reviewerList?.length ? (
 										<Box className='review-initiator'>
@@ -360,14 +363,16 @@ export const ReviewDates = (props: any) => {
 					<></>
 				)}
 
-				<Box className='review-date-box more-dates-box'>
-					<OKRButton
-						className='more-dates-btn'
-						text={t('More Dates')}
-						icon={<AddIconSvg />}
-						handleClick={handleAddMoreReviewClick}
-					/>
-				</Box>
+				{!hideMoreDated && (
+					<Box className='review-date-box more-dates-box'>
+						<OKRButton
+							className='more-dates-btn'
+							text={t('More Dates')}
+							icon={<AddIconSvg />}
+							handleClick={handleAddMoreReviewClick}
+						/>
+					</Box>
+				)}
 				{addReviewerOpen && (
 					<SearchUserPopover
 						{...props}

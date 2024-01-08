@@ -52,6 +52,7 @@ export const ViewFeedback = (props: any) => {
 		isUserHaveFeedbackEditPermission,
 		resolveStatusTypes,
 		handleDeletePip,
+		handleEditFeedback,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -180,7 +181,13 @@ export const ViewFeedback = (props: any) => {
 						{...props}
 						children={
 							<>
-								<ListItem id={`edit-user-`}>
+								<ListItem
+									id={`edit-user-`}
+									onClick={(event: any) => {
+										handleClose();
+										handleEditFeedback(feedbackDetails);
+									}}
+								>
 									<ListItemAvatar>
 										<EditIcon />
 									</ListItemAvatar>
