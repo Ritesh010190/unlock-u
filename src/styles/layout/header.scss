@@ -1014,6 +1014,54 @@ body {
 		margin-bottom: 10px;
 	}
 }
+
+.learn_skills {
+	border-radius: 6px;
+      button {
+		background: #cb00ff !important;
+		&:hover {
+			background: #292929 !important;
+		}
+	}
+}
+
+.menu_divider {
+	margin: 10px 0 25px 0;
+    color: aqua;
+    border-top: 1.4px solid $color-border-tile;
+    float: left;
+    width: 100%;
+}
+
+li.MuiListItem-root.extra_menu.MuiListItem-gutters {
+	padding: 0px 8px !important;
+}
+
+li.MuiListItem-root.extra_menu.MuiListItem-gutters li {
+    display: flex !important;
+    justify-content: flex-start;
+	padding: 0 8px !important;
+}
+
+li.MuiListItem-root.extra_menu.MuiListItem-gutters:hover {
+	background: transparent !important;
+}
+
+li.MuiListItem-root.extra_menu.MuiListItem-gutters .MuiButton-text {
+	padding: 0px;
+}
+
+li.MuiListItem-root.extra_menu.MuiListItem-gutters .MuiButton-label {
+	justify-content: flex-start;
+}
+
+.app-header li.MuiListItem-root.extra_menu.MuiListItem-gutters ul.left-menu-links > li button {
+	width: 24px;
+}
+
+.app-header li.MuiListItem-root.extra_menu.MuiListItem-gutters ul.left-menu-links > li button svg {
+	width: 14px;
+}
 /**left sub menu css start here**/
 .left-sub-menu-dropdown {
 	width: 240px;
@@ -1079,7 +1127,7 @@ body {
 
 /**profile sub panel css start here**/
 .profile-sub-panel {
-	width: 458px;
+	width: 570px;
 	background: $color-white;
 	@include border-radius(6px);
 	position: absolute;
@@ -1108,13 +1156,13 @@ body {
 			}
 			ul {
 				padding: 0px;
-				> li {
+				 li {
 					padding: 8px 8px;
 					margin: 0 -8px;
 					display: block;
 					cursor: pointer;
 					@include border-radius(6px);
-					> .link-txt {
+					 .link-txt {
 						color: $color-primary2;
 						width: 100%;
 						display: flex;
@@ -1255,7 +1303,7 @@ body {
 					//cursor: pointer;
 				}
 				&:first-child {
-					margin-bottom: 20px;
+					// margin-bottom: 20px;
 				}
 			}
 		}
@@ -1291,4 +1339,31 @@ body {
 }
 .lockPurple {
 	cursor: default !important;
+}
+
+
+.about-links {
+	margin-bottom: 20px;
+	ul {
+		@include flex;
+		align-items: center;
+
+		li {
+			width: auto;
+			margin-right: 18px;
+			margin-bottom: 0px !important;
+
+			.link-txt {
+
+				button {
+					padding: 6px 0;
+					&:hover {
+						background: transparent !important;
+					}
+				}
+
+			}
+		}
+	}
+
 }
