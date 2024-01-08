@@ -27,7 +27,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	};
 	const [feedbackFormDetails, setFeedbackFormDetails] = useState<any>(defaultFeedbackFormDetails);
 	useEffect(() => {
-		if (openCreatePipForm && openCreatePipForm.type === 'edit') {
+		if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
 			console.log(openCreatePipForm);
 			let formData: any = { ...openCreatePipForm.feedbackFormEditDetails };
 			formData.timeFrame = {
@@ -89,7 +89,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			if (feedbackFormDetails?.performanceImprovementPlanReviewDates.length > 0) {
 				postData.reviewerIds = feedbackFormDetails?.performanceImprovementPlanReviewDates[0].reviewerIds;
 			}
-			if (openCreatePipForm && openCreatePipForm.type === 'edit') {
+			if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
 				postData.feedbackId = feedbackFormDetails.feedbackId;
 			}
 			saveFeedback(postData);

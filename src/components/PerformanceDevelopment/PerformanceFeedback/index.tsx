@@ -412,7 +412,7 @@ export const PerformanceFeedback = (props: any) => {
 		setOpenCreatePipForm({
 			open: true,
 			feedbackFormEditDetails: feedbackItem,
-			type: 'edit',
+			type: 'Edit',
 		});
 	};
 
