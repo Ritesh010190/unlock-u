@@ -28,11 +28,10 @@
 					display: flex;
 					align-items: center;
 					.form-control {
-						width: auto;
-						min-width: 150px;
+						width: 207px;
 						cursor: pointer;
 						height: 32px;
-						padding: 0 10px 0 33px;
+						padding: 0 7px 0 30px;
 						font-size: $font-size-h5;
 						@include transition(0.25s);
 						border: 1.4px solid $color-border-tile;
@@ -399,6 +398,11 @@
 			.contributors-avatar-group {
 				> .MuiAvatar-colorDefault {
 					margin-right: 0;
+				}
+				.MuiAvatar-colorDefault {
+					&.contributor-owner {
+						margin-right: 7px;
+					}
 				}
 			}
 		}
