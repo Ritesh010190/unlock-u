@@ -5,7 +5,6 @@ import {
 	Box,
 	Chip,
 	Link,
-	List,
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
@@ -29,7 +28,6 @@ import { ReadMore } from '../../../Goals/Cfr/ReadMore';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 import { FeedbackAttachmentList } from './FeedbackAttachmentList';
-import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { FeedbackViewTabs } from './FeedbackViewTabs';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../../config/enums';
@@ -51,7 +49,8 @@ export const ViewFeedback = (props: any) => {
 		userDetails,
 		isUserHaveFeedbackEditPermission,
 		resolveStatusTypes,
-		handleDeletePip,
+		handleDeleteFeedback,
+		handleEditFeedback,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -180,17 +179,29 @@ export const ViewFeedback = (props: any) => {
 						{...props}
 						children={
 							<>
-								<ListItem id={`edit-user-`}>
-									<ListItemAvatar>
-										<EditIcon />
-									</ListItemAvatar>
-									<ListItemText primary={t('editLabel')} />
-								</ListItem>
+								{feedbackDetails?.feedbackStatusId === Enums.ONE ||
+								feedbackDetails?.feedbackStatusId === Enums.TWO ||
+								feedbackDetails?.feedbackStatusId === Enums.THREE ? (
+									<ListItem
+										id={`edit_feedback_details`}
+										onClick={(event: any) => {
+											handleClose();
+											handleEditFeedback(event, feedbackDetails, feedbackFormType);
+										}}
+									>
+										<ListItemAvatar>
+											<EditIcon />
+										</ListItemAvatar>
+										<ListItemText primary={t('editLabel')} />
+									</ListItem>
+								) : (
+									<></>
+								)}
 								<ListItem
 									id={`delete_feedback_details`}
 									onClick={(event: any) => {
 										handleClose();
-										handleDeletePip(event, feedbackDetails, feedbackFormType);
+										handleDeleteFeedback(event, feedbackDetails, feedbackFormType);
 									}}
 								>
 									<ListItemAvatar>
@@ -213,11 +224,11 @@ export const ViewFeedback = (props: any) => {
 							{/* <Chip className='lagging-chip' label={'Active'} /> */}
 							{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
 							{feedbackDetails?.feedbackStatusId === Enums.ONE ? (
-								<Chip className='draft-chip' label={feedbackDetails?.feedbackStatusName} />
+								<Chip className='draft-chip' label={feedbackDetails?.feedbackStatus} />
 							) : feedbackDetails?.feedbackStatusId === Enums.TWO ? (
-								<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatusName} />
+								<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatus} />
 							) : feedbackDetails?.feedbackStatusId === Enums.THREE ? (
-								<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatusName} />
+								<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatus} />
 							) : feedbackDetails?.feedbackStatusId === Enums.FOUR ? (
 								<Box className='timeframe-animation'>
 									<AnimatedIcon
@@ -227,10 +238,10 @@ export const ViewFeedback = (props: any) => {
 										alt={t('globalSearchNoRecord')}
 										imagePath={animatedTag}
 									/>
-									<Chip className='on-track-chip' label={feedbackDetails?.feedbackStatusName} />
+									<Chip className='on-track-chip' label={feedbackDetails?.feedbackStatus} />
 								</Box>
 							) : feedbackDetails?.feedbackStatusId === Enums.FIVE ? (
-								<Chip className='at-risk-chip' label={feedbackDetails?.feedbackStatusName} />
+								<Chip className='at-risk-chip' label={feedbackDetails?.feedbackStatus} />
 							) : (
 								<></>
 							)}

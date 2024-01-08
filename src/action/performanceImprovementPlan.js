@@ -19,6 +19,9 @@ import {
 	getFeedbackListing,
 	getNomineeFeedbackListAPI,
 	getFeedbackDetailsForViewAPI,
+	getFeedbackStatusDetailsAPI,
+	feedbackResolveStatusAPI,
+	deleteFeedbackPlanAPI,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -215,5 +218,21 @@ export const getNomineeFeedbackList = (data) => {
 export const getFeedbackDetailsForView = (data) => {
 	return () => {
 		return getFeedbackDetailsForViewAPI(data);
+	};
+};
+
+export const getFeedbackStatusDetails = (data) => {
+	return () => {
+		return getFeedbackStatusDetailsAPI(data);
+	};
+};
+export const feedbackResolveStatus = (data) => {
+	return () => {
+		return feedbackResolveStatusAPI(data);
+	};
+};
+export const deleteFeedbackPlan = (data) => {
+	return () => {
+		return deleteFeedbackPlanAPI(data);
 	};
 };

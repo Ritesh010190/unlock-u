@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
 
@@ -9,7 +9,7 @@ import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { getFullName, getGlobalTaskListDueDate, getUserName, getTime } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import { useDispatch } from 'react-redux';
-import { deletePipComment, savePipComments } from '../../../../action/performanceImprovementPlan';
+import { deletePipComment, getPipComments, savePipComments } from '../../../../action/performanceImprovementPlan';
 import { OKRButton } from '../../../Common/OKRButton';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 
@@ -39,9 +39,42 @@ export const FeedbackReviewersComment = (props: any) => {
 	const [reviewFormData, setReviewFormData] = useState<any>(reviewFormStaticDataObj);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [commentListDetails, setCommentListDetails] = useState<any>(null);
-	const [reviewDateDetails, setReviewDateDetails] = useState<any>(null);
-	const [pipImprovementData, setPipImprovementData] = useState<any>(null);
+	const [reviewDatesComments, setReviewDatesComments] = useState<any>(null);
 
+	useEffect(() => {
+		if (feedbackDetails?.feedbackId) {
+			getPipCommentsApiCall(feedbackDetails?.feedbackId);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [feedbackDetails]);
+
+	const getPipCommentsApiCall = async (feedbackId: any) => {
+		try {
+			const requestParam = `moduleDetailsId=${feedbackId || Enums.ZERO}&pageIndex=${1}&pageSize=${
+				Enums.MAX_USER_SIZE
+			}&moduleId=${Enums.FOUR}`;
+			const response: any = await dispatch(getPipComments(requestParam));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { commentResponses } = response?.data?.entity || {};
+				setReviewDatesComments(response?.data?.entity || null);
+				setCommentListDetails(commentResponses?.results || []);
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				showMsg('error', messages || `Error occurred while fetching comments`);
+				setReviewDatesComments(null);
+				setCommentListDetails([]);
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setReviewDatesComments(null);
+			setCommentListDetails([]);
+			setLoader(false);
+		}
+	};
 	const handleChangeCommentValue = (value: any) => {
 		setIsFormEdited(true);
 		setReviewFormData({ ...reviewFormData, comments: value });
@@ -57,22 +90,22 @@ export const FeedbackReviewersComment = (props: any) => {
 	};
 	const handleSubmitCommentClick = async (event: any, reviewFormDataDetails: any, type = 'Add') => {
 		try {
-			// if (selectedReviewDateData?.performanceImprovementPlanReviewDateId) {
 			if (reviewFormDataDetails?.comments) {
 				setLoader(true);
 				const requestPayload = {
 					commentDetailsId: reviewFormDataDetails?.commentDetailsId || Enums.ZERO,
 					comments: reviewFormDataDetails?.comments || '',
-					moduleDetailsId: Enums.ZERO,
-					moduleId: Enums.THREE,
+					moduleDetailsId: feedbackDetails?.feedbackId || Enums.ZERO,
+					moduleId: Enums.FOUR,
 				};
-				console.log('handleSubmitCommentClick ===> ', requestPayload);
-				const response: any = null; // await dispatch(savePipComments(requestPayload));
+				const response: any = await dispatch(savePipComments(requestPayload));
 				if (response?.data?.status === Enums.STATUS_SUCCESS) {
-					// refreshCommentList(selectedReviewDateData?.performanceImprovementPlanReviewDateId, reviewDates);
 					if (type === 'Add') {
 						handleCancelCommentClick(event);
 					} else if (type === 'View') {
+					}
+					if (feedbackDetails?.feedbackId) {
+						getPipCommentsApiCall(feedbackDetails?.feedbackId);
 					}
 					setLoader(false);
 				} else {
@@ -99,9 +132,6 @@ export const FeedbackReviewersComment = (props: any) => {
 					setCommentListDetails(updatedCommentListDetails);
 				}
 			}
-			// } else {
-			// 	showMsg('error', `Some error occurred`);
-			// }
 		} catch (error) {
 			console.error(error);
 			showMsg('error', `Some error occurred`);
@@ -299,9 +329,9 @@ export const FeedbackReviewersComment = (props: any) => {
 					{/* <Typography variant='h6' className='cmt-count'>
 						3 Comments
 					</Typography> */}
-					{reviewDateDetails?.commentCount ? (
+					{reviewDatesComments?.commentCount ? (
 						<Typography variant='h6' className='cmt-count'>
-							{`${reviewDateDetails?.commentCount} Comments`}
+							{`${reviewDatesComments?.commentCount} Comments`}
 						</Typography>
 					) : (
 						<></>
@@ -310,11 +340,10 @@ export const FeedbackReviewersComment = (props: any) => {
 					{commentListDetails && commentListDetails?.length ? (
 						commentListDetails?.map((comment: any, commentIndex: number) => {
 							return (
-								<Box
-									className={`reviewers-post-comment-row ${
+								<Box className={`reviewers-post-comment-row `}>
+									{/* ${
 										pipImprovementData?.commentId === comment.commentDetailsId ? 'highlight-row' : ''
-									}`}
-								>
+									} */}
 									<Box className='user-info'>
 										<Box className='user-img'>
 											{comment?.imagePath ? (
