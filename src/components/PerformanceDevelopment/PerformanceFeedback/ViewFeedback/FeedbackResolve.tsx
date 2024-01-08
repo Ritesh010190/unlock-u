@@ -7,7 +7,7 @@ import { BottomArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 import { StatusIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../../config/enums';
-import { pipResolveStatus } from '../../../../action/performanceImprovementPlan';
+import { feedbackResolveStatus } from '../../../../action/performanceImprovementPlan';
 import { getGlobalTaskListDueDate, getTime, getUserName } from '../../../../config/utils';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import AlertDialog from '../../../Common/Dialog';
@@ -29,7 +29,7 @@ export const FeedbackResolve = (props: any) => {
 	const statusDataObj = {
 		feedbackId: 0,
 		statusComment: '',
-		performanceImprovementPlanStatusId: 0,
+		feedbackStatusId: 0,
 	};
 
 	const [openStatusDropdown, setOpenStatusDropdown] = React.useState<Boolean>(false);
@@ -48,7 +48,7 @@ export const FeedbackResolve = (props: any) => {
 		handleFeedbackClickAway();
 		setResolveStatusData({
 			...resolveStatusData,
-			performanceImprovementPlanStatusId: statusData?.performanceImprovementPlanStatusId,
+			feedbackStatusId: statusData?.feedbackStatusId,
 			statusName: statusData?.name,
 		});
 		setStatusSelectionError('');
@@ -70,7 +70,7 @@ export const FeedbackResolve = (props: any) => {
 		setModalProps({ open: false, type: '', message: '' });
 	};
 	const handleSubmitClick = () => {
-		if (resolveStatusData?.performanceImprovementPlanStatusId) {
+		if (resolveStatusData?.feedbackStatusId) {
 			if (resolveStatusData?.statusComment) {
 				setModalProps({
 					open: true,
@@ -88,16 +88,13 @@ export const FeedbackResolve = (props: any) => {
 	};
 	const resolvePipAPICall = async () => {
 		try {
-			// if (resolveStatusData?.performanceImprovementPlanStatusId) {
-			// 	if (resolveStatusData?.statusComment) {
 			setLoader(true);
 			const requestPayload = {
 				...resolveStatusData,
 				feedbackId: feedbackDetails?.feedbackId || 0,
 			};
 			delete requestPayload.statusName;
-			console.log('resolvePipAPICall ===> requestPayload ===>', requestPayload);
-			const response: any = null; //await dispatch(pipResolveStatus(requestPayload));
+			const response: any = await dispatch(feedbackResolveStatus(requestPayload));
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
@@ -115,12 +112,6 @@ export const FeedbackResolve = (props: any) => {
 				setLoader(false);
 			}
 			setIsFormEdited(false);
-			// 	} else {
-			// 		setCommentError('Comment is required to Resolve PIP');
-			// 	}
-			// } else {
-			// 	setStatusSelectionError('Status selection is required to Resolve PIP');
-			// }
 		} catch (error) {
 			console.error(error);
 			setLoader(false);
@@ -130,7 +121,9 @@ export const FeedbackResolve = (props: any) => {
 	return (
 		<>
 			<Box className='full-rectangular-card pip-view-resolve'>
-				{feedbackDetails?.feedbackStatusId === Enums.THREE ? (
+				{feedbackDetails?.feedbackStatusId === Enums.ONE ||
+				feedbackDetails?.feedbackStatusId === Enums.TWO ||
+				feedbackDetails?.feedbackStatusId === Enums.THREE ? (
 					<Box className='resolve-edit-mode'>
 						<FormLabel id='link-feedback' component='legend' className='form-label'>
 							<StatusIcon />
@@ -157,23 +150,20 @@ export const FeedbackResolve = (props: any) => {
 								<ClickAwayListener onClickAway={handleFeedbackClickAway}>
 									<Box className='ques-type-dropdown'>
 										<List component='div' disablePadding>
-											{resolveStatusTypes?.map((item: any) => {
-												return (
-													<ListItem
-														component='div'
-														className={
-															resolveStatusData?.performanceImprovementPlanStatusId ===
-															item?.performanceImprovementPlanStatusId
-																? 'active'
-																: ''
-														}
-														key={`resolve_status_${item?.performanceImprovementPlanStatusId}`}
-														onClick={(e: any) => handleResolveDropdownSelection(e, item)}
-													>
-														<Typography>{item?.name || ''}</Typography>
-													</ListItem>
-												);
-											})}
+											{resolveStatusTypes
+												?.filter((rec: any) => rec?.isResolvedStatus)
+												?.map((item: any) => {
+													return (
+														<ListItem
+															component='div'
+															className={resolveStatusData?.feedbackStatusId === item?.feedbackStatusId ? 'active' : ''}
+															key={`resolve_status_${item?.feedbackStatusId}`}
+															onClick={(e: any) => handleResolveDropdownSelection(e, item)}
+														>
+															<Typography>{item?.name || ''}</Typography>
+														</ListItem>
+													);
+												})}
 										</List>
 									</Box>
 								</ClickAwayListener>

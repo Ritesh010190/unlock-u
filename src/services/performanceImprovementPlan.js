@@ -25,6 +25,9 @@ import {
 	POST_FEEDBACK,
 
 
+	FEEDBACK_STATUS,
+	FEEDBACK_RESOLVE_STATUS,
+	FEEDBACK_CREATE_FEEDBACK_PLAN,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
@@ -56,3 +59,6 @@ export const getFeedbackStatus = (data) => getRequest(`${FEEDBACK_STATUS}?${data
 export const getFeedbackType = (data) => getRequest(`${FEEDBACK_TYPE}?${data}`, data);
 export const postFeedbackAPI = (data) => postRequest(`${POST_FEEDBACK}`, data);
 export const putFeedbackAPI = (data) => putRequest(`${POST_FEEDBACK}`, data);
+export const getFeedbackStatusDetailsAPI = (data) => getRequest(`${FEEDBACK_STATUS}`, data);
+export const feedbackResolveStatusAPI = (data) => putRequest(`${FEEDBACK_RESOLVE_STATUS}`, data);
+export const deleteFeedbackPlanAPI = (data) => deleteRequest(`${FEEDBACK_CREATE_FEEDBACK_PLAN}?${data}`, data);

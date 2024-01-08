@@ -9,10 +9,11 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { CommonFilters } from '../Common/CommonFilters';
 import {
+	deleteFeedbackPlan,
 	getFeedbackListingData,
 	getOtherFeedbackListingData,
+	getFeedbackStatusDetails,
 	getPipListingFilter,
-	getResolveStatus,
 	reloadFeedbackList,
 } from '../../../action/performanceImprovementPlan';
 import { useDispatch, useSelector } from 'react-redux';
@@ -120,7 +121,7 @@ export const PerformanceFeedback = (props: any) => {
 	const getResolveStatusAPICall = async () => {
 		try {
 			setLoader(true);
-			const response: any = await dispatch(getResolveStatus());
+			const response: any = await dispatch(getFeedbackStatusDetails());
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = response?.data || {};
 				setResolveStatusTypes(entityList && entityList?.length ? entityList : []);
@@ -369,8 +370,7 @@ export const PerformanceFeedback = (props: any) => {
 			if (feedbackItem?.feedbackId) {
 				setLoader(true);
 				const requestParam = `feedbackId=${feedbackItem?.feedbackId}`;
-				console.log(' --- requestParam ===>', requestParam);
-				const response: any = null; // await dispatch(deletePIPPlan(requestParam));
+				const response: any = await dispatch(deleteFeedbackPlan(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					backClicked(feedbackFormType);
 				} else {
@@ -395,7 +395,7 @@ export const PerformanceFeedback = (props: any) => {
 			setTwoFactorModalProps({ open: false, message: '', details: '' });
 		}
 	};
-	const handleDeletePip = (event: any, feedbackItem: any, feedbackFormType: string) => {
+	const handleDeleteFeedback = (event: any, feedbackItem: any, feedbackFormType: string) => {
 		setTwoFactorModalProps({
 			open: true,
 			message: {
@@ -408,13 +408,14 @@ export const PerformanceFeedback = (props: any) => {
 		});
 	};
 
-	const handleEditFeedback = (feedbackItem: any) => {
+	const handleEditFeedback = (event: any, feedbackItem: any, feedbackFormType: string) => {
 		setOpenCreatePipForm({
 			open: true,
 			feedbackFormEditDetails: feedbackItem,
 			type: 'edit',
 		});
 	};
+
 	return (
 		<>
 			<Box className='pip-area'>
@@ -471,7 +472,7 @@ export const PerformanceFeedback = (props: any) => {
 							userDetails={userDetails}
 							isUserHaveFeedbackEditPermission={isUserHaveFeedbackEditPermission}
 							resolveStatusTypes={resolveStatusTypes}
-							handleDeletePip={handleDeletePip}
+							handleDeleteFeedback={handleDeleteFeedback}
 							handleEditFeedback={handleEditFeedback}
 						/>
 					</Box>
