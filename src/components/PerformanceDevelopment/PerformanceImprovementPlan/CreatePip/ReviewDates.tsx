@@ -247,7 +247,10 @@ export const ReviewDates = (props: any) => {
 													) => {
 														if (range) {
 															// console.log('handleDateSelection ===> ', range, start);
-															if (pipFormType === 'Edit') {
+															if (
+																pipFormType === 'Edit' &&
+																pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+															) {
 																setModalProps({
 																	open: true,
 																	type: 'ReviewDateChange',
@@ -328,7 +331,10 @@ export const ReviewDates = (props: any) => {
 												isDisabled={pipFormType === 'View' ? true : false}
 												viewType='pipReviewers'
 												handleRemoveReviewer={(e: any, selectedUserData: any) => {
-													if (pipFormType === 'Edit') {
+													if (
+														pipFormType === 'Edit' &&
+														pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+													) {
 														setModalProps({
 															open: true,
 															type: 'ReviewerRemove',
@@ -377,7 +383,7 @@ export const ReviewDates = (props: any) => {
 						setAddContributorAnchorEl={setAddReviewerAnchorEl}
 						isCustomStyle={customStyle}
 						onSelectedUser={(selected: any) => {
-							if (pipFormType === 'Edit') {
+							if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE) {
 								setModalProps({
 									open: true,
 									type: 'ReviewerChange',
