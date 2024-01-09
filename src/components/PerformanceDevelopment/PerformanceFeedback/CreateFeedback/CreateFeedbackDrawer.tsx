@@ -169,7 +169,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 							performSearch={searchReportingTo}
 							closeMenuOnSelect={true}
 							labelTemplate={'avatarLabel'}
-							selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
+							selectClassName={'select-search-dropdown select-search-icon feedback-search-field '}
 							selectClassNamePrefix={'react-select'}
 							error={Boolean(feedbackFormDetails?.nomineeError)}
 							helperText={
@@ -255,7 +255,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 											setSelectedDateRange={(range: any) => {
 												updateFeedbackFormDetails('timeFrame', range);
 											}}
-											placeholderText={t('dateRangeText')}
+											placeholderText={t('selectedDateRange')}
 										/>
 									</Box>
 								</Box>
