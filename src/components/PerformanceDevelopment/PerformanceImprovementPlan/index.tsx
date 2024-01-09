@@ -933,6 +933,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const handleTwoFactorCloseModal = async (e: any, type: any) => {
 		if (type === 1) {
 			const { pipItem, pipFormType } = twoFactorModalProps?.details || {};
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
 			deletePIPApiCall(pipItem, pipFormType);
 		} else {
 			setTwoFactorModalProps({ open: false, message: '', details: '' });
@@ -1077,6 +1078,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		<>
 			{' '}
 			{!showPermissionMessage() &&
+			performanceImprovementList &&
 			performanceImprovementList.length === 0 &&
 			performanceOthersImprovementList.length === 0 ? (
 				<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
@@ -1204,26 +1206,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 											<Typography>Loading...</Typography>
 										</Box>
 									) : noRecords ? (
-										<Box className='welcome-content pip-welcome' id='pip-welcome'>
+										<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 											<Box textAlign='center' className='pad-container'>
-												<Typography variant='h2'>
-													{selectedFilterDateRange &&
-													selectedFilterDateRange?.start?._d &&
-													selectedFilterDateRange?.end?._d
-														? t('NoPipMsg1')
-														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-														? t('NoPipMsg1')
-														: t('NoPipMsg1')}
-												</Typography>
-												<Typography>
-													{selectedFilterDateRange &&
-													selectedFilterDateRange?.start?._d &&
-													selectedFilterDateRange?.end?._d
-														? 'No records match the selected criteria. You may want to try any other criteria to view data.'
-														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-														? 'No records match the selected criteria. You may want to try any other criteria to view data.'
-														: t('NoPipMsg2')}
-												</Typography>
+												<Typography variant='h2'>{t('noRecordPip')}</Typography>
+
 												<AnimatedIcon
 													className=''
 													width='516'
