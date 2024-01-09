@@ -36,8 +36,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 	useEffect(() => {
 		props.getOkrImport();
 		props.getOkrImportCategory();
-		setOkrKrSelectionData({})
-
+		setOkrKrSelectionData({});
 	}, []);
 
 	useEffect(() => {
@@ -83,10 +82,10 @@ export const OkrLibrary: React.FC<any> = (props) => {
 			};
 			item.importLibrarykrResponse.forEach((child: any) => {
 				okrKrSelectionL[okrKey].krList[child.importLibraryKrId] = {
-					krName:child.krName,
-					krMetric:child.metricId,
-					krCurrencyId:child.currencyId,
-				    krCurrencyCode:child.currencyCode
+					krName: child.krName,
+					krMetric: child.metricId,
+					krCurrencyId: child.currencyId,
+					krCurrencyCode: child.currencyCode,
 				};
 			});
 		} else {
@@ -109,11 +108,11 @@ export const OkrLibrary: React.FC<any> = (props) => {
 					krList: {},
 				};
 			}
-			okrKrSelectionL[okrKey].krList[krKey] ={
-				krName:krData.krName,
-				krMetric:krData.metricId,
-				krCurrencyId:krData.currencyId,
-				krCurrencyCode:krData.currencyCode
+			okrKrSelectionL[okrKey].krList[krKey] = {
+				krName: krData.krName,
+				krMetric: krData.metricId,
+				krCurrencyId: krData.currencyId,
+				krCurrencyCode: krData.currencyCode,
 			};
 		} else {
 			if (okrKrSelectionL[okrKey] && okrKrSelectionL[okrKey].krList[krKey]) {
@@ -126,6 +125,55 @@ export const OkrLibrary: React.FC<any> = (props) => {
 		setOkrKrSelectionData(okrKrSelectionL);
 	};
 
+	const handleMainSelection = (mainData: any, e: any) => {
+		let isChecked: boolean = e.target.checked;
+		let okrKrSelectionL: any[] = Object.assign({}, okrKrSelectionData);
+		mainData.importLibraryOkrResponse.forEach((item: any) => {
+			let okrKey = item.importLibraryOkrId;
+			if (isChecked === true) {
+				okrKrSelectionL[okrKey] = {
+					okrName: item.okrName,
+					krList: {},
+				};
+				item.importLibrarykrResponse.forEach((child: any) => {
+					okrKrSelectionL[okrKey].krList[child.importLibraryKrId] = {
+						krName: child.krName,
+						krMetric: child.metricId,
+						krCurrencyId: child.currencyId,
+						krCurrencyCode: child.currencyCode,
+					};
+				});
+			} else {
+				if (okrKrSelectionL[okrKey] !== undefined) {
+					delete okrKrSelectionL[okrKey];
+				}
+			}
+		});
+		setOkrKrSelectionData(okrKrSelectionL);
+	};
+	const isMainChecked = (mainData: any) => {
+		//0 => no, 1 => checked, 2 => intermediate
+		let selection = 0;
+		let counter = 0;
+		mainData.importLibraryOkrResponse.forEach((item: any) => {
+			let okrKey = item.importLibraryOkrId;
+			if (okrKrSelectionData[okrKey]) {
+				counter++;
+				if (Object.keys(okrKrSelectionData[okrKey].krList).length !== item.importLibrarykrResponse.length) {
+					counter--;
+				}
+			}
+		});
+		if (counter === mainData.importLibraryOkrResponse.length) {
+			selection = 1;
+		} else if (counter > 0 && counter < mainData.importLibraryOkrResponse.length) {
+			selection = 2;
+		}
+		if (mainData.importLibrarySubCategoryId === 3) {
+			console.log(selection, mainData.name);
+		}
+		return selection;
+	};
 	return (
 		<>
 			<Box className='drawer-form-fields'>
@@ -179,6 +227,17 @@ export const OkrLibrary: React.FC<any> = (props) => {
 												<Box className='department-content'>
 													<Box className='department-title'>
 														<Typography variant='h6'>
+															<Checkbox
+																checkedIcon={<CheckedIcon />}
+																aria-label='OKR Checkbox'
+																indeterminateIcon={<UnCheckedIcon />}
+																icon={<BorderCheckboxIcon />}
+																onChange={(e) => {
+																	handleMainSelection(librarySubData, e);
+																}}
+																checked={isMainChecked(librarySubData) === 0 ? false : true}
+																indeterminate={isMainChecked(librarySubData) === 2 ? true : false}
+															/>
 															<Typography component={'span'}>{librarySubData.name}</Typography>
 														</Typography>
 													</Box>

@@ -69,7 +69,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		const response: any = await dispatch(aiOkrData(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setOkrListData(response.data.entity.sectionDatas);
-			setPageNumbers(response.data.entity.sectionDatas.map(() => 1));
+			setPageNumbers(response.data?.entity?.sectionDatas?.map(() => 1));
 			setGenerateDisabled(false);
 			setIsListApiPending(false);
 			setRecommendationId(response.data.entity.recommendationId)
@@ -202,7 +202,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				moreOkrApiPending={moreOkrApiPending}
 			/>
 			{!isListApiPending ? (
-				okrListData.length === 0 ? (
+				okrListData?.length === 0 ? (
 					<></>
 				) : (
 					<Box className='generate-okr-note'>
@@ -214,7 +214,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			)}
 			<Box className='generate-okr-list'>
 				{!isListApiPending ? (
-					okrListData.length === 0 ? (
+					okrListData?.length === 0 ? (
 						<Box className='search-no-record-global'>
 							<Box className='no-record-message'>
 								<Typography variant='h5' component='h5'>
