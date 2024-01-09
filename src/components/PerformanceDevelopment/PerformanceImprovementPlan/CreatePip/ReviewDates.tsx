@@ -15,7 +15,7 @@ import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { CloneIcon2, DeleteIcon } from '../../../../config/svg/CommonSvgIcon';
 
 export const ReviewDates = (props: any) => {
-	const { t, pipFormType, pipFormDetails, updatePipFormDetails, minDateValue, maxDateValue } = props;
+	const { t, pipFormType, pipFormDetails, updatePipFormDetails, minDateValue, maxDateValue, showMsg } = props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const reviewChangeMessage =
@@ -383,15 +383,32 @@ export const ReviewDates = (props: any) => {
 						setAddContributorAnchorEl={setAddReviewerAnchorEl}
 						isCustomStyle={customStyle}
 						onSelectedUser={(selected: any) => {
-							if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE) {
-								setModalProps({
-									open: true,
-									type: 'ReviewerChange',
-									message: reviewChangeMessage,
-									details: { selected },
-								});
-							} else {
-								onSelectedUser(selected);
+							if (Boolean(selected) && selected.length) {
+								const selectedUserDetails = selected[0];
+								let updatedReviewDateDetails = reviewDateDetails?.length ? [...reviewDateDetails] : [];
+								const contributors: any =
+									updatedReviewDateDetails[selectedReviewItemIndex]?.performanceImprovementPlanReviewers &&
+									updatedReviewDateDetails[selectedReviewItemIndex]?.performanceImprovementPlanReviewers?.length
+										? updatedReviewDateDetails[selectedReviewItemIndex]?.performanceImprovementPlanReviewers
+										: [];
+								const isExist =
+									contributors && contributors.length
+										? contributors.find((item: any) => item.employeeId === selectedUserDetails.employeeId)
+										: null;
+								if (!isExist) {
+									if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE) {
+										setModalProps({
+											open: true,
+											type: 'ReviewerChange',
+											message: reviewChangeMessage,
+											details: { selected },
+										});
+									} else {
+										onSelectedUser(selected);
+									}
+								} else {
+									showMsg('info', 'Reviewer already added in the reviewer list');
+								}
 							}
 						}}
 						handleSearchUserInputChange={handleSearchUserInputChange}

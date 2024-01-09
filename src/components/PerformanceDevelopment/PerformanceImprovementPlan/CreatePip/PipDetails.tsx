@@ -35,6 +35,7 @@ export const PipDetails = (props: any) => {
 		setLoader,
 		timeFrameChangeReasonTypes,
 		checkPipNomineeExistApiCall,
+		showMsg,
 	} = props;
 
 	const { t } = useTranslation();
@@ -232,39 +233,43 @@ export const PipDetails = (props: any) => {
 		<>
 			<Box className='pip-details-area'>
 				<Box className='pip-details-left'>
-					<Box className='pip-input-field helperText-bottom' id='pip_nominee_container'>
-						<MultiSelect
-							id='pip_nominee_dropdown'
-							selectedOptions={pipFormDetails?.nomineeInfo || null}
-							optionsList={reportingToOptions}
-							onSelectOption={(value: any) => handleUserSelectionClick(value)}
-							disabled={pipFormType !== 'Add' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE}
-							isMulti={true}
-							customFilter={() => {}}
-							placeHolder={t('searchColleagueToNominate')}
-							noOptionsMessage={<NoSearchRecord />}
-							showNoOptions={emptyRecords.reportingTo === true}
-							fetchAsyncData={true}
-							isSingleSelection={true}
-							performSearch={searchReportingTo}
-							closeMenuOnSelect={true}
-							labelTemplate={'avatarLabel'}
-							selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
-							selectClassNamePrefix={'react-select'}
-							error={Boolean(pipFormDetails?.nomineeError)}
-							helperText={
-								Boolean(pipFormDetails?.nomineeError) && (
-									<Fragment>
-										<ErrorIcon />
-										{pipFormDetails?.nomineeError || ''}
-									</Fragment>
-								)
-							}
-							// hideLoggedIn={true}
-							// loggedInUserIds={allReviewersList}
-							allReviewersList={allReviewersList}
-						/>
-					</Box>
+					{pipFormType !== 'Add' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE ? (
+						<></>
+					) : (
+						<Box className='pip-input-field helperText-bottom' id='pip_nominee_container'>
+							<MultiSelect
+								id='pip_nominee_dropdown'
+								selectedOptions={pipFormDetails?.nomineeInfo || null}
+								optionsList={reportingToOptions}
+								onSelectOption={(value: any) => handleUserSelectionClick(value)}
+								disabled={pipFormType !== 'Add' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE}
+								isMulti={true}
+								customFilter={() => {}}
+								placeHolder={t('searchColleagueToNominate')}
+								noOptionsMessage={<NoSearchRecord />}
+								showNoOptions={emptyRecords.reportingTo === true}
+								fetchAsyncData={true}
+								isSingleSelection={true}
+								performSearch={searchReportingTo}
+								closeMenuOnSelect={true}
+								labelTemplate={'avatarLabel'}
+								selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
+								selectClassNamePrefix={'react-select'}
+								error={Boolean(pipFormDetails?.nomineeError)}
+								helperText={
+									Boolean(pipFormDetails?.nomineeError) && (
+										<Fragment>
+											<ErrorIcon />
+											{pipFormDetails?.nomineeError || ''}
+										</Fragment>
+									)
+								}
+								// hideLoggedIn={true}
+								// loggedInUserIds={allReviewersList}
+								allReviewersList={allReviewersList}
+							/>
+						</Box>
+					)}
 					<Box className='pip-input-field' id='pip_title_container'>
 						<TextField
 							id='pip_title'
@@ -485,6 +490,7 @@ export const PipDetails = (props: any) => {
 							updatePipFormDetails={updatePipFormDetails}
 							minDateValue={minDateValue}
 							maxDateValue={maxDateValue}
+							showMsg={showMsg}
 						/>
 
 						<Box className='pip-reviewers-notes'>
