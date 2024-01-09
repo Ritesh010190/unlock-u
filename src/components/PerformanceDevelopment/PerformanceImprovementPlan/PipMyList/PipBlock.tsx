@@ -79,21 +79,25 @@ export const PipBlock = (props: any) => {
 												<ListItem>
 													<Typography variant='h4'>{item.title}</Typography>
 													<Box className='feedback-date-range'>
-														{item?.timeframeStartDate && item?.timeframeEndDate ? (
-															<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-field' : ''}>
-																{item.isTimeFrameAlert && (
-																	<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-																		<span className='alert-icon'>
-																			<AlertInfoIcon />
-																		</span>
-																	</Tooltip>
-																)}
+														{item?.timeframeStartDate && item?.timeframeEndDate && item.isTimeFrameAlert ? (
+															<Typography variant='h6' className='alert-field'>
+																<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+																	<span className='alert-icon'>
+																		<AlertInfoIcon />
+																	</span>
+																</Tooltip>
 																<CalendarIcon />
 																{getMonthDateYear(item?.timeframeStartDate)} -{' '}
 																{getMonthDateYear(item?.timeframeEndDate)}
 															</Typography>
 														) : (
-															<></>
+															<Tooltip title={t('timeFrameText')} arrow>
+																<Typography variant='h6'>
+																	<CalendarIcon />
+																	{getMonthDateYear(item?.timeframeStartDate)} -{' '}
+																	{getMonthDateYear(item?.timeframeEndDate)}
+																</Typography>
+															</Tooltip>
 														)}
 
 														{item.timeFrameChangedCount === 1 ||
@@ -183,9 +187,11 @@ export const PipBlock = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='pip-card-footer-right'>
-												{item.commentCount > 0 && <OKRButton icon={<CommentIcon />} text={item.commentCount} />}
+												{item.commentCount > 0 && (
+													<OKRButton icon={<CommentIcon />} text={item.commentCount} title={t('totalComments')} />
+												)}
 												{item.attachmentCount > 0 && (
-													<OKRButton icon={<AttachmentIcon />} text={item.attachmentCount} />
+													<OKRButton icon={<AttachmentIcon />} text={item.attachmentCount} title={t('attachedFiles')} />
 												)}
 											</Box>
 										</Box>

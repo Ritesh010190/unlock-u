@@ -321,8 +321,8 @@ export default function ReactDateRangePicker(props) {
 				<>
 					<OKRButton
 						icon={<MeetingDays />}
-						title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('Select date')}
-						text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('Select date')}
+						title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('selectedDate')}
+						text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('selectedDate')}
 						handleClick={(e) => {
 							handleCalenderToggle(e);
 						}}
@@ -525,41 +525,67 @@ export default function ReactDateRangePicker(props) {
 				type !== 'OneOnOneTask' &&
 				type !== 'WeeklyTrend' &&
 				isDateRangeTextFieldVisible && (
-					<Tooltip
-						title={`${
-							isTooltip
-								? selectionType === 'range'
-									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
-										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+					<>
+						{type === 'PipDateRange' ? (
+							<Tooltip title={t('PipListDateRangeText')} arrow>
+								<input
+									id='date-range-inputfield'
+									placeholder={placeholderText ? placeholderText : ''}
+									type='text'
+									className='form-control'
+									readOnly={true}
+									disabled={isDatePickerDisable || false}
+									value={
+										selectionType === 'range'
+											? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+												? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+												: ''
+											: selectedDateRange
+											? `${getMonthDateYear(selectedDateRange)}`
+											: ''
+									}
+									onClick={handleCalenderToggle}
+									aria-label='CalenderDate'
+								/>
+							</Tooltip>
+						) : (
+							<Tooltip
+								title={`${
+									isTooltip
+										? selectionType === 'range'
+											? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+												? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+												: ''
+											: selectedDateRange
+											? `${getMonthDateYear(selectedDateRange)}`
+											: ''
 										: ''
-									: selectedDateRange
-									? `${getMonthDateYear(selectedDateRange)}`
-									: ''
-								: ''
-						}`}
-						classes={{ popper: `tooltip-layout9` }}
-						arrow
-					>
-						<input
-							id='date-range-inputfield'
-							placeholder={placeholderText ? placeholderText : ''}
-							type='text'
-							className='form-control'
-							readOnly={true}
-							disabled={isDatePickerDisable || false}
-							value={
-								selectionType === 'range'
-									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
-										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
-										: ''
-									: selectedDateRange
-									? `${getMonthDateYear(selectedDateRange)}`
-									: ''
-							}
-							onClick={handleCalenderToggle}
-							aria-label='CalenderDate'
-						/>
-					</Tooltip>
+								}`}
+								classes={{ popper: `tooltip-layout9` }}
+								arrow
+							>
+								<input
+									id='date-range-inputfield'
+									placeholder={placeholderText ? placeholderText : ''}
+									type='text'
+									className='form-control'
+									readOnly={true}
+									disabled={isDatePickerDisable || false}
+									value={
+										selectionType === 'range'
+											? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+												? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+												: ''
+											: selectedDateRange
+											? `${getMonthDateYear(selectedDateRange)}`
+											: ''
+									}
+									onClick={handleCalenderToggle}
+									aria-label='CalenderDate'
+								/>
+							</Tooltip>
+						)}
+					</>
 				)}
 			{type !== 'PipReviewDates' &&
 				type !== 'FutureCheckIns' &&

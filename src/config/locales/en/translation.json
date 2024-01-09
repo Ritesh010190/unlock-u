@@ -1869,5 +1869,10 @@
 	"feedbackReviewersNotes":"Initiator and reviewers can edit the feedback and add comments.",
 	"createPipButtonLabel":"Create Performance Improvement Plan",
 	"newComment":"New comment",
-	"searchColleagueToNominate":"Search a colleague to nominate"
+	"searchColleagueToNominate":"Search a colleague to nominate",
+	"searchByNominee":"Search by nominee",
+	"searchUserForPip":"Search user nominated for Improvement Plan",
+	"totalComments":"Total comments",
+	"attachedFiles":"Attached files",
+	"PipListDateRangeText":"View plans where timeline falls in the selected date range"
 }

@@ -91,3 +91,10 @@
 		}
 	}
 }
+@media screen and (min-width: $desktop-breakpoint3) {
+	.pip-list-area {
+		.pip-card-panel-list {
+			grid-template-columns: repeat(auto-fill, minmax(calc(25% - 10px), 1fr));
+		}
+	}
+}
