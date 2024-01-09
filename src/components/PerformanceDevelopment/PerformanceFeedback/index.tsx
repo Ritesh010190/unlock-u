@@ -78,6 +78,7 @@ export const PerformanceFeedback = (props: any) => {
 	const [performanceOthersImprovementList, setPerformanceOthersImprovementList] = useState<any>(null);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 	const [employeeFeedbackPermission, setEmployeeFeedbackPermission] = useState<any>(null);
+	const [performanceImprovementPlanPermission, setPerformanceImprovementPlanPermission] = useState<any>(null);
 	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 
@@ -105,8 +106,15 @@ export const PerformanceFeedback = (props: any) => {
 		if (okrMasterData && okrMasterData?.employeeFeedbackPermission) {
 			setEmployeeFeedbackPermission(okrMasterData?.employeeFeedbackPermission);
 		}
+		if (okrMasterData && okrMasterData?.performanceImprovementPlanPermission) {
+			setPerformanceImprovementPlanPermission(okrMasterData?.performanceImprovementPlanPermission);
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [okrMasterData]);
+
+	const isUserHavePIPPermission = () => {
+		return Boolean(performanceImprovementPlanPermission?.isAddingPipAllowed);
+	};
 
 	// const isUserHavePIPPermission = () => {
 	// 	return Boolean(employeeFeedbackPermission?.isAddingPipAllowed);
@@ -390,6 +398,7 @@ export const PerformanceFeedback = (props: any) => {
 	const handleTwoFactorCloseModal = async (e: any, type: any) => {
 		if (type === 1) {
 			const { feedbackItem, feedbackFormType } = twoFactorModalProps?.details || {};
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
 			deleteFeedbackApiCall(feedbackItem, feedbackFormType);
 		} else {
 			setTwoFactorModalProps({ open: false, message: '', details: '' });
@@ -471,6 +480,7 @@ export const PerformanceFeedback = (props: any) => {
 							setIsFormEdited={setIsFormEdited}
 							userDetails={userDetails}
 							isUserHaveFeedbackEditPermission={isUserHaveFeedbackEditPermission}
+							isUserHavePIPPermission={isUserHavePIPPermission}
 							resolveStatusTypes={resolveStatusTypes}
 							handleDeleteFeedback={handleDeleteFeedback}
 							handleEditFeedback={handleEditFeedback}

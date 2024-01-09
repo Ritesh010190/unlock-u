@@ -21,6 +21,7 @@ export const FeedbackViewTabs = (props: any) => {
 		getFeedbackViewDetails,
 		select1on1Tab,
 		setSelect1on1Tab,
+		isUserHaveFeedbackEditPermission,
 	} = props;
 	const { t } = useTranslation();
 
@@ -53,16 +54,24 @@ export const FeedbackViewTabs = (props: any) => {
 						value={Enums.ONE}
 						{...a11yProps(Enums.ONE)}
 					/>
-					<Tab
-						label={
-							<>
-								<ResolveIcon />
-								{t('resolve')}
-							</>
-						}
-						value={Enums.TWO}
-						{...a11yProps(Enums.TWO)}
-					/>
+					{(feedbackDetails?.feedbackReviewerResponse?.find(
+						(rec: any) => rec?.reviewerId === userDetails?.employeeId
+					) ||
+						isUserHaveFeedbackEditPermission()) &&
+					(feedbackDetails?.feedbackStatusId === Enums.FOUR || feedbackDetails?.feedbackStatusId === Enums.FIVE) ? (
+						<Tab
+							label={
+								<>
+									<ResolveIcon />
+									{t('resolve')}
+								</>
+							}
+							value={Enums.TWO}
+							{...a11yProps(Enums.TWO)}
+						/>
+					) : (
+						<></>
+					)}
 				</Tabs>
 			</Box>
 			<Box className='pip-view-tab-content'>
