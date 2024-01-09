@@ -224,7 +224,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 											unmountOnExit
 										>
 											{libraryData.importLibrarySubcategoryResponse.map((librarySubData: any) => (
-												<Box className='department-content'>
+												<Box className='department-content okr-library-department'>
 													<Box className='department-title'>
 														<Typography variant='h6'>
 															<Checkbox
@@ -238,7 +238,9 @@ export const OkrLibrary: React.FC<any> = (props) => {
 																checked={isMainChecked(librarySubData) === 0 ? false : true}
 																indeterminate={isMainChecked(librarySubData) === 2 ? true : false}
 															/>
-															<Typography component={'span'}>{librarySubData.name}</Typography>
+															<Typography className='department-name' component={'span'}>
+																{librarySubData.name}
+															</Typography>
 														</Typography>
 													</Box>
 													{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
