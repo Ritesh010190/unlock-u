@@ -65,6 +65,7 @@ export const CreatePip = (props: any) => {
 						scrollTo={scrollTo}
 						timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 						checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
+						showMsg={showMsg}
 					/>
 				</AccordionDetails>
 			</Accordion>
