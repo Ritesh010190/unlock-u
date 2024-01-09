@@ -615,6 +615,11 @@
 			}
 		}
 	}
+	.MuiTypography-subtitle2 {
+		line-height: $line-height5;
+		padding: 0 7px;
+		@include border-radius(16px);
+	}
 }
 
 .not-achieved {
