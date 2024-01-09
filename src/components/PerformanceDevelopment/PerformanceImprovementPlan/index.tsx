@@ -920,7 +920,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 
 	const handleTwoFactorCloseModal = async (e: any, type: any) => {
 		if (type === 1) {
-			const { pipItem, pipFormType } = modalProps?.details || {};
+			const { pipItem, pipFormType } = twoFactorModalProps?.details || {};
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
 			deletePIPApiCall(pipItem, pipFormType);
 		} else {
 			setTwoFactorModalProps({ open: false, message: '', details: '' });
@@ -1039,7 +1040,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		<>
 			{' '}
 			{!showPermissionMessage() &&
-			performanceImprovementList.length === 0 &&
+			performanceImprovementList && performanceImprovementList.length === 0 &&
 			performanceOthersImprovementList.length === 0 ? (
 				<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 					<Box textAlign='center' className='pad-container'>
