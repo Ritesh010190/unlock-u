@@ -1866,5 +1866,6 @@
 	"searchUserForPip":"Search user nominated for Improvement Plan",
 	"totalComments":"Total comments",
 	"attachedFiles":"Attached files",
-	"PipListDateRangeText":"View plans where timeline falls in the selected date range"
+	"PipListDateRangeText":"View plans where timeline falls in the selected date range",
+	"noRecordPip":"No records match the selected criteria. You may want to try any other criteria to view data."
 }
