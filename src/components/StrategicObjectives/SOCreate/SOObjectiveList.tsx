@@ -191,7 +191,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 							{/* {isLinkingTab ? (
 								<Box className='department-title'>
 									<Typography variant='h6'>
-										<Typography component={'span'}>{`Objectives(${myGoalList.length})`}</Typography>
+										<Typography className='department-name' component={'span'}>{`Objectives(${myGoalList.length})`}</Typography>
 									</Typography>
 								</Box>
 							) : (
