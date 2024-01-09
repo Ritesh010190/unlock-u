@@ -920,7 +920,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 
 	const handleTwoFactorCloseModal = async (e: any, type: any) => {
 		if (type === 1) {
-			const { pipItem, pipFormType } = modalProps?.details || {};
+			const { pipItem, pipFormType } = twoFactorModalProps?.details || {};
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
 			deletePIPApiCall(pipItem, pipFormType);
 		} else {
 			setTwoFactorModalProps({ open: false, message: '', details: '' });
