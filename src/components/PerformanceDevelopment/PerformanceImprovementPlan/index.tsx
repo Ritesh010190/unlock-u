@@ -1164,7 +1164,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 											<Typography>Loading...</Typography>
 										</Box>
 									) : noRecords ? (
-										<Box className='welcome-content pip-welcome' id='pip-welcome'>
+										<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 											<Box textAlign='center' className='pad-container'>
 												<Typography variant='h2'>
 													{t('noRecordPip')}
