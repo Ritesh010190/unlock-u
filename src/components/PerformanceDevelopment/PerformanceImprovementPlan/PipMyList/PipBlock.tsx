@@ -91,7 +91,7 @@ export const PipBlock = (props: any) => {
 																{getMonthDateYear(item?.timeframeStartDate)} -{' '}
 																{getMonthDateYear(item?.timeframeEndDate)}
 															</Typography>
-														) : (
+														) : item?.timeframeStartDate && item?.timeframeEndDate ? (
 															<Tooltip title={t('timeFrameText')} arrow>
 																<Typography variant='h6'>
 																	<CalendarIcon />
@@ -99,7 +99,7 @@ export const PipBlock = (props: any) => {
 																	{getMonthDateYear(item?.timeframeEndDate)}
 																</Typography>
 															</Tooltip>
-														)}
+														) :<></>}
 
 														{item.timeFrameChangedCount === 1 ||
 															(item.timeFrameChangedCount > 1 && (

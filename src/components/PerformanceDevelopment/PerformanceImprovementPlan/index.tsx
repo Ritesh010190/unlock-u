@@ -1040,7 +1040,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		<>
 			{' '}
 			{!showPermissionMessage() &&
-			performanceImprovementList.length === 0 &&
+			performanceImprovementList && performanceImprovementList.length === 0 &&
 			performanceOthersImprovementList.length === 0 ? (
 				<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 					<Box textAlign='center' className='pad-container'>
