@@ -287,16 +287,16 @@ export const FeedbackReviewersComment = (props: any) => {
 						<Box className='user-info'>
 							<Box className='user-img'>
 								{/* <Avatar className='avatar-default'>DF</Avatar> */}
-								{feedbackDetails?.nomineeDetails ? (
+								{creatorDetailsVal ? (
 									<>
-										{feedbackDetails?.nomineeDetails?.imagePath ? (
-											<Avatar className='avatar-default' src={feedbackDetails?.nomineeDetails.imagePath} />
+										{creatorDetailsVal?.imagePath ? (
+											<Avatar className='avatar-default' src={creatorDetailsVal.imagePath} />
 										) : (
 											<Avatar className={'avatar-default'}>
 												{getUserName({
-													firstName: feedbackDetails?.nomineeDetails?.firstName || '',
-													lastName: feedbackDetails?.nomineeDetails?.lastName || '',
-													fullName: feedbackDetails?.nomineeDetails?.fullName || '',
+													firstName: creatorDetailsVal?.firstName || '',
+													lastName: creatorDetailsVal?.lastName || '',
+													fullName: creatorDetailsVal?.fullName || '',
 												})}
 											</Avatar>
 										)}

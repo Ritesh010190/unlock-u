@@ -48,6 +48,7 @@ export const ViewFeedback = (props: any) => {
 		setIsFormEdited,
 		userDetails,
 		isUserHaveFeedbackEditPermission,
+		isUserHavePIPPermission,
 		resolveStatusTypes,
 		handleDeletePip,
 		handleDeleteFeedback,
@@ -161,61 +162,77 @@ export const ViewFeedback = (props: any) => {
 							handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
 						}
 					/>
-					<OKRButton
-						className='btn-link-type1 font-weight-bold'
-						icon={<ResolveIcon />}
-						text={t('resolve')}
-						handleClick={handleResolveClick}
-					/>
-					<OKRButton className='btn-link-type1 font-weight-bold' icon={<PipIcon />} text={t('createPipButtonLabel')} />
-					{/* {isUserHaveFeedbackEditPermission() ? ( */}
-					<PopperMenu
-						className={'user-menu-btn'}
-						anchorEl={anchorEl}
-						handleClose={handleClose}
-						includeKebabMenu={true}
-						menuClicked={popperMenuClicked}
-						setPopperMenuClicked={setPopperMenuClicked}
-						btnId={`more-btn-c`}
-						{...props}
-						children={
-							<>
-								{feedbackDetails?.feedbackStatusId === Enums.ONE ||
-								feedbackDetails?.feedbackStatusId === Enums.TWO ||
-								feedbackDetails?.feedbackStatusId === Enums.THREE ? (
+					{(feedbackDetails?.feedbackReviewerResponse?.find(
+						(rec: any) => rec?.reviewerId === userDetails?.employeeId
+					) ||
+						isUserHaveFeedbackEditPermission()) &&
+					(feedbackDetails?.feedbackStatusId === Enums.FOUR || feedbackDetails?.feedbackStatusId === Enums.FIVE) ? (
+						<OKRButton
+							className='btn-link-type1 font-weight-bold'
+							icon={<ResolveIcon />}
+							text={t('resolve')}
+							handleClick={handleResolveClick}
+						/>
+					) : (
+						<></>
+					)}
+					{isUserHavePIPPermission() ? (
+						<OKRButton
+							className='btn-link-type1 font-weight-bold'
+							icon={<PipIcon />}
+							text={t('createPipButtonLabel')}
+						/>
+					) : (
+						<></>
+					)}
+					{isUserHaveFeedbackEditPermission() || userDetails?.employeeId === feedbackItem?.createdBy ? (
+						<PopperMenu
+							className={'user-menu-btn'}
+							anchorEl={anchorEl}
+							handleClose={handleClose}
+							includeKebabMenu={true}
+							menuClicked={popperMenuClicked}
+							setPopperMenuClicked={setPopperMenuClicked}
+							btnId={`more-btn-c`}
+							{...props}
+							children={
+								<>
+									{feedbackDetails?.feedbackStatusId === Enums.ONE ||
+									feedbackDetails?.feedbackStatusId === Enums.TWO ||
+									feedbackDetails?.feedbackStatusId === Enums.THREE ? (
+										<ListItem
+											id={`edit_feedback_details`}
+											onClick={(event: any) => {
+												handleClose();
+												handleEditFeedback(event, feedbackDetails, feedbackFormType);
+											}}
+										>
+											<ListItemAvatar>
+												<EditIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('editLabel')} />
+										</ListItem>
+									) : (
+										<></>
+									)}
 									<ListItem
-										id={`edit_feedback_details`}
+										id={`delete_feedback_details`}
 										onClick={(event: any) => {
 											handleClose();
-											handleEditFeedback(event, feedbackDetails, feedbackFormType);
+											handleDeleteFeedback(event, feedbackDetails, feedbackFormType);
 										}}
 									>
 										<ListItemAvatar>
-											<EditIcon />
+											<DeleteIcon />
 										</ListItemAvatar>
-										<ListItemText primary={t('editLabel')} />
+										<ListItemText primary={t('delete')} />
 									</ListItem>
-								) : (
-									<></>
-								)}
-								<ListItem
-									id={`delete_feedback_details`}
-									onClick={(event: any) => {
-										handleClose();
-										handleDeleteFeedback(event, feedbackDetails, feedbackFormType);
-									}}
-								>
-									<ListItemAvatar>
-										<DeleteIcon />
-									</ListItemAvatar>
-									<ListItemText primary={t('delete')} />
-								</ListItem>
-							</>
-						}
-					></PopperMenu>
-					{/* ) : (
+								</>
+							}
+						></PopperMenu>
+					) : (
 						<></>
-					)} */}
+					)}
 				</Box>
 			</Box>
 			<Box className='pip-view-content'>
@@ -311,6 +328,7 @@ export const ViewFeedback = (props: any) => {
 							getFeedbackViewDetails={getFeedbackViewDetails}
 							select1on1Tab={select1on1Tab}
 							setSelect1on1Tab={setSelect1on1Tab}
+							isUserHaveFeedbackEditPermission={isUserHaveFeedbackEditPermission}
 						/>
 					</div>
 				</Box>
