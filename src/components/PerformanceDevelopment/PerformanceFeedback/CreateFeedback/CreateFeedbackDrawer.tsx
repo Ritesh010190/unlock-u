@@ -27,7 +27,20 @@ import _ from 'lodash';
 import { ReviewDates } from '../../PerformanceImprovementPlan/CreatePip/ReviewDates';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
-	const { feedbackFormDetails, feedbackFormType, updateFeedbackFormDetails } = props;
+	const {
+		feedbackFormDetails,
+		feedbackFormType,
+		updateFeedbackFormDetails,
+		isCategoryVisible,
+		setIsCategoryVisible,
+		isTimeFrameVisible,
+		setIsTimeFrameVisible,
+		setFeedbackFormDetails,
+		isTimeFrameRequired,
+		setIsTimeFrameRequired,
+		isCreateTimeframe,
+		setIsCreateTimeframe,
+	} = props;
 	const { t } = useTranslation();
 
 	const minDateValue = new Date();
@@ -130,12 +143,24 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	};
 
 	const handleTypeSelection = async (feedbackData: any) => {
-		updateFeedbackFormDetails('feedbackType', feedbackData);
-		getCategories(feedbackData.feedbackTypeId);
+		if (feedbackData && feedbackData.isCategoryRequired) {
+			getCategories(feedbackData.feedbackTypeId);
+			setIsCategoryVisible(true);
+			updateFeedbackFormDetails('feedbackType', feedbackData);
+		} else {
+			setIsCategoryVisible(false);
+			setFeedbackFormDetails({ ...feedbackFormDetails, ...{ feedbackCategory: null, feedbackType: feedbackData } });
+		}
 	};
 
 	const handleCategorySelection = async (feedbackData: any) => {
 		updateFeedbackFormDetails('feedbackCategory', feedbackData);
+		if (!(feedbackData && feedbackData.isTimeframeVisible)) {
+			updateFeedbackFormDetails('timeFrame', null);
+		}
+		setIsTimeFrameVisible(feedbackData.isTimeframeVisible || false);
+		setIsTimeFrameRequired(feedbackData.isTimeframeRequired || false);
+		setIsCreateTimeframe(feedbackData.isCreateTimeframe || false);
 	};
 
 	const handleInputThrottled = (value: any, key: string) => {
@@ -200,7 +225,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 										selectedValue={feedbackFormDetails.feedbackType}
 									/>
 								</Box>
-								{feedbackFormDetails?.feedbackType && feedbackFormDetails?.feedbackType?.feedbackTypeId ? (
+								{feedbackFormDetails?.feedbackType &&
+								feedbackFormDetails?.feedbackType?.feedbackTypeId &&
+								isCategoryVisible ? (
 									<Box>
 										<FormLabel id='scale-type' component='legend'>
 											<CategoryIcon />
@@ -220,46 +247,48 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									<></>
 								)}
 							</Box>
-							<Box className='drawer-input-field drawer-input-field-col2'>
-								<Box className='helperText-bottom'>
-									<FormLabel id='pip-timeframe' component='legend'>
-										<CalendarIcon />
-										{t('timeFrameText')}
-										<i style={{ color: 'red' }}>*</i>
-									</FormLabel>
-									<Box className='range-selector-calender'>
-										<ReactDateRangePicker
-											type={'ContributorList'}
-											selectedCycleDetails={{}}
-											startDateValue={feedbackFormDetails?.timeFrame?.start || null}
-											endDateValue={feedbackFormDetails?.timeFrame?.end || null}
-											minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-											maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-											handleDateSelection={(
-												range: any,
-												start: any,
-												end: any,
-												selectionType: any,
-												isCycleChanged: any
-											) => {
-												updateFeedbackFormDetails('timeFrame', range);
-											}}
-											isDateRangeTextFieldVisible={true}
-											isOnlyDueDateVisible={false}
-											allCycleDetails={[]}
-											isCycleVisible={false}
-											isEndOfMonthVisible={false}
-											numberOfCalendars={Enums.TWO}
-											selectionType={'range'}
-											selectedDateRange={feedbackFormDetails?.timeFrame || null}
-											setSelectedDateRange={(range: any) => {
-												updateFeedbackFormDetails('timeFrame', range);
-											}}
-											placeholderText={t('dateRangeText')}
-										/>
+							{isTimeFrameVisible && (
+								<Box className='drawer-input-field drawer-input-field-col2'>
+									<Box className='helperText-bottom'>
+										<FormLabel id='pip-timeframe' component='legend'>
+											<CalendarIcon />
+											{t('timeFrameText')}
+											{isTimeFrameRequired && <i style={{ color: 'red' }}>*</i>}
+										</FormLabel>
+										<Box className='range-selector-calender'>
+											<ReactDateRangePicker
+												type={'ContributorList'}
+												selectedCycleDetails={{}}
+												startDateValue={feedbackFormDetails?.timeFrame?.start || null}
+												endDateValue={feedbackFormDetails?.timeFrame?.end || null}
+												minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+												maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+												handleDateSelection={(
+													range: any,
+													start: any,
+													end: any,
+													selectionType: any,
+													isCycleChanged: any
+												) => {
+													updateFeedbackFormDetails('timeFrame', range);
+												}}
+												isDateRangeTextFieldVisible={true}
+												isOnlyDueDateVisible={false}
+												allCycleDetails={[]}
+												isCycleVisible={false}
+												isEndOfMonthVisible={false}
+												numberOfCalendars={isCreateTimeframe ? Enums.ONE : Enums.TWO}
+												selectionType={isCreateTimeframe ? 'range' : 'single'}
+												selectedDateRange={feedbackFormDetails?.timeFrame || null}
+												setSelectedDateRange={(range: any) => {
+													updateFeedbackFormDetails('timeFrame', range);
+												}}
+												placeholderText={t('dateRangeText')}
+											/>
+										</Box>
 									</Box>
 								</Box>
-							</Box>
+							)}
 							<Box className='drawer-input-field'>
 								<TextField
 									fullWidth
