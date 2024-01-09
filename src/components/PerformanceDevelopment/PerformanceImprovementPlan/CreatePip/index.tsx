@@ -69,6 +69,7 @@ export const CreatePip = (props: any) => {
 						checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
 						getNomineeFeedbackList={getNomineeFeedbackList}
 						selectedNomineeFeedbackList={selectedNomineeFeedbackList}
+						showMsg={showMsg}
 					/>
 				</AccordionDetails>
 			</Accordion>

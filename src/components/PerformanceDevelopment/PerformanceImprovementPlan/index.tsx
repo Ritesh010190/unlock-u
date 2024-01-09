@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Link, Typography } from '@material-ui/core';
+import { Avatar, Box, Link, Typography } from '@material-ui/core';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { CreatePip } from './CreatePip';
 import { ViewPip } from './ViewPip';
 import { PipMyList } from './PipMyList';
 import { OKRButton } from '../../Common/OKRButton';
-import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails } from '../../../config/utils';
+import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails, getUserName } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
@@ -265,10 +265,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, [keyName]: value });
 			} else {
-				// if (keyName !== 'performanceImprovementPlanReviewDates') {
-				// 	setIsFormEdited(true);
-				// }
-				setIsFormEdited(true);
+				if (keyName !== 'performanceImprovementPlanReviewDates') {
+					setIsFormEdited(true);
+				}
+				// setIsFormEdited(true);
 				const errorObj =
 					keyName === 'title'
 						? { titleError: '' }
@@ -1074,6 +1074,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 	};
 
+	console.log(openCreatePipForm?.pipFormEditDetails, pipFormDetails?.performanceImprovementPlanStatusId);
 	return (
 		<>
 			{' '}
@@ -1101,7 +1102,42 @@ export const PerformanceImprovementPlan = (props: any) => {
 											</Link>
 										</Typography>
 									</Box>
-									<Typography variant='body2'>{t('createPipLabel')}</Typography>
+									{openCreatePipForm?.pipFormEditDetails &&
+									openCreatePipForm?.pipFormEditDetails?.nomineeInfo?.length &&
+									pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE ? (
+										<Box className='user-info'>
+											<Box className='user-img'>
+												{openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0] ? (
+													<>
+														{openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.imagePath ? (
+															<Avatar
+																className='avatar-default'
+																src={openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0].imagePath}
+															/>
+														) : (
+															<Avatar className={'avatar-default'}>
+																{getUserName({
+																	firstName: openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.firstName || '',
+																	lastName: openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.lastName || '',
+																	fullName: openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.fullName || '',
+																})}
+															</Avatar>
+														)}
+													</>
+												) : (
+													<></>
+												)}
+											</Box>
+
+											<Box className='user-info-details'>
+												<Typography variant='h4'>{`${
+													openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.firstName || ''
+												} ${openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.lastName || ''}`}</Typography>
+											</Box>
+										</Box>
+									) : (
+										<Typography variant='body2'>{t('createPipLabel')}</Typography>
+									)}
 								</Box>
 								<Box className='pip-header-right'></Box>
 							</Box>
