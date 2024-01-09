@@ -175,7 +175,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		<Box className='drawer-content-panel create-feedback-drawer'>
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
 				<Box className='drawer-form-fields'>
-					<Box className='drawer-input-field'>
+					<Box className='drawer-input-field helperText-bottom'>
 						<MultiSelect
 							id='pip_nominee_dropdown'
 							selectedOptions={feedbackFormDetails?.nomineeDetails || null}
@@ -194,7 +194,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 							performSearch={searchReportingTo}
 							closeMenuOnSelect={true}
 							labelTemplate={'avatarLabel'}
-							selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
+							selectClassName={'select-search-dropdown select-search-icon feedback-search-field '}
 							selectClassNamePrefix={'react-select'}
 							error={Boolean(feedbackFormDetails?.nomineeError)}
 							helperText={
@@ -213,7 +213,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-form-fields-group'>
 							<Box className='drawer-input-field drawer-input-field-col2'>
-								<Box>
+								<Box className='helperText-bottom'>
 									<FormLabel id='scale-type' component='legend'>
 										<ScaleType />
 										{t('typeLabel')}
@@ -228,7 +228,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 								{feedbackFormDetails?.feedbackType &&
 								feedbackFormDetails?.feedbackType?.feedbackTypeId &&
 								isCategoryVisible ? (
-									<Box>
+									<Box className='helperText-bottom'>
 										<FormLabel id='scale-type' component='legend'>
 											<CategoryIcon />
 											{t('categoryLevel')}
@@ -253,7 +253,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 										<FormLabel id='pip-timeframe' component='legend'>
 											<CalendarIcon />
 											{t('timeFrameText')}
-											{isTimeFrameRequired && <i style={{ color: 'red' }}>*</i>}
+											<i style={{ color: 'red' }}>*</i>
 										</FormLabel>
 										<Box className='range-selector-calender'>
 											<ReactDateRangePicker
@@ -277,13 +277,13 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 												allCycleDetails={[]}
 												isCycleVisible={false}
 												isEndOfMonthVisible={false}
-												numberOfCalendars={isCreateTimeframe ? Enums.ONE : Enums.TWO}
-												selectionType={isCreateTimeframe ? 'range' : 'single'}
+												numberOfCalendars={Enums.TWO}
+												selectionType={'range'}
 												selectedDateRange={feedbackFormDetails?.timeFrame || null}
 												setSelectedDateRange={(range: any) => {
 													updateFeedbackFormDetails('timeFrame', range);
 												}}
-												placeholderText={t('dateRangeText')}
+												placeholderText={t('selectedDateRange')}
 											/>
 										</Box>
 									</Box>
@@ -346,7 +346,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									onChange={(e: any) => handleInputThrottled(e.target.value, 'summary')}
 								/>
 							</Box>
-							<Box className='drawer-input-field'>
+							<Box className='drawer-input-field helperText-bottom'>
 								<FormLabel id='pip-review-dates' component='legend'>
 									<ReviewersIcon />
 									{t('reviewersLabel')}

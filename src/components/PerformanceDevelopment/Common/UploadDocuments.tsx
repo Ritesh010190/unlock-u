@@ -156,32 +156,34 @@ export const UploadDocuments = (props: any) => {
 		<>
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={false} />
 			<Box className='upload-documents pip-attachments-box'>
-				<FormLabel id='upload-document' component='legend' className='form-label'>
-					<UploadIcon />
-					{t('uploadDocuments')}
-				</FormLabel>
-				<Box
-					className='upload-file'
-					onClick={(event: any) => {
-						uploadFile(event);
-					}}
-				>
-					<Box className='upload-file-inner'>
-						<img src={UploadImg} alt='Upload File' className='upload-img' />
-						<Box className='upload-right'>
-							<Typography variant='h5'>
-								{t('uploadText')}
-								<Link id={'browse-btn'} href='#' onClick={preventDefault}>
-									{t('UsersBulkUploadBrowseFile')}
-								</Link>
-							</Typography>
+				<Box className='upload-documents-field'>
+					<FormLabel id='upload-document' component='legend' className='form-label'>
+						<UploadIcon />
+						{t('uploadDocuments')}
+					</FormLabel>
+					<Box
+						className='upload-file'
+						onClick={(event: any) => {
+							uploadFile(event);
+						}}
+					>
+						<Box className='upload-file-inner'>
+							<img src={UploadImg} alt='Upload File' className='upload-img' />
+							<Box className='upload-right'>
+								<Typography variant='h5'>
+									{t('uploadText')}
+									<Link id={'browse-btn'} href='#' onClick={preventDefault}>
+										{t('UsersBulkUploadBrowseFile')}
+									</Link>
+								</Typography>
+							</Box>
 						</Box>
 					</Box>
-				</Box>
-				<Box className='file-des'>
-					<Typography variant='h6'>
-						Only .doc, .zip, .ppt, .pdf files are allowed Individual file upload size limit 5 MB
-					</Typography>
+					<Box className='file-des'>
+						<Typography variant='h6'>
+							Only .doc, .zip, .ppt, .pdf files are allowed Individual file upload size limit 5 MB
+						</Typography>
+					</Box>
 				</Box>
 				<Box className='pip-attachments-list'>
 					<List>
