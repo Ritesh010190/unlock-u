@@ -97,6 +97,9 @@ export const UploadDocuments = (props: any) => {
 			'text/csv',
 			'application/pdf',
 			'image/jpeg',
+			'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+			'application/msword',
+			'text/plain',
 		];
 		// console.log('fileType ===> ', fileType);
 		if (size <= 5000) {

@@ -27,6 +27,7 @@ export const Resolve = (props: any) => {
 		resolveStatusTypes,
 		showMsg,
 		setIsFormEdited,
+		userDetails,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -134,7 +135,8 @@ export const Resolve = (props: any) => {
 	return (
 		<>
 			<Box className='full-rectangular-card pip-view-resolve'>
-				{pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
+				{pipDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+				pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 					<Box className='resolve-edit-mode'>
 						<FormLabel id='link-feedback' component='legend' className='form-label'>
 							<StatusIcon />
