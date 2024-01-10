@@ -97,7 +97,11 @@ export const UploadDocuments = (props: any) => {
 			'text/csv',
 			'application/pdf',
 			'image/jpeg',
+			'image/png',
+			'image/jpg',
+			'image/svg',
 			'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+			'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 			'application/msword',
 			'text/plain',
 		];
