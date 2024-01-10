@@ -243,7 +243,7 @@ export const PipTaskDetails = (props: any) => {
 			let formTaskLink: any[] = [];
 			if (taskDetails?.link?.length && Object.keys(taskDetails?.link[0]).includes('link')) {
 				taskDetails?.link?.forEach((linkArray: any) => {
-					formTaskLink.push(linkArray.link);
+					formTaskLink.push(linkArray.link || '');
 				});
 			} else {
 				formTaskLink = taskDetails?.link;
