@@ -11,7 +11,7 @@ import { getUserDetails, urlPatternValidation } from '../../../config/utils';
 import { createOneOneRequest } from '../../../action/oneOnOneRequest';
 
 export const CreateOneOnOne: React.FC<any> = (props) => {
-	const { requestOneOnOneDrawer, setRequestOneOnOneDrawer, isDirect = 0 } = props;
+	const { requestOneOnOneDrawer, setRequestOneOnOneDrawer, isDirect = 0, callingType = '' } = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
@@ -94,17 +94,26 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setFormData(staticData);
 				// const message = '1-on-1 request has been sent successfully';
-				const message = (
-					<span>
-						1-on-1 Scheduled successfully!
-						<br />
-						Go to 1-on-1 to start the meeting.
-					</span>
-				);
-				// enqueueSnackbar(message, {
-				// 	variant: 'success',
-				// 	autoHideDuration: 3000,
-				// });
+				// const message = (
+				// 	<span>
+				// 		1-on-1 Scheduled successfully!
+				// 		<br />
+				// 		Go to 1-on-1 to start the meeting.
+				// 	</span>
+				// );
+				if (callingType === 'PIP') {
+					const msg = (
+						<span>
+							Meeting created successfully.
+							<br />
+							Check your 1-on-1 tab under Engage to launch or view details
+						</span>
+					);
+					enqueueSnackbar(msg, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+				}
 				setLoader(false);
 			} else {
 				setLoader(false);

@@ -1415,6 +1415,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 							requestOneOnOneDrawer={requestOneOnOneDrawer}
 							setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
 							isDirect={1}
+							callingType={'PIP'}
 						/>
 					) : (
 						<></>
