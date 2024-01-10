@@ -41,7 +41,8 @@
 	.department-title {
 		position: relative;
 		margin: 10px 0;
-		span {
+
+		.department-name {
 			position: relative;
 			background: $color-white;
 			font-size: $font-size-h6;
@@ -74,6 +75,28 @@
 	.no-record-txt {
 		text-align: center;
 		padding: 50px 0;
+	}
+	&.okr-library-department {
+		.department-title {
+			.MuiTypography-h6 {
+				@include flex;
+				@include align-items(center);
+			}
+			&::before {
+				width: calc(100% - 34px);
+				left: 34px;
+				top: 15px;
+			}
+			.MuiCheckbox-root {
+				&.MuiCheckbox-indeterminate {
+					svg {
+						path {
+							fill: $color-white;
+						}
+					}
+				}
+			}
+		}
 	}
 }
 .import-okr-list {

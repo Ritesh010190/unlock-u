@@ -293,6 +293,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				setLocalStorageItem('isConversationRedirection', 'true');
 				getConversationById();
 			}
+			setErrorOpen(false);
 		}
 
 		let isNoteRedirection = getLocalStorageItem('isNoteRedirection');
@@ -306,6 +307,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				setLocalStorageItem('isNoteRedirection', 'true');
 				getNotesByNoteId();
 			}
+			setErrorOpen(false);
 		}
 	}, [props.listOkrSuccess, listOkrResult]);
 
@@ -586,6 +588,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		let newList = newKeyList.filter((ele: any) => ele.id !== id);
 		if (newList.length === 0) {
 			setIsAddClicked(false);
+			setErrorOpen(false);
 		}
 		setNewKeyList(newList);
 	};
@@ -987,8 +990,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (krData.startValue === krData.targetValue) {
 				return false;
 			}
-		} else if (krData?.metricId === Enums.TWO && !krData?.currencyId) {
-			return false;
+		} else if (krData?.metricId === Enums.TWO) {
+			krData.startValue = !krData.startValue ? 0 : krData.startValue;
+			krData.targetValue = !krData.targetValue ? 0 : krData.targetValue;
+			if (krData.startValue === krData.targetValue || !krData?.currencyId) {
+				return false;
+			}
 		}
 		return Boolean(krData) && krData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && krData.metricId;
 	};
