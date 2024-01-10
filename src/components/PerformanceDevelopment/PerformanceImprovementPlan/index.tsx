@@ -531,7 +531,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 		try {
 			setLoader(true);
 			if (pipFormDetails) {
-				let updatedPipFormDetails = pipFormDetails ? { ...pipFormDetails } : {};
+				let updatedPipFormDetails = pipFormDetails
+					? {
+							...pipFormDetails,
+							timeframeStartDate: pipFormDetails?.timeframeStartDate || null,
+							timeframeEndDate: pipFormDetails?.timeframeEndDate || null,
+					  }
+					: {};
 				delete updatedPipFormDetails.nomineeError;
 				delete updatedPipFormDetails.titleError;
 				delete updatedPipFormDetails.summaryError;
