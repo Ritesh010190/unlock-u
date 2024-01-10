@@ -7,7 +7,13 @@ import { CreatePip } from './CreatePip';
 import { ViewPip } from './ViewPip';
 import { PipMyList } from './PipMyList';
 import { OKRButton } from '../../Common/OKRButton';
-import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	checkUnSavePopUpVisible,
+	formatFeedbackDate,
+	formatOneOnOneRequestDate,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
@@ -34,6 +40,7 @@ import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import { fetchGlobalTaskPending, getAllGlobalTask } from '../../../action/globalTask';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
@@ -595,6 +602,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					if (status === Enums.ONE && response?.data?.entity) {
 						const pipItem: any = await getPIPViewDetails(response?.data?.entity?.performanceImprovementPlanId);
 						handleEditPip({}, pipItem, formType, false);
+						getTaskDetailsForDraftSave();
 						// const { messageList } = response?.data || {};
 						// const keys = messageList ? Object.keys(messageList) : [];
 						// const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
@@ -1089,6 +1097,57 @@ export const PerformanceImprovementPlan = (props: any) => {
 			return okrMasterData?.performanceImprovementPlanPermission?.isAddingPipAllowed !== false;
 		}
 		return true;
+	};
+	// =============================================================
+	const getTaskDetailsForDraftSave = () => {
+		dispatch(fetchGlobalTaskPending());
+		fetchGlobalTask(Enums.ZERO);
+		// getRecentSearchesList();
+	};
+	const fetchGlobalTask = async (pageIndex: number) => {
+		setLoader(true);
+		let dateData = {};
+		if (selectedFilterDateRange) {
+			const startDate = selectedFilterDateRange?.start?._d || new Date();
+			const endDate = selectedFilterDateRange?.end?._d || new Date();
+			dateData = {
+				startDate: formatOneOnOneRequestDate(startDate),
+				endDate: formatOneOnOneRequestDate(endDate),
+			};
+		}
+		// console.log('PIP-TASK-DETAILS === pipFormDetails', pipFormDetails);
+		const defaultTaskListRequest = {
+			isMyTask: true,
+			isCompleted: false,
+			pageSize: Enums.MAX_USER_SIZE,
+			pageIndex: Enums.ONE,
+			order: '',
+			sortingText: '',
+			finder: [],
+			taskFilter: {
+				dueDate: [],
+				taskType: [],
+				priority: [],
+			},
+			startDate: null,
+			endDate: null,
+			taskGroupById: Enums.ZERO,
+			taskGroupByType: Enums.ZERO,
+			moduleId: Enums.FIVE,
+			employeeId: Enums.ZERO,
+			moduleItemKeyId: Enums.ZERO,
+		};
+		const data = {
+			...defaultTaskListRequest,
+			moduleItemKeyId: pipFormDetails?.performanceImprovementPlanId || Enums.ZERO,
+			employeeId: userDetails?.employeeId || Enums.ZERO,
+			// employeeId: pipFormDetails?.nomineeDetails?.employeeId || pipFormDetails?.nomineeId || getEmployeeId(Enums.ONE),
+			pageIndex: pageIndex + 1,
+			isMyTask: true,
+			...dateData,
+		};
+		// setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
 	};
 
 	return (
