@@ -11,6 +11,10 @@ import { useDispatch } from 'react-redux';
 export const CreateFeedback: React.FC<any> = (props: any) => {
 	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [isCategoryVisible, setIsCategoryVisible] = useState<boolean>(false);
+	const [isTimeFrameVisible, setIsTimeFrameVisible] = useState<boolean>(true);
+	const [isTimeFrameRequired, setIsTimeFrameRequired] = useState<boolean>(false);
+	const [isCreateTimeframe, setIsCreateTimeframe] = useState<boolean>(false);
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -75,7 +79,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			let postData: any = {
 				nomineeId: feedbackFormDetails.nomineeId,
 				feedbackTypeId: feedbackFormDetails.feedbackType?.feedbackTypeId,
-				feedbackCategoryId: feedbackFormDetails.feedbackCategory?.feedbackCategoryId,
+				feedbackCategoryId: feedbackFormDetails.feedbackCategory?.feedbackCategoryId || 0,
 				title: feedbackFormDetails.title,
 				summary: feedbackFormDetails.summary,
 				timeframeStartDate: feedbackFormDetails?.timeFrame?.start?._d
@@ -85,6 +89,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.end?._d)
 					: '',
 				reviewerIds: [],
+				documents: feedbackFormDetails.documents,
 			};
 			if (feedbackFormDetails?.performanceImprovementPlanReviewDates.length > 0) {
 				postData.reviewerIds = feedbackFormDetails?.performanceImprovementPlanReviewDates[0].reviewerIds;
@@ -172,6 +177,15 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 						feedbackFormDetails={feedbackFormDetails}
 						updateFeedbackFormDetails={updateFeedbackFormDetails}
 						feedbackFormType={openCreatePipForm.type}
+						isCategoryVisible={isCategoryVisible}
+						setIsCategoryVisible={setIsCategoryVisible}
+						isTimeFrameVisible={isTimeFrameVisible}
+						setIsTimeFrameVisible={setIsTimeFrameVisible}
+						setFeedbackFormDetails={setFeedbackFormDetails}
+						isTimeFrameRequired={isTimeFrameRequired}
+						setIsTimeFrameRequired={setIsTimeFrameRequired}
+						isCreateTimeframe={isCreateTimeframe}
+						setIsCreateTimeframe={setIsCreateTimeframe}
 					/>
 				</Box>
 			}
