@@ -368,6 +368,13 @@
 					border-top: 8px solid $color-border-info;
 				}
 			}
+			.ck {
+				.ck-placeholder {
+					&:before {
+						color: rgba($color-primary2, 0.5);
+					}
+				}
+			}
 		}
 	}
 }

@@ -331,7 +331,8 @@ export const ViewPip = (props: any) => {
 								handleOneOnOneClick(event, 'ViewPip', pipDetails?.nomineeDetails?.employeeId)
 							}
 						/>
-						{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
+						{pipDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
 						pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 							<>
 								<OKRButton
@@ -352,7 +353,8 @@ export const ViewPip = (props: any) => {
 						) : (
 							<></>
 						)}
-						{pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission() ? (
+						{pipDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) ? (
 							<PopperMenu
 								className={'user-menu-btn'}
 								anchorEl={anchorEl}

@@ -21,6 +21,8 @@ import { LinkToFeedbackDropdown } from '../../Common/LinkToFeedbackDropdown';
 import { ReviewDates } from './ReviewDates';
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const PipDetails = (props: any) => {
 	const {
@@ -43,6 +45,7 @@ export const PipDetails = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
+	const moment = extendMoment(Moment);
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 120);
 	const maxDateValue = new Date();
@@ -130,6 +133,10 @@ export const PipDetails = (props: any) => {
 					? pipFormDetails?.historyExtendTimeframe
 					: [],
 		};
+		if (historyTimeframeStartDate && historyTimeframeEndDate) {
+			const range = moment().range(new Date(historyTimeframeStartDate), new Date(historyTimeframeEndDate));
+			setSelectedDateRange(range);
+		}
 		updatePipFormDetails('timeFrameDates', {
 			...extendedTimeFrameData,
 			timeframeStartDate: historyTimeframeStartDate,
