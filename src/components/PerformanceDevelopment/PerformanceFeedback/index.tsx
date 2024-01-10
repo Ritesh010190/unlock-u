@@ -490,7 +490,7 @@ export const PerformanceFeedback = (props: any) => {
 					<></>
 				)}
 			</Box>
-			{openCreatePipForm?.open ? (
+			{openCreatePipForm?.open && !openViewFeedbackForm?.open ? (
 				<CreateFeedback
 					{...props}
 					feedbackFormType={openCreatePipForm?.feedbackFormEditDetails ? 'Edit' : 'Add'}
@@ -500,7 +500,11 @@ export const PerformanceFeedback = (props: any) => {
 					feedbackFormEditDetails={openCreatePipForm?.feedbackFormEditDetails || null}
 					setOpenFeedbackDrawer={setOpenCreatePipForm}
 				/>
-			) : !openViewFeedbackForm?.open && loader ? (
+			) : (
+				<></>
+			)}
+
+			{!openViewFeedbackForm?.open && loader ? (
 				<Box className='loading-center-global'>
 					<Typography>Loading...</Typography>
 				</Box>
