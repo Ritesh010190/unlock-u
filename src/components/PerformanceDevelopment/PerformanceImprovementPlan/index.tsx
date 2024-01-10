@@ -41,6 +41,8 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { fetchGlobalTaskPending, getAllGlobalTask } from '../../../action/globalTask';
+import { setPipFiltersList } from '../../../action/performanceImprovementPlan';
+import { pipFiltersLabels } from '../../../config/constant';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
@@ -107,6 +109,39 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [selectedNomineeFeedbackList, setSelectedNomineeFeedbackList] = useState<any[]>([]);
 	const [newAddedPip, setNewAddedPip] = useState<any>(null);
 
+	const { statusFilterList, pipFiltersList } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
+	useEffect(() => {
+		if (statusFilterList) {
+			if (pipFiltersList && pipFiltersList.length > 0) {
+				const selectedCycleIndex = pipFiltersList.findIndex(
+					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
+				);
+				if (
+					selectedCycleIndex &&
+					pipFiltersList[selectedCycleIndex] &&
+					pipFiltersList[selectedCycleIndex].values.length === 0
+				) {
+					let pipFiltersListCopy: any[] = Object.assign([], pipFiltersList);
+					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
+					dispatch(setPipFiltersList(pipFiltersListCopy));
+				}
+			} else {
+				let pipFiltersListCopy: any[] = Object.assign([], pipFiltersLabels);
+				const selectedCycleIndex = pipFiltersListCopy.findIndex(
+					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
+				);
+				if (
+					selectedCycleIndex &&
+					pipFiltersListCopy[selectedCycleIndex] &&
+					pipFiltersListCopy[selectedCycleIndex].values.length === 0
+				) {
+					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
+					dispatch(setPipFiltersList(pipFiltersListCopy));
+				}
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [statusFilterList]);
 	useEffect(() => {
 		getResolveStatusAPICall();
 		getTimeFrameReasonAPICall();
@@ -1295,6 +1330,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 										minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
 										maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
 										defaultLocalSettings={defaultFinalSettings}
+										pipFiltersList={pipFiltersList}
 									/>
 									{isUserHavePIPPermission() ? (
 										<OKRButton

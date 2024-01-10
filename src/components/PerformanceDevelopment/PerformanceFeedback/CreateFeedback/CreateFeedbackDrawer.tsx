@@ -20,7 +20,7 @@ import {
 	getPIPNomineeSearch,
 } from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
-import { getUserDetails } from '../../../../config/utils';
+import { formatFeedbackDate, getMonthDateYearTime, getUserDetails } from '../../../../config/utils';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import _ from 'lodash';
@@ -40,6 +40,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setIsTimeFrameRequired,
 		isCreateTimeframe,
 		setIsCreateTimeframe,
+		setValidationCheck,
+		validationCheck,
 	} = props;
 	const { t } = useTranslation();
 
@@ -175,7 +177,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		<Box className='drawer-content-panel create-feedback-drawer'>
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
 				<Box className='drawer-form-fields'>
-					<Box className='drawer-input-field helperText-bottom'>
+					<Box
+						className={`drawer-input-field helperText-bottom ${
+							Boolean(validationCheck?.nomineeId) ? ' select-error' : ''
+						}`}
+					>
 						<MultiSelect
 							id='pip_nominee_dropdown'
 							selectedOptions={feedbackFormDetails?.nomineeDetails || null}
@@ -196,13 +202,12 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 							labelTemplate={'avatarLabel'}
 							selectClassName={'select-search-dropdown select-search-icon feedback-search-field '}
 							selectClassNamePrefix={'react-select'}
-							error={Boolean(feedbackFormDetails?.nomineeError)}
+							//error={Boolean(validationCheck?.nomineeId)}
 							helperText={
-								Boolean(feedbackFormDetails?.nomineeError) && (
-									<Fragment>
-										<ErrorIcon />
-										{feedbackFormDetails?.nomineeError || ''}
-									</Fragment>
+								Boolean(validationCheck?.nomineeId) && (
+									<Typography className='error-field'>
+										<ErrorIcon /> {validationCheck?.nomineeId || ''}
+									</Typography>
 								)
 							}
 							// hideLoggedIn={true}
@@ -213,7 +218,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-form-fields-group'>
 							<Box className='drawer-input-field drawer-input-field-col2'>
-								<Box className='helperText-bottom'>
+								<Box className={`helperText-bottom ${Boolean(validationCheck?.feedbackType) ? ' select-error' : ''}`}>
 									<FormLabel id='scale-type' component='legend'>
 										<ScaleType />
 										{t('typeLabel')}
@@ -224,11 +229,18 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 										setSelectedValue={handleTypeSelection}
 										selectedValue={feedbackFormDetails.feedbackType}
 									/>
+									{Boolean(validationCheck?.feedbackType) && (
+										<Typography className='error-field'>
+											<ErrorIcon /> {validationCheck?.feedbackType || ''}
+										</Typography>
+									)}
 								</Box>
 								{feedbackFormDetails?.feedbackType &&
 								feedbackFormDetails?.feedbackType?.feedbackTypeId &&
 								isCategoryVisible ? (
-									<Box className='helperText-bottom'>
+									<Box
+										className={`helperText-bottom ${Boolean(validationCheck?.feedbackCategory) ? ' select-error' : ''}`}
+									>
 										<FormLabel id='scale-type' component='legend'>
 											<CategoryIcon />
 											{t('categoryLevel')}
@@ -239,6 +251,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 											setSelectedValue={handleCategorySelection}
 											selectedValue={feedbackFormDetails.feedbackCategory}
 										/>
+										{Boolean(validationCheck?.feedbackCategory) && (
+											<Typography className='error-field'>
+												<ErrorIcon /> {validationCheck?.feedbackCategory || ''}
+											</Typography>
+										)}
 										<Typography variant='h6' className='input-label-pad'>
 											25 days review period
 										</Typography>
@@ -249,11 +266,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 							</Box>
 							{isTimeFrameVisible && (
 								<Box className='drawer-input-field drawer-input-field-col2'>
-									<Box className='helperText-bottom'>
+									<Box className={`helperText-bottom ${Boolean(validationCheck?.timeFrame) ? ' select-error' : ''}`}>
 										<FormLabel id='pip-timeframe' component='legend'>
 											<CalendarIcon />
 											{t('timeFrameText')}
-											<i style={{ color: 'red' }}>*</i>
+											{isTimeFrameRequired && <i style={{ color: 'red' }}>*</i>}
 										</FormLabel>
 										<Box className='range-selector-calender'>
 											<ReactDateRangePicker
@@ -270,23 +287,56 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 													selectionType: any,
 													isCycleChanged: any
 												) => {
-													updateFeedbackFormDetails('timeFrame', range);
+													if (isCreateTimeframe) {
+														let date: any = {
+															start: range,
+															end: {
+																_d: '',
+															},
+														};
+														var someDate = new Date(range._d);
+														var numberOfDaysToAdd = feedbackFormDetails.feedbackCategory?.timeframeDurationInDays || 10;
+														var result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
+														date.end._d = result;
+														updateFeedbackFormDetails('timeFrame', date);
+													} else {
+														updateFeedbackFormDetails('timeFrame', range);
+													}
 												}}
 												isDateRangeTextFieldVisible={true}
 												isOnlyDueDateVisible={false}
 												allCycleDetails={[]}
 												isCycleVisible={false}
 												isEndOfMonthVisible={false}
-												numberOfCalendars={Enums.TWO}
-												selectionType={'range'}
-												selectedDateRange={feedbackFormDetails?.timeFrame || null}
+												numberOfCalendars={isCreateTimeframe ? Enums.ONE : Enums.TWO}
+												selectionType={isCreateTimeframe ? 'single' : 'range'}
+												selectedDateRange={
+													isCreateTimeframe
+														? feedbackFormDetails?.timeFrame?.start || null
+														: feedbackFormDetails?.timeFrame || null
+												}
 												setSelectedDateRange={(range: any) => {
 													updateFeedbackFormDetails('timeFrame', range);
 												}}
 												placeholderText={t('selectedDateRange')}
 											/>
+											{isCreateTimeframe && feedbackFormDetails?.timeFrame?.end ? (
+												<>{getMonthDateYearTime(feedbackFormDetails?.timeFrame?.end?._d)}</>
+											) : (
+												''
+											)}
 										</Box>
+										{feedbackFormDetails?.feedbackCategory?.timeframeDurationInDays ? (
+											<>{feedbackFormDetails.feedbackCategory?.timeframeDurationInDays} days duration</>
+										) : (
+											''
+										)}
 									</Box>
+									{Boolean(validationCheck?.timeFrame) && (
+										<Typography className='error-field'>
+											<ErrorIcon /> {validationCheck?.timeFrame || ''}
+										</Typography>
+									)}
 								</Box>
 							)}
 							<Box className='drawer-input-field'>
@@ -300,7 +350,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 											<i style={{ color: 'red' }}>*</i>
 										</Fragment>
 									}
-									className='helperText-bottom'
+									className={`helperText-bottom ${Boolean(validationCheck?.title) ? ' select-error' : ''}`}
 									maxRows={3}
 									multiline
 									placeholder={t('enterTitleText')}
@@ -316,6 +366,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									value={feedbackFormDetails.title}
 									onChange={(e: any) => handleInputThrottled(e.target.value, 'title')}
 								/>
+								{Boolean(validationCheck?.title) && (
+									<Typography className='error-field'>
+										<ErrorIcon /> {validationCheck?.title || ''}
+									</Typography>
+								)}
 								<Typography variant='h6' className='input-label-pad'>
 									{50 - feedbackFormDetails.title.length} {t('charactersRemaining')}
 								</Typography>
