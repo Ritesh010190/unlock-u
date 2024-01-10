@@ -353,8 +353,8 @@ export const OkrLibrary: React.FC<any> = (props) => {
 															indeterminate={isMainChecked(librarySubData) === 2 ? true : false}
 														/>
 														<Accordion
-															expanded={expanded === `panel${index}`}
-															onChange={handlePanelChange(`panel${index}`)}
+															expanded={expanded === `panel${index + '_' + librarySubData.importLibrarySubCategoryId}`}
+															onChange={handlePanelChange(`panel${index + '_' + librarySubData.importLibrarySubCategoryId}`)}
 														>
 															<AccordionSummary
 																expandIcon={<RightArrowIcon />}
