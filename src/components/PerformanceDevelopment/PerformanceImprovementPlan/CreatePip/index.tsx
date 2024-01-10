@@ -86,7 +86,7 @@ export const CreatePip = (props: any) => {
 					<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
 						<Box className='helperText-bottom'>
 							<CkEditor
-								placeholder={t('expectationsAndPlan')}
+								placeHolderText={t('areaOfImprovementPlaceholder')}
 								showEmoticons={true}
 								value={pipFormDetails?.areaOfImprovements || ''}
 								handleEditorChange={(value: string) => {
