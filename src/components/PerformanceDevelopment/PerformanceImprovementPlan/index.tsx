@@ -97,6 +97,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [isExtendTimeFrameClicked, setIsExtendTimeFrameClicked] = useState<boolean>(false);
 	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [timeFrameChangeReasonTypes, settimeFrameChangeReasonTypes] = useState<any[]>([]);
+	const [newAddedPip, setNewAddedPip] = useState<any>(null);
 
 	useEffect(() => {
 		getResolveStatusAPICall();
@@ -592,7 +593,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`
 					// );
 					if (status === Enums.ONE && response?.data?.entity) {
-						const pipItem: any = await getPIPViewDetails(response?.data?.entity);
+						const pipItem: any = await getPIPViewDetails(response?.data?.entity?.performanceImprovementPlanId);
 						handleEditPip({}, pipItem, formType, false);
 						const { messageList } = response?.data || {};
 						const keys = messageList ? Object.keys(messageList) : [];
@@ -600,6 +601,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						showMsg('success', 'Draft saved successfully');
 						setIsFormEdited(false);
 					} else {
+						setNewAddedPip(response?.data?.entity || null);
 						setPIPFormDetails(defaultPIPFormDetails);
 						setLoader(false);
 						handleBackToListClick(formType);
@@ -844,24 +846,52 @@ export const PerformanceImprovementPlan = (props: any) => {
 					if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
 						loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
 					} else {
-						setPerformanceOthersImprovementList(entityList || []);
+						let finalList = entityList || [];
+						if (newAddedPip) {
+							finalList = [{ ...newAddedPip, isHighlighted: true }, ...finalList];
+						}
+						setPerformanceOthersImprovementList(finalList);
 						setOtherPagingInfo(pageInfo);
 						setLoader(false);
+						setTimeout(() => {
+							setNewAddedPip(null);
+						}, 5000);
 					}
 				} else {
-					setPerformanceOthersImprovementList([]);
+					let finalList: any[] = [];
+					if (newAddedPip) {
+						finalList = [{ ...newAddedPip, isHighlighted: true }];
+					}
+					setPerformanceOthersImprovementList(finalList);
 					setLoader(false);
+					setTimeout(() => {
+						setNewAddedPip(null);
+					}, 5000);
 				}
 			} else {
-				setPerformanceOthersImprovementList([]);
+				let finalList: any[] = [];
+				if (newAddedPip) {
+					finalList = [{ ...newAddedPip, isHighlighted: true }];
+				}
+				setPerformanceOthersImprovementList(finalList);
 				loaded = false;
 				setLoader(false);
+				setTimeout(() => {
+					setNewAddedPip(null);
+				}, 5000);
 			}
 			setNoRecords(!hasData);
 		} catch (error) {
-			setPerformanceOthersImprovementList([]);
+			let finalList: any[] = [];
+			if (newAddedPip) {
+				finalList = [{ ...newAddedPip, isHighlighted: true }];
+			}
+			setPerformanceOthersImprovementList(finalList);
 			setPerformanceImprovementList([]);
 			setLoader(false);
+			setTimeout(() => {
+				setNewAddedPip(null);
+			}, 5000);
 		}
 	};
 
