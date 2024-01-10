@@ -595,13 +595,17 @@ export const PerformanceImprovementPlan = (props: any) => {
 					if (status === Enums.ONE && response?.data?.entity) {
 						const pipItem: any = await getPIPViewDetails(response?.data?.entity?.performanceImprovementPlanId);
 						handleEditPip({}, pipItem, formType, false);
-						const { messageList } = response?.data || {};
-						const keys = messageList ? Object.keys(messageList) : [];
-						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						// const { messageList } = response?.data || {};
+						// const keys = messageList ? Object.keys(messageList) : [];
+						// const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 						showMsg('success', 'Draft saved successfully');
 						setIsFormEdited(false);
 					} else {
-						setNewAddedPip(response?.data?.entity || null);
+						if (formType === 'Add') {
+							setNewAddedPip(response?.data?.entity || null);
+						} else {
+							setNewAddedPip(null);
+						}
 						setPIPFormDetails(defaultPIPFormDetails);
 						setLoader(false);
 						handleBackToListClick(formType);
