@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Link, Typography } from '@material-ui/core';
+import { Avatar, Box, Link, Typography } from '@material-ui/core';
 import '../../../styles/pages/performance-development/pipCreateForm.scss';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { CreatePip } from './CreatePip';
 import { ViewPip } from './ViewPip';
 import { PipMyList } from './PipMyList';
 import { OKRButton } from '../../Common/OKRButton';
-import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails } from '../../../config/utils';
+import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails, getUserName } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
@@ -261,10 +261,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, ...value, timeFrameError: '' });
 			} else {
-				// if (keyName !== 'performanceImprovementPlanReviewDates') {
-				// 	setIsFormEdited(true);
-				// }
-				setIsFormEdited(true);
+				if (keyName !== 'performanceImprovementPlanReviewDates') {
+					setIsFormEdited(true);
+				}
+				// setIsFormEdited(true);
 				const errorObj =
 					keyName === 'title'
 						? { titleError: '' }
@@ -924,7 +924,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 
 	const handleTwoFactorCloseModal = async (e: any, type: any) => {
 		if (type === 1) {
-			const { pipItem, pipFormType } = modalProps?.details || {};
+			const { pipItem, pipFormType } = twoFactorModalProps?.details || {};
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
 			deletePIPApiCall(pipItem, pipFormType);
 		} else {
 			setTwoFactorModalProps({ open: false, message: '', details: '' });
@@ -1039,10 +1040,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 		return true;
 	};
+	console.log(openCreatePipForm?.pipFormEditDetails, pipFormDetails?.performanceImprovementPlanStatusId);
 	return (
 		<>
 			{' '}
 			{!showPermissionMessage() &&
+			performanceImprovementList &&
 			performanceImprovementList.length === 0 &&
 			performanceOthersImprovementList.length === 0 ? (
 				<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
@@ -1065,7 +1068,42 @@ export const PerformanceImprovementPlan = (props: any) => {
 											</Link>
 										</Typography>
 									</Box>
-									<Typography variant='body2'>{t('createPipLabel')}</Typography>
+									{openCreatePipForm?.pipFormEditDetails &&
+									openCreatePipForm?.pipFormEditDetails?.nomineeInfo?.length &&
+									pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE ? (
+										<Box className='user-info'>
+											<Box className='user-img'>
+												{openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0] ? (
+													<>
+														{openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.imagePath ? (
+															<Avatar
+																className='avatar-default'
+																src={openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0].imagePath}
+															/>
+														) : (
+															<Avatar className={'avatar-default'}>
+																{getUserName({
+																	firstName: openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.firstName || '',
+																	lastName: openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.lastName || '',
+																	fullName: openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.fullName || '',
+																})}
+															</Avatar>
+														)}
+													</>
+												) : (
+													<></>
+												)}
+											</Box>
+
+											<Box className='user-info-details'>
+												<Typography variant='h4'>{`${
+													openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.firstName || ''
+												} ${openCreatePipForm?.pipFormEditDetails?.nomineeInfo[0]?.lastName || ''}`}</Typography>
+											</Box>
+										</Box>
+									) : (
+										<Typography variant='body2'>{t('createPipLabel')}</Typography>
+									)}
 								</Box>
 								<Box className='pip-header-right'></Box>
 							</Box>
@@ -1169,26 +1207,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 											<Typography>Loading...</Typography>
 										</Box>
 									) : noRecords ? (
-										<Box className='welcome-content pip-welcome' id='pip-welcome'>
+										<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 											<Box textAlign='center' className='pad-container'>
-												<Typography variant='h2'>
-													{selectedFilterDateRange &&
-													selectedFilterDateRange?.start?._d &&
-													selectedFilterDateRange?.end?._d
-														? t('NoPipMsg1')
-														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-														? t('NoPipMsg1')
-														: t('NoPipMsg1')}
-												</Typography>
-												<Typography>
-													{selectedFilterDateRange &&
-													selectedFilterDateRange?.start?._d &&
-													selectedFilterDateRange?.end?._d
-														? 'No records match the selected criteria. You may want to try any other criteria to view data.'
-														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-														? 'No records match the selected criteria. You may want to try any other criteria to view data.'
-														: t('NoPipMsg2')}
-												</Typography>
+												<Typography variant='h2'>{t('noRecordPip')}</Typography>
+
 												<AnimatedIcon
 													className=''
 													width='516'
