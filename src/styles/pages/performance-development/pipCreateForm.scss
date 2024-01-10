@@ -18,6 +18,14 @@
 		> .MuiTypography-body2 {
 			color: rgba($color-primary2, 0.5);
 		}
+		.pip-header-left {
+			.back-to-main {
+				margin-right: 15px;
+			}
+			.user-info {
+				@include align-items(center);
+			}
+		}
 		.pip-header-right {
 			.pip-header-right-actions {
 				@include flex;
