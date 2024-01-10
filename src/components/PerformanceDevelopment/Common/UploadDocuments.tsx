@@ -85,16 +85,39 @@ export const UploadDocuments = (props: any) => {
 	 */
 	const handleFileChange = async (e: any) => {
 		const file = e.target.files[0];
-		e.target.value = '';
+		// e.target.value = '';
 		const fSize = file.size;
 		const size = Math.round(fSize / 1024);
-		// const fileType = file.type;
+		const fileType = file.type;
+		// const allowedExtensions = ['jpg', 'jpeg', 'png', 'svg', 'txt', 'pdf', 'doc'];
+		// const extension = file.name.split('.').slice(-1).pop();
+		const format = [
+			'application/vnd.ms-excel',
+			'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+			'text/csv',
+			'application/pdf',
+			'image/jpeg',
+		];
+		// console.log('fileType ===> ', fileType);
 		if (size <= 5000) {
-			// console.log('FileDetails ==> ', size, fileType);
-			const fileObj = { filePath: file, uploadFileName: file.name };
-			validateBulkTeam(fileObj);
+			if (!format.includes(fileType.toLowerCase())) {
+				//  || !allowedExtensions.includes(extension ? extension.toLowerCase() : '')
+				showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
+				e.target.value = '';
+			}
+			// else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
+			// 	showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
+			// 	e.target.value = '';
+			// }
+			else {
+				const fileObj = { filePath: file, uploadFileName: file.name };
+				// console.log('fileObj ===>', fileObj);
+				validateBulkTeam(fileObj);
+				e.target.value = '';
+			}
 		} else {
 			showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
+			e.target.value = '';
 		}
 	};
 	/**
@@ -158,7 +181,7 @@ export const UploadDocuments = (props: any) => {
 			<Box className='upload-documents pip-attachments-box'>
 				<Box className='upload-documents-field'>
 					<FormLabel id='upload-document' component='legend' className='form-label'>
-						<UploadIcon />
+						<DownloadIcon />
 						{t('uploadDocuments')}
 					</FormLabel>
 					<Box
@@ -171,9 +194,10 @@ export const UploadDocuments = (props: any) => {
 							<img src={UploadImg} alt='Upload File' className='upload-img' />
 							<Box className='upload-right'>
 								<Typography variant='h5'>
-									{t('uploadText')}
+									{/* {t('uploadText')} */}
 									<Link id={'browse-btn'} href='#' onClick={preventDefault}>
-										{t('UsersBulkUploadBrowseFile')}
+										{/* {t('UsersBulkUploadBrowseFile')} */}
+										{t('Browse the file to upload')}
 									</Link>
 								</Typography>
 							</Box>
@@ -181,7 +205,8 @@ export const UploadDocuments = (props: any) => {
 					</Box>
 					<Box className='file-des'>
 						<Typography variant='h6'>
-							Only .doc, .zip, .ppt, .pdf files are allowed Individual file upload size limit 5 MB
+							Only .doc, .txt, .xls, .csv, .ppt, .pdf, image (jpeg, png, any other) files are allowed. Individual file
+							upload size limit is 5 MB max
 						</Typography>
 					</Box>
 				</Box>
