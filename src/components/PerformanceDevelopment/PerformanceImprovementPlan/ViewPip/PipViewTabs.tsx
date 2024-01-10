@@ -370,6 +370,7 @@ export const PipViewTabs = (props: any) => {
 												allTaskList={allTaskList}
 												setAllTaskList={setAllTaskList}
 												showMsg={showMsg}
+												setIsFormEdited={setIsFormEdited}
 											/>
 										) : (
 											<></>

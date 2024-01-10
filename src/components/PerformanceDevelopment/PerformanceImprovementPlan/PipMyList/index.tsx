@@ -9,7 +9,6 @@ export const PipMyList = (props: any) => {
 	const { t } = useTranslation();
 	return (
 		<Box className='pip-main-content-section'>
-			
 			<PipBlock
 				performanceData={performanceData}
 				setPerformanceData={setPerformanceData}
