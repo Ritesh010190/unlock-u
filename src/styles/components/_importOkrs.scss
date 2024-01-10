@@ -89,7 +89,7 @@
 		}
 		.department-title {
 			width: 100%;
-			padding-left: 17px;
+			padding-left: 18px;
 			.MuiTypography-h6 {
 				@include flex;
 				@include align-items(center);
@@ -114,7 +114,7 @@
 			}
 			&.department-checkbox {
 				position: absolute;
-				left: 21px;
+				left: 22px;
 				top: 8px;
 				z-index: 1;
 			}
