@@ -305,9 +305,10 @@ export const PerformanceFeedback = (props: any) => {
 			const myResp: any = await dispatch(getFeedbackListingData(payload));
 			if (myResp && myResp?.status === 200) {
 				let options = Object.assign([], performanceImprovementList);
-				const { entityList } = myResp?.data || {};
+				const { entityList, pageInfo } = myResp?.data || {};
 				let finalOptions = options.concat(entityList);
 				setPerformanceImprovementList(finalOptions);
+				setMyPagingInfo(pageInfo);
 			}
 		} catch (error) {}
 	};
