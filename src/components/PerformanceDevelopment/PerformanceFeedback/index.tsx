@@ -15,6 +15,7 @@ import {
 	getFeedbackStatusDetails,
 	getPipListingFilter,
 	reloadFeedbackList,
+	getFeedbackCategoryData,
 } from '../../../action/performanceImprovementPlan';
 import { useDispatch, useSelector } from 'react-redux';
 import { formatFeedbackDate, getUserDetails } from '../../../config/utils';
@@ -26,6 +27,7 @@ import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { Enums } from '../../../config/enums';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import { feedbackFiltersLabels } from '../../../config/constant';
 
 export const PerformanceFeedback = (props: any) => {
 	const { loader, setLoader } = props;
@@ -73,14 +75,16 @@ export const PerformanceFeedback = (props: any) => {
 		open: false,
 		feedbackItem: null,
 	});
-	const [visibleFeedback, setVisibleFeedback] = useState<number>(0);
 	const [performanceImprovementList, setPerformanceImprovementList] = useState<any>(null);
+	const [visibleFeedback, setVisibleFeedback] = useState<number>(0);
 	const [performanceOthersImprovementList, setPerformanceOthersImprovementList] = useState<any>(null);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 	const [employeeFeedbackPermission, setEmployeeFeedbackPermission] = useState<any>(null);
 	const [performanceImprovementPlanPermission, setPerformanceImprovementPlanPermission] = useState<any>(null);
 	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [feedbackFilters, setFeedbackFilters] = useState<any>({});
+	const [feedbackFiltersList, setFeedbackFiltersList] = useState<any>({});
 
 	// const [openViewFeedbackForm, setOpenViewFeedbackForm] = useState<any>({
 	// 	open: false,
@@ -90,10 +94,68 @@ export const PerformanceFeedback = (props: any) => {
 	useEffect(() => {
 		getResolveStatusAPICall();
 		dispatch(getOkrMasterData());
-		dispatch(getPipListingFilter(''));
+		getAllCommonFilters();
 		dispatch(reloadFeedbackList(true));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	useEffect(() => {
+		if (feedbackFilters) {
+			if (feedbackFiltersList && feedbackFiltersList.length > 0) {
+				let pipFiltersListCopy: any[] = Object.assign([], feedbackFiltersList);
+				pipFiltersListCopy.forEach((item: any, selectedCycleIndex: number) => {
+					if (
+						feedbackFilters[item.performanceImprovementPlanStatusId] &&
+						feedbackFiltersList[selectedCycleIndex].values.length === 0
+					) {
+						pipFiltersListCopy[selectedCycleIndex].values =
+							feedbackFilters[item.performanceImprovementPlanStatusId] || [];
+					}
+				});
+				setFeedbackFiltersList(pipFiltersListCopy);
+			} else {
+				let pipFiltersListCopy: any[] = Object.assign([], feedbackFiltersLabels);
+				pipFiltersListCopy.forEach((item: any, selectedCycleIndex: number) => {
+					if (feedbackFilters[item.performanceImprovementPlanStatusId]) {
+						pipFiltersListCopy[selectedCycleIndex].values =
+							feedbackFilters[item.performanceImprovementPlanStatusId] || [];
+					}
+				});
+				setFeedbackFiltersList(pipFiltersListCopy);
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [feedbackFilters]);
+	const getAllCommonFilters = async () => {
+		const [myResp, otherResp]: any = await Promise.allSettled([
+			dispatch(getFeedbackCategoryData('feedbackTypeId=0')),
+			dispatch(getFeedbackStatusDetails()),
+		]);
+		let filtersList: any = {};
+		if (myResp && myResp?.value?.data && myResp?.value?.data?.status === Enums.STATUS_SUCCESS) {
+			const { entityList } = myResp?.value?.data || {};
+			let list = entityList && entityList?.length ? [...entityList] : [];
+			list = list.map((item: any) => {
+				return {
+					...item,
+					performanceImprovementPlanStatusId: item.feedbackCategoryId,
+				};
+			});
+			filtersList.categoryFilters = list;
+		}
+		if (otherResp && otherResp?.value?.data && otherResp?.value?.data?.status === Enums.STATUS_SUCCESS) {
+			const { entityList } = otherResp?.value?.data || {};
+			let list = entityList && entityList?.length ? [...entityList] : [];
+
+			list = list.map((item: any) => {
+				return {
+					...item,
+					performanceImprovementPlanStatusId: item.feedbackStatusId,
+				};
+			});
+			filtersList.resolvedStatus = list;
+		}
+		setFeedbackFilters(filtersList);
+	};
 
 	useEffect(() => {
 		if (reloadFeeback) {
@@ -181,8 +243,16 @@ export const PerformanceFeedback = (props: any) => {
 			});
 			payload.resolvedStatus = resolvedStatusIds;
 		}
+
+		if (finalFilterCondition?.categoryFilters && finalFilterCondition?.categoryFilters.length > 0) {
+			let categoryFiltersIds: any[] = [];
+			finalFilterCondition.categoryFilters.forEach((item: any) => {
+				categoryFiltersIds.push(item.performanceImprovementPlanStatusId);
+			});
+			payload.category = categoryFiltersIds; // category filter
+		}
 		if (finalFilterCondition?.timeframe && finalFilterCondition?.timeframe.length === 1) {
-			payload.isTimeFrameChanged = finalFilterCondition?.timeframe[0].performanceImprovementPlanStatusId === 1 ? 1 : 2;
+			payload.noTimeFrame = 1; // No Time Frame
 		}
 		let visibleFeedbackIndex = 0;
 		if (finalFilterCondition?.start && finalFilterCondition?.start.length === 1) {
@@ -209,7 +279,7 @@ export const PerformanceFeedback = (props: any) => {
 			let entityListCount = 0;
 			if (myResp.value && myResp.value?.status === 200) {
 				const { entityList, pageInfo } = myResp.value?.data || {};
-				if (payload.visiblePipIndex !== 2) {
+				if (payload.visibleFeedbackIndex !== 2) {
 					setPerformanceImprovementList(entityList || []);
 					entityListCount = entityList.length;
 				} else {
@@ -223,7 +293,7 @@ export const PerformanceFeedback = (props: any) => {
 			}
 			if (otherResp.value && otherResp.value?.status === 200) {
 				const { entityList, pageInfo } = otherResp.value?.data || {};
-				if (payload.visiblePipIndex !== 1) {
+				if (payload.visibleFeedbackIndex !== 1) {
 					hasData = hasData || otherResp.value?.data?.entityList.length > 0;
 					if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
 						loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
@@ -434,15 +504,16 @@ export const PerformanceFeedback = (props: any) => {
 				) : (
 					<Box className='pip-header-area'>
 						<Box className='pip-header-left'>
-							{visibleFeedback !== 2 && performanceImprovementList && performanceImprovementList.length > 0 ? (
-								<Typography variant='h2'>My ({myPagingInfo.totalRecords})</Typography>
-							) : visibleFeedback !== 1 &&
-							  performanceOthersImprovementList &&
-							  performanceOthersImprovementList.length > 0 ? (
-								<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
-							) : (
-								<></>
-							)}
+							{!loader &&
+								(visibleFeedback !== 2 && performanceImprovementList && performanceImprovementList.length > 0 ? (
+									<Typography variant='h2'>My ({myPagingInfo.totalRecords})</Typography>
+								) : visibleFeedback !== 1 &&
+								  performanceOthersImprovementList &&
+								  performanceOthersImprovementList.length > 0 ? (
+									<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+								) : (
+									<></>
+								))}
 						</Box>
 						<Box className='pip-header-right'>
 							<CommonFilters
@@ -458,6 +529,7 @@ export const PerformanceFeedback = (props: any) => {
 								minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
 								maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
 								defaultLocalSettings={defaultFinalSettings}
+								pipFiltersList={feedbackFiltersList}
 							/>
 							<OKRButton
 								className='add-btn'

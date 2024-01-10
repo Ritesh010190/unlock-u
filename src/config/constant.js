@@ -564,3 +564,45 @@ export const pipFiltersLabels = [
 		order: 3,
 	},
 ];
+
+export const feedbackFiltersLabels = [
+	{
+		label: 'Type',
+		performanceImprovementPlanStatusId: 'start',
+		values: [
+			{ performanceImprovementPlanStatusId: 1, name: 'My' },
+			{ performanceImprovementPlanStatusId: 2, name: "All nominations" },
+		],
+		order: 0,
+	},
+	{
+		label: 'By Status',
+		performanceImprovementPlanStatusId: 'status',
+		values: [
+			{ performanceImprovementPlanStatusId: 1, name: 'Active' },
+			{ performanceImprovementPlanStatusId: 0, name: 'Not Started' },
+			{ performanceImprovementPlanStatusId: 2, name: 'Resolved' },
+		],
+		order: 1,
+	},
+	{
+		label: 'By Category',
+		performanceImprovementPlanStatusId: 'categoryFilters',
+		values: [],
+		order: 3,
+	},
+	{
+		label: 'By Resolved Status',
+		performanceImprovementPlanStatusId: 'resolvedStatus',
+		values: [],
+		order: 3,
+	},
+	{
+		label: 'Other\'s',
+		performanceImprovementPlanStatusId: 'timeframe',
+		values: [
+			{ performanceImprovementPlanStatusId: 0, name: 'No Timeframe' },
+		],
+		order: 3,
+	},
+];

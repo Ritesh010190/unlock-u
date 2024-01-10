@@ -32,7 +32,6 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [feedbackFormDetails, setFeedbackFormDetails] = useState<any>(defaultFeedbackFormDetails);
 	useEffect(() => {
 		if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
-			console.log(openCreatePipForm);
 			let formData: any = { ...openCreatePipForm.feedbackFormEditDetails };
 			formData.timeFrame = {
 				start: openCreatePipForm.feedbackFormEditDetails.timeframeStartDate,

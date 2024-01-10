@@ -28,10 +28,8 @@ import { CrossIcon, NewFilterIcon, ResetIcon } from '../../../config/svg/CommonS
 import { SearchIcon } from '../../../config/svg/CommonSvg';
 import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
-import { pipFiltersLabels } from '../../../config/constant';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import _ from 'lodash';
-import { setPipFiltersList } from '../../../action/performanceImprovementPlan';
 
 export const CommonFilters: React.FC<any> = (props: any) => {
 	const {
@@ -48,6 +46,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 		searchValue,
 		setSearchValue,
 		defaultLocalSettings,
+		pipFiltersList,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -57,40 +56,6 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 	startDateValue.setMonth(startDateValue.getMonth() - 6);
 
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<any>(null);
-
-	const { statusFilterList, pipFiltersList } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
-	useEffect(() => {
-		if (statusFilterList) {
-			if (pipFiltersList && pipFiltersList.length > 0) {
-				const selectedCycleIndex = pipFiltersList.findIndex(
-					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
-				);
-				if (
-					selectedCycleIndex &&
-					pipFiltersList[selectedCycleIndex] &&
-					pipFiltersList[selectedCycleIndex].values.length === 0
-				) {
-					let pipFiltersListCopy: any[] = Object.assign([], pipFiltersList);
-					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
-					dispatch(setPipFiltersList(pipFiltersListCopy));
-				}
-			} else {
-				let pipFiltersListCopy: any[] = Object.assign([], pipFiltersLabels);
-				const selectedCycleIndex = pipFiltersListCopy.findIndex(
-					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
-				);
-				if (
-					selectedCycleIndex &&
-					pipFiltersListCopy[selectedCycleIndex] &&
-					pipFiltersListCopy[selectedCycleIndex].values.length === 0
-				) {
-					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
-					dispatch(setPipFiltersList(pipFiltersListCopy));
-				}
-			}
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [statusFilterList]);
 
 	const dateChanged = (range: any) => {
 		range && setIsDateRangeChanged(true);
@@ -152,11 +117,16 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 	};
 	const handleFilterChanged = (key: any, value: number) => {
 		let filterData: any = { ...localFilterCondition };
-		let indexParent = filterData[key].indexOf(value);
-		if (indexParent === -1) {
-			filterData[key].push(value);
+		if (filterData[key]) {
+			let indexParent = filterData[key].indexOf(value);
+			if (indexParent === -1) {
+				filterData[key].push(value);
+			} else {
+				filterData[key].splice(indexParent, 1);
+			}
 		} else {
-			filterData[key].splice(indexParent, 1);
+			filterData[key] = [];
+			filterData[key].push(value);
 		}
 		setLocalFilterCondition(filterData);
 	};
@@ -172,13 +142,24 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 		pipFiltersList.forEach((item: any) => {
 			item.values.map((value: any, index: number) => {
 				if (
+					filtersData[item.performanceImprovementPlanStatusId] &&
 					filtersData[item.performanceImprovementPlanStatusId].indexOf(value.performanceImprovementPlanStatusId) !== -1
 				) {
-					filters[item.performanceImprovementPlanStatusId].push({
-						...value,
-						type: item.performanceImprovementPlanStatusId,
-					});
+					if (filters[item.performanceImprovementPlanStatusId]) {
+						filters[item.performanceImprovementPlanStatusId].push({
+							...value,
+							type: item.performanceImprovementPlanStatusId,
+						});
+					} else {
+						filters[item.performanceImprovementPlanStatusId] = [];
+						filters[item.performanceImprovementPlanStatusId].push({
+							...value,
+							type: item.performanceImprovementPlanStatusId,
+						});
+					}
 					filters.filterData.push({ ...value, type: item.performanceImprovementPlanStatusId });
+				} else if (!filtersData[item.performanceImprovementPlanStatusId]) {
+					//filtersData[item.performanceImprovementPlanStatusId] = '';
 				}
 			});
 		});
@@ -285,40 +266,45 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 									<Box className='task-filter-wrap'>
 										<Box className='task-filter-wrap-inner'>
 											{pipFiltersList.map((item: any) => (
-												<Box className='task-priority-filter'>
-													<Typography variant='body2'>{item.label}</Typography>
-													<List>
-														{item.values.map((value: any, index: number) => {
-															return (
-																<ListItem key={`type-filter-date-list-${value.performanceImprovementPlanStatusId}`}>
-																	<FormControlLabel
-																		control={
-																			<Checkbox
-																				icon={<BorderCheckboxIcon />}
-																				checkedIcon={<CheckedIcon />}
-																				checked={
-																					localFilterCondition &&
-																					localFilterCondition[item.performanceImprovementPlanStatusId].includes(
-																						value.performanceImprovementPlanStatusId
-																					)
+												<>
+													{item.values && item.values.length > 0 && (
+														<Box className='task-priority-filter'>
+															<Typography variant='body2'>{item.label}</Typography>
+															<List>
+																{item.values.map((value: any, index: number) => {
+																	return (
+																		<ListItem key={`type-filter-date-list-${value.performanceImprovementPlanStatusId}`}>
+																			<FormControlLabel
+																				control={
+																					<Checkbox
+																						icon={<BorderCheckboxIcon />}
+																						checkedIcon={<CheckedIcon />}
+																						checked={
+																							localFilterCondition &&
+																							localFilterCondition[item.performanceImprovementPlanStatusId] &&
+																							localFilterCondition[item.performanceImprovementPlanStatusId].includes(
+																								value.performanceImprovementPlanStatusId
+																							)
+																						}
+																						value={value.performanceImprovementPlanStatusId}
+																						onChange={(e) =>
+																							handleFilterChanged(
+																								item.performanceImprovementPlanStatusId,
+																								value.performanceImprovementPlanStatusId
+																							)
+																						}
+																						color='primary'
+																					/>
 																				}
-																				value={value.performanceImprovementPlanStatusId}
-																				onChange={(e) =>
-																					handleFilterChanged(
-																						item.performanceImprovementPlanStatusId,
-																						value.performanceImprovementPlanStatusId
-																					)
-																				}
-																				color='primary'
+																				label={value.name}
 																			/>
-																		}
-																		label={value.name}
-																	/>
-																</ListItem>
-															);
-														})}
-													</List>
-												</Box>
+																		</ListItem>
+																	);
+																})}
+															</List>
+														</Box>
+													)}
+												</>
 											))}
 										</Box>
 										<Box className='task-filter-actions'>
