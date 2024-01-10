@@ -43,7 +43,7 @@
 						.MuiButtonBase-root {
 							margin-left: 15px;
 							padding: 0;
-							color: $color-primary1;
+							color: $color-primary2;
 							&:hover {
 								background: transparent;
 							}
@@ -52,7 +52,7 @@
 								width: 14px;
 								height: 14px;
 								path {
-									fill: $color-primary1;
+									fill: $color-primary2;
 								}
 							}
 						}
@@ -76,6 +76,10 @@
 				.pip-card-content {
 					border-color: rgba($color-border-tile, 0.5);
 				}
+			}
+			&.highlighted-pip-item {
+				background: $color-okr-highlighter;
+				border: 1.4px solid $color-okr-highlighter;
 			}
 		}
 	}
