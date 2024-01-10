@@ -658,6 +658,7 @@ export const PerformanceFeedback = (props: any) => {
 					requestOneOnOneDrawer={requestOneOnOneDrawer}
 					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
 					isDirect={1}
+					callingType={'Feedback'}
 				/>
 			) : (
 				<></>
