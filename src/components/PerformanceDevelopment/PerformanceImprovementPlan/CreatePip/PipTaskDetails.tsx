@@ -29,7 +29,8 @@ import NotesImg from '../../../../images/no-found-notes.svg';
 import AlertDialog from '../../../Common/Dialog';
 
 export const PipTaskDetails = (props: any) => {
-	const { t, pipFormType, loader, setLoader, pipFormDetails, allTaskList, setAllTaskList, showMsg } = props;
+	const { t, pipFormType, loader, setLoader, pipFormDetails, allTaskList, setAllTaskList, showMsg, setIsFormEdited } =
+		props;
 	// console.log('PipTaskDetails ===> ', pipFormType, pipFormDetails?.performanceImprovementPlanId);
 	const userDetail = getUserDetails();
 	const dispatch = useDispatch();
@@ -127,6 +128,12 @@ export const PipTaskDetails = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [globalTaskListStatus, globalTaskListResponse]);
+	useEffect(() => {
+		if (isLaunchFormEdited) {
+			setIsFormEdited(isLaunchFormEdited);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isLaunchFormEdited]);
 
 	const fetchGlobalTask = async (pageIndex: number) => {
 		setLoader(true);
@@ -234,9 +241,9 @@ export const PipTaskDetails = (props: any) => {
 		try {
 			setLoader(true);
 			let formTaskLink: any[] = [];
-			if (taskDetails?.link?.length && taskDetails?.link[0]?.link) {
+			if (taskDetails?.link?.length && Object.keys(taskDetails?.link[0]).includes('link')) {
 				taskDetails?.link?.forEach((linkArray: any) => {
-					formTaskLink.push(linkArray.link);
+					formTaskLink.push(linkArray.link || '');
 				});
 			} else {
 				formTaskLink = taskDetails?.link;
@@ -353,6 +360,7 @@ export const PipTaskDetails = (props: any) => {
 			const totalRecords = taskPagingInfo?.totalRecords ? taskPagingInfo.totalRecords + 1 : 1;
 			setAllTaskList([newTask, ...tasksCopy]);
 			setTaskPagingInfo({ ...taskPagingInfo, totalRecords });
+			setIsFormEdited(true);
 		}
 	};
 	const resetHighlightOneOnOneTask = () => {
@@ -582,6 +590,7 @@ export const PipTaskDetails = (props: any) => {
 				});
 
 				updateTaskList(tasksCopy, select1on1Tab);
+				setIsFormEdited(true);
 			}
 		}
 		getRecentSearchesList();
@@ -605,6 +614,7 @@ export const PipTaskDetails = (props: any) => {
 				});
 
 				updateTaskList(tasksCopy, select1on1Tab);
+				setIsFormEdited(true);
 			}
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
