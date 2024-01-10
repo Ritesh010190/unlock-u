@@ -78,6 +78,8 @@ export const FeedbackBlock = (props: any) => {
 										<Box className='pip-feedback-list'>
 											<List disablePadding>
 												<ListItem>
+												
+<Box className='pip-status'><Chip className='review-chip' label={item.feedbackTypeName} /></Box>
 													<Typography variant='h4'>{item.title}</Typography>
 													<Box className='feedback-date-range'>
 														{item?.timeframeStartDate && item?.timeframeEndDate ? (
@@ -184,10 +186,10 @@ export const FeedbackBlock = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='pip-card-footer-right'>
-												{item.commentCount > 0 && <OKRButton icon={<CommentIcon />} text={item.commentCount} />}
-												{item.attachmentCount > 0 && (
-													<OKRButton icon={<AttachmentIcon />} text={item.attachmentCount} />
-												)}
+												 <OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} />
+												
+													<OKRButton icon={<AttachmentIcon />} text={item.attachmentCount || '0'} />
+											
 											</Box>
 										</Box>
 									</Box>
