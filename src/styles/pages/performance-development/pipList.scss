@@ -26,6 +26,11 @@
 				padding: 20px 0;
 				margin-bottom: 20px;
 				border-bottom: 1.4px solid $color-hover;
+				.pip-feedback-list {
+					.no-title {
+						color: rgba($color-primary2, 0.5);
+					}
+				}
 			}
 			.pip-card-footer {
 				.MuiTypography-body2 {
