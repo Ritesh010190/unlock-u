@@ -81,81 +81,95 @@ export const PipBlock = (props: any) => {
 										<Box className='pip-feedback-list'>
 											<List disablePadding>
 												<ListItem>
-													<Typography variant='h4'>{item.title}</Typography>
-													<Box className='feedback-date-range'>
-														{item?.timeframeStartDate && item?.timeframeEndDate && item.isTimeFrameAlert ? (
-															<Typography variant='h6' className='alert-field'>
-																<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-																	<span className='alert-icon'>
-																		<AlertInfoIcon />
-																	</span>
-																</Tooltip>
-																<CalendarIcon />
-																{getMonthDateYear(item?.timeframeStartDate)} -{' '}
-																{getMonthDateYear(item?.timeframeEndDate)}
-															</Typography>
-														) : item?.timeframeStartDate && item?.timeframeEndDate ? (
-															<Tooltip title={t('timeFrameText')} arrow>
-																<Typography variant='h6'>
+													{item.title ? (
+														<Typography variant='h4'>{item.title}</Typography>
+													) : (
+														<Typography className='no-title' variant='h4'>
+															{t('pipNoTitleAdded')}
+														</Typography>
+													)}
+													{item?.timeframeStartDate && item?.timeframeEndDate ? (
+														<Box className='feedback-date-range'>
+															{item?.timeframeStartDate && item?.timeframeEndDate && item.isTimeFrameAlert ? (
+																<Typography variant='h6' className='alert-field'>
+																	<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+																		<span className='alert-icon'>
+																			<AlertInfoIcon />
+																		</span>
+																	</Tooltip>
 																	<CalendarIcon />
 																	{getMonthDateYear(item?.timeframeStartDate)} -{' '}
 																	{getMonthDateYear(item?.timeframeEndDate)}
 																</Typography>
-															</Tooltip>
-														) : (
-															<></>
-														)}
+															) : item?.timeframeStartDate && item?.timeframeEndDate ? (
+																<Tooltip title={t('timeFrameText')} arrow>
+																	<Typography variant='h6'>
+																		<CalendarIcon />
+																		{getMonthDateYear(item?.timeframeStartDate)} -{' '}
+																		{getMonthDateYear(item?.timeframeEndDate)}
+																	</Typography>
+																</Tooltip>
+															) : (
+																<></>
+															)}
 
-														{item?.performanceImprovementPlanTimeframes.length > 0 && (
-															<Tooltip
-																classes={{ popper: 'timeframe-tooltip' }}
-																title={
-																	<>
-																		{t('Timeframe extended on:')}
-																		<List>
-																			{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
-																				<>
-																					<ListItem>
-																						<span>
-																							{extendedDate?.createdOn ? getDateMonthTime(extendedDate?.createdOn) : ''}
-																						</span>
-																						<span>
-																							{extendedDate?.extendTimeframeStartDate &&
-																							extendedDate?.extendTimeframeEndDate ? (
-																								`${getMonthDateYearTime(
-																									extendedDate?.extendTimeframeStartDate
-																								)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
-																							) : (
-																								<></>
-																							)}
-																						</span>
-																						<span>{extendedDate?.performanceImprovementPlanReasonName}</span>
-																					</ListItem>
-																				</>
-																			))}
-																			{/* <ListItem>
+															{item?.performanceImprovementPlanTimeframes.length > 0 && (
+																<Tooltip
+																	classes={{ popper: 'timeframe-tooltip' }}
+																	title={
+																		<>
+																			{t('Timeframe extended on:')}
+																			<List>
+																				{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
+																					<>
+																						<ListItem>
+																							<span>
+																								{extendedDate?.createdOn
+																									? getDateMonthTime(extendedDate?.createdOn)
+																									: ''}
+																							</span>
+																							<span>
+																								{extendedDate?.extendTimeframeStartDate &&
+																								extendedDate?.extendTimeframeEndDate ? (
+																									`${getMonthDateYearTime(
+																										extendedDate?.extendTimeframeStartDate
+																									)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
+																								) : (
+																									<></>
+																								)}
+																							</span>
+																							<span>{extendedDate?.performanceImprovementPlanReasonName}</span>
+																						</ListItem>
+																					</>
+																				))}
+																				{/* <ListItem>
 																		<span>30 May</span>
 																		<span>May 30, 2024 - May 30, 2024</span>
 																		<span>Extended</span>
 																	</ListItem> */}
-																		</List>
-																	</>
-																}
-																arrow
-															>
-																<Chip
-																	className='grey-chip'
-																	label={
-																		item?.performanceImprovementPlanTimeframes.length === 1
-																			? 'Timeframe changed'
-																			: item?.performanceImprovementPlanTimeframes.length > 1
-																			? 'Extended: ' + getMonthDateYearTime(item.extendTimeframeEndDate)
-																			: ''
+																			</List>
+																		</>
 																	}
-																/>
-															</Tooltip>
-														)}
-													</Box>
+																	arrow
+																>
+																	<Chip
+																		className='grey-chip'
+																		label={
+																			item?.performanceImprovementPlanTimeframes.length === 1
+																				? 'Timeframe changed'
+																				: item?.performanceImprovementPlanTimeframes.length > 1
+																				? 'Extended: ' + getMonthDateYearTime(item.extendTimeframeEndDate)
+																				: ''
+																		}
+																	/>
+																</Tooltip>
+															)}
+														</Box>
+													) : (
+														<Box className='feedback-date-range'>
+															<Typography variant='h6'>{t('pipNoTimeframeSet')}</Typography>
+														</Box>
+													)}
 												</ListItem>
 											</List>
 										</Box>
