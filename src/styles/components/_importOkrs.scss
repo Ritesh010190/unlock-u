@@ -77,14 +77,19 @@
 		padding: 50px 0;
 	}
 	&.okr-library-department {
-		margin-bottom: 5px;
-		@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
-		@include border-radius(6px);
-		&:before {
-			display: none;
+		position: relative;
+
+		.MuiAccordion-root {
+			margin-bottom: 5px;
+			@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
+			@include border-radius(6px);
+			&:before {
+				display: none;
+			}
 		}
 		.department-title {
 			width: 100%;
+			padding-left: 17px;
 			.MuiTypography-h6 {
 				@include flex;
 				@include align-items(center);
@@ -92,20 +97,7 @@
 			&::before {
 				width: calc(100% - 34px);
 				left: 34px;
-				top: 15px;
-			}
-			.MuiCheckbox-root {
-				svg {
-					width: 14px;
-					height: 14px;
-				}
-				&.MuiCheckbox-indeterminate {
-					svg {
-						path {
-							fill: $color-white;
-						}
-					}
-				}
+				top: 8px;
 			}
 		}
 		.MuiCheckbox-root {
@@ -113,8 +105,25 @@
 				width: 14px;
 				height: 14px;
 			}
+			&.MuiCheckbox-indeterminate {
+				svg {
+					path {
+						fill: $color-white;
+					}
+				}
+			}
+			&.department-checkbox {
+				position: absolute;
+				left: 21px;
+				top: 8px;
+				z-index: 1;
+			}
 		}
 		.MuiAccordionSummary-root {
+			padding: 0 10px;
+			&.Mui-expanded {
+				min-height: 48px;
+			}
 			.MuiAccordionSummary-content {
 				margin: 0;
 			}
