@@ -597,12 +597,5 @@ export const feedbackFiltersLabels = [
 		values: [],
 		order: 3,
 	},
-	{
-		label: 'Other\'s',
-		performanceImprovementPlanStatusId: 'timeframe',
-		values: [
-			{ performanceImprovementPlanStatusId: 0, name: 'No Timeframe' },
-		],
-		order: 3,
-	},
+	
 ];

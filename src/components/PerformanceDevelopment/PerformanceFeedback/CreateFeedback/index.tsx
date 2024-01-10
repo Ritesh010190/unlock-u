@@ -12,9 +12,10 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [isCategoryVisible, setIsCategoryVisible] = useState<boolean>(false);
-	const [isTimeFrameVisible, setIsTimeFrameVisible] = useState<boolean>(true);
+	const [isTimeFrameVisible, setIsTimeFrameVisible] = useState<boolean>(false);
 	const [isTimeFrameRequired, setIsTimeFrameRequired] = useState<boolean>(false);
-	const [isCreateTimeframe, setIsCreateTimeframe] = useState<boolean>(false);
+	const [isCreateTimeframe, setIsCreateTimeframe] = useState<boolean>(true);
+	const [validationCheck, setValidationCheck] = useState<any>({});
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -75,6 +76,26 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		event.preventDefault();
 
 		if (type === 'save') {
+			let errorList: any = {};
+			if (!feedbackFormDetails.nomineeId) {
+				errorList.nomineeId = 'Nominee is required';
+			}
+			if (!feedbackFormDetails.feedbackType?.feedbackTypeId) {
+				errorList.feedbackType = 'feedbackTypeId is required';
+			}
+			if (!feedbackFormDetails.title) {
+				errorList.title = 'title is required';
+			}
+			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId) {
+				errorList.feedbackCategory = 'category is required';
+			}
+			if (!feedbackFormDetails.timeFrame?.start?._d && isTimeFrameRequired) {
+				errorList.timeFrame = 'time is required';
+			}
+			setValidationCheck(errorList);
+			if (Object.keys(errorList).length > 0) {
+				return false;
+			}
 			let postData: any = {
 				nomineeId: feedbackFormDetails.nomineeId,
 				feedbackTypeId: feedbackFormDetails.feedbackType?.feedbackTypeId,
@@ -128,6 +149,13 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 
 	const updateFeedbackFormDetails = (keyName: string, value: any) => {
 		try {
+			let errorObject: any = {};
+			if (keyName === 'feedbackType') {
+				errorObject = { feedbackCategory: '', timeFrame: '' };
+			} else if (keyName === 'feedbackCategory') {
+				errorObject = { timeFrame: '' };
+			}
+			setValidationCheck({ ...validationCheck, [keyName]: '', ...errorObject });
 			if (keyName === 'nomineeId') {
 				const nomineeDetails = {
 					nomineeId: value ? value[0]?.employeeId : Enums.ZERO,
@@ -185,6 +213,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 						setIsTimeFrameRequired={setIsTimeFrameRequired}
 						isCreateTimeframe={isCreateTimeframe}
 						setIsCreateTimeframe={setIsCreateTimeframe}
+						validationCheck={validationCheck}
+						setValidationCheck={setValidationCheck}
 					/>
 				</Box>
 			}
