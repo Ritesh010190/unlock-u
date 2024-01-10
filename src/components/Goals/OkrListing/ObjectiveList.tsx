@@ -990,8 +990,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (krData.startValue === krData.targetValue) {
 				return false;
 			}
-		} else if (krData?.metricId === Enums.TWO && !krData?.currencyId) {
-			return false;
+		} else if (krData?.metricId === Enums.TWO) {
+			krData.startValue = !krData.startValue ? 0 : krData.startValue;
+			krData.targetValue = !krData.targetValue ? 0 : krData.targetValue;
+			if (krData.startValue === krData.targetValue || !krData?.currencyId) {
+				return false;
+			}
 		}
 		return Boolean(krData) && krData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && krData.metricId;
 	};
