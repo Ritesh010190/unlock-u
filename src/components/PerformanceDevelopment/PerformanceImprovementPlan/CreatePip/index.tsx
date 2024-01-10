@@ -35,6 +35,7 @@ export const CreatePip = (props: any) => {
 		showMsg,
 		getNomineeFeedbackList,
 		selectedNomineeFeedbackList,
+		setIsFormEdited,
 	} = props;
 	const { t } = useTranslation();
 
@@ -135,6 +136,7 @@ export const CreatePip = (props: any) => {
 								allTaskList={allTaskList}
 								setAllTaskList={setAllTaskList}
 								showMsg={showMsg}
+								setIsFormEdited={setIsFormEdited}
 							/>
 						) : (
 							<></>
