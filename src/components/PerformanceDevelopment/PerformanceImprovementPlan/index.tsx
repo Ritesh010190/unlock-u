@@ -393,7 +393,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (!scrollToPosition) {
 					scrollToPosition = 1;
 				}
-
+				let updatedExpanded = [...expanded];
+				if (!updatedExpanded.includes(1)) {
+					setExpanded([...updatedExpanded, 1]);
+				}
 				isFormValidated = false;
 			} else if (updatedPipFormDetails?.nomineeId) {
 				updatedPipFormDetails.nomineeError = '';
@@ -404,7 +407,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (!scrollToPosition) {
 					scrollToPosition = 2;
 				}
-
+				let updatedExpanded = [...expanded];
+				if (!updatedExpanded.includes(1)) {
+					setExpanded([...updatedExpanded, 1]);
+				}
 				isFormValidated = false;
 			} else if (updatedPipFormDetails?.title && updatedPipFormDetails?.title?.trim() !== '') {
 				updatedPipFormDetails.titleError = '';
@@ -415,7 +421,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (!scrollToPosition) {
 					scrollToPosition = 3;
 				}
-
+				let updatedExpanded = [...expanded];
+				if (!updatedExpanded.includes(1)) {
+					setExpanded([...updatedExpanded, 1]);
+				}
 				isFormValidated = false;
 			} else if (updatedPipFormDetails?.summary && updatedPipFormDetails?.summary?.trim() !== '') {
 				updatedPipFormDetails.summaryError = '';
@@ -426,7 +435,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (!scrollToPosition) {
 					scrollToPosition = 4;
 				}
-
+				let updatedExpanded = [...expanded];
+				if (!updatedExpanded.includes(1)) {
+					setExpanded([...updatedExpanded, 1]);
+				}
 				isFormValidated = false;
 			} else if (updatedPipFormDetails?.timeframeStartDate && updatedPipFormDetails?.timeframeEndDate) {
 				updatedPipFormDetails.timeFrameError = '';
@@ -463,6 +475,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (!scrollToPosition) {
 					scrollToPosition = 6;
 				}
+				let updatedExpanded = [...expanded];
+				if (!updatedExpanded.includes(1)) {
+					setExpanded([...updatedExpanded, 1]);
+				}
 			}
 
 			if (!updatedPipFormDetails?.areaOfImprovements || updatedPipFormDetails?.areaOfImprovements?.trim() === '') {
@@ -472,7 +488,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				}
 				// handleChange({}, 2);
 				let updatedExpanded = [...expanded];
-				setExpanded([...updatedExpanded, 2]);
+				if (!updatedExpanded.includes(2)) {
+					setExpanded([...updatedExpanded, 2]);
+				}
 
 				isFormValidated = false;
 			} else if (
@@ -579,7 +597,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 						const { messageList } = response?.data || {};
 						const keys = messageList ? Object.keys(messageList) : [];
 						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-						console.log(messages);
 						showMsg('success', 'Draft saved successfully');
 						setIsFormEdited(false);
 					} else {
@@ -903,7 +920,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 				tasks: [],
 				createdBy: pipItem?.createdBy,
 			};
-			// console.log(pipItem, pipFormType, defaultPipEditInfo);
 			setAllTaskList(null);
 			setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
 			setPIPFormDetails(defaultPipEditInfo);
@@ -1040,7 +1056,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 		return true;
 	};
-	console.log(openCreatePipForm?.pipFormEditDetails, pipFormDetails?.performanceImprovementPlanStatusId);
+
 	return (
 		<>
 			{' '}
@@ -1179,6 +1195,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 										timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 										checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
 										showMsg={showMsg}
+										setIsFormEdited={setIsFormEdited}
 									/>
 								</div>
 							) : (
