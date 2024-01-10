@@ -769,9 +769,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 			const myResp: any = await dispatch(getPipListingData(payload));
 			if (myResp && myResp?.status === 200) {
 				let options = Object.assign([], performanceImprovementList);
-				const { entityList } = myResp?.data || {};
+				const { entityList, pageInfo } = myResp?.data || {};
 				let finalOptions = options.concat(entityList);
 				setPerformanceImprovementList(finalOptions);
+				setMyPagingInfo(pageInfo);
 			}
 		} catch (error) {}
 	};
@@ -791,6 +792,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			let finalOptions = options.concat(entityList);
 			setPerformanceOthersImprovementList(finalOptions);
 			setOtherPagingInfo(pageInfo);
+			setLoader(false);
 		}
 	};
 	const getAllPipData = async () => {
@@ -827,15 +829,17 @@ export const PerformanceImprovementPlan = (props: any) => {
 					} else {
 						setPerformanceOthersImprovementList(entityList || []);
 						setOtherPagingInfo(pageInfo);
+						setLoader(false);
 					}
 				} else {
 					setPerformanceOthersImprovementList([]);
+					setLoader(false);
 				}
 			} else {
 				setPerformanceOthersImprovementList([]);
 				loaded = false;
+				setLoader(false);
 			}
-			setLoader(false);
 			setNoRecords(!hasData);
 		} catch (error) {
 			setPerformanceOthersImprovementList([]);
@@ -1073,15 +1077,16 @@ export const PerformanceImprovementPlan = (props: any) => {
 						) : (
 							<Box className='pip-header-area'>
 								<Box className='pip-header-left'>
-									{visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 ? (
-										<Typography variant='h2'>My ({myPagingInfo.totalRecords})</Typography>
-									) : visiblePip !== 1 &&
-									  performanceOthersImprovementList &&
-									  performanceOthersImprovementList.length > 0 ? (
-										<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
-									) : (
-										<></>
-									)}
+									{!loader &&
+										(visiblePip !== 2 && performanceImprovementList && performanceImprovementList.length > 0 ? (
+											<Typography variant='h2'>My ({myPagingInfo.totalRecords})</Typography>
+										) : visiblePip !== 1 &&
+										  performanceOthersImprovementList &&
+										  performanceOthersImprovementList.length > 0 ? (
+											<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+										) : (
+											<></>
+										))}
 								</Box>
 								<Box className='pip-header-right'>
 									<CommonFilters
