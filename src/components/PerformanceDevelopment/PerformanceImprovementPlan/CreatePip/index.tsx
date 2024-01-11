@@ -36,6 +36,8 @@ export const CreatePip = (props: any) => {
 		getNomineeFeedbackList,
 		selectedNomineeFeedbackList,
 		setIsFormEdited,
+		isFormCleared,
+		setIsFormCleared,
 	} = props;
 	const { t } = useTranslation();
 
@@ -71,6 +73,9 @@ export const CreatePip = (props: any) => {
 						getNomineeFeedbackList={getNomineeFeedbackList}
 						selectedNomineeFeedbackList={selectedNomineeFeedbackList}
 						showMsg={showMsg}
+						setIsFormEdited={setIsFormEdited}
+						isFormCleared={isFormCleared}
+						setIsFormCleared={setIsFormCleared}
 					/>
 				</AccordionDetails>
 			</Accordion>

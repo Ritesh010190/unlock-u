@@ -26,6 +26,9 @@ export const ReviewDates = (props: any) => {
 		hideDate,
 		hideMoreDated,
 		showMsg,
+		setIsFormEdited,
+		isFormCleared,
+		setIsFormCleared,
 	} = props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
@@ -56,6 +59,13 @@ export const ReviewDates = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	useEffect(() => {
+		if (isFormCleared) {
+			setReviewDateDetails([reviewDateStaticObj]);
+			setIsFormCleared(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormCleared]);
+	useEffect(() => {
 		if (!addReviewerOpen) {
 			setSelectedReviewItemIndex(null);
 		}
@@ -73,6 +83,7 @@ export const ReviewDates = (props: any) => {
 		setAddReviewerOpen(true);
 	};
 	const handleReviewItemCloneClick = (event: any, indexVal: number, reviewItem: any) => {
+		setIsFormEdited(true);
 		setReviewDateDetails([
 			...reviewDateDetails,
 			{ ...reviewItem, performanceImprovementPlanReviewDateId: Enums.ZERO, reviewDate: null, reviewDateRange: null },
@@ -109,6 +120,7 @@ export const ReviewDates = (props: any) => {
 					...updatedReviewDateDetails[selectedReviewItemIndex].reviewerIds,
 					selectedUserDetails?.employeeId || Enums.ZERO,
 				];
+				setIsFormEdited(true);
 				setReviewDateDetails([...updatedReviewDateDetails]);
 			}
 			setAddReviewerOpen(false);
@@ -131,6 +143,7 @@ export const ReviewDates = (props: any) => {
 		return await dispatch(updatePage(page));
 	};
 	const handleAddMoreReviewClick = (event: any) => {
+		setIsFormEdited(true);
 		setReviewDateDetails([...reviewDateDetails, reviewDateStaticObj]);
 	};
 	const handleCloseModal = (e: any, type: any) => {
@@ -142,6 +155,7 @@ export const ReviewDates = (props: any) => {
 				updatedReviewDateDetails = updatedReviewDateDetails?.filter(
 					(rec: any, index: number) => index !== reviewItemIndex
 				);
+				setIsFormEdited(true);
 				setReviewDateDetails([...updatedReviewDateDetails]);
 			} else if (modalProps?.type === 'ReviewDateChange') {
 				setTimeout(() => {
@@ -160,9 +174,11 @@ export const ReviewDates = (props: any) => {
 								details: { range, start, reviewDetail, indexVal },
 							});
 						} else {
+							setIsFormEdited(true);
 							handleReviewDateSelection(range, start, reviewDetail, indexVal);
 						}
 					} else {
+						setIsFormEdited(true);
 						handleReviewDateSelection(range, start, reviewDetail, indexVal);
 					}
 				}, 1000);
@@ -174,6 +190,7 @@ export const ReviewDates = (props: any) => {
 				handleRemoveReviewer(e, selectedUserData, reviewDetail, indexVal);
 			} else if (modalProps?.type === 'ReviewItemDateChange') {
 				const { range, start, reviewDetail, indexVal } = modalProps?.details || {};
+				setIsFormEdited(true);
 				updateReviewDate(range, start, indexVal);
 			}
 		}
@@ -216,6 +233,7 @@ export const ReviewDates = (props: any) => {
 							(rec: any) => rec !== selectedUserDetails?.employeeId
 					  )
 					: [];
+			setIsFormEdited(true);
 			setReviewDateDetails([...updatedReviewDateDetails]);
 		} catch (error) {
 			console.error(error);
@@ -249,15 +267,15 @@ export const ReviewDates = (props: any) => {
 						return (
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`} id={`pip_review_date_${indexVal}`}>
 								<Box className='review-date-action'>
-									{reviewDetail?.reviewDate ? (
-										<OKRButton
-											title={t('clone')}
-											icon={<CloneIcon2 />}
-											handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
-										/>
-									) : (
+									{/* {reviewDetail?.reviewDate ? ( */}
+									<OKRButton
+										title={t('clone')}
+										icon={<CloneIcon2 />}
+										handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
+									/>
+									{/* ) : (
 										<></>
-									)}
+									)} */}
 									{reviewDateDetails?.length > 1 ? (
 										<OKRButton
 											title={t('delete')}
@@ -317,6 +335,7 @@ export const ReviewDates = (props: any) => {
 																			handleReviewDateSelection(range, start, reviewDetail, indexVal);
 																		}
 																	} else {
+																		setIsFormEdited(true);
 																		handleReviewDateSelection(range, start, reviewDetail, indexVal);
 																	}
 																}

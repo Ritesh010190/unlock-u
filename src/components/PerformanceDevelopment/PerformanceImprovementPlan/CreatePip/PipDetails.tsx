@@ -34,12 +34,16 @@ export const PipDetails = (props: any) => {
 		setSelectedDateRange,
 		isExtendTimeFrameClicked,
 		scrollTo,
+		loader,
 		setLoader,
 		timeFrameChangeReasonTypes,
 		checkPipNomineeExistApiCall,
 		getNomineeFeedbackList,
 		selectedNomineeFeedbackList,
 		showMsg,
+		setIsFormEdited,
+		isFormCleared,
+		setIsFormCleared,
 	} = props;
 
 	const { t } = useTranslation();
@@ -551,6 +555,9 @@ export const PipDetails = (props: any) => {
 							minDateValue={minDateValue}
 							maxDateValue={maxDateValue}
 							showMsg={showMsg}
+							setIsFormEdited={setIsFormEdited}
+							isFormCleared={isFormCleared}
+							setIsFormCleared={setIsFormCleared}
 						/>
 
 						<Box className='pip-reviewers-notes'>
@@ -566,7 +573,14 @@ export const PipDetails = (props: any) => {
 							pipFormDetails={pipFormDetails}
 							handleFeedbackSelection={handleFeedbackSelection}
 						/>
-						<UploadDocuments {...props} />
+						<UploadDocuments
+							loader={loader}
+							setLoader={setLoader}
+							updatePipFormDetails={updatePipFormDetails}
+							pipFormDetails={pipFormDetails}
+							isFormCleared={isFormCleared}
+							setIsFormCleared={setIsFormCleared}
+						/>
 					</Box>
 				</Box>
 			</Box>

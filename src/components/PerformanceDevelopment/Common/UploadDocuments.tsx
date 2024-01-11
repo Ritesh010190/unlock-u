@@ -12,7 +12,15 @@ import { useSnackbar } from 'notistack';
 import { DownloadIcon, UploadIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const UploadDocuments = (props: any) => {
-	const { loader, setLoader, updatePipFormDetails, pipFormDetails, featureListType = 4 } = props;
+	const {
+		loader,
+		setLoader,
+		updatePipFormDetails,
+		pipFormDetails,
+		featureListType = 4,
+		isFormCleared,
+		setIsFormCleared,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -21,6 +29,14 @@ export const UploadDocuments = (props: any) => {
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: null });
 	const preventDefault = (event: any) => event.preventDefault();
+
+	useEffect(() => {
+		if (isFormCleared) {
+			setUploadFileData([]);
+			setIsFormCleared(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormCleared]);
 
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {

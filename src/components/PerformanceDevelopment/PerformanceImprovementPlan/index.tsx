@@ -108,6 +108,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [timeFrameChangeReasonTypes, settimeFrameChangeReasonTypes] = useState<any[]>([]);
 	const [selectedNomineeFeedbackList, setSelectedNomineeFeedbackList] = useState<any[]>([]);
 	const [newAddedPip, setNewAddedPip] = useState<any>(null);
+	const [isFormCleared, setIsFormCleared] = useState<boolean>(false);
 
 	const { statusFilterList, pipFiltersList } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 	useEffect(() => {
@@ -724,9 +725,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 					open: true,
 					event: null,
 					type: 'ClearForm',
-					message: t('Clear Form? <br />This will reset four form and cannot be undone.'),
+					message: t('Clear Form? <br />This will reset form and cannot be undone.'),
 				});
 			} else {
+				setIsFormCleared(true);
+				setSelectedDateRange(null);
 				setPIPFormDetails(defaultPIPFormDetails);
 			}
 		} catch (error) {
@@ -737,8 +740,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps?.type === 'ClearForm') {
+				setSelectedDateRange(null);
 				setPIPFormDetails(defaultPIPFormDetails);
 				setIsFormEdited(false);
+				setIsFormCleared(true);
 			} else if (modalProps?.type === 'UnSaveChanges') {
 				if (modalProps?.event) {
 					setPIPFormDetails(defaultPIPFormDetails);
@@ -962,12 +967,18 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 	};
 
-	const handlePIPItemClick = (event: any, pipItem: any) => {
+	const handlePIPItemClick = async (event: any, pipItem: any) => {
 		try {
-			setOpenViewPipForm({
-				open: true,
-				pipItem,
-			});
+			if (pipItem?.performanceImprovementPlanStatusId === Enums.ONE) {
+				setLoader(true);
+				const pipItemDetails: any = await getPIPViewDetails(pipItem?.performanceImprovementPlanId);
+				handleEditPip({}, pipItemDetails, 'Edit', false);
+			} else {
+				setOpenViewPipForm({
+					open: true,
+					pipItem,
+				});
+			}
 		} catch (error) {
 			console.error(error);
 		}
@@ -1388,6 +1399,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 										getNomineeFeedbackList={getNomineeFeedbackListAPICall}
 										selectedNomineeFeedbackList={selectedNomineeFeedbackList}
 										setIsFormEdited={setIsFormEdited}
+										isFormCleared={isFormCleared}
+										setIsFormCleared={setIsFormCleared}
 									/>
 								</div>
 							) : (
