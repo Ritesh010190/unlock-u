@@ -7,6 +7,7 @@ const INITIAL_STATE = {
 	statusFilterList: null,
 	pipFiltersList: [],
 	pipAlert: null,
+	feedbackAlert:null,
 	pipImprovementData: {},
 };
 
@@ -61,6 +62,22 @@ export default function performanceImprovementPlanReducer(state = INITIAL_STATE,
 				...state,
 				pipAlert: null,
 			};
+
+			case actionTypes.GET_FEEDBACK_ALERT_PENDING:
+				return {
+					...state,
+					feedbackAlert: null,
+				};
+			case actionTypes.GET_FEEDBACK_ALERT_SUCCESS:
+				return {
+					...state,
+					feedbackAlert: action.payload.entity,
+				};
+			case actionTypes.GET_FEEDBACK_ALERT_FAILED:
+				return {
+					...state,
+					feedbackAlert: null,
+				};
 		case actionTypes.SET_PIP_IMPROVEMENT_ID:
 			return {
 				...state,
