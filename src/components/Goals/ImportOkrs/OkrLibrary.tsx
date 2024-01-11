@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Checkbox, Collapse, Typography } from '@material-ui/core';
+import { Accordion, AccordionDetails, AccordionSummary, Box, Checkbox, Collapse, Typography } from '@material-ui/core';
 import Select, { components, StylesConfig } from 'react-select';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
@@ -12,6 +12,12 @@ export const OkrLibrary: React.FC<any> = (props) => {
 
 	const [expandedList, setExpandedList] = useState<any[]>([]);
 	const [expandedKrList, setExpandedKrList] = useState<any[]>([]);
+	const [expanded, setExpanded] = useState<string | false>(false);
+
+	const handlePanelChange = (panel: any) => (event: any, isExpanded: boolean) => {
+		event.stopPropagation();
+		setExpanded(isExpanded ? panel : false);
+	};
 
 	const handleManageDepartment = (e: any, departmentId: number) => {
 		let list = Object.assign([], expandedList);
@@ -126,6 +132,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 	};
 
 	const handleMainSelection = (mainData: any, e: any) => {
+		e.stopPropagation();
 		let isChecked: boolean = e.target.checked;
 		let okrKrSelectionL: any[] = Object.assign({}, okrKrSelectionData);
 		mainData.importLibraryOkrResponse.forEach((item: any) => {
@@ -223,111 +230,241 @@ export const OkrLibrary: React.FC<any> = (props) => {
 											timeout='auto'
 											unmountOnExit
 										>
-											{libraryData.importLibrarySubcategoryResponse.map((librarySubData: any) => (
-												<Box className='department-content okr-library-department'>
-													<Box className='department-title'>
-														<Typography variant='h6'>
-															<Checkbox
-																checkedIcon={<CheckedIcon />}
-																aria-label='OKR Checkbox'
-																indeterminateIcon={<UnCheckedIcon />}
-																icon={<BorderCheckboxIcon />}
-																onChange={(e) => {
-																	handleMainSelection(librarySubData, e);
-																}}
-																checked={isMainChecked(librarySubData) === 0 ? false : true}
-																indeterminate={isMainChecked(librarySubData) === 2 ? true : false}
-															/>
-															<Typography className='department-name' component={'span'}>
-																{librarySubData.name}
-															</Typography>
-														</Typography>
-													</Box>
-													{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
-														<Box
-															className={`import-okr-list ${
-																expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1 ? 'expanded-okr' : ''
-															}`}
-														>
-															<Box className='import-obj-row'>
-																<Box className='import-obj-col'>
-																	<Checkbox
-																		checkedIcon={<CheckedIcon />}
-																		aria-label='OKR Checkbox'
-																		indeterminateIcon={<UnCheckedIcon />}
-																		icon={<BorderCheckboxIcon />}
-																		onChange={(e) => {
-																			parentSelected(libraryOkrData, e);
-																		}}
-																		checked={
-																			okrKrSelectionData[libraryOkrData.importLibraryOkrId] !== undefined ? true : false
-																		}
-																		indeterminate={
-																			okrKrSelectionData &&
-																			okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
-																			okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList?.length !== 0 &&
-																			Object.keys(okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList)
-																				.length !== libraryOkrData.importLibrarykrResponse.length
-																				? true
-																				: false
-																		}
-																	/>
-																	<Typography>{libraryOkrData.okrName}</Typography>
-																</Box>
-																<Box className='import-obj-progress-col'></Box>
-															</Box>
-															<Box className='import-okr-actions'>
-																<OKRButton
-																	className={`btn-blue-chip ${
-																		expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1
-																			? 'expand'
-																			: 'collapse'
-																	}`}
-																	icon={<RightArrowIcon />}
-																	text={`${libraryOkrData.importLibrarykrResponse.length} Key Results`}
-																	handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
+											<>
+												{/* {libraryData.importLibrarySubcategoryResponse.map((librarySubData: any) => (
+													<Box className='department-content okr-library-department'>
+														<Box className='department-title'>
+															<Typography variant='h6'>
+																<Checkbox
+																	checkedIcon={<CheckedIcon />}
+																	aria-label='OKR Checkbox'
+																	indeterminateIcon={<UnCheckedIcon />}
+																	icon={<BorderCheckboxIcon />}
+																	onChange={(e) => {
+																		handleMainSelection(librarySubData, e);
+																	}}
+																	checked={isMainChecked(librarySubData) === 0 ? false : true}
+																	indeterminate={isMainChecked(librarySubData) === 2 ? true : false}
 																/>
-															</Box>
-															<Collapse
-																className='department-kr-collapsible-content'
-																in={expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1}
-																timeout='auto'
-																unmountOnExit
+																<Typography className='department-name' component={'span'}>
+																	{librarySubData.name}
+																</Typography>
+															</Typography>
+														</Box>
+														{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
+															<Box
+																className={`import-okr-list ${
+																	expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1 ? 'expanded-okr' : ''
+																}`}
 															>
-																{libraryOkrData.importLibrarykrResponse.map((libraryKrData: any) => (
-																	<Box className='import-kr-list'>
+																<Box className='import-obj-row'>
+																	<Box className='import-obj-col'>
 																		<Checkbox
 																			checkedIcon={<CheckedIcon />}
-																			aria-label='KR Checkbox'
+																			aria-label='OKR Checkbox'
+																			indeterminateIcon={<UnCheckedIcon />}
 																			icon={<BorderCheckboxIcon />}
 																			onChange={(e) => {
-																				childSelected(libraryKrData, libraryOkrData, e);
+																				parentSelected(libraryOkrData, e);
 																			}}
 																			checked={
+																				okrKrSelectionData[libraryOkrData.importLibraryOkrId] !== undefined
+																					? true
+																					: false
+																			}
+																			indeterminate={
+																				okrKrSelectionData &&
 																				okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
-																				okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList &&
-																				okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList[
-																					libraryKrData.importLibraryKrId
-																				] !== undefined
+																				okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList?.length !== 0 &&
+																				Object.keys(okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList)
+																					.length !== libraryOkrData.importLibrarykrResponse.length
 																					? true
 																					: false
 																			}
 																		/>
-																		<Box className='import-kr-content'>
-																			<Box className='import-kr-row'>
-																				<Box className='import-kr-col'>
-																					<Typography>{libraryKrData.krName}</Typography>
+																		<Typography>{libraryOkrData.okrName}</Typography>
+																	</Box>
+																	<Box className='import-obj-progress-col'></Box>
+																</Box>
+																<Box className='import-okr-actions'>
+																	<OKRButton
+																		className={`btn-blue-chip ${
+																			expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1
+																				? 'expand'
+																				: 'collapse'
+																		}`}
+																		icon={<RightArrowIcon />}
+																		text={`${libraryOkrData.importLibrarykrResponse.length} Key Results`}
+																		handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
+																	/>
+																</Box>
+																<Collapse
+																	className='department-kr-collapsible-content'
+																	in={expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1}
+																	timeout='auto'
+																	unmountOnExit
+																>
+																	{libraryOkrData.importLibrarykrResponse.map((libraryKrData: any) => (
+																		<Box className='import-kr-list'>
+																			<Checkbox
+																				checkedIcon={<CheckedIcon />}
+																				aria-label='KR Checkbox'
+																				icon={<BorderCheckboxIcon />}
+																				onChange={(e) => {
+																					childSelected(libraryKrData, libraryOkrData, e);
+																				}}
+																				checked={
+																					okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
+																					okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList &&
+																					okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList[
+																						libraryKrData.importLibraryKrId
+																					] !== undefined
+																						? true
+																						: false
+																				}
+																			/>
+																			<Box className='import-kr-content'>
+																				<Box className='import-kr-row'>
+																					<Box className='import-kr-col'>
+																						<Typography>{libraryKrData.krName}</Typography>
+																					</Box>
+																					<Box className='import-kr-progress-col'></Box>
 																				</Box>
-																				<Box className='import-kr-progress-col'></Box>
 																			</Box>
 																		</Box>
-																	</Box>
-																))}
-															</Collapse>
-														</Box>
-													))}
-												</Box>
-											))}
+																	))}
+																</Collapse>
+															</Box>
+														))}
+													</Box>
+												))} */}
+												{libraryData.importLibrarySubcategoryResponse.map((librarySubData: any, index: number) => (
+													<Box className='department-content okr-library-department'>
+														<Checkbox
+															className='department-checkbox'
+															checkedIcon={<CheckedIcon />}
+															aria-label='OKR Checkbox'
+															indeterminateIcon={<UnCheckedIcon />}
+															icon={<BorderCheckboxIcon />}
+															onChange={(e) => {
+																handleMainSelection(librarySubData, e);
+															}}
+															checked={isMainChecked(librarySubData) === 0 ? false : true}
+															indeterminate={isMainChecked(librarySubData) === 2 ? true : false}
+														/>
+														<Accordion
+															expanded={expanded === `panel${index + '_' + librarySubData.importLibrarySubCategoryId}`}
+															onChange={handlePanelChange(`panel${index + '_' + librarySubData.importLibrarySubCategoryId}`)}
+														>
+															<AccordionSummary
+																expandIcon={<RightArrowIcon />}
+																aria-controls='panel1bh-content'
+																id='panel1bh-header'
+															>
+																<Box className='department-title'>
+																	<Typography variant='h6'>
+																		<Typography className='department-name' component={'span'}>
+																			{librarySubData.name}
+																		</Typography>
+																	</Typography>
+																</Box>
+															</AccordionSummary>
+															<AccordionDetails>
+																<Box className='import-okr-list-outer'>
+																	{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
+																		<Box
+																			className={`import-okr-list ${
+																				expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1
+																					? 'expanded-okr'
+																					: ''
+																			}`}
+																		>
+																			<Box className='import-obj-row'>
+																				<Box className='import-obj-col'>
+																					<Checkbox
+																						checkedIcon={<CheckedIcon />}
+																						aria-label='OKR Checkbox'
+																						indeterminateIcon={<UnCheckedIcon />}
+																						icon={<BorderCheckboxIcon />}
+																						onChange={(e) => {
+																							parentSelected(libraryOkrData, e);
+																						}}
+																						checked={
+																							okrKrSelectionData[libraryOkrData.importLibraryOkrId] !== undefined
+																								? true
+																								: false
+																						}
+																						indeterminate={
+																							okrKrSelectionData &&
+																							okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
+																							okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList?.length !==
+																								0 &&
+																							Object.keys(okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList)
+																								.length !== libraryOkrData.importLibrarykrResponse.length
+																								? true
+																								: false
+																						}
+																					/>
+																					<Typography>{libraryOkrData.okrName}</Typography>
+																				</Box>
+																				<Box className='import-obj-progress-col'></Box>
+																			</Box>
+																			<Box className='import-okr-actions'>
+																				<OKRButton
+																					className={`btn-blue-chip ${
+																						expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1
+																							? 'expand'
+																							: 'collapse'
+																					}`}
+																					icon={<RightArrowIcon />}
+																					text={`${libraryOkrData.importLibrarykrResponse.length} Key Results`}
+																					handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
+																				/>
+																			</Box>
+																			<Collapse
+																				className='department-kr-collapsible-content'
+																				in={expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1}
+																				timeout='auto'
+																				unmountOnExit
+																			>
+																				{libraryOkrData.importLibrarykrResponse.map((libraryKrData: any) => (
+																					<Box className='import-kr-list'>
+																						<Checkbox
+																							checkedIcon={<CheckedIcon />}
+																							aria-label='KR Checkbox'
+																							icon={<BorderCheckboxIcon />}
+																							onChange={(e) => {
+																								childSelected(libraryKrData, libraryOkrData, e);
+																							}}
+																							checked={
+																								okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
+																								okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList &&
+																								okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList[
+																									libraryKrData.importLibraryKrId
+																								] !== undefined
+																									? true
+																									: false
+																							}
+																						/>
+																						<Box className='import-kr-content'>
+																							<Box className='import-kr-row'>
+																								<Box className='import-kr-col'>
+																									<Typography>{libraryKrData.krName}</Typography>
+																								</Box>
+																								<Box className='import-kr-progress-col'></Box>
+																							</Box>
+																						</Box>
+																					</Box>
+																				))}
+																			</Collapse>
+																		</Box>
+																	))}
+																</Box>
+															</AccordionDetails>
+														</Accordion>
+													</Box>
+												))}
+											</>
 										</Collapse>
 									</Box>
 								))}
