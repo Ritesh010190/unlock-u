@@ -181,6 +181,7 @@ export const PipBlock = (props: any) => {
 													<Box className='review-others'>
 														<UserAvatarGroup
 															{...props}
+															t={t}
 															contributorClassName={'contributor-details-popover'}
 															isButtonVisible={false}
 															handleAddUserClick={() => {}}

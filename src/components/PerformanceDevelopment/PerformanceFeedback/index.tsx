@@ -563,7 +563,7 @@ export const PerformanceFeedback = (props: any) => {
 					<></>
 				)}
 			</Box>
-			{openCreatePipForm?.open && !openViewFeedbackForm?.open ? (
+			{openCreatePipForm?.open ? (
 				<CreateFeedback
 					{...props}
 					feedbackFormType={openCreatePipForm?.feedbackFormEditDetails ? 'Edit' : 'Add'}
