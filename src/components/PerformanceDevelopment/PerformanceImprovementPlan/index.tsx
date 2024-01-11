@@ -196,6 +196,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const calenderDiv = document.getElementsByClassName('calender-control-popover');
 		const searchUserInner = document.getElementsByClassName('search-user-inner');
 		const reviewersDetailsPopover = document.getElementsByClassName('reviewers-details-popover');
+		const customSnackbarError = document.getElementsByClassName('custom-snackbar-error');
+
 		if (event?.target?.download) {
 			//
 		} else {
@@ -211,7 +213,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!taskLinkTextPopup &&
 				!calenderDiv.length &&
 				!searchUserInner.length &&
-				!reviewersDetailsPopover.length
+				!reviewersDetailsPopover.length &&
+				!customSnackbarError.length
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0) {
@@ -346,7 +349,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				return { isExist: !Boolean(response.data?.entity), message: messages };
+				const msg = `<span>
+				${messages.toString()}
+				<br />
+				Do you still want to add one more?
+			</span>`;
+				return { isExist: !Boolean(response.data?.entity), message: msg };
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
@@ -655,6 +663,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 						setIsFormEdited(false);
 					} else {
 						if (formType === 'Add') {
+							setNewAddedPip(response?.data?.entity || null);
+						} else if (formType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
 							setNewAddedPip(response?.data?.entity || null);
 						} else {
 							setNewAddedPip(null);
@@ -1070,6 +1080,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const response: any = await dispatch(deletePIPPlan(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					handleBackToListClick(pipFormType);
+					showMsg('success', `Performance Improvement Plan deleted successfully`);
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
@@ -1316,35 +1327,37 @@ export const PerformanceImprovementPlan = (props: any) => {
 											<></>
 										))}
 								</Box>
-								{(performanceImprovementList && performanceImprovementList.length > 0) ||
-									(performanceOthersImprovementList && performanceOthersImprovementList.length > 0 && (
-										<Box className='pip-header-right'>
-											<CommonFilters
-												{...props}
-												searchValue={searchValue}
-												setSearchValue={setSearchValue}
-												defaultFinalSettings={defaultFinalSettings}
-												finalFilterCondition={finalFilterCondition}
-												setFinalFilterCondition={applyFilter}
-												handleSearchText={handleSearchText}
-												setSelectedFilterDateRange={applyDateFilter}
-												selectedFilterDateRange={selectedFilterDateRange}
-												minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
-												maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
-												defaultLocalSettings={defaultFinalSettings}
-											/>
-											{isUserHavePIPPermission() ? (
-												<OKRButton
-													className='add-btn'
-													icon={<AddIconSvg />}
-													title={'Create PIP'}
-													handleClick={handleCreatePIPClick}
-												/>
-											) : (
-												<></>
-											)}
-										</Box>
-									))}
+								<Box className='pip-header-right'>
+									{(performanceImprovementList && performanceImprovementList.length > 0) ||
+									(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ? (
+										<CommonFilters
+											{...props}
+											searchValue={searchValue}
+											setSearchValue={setSearchValue}
+											defaultFinalSettings={defaultFinalSettings}
+											finalFilterCondition={finalFilterCondition}
+											setFinalFilterCondition={applyFilter}
+											handleSearchText={handleSearchText}
+											setSelectedFilterDateRange={applyDateFilter}
+											selectedFilterDateRange={selectedFilterDateRange}
+											minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+											maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+											defaultLocalSettings={defaultFinalSettings}
+										/>
+									) : (
+										<></>
+									)}
+									{isUserHavePIPPermission() ? (
+										<OKRButton
+											className='add-btn'
+											icon={<AddIconSvg />}
+											title={'Create PIP'}
+											handleClick={handleCreatePIPClick}
+										/>
+									) : (
+										<></>
+									)}
+								</Box>
 							</Box>
 						)}
 						<Box className='pip-content-area'>

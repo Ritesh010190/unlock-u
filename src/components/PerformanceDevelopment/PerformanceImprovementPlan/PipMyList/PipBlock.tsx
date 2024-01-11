@@ -204,11 +204,13 @@ export const PipBlock = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='pip-card-footer-right'>
-												
-													<OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} title={t('totalComments')} />
-												
-													<OKRButton icon={<AttachmentIcon />} text={item.attachmentCount || '0'} title={t('attachedFiles')} />
-												
+												<OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} title={t('totalComments')} />
+
+												<OKRButton
+													icon={<AttachmentIcon />}
+													text={item.attachmentCount || '0'}
+													title={t('attachedFiles')}
+												/>
 											</Box>
 										</Box>
 									</Box>

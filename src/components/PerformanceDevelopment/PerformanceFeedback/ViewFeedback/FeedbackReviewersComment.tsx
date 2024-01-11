@@ -283,39 +283,45 @@ export const FeedbackReviewersComment = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='reviewers-post-comment'>
-					<Box className='reviewers-comment-top'>
-						<Box className='user-info'>
-							<Box className='user-img'>
-								{/* <Avatar className='avatar-default'>DF</Avatar> */}
-								{creatorDetailsVal ? (
-									<>
-										{creatorDetailsVal?.imagePath ? (
-											<Avatar className='avatar-default' src={creatorDetailsVal.imagePath} />
-										) : (
-											<Avatar className={'avatar-default'}>
-												{getUserName({
-													firstName: creatorDetailsVal?.firstName || '',
-													lastName: creatorDetailsVal?.lastName || '',
-													fullName: creatorDetailsVal?.fullName || '',
-												})}
-											</Avatar>
-										)}
-									</>
-								) : (
-									<></>
-								)}
+					{feedbackDetails?.feedbackStatusId === Enums.THREE ||
+					feedbackDetails?.feedbackStatusId === Enums.ONE ||
+					feedbackDetails?.feedbackStatusId === Enums.TWO ? (
+						<Box className='reviewers-comment-top'>
+							<Box className='user-info'>
+								<Box className='user-img'>
+									{/* <Avatar className='avatar-default'>DF</Avatar> */}
+									{userDetails ? (
+										<Tooltip arrow title={`${userDetails?.firstName || ''} ${userDetails?.lastName || ''}`}>
+											{userDetails?.imagePath ? (
+												<Avatar className='avatar-default' src={userDetails.imagePath} />
+											) : (
+												<Avatar className={'avatar-default'}>
+													{getUserName({
+														firstName: userDetails?.firstName || '',
+														lastName: userDetails?.lastName || '',
+														fullName: userDetails?.fullName || '',
+													})}
+												</Avatar>
+											)}
+										</Tooltip>
+									) : (
+										<></>
+									)}
+								</Box>
 							</Box>
+							<FeedbackReviewerCommentForm
+								loader={loader}
+								reviewFormData={reviewFormData}
+								handleChangeCommentValue={handleChangeCommentValue}
+								handleCancelCommentClick={handleCancelCommentClick}
+								handleSubmitCommentClick={(e: any) => handleSubmitCommentClick(e, reviewFormData, 'Add')}
+								showEditor={showEditor}
+								setShowEditor={setShowEditor}
+							/>
 						</Box>
-						<FeedbackReviewerCommentForm
-							loader={loader}
-							reviewFormData={reviewFormData}
-							handleChangeCommentValue={handleChangeCommentValue}
-							handleCancelCommentClick={handleCancelCommentClick}
-							handleSubmitCommentClick={(e: any) => handleSubmitCommentClick(e, reviewFormData, 'Add')}
-							showEditor={showEditor}
-							setShowEditor={setShowEditor}
-						/>
-					</Box>
+					) : (
+						<></>
+					)}
 					<Box className='reviewers-post-comment-list'>
 						{/* <Typography variant='h6' className='cmt-count'>
 						3 Comments
@@ -363,7 +369,10 @@ export const FeedbackReviewersComment = (props: any) => {
 													)}
 												</Box>
 												<Box className='post-content-head-right'>
-													{userDetails?.employeeId === comment?.employeeId ? (
+													{userDetails?.employeeId === comment?.employeeId &&
+													(feedbackDetails?.feedbackStatusId === Enums.THREE ||
+														feedbackDetails?.feedbackStatusId === Enums.ONE ||
+														feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
 														<PopperMenu
 															className={'user-menu-btn'}
 															anchorEl={anchorEl}
