@@ -641,6 +641,16 @@
 			max-width: 368px;
 			margin: 0 auto;
 		}
+		.generate-okr-message {
+			@include flex;
+			@include justify-content(center);
+			.no-record-message {
+				text-align: center;
+				.MuiTypography-h4 {
+					margin-bottom: 20px;
+				}
+			}
+		}
 	}
 }
 
