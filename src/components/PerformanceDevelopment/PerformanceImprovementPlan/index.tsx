@@ -105,6 +105,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [timeFrameChangeReasonTypes, settimeFrameChangeReasonTypes] = useState<any[]>([]);
 	const [newAddedPip, setNewAddedPip] = useState<any>(null);
+	const [isFormCleared, setIsFormCleared] = useState<boolean>(false);
 
 	useEffect(() => {
 		getResolveStatusAPICall();
@@ -688,6 +689,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 					message: t('Clear Form? <br />This will reset form and cannot be undone.'),
 				});
 			} else {
+				setIsFormCleared(true);
+				setSelectedDateRange(null);
 				setPIPFormDetails(defaultPIPFormDetails);
 			}
 		} catch (error) {
@@ -698,8 +701,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps?.type === 'ClearForm') {
+				setSelectedDateRange(null);
 				setPIPFormDetails(defaultPIPFormDetails);
 				setIsFormEdited(false);
+				setIsFormCleared(true);
 			} else if (modalProps?.type === 'UnSaveChanges') {
 				if (modalProps?.event) {
 					setPIPFormDetails(defaultPIPFormDetails);
@@ -1317,6 +1322,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 										checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
 										showMsg={showMsg}
 										setIsFormEdited={setIsFormEdited}
+										isFormCleared={isFormCleared}
+										setIsFormCleared={setIsFormCleared}
 									/>
 								</div>
 							) : (

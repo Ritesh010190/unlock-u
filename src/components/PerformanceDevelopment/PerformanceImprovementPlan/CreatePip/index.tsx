@@ -34,6 +34,8 @@ export const CreatePip = (props: any) => {
 		checkPipNomineeExistApiCall,
 		showMsg,
 		setIsFormEdited,
+		isFormCleared,
+		setIsFormCleared,
 	} = props;
 	const { t } = useTranslation();
 
@@ -67,6 +69,9 @@ export const CreatePip = (props: any) => {
 						timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 						checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
 						showMsg={showMsg}
+						setIsFormEdited={setIsFormEdited}
+						isFormCleared={isFormCleared}
+						setIsFormCleared={setIsFormCleared}
 					/>
 				</AccordionDetails>
 			</Accordion>
