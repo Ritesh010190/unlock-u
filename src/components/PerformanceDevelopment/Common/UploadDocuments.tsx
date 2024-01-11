@@ -102,6 +102,7 @@ export const UploadDocuments = (props: any) => {
 			'image/svg',
 			'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 			'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+			'application/vnd.ms-powerpoint',
 			'application/msword',
 			'text/plain',
 		];
