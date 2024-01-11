@@ -297,7 +297,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					<ContributorsListPopover
 						{...props}
 						t={t}
-						open={open}
+						open={true}
 						setOpen={setOpen}
 						anchorEl={anchorEl}
 						setAnchorEl={setAnchorEl}
