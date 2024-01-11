@@ -52,9 +52,8 @@ export const ImportOKR: React.FC<any> = (props) => {
 				onChange={handleMainTabChange}
 				aria-label='Copy Tabs'
 			>
-				{!fromCreateImport && <Tab label={t('copyOKRs')} value={0} {...a11yMainProps(0)} />}
-
-				<Tab label={t('generateOKRs')} value={1} {...a11yMainProps(1)} />
+				<Tab label={t('generateOKRs')} value={0} {...a11yMainProps(0)} />
+				{!fromCreateImport && <Tab label={t('copyOKRs')} value={1} {...a11yMainProps(1)} />}
 				{mainTabSelected === 0 ? (
 					(titleValue.okrCount > 0 || titleValue.krCount > 0) && (
 						<span className='import-okr-count'>{`(Selected ${titleValue.okrCount} Objectives and ${titleValue.krCount} Key Results)`}</span>
@@ -64,9 +63,9 @@ export const ImportOKR: React.FC<any> = (props) => {
 				)}
 			</Tabs>
 			<Box className='drawer-tabs-panel generate-okr-tabpanel'>
-				{mainTabSelected === 1 ? (
+				{mainTabSelected === 0 ? (
 					<GenerateOKRs {...props} mainTabSelected={mainTabSelected} />
-				) : mainTabSelected === 0 ? (
+				) : mainTabSelected === 1 ? (
 					<>
 						<ImportOkrTabs t={t} tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
 						<Box className='import-okr-tabpanel'>

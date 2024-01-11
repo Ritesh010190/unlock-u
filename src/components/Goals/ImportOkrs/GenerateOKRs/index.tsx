@@ -9,7 +9,7 @@ import { useDispatch } from 'react-redux';
 import { aiAddKeyResult, aiAddObjective, aiOkrData, generateMoreOkrData, getAiFilter } from '../../../../action/OkrAi';
 import { Enums } from '../../../../config/enums';
 import { getUserDetails } from '../../../../config/utils';
-import { NoRecord } from '../../Cfr/NoRecord';
+import noGenerateOkr from '../../../../images/copy-import-previous-goal.svg';
 import noFound from '../../../../images/search-placeholder.svg';
 
 export const GenerateOKRs: React.FC<any> = (props) => {
@@ -250,7 +250,18 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 						/>
 					)
 				) : isBlankScreen ? (
-					<></>
+					<Box className='generate-okr-message'>
+						<Box className='no-record-message'>
+							<Typography variant='h4'>{t('generateOkrMessage')}</Typography>
+							<AnimatedIcon
+								className='no-record-img'
+								width='300'
+								type='image/svg+xml'
+								alt={t('generateOkrMessage')}
+								imagePath={noGenerateOkr}
+							/>
+						</Box>
+					</Box>
 				) : (
 					<Box className='generate-okr-loader'>
 						<AnimatedIcon
