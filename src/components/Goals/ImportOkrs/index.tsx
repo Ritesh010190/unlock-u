@@ -54,7 +54,7 @@ export const ImportOKR: React.FC<any> = (props) => {
 			>
 				<Tab label={t('generateOKRs')} value={0} {...a11yMainProps(0)} />
 				{!fromCreateImport && <Tab label={t('copyOKRs')} value={1} {...a11yMainProps(1)} />}
-				{mainTabSelected === 0 ? (
+				{mainTabSelected === 1 ? (
 					(titleValue.okrCount > 0 || titleValue.krCount > 0) && (
 						<span className='import-okr-count'>{`(Selected ${titleValue.okrCount} Objectives and ${titleValue.krCount} Key Results)`}</span>
 					)
