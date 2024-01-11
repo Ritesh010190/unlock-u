@@ -28,6 +28,9 @@
 							.drawer-input-field {
 								.feedback-search-field {
 									width: 365px;
+									.react-select__dropdown-indicator {
+										display: none;
+									}
 								}
 								#date-range-inputfield {
 									width: 365px;
