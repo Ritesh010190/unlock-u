@@ -300,10 +300,9 @@ export const ReviewersComment = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='reviewers-post-comment'>
-					{userDetails?.employeeId !== pipDetails?.nomineeDetails?.employeeId &&
-					(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
-						pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ||
-						pipDetails?.performanceImprovementPlanStatusId === Enums.TWO) ? (
+					{pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
+					pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ||
+					pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
 						<Box className='reviewers-comment-top'>
 							<Box className='user-info'>
 								<Box className='user-img'>

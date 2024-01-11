@@ -13,6 +13,7 @@ import AlertDialog from '../../../Common/Dialog';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { CloneIcon2, DeleteIcon } from '../../../../config/svg/CommonSvgIcon';
+import moment from 'moment';
 
 export const ReviewDates = (props: any) => {
 	const {
@@ -72,7 +73,10 @@ export const ReviewDates = (props: any) => {
 		setAddReviewerOpen(true);
 	};
 	const handleReviewItemCloneClick = (event: any, indexVal: number, reviewItem: any) => {
-		setReviewDateDetails([...reviewDateDetails, { ...reviewItem, performanceImprovementPlanReviewDateId: Enums.ZERO }]);
+		setReviewDateDetails([
+			...reviewDateDetails,
+			{ ...reviewItem, performanceImprovementPlanReviewDateId: Enums.ZERO, reviewDate: null, reviewDateRange: null },
+		]);
 	};
 	const handleReviewItemDeleteClick = (event: any, indexVal: number, reviewItem: any) => {
 		setModalProps({
@@ -140,31 +144,57 @@ export const ReviewDates = (props: any) => {
 				);
 				setReviewDateDetails([...updatedReviewDateDetails]);
 			} else if (modalProps?.type === 'ReviewDateChange') {
-				const { range, start, reviewDetail, indexVal } = modalProps?.details || {};
-				handleReviewDateSelection(range, start, reviewDetail, indexVal);
+				setTimeout(() => {
+					const { range, start, reviewDetail, indexVal } = modalProps?.details || {};
+					if (pipFormDetails?.timeframeStartDate && pipFormDetails?.timeframeEndDate) {
+						const isBetween = moment(new Date(start)).isBetween(
+							new Date(pipFormDetails?.timeframeStartDate),
+							new Date(pipFormDetails?.timeframeEndDate)
+						);
+						const message = 'Review date falls out of the timeframe date range do you want to proceed?';
+						if (!isBetween) {
+							setModalProps({
+								open: true,
+								type: 'ReviewItemDateChange',
+								message: message,
+								details: { range, start, reviewDetail, indexVal },
+							});
+						} else {
+							handleReviewDateSelection(range, start, reviewDetail, indexVal);
+						}
+					} else {
+						handleReviewDateSelection(range, start, reviewDetail, indexVal);
+					}
+				}, 1000);
 			} else if (modalProps?.type === 'ReviewerChange') {
 				const { selected } = modalProps?.details || {};
 				onSelectedUser(selected);
 			} else if (modalProps?.type === 'ReviewerRemove') {
 				const { e, selectedUserData, reviewDetail, indexVal } = modalProps?.details || {};
 				handleRemoveReviewer(e, selectedUserData, reviewDetail, indexVal);
+			} else if (modalProps?.type === 'ReviewItemDateChange') {
+				const { range, start, reviewDetail, indexVal } = modalProps?.details || {};
+				updateReviewDate(range, start, indexVal);
 			}
 		}
 		setModalProps({ open: false, type: null, message: '', details: null });
 	};
 	const handleReviewDateSelection = (range: any, start: any, reviewDetail: any, indexVal: number) => {
 		try {
-			let updatedReviewDateDetails = reviewDateDetails?.length ? [...reviewDateDetails] : [];
-			if (start) {
-				updatedReviewDateDetails[indexVal].reviewDate = start;
-			}
-			if (range) {
-				updatedReviewDateDetails[indexVal].reviewDateRange = range;
-			}
-			setReviewDateDetails([...updatedReviewDateDetails]);
+			updateReviewDate(range, start, indexVal);
 		} catch (error) {
 			console.error(error);
 		}
+	};
+	const updateReviewDate = (range: any, start: any, indexVal: number) => {
+		let updatedReviewDateDetails = reviewDateDetails?.length ? [...reviewDateDetails] : [];
+		if (start) {
+			updatedReviewDateDetails[indexVal].reviewDate = start;
+		}
+		if (range) {
+			updatedReviewDateDetails[indexVal].reviewDateRange = range;
+		}
+		setReviewDateDetails([...updatedReviewDateDetails]);
 	};
 	const handleRemoveReviewer = (e: any, selectedUserItem: any, reviewDetail: any, indexVal: number) => {
 		try {
@@ -269,7 +299,26 @@ export const ReviewDates = (props: any) => {
 																		details: { range, start, reviewDetail, indexVal },
 																	});
 																} else {
-																	handleReviewDateSelection(range, start, reviewDetail, indexVal);
+																	if (pipFormDetails?.timeframeStartDate && pipFormDetails?.timeframeEndDate) {
+																		const isBetween = moment(new Date(start)).isBetween(
+																			new Date(pipFormDetails?.timeframeStartDate),
+																			new Date(pipFormDetails?.timeframeEndDate)
+																		);
+																		const message =
+																			'Review date falls out of the timeframe date range do you want to proceed?';
+																		if (!isBetween) {
+																			setModalProps({
+																				open: true,
+																				type: 'ReviewItemDateChange',
+																				message: message,
+																				details: { range, start, reviewDetail, indexVal },
+																			});
+																		} else {
+																			handleReviewDateSelection(range, start, reviewDetail, indexVal);
+																		}
+																	} else {
+																		handleReviewDateSelection(range, start, reviewDetail, indexVal);
+																	}
 																}
 															}
 														}}

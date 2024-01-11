@@ -449,7 +449,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														placement='top'
 														arrow
 														classes={{ popper: 'tooltip-alert' }}
-														title={t('pendingTargetDistributionMsg')}
+														title={`${
+															props.viewType === 'pipReviewers' ? t('userDeleted') : t('pendingTargetDistributionMsg')
+														}`}
 													>
 														<Badge
 															className={'badge-icon okr-badge-icon'}
@@ -638,7 +640,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																	placement='top'
 																	arrow
 																	classes={{ popper: 'tooltip-alert' }}
-																	title={t('pendingTargetDistributionMsg')}
+																	title={`${
+																		props.viewType === 'pipReviewers'
+																			? t('userDeleted')
+																			: t('pendingTargetDistributionMsg')
+																	}`}
 																>
 																	<Badge
 																		className={'badge-icon okr-badge-icon'}
@@ -864,7 +870,11 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																			placement='top'
 																			arrow
 																			classes={{ popper: 'tooltip-alert' }}
-																			title={t('pendingTargetDistributionMsg')}
+																			title={`${
+																				props.viewType === 'pipReviewers'
+																					? t('userDeleted')
+																					: t('pendingTargetDistributionMsg')
+																			}`}
 																		>
 																			<Badge
 																				className={'badge-icon okr-badge-icon'}
