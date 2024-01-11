@@ -549,3 +549,4 @@ export const POST_FEEDBACK = `${FEEDBACK_BASE_URL}/EmployeeFeedback`;
 
 export const FEEDBACK_RESOLVE_STATUS = `${FEEDBACK_BASE_URL}/EmployeeFeedback/ResolveStatus`;
 export const FEEDBACK_CREATE_FEEDBACK_PLAN = `${FEEDBACK_BASE_URL}/EmployeeFeedback`;
+export const FEEDBACK_ALERT = `${FEEDBACK_BASE_URL}/EmployeeFeedback/FeedbackAlert`;
