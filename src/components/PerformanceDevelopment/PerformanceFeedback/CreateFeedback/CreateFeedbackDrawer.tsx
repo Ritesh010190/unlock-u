@@ -44,6 +44,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		validationCheck,
 		selectedDateRange,
 		setSelectedDateRange,
+		setIsFormEdited,
 	} = props;
 	const { t } = useTranslation();
 
@@ -150,6 +151,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 			updateFeedbackFormDetails('feedbackType', feedbackData);
 		} else {
 			setIsCategoryVisible(false);
+			setIsFormEdited(true)
 			setFeedbackFormDetails({ ...feedbackFormDetails, ...{ feedbackCategory: null, feedbackType: feedbackData } });
 		}
 	};
@@ -414,6 +416,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									hideMoreDated={true}
 									minDateValue={minDateValue}
 									maxDateValue={maxDateValue}
+									hideCloneIcon={true}
 								/>
 								<Box className='feedback-reviewers-notes'>
 									<Typography variant='h6'>{t('feedbackReviewersNotes')}</Typography>

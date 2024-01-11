@@ -9,6 +9,7 @@ import { postFeedback, putFeedback, reloadFeedbackList } from '../../../../actio
 import { useDispatch } from 'react-redux';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import AlertDialog from '../../../Common/Dialog';
 
 export const CreateFeedback: React.FC<any> = (props: any) => {
 	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
@@ -20,6 +21,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [validationCheck, setValidationCheck] = useState<any>({});
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const moment = extendMoment(Moment);
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -142,12 +144,14 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			saveFeedback(postData);
 		} else {
 			if (isFormEdited === true) {
-			}
+				setModalProps({ open: true, event: null, message: t('checkinUnsavedMessage') });
+
+			}else{
 			setOpenFeedbackDrawer({
 				open: false,
 				feedbackFormEditDetails: null,
 				type: 'Add',
-			});
+			});}
 		}
 	};
 	const dispatch = useDispatch();
@@ -210,8 +214,19 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			setOpenFeedbackDrawer({
+				open: false,
+				feedbackFormEditDetails: null,
+				type: 'Add',
+			});
+		}
+		setModalProps({ open: false, event: null, message: '' });
+	};
 	return (
-		<MainDrawer
+		<><MainDrawer
 			open={openCreatePipForm?.open}
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			headerTitle={<Typography variant='h2'>Feedback</Typography>}
@@ -239,6 +254,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 						setValidationCheck={setValidationCheck}
 						selectedDateRange={selectedDateRange}
 						setSelectedDateRange={setSelectedDateRange}
+						setIsFormEdited={setIsFormEdited}
 					/>
 				</Box>
 			}
@@ -246,5 +262,13 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			handleSaveClick={(event: any) => handleFeedbackDrawerClose(event, 'save')}
 			handleCancelClick={(event: any) => handleFeedbackDrawerClose(event, 'cancel')}
 		/>
+
+		{modalProps?.open && (
+			<AlertDialog
+				message={modalProps?.message || ''}
+				handleCloseModal={handleCloseModal}
+				modalOpen={modalProps.open}
+			/>
+		)}</>
 	);
 };
