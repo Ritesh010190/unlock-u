@@ -310,7 +310,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				return { isExist: !Boolean(response.data?.entity), message: messages };
+				const msg = `<span>
+				${messages.toString()}
+				<br />
+				Do you still want to add one more?
+			</span>`;
+				return { isExist: !Boolean(response.data?.entity), message: msg };
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
