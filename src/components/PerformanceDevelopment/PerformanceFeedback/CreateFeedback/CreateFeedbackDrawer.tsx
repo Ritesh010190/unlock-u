@@ -42,6 +42,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setIsCreateTimeframe,
 		setValidationCheck,
 		validationCheck,
+		selectedDateRange,
+		setSelectedDateRange,
 	} = props;
 	const { t } = useTranslation();
 
@@ -102,7 +104,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	};
 	const handleUserSelectionClick = async (value: any) => {
 		try {
-			console.log(value);
 			if (value && value.length > Enums.ZERO) {
 				updateFeedbackFormDetails('nomineeId', value);
 			} else {
@@ -120,7 +121,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			// console.log(allReviewersListValue);
 			let list = entityList && entityList?.length ? [...entityList] : [];
 			if (list && list.length > 0) {
 				setFeedbackTypesOptions(list);
@@ -134,7 +134,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackCategoryData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			// console.log(allReviewersListValue);
 			let list = entityList && entityList?.length ? [...entityList] : [];
 			if (list && list.length > 0) {
 				setCategoriesOptions(list);
@@ -295,8 +294,10 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 														var result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
 														date.end._d = result;
 														updateFeedbackFormDetails('timeFrame', date);
+														setSelectedDateRange(date);
 													} else {
 														updateFeedbackFormDetails('timeFrame', range);
+														setSelectedDateRange(range);
 													}
 												}}
 												isDateRangeTextFieldVisible={true}
@@ -307,9 +308,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 												numberOfCalendars={isCreateTimeframe ? Enums.ONE : Enums.TWO}
 												selectionType={isCreateTimeframe ? 'single' : 'range'}
 												selectedDateRange={
-													isCreateTimeframe
-														? feedbackFormDetails?.timeFrame?.start || null
-														: feedbackFormDetails?.timeFrame || null
+													isCreateTimeframe ? selectedDateRange?.start || null : selectedDateRange || null
 												}
 												setSelectedDateRange={(range: any) => {
 													updateFeedbackFormDetails('timeFrame', range);

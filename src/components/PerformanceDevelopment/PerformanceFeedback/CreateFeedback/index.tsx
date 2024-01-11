@@ -7,6 +7,8 @@ import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { postFeedback, putFeedback, reloadFeedbackList } from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const CreateFeedback: React.FC<any> = (props: any) => {
 	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
@@ -16,6 +18,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [isTimeFrameRequired, setIsTimeFrameRequired] = useState<boolean>(false);
 	const [isCreateTimeframe, setIsCreateTimeframe] = useState<boolean>(true);
 	const [validationCheck, setValidationCheck] = useState<any>({});
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const moment = extendMoment(Moment);
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -67,6 +71,24 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				name: openCreatePipForm.feedbackFormEditDetails.feedbackCategory,
 				feedbackCategoryId: openCreatePipForm.feedbackFormEditDetails.feedbackCategoryId,
 			};
+			if (
+				openCreatePipForm.feedbackFormEditDetails.timeframeStartDate &&
+				openCreatePipForm.feedbackFormEditDetails.timeframeEndDate
+			) {
+				const range = moment().range(
+					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate),
+					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate)
+				);
+				setSelectedDateRange(range);
+			}
+			if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse) {
+				setIsTimeFrameVisible(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeVisible);
+				setIsTimeFrameRequired(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeRequired);
+				setIsCreateTimeframe(
+					openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isCreateTimeframe || false
+				);
+			}
+			setIsCategoryVisible(true);
 			setFeedbackFormDetails(formData);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -215,6 +237,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 						setIsCreateTimeframe={setIsCreateTimeframe}
 						validationCheck={validationCheck}
 						setValidationCheck={setValidationCheck}
+						selectedDateRange={selectedDateRange}
+						setSelectedDateRange={setSelectedDateRange}
 					/>
 				</Box>
 			}

@@ -28,6 +28,7 @@ import {
 	getFeedbackStatusDetailsAPI,
 	feedbackResolveStatusAPI,
 	deleteFeedbackPlanAPI,
+	getFeedbackAlertApi
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -40,6 +41,9 @@ import {
 	GET_PIP_ALERT_FAILED,
 	SET_PIP_IMPROVEMENT_ID,
 	RELOAD_FEEDBACK_LIST,
+	GET_FEEDBACK_ALERT_PENDING,
+	GET_FEEDBACK_ALERT_SUCCESS,
+	GET_FEEDBACK_ALERT_FAILED
 } from '../action/actionTypes';
 export const getPIPNomineeSearch = (data) => {
 	return () => {
@@ -182,6 +186,18 @@ const fetchPipAlertFailed = (error) => ({
 	type: GET_PIP_ALERT_FAILED,
 	error,
 });
+
+const fetchFeedbackAlertPending = () => ({
+	type: GET_FEEDBACK_ALERT_PENDING,
+});
+const fetchFeedbackAlertCompleted = (payload) => ({
+	type: GET_FEEDBACK_ALERT_SUCCESS,
+	payload,
+});
+const fetchFeedbackAlertFailed = (error) => ({
+	type: GET_FEEDBACK_ALERT_FAILED,
+	error,
+});
 export const getFeedbackListingData = (data) => {
 	return () => {
 		return getFeedbackListing(data);
@@ -232,6 +248,22 @@ export const getPipAlertData = (data) => {
 			})
 			.catch((error) => {
 				dispatch(fetchPipAlertFailed(error));
+			});
+	};
+};
+export const getFeedbackAlertData = (data) => {
+	return (dispatch) => {
+		dispatch(fetchFeedbackAlertPending());
+		return getFeedbackAlertApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchPipAlertCompleted(response.data));
+				} else {
+					dispatch(fetchFeedbackAlertFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchFeedbackAlertFailed(error));
 			});
 	};
 };
