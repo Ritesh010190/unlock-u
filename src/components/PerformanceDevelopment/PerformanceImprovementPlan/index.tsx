@@ -685,7 +685,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 					open: true,
 					event: null,
 					type: 'ClearForm',
-					message: t('Clear Form? <br />This will reset four form and cannot be undone.'),
+					message: t('Clear Form? <br />This will reset form and cannot be undone.'),
 				});
 			} else {
 				setPIPFormDetails(defaultPIPFormDetails);
@@ -923,12 +923,18 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 	};
 
-	const handlePIPItemClick = (event: any, pipItem: any) => {
+	const handlePIPItemClick = async (event: any, pipItem: any) => {
 		try {
-			setOpenViewPipForm({
-				open: true,
-				pipItem,
-			});
+			if (pipItem?.performanceImprovementPlanStatusId === Enums.ONE) {
+				setLoader(true);
+				const pipItemDetails: any = await getPIPViewDetails(pipItem?.performanceImprovementPlanId);
+				handleEditPip({}, pipItemDetails, 'Edit', false);
+			} else {
+				setOpenViewPipForm({
+					open: true,
+					pipItem,
+				});
+			}
 		} catch (error) {
 			console.error(error);
 		}

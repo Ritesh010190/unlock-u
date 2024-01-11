@@ -239,15 +239,15 @@ export const ReviewDates = (props: any) => {
 						return (
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`} id={`pip_review_date_${indexVal}`}>
 								<Box className='review-date-action'>
-									{reviewDetail?.reviewDate ? (
-										<OKRButton
-											title={t('clone')}
-											icon={<CloneIcon2 />}
-											handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
-										/>
-									) : (
+									{/* {reviewDetail?.reviewDate ? ( */}
+									<OKRButton
+										title={t('clone')}
+										icon={<CloneIcon2 />}
+										handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
+									/>
+									{/* ) : (
 										<></>
-									)}
+									)} */}
 									{reviewDateDetails?.length > 1 ? (
 										<OKRButton
 											title={t('delete')}
