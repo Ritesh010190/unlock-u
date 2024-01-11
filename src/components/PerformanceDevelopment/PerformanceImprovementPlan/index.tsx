@@ -160,6 +160,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const calenderDiv = document.getElementsByClassName('calender-control-popover');
 		const searchUserInner = document.getElementsByClassName('search-user-inner');
 		const reviewersDetailsPopover = document.getElementsByClassName('reviewers-details-popover');
+		const customSnackbarError = document.getElementsByClassName('custom-snackbar-error');
+
 		if (event?.target?.download) {
 			//
 		} else {
@@ -175,7 +177,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!taskLinkTextPopup &&
 				!calenderDiv.length &&
 				!searchUserInner.length &&
-				!reviewersDetailsPopover.length
+				!reviewersDetailsPopover.length &&
+				!customSnackbarError.length
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0) {
@@ -1024,6 +1027,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const response: any = await dispatch(deletePIPPlan(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					handleBackToListClick(pipFormType);
+					showMsg('success', `Performance Improvement Plan deleted successfully`);
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
