@@ -177,48 +177,46 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		<Box className='drawer-content-panel create-feedback-drawer'>
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
 				<Box className='drawer-form-fields'>
-					<Box
-						className={`drawer-input-field helperText-bottom ${
-							Boolean(validationCheck?.nomineeId) ? ' select-error' : ''
-						}`}
-					>
-						<MultiSelect
-							id='pip_nominee_dropdown'
-							selectedOptions={feedbackFormDetails?.nomineeDetails || null}
-							optionsList={reportingToOptions}
-							onSelectOption={(value: any) => handleUserSelectionClick(value)}
-							disabled={
-								feedbackFormType !== 'Add' && feedbackFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
-							}
-							isMulti={true}
-							customFilter={() => {}}
-							placeHolder={t('searchColleagueToNominate')}
-							noOptionsMessage={<NoSearchRecord />}
-							showNoOptions={emptyRecords.reportingTo === true}
-							fetchAsyncData={true}
-							isSingleSelection={true}
-							performSearch={searchReportingTo}
-							closeMenuOnSelect={true}
-							labelTemplate={'avatarLabel'}
-							selectClassName={'select-search-dropdown select-search-icon feedback-search-field '}
-							selectClassNamePrefix={'react-select'}
-							//error={Boolean(validationCheck?.nomineeId)}
-							helperText={
-								Boolean(validationCheck?.nomineeId) && (
-									<Typography className='error-field'>
-										<ErrorIcon /> {validationCheck?.nomineeId || ''}
-									</Typography>
-								)
-							}
-							// hideLoggedIn={true}
-							// loggedInUserIds={allReviewersList}
-							allReviewersList={allReviewersList}
-						/>
+					<Box className='drawer-input-field' id='feedback_nominee_container'>
+						<Box className='helperText-bottom'>
+							<MultiSelect
+								id='pip_nominee_dropdown'
+								selectedOptions={feedbackFormDetails?.nomineeDetails || null}
+								optionsList={reportingToOptions}
+								onSelectOption={(value: any) => handleUserSelectionClick(value)}
+								disabled={
+									feedbackFormType !== 'Add' && feedbackFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+								}
+								isMulti={true}
+								customFilter={() => {}}
+								placeHolder={t('searchColleagueToNominate')}
+								noOptionsMessage={<NoSearchRecord />}
+								showNoOptions={emptyRecords.reportingTo === true}
+								fetchAsyncData={true}
+								isSingleSelection={true}
+								performSearch={searchReportingTo}
+								closeMenuOnSelect={true}
+								labelTemplate={'avatarLabel'}
+								selectClassName={'select-search-dropdown select-search-icon feedback-search-field '}
+								selectClassNamePrefix={'react-select'}
+								error={Boolean(validationCheck?.nomineeId)}
+								helperText={
+									Boolean(validationCheck?.nomineeId) && (
+										<Fragment>
+											<ErrorIcon /> {validationCheck?.nomineeId || ''}
+										</Fragment>
+									)
+								}
+								// hideLoggedIn={true}
+								// loggedInUserIds={allReviewersList}
+								allReviewersList={allReviewersList}
+							/>
+						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-form-fields-group'>
 							<Box className='drawer-input-field drawer-input-field-col2'>
-								<Box className={`helperText-bottom ${Boolean(validationCheck?.feedbackType) ? ' select-error' : ''}`}>
+								<Box className='helperText-bottom' id='feedback-type'>
 									<FormLabel id='scale-type' component='legend'>
 										<ScaleType />
 										{t('typeLabel')}
@@ -238,9 +236,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 								{feedbackFormDetails?.feedbackType &&
 								feedbackFormDetails?.feedbackType?.feedbackTypeId &&
 								isCategoryVisible ? (
-									<Box
-										className={`helperText-bottom ${Boolean(validationCheck?.feedbackCategory) ? ' select-error' : ''}`}
-									>
+									<Box className='helperText-bottom' id='feedback-category'>
 										<FormLabel id='scale-type' component='legend'>
 											<CategoryIcon />
 											{t('categoryLevel')}
@@ -256,9 +252,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 												<ErrorIcon /> {validationCheck?.feedbackCategory || ''}
 											</Typography>
 										)}
-										<Typography variant='h6' className='input-label-pad'>
+										{/* <Typography variant='h6' className='input-label-pad'>
 											25 days review period
-										</Typography>
+										</Typography> */}
 									</Box>
 								) : (
 									<></>
@@ -266,7 +262,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 							</Box>
 							{isTimeFrameVisible && (
 								<Box className='drawer-input-field drawer-input-field-col2'>
-									<Box className={`helperText-bottom ${Boolean(validationCheck?.timeFrame) ? ' select-error' : ''}`}>
+									<Box className='helperText-bottom'>
 										<FormLabel id='pip-timeframe' component='legend'>
 											<CalendarIcon />
 											{t('timeFrameText')}
@@ -326,17 +322,17 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 												''
 											)}
 										</Box>
-										{feedbackFormDetails?.feedbackCategory?.timeframeDurationInDays ? (
+										{/* {feedbackFormDetails?.feedbackCategory?.timeframeDurationInDays ? (
 											<>{feedbackFormDetails.feedbackCategory?.timeframeDurationInDays} days duration</>
 										) : (
 											''
+										)} */}
+										{Boolean(validationCheck?.timeFrame) && (
+											<Typography className='error-field'>
+												<ErrorIcon /> {validationCheck?.timeFrame || ''}
+											</Typography>
 										)}
 									</Box>
-									{Boolean(validationCheck?.timeFrame) && (
-										<Typography className='error-field'>
-											<ErrorIcon /> {validationCheck?.timeFrame || ''}
-										</Typography>
-									)}
 								</Box>
 							)}
 							<Box className='drawer-input-field'>
@@ -350,7 +346,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 											<i style={{ color: 'red' }}>*</i>
 										</Fragment>
 									}
-									className={`helperText-bottom ${Boolean(validationCheck?.title) ? ' select-error' : ''}`}
+									className='helperText-bottom'
 									maxRows={3}
 									multiline
 									placeholder={t('enterTitleText')}
@@ -365,12 +361,15 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									name={'title'}
 									value={feedbackFormDetails.title}
 									onChange={(e: any) => handleInputThrottled(e.target.value, 'title')}
+									helperText={
+										Boolean(validationCheck?.title) && (
+											<Fragment>
+												<ErrorIcon />
+												{validationCheck?.title || ''}
+											</Fragment>
+										)
+									}
 								/>
-								{Boolean(validationCheck?.title) && (
-									<Typography className='error-field'>
-										<ErrorIcon /> {validationCheck?.title || ''}
-									</Typography>
-								)}
 								<Typography variant='h6' className='input-label-pad'>
 									{50 - feedbackFormDetails.title.length} {t('charactersRemaining')}
 								</Typography>
@@ -405,7 +404,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 								<FormLabel id='pip-review-dates' component='legend'>
 									<ReviewersIcon />
 									{t('reviewersLabel')}
-									<i style={{ color: 'red' }}>*</i>
 								</FormLabel>
 								<ReviewDates
 									t={t}

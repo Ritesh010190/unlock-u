@@ -78,19 +78,19 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		if (type === 'save') {
 			let errorList: any = {};
 			if (!feedbackFormDetails.nomineeId) {
-				errorList.nomineeId = 'Nominee is required';
+				errorList.nomineeId = 'Search and select nominee';
 			}
 			if (!feedbackFormDetails.feedbackType?.feedbackTypeId) {
-				errorList.feedbackType = 'feedbackTypeId is required';
+				errorList.feedbackType = 'Please select type';
 			}
 			if (!feedbackFormDetails.title) {
-				errorList.title = 'title is required';
+				errorList.title = 'Please enter title';
 			}
 			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId) {
-				errorList.feedbackCategory = 'category is required';
+				errorList.feedbackCategory = 'Please select category';
 			}
-			if (!feedbackFormDetails.timeFrame?.start?._d && isTimeFrameRequired) {
-				errorList.timeFrame = 'time is required';
+			if (!feedbackFormDetails.timeFrame?.start?._d) {
+				errorList.timeFrame = 'Please select timeframe';
 			}
 			setValidationCheck(errorList);
 			if (Object.keys(errorList).length > 0) {
