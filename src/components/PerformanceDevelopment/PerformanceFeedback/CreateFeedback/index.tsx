@@ -5,7 +5,12 @@ import { MainDrawer } from '../../../Admin/CommonComponent/MainDrawer';
 import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
-import { postFeedback, putFeedback, reloadFeedbackList } from '../../../../action/performanceImprovementPlan';
+import {
+	highlightFeedbackId,
+	postFeedback,
+	putFeedback,
+	reloadFeedbackList,
+} from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
@@ -110,10 +115,10 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			if (!feedbackFormDetails.title) {
 				errorList.title = 'Please enter title';
 			}
-			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId) {
+			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId && isCategoryVisible) {
 				errorList.feedbackCategory = 'Please select category';
 			}
-			if (!feedbackFormDetails.timeFrame?.start?._d) {
+			if (!feedbackFormDetails.timeFrame?.start?._d && isCategoryVisible && isTimeFrameRequired) {
 				errorList.timeFrame = 'Please select timeframe';
 			}
 			setValidationCheck(errorList);
@@ -145,13 +150,13 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		} else {
 			if (isFormEdited === true) {
 				setModalProps({ open: true, event: null, message: t('checkinUnsavedMessage') });
-
-			}else{
-			setOpenFeedbackDrawer({
-				open: false,
-				feedbackFormEditDetails: null,
-				type: 'Add',
-			});}
+			} else {
+				setOpenFeedbackDrawer({
+					open: false,
+					feedbackFormEditDetails: null,
+					type: 'Add',
+				});
+			}
 		}
 	};
 	const dispatch = useDispatch();
@@ -164,6 +169,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		}
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			dispatch(reloadFeedbackList(true));
+			dispatch(highlightFeedbackId(resp.data.feedbackId));
 
 			setOpenFeedbackDrawer({
 				open: false,
@@ -226,49 +232,51 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		setModalProps({ open: false, event: null, message: '' });
 	};
 	return (
-		<><MainDrawer
-			open={openCreatePipForm?.open}
-			transitionDuration={{ enter: 500, exit: 1000 }}
-			headerTitle={<Typography variant='h2'>Feedback</Typography>}
-			rightCloseBtn={false}
-			drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
-			//loader={loader}
-			saveButtonText={t('saveBtn')}
-			children={
-				<Box className='drawer-inner-content'>
-					<CreateFeedbackDrawer
-						{...props}
-						feedbackFormDetails={feedbackFormDetails}
-						updateFeedbackFormDetails={updateFeedbackFormDetails}
-						feedbackFormType={openCreatePipForm.type}
-						isCategoryVisible={isCategoryVisible}
-						setIsCategoryVisible={setIsCategoryVisible}
-						isTimeFrameVisible={isTimeFrameVisible}
-						setIsTimeFrameVisible={setIsTimeFrameVisible}
-						setFeedbackFormDetails={setFeedbackFormDetails}
-						isTimeFrameRequired={isTimeFrameRequired}
-						setIsTimeFrameRequired={setIsTimeFrameRequired}
-						isCreateTimeframe={isCreateTimeframe}
-						setIsCreateTimeframe={setIsCreateTimeframe}
-						validationCheck={validationCheck}
-						setValidationCheck={setValidationCheck}
-						selectedDateRange={selectedDateRange}
-						setSelectedDateRange={setSelectedDateRange}
-						setIsFormEdited={setIsFormEdited}
-					/>
-				</Box>
-			}
-			handleDrawerClose={(event: any) => handleFeedbackDrawerClose(event, 'close')}
-			handleSaveClick={(event: any) => handleFeedbackDrawerClose(event, 'save')}
-			handleCancelClick={(event: any) => handleFeedbackDrawerClose(event, 'cancel')}
-		/>
-
-		{modalProps?.open && (
-			<AlertDialog
-				message={modalProps?.message || ''}
-				handleCloseModal={handleCloseModal}
-				modalOpen={modalProps.open}
+		<>
+			<MainDrawer
+				open={openCreatePipForm?.open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={<Typography variant='h2'>Feedback</Typography>}
+				rightCloseBtn={false}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
+				//loader={loader}
+				saveButtonText={t('saveBtn')}
+				children={
+					<Box className='drawer-inner-content'>
+						<CreateFeedbackDrawer
+							{...props}
+							feedbackFormDetails={feedbackFormDetails}
+							updateFeedbackFormDetails={updateFeedbackFormDetails}
+							feedbackFormType={openCreatePipForm.type}
+							isCategoryVisible={isCategoryVisible}
+							setIsCategoryVisible={setIsCategoryVisible}
+							isTimeFrameVisible={isTimeFrameVisible}
+							setIsTimeFrameVisible={setIsTimeFrameVisible}
+							setFeedbackFormDetails={setFeedbackFormDetails}
+							isTimeFrameRequired={isTimeFrameRequired}
+							setIsTimeFrameRequired={setIsTimeFrameRequired}
+							isCreateTimeframe={isCreateTimeframe}
+							setIsCreateTimeframe={setIsCreateTimeframe}
+							validationCheck={validationCheck}
+							setValidationCheck={setValidationCheck}
+							selectedDateRange={selectedDateRange}
+							setSelectedDateRange={setSelectedDateRange}
+							setIsFormEdited={setIsFormEdited}
+						/>
+					</Box>
+				}
+				handleDrawerClose={(event: any) => handleFeedbackDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleFeedbackDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleFeedbackDrawerClose(event, 'cancel')}
 			/>
-		)}</>
+
+			{modalProps?.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
 	);
 };

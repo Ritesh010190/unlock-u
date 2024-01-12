@@ -11,14 +11,25 @@ import { FeedbackSkeleton } from './FeedbackSkeleton';
 import { Enums } from '../../../../config/enums';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
+import { useDispatch, useSelector } from 'react-redux';
+import { highlightFeedbackId } from '../../../../action/performanceImprovementPlan';
 
 export const FeedbackBlock = (props: any) => {
 	const { performanceData, handlePIPItemClick, showLoadMore, loadMore } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { highlightedFeedbackId } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 	const getReviewers = (reviewersList: any[]) => {
 		let list = reviewersList && reviewersList.length > 0 ? reviewersList.slice(1) : [];
 		return list;
 	};
+	useEffect(() => {
+		if (highlightedFeedbackId) {
+			setTimeout(() => {
+				dispatch(highlightFeedbackId(0));
+			}, 5000);
+		}
+	}, [highlightedFeedbackId]);
 	return (
 		<Box className='pip-list-area'>
 			<Box className='pip-card-panel-list'>
@@ -26,7 +37,12 @@ export const FeedbackBlock = (props: any) => {
 					<>
 						{performanceData?.map((item: any) => (
 							<>
-								<Box className='pip-card-panel' onClick={(event: any) => handlePIPItemClick(event, item)}>
+								<Box
+									className={`pip-card-panel  ${
+										item?.feedbackId === highlightedFeedbackId ? 'highlighted-pip-item' : ''
+									}`}
+									onClick={(event: any) => handlePIPItemClick(event, item)}
+								>
 									<Box className='pip-card-header'>
 										<Box className={`user-info ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}>
 											<Box className='user-img'>
