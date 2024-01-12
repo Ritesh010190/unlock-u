@@ -97,6 +97,7 @@ export default function ReactDateRangePicker(props) {
 		extraParams = {},
 		futureCheckInsDisplayDate = '',
 		futureCheckInsIcon = null,
+		extraEndDate = null,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -317,6 +318,31 @@ export default function ReactDateRangePicker(props) {
 	};
 	return (
 		<>
+			{type === 'FeedbackDates' && (
+				<>
+					<Tooltip title={t('PipListDateRangeText')} arrow>
+						<input
+							id='date-range-inputfield'
+							placeholder={placeholderText ? placeholderText : ''}
+							type='text'
+							className='form-control'
+							readOnly={true}
+							disabled={isDatePickerDisable || false}
+							value={
+								selectionType === 'range'
+									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+										: ''
+									: selectedDateRange && extraEndDate
+									? `${getMonthDateYear(selectedDateRange)} - ${getMonthDateYear(extraEndDate)}`
+									: ''
+							}
+							onClick={handleCalenderToggle}
+							aria-label='CalenderDate'
+						/>
+					</Tooltip>
+				</>
+			)}
 			{type === 'PipReviewDates' && (
 				<>
 					<OKRButton
@@ -329,7 +355,7 @@ export default function ReactDateRangePicker(props) {
 					/>
 				</>
 			)}
-			{type !== 'PipReviewDates' && type === 'FutureCheckIns' && (
+			{type !== 'PipReviewDates' && type !== 'FeedbackDates' && type === 'FutureCheckIns' && (
 				<>
 					{futureCheckInsDisplayDate ? (
 						<Tooltip title={'View Check-in weeks'} classes={{ popper: 'future-week-tooltip' }} arrow>
@@ -374,61 +400,96 @@ export default function ReactDateRangePicker(props) {
 					)}
 				</>
 			)}
-			{type !== 'PipReviewDates' && type !== 'FutureCheckIns' && type === 'EditSOTimeFrame' && (
-				<OKRButton
-					title={t('editTimeFrame')}
-					icon={<EditIcon />}
-					className={'editIcon'}
-					handleClick={(e) => {
-						handleCalenderToggle(e);
-					}}
-				/>
-			)}
-			{type !== 'PipReviewDates' && type !== 'FutureCheckIns' && type !== 'EditSOTimeFrame' && type === 'SO' && (
-				<OKRButton
-					className={customClassName || ''}
-					icon={<CalendarIcon />}
-					title={placeholderText ? placeholderText : ''}
-					text={placeholderText ? placeholderText : ''}
-					handleClick={(e) => {
-						handleCalenderToggle(e);
-					}}
-				/>
-			)}
-			{type !== 'PipReviewDates' && type !== 'FutureCheckIns' && type !== 'EditSOTimeFrame' && type === 'GlobalTask' && (
-				<>
-					{selectedDateRange ? (
-						<Box className={`selected-item selected-due-on ${openCalender ? 'active-popup' : ''}`}>
+			{type !== 'PipReviewDates' &&
+				type !== 'FeedbackDates' &&
+				type !== 'FutureCheckIns' &&
+				type === 'EditSOTimeFrame' && (
+					<OKRButton
+						title={t('editTimeFrame')}
+						icon={<EditIcon />}
+						className={'editIcon'}
+						handleClick={(e) => {
+							handleCalenderToggle(e);
+						}}
+					/>
+				)}
+			{type !== 'PipReviewDates' &&
+				type !== 'FeedbackDates' &&
+				type !== 'FutureCheckIns' &&
+				type !== 'EditSOTimeFrame' &&
+				type === 'SO' && (
+					<OKRButton
+						className={customClassName || ''}
+						icon={<CalendarIcon />}
+						title={placeholderText ? placeholderText : ''}
+						text={placeholderText ? placeholderText : ''}
+						handleClick={(e) => {
+							handleCalenderToggle(e);
+						}}
+					/>
+				)}
+			{type !== 'PipReviewDates' &&
+				type !== 'FeedbackDates' &&
+				type !== 'FutureCheckIns' &&
+				type !== 'EditSOTimeFrame' &&
+				type === 'GlobalTask' && (
+					<>
+						{selectedDateRange ? (
+							<Box className={`selected-item selected-due-on ${openCalender ? 'active-popup' : ''}`}>
+								<OKRButton
+									className='btn-link-type1'
+									disabled={isDatePickerDisable || false}
+									text={
+										selectedDateRange ? (
+											<>
+												{isCreateTaskDetails?.dueDateText || getMonthDateYear(selectedDateRange)}
+												{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
+													<Typography className={`alert-due-on`}>
+														<AlertInfoIcon />
+													</Typography>
+												)}
+											</>
+										) : (
+											t('dueDateText')
+										)
+									}
+									icon={<DueDateIcon />}
+									title={
+										!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? (
+											<>
+												Overdue <br /> ({isCreateTaskDetails?.overDueText})
+											</>
+										) : (
+											t('dueOnNew')
+										)
+									}
+									tooltipClassName={
+										!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? 'tooltip-alert' : ''
+									}
+									handleClick={(e) => {
+										handleCalenderToggle(e);
+										handlePopperScroll(e, 'taskCalenderPopup');
+									}}
+									id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
+									buttonType={'disableButtonTooltip'}
+									wrapClassName={'disable-button-wrap'}
+								/>
+								{!isDatePickerDisable && !isCreateTaskDetails?.isKRandDueDateRemove ? (
+									<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
+								) : (
+									<></>
+								)}
+							</Box>
+						) : (
 							<OKRButton
-								className='btn-link-type1'
-								disabled={isDatePickerDisable || false}
-								text={
-									selectedDateRange ? (
-										<>
-											{isCreateTaskDetails?.dueDateText || getMonthDateYear(selectedDateRange)}
-											{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
-												<Typography className={`alert-due-on`}>
-													<AlertInfoIcon />
-												</Typography>
-											)}
-										</>
-									) : (
-										t('dueDateText')
-									)
-								}
+								className='blue-btn' // error-btn
 								icon={<DueDateIcon />}
 								title={
-									!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? (
-										<>
-											Overdue <br /> ({isCreateTaskDetails?.overDueText})
-										</>
-									) : (
-										t('dueOnNew')
-									)
-								}
-								tooltipClassName={
-									!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? 'tooltip-alert' : ''
-								}
+									<>
+										<Typography dangerouslySetInnerHTML={{ __html: t('dueOnNew') }}></Typography>
+									</>
+								} //t('checkInValidation')
+								disabled={isDatePickerDisable || false}
 								handleClick={(e) => {
 									handleCalenderToggle(e);
 									handlePopperScroll(e, 'taskCalenderPopup');
@@ -436,55 +497,36 @@ export default function ReactDateRangePicker(props) {
 								id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
 								buttonType={'disableButtonTooltip'}
 								wrapClassName={'disable-button-wrap'}
+								//tooltipClassName={'tooltip-alert'} // tooltip-alert
+								//openTooltip={true}
 							/>
-							{!isDatePickerDisable && !isCreateTaskDetails?.isKRandDueDateRemove ? (
-								<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleReset} />
-							) : (
-								<></>
-							)}
-						</Box>
-					) : (
-						<OKRButton
-							className='blue-btn' // error-btn
-							icon={<DueDateIcon />}
-							title={
-								<>
-									<Typography dangerouslySetInnerHTML={{ __html: t('dueOnNew') }}></Typography>
-								</>
-							} //t('checkInValidation')
-							disabled={isDatePickerDisable || false}
-							handleClick={(e) => {
-								handleCalenderToggle(e);
-								handlePopperScroll(e, 'taskCalenderPopup');
-							}}
-							id={uniqueId ? `${uniqueId}_due_on_btn` : 'due_on_btn'}
-							buttonType={'disableButtonTooltip'}
-							wrapClassName={'disable-button-wrap'}
-							//tooltipClassName={'tooltip-alert'} // tooltip-alert
-							//openTooltip={true}
-						/>
-					)}
-				</>
-				// <OKRButton
-				// 	icon={<CalendarIcon />}
-				// 	title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
-				// 	text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
-				// 	handleClick={(e) => {
-				// 		handleCalenderToggle(e);
-				// 	}}
-				// />
-			)}
-			{type !== 'PipReviewDates' && type !== 'FutureCheckIns' && type !== 'EditSOTimeFrame' && type === 'OneOnOneTask' && (
-				<OKRButton
-					icon={<CalendarIcon />}
-					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
-					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
-					handleClick={(e) => {
-						handleCalenderToggle(e);
-					}}
-				/>
-			)}
+						)}
+					</>
+					// <OKRButton
+					// 	icon={<CalendarIcon />}
+					// 	title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+					// 	text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+					// 	handleClick={(e) => {
+					// 		handleCalenderToggle(e);
+					// 	}}
+					// />
+				)}
 			{type !== 'PipReviewDates' &&
+				type !== 'FeedbackDates' &&
+				type !== 'FutureCheckIns' &&
+				type !== 'EditSOTimeFrame' &&
+				type === 'OneOnOneTask' && (
+					<OKRButton
+						icon={<CalendarIcon />}
+						title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+						text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+						handleClick={(e) => {
+							handleCalenderToggle(e);
+						}}
+					/>
+				)}
+			{type !== 'PipReviewDates' &&
+				type !== 'FeedbackDates' &&
 				type !== 'FutureCheckIns' &&
 				type !== 'EditSOTimeFrame' &&
 				type !== 'SO' &&
@@ -518,6 +560,7 @@ export default function ReactDateRangePicker(props) {
 					</Box>
 				)}
 			{type !== 'PipReviewDates' &&
+				type !== 'FeedbackDates' &&
 				type !== 'FutureCheckIns' &&
 				type !== 'EditSOTimeFrame' &&
 				type !== 'SO' &&
@@ -588,6 +631,7 @@ export default function ReactDateRangePicker(props) {
 					</>
 				)}
 			{type !== 'PipReviewDates' &&
+				type !== 'FeedbackDates' &&
 				type !== 'FutureCheckIns' &&
 				type !== 'EditSOTimeFrame' &&
 				type !== 'SO' &&

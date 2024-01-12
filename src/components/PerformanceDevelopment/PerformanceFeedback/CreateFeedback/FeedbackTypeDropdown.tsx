@@ -39,7 +39,7 @@ export const FeedbackTypeDropdown: React.FC<any> = (props: any) => {
 										{feedbackTypesOptions?.map((item: any) => (
 											<ListItem
 												component='div'
-												className={'active'}
+												className={selectedValue?.name === item?.name ? 'active' : ''}
 												onClick={() => {
 													handleSelection(item);
 												}}
