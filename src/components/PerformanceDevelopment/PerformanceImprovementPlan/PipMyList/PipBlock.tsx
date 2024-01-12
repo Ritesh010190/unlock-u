@@ -200,7 +200,6 @@ export const PipBlock = (props: any) => {
 													</Box>
 												</Box>
 											</Box>
-											<Box onClick={(event: any) => handlePIPItemClick(event, item)}></Box>
 											<Box className='pip-card-footer-right' onClick={(event: any) => handlePIPItemClick(event, item)}>
 												<OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} title={t('totalComments')} />
 

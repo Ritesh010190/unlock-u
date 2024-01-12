@@ -25,7 +25,7 @@ import {
 	POST_FEEDBACK,
 	FEEDBACK_RESOLVE_STATUS,
 	FEEDBACK_CREATE_FEEDBACK_PLAN,
-	FEEDBACK_ALERT
+	FEEDBACK_ALERT,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);

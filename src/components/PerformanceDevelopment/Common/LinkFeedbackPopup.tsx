@@ -1,14 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Avatar, Box, DialogContent, DialogTitle, List, ListItem, ListItemText, Typography } from '@material-ui/core';
 import Dialog from '@material-ui/core/Dialog';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
+import { ViewFeedback } from '../PerformanceFeedback/ViewFeedback';
 
 export const LinkFeedbackPopup: React.FC<any> = (props: any) => {
-	const { handleCloseDialog, linkFeedbackPopup, pipDetails } = props;
+	const {
+		handleCloseDialog,
+		linkFeedbackPopup,
+		pipDetails,
+		loader,
+		setLoader,
+		feedbackItem,
+		showMsg,
+		userDetails,
+		resolveStatusTypes,
+	} = props;
 	const { t } = useTranslation();
+	const ref = useRef<any>(null);
+	const ref1 = useRef<any>(null);
 
 	return (
 		<Dialog
@@ -56,7 +69,30 @@ export const LinkFeedbackPopup: React.FC<any> = (props: any) => {
 				<OKRButton className='close-assessment-popup' icon={<CrossIcon />} handleClick={handleCloseDialog} />
 			</Box>
 			<DialogContent dividers>
-				<Box className=''></Box>
+				<Box className=''>
+					<ViewFeedback
+						feedbackFormType={'PIP'}
+						loader={loader}
+						setLoader={setLoader}
+						feedbackItem={feedbackItem || null}
+						backClicked={() => {}}
+						showMsg={showMsg}
+						handleOneOnOneClick={() => {}}
+						setIsFormEdited={() => {}}
+						userDetails={userDetails}
+						isUserHaveFeedbackEditPermission={() => {
+							return false;
+						}}
+						isUserHavePIPPermission={() => {
+							return false;
+						}}
+						resolveStatusTypes={resolveStatusTypes}
+						handleDeleteFeedback={() => {}}
+						handleEditFeedback={() => {}}
+						ref={ref}
+						ref1={ref1}
+					/>
+				</Box>
 			</DialogContent>
 		</Dialog>
 	);

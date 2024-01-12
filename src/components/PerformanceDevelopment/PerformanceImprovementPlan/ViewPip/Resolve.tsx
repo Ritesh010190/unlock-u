@@ -190,7 +190,7 @@ export const Resolve = (props: any) => {
 						</Box>
 						<Box className='helperText-bottom'>
 							<CkEditor
-								placeHolderText={t('areaOfImprovementPlaceholder')}
+								placeHolderText={t('writeFinalComment')}
 								showEmoticons={true}
 								value={resolveStatusData?.statusComment || ''}
 								handleEditorChange={(value: string) => {

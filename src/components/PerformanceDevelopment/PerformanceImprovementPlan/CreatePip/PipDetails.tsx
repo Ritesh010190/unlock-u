@@ -210,17 +210,26 @@ export const PipDetails = (props: any) => {
 			});
 		}
 	};
-	const handleCloseFeedbackModal = (e: any, type: any) => {
+	const handleCloseFeedbackModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
+			// if (modalFeedbackProps?.type === 'NomineeFeedbackList') {
+			// 	const { empId } = modalFeedbackProps?.details || {};
+			// 	const employeeId = empId;
+			// 	setModalFeedbackProps({ open: false, type: '', message: '', details: null, isCancel: false });
+			// 	await getNomineeFeedbackList(employeeId);
+			// 	updatePipFormDetails('feedbackIds', []);
+			// }
+		} else if (type === 2) {
 			if (modalFeedbackProps?.type === 'NomineeFeedbackList') {
 				const { empId } = modalFeedbackProps?.details || {};
-				getNomineeFeedbackList(empId);
+				const employeeId = empId;
+				setModalFeedbackProps({ open: false, type: '', message: '', details: null, isCancel: false });
+				await getNomineeFeedbackList(employeeId);
+				updatePipFormDetails('feedbackIds', []);
 			}
-		} else {
-			//
 		}
-		setModalFeedbackProps({ open: false, type: '', message: '', details: null, isCancel: false });
+		// setModalFeedbackProps({ open: false, type: '', message: '', details: null, isCancel: false });
 	};
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
@@ -229,6 +238,8 @@ export const PipDetails = (props: any) => {
 				const value = modalProps?.details || {};
 				const empId = value && value?.length ? value[0]?.employeeId : Enums.ZERO;
 				if (pipFormDetails?.feedbackIds?.length) {
+					setModalProps({ open: false, type: '', message: '', details: null });
+					updatePipFormDetails('nomineeId', modalProps?.details);
 					setTimeout(() => {
 						setModalFeedbackProps({
 							open: true,
@@ -238,18 +249,19 @@ export const PipDetails = (props: any) => {
 							isCancel: true,
 						});
 					}, 1500);
-					updatePipFormDetails('nomineeId', modalProps?.details);
 				} else {
+					setModalProps({ open: false, type: '', message: '', details: null });
 					await getNomineeFeedbackList(empId);
 					updatePipFormDetails('nomineeId', modalProps?.details);
 				}
 			}
 		} else {
 			if (modalProps?.type === 'NomineeSearch') {
+				setModalProps({ open: false, type: '', message: '', details: null });
 				updatePipFormDetails('nomineeId', null);
 			}
 		}
-		setModalProps({ open: false, type: '', message: '', details: null });
+		// setModalProps({ open: false, type: '', message: '', details: null });
 	};
 	const handleUserSelectionClick = async (value: any) => {
 		try {
@@ -273,12 +285,14 @@ export const PipDetails = (props: any) => {
 						updatePipFormDetails('nomineeId', value);
 					}
 				} else {
-					setModalProps({
-						open: true,
-						type: 'NomineeSearch',
-						message: message,
-						details: value,
-					});
+					setTimeout(() => {
+						setModalProps({
+							open: true,
+							type: 'NomineeSearch',
+							message: message,
+							details: value,
+						});
+					}, 1000);
 				}
 			} else {
 				updatePipFormDetails('nomineeId', null);

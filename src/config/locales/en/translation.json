@@ -41,8 +41,7 @@
 	"insights": "Insights",
 	"reports": "Reports",
 	"manageUserLabel": "Manage Users",
-	"role&Permission": " System Roles & Permissions",
-	"role&PermissionLabel": "Roles & Permissions",
+	"role&Permission": "System Roles & Permissions",
 	"AllTabLabel": "All",
 	"TeamOkrsLabel": "Team OKRs",
 	"DirectReportsLable": "Direct Reports",
@@ -1878,5 +1877,7 @@
 	"noRecordPip":"No records match the selected criteria. You may want to try any other criteria to view data.",
 	"pipNoTitleAdded": "(No title added)",
 	"pipNoTimeframeSet":"(No timeline set)",
-	"areaOfImprovementPlaceholder":"Add the output or improvements the Nominee is expected to showcase. Add a plan to of improvement here."
+	"areaOfImprovementPlaceholder":"Add the output or improvements the Nominee is expected to showcase. Add a plan to of improvement here.",
+	"writeFinalComment":"Write a final comment",
+	"role&PermissionLabel": "Roles & Permissions"
 }
