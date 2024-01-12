@@ -44,6 +44,7 @@ import {
 	GET_FEEDBACK_ALERT_PENDING,
 	GET_FEEDBACK_ALERT_SUCCESS,
 	GET_FEEDBACK_ALERT_FAILED,
+	HIGHLIGHT_FEEDBACK_ID,
 } from '../action/actionTypes';
 export const getPIPNomineeSearch = (data) => {
 	return () => {
@@ -233,6 +234,12 @@ export const reloadFeedbackList = (reload = false) => {
 	return {
 		type: RELOAD_FEEDBACK_LIST,
 		payload: reload,
+	};
+};
+export const highlightFeedbackId = (feedbackId = 0) => {
+	return {
+		type: HIGHLIGHT_FEEDBACK_ID,
+		payload: feedbackId,
 	};
 };
 export const getPipAlertData = (data) => {
