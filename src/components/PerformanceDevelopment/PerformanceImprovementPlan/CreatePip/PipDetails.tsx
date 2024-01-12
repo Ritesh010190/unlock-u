@@ -230,13 +230,15 @@ export const PipDetails = (props: any) => {
 				const empId = value && value?.length ? value[0]?.employeeId : Enums.ZERO;
 				if (pipFormDetails?.feedbackIds?.length) {
 					setModalProps({ open: false, type: '', message: '', details: null });
-					setModalFeedbackProps({
-						open: true,
-						type: 'NomineeFeedbackList',
-						message: 'The Feedbacks linked to the old nominee have been removed.',
-						details: { empId },
-						isCancel: true,
-					});
+					setTimeout(() => {
+						setModalFeedbackProps({
+							open: true,
+							type: 'NomineeFeedbackList',
+							message: 'The Feedbacks linked to the old nominee have been removed.',
+							details: { empId },
+							isCancel: true,
+						});
+					}, 1500);
 					updatePipFormDetails('nomineeId', modalProps?.details);
 				} else {
 					await getNomineeFeedbackList(empId);

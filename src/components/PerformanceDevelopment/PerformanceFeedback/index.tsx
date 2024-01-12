@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
@@ -18,7 +18,7 @@ import {
 	getFeedbackCategoryData,
 } from '../../../action/performanceImprovementPlan';
 import { useDispatch, useSelector } from 'react-redux';
-import { formatFeedbackDate, getUserDetails } from '../../../config/utils';
+import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails } from '../../../config/utils';
 import { FeedbackMyList } from './FeedbackMyList';
 import { ViewFeedback } from './ViewFeedback';
 import { useSnackbar } from 'notistack';
@@ -28,6 +28,7 @@ import { getOkrMasterData } from '../../../action/myGoal';
 import { Enums } from '../../../config/enums';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { feedbackFiltersLabels } from '../../../config/constant';
+import AlertDialog from '../../Common/Dialog';
 
 export const PerformanceFeedback = (props: any) => {
 	const { loader, setLoader } = props;
@@ -35,6 +36,9 @@ export const PerformanceFeedback = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetails = getUserDetails();
+	const ref = useRef<any>(null);
+	const ref1 = useRef<any>(null);
+	// const ref2 = useRef<any>(null);
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	let defaultFinalSettings = {
@@ -85,6 +89,7 @@ export const PerformanceFeedback = (props: any) => {
 	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [feedbackFilters, setFeedbackFilters] = useState<any>({});
 	const [feedbackFiltersList, setFeedbackFiltersList] = useState<any>({});
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 
 	// const [openViewFeedbackForm, setOpenViewFeedbackForm] = useState<any>({
 	// 	open: false,
@@ -125,6 +130,58 @@ export const PerformanceFeedback = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [feedbackFilters]);
+	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormEdited]);
+
+	const handleClickOutside = (event: any) => {
+		// if (event?.target?.download) {
+		// 	//
+		// } else {
+		// console.log('handleClickOutside ===> ', isFormEdited);
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			// (!ref.current?.contains(event.target) ||
+			// 	!ref1.current?.contains(event.target) ||
+			// 	event.target.id === 'back-btn' ||
+			// 	event.target.id === 'open_pip_create_form') &&
+			checkUnSavePopUpVisible(event) &&
+			isFormEdited
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+			}
+		} else {
+			//
+		}
+		// }
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'UnSaveChanges') {
+				if (modalProps?.event) {
+					// setPIPFormDetails(defaultPIPFormDetails);
+					setIsFormEdited(false);
+					const { target } = modalProps.event;
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
+			}
+		}
+		setModalProps({ open: false, event: null, message: '' });
+	};
+
 	const getAllCommonFilters = async () => {
 		const [myResp, otherResp]: any = await Promise.allSettled([
 			dispatch(getFeedbackCategoryData('feedbackTypeId=0')),
@@ -557,6 +614,8 @@ export const PerformanceFeedback = (props: any) => {
 							resolveStatusTypes={resolveStatusTypes}
 							handleDeleteFeedback={handleDeleteFeedback}
 							handleEditFeedback={handleEditFeedback}
+							ref={ref}
+							ref1={ref1}
 						/>
 					</Box>
 				) : (
@@ -673,6 +732,13 @@ export const PerformanceFeedback = (props: any) => {
 					handleConfirmClick={(e: any) => handleTwoFactorCloseModal(e, 1)}
 					headingText={twoFactorModalProps?.message?.headingText}
 					subHeading={twoFactorModalProps?.message?.subHeading}
+				/>
+			)}
+			{modalProps?.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</>

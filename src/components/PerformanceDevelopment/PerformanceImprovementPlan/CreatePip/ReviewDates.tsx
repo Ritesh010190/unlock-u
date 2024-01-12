@@ -26,7 +26,7 @@ export const ReviewDates = (props: any) => {
 		hideDate,
 		hideMoreDated,
 		showMsg,
-		setIsFormEdited,
+		setIsFormEdited = () => {},
 		isFormCleared,
 		setIsFormCleared,
 		hideCloneIcon,
@@ -269,11 +269,13 @@ export const ReviewDates = (props: any) => {
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`} id={`pip_review_date_${indexVal}`}>
 								<Box className='review-date-action'>
 									{/* {reviewDetail?.reviewDate ? ( */}
-									{!hideCloneIcon && <OKRButton
-										title={t('clone')}
-										icon={<CloneIcon2 />}
-										handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
-									/>}
+									{!hideCloneIcon && (
+										<OKRButton
+											title={t('clone')}
+											icon={<CloneIcon2 />}
+											handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
+										/>
+									)}
 									{/* ) : (
 										<></>
 									)} */}
