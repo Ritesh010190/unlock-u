@@ -53,6 +53,7 @@ export const ViewFeedback = (props: any) => {
 		handleDeletePip,
 		handleDeleteFeedback,
 		handleEditFeedback,
+		handleCreatePIPFormOpenClick,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -108,6 +109,9 @@ export const ViewFeedback = (props: any) => {
 	};
 	const handleResolveClick = () => {
 		setSelect1on1Tab(Enums.TWO);
+	};
+	const handleCreatePIPClick = (e: any, itemDetails: any) => {
+		handleCreatePIPFormOpenClick(e, itemDetails);
 	};
 
 	// console.log('feedbackDetails===>', feedbackDetails);
@@ -179,6 +183,7 @@ export const ViewFeedback = (props: any) => {
 								className='btn-link-type1 font-weight-bold'
 								icon={<PipIcon />}
 								text={t('createPipButtonLabel')}
+								handleClick={(e) => handleCreatePIPClick(e, feedbackDetails)}
 							/>
 						) : (
 							<></>

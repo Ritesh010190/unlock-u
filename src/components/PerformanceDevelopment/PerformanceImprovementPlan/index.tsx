@@ -45,7 +45,7 @@ import { setPipFiltersList } from '../../../action/performanceImprovementPlan';
 import { pipFiltersLabels } from '../../../config/constant';
 
 export const PerformanceImprovementPlan = (props: any) => {
-	const { loader, setLoader } = props;
+	const { loader, setLoader, feedbackDetailsForPip, setFeedbackDetailsForPip } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
@@ -151,7 +151,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 		dispatch(getPipListingFilter(''));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-
+	useEffect(() => {
+		if (feedbackDetailsForPip) {
+			feedbackDetailsForCreatePip(feedbackDetailsForPip);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [feedbackDetailsForPip]);
 	useEffect(() => {
 		if (reloadPIP) {
 			getAllPipData();
@@ -294,7 +299,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 		setExpanded(updatedExpanded);
 	};
-
 	const updatePipFormDetails = (keyName: string, value: any) => {
 		try {
 			if (keyName === 'nomineeId') {
@@ -762,7 +766,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 		setModalProps({ open: false, event: null, message: '' });
 	};
-
 	const handleCreatePIPClick = (e: any) => {
 		setAllTaskList([]);
 		setOpenCreatePipForm({
@@ -788,7 +791,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		});
 	};
 	const pageSize = 3;
-
 	const [searchValue, setSearchValue] = useState('');
 	const [myPagingInfo, setMyPagingInfo] = useState({
 		pageIndex: 1,
@@ -966,7 +968,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}, 5000);
 		}
 	};
-
 	const handlePIPItemClick = async (event: any, pipItem: any) => {
 		try {
 			if (pipItem?.performanceImprovementPlanStatusId === Enums.ONE) {
@@ -1054,7 +1055,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 			setLoader(false);
 		}
 	};
-
 	const handleTwoFactorCloseModal = async (e: any, type: any) => {
 		if (type === 1) {
 			const { pipItem, pipFormType } = twoFactorModalProps?.details || {};
@@ -1118,7 +1118,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 			getRedirectedEmployeeData(redirectInfo);
 		}
 	};
-
 	const getRedirectedEmployeeData = async (details: any) => {
 		setLoader(true);
 		const { employeeId } = details || {};
@@ -1150,24 +1149,20 @@ export const PerformanceImprovementPlan = (props: any) => {
 		//perform search
 		dispatch(reloadPIPList(true));
 	};
-
 	const applyFilter = (filterData: any) => {
 		setFinalFilterCondition(filterData);
 		dispatch(reloadPIPList(true));
 	};
-
 	const applyDateFilter = (range: any) => {
 		setSelectedFilterDateRange(range);
 		dispatch(reloadPIPList(true));
 	};
-
 	const myLoadMore = () => {
 		loadMoreMyRecords(myPagingInfo.pageIndex + 1);
 	};
 	const otherLoadMore = () => {
 		loadMoreOtherRecords(otherPagingInfo.pageIndex + 1);
 	};
-
 	const showPermissionMessage = () => {
 		if (okrMasterData && typeof okrMasterData === 'object') {
 			return okrMasterData?.performanceImprovementPlanPermission?.isAddingPipAllowed !== false;
@@ -1201,7 +1196,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 			setLoader(false);
 		}
 	};
-
 	// =============================================================
 	const getTaskDetailsForDraftSave = () => {
 		dispatch(fetchGlobalTaskPending());
@@ -1252,6 +1246,78 @@ export const PerformanceImprovementPlan = (props: any) => {
 		};
 		// setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
+	};
+	//===============================================================
+	const feedbackDetailsForCreatePip = async (feedbackDetails: any) => {
+		try {
+			if (feedbackDetails?.nomineeDetails?.employeeId) {
+				setLoader(true);
+				setOpenCreatePipForm({
+					open: true,
+					pipFormEditDetails: null,
+				});
+				setOpenViewPipForm({
+					open: false,
+					pipItem: null,
+				});
+				const defaultPipEditInfo = {
+					performanceImprovementPlanId: Enums.ZERO,
+					nomineeId: feedbackDetails?.nomineeDetails?.employeeId || Enums.ZERO,
+					nomineeInfo: feedbackDetails?.nomineeDetails
+						? [
+								{
+									...feedbackDetails?.nomineeDetails,
+									label: `${feedbackDetails?.nomineeDetails?.firstName || ''} ${
+										feedbackDetails?.nomineeDetails?.lastName || ''
+									}`,
+									value: feedbackDetails?.nomineeDetails?.employeeId || Enums.ZERO,
+									secondaryText: feedbackDetails?.nomineeDetails?.designation || '',
+								},
+						  ]
+						: null, // for local use
+					title: '',
+					summary: '',
+					timeframeStartDate: '',
+					timeframeEndDate: '',
+					extendTimeframes: [],
+					areaOfImprovements: '',
+					performanceImprovementPlanStatusId: Enums.ONE,
+					feedbackIds: [],
+					performanceImprovementPlanReviewDates: [],
+					documents: [],
+					tasks: [],
+				};
+				const response: any = await dispatch(getNomineeFeedbackList(feedbackDetails?.nomineeDetails?.employeeId));
+				if (response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entityList } = response?.data || {};
+					defaultPipEditInfo.feedbackIds =
+						entityList && entityList?.length ? entityList?.map((item: any) => item.feedbackId) : [];
+					setSelectedNomineeFeedbackList(entityList || []);
+					setAllTaskList(null);
+					setPIPFormDetails(defaultPipEditInfo);
+					setFeedbackDetailsForPip(null);
+					setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setSelectedNomineeFeedbackList([]);
+					setAllTaskList(null);
+					setPIPFormDetails(defaultPipEditInfo);
+					setFeedbackDetailsForPip(null);
+					setLoader(false);
+				}
+			} else {
+				setFeedbackDetailsForPip(null);
+				showMsg('error', 'Some error occurred');
+			}
+		} catch (error) {
+			console.error(error);
+			showMsg('error', 'Some error occurred');
+			setFeedbackDetailsForPip(null);
+			setLoader(false);
+		}
 	};
 
 	return (
