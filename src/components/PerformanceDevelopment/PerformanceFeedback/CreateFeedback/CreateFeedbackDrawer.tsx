@@ -1,0 +1,439 @@
+import React, { Fragment, useCallback, useEffect, useState } from 'react';
+import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import {
+	CalendarIcon,
+	CategoryIcon,
+	DocumentIcon,
+	NameRenameIcon,
+	ReviewersIcon,
+	ScaleType,
+} from '../../../../config/svg/CommonSvgIcon';
+import { FeedbackTypeDropdown } from './FeedbackTypeDropdown';
+import { UploadDocuments } from '../../Common/UploadDocuments';
+import { NoSearchRecord } from '../../../Admin/CommonComponent/NoSearchRecord';
+import { MultiSelect } from '../../../Admin/CommonComponent/MultiSelect';
+import { Enums } from '../../../../config/enums';
+import {
+	getFeedbackCategoryData,
+	getFeedbackTypeData,
+	getPIPNomineeSearch,
+} from '../../../../action/performanceImprovementPlan';
+import { useDispatch } from 'react-redux';
+import { formatFeedbackDate, getMonthDateYearTime, getUserDetails } from '../../../../config/utils';
+import { ErrorIcon } from '../../../../config/svg/formElementIcons';
+import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
+import _ from 'lodash';
+import { ReviewDates } from '../../PerformanceImprovementPlan/CreatePip/ReviewDates';
+
+export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
+	const {
+		feedbackFormDetails,
+		feedbackFormType,
+		updateFeedbackFormDetails,
+		isCategoryVisible,
+		setIsCategoryVisible,
+		isTimeFrameVisible,
+		setIsTimeFrameVisible,
+		setFeedbackFormDetails,
+		isTimeFrameRequired,
+		setIsTimeFrameRequired,
+		isCreateTimeframe,
+		setIsCreateTimeframe,
+		setValidationCheck,
+		validationCheck,
+		selectedDateRange,
+		setSelectedDateRange,
+		setIsFormEdited,
+	} = props;
+	const { t } = useTranslation();
+
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 120);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const [categoriesOptions, setCategoriesOptions] = useState<any>([]);
+	const [feedbackTypesOptions, setFeedbackTypesOptions] = useState<any>([]);
+
+	const [emptyRecords, setEmptyRecords] = useState<any>({
+		reportingTo: false,
+	});
+	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
+	const dispatch = useDispatch();
+	const userDetail = getUserDetails();
+	useEffect(() => {
+		getFeedbackTypes();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	const searchReportingTo = async (
+		value: string,
+		// finder: any,
+		// pageIndex: any,
+		// pageSize: any,
+		allReviewersListValue: any
+	) => {
+		if (value.length >= 3) {
+			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
+			const resp: any = await dispatch(getPIPNomineeSearch(requestParam));
+			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = resp?.data || {};
+				// console.log(allReviewersListValue);
+				let list = entityList && entityList?.length ? [...entityList] : [];
+				list =
+					list &&
+					list.filter(
+						(item: any) => item.employeeId !== userDetail.employeeId && !allReviewersListValue.includes(item.employeeId)
+					);
+				if (list && list.length > 0) {
+					setReportingToOptions(
+						list.map((userData: any) => {
+							return {
+								...userData,
+								label: userData.firstName + ' ' + userData.lastName,
+								value: userData.employeeId,
+								secondaryText: userData.designation,
+							};
+						})
+					);
+				} else {
+					setReportingToOptions([]);
+					setEmptyRecords({ ...emptyRecords, reportingTo: true });
+				}
+			}
+		}
+	};
+	const handleUserSelectionClick = async (value: any) => {
+		try {
+			if (value && value.length > Enums.ZERO) {
+				updateFeedbackFormDetails('nomineeId', value);
+			} else {
+				updateFeedbackFormDetails('nomineeId', null);
+			}
+			setReportingToOptions([]);
+			setEmptyRecords({ ...emptyRecords, reportingTo: false });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const getFeedbackTypes = async (feedbackTypeId = 0) => {
+		const requestParam = ``;
+		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
+		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+			const { entityList } = resp?.data || {};
+			let list = entityList && entityList?.length ? [...entityList] : [];
+			if (list && list.length > 0) {
+				setFeedbackTypesOptions(list);
+			} else {
+				setFeedbackTypesOptions([]);
+			}
+		}
+	};
+	const getCategories = async (feedbackTypeId = 0) => {
+		const requestParam = `feedbackTypeId=${feedbackTypeId}`;
+		const resp: any = await dispatch(getFeedbackCategoryData(requestParam));
+		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+			const { entityList } = resp?.data || {};
+			let list = entityList && entityList?.length ? [...entityList] : [];
+			if (list && list.length > 0) {
+				setCategoriesOptions(list);
+			} else {
+				setCategoriesOptions([]);
+			}
+		}
+	};
+
+	const handleTypeSelection = async (feedbackData: any) => {
+		if (feedbackData && feedbackData.isCategoryRequired) {
+			getCategories(feedbackData.feedbackTypeId);
+			setIsCategoryVisible(true);
+			updateFeedbackFormDetails('feedbackType', feedbackData);
+		} else {
+			setIsCategoryVisible(false);
+			setIsFormEdited(true)
+			setFeedbackFormDetails({ ...feedbackFormDetails, ...{ feedbackCategory: null, feedbackType: feedbackData } });
+		}
+	};
+
+	const handleCategorySelection = async (feedbackData: any) => {
+		updateFeedbackFormDetails('feedbackCategory', feedbackData);
+		if (!(feedbackData && feedbackData.isTimeframeVisible)) {
+			updateFeedbackFormDetails('timeFrame', null);
+		}
+		setIsTimeFrameVisible(feedbackData.isTimeframeVisible || false);
+		setIsTimeFrameRequired(feedbackData.isTimeframeRequired || false);
+		setIsCreateTimeframe(feedbackData.isCreateTimeframe || false);
+	};
+
+	const handleInputThrottled = (value: any, key: string) => {
+		if (key === 'title') {
+			//setFeedbackTitle(value);
+		} else {
+			//setFeedbackSummary(value);
+		}
+		updateFeedbackFormDetails(key, value);
+	};
+	return (
+		<Box className='drawer-content-panel create-feedback-drawer'>
+			<form className='drawer-form-fields' noValidate autoComplete='off'>
+				<Box className='drawer-form-fields'>
+					<Box className='drawer-input-field' id='feedback_nominee_container'>
+						<Box className='helperText-bottom'>
+							<MultiSelect
+								id='pip_nominee_dropdown'
+								selectedOptions={feedbackFormDetails?.nomineeDetails || null}
+								optionsList={reportingToOptions}
+								onSelectOption={(value: any) => handleUserSelectionClick(value)}
+								disabled={
+									feedbackFormType !== 'Add' && feedbackFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+								}
+								isMulti={true}
+								customFilter={() => {}}
+								placeHolder={t('searchColleagueToNominate')}
+								noOptionsMessage={<NoSearchRecord />}
+								showNoOptions={emptyRecords.reportingTo === true}
+								fetchAsyncData={true}
+								isSingleSelection={true}
+								performSearch={searchReportingTo}
+								closeMenuOnSelect={true}
+								labelTemplate={'avatarLabel'}
+								selectClassName={'select-search-dropdown select-search-icon feedback-search-field '}
+								selectClassNamePrefix={'react-select'}
+								error={Boolean(validationCheck?.nomineeId)}
+								helperText={
+									Boolean(validationCheck?.nomineeId) && (
+										<Fragment>
+											<ErrorIcon /> {validationCheck?.nomineeId || ''}
+										</Fragment>
+									)
+								}
+								// hideLoggedIn={true}
+								// loggedInUserIds={allReviewersList}
+								allReviewersList={allReviewersList}
+							/>
+						</Box>
+					</Box>
+					<Box className='drawer-blue-bg-full'>
+						<Box className='drawer-form-fields-group'>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<Box className='helperText-bottom' id='feedback-type'>
+									<FormLabel id='scale-type' component='legend'>
+										<ScaleType />
+										{t('typeLabel')}
+										<i style={{ color: 'red' }}>*</i>
+									</FormLabel>
+									<FeedbackTypeDropdown
+										feedbackTypesOptions={feedbackTypesOptions}
+										setSelectedValue={handleTypeSelection}
+										selectedValue={feedbackFormDetails.feedbackType}
+									/>
+									{Boolean(validationCheck?.feedbackType) && (
+										<Typography className='error-field'>
+											<ErrorIcon /> {validationCheck?.feedbackType || ''}
+										</Typography>
+									)}
+								</Box>
+								{feedbackFormDetails?.feedbackType &&
+								feedbackFormDetails?.feedbackType?.feedbackTypeId &&
+								isCategoryVisible ? (
+									<Box className='helperText-bottom' id='feedback-category'>
+										<FormLabel id='scale-type' component='legend'>
+											<CategoryIcon />
+											{t('categoryLevel')}
+											<i style={{ color: 'red' }}>*</i>
+										</FormLabel>
+										<FeedbackTypeDropdown
+											feedbackTypesOptions={categoriesOptions}
+											setSelectedValue={handleCategorySelection}
+											selectedValue={feedbackFormDetails.feedbackCategory}
+										/>
+										{Boolean(validationCheck?.feedbackCategory) && (
+											<Typography className='error-field'>
+												<ErrorIcon /> {validationCheck?.feedbackCategory || ''}
+											</Typography>
+										)}
+										{/* <Typography variant='h6' className='input-label-pad'>
+											25 days review period
+										</Typography> */}
+									</Box>
+								) : (
+									<></>
+								)}
+							</Box>
+							{isTimeFrameVisible && (
+								<Box className='drawer-input-field drawer-input-field-col2'>
+									<Box className='helperText-bottom'>
+										<FormLabel id='pip-timeframe' component='legend'>
+											<CalendarIcon />
+											{t('timeFrameText')}
+											{isTimeFrameRequired && <i style={{ color: 'red' }}>*</i>}
+										</FormLabel>
+										<Box className='range-selector-calender'>
+											<ReactDateRangePicker
+												type={'ContributorList'}
+												selectedCycleDetails={{}}
+												startDateValue={feedbackFormDetails?.timeFrame?.start || null}
+												endDateValue={feedbackFormDetails?.timeFrame?.end || null}
+												minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+												maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+												handleDateSelection={(
+													range: any,
+													start: any,
+													end: any,
+													selectionType: any,
+													isCycleChanged: any
+												) => {
+													if (isCreateTimeframe) {
+														let date: any = {
+															start: range,
+															end: {
+																_d: '',
+															},
+														};
+														var someDate = new Date(range._d);
+														var numberOfDaysToAdd = feedbackFormDetails.feedbackCategory?.timeframeDurationInDays || 10;
+														var result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
+														date.end._d = result;
+														updateFeedbackFormDetails('timeFrame', date);
+														setSelectedDateRange(date);
+													} else {
+														updateFeedbackFormDetails('timeFrame', range);
+														setSelectedDateRange(range);
+													}
+												}}
+												isDateRangeTextFieldVisible={true}
+												isOnlyDueDateVisible={false}
+												allCycleDetails={[]}
+												isCycleVisible={false}
+												isEndOfMonthVisible={false}
+												numberOfCalendars={isCreateTimeframe ? Enums.ONE : Enums.TWO}
+												selectionType={isCreateTimeframe ? 'single' : 'range'}
+												selectedDateRange={
+													isCreateTimeframe ? selectedDateRange?.start || null : selectedDateRange || null
+												}
+												setSelectedDateRange={(range: any) => {
+													updateFeedbackFormDetails('timeFrame', range);
+												}}
+												placeholderText={t('selectedDateRange')}
+											/>
+											{isCreateTimeframe && feedbackFormDetails?.timeFrame?.end ? (
+												<>{getMonthDateYearTime(feedbackFormDetails?.timeFrame?.end?._d)}</>
+											) : (
+												''
+											)}
+										</Box>
+										{/* {feedbackFormDetails?.feedbackCategory?.timeframeDurationInDays ? (
+											<>{feedbackFormDetails.feedbackCategory?.timeframeDurationInDays} days duration</>
+										) : (
+											''
+										)} */}
+										{Boolean(validationCheck?.timeFrame) && (
+											<Typography className='error-field'>
+												<ErrorIcon /> {validationCheck?.timeFrame || ''}
+											</Typography>
+										)}
+									</Box>
+								</Box>
+							)}
+							<Box className='drawer-input-field'>
+								<TextField
+									fullWidth
+									id='feedback-title'
+									label={
+										<Fragment>
+											<NameRenameIcon />
+											{t('titleLabel')}
+											<i style={{ color: 'red' }}>*</i>
+										</Fragment>
+									}
+									className='helperText-bottom'
+									maxRows={3}
+									multiline
+									placeholder={t('enterTitleText')}
+									inputProps={{ maxLength: 50 }}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{
+										'aria-label': t('titleLabel'),
+										disableUnderline: true,
+									}}
+									name={'title'}
+									value={feedbackFormDetails.title}
+									onChange={(e: any) => handleInputThrottled(e.target.value, 'title')}
+									helperText={
+										Boolean(validationCheck?.title) && (
+											<Fragment>
+												<ErrorIcon />
+												{validationCheck?.title || ''}
+											</Fragment>
+										)
+									}
+								/>
+								<Typography variant='h6' className='input-label-pad'>
+									{50 - feedbackFormDetails.title.length} {t('charactersRemaining')}
+								</Typography>
+							</Box>
+							<Box className='drawer-input-field'>
+								<TextField
+									fullWidth
+									id='feedback-summary'
+									label={
+										<Fragment>
+											<DocumentIcon />
+											{t('summaryLabel')}
+										</Fragment>
+									}
+									className='helperText-bottom'
+									maxRows={3}
+									multiline
+									placeholder={t('feedbackSummaryPlaceholder')}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{
+										'aria-label': t('summaryLabel'),
+										disableUnderline: true,
+									}}
+									name={'summary'}
+									value={feedbackFormDetails.summary}
+									onChange={(e: any) => handleInputThrottled(e.target.value, 'summary')}
+								/>
+							</Box>
+							<Box className='drawer-input-field helperText-bottom'>
+								<FormLabel id='pip-review-dates' component='legend'>
+									<ReviewersIcon />
+									{t('reviewersLabel')}
+								</FormLabel>
+								<ReviewDates
+									t={t}
+									pipFormType={feedbackFormType}
+									pipFormDetails={feedbackFormDetails}
+									updatePipFormDetails={updateFeedbackFormDetails}
+									hideDate={true}
+									keyName={'feedbackReviewerResponse'}
+									hideMoreDated={true}
+									minDateValue={minDateValue}
+									maxDateValue={maxDateValue}
+									hideCloneIcon={true}
+								/>
+								<Box className='feedback-reviewers-notes'>
+									<Typography variant='h6'>{t('feedbackReviewersNotes')}</Typography>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='drawer-input-field'>
+						<UploadDocuments
+							{...props}
+							updatePipFormDetails={updateFeedbackFormDetails}
+							pipFormDetails={feedbackFormDetails}
+							featureListType={5}
+						/>
+					</Box>
+				</Box>
+			</form>
+		</Box>
+	);
+};

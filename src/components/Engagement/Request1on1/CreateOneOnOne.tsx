@@ -101,7 +101,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 				// 		Go to 1-on-1 to start the meeting.
 				// 	</span>
 				// );
-				if (callingType === 'PIP') {
+				if (callingType === 'PIP' || callingType === 'Feedback') {
 					const msg = (
 						<span>
 							Meeting created successfully.

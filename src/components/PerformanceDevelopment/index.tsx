@@ -10,11 +10,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { PerformanceImprovementPlan } from './PerformanceImprovementPlan';
 import { PerformanceFeedback } from './PerformanceFeedback';
 import { Enums } from '../../config/enums';
+import '../../styles/pages/performance-development/pipCreateForm.scss';
+import '../../styles/pages/performance-development/pipList.scss';
+import '../../styles/pages/performance-development/pip-view-mode.scss';
+import '../../styles/pages/performance-development/performanceFeedback.scss';
+import '../../styles/pages/performance-development/upload-documents.scss';
 
 export const PerformanceDevelopment = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const [tabSelected, setTabSelected] = useState(Enums.ONE);
+	const [tabSelected, setTabSelected] = useState(Enums.ZERO);
 	const [loader, setLoader] = useState<boolean>(false);
 
 	const handleTabChange = (event: any, newValue: any) => {
@@ -24,7 +29,7 @@ export const PerformanceDevelopment = (props: any) => {
 	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
 		if (dashboardCurrentTab !== tabSelected) {
-			setTabSelected(Enums.ONE || dashboardCurrentTab);
+			setTabSelected(dashboardCurrentTab);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dashboardCurrentTab]);

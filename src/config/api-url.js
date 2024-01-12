@@ -537,3 +537,16 @@ export const PIP_PLAN_REASON = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanR
 export const PIP_CHECK_NOMINEE_EXISTS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/IsNomineeExists`;
 export const PIP_ALERT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/RedDotAlert`;
 
+// Feedback Tab API endpoints
+export const NOMINEE_FEEDBACK_LIST = `${FEEDBACK_BASE_URL}/EmployeeFeedback/Get`;
+export const FEEDBACK_MY_LISTING = `${FEEDBACK_BASE_URL}/EmployeeFeedback/GetMyFeedbackList`;
+export const FEEDBACK_VIEW_PIP_PLAN = `${FEEDBACK_BASE_URL}/EmployeeFeedback/Details`;
+export const FEEDBACK_OTHERS_LISTING = `${FEEDBACK_BASE_URL}/EmployeeFeedback/GetOtherFeedbackList`;
+export const FEEDBACK_CATEGORY = `${FEEDBACK_BASE_URL}/FeedbackCategory`;
+export const FEEDBACK_STATUS = `${FEEDBACK_BASE_URL}/FeedbackStatus`;
+export const FEEDBACK_TYPE = `${FEEDBACK_BASE_URL}/FeedbackType`;
+export const POST_FEEDBACK = `${FEEDBACK_BASE_URL}/EmployeeFeedback`;
+
+export const FEEDBACK_RESOLVE_STATUS = `${FEEDBACK_BASE_URL}/EmployeeFeedback/ResolveStatus`;
+export const FEEDBACK_CREATE_FEEDBACK_PLAN = `${FEEDBACK_BASE_URL}/EmployeeFeedback`;
+export const FEEDBACK_ALERT = `${FEEDBACK_BASE_URL}/EmployeeFeedback/FeedbackAlert`;

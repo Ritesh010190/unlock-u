@@ -1,7 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pipList.scss';
 import { PipBlock } from './PipBlock';
 
 export const PipMyList = (props: any) => {

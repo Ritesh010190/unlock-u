@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, InputAdornment, TextField, Typography } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 
 import { AddIconSvg } from '../../../../config/svg/CommonSvg';
 import CkEditor from '../../../Common/CkEditor/CkEditor';

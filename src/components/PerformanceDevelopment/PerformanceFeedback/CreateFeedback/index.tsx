@@ -1,0 +1,282 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import { Box, Typography } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { MainDrawer } from '../../../Admin/CommonComponent/MainDrawer';
+import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
+import { Enums } from '../../../../config/enums';
+import { formatFeedbackDate } from '../../../../config/utils';
+import {
+	highlightFeedbackId,
+	postFeedback,
+	putFeedback,
+	reloadFeedbackList,
+} from '../../../../action/performanceImprovementPlan';
+import { useDispatch } from 'react-redux';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
+import AlertDialog from '../../../Common/Dialog';
+
+export const CreateFeedback: React.FC<any> = (props: any) => {
+	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [isCategoryVisible, setIsCategoryVisible] = useState<boolean>(false);
+	const [isTimeFrameVisible, setIsTimeFrameVisible] = useState<boolean>(false);
+	const [isTimeFrameRequired, setIsTimeFrameRequired] = useState<boolean>(false);
+	const [isCreateTimeframe, setIsCreateTimeframe] = useState<boolean>(true);
+	const [validationCheck, setValidationCheck] = useState<any>({});
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const moment = extendMoment(Moment);
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+
+	const defaultFeedbackFormDetails = {
+		nomineeId: Enums.ZERO,
+		title: '',
+		summary: '',
+		timeframeStartDate: '',
+		timeframeEndDate: '',
+		areaOfImprovements: '',
+		performanceImprovementPlanStatusId: Enums.ONE, // Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5
+		feedbackIds: [], // [1, 2]
+		performanceImprovementPlanReviewDates: [],
+		documents: [],
+		tasks: [],
+	};
+	const [feedbackFormDetails, setFeedbackFormDetails] = useState<any>(defaultFeedbackFormDetails);
+	useEffect(() => {
+		if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
+			let formData: any = { ...openCreatePipForm.feedbackFormEditDetails };
+			formData.timeFrame = {
+				start: openCreatePipForm.feedbackFormEditDetails.timeframeStartDate,
+				end: openCreatePipForm.feedbackFormEditDetails.timeframeEndDate,
+			};
+
+			formData.performanceImprovementPlanReviewDates = [
+				{
+					performanceImprovementPlanReviewers: openCreatePipForm.feedbackFormEditDetails.feedbackReviewerResponse,
+					reviewerIds: openCreatePipForm.feedbackFormEditDetails.feedbackReviewerResponse.map(
+						(item: any) => item.reviewerId
+					),
+				},
+			];
+			formData.nomineeId = openCreatePipForm.feedbackFormEditDetails.nomineeDetails
+				? openCreatePipForm.feedbackFormEditDetails.nomineeDetails?.employeeId
+				: Enums.ZERO;
+			formData.nomineeError = '';
+			formData.nomineeDetails = openCreatePipForm?.feedbackFormEditDetails?.nomineeDetails
+				? [
+						{
+							...openCreatePipForm?.feedbackFormEditDetails?.nomineeDetails,
+							label: openCreatePipForm?.feedbackFormEditDetails?.nomineeDetails.fullName,
+						},
+				  ]
+				: null;
+			formData.feedbackType = {
+				name: openCreatePipForm.feedbackFormEditDetails.feedbackType,
+				feedbackTypeId: openCreatePipForm.feedbackFormEditDetails.feedbackTypeId,
+			};
+			formData.feedbackCategory = {
+				name: openCreatePipForm.feedbackFormEditDetails.feedbackCategory,
+				feedbackCategoryId: openCreatePipForm.feedbackFormEditDetails.feedbackCategoryId,
+			};
+			if (
+				openCreatePipForm.feedbackFormEditDetails.timeframeStartDate &&
+				openCreatePipForm.feedbackFormEditDetails.timeframeEndDate
+			) {
+				const range = moment().range(
+					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate),
+					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate)
+				);
+				setSelectedDateRange(range);
+			}
+			if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse) {
+				setIsTimeFrameVisible(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeVisible);
+				setIsTimeFrameRequired(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeRequired);
+				setIsCreateTimeframe(
+					openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isCreateTimeframe || false
+				);
+			}
+			setIsCategoryVisible(true);
+			setFeedbackFormDetails(formData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [openCreatePipForm]);
+	const { t } = useTranslation();
+	const handleFeedbackDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		event.preventDefault();
+
+		if (type === 'save') {
+			let errorList: any = {};
+			if (!feedbackFormDetails.nomineeId) {
+				errorList.nomineeId = 'Search and select nominee';
+			}
+			if (!feedbackFormDetails.feedbackType?.feedbackTypeId) {
+				errorList.feedbackType = 'Please select type';
+			}
+			if (!feedbackFormDetails.title) {
+				errorList.title = 'Please enter title';
+			}
+			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId && isCategoryVisible) {
+				errorList.feedbackCategory = 'Please select category';
+			}
+			if (!feedbackFormDetails.timeFrame?.start?._d && isCategoryVisible && isTimeFrameRequired) {
+				errorList.timeFrame = 'Please select timeframe';
+			}
+			setValidationCheck(errorList);
+			if (Object.keys(errorList).length > 0) {
+				return false;
+			}
+			let postData: any = {
+				nomineeId: feedbackFormDetails.nomineeId,
+				feedbackTypeId: feedbackFormDetails.feedbackType?.feedbackTypeId,
+				feedbackCategoryId: feedbackFormDetails.feedbackCategory?.feedbackCategoryId || 0,
+				title: feedbackFormDetails.title,
+				summary: feedbackFormDetails.summary,
+				timeframeStartDate: feedbackFormDetails?.timeFrame?.start?._d
+					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.start?._d)
+					: '',
+				timeframeEndDate: feedbackFormDetails?.timeFrame?.end?._d
+					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.end?._d)
+					: '',
+				reviewerIds: [],
+				documents: feedbackFormDetails.documents,
+			};
+			if (feedbackFormDetails?.performanceImprovementPlanReviewDates.length > 0) {
+				postData.reviewerIds = feedbackFormDetails?.performanceImprovementPlanReviewDates[0].reviewerIds;
+			}
+			if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
+				postData.feedbackId = feedbackFormDetails.feedbackId;
+			}
+			saveFeedback(postData);
+		} else {
+			if (isFormEdited === true) {
+				setModalProps({ open: true, event: null, message: t('checkinUnsavedMessage') });
+			} else {
+				setOpenFeedbackDrawer({
+					open: false,
+					feedbackFormEditDetails: null,
+					type: 'Add',
+				});
+			}
+		}
+	};
+	const dispatch = useDispatch();
+	const saveFeedback = async (payload: any) => {
+		let resp: any = null;
+		if (payload.feedbackId) {
+			resp = await dispatch(putFeedback(payload));
+		} else {
+			resp = await dispatch(postFeedback(payload));
+		}
+		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+			dispatch(reloadFeedbackList(true));
+			dispatch(highlightFeedbackId(resp.data.feedbackId));
+
+			setOpenFeedbackDrawer({
+				open: false,
+				feedbackFormEditDetails: null,
+				type: 'Add',
+			});
+		}
+	};
+
+	const updateFeedbackFormDetails = (keyName: string, value: any) => {
+		try {
+			let errorObject: any = {};
+			if (keyName === 'feedbackType') {
+				errorObject = { feedbackCategory: '', timeFrame: '' };
+			} else if (keyName === 'feedbackCategory') {
+				errorObject = { timeFrame: '' };
+			}
+			setValidationCheck({ ...validationCheck, [keyName]: '', ...errorObject });
+			if (keyName === 'nomineeId') {
+				const nomineeDetails = {
+					nomineeId: value ? value[0]?.employeeId : Enums.ZERO,
+					nomineeDetails: value || null,
+					nomineeError: '',
+				};
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, ...nomineeDetails });
+			} else if (keyName === 'timeFrameDates') {
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, ...value, timeFrameError: '' });
+			} else if (keyName === 'feedbackIds') {
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
+			} else {
+				if (keyName !== 'performanceImprovementPlanReviewDates') {
+					setIsFormEdited(true);
+				}
+				const errorObj =
+					keyName === 'title'
+						? { titleError: '' }
+						: keyName === 'summary'
+						? { summaryError: '' }
+						: keyName === 'areaOfImprovements'
+						? { areaOfImprovementsError: '' }
+						: {};
+				setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			setOpenFeedbackDrawer({
+				open: false,
+				feedbackFormEditDetails: null,
+				type: 'Add',
+			});
+		}
+		setModalProps({ open: false, event: null, message: '' });
+	};
+	return (
+		<>
+			<MainDrawer
+				open={openCreatePipForm?.open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={<Typography variant='h2'>Feedback</Typography>}
+				rightCloseBtn={false}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
+				//loader={loader}
+				saveButtonText={t('saveBtn')}
+				children={
+					<Box className='drawer-inner-content'>
+						<CreateFeedbackDrawer
+							{...props}
+							feedbackFormDetails={feedbackFormDetails}
+							updateFeedbackFormDetails={updateFeedbackFormDetails}
+							feedbackFormType={openCreatePipForm.type}
+							isCategoryVisible={isCategoryVisible}
+							setIsCategoryVisible={setIsCategoryVisible}
+							isTimeFrameVisible={isTimeFrameVisible}
+							setIsTimeFrameVisible={setIsTimeFrameVisible}
+							setFeedbackFormDetails={setFeedbackFormDetails}
+							isTimeFrameRequired={isTimeFrameRequired}
+							setIsTimeFrameRequired={setIsTimeFrameRequired}
+							isCreateTimeframe={isCreateTimeframe}
+							setIsCreateTimeframe={setIsCreateTimeframe}
+							validationCheck={validationCheck}
+							setValidationCheck={setValidationCheck}
+							selectedDateRange={selectedDateRange}
+							setSelectedDateRange={setSelectedDateRange}
+							setIsFormEdited={setIsFormEdited}
+						/>
+					</Box>
+				}
+				handleDrawerClose={(event: any) => handleFeedbackDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleFeedbackDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleFeedbackDrawerClose(event, 'cancel')}
+			/>
+
+			{modalProps?.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
+	);
+};
