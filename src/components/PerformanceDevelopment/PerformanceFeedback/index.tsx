@@ -31,7 +31,7 @@ import { feedbackFiltersLabels } from '../../../config/constant';
 import AlertDialog from '../../Common/Dialog';
 
 export const PerformanceFeedback = (props: any) => {
-	const { loader, setLoader } = props;
+	const { loader, setLoader, handleCreatePIPFormOpenClick } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -617,6 +617,7 @@ export const PerformanceFeedback = (props: any) => {
 								resolveStatusTypes={resolveStatusTypes}
 								handleDeleteFeedback={handleDeleteFeedback}
 								handleEditFeedback={handleEditFeedback}
+								handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
 							/>
 						</Box>
 					</div>
