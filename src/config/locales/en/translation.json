@@ -1878,5 +1878,6 @@
 	"pipNoTitleAdded": "(No title added)",
 	"pipNoTimeframeSet":"(No timeline set)",
 	"areaOfImprovementPlaceholder":"Add the output or improvements the Nominee is expected to showcase. Add a plan to of improvement here.",
-	"writeFinalComment":"Write a final comment"
+	"writeFinalComment":"Write a final comment",
+	"role&PermissionLabel": "Roles & Permissions"
 }
