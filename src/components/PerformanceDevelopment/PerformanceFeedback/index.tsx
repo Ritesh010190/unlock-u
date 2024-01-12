@@ -621,96 +621,100 @@ export const PerformanceFeedback = (props: any) => {
 				) : (
 					<></>
 				)}
-			</Box>
-			{openCreatePipForm?.open ? (
-				<CreateFeedback
-					{...props}
-					feedbackFormType={openCreatePipForm?.feedbackFormEditDetails ? 'Edit' : 'Add'}
-					loader={loader}
-					setLoader={setLoader}
-					openCreatePipForm={openCreatePipForm}
-					feedbackFormEditDetails={openCreatePipForm?.feedbackFormEditDetails || null}
-					setOpenFeedbackDrawer={setOpenCreatePipForm}
-				/>
-			) : (
-				<></>
-			)}
+				{openCreatePipForm?.open ? (
+					<CreateFeedback
+						{...props}
+						feedbackFormType={openCreatePipForm?.feedbackFormEditDetails ? 'Edit' : 'Add'}
+						loader={loader}
+						setLoader={setLoader}
+						openCreatePipForm={openCreatePipForm}
+						feedbackFormEditDetails={openCreatePipForm?.feedbackFormEditDetails || null}
+						setOpenFeedbackDrawer={setOpenCreatePipForm}
+					/>
+				) : (
+					<></>
+				)}
 
-			{!openViewFeedbackForm?.open && loader ? (
-				<Box className='loading-center-global'>
-					<Typography>Loading...</Typography>
-				</Box>
-			) : !openViewFeedbackForm?.open && noRecords ? (
-				<Box className='welcome-content pip-welcome' id='pip-welcome'>
-					<Box textAlign='center' className='pad-container'>
-						<Typography variant='h2'>
-							{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
-								? t('NoPipMsg1')
-								: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-								? t('NoPipMsg1')
-								: t('NoPipMsg1')}
-						</Typography>
-						<Typography>
-							{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
-								? 'No records match the selected criteria. You may want to try any other criteria to view data.'
-								: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-								? 'No records match the selected criteria. You may want to try any other criteria to view data.'
-								: t('NoPipMsg2')}
-						</Typography>
-						<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
+				{!openViewFeedbackForm?.open && loader ? (
+					<Box className='loading-center-global'>
+						<Typography>Loading...</Typography>
 					</Box>
-				</Box>
-			) : !openViewFeedbackForm?.open ? (
-				<>
+				) : !openViewFeedbackForm?.open && noRecords ? (
+					<Box className='welcome-content pip-welcome' id='pip-welcome'>
+						<Box textAlign='center' className='pad-container'>
+							<Typography variant='h2'>
+								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
+									? t('NoPipMsg1')
+									: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
+									? t('NoPipMsg1')
+									: t('NoPipMsg1')}
+							</Typography>
+							<Typography>
+								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
+									? 'No records match the selected criteria. You may want to try any other criteria to view data.'
+									: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
+									? 'No records match the selected criteria. You may want to try any other criteria to view data.'
+									: t('NoPipMsg2')}
+							</Typography>
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
+						</Box>
+					</Box>
+				) : !openViewFeedbackForm?.open ? (
 					<>
-						{visibleFeedback !== 2 && performanceImprovementList && performanceImprovementList.length > 0 && (
+						<Box className='pip-content-area'>
 							<>
-								<FeedbackMyList
-									performanceData={performanceImprovementList}
-									setPerformanceData={setPerformanceImprovementList}
-									handlePIPItemClick={handleFeedbackItemClick}
-									headingLabel={'My'}
-									showLoadMore={
-										myPagingInfo.pageIndex !== myPagingInfo.totalPages &&
-										myPagingInfo.pageIndex <= myPagingInfo.totalPages
-									}
-									loadMore={myLoadMore}
-								/>
-							</>
-						)}
-					</>
-					<>
-						{visibleFeedback !== 1 && performanceOthersImprovementList && performanceOthersImprovementList.length > 0 && (
-							<>
-								{performanceOthersImprovementList &&
-								performanceImprovementList &&
-								performanceImprovementList.length > 0 &&
-								performanceOthersImprovementList.length ? (
-									<Box className='pip-others-header'>
-										<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
-									</Box>
-								) : (
-									<></>
+								{visibleFeedback !== 2 && performanceImprovementList && performanceImprovementList.length > 0 && (
+									<>
+										<FeedbackMyList
+											performanceData={performanceImprovementList}
+											setPerformanceData={setPerformanceImprovementList}
+											handlePIPItemClick={handleFeedbackItemClick}
+											headingLabel={'My'}
+											showLoadMore={
+												myPagingInfo.pageIndex !== myPagingInfo.totalPages &&
+												myPagingInfo.pageIndex <= myPagingInfo.totalPages
+											}
+											loadMore={myLoadMore}
+										/>
+									</>
 								)}
-								<FeedbackMyList
-									performanceData={performanceOthersImprovementList}
-									setPerformanceData={setPerformanceOthersImprovementList}
-									handlePIPItemClick={handleFeedbackItemClick}
-									headingLabel={'Other'}
-									showLoadMore={
-										otherPagingInfo.pageIndex !== otherPagingInfo.totalPages &&
-										otherPagingInfo.pageIndex <= otherPagingInfo.totalPages
-										//(otherPagingInfo.pageIndex === otherPagingInfo.totalPages)
-									}
-									loadMore={otherLoadMore}
-								/>
 							</>
-						)}
+							<>
+								{visibleFeedback !== 1 &&
+									performanceOthersImprovementList &&
+									performanceOthersImprovementList.length > 0 && (
+										<>
+											{performanceOthersImprovementList &&
+											performanceImprovementList &&
+											performanceImprovementList.length > 0 &&
+											performanceOthersImprovementList.length ? (
+												<Box className='pip-others-header'>
+													<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+												</Box>
+											) : (
+												<></>
+											)}
+											<FeedbackMyList
+												performanceData={performanceOthersImprovementList}
+												setPerformanceData={setPerformanceOthersImprovementList}
+												handlePIPItemClick={handleFeedbackItemClick}
+												headingLabel={'Other'}
+												showLoadMore={
+													otherPagingInfo.pageIndex !== otherPagingInfo.totalPages &&
+													otherPagingInfo.pageIndex <= otherPagingInfo.totalPages
+													//(otherPagingInfo.pageIndex === otherPagingInfo.totalPages)
+												}
+												loadMore={otherLoadMore}
+											/>
+										</>
+									)}
+							</>
+						</Box>
 					</>
-				</>
-			) : (
-				<></>
-			)}
+				) : (
+					<></>
+				)}
+			</Box>
 
 			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
 				<CreateOneOnOne
