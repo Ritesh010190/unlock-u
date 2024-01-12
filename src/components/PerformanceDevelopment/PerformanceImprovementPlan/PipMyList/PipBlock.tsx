@@ -25,11 +25,8 @@ export const PipBlock = (props: any) => {
 					<>
 						{performanceData?.map((item: any) => (
 							<>
-								<Box
-									className={`pip-card-panel ${item?.isHighlighted ? 'highlighted-pip-item' : ''}`}
-									onClick={(event: any) => handlePIPItemClick(event, item)}
-								>
-									<Box className='pip-card-header'>
+								<Box className={`pip-card-panel ${item?.isHighlighted ? 'highlighted-pip-item' : ''}`}>
+									<Box className='pip-card-header' onClick={(event: any) => handlePIPItemClick(event, item)}>
 										<Box className={`user-info ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}>
 											<Box className='user-img'>
 												<Avatar
@@ -76,7 +73,7 @@ export const PipBlock = (props: any) => {
 											)}
 										</Box>
 									</Box>
-									<Box className='pip-card-content'>
+									<Box className='pip-card-content' onClick={(event: any) => handlePIPItemClick(event, item)}>
 										<Box className='pip-feedback-list'>
 											<List disablePadding>
 												<ListItem>
@@ -203,7 +200,8 @@ export const PipBlock = (props: any) => {
 													</Box>
 												</Box>
 											</Box>
-											<Box className='pip-card-footer-right'>
+											<Box onClick={(event: any) => handlePIPItemClick(event, item)}></Box>
+											<Box className='pip-card-footer-right' onClick={(event: any) => handlePIPItemClick(event, item)}>
 												<OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} title={t('totalComments')} />
 
 												<OKRButton
