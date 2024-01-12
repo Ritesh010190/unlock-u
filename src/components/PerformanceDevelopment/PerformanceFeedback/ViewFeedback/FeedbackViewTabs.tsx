@@ -59,7 +59,7 @@ export const FeedbackViewTabs = (props: any) => {
 						(rec: any) => rec?.reviewerId === userDetails?.employeeId
 					) ||
 						isUserHaveFeedbackEditPermission()) &&
-					(feedbackDetails?.feedbackStatusId === Enums.FOUR || feedbackDetails?.feedbackStatusId === Enums.FIVE) ? (
+					feedbackDetails?.feedbackStatusId === Enums.TWO ? (
 						<Tab
 							label={
 								<>
