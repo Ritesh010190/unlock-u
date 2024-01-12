@@ -78,78 +78,93 @@ export const FeedbackBlock = (props: any) => {
 										<Box className='pip-feedback-list'>
 											<List disablePadding>
 												<ListItem>
-													<Typography variant='h4'>{item.title}</Typography>
-													<Box className='feedback-date-range'>
-														{item?.timeframeStartDate && item?.timeframeEndDate ? (
-															<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-field' : ''}>
-																{item.isTimeFrameAlert && (
-																	<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-																		<span className='alert-icon'>
-																			<AlertInfoIcon />
-																		</span>
-																	</Tooltip>
-																)}
-																<CalendarIcon />
-																{getMonthDateYear(item?.timeframeStartDate)} -{' '}
-																{getMonthDateYear(item?.timeframeEndDate)}
-															</Typography>
-														) : (
-															<></>
-														)}
+													<Box className='pip-status feedback-type-chip'>
+														<Chip className='review-chip' label={item.feedbackTypeName} />
+													</Box>
+													{item.title ? (
+														<Typography variant='h4'>{item.title}</Typography>
+													) : (
+														<Typography className='no-title' variant='h4'>
+															{t('pipNoTitleAdded')}
+														</Typography>
+													)}
+													{item?.timeframeStartDate && item?.timeframeEndDate ? (
+														<Box className='feedback-date-range'>
+															{item?.timeframeStartDate && item?.timeframeEndDate ? (
+																<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-field' : ''}>
+																	{item.isTimeFrameAlert && (
+																		<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
+																			<span className='alert-icon'>
+																				<AlertInfoIcon />
+																			</span>
+																		</Tooltip>
+																	)}
+																	<CalendarIcon />
+																	{getMonthDateYear(item?.timeframeStartDate)} -{' '}
+																	{getMonthDateYear(item?.timeframeEndDate)}
+																</Typography>
+															) : (
+																<></>
+															)}
 
-														{item.timeFrameChangedCount === 1 ||
-															(item.timeFrameChangedCount > 1 && (
-																<Tooltip
-																	classes={{ popper: 'timeframe-tooltip' }}
-																	title={
-																		<>
-																			{t('Timeframe extended on:')}
-																			<List>
-																				{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
-																					<>
-																						<ListItem>
-																							<span>
-																								{extendedDate?.createdOn
-																									? getDateMonthTime(extendedDate?.createdOn)
-																									: ''}
-																							</span>
-																							<span>
-																								{extendedDate?.extendTimeframeStartDate &&
-																								extendedDate?.extendTimeframeEndDate ? (
-																									`${getMonthDateYearTime(
-																										extendedDate?.extendTimeframeStartDate
-																									)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
-																								) : (
-																									<></>
-																								)}
-																							</span>
-																							<span>{extendedDate?.performanceImprovementPlanReasonName}</span>
-																						</ListItem>
-																					</>
-																				))}
-																				{/* <ListItem>
+															{item.timeFrameChangedCount === 1 ||
+																(item.timeFrameChangedCount > 1 && (
+																	<Tooltip
+																		classes={{ popper: 'timeframe-tooltip' }}
+																		title={
+																			<>
+																				{t('Timeframe extended on:')}
+																				<List>
+																					{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
+																						<>
+																							<ListItem>
+																								<span>
+																									{extendedDate?.createdOn
+																										? getDateMonthTime(extendedDate?.createdOn)
+																										: ''}
+																								</span>
+																								<span>
+																									{extendedDate?.extendTimeframeStartDate &&
+																									extendedDate?.extendTimeframeEndDate ? (
+																										`${getMonthDateYearTime(
+																											extendedDate?.extendTimeframeStartDate
+																										)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
+																									) : (
+																										<></>
+																									)}
+																								</span>
+																								<span>{extendedDate?.performanceImprovementPlanReasonName}</span>
+																							</ListItem>
+																						</>
+																					))}
+																					{/* <ListItem>
 																		<span>30 May</span>
 																		<span>May 30, 2024 - May 30, 2024</span>
 																		<span>Extended</span>
 																	</ListItem> */}
-																			</List>
-																		</>
-																	}
-																	arrow
-																>
-																	<Chip
-																		className='grey-chip'
-																		label={
-																			item.timeFrameChangedCount === 1
-																				? 'Timeframe changed'
-																				: item.timeFrameChangedCount > 1
-																				? 'Extended: ' + getMonthDateYearTime(item.extendTimeframeEndDate)
-																				: ''
+																				</List>
+																			</>
 																		}
-																	/>
-																</Tooltip>
-															))}
-													</Box>
+																		arrow
+																	>
+																		<Chip
+																			className='grey-chip'
+																			label={
+																				item.timeFrameChangedCount === 1
+																					? 'Timeframe changed'
+																					: item.timeFrameChangedCount > 1
+																					? 'Extended: ' + getMonthDateYearTime(item.extendTimeframeEndDate)
+																					: ''
+																			}
+																		/>
+																	</Tooltip>
+																))}
+														</Box>
+													) : (
+														<Box className='feedback-date-range'>
+															<Typography variant='h6'>{t('pipNoTimeframeSet')}</Typography>
+														</Box>
+													)}
 												</ListItem>
 											</List>
 										</Box>
@@ -184,10 +199,12 @@ export const FeedbackBlock = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='pip-card-footer-right'>
-												{item.commentCount > 0 && <OKRButton icon={<CommentIcon />} text={item.commentCount} />}
-												{item.attachmentCount > 0 && (
-													<OKRButton icon={<AttachmentIcon />} text={item.attachmentCount} />
-												)}
+												<OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} title={t('totalComments')} />
+												<OKRButton
+													icon={<AttachmentIcon />}
+													text={item.attachmentCount || '0'}
+													title={t('attachedFiles')}
+												/>
 											</Box>
 										</Box>
 									</Box>

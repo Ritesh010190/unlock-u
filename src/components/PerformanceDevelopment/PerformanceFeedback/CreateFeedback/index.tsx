@@ -7,10 +7,19 @@ import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { postFeedback, putFeedback, reloadFeedbackList } from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const CreateFeedback: React.FC<any> = (props: any) => {
 	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [isCategoryVisible, setIsCategoryVisible] = useState<boolean>(false);
+	const [isTimeFrameVisible, setIsTimeFrameVisible] = useState<boolean>(false);
+	const [isTimeFrameRequired, setIsTimeFrameRequired] = useState<boolean>(false);
+	const [isCreateTimeframe, setIsCreateTimeframe] = useState<boolean>(true);
+	const [validationCheck, setValidationCheck] = useState<any>({});
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const moment = extendMoment(Moment);
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -28,7 +37,6 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [feedbackFormDetails, setFeedbackFormDetails] = useState<any>(defaultFeedbackFormDetails);
 	useEffect(() => {
 		if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
-			console.log(openCreatePipForm);
 			let formData: any = { ...openCreatePipForm.feedbackFormEditDetails };
 			formData.timeFrame = {
 				start: openCreatePipForm.feedbackFormEditDetails.timeframeStartDate,
@@ -63,6 +71,24 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				name: openCreatePipForm.feedbackFormEditDetails.feedbackCategory,
 				feedbackCategoryId: openCreatePipForm.feedbackFormEditDetails.feedbackCategoryId,
 			};
+			if (
+				openCreatePipForm.feedbackFormEditDetails.timeframeStartDate &&
+				openCreatePipForm.feedbackFormEditDetails.timeframeEndDate
+			) {
+				const range = moment().range(
+					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate),
+					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate)
+				);
+				setSelectedDateRange(range);
+			}
+			if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse) {
+				setIsTimeFrameVisible(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeVisible);
+				setIsTimeFrameRequired(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeRequired);
+				setIsCreateTimeframe(
+					openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isCreateTimeframe || false
+				);
+			}
+			setIsCategoryVisible(true);
 			setFeedbackFormDetails(formData);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -72,10 +98,30 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		event.preventDefault();
 
 		if (type === 'save') {
+			let errorList: any = {};
+			if (!feedbackFormDetails.nomineeId) {
+				errorList.nomineeId = 'Search and select nominee';
+			}
+			if (!feedbackFormDetails.feedbackType?.feedbackTypeId) {
+				errorList.feedbackType = 'Please select type';
+			}
+			if (!feedbackFormDetails.title) {
+				errorList.title = 'Please enter title';
+			}
+			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId) {
+				errorList.feedbackCategory = 'Please select category';
+			}
+			if (!feedbackFormDetails.timeFrame?.start?._d) {
+				errorList.timeFrame = 'Please select timeframe';
+			}
+			setValidationCheck(errorList);
+			if (Object.keys(errorList).length > 0) {
+				return false;
+			}
 			let postData: any = {
 				nomineeId: feedbackFormDetails.nomineeId,
 				feedbackTypeId: feedbackFormDetails.feedbackType?.feedbackTypeId,
-				feedbackCategoryId: feedbackFormDetails.feedbackCategory?.feedbackCategoryId,
+				feedbackCategoryId: feedbackFormDetails.feedbackCategory?.feedbackCategoryId || 0,
 				title: feedbackFormDetails.title,
 				summary: feedbackFormDetails.summary,
 				timeframeStartDate: feedbackFormDetails?.timeFrame?.start?._d
@@ -85,6 +131,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.end?._d)
 					: '',
 				reviewerIds: [],
+				documents: feedbackFormDetails.documents,
 			};
 			if (feedbackFormDetails?.performanceImprovementPlanReviewDates.length > 0) {
 				postData.reviewerIds = feedbackFormDetails?.performanceImprovementPlanReviewDates[0].reviewerIds;
@@ -124,6 +171,13 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 
 	const updateFeedbackFormDetails = (keyName: string, value: any) => {
 		try {
+			let errorObject: any = {};
+			if (keyName === 'feedbackType') {
+				errorObject = { feedbackCategory: '', timeFrame: '' };
+			} else if (keyName === 'feedbackCategory') {
+				errorObject = { timeFrame: '' };
+			}
+			setValidationCheck({ ...validationCheck, [keyName]: '', ...errorObject });
 			if (keyName === 'nomineeId') {
 				const nomineeDetails = {
 					nomineeId: value ? value[0]?.employeeId : Enums.ZERO,
@@ -172,6 +226,19 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 						feedbackFormDetails={feedbackFormDetails}
 						updateFeedbackFormDetails={updateFeedbackFormDetails}
 						feedbackFormType={openCreatePipForm.type}
+						isCategoryVisible={isCategoryVisible}
+						setIsCategoryVisible={setIsCategoryVisible}
+						isTimeFrameVisible={isTimeFrameVisible}
+						setIsTimeFrameVisible={setIsTimeFrameVisible}
+						setFeedbackFormDetails={setFeedbackFormDetails}
+						isTimeFrameRequired={isTimeFrameRequired}
+						setIsTimeFrameRequired={setIsTimeFrameRequired}
+						isCreateTimeframe={isCreateTimeframe}
+						setIsCreateTimeframe={setIsCreateTimeframe}
+						validationCheck={validationCheck}
+						setValidationCheck={setValidationCheck}
+						selectedDateRange={selectedDateRange}
+						setSelectedDateRange={setSelectedDateRange}
 					/>
 				</Box>
 			}

@@ -162,9 +162,8 @@ export const ViewFeedback = (props: any) => {
 							handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
 						}
 					/>
-					{(feedbackDetails?.feedbackReviewerResponse?.find(
-						(rec: any) => rec?.reviewerId === userDetails?.employeeId
-					) ||
+					{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+					(feedbackDetails?.feedbackReviewerResponse?.find((rec: any) => rec?.reviewerId === userDetails?.employeeId) ||
 						isUserHaveFeedbackEditPermission()) &&
 					(feedbackDetails?.feedbackStatusId === Enums.FOUR || feedbackDetails?.feedbackStatusId === Enums.FIVE) ? (
 						<OKRButton
@@ -185,7 +184,8 @@ export const ViewFeedback = (props: any) => {
 					) : (
 						<></>
 					)}
-					{isUserHaveFeedbackEditPermission() || userDetails?.employeeId === feedbackItem?.createdBy ? (
+					{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+					(isUserHaveFeedbackEditPermission() || userDetails?.employeeId === feedbackItem?.createdBy) ? (
 						<PopperMenu
 							className={'user-menu-btn'}
 							anchorEl={anchorEl}

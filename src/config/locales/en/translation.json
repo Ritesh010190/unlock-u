@@ -1828,7 +1828,6 @@
 	"reviewDates":"Review Dates",
 	"detailsText":"Details",
 	"areaOfImprovements":"Areas of Improvements",
-	"expectationsAndPlan":"Type the expectations and plan",
 	"ratingLabel":"Rating",
 	"finalRatingComment":"Final Rating Comment",
 	"isCommentsMandatory":"is comments mandatory",
@@ -1875,5 +1874,8 @@
 	"totalComments":"Total comments",
 	"attachedFiles":"Attached files",
 	"PipListDateRangeText":"View plans where timeline falls in the selected date range",
-	"noRecordPip":"No records match the selected criteria. You may want to try any other criteria to view data."
+	"noRecordPip":"No records match the selected criteria. You may want to try any other criteria to view data.",
+	"pipNoTitleAdded": "(No title added)",
+	"pipNoTimeframeSet":"(No timeline set)",
+	"areaOfImprovementPlaceholder":"Add the output or improvements the Nominee is expected to showcase. Add a plan to of improvement here."
 }

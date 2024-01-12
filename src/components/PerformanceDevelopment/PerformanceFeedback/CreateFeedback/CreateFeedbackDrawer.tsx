@@ -20,14 +20,31 @@ import {
 	getPIPNomineeSearch,
 } from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
-import { getUserDetails } from '../../../../config/utils';
+import { formatFeedbackDate, getMonthDateYearTime, getUserDetails } from '../../../../config/utils';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import _ from 'lodash';
 import { ReviewDates } from '../../PerformanceImprovementPlan/CreatePip/ReviewDates';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
-	const { feedbackFormDetails, feedbackFormType, updateFeedbackFormDetails } = props;
+	const {
+		feedbackFormDetails,
+		feedbackFormType,
+		updateFeedbackFormDetails,
+		isCategoryVisible,
+		setIsCategoryVisible,
+		isTimeFrameVisible,
+		setIsTimeFrameVisible,
+		setFeedbackFormDetails,
+		isTimeFrameRequired,
+		setIsTimeFrameRequired,
+		isCreateTimeframe,
+		setIsCreateTimeframe,
+		setValidationCheck,
+		validationCheck,
+		selectedDateRange,
+		setSelectedDateRange,
+	} = props;
 	const { t } = useTranslation();
 
 	const minDateValue = new Date();
@@ -87,7 +104,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	};
 	const handleUserSelectionClick = async (value: any) => {
 		try {
-			console.log(value);
 			if (value && value.length > Enums.ZERO) {
 				updateFeedbackFormDetails('nomineeId', value);
 			} else {
@@ -105,7 +121,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			// console.log(allReviewersListValue);
 			let list = entityList && entityList?.length ? [...entityList] : [];
 			if (list && list.length > 0) {
 				setFeedbackTypesOptions(list);
@@ -119,7 +134,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackCategoryData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			// console.log(allReviewersListValue);
 			let list = entityList && entityList?.length ? [...entityList] : [];
 			if (list && list.length > 0) {
 				setCategoriesOptions(list);
@@ -130,12 +144,24 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	};
 
 	const handleTypeSelection = async (feedbackData: any) => {
-		updateFeedbackFormDetails('feedbackType', feedbackData);
-		getCategories(feedbackData.feedbackTypeId);
+		if (feedbackData && feedbackData.isCategoryRequired) {
+			getCategories(feedbackData.feedbackTypeId);
+			setIsCategoryVisible(true);
+			updateFeedbackFormDetails('feedbackType', feedbackData);
+		} else {
+			setIsCategoryVisible(false);
+			setFeedbackFormDetails({ ...feedbackFormDetails, ...{ feedbackCategory: null, feedbackType: feedbackData } });
+		}
 	};
 
 	const handleCategorySelection = async (feedbackData: any) => {
 		updateFeedbackFormDetails('feedbackCategory', feedbackData);
+		if (!(feedbackData && feedbackData.isTimeframeVisible)) {
+			updateFeedbackFormDetails('timeFrame', null);
+		}
+		setIsTimeFrameVisible(feedbackData.isTimeframeVisible || false);
+		setIsTimeFrameRequired(feedbackData.isTimeframeRequired || false);
+		setIsCreateTimeframe(feedbackData.isCreateTimeframe || false);
 	};
 
 	const handleInputThrottled = (value: any, key: string) => {
@@ -150,45 +176,46 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		<Box className='drawer-content-panel create-feedback-drawer'>
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
 				<Box className='drawer-form-fields'>
-					<Box className='drawer-input-field helperText-bottom'>
-						<MultiSelect
-							id='pip_nominee_dropdown'
-							selectedOptions={feedbackFormDetails?.nomineeDetails || null}
-							optionsList={reportingToOptions}
-							onSelectOption={(value: any) => handleUserSelectionClick(value)}
-							disabled={
-								feedbackFormType !== 'Add' && feedbackFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
-							}
-							isMulti={true}
-							customFilter={() => {}}
-							placeHolder={t('searchColleagueToNominate')}
-							noOptionsMessage={<NoSearchRecord />}
-							showNoOptions={emptyRecords.reportingTo === true}
-							fetchAsyncData={true}
-							isSingleSelection={true}
-							performSearch={searchReportingTo}
-							closeMenuOnSelect={true}
-							labelTemplate={'avatarLabel'}
-							selectClassName={'select-search-dropdown select-search-icon feedback-search-field '}
-							selectClassNamePrefix={'react-select'}
-							error={Boolean(feedbackFormDetails?.nomineeError)}
-							helperText={
-								Boolean(feedbackFormDetails?.nomineeError) && (
-									<Fragment>
-										<ErrorIcon />
-										{feedbackFormDetails?.nomineeError || ''}
-									</Fragment>
-								)
-							}
-							// hideLoggedIn={true}
-							// loggedInUserIds={allReviewersList}
-							allReviewersList={allReviewersList}
-						/>
+					<Box className='drawer-input-field' id='feedback_nominee_container'>
+						<Box className='helperText-bottom'>
+							<MultiSelect
+								id='pip_nominee_dropdown'
+								selectedOptions={feedbackFormDetails?.nomineeDetails || null}
+								optionsList={reportingToOptions}
+								onSelectOption={(value: any) => handleUserSelectionClick(value)}
+								disabled={
+									feedbackFormType !== 'Add' && feedbackFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+								}
+								isMulti={true}
+								customFilter={() => {}}
+								placeHolder={t('searchColleagueToNominate')}
+								noOptionsMessage={<NoSearchRecord />}
+								showNoOptions={emptyRecords.reportingTo === true}
+								fetchAsyncData={true}
+								isSingleSelection={true}
+								performSearch={searchReportingTo}
+								closeMenuOnSelect={true}
+								labelTemplate={'avatarLabel'}
+								selectClassName={'select-search-dropdown select-search-icon feedback-search-field '}
+								selectClassNamePrefix={'react-select'}
+								error={Boolean(validationCheck?.nomineeId)}
+								helperText={
+									Boolean(validationCheck?.nomineeId) && (
+										<Fragment>
+											<ErrorIcon /> {validationCheck?.nomineeId || ''}
+										</Fragment>
+									)
+								}
+								// hideLoggedIn={true}
+								// loggedInUserIds={allReviewersList}
+								allReviewersList={allReviewersList}
+							/>
+						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-form-fields-group'>
 							<Box className='drawer-input-field drawer-input-field-col2'>
-								<Box className='helperText-bottom'>
+								<Box className='helperText-bottom' id='feedback-type'>
 									<FormLabel id='scale-type' component='legend'>
 										<ScaleType />
 										{t('typeLabel')}
@@ -199,9 +226,16 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 										setSelectedValue={handleTypeSelection}
 										selectedValue={feedbackFormDetails.feedbackType}
 									/>
+									{Boolean(validationCheck?.feedbackType) && (
+										<Typography className='error-field'>
+											<ErrorIcon /> {validationCheck?.feedbackType || ''}
+										</Typography>
+									)}
 								</Box>
-								{feedbackFormDetails?.feedbackType && feedbackFormDetails?.feedbackType?.feedbackTypeId ? (
-									<Box className='helperText-bottom'>
+								{feedbackFormDetails?.feedbackType &&
+								feedbackFormDetails?.feedbackType?.feedbackTypeId &&
+								isCategoryVisible ? (
+									<Box className='helperText-bottom' id='feedback-category'>
 										<FormLabel id='scale-type' component='legend'>
 											<CategoryIcon />
 											{t('categoryLevel')}
@@ -212,54 +246,94 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 											setSelectedValue={handleCategorySelection}
 											selectedValue={feedbackFormDetails.feedbackCategory}
 										/>
-										<Typography variant='h6' className='input-label-pad'>
+										{Boolean(validationCheck?.feedbackCategory) && (
+											<Typography className='error-field'>
+												<ErrorIcon /> {validationCheck?.feedbackCategory || ''}
+											</Typography>
+										)}
+										{/* <Typography variant='h6' className='input-label-pad'>
 											25 days review period
-										</Typography>
+										</Typography> */}
 									</Box>
 								) : (
 									<></>
 								)}
 							</Box>
-							<Box className='drawer-input-field drawer-input-field-col2'>
-								<Box className='helperText-bottom'>
-									<FormLabel id='pip-timeframe' component='legend'>
-										<CalendarIcon />
-										{t('timeFrameText')}
-										<i style={{ color: 'red' }}>*</i>
-									</FormLabel>
-									<Box className='range-selector-calender'>
-										<ReactDateRangePicker
-											type={'ContributorList'}
-											selectedCycleDetails={{}}
-											startDateValue={feedbackFormDetails?.timeFrame?.start || null}
-											endDateValue={feedbackFormDetails?.timeFrame?.end || null}
-											minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-											maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-											handleDateSelection={(
-												range: any,
-												start: any,
-												end: any,
-												selectionType: any,
-												isCycleChanged: any
-											) => {
-												updateFeedbackFormDetails('timeFrame', range);
-											}}
-											isDateRangeTextFieldVisible={true}
-											isOnlyDueDateVisible={false}
-											allCycleDetails={[]}
-											isCycleVisible={false}
-											isEndOfMonthVisible={false}
-											numberOfCalendars={Enums.TWO}
-											selectionType={'range'}
-											selectedDateRange={feedbackFormDetails?.timeFrame || null}
-											setSelectedDateRange={(range: any) => {
-												updateFeedbackFormDetails('timeFrame', range);
-											}}
-											placeholderText={t('selectedDateRange')}
-										/>
+							{isTimeFrameVisible && (
+								<Box className='drawer-input-field drawer-input-field-col2'>
+									<Box className='helperText-bottom'>
+										<FormLabel id='pip-timeframe' component='legend'>
+											<CalendarIcon />
+											{t('timeFrameText')}
+											{isTimeFrameRequired && <i style={{ color: 'red' }}>*</i>}
+										</FormLabel>
+										<Box className='range-selector-calender'>
+											<ReactDateRangePicker
+												type={'ContributorList'}
+												selectedCycleDetails={{}}
+												startDateValue={feedbackFormDetails?.timeFrame?.start || null}
+												endDateValue={feedbackFormDetails?.timeFrame?.end || null}
+												minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+												maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+												handleDateSelection={(
+													range: any,
+													start: any,
+													end: any,
+													selectionType: any,
+													isCycleChanged: any
+												) => {
+													if (isCreateTimeframe) {
+														let date: any = {
+															start: range,
+															end: {
+																_d: '',
+															},
+														};
+														var someDate = new Date(range._d);
+														var numberOfDaysToAdd = feedbackFormDetails.feedbackCategory?.timeframeDurationInDays || 10;
+														var result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
+														date.end._d = result;
+														updateFeedbackFormDetails('timeFrame', date);
+														setSelectedDateRange(date);
+													} else {
+														updateFeedbackFormDetails('timeFrame', range);
+														setSelectedDateRange(range);
+													}
+												}}
+												isDateRangeTextFieldVisible={true}
+												isOnlyDueDateVisible={false}
+												allCycleDetails={[]}
+												isCycleVisible={false}
+												isEndOfMonthVisible={false}
+												numberOfCalendars={isCreateTimeframe ? Enums.ONE : Enums.TWO}
+												selectionType={isCreateTimeframe ? 'single' : 'range'}
+												selectedDateRange={
+													isCreateTimeframe ? selectedDateRange?.start || null : selectedDateRange || null
+												}
+												setSelectedDateRange={(range: any) => {
+													updateFeedbackFormDetails('timeFrame', range);
+												}}
+												placeholderText={t('selectedDateRange')}
+											/>
+											{isCreateTimeframe && feedbackFormDetails?.timeFrame?.end ? (
+												<>{getMonthDateYearTime(feedbackFormDetails?.timeFrame?.end?._d)}</>
+											) : (
+												''
+											)}
+										</Box>
+										{/* {feedbackFormDetails?.feedbackCategory?.timeframeDurationInDays ? (
+											<>{feedbackFormDetails.feedbackCategory?.timeframeDurationInDays} days duration</>
+										) : (
+											''
+										)} */}
+										{Boolean(validationCheck?.timeFrame) && (
+											<Typography className='error-field'>
+												<ErrorIcon /> {validationCheck?.timeFrame || ''}
+											</Typography>
+										)}
 									</Box>
 								</Box>
-							</Box>
+							)}
 							<Box className='drawer-input-field'>
 								<TextField
 									fullWidth
@@ -286,6 +360,14 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									name={'title'}
 									value={feedbackFormDetails.title}
 									onChange={(e: any) => handleInputThrottled(e.target.value, 'title')}
+									helperText={
+										Boolean(validationCheck?.title) && (
+											<Fragment>
+												<ErrorIcon />
+												{validationCheck?.title || ''}
+											</Fragment>
+										)
+									}
 								/>
 								<Typography variant='h6' className='input-label-pad'>
 									{50 - feedbackFormDetails.title.length} {t('charactersRemaining')}
@@ -321,7 +403,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 								<FormLabel id='pip-review-dates' component='legend'>
 									<ReviewersIcon />
 									{t('reviewersLabel')}
-									<i style={{ color: 'red' }}>*</i>
 								</FormLabel>
 								<ReviewDates
 									t={t}

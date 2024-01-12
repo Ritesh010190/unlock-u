@@ -21,6 +21,8 @@ import { LinkToFeedbackDropdown } from '../../Common/LinkToFeedbackDropdown';
 import { ReviewDates } from './ReviewDates';
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const PipDetails = (props: any) => {
 	const {
@@ -32,17 +34,22 @@ export const PipDetails = (props: any) => {
 		setSelectedDateRange,
 		isExtendTimeFrameClicked,
 		scrollTo,
+		loader,
 		setLoader,
 		timeFrameChangeReasonTypes,
 		checkPipNomineeExistApiCall,
 		getNomineeFeedbackList,
 		selectedNomineeFeedbackList,
 		showMsg,
+		setIsFormEdited,
+		isFormCleared,
+		setIsFormCleared,
 	} = props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
+	const moment = extendMoment(Moment);
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 120);
 	const maxDateValue = new Date();
@@ -130,6 +137,10 @@ export const PipDetails = (props: any) => {
 					? pipFormDetails?.historyExtendTimeframe
 					: [],
 		};
+		if (historyTimeframeStartDate && historyTimeframeEndDate) {
+			const range = moment().range(new Date(historyTimeframeStartDate), new Date(historyTimeframeEndDate));
+			setSelectedDateRange(range);
+		}
 		updatePipFormDetails('timeFrameDates', {
 			...extendedTimeFrameData,
 			timeframeStartDate: historyTimeframeStartDate,
@@ -544,6 +555,9 @@ export const PipDetails = (props: any) => {
 							minDateValue={minDateValue}
 							maxDateValue={maxDateValue}
 							showMsg={showMsg}
+							setIsFormEdited={setIsFormEdited}
+							isFormCleared={isFormCleared}
+							setIsFormCleared={setIsFormCleared}
 						/>
 
 						<Box className='pip-reviewers-notes'>
@@ -559,7 +573,14 @@ export const PipDetails = (props: any) => {
 							pipFormDetails={pipFormDetails}
 							handleFeedbackSelection={handleFeedbackSelection}
 						/>
-						<UploadDocuments {...props} />
+						<UploadDocuments
+							loader={loader}
+							setLoader={setLoader}
+							updatePipFormDetails={updatePipFormDetails}
+							pipFormDetails={pipFormDetails}
+							isFormCleared={isFormCleared}
+							setIsFormCleared={setIsFormCleared}
+						/>
 					</Box>
 				</Box>
 			</Box>

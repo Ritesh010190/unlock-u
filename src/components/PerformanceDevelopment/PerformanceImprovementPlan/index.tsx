@@ -6,7 +6,13 @@ import { CreatePip } from './CreatePip';
 import { ViewPip } from './ViewPip';
 import { PipMyList } from './PipMyList';
 import { OKRButton } from '../../Common/OKRButton';
-import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	checkUnSavePopUpVisible,
+	formatFeedbackDate,
+	formatOneOnOneRequestDate,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
@@ -34,6 +40,9 @@ import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import { fetchGlobalTaskPending, getAllGlobalTask } from '../../../action/globalTask';
+import { setPipFiltersList } from '../../../action/performanceImprovementPlan';
+import { pipFiltersLabels } from '../../../config/constant';
 
 export const PerformanceImprovementPlan = (props: any) => {
 	const { loader, setLoader } = props;
@@ -98,7 +107,42 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [timeFrameChangeReasonTypes, settimeFrameChangeReasonTypes] = useState<any[]>([]);
 	const [selectedNomineeFeedbackList, setSelectedNomineeFeedbackList] = useState<any[]>([]);
+	const [newAddedPip, setNewAddedPip] = useState<any>(null);
+	const [isFormCleared, setIsFormCleared] = useState<boolean>(false);
 
+	const { statusFilterList, pipFiltersList } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
+	useEffect(() => {
+		if (statusFilterList) {
+			if (pipFiltersList && pipFiltersList.length > 0) {
+				const selectedCycleIndex = pipFiltersList.findIndex(
+					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
+				);
+				if (
+					selectedCycleIndex &&
+					pipFiltersList[selectedCycleIndex] &&
+					pipFiltersList[selectedCycleIndex].values.length === 0
+				) {
+					let pipFiltersListCopy: any[] = Object.assign([], pipFiltersList);
+					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
+					dispatch(setPipFiltersList(pipFiltersListCopy));
+				}
+			} else {
+				let pipFiltersListCopy: any[] = Object.assign([], pipFiltersLabels);
+				const selectedCycleIndex = pipFiltersListCopy.findIndex(
+					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
+				);
+				if (
+					selectedCycleIndex &&
+					pipFiltersListCopy[selectedCycleIndex] &&
+					pipFiltersListCopy[selectedCycleIndex].values.length === 0
+				) {
+					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
+					dispatch(setPipFiltersList(pipFiltersListCopy));
+				}
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [statusFilterList]);
 	useEffect(() => {
 		getResolveStatusAPICall();
 		getTimeFrameReasonAPICall();
@@ -153,6 +197,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const calenderDiv = document.getElementsByClassName('calender-control-popover');
 		const searchUserInner = document.getElementsByClassName('search-user-inner');
 		const reviewersDetailsPopover = document.getElementsByClassName('reviewers-details-popover');
+		const customSnackbarError = document.getElementsByClassName('custom-snackbar-error');
+
 		if (event?.target?.download) {
 			//
 		} else {
@@ -168,7 +214,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!taskLinkTextPopup &&
 				!calenderDiv.length &&
 				!searchUserInner.length &&
-				!reviewersDetailsPopover.length
+				!reviewersDetailsPopover.length &&
+				!customSnackbarError.length
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0) {
@@ -303,7 +350,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				return { isExist: !Boolean(response.data?.entity), message: messages };
+				const msg = `<span>
+				${messages.toString()}
+				<br />
+				Do you still want to add one more?
+			</span>`;
+				return { isExist: !Boolean(response.data?.entity), message: msg };
 			} else {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
@@ -527,7 +579,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 		try {
 			setLoader(true);
 			if (pipFormDetails) {
-				let updatedPipFormDetails = pipFormDetails ? { ...pipFormDetails } : {};
+				let updatedPipFormDetails = pipFormDetails
+					? {
+							...pipFormDetails,
+							timeframeStartDate: pipFormDetails?.timeframeStartDate || null,
+							timeframeEndDate: pipFormDetails?.timeframeEndDate || null,
+					  }
+					: {};
 				delete updatedPipFormDetails.nomineeError;
 				delete updatedPipFormDetails.titleError;
 				delete updatedPipFormDetails.summaryError;
@@ -596,14 +654,22 @@ export const PerformanceImprovementPlan = (props: any) => {
 					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`
 					// );
 					if (status === Enums.ONE && response?.data?.entity) {
-						const pipItem: any = await getPIPViewDetails(response?.data?.entity);
+						const pipItem: any = await getPIPViewDetails(response?.data?.entity?.performanceImprovementPlanId);
 						handleEditPip({}, pipItem, formType, false);
-						const { messageList } = response?.data || {};
-						const keys = messageList ? Object.keys(messageList) : [];
-						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						getTaskDetailsForDraftSave();
+						// const { messageList } = response?.data || {};
+						// const keys = messageList ? Object.keys(messageList) : [];
+						// const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 						showMsg('success', 'Draft saved successfully');
 						setIsFormEdited(false);
 					} else {
+						if (formType === 'Add') {
+							setNewAddedPip(response?.data?.entity || null);
+						} else if (formType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
+							setNewAddedPip(response?.data?.entity || null);
+						} else {
+							setNewAddedPip(null);
+						}
 						setPIPFormDetails(defaultPIPFormDetails);
 						setLoader(false);
 						handleBackToListClick(formType);
@@ -659,9 +725,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 					open: true,
 					event: null,
 					type: 'ClearForm',
-					message: t('Clear Form? <br />This will reset four form and cannot be undone.'),
+					message: t('Clear Form? <br />This will reset form and cannot be undone.'),
 				});
 			} else {
+				setIsFormCleared(true);
+				setSelectedDateRange(null);
 				setPIPFormDetails(defaultPIPFormDetails);
 			}
 		} catch (error) {
@@ -672,8 +740,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps?.type === 'ClearForm') {
+				setSelectedDateRange(null);
 				setPIPFormDetails(defaultPIPFormDetails);
 				setIsFormEdited(false);
+				setIsFormCleared(true);
 			} else if (modalProps?.type === 'UnSaveChanges') {
 				if (modalProps?.event) {
 					setPIPFormDetails(defaultPIPFormDetails);
@@ -848,33 +918,67 @@ export const PerformanceImprovementPlan = (props: any) => {
 					if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
 						loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
 					} else {
-						setPerformanceOthersImprovementList(entityList || []);
+						let finalList = entityList || [];
+						if (newAddedPip) {
+							finalList = [{ ...newAddedPip, isHighlighted: true }, ...finalList];
+						}
+						setPerformanceOthersImprovementList(finalList);
 						setOtherPagingInfo(pageInfo);
 						setLoader(false);
+						setTimeout(() => {
+							setNewAddedPip(null);
+						}, 5000);
 					}
 				} else {
-					setPerformanceOthersImprovementList([]);
+					let finalList: any[] = [];
+					if (newAddedPip) {
+						finalList = [{ ...newAddedPip, isHighlighted: true }];
+					}
+					setPerformanceOthersImprovementList(finalList);
 					setLoader(false);
+					setTimeout(() => {
+						setNewAddedPip(null);
+					}, 5000);
 				}
 			} else {
-				setPerformanceOthersImprovementList([]);
+				let finalList: any[] = [];
+				if (newAddedPip) {
+					finalList = [{ ...newAddedPip, isHighlighted: true }];
+				}
+				setPerformanceOthersImprovementList(finalList);
 				loaded = false;
 				setLoader(false);
+				setTimeout(() => {
+					setNewAddedPip(null);
+				}, 5000);
 			}
 			setNoRecords(!hasData);
 		} catch (error) {
-			setPerformanceOthersImprovementList([]);
+			let finalList: any[] = [];
+			if (newAddedPip) {
+				finalList = [{ ...newAddedPip, isHighlighted: true }];
+			}
+			setPerformanceOthersImprovementList(finalList);
 			setPerformanceImprovementList([]);
 			setLoader(false);
+			setTimeout(() => {
+				setNewAddedPip(null);
+			}, 5000);
 		}
 	};
 
-	const handlePIPItemClick = (event: any, pipItem: any) => {
+	const handlePIPItemClick = async (event: any, pipItem: any) => {
 		try {
-			setOpenViewPipForm({
-				open: true,
-				pipItem,
-			});
+			if (pipItem?.performanceImprovementPlanStatusId === Enums.ONE) {
+				setLoader(true);
+				const pipItemDetails: any = await getPIPViewDetails(pipItem?.performanceImprovementPlanId);
+				handleEditPip({}, pipItemDetails, 'Edit', false);
+			} else {
+				setOpenViewPipForm({
+					open: true,
+					pipItem,
+				});
+			}
 		} catch (error) {
 			console.error(error);
 		}
@@ -987,6 +1091,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				const response: any = await dispatch(deletePIPPlan(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					handleBackToListClick(pipFormType);
+					showMsg('success', `Performance Improvement Plan deleted successfully`);
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
@@ -1096,6 +1201,57 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 
 	console.log(openCreatePipForm?.pipFormEditDetails, pipFormDetails?.performanceImprovementPlanStatusId);
+	// =============================================================
+	const getTaskDetailsForDraftSave = () => {
+		dispatch(fetchGlobalTaskPending());
+		fetchGlobalTask(Enums.ZERO);
+		// getRecentSearchesList();
+	};
+	const fetchGlobalTask = async (pageIndex: number) => {
+		setLoader(true);
+		let dateData = {};
+		if (selectedFilterDateRange) {
+			const startDate = selectedFilterDateRange?.start?._d || new Date();
+			const endDate = selectedFilterDateRange?.end?._d || new Date();
+			dateData = {
+				startDate: formatOneOnOneRequestDate(startDate),
+				endDate: formatOneOnOneRequestDate(endDate),
+			};
+		}
+		// console.log('PIP-TASK-DETAILS === pipFormDetails', pipFormDetails);
+		const defaultTaskListRequest = {
+			isMyTask: true,
+			isCompleted: false,
+			pageSize: Enums.MAX_USER_SIZE,
+			pageIndex: Enums.ONE,
+			order: '',
+			sortingText: '',
+			finder: [],
+			taskFilter: {
+				dueDate: [],
+				taskType: [],
+				priority: [],
+			},
+			startDate: null,
+			endDate: null,
+			taskGroupById: Enums.ZERO,
+			taskGroupByType: Enums.ZERO,
+			moduleId: Enums.FIVE,
+			employeeId: Enums.ZERO,
+			moduleItemKeyId: Enums.ZERO,
+		};
+		const data = {
+			...defaultTaskListRequest,
+			moduleItemKeyId: pipFormDetails?.performanceImprovementPlanId || Enums.ZERO,
+			employeeId: userDetails?.employeeId || Enums.ZERO,
+			// employeeId: pipFormDetails?.nomineeDetails?.employeeId || pipFormDetails?.nomineeId || getEmployeeId(Enums.ONE),
+			pageIndex: pageIndex + 1,
+			isMyTask: true,
+			...dateData,
+		};
+		// setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
+	};
 
 	return (
 		<>
@@ -1183,20 +1339,25 @@ export const PerformanceImprovementPlan = (props: any) => {
 										))}
 								</Box>
 								<Box className='pip-header-right'>
-									<CommonFilters
-										{...props}
-										searchValue={searchValue}
-										setSearchValue={setSearchValue}
-										defaultFinalSettings={defaultFinalSettings}
-										finalFilterCondition={finalFilterCondition}
-										setFinalFilterCondition={applyFilter}
-										handleSearchText={handleSearchText}
-										setSelectedFilterDateRange={applyDateFilter}
-										selectedFilterDateRange={selectedFilterDateRange}
-										minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
-										maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
-										defaultLocalSettings={defaultFinalSettings}
-									/>
+									{(performanceImprovementList && performanceImprovementList.length > 0) ||
+									(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ? (
+										<CommonFilters
+											{...props}
+											searchValue={searchValue}
+											setSearchValue={setSearchValue}
+											defaultFinalSettings={defaultFinalSettings}
+											finalFilterCondition={finalFilterCondition}
+											setFinalFilterCondition={applyFilter}
+											handleSearchText={handleSearchText}
+											setSelectedFilterDateRange={applyDateFilter}
+											selectedFilterDateRange={selectedFilterDateRange}
+											minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+											maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+											defaultLocalSettings={defaultFinalSettings}
+										/>
+									) : (
+										<></>
+									)}
 									{isUserHavePIPPermission() ? (
 										<OKRButton
 											className='add-btn'
@@ -1238,6 +1399,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 										getNomineeFeedbackList={getNomineeFeedbackListAPICall}
 										selectedNomineeFeedbackList={selectedNomineeFeedbackList}
 										setIsFormEdited={setIsFormEdited}
+										isFormCleared={isFormCleared}
+										setIsFormCleared={setIsFormCleared}
 									/>
 								</div>
 							) : (
@@ -1358,6 +1521,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 							requestOneOnOneDrawer={requestOneOnOneDrawer}
 							setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
 							isDirect={1}
+							callingType={'PIP'}
 						/>
 					) : (
 						<></>

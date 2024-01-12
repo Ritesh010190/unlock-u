@@ -331,7 +331,8 @@ export const ViewPip = (props: any) => {
 								handleOneOnOneClick(event, 'ViewPip', pipDetails?.nomineeDetails?.employeeId)
 							}
 						/>
-						{(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
+						{pipDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
 						pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ? (
 							<>
 								<OKRButton
@@ -352,7 +353,11 @@ export const ViewPip = (props: any) => {
 						) : (
 							<></>
 						)}
-						{pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission() ? (
+						{pipDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						(pipDetails?.createdBy === userDetails?.employeeId || isUserHavePIPEditPermission()) &&
+						(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
+							pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ||
+							pipDetails?.performanceImprovementPlanStatusId === Enums.TWO) ? (
 							<PopperMenu
 								className={'user-menu-btn'}
 								anchorEl={anchorEl}
@@ -364,24 +369,18 @@ export const ViewPip = (props: any) => {
 								{...props}
 								children={
 									<>
-										{pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
-										pipDetails?.performanceImprovementPlanStatusId === Enums.ONE ||
-										pipDetails?.performanceImprovementPlanStatusId === Enums.TWO ? (
-											<ListItem
-												id='edit_pip_details'
-												onClick={(event: any) => {
-													handleClose();
-													handleEditPip(event, pipDetails, pipFormType, false);
-												}}
-											>
-												<ListItemAvatar>
-													<EditIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('editLabel')} />
-											</ListItem>
-										) : (
-											<></>
-										)}
+										<ListItem
+											id='edit_pip_details'
+											onClick={(event: any) => {
+												handleClose();
+												handleEditPip(event, pipDetails, pipFormType, false);
+											}}
+										>
+											<ListItemAvatar>
+												<EditIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('editLabel')} />
+										</ListItem>
 
 										<ListItem
 											id='delete_pip_details'
