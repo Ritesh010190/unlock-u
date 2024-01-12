@@ -146,7 +146,9 @@ export const PerformanceFeedback = (props: any) => {
 		// console.log('handleClickOutside ===> ', isFormEdited);
 		if (
 			ref.current &&
-			!ref.current?.contains(event.target) &&
+			(!ref.current?.contains(event.target) ||
+				event.target.id === 'back-btn' ||
+				event.target.id === 'open_pip_create_form') &&
 			// (!ref.current?.contains(event.target) ||
 			// 	!ref1.current?.contains(event.target) ||
 			// 	event.target.id === 'back-btn' ||
@@ -598,26 +600,26 @@ export const PerformanceFeedback = (props: any) => {
 					</Box>
 				)}
 				{openViewFeedbackForm?.open ? (
-					<Box className='pip-content-area'>
-						<ViewFeedback
-							feedbackFormType={'View'}
-							loader={loader}
-							setLoader={setLoader}
-							feedbackItem={openViewFeedbackForm?.feedbackItem || null}
-							backClicked={backClicked}
-							showMsg={showMsg}
-							handleOneOnOneClick={handleOneOnOneClick}
-							setIsFormEdited={setIsFormEdited}
-							userDetails={userDetails}
-							isUserHaveFeedbackEditPermission={isUserHaveFeedbackEditPermission}
-							isUserHavePIPPermission={isUserHavePIPPermission}
-							resolveStatusTypes={resolveStatusTypes}
-							handleDeleteFeedback={handleDeleteFeedback}
-							handleEditFeedback={handleEditFeedback}
-							ref={ref}
-							ref1={ref1}
-						/>
-					</Box>
+					<div ref={ref}>
+						<Box className='pip-content-area'>
+							<ViewFeedback
+								feedbackFormType={'View'}
+								loader={loader}
+								setLoader={setLoader}
+								feedbackItem={openViewFeedbackForm?.feedbackItem || null}
+								backClicked={backClicked}
+								showMsg={showMsg}
+								handleOneOnOneClick={handleOneOnOneClick}
+								setIsFormEdited={setIsFormEdited}
+								userDetails={userDetails}
+								isUserHaveFeedbackEditPermission={isUserHaveFeedbackEditPermission}
+								isUserHavePIPPermission={isUserHavePIPPermission}
+								resolveStatusTypes={resolveStatusTypes}
+								handleDeleteFeedback={handleDeleteFeedback}
+								handleEditFeedback={handleEditFeedback}
+							/>
+						</Box>
+					</div>
 				) : (
 					<></>
 				)}

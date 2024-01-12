@@ -25,6 +25,8 @@ import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import _ from 'lodash';
 import { ReviewDates } from '../../PerformanceImprovementPlan/CreatePip/ReviewDates';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -48,6 +50,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 
+	const moment = extendMoment(Moment);
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 120);
 	const maxDateValue = new Date();
@@ -151,7 +154,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 			updateFeedbackFormDetails('feedbackType', feedbackData);
 		} else {
 			setIsCategoryVisible(false);
-			setIsFormEdited(true)
+			setIsFormEdited(true);
 			setFeedbackFormDetails({ ...feedbackFormDetails, ...{ feedbackCategory: null, feedbackType: feedbackData } });
 		}
 	};
@@ -164,6 +167,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setIsTimeFrameVisible(feedbackData.isTimeframeVisible || false);
 		setIsTimeFrameRequired(feedbackData.isTimeframeRequired || false);
 		setIsCreateTimeframe(feedbackData.isCreateTimeframe || false);
+		setSelectedDateRange(null);
 	};
 
 	const handleInputThrottled = (value: any, key: string) => {
@@ -271,7 +275,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 										</FormLabel>
 										<Box className='range-selector-calender'>
 											<ReactDateRangePicker
-												type={'ContributorList'}
+												type={'FeedbackDates'}
 												selectedCycleDetails={{}}
 												startDateValue={feedbackFormDetails?.timeFrame?.start || null}
 												endDateValue={feedbackFormDetails?.timeFrame?.end || null}
@@ -291,10 +295,12 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																_d: '',
 															},
 														};
-														var someDate = new Date(range._d);
-														var numberOfDaysToAdd = feedbackFormDetails.feedbackCategory?.timeframeDurationInDays || 10;
-														var result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
+														const someDate = new Date(range._d);
+														const numberOfDaysToAdd =
+															feedbackFormDetails.feedbackCategory?.timeframeDurationInDays || 10;
+														const result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
 														date.end._d = result;
+														// const rangeDate = moment().range(new Date(start), new Date(result));
 														updateFeedbackFormDetails('timeFrame', date);
 														setSelectedDateRange(date);
 													} else {
@@ -316,12 +322,13 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 													updateFeedbackFormDetails('timeFrame', range);
 												}}
 												placeholderText={t('selectedDateRange')}
+												extraEndDate={feedbackFormDetails?.timeFrame?.end?._d || ''}
 											/>
-											{isCreateTimeframe && feedbackFormDetails?.timeFrame?.end ? (
+											{/* {isCreateTimeframe && feedbackFormDetails?.timeFrame?.end ? (
 												<>{getMonthDateYearTime(feedbackFormDetails?.timeFrame?.end?._d)}</>
 											) : (
 												''
-											)}
+											)} */}
 										</Box>
 										{/* {feedbackFormDetails?.feedbackCategory?.timeframeDurationInDays ? (
 											<>{feedbackFormDetails.feedbackCategory?.timeframeDurationInDays} days duration</>
