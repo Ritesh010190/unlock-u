@@ -456,7 +456,7 @@ export default function Header(props) {
 									/>
 								</Box>
 								<Box className='left-menu-bottom'>
-									<LeftBottomMenu {...props} checkEditOkr={checkEditOkr} />
+									{/* <LeftBottomMenu {...props} checkEditOkr={checkEditOkr} /> */}
 									<MyAccount
 										{...props}
 										profileOpen={profileOpen}
