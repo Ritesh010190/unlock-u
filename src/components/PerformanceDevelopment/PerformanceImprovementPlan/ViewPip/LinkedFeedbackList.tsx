@@ -8,7 +8,7 @@ import { LinkFeedbackPopup } from '../../Common/LinkFeedbackPopup';
 import { getMonthDateYearTime } from '../../../../config/utils';
 
 export const LinkedFeedbackList = (props: any) => {
-	const { pipDetails } = props;
+	const { pipDetails, resolveStatusTypes, loader, setLoader, feedbackItem, showMsg, userDetails } = props;
 	const { t } = useTranslation();
 
 	const [linkFeedbackPopup, setLinkFeedbackPopup] = useState<any>({ open: false, details: null });
@@ -106,6 +106,12 @@ export const LinkedFeedbackList = (props: any) => {
 					linkFeedbackPopup={linkFeedbackPopup}
 					handleCloseDialog={handleCloseDialog}
 					pipDetails={pipDetails}
+					loader={loader}
+					setLoader={setLoader}
+					feedbackItem={linkFeedbackPopup?.details}
+					showMsg={showMsg}
+					userDetails={userDetails}
+					resolveStatusTypes={resolveStatusTypes}
 				/>
 			) : (
 				<></>

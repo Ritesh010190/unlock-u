@@ -1176,20 +1176,22 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 	const getNomineeFeedbackListAPICall = async (nomineeId = 0) => {
 		try {
-			setLoader(true);
-			const response: any = await dispatch(getNomineeFeedbackList(nomineeId));
-			if (response?.data?.status === Enums.STATUS_SUCCESS) {
-				updatePipFormDetails('feedbackIds', []);
-				setSelectedNomineeFeedbackList(response?.data?.entityList || []);
-				setLoader(false);
-			} else {
-				const { messageList } = response?.data || {};
-				const keys = messageList ? Object.keys(messageList) : [];
-				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				showMsg('error', messages || `Some error occurred`);
-				updatePipFormDetails('feedbackIds', []);
-				setSelectedNomineeFeedbackList([]);
-				setLoader(false);
+			if (nomineeId) {
+				setLoader(true);
+				const response: any = await dispatch(getNomineeFeedbackList(nomineeId));
+				if (response?.data?.status === Enums.STATUS_SUCCESS) {
+					updatePipFormDetails('feedbackIds', []);
+					setSelectedNomineeFeedbackList(response?.data?.entityList || []);
+					setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					updatePipFormDetails('feedbackIds', []);
+					setSelectedNomineeFeedbackList([]);
+					setLoader(false);
+				}
 			}
 		} catch (error) {
 			console.error(error);
@@ -1200,7 +1202,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 	};
 
-	console.log(openCreatePipForm?.pipFormEditDetails, pipFormDetails?.performanceImprovementPlanStatusId);
 	// =============================================================
 	const getTaskDetailsForDraftSave = () => {
 		dispatch(fetchGlobalTaskPending());
