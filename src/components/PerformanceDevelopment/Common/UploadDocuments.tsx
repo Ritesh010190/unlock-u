@@ -1,18 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, FormLabel, Link, List, ListItem, ListItemText, Typography } from '@material-ui/core';
-import { DeleteIcon, DownloadIcon } from '../../../config/svg/CommonSvg';
-import UploadIcon from '../../../images/upload-img-new.svg';
-import '../../../styles/pages/performance-development/upload-documents.scss';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import UploadImg from '../../../images/upload-img-new.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { useDispatch } from 'react-redux';
 import { uploadPIPDocument } from '../../../action/performanceImprovementPlan';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
+import { DownloadIcon, UploadIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const UploadDocuments = (props: any) => {
-	const { loader, setLoader, updatePipFormDetails, pipFormDetails, isFormCleared, setIsFormCleared } = props;
+	const {
+		loader,
+		setLoader,
+		updatePipFormDetails,
+		pipFormDetails,
+		featureListType = 4,
+		isFormCleared,
+		setIsFormCleared,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -56,7 +64,7 @@ export const UploadDocuments = (props: any) => {
 			formData.append('featureListType', '2');
 
 			setLoader(true);
-			const response: any = await dispatch(uploadPIPDocument(formData));
+			const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				const s3Url = response?.data?.entity || '';
 				const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
@@ -195,34 +203,36 @@ export const UploadDocuments = (props: any) => {
 		<>
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={false} />
 			<Box className='upload-documents pip-attachments-box'>
-				<FormLabel id='upload-document' component='legend' className='form-label'>
-					<DownloadIcon />
-					{t('uploadDocuments')}
-				</FormLabel>
-				<Box
-					className='upload-file'
-					onClick={(event: any) => {
-						uploadFile(event);
-					}}
-				>
-					<Box className='upload-file-inner'>
-						<img src={UploadIcon} alt='Upload File' className='upload-img' />
-						<Box className='upload-right'>
-							<Typography variant='h5'>
-								{/* {t('uploadText')} */}
-								<Link id={'browse-btn'} href='#' onClick={preventDefault}>
-									{/* {t('UsersBulkUploadBrowseFile')} */}
-									{t('Browse the file to upload')}
-								</Link>
-							</Typography>
+				<Box className='upload-documents-field'>
+					<FormLabel id='upload-document' component='legend' className='form-label'>
+						<DownloadIcon />
+						{t('uploadDocuments')}
+					</FormLabel>
+					<Box
+						className='upload-file'
+						onClick={(event: any) => {
+							uploadFile(event);
+						}}
+					>
+						<Box className='upload-file-inner'>
+							<img src={UploadImg} alt='Upload File' className='upload-img' />
+							<Box className='upload-right'>
+								<Typography variant='h5'>
+									{/* {t('uploadText')} */}
+									<Link id={'browse-btn'} href='#' onClick={preventDefault}>
+										{/* {t('UsersBulkUploadBrowseFile')} */}
+										{t('Browse the file to upload')}
+									</Link>
+								</Typography>
+							</Box>
 						</Box>
 					</Box>
-				</Box>
-				<Box className='file-des'>
-					<Typography variant='h6'>
-						Only .doc, .txt, .xls, .csv, .ppt, .pdf, image (jpeg, png, any other) files are allowed. Individual file
-						upload size limit is 5 MB max
-					</Typography>
+					<Box className='file-des'>
+						<Typography variant='h6'>
+							Only .doc, .txt, .xls, .csv, .ppt, .pdf, image (jpeg, png, any other) files are allowed. Individual file
+							upload size limit is 5 MB max
+						</Typography>
+					</Box>
 				</Box>
 				<Box className='pip-attachments-list'>
 					<List>

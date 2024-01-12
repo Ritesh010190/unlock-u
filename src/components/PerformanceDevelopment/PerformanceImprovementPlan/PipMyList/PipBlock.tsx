@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Chip, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pipList.scss';
 import { AttachmentIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -26,11 +25,8 @@ export const PipBlock = (props: any) => {
 					<>
 						{performanceData?.map((item: any) => (
 							<>
-								<Box
-									className={`pip-card-panel ${item?.isHighlighted ? 'highlighted-pip-item' : ''}`}
-									onClick={(event: any) => handlePIPItemClick(event, item)}
-								>
-									<Box className='pip-card-header'>
+								<Box className={`pip-card-panel ${item?.isHighlighted ? 'highlighted-pip-item' : ''}`}>
+									<Box className='pip-card-header' onClick={(event: any) => handlePIPItemClick(event, item)}>
 										<Box className={`user-info ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}>
 											<Box className='user-img'>
 												<Avatar
@@ -77,7 +73,7 @@ export const PipBlock = (props: any) => {
 											)}
 										</Box>
 									</Box>
-									<Box className='pip-card-content'>
+									<Box className='pip-card-content' onClick={(event: any) => handlePIPItemClick(event, item)}>
 										<Box className='pip-feedback-list'>
 											<List disablePadding>
 												<ListItem>
@@ -204,7 +200,7 @@ export const PipBlock = (props: any) => {
 													</Box>
 												</Box>
 											</Box>
-											<Box className='pip-card-footer-right'>
+											<Box className='pip-card-footer-right' onClick={(event: any) => handlePIPItemClick(event, item)}>
 												<OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} title={t('totalComments')} />
 
 												<OKRButton

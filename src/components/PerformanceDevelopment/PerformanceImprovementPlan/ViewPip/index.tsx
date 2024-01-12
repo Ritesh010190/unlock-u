@@ -12,7 +12,6 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 import { BackArrow } from '../../../../config/svg/GlobalSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../../../config/svg/PersonalFeedbackSvg';
@@ -585,7 +584,14 @@ export const ViewPip = (props: any) => {
 							</Box>
 						</Box>
 						<div ref={ref1}>
-							<LinkedFeedbackList {...props} />
+							<LinkedFeedbackList
+								pipDetails={pipDetails}
+								resolveStatusTypes={resolveStatusTypes}
+								loader={loader}
+								setLoader={setLoader}
+								showMsg={showMsg}
+								userDetails={userDetails}
+							/>
 							<AttachmentList pipFormType={pipFormType} loader={loader} pipDetails={pipDetails} showMsg={showMsg} />
 						</div>
 					</Box>

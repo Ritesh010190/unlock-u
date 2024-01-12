@@ -1859,6 +1859,14 @@
 	"changeOfPlan":"Change of Plan",
 	"reviewersNoteText":"Reviewers may change for each review, and both the initiator and reviewers can edit the performance improvement plan and add comments.",
 	"resetDates":"Reset Dates",
+	"createPip":"Create PIP",
+	"createFeedback":"Create Feedback",
+	"clearForm":"Clear Form",
+	"feedbackSummaryPlaceholder":"Explain the feedback",
+	"typeLabel":"Type",
+	"selectLabel":"-- Select --",
+	"feedbackReviewersNotes":"Initiator and reviewers can edit the feedback and add comments.",
+	"createPipButtonLabel":"Create Performance Improvement Plan",
 	"newComment":"New comment",
 	"searchColleagueToNominate":"Search a colleague to nominate",
 	"searchByNominee":"Search by nominee",
@@ -1870,6 +1878,6 @@
 	"pipNoTitleAdded": "(No title added)",
 	"pipNoTimeframeSet":"(No timeline set)",
 	"areaOfImprovementPlaceholder":"Add the output or improvements the Nominee is expected to showcase. Add a plan to of improvement here.",
-
+	"writeFinalComment":"Write a final comment",
 	"role&PermissionLabel": "Roles & Permissions"
 }

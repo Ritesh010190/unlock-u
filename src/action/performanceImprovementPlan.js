@@ -16,6 +16,19 @@ import {
 	checkPipNomineeExistAPI,
 	getPlanReasonAPI,
 	getPipAlertApi,
+	getFeedbackListing,
+	getNomineeFeedbackListAPI,
+	getFeedbackDetailsForViewAPI,
+	getOtherFeedbackListing,
+	getFeedbackCategory,
+	getFeedbackStatus,
+	getFeedbackType,
+	postFeedbackAPI,
+	putFeedbackAPI,
+	getFeedbackStatusDetailsAPI,
+	feedbackResolveStatusAPI,
+	deleteFeedbackPlanAPI,
+	getFeedbackAlertApi,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -27,6 +40,11 @@ import {
 	GET_PIP_ALERT_SUCCESS,
 	GET_PIP_ALERT_FAILED,
 	SET_PIP_IMPROVEMENT_ID,
+	RELOAD_FEEDBACK_LIST,
+	GET_FEEDBACK_ALERT_PENDING,
+	GET_FEEDBACK_ALERT_SUCCESS,
+	GET_FEEDBACK_ALERT_FAILED,
+	HIGHLIGHT_FEEDBACK_ID,
 } from '../action/actionTypes';
 export const getPIPNomineeSearch = (data) => {
 	return () => {
@@ -56,9 +74,9 @@ export const getOtherPipListingData = (data) => {
 	};
 };
 
-export const uploadPIPDocument = (data) => {
+export const uploadPIPDocument = (data, type) => {
 	return () => {
-		return uploadPIPDocumentAPI(data);
+		return uploadPIPDocumentAPI(data, type);
 	};
 };
 
@@ -129,6 +147,11 @@ const fetchPipFilterFailed = (error) => ({
 	type: GET_PIP_LISTING_FILTER_FAILED,
 	error,
 });
+export const getOtherFeedbackListingData = (data) => {
+	return () => {
+		return getOtherFeedbackListing(data);
+	};
+};
 export const getPipListingFilter = (data) => {
 	return (dispatch) => {
 		dispatch(fetchPipFilterPending());
@@ -164,6 +187,61 @@ const fetchPipAlertFailed = (error) => ({
 	type: GET_PIP_ALERT_FAILED,
 	error,
 });
+
+const fetchFeedbackAlertPending = () => ({
+	type: GET_FEEDBACK_ALERT_PENDING,
+});
+const fetchFeedbackAlertCompleted = (payload) => ({
+	type: GET_FEEDBACK_ALERT_SUCCESS,
+	payload,
+});
+const fetchFeedbackAlertFailed = (error) => ({
+	type: GET_FEEDBACK_ALERT_FAILED,
+	error,
+});
+export const getFeedbackListingData = (data) => {
+	return () => {
+		return getFeedbackListing(data);
+	};
+};
+export const getFeedbackCategoryData = (data) => {
+	return () => {
+		return getFeedbackCategory(data);
+	};
+};
+export const getFeedbackStatusData = (data) => {
+	return () => {
+		return getFeedbackStatus(data);
+	};
+};
+export const getFeedbackTypeData = (data) => {
+	return () => {
+		return getFeedbackType(data);
+	};
+};
+
+export const postFeedback = (data) => {
+	return () => {
+		return postFeedbackAPI(data);
+	};
+};
+export const putFeedback = (data) => {
+	return () => {
+		return putFeedbackAPI(data);
+	};
+};
+export const reloadFeedbackList = (reload = false) => {
+	return {
+		type: RELOAD_FEEDBACK_LIST,
+		payload: reload,
+	};
+};
+export const highlightFeedbackId = (feedbackId = 0) => {
+	return {
+		type: HIGHLIGHT_FEEDBACK_ID,
+		payload: feedbackId,
+	};
+};
 export const getPipAlertData = (data) => {
 	return (dispatch) => {
 		dispatch(fetchPipAlertPending());
@@ -180,10 +258,56 @@ export const getPipAlertData = (data) => {
 			});
 	};
 };
+export const getFeedbackAlertData = (data) => {
+	return (dispatch) => {
+		dispatch(fetchFeedbackAlertPending());
+		return getFeedbackAlertApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchPipAlertCompleted(response.data));
+				} else {
+					dispatch(fetchFeedbackAlertFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchFeedbackAlertFailed(error));
+			});
+	};
+};
 
 export const setPipImprovementData = (reload = null) => {
 	return {
 		type: SET_PIP_IMPROVEMENT_ID,
 		payload: reload,
+	};
+};
+
+// Feedback Tab actions
+
+export const getNomineeFeedbackList = (data) => {
+	return () => {
+		return getNomineeFeedbackListAPI(data);
+	};
+};
+
+export const getFeedbackDetailsForView = (data) => {
+	return () => {
+		return getFeedbackDetailsForViewAPI(data);
+	};
+};
+
+export const getFeedbackStatusDetails = (data) => {
+	return () => {
+		return getFeedbackStatusDetailsAPI(data);
+	};
+};
+export const feedbackResolveStatus = (data) => {
+	return () => {
+		return feedbackResolveStatusAPI(data);
+	};
+};
+export const deleteFeedbackPlan = (data) => {
+	return () => {
+		return deleteFeedbackPlanAPI(data);
 	};
 };

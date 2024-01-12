@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 import NofoundImg from '../../../../images/no-attachments.svg';
 import { DownloadIcon } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';

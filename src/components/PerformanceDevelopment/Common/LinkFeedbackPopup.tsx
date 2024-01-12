@@ -1,13 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Avatar, Box, DialogContent, DialogTitle, List, ListItem, ListItemText, Typography } from '@material-ui/core';
 import Dialog from '@material-ui/core/Dialog';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
+import { getUserName } from '../../../config/utils';
+import { ViewFeedback } from '../PerformanceFeedback/ViewFeedback';
 
 export const LinkFeedbackPopup: React.FC<any> = (props: any) => {
-	const { handleCloseDialog, linkFeedbackPopup } = props;
+	const {
+		handleCloseDialog,
+		linkFeedbackPopup,
+		pipDetails,
+		loader,
+		setLoader,
+		feedbackItem,
+		showMsg,
+		userDetails,
+		resolveStatusTypes,
+	} = props;
 	const { t } = useTranslation();
+	const ref = useRef<any>(null);
+	const ref1 = useRef<any>(null);
+
 	return (
 		<Dialog
 			onClose={(e) => handleCloseDialog(e, false)}
@@ -22,10 +37,30 @@ export const LinkFeedbackPopup: React.FC<any> = (props: any) => {
 						<ListItem>
 							<Box className='user-info v-center'>
 								<Box className='user-img'>
-									<Avatar className='avatar-default'>DF</Avatar>
+									{/* <Avatar className='avatar-default'>DF</Avatar> */}
+									{pipDetails?.nomineeDetails ? (
+										<>
+											{pipDetails?.nomineeDetails?.imagePath ? (
+												<Avatar className='avatar-default' src={pipDetails?.nomineeDetails.imagePath} />
+											) : (
+												<Avatar className={'avatar-default'}>
+													{getUserName({
+														firstName: pipDetails?.nomineeDetails?.firstName || '',
+														lastName: pipDetails?.nomineeDetails?.lastName || '',
+														fullName: pipDetails?.nomineeDetails?.fullName || '',
+													})}
+												</Avatar>
+											)}
+										</>
+									) : (
+										<></>
+									)}
 								</Box>
 								<Box className='user-info-details'>
-									<Typography variant='h4'>{'User Name'}</Typography>
+									{/* <Typography variant='h4'>{'User Name'}</Typography> */}
+									<Typography variant='h4'>{`${pipDetails?.nomineeDetails?.firstName || ''} ${
+										pipDetails?.nomineeDetails?.lastName || ''
+									}`}</Typography>
 								</Box>
 							</Box>
 						</ListItem>
@@ -34,7 +69,30 @@ export const LinkFeedbackPopup: React.FC<any> = (props: any) => {
 				<OKRButton className='close-assessment-popup' icon={<CrossIcon />} handleClick={handleCloseDialog} />
 			</Box>
 			<DialogContent dividers>
-				<Box className=''></Box>
+				<Box className=''>
+					<ViewFeedback
+						feedbackFormType={'PIP'}
+						loader={loader}
+						setLoader={setLoader}
+						feedbackItem={feedbackItem || null}
+						backClicked={() => {}}
+						showMsg={showMsg}
+						handleOneOnOneClick={() => {}}
+						setIsFormEdited={() => {}}
+						userDetails={userDetails}
+						isUserHaveFeedbackEditPermission={() => {
+							return false;
+						}}
+						isUserHavePIPPermission={() => {
+							return false;
+						}}
+						resolveStatusTypes={resolveStatusTypes}
+						handleDeleteFeedback={() => {}}
+						handleEditFeedback={() => {}}
+						ref={ref}
+						ref1={ref1}
+					/>
+				</Box>
 			</DialogContent>
 		</Dialog>
 	);
