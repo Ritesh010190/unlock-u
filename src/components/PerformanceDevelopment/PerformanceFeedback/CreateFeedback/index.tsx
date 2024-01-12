@@ -204,7 +204,13 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
 			} else {
 				if (keyName !== 'performanceImprovementPlanReviewDates') {
-					setIsFormEdited(true);
+					if (keyName == 'timeFrame') {
+						if (value !== null) {
+							setIsFormEdited(true);
+						}
+					} else {
+						setIsFormEdited(true);
+					}
 				}
 				const errorObj =
 					keyName === 'title'
