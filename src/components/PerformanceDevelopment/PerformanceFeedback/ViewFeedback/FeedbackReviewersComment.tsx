@@ -16,6 +16,7 @@ import AlertDialog from '../../../Common/Dialog';
 
 export const FeedbackReviewersComment = (props: any) => {
 	const {
+		feedbackFormType,
 		feedbackDetails,
 		creatorDetailsVal,
 		reviewerDetailsVal,
@@ -283,9 +284,10 @@ export const FeedbackReviewersComment = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='reviewers-post-comment'>
-					{feedbackDetails?.feedbackStatusId === Enums.THREE ||
-					feedbackDetails?.feedbackStatusId === Enums.ONE ||
-					feedbackDetails?.feedbackStatusId === Enums.TWO ? (
+					{feedbackFormType !== 'PIP' &&
+					(feedbackDetails?.feedbackStatusId === Enums.THREE ||
+						feedbackDetails?.feedbackStatusId === Enums.ONE ||
+						feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
 						<Box className='reviewers-comment-top'>
 							<Box className='user-info'>
 								<Box className='user-img'>
@@ -369,7 +371,8 @@ export const FeedbackReviewersComment = (props: any) => {
 													)}
 												</Box>
 												<Box className='post-content-head-right'>
-													{userDetails?.employeeId === comment?.employeeId &&
+													{feedbackFormType !== 'PIP' &&
+													userDetails?.employeeId === comment?.employeeId &&
 													(feedbackDetails?.feedbackStatusId === Enums.THREE ||
 														feedbackDetails?.feedbackStatusId === Enums.ONE ||
 														feedbackDetails?.feedbackStatusId === Enums.TWO) ? (

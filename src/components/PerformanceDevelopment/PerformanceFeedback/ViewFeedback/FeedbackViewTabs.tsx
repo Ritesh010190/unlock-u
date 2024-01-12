@@ -9,6 +9,7 @@ import { FeedbackReviewersComment } from './FeedbackReviewersComment';
 
 export const FeedbackViewTabs = (props: any) => {
 	const {
+		feedbackFormType,
 		feedbackDetails,
 		creatorDetailsVal,
 		reviewerDetailsVal,
@@ -86,6 +87,7 @@ export const FeedbackViewTabs = (props: any) => {
 							setLoader={setLoader}
 							showMsg={showMsg}
 							userDetails={userDetails}
+							feedbackFormType={feedbackFormType}
 						/>
 					</>
 				)}

@@ -28,7 +28,7 @@ import {
 	getFeedbackStatusDetailsAPI,
 	feedbackResolveStatusAPI,
 	deleteFeedbackPlanAPI,
-	getFeedbackAlertApi
+	getFeedbackAlertApi,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -43,7 +43,7 @@ import {
 	RELOAD_FEEDBACK_LIST,
 	GET_FEEDBACK_ALERT_PENDING,
 	GET_FEEDBACK_ALERT_SUCCESS,
-	GET_FEEDBACK_ALERT_FAILED
+	GET_FEEDBACK_ALERT_FAILED,
 } from '../action/actionTypes';
 export const getPIPNomineeSearch = (data) => {
 	return () => {
