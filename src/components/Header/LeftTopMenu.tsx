@@ -17,6 +17,7 @@ import {
 	SelfReviewIcon,
 	StrategicObjIcon,
 	TeamIcon,
+	LetterIcon,
 	TeamReviewIcon
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
@@ -31,7 +32,8 @@ import {
 	FEEDBACK,
 	ENGAGE,
 	PERFORM,
-	RECOGNIZE
+	RECOGNIZE,
+	LETTER_GEN
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import {
@@ -95,6 +97,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(RECOGNIZE);
 			props.switchUser(e, 'user', RECOGNIZE);
+		} else if (routeToOpen === LETTER_GEN) {
+			dispatch(currentDashboardTabForSO(false));
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute(LETTER_GEN);
+			props.switchUser(e, 'user', LETTER_GEN);
 		} else {
 			removeLocalStorageItem('backUrl');
 			if (tabToOpen === 0 && routeToOpen === HOME && typeForSO === 'SO') {
@@ -469,7 +476,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<></>
 				)}
 
-				{/* <ListItem>
+				
+				<ListItem>
 					<OKRButton
 						icon={<LetterIcon />}
 						title='Letter Generation'
@@ -480,8 +488,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						}}
 						className={`${props.currentRoute === LETTER_GEN ? 'active' : ''}`}
 					/>
-				</ListItem> */}
-				
+				</ListItem>
+
 				{/* {checkSupportPermission(supportModuleLearn) && (
 					<>
 						{tenantData && tenantData.paidServiceTypeId > 0 && (
