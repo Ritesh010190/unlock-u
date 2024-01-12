@@ -1,4 +1,4 @@
-import { Avatar, Box, Chip, ClickAwayListener, Drawer, List, ListItem, Typography, Badge } from '@material-ui/core';
+import { Avatar, Box, Chip, ClickAwayListener, Drawer, List, ListItem, Typography } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OrgChartIcon, SwitchUserIcon, UserMgtIcon, UserProfileIcon } from '../../config/svg/CommonSvg';
@@ -6,11 +6,6 @@ import { LogoutIcon } from '../../config/svg/ProfileSvg';
 import { getUserName, getUserDetails } from '../../config/utils';
 import GlobalSearch from './GlobalSearch';
 import LinearLoader from './Loader';
-import { useSelector } from 'react-redux';
-import { showOnCreatePopup } from '../../action/common';
-import { FaqIcon, GlossaryIcon, HayHandIcon, OKRExamIcon, SupportIcon } from '../../config/svg/CommonSvg';
-import { OKRButton } from '../Common/OKRButton';
-import { OpinionIcon, WhatsNewIcon } from '../../config/svg/DrawerSvg';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -35,8 +30,6 @@ import { useAuth } from 'react-oidc-context';
 import { useDispatch } from 'react-redux';
 import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 import { currentDashboardTabForSO } from '../../action/common';
-import LeftBottomMenu from '../Header/LeftBottomMenu';
-import { updateGetUserVersion } from '../../action/common';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const { open, handleClose, setProfileOpen, getPermissionResult } = props;
@@ -48,8 +41,6 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const history = useHistory();
 	const auth = useAuth();
-	const { okrCreationInProgress } = useSelector((state: any) => state.commonReducer);
-	const { userVersion } = useSelector((state: any) => state?.commonReducer);
 	useEffect(() => {
 		if (!open) {
 			setShowGlobalSearch(false);
@@ -188,25 +179,6 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 		}
 	};
 
-
-
-	const checkEditOkr = (event: any) => {
-		if (okrCreationInProgress) {
-			event.preventDefault();
-			event.stopPropagation();
-			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
-			return false;
-		}
-		return true;
-	};
-
-	const handleWhatsNewOnClick = () => {
-		const showTooltip = false;
-		const requestParam = `versionId=${userVersion.versionId}&isRead=${showTooltip}`;
-		dispatch(updateGetUserVersion(requestParam, showTooltip));
-		window.open(process.env.REACT_APP_WHATS_NEW, '_blank');
-	};
-
 	return (
 		<Box className={`profile-sub-panel ${!adminTabPermission(employeePermissions) ? 'no-admin-settings' : ''}`}>
 			<Box className='profile-inner-wrapper'>
@@ -222,10 +194,10 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 							{userDetail.imagePath
 								? ''
 								: getUserName({
-									firstName: userDetail?.firstName,
-									lastName: userDetail?.lastName,
-									fullName: null,
-								})}
+										firstName: userDetail?.firstName,
+										lastName: userDetail?.lastName,
+										fullName: null,
+								  })}
 						</Avatar>
 					</Box>
 					<Box className='user-info-details'>
@@ -246,7 +218,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						</Typography>
 						<List>
 							{checkPermission(getPermissionResult?.employeePermissions, impersonateUser) &&
-								!userDetail?.isImpersonatedUser ? (
+							!userDetail?.isImpersonatedUser ? (
 								<>
 									<ClickAwayListener onClickAway={handleClickAway}>
 										<ListItem
@@ -300,13 +272,6 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 									<Typography>{t('myProfile')}</Typography>
 								</Box>
 							</ListItem>
-
-							{/* <ListItem className='extra_menu'>
-								<Box>
-									<LeftBottomMenu {...props} />
-								</Box>
-							</ListItem> */}
-
 							{!userDetail?.isImpersonatedUser && (
 								<ListItem onClick={logoutUser}>
 									<Box className='link-txt'>
@@ -337,7 +302,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 									<ListItem className={handleActiveAdminClass(1)} onClick={(e) => handleAdminMenu(e, 1)}>
 										<Box className='link-txt'>
 											<RoleIcon />
-											<Typography>{t('role&PermissionLabel')}</Typography>
+											<Typography>{t('role&Permission')}</Typography>
 										</Box>
 									</ListItem>
 								) : (
@@ -373,92 +338,18 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 								</ListItem>
 							</List>
 						</Box>
-
 					) : (
 						<></>
 					)}
-
-					{/* Help & Support Column */}
-					<Box className='user-account-setting'>
-						<Typography variant='h6' className='account-head'>
-							Help & Support
-						</Typography>
-						<List>
-							<ListItem id='faq-link'>
-								<a href='https://www.unlocku.com/faqs/' target='_blank' rel='noreferrer noopener'>
-									<Box className='link-txt'>
-										<FaqIcon />
-										<Typography>{t('productFaqLabel')}</Typography>
-									</Box>
-								</a>
-							</ListItem>
-
-							<ListItem
-								id='whats-new'
-								onClick={(e: any) => {
-									handleWhatsNewOnClick();
-								}}
-							>
-								<Box className='link-txt'>
-									{/* <a rel='noreferrer' target='_blank' href={process.env.REACT_APP_WHATS_NEW}> */}
-									<WhatsNewIcon />
-									<Typography>
-										{userVersion?.isRead ? (
-											<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-										) : (
-											<></>
-										)}
-										{/* <Tooltip
-												placement='bottom'
-												arrow
-												classes={{ popper: 'custom-tooltip-icon' }}
-												title={
-													<Box className='tooltip-text'>
-														<HayHandIcon />
-														<Typography dangerouslySetInnerHTML={{ __html: t('whatsNewTooltip') }}></Typography>
-													</Box>
-												}
-											>
-												<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-											</Tooltip> */}
-										{t('whatsNew')}
-									</Typography>
-									{/* </a> */}
-								</Box>
-							</ListItem>
-
-
-						</List>
-
-					</Box>
-
-					{/* End of Help & Support Column */}
 				</Box>
 				<Box className='okr-links'>
-					<Box className="about-links">
-						<List>
-							<ListItem>
-								{/* <Box className='link-txt'>
-									<OKRButton
-										id='improvements-link'
-										icon={<OpinionIcon />}
-										title={t('productFeedback')}
-										tooltipPlacement={'right'}
-										handleClick={(e) => openJiraIssueCollector(e)}
-									/>
-									<Typography>{t('productFeedback')}</Typography>
-								</Box> */}
-								<LeftBottomMenu {...props} checkEditOkr={checkEditOkr} />
-							</ListItem>
-							<ListItem>
-								<Box className='link-txt' onClick={(e) => props.openAboutUs(e, true)}>
-									<UnlockOkrIcon />
-									<Typography>{t('aboutUnlockOKR')}</Typography>
-								</Box>
-							</ListItem>
-						</List>
-					</Box>
 					<List>
+						<ListItem>
+							<Box className='link-txt' onClick={(e) => props.openAboutUs(e, true)}>
+								<UnlockOkrIcon />
+								<Typography>{t('aboutUnlockOKR')}</Typography>
+							</Box>
+						</ListItem>
 						<ListItem>
 							<div className='logo-img'>
 								<img src={Logo} alt={t('HeaderDrawerListLogo')} />
