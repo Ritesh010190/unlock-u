@@ -296,11 +296,13 @@ export const ViewFeedback = (props: any) => {
 										<></>
 									)}
 
-									<CalendarIcon />
 									{feedbackDetails?.timeframeStartDate && feedbackDetails?.timeframeEndDate ? (
-										`${getMonthDateYearTime(feedbackDetails?.timeframeStartDate)} - ${getMonthDateYearTime(
-											feedbackDetails?.timeframeEndDate
-										)}`
+										<>
+											<CalendarIcon />
+											{`${getMonthDateYearTime(feedbackDetails?.timeframeStartDate)} - ${getMonthDateYearTime(
+												feedbackDetails?.timeframeEndDate
+											)}`}
+										</>
 									) : (
 										<></>
 									)}
