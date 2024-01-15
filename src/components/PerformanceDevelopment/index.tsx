@@ -19,20 +19,34 @@ import '../../styles/pages/performance-development/upload-documents.scss';
 export const PerformanceDevelopment = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+
+	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+
 	const [tabSelected, setTabSelected] = useState(Enums.ZERO);
 	const [loader, setLoader] = useState<boolean>(false);
+	const [feedbackDetailsForPip, setFeedbackDetailsForPip] = useState<any>(null);
 
-	const handleTabChange = (event: any, newValue: any) => {
-		setTabSelected(newValue);
-		dispatch(currentDashboardTab(newValue));
-	};
-	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
 		if (dashboardCurrentTab !== tabSelected) {
 			setTabSelected(dashboardCurrentTab);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dashboardCurrentTab]);
+
+	const handleTabChange = (event: any, newValue: any) => {
+		setTabSelected(newValue);
+		dispatch(currentDashboardTab(newValue));
+	};
+	const handleCreatePIPFormOpenClick = (e: any, feedbackDetails: any) => {
+		try {
+			// console.log('handleCreatePIPFormOpenClick ===> ', feedbackDetails);
+			setFeedbackDetailsForPip(feedbackDetails);
+			setTabSelected(Enums.ONE);
+			dispatch(currentDashboardTab(Enums.ONE));
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	return (
 		<>
@@ -57,10 +71,19 @@ export const PerformanceDevelopment = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<PerformanceDevTabPanel value={tabSelected} index={0}>
-					<PerformanceFeedback loader={loader} setLoader={setLoader} />
+					<PerformanceFeedback
+						loader={loader}
+						setLoader={setLoader}
+						handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
+					/>
 				</PerformanceDevTabPanel>
 				<PerformanceDevTabPanel value={tabSelected} index={1}>
-					<PerformanceImprovementPlan loader={loader} setLoader={setLoader} />
+					<PerformanceImprovementPlan
+						loader={loader}
+						setLoader={setLoader}
+						feedbackDetailsForPip={feedbackDetailsForPip}
+						setFeedbackDetailsForPip={setFeedbackDetailsForPip}
+					/>
 				</PerformanceDevTabPanel>
 			</Box>
 		</>

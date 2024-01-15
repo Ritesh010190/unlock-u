@@ -53,8 +53,7 @@ export const ViewFeedback = (props: any) => {
 		handleDeletePip,
 		handleDeleteFeedback,
 		handleEditFeedback,
-		ref,
-		ref1,
+		handleCreatePIPFormOpenClick,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -111,138 +110,138 @@ export const ViewFeedback = (props: any) => {
 	const handleResolveClick = () => {
 		setSelect1on1Tab(Enums.TWO);
 	};
+	const handleCreatePIPClick = (e: any, itemDetails: any) => {
+		handleCreatePIPFormOpenClick(e, itemDetails);
+	};
 
 	// console.log('feedbackDetails===>', feedbackDetails);
 
 	return (
 		<Box className='pip-view-mode'>
 			{feedbackFormType !== 'PIP' ? (
-				<div ref={ref1}>
-					<Box className='pip-view-sub-head'>
-						<Box className='pip-view-sub-head-left'>
-							<Box className='back-to-main'>
-								<Typography variant='body2' onClick={() => backClicked(false)}>
-									<Link id='back-btn'>
-										<BackArrow /> {t('back')}
-									</Link>
-								</Typography>
+				<Box className='pip-view-sub-head'>
+					<Box className='pip-view-sub-head-left'>
+						<Box className='back-to-main'>
+							<Typography variant='body2' onClick={() => backClicked(false)}>
+								<Link id='back-btn'>
+									<BackArrow /> {t('back')}
+								</Link>
+							</Typography>
+						</Box>
+						<Box className='user-info'>
+							<Box className='user-img'>
+								{feedbackDetails?.nomineeDetails ? (
+									<>
+										{feedbackDetails?.nomineeDetails?.imagePath ? (
+											<Avatar className='avatar-default' src={feedbackDetails?.nomineeDetails.imagePath} />
+										) : (
+											<Avatar className={'avatar-default'}>
+												{getUserName({
+													firstName: feedbackDetails?.nomineeDetails?.firstName || '',
+													lastName: feedbackDetails?.nomineeDetails?.lastName || '',
+													fullName: feedbackDetails?.nomineeDetails?.fullName || '',
+												})}
+											</Avatar>
+										)}
+									</>
+								) : (
+									<></>
+								)}
 							</Box>
-							<Box className='user-info'>
-								<Box className='user-img'>
-									{feedbackDetails?.nomineeDetails ? (
-										<>
-											{feedbackDetails?.nomineeDetails?.imagePath ? (
-												<Avatar className='avatar-default' src={feedbackDetails?.nomineeDetails.imagePath} />
-											) : (
-												<Avatar className={'avatar-default'}>
-													{getUserName({
-														firstName: feedbackDetails?.nomineeDetails?.firstName || '',
-														lastName: feedbackDetails?.nomineeDetails?.lastName || '',
-														fullName: feedbackDetails?.nomineeDetails?.fullName || '',
-													})}
-												</Avatar>
-											)}
-										</>
-									) : (
-										<></>
-									)}
-								</Box>
 
-								<Box className='user-info-details'>
-									<Typography variant='h4'>{`${feedbackDetails?.nomineeDetails?.firstName || ''} ${
-										feedbackDetails?.nomineeDetails?.lastName || ''
-									}`}</Typography>
-								</Box>
+							<Box className='user-info-details'>
+								<Typography variant='h4'>{`${feedbackDetails?.nomineeDetails?.firstName || ''} ${
+									feedbackDetails?.nomineeDetails?.lastName || ''
+								}`}</Typography>
 							</Box>
 						</Box>
-						<Box className='pip-view-sub-head-right'>
-							{/* <div ref={ref1}> */}
+					</Box>
+					<Box className='pip-view-sub-head-right'>
+						<OKRButton
+							className='btn-link-type1 font-weight-bold'
+							icon={<RequestOneOnOneIcon2 />}
+							text={t('requestOnetoOne')}
+							handleClick={(event: any) =>
+								handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
+							}
+						/>
+						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
+						feedbackDetails?.feedbackStatusId === Enums.TWO ? (
 							<OKRButton
 								className='btn-link-type1 font-weight-bold'
-								icon={<RequestOneOnOneIcon2 />}
-								text={t('requestOnetoOne')}
-								handleClick={(event: any) =>
-									handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
-								}
+								icon={<ResolveIcon />}
+								text={t('resolve')}
+								handleClick={handleResolveClick}
 							/>
-							{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
-							(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
-							feedbackDetails?.feedbackStatusId === Enums.TWO ? (
-								<OKRButton
-									className='btn-link-type1 font-weight-bold'
-									icon={<ResolveIcon />}
-									text={t('resolve')}
-									handleClick={handleResolveClick}
-								/>
-							) : (
-								<></>
-							)}
-							{/* </div> */}
-							{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
-								<OKRButton
-									id='open_pip_create_form'
-									className='btn-link-type1 font-weight-bold'
-									icon={<PipIcon />}
-									text={t('createPipButtonLabel')}
-								/>
-							) : (
-								<></>
-							)}
-							{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
-							(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
-							(feedbackDetails?.feedbackStatusId === Enums.THREE ||
-								feedbackDetails?.feedbackStatusId === Enums.ONE ||
-								feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
-								<PopperMenu
-									className={'user-menu-btn'}
-									anchorEl={anchorEl}
-									handleClose={handleClose}
-									includeKebabMenu={true}
-									menuClicked={popperMenuClicked}
-									setPopperMenuClicked={setPopperMenuClicked}
-									btnId={`more-btn-c`}
-									{...props}
-									children={
-										<>
-											{feedbackDetails?.feedbackStatusId === Enums.ONE ||
-											feedbackDetails?.feedbackStatusId === Enums.TWO ||
-											feedbackDetails?.feedbackStatusId === Enums.THREE ? (
-												<ListItem
-													id={`edit_feedback_details`}
-													onClick={(event: any) => {
-														handleClose();
-														handleEditFeedback(event, feedbackDetails, feedbackFormType);
-													}}
-												>
-													<ListItemAvatar>
-														<EditIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('editLabel')} />
-												</ListItem>
-											) : (
-												<></>
-											)}
+						) : (
+							<></>
+						)}
+						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
+							<OKRButton
+								id='open_pip_create_form'
+								className='btn-link-type1 font-weight-bold'
+								icon={<PipIcon />}
+								text={t('createPipButtonLabel')}
+								handleClick={(e) => handleCreatePIPClick(e, feedbackDetails)}
+							/>
+						) : (
+							<></>
+						)}
+						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
+						(feedbackDetails?.feedbackStatusId === Enums.THREE ||
+							feedbackDetails?.feedbackStatusId === Enums.ONE ||
+							feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
+							<PopperMenu
+								className={'user-menu-btn'}
+								anchorEl={anchorEl}
+								handleClose={handleClose}
+								includeKebabMenu={true}
+								menuClicked={popperMenuClicked}
+								setPopperMenuClicked={setPopperMenuClicked}
+								btnId={`more-btn-c`}
+								{...props}
+								children={
+									<>
+										{feedbackDetails?.feedbackStatusId === Enums.ONE ||
+										feedbackDetails?.feedbackStatusId === Enums.TWO ||
+										feedbackDetails?.feedbackStatusId === Enums.THREE ? (
 											<ListItem
-												id={`delete_feedback_details`}
+												id={`edit_feedback_details`}
 												onClick={(event: any) => {
 													handleClose();
-													handleDeleteFeedback(event, feedbackDetails, feedbackFormType);
+													handleEditFeedback(event, feedbackDetails, feedbackFormType);
 												}}
 											>
 												<ListItemAvatar>
-													<DeleteIcon />
+													<EditIcon />
 												</ListItemAvatar>
-												<ListItemText primary={t('delete')} />
+												<ListItemText primary={t('editLabel')} />
 											</ListItem>
-										</>
-									}
-								></PopperMenu>
-							) : (
-								<></>
-							)}
-						</Box>
+										) : (
+											<></>
+										)}
+										<ListItem
+											id={`delete_feedback_details`}
+											onClick={(event: any) => {
+												handleClose();
+												handleDeleteFeedback(event, feedbackDetails, feedbackFormType);
+											}}
+										>
+											<ListItemAvatar>
+												<DeleteIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('delete')} />
+										</ListItem>
+									</>
+								}
+							></PopperMenu>
+						) : (
+							<></>
+						)}
 					</Box>
-				</div>
+				</Box>
 			) : (
 				<></>
 			)}
@@ -297,11 +296,13 @@ export const ViewFeedback = (props: any) => {
 										<></>
 									)}
 
-									<CalendarIcon />
 									{feedbackDetails?.timeframeStartDate && feedbackDetails?.timeframeEndDate ? (
-										`${getMonthDateYearTime(feedbackDetails?.timeframeStartDate)} - ${getMonthDateYearTime(
-											feedbackDetails?.timeframeEndDate
-										)}`
+										<>
+											<CalendarIcon />
+											{`${getMonthDateYearTime(feedbackDetails?.timeframeStartDate)} - ${getMonthDateYearTime(
+												feedbackDetails?.timeframeEndDate
+											)}`}
+										</>
 									) : (
 										<></>
 									)}
@@ -325,24 +326,22 @@ export const ViewFeedback = (props: any) => {
 						</Box>
 						<ReadMore {...props} text={feedbackDetails?.summary || ''} isHtmlContent={true} />
 					</Box>
-					<div ref={ref}>
-						<FeedbackViewTabs
-							feedbackFormType={feedbackFormType}
-							feedbackDetails={feedbackDetails}
-							creatorDetailsVal={creatorDetailsVal}
-							reviewerDetailsVal={reviewerDetailsVal}
-							loader={loader}
-							setIsFormEdited={setIsFormEdited}
-							setLoader={setLoader}
-							showMsg={showMsg}
-							userDetails={userDetails}
-							resolveStatusTypes={resolveStatusTypes}
-							getFeedbackViewDetails={getFeedbackViewDetails}
-							select1on1Tab={select1on1Tab}
-							setSelect1on1Tab={setSelect1on1Tab}
-							isUserHaveFeedbackEditPermission={isUserHaveFeedbackEditPermission}
-						/>
-					</div>
+					<FeedbackViewTabs
+						feedbackFormType={feedbackFormType}
+						feedbackDetails={feedbackDetails}
+						creatorDetailsVal={creatorDetailsVal}
+						reviewerDetailsVal={reviewerDetailsVal}
+						loader={loader}
+						setIsFormEdited={setIsFormEdited}
+						setLoader={setLoader}
+						showMsg={showMsg}
+						userDetails={userDetails}
+						resolveStatusTypes={resolveStatusTypes}
+						getFeedbackViewDetails={getFeedbackViewDetails}
+						select1on1Tab={select1on1Tab}
+						setSelect1on1Tab={setSelect1on1Tab}
+						isUserHaveFeedbackEditPermission={isUserHaveFeedbackEditPermission}
+					/>
 				</Box>
 				<Box className='pip-view-content-right'>
 					<Box className='pip-reviewers-box full-rectangular-card'>
