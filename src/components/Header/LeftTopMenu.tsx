@@ -52,7 +52,7 @@ import { currentDashboardTabForSO, currentEngageTabs, showOnCreatePopup } from '
 import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
-import { getPipAlertData } from '../../action/performanceImprovementPlan';
+import { getFeedbackAlertData, getPipAlertData } from '../../action/performanceImprovementPlan';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
@@ -67,7 +67,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const currentUser: any = getCurrentUserDetails();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
-	const { pipAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
+	const { pipAlert, feedbackAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
 	const userDetail = getUserDetails();
 	const [menuOpen, setMenuOpen] = React.useState('');
 
@@ -130,6 +130,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		) {
 			const confidenceData = `cycle=${cycleId}`;
 			dispatch(getPerfomanceAlert());
+			dispatch(getFeedbackAlertData());
 			dispatch(getPipAlertData());
 			props.isCheckinSubmitted();
 			props.getConfidenceAlertDetails(confidenceData);
@@ -143,6 +144,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 
 		if (!performanceAlert) {
 			dispatch(getPerfomanceAlert());
+		}
+
+		if (!feedbackAlert) {
+			dispatch(getFeedbackAlertData());
 		}
 
 		if (!pipAlert) {
@@ -392,7 +397,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											!performanceAlert?.isThreeSixtyAssessmentAlert &&
 											pipAlert &&
 											!pipAlert?.isNewComment &&
-											!pipAlert?.isTimeFrameAlert) ||
+											!pipAlert?.isTimeFrameAlert &&
+											feedbackAlert &&
+											!feedbackAlert.isTimeFrameAlert &&
+											!feedbackAlert.isNewComment) ||
 										props.currentRoute === PERFORM ||
 										props.currentRoute === PERFORM_DEVELOPMENT ||
 										menuOpen === 'perform-link'
@@ -409,17 +417,25 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
 												id='feedback-link'
-												className={`${props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0 ? 'active' : ''
-													}`}
+												className={`${
+													props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0 ? 'active' : ''
+												}`}
 												onClick={(e) => handleMenuClick(e, 0, PERFORM_DEVELOPMENT)}
 											>
 												<GiveFeedbackIcon />
 												<Typography variant='h5'>{t('feedbackLabel')}</Typography>
+												<Badge
+													invisible={feedbackAlert && !feedbackAlert.isTimeFrameAlert && !feedbackAlert.isNewComment}
+													variant='dot'
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
 											</ListItem>
 											<ListItem
 												id='prs-improvement-plan'
-												className={`${props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 1 ? 'active' : ''
-													}`}
+												className={`${
+													props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 1 ? 'active' : ''
+												}`}
 												onClick={(e) => handleMenuClick(e, 1, PERFORM_DEVELOPMENT)}
 											>
 												<PerformanceAssessmentIcon />
@@ -437,8 +453,9 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
-												className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''
-													}`}
+												className={`${
+													props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''
+												}`}
 												id='my-assessment-link'
 												onClick={(e) => handleMenuClick(e, 0, PERFORM)}
 											>
@@ -447,37 +464,39 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												<Typography variant='h5'>{t('myAssessment')}</Typography>
 												{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 0) ||
 													props.currentRoute !== PERFORM) && (
-														<Badge
-															invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-															variant='dot'
-															className='dot-bubble'
-															overlap='circular'
-														></Badge>
-													)}
+													<Badge
+														invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+													></Badge>
+												)}
 											</ListItem>
 											{props?.userDetail?.directReports && (
 												<ListItem
 													id='my-team-assessment-link'
-													className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''
-														}`}
+													className={`${
+														props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''
+													}`}
 													onClick={(e) => handleMenuClick(e, 1, PERFORM)}
 												>
 													<TeamUserIcon />
 													<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
 													{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 1) ||
 														props.currentRoute !== PERFORM) && (
-															<Badge
-																invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
-																variant='dot'
-																className='dot-bubble'
-																overlap='circular'
-															></Badge>
-														)}
+														<Badge
+															invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
+															variant='dot'
+															className='dot-bubble'
+															overlap='circular'
+														></Badge>
+													)}
 												</ListItem>
 											)}
 											<ListItem
-												className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''
-													}`}
+												className={`${
+													props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''
+												}`}
 												id='assessment-three-sixty-link'
 												onClick={(e) => handleMenuClick(e, 2, PERFORM)}
 											>
@@ -488,13 +507,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												></Typography>
 												{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 2) ||
 													props.currentRoute !== PERFORM) && (
-														<Badge
-															invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
-															variant='dot'
-															className='dot-bubble'
-															overlap='circular'
-														></Badge>
-													)}
+													<Badge
+														invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+													></Badge>
+												)}
 											</ListItem>
 										</List>
 									</Box>
@@ -600,9 +619,9 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
 								</ListItem>
 								{props?.userDetail?.isTeamLeader ||
-									props?.userDetail?.directReports ||
-									props?.userDetail?.roleId === 1 ||
-									props?.userDetail?.roleId === 2 ? (
+								props?.userDetail?.directReports ||
+								props?.userDetail?.roleId === 1 ||
+								props?.userDetail?.roleId === 2 ? (
 									<ListItem
 										className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
 										onClick={(e) => {
