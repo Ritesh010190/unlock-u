@@ -28,7 +28,7 @@ export const LinkFeedbackPopup: React.FC<any> = (props: any) => {
 			onClose={(e) => handleCloseDialog(e, false)}
 			aria-labelledby='simple-dialog-title'
 			open={linkFeedbackPopup?.open}
-			className='assessment-popup'
+			className='assessment-popup link-feedback-popup'
 		>
 			<Box className='dialog-title'>
 				<Box className='title-left'>
