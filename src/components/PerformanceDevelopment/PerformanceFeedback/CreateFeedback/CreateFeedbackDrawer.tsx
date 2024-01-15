@@ -221,7 +221,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-form-fields-group'>
 							<Box className='drawer-input-field drawer-input-field-col2'>
-								<Box className='helperText-bottom' id='feedback-type'>
+								<Box className='helperText-bottom' id='feedback_type'>
 									<FormLabel id='scale-type' component='legend'>
 										<ScaleType />
 										{t('typeLabel')}
@@ -241,7 +241,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 								{feedbackFormDetails?.feedbackType &&
 								feedbackFormDetails?.feedbackType?.feedbackTypeId &&
 								isCategoryVisible ? (
-									<Box className='helperText-bottom' id='feedback-category'>
+									<Box className='helperText-bottom' id='feedback_category'>
 										<FormLabel id='scale-type' component='legend'>
 											<CategoryIcon />
 											{t('categoryLevel')}
@@ -266,7 +266,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 								)}
 							</Box>
 							{isTimeFrameVisible && (
-								<Box className='drawer-input-field drawer-input-field-col2'>
+								<Box className='drawer-input-field drawer-input-field-col2' id='feedback_timeframe'>
 									<Box className='helperText-bottom'>
 										<FormLabel id='pip-timeframe' component='legend'>
 											<CalendarIcon />
@@ -343,7 +343,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 							)}
-							<Box className='drawer-input-field'>
+							<Box className='drawer-input-field' id='feedback_title'>
 								<TextField
 									fullWidth
 									id='feedback-title'

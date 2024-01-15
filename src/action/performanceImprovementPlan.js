@@ -264,7 +264,7 @@ export const getFeedbackAlertData = (data) => {
 		return getFeedbackAlertApi(data)
 			.then((response) => {
 				if (response.status === 200) {
-					dispatch(fetchPipAlertCompleted(response.data));
+					dispatch(fetchFeedbackAlertCompleted(response.data));
 				} else {
 					dispatch(fetchFeedbackAlertFailed('error'));
 				}

@@ -178,7 +178,11 @@ export const FeedbackBlock = (props: any) => {
 														</Box>
 													) : (
 														<Box className='feedback-date-range'>
-															<Typography variant='h6'>{t('pipNoTimeframeSet')}</Typography>
+															{item.feedbackTypeId === 2 ? (
+																<></>
+															) : (
+																<Typography variant='h6'>{t('pipNoTimeframeSet')}</Typography>
+															)}
 														</Box>
 													)}
 												</ListItem>

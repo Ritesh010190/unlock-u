@@ -88,14 +88,19 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				);
 				setSelectedDateRange(range);
 			}
-			if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse) {
-				setIsTimeFrameVisible(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeVisible);
-				setIsTimeFrameRequired(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeRequired);
-				setIsCreateTimeframe(
-					openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isCreateTimeframe || false
-				);
+
+			if (openCreatePipForm?.feedbackFormEditDetails?.feedbackTypeResponse?.isCategoryRequired) {
+				setIsCategoryVisible(true);
+				if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse) {
+					setIsTimeFrameVisible(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeVisible);
+					setIsTimeFrameRequired(
+						openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeRequired
+					);
+					setIsCreateTimeframe(
+						openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isCreateTimeframe || false
+					);
+				}
 			}
-			setIsCategoryVisible(true);
 			setFeedbackFormDetails(formData);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -106,20 +111,37 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 
 		if (type === 'save') {
 			let errorList: any = {};
+			let scrollToId = '';
 			if (!feedbackFormDetails.nomineeId) {
 				errorList.nomineeId = 'Search and select nominee';
+				scrollToId = 'feedback_nominee_container';
 			}
 			if (!feedbackFormDetails.feedbackType?.feedbackTypeId) {
 				errorList.feedbackType = 'Please select type';
+				if (!scrollToId) {
+					scrollToId = 'feedback_type';
+				}
 			}
 			if (!feedbackFormDetails.title) {
 				errorList.title = 'Please enter title';
+				if (!scrollToId) {
+					scrollToId = 'feedback_title';
+				}
 			}
 			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId && isCategoryVisible) {
 				errorList.feedbackCategory = 'Please select category';
+				if (!scrollToId) {
+					scrollToId = 'feedback_category';
+				}
 			}
 			if (!feedbackFormDetails.timeFrame?.start?._d && isCategoryVisible && isTimeFrameRequired) {
 				errorList.timeFrame = 'Please select timeframe';
+				if (!scrollToId) {
+					scrollToId = 'feedback_timeframe';
+				}
+			}
+			if (scrollToId) {
+				scrollTo(scrollToId);
 			}
 			setValidationCheck(errorList);
 			if (Object.keys(errorList).length > 0) {
@@ -158,6 +180,17 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				});
 			}
 		}
+	};
+	const scrollTo = (elementId: string) => {
+		console.log('elementId', elementId);
+		setTimeout(function () {
+			const element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 0 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 100);
 	};
 	const dispatch = useDispatch();
 	const saveFeedback = async (payload: any) => {
