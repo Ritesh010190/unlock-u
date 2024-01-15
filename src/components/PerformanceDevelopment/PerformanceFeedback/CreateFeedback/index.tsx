@@ -216,7 +216,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		try {
 			let errorObject: any = {};
 			if (keyName === 'feedbackType') {
-				errorObject = { feedbackCategory: '', timeFrame: '' };
+				errorObject = {feedbackType:'', feedbackCategory: '', timeFrame: '' };
 			} else if (keyName === 'feedbackCategory') {
 				errorObject = { timeFrame: '' };
 			}
