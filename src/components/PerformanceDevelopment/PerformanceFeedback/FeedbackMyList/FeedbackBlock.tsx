@@ -41,9 +41,8 @@ export const FeedbackBlock = (props: any) => {
 									className={`pip-card-panel  ${
 										item?.feedbackId === highlightedFeedbackId ? 'highlighted-pip-item' : ''
 									}`}
-									onClick={(event: any) => handlePIPItemClick(event, item)}
 								>
-									<Box className='pip-card-header'>
+									<Box className='pip-card-header' onClick={(event: any) => handlePIPItemClick(event, item)}>
 										<Box className={`user-info ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}>
 											<Box className='user-img'>
 												<Avatar
@@ -90,7 +89,7 @@ export const FeedbackBlock = (props: any) => {
 											)}
 										</Box>
 									</Box>
-									<Box className='pip-card-content'>
+									<Box className='pip-card-content' onClick={(event: any) => handlePIPItemClick(event, item)}>
 										<Box className='pip-feedback-list'>
 											<List disablePadding>
 												<ListItem>
@@ -214,7 +213,7 @@ export const FeedbackBlock = (props: any) => {
 													</Box>
 												</Box>
 											</Box>
-											<Box className='pip-card-footer-right'>
+											<Box className='pip-card-footer-right' onClick={(event: any) => handlePIPItemClick(event, item)}>
 												<OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} title={t('totalComments')} />
 												<OKRButton
 													icon={<AttachmentIcon />}
