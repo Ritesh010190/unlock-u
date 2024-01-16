@@ -647,17 +647,17 @@ export const PerformanceFeedback = (props: any) => {
 						<Box textAlign='center' className='pad-container'>
 							<Typography variant='h2'>
 								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
-									? t('NoPipMsg1')
+									? t('NoFeedbackMsg1')
 									: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-									? t('NoPipMsg1')
-									: t('NoPipMsg1')}
+									? t('NoFeedbackMsg1')
+									: t('NoFeedbackMsg1')}
 							</Typography>
 							<Typography>
 								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
-									? 'No records match the selected criteria. You may want to try any other criteria to view data.'
+									? t('noRecordPip')
 									: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-									? 'No records match the selected criteria. You may want to try any other criteria to view data.'
-									: t('NoPipMsg2')}
+									? t('noRecordPip')
+									: t('NoFeedbackMsg1')}
 							</Typography>
 							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 						</Box>

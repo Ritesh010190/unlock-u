@@ -463,7 +463,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 
 			if (!updatedPipFormDetails?.title || updatedPipFormDetails?.title?.trim() === '') {
-				updatedPipFormDetails.titleError = 'Please enter title';
+				updatedPipFormDetails.titleError = 'Title is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 2;
 				}
@@ -477,7 +477,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 
 			if (!updatedPipFormDetails?.summary || updatedPipFormDetails?.summary?.trim() === '') {
-				updatedPipFormDetails.summaryError = 'Please enter summary';
+				updatedPipFormDetails.summaryError = 'Summary is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 3;
 				}
@@ -491,7 +491,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 
 			if (!updatedPipFormDetails?.timeframeStartDate || !updatedPipFormDetails?.timeframeEndDate) {
-				updatedPipFormDetails.timeFrameError = 'Please select timeframe';
+				updatedPipFormDetails.timeFrameError = 'Timeframe is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 4;
 				}
@@ -517,14 +517,14 @@ export const PerformanceImprovementPlan = (props: any) => {
 						const rec = { ...item };
 						if (!rec?.reviewDate) {
 							isFormValidated = false;
-							rec.reviewDateError = 'Please select review date';
+							rec.reviewDateError = 'Review date is required';
 							if (!reviewDateIndexNum) {
 								reviewDateIndexNum = indexNum + 1;
 							}
 						}
 						if (rec?.reviewerIds?.length === Enums.ZERO) {
 							isFormValidated = false;
-							rec.reviewDateError = 'Please add reviewer';
+							rec.reviewDateError = 'Reviewer is required';
 						}
 						return rec;
 					}
@@ -542,7 +542,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 
 			if (!updatedPipFormDetails?.areaOfImprovements || updatedPipFormDetails?.areaOfImprovements?.trim() === '') {
-				updatedPipFormDetails.areaOfImprovementsError = 'Please enter area of improvements';
+				updatedPipFormDetails.areaOfImprovementsError = 'Area of improvements is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 5;
 				}
