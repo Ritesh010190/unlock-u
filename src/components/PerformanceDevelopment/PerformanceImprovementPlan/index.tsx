@@ -1407,7 +1407,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 								</Box>
 								<Box className='pip-header-right'>
 									{(performanceImprovementList && performanceImprovementList.length > 0) ||
-									(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ? (
+									(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ||
+									selectedFilterDateRange ||
+									(finalFilterCondition.filterData && finalFilterCondition.filterData.length) ||
+									searchValue ? (
 										<CommonFilters
 											{...props}
 											searchValue={searchValue}
@@ -1421,6 +1424,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 											minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
 											maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
 											defaultLocalSettings={defaultFinalSettings}
+											pipFiltersList={pipFiltersList}
 										/>
 									) : (
 										<></>

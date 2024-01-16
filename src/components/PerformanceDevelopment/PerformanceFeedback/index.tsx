@@ -576,7 +576,10 @@ export const PerformanceFeedback = (props: any) => {
 						</Box>
 						<Box className='pip-header-right'>
 							{(performanceImprovementList && performanceImprovementList.length > 0) ||
-							(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ? (
+							(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ||
+							selectedFilterDateRange ||
+							(finalFilterCondition.filterData && finalFilterCondition.filterData.length) ||
+							searchValue ? (
 								<CommonFilters
 									{...props}
 									searchValue={searchValue}
@@ -652,17 +655,23 @@ export const PerformanceFeedback = (props: any) => {
 						<Box textAlign='center' className='pad-container'>
 							<Typography variant='h2'>
 								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
-									? t('NoFeedbackMsg1')
+									? t('noRecordPip')
 									: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-									? t('NoFeedbackMsg1')
+									? t('noRecordPip')
+									: searchValue
+									? t('noRecordPip')
 									: t('NoFeedbackMsg1')}
 							</Typography>
 							<Typography>
-								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
-									? t('noRecordPip')
-									: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-									? t('noRecordPip')
-									: t('NoFeedbackMsg1')}
+								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d ? (
+									<></>
+								) : finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0 ? (
+									<></>
+								) : searchValue ? (
+									<></>
+								) : (
+									t('NoFeedbackMsg2')
+								)}
 							</Typography>
 							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 						</Box>
