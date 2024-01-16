@@ -265,7 +265,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 								<Paper>
 									<Box className='task-filter-wrap'>
 										<Box className='task-filter-wrap-inner'>
-											{pipFiltersList.map((item: any) => (
+											{pipFiltersList?.map((item: any) => (
 												<>
 													{item.values && item.values.length > 0 && (
 														<Box className='task-priority-filter'>
