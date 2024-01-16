@@ -575,21 +575,26 @@ export const PerformanceFeedback = (props: any) => {
 								))}
 						</Box>
 						<Box className='pip-header-right'>
-							<CommonFilters
-								{...props}
-								searchValue={searchValue}
-								setSearchValue={setSearchValue}
-								defaultFinalSettings={defaultFinalSettings}
-								finalFilterCondition={finalFilterCondition}
-								setFinalFilterCondition={applyFilter}
-								handleSearchText={handleSearchText}
-								setSelectedFilterDateRange={applyDateFilter}
-								selectedFilterDateRange={selectedFilterDateRange}
-								minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
-								maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
-								defaultLocalSettings={defaultFinalSettings}
-								pipFiltersList={feedbackFiltersList}
-							/>
+							{(performanceImprovementList && performanceImprovementList.length > 0) ||
+							(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ? (
+								<CommonFilters
+									{...props}
+									searchValue={searchValue}
+									setSearchValue={setSearchValue}
+									defaultFinalSettings={defaultFinalSettings}
+									finalFilterCondition={finalFilterCondition}
+									setFinalFilterCondition={applyFilter}
+									handleSearchText={handleSearchText}
+									setSelectedFilterDateRange={applyDateFilter}
+									selectedFilterDateRange={selectedFilterDateRange}
+									minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+									maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+									defaultLocalSettings={defaultFinalSettings}
+									pipFiltersList={feedbackFiltersList}
+								/>
+							) : (
+								<></>
+							)}
 							<OKRButton
 								className='add-btn'
 								icon={<AddIconSvg />}
@@ -647,17 +652,17 @@ export const PerformanceFeedback = (props: any) => {
 						<Box textAlign='center' className='pad-container'>
 							<Typography variant='h2'>
 								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
-									? t('NoPipMsg1')
+									? t('NoFeedbackMsg1')
 									: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-									? t('NoPipMsg1')
-									: t('NoPipMsg1')}
+									? t('NoFeedbackMsg1')
+									: t('NoFeedbackMsg1')}
 							</Typography>
 							<Typography>
 								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
-									? 'No records match the selected criteria. You may want to try any other criteria to view data.'
+									? t('noRecordPip')
 									: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
-									? 'No records match the selected criteria. You may want to try any other criteria to view data.'
-									: t('NoPipMsg2')}
+									? t('noRecordPip')
+									: t('NoFeedbackMsg1')}
 							</Typography>
 							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 						</Box>

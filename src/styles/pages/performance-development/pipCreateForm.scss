@@ -679,6 +679,7 @@
 					display: none;
 				}
 				li {
+					cursor: default;
 					.contributordetails-right {
 						.remove-reviewer-btn {
 							padding: 0;
@@ -710,8 +711,18 @@
 							}
 						}
 					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
 				}
 			}
+		}
+	}
+}
+.link-feedback-popup {
+	.MuiDialog-container {
+		.MuiDialogContent-root {
+			background: $color-bg-form;
 		}
 	}
 }

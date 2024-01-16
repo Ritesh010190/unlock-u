@@ -483,7 +483,20 @@ export const ReviewersComment = (props: any) => {
 						)}
 					</Box>
 					{/* No Record content */}
-					{!reviewDateDetails?.commentCount && !reviewDateDetails?.commentResponses?.results?.length ? (
+					{(!reviewDateDetails?.commentCount && !reviewDateDetails?.commentResponses?.results?.length) ||
+					pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
+					pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
+						<Box className='user-no-record'>
+							<Typography variant='h2'>{t('PipResolvedText')}</Typography>
+							<AnimatedIcon
+								className=''
+								width='230'
+								type='image/svg+xml'
+								alt={t('globalSearchNoRecord')}
+								imagePath={NofoundImg}
+							/>
+						</Box>
+					) : (
 						<Box className='user-no-record'>
 							<Typography variant='h2'>{t('noCommentsYet')}</Typography>
 							<Typography variant='h4' className='font-weight-normal'>
@@ -497,8 +510,6 @@ export const ReviewersComment = (props: any) => {
 								imagePath={NofoundImg}
 							/>
 						</Box>
-					) : (
-						<></>
 					)}
 				</Box>
 			</Box>

@@ -15,6 +15,7 @@ import { useDispatch } from 'react-redux';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import AlertDialog from '../../../Common/Dialog';
+import { useSnackbar } from 'notistack';
 
 export const CreateFeedback: React.FC<any> = (props: any) => {
 	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
@@ -27,6 +28,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const moment = extendMoment(Moment);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const { enqueueSnackbar } = useSnackbar();
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -117,25 +119,25 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				scrollToId = 'feedback_nominee_container';
 			}
 			if (!feedbackFormDetails.feedbackType?.feedbackTypeId) {
-				errorList.feedbackType = 'Please select type';
+				errorList.feedbackType = 'Type is required';
 				if (!scrollToId) {
 					scrollToId = 'feedback_type';
 				}
 			}
 			if (!feedbackFormDetails.title) {
-				errorList.title = 'Please enter title';
+				errorList.title = 'Title is required';
 				if (!scrollToId) {
 					scrollToId = 'feedback_title';
 				}
 			}
 			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId && isCategoryVisible) {
-				errorList.feedbackCategory = 'Please select category';
+				errorList.feedbackCategory = 'Category is required';
 				if (!scrollToId) {
 					scrollToId = 'feedback_category';
 				}
 			}
 			if (!feedbackFormDetails.timeFrame?.start?._d && isCategoryVisible && isTimeFrameRequired) {
-				errorList.timeFrame = 'Please select timeframe';
+				errorList.timeFrame = 'Timeframe is required';
 				if (!scrollToId) {
 					scrollToId = 'feedback_timeframe';
 				}
@@ -201,7 +203,12 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			resp = await dispatch(postFeedback(payload));
 		}
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+
 			dispatch(reloadFeedbackList(true));
+			enqueueSnackbar(resp?.data?.messageList.message, {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 			dispatch(highlightFeedbackId(resp.data.entity.feedbackId));
 
 			setOpenFeedbackDrawer({
@@ -216,7 +223,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		try {
 			let errorObject: any = {};
 			if (keyName === 'feedbackType') {
-				errorObject = {feedbackType:'', feedbackCategory: '', timeFrame: '' };
+				errorObject = { feedbackType: '', feedbackCategory: '', timeFrame: '' };
 			} else if (keyName === 'feedbackCategory') {
 				errorObject = { timeFrame: '' };
 			}

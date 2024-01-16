@@ -1846,7 +1846,7 @@
 	"threeSixtyPerformCycleNotStartedSubTitle":"However, currently Performance Cycle may not be created or may have been created for future date.",
 	"tellMeWhatYouWant":"Tell me what you want?",
 	"dateRangeText":"Date range",
-	"NoPipMsg1":"No Performance Improvement Plan Exists",
+	"NoPipMsg1":"No Performance Improvement Plan exists",
 	"NoPipMsg2":"No Performance Improvement Plans created for you, by you or for your review OR you may not have rights to view.",
 	"reviewersLabel":"Reviewers",
 	"reviewersListLabel":"Reviewers in this review",
@@ -1879,5 +1879,8 @@
 	"pipNoTimeframeSet":"(No timeline set)",
 	"areaOfImprovementPlaceholder":"Add the output or improvements the Nominee is expected to showcase. Add a plan to of improvement here.",
 	"writeFinalComment":"Write a final comment",
-	"role&PermissionLabel": "Roles & Permissions"
+	"role&PermissionLabel": "Roles & Permissions",
+	"PipResolvedText":"PIP has been resolved.",
+	"NoFeedbackMsg1":"No Feedback exists",
+	"NoFeedbackMsg2":"No Feedback created for you, by you or for your review OR you may not have rights to view."
 }
