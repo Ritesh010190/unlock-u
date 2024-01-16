@@ -575,21 +575,26 @@ export const PerformanceFeedback = (props: any) => {
 								))}
 						</Box>
 						<Box className='pip-header-right'>
-							<CommonFilters
-								{...props}
-								searchValue={searchValue}
-								setSearchValue={setSearchValue}
-								defaultFinalSettings={defaultFinalSettings}
-								finalFilterCondition={finalFilterCondition}
-								setFinalFilterCondition={applyFilter}
-								handleSearchText={handleSearchText}
-								setSelectedFilterDateRange={applyDateFilter}
-								selectedFilterDateRange={selectedFilterDateRange}
-								minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
-								maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
-								defaultLocalSettings={defaultFinalSettings}
-								pipFiltersList={feedbackFiltersList}
-							/>
+							{(performanceImprovementList && performanceImprovementList.length > 0) ||
+							(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ? (
+								<CommonFilters
+									{...props}
+									searchValue={searchValue}
+									setSearchValue={setSearchValue}
+									defaultFinalSettings={defaultFinalSettings}
+									finalFilterCondition={finalFilterCondition}
+									setFinalFilterCondition={applyFilter}
+									handleSearchText={handleSearchText}
+									setSelectedFilterDateRange={applyDateFilter}
+									selectedFilterDateRange={selectedFilterDateRange}
+									minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+									maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+									defaultLocalSettings={defaultFinalSettings}
+									pipFiltersList={feedbackFiltersList}
+								/>
+							) : (
+								<></>
+							)}
 							<OKRButton
 								className='add-btn'
 								icon={<AddIconSvg />}
