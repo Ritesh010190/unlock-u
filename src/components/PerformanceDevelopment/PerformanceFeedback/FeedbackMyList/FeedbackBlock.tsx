@@ -63,31 +63,35 @@ export const FeedbackBlock = (props: any) => {
 												</Typography>
 											</Box>
 										</Box>
-										<Box className='pip-status'>
-											{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
-											{item?.feedbackStatusId === Enums.ONE ? (
-												<Chip className='draft-chip' label={item?.feedbackStatusName} />
-											) : item?.feedbackStatusId === Enums.TWO ? (
-												<Chip className='lagging-chip' label={item?.feedbackStatusName} />
-											) : item?.feedbackStatusId === Enums.THREE ? (
-												<Chip className='lagging-chip' label={item?.feedbackStatusName} />
-											) : item?.feedbackStatusId === Enums.FOUR ? (
-												<Box className='timeframe-animation'>
-													<AnimatedIcon
-														className=''
-														width='480'
-														type='image/svg+xml'
-														alt={t('globalSearchNoRecord')}
-														imagePath={animatedTag}
-													/>
-													<Chip className='on-track-chip' label={item?.feedbackStatusName} />
-												</Box>
-											) : item?.feedbackStatusId === Enums.FIVE ? (
-												<Chip className='at-risk-chip' label={item?.feedbackStatusName} />
-											) : (
-												<></>
-											)}
-										</Box>
+										{item?.timeframeStartDate && item?.timeframeEndDate ? (
+											<Box className='pip-status'>
+												{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
+												{item?.feedbackStatusId === Enums.ONE ? (
+													<Chip className='draft-chip' label={item?.feedbackStatusName} />
+												) : item?.feedbackStatusId === Enums.TWO ? (
+													<Chip className='lagging-chip' label={item?.feedbackStatusName} />
+												) : item?.feedbackStatusId === Enums.THREE ? (
+													<Chip className='lagging-chip' label={item?.feedbackStatusName} />
+												) : item?.feedbackStatusId === Enums.FOUR ? (
+													<Box className='timeframe-animation'>
+														<AnimatedIcon
+															className=''
+															width='480'
+															type='image/svg+xml'
+															alt={t('globalSearchNoRecord')}
+															imagePath={animatedTag}
+														/>
+														<Chip className='on-track-chip' label={item?.feedbackStatusName} />
+													</Box>
+												) : item?.feedbackStatusId === Enums.FIVE ? (
+													<Chip className='at-risk-chip' label={item?.feedbackStatusName} />
+												) : (
+													<></>
+												)}
+											</Box>
+										) : (
+											<></>
+										)}
 									</Box>
 									<Box className='pip-card-content' onClick={(event: any) => handlePIPItemClick(event, item)}>
 										<Box className='pip-feedback-list'>
@@ -105,22 +109,26 @@ export const FeedbackBlock = (props: any) => {
 													)}
 													{item?.timeframeStartDate && item?.timeframeEndDate ? (
 														<Box className='feedback-date-range'>
-															{item?.timeframeStartDate && item?.timeframeEndDate ? (
+															{/* {item?.timeframeStartDate && item?.timeframeEndDate ? ( */}
+															<Tooltip
+																title={item?.isTimeFrameAlert ? t('timeFramePassed') : t('timeFrameText')}
+																arrow
+																classes={item?.isTimeFrameAlert ? { popper: 'tooltip-alert' } : {}}
+															>
 																<Typography variant='h6' className={item.isTimeFrameAlert ? 'alert-field' : ''}>
 																	{item.isTimeFrameAlert && (
-																		<Tooltip title={t('timeFramePassed')} arrow classes={{ popper: 'tooltip-alert' }}>
-																			<span className='alert-icon'>
-																				<AlertInfoIcon />
-																			</span>
-																		</Tooltip>
+																		<span className='alert-icon'>
+																			<AlertInfoIcon />
+																		</span>
 																	)}
 																	<CalendarIcon />
 																	{getMonthDateYear(item?.timeframeStartDate)} -{' '}
 																	{getMonthDateYear(item?.timeframeEndDate)}
 																</Typography>
-															) : (
+															</Tooltip>
+															{/* ) : (
 																<></>
-															)}
+															)} */}
 
 															{item.timeFrameChangedCount === 1 ||
 																(item.timeFrameChangedCount > 1 && (
@@ -175,14 +183,22 @@ export const FeedbackBlock = (props: any) => {
 																	</Tooltip>
 																))}
 														</Box>
-													) : (
+													) : item?.createdOn ? (
 														<Box className='feedback-date-range'>
-															{item.feedbackTypeId === 2 ? (
+															<Tooltip title={t('createOnLabel')} arrow>
+																<Typography variant='h6'>
+																	<CalendarIcon />
+																	{getMonthDateYear(item?.createdOn)}
+																</Typography>
+															</Tooltip>
+															{/* {item.feedbackTypeId === 2 ? (
 																<></>
 															) : (
 																<Typography variant='h6'>{t('pipNoTimeframeSet')}</Typography>
-															)}
+															)} */}
 														</Box>
+													) : (
+														<></>
 													)}
 												</ListItem>
 											</List>

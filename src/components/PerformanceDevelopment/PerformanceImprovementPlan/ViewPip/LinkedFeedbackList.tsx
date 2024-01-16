@@ -61,16 +61,23 @@ export const LinkedFeedbackList = (props: any) => {
 													</Tooltip>
 												</Box>
 												<Typography variant='h4'>{title || ''}</Typography>
-												<Box className='feedback-date-range'>
-													<Typography variant='h6'>
-														<CalendarIcon />{' '}
-														{timeframeStartDate && timeframeEndDate ? (
-															`${getMonthDateYearTime(timeframeStartDate)} - ${getMonthDateYearTime(timeframeEndDate)}`
-														) : (
-															<></>
-														)}
-													</Typography>
-												</Box>
+
+												{timeframeStartDate && timeframeEndDate ? (
+													<Box className='feedback-date-range'>
+														<Typography variant='h6'>
+															<CalendarIcon />{' '}
+															{timeframeStartDate && timeframeEndDate ? (
+																`${getMonthDateYearTime(timeframeStartDate)} - ${getMonthDateYearTime(
+																	timeframeEndDate
+																)}`
+															) : (
+																<></>
+															)}
+														</Typography>
+													</Box>
+												) : (
+													<></>
+												)}
 											</ListItem>
 										</>
 									);

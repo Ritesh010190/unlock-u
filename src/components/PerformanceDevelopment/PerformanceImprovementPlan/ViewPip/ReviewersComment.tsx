@@ -483,9 +483,10 @@ export const ReviewersComment = (props: any) => {
 						)}
 					</Box>
 					{/* No Record content */}
-					{(!reviewDateDetails?.commentCount && !reviewDateDetails?.commentResponses?.results?.length) ||
-					pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
-					pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
+					{!reviewDateDetails?.commentCount &&
+					!reviewDateDetails?.commentResponses?.results?.length &&
+					(pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
+						pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) ? (
 						<Box className='user-no-record'>
 							<Typography variant='h2'>{t('PipResolvedText1')}</Typography>
 							<Typography>{t('PipResolvedText2')}</Typography>
