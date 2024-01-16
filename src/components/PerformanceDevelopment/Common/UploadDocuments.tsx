@@ -96,53 +96,48 @@ export const UploadDocuments = (props: any) => {
 		}
 	};
 
+	const callUploadFileAPI = async (e: any, file: any) => {
+		try {
+			const fSize = file.size;
+			const size = Math.round(fSize / 1024);
+			const fileType = file.type;
+			const format = [
+				'application/vnd.ms-excel',
+				'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+				'text/csv',
+				'application/pdf',
+				'image/jpeg',
+				'image/png',
+				'image/jpg',
+				'image/svg',
+				'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+				'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+				'application/vnd.ms-powerpoint',
+				'application/msword',
+				'text/plain',
+			];
+			// console.log('fileType ===> ', fileType);
+			if (size <= 5000) {
+				if (!format.includes(fileType.toLowerCase())) {
+					showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
+				} else {
+					const fileObj = { filePath: file, uploadFileName: file.name };
+					await validateBulkTeam(fileObj);
+				}
+			} else {
+				showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	/**
 	 * handle uploaded browse file
 	 */
 	const handleFileChange = async (e: any) => {
 		const file = e.target.files[0];
-		// e.target.value = '';
-		const fSize = file.size;
-		const size = Math.round(fSize / 1024);
-		const fileType = file.type;
-		// const allowedExtensions = ['jpg', 'jpeg', 'png', 'svg', 'txt', 'pdf', 'doc'];
-		// const extension = file.name.split('.').slice(-1).pop();
-		const format = [
-			'application/vnd.ms-excel',
-			'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-			'text/csv',
-			'application/pdf',
-			'image/jpeg',
-			'image/png',
-			'image/jpg',
-			'image/svg',
-			'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-			'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-			'application/vnd.ms-powerpoint',
-			'application/msword',
-			'text/plain',
-		];
-		// console.log('fileType ===> ', fileType);
-		if (size <= 5000) {
-			if (!format.includes(fileType.toLowerCase())) {
-				//  || !allowedExtensions.includes(extension ? extension.toLowerCase() : '')
-				showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
-				e.target.value = '';
-			}
-			// else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
-			// 	showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
-			// 	e.target.value = '';
-			// }
-			else {
-				const fileObj = { filePath: file, uploadFileName: file.name };
-				// console.log('fileObj ===>', fileObj);
-				validateBulkTeam(fileObj);
-				e.target.value = '';
-			}
-		} else {
-			showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
-			e.target.value = '';
-		}
+		callUploadFileAPI(e, file);
 	};
 	/**
 	 * handle delete file
@@ -198,6 +193,41 @@ export const UploadDocuments = (props: any) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '', details: null });
 	};
+	// ===================================================================================
+	// const drop = useRef<any>(null);
+	// useEffect(() => {
+	// 	drop.current.addEventListener('dragover', handleDragOver);
+	// 	drop.current.addEventListener('drop', handleDrop);
+
+	// 	// return () => {
+	// 	// 	drop.current.removeEventListener('dragover', handleDragOver);
+	// 	// 	drop.current.removeEventListener('drop', handleDrop);
+	// 	// };
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, []);
+
+	const handleDragOver = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+	};
+
+	const handleDrop = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+
+		const { files } = e?.dataTransfer || {};
+
+		if (files && files.length) {
+			onUpload(e, files);
+		}
+	};
+	const onUpload = (e: any, files: any[]) => {
+		if (files[0]) {
+			callUploadFileAPI(e, files[0]);
+		} else {
+			showApiMsgs(`An error occurred`, 'error');
+		}
+	};
 
 	return (
 		<>
@@ -208,25 +238,25 @@ export const UploadDocuments = (props: any) => {
 						<DownloadIcon />
 						{t('uploadDocuments')}
 					</FormLabel>
-					<Box
-						className='upload-file'
-						onClick={(event: any) => {
-							uploadFile(event);
-						}}
-					>
-						<Box className='upload-file-inner'>
-							<img src={UploadImg} alt='Upload File' className='upload-img' />
-							<Box className='upload-right'>
-								<Typography variant='h5'>
-									{/* {t('uploadText')} */}
-									<Link id={'browse-btn'} href='#' onClick={preventDefault}>
-										{/* {t('UsersBulkUploadBrowseFile')} */}
-										{t('Browse the file to upload')}
-									</Link>
-								</Typography>
+					<div onDrop={handleDrop} onDragOver={handleDragOver}>
+						<Box
+							className='upload-file'
+							onClick={(event: any) => {
+								uploadFile(event);
+							}}
+						>
+							<Box className='upload-file-inner'>
+								<img src={UploadImg} alt='Upload File' className='upload-img' />
+								<Box className='upload-right'>
+									<Typography variant='h5'>
+										<Link id={'browse-btn'} href='#' onClick={preventDefault}>
+											{t('Browse the file to upload')}
+										</Link>
+									</Typography>
+								</Box>
 							</Box>
 						</Box>
-					</Box>
+					</div>
 					<Box className='file-des'>
 						<Typography variant='h6'>
 							Only .doc, .txt, .xls, .csv, .ppt, .pdf, image (jpeg, png, any other) files are allowed. Individual file
@@ -264,26 +294,6 @@ export const UploadDocuments = (props: any) => {
 						) : (
 							<></>
 						)}
-						{/* <ListItem>
-							<span className='count'>1</span>
-							<Box className='file-name'>
-								<Typography>Infopro_learning_sales.pptx</Typography>
-								<Box className='action-btn'>
-									<OKRButton icon={<DownloadIcon />} className='editIcon' />
-									<OKRButton icon={<DeleteIcon />} handleClick={handleUploadedFileDeletion} className='editIcon' />
-								</Box>
-							</Box>
-						</ListItem>
-						<ListItem>
-							<span className='count'>2</span>
-							<Box className='file-name'>
-								<Typography>Infopro_learning_sales.pptx</Typography>
-								<Box className='action-btn'>
-									<OKRButton icon={<DownloadIcon />} className='editIcon' />
-									<OKRButton icon={<DeleteIcon />} className='editIcon' />
-								</Box>
-							</Box>
-						</ListItem> */}
 					</List>
 				</Box>
 			</Box>
