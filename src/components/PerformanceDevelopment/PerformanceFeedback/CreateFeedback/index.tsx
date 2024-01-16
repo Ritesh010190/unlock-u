@@ -15,6 +15,7 @@ import { useDispatch } from 'react-redux';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import AlertDialog from '../../../Common/Dialog';
+import { useSnackbar } from 'notistack';
 
 export const CreateFeedback: React.FC<any> = (props: any) => {
 	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
@@ -27,6 +28,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const moment = extendMoment(Moment);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const { enqueueSnackbar } = useSnackbar();
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -201,7 +203,12 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			resp = await dispatch(postFeedback(payload));
 		}
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+
 			dispatch(reloadFeedbackList(true));
+			enqueueSnackbar(resp?.data?.messageList.message, {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 			dispatch(highlightFeedbackId(resp.data.entity.feedbackId));
 
 			setOpenFeedbackDrawer({

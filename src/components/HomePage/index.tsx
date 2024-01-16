@@ -411,10 +411,10 @@ const Home: React.FC<any> = (props: any) => {
 											<DashboardPillerBox
 												icon={<FeedbackColorIcon />}
 												mainHead={
-													feebackData?.feedbackRequestPending > 1 ? t('Feedback Requests') : t('Feedback Request')
+													feebackData?.totalFeedbackReceive > 1 ? t('Feedbacks Received') : t('Feedbacks Received')
 												}
 												subHead={''}
-												description={feebackData.totalFeedbackRequest + ' requests in 90 days'}
+												description={feebackData.totalFeedbackReceive + ' received in 90 days'}
 												feebackData={feebackData}
 												isAssessment={false}
 												type={'feedBackRequest'}
