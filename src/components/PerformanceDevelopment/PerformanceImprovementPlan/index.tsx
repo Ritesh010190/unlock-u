@@ -517,7 +517,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						const rec = { ...item };
 						if (!rec?.reviewDate) {
 							isFormValidated = false;
-							rec.reviewDateError = 'Review date is required';
+							rec.reviewDateError = 'At least 1 review date is required';
 							if (!reviewDateIndexNum) {
 								reviewDateIndexNum = indexNum + 1;
 							}
@@ -1400,7 +1400,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 										) : visiblePip !== 1 &&
 										  performanceOthersImprovementList &&
 										  performanceOthersImprovementList.length > 0 ? (
-											<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+											<Typography variant='h2'>
+												{t('allNominations')} ({otherPagingInfo.totalRecords})
+											</Typography>
 										) : (
 											<></>
 										))}
@@ -1542,7 +1544,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 															performanceImprovementList.length > 0 &&
 															performanceOthersImprovementList.length ? (
 																<Box className='pip-others-header'>
-																	<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+																	<Typography variant='h2'>
+																		{t('allNominations')} ({otherPagingInfo.totalRecords})
+																	</Typography>
 																</Box>
 															) : (
 																<></>
