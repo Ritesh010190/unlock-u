@@ -117,25 +117,25 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				scrollToId = 'feedback_nominee_container';
 			}
 			if (!feedbackFormDetails.feedbackType?.feedbackTypeId) {
-				errorList.feedbackType = 'Please select type';
+				errorList.feedbackType = 'Type is required';
 				if (!scrollToId) {
 					scrollToId = 'feedback_type';
 				}
 			}
 			if (!feedbackFormDetails.title) {
-				errorList.title = 'Please enter title';
+				errorList.title = 'Title is required';
 				if (!scrollToId) {
 					scrollToId = 'feedback_title';
 				}
 			}
 			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId && isCategoryVisible) {
-				errorList.feedbackCategory = 'Please select category';
+				errorList.feedbackCategory = 'Category is required';
 				if (!scrollToId) {
 					scrollToId = 'feedback_category';
 				}
 			}
 			if (!feedbackFormDetails.timeFrame?.start?._d && isCategoryVisible && isTimeFrameRequired) {
-				errorList.timeFrame = 'Please select timeframe';
+				errorList.timeFrame = 'Timeframe is required';
 				if (!scrollToId) {
 					scrollToId = 'feedback_timeframe';
 				}
@@ -216,7 +216,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		try {
 			let errorObject: any = {};
 			if (keyName === 'feedbackType') {
-				errorObject = {feedbackType:'', feedbackCategory: '', timeFrame: '' };
+				errorObject = { feedbackType: '', feedbackCategory: '', timeFrame: '' };
 			} else if (keyName === 'feedbackCategory') {
 				errorObject = { timeFrame: '' };
 			}
