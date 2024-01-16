@@ -121,9 +121,11 @@ export const FeedbackResolve = (props: any) => {
 	return (
 		<>
 			<Box className='full-rectangular-card pip-view-resolve'>
-				{feedbackDetails?.feedbackStatusId === Enums.ONE ||
-				feedbackDetails?.feedbackStatusId === Enums.TWO ||
-				feedbackDetails?.feedbackStatusId === Enums.THREE ? (
+				{feedbackDetails?.timeframeStartDate &&
+				feedbackDetails?.timeframeEndDate &&
+				(feedbackDetails?.feedbackStatusId === Enums.ONE ||
+					feedbackDetails?.feedbackStatusId === Enums.TWO ||
+					feedbackDetails?.feedbackStatusId === Enums.THREE) ? (
 					<Box className='resolve-edit-mode'>
 						<FormLabel id='link-feedback' component='legend' className='form-label'>
 							<StatusIcon />

@@ -13,6 +13,8 @@ import { deletePipComment, getPipComments, savePipComments } from '../../../../a
 import { OKRButton } from '../../../Common/OKRButton';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import AlertDialog from '../../../Common/Dialog';
+import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import NofoundImg from '../../../../images/no-found-conversation.svg';
 
 export const FeedbackReviewersComment = (props: any) => {
 	const {
@@ -471,6 +473,35 @@ export const FeedbackReviewersComment = (props: any) => {
 							<></>
 						)}
 					</Box>
+					{/* No Record content */}
+					{!reviewDatesComments?.commentCount &&
+					!reviewDatesComments?.commentResponses?.results?.length &&
+					(feedbackDetails?.feedbackStatusId === Enums.FOUR || feedbackDetails?.feedbackStatusId === Enums.FIVE) ? (
+						<Box className='user-no-record'>
+							<Typography variant='h2'>{t('Feedback has been resolved.')}</Typography>
+							<AnimatedIcon
+								className=''
+								width='230'
+								type='image/svg+xml'
+								alt={t('globalSearchNoRecord')}
+								imagePath={NofoundImg}
+							/>
+						</Box>
+					) : (
+						<Box className='user-no-record'>
+							<Typography variant='h2'>{t('noCommentsYet')}</Typography>
+							<Typography variant='h4' className='font-weight-normal'>
+								{t('firstReviewerComment')}
+							</Typography>
+							<AnimatedIcon
+								className=''
+								width='230'
+								type='image/svg+xml'
+								alt={t('globalSearchNoRecord')}
+								imagePath={NofoundImg}
+							/>
+						</Box>
+					)}
 				</Box>
 			</Box>
 

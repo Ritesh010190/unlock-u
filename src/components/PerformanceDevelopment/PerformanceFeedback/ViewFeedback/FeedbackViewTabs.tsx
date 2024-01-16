@@ -23,12 +23,10 @@ export const FeedbackViewTabs = (props: any) => {
 		select1on1Tab,
 		setSelect1on1Tab,
 		isUserHaveFeedbackEditPermission,
+		handleTabChange,
 	} = props;
 	const { t } = useTranslation();
 
-	const handleTabChange = (event: any, newValue: number) => {
-		setSelect1on1Tab(newValue);
-	};
 	function a11yProps(index: number) {
 		return {
 			id: `user-tab-${index}`,
@@ -40,6 +38,7 @@ export const FeedbackViewTabs = (props: any) => {
 		<Box className='pip-view-tabs'>
 			<Box className='pip-view-tab-head'>
 				<Tabs
+					id={'feedback_tas_main_component'}
 					className='okr-tab-button okr-tab-white-button'
 					value={select1on1Tab}
 					onChange={handleTabChange}
@@ -59,7 +58,9 @@ export const FeedbackViewTabs = (props: any) => {
 						(rec: any) => rec?.reviewerId === userDetails?.employeeId
 					) ||
 						isUserHaveFeedbackEditPermission()) &&
-					feedbackDetails?.feedbackStatusId === Enums.TWO ? (
+					feedbackDetails?.feedbackStatusId === Enums.TWO &&
+					feedbackDetails?.timeframeStartDate &&
+					feedbackDetails?.timeframeEndDate ? (
 						<Tab
 							label={
 								<>

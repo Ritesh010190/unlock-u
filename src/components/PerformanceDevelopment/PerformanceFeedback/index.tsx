@@ -90,6 +90,7 @@ export const PerformanceFeedback = (props: any) => {
 	const [feedbackFilters, setFeedbackFilters] = useState<any>({});
 	const [feedbackFiltersList, setFeedbackFiltersList] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 
 	// const [openViewFeedbackForm, setOpenViewFeedbackForm] = useState<any>({
 	// 	open: false,
@@ -148,11 +149,11 @@ export const PerformanceFeedback = (props: any) => {
 			ref.current &&
 			(!ref.current?.contains(event.target) ||
 				event.target.id === 'back-btn' ||
-				event.target.id === 'open_pip_create_form') &&
+				event.target.id === 'open_resolve_form_tab' ||
+				event.target.id === 'open_pip_create_form' ||
+				event.target.id === 'feedback_tas_main_component') &&
 			// (!ref.current?.contains(event.target) ||
-			// 	!ref1.current?.contains(event.target) ||
-			// 	event.target.id === 'back-btn' ||
-			// 	event.target.id === 'open_pip_create_form') &&
+			// 	!ref1.current?.contains(event.target)) &&
 			checkUnSavePopUpVisible(event) &&
 			isFormEdited
 		) {
@@ -179,6 +180,10 @@ export const PerformanceFeedback = (props: any) => {
 					clonedNativeEvent.initEvent('click', true, false);
 					target.dispatchEvent(clonedNativeEvent);
 				}
+			} else if (modalProps?.type === 'DirectUnSaveCheck') {
+				const { newValue } = modalProps?.detail || {};
+				setIsFormEdited(false);
+				setSelect1on1Tab(newValue);
 			}
 		}
 		setModalProps({ open: false, event: null, message: '' });
@@ -511,6 +516,7 @@ export const PerformanceFeedback = (props: any) => {
 				const response: any = await dispatch(deleteFeedbackPlan(requestParam));
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					backClicked(feedbackFormType);
+					showMsg('success', `Feedback deleted successfully`);
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
@@ -553,6 +559,21 @@ export const PerformanceFeedback = (props: any) => {
 			feedbackFormEditDetails: feedbackItem,
 			type: 'Edit',
 		});
+	};
+	const handleResolveClick = () => {
+		setSelect1on1Tab(Enums.TWO);
+	};
+	const handleTabChange = (event: any, newValue: number) => {
+		if (isFormEdited) {
+			setModalProps({
+				open: true,
+				detail: { newValue },
+				type: 'DirectUnSaveCheck',
+				message: t('checkinUnsavedMessage'),
+			});
+		} else {
+			setSelect1on1Tab(newValue);
+		}
 	};
 
 	return (
@@ -626,6 +647,10 @@ export const PerformanceFeedback = (props: any) => {
 								handleDeleteFeedback={handleDeleteFeedback}
 								handleEditFeedback={handleEditFeedback}
 								handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
+								handleResolveClick={handleResolveClick}
+								select1on1Tab={select1on1Tab}
+								setSelect1on1Tab={setSelect1on1Tab}
+								handleTabChange={handleTabChange}
 							/>
 						</Box>
 					</div>
