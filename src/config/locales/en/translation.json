@@ -1880,7 +1880,9 @@
 	"areaOfImprovementPlaceholder":"Add the output or improvements the Nominee is expected to showcase. Add a plan to of improvement here.",
 	"writeFinalComment":"Write a final comment",
 	"role&PermissionLabel": "Roles & Permissions",
-	"PipResolvedText":"PIP has been resolved.",
+	"PipResolvedText1":"PIP has been resolved.",
+	"PipResolvedText2":"You cannot add review comments once PIP is resolved.",
 	"NoFeedbackMsg1":"No Feedback exists",
-	"NoFeedbackMsg2":"No feedback given to you given by you or for your review yet."
+	"NoFeedbackMsg2":"No feedback given to you given by you or for your review yet.",
+	"allNominations":"All Nominations"
 }

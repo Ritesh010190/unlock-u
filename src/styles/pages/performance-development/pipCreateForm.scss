@@ -150,7 +150,7 @@
 			.pip-details-left {
 				width: calc(100% - 380px);
 				.error-field {
-					z-index: 9;
+					z-index: 8;
 				}
 			}
 			.pip-details-right {
@@ -269,6 +269,7 @@
 				&.review-dates-field {
 					margin-bottom: 0;
 					.error-field {
+						width: 222px;
 						left: -20px;
 						top: calc(100% + 10px);
 						bottom: auto;
@@ -350,7 +351,7 @@
 				left: 0;
 				top: auto;
 				bottom: 100%;
-				width: 240px;
+				width: 230px;
 				&::before,
 				&::after {
 					margin-right: -3px;

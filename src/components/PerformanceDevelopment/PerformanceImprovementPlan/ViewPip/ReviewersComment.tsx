@@ -488,7 +488,8 @@ export const ReviewersComment = (props: any) => {
 					(pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
 						pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) ? (
 						<Box className='user-no-record'>
-							<Typography variant='h2'>{t('PipResolvedText')}</Typography>
+							<Typography variant='h2'>{t('PipResolvedText1')}</Typography>
+							<Typography>{t('PipResolvedText2')}</Typography>
 							<AnimatedIcon
 								className=''
 								width='230'

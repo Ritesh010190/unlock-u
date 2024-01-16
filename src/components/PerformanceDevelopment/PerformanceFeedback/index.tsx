@@ -590,7 +590,9 @@ export const PerformanceFeedback = (props: any) => {
 								) : visibleFeedback !== 1 &&
 								  performanceOthersImprovementList &&
 								  performanceOthersImprovementList.length > 0 ? (
-									<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+									<Typography variant='h2'>
+										{t('allNominations')} ({otherPagingInfo.totalRecords})
+									</Typography>
 								) : (
 									<></>
 								))}
@@ -731,7 +733,9 @@ export const PerformanceFeedback = (props: any) => {
 											performanceImprovementList.length > 0 &&
 											performanceOthersImprovementList.length ? (
 												<Box className='pip-others-header'>
-													<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+													<Typography variant='h2'>
+														{t('allNominations')} ({otherPagingInfo.totalRecords})
+													</Typography>
 												</Box>
 											) : (
 												<></>
