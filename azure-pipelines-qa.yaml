@@ -18,7 +18,8 @@ variables:
 steps:
 - task: NodeTool@0
   inputs:
-    versionSpec: '10.x'
+    versionSource: 'spec'
+    versionSpec: '10.24.1'
   displayName: 'Install Node.js'
  
 - script: 
