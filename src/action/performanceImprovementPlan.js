@@ -29,6 +29,7 @@ import {
 	feedbackResolveStatusAPI,
 	deleteFeedbackPlanAPI,
 	getFeedbackAlertApi,
+	uploadPIPMultiDocumentAPI,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -77,6 +78,11 @@ export const getOtherPipListingData = (data) => {
 export const uploadPIPDocument = (data, type) => {
 	return () => {
 		return uploadPIPDocumentAPI(data, type);
+	};
+};
+export const uploadPIPMultiDocument = (data, type) => {
+	return () => {
+		return uploadPIPMultiDocumentAPI(data, type);
 	};
 };
 

@@ -1,4 +1,4 @@
-import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
+import { deleteRequest, getRequest, postRequest, putRequest, uploadFile } from '../config/auth';
 import {
 	PIP_NOMINEE_SEARCH,
 	PIP_CREATE_PIP_PLAN,
@@ -26,12 +26,17 @@ import {
 	FEEDBACK_RESOLVE_STATUS,
 	FEEDBACK_CREATE_FEEDBACK_PLAN,
 	FEEDBACK_ALERT,
+	MULTI_UPLOAD_CONVERSATION_FILES,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
 export const createPIPPlanAPI = (data) => postRequest(`${PIP_CREATE_PIP_PLAN}`, data);
 export const updatePIPPlanAPI = (data) => putRequest(`${PIP_CREATE_PIP_PLAN}`, data);
 export const uploadPIPDocumentAPI = (data, type) => postRequest(`${UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
+export const uploadPIPMultiDocumentAPI = (data, type) =>
+	postRequest(`${MULTI_UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
+// export const uploadPIPMultiDocumentAPI = (data, type) =>
+// uploadFile(`${MULTI_UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
 export const getPIPListing = (data) => postRequest(`${PIP_MY_LISTING}`, data);
 export const getOtherPIPListing = (data) => postRequest(`${PIP_OTHERS_LISTING}`, data);
 export const getPIPDetailsForViewAPI = (data) => getRequest(`${PIP_VIEW_PIP_PLAN}/${data}`, data);
