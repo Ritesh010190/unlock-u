@@ -124,16 +124,20 @@ export const LinkToFeedbackDropdown = (props: any) => {
 														<Box className='team-info'>
 															<Chip className='default-gray-chip default-blue-chip' label={feedbackType || ''} />
 															<Typography variant='h4'>{title || ''}</Typography>
-															<Typography variant='h6' className='font-weight-normal'>
-																<CalendarIcon />{' '}
-																{timeframeStartDate && timeframeEndDate ? (
-																	`${getMonthDateYearTime(timeframeStartDate)} - ${getMonthDateYearTime(
-																		timeframeEndDate
-																	)}`
-																) : (
-																	<></>
-																)}
-															</Typography>
+															{timeframeStartDate && timeframeEndDate ? (
+																<Typography variant='h6' className='font-weight-normal'>
+																	<CalendarIcon />{' '}
+																	{timeframeStartDate && timeframeEndDate ? (
+																		`${getMonthDateYearTime(timeframeStartDate)} - ${getMonthDateYearTime(
+																			timeframeEndDate
+																		)}`
+																	) : (
+																		<></>
+																	)}
+																</Typography>
+															) : (
+																<></>
+															)}
 														</Box>
 													</ListItemText>
 												</ListItem>

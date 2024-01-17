@@ -50,10 +50,13 @@ export const ViewFeedback = (props: any) => {
 		isUserHaveFeedbackEditPermission,
 		isUserHavePIPPermission,
 		resolveStatusTypes,
-		handleDeletePip,
 		handleDeleteFeedback,
 		handleEditFeedback,
 		handleCreatePIPFormOpenClick,
+		handleResolveClick,
+		select1on1Tab,
+		setSelect1on1Tab,
+		handleTabChange,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -63,7 +66,6 @@ export const ViewFeedback = (props: any) => {
 	const [feedbackDetails, setFeedbackDetails] = useState<any>(null);
 	const [creatorDetailsVal, setCreatorDetailsVal] = useState<any>(null);
 	const [reviewerDetailsVal, setReviewerDetailsVal] = useState<any>([]);
-	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 
 	useEffect(() => {
 		if (feedbackDetails?.feedbackReviewerResponse && feedbackDetails?.feedbackReviewerResponse?.length) {
@@ -106,9 +108,6 @@ export const ViewFeedback = (props: any) => {
 
 	const handleClose = () => {
 		setAnchorEl(null);
-	};
-	const handleResolveClick = () => {
-		setSelect1on1Tab(Enums.TWO);
 	};
 	const handleCreatePIPClick = (e: any, itemDetails: any) => {
 		handleCreatePIPFormOpenClick(e, itemDetails);
@@ -167,24 +166,42 @@ export const ViewFeedback = (props: any) => {
 						/>
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
-						feedbackDetails?.feedbackStatusId === Enums.TWO ? (
-							<OKRButton
-								className='btn-link-type1 font-weight-bold'
-								icon={<ResolveIcon />}
-								text={t('resolve')}
-								handleClick={handleResolveClick}
-							/>
+						feedbackDetails?.feedbackStatusId === Enums.TWO &&
+						feedbackDetails?.timeframeStartDate &&
+						feedbackDetails?.timeframeEndDate ? (
+							<>
+								{/* Changed this for Unsave popup */}
+								<Typography variant='body2' onClick={() => handleResolveClick}>
+									<Link id='open_resolve_form_tab' className='btn-link-type1 font-weight-bold'>
+										<ResolveIcon /> {t('resolve')}
+									</Link>
+								</Typography>
+								{/* <OKRButton
+									className='btn-link-type1 font-weight-bold'
+									icon={<ResolveIcon />}
+									text={t('resolve')}
+									handleClick={handleResolveClick}
+								/> */}
+							</>
 						) : (
 							<></>
 						)}
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
-							<OKRButton
-								id='open_pip_create_form'
-								className='btn-link-type1 font-weight-bold'
-								icon={<PipIcon />}
-								text={t('createPipButtonLabel')}
-								handleClick={(e) => handleCreatePIPClick(e, feedbackDetails)}
-							/>
+							<>
+								{/* Changed this for Unsave popup */}
+								<Typography variant='body2' onClick={(e: any) => handleCreatePIPClick(e, feedbackDetails)}>
+									<Link id='open_pip_create_form' className='btn-link-type1 font-weight-bold'>
+										<PipIcon /> {t('createPipButtonLabel')}
+									</Link>
+								</Typography>
+								{/* <OKRButton
+									id='open_pip_create_form'
+									className='btn-link-type1 font-weight-bold'
+									icon={<PipIcon />}
+									text={t('createPipButtonLabel')}
+									handleClick={(e) => handleCreatePIPClick(e, feedbackDetails)}
+								/> */}
+							</>
 						) : (
 							<></>
 						)}
@@ -251,25 +268,51 @@ export const ViewFeedback = (props: any) => {
 						<Box className='pip-status'>
 							{/* <Chip className='lagging-chip' label={'Active'} /> */}
 							{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
-							{feedbackDetails?.feedbackStatusId === Enums.ONE ? (
-								<Chip className='draft-chip' label={feedbackDetails?.feedbackStatus} />
-							) : feedbackDetails?.feedbackStatusId === Enums.TWO ? (
-								<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatus} />
-							) : feedbackDetails?.feedbackStatusId === Enums.THREE ? (
-								<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatus} />
-							) : feedbackDetails?.feedbackStatusId === Enums.FOUR ? (
-								<Box className='timeframe-animation'>
-									<AnimatedIcon
-										className=''
-										width='480'
-										type='image/svg+xml'
-										alt={t('globalSearchNoRecord')}
-										imagePath={animatedTag}
-									/>
-									<Chip className='on-track-chip' label={feedbackDetails?.feedbackStatus} />
+							{feedbackDetails?.timeframeStartDate && feedbackDetails?.timeframeEndDate ? (
+								<>
+									{feedbackDetails?.feedbackStatusId === Enums.ONE ? (
+										<Chip className='draft-chip' label={feedbackDetails?.feedbackStatus} />
+									) : feedbackDetails?.feedbackStatusId === Enums.TWO ? (
+										<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatus} />
+									) : feedbackDetails?.feedbackStatusId === Enums.THREE ? (
+										<Chip className='lagging-chip' label={feedbackDetails?.feedbackStatus} />
+									) : feedbackDetails?.feedbackStatusId === Enums.FOUR ? (
+										<Box className='timeframe-animation'>
+											<AnimatedIcon
+												className=''
+												width='480'
+												type='image/svg+xml'
+												alt={t('globalSearchNoRecord')}
+												imagePath={animatedTag}
+											/>
+											<Chip className='on-track-chip' label={feedbackDetails?.feedbackStatus} />
+										</Box>
+									) : feedbackDetails?.feedbackStatusId === Enums.FIVE ? (
+										<Chip className='at-risk-chip' label={feedbackDetails?.feedbackStatus} />
+									) : (
+										<></>
+									)}
+								</>
+							) : (
+								<></>
+							)}
+							{feedbackDetails?.feedbackType || feedbackDetails?.feedbackCategory ? (
+								<Box className='feedback-type-chip'>
+									{feedbackDetails?.feedbackType ? (
+										<Chip
+											className='review-chip'
+											label={
+												<>
+													{feedbackDetails?.feedbackType ? `${feedbackDetails?.feedbackType}` : ''}
+													{feedbackDetails?.feedbackCategory ? <em></em> : ''}
+													{feedbackDetails?.feedbackCategory ? `${feedbackDetails?.feedbackCategory}` : ''}
+												</>
+											}
+										/>
+									) : (
+										<></>
+									)}
 								</Box>
-							) : feedbackDetails?.feedbackStatusId === Enums.FIVE ? (
-								<Chip className='at-risk-chip' label={feedbackDetails?.feedbackStatus} />
 							) : (
 								<></>
 							)}
@@ -341,6 +384,7 @@ export const ViewFeedback = (props: any) => {
 						select1on1Tab={select1on1Tab}
 						setSelect1on1Tab={setSelect1on1Tab}
 						isUserHaveFeedbackEditPermission={isUserHaveFeedbackEditPermission}
+						handleTabChange={handleTabChange}
 					/>
 				</Box>
 				<Box className='pip-view-content-right'>

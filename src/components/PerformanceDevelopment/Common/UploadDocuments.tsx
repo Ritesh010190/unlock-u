@@ -6,7 +6,7 @@ import UploadImg from '../../../images/upload-img-new.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { useDispatch } from 'react-redux';
-import { uploadPIPDocument } from '../../../action/performanceImprovementPlan';
+import { uploadPIPDocument, uploadPIPMultiDocument } from '../../../action/performanceImprovementPlan';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DownloadIcon, UploadIcon } from '../../../config/svg/CommonSvgIcon';
@@ -59,12 +59,18 @@ export const UploadDocuments = (props: any) => {
 	 */
 	const validateBulkTeam = async (file: any) => {
 		try {
+			// console.log(file.filePath);
+			// const files: any[] = [{ ...file.filePath }, { ...file.filePath }];
 			const formData = new FormData();
+			// files.forEach((fileData: any) => {
+			// 	formData.append('files', fileData);
+			// });
 			formData.append('UploadFiles', file.filePath);
 			formData.append('featureListType', '2');
 
 			setLoader(true);
 			const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
+			// const response: any = await dispatch(uploadPIPMultiDocument(formData, featureListType));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				const s3Url = response?.data?.entity || '';
 				const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
@@ -249,8 +255,9 @@ export const UploadDocuments = (props: any) => {
 								<img src={UploadImg} alt='Upload File' className='upload-img' />
 								<Box className='upload-right'>
 									<Typography variant='h5'>
+										{t('uploadText')}
 										<Link id={'browse-btn'} href='#' onClick={preventDefault}>
-											{t('Browse the file to upload')}
+											{t('UsersBulkUploadBrowseFile')}
 										</Link>
 									</Typography>
 								</Box>
