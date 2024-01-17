@@ -7,7 +7,7 @@ trigger:
 - QA
  
 pool:
-  vmImage: 'windows-latest'
+  vmImage: 'windows-2019'
 
 # Set variables
 variables:
