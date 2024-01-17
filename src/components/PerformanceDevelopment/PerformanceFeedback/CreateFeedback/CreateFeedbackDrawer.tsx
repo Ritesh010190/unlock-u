@@ -27,6 +27,7 @@ import _ from 'lodash';
 import { ReviewDates } from '../../PerformanceImprovementPlan/CreatePip/ReviewDates';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import { globalSearchAPIWithTeam } from '../../../../action/search';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -78,7 +79,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	) => {
 		if (value.length >= 3) {
 			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
-			const resp: any = await dispatch(getPIPNomineeSearch(requestParam));
+			const resp: any = await dispatch(globalSearchAPIWithTeam(value, 1, 99999, 1));
 			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = resp?.data || {};
 				// console.log(allReviewersListValue);
@@ -128,6 +129,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 			let list = entityList && entityList?.length ? [...entityList] : [];
 			if (list && list.length > 0) {
 				setFeedbackTypesOptions(list);
+				if (feedbackFormDetails?.feedbackType?.feedbackTypeId) {
+					getCategories(feedbackFormDetails.feedbackType.feedbackTypeId);
+				}
 			} else {
 				setFeedbackTypesOptions([]);
 			}
@@ -154,8 +158,10 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 			updateFeedbackFormDetails('feedbackType', feedbackData);
 		} else {
 			setIsCategoryVisible(false);
+			setIsTimeFrameVisible(false);
 			setIsFormEdited(true);
 			setFeedbackFormDetails({ ...feedbackFormDetails, ...{ feedbackCategory: null, feedbackType: feedbackData } });
+			setValidationCheck({ ...validationCheck, feedbackType: '', feedbackCategory: '', timeFrame: '' });
 		}
 	};
 
@@ -424,6 +430,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									minDateValue={minDateValue}
 									maxDateValue={maxDateValue}
 									hideCloneIcon={true}
+									noValidate={true}
 								/>
 								<Box className='feedback-reviewers-notes'>
 									<Typography variant='h6'>{t('feedbackReviewersNotes')}</Typography>
