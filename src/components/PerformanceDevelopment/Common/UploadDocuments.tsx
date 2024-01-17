@@ -24,6 +24,21 @@ export const UploadDocuments = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	const format = [
+		'application/vnd.ms-excel',
+		'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+		'text/csv',
+		'application/pdf',
+		'image/jpeg',
+		'image/png',
+		'image/jpg',
+		'image/svg',
+		'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+		'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+		'application/vnd.ms-powerpoint',
+		'application/msword',
+		'text/plain',
+	];
 
 	const [uploadFileData, setUploadFileData] = useState<any>(pipFormDetails?.documents || []);
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -57,31 +72,31 @@ export const UploadDocuments = (props: any) => {
 	/**
 	 * handle Upload Bulk Team API response
 	 */
-	const validateBulkTeam = async (file: any) => {
+	const validateBulkTeam = async (files: any) => {
 		try {
-			// console.log(file.filePath);
-			// const files: any[] = [{ ...file.filePath }, { ...file.filePath }];
 			const formData = new FormData();
-			// files.forEach((fileData: any) => {
-			// 	formData.append('files', fileData);
-			// });
-			formData.append('UploadFiles', file.filePath);
-			formData.append('featureListType', '2');
+			files.forEach((fileData: any) => {
+				formData.append('files', fileData);
+			});
 
 			setLoader(true);
-			const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
-			// const response: any = await dispatch(uploadPIPMultiDocument(formData, featureListType));
+			// const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
+			const response: any = await dispatch(uploadPIPMultiDocument(formData, featureListType));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-				const s3Url = response?.data?.entity || '';
-				const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
-				const uploadedFiles = [
-					...uploadFileData,
-					{
-						filePath: s3Url,
-						uploadFileName: file.uploadFileName,
-						storageFileName: storageFileName || file.uploadFileName,
-					},
-				];
+				const { entityList } = response?.data || {};
+				// const s3Url = response?.data?.entity || '';
+				// const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
+				const newFilesList: any[] = [];
+				if (entityList && entityList?.length) {
+					entityList?.forEach((item: any) => {
+						newFilesList.push({
+							filePath: item?.cdnUrl || '',
+							uploadFileName: item?.fileName || '',
+							storageFileName: item?.fileName || '',
+						});
+					});
+				}
+				const uploadedFiles = [...uploadFileData, ...newFilesList];
 				setLoader(false);
 				setUploadFileData(uploadedFiles);
 				updatePipFormDetails('documents', uploadedFiles);
@@ -102,36 +117,33 @@ export const UploadDocuments = (props: any) => {
 		}
 	};
 
-	const callUploadFileAPI = async (e: any, file: any) => {
+	const callUploadFileAPI = async (e: any, files: any) => {
 		try {
-			const fSize = file.size;
-			const size = Math.round(fSize / 1024);
-			const fileType = file.type;
-			const format = [
-				'application/vnd.ms-excel',
-				'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-				'text/csv',
-				'application/pdf',
-				'image/jpeg',
-				'image/png',
-				'image/jpg',
-				'image/svg',
-				'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-				'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-				'application/vnd.ms-powerpoint',
-				'application/msword',
-				'text/plain',
-			];
-			// console.log('fileType ===> ', fileType);
-			if (size <= 5000) {
-				if (!format.includes(fileType.toLowerCase())) {
+			if (files && files?.length) {
+				const allFiles: any[] = [];
+				let isSizeError = false;
+				let isFileTypeError = false;
+				[...files]?.forEach((file: any) => {
+					const fSize = file.size;
+					const size = Math.round(fSize / 1024);
+					const fileType = file.type;
+					if (size <= 5000) {
+						if (!format.includes(fileType.toLowerCase())) {
+							isFileTypeError = true;
+						} else {
+							allFiles.push(file);
+						}
+					} else {
+						isSizeError = true;
+					}
+				});
+				if (isSizeError) {
+					showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
+				} else if (isFileTypeError) {
 					showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
 				} else {
-					const fileObj = { filePath: file, uploadFileName: file.name };
-					await validateBulkTeam(fileObj);
+					await validateBulkTeam(allFiles);
 				}
-			} else {
-				showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
 			}
 		} catch (error) {
 			console.error(error);
@@ -142,7 +154,7 @@ export const UploadDocuments = (props: any) => {
 	 * handle uploaded browse file
 	 */
 	const handleFileChange = async (e: any) => {
-		const file = e.target.files[0];
+		const file = e.target.files;
 		callUploadFileAPI(e, file);
 	};
 	/**
@@ -200,18 +212,6 @@ export const UploadDocuments = (props: any) => {
 		setModalProps({ open: false, type: '', message: '', module: '', details: null });
 	};
 	// ===================================================================================
-	// const drop = useRef<any>(null);
-	// useEffect(() => {
-	// 	drop.current.addEventListener('dragover', handleDragOver);
-	// 	drop.current.addEventListener('drop', handleDrop);
-
-	// 	// return () => {
-	// 	// 	drop.current.removeEventListener('dragover', handleDragOver);
-	// 	// 	drop.current.removeEventListener('drop', handleDrop);
-	// 	// };
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, []);
-
 	const handleDragOver = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -229,7 +229,7 @@ export const UploadDocuments = (props: any) => {
 	};
 	const onUpload = (e: any, files: any[]) => {
 		if (files[0]) {
-			callUploadFileAPI(e, files[0]);
+			callUploadFileAPI(e, files);
 		} else {
 			showApiMsgs(`An error occurred`, 'error');
 		}
@@ -237,7 +237,7 @@ export const UploadDocuments = (props: any) => {
 
 	return (
 		<>
-			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={false} />
+			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={true} />
 			<Box className='upload-documents pip-attachments-box'>
 				<Box className='upload-documents-field'>
 					<FormLabel id='upload-document' component='legend' className='form-label'>
