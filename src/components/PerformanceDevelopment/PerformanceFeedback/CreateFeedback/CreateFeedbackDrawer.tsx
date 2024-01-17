@@ -104,6 +104,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 					setReportingToOptions([]);
 					setEmptyRecords({ ...emptyRecords, reportingTo: true });
 				}
+			} else {
+				setReportingToOptions([]);
+				setEmptyRecords({ ...emptyRecords, reportingTo: true });
 			}
 		}
 	};
@@ -444,6 +447,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 							updatePipFormDetails={updateFeedbackFormDetails}
 							pipFormDetails={feedbackFormDetails}
 							featureListType={5}
+							setLoader={() => {}}
 						/>
 					</Box>
 				</Box>
