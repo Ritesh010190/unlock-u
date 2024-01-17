@@ -139,7 +139,7 @@ export const Resolve = (props: any) => {
 					<Box className='resolve-edit-mode'>
 						<FormLabel id='link-feedback' component='legend' className='form-label'>
 							<StatusIcon />
-							{t('Status')}
+							{t('statusLabel')}
 							<i style={{ color: '#ff0000' }}>*</i>
 						</FormLabel>
 						<Box
