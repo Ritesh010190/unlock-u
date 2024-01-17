@@ -297,14 +297,15 @@ export const ViewFeedback = (props: any) => {
 								<></>
 							)}
 							{feedbackDetails?.feedbackType || feedbackDetails?.feedbackCategory ? (
-								<Box className='pip-status feedback-type-chip'>
+								<Box className='feedback-type-chip'>
 									{feedbackDetails?.feedbackType ? (
 										<Chip
 											className='review-chip'
 											label={
 												<>
-													{feedbackDetails?.feedbackType ? `.${feedbackDetails?.feedbackType}` : ''}{' '}
-													{feedbackDetails?.feedbackCategory ? `.${feedbackDetails?.feedbackCategory}` : ''}
+													{feedbackDetails?.feedbackType ? `${feedbackDetails?.feedbackType}` : ''}
+													<em></em>
+													{feedbackDetails?.feedbackCategory ? `${feedbackDetails?.feedbackCategory}` : ''}
 												</>
 											}
 										/>
