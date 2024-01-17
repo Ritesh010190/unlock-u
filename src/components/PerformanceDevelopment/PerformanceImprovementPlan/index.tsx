@@ -779,6 +779,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 	const handleBackToListClick = (formType: string) => {
 		setIsExtendTimeFrameClicked(false);
+		setFinalFilterCondition(defaultFinalSettings);
 		setPIPFormDetails(defaultPIPFormDetails);
 		setAllTaskList([]);
 		setOpenCreatePipForm({
