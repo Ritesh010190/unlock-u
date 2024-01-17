@@ -462,6 +462,7 @@ export const PerformanceFeedback = (props: any) => {
 			feedbackFormEditDetails: null,
 			type: 'Add',
 		});
+		setFinalFilterCondition(defaultFinalSettings);
 	};
 	const handleOneOnOneClick = (e: any, clickType: string, empId: any) => {
 		const { reportingTo } = userDetails || {};
