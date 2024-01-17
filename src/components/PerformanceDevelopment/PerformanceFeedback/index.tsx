@@ -669,6 +669,7 @@ export const PerformanceFeedback = (props: any) => {
 						openCreatePipForm={openCreatePipForm}
 						feedbackFormEditDetails={openCreatePipForm?.feedbackFormEditDetails || null}
 						setOpenFeedbackDrawer={setOpenCreatePipForm}
+						showMsg={showMsg}
 					/>
 				) : (
 					<></>
