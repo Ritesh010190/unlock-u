@@ -984,7 +984,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleEditPip = (event: any, pipItem: any, pipFormType: string, isTimeFrameExtendClick: boolean) => {
+	const handleEditPip = async (event: any, pipItem: any, pipFormType: string, isTimeFrameExtendClick: boolean) => {
 		try {
 			setLoader(true);
 			const defaultPipEditInfo = {
@@ -1029,27 +1029,65 @@ export const PerformanceImprovementPlan = (props: any) => {
 				tasks: [],
 				createdBy: pipItem?.createdBy,
 			};
-			// console.log(pipItem, pipFormType, defaultPipEditInfo);
-			setSelectedNomineeFeedbackList(
-				pipItem?.linkedFeedbacks?.length
-					? pipItem?.linkedFeedbacks.map((rec: any) => {
-							const data = { ...rec };
-							return data;
-					  })
-					: []
-			);
-			setAllTaskList(null);
-			setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
-			setPIPFormDetails(defaultPipEditInfo);
-			setOpenCreatePipForm({
-				open: true,
-				pipFormEditDetails: defaultPipEditInfo,
-			});
-			setOpenViewPipForm({
-				open: false,
-				pipItem: null,
-			});
-			setLoader(false);
+			const response: any = await dispatch(getNomineeFeedbackList(pipItem?.nomineeDetails?.employeeId));
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				// defaultPipEditInfo.feedbackIds =
+				// 	entityList && entityList?.length ? entityList?.map((item: any) => item.feedbackId) : [];
+				setSelectedNomineeFeedbackList(entityList || []);
+
+				setAllTaskList(null);
+				setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
+				setPIPFormDetails(defaultPipEditInfo);
+				setOpenCreatePipForm({
+					open: true,
+					pipFormEditDetails: defaultPipEditInfo,
+				});
+				setOpenViewPipForm({
+					open: false,
+					pipItem: null,
+				});
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				showMsg('error', messages || `Some error occurred`);
+				setSelectedNomineeFeedbackList([]);
+
+				setAllTaskList(null);
+				setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
+				setPIPFormDetails(defaultPipEditInfo);
+				setOpenCreatePipForm({
+					open: true,
+					pipFormEditDetails: defaultPipEditInfo,
+				});
+				setOpenViewPipForm({
+					open: false,
+					pipItem: null,
+				});
+				setLoader(false);
+			}
+			// setSelectedNomineeFeedbackList(
+			// 	pipItem?.linkedFeedbacks?.length
+			// 		? pipItem?.linkedFeedbacks.map((rec: any) => {
+			// 				const data = { ...rec };
+			// 				return data;
+			// 		  })
+			// 		: []
+			// );
+			// setAllTaskList(null);
+			// setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
+			// setPIPFormDetails(defaultPipEditInfo);
+			// setOpenCreatePipForm({
+			// 	open: true,
+			// 	pipFormEditDetails: defaultPipEditInfo,
+			// });
+			// setOpenViewPipForm({
+			// 	open: false,
+			// 	pipItem: null,
+			// });
+			// setLoader(false);
 		} catch (error) {
 			console.error(error);
 			setLoader(false);

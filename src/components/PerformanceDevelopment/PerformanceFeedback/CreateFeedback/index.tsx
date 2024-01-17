@@ -203,7 +203,6 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			resp = await dispatch(postFeedback(payload));
 		}
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
-
 			dispatch(reloadFeedbackList(true));
 			enqueueSnackbar(resp?.data?.messageList.message, {
 				variant: 'success',
@@ -286,7 +285,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				rightCloseBtn={false}
 				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				//loader={loader}
-				saveButtonText={t('saveBtn')}
+				saveButtonText={t('submit')}
 				children={
 					<Box className='drawer-inner-content'>
 						<CreateFeedbackDrawer
