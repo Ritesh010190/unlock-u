@@ -304,7 +304,7 @@ export const ViewFeedback = (props: any) => {
 											label={
 												<>
 													{feedbackDetails?.feedbackType ? `${feedbackDetails?.feedbackType}` : ''}
-													<em></em>
+													{feedbackDetails?.feedbackCategory ? <em></em> : ''}
 													{feedbackDetails?.feedbackCategory ? `${feedbackDetails?.feedbackCategory}` : ''}
 												</>
 											}
