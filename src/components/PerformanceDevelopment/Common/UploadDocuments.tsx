@@ -249,8 +249,9 @@ export const UploadDocuments = (props: any) => {
 								<img src={UploadImg} alt='Upload File' className='upload-img' />
 								<Box className='upload-right'>
 									<Typography variant='h5'>
+										{t('uploadText')}
 										<Link id={'browse-btn'} href='#' onClick={preventDefault}>
-											{t('Browse the file to upload')}
+											{t('UsersBulkUploadBrowseFile')}
 										</Link>
 									</Typography>
 								</Box>
