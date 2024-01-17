@@ -354,7 +354,8 @@ export const Tasks: React.FC<any> = (props) => {
 							filterData.push({ ...rec });
 						}
 					});
-					setAllTaskList(filterData);
+					finalTaskList = filterData;
+					// setAllTaskList(filterData);
 				} else {
 					finalTaskList = [...updatedTaskListings] || [];
 				}
