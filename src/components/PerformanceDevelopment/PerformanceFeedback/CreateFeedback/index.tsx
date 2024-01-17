@@ -9,6 +9,7 @@ import {
 	highlightFeedbackId,
 	postFeedback,
 	putFeedback,
+	reloadDetailsPage,
 	reloadFeedbackList,
 } from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
@@ -204,6 +205,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		}
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			dispatch(reloadFeedbackList(true));
+			dispatch(reloadDetailsPage(true));
 			enqueueSnackbar(resp?.data?.messageList.message, {
 				variant: 'success',
 				autoHideDuration: 3000,

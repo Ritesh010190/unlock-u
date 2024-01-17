@@ -3,6 +3,7 @@ import * as actionTypes from './../action/actionTypes';
 const INITIAL_STATE = {
 	reloadPIP: false,
 	reloadFeeback: false,
+	reloadDetails: false,
 	statusFilterPending: false,
 	statusFilterList: null,
 	pipFiltersList: [],
@@ -18,6 +19,11 @@ export default function performanceImprovementPlanReducer(state = INITIAL_STATE,
 			return {
 				...state,
 				reloadPIP: action.payload,
+			};
+		case actionTypes.RELOAD_DETAILS_PAGE:
+			return {
+				...state,
+				reloadDetails: action.payload,
 			};
 		case actionTypes.RELOAD_FEEDBACK_LIST:
 			return {
