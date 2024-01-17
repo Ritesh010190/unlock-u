@@ -48,6 +48,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		selectedDateRange,
 		setSelectedDateRange,
 		setIsFormEdited,
+		showMsg,
 	} = props;
 	const { t } = useTranslation();
 
@@ -434,6 +435,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									maxDateValue={maxDateValue}
 									hideCloneIcon={true}
 									noValidate={true}
+									showMsg={showMsg}
 								/>
 								<Box className='feedback-reviewers-notes'>
 									<Typography variant='h6'>{t('feedbackReviewersNotes')}</Typography>
