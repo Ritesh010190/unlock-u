@@ -487,7 +487,7 @@ export const FeedbackReviewersComment = (props: any) => {
 								imagePath={NofoundImg}
 							/>
 						</Box>
-					) : (
+					) : !reviewDatesComments?.commentCount && !reviewDatesComments?.commentResponses?.results?.length ? (
 						<Box className='user-no-record'>
 							<Typography variant='h2'>{t('noCommentsYet')}</Typography>
 							<Typography variant='h4' className='font-weight-normal'>
@@ -501,6 +501,8 @@ export const FeedbackReviewersComment = (props: any) => {
 								imagePath={NofoundImg}
 							/>
 						</Box>
+					) : (
+						<></>
 					)}
 				</Box>
 			</Box>
