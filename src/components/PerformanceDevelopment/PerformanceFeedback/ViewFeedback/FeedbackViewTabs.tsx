@@ -54,9 +54,8 @@ export const FeedbackViewTabs = (props: any) => {
 						value={Enums.ONE}
 						{...a11yProps(Enums.ONE)}
 					/>
-					{(feedbackDetails?.feedbackReviewerResponse?.find(
-						(rec: any) => rec?.reviewerId === userDetails?.employeeId
-					) ||
+					{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+					(feedbackDetails?.feedbackReviewerResponse?.find((rec: any) => rec?.reviewerId === userDetails?.employeeId) ||
 						isUserHaveFeedbackEditPermission()) &&
 					(feedbackDetails?.feedbackStatusId === Enums.TWO ||
 						feedbackDetails?.feedbackStatusId === Enums.FOUR ||
