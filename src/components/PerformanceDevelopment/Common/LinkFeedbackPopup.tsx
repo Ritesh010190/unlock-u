@@ -6,6 +6,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { getUserName } from '../../../config/utils';
 import { ViewFeedback } from '../PerformanceFeedback/ViewFeedback';
+import { Enums } from '../../../config/enums';
 
 export const LinkFeedbackPopup: React.FC<any> = (props: any) => {
 	const {
@@ -22,6 +23,15 @@ export const LinkFeedbackPopup: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
+
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+
+	const handleResolveClick = () => {
+		setSelect1on1Tab(Enums.TWO);
+	};
+	const handleTabChange = (event: any, newValue: number) => {
+		setSelect1on1Tab(newValue);
+	};
 
 	return (
 		<Dialog
@@ -91,6 +101,11 @@ export const LinkFeedbackPopup: React.FC<any> = (props: any) => {
 						handleEditFeedback={() => {}}
 						ref={ref}
 						ref1={ref1}
+						handleCreatePIPFormOpenClick={() => {}}
+						handleResolveClick={handleResolveClick}
+						select1on1Tab={select1on1Tab}
+						setSelect1on1Tab={setSelect1on1Tab}
+						handleTabChange={handleTabChange}
 					/>
 				</Box>
 			</DialogContent>
