@@ -35,7 +35,7 @@ import {
 	getDashboardAssessmentData,
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
-import { ENGAGE, HOME, PERFORM, RECOGNIZE, REPORTS } from '../../config/app-url';
+import { ENGAGE, HOME, PERFORM, PERFORM_DEVELOPMENT, RECOGNIZE, REPORTS } from '../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import Header from '../../containers/Header';
 import { BadgesSkeleton } from '../Common/BadgesSkeleton';
@@ -195,8 +195,8 @@ const Home: React.FC<any> = (props: any) => {
 			removeLocalStorageItem('backUrl');
 			setLocalStorageItem('activeFeedbackStateBox', 4);
 			dispatch(currentEngageTabs(1));
-			dispatch(updateRoute(ENGAGE));
-			props.switchUser(e, 'user', ENGAGE);
+			dispatch(updateRoute(PERFORM_DEVELOPMENT));
+			props.switchUser(e, 'user', PERFORM_DEVELOPMENT);
 		} else if (route === 'assessment') {
 			dispatch(currentDashboardTabForSO(false));
 			removeLocalStorageItem('backUrl');
