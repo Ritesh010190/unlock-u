@@ -97,24 +97,24 @@ export default function LeftBottomMenu(props) {
 						btnId={'help-support-link'}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem id='okr-exm-link'>
+								{/* <ListItem id='okr-exm-link'>
 									<a href='https://unlockokr.com/okr-examples/' target='_blank' rel='noreferrer noopener'>
 										<OKRExamIcon />
 										<Typography variant='h5'>{t('okrExamples')}</Typography>
 									</a>
-								</ListItem>
+								</ListItem> */}
 								<ListItem id='faq-link'>
 									<a href='https://www.unlocku.com/faqs/' target='_blank' rel='noreferrer noopener'>
 										<FaqIcon />
 										<Typography variant='h5'>{t('productFaqLabel')}</Typography>
 									</a>
 								</ListItem>
-								<ListItem id='glossary-link'>
+								{/* <ListItem id='glossary-link'>
 									<a href='https://unlockokr.com/glossary/' target='_blank' rel='noreferrer noopener'>
 										<GlossaryIcon />
 										<Typography variant='h5'>{t('glossary')}</Typography>
 									</a>
-								</ListItem>
+								</ListItem> */}
 								<ListItem
 									id='whats-new'
 									onClick={(e) => {
