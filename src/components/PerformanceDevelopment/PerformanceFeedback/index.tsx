@@ -210,7 +210,7 @@ export const PerformanceFeedback = (props: any) => {
 		if (otherResp && otherResp?.value?.data && otherResp?.value?.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = otherResp?.value?.data || {};
 			let list = entityList && entityList?.length ? [...entityList] : [];
-			list = list.filter((item:any) => item.isResolvedStatus);
+			list = list.filter((item: any) => item.isResolvedStatus);
 			list = list.map((item: any) => {
 				return {
 					...item,
@@ -464,6 +464,7 @@ export const PerformanceFeedback = (props: any) => {
 			type: 'Add',
 		});
 		setFinalFilterCondition(defaultFinalSettings);
+		setSelect1on1Tab(Enums.ONE);
 	};
 	const handleOneOnOneClick = (e: any, clickType: string, empId: any) => {
 		const { reportingTo } = userDetails || {};
