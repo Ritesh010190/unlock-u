@@ -22,6 +22,7 @@ export const FeedbackResolve = (props: any) => {
 		handleTabChange,
 		feedbackDetails,
 		getFeedbackViewDetails,
+		feedbackFormType,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -99,7 +100,7 @@ export const FeedbackResolve = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				showMsg('success', messages || `Personal development feedback status updated successfully`);
+				showMsg('success', messages || `Feedback status updated successfully`);
 				setResolveStatusData(statusDataObj);
 				getFeedbackViewDetails(feedbackDetails);
 				// handleBackToListClick(pipFormType);
@@ -121,7 +122,8 @@ export const FeedbackResolve = (props: any) => {
 	return (
 		<>
 			<Box className='full-rectangular-card pip-view-resolve'>
-				{feedbackDetails?.timeframeStartDate &&
+				{feedbackFormType !== 'PIP' &&
+				feedbackDetails?.timeframeStartDate &&
 				feedbackDetails?.timeframeEndDate &&
 				(feedbackDetails?.feedbackStatusId === Enums.ONE ||
 					feedbackDetails?.feedbackStatusId === Enums.TWO ||
@@ -176,22 +178,24 @@ export const FeedbackResolve = (props: any) => {
 							)}
 						</Box>
 						{/* <CkEditor placeholder={t('expectationsAndPlan')} showEmoticons={true} value={''} /> */}
-						<CkEditor
-							placeHolderText={t('writeFinalComment')}
-							showEmoticons={true}
-							value={resolveStatusData?.statusComment || ''}
-							handleEditorChange={(value: string) => {
-								if (resolveStatusData?.statusComment !== value) {
-									setResolveStatusData({
-										...resolveStatusData,
-										statusComment: value,
-									});
-									setCommentError('');
-									setIsFormEdited(true);
-								}
-							}}
-						/>
-						{commentError ? <Typography className='error-field'>{commentError || ''}</Typography> : <></>}
+						<Box className='helperText-bottom'>
+							<CkEditor
+								placeholder={t('expectationsAndPlan')}
+								showEmoticons={true}
+								value={resolveStatusData?.statusComment || ''}
+								handleEditorChange={(value: string) => {
+									if (resolveStatusData?.statusComment !== value) {
+										setResolveStatusData({
+											...resolveStatusData,
+											statusComment: value,
+										});
+										setCommentError('');
+										setIsFormEdited(true);
+									}
+								}}
+							/>
+							{commentError ? <Typography className='error-field'>{commentError || ''}</Typography> : <></>}
+						</Box>
 						<Box className='action-btn'>
 							<OKRButton
 								disabled={Boolean(loader)}

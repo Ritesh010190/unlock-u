@@ -27,6 +27,7 @@ import {
 	FEEDBACK_CREATE_FEEDBACK_PLAN,
 	FEEDBACK_ALERT,
 	MULTI_UPLOAD_CONVERSATION_FILES,
+	DELETE_UPLOADED_CONVERSATION,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
@@ -66,3 +67,6 @@ export const getFeedbackStatusDetailsAPI = (data) => getRequest(`${FEEDBACK_STAT
 export const feedbackResolveStatusAPI = (data) => putRequest(`${FEEDBACK_RESOLVE_STATUS}`, data);
 export const deleteFeedbackPlanAPI = (data) => deleteRequest(`${FEEDBACK_CREATE_FEEDBACK_PLAN}?${data}`, data);
 export const getFeedbackAlertApi = (data) => getRequest(`${FEEDBACK_ALERT}`, data);
+
+export const deleteUploadedFilesAPI = (params, data) =>
+	deleteRequest(`${DELETE_UPLOADED_CONVERSATION}?${params}`, data);

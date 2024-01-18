@@ -62,6 +62,7 @@ export const ViewPip = (props: any) => {
 		resolveStatusTypes,
 		timeFrameChangeReasonTypes,
 		showMsg,
+		requestOneOnOneDrawer = {},
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -119,7 +120,8 @@ export const ViewPip = (props: any) => {
 				checkUnSavePopUpVisible(event) &&
 				isFormEdited &&
 				!reviewerDateTabDropdown &&
-				(select1on1Tab === Enums.TWO || select1on1Tab === Enums.THREE)
+				(select1on1Tab === Enums.TWO || select1on1Tab === Enums.THREE) &&
+				!requestOneOnOneDrawer?.open
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0) {

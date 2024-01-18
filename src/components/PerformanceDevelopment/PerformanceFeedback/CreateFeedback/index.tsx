@@ -28,7 +28,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [validationCheck, setValidationCheck] = useState<any>({});
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const moment = extendMoment(Moment);
-	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '', type: 1 });
 	const { enqueueSnackbar } = useSnackbar();
 
 	const defaultFeedbackFormDetails = {
@@ -55,7 +55,11 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 
 			formData.performanceImprovementPlanReviewDates = [
 				{
-					performanceImprovementPlanReviewers: openCreatePipForm.feedbackFormEditDetails.feedbackReviewerResponse,
+					performanceImprovementPlanReviewers: openCreatePipForm.feedbackFormEditDetails.feedbackReviewerResponse.map(
+						(item: any) => {
+							return { ...item, employeeId: item.reviewerId };
+						}
+					),
 					reviewerIds: openCreatePipForm.feedbackFormEditDetails.feedbackReviewerResponse.map(
 						(item: any) => item.reviewerId
 					),
@@ -109,8 +113,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openCreatePipForm]);
 	const { t } = useTranslation();
-	const handleFeedbackDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		event.preventDefault();
+	const handleFeedbackDrawerClose = (event: any, type: string, skipDateCheck = false) => {
+		event?.preventDefault();
 
 		if (type === 'save') {
 			let errorList: any = {};
@@ -141,6 +145,13 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				errorList.timeFrame = 'Timeframe is required';
 				if (!scrollToId) {
 					scrollToId = 'feedback_timeframe';
+				}
+			} else if (!skipDateCheck && !isCreateTimeframe && feedbackFormDetails.timeFrame?.start?._d) {
+				let todaysDate = new Date();
+				let startDate = new Date(feedbackFormDetails.timeFrame?.start?._d);
+				if (startDate < todaysDate) {
+					setModalProps({ open: true, type: 2, event: null, message: t('pastFeedbackDate') });
+					return false;
 				}
 			}
 			if (scrollToId) {
@@ -174,7 +185,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			saveFeedback(postData);
 		} else {
 			if (isFormEdited === true) {
-				setModalProps({ open: true, event: null, message: t('checkinUnsavedMessage') });
+				setModalProps({ open: true, event: null, message: t('checkinUnsavedMessage'), type: 1 });
 			} else {
 				setOpenFeedbackDrawer({
 					open: false,
@@ -270,13 +281,17 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const handleCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			setOpenFeedbackDrawer({
-				open: false,
-				feedbackFormEditDetails: null,
-				type: 'Add',
-			});
+			if (modalProps.type === 1) {
+				setOpenFeedbackDrawer({
+					open: false,
+					feedbackFormEditDetails: null,
+					type: 'Add',
+				});
+			} else if (modalProps.type === 2) {
+				handleFeedbackDrawerClose({}, 'save', true);
+			}
 		}
-		setModalProps({ open: false, event: null, message: '' });
+		setModalProps({ open: false, event: null, message: '', type: 1 });
 	};
 	return (
 		<>

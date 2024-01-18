@@ -594,6 +594,7 @@ export const PipDetails = (props: any) => {
 							pipFormDetails={pipFormDetails}
 							isFormCleared={isFormCleared}
 							setIsFormCleared={setIsFormCleared}
+							pipFormType={pipFormType}
 						/>
 					</Box>
 				</Box>

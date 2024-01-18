@@ -138,7 +138,7 @@ export const PerformanceFeedback = (props: any) => {
 			document.removeEventListener('click', handleClickOutside, true);
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isFormEdited]);
+	}, [isFormEdited, requestOneOnOneDrawer]);
 
 	const handleClickOutside = (event: any) => {
 		// if (event?.target?.download) {
@@ -155,7 +155,8 @@ export const PerformanceFeedback = (props: any) => {
 			// (!ref.current?.contains(event.target) ||
 			// 	!ref1.current?.contains(event.target)) &&
 			checkUnSavePopUpVisible(event) &&
-			isFormEdited
+			isFormEdited &&
+			!requestOneOnOneDrawer?.open
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0) {
@@ -209,7 +210,7 @@ export const PerformanceFeedback = (props: any) => {
 		if (otherResp && otherResp?.value?.data && otherResp?.value?.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = otherResp?.value?.data || {};
 			let list = entityList && entityList?.length ? [...entityList] : [];
-
+			list = list.filter((item:any) => item.isResolvedStatus);
 			list = list.map((item: any) => {
 				return {
 					...item,
