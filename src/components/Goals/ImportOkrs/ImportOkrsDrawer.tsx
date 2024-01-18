@@ -33,6 +33,12 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		}
 	}, [openImportDrawer]);
 
+	useEffect(() => {
+		if (fromCreateImport) {
+			setMainTabSelected(1);
+		}
+	}, [fromCreateImport]);
+
 	const handleImportDrawerAction = (event: any, type: string) => {
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			if (type === 'cancel') {

@@ -356,7 +356,9 @@ export const ImportList: React.FC<any> = (props) => {
 							<Box className='department-content'>
 								<Box className='department-title'>
 									<Typography variant='h6'>
-										<Typography component={'span'}>{myCycleData.dueCycle}</Typography>
+										<Typography className='department-name' component={'span'}>
+											{myCycleData.dueCycle}
+										</Typography>
 									</Typography>
 								</Box>
 								{myCycleData.importOkrResponses.map((myOkrData: any) => (

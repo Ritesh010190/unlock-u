@@ -18,7 +18,7 @@ export const ImportOKR: React.FC<any> = (props) => {
 		setMainTabSelected,
 		fromCreateImport,
 		titleValue,
-		okrKrSelectionData
+		okrKrSelectionData,
 	} = props;
 
 	const handleTabChange = (event: any, newValue: any) => {
@@ -31,12 +31,11 @@ export const ImportOKR: React.FC<any> = (props) => {
 				open: true,
 				message: t('unSavedImportAlert'),
 				type: 'tab',
-				event: {...event},
+				event: { ...event },
 				data: newValue,
 			});
 		} else {
 			setMainTabSelected(newValue);
-
 		}
 	};
 	function a11yMainProps(index: number) {
