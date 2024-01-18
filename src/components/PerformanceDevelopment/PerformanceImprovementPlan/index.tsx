@@ -189,7 +189,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			document.removeEventListener('click', handleClickOutside, true);
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isFormEdited]);
+	}, [isFormEdited, requestOneOnOneDrawer]);
 
 	const handleClickOutside = (event: any) => {
 		// ref1.current?.contains(event.target) ||
@@ -220,7 +220,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!calenderDiv.length &&
 				!searchUserInner.length &&
 				!reviewersDetailsPopover.length &&
-				!customSnackbarError.length
+				!customSnackbarError.length &&
+				!requestOneOnOneDrawer?.open
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0) {
@@ -1535,6 +1536,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 											resolveStatusTypes={resolveStatusTypes}
 											timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 											showMsg={showMsg}
+											requestOneOnOneDrawer={requestOneOnOneDrawer}
 										/>
 									) : loader ? (
 										<Box className='loading-center-global'>
