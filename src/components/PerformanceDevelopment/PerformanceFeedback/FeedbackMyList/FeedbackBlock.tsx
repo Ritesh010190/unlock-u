@@ -229,6 +229,7 @@ export const FeedbackBlock = (props: any) => {
 															//handleUserAvatarClick={handleUserAvatarClick}
 															isDisabled={true}
 															viewType='pipReviewers'
+															t={t}
 														/>
 													</Box>
 												</Box>

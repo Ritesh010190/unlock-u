@@ -178,7 +178,7 @@ export const FeedbackResolve = (props: any) => {
 							)}
 						</Box>
 						{/* <CkEditor placeholder={t('expectationsAndPlan')} showEmoticons={true} value={''} /> */}
-						<Box className='helperTextBottom'>
+						<Box className='helperText-bottom'>
 							<CkEditor
 								placeholder={t('writeFinalComment')}
 								showEmoticons={true}
