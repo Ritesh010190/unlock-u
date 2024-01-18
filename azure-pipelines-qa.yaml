@@ -7,7 +7,7 @@ trigger:
 - QA
  
 pool:
-  vmImage: 'windows-latest'
+  vmImage: 'windows-2019'
 
 # Set variables
 variables:
@@ -18,7 +18,8 @@ variables:
 steps:
 - task: NodeTool@0
   inputs:
-    versionSpec: '10.x'
+    versionSource: 'spec'
+    versionSpec: '10.24.1'
   displayName: 'Install Node.js'
  
 - script: 

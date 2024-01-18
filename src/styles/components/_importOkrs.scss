@@ -41,7 +41,8 @@
 	.department-title {
 		position: relative;
 		margin: 10px 0;
-		span {
+
+		.department-name {
 			position: relative;
 			background: $color-white;
 			font-size: $font-size-h6;
@@ -74,6 +75,76 @@
 	.no-record-txt {
 		text-align: center;
 		padding: 50px 0;
+	}
+	&.okr-library-department {
+		position: relative;
+
+		.MuiAccordion-root {
+			margin-bottom: 5px;
+			@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
+			@include border-radius(6px);
+			&:before {
+				display: none;
+			}
+		}
+		.department-title {
+			width: 100%;
+			padding-left: 18px;
+			.MuiTypography-h6 {
+				@include flex;
+				@include align-items(center);
+			}
+			&::before {
+				width: calc(100% - 34px);
+				left: 34px;
+				top: 8px;
+			}
+		}
+		.MuiCheckbox-root {
+			svg {
+				width: 14px;
+				height: 14px;
+			}
+			&.MuiCheckbox-indeterminate {
+				svg {
+					path {
+						fill: $color-white;
+					}
+				}
+			}
+			&.department-checkbox {
+				position: absolute;
+				left: 22px;
+				top: 8px;
+				z-index: 1;
+			}
+		}
+		.MuiAccordionSummary-root {
+			padding: 0 10px;
+			&.Mui-expanded {
+				min-height: 48px;
+			}
+			.MuiAccordionSummary-content {
+				margin: 0;
+			}
+			.MuiAccordionSummary-expandIcon {
+				margin-right: 0;
+				margin-left: -12px;
+				order: -1;
+				svg {
+					width: 14px;
+					height: 14px;
+				}
+				&.Mui-expanded {
+					transform: rotate(90deg);
+				}
+			}
+		}
+		.MuiAccordionDetails-root {
+			.import-okr-list-outer {
+				width: 100%;
+			}
+		}
 	}
 }
 .import-okr-list {
@@ -569,6 +640,16 @@
 		.search-no-record-global {
 			max-width: 368px;
 			margin: 0 auto;
+		}
+		.generate-okr-message {
+			@include flex;
+			@include justify-content(center);
+			.no-record-message {
+				text-align: center;
+				.MuiTypography-h4 {
+					margin-bottom: 20px;
+				}
+			}
 		}
 	}
 }

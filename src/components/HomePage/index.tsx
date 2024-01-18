@@ -421,7 +421,7 @@ const Home: React.FC<any> = (props: any) => {
 												bgColor={'white-color'}
 												handleCardClick={handleCardClick}
 												customClassName={
-													widgetAssessmentData?.managerDashboardWidget?.isSelfTileDisplay ||
+													widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
 													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
 														? 'half-box-rectangle-info'
 														: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
@@ -442,7 +442,7 @@ const Home: React.FC<any> = (props: any) => {
 												bgColor={'white-color'}
 												handleCardClick={handleCardClick}
 												customClassName={
-													widgetAssessmentData?.managerDashboardWidget?.isSelfTileDisplay ||
+													widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
 													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
 														? 'half-box-rectangle-info'
 														: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
