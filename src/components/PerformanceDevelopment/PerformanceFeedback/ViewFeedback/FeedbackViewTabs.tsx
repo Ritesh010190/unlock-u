@@ -58,7 +58,9 @@ export const FeedbackViewTabs = (props: any) => {
 						(rec: any) => rec?.reviewerId === userDetails?.employeeId
 					) ||
 						isUserHaveFeedbackEditPermission()) &&
-					feedbackDetails?.feedbackStatusId === Enums.TWO &&
+					(feedbackDetails?.feedbackStatusId === Enums.TWO ||
+						feedbackDetails?.feedbackStatusId === Enums.FOUR ||
+						feedbackDetails?.feedbackStatusId === Enums.FIVE) &&
 					feedbackDetails?.timeframeStartDate &&
 					feedbackDetails?.timeframeEndDate ? (
 						<Tab
@@ -103,6 +105,7 @@ export const FeedbackViewTabs = (props: any) => {
 							handleTabChange={handleTabChange}
 							feedbackDetails={feedbackDetails}
 							getFeedbackViewDetails={getFeedbackViewDetails}
+							feedbackFormType={feedbackFormType}
 						/>
 					</>
 				)}

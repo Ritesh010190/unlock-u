@@ -30,6 +30,7 @@ import {
 	deleteFeedbackPlanAPI,
 	getFeedbackAlertApi,
 	uploadPIPMultiDocumentAPI,
+	deleteUploadedFilesAPI,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -322,5 +323,11 @@ export const feedbackResolveStatus = (data) => {
 export const deleteFeedbackPlan = (data) => {
 	return () => {
 		return deleteFeedbackPlanAPI(data);
+	};
+};
+
+export const deleteUploadedFiles = (params, data) => {
+	return () => {
+		return deleteUploadedFilesAPI(params, data);
 	};
 };

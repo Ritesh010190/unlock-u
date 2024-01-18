@@ -6,6 +6,8 @@ import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { LinkFeedbackPopup } from '../../Common/LinkFeedbackPopup';
 import { getMonthDateYearTime } from '../../../../config/utils';
+import { Enums } from '../../../../config/enums';
+import animatedTag from '../../../../images/tag_animation.svg';
 
 export const LinkedFeedbackList = (props: any) => {
 	const { pipDetails, resolveStatusTypes, loader, setLoader, feedbackItem, showMsg, userDetails } = props;
@@ -36,7 +38,7 @@ export const LinkedFeedbackList = (props: any) => {
 										timeframeStartDate,
 										timeframeEndDate,
 										title,
-										// feedbackStatusId,
+										feedbackStatusId,
 										feedbackStatus,
 										// summary,
 										feedbackCategory,
@@ -51,13 +53,60 @@ export const LinkedFeedbackList = (props: any) => {
 												onClick={(e) => handlePopupClick(e, feedback)}
 											>
 												<Box className='pip-status'>
-													<Chip className='lagging-chip' label={feedbackStatus || ''} />
+													{/* <Chip className='lagging-chip' label={feedbackStatus || ''} /> */}
+													{timeframeStartDate && timeframeEndDate ? (
+														<>
+															{feedbackStatusId === Enums.ONE ? (
+																<Chip className='draft-chip' label={feedbackStatus} />
+															) : feedbackStatusId === Enums.TWO ? (
+																<Chip className='lagging-chip' label={feedbackStatus} />
+															) : feedbackStatusId === Enums.THREE ? (
+																<Chip className='lagging-chip' label={feedbackStatus} />
+															) : feedbackStatusId === Enums.FOUR ? (
+																<Box className='timeframe-animation'>
+																	<AnimatedIcon
+																		className=''
+																		width='480'
+																		type='image/svg+xml'
+																		alt={t('globalSearchNoRecord')}
+																		imagePath={animatedTag}
+																	/>
+																	<Chip className='on-track-chip' label={feedbackStatus} />
+																</Box>
+															) : feedbackStatusId === Enums.FIVE ? (
+																<Chip className='at-risk-chip' label={feedbackStatus} />
+															) : (
+																<></>
+															)}
+														</>
+													) : (
+														<></>
+													)}
 													<Tooltip
 														arrow
 														title={<>{`${feedbackType || ''}${feedbackCategory ? '・' + feedbackCategory : ''}`}</>}
 														placement='top'
 													>
-														<Chip className='review-chip' label={feedbackType || ''} />
+														{feedbackType || feedbackCategory ? (
+															<Box className='feedback-type-chip'>
+																{feedbackType ? (
+																	<Chip
+																		className='review-chip'
+																		label={
+																			<>
+																				{feedbackType ? `${feedbackType}` : ''}
+																				{feedbackCategory ? <em></em> : ''}
+																				{feedbackCategory ? `${feedbackCategory}` : ''}
+																			</>
+																		}
+																	/>
+																) : (
+																	<></>
+																)}
+															</Box>
+														) : (
+															<></>
+														)}
 													</Tooltip>
 												</Box>
 												<Typography variant='h4'>{title || ''}</Typography>
