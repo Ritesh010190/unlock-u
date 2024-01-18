@@ -437,6 +437,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 							updatePipFormDetails={updateFeedbackFormDetails}
 							pipFormDetails={feedbackFormDetails}
 							featureListType={5}
+							pipFormType={feedbackFormType}
 						/>
 					</Box>
 				</Box>

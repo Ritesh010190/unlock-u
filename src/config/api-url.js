@@ -522,6 +522,7 @@ export const PERFORMANCE_SNAPSHOT_PROCESS = `${UserManagement}/PerformanceSnapsh
 /**
  * User PIP API Endpoint
  */
+export const DELETE_UPLOADED_CONVERSATION = `${okrConversation}/conversation/DeleteStorageFile`;
 export const PIP_NOMINEE_SEARCH = `${OkrUserManagement}/users/NomineeSearch`;
 export const PIP_CREATE_PIP_PLAN = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan`;
 export const PIP_LISTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan`;

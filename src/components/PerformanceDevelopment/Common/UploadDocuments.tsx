@@ -6,7 +6,11 @@ import UploadImg from '../../../images/upload-img-new.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { useDispatch } from 'react-redux';
-import { uploadPIPDocument, uploadPIPMultiDocument } from '../../../action/performanceImprovementPlan';
+import {
+	deleteUploadedFiles,
+	uploadPIPDocument,
+	uploadPIPMultiDocument,
+} from '../../../action/performanceImprovementPlan';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DownloadIcon, UploadIcon } from '../../../config/svg/CommonSvgIcon';
@@ -20,7 +24,9 @@ export const UploadDocuments = (props: any) => {
 		featureListType = 4,
 		isFormCleared,
 		setIsFormCleared,
+		pipFormType = '',
 	} = props;
+
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -89,10 +95,11 @@ export const UploadDocuments = (props: any) => {
 				const newFilesList: any[] = [];
 				if (entityList && entityList?.length) {
 					entityList?.forEach((item: any) => {
+						const storageFileName = item?.cdnUrl ? item?.cdnUrl.split('/').at(-1) : item?.fileName;
 						newFilesList.push({
 							filePath: item?.cdnUrl || '',
 							uploadFileName: item?.fileName || '',
-							storageFileName: item?.fileName || '',
+							storageFileName: storageFileName || item?.fileName || '',
 						});
 					});
 				}
@@ -160,13 +167,39 @@ export const UploadDocuments = (props: any) => {
 	/**
 	 * handle delete file
 	 */
-	const removeFile = (selectedFile: any) => {
-		let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
-		updatedUploadFileData = updatedUploadFileData?.filter(
-			(rec: any, index: number) => index !== selectedFile?.fileIndex
-		);
-		setUploadFileData(updatedUploadFileData);
-		updatePipFormDetails('documents', updatedUploadFileData);
+	const removeFile = async (selectedFile: any) => {
+		try {
+			let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
+			updatedUploadFileData = updatedUploadFileData?.filter(
+				(rec: any, index: number) => index !== selectedFile?.fileIndex
+			);
+			setUploadFileData(updatedUploadFileData);
+			updatePipFormDetails('documents', updatedUploadFileData);
+			// if (selectedFile?.storageFileName) {
+			// 	setLoader(true);
+			// 	const response: any = await dispatch(
+			// 		deleteUploadedFiles(`type=${featureListType}`, [selectedFile?.storageFileName])
+			// 	);
+			// 	if (response?.data?.status === Enums.STATUS_SUCCESS) {
+			// 		let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
+			// 		updatedUploadFileData = updatedUploadFileData?.filter(
+			// 			(rec: any, index: number) => index !== selectedFile?.fileIndex
+			// 		);
+			// 		setUploadFileData(updatedUploadFileData);
+			// 		updatePipFormDetails('documents', updatedUploadFileData);
+			// 		setLoader(false);
+			// 	} else {
+			// 		const responseAPI = response?.data?.messageList || response?.data?.errors?.UploadFiles || {};
+			// 		const keys = Object.keys(responseAPI);
+			// 		const messages = keys.map((item) => responseAPI[item]);
+			// 		showApiMsgs(`${messages} `, 'error');
+			// 		setLoader(false);
+			// 	}
+			// }
+		} catch (error) {
+			showApiMsgs(`An error occurred`, 'error');
+			setLoader(false);
+		}
 	};
 	const handleUploadedFileDownload = async (e: any, file: any) => {
 		try {
@@ -216,13 +249,11 @@ export const UploadDocuments = (props: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 	};
-
 	const handleDrop = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 
 		const { files } = e?.dataTransfer || {};
-
 		if (files && files.length) {
 			onUpload(e, files);
 		}

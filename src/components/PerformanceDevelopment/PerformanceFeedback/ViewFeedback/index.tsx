@@ -166,12 +166,14 @@ export const ViewFeedback = (props: any) => {
 						/>
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
-						feedbackDetails?.feedbackStatusId === Enums.TWO &&
+						(feedbackDetails?.feedbackStatusId === Enums.TWO ||
+							feedbackDetails?.feedbackStatusId === Enums.FOUR ||
+							feedbackDetails?.feedbackStatusId === Enums.FIVE) &&
 						feedbackDetails?.timeframeStartDate &&
 						feedbackDetails?.timeframeEndDate ? (
 							<>
 								{/* Changed this for Unsave popup */}
-								<Typography variant='body2' onClick={() => handleResolveClick}>
+								<Typography variant='body2' onClick={(e: any) => handleResolveClick(e)}>
 									<Link id='open_resolve_form_tab' className='btn-link-type1 font-weight-bold'>
 										<ResolveIcon /> {t('resolve')}
 									</Link>
