@@ -29,9 +29,9 @@ import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 import { FeedbackAttachmentList } from './FeedbackAttachmentList';
 import { FeedbackViewTabs } from './FeedbackViewTabs';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../../config/enums';
-import { getFeedbackDetailsForView } from '../../../../action/performanceImprovementPlan';
+import { getFeedbackDetailsForView, reloadDetailsPage } from '../../../../action/performanceImprovementPlan';
 import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
@@ -80,7 +80,15 @@ export const ViewFeedback = (props: any) => {
 		getFeedbackViewDetails(feedbackItem);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	const { reloadFeeback } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 
+	useEffect(() => {
+		if (reloadFeeback) {
+			dispatch(reloadDetailsPage(false));
+			getFeedbackViewDetails(feedbackItem);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [reloadFeeback]);
 	const getFeedbackViewDetails = async (feedbackItemDetails: any) => {
 		try {
 			if (feedbackItemDetails?.feedbackId) {

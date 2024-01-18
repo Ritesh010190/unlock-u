@@ -9,6 +9,7 @@ import {
 	highlightFeedbackId,
 	postFeedback,
 	putFeedback,
+	reloadDetailsPage,
 	reloadFeedbackList,
 } from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
@@ -18,7 +19,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 
 export const CreateFeedback: React.FC<any> = (props: any) => {
-	const { openCreatePipForm, setOpenFeedbackDrawer } = props;
+	const { openCreatePipForm, setOpenFeedbackDrawer, showMsg } = props;
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [isCategoryVisible, setIsCategoryVisible] = useState<boolean>(false);
 	const [isTimeFrameVisible, setIsTimeFrameVisible] = useState<boolean>(false);
@@ -204,6 +205,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		}
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			dispatch(reloadFeedbackList(true));
+			dispatch(reloadDetailsPage(true));
 			enqueueSnackbar(resp?.data?.messageList.message, {
 				variant: 'success',
 				autoHideDuration: 3000,
@@ -307,6 +309,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 							selectedDateRange={selectedDateRange}
 							setSelectedDateRange={setSelectedDateRange}
 							setIsFormEdited={setIsFormEdited}
+							showMsg={showMsg}
 						/>
 					</Box>
 				}

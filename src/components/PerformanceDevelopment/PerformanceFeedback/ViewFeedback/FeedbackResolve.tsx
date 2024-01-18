@@ -131,10 +131,14 @@ export const FeedbackResolve = (props: any) => {
 					<Box className='resolve-edit-mode'>
 						<FormLabel id='link-feedback' component='legend' className='form-label'>
 							<StatusIcon />
-							{t('Status')}
+							{t('statusLabel')}
 							<i style={{ color: '#ff0000' }}>*</i>
 						</FormLabel>
-						<Box className={`ques-type-selection custom-type-dropdown-top ${openStatusDropdown ? 'active' : ''}`}>
+						<Box
+							className={`ques-type-selection custom-type-dropdown-top helperText-bottom ${
+								openStatusDropdown ? 'active' : ''
+							}`}
+						>
 							<OKRButton
 								className={'dropdown-button button-placeholder'}
 								text={resolveStatusData?.statusName || '- Select -'}

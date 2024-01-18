@@ -30,6 +30,7 @@ export const ReviewDates = (props: any) => {
 		isFormCleared,
 		setIsFormCleared,
 		hideCloneIcon,
+		noValidate = false,
 	} = props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
@@ -310,6 +311,7 @@ export const ReviewDates = (props: any) => {
 															if (range) {
 																// console.log('handleDateSelection ===> ', range, start);
 																if (
+																	!noValidate &&
 																	pipFormType === 'Edit' &&
 																	pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
 																) {
@@ -415,6 +417,7 @@ export const ReviewDates = (props: any) => {
 												viewType='pipReviewers'
 												handleRemoveReviewer={(e: any, selectedUserData: any) => {
 													if (
+														!noValidate &&
 														pipFormType === 'Edit' &&
 														pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
 													) {
@@ -481,7 +484,11 @@ export const ReviewDates = (props: any) => {
 										? contributors.find((item: any) => item.employeeId === selectedUserDetails.employeeId)
 										: null;
 								if (!isExist) {
-									if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE) {
+									if (
+										!noValidate &&
+										pipFormType === 'Edit' &&
+										pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+									) {
 										setModalProps({
 											open: true,
 											type: 'ReviewerChange',
