@@ -114,7 +114,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	}, [openCreatePipForm]);
 	const { t } = useTranslation();
 	const handleFeedbackDrawerClose = (event: any, type: string, skipDateCheck = false) => {
-		event?.preventDefault();
+		event?.preventDefault && event.preventDefault()
 
 		if (type === 'save') {
 			let errorList: any = {};
