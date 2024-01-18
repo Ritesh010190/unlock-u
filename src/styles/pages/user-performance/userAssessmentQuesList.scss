@@ -205,6 +205,12 @@
 				position: relative;
 				.assess-comments-btn {
 					text-transform: unset !important;
+					.MuiButton-label {
+						@include flex;
+						@include align-items(center);
+						@include justify-content(center);
+						line-height: 1;
+					}
 					svg {
 						margin-right: 5px;
 						width: 14px;

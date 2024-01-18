@@ -32,7 +32,16 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../services/StorageService';
-import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL, RECOGNIZE, PERFORM, GLOBAL_Task } from '../../config/app-url';
+import {
+	DASHBOARD,
+	ENGAGE,
+	HOME,
+	LOGIN_INITIATOR_URL,
+	RECOGNIZE,
+	PERFORM,
+	GLOBAL_Task,
+	PERFORM_DEVELOPMENT,
+} from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
 import { ClientLogo } from '../Common/ClientLogo';
@@ -447,7 +456,7 @@ export default function Header(props) {
 									/>
 								</Box>
 								<Box className='left-menu-bottom'>
-									<LeftBottomMenu {...props} checkEditOkr={checkEditOkr} />
+									{/* <LeftBottomMenu {...props} checkEditOkr={checkEditOkr} /> */}
 									<MyAccount
 										{...props}
 										profileOpen={profileOpen}
@@ -515,6 +524,18 @@ export default function Header(props) {
 							</Box>
 						</Box>
 					) : props.isPerform && props.currentRoute === PERFORM ? (
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isPerformDevelopment && props.currentRoute === PERFORM_DEVELOPMENT ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<OKRButton
