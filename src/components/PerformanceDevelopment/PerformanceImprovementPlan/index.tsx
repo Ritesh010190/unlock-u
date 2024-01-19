@@ -1363,11 +1363,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 	return (
 		<>
 			{' '}
-			{!showPermissionMessage() ||
-			(performanceImprovementList &&
-			performanceImprovementList.length === 0 && 
+			{!showPermissionMessage() &&
+			performanceImprovementList &&
+			performanceImprovementList.length === 0 &&
 			performanceOthersImprovementList &&
-			performanceOthersImprovementList.length === 0) ? (
+			performanceOthersImprovementList.length === 0 ? (
 				<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 					<Box textAlign='center' className='pad-container'>
 						<Typography variant='h2'>{t('NoPipMsg1')}</Typography>
@@ -1546,8 +1546,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 									) : noRecords ? (
 										<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 											<Box textAlign='center' className='pad-container'>
-												<Typography variant='h2'>{t('noRecordPip')}</Typography>
-
+												<Typography variant='h2'>{t('NoPipMsg1')}</Typography>
+												<Typography>{t('NoPipMsg2')}</Typography>
 												<AnimatedIcon
 													className=''
 													width='516'
