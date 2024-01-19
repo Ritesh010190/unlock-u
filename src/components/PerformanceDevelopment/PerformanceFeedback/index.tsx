@@ -689,7 +689,7 @@ export const PerformanceFeedback = (props: any) => {
 									? t('noRecordPip')
 									: searchValue
 									? t('noRecordPip')
-									: t('NoFeedbackMsg1')}
+									: t('noFeedbackMsg1')}
 							</Typography>
 							<Typography>
 								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d ? (
@@ -699,7 +699,7 @@ export const PerformanceFeedback = (props: any) => {
 								) : searchValue ? (
 									<></>
 								) : (
-									t('NoFeedbackMsg2')
+									t('noFeedbackMsg2')
 								)}
 							</Typography>
 							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />

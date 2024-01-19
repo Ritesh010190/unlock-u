@@ -1,0 +1,207 @@
+@import '../../../sass-utils/variables';
+
+.performance-development-area {
+	.performance-development-settings {
+		.performance-development-card {
+			.pd-card-header {
+				margin-bottom: 20px;
+				@include flex;
+				@include align-items(flex-start);
+				@include justify-content(space-between);
+				.btn-link {
+					margin-right: 0px;
+					height: auto;
+					font-size: $font-size-h5;
+					line-height: $line-height4;
+				}
+			}
+			.pd-card-switch {
+				.MuiFormControlLabel-root {
+					margin-left: 0;
+				}
+			}
+			&.pip-email-settings {
+				.pip-email-content {
+					padding: 20px;
+					background: $color-bg-form;
+					@include border-radius(6px);
+					.pip-email-pad-bottom {
+						padding-bottom: 15px;
+					}
+					.pip-email-subject-field {
+						@include flex;
+						@include align-items(center);
+						.resolution-text-field {
+							margin-left: 15px;
+							.MuiInputBase-root {
+								width: auto;
+								padding: 0;
+								border: none;
+								@include border-radius(0);
+								border-bottom: 1.4px solid rgba($color-primary2, 0.2);
+								box-shadow: none;
+							}
+						}
+					}
+					.view-plan-btn {
+						margin-top: 15px;
+						margin-left: 0;
+						font-size: $font-size-base;
+					}
+				}
+			}
+			&.pip-rights-settings {
+				.pd-card-switch {
+					margin-bottom: 10px;
+					&:last-child {
+						margin-bottom: 0;
+					}
+				}
+			}
+		}
+	}
+}
+.resolution-listing-area {
+	.okr-list-panel-head,
+	.resolution-listing-content {
+		ul {
+			li {
+				&.resolution-col1 {
+					width: 40%;
+				}
+				&.resolution-col2 {
+					width: 25%;
+				}
+				&.resolution-col3 {
+					width: 35%;
+				}
+			}
+		}
+	}
+	.resolution-listing-content {
+		@include flex;
+		@include justify-content(center);
+		@include flex-direction(column);
+		min-height: 80px;
+		position: relative;
+		padding: 20px 0;
+		margin-bottom: -1px;
+		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		background-color: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(6px);
+		ul {
+			@include flex;
+			@include align-items(center);
+			flex: 1;
+			padding: 0;
+			li {
+				padding: 0 20px;
+				flex: auto;
+				&.resolution-col1 {
+					@include flex;
+					@include align-items(center);
+					@include justify-content(space-between);
+					.resolution-text-field {
+						.MuiInputBase-root {
+							max-width: 360px;
+						}
+					}
+					.resolution-listing-actions {
+						@include flex;
+						@include align-items(center);
+						button {
+							padding: 0;
+							min-width: auto;
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							margin-left: 0.5em;
+							@include transition(0.25s);
+							opacity: 0;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+					}
+					.edit-resolution-actions {
+						position: absolute;
+						left: 314px;
+						top: 100%;
+						z-index: 1;
+						button {
+							padding-top: 4px;
+							padding-bottom: 4px;
+							min-height: 26px;
+							&:hover {
+								background-color: transparent;
+							}
+							svg {
+								width: 12px;
+								height: 12px;
+							}
+							&.resolution-save-btn {
+								padding-left: 12px;
+								padding-right: 12px;
+								@include border-radius(0 0 6px 6px);
+								background-color: $color-primary1;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-white;
+									}
+								}
+							}
+							&.resolution-cancel-btn {
+								svg {
+									path {
+										fill: $color-primary1;
+										stroke: $color-primary1;
+									}
+								}
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
+					}
+					&.resolution-edit-col {
+						margin-bottom: 20px;
+						.resolution-text-field {
+							.MuiInputBase-root {
+								@include border-radius(6px 6px 0px 6px);
+							}
+						}
+					}
+				}
+				&.resolution-col3 {
+					.status-switch {
+						.MuiFormControlLabel-root {
+							margin-left: 0;
+						}
+					}
+				}
+			}
+		}
+		&:hover {
+			@include default-shadow;
+			z-index: 1;
+			li {
+				&.resolution-col1 {
+					.resolution-listing-actions {
+						button {
+							opacity: 1;
+						}
+					}
+				}
+			}
+		}
+	}
+}

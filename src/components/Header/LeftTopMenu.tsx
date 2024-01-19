@@ -10,7 +10,6 @@ import {
 	LearningPlusIcon,
 	LearnLinkIcon,
 	OrgChartIcon,
-	PerformanceAssessmentIcon,
 	PerformanceIcon,
 	ReportsLinkIcon,
 	RewardsIcon,
@@ -39,6 +38,7 @@ import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/Personal
 import {
 	OrgReportsIcon,
 	Perform360Icon,
+	PipIcon,
 	ReportsIcon,
 	TeamReportsIcon,
 	TeamUserIcon,
@@ -438,7 +438,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												}`}
 												onClick={(e) => handleMenuClick(e, 1, PERFORM_DEVELOPMENT)}
 											>
-												<PerformanceAssessmentIcon />
+												<PipIcon />
 												<Typography variant='h5'>{t('prsImprovementPlan')}</Typography>
 												<Badge
 													invisible={pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert}
