@@ -474,7 +474,6 @@ export const TeamAssessmentDetailForm = (props: any) => {
 				: details;
 		return updatedDetails;
 	};
-
 	return (
 		<>
 			<div ref={refComp}>

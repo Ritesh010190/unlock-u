@@ -453,7 +453,7 @@ export const Align: React.FC<any> = (props: any) => {
 											// 	value <= Enums.MAX_PERIOD_FOR_EMAIL_TRIGGER &&
 											const value = e.target.value || '';
 											const regex = /^[0-9,]+$/;
-											if (regex.test(value)) {
+											if ((value && regex.test(value)) || !value) {
 												handleOrganisationFieldsChange(e);
 											}
 										}}

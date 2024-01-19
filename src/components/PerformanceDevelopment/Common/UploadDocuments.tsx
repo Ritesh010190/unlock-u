@@ -169,33 +169,33 @@ export const UploadDocuments = (props: any) => {
 	 */
 	const removeFile = async (selectedFile: any) => {
 		try {
-			let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
-			updatedUploadFileData = updatedUploadFileData?.filter(
-				(rec: any, index: number) => index !== selectedFile?.fileIndex
-			);
-			setUploadFileData(updatedUploadFileData);
-			updatePipFormDetails('documents', updatedUploadFileData);
-			// if (selectedFile?.storageFileName) {
-			// 	setLoader(true);
-			// 	const response: any = await dispatch(
-			// 		deleteUploadedFiles(`type=${featureListType}`, [selectedFile?.storageFileName])
-			// 	);
-			// 	if (response?.data?.status === Enums.STATUS_SUCCESS) {
-			// 		let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
-			// 		updatedUploadFileData = updatedUploadFileData?.filter(
-			// 			(rec: any, index: number) => index !== selectedFile?.fileIndex
-			// 		);
-			// 		setUploadFileData(updatedUploadFileData);
-			// 		updatePipFormDetails('documents', updatedUploadFileData);
-			// 		setLoader(false);
-			// 	} else {
-			// 		const responseAPI = response?.data?.messageList || response?.data?.errors?.UploadFiles || {};
-			// 		const keys = Object.keys(responseAPI);
-			// 		const messages = keys.map((item) => responseAPI[item]);
-			// 		showApiMsgs(`${messages} `, 'error');
-			// 		setLoader(false);
-			// 	}
-			// }
+			// let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
+			// updatedUploadFileData = updatedUploadFileData?.filter(
+			// 	(rec: any, index: number) => index !== selectedFile?.fileIndex
+			// );
+			// setUploadFileData(updatedUploadFileData);
+			// updatePipFormDetails('documents', updatedUploadFileData);
+			if (selectedFile?.storageFileName) {
+				setLoader(true);
+				const response: any = await dispatch(
+					deleteUploadedFiles(`type=${featureListType}`, [selectedFile?.storageFileName])
+				);
+				if (response?.data?.status === Enums.STATUS_SUCCESS) {
+					let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
+					updatedUploadFileData = updatedUploadFileData?.filter(
+						(rec: any, index: number) => index !== selectedFile?.fileIndex
+					);
+					setUploadFileData(updatedUploadFileData);
+					updatePipFormDetails('documents', updatedUploadFileData);
+					setLoader(false);
+				} else {
+					const responseAPI = response?.data?.messageList || response?.data?.errors?.UploadFiles || {};
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					showApiMsgs(`${messages} `, 'error');
+					setLoader(false);
+				}
+			}
 		} catch (error) {
 			showApiMsgs(`An error occurred`, 'error');
 			setLoader(false);

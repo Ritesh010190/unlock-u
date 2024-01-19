@@ -9,7 +9,7 @@ import { useDispatch } from 'react-redux';
 import { aiAddKeyResult, aiAddObjective, aiOkrData, generateMoreOkrData, getAiFilter } from '../../../../action/OkrAi';
 import { Enums } from '../../../../config/enums';
 import { getUserDetails } from '../../../../config/utils';
-import { NoRecord } from '../../Cfr/NoRecord';
+import noGenerateOkr from '../../../../images/copy-import-previous-goal.svg';
 import noFound from '../../../../images/search-placeholder.svg';
 
 export const GenerateOKRs: React.FC<any> = (props) => {
@@ -34,8 +34,10 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 	const [krIdMapping, setKrIdMappingMapping] = useState<any>({});
 	const [recommendationId, setRecommendationId] = useState<number>(0);
 	const [toggleDisabled, setToggleDisabled] = useState<boolean>(false);
+	const [isBlankScreen, setIsBlankScreen] = useState<boolean>(true);
 
 	useEffect(() => {
+		setIsBlankScreen(true);
 		loadSearchCriteria();
 	}, [mainTabSelected]);
 
@@ -47,12 +49,13 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				...response.data.entity,
 				selectedSo: selectedSo.length > 0 ? selectedSo[0] : {},
 			});
-			getTeamDetailsRecognition(response.data.entity);
+			//getTeamDetailsRecognition(response.data.entity);
 		}
 	};
 
 	const getTeamDetailsRecognition = async (apiData: any) => {
 		setIsListApiPending(true);
+		setIsBlankScreen(false);
 		setGenerateDisabled(true);
 		let data: any = {
 			sectionName: apiData.userInput ? apiData.userInput : '',
@@ -64,15 +67,15 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			objective: '',
 			recommendationType: 1,
 			isUserGeneration: apiData.isUserGeneration ? true : false,
-            recommendationId:recommendationId
+			recommendationId: recommendationId,
 		};
 		const response: any = await dispatch(aiOkrData(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setOkrListData(response.data.entity.sectionDatas);
-			setPageNumbers(response.data.entity.sectionDatas.map(() => 1));
+			setPageNumbers(response.data?.entity?.sectionDatas?.map(() => 1));
 			setGenerateDisabled(false);
 			setIsListApiPending(false);
-			setRecommendationId(response.data.entity.recommendationId)
+			setRecommendationId(response.data.entity.recommendationId);
 		} else {
 			setIsListApiPending(false);
 			setGenerateDisabled(false);
@@ -92,7 +95,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 		setMoreOkrApiPending(sectionId);
 		let requestPayload: any = {
 			sectionId: sectionId,
-			recommendationId:recommendationId
+			recommendationId: recommendationId,
 		};
 		const response: any = await dispatch(generateMoreOkrData(requestPayload));
 		if (Boolean(response) && response.data.status === 200) {
@@ -202,7 +205,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				moreOkrApiPending={moreOkrApiPending}
 			/>
 			{!isListApiPending ? (
-				okrListData.length === 0 ? (
+				!okrListData || okrListData?.length === 0 ? (
 					<></>
 				) : (
 					<Box className='generate-okr-note'>
@@ -214,7 +217,7 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 			)}
 			<Box className='generate-okr-list'>
 				{!isListApiPending ? (
-					okrListData.length === 0 ? (
+					!okrListData || okrListData?.length === 0 ? (
 						<Box className='search-no-record-global'>
 							<Box className='no-record-message'>
 								<Typography variant='h5' component='h5'>
@@ -246,6 +249,19 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 							toggleDisabled={toggleDisabled}
 						/>
 					)
+				) : isBlankScreen ? (
+					<Box className='generate-okr-message'>
+						<Box className='no-record-message'>
+							<Typography variant='h4'>{t('generateOkrMessage')}</Typography>
+							<AnimatedIcon
+								className='no-record-img'
+								width='300'
+								type='image/svg+xml'
+								alt={t('generateOkrMessage')}
+								imagePath={noGenerateOkr}
+							/>
+						</Box>
+					</Box>
 				) : (
 					<Box className='generate-okr-loader'>
 						<AnimatedIcon
