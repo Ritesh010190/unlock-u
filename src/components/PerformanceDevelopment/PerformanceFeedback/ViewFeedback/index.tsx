@@ -380,6 +380,7 @@ export const ViewFeedback = (props: any) => {
 						<ReadMore {...props} text={feedbackDetails?.summary || ''} isHtmlContent={true} />
 					</Box>
 					<FeedbackViewTabs
+						feedbackItem={feedbackItem}
 						feedbackFormType={feedbackFormType}
 						feedbackDetails={feedbackDetails}
 						creatorDetailsVal={creatorDetailsVal}

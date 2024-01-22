@@ -24,6 +24,7 @@ export const FeedbackViewTabs = (props: any) => {
 		setSelect1on1Tab,
 		isUserHaveFeedbackEditPermission,
 		handleTabChange,
+		feedbackItem,
 	} = props;
 	const { t } = useTranslation();
 
@@ -82,6 +83,7 @@ export const FeedbackViewTabs = (props: any) => {
 					<>
 						<FeedbackReviewersComment
 							loader={loader}
+							feedbackItem={feedbackItem}
 							feedbackDetails={feedbackDetails}
 							creatorDetailsVal={creatorDetailsVal}
 							reviewerDetailsVal={reviewerDetailsVal}
