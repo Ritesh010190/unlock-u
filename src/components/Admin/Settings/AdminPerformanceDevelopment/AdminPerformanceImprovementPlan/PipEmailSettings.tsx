@@ -2,15 +2,23 @@ import React, { useEffect, useState } from 'react';
 import { Box, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
 import CkEditor from '../../../../Common/CkEditor/CkEditor';
+import { EditIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const PipEmailSettings: React.FC<any> = (props: any) => {
+	const [isSubjectEdited, setIsSubjectEdited] = useState<boolean>(false);
 	const { t } = props;
-
+	const handleToggleSubjectEdit = () => {
+		setIsSubjectEdited((prev) => !prev);
+	};
 	return (
 		<Box className='performance-development-card full-rectangular-card pip-email-settings'>
 			<Box className='pd-card-header'>
 				<Typography variant='h4' className='font-weight-normal'>
 					{t('pipEmailSettingsLabel')}
+				</Typography>
+				<Typography variant='h6'>
+					Note: This is actual representation of email sent to the nominee on PIP creation, any changes made to the
+					editable part in this configuration will reflect in the actual email sent to the nominee, once saved.
 				</Typography>
 			</Box>
 			<Box className='pip-email-content'>
@@ -18,8 +26,27 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 					<Typography variant='h5'>From: Unlock</Typography>
 					<Typography variant='h5'>To: 'Nominee name'</Typography>
 					<Box className='pip-email-subject-field'>
-						<Typography variant='h5'>Subject: </Typography>
-						<TextField className='resolution-text-field' placeholder={t('pipEmailSubjectLabel')} />
+						{isSubjectEdited ? (
+							<Box className='pip-email-subject-in-edit'>
+								<Typography variant='h5'>Subject: </Typography>
+								<TextField className='resolution-text-field' placeholder={t('pipEmailSubjectLabel')} />
+							</Box>
+						) : (
+							<Box className='pip-email-subject-after-edit'>
+								<Typography variant='h5'>Subject: A Performance Improvement Plan has been created for you</Typography>
+							</Box>
+						)}
+
+						{!isSubjectEdited ? (
+							<OKRButton
+								handleClick={handleToggleSubjectEdit}
+								className='edit-btn'
+								title={t('editLabel')}
+								icon={<EditIcon />}
+							/>
+						) : (
+							<></>
+						)}
 					</Box>
 				</Box>
 				<Box className='pip-email-pad-bottom'>
@@ -44,7 +71,10 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 					<OKRButton className='btn-primary view-plan-btn' text='View Plan' disabled />
 				</Box>
 				<Box className='pip-email-pad-bottom'>
-					<Typography>The PIP process also includes reviews to be conducted. Here are the review dates:</Typography>
+					<Typography>
+						The PIP process also includes reviews to be conducted. Here are the review dates: Jan 1 - 2024, Jan 2 -
+						2024, Jan 3 - 2024, Jan 4 - 2024
+					</Typography>
 				</Box>
 				<Box className='pip-email-pad-bottom'>
 					<Typography>
@@ -59,6 +89,13 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 				</Box>
 				<Typography>Regards,</Typography>
 				<Typography>Team Unlock:U</Typography>
+			</Box>
+			<Box className='pip-setting-card-actions'>
+				<Box className='pip-setting-card-actions-left'></Box>
+				<Box className='pip-setting-card-actions-right'>
+					<OKRButton className='btn-link' text={t('cancelBtn')} />
+					<OKRButton className='btn-primary' text={t('saveBtn')} />
+				</Box>
 			</Box>
 		</Box>
 	);
