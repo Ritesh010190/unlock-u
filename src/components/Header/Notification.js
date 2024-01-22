@@ -56,7 +56,7 @@ import {
 	showOnCreatePopup,
 	notificationOkrCycle,
 } from '../../action/common';
-import { setPipImprovementData } from '../../action/performanceImprovementPlan';
+import { setPipImprovementData, setFeedbackImprovementData } from '../../action/performanceImprovementPlan';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
 import { GLOBAL_Task } from '../../config/app-url';
@@ -417,16 +417,31 @@ export default function Notification(props) {
 		const { url } = item || {};
 		const urlValues = url && url.includes('/') ? url.split('/') : [];
 		const pipId = urlValues[1] ? parseInt(urlValues[1]) : 0;
-		let pipData = {
-			pipId: pipId,
-			reviewerId: urlValues[2] || 0,
-			commentId: urlValues[3] || 0,
-		};
+		let selectedTab = 1;
+		if (urlValues[0] === 'perform-feedback') {
+			selectedTab = 0;
+		}
 		handleReadNotification(item);
 		if (pipId) {
-			dispatch(setPipImprovementData(pipData));
+			if (selectedTab === 0) {
+				dispatch(
+					setFeedbackImprovementData({
+						feedbackId: pipId,
+						commentId: urlValues[2] || 0,
+						//commentId: urlValues[3] || 0,
+					})
+				);
+			} else {
+				dispatch(
+					setPipImprovementData({
+						pipId: pipId,
+						reviewerId: urlValues[2] || 0,
+						commentId: urlValues[3] || 0,
+					})
+				);
+			}
 		}
-		dispatch(currentDashboardTab(1));
+		dispatch(currentDashboardTab(selectedTab));
 		handleNotificationClose();
 		dispatch(updateRoute(PERFORM_DEVELOPMENT));
 		history.push(PERFORM_DEVELOPMENT);
@@ -1223,7 +1238,10 @@ export default function Notification(props) {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
 			let flag = false;
-			if (notification.url && notification.url.includes('perform-development/')) {
+			if (
+				(notification.url && notification.url.includes('perform-development/')) ||
+				notification.url.includes('perform-feedback/')
+			) {
 				flag = true;
 			} else {
 				flag = false;
