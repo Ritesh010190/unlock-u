@@ -16,6 +16,7 @@ import {
 	getPipListingFilter,
 	reloadFeedbackList,
 	getFeedbackCategoryData,
+	setFeedbackImprovementData,
 } from '../../../action/performanceImprovementPlan';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails } from '../../../config/utils';
@@ -96,7 +97,9 @@ export const PerformanceFeedback = (props: any) => {
 	// 	open: false,
 	// 	feedbackItem: null,
 	// });
-	const { reloadFeeback } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
+	const { reloadFeeback, feedbackImprovementData } = useSelector(
+		(state: any) => state?.performanceImprovementPlanReducer
+	);
 	useEffect(() => {
 		getResolveStatusAPICall();
 		dispatch(getOkrMasterData());
@@ -104,6 +107,18 @@ export const PerformanceFeedback = (props: any) => {
 		dispatch(reloadFeedbackList(true));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		if (feedbackImprovementData && feedbackImprovementData.feedbackId) {
+			handleFeedbackItemClick({}, feedbackImprovementData);
+			/*setOpenViewPipForm({
+				open: true,
+				pipItem: { performanceImprovementPlanId: pipImprovementData?.pipId },
+			});*/
+			setFeedbackImprovementData(null);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [feedbackImprovementData]);
 	useEffect(() => {
 		if (feedbackFilters) {
 			if (feedbackFiltersList && feedbackFiltersList.length > 0) {

@@ -359,7 +359,7 @@ export default function Header(props) {
 		openPost(LEARNING, params);
 	};
 
-	const handleNavigateToUnlockU = (event) => {
+	const handleNavigateToUnlockU = (event, target) => {
 		let navigate = checkEditOkr(event);
 		if (navigate) {
 			let username = unlockEncryptString(tenantData.userEmail);
@@ -370,11 +370,13 @@ export default function Header(props) {
 			const static_token = unlockEncryptString(UNLOCKUTOKEN);
 			const app_name = unlockEncryptString(UNLOCKAPPNAME);
 
-			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
+			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}${
+				target ? '&okrCurrentState=' + encodeURIComponent(history.location.pathname) : ''
+			}`;
 			const params = [];
 			const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 			params['requestParams'] = payloadToSend;
-			openPost(finalUrl, params);
+			openPost(finalUrl, params, target || undefined);
 		}
 	};
 	const handleClickGlobalTask = (event) => {

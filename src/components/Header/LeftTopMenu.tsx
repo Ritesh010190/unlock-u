@@ -650,7 +650,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							title={t('learnLabel')}
 							tooltipPlacement={'right'}
 							handleClick={(e) => {
-								props.handleNavigateToUnlockU(e);
+								props.handleNavigateToUnlockU(e, true);
 							}}
 						/>
 					</ListItem>

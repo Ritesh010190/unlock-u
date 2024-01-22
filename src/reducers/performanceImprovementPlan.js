@@ -10,6 +10,7 @@ const INITIAL_STATE = {
 	pipAlert: null,
 	feedbackAlert: null,
 	pipImprovementData: {},
+	feedbackImprovementData: {},
 	highlightedFeedbackId: 0,
 };
 
@@ -94,6 +95,11 @@ export default function performanceImprovementPlanReducer(state = INITIAL_STATE,
 			return {
 				...state,
 				pipImprovementData: action.payload,
+			};
+		case actionTypes.SET_FEEDBACK_IMPROVEMENT_ID:
+			return {
+				...state,
+				feedbackImprovementData: action.payload,
 			};
 		default:
 			return state;
