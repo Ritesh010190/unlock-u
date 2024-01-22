@@ -27,6 +27,7 @@ export const FeedbackReviewersComment = (props: any) => {
 		setLoader,
 		showMsg,
 		userDetails,
+		feedbackItem,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -44,7 +45,7 @@ export const FeedbackReviewersComment = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [commentListDetails, setCommentListDetails] = useState<any>(null);
 	const [reviewDatesComments, setReviewDatesComments] = useState<any>(null);
-
+	const [highlightCommentId, setHighlightCommentId] = useState<any>(null);
 	useEffect(() => {
 		if (feedbackDetails?.feedbackId) {
 			getPipCommentsApiCall(feedbackDetails?.feedbackId);
@@ -52,6 +53,16 @@ export const FeedbackReviewersComment = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [feedbackDetails]);
 
+	useEffect(() => {
+		if (feedbackItem?.commentId) {
+			setHighlightCommentId(feedbackItem.commentId);
+
+			setTimeout(() => {
+				setHighlightCommentId(null);
+			}, 5000);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [feedbackItem]);
 	const getPipCommentsApiCall = async (feedbackId: any) => {
 		try {
 			const requestParam = `moduleDetailsId=${feedbackId || Enums.ZERO}&pageIndex=${1}&pageSize=${
@@ -341,7 +352,11 @@ export const FeedbackReviewersComment = (props: any) => {
 						{commentListDetails && commentListDetails?.length ? (
 							commentListDetails?.map((comment: any, commentIndex: number) => {
 								return (
-									<Box className={`reviewers-post-comment-row `}>
+									<Box
+										className={`reviewers-post-comment-row ${
+											highlightCommentId == comment.commentDetailsId ? 'highlight-row' : ''
+										}`}
+									>
 										{/* ${
 										pipImprovementData?.commentId === comment.commentDetailsId ? 'highlight-row' : ''
 									} */}
