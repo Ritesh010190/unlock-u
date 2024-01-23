@@ -5,7 +5,15 @@ import { AddIconSvg, DeleteIcon, EditIcon, TickIcon } from '../../../../../confi
 import { CancelIcon } from '../../../../../config/svg/Action';
 
 export const FeedbackResolutionSettings: React.FC<any> = (props: any) => {
-	const { t, isCreateResolution, createNewResolution, cancelEditResolution } = props;
+	const {
+		t,
+		isCreateResolution,
+		createNewResolution,
+		cancelCreateResolution,
+		isEditResolution,
+		editResolution,
+		cancelEditResolution,
+	} = props;
 
 	return (
 		<Box className='performance-development-card full-rectangular-card pip-resolution-settings'>
@@ -51,8 +59,10 @@ export const FeedbackResolutionSettings: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='resolution-listing-content'>
 					<List component='ul'>
-						<ListItem className={`resolution-col1 ${isCreateResolution ? 'resolution-edit-col' : ''}`}>
+						<ListItem className={`resolution-col1 ${isEditResolution ? 'resolution-edit-col' : ''}`}>
 							{isCreateResolution ? (
+								<TextField className='resolution-text-field' placeholder={t('addResolution')} fullWidth />
+							) : isEditResolution ? (
 								<>
 									<TextField className='resolution-text-field' placeholder={t('addResolution')} fullWidth />
 									<Box className='edit-resolution-actions'>
@@ -72,8 +82,8 @@ export const FeedbackResolutionSettings: React.FC<any> = (props: any) => {
 								<>
 									<Typography>Cleared</Typography>
 									<Box className='resolution-listing-actions'>
-										<OKRButton handleClick={(e) => createNewResolution(e)} icon={<EditIcon />} title={t('editLabel')} />
-										<OKRButton handleClick={(e) => createNewResolution(e)} icon={<DeleteIcon />} title={t('delete')} />
+										<OKRButton handleClick={(e) => editResolution(e)} icon={<EditIcon />} title={t('editLabel')} />
+										<OKRButton icon={<DeleteIcon />} title={t('delete')} />
 									</Box>
 								</>
 							)}
@@ -89,11 +99,24 @@ export const FeedbackResolutionSettings: React.FC<any> = (props: any) => {
 							</Box>
 						</ListItem>
 					</List>
+					{isCreateResolution ? (
+						<Box className='pd-setting-card-actions'>
+							<Box className='pd-setting-card-actions-left'></Box>
+							<Box className='pd-setting-card-actions-right'>
+								<OKRButton handleClick={(e) => cancelCreateResolution(e)} className='btn-link' text={t('cancelBtn')} />
+								<OKRButton handleClick={(e) => cancelCreateResolution(e)} className='btn-primary' text={t('addBtn')} />
+							</Box>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
 				<Box className='resolution-listing-content'>
 					<List component='ul'>
-						<ListItem className={`resolution-col1 ${isCreateResolution ? 'resolution-edit-col' : ''}`}>
+						<ListItem className={`resolution-col1 ${isEditResolution ? 'resolution-edit-col' : ''}`}>
 							{isCreateResolution ? (
+								<TextField className='resolution-text-field' placeholder={t('addResolution')} fullWidth />
+							) : isEditResolution ? (
 								<>
 									<TextField className='resolution-text-field' placeholder={t('addResolution')} fullWidth />
 									<Box className='edit-resolution-actions'>
@@ -113,8 +136,8 @@ export const FeedbackResolutionSettings: React.FC<any> = (props: any) => {
 								<>
 									<Typography>Not Cleared</Typography>
 									<Box className='resolution-listing-actions'>
-										<OKRButton handleClick={(e) => createNewResolution(e)} icon={<EditIcon />} title={t('editLabel')} />
-										<OKRButton handleClick={(e) => createNewResolution(e)} icon={<DeleteIcon />} title={t('delete')} />
+										<OKRButton handleClick={(e) => editResolution(e)} icon={<EditIcon />} title={t('editLabel')} />
+										<OKRButton icon={<DeleteIcon />} title={t('delete')} />
 									</Box>
 								</>
 							)}
