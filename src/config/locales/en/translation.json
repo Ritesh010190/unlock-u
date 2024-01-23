@@ -1886,12 +1886,14 @@
 	"allNominations":"All Nominations",
 	"pastFeedbackDate": "You've input past dates in the timeframe. Do you still want to proceed?",
 	"generateOkrMessage":"Please fill in respective criteria and click on 'Generate OKRs' button.",
-	"pipEmailSettingsLabel":"Email content configuration on PIP creation (for Nominee)",
-	"pipRightsSettingsLabel":"Rights settings",
+	"pipEmailSettingsLabel":"Email content configuration on PIP creation (Email for Nominee)",
+	"rightsSettingsLabel":"Rights settings",
 	"pipResolutionSettingsLabel":"Resolution settings",
-	"allowReviewersToGetRights":"Allow reviewers to get all rights like initiators of a PIP",
-	"allowNomineeReportingManager":"Allow Nominee's Reporting Managers's to view all PIPs raised for the DR's even if he/she is not initiator or reviewer",
 	"resolutionName":"Resolution Name",
 	"addResolution":"Add Resolution",
-	"pipEmailSubjectLabel":"A Performance Improvement Plan has been created for you"
+	"pipEmailSubjectLabel":"A Performance Improvement Plan has been created for you",
+	"allowReviewersToGetRightsPip":"Allow reviewers to get all rights like initiators of a PIP",
+	"allowNomineeReportingManagerPip":"Allow Nominee's reporting managers's to view all PIPs raised for the DR's even if he/she is not initiator or reviewer",
+	"allowReviewersToGetRightsFeedback":"Allow reviewers to get all rights like initiators of a Feedback",
+	"allowNomineeReportingManagerFeedback":"Allow Nominee's reporting managers's to view all Feedback's raised for the DR's even if he/she is not initiator or reviewer"
 }
