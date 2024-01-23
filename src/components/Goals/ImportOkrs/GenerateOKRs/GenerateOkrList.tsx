@@ -86,7 +86,7 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 	return (
 		<>
 			{/* section row repeat start*/}
-			{okrListData.map((section: any, index: any) => {
+			{okrListData && okrListData.map((section: any, index: any) => {
 				const dataArray = section.objectives;
 				const totalItems = dataArray.length;
 				const totalPages = Math.ceil(totalItems / pageSize);

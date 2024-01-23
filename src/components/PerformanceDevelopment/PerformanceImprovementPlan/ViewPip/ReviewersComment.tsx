@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 import NofoundImg from '../../../../images/no-found-conversation.svg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { ReviewerCommentForm } from './ReviewerCommentForm';
@@ -377,7 +376,7 @@ export const ReviewersComment = (props: any) => {
 													<Typography>{getFullName(comment)}</Typography>
 													{comment?.createdOn ? (
 														<Typography variant='h6' className='font-weight-normal'>
-															{`${getGlobalTaskListDueDate(comment?.createdOn)} ${getTime(comment?.createdOn)}`}
+															{`${getGlobalTaskListDueDate(comment?.createdOn)}`}
 														</Typography>
 													) : (
 														<></>
@@ -484,7 +483,22 @@ export const ReviewersComment = (props: any) => {
 						)}
 					</Box>
 					{/* No Record content */}
-					{!reviewDateDetails?.commentCount && !reviewDateDetails?.commentResponses?.results?.length ? (
+					{!reviewDateDetails?.commentCount &&
+					!reviewDateDetails?.commentResponses?.results?.length &&
+					(pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
+						pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) ? (
+						<Box className='user-no-record'>
+							<Typography variant='h2'>{t('PipResolvedText1')}</Typography>
+							<Typography>{t('PipResolvedText2')}</Typography>
+							<AnimatedIcon
+								className=''
+								width='230'
+								type='image/svg+xml'
+								alt={t('globalSearchNoRecord')}
+								imagePath={NofoundImg}
+							/>
+						</Box>
+					) : !reviewDateDetails?.commentCount && !reviewDateDetails?.commentResponses?.results?.length ? (
 						<Box className='user-no-record'>
 							<Typography variant='h2'>{t('noCommentsYet')}</Typography>
 							<Typography variant='h4' className='font-weight-normal'>

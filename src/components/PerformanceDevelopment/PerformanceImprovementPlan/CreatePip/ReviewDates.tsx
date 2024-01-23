@@ -23,10 +23,14 @@ export const ReviewDates = (props: any) => {
 		updatePipFormDetails,
 		minDateValue,
 		maxDateValue,
+		hideDate,
+		hideMoreDated,
 		showMsg,
-		setIsFormEdited,
+		setIsFormEdited = () => {},
 		isFormCleared,
 		setIsFormCleared,
+		hideCloneIcon,
+		noValidate = false,
 	} = props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
@@ -266,11 +270,13 @@ export const ReviewDates = (props: any) => {
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`} id={`pip_review_date_${indexVal}`}>
 								<Box className='review-date-action'>
 									{/* {reviewDetail?.reviewDate ? ( */}
-									<OKRButton
-										title={t('clone')}
-										icon={<CloneIcon2 />}
-										handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
-									/>
+									{!hideCloneIcon && (
+										<OKRButton
+											title={t('clone')}
+											icon={<CloneIcon2 />}
+											handleClick={(event: any) => handleReviewItemCloneClick(event, indexVal, reviewDetail)}
+										/>
+									)}
 									{/* ) : (
 										<></>
 									)} */}
@@ -284,86 +290,88 @@ export const ReviewDates = (props: any) => {
 										<></>
 									)}
 								</Box>
-								<Box className='set-timeline-area'>
-									<Box className='calender-date'>
-										<Box className='timeline-field'>
-											<Box className='calendar-btn helperText-bottom'>
-												<ReactDateRangePicker
-													type={'PipReviewDates'}
-													startDateValue={reviewDetail?.reviewDate || ''}
-													selectedCycleDetails={{}}
-													minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-													maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-													handleDateSelection={(
-														range: any,
-														start: any,
-														_end: any,
-														_selectionType: any,
-														_isCycleChanged: any
-													) => {
-														if (range) {
-															// console.log('handleDateSelection ===> ', range, start);
-															if (
-																pipFormType === 'Edit' &&
-																pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
-															) {
-																setModalProps({
-																	open: true,
-																	type: 'ReviewDateChange',
-																	message: reviewChangeMessage,
-																	details: { range, start, reviewDetail, indexVal },
-																});
-															} else {
-																if (pipFormDetails?.timeframeStartDate && pipFormDetails?.timeframeEndDate) {
-																	const isBetween = moment(new Date(start)).isBetween(
-																		new Date(pipFormDetails?.timeframeStartDate),
-																		new Date(pipFormDetails?.timeframeEndDate)
-																	);
-																	const message =
-																		'Review date falls out of the timeframe date range do you want to proceed?';
-																	if (!isBetween) {
-																		setModalProps({
-																			open: true,
-																			type: 'ReviewItemDateChange',
-																			message: message,
-																			details: { range, start, reviewDetail, indexVal },
-																		});
+								{!hideDate && (
+									<Box className='set-timeline-area'>
+										<Box className='calender-date'>
+											<Box className='timeline-field'>
+												<Box className='calendar-btn helperText-bottom'>
+													<ReactDateRangePicker
+														type={'PipReviewDates'}
+														startDateValue={reviewDetail?.reviewDate || ''}
+														selectedCycleDetails={{}}
+														minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+														maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+														handleDateSelection={(
+															range: any,
+															start: any,
+															_end: any,
+															_selectionType: any,
+															_isCycleChanged: any
+														) => {
+															if (range) {
+																// console.log('handleDateSelection ===> ', range, start);
+																if (
+																	!noValidate &&
+																	pipFormType === 'Edit' &&
+																	pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+																) {
+																	setModalProps({
+																		open: true,
+																		type: 'ReviewDateChange',
+																		message: reviewChangeMessage,
+																		details: { range, start, reviewDetail, indexVal },
+																	});
+																} else {
+																	if (pipFormDetails?.timeframeStartDate && pipFormDetails?.timeframeEndDate) {
+																		const isBetween = moment(new Date(start)).isBetween(
+																			new Date(pipFormDetails?.timeframeStartDate),
+																			new Date(pipFormDetails?.timeframeEndDate)
+																		);
+																		const message =
+																			'Review date falls out of the timeframe date range do you want to proceed?';
+																		if (!isBetween) {
+																			setModalProps({
+																				open: true,
+																				type: 'ReviewItemDateChange',
+																				message: message,
+																				details: { range, start, reviewDetail, indexVal },
+																			});
+																		} else {
+																			handleReviewDateSelection(range, start, reviewDetail, indexVal);
+																		}
 																	} else {
 																		setIsFormEdited(true);
 																		handleReviewDateSelection(range, start, reviewDetail, indexVal);
 																	}
-																} else {
-																	setIsFormEdited(true);
-																	handleReviewDateSelection(range, start, reviewDetail, indexVal);
 																}
 															}
+														}}
+														isDateRangeTextFieldVisible={true}
+														isOnlyDueDateVisible={false}
+														allCycleDetails={[]}
+														isCycleVisible={false}
+														isEndOfMonthVisible={false}
+														numberOfCalendars={Enums.ONE}
+														selectionType={'single'}
+														selectedDateRange={reviewDetail?.reviewDateRange || null}
+														setSelectedDateRange={(range: any) =>
+															handleReviewDateSelection(range, null, reviewDetail, indexVal)
 														}
-													}}
-													isDateRangeTextFieldVisible={true}
-													isOnlyDueDateVisible={false}
-													allCycleDetails={[]}
-													isCycleVisible={false}
-													isEndOfMonthVisible={false}
-													numberOfCalendars={Enums.ONE}
-													selectionType={'single'}
-													selectedDateRange={reviewDetail?.reviewDateRange || null}
-													setSelectedDateRange={(range: any) =>
-														handleReviewDateSelection(range, null, reviewDetail, indexVal)
-													}
-													placeholderText={t('selectedDate')}
-													isDatePickerDisable={false}
-												/>
-												{reviewDateError ? (
-													<Typography className='error-field'>
-														<ErrorIcon /> {reviewDateError}
-													</Typography>
-												) : (
-													<></>
-												)}
+														placeholderText={t('selectedDate')}
+														isDatePickerDisable={false}
+													/>
+													{reviewDateError ? (
+														<Typography className='error-field'>
+															<ErrorIcon /> {reviewDateError}
+														</Typography>
+													) : (
+														<></>
+													)}
+												</Box>
 											</Box>
 										</Box>
 									</Box>
-								</Box>
+								)}
 								<Box className='pip-reviewers-list'>
 									{!reviewerList?.length ? (
 										<Box className='review-initiator'>
@@ -409,6 +417,7 @@ export const ReviewDates = (props: any) => {
 												viewType='pipReviewers'
 												handleRemoveReviewer={(e: any, selectedUserData: any) => {
 													if (
+														!noValidate &&
 														pipFormType === 'Edit' &&
 														pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
 													) {
@@ -443,14 +452,16 @@ export const ReviewDates = (props: any) => {
 					<></>
 				)}
 
-				<Box className='review-date-box more-dates-box'>
-					<OKRButton
-						className='more-dates-btn'
-						text={t('More Dates')}
-						icon={<AddIconSvg />}
-						handleClick={handleAddMoreReviewClick}
-					/>
-				</Box>
+				{!hideMoreDated && (
+					<Box className='review-date-box more-dates-box'>
+						<OKRButton
+							className='more-dates-btn'
+							text={t('More Dates')}
+							icon={<AddIconSvg />}
+							handleClick={handleAddMoreReviewClick}
+						/>
+					</Box>
+				)}
 				{addReviewerOpen && (
 					<SearchUserPopover
 						{...props}
@@ -473,7 +484,11 @@ export const ReviewDates = (props: any) => {
 										? contributors.find((item: any) => item.employeeId === selectedUserDetails.employeeId)
 										: null;
 								if (!isExist) {
-									if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE) {
+									if (
+										!noValidate &&
+										pipFormType === 'Edit' &&
+										pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+									) {
 										setModalProps({
 											open: true,
 											type: 'ReviewerChange',

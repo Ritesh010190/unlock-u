@@ -207,7 +207,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 					/>
 					<Box className='generate-okr-list generate-kr-list'>
 						{!isListApiPending ? (
-							okrListData.length === 0 ? (
+							okrListData?.length === 0 ? (
 								<Box className='search-no-record-global'>
 									<Box className='no-record-message'>
 										<Typography variant='h5' component='h5'>

@@ -30,6 +30,9 @@
 					.no-title {
 						color: rgba($color-primary2, 0.5);
 					}
+					.feedback-type-chip {
+						margin-bottom: 5px;
+					}
 				}
 			}
 			.pip-card-footer {
@@ -43,8 +46,10 @@
 					.pip-card-footer-left {
 					}
 					.pip-card-footer-right {
+						flex: 1;
 						@include flex;
 						@include align-items(center);
+						@include justify-content(flex-end);
 						.MuiButtonBase-root {
 							margin-left: 15px;
 							padding: 0;

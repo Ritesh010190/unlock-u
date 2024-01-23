@@ -73,7 +73,7 @@ import LetterGen from '../components/LetterGen/LetterGen';
 import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
-import { setPipImprovementData } from '../action/performanceImprovementPlan';
+import { setPipImprovementData, setFeedbackImprovementData } from '../action/performanceImprovementPlan';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -273,7 +273,7 @@ export default function AppRoutes(props) {
 		} else if (urlType === 'perform') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
-		} else if (urlType === 'perform-development') {
+		} else if (urlType === 'perform-development' || urlType === 'perform-feedback') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'recognize') {
@@ -425,7 +425,20 @@ export default function AppRoutes(props) {
 						if (pipId) {
 							store.dispatch(setPipImprovementData(pipData));
 						}
-						//store.dispatch(currentDashboardTab(1));
+						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));
+					}, 3000);
+					history.push(PERFORM_DEVELOPMENT);
+				} else if (urlType === 'perform-feedback') {
+					setTimeout(() => {
+						if (urlItem[1]) {
+							store.dispatch(
+								setFeedbackImprovementData({
+									feedbackId: urlItem[1] ? parseInt(urlItem[1]) : 0,
+									commentId: urlItem[2] || 0,
+								})
+							);
+						}
+						//store.dispatch(currentDashboardTab(0));
 						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));
 					}, 3000);
 					history.push(PERFORM_DEVELOPMENT);

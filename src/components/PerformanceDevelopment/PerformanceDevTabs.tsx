@@ -35,20 +35,65 @@ function a11yProps(index: number) {
 
 export const PerformanceDevTabs: React.FC<any> = (props) => {
 	const { tabSelected = 0, handleTabChange } = props;
-	const { pipAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
+	const { pipAlert, feedbackAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
 
 	const { t } = useTranslation();
 
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
-			<Tab value={0} label={<>{t('feedbackLabel')}</>} {...a11yProps(0)} disabled />
+			<Tab
+				value={0}
+				label={
+					<>
+						{t('feedbackLabel')}
+						<Tooltip
+							title={
+								feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
+									<>
+										{t('timeFramePassed')} <br /> {t('newComment')}
+									</>
+								) : feedbackAlert?.isNewComment ? (
+									t('newComment')
+								) : feedbackAlert?.isTimeFrameAlert ? (
+									t('timeFramePassed')
+								) : (
+									<></>
+								)
+							}
+						>
+							{
+								<Badge
+									className='badge-icon'
+									invisible={
+										(feedbackAlert && !feedbackAlert?.isNewComment && !feedbackAlert?.isTimeFrameAlert) ||
+										tabSelected === 0
+									}
+									overlap='rectangular'
+									badgeContent={<AlertInfoIcon />}
+								></Badge>
+							}
+						</Tooltip>
+					</>
+				}
+				{...a11yProps(0)}
+			/>
 			<Tab
 				label={
 					<>
 						{t('prsImprovementPlan')}
 						<Tooltip
-							title={pipAlert?.isNewComment && pipAlert?.isTimeFrameAlert ? <>{t('timeFramePassed')} <br/> {t('newComment')}</>
-								: pipAlert?.isNewComment ? t('newComment') : pipAlert?.isTimeFrameAlert ? t('timeFramePassed') : <></>
+							title={
+								pipAlert?.isNewComment && pipAlert?.isTimeFrameAlert ? (
+									<>
+										{t('timeFramePassed')} <br /> {t('newComment')}
+									</>
+								) : pipAlert?.isNewComment ? (
+									t('newComment')
+								) : pipAlert?.isTimeFrameAlert ? (
+									t('timeFramePassed')
+								) : (
+									<></>
+								)
 							}
 						>
 							{

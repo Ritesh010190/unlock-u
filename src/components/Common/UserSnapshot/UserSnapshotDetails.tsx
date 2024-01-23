@@ -580,7 +580,7 @@ export const UserSnapshotDetails = (props: any) => {
 										lastComponentDetails?.feedbackReceived?.totalFeedbackReceivedCount || Enums.ZERO
 									} feedback/s received from me`}
 								/>
-								<FeedbackTile
+								{/* <FeedbackTile
 									tileIcon={<GiveFeedbackIcon />}
 									tileScore={lastComponentDetails?.feedbackGiven?.totalFeedbackGivenCount || Enums.ZERO}
 									tileTitle={t('Feedback  Given')}
@@ -607,7 +607,7 @@ export const UserSnapshotDetails = (props: any) => {
 									} of ${
 										lastComponentDetails?.feedbackAddressed?.totalFeedbackAddressedPendingCount || Enums.ZERO
 									} feedback/s requested by me`}
-								/>
+								/> */}
 								<FeedbackTile
 									tileIcon={<RequestOneOnOneIcon2 />}
 									tileScore={lastComponentDetails?.oneToOneConducted?.totalOneToOneConductedCount || Enums.ZERO}

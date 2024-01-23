@@ -1,21 +1,50 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, FormLabel, Link, List, ListItem, ListItemText, Typography } from '@material-ui/core';
-import { DeleteIcon, DownloadIcon } from '../../../config/svg/CommonSvg';
-import UploadIcon from '../../../images/upload-img-new.svg';
-import '../../../styles/pages/performance-development/upload-documents.scss';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import UploadImg from '../../../images/upload-img-new.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { useDispatch } from 'react-redux';
-import { uploadPIPDocument } from '../../../action/performanceImprovementPlan';
+import {
+	deleteUploadedFiles,
+	uploadPIPDocument,
+	uploadPIPMultiDocument,
+} from '../../../action/performanceImprovementPlan';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
+import { DownloadIcon, UploadIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const UploadDocuments = (props: any) => {
-	const { loader, setLoader, updatePipFormDetails, pipFormDetails, isFormCleared, setIsFormCleared } = props;
+	const {
+		loader,
+		setLoader,
+		updatePipFormDetails,
+		pipFormDetails,
+		featureListType = 4,
+		isFormCleared,
+		setIsFormCleared,
+		pipFormType = '',
+	} = props;
+
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	const format = [
+		'application/vnd.ms-excel',
+		'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+		'text/csv',
+		'application/pdf',
+		'image/jpeg',
+		'image/png',
+		'image/jpg',
+		'image/svg',
+		'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+		'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+		'application/vnd.ms-powerpoint',
+		'application/msword',
+		'text/plain',
+	];
 
 	const [uploadFileData, setUploadFileData] = useState<any>(pipFormDetails?.documents || []);
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -49,25 +78,32 @@ export const UploadDocuments = (props: any) => {
 	/**
 	 * handle Upload Bulk Team API response
 	 */
-	const validateBulkTeam = async (file: any) => {
+	const validateBulkTeam = async (files: any) => {
 		try {
 			const formData = new FormData();
-			formData.append('UploadFiles', file.filePath);
-			formData.append('featureListType', '2');
+			files.forEach((fileData: any) => {
+				formData.append('files', fileData);
+			});
 
 			setLoader(true);
-			const response: any = await dispatch(uploadPIPDocument(formData));
+			// const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
+			const response: any = await dispatch(uploadPIPMultiDocument(formData, featureListType));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-				const s3Url = response?.data?.entity || '';
-				const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
-				const uploadedFiles = [
-					...uploadFileData,
-					{
-						filePath: s3Url,
-						uploadFileName: file.uploadFileName,
-						storageFileName: storageFileName || file.uploadFileName,
-					},
-				];
+				const { entityList } = response?.data || {};
+				// const s3Url = response?.data?.entity || '';
+				// const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
+				const newFilesList: any[] = [];
+				if (entityList && entityList?.length) {
+					entityList?.forEach((item: any) => {
+						const storageFileName = item?.cdnUrl ? item?.cdnUrl.split('/').at(-1) : item?.fileName;
+						newFilesList.push({
+							filePath: item?.cdnUrl || '',
+							uploadFileName: item?.fileName || '',
+							storageFileName: storageFileName || item?.fileName || '',
+						});
+					});
+				}
+				const uploadedFiles = [...uploadFileData, ...newFilesList];
 				setLoader(false);
 				setUploadFileData(uploadedFiles);
 				updatePipFormDetails('documents', uploadedFiles);
@@ -88,64 +124,82 @@ export const UploadDocuments = (props: any) => {
 		}
 	};
 
+	const callUploadFileAPI = async (e: any, files: any) => {
+		try {
+			if (files && files?.length) {
+				const allFiles: any[] = [];
+				let isSizeError = false;
+				let isFileTypeError = false;
+				[...files]?.forEach((file: any) => {
+					const fSize = file.size;
+					const size = Math.round(fSize / 1024);
+					const fileType = file.type;
+					if (size <= 5000) {
+						if (!format.includes(fileType.toLowerCase())) {
+							isFileTypeError = true;
+						} else {
+							allFiles.push(file);
+						}
+					} else {
+						isSizeError = true;
+					}
+				});
+				if (isSizeError) {
+					showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
+				} else if (isFileTypeError) {
+					showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
+				} else {
+					await validateBulkTeam(allFiles);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	/**
 	 * handle uploaded browse file
 	 */
 	const handleFileChange = async (e: any) => {
-		const file = e.target.files[0];
-		// e.target.value = '';
-		const fSize = file.size;
-		const size = Math.round(fSize / 1024);
-		const fileType = file.type;
-		// const allowedExtensions = ['jpg', 'jpeg', 'png', 'svg', 'txt', 'pdf', 'doc'];
-		// const extension = file.name.split('.').slice(-1).pop();
-		const format = [
-			'application/vnd.ms-excel',
-			'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-			'text/csv',
-			'application/pdf',
-			'image/jpeg',
-			'image/png',
-			'image/jpg',
-			'image/svg',
-			'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-			'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-			'application/vnd.ms-powerpoint',
-			'application/msword',
-			'text/plain',
-		];
-		// console.log('fileType ===> ', fileType);
-		if (size <= 5000) {
-			if (!format.includes(fileType.toLowerCase())) {
-				//  || !allowedExtensions.includes(extension ? extension.toLowerCase() : '')
-				showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
-				e.target.value = '';
-			}
-			// else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
-			// 	showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
-			// 	e.target.value = '';
-			// }
-			else {
-				const fileObj = { filePath: file, uploadFileName: file.name };
-				// console.log('fileObj ===>', fileObj);
-				validateBulkTeam(fileObj);
-				e.target.value = '';
-			}
-		} else {
-			showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
-			e.target.value = '';
-		}
+		const file = e.target.files;
+		callUploadFileAPI(e, file);
 	};
 	/**
 	 * handle delete file
 	 */
-	const removeFile = (selectedFile: any) => {
-		let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
-		updatedUploadFileData = updatedUploadFileData?.filter(
-			(rec: any, index: number) => index !== selectedFile?.fileIndex
-		);
-		setUploadFileData(updatedUploadFileData);
-		updatePipFormDetails('documents', updatedUploadFileData);
+	const removeFile = async (selectedFile: any) => {
+		try {
+			// let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
+			// updatedUploadFileData = updatedUploadFileData?.filter(
+			// 	(rec: any, index: number) => index !== selectedFile?.fileIndex
+			// );
+			// setUploadFileData(updatedUploadFileData);
+			// updatePipFormDetails('documents', updatedUploadFileData);
+			if (selectedFile?.storageFileName) {
+				setLoader(true);
+				const response: any = await dispatch(
+					deleteUploadedFiles(`type=${featureListType}`, [selectedFile?.storageFileName])
+				);
+				if (response?.data?.status === Enums.STATUS_SUCCESS) {
+					let updatedUploadFileData = uploadFileData && uploadFileData?.length ? [...uploadFileData] : [];
+					updatedUploadFileData = updatedUploadFileData?.filter(
+						(rec: any, index: number) => index !== selectedFile?.fileIndex
+					);
+					setUploadFileData(updatedUploadFileData);
+					updatePipFormDetails('documents', updatedUploadFileData);
+					setLoader(false);
+				} else {
+					const responseAPI = response?.data?.messageList || response?.data?.errors?.UploadFiles || {};
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					showApiMsgs(`${messages} `, 'error');
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			showApiMsgs(`An error occurred`, 'error');
+			setLoader(false);
+		}
 	};
 	const handleUploadedFileDownload = async (e: any, file: any) => {
 		try {
@@ -190,39 +244,63 @@ export const UploadDocuments = (props: any) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '', details: null });
 	};
+	// ===================================================================================
+	const handleDragOver = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+	};
+	const handleDrop = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+
+		const { files } = e?.dataTransfer || {};
+		if (files && files.length) {
+			onUpload(e, files);
+		}
+	};
+	const onUpload = (e: any, files: any[]) => {
+		if (files[0]) {
+			callUploadFileAPI(e, files);
+		} else {
+			showApiMsgs(`An error occurred`, 'error');
+		}
+	};
 
 	return (
 		<>
-			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={false} />
+			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={true} />
 			<Box className='upload-documents pip-attachments-box'>
-				<FormLabel id='upload-document' component='legend' className='form-label'>
-					<DownloadIcon />
-					{t('uploadDocuments')}
-				</FormLabel>
-				<Box
-					className='upload-file'
-					onClick={(event: any) => {
-						uploadFile(event);
-					}}
-				>
-					<Box className='upload-file-inner'>
-						<img src={UploadIcon} alt='Upload File' className='upload-img' />
-						<Box className='upload-right'>
-							<Typography variant='h5'>
-								{/* {t('uploadText')} */}
-								<Link id={'browse-btn'} href='#' onClick={preventDefault}>
-									{/* {t('UsersBulkUploadBrowseFile')} */}
-									{t('Browse the file to upload')}
-								</Link>
-							</Typography>
+				<Box className='upload-documents-field'>
+					<FormLabel id='upload-document' component='legend' className='form-label'>
+						<DownloadIcon />
+						{t('uploadDocuments')}
+					</FormLabel>
+					<div onDrop={handleDrop} onDragOver={handleDragOver}>
+						<Box
+							className='upload-file'
+							onClick={(event: any) => {
+								uploadFile(event);
+							}}
+						>
+							<Box className='upload-file-inner'>
+								<img src={UploadImg} alt='Upload File' className='upload-img' />
+								<Box className='upload-right'>
+									<Typography variant='h5'>
+										{t('uploadText')}
+										<Link id={'browse-btn'} href='#' onClick={preventDefault}>
+											{t('UsersBulkUploadBrowseFile')}
+										</Link>
+									</Typography>
+								</Box>
+							</Box>
 						</Box>
+					</div>
+					<Box className='file-des'>
+						<Typography variant='h6'>
+							Only .doc, .txt, .xls, .csv, .ppt, .pdf, image (jpeg, png, any other) files are allowed. Individual file
+							upload size limit is 5 MB max
+						</Typography>
 					</Box>
-				</Box>
-				<Box className='file-des'>
-					<Typography variant='h6'>
-						Only .doc, .txt, .xls, .csv, .ppt, .pdf, image (jpeg, png, any other) files are allowed. Individual file
-						upload size limit is 5 MB max
-					</Typography>
 				</Box>
 				<Box className='pip-attachments-list'>
 					<List>
@@ -254,26 +332,6 @@ export const UploadDocuments = (props: any) => {
 						) : (
 							<></>
 						)}
-						{/* <ListItem>
-							<span className='count'>1</span>
-							<Box className='file-name'>
-								<Typography>Infopro_learning_sales.pptx</Typography>
-								<Box className='action-btn'>
-									<OKRButton icon={<DownloadIcon />} className='editIcon' />
-									<OKRButton icon={<DeleteIcon />} handleClick={handleUploadedFileDeletion} className='editIcon' />
-								</Box>
-							</Box>
-						</ListItem>
-						<ListItem>
-							<span className='count'>2</span>
-							<Box className='file-name'>
-								<Typography>Infopro_learning_sales.pptx</Typography>
-								<Box className='action-btn'>
-									<OKRButton icon={<DownloadIcon />} className='editIcon' />
-									<OKRButton icon={<DeleteIcon />} className='editIcon' />
-								</Box>
-							</Box>
-						</ListItem> */}
 					</List>
 				</Box>
 			</Box>

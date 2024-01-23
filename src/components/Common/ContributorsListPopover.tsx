@@ -226,9 +226,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 			selected.isActive === true
 		) {
 			setLocalStorageItem('currentUser', JSON.stringify(selected));
-			props.resetOkr();
-			props.history.push(USER_VIEW);
-			props.updateRoute(USER_VIEW);
+			props?.resetOkr && props.resetOkr();
+			props?.history && props.history.push(USER_VIEW);
+			props?.updateRoute && props.updateRoute(USER_VIEW);
 		}
 	};
 	const scaleStyle = {

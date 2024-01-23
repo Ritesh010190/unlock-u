@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, ClickAwayListener, FormLabel, List, ListItem, Typography } from '@material-ui/core';
-import '../../../../styles/pages/performance-development/pip-view-mode.scss';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { OKRButton } from '../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../config/svg/CommonSvgIcon';
@@ -107,7 +106,7 @@ export const Resolve = (props: any) => {
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				showMsg('error', messages || `Personal development plan status updated successfully`);
+				showMsg('success', messages || `Personal development plan status updated successfully`);
 				setResolveStatusData(statusDataObj);
 				getPIPViewDetails(pipDetails);
 				// handleBackToListClick(pipFormType);
@@ -140,7 +139,7 @@ export const Resolve = (props: any) => {
 					<Box className='resolve-edit-mode'>
 						<FormLabel id='link-feedback' component='legend' className='form-label'>
 							<StatusIcon />
-							{t('Status')}
+							{t('statusLabel')}
 							<i style={{ color: '#ff0000' }}>*</i>
 						</FormLabel>
 						<Box
@@ -191,7 +190,7 @@ export const Resolve = (props: any) => {
 						</Box>
 						<Box className='helperText-bottom'>
 							<CkEditor
-								placeHolderText={t('areaOfImprovementPlaceholder')}
+								placeHolderText={t('writeFinalComment')}
 								showEmoticons={true}
 								value={resolveStatusData?.statusComment || ''}
 								handleEditorChange={(value: string) => {

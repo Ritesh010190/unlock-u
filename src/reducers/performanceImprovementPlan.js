@@ -2,11 +2,16 @@ import * as actionTypes from './../action/actionTypes';
 
 const INITIAL_STATE = {
 	reloadPIP: false,
+	reloadFeeback: false,
+	reloadDetails: false,
 	statusFilterPending: false,
 	statusFilterList: null,
 	pipFiltersList: [],
 	pipAlert: null,
+	feedbackAlert: null,
 	pipImprovementData: {},
+	feedbackImprovementData: {},
+	highlightedFeedbackId: 0,
 };
 
 export default function performanceImprovementPlanReducer(state = INITIAL_STATE, action) {
@@ -15,6 +20,21 @@ export default function performanceImprovementPlanReducer(state = INITIAL_STATE,
 			return {
 				...state,
 				reloadPIP: action.payload,
+			};
+		case actionTypes.RELOAD_DETAILS_PAGE:
+			return {
+				...state,
+				reloadDetails: action.payload,
+			};
+		case actionTypes.RELOAD_FEEDBACK_LIST:
+			return {
+				...state,
+				reloadFeeback: action.payload,
+			};
+		case actionTypes.HIGHLIGHT_FEEDBACK_ID:
+			return {
+				...state,
+				highlightedFeedbackId: action.payload,
 			};
 		case actionTypes.SET_PIP_FILTERS_LIST:
 			return {
@@ -55,10 +75,31 @@ export default function performanceImprovementPlanReducer(state = INITIAL_STATE,
 				...state,
 				pipAlert: null,
 			};
+
+		case actionTypes.GET_FEEDBACK_ALERT_PENDING:
+			return {
+				...state,
+				feedbackAlert: null,
+			};
+		case actionTypes.GET_FEEDBACK_ALERT_SUCCESS:
+			return {
+				...state,
+				feedbackAlert: action.payload.entity,
+			};
+		case actionTypes.GET_FEEDBACK_ALERT_FAILED:
+			return {
+				...state,
+				feedbackAlert: null,
+			};
 		case actionTypes.SET_PIP_IMPROVEMENT_ID:
 			return {
 				...state,
 				pipImprovementData: action.payload,
+			};
+		case actionTypes.SET_FEEDBACK_IMPROVEMENT_ID:
+			return {
+				...state,
+				feedbackImprovementData: action.payload,
 			};
 		default:
 			return state;

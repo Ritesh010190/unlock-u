@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Link, Typography } from '@material-ui/core';
-import '../../../styles/pages/performance-development/pipCreateForm.scss';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { CreatePip } from './CreatePip';
 import { ViewPip } from './ViewPip';
@@ -22,6 +21,7 @@ import {
 	checkPipNomineeExist,
 	createPIPPlan,
 	deletePIPPlan,
+	getNomineeFeedbackList,
 	getOtherPipListingData,
 	getPIPDetailsForView,
 	getPipListingData,
@@ -41,9 +41,11 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { fetchGlobalTaskPending, getAllGlobalTask } from '../../../action/globalTask';
+import { setPipFiltersList } from '../../../action/performanceImprovementPlan';
+import { pipFiltersLabels } from '../../../config/constant';
 
 export const PerformanceImprovementPlan = (props: any) => {
-	const { loader, setLoader } = props;
+	const { loader, setLoader, feedbackDetailsForPip, setFeedbackDetailsForPip } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
@@ -104,9 +106,43 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [isExtendTimeFrameClicked, setIsExtendTimeFrameClicked] = useState<boolean>(false);
 	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [timeFrameChangeReasonTypes, settimeFrameChangeReasonTypes] = useState<any[]>([]);
+	const [selectedNomineeFeedbackList, setSelectedNomineeFeedbackList] = useState<any[]>([]);
 	const [newAddedPip, setNewAddedPip] = useState<any>(null);
 	const [isFormCleared, setIsFormCleared] = useState<boolean>(false);
 
+	const { statusFilterList, pipFiltersList } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
+	useEffect(() => {
+		if (statusFilterList) {
+			if (pipFiltersList && pipFiltersList.length > 0) {
+				const selectedCycleIndex = pipFiltersList.findIndex(
+					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
+				);
+				if (
+					selectedCycleIndex &&
+					pipFiltersList[selectedCycleIndex] &&
+					pipFiltersList[selectedCycleIndex].values.length === 0
+				) {
+					let pipFiltersListCopy: any[] = Object.assign([], pipFiltersList);
+					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
+					dispatch(setPipFiltersList(pipFiltersListCopy));
+				}
+			} else {
+				let pipFiltersListCopy: any[] = Object.assign([], pipFiltersLabels);
+				const selectedCycleIndex = pipFiltersListCopy.findIndex(
+					(cycleRec: any) => cycleRec.performanceImprovementPlanStatusId === 'resolvedStatus'
+				);
+				if (
+					selectedCycleIndex &&
+					pipFiltersListCopy[selectedCycleIndex] &&
+					pipFiltersListCopy[selectedCycleIndex].values.length === 0
+				) {
+					pipFiltersListCopy[selectedCycleIndex].values = statusFilterList;
+					dispatch(setPipFiltersList(pipFiltersListCopy));
+				}
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [statusFilterList]);
 	useEffect(() => {
 		getResolveStatusAPICall();
 		getTimeFrameReasonAPICall();
@@ -115,7 +151,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 		dispatch(getPipListingFilter(''));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-
+	useEffect(() => {
+		if (feedbackDetailsForPip) {
+			feedbackDetailsForCreatePip(feedbackDetailsForPip);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [feedbackDetailsForPip]);
 	useEffect(() => {
 		if (reloadPIP) {
 			getAllPipData();
@@ -148,7 +189,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			document.removeEventListener('click', handleClickOutside, true);
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isFormEdited]);
+	}, [isFormEdited, requestOneOnOneDrawer]);
 
 	const handleClickOutside = (event: any) => {
 		// ref1.current?.contains(event.target) ||
@@ -179,7 +220,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!calenderDiv.length &&
 				!searchUserInner.length &&
 				!reviewersDetailsPopover.length &&
-				!customSnackbarError.length
+				!customSnackbarError.length &&
+				!requestOneOnOneDrawer?.open
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 				if (dialogDiv.length === 0) {
@@ -258,7 +300,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 		setExpanded(updatedExpanded);
 	};
-
 	const updatePipFormDetails = (keyName: string, value: any) => {
 		try {
 			if (keyName === 'nomineeId') {
@@ -272,6 +313,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 			} else if (keyName === 'timeFrameDates') {
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, ...value, timeFrameError: '' });
+			} else if (keyName === 'feedbackIds') {
+				setIsFormEdited(true);
+				setPIPFormDetails({ ...pipFormDetails, [keyName]: value });
 			} else {
 				if (keyName !== 'performanceImprovementPlanReviewDates') {
 					setIsFormEdited(true);
@@ -420,7 +464,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 
 			if (!updatedPipFormDetails?.title || updatedPipFormDetails?.title?.trim() === '') {
-				updatedPipFormDetails.titleError = 'Please enter title';
+				updatedPipFormDetails.titleError = 'Title is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 2;
 				}
@@ -434,7 +478,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 
 			if (!updatedPipFormDetails?.summary || updatedPipFormDetails?.summary?.trim() === '') {
-				updatedPipFormDetails.summaryError = 'Please enter summary';
+				updatedPipFormDetails.summaryError = 'Summary is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 3;
 				}
@@ -448,7 +492,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 
 			if (!updatedPipFormDetails?.timeframeStartDate || !updatedPipFormDetails?.timeframeEndDate) {
-				updatedPipFormDetails.timeFrameError = 'Please select timeframe';
+				updatedPipFormDetails.timeFrameError = 'Timeframe is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 4;
 				}
@@ -474,14 +518,14 @@ export const PerformanceImprovementPlan = (props: any) => {
 						const rec = { ...item };
 						if (!rec?.reviewDate) {
 							isFormValidated = false;
-							rec.reviewDateError = 'Please select review date';
+							rec.reviewDateError = 'At least 1 review date is required';
 							if (!reviewDateIndexNum) {
 								reviewDateIndexNum = indexNum + 1;
 							}
 						}
 						if (rec?.reviewerIds?.length === Enums.ZERO) {
 							isFormValidated = false;
-							rec.reviewDateError = 'Please add reviewer';
+							rec.reviewDateError = 'Reviewer is required';
 						}
 						return rec;
 					}
@@ -499,7 +543,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 
 			if (!updatedPipFormDetails?.areaOfImprovements || updatedPipFormDetails?.areaOfImprovements?.trim() === '') {
-				updatedPipFormDetails.areaOfImprovementsError = 'Please enter area of improvements';
+				updatedPipFormDetails.areaOfImprovementsError = 'Area of improvements is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 5;
 				}
@@ -723,7 +767,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 		setModalProps({ open: false, event: null, message: '' });
 	};
-
 	const handleCreatePIPClick = (e: any) => {
 		setAllTaskList([]);
 		setOpenCreatePipForm({
@@ -737,6 +780,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	};
 	const handleBackToListClick = (formType: string) => {
 		setIsExtendTimeFrameClicked(false);
+		setFinalFilterCondition(defaultFinalSettings);
 		setPIPFormDetails(defaultPIPFormDetails);
 		setAllTaskList([]);
 		setOpenCreatePipForm({
@@ -749,7 +793,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		});
 	};
 	const pageSize = 3;
-
 	const [searchValue, setSearchValue] = useState('');
 	const [myPagingInfo, setMyPagingInfo] = useState({
 		pageIndex: 1,
@@ -879,8 +922,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 					if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
 						loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
 					} else {
-						let finalList = entityList || [];
+						let finalList: any[] = entityList || [];
 						if (newAddedPip) {
+							finalList = finalList.filter(
+								(item: any) => item.performanceImprovementPlanId !== newAddedPip.performanceImprovementPlanId
+							);
 							finalList = [{ ...newAddedPip, isHighlighted: true }, ...finalList];
 						}
 						setPerformanceOthersImprovementList(finalList);
@@ -927,7 +973,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}, 5000);
 		}
 	};
-
 	const handlePIPItemClick = async (event: any, pipItem: any) => {
 		try {
 			if (pipItem?.performanceImprovementPlanStatusId === Enums.ONE) {
@@ -944,7 +989,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleEditPip = (event: any, pipItem: any, pipFormType: string, isTimeFrameExtendClick: boolean) => {
+	const handleEditPip = async (event: any, pipItem: any, pipFormType: string, isTimeFrameExtendClick: boolean) => {
 		try {
 			setLoader(true);
 			const defaultPipEditInfo = {
@@ -970,7 +1015,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				historyExtendTimeframe: pipItem?.extendTimeframes || '',
 				areaOfImprovements: pipItem?.areaOfImprovements || '',
 				performanceImprovementPlanStatusId: pipItem?.performanceImprovementPlanStatusId || Enums.ONE,
-				feedbackIds: [],
+				feedbackIds: pipItem?.linkedFeedbacks?.length ? pipItem?.linkedFeedbacks.map((rec: any) => rec.feedbackId) : [],
 				performanceImprovementPlanReviewDates:
 					pipItem?.performanceImprovementPlanReviewDates?.map((item: any) => {
 						const data = { ...item };
@@ -989,24 +1034,70 @@ export const PerformanceImprovementPlan = (props: any) => {
 				tasks: [],
 				createdBy: pipItem?.createdBy,
 			};
-			setAllTaskList(null);
-			setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
-			setPIPFormDetails(defaultPipEditInfo);
-			setOpenCreatePipForm({
-				open: true,
-				pipFormEditDetails: defaultPipEditInfo,
-			});
-			setOpenViewPipForm({
-				open: false,
-				pipItem: null,
-			});
-			setLoader(false);
+			const response: any = await dispatch(getNomineeFeedbackList(pipItem?.nomineeDetails?.employeeId));
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				// defaultPipEditInfo.feedbackIds =
+				// 	entityList && entityList?.length ? entityList?.map((item: any) => item.feedbackId) : [];
+				setSelectedNomineeFeedbackList(entityList || []);
+
+				setAllTaskList(null);
+				setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
+				setPIPFormDetails(defaultPipEditInfo);
+				setOpenCreatePipForm({
+					open: true,
+					pipFormEditDetails: defaultPipEditInfo,
+				});
+				setOpenViewPipForm({
+					open: false,
+					pipItem: null,
+				});
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				showMsg('error', messages || `Some error occurred`);
+				setSelectedNomineeFeedbackList([]);
+
+				setAllTaskList(null);
+				setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
+				setPIPFormDetails(defaultPipEditInfo);
+				setOpenCreatePipForm({
+					open: true,
+					pipFormEditDetails: defaultPipEditInfo,
+				});
+				setOpenViewPipForm({
+					open: false,
+					pipItem: null,
+				});
+				setLoader(false);
+			}
+			// setSelectedNomineeFeedbackList(
+			// 	pipItem?.linkedFeedbacks?.length
+			// 		? pipItem?.linkedFeedbacks.map((rec: any) => {
+			// 				const data = { ...rec };
+			// 				return data;
+			// 		  })
+			// 		: []
+			// );
+			// setAllTaskList(null);
+			// setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
+			// setPIPFormDetails(defaultPipEditInfo);
+			// setOpenCreatePipForm({
+			// 	open: true,
+			// 	pipFormEditDetails: defaultPipEditInfo,
+			// });
+			// setOpenViewPipForm({
+			// 	open: false,
+			// 	pipItem: null,
+			// });
+			// setLoader(false);
 		} catch (error) {
 			console.error(error);
 			setLoader(false);
 		}
 	};
-
 	const handleTwoFactorCloseModal = async (e: any, type: any) => {
 		if (type === 1) {
 			const { pipItem, pipFormType } = twoFactorModalProps?.details || {};
@@ -1070,7 +1161,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 			getRedirectedEmployeeData(redirectInfo);
 		}
 	};
-
 	const getRedirectedEmployeeData = async (details: any) => {
 		setLoader(true);
 		const { employeeId } = details || {};
@@ -1102,29 +1192,52 @@ export const PerformanceImprovementPlan = (props: any) => {
 		//perform search
 		dispatch(reloadPIPList(true));
 	};
-
 	const applyFilter = (filterData: any) => {
 		setFinalFilterCondition(filterData);
 		dispatch(reloadPIPList(true));
 	};
-
 	const applyDateFilter = (range: any) => {
 		setSelectedFilterDateRange(range);
 		dispatch(reloadPIPList(true));
 	};
-
 	const myLoadMore = () => {
 		loadMoreMyRecords(myPagingInfo.pageIndex + 1);
 	};
 	const otherLoadMore = () => {
 		loadMoreOtherRecords(otherPagingInfo.pageIndex + 1);
 	};
-
 	const showPermissionMessage = () => {
 		if (okrMasterData && typeof okrMasterData === 'object') {
 			return okrMasterData?.performanceImprovementPlanPermission?.isAddingPipAllowed !== false;
 		}
 		return true;
+	};
+	const getNomineeFeedbackListAPICall = async (nomineeId = 0) => {
+		try {
+			if (nomineeId) {
+				setLoader(true);
+				const response: any = await dispatch(getNomineeFeedbackList(nomineeId));
+				if (response?.data?.status === Enums.STATUS_SUCCESS) {
+					updatePipFormDetails('feedbackIds', []);
+					setSelectedNomineeFeedbackList(response?.data?.entityList || []);
+					setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					updatePipFormDetails('feedbackIds', []);
+					setSelectedNomineeFeedbackList([]);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			showMsg('error', `Some error occurred`);
+			updatePipFormDetails('feedbackIds', []);
+			setSelectedNomineeFeedbackList([]);
+			setLoader(false);
+		}
 	};
 	// =============================================================
 	const getTaskDetailsForDraftSave = () => {
@@ -1176,6 +1289,78 @@ export const PerformanceImprovementPlan = (props: any) => {
 		};
 		// setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
+	};
+	//===============================================================
+	const feedbackDetailsForCreatePip = async (feedbackDetails: any) => {
+		try {
+			if (feedbackDetails?.nomineeDetails?.employeeId) {
+				setLoader(true);
+				setOpenCreatePipForm({
+					open: true,
+					pipFormEditDetails: null,
+				});
+				setOpenViewPipForm({
+					open: false,
+					pipItem: null,
+				});
+				const defaultPipEditInfo = {
+					performanceImprovementPlanId: Enums.ZERO,
+					nomineeId: feedbackDetails?.nomineeDetails?.employeeId || Enums.ZERO,
+					nomineeInfo: feedbackDetails?.nomineeDetails
+						? [
+								{
+									...feedbackDetails?.nomineeDetails,
+									label: `${feedbackDetails?.nomineeDetails?.firstName || ''} ${
+										feedbackDetails?.nomineeDetails?.lastName || ''
+									}`,
+									value: feedbackDetails?.nomineeDetails?.employeeId || Enums.ZERO,
+									secondaryText: feedbackDetails?.nomineeDetails?.designation || '',
+								},
+						  ]
+						: null, // for local use
+					title: '',
+					summary: '',
+					timeframeStartDate: '',
+					timeframeEndDate: '',
+					extendTimeframes: [],
+					areaOfImprovements: '',
+					performanceImprovementPlanStatusId: Enums.ONE,
+					feedbackIds: [],
+					performanceImprovementPlanReviewDates: [],
+					documents: [],
+					tasks: [],
+				};
+				const response: any = await dispatch(getNomineeFeedbackList(feedbackDetails?.nomineeDetails?.employeeId));
+				if (response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entityList } = response?.data || {};
+					defaultPipEditInfo.feedbackIds =
+						entityList && entityList?.length ? entityList?.map((item: any) => item.feedbackId) : [];
+					setSelectedNomineeFeedbackList(entityList || []);
+					setAllTaskList(null);
+					setPIPFormDetails(defaultPipEditInfo);
+					setFeedbackDetailsForPip(null);
+					setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setSelectedNomineeFeedbackList([]);
+					setAllTaskList(null);
+					setPIPFormDetails(defaultPipEditInfo);
+					setFeedbackDetailsForPip(null);
+					setLoader(false);
+				}
+			} else {
+				setFeedbackDetailsForPip(null);
+				showMsg('error', 'Some error occurred');
+			}
+		} catch (error) {
+			console.error(error);
+			showMsg('error', 'Some error occurred');
+			setFeedbackDetailsForPip(null);
+			setLoader(false);
+		}
 	};
 
 	return (
@@ -1258,14 +1443,19 @@ export const PerformanceImprovementPlan = (props: any) => {
 										) : visiblePip !== 1 &&
 										  performanceOthersImprovementList &&
 										  performanceOthersImprovementList.length > 0 ? (
-											<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+											<Typography variant='h2'>
+												{t('allNominations')} ({otherPagingInfo.totalRecords})
+											</Typography>
 										) : (
 											<></>
 										))}
 								</Box>
 								<Box className='pip-header-right'>
 									{(performanceImprovementList && performanceImprovementList.length > 0) ||
-									(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ? (
+									(performanceOthersImprovementList && performanceOthersImprovementList.length > 0) ||
+									selectedFilterDateRange ||
+									(finalFilterCondition.filterData && finalFilterCondition.filterData.length) ||
+									searchValue ? (
 										<CommonFilters
 											{...props}
 											searchValue={searchValue}
@@ -1279,6 +1469,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 											minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
 											maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
 											defaultLocalSettings={defaultFinalSettings}
+											pipFiltersList={pipFiltersList}
 										/>
 									) : (
 										<></>
@@ -1321,6 +1512,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 										timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 										checkPipNomineeExistApiCall={checkPipNomineeExistApiCall}
 										showMsg={showMsg}
+										getNomineeFeedbackList={getNomineeFeedbackListAPICall}
+										selectedNomineeFeedbackList={selectedNomineeFeedbackList}
 										setIsFormEdited={setIsFormEdited}
 										isFormCleared={isFormCleared}
 										setIsFormCleared={setIsFormCleared}
@@ -1346,6 +1539,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 											resolveStatusTypes={resolveStatusTypes}
 											timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 											showMsg={showMsg}
+											requestOneOnOneDrawer={requestOneOnOneDrawer}
 										/>
 									) : loader ? (
 										<Box className='loading-center-global'>
@@ -1394,7 +1588,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 															performanceImprovementList.length > 0 &&
 															performanceOthersImprovementList.length ? (
 																<Box className='pip-others-header'>
-																	<Typography variant='h2'>All nominations ({otherPagingInfo.totalRecords})</Typography>
+																	<Typography variant='h2'>
+																		{t('allNominations')} ({otherPagingInfo.totalRecords})
+																	</Typography>
 																</Box>
 															) : (
 																<></>
