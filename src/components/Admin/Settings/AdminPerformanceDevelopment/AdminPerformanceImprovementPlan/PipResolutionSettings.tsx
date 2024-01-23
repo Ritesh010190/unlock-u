@@ -132,9 +132,9 @@ export const PipResolutionSettings: React.FC<any> = (props: any) => {
 					</List>
 				</Box>
 			</Box>
-			<Box className='pip-setting-card-actions'>
-				<Box className='pip-setting-card-actions-left'></Box>
-				<Box className='pip-setting-card-actions-right'>
+			<Box className='pd-setting-card-actions'>
+				<Box className='pd-setting-card-actions-left'></Box>
+				<Box className='pd-setting-card-actions-right'>
 					<OKRButton className='btn-link' text={t('cancelBtn')} />
 					<OKRButton className='btn-primary' text={t('saveBtn')} />
 				</Box>

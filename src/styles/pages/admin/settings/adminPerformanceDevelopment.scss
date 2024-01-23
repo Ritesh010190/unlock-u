@@ -74,15 +74,13 @@
 					}
 				}
 			}
-			&.pip-rights-settings {
+			&.pip-rights-settings,
+			&.feedback-rights-settings {
 				.pd-card-switch {
 					margin-bottom: 10px;
-					&:last-child {
-						margin-bottom: 0;
-					}
 				}
 			}
-			.pip-setting-card-actions {
+			.pd-setting-card-actions {
 				margin-top: 20px;
 				@include flex;
 				@include justify-content(space-between);
