@@ -181,6 +181,8 @@ export const PipDetails = (props: any) => {
 					setReportingToOptions([]);
 					setEmptyRecords({ ...emptyRecords, reportingTo: true });
 				}
+			} else {
+				setEmptyRecords({ ...emptyRecords, reportingTo: true });
 			}
 		}
 	};
