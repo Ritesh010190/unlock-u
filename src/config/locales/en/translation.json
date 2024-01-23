@@ -1883,5 +1883,6 @@
 	"previewIcon": "Preview",
 	"letterGen": "Letter Generate",
 	"addTemplate": "Add Template",
-	"searchText": "Search"
+	"searchText": "Search",
+	"skillLabel": "Skills"
 }

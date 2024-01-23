@@ -650,7 +650,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<ListItem className='learn_skills'>
 						<OKRButton
 							icon={<LearnLinkIconWhite />}
-							title={t('learnLabel')}
+							title={t('skillLabel')}
 							tooltipPlacement={'right'}
 							handleClick={(e) => {
 								props.handleNavigateToUnlockU(e);

@@ -1,5 +1,6 @@
 import React, { useState, ChangeEvent, FormEvent, useEffect } from 'react';
-import { Box, Input, Button, FormControl, Select, MenuItem, Grid, Typography, TextField, InputAdornment, Popper, FormLabel } from '@material-ui/core';
+import { Box, Input, Button, FormControl, Select, MenuItem, Grid, Typography, TextField, InputAdornment, Popper, FormLabel, TablePagination, ListItem, FormControlLabel, Checkbox, List, Paper } from '@material-ui/core';
+
 
 import LetterTable from './LetterTable';
 import Header from '../../containers/Header';
@@ -8,7 +9,9 @@ import LetterDrawer from './LetterDrawer';
 import { OKRButton } from '../Common/OKRButton';
 import { NewFilterIcon } from '../../config/svg/CommonSvgIcon';
 import { DownArrowIcon, UpArrowIcon } from '../../config/svg/ArrowSvg';
+import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIcons';
 import { useTranslation } from 'react-i18next';
+import LetterColumn from './LetterColumn';
 
 const LetterGen: React.FC = (props: any) => {
 
@@ -17,6 +20,8 @@ const LetterGen: React.FC = (props: any) => {
 	const { t } = useTranslation();
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [page, setPage] = React.useState(2);
+	const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -68,6 +73,20 @@ const LetterGen: React.FC = (props: any) => {
 		}
 	};
 
+	const handleChangePage = (
+		event: React.MouseEvent<HTMLButtonElement> | null,
+		newPage: number,
+	) => {
+		setPage(newPage);
+	};
+
+	const handleChangeRowsPerPage = (
+		event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+	) => {
+		setRowsPerPage(parseInt(event.target.value, 10));
+		setPage(0);
+	};
+
 	return (
 		<>
 			<Box className='page-subheader page-subheader-notification' id='page-engagement-subheader'>
@@ -88,11 +107,20 @@ const LetterGen: React.FC = (props: any) => {
 				<Box className='letter-head-top okr-listing-head'>
 					<Box className='letter-head-left okr-listing-head-left'></Box>
 					<Box className='letter-head-right okr-listing-head-right'>
+						<TablePagination
+							component='div'
+							className='user-list-pagination'
+							count={100}
+							page={page}
+							onPageChange={handleChangePage}
+							rowsPerPage={rowsPerPage}
+							onRowsPerPageChange={handleChangeRowsPerPage}
+						/>
 						<Box className='user-search'>
 							<TextField
 								className='search-text-field'
 								id='user-src-field'
-								placeholder='Search Letter'
+								placeholder='Search'
 								fullWidth
 								InputProps={{
 									startAdornment: (
@@ -118,31 +146,45 @@ const LetterGen: React.FC = (props: any) => {
 								id='dashboard-filter-btn'
 							/>
 							<Popper id={id}
-								className={`okr-filter alignmentmap-filter-list dashboard-filter-list task-filter-popup letter-filter`}
+								className={`okr-filter alignmentmap-filter-list dashboard-filter-list letter-filter`}
 								open={openFilter}
 								anchorEl={anchorEl}
 								placement={'bottom-end'}
 							>
-								<Box sx={{ border: 1, p: 1, bgcolor: 'background.paper' }} className='letter-filter-type'>
-
+								<Paper>
+								<Box className='alignmentFilterWrap letter-filter'>
 									<Box className='okr-type-filter'>
-										<Typography variant='body2'>Select Template</Typography>
-										<FormControl style={{ 'width': '100%' }}>
-											<Select className='select_field' value={selectTemplate} onChange={handleSelectChange} >
-												<MenuItem value='Select Template' disabled>Select Year</MenuItem>
-												<MenuItem value='Salary Revision Template'>Salary Revision Template</MenuItem>
-												<MenuItem value='Promotion Letter Template'>Promotion Letter Template</MenuItem>
-											</Select>
-										</FormControl>
-									</Box>
-									<Box className='okr-type-filter'>
-										<Typography variant='body2'>
-											Emp Name /Email ID <sup> *</sup>
-										</Typography>
-										<TextField
-											style={{ width: '100%' }}
-											className='feedback-message helperText-bottom'
-										/>
+										<Typography variant='body2'>{t('byTypeLabel')}:</Typography>
+										<List>
+											<ListItem>
+												<FormControlLabel
+													control={
+														<Checkbox
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															color='primary'
+															disabled={props.alignStatus === 'pending'}
+														/>
+													}
+													label='Salary Revision Letter'
+												/>
+												<Typography className='color-circle not-started-circle'></Typography>
+											</ListItem>
+											<ListItem>
+												<FormControlLabel
+													control={
+														<Checkbox
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															color='primary'
+															disabled={props.alignStatus === 'pending'}
+														/>
+													}
+													label='Pormotion Letter'
+												/>
+												<Typography className='color-circle not-started-circle'></Typography>
+											</ListItem>
+										</List>
 									</Box>
 									<Box className='action-btn'>
 										<OKRButton
@@ -151,18 +193,18 @@ const LetterGen: React.FC = (props: any) => {
 										/>
 									</Box>
 								</Box>
+								</Paper>
 							</Popper>
-
-
 
 						</Box>
 
-						<LetterDrawer
-							{...props}
-						/>
+						<LetterColumn />
+						<LetterDrawer />
+													
+
 					</Box>
 				</Box>
-				<Box className='form-outer'>
+				<Box className='form-outer' style={{ 'display': 'none' }}>
 					<form onSubmit={handleSubmit}>
 						<Box>
 							<Box className='select-template full-rectangular-card'>
@@ -212,6 +254,10 @@ const LetterGen: React.FC = (props: any) => {
 					<LetterTable />
 				</Box>
 			</Box>
+
+
+
+
 		</>
 	);
 };

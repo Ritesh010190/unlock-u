@@ -1,10 +1,11 @@
-import React, { useState, ChangeEvent } from 'react';
+import React, { useState, ChangeEvent, useEffect } from 'react';
 
-import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper } from '@material-ui/core';
+import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper } from '@material-ui/core';
 
 import { AddIconSvg, CopyOkrsIconColored, DashIcon, PerformanceColoredIcon, DeleteIcon } from '../../config/svg/CommonSvg';
 import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import UploadIcon from '../../images/upload-img-new.svg';
 
 import { useTranslation } from 'react-i18next';
 
@@ -20,19 +21,42 @@ export default function LetterDrawer() {
     // const [open, setOpen] = useState<boolean>(false);
     const [selectTemplate, setSelectTemplate] = useState<string>('Select Template');
     const { t } = useTranslation();
-    const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
-    const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-        setAnchorEl(anchorEl ? null : event.currentTarget);
+    const [openFilter, setOpenFilter] = React.useState(null);
+
+    const handleClick = (event: any) => {
+        setOpenFilter(openFilter ? null : event.currentTarget);
     };
 
-    const open = Boolean(anchorEl);
+
+    const handlePopperClose = () => {
+        setOpenFilter(null);
+    };
+
+    const open = Boolean(openFilter);
     const id = open ? 'simple-popper' : undefined;
 
-    const handleSelectChange = (e: ChangeEvent<{ value: unknown }>) => {
-        const selectedValue = e.target.value as string;
-        setSelectTemplate(selectedValue);
+
+    const [selectedFile, setSelectedFile] = useState(null);
+
+    const handleFileChange = (event: any) => {
+        const file = event.target.files[0];
+        setSelectedFile(file);
     };
+
+
+    const handleFileUpload = () => {
+        // Handle the file upload logic here
+        if (selectedFile) {
+            // Perform your file upload logic, e.g., send the file to the server
+            console.log("File selected:", selectedFile);
+            // Add your file upload logic here, such as making an API call to upload the file
+        } else {
+            alert("Please select a file before uploading.");
+        }
+    };
+
+
 
     const toggleDrawer = (anchor: Anchor, open: boolean) =>
         (event: React.KeyboardEvent | React.MouseEvent) => {
@@ -48,12 +72,24 @@ export default function LetterDrawer() {
         };
 
 
-    const SaveColumn = () => {
-        // Logic to save the new column for letter
-    }
+    // Add a global click event listener to close the Popper when clicking outside
+    useEffect(() => {
+        const handleBodyClick = (event:any) => {
+            if (openFilter && !openFilter.contains(event.target as Node)) {
+                handlePopperClose();
+            }
+        };
+
+        document.body.addEventListener('click', handleBodyClick);
+
+        return () => {
+            document.body.removeEventListener('click', handleBodyClick);
+        };
+    }, [openFilter]);
+
 
     return (
-        <div>
+        <Box>
             {(['right'] as const).map((anchor) => (
                 <React.Fragment key={anchor}>
                     <Button
@@ -68,7 +104,7 @@ export default function LetterDrawer() {
                         anchor={anchor}
                         open={state[anchor]}
                         onClose={toggleDrawer(anchor, false)}
-                        className='main-drawer-panel main-drawer-titlepanel'
+                        className='main-drawer-panel main-drawer-titlepanel letter-drawer'
                     >
                         <Button className='drawer-close-btn' id='drawer-close-btn' onClick={toggleDrawer(anchor, false)}>
                             <RightArrowIcon />
@@ -76,188 +112,65 @@ export default function LetterDrawer() {
                         <Box className='drawer-area'>
                             <Box className='drawer-head'>
                                 <Box className='drawer-head-left'>
-                                    <Typography variant='h3'>Letter Column</Typography>
+                                    <Typography variant='h3'>{t('letterGenTitle')}</Typography>
                                 </Box>
                             </Box>
                             <Box className='drawer-content'>
                                 <Box className='drawer-inner-content'>
                                     <Box className='okr-drawer-form-area drawer-content-panel'>
 
-                                        {/* <form className='drawer-form-fields' noValidate autoComplete='off'>
-
-                                            <Box className='drawer-input-field'>
-                                                <Box className='helperText-bottom'>
-                                                    <FormLabel>
-                                                        Select Template <sup> *</sup>
-                                                    </FormLabel>
-                                                    <Select className='select_field' style={{ width: '100%' }} value={selectTemplate} onChange={handleSelectChange}>
-                                                        <MenuItem value='Select Template' disabled>
-                                                            Select Template
-                                                        </MenuItem>
-                                                        <MenuItem value='Salary Revision Template'>Salary Revision Template</MenuItem>
-                                                        <MenuItem value='Promotion Letter Template'>Promotion Letter Template</MenuItem>
-                                                    </Select>
-                                                </Box>
-                                            </Box>
-
-                                            <Box className='drawer-input-field'>
-                                                <Box className='helperText-bottom'>
-                                                    <FormLabel>
-                                                        New Column <sup> *</sup>
-                                                    </FormLabel>
-                                                    <TextField
-                                                        style={{ width: '100%' }}
-                                                        className='feedback-message helperText-bottom'
-
-                                                    />
-                                                </Box>
-                                            </Box>
-
-                                            <Box className='drawer-blue-bg-full'>
-                                                <Box className='drawer-input-field'>
-                                                    <Box className='okr-list-panel-head letter-list-panel-head'>
-                                                        <List component='ul'>
-                                                            <ListItem className='letter-col1'>
-
-                                                                <Typography className='txt-wrap'>Serial No</Typography>
-                                                            </ListItem>
-
-                                                            <ListItem className='letter-col2'>
-                                                                <Typography variant='h4' className='txt-wrap'>
-                                                                    Template Name
-                                                                </Typography>
-                                                            </ListItem>
-
-                                                            <ListItem className='letter-col3'>
-                                                                <Typography variant='h4' className='txt-wrap'>
-                                                                    Column Name
-                                                                </Typography>
-                                                            </ListItem>
-                                                        </List>
-                                                    </Box>
-
-                                                    <Box className='letter-listing-area user-listing-area'>
-                                                        <Box className='column-listing-content user-listing-content'>
-                                                            <List component='ul'>
-                                                                <ListItem className='letter-col1'>
-                                                                    <Box>
-                                                                        <Typography variant='h6'>2</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col2'>
-                                                                    <Box>
-                                                                        <Typography variant='h4'>14743</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col3'>
-                                                                    <Chip size='small' label='Grade' />
-                                                                </ListItem>
-                                                            </List>
-                                                        </Box>
-                                                        <Box className='column-listing-content user-listing-content'>
-                                                            <List component='ul'>
-                                                                <ListItem className='letter-col1'>
-                                                                    <Box>
-                                                                        <Typography variant='h6'>3</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col2'>
-                                                                    <Box>
-                                                                        <Typography variant='h4'>14743</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col3'>
-                                                                    <Chip size='small' label='New Designation' />
-                                                                </ListItem>
-                                                            </List>
-                                                        </Box>
-                                                        <Box className='column-listing-content user-listing-content'>
-                                                            <List component='ul'>
-                                                                <ListItem className='letter-col1'>
-                                                                    <Box>
-                                                                        <Typography variant='h6'>4</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col2'>
-                                                                    <Box>
-                                                                        <Typography variant='h4'>14743</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col3'>
-                                                                    <Chip size='small' label='Year' />
-                                                                </ListItem>
-                                                            </List>
-                                                        </Box>
-                                                        <Box className='column-listing-content user-listing-content'>
-                                                            <List component='ul'>
-                                                                <ListItem className='letter-col1'>
-                                                                    <Box>
-                                                                        <Typography variant='h6'>4</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col2'>
-                                                                    <Box>
-                                                                        <Typography variant='h4'>14743</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col3'>
-                                                                    <Chip size='small' label='Year' />
-                                                                </ListItem>
-                                                            </List>
-                                                        </Box>
-                                                        <Box className='column-listing-content user-listing-content'>
-                                                            <List component='ul'>
-                                                                <ListItem className='letter-col1'>
-                                                                    <Box>
-                                                                        <Typography variant='h6'>4</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col2'>
-                                                                    <Box>
-                                                                        <Typography variant='h4'>14743</Typography>
-                                                                    </Box>
-                                                                </ListItem>
-
-                                                                <ListItem className='letter-col3'>
-                                                                    <Chip size='small' label='Year' />
-                                                                </ListItem>
-                                                            </List>
-                                                        </Box>
-                                                    </Box>
-                                                </Box>
-                                            </Box>
-                                        </form> */}
-
                                         <Box className='bulk-user-content'>
                                             <Box className='upload-head'>
-                                                <Typography className='info-content'>
-                                                    Download Template <span className='arrowIcon' id='setting-dropdown-icon' onClick={handleClick}>
-                                                        <BottomArrowIcon />
-                                                    </span>
+                                                <Typography variant='h5'>
+
+                                                    <Link aria-describedby={id} type="button" onClick={handleClick}>
+                                                        Download Template
+                                                    </Link>
+                                                    <Popper
+                                                        id={id}
+                                                        className={`popper-menu-temp`}
+                                                        open={open}
+                                                        anchorEl={openFilter}
+                                                        placement={'bottom-end'}
+                                                    >
+                                                        <Box sx={{ border: 1, p: 1, bgcolor: 'background.paper' }} className='popper-menu-temp-inner'>
+                                                            <List>
+                                                                <ListItem onClick={handlePopperClose}>
+                                                                    <ListItemText primary={t('Salary Revision Letter')} />
+                                                                </ListItem>
+                                                                <ListItem onClick={handlePopperClose}>
+                                                                    <ListItemText primary={t('Promotion Letter')} />
+                                                                </ListItem>
+                                                            </List>
+                                                        </Box>
+                                                    </Popper>
+                                                    {/* <span dangerouslySetInnerHTML={{ __html: t('bulkUpdateHeading') }}></span> */}
                                                 </Typography>
-                                                <Popper id={id} open={open} anchorEl={anchorEl}>
-                                                    <Box sx={{ border: 1, p: 1, bgcolor: 'background.paper' }}>
-                                                        The content of the Popper.
-                                                    </Box>
-                                                </Popper>
-
                                             </Box>
-
-
-
+                                            <div className='upload-file'>
+                                                <div className='upload-file-inner'>
+                                                    <img src={UploadIcon} alt='Upload File' className='upload-img' />
+                                                    <Typography variant='h4'>
+                                                        <label htmlFor='fileInput' className='file-input-label txt-wrap'>
+                                                            {t('UsersBulkUploadBrowseFile')}
+                                                            <input
+                                                                type='file'
+                                                                id='fileInput'
+                                                                accept='.csv, .xlsx, .xls' // Add accepted file types if needed
+                                                                onChange={handleFileChange}
+                                                                style={{ display: 'none' }}
+                                                            />
+                                                        </label>
+                                                    </Typography>
+                                                </div>
+                                            </div>
+                                            <Box className='note-text' id='uploaded-file-details'>
+                                                <Typography variant='body1' className='short-des-text'>
+                                                    <strong>{t('RoleEditNote')}:</strong> <br />
+                                                    {t('bulkUpdateEmailNotify')}
+                                                </Typography>
+                                            </Box>
                                         </Box>
-
-
-
                                     </Box>
                                 </Box>
                             </Box>
@@ -278,9 +191,9 @@ export default function LetterDrawer() {
                                         className='submitBtn btn-primary'
                                         id='profile-submit-btn'
                                         color='primary'
-                                        onClick={(e) => SaveColumn()}
+                                        onClick={(e) => handleFileUpload()}
                                     >
-                                        {t('saveAndExitBtn')}
+                                        {t('Add')}
                                     </Button>
                                 </Box>
                             </Box>
@@ -288,6 +201,6 @@ export default function LetterDrawer() {
                     </Drawer>
                 </React.Fragment>
             ))}
-        </div>
+        </Box>
     );
 }

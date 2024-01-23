@@ -1100,7 +1100,7 @@ body {
 	background: $color-white;
 	box-shadow: none;
 	z-index: 9990;
-	padding: 10px 15px;
+	padding: 10px 10px;
 	width: 65px;
 	top: 0px;
 	left: 0px;
@@ -1141,8 +1141,8 @@ body {
 				@include border-radius(6px);
 
 				svg {
-					width: 16px;
-					height: 16px;
+					width: 14px;
+					height: 14px;
 				}
 
 				&:hover {
@@ -1201,7 +1201,7 @@ body {
 
 .menu_divider {
 	margin: 10px 0 25px 0;
-	border-top: 1.4px solid $color-border-tile;
+	border: 1.2px solid $color-border-tile;
 
 }
 
@@ -1232,7 +1232,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 				width: 24px;
 
 				svg {
-					width: 14px;	
+					width: 14px;
 				}
 			}
 		}
@@ -1348,7 +1348,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 			margin: 0 8px 0 0;
 
 			&.admin-settings {
-				margin: 0px;
+				// margin: 0px;
 			}
 
 			.account-head {
@@ -1400,11 +1400,13 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 					}
 
 					.user-quick-search-type2 {
-						min-width: 193px;
+						// min-width: 193px;
+						min-width: 133px;
 						margin-top: 2px;
 
 						.rbt-input-main {
-							min-width: 193px;
+							// min-width: 193px;
+							min-width: 133px;
 							padding-right: 0.625em;
 							padding-left: 2.4em;
 							background-position: 10px 12px;
@@ -1459,20 +1461,24 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	.user-info.user-info-account {
-		padding-bottom: 20px;
+		padding-bottom: 15px;
 
 		.user-img {
 			.MuiAvatar-root {
 				width: 50px;
 				height: 50px;
-				border: 5px solid $color-hover;
+				border: 5px solid $color-bg-teamstag;
 				font-size: $font-size-h4;
 			}
 		}
 
 		.user-info-details {
 			text-align: left;
-			margin-top: 6px;
+			// margin-top: 6px;
+
+			p {
+				font-size: $font-size-h4;
+			}
 
 			.chip-wrapper {
 				margin-top: 4px;
@@ -1502,7 +1508,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	.okr-links {
-		padding: 15px 0 10px;
+		padding: 15px 0 3px;
 
 		ul {
 			padding: 0px;
@@ -1528,7 +1534,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 				}
 
 				.logo-img {
-					max-width: 127px;
+					max-width: 120px;
 					//cursor: pointer;
 				}
 
@@ -1540,7 +1546,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	&.no-admin-settings {
-		width: 360px;
+		width: 390px;
 
 		.user-settings {
 			.user-account-setting {
@@ -1577,30 +1583,48 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 }
 
 
-.about-links {
-	margin-bottom: 20px;
+.about-link-inner {
+	.about-links {
+		margin-bottom: 10px;
+		padding: 0;
 
-	ul {
-		@include flex;
-		@include align-items(center);
+		ul {
+			@include flex;
+			@include align-items(center);
 
-		li {
-			width: auto;
-			margin-right: 18px;
-			margin-bottom: 0px !important;
+			li {
+				width: 174px;
+				padding: 8px 8px !important;
+				margin: 0 8px 0 -8px;
+				display: block;
+				cursor: pointer;
+				@include border-radius(6px);
+				margin-bottom: 0px;
 
-			.link-txt {
-
-				button {
-					padding: 6px 0;
-
-					&:hover {
-						background: transparent !important;
-					}
+				&:hover {
+					background: $color-hover;
 				}
 
+				.link-txt {
+					button {
+						padding: 0;
+						height: auto;
+					}
+
+				}
+			}
+
+		}
+
+	}
+}
+
+.about-link-inner {
+	.about-links {
+		ul.left-menu-links {
+			li {
+				padding: 0px 8px !important;
 			}
 		}
 	}
-
 }
