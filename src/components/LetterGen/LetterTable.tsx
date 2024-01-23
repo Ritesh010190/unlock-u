@@ -1,359 +1,401 @@
-import React, { useState, ChangeEvent, MouseEvent } from 'react';
-import {
-  Box,
-  FormControl,
-  FormControlLabel,
-  Checkbox,
-  Typography,
-  Avatar,
-  Chip,
-  Button,
-  ListItem,
-  List,
-  ListItemAvatar,
-  ListItemText,
-  TablePagination,
-  TextField,
-  InputAdornment,
-} from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
+import { BorderCheckboxIcon, CheckedIcon, LeaderIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
+import { AssessedIcon, DownloadIcon, SortingIcon, TickIcon, InviteUserIcon } from '../../config/svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
+import { DeleteIcon, LetterIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
-import {
-  UnLockIcon,
-  LockIcon,
-  SortingIcon,
-  EditIcon,
-  DeleteIcon,
-  EditUserIcon,
-  SearchIcon,
-  CrossIcon,
-  StarIcon,
-  InviteUserIcon,
-} from '../../config/svg/CommonSvgIcon';
 
-import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
-import { checkPermission } from '../../config/rolePermission';
-import { BulkUserEdit } from '../Admin/User/BulkUserEdit';
 
-interface LetterTableProps { }
+const LetterTable = () => {
+  const { t } = useTranslation();
 
-const LetterTable: React.FC<LetterTableProps> = (props: any) => {
-  const [checked, setChecked] = useState<number[]>([0]);
-  const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
-  const [page, setPage] = React.useState(2);
-  const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const userData = [
+    {
+      id: 14743, name: 'Priti Tripathi', uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
+        <Box className='cell-wrap'>
+          <OKRButton
+            className='icon-btn'
+            icon={<DownloadIcon />}
+            title={t('download')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<LetterIcon />}
+            title={t('letterGen')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<InviteUserIcon />}
+            title={t('sendEmail')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<DeleteIcon />}
+            title={t('delete')}
+          />
+        </Box>
+    },
+    {
+      id: 12560, name: 'Puneet Arora', uploadedDate: '02/08/2023', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
+        <Box className='cell-wrap'>
+          <OKRButton
+            className='icon-btn'
+            icon={<DownloadIcon />}
+            title={t('download')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<LetterIcon />}
+            title={t('letterGen')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<InviteUserIcon />}
+            title={t('sendEmail')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<DeleteIcon />}
+            title={t('delete')}
+          />
+        </Box>
+    },
+    {
+      id: 13642, name: 'Shiv Kushwaha', uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
+        <Box className='cell-wrap'>
+          <OKRButton
+            className='icon-btn'
+            icon={<DownloadIcon />}
+            title={t('download')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<LetterIcon />}
+            title={t('letterGen')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<InviteUserIcon />}
+            title={t('sendEmail')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<DeleteIcon />}
+            title={t('delete')}
+          />
+        </Box>
+    },
+    {
+      id: 15649, name: 'Suchismita Pramanik', uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
+        <Box className='cell-wrap'>
+          <OKRButton
+            className='icon-btn'
+            icon={<DownloadIcon />}
+            title={t('download')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<LetterIcon />}
+            title={t('letterGen')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<InviteUserIcon />}
+            title={t('sendEmail')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<DeleteIcon />}
+            title={t('delete')}
+          />
+        </Box>
+    },
+    {
+      id: 12632, name: 'Geeta Maurya', uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
+        <OKRButton
+          className='icon-btn'
+          icon={<DownloadIcon />}
+          title={t('download')}
+        />
+        <OKRButton
+          className='icon-btn'
+          icon={<LetterIcon />}
+          title={t('letterGen')}
+        />
+        <OKRButton
+          className='icon-btn'
+          icon={<InviteUserIcon />}
+          title={t('sendEmail')}
+        />
+        <OKRButton
+          className='icon-btn'
+          icon={<DeleteIcon />}
+          title={t('delete')}
+        />
+      </Box>
+    },
+    {
+      id: 13699, name: 'Bobby Bhola', uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
+        <OKRButton
+          className='icon-btn'
+          icon={<DownloadIcon />}
+          title={t('download')}
+        />
+        <OKRButton
+          className='icon-btn'
+          icon={<LetterIcon />}
+          title={t('letterGen')}
+        />
+        <OKRButton
+          className='icon-btn'
+          icon={<InviteUserIcon />}
+          title={t('sendEmail')}
+        />
+        <OKRButton
+          className='icon-btn'
+          icon={<DeleteIcon />}
+          title={t('delete')}
+        />
+      </Box>
+    },
+    {
+      id: 13609, name: 'Ritesh', uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
+        <OKRButton
+          className='icon-btn'
+          icon={<DownloadIcon />}
+          title={t('download')}
+        />
+        <OKRButton
+          className='icon-btn'
+          icon={<LetterIcon />}
+          title={t('letterGen')}
+        />
+        <OKRButton
+          className='icon-btn'
+          icon={<InviteUserIcon />}
+          title={t('sendEmail')}
+        />
+        <OKRButton
+          className='icon-btn'
+          icon={<DeleteIcon />}
+          title={t('delete')}
+        />
+      </Box>
+    },
+  ];
 
-  const handleToggle = (value: number) => () => {
-    const currentIndex = checked.indexOf(value);
-    const newChecked = [...checked];
 
-    if (currentIndex === -1) {
-      newChecked.push(value);
+  interface User {
+    id: number;
+    name: string;
+    isChecked: boolean;
+    uploadedDate: string;
+    typeOfLetter: string;
+    refId: string;
+    action: string;
+  }
+
+  const [users, setUsers] = useState<User[]>([]);
+  const [checkedCount, setCheckedCount] = useState(0);
+
+  useEffect(() => {
+    const initialCheckedCount = userData.filter((user) => user.isChecked).length;
+    setCheckedCount(initialCheckedCount);
+    setUsers(userData);
+  }, []);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, checked } = e.target;
+    if (name === "allSelect") {
+      let tempUser = users.map((user) => {
+        return { ...user, isChecked: checked };
+      });
+      setUsers(tempUser);
+      setCheckedCount(tempUser.filter((user) => user.isChecked).length);
     } else {
-      newChecked.splice(currentIndex, 1);
+      let tempUser = users.map((user) =>
+        user.name === name ? { ...user, isChecked: checked } : user
+      );
+      setUsers(tempUser);
+      setCheckedCount(tempUser.filter((user) => user.isChecked).length);
     }
-
-    setChecked(newChecked);
   };
-
-
-  const handleChangePage = (
-    event: React.MouseEvent<HTMLButtonElement> | null,
-    newPage: number,
-  ) => {
-    setPage(newPage);
-  };
-
-  const handleChangeRowsPerPage = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
-
 
 
   return (
+
     <>
-      <Box className='admin-tabpanel-inner'>
-        <Box className='admin-tabpanel-head'>
-          <Box className='admin-tabpanel-head-left'></Box>
-          <Box className='admin-tabpanel-head-right'>
-            <TablePagination
-              component='div'
-              className='user-list-pagination'
-              count={100}
-              page={page}
-              onPageChange={handleChangePage}
-              rowsPerPage={rowsPerPage}
-              onRowsPerPageChange={handleChangeRowsPerPage}
-            />
-
-
-          </Box>
-        </Box>
-
-
-        {/* <BulkUserEdit {...props} checkedUser={checkedUser} resetListing={resetListing} /> */}
-
-
-        <Box className='okr-list-panel-head letter-list-panel-head'>
-          <List component='ul'>
-            <ListItem className='letter-col1'>
-              <FormControlLabel value='end' control={<Checkbox color='primary' />} label='' labelPlacement='end' />
-              <Typography className='txt-wrap'>Name</Typography>
-            </ListItem>
-
-            <ListItem className='letter-col2'>
-              <Typography variant='h4' className='txt-wrap'>
-                Emp ID
-              </Typography>
-            </ListItem>
-
-            <ListItem className='letter-col3'>
-              <Typography variant='h4' className='txt-wrap'>
-                Letter Generated
-              </Typography>
-            </ListItem>
-          </List>
-        </Box>
-
-        <Box className='letter-listing-area user-listing-area'>
-          <Box className='letter-listing-content user-listing-content'>
-            <List component='ul'>
-              <ListItem className='letter-col1'>
-                <Box className='letter-col1-left'>
+      <TableContainer className='team-assessment-listing my-team-assessment-listing'>
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableCell>
+                <Box className='cell-wrap'>
                   <FormControlLabel value='end' control={
-                    <Checkbox color='primary'  />
-                  }
-                    label='' labelPlacement='end'
-                  />
+                    <Checkbox
+                      color='primary'
+                      name="allSelect"
+                      checked={!users.some((user) => user?.isChecked !== true)}
+                      onChange={handleChange}
+                      icon={<BorderCheckboxIcon />}
+                      checkedIcon={<CheckedIcon />}
+                      indeterminateIcon={<UnCheckedIcon />}
+                    />}
+                    label='' labelPlacement='end' />
+                  <Typography
+                    variant='body2'
+                    id={'sort-name'}
+                    className='sort-title'
+                  >
+                    <span className='sortable-label'>
+                      <span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
+                    </span>
+                  </Typography>
+                </Box>
+              </TableCell>
+              <TableCell>
+                <Box className='cell-wrap'>
+                  <Typography
+                    variant='body2'
+                    id={'sort-name'}
+                    className='sort-title'
+                  >
+                    <span className='sortable-label'>
+                      <span className='txt-wrap'>{t('empId')}</span> <SortingIcon />
+                    </span>
+                  </Typography>
+                </Box>
+              </TableCell>
+              <TableCell>
+                <Box className='cell-wrap'>
+                  <Typography
+                    variant='body2'
+                    id={'sort-name'}
+                    className='sort-title'
+                  >
+                    <span className='sortable-label'>
+                      <span className='txt-wrap'>{t('uploadedDate')}</span> <SortingIcon />
+                    </span>
+                  </Typography>
+                </Box>
+              </TableCell>
+              <TableCell>
+                <Box className='cell-wrap'>
+                  <Typography
+                    variant='body2'
+                    id={'sort-name'}
+                    className='sort-title'
+                  >
+                    <span className='sortable-label'>
+                      <span className='txt-wrap'>{t('typeOfLetter')}</span> <SortingIcon />
+                    </span>
+                  </Typography>
+                </Box>
+              </TableCell>
+              <TableCell>
+                <Box className='cell-wrap'>
+                  <Typography
+                    variant='body2'
+                    id={'sort-name'}
+                    className='sort-title'
+                  >
+                    <span className='sortable-label'>
+                      <span className='txt-wrap'>{t('refId')}</span> <SortingIcon />
+                    </span>
+                  </Typography>
+                </Box>
+              </TableCell>
+              <TableCell align="right">
+                <Box className='cell-wrap'><span className='txt-wrap'>Action</span></Box>
+              </TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {users.map((user, index) => (
+              <TableRow key={user.id} className='team-assessment-row'>
+                <TableCell>
+                  <Box className='cell-wrap'>
+                    <FormControlLabel value='end' control={
+                      <Checkbox
+                        color='primary'
+                        name={user.name}
+                        checked={user?.isChecked || false}
+                        onChange={handleChange}
+                        icon={<BorderCheckboxIcon />}
+                        checkedIcon={<CheckedIcon />}
+                        indeterminateIcon={<UnCheckedIcon />}
+                      />
+                    }
+                      label=''
+                      labelPlacement='end'
+                    />
+                    <Box className='user-info'>
+                      <Box className='user-img'>
+                        <Avatar />
+                      </Box>
+                      <Box className='user-info-details'>
 
-                  <Box className='letter-info'>
-                    <Box className='user-img'>
-                      <Avatar></Avatar>
-                    </Box>
-                    <Box className='user-info-details'>
-                      <Typography variant='h4'>Priti Tripathi</Typography>
-                      <Typography variant='subtitle2'>Sr. UI Developer</Typography>
-                      <Typography className='subtitle3'>priti@infoprolearning.com</Typography>
+                        <Tooltip title={user.name} arrow>
+                          <Typography variant='h4' className='font-weight-normal'>
+                            {(user.name).substring(0, 12)}
+                            ...
+                          </Typography>
+                        </Tooltip>
+                      </Box>
                     </Box>
                   </Box>
-                </Box>
+                </TableCell>
+                <TableCell><Box className='cell-wrap'>{user.id}</Box></TableCell>
+                <TableCell><Box className='cell-wrap'>{user.uploadedDate}</Box></TableCell>
+                <TableCell><Box className='cell-wrap'>{user.typeOfLetter}</Box></TableCell>
+                <TableCell><Box className='cell-wrap'>{user.refId}</Box></TableCell>
+                <TableCell align="right"><Box className='cell-wrap'>{user.action}</Box></TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
 
-                <Box className='letter-actions'>
-                  <OKRButton className='user-edit-icon' icon={<EditIcon />} title='Preview' id='1' />
-                  <PopperMenu
-                    className={'user-menu-btn'}
-                    includeKebabMenu={true}
-                    menuClicked={popperMenuClicked}
-                    setPopperMenuClicked={setPopperMenuClicked}
-                  >
-                    <ListItem
-                      onClick={(e) => {
-                        setPopperMenuClicked(!popperMenuClicked);
-                      }}
-                    >
-                      <ListItemAvatar>
-                        <EditUserIcon />
-                      </ListItemAvatar>
-                      <ListItemText primary='Generate Letter' />
-                    </ListItem>
 
-                    <ListItem
-                      onClick={(e) => {
-                        setPopperMenuClicked(!popperMenuClicked);
-                      }}
-                    >
-                      <ListItemAvatar>
-                        <InviteUserIcon />
-                      </ListItemAvatar>
-
-                      <ListItemText primary='Send Email' />
-                    </ListItem>
-
-                    <ListItem
-                      onClick={(e) => {
-                        setPopperMenuClicked(!popperMenuClicked);
-                      }}
-                    >
-                      <ListItemAvatar>
-                        <DeleteIcon />
-                      </ListItemAvatar>
-                      <ListItemText primary='Delete' />
-                    </ListItem>
-                  </PopperMenu>
-                </Box>
-              </ListItem>
-
-              <ListItem className='letter-col2'>
-                <Box>
-                  <Typography variant='h4'>14743</Typography>
-                </Box>
-              </ListItem>
-
-              <ListItem className='letter-col3'>
-
-                <Chip size='small' label='Promotion Letter' />
-                <Chip size='small' label='Salary Revision Letter' />
-              </ListItem>
-            </List>
+      {checkedCount > 0 && (
+        <Box className='bulk-user-edit-bar'>
+          <Box className='bulk-user-selected'>
+            <Typography variant='body1'>
+              <TickIcon />
+              {checkedCount} {t('selectedLabel')}
+            </Typography>
           </Box>
-
-          <Box className='letter-listing-content user-listing-content'>
-            <List component='ul'>
-              <ListItem className='letter-col1'>
-                <Box className='letter-col1-left'>
-                  <FormControlLabel value='end' control={<Checkbox color='primary' />} label='' labelPlacement='end' />
-
-                  <Box className='letter-info'>
-                    <Box className='user-img'>
-                      <Avatar></Avatar>
-                    </Box>
-                    <Box className='user-info-details'>
-                      <Typography variant='h4'>Priti Tripathi</Typography>
-                      <Typography variant='subtitle2'>Sr. UI Developer</Typography>
-                      <Typography className='subtitle3'>priti@infoprolearning.com</Typography>
-                    </Box>
-                  </Box>
-                </Box>
-
-                <Box className='letter-actions'>
-                  <OKRButton className='user-edit-icon' icon={<EditIcon />} title='Preview' id='1' />
-                  <PopperMenu
-                    className={'user-menu-btn'}
-                    includeKebabMenu={true}
-                    menuClicked={popperMenuClicked}
-                    setPopperMenuClicked={setPopperMenuClicked}
-                  >
-                    <ListItem
-                      onClick={(e) => {
-                        setPopperMenuClicked(!popperMenuClicked);
-                      }}
-                    >
-                      <ListItemAvatar>
-                        <EditUserIcon />
-                      </ListItemAvatar>
-                      <ListItemText primary='Generate Letter' />
-                    </ListItem>
-
-                    <ListItem
-                      onClick={(e) => {
-                        setPopperMenuClicked(!popperMenuClicked);
-                      }}
-                    >
-                      <ListItemAvatar>
-                        <InviteUserIcon />
-                      </ListItemAvatar>
-
-                      <ListItemText primary='Send Email' />
-                    </ListItem>
-
-                    <ListItem
-                      onClick={(e) => {
-                        setPopperMenuClicked(!popperMenuClicked);
-                      }}
-                    >
-                      <ListItemAvatar>
-                        <DeleteIcon />
-                      </ListItemAvatar>
-                      <ListItemText primary='Delete' />
-                    </ListItem>
-                  </PopperMenu>
-                </Box>
+          <Box className='bulk-user-action'>
+            <List component='ul' disablePadding>
+              <ListItem>
+                <OKRButton
+                  icon={<InviteUserIcon />}
+                  title={t('sendEmail')}
+                  className='action-btn'
+                />
               </ListItem>
-
-              <ListItem className='letter-col2'>
-                <Box>
-                  <Typography variant='h4'>14743</Typography>
-                </Box>
+              <ListItem>
+                <OKRButton
+                  icon={<DownloadIcon />}
+                  title={t('download')}
+                  className='action-btn'
+                />
               </ListItem>
-
-              <ListItem className='letter-col3'>
-                <Chip size='small' label='Promotion Letter' />
-                <Chip size='small' label='Salary Revision Letter' />
-              </ListItem>
-            </List>
-          </Box>
-
-          <Box className='letter-listing-content user-listing-content'>
-            <List component='ul'>
-              <ListItem className='letter-col1'>
-                <Box className='letter-col1-left'>
-                  <FormControlLabel value='end' control={<Checkbox color='primary' />} label='' labelPlacement='end' />
-
-                  <Box className='letter-info'>
-                    <Box className='user-img'>
-                      <Avatar></Avatar>
-                    </Box>
-                    <Box className='user-info-details'>
-                      <Typography variant='h4'>Priti Tripathi</Typography>
-                      <Typography variant='subtitle2'>Sr. UI Developer</Typography>
-                      <Typography className='subtitle3'>priti@infoprolearning.com</Typography>
-                    </Box>
-                  </Box>
-                </Box>
-
-                <Box className='letter-actions'>
-                  <OKRButton className='user-edit-icon' icon={<EditIcon />} title='Preview' id='1' />
-                  <PopperMenu
-                    className={'user-menu-btn'}
-                    includeKebabMenu={true}
-                    menuClicked={popperMenuClicked}
-                    setPopperMenuClicked={setPopperMenuClicked}
-                  >
-                    <ListItem
-                      onClick={(e) => {
-                        setPopperMenuClicked(!popperMenuClicked);
-                      }}
-                    >
-                      <ListItemAvatar>
-                        <EditUserIcon />
-                      </ListItemAvatar>
-                      <ListItemText primary='Generate Letter' />
-                    </ListItem>
-
-                    <ListItem
-                      onClick={(e) => {
-                        setPopperMenuClicked(!popperMenuClicked);
-                      }}
-                    >
-                      <ListItemAvatar>
-                        <InviteUserIcon />
-                      </ListItemAvatar>
-
-                      <ListItemText primary='Send Email' />
-                    </ListItem>
-
-                    <ListItem
-                      onClick={(e) => {
-                        setPopperMenuClicked(!popperMenuClicked);
-                      }}
-                    >
-                      <ListItemAvatar>
-                        <DeleteIcon />
-                      </ListItemAvatar>
-                      <ListItemText primary='Delete' />
-                    </ListItem>
-                  </PopperMenu>
-                </Box>
-              </ListItem>
-
-              <ListItem className='letter-col2'>
-                <Box>
-                  <Typography variant='h4'>14743</Typography>
-                </Box>
-              </ListItem>
-
-              <ListItem className='letter-col3'>
-                <Chip size='small' label='Promotion Letter' />
-                <Chip size='small' label='Salary Revision Letter' />
+              <ListItem>
+                <OKRButton
+                  icon={<DeleteIcon />}
+                  title={t('delete')}
+                  className='action-btn'
+                />
               </ListItem>
             </List>
           </Box>
         </Box>
-      </Box>
+      )}
+
     </>
-  );
-};
+  )
+}
 
 export default LetterTable;
