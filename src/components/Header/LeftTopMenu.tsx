@@ -548,7 +548,6 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<></>
 				)}
 
-
 				<ListItem>
 					<OKRButton
 						icon={<LetterIcon />}
