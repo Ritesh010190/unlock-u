@@ -929,8 +929,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 					if (entityListCount === 0 && otherResp.value?.data?.entityList.length > 0) {
 						loadMoreOtherRecords(2, 3, otherResp.value?.data?.entityList);
 					} else {
-						let finalList = entityList || [];
+						let finalList: any[] = entityList || [];
 						if (newAddedPip) {
+							finalList = finalList.filter(
+								(item: any) => item.performanceImprovementPlanId !== newAddedPip.performanceImprovementPlanId
+							);
 							finalList = [{ ...newAddedPip, isHighlighted: true }, ...finalList];
 						}
 						setPerformanceOthersImprovementList(finalList);
