@@ -3,8 +3,16 @@ import { Box, FormControlLabel, Switch, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
 
 export const PipRightsSettings: React.FC<any> = (props: any) => {
-	const { t, loader, performancePlanSettingDetails, setPerformancePlanSettingDetails } = props;
-	console.log(performancePlanSettingDetails);
+	const {
+		t,
+		loader,
+		performancePlanSettingDetails,
+		setPerformancePlanSettingDetails,
+		updatePerformancePlanSettingAPICall,
+		resetPerformanceDevelopmentSetting,
+		isPerformancePlanStatusUpdated,
+		setIsPerformancePlanStatusUpdated,
+	} = props;
 
 	const handleAllowReviewersToEditChange = (event: any) => {
 		try {
@@ -23,6 +31,7 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 		}
 	};
 	const updatePerformancePlanSetting = (key: string, value: boolean) => {
+		setIsPerformancePlanStatusUpdated(true);
 		setPerformancePlanSettingDetails({ ...performancePlanSettingDetails, [key]: value });
 	};
 
@@ -64,8 +73,18 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 			<Box className='pd-setting-card-actions'>
 				<Box className='pd-setting-card-actions-left'></Box>
 				<Box className='pd-setting-card-actions-right'>
-					<OKRButton className='btn-link' text={t('cancelBtn')} disabled={!loader} />
-					<OKRButton className='btn-primary' text={t('saveBtn')} disabled={!loader} />
+					<OKRButton
+						className='btn-link'
+						text={t('cancelBtn')}
+						disabled={loader || !isPerformancePlanStatusUpdated}
+						handleClick={resetPerformanceDevelopmentSetting}
+					/>
+					<OKRButton
+						className='btn-primary'
+						text={t('saveBtn')}
+						disabled={loader || !isPerformancePlanStatusUpdated}
+						handleClick={updatePerformancePlanSettingAPICall}
+					/>
 				</Box>
 			</Box>
 		</Box>
