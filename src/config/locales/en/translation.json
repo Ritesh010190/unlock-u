@@ -1893,5 +1893,5 @@
 	"allowNomineeReportingManager":"Allow Nominee's Reporting Managers's to view all PIPs raised for the DR's even if he/she is not initiator or reviewer",
 	"resolutionName":"Resolution Name",
 	"addResolution":"Add Resolution",
-	"pipEmailSubjectLabel":"A Performance Improvement Plan has been created for you",
+	"pipEmailSubjectLabel":"A Performance Improvement Plan has been created for you"
 }

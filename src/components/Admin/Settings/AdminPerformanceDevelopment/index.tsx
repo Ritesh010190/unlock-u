@@ -35,7 +35,7 @@ export const AdminPerformanceDevelopment: React.FC<any> = (props: any) => {
 					<AdminPerformanceFeedback />
 				</SettingsTabPanel>
 				<SettingsTabPanel value={tabSelected} index={1}>
-					<AdminPerformanceImprovementPlan />
+					<AdminPerformanceImprovementPlan {...props} />
 				</SettingsTabPanel>
 			</Box>
 		</Box>
