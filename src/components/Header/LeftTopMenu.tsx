@@ -548,7 +548,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<></>
 				)}
 
-				<ListItem>
+				{/* <ListItem>
 					<OKRButton
 						icon={<LetterIcon />}
 						title={t('letterGenTitle')}
@@ -559,7 +559,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						}}
 						className={`${props.currentRoute === LETTER_GEN ? 'active' : ''}`}
 					/>
-				</ListItem>
+				</ListItem> */}
 
 				{/* {checkSupportPermission(supportModuleLearn) ? (
 					<ListItem>
