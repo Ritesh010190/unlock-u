@@ -115,7 +115,7 @@ export const PerformanceFeedback = (props: any) => {
 				open: true,
 				pipItem: { performanceImprovementPlanId: pipImprovementData?.pipId },
 			});*/
-			setFeedbackImprovementData(null);
+			dispatch(setFeedbackImprovementData(null));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [feedbackImprovementData]);
