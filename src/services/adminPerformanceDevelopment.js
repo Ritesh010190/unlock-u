@@ -5,11 +5,10 @@ import {
 } from '../config/api-url';
 import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
 
-export const getPerformancePlanSettingAPI = (data) =>
-	getRequest(`${PERFORMANCE_IMPROVEMENT_PLAN_SETTING}?${data}`, data);
+export const getPerformancePlanSettingAPI = (data) => getRequest(`${PERFORMANCE_IMPROVEMENT_PLAN_SETTING}`, data);
 export const updatePerformancePlanSettingAPI = (data) => postRequest(`${PERFORMANCE_IMPROVEMENT_PLAN_SETTING}`, data);
 
-export const getPerformancePlanStatusAPI = (data) => getRequest(`${PERFORMANCE_IMPROVEMENT_PLAN_STATUS}?${data}`, data);
+export const getPerformancePlanStatusAPI = (data) => getRequest(`${PERFORMANCE_IMPROVEMENT_PLAN_STATUS}`, data);
 export const insertPerformancePlanStatusAPI = (data) => postRequest(`${PERFORMANCE_IMPROVEMENT_PLAN_STATUS}`, data);
 export const updatePerformancePlanStatusAPI = (data) => putRequest(`${PERFORMANCE_IMPROVEMENT_PLAN_STATUS}`, data);
 export const deletePerformancePlanStatusAPI = (data) =>

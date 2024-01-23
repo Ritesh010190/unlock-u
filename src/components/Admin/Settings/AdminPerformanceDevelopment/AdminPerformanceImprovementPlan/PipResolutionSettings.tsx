@@ -5,7 +5,8 @@ import { AddIconSvg, DeleteIcon, EditIcon, TickIcon } from '../../../../../confi
 import { CancelIcon } from '../../../../../config/svg/Action';
 
 export const PipResolutionSettings: React.FC<any> = (props: any) => {
-	const { t, isCreateResolution, createNewResolution, cancelEditResolution } = props;
+	const { t, isCreateResolution, createNewResolution, cancelEditResolution, loader, performancePlanStatusDetails } =
+		props;
 
 	return (
 		<Box className='performance-development-card full-rectangular-card pip-resolution-settings'>
