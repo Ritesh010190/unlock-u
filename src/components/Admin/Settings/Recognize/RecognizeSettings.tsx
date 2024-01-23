@@ -528,7 +528,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 										<ListItem className='recognize-col2'>
 											<Box className='recognize-review-status'>
 												{manageBadgesData.isDefault ? (
-													<Chip label={t('defaultLable')} />
+													<Chip label={t('defaultLabel')} />
 												) : (
 													<Chip label={t('addedByAdmin')} />
 												)}

@@ -6,12 +6,19 @@ import { PipRightsSettings } from './PipRightsSettings';
 import { PipResolutionSettings } from './PipResolutionSettings';
 import { useDispatch } from 'react-redux';
 import {
+	deletePerformancePlanStatus,
+	getPerformancePlanEmailConf,
 	getPerformancePlanSetting,
 	getPerformancePlanStatus,
+	insertPerformancePlanStatus,
 	updatePerformancePlanSetting,
+	updatePerformancePlanStatus,
+	updatePerformancePlanStatusEnable,
 } from '../../../../../action/adminPerformanceDevelopment';
 import { Enums } from '../../../../../config/enums';
 import { useSnackbar } from 'notistack';
+import { DialogComponent } from '../../../CommonComponent/DialogComponent';
+import AlertDialog from '../../../../Common/Dialog';
 
 export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const { loader, setLoader } = props;
@@ -19,17 +26,20 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 
-	const [isCreateResolution, setIsCreateResolution] = useState<boolean>(false);
-	const [isEditResolution, setIsEditResolution] = useState<boolean>(false);
 	const [performancePlanSettingDetails, setPerformancePlanSettingDetails] = useState<any>(null);
 	const [performancePlanStatusDetails, setPerformancePlanStatusDetails] = useState<any>(null);
+	const [performancePlanEmailConfDetails, setPerformancePlanEmailConfDetails] = useState<any>(null);
 	const [isPerformancePlanStatusUpdated, setIsPerformancePlanStatusUpdated] = useState<boolean>(false);
+	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 
 	useEffect(() => {
 		renderDefaultAdminPIPData();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	// ================================================
+	// ================================================
 	const showMsg = (variant: any, messages: any) => {
 		enqueueSnackbar(messages || `Error occurred while fetching comments`, {
 			variant: variant || 'success',
@@ -39,13 +49,19 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const renderDefaultAdminPIPData = async () => {
 		try {
 			setLoader(true);
-			Promise.allSettled([dispatch(getPerformancePlanSetting()), dispatch(getPerformancePlanStatus())])
+			Promise.allSettled([
+				dispatch(getPerformancePlanSetting()),
+				dispatch(getPerformancePlanStatus()),
+				dispatch(getPerformancePlanEmailConf()),
+			])
 				.then((response: any) => {
 					if (response) {
-						let performancePlanSetting =
+						const performancePlanSetting =
 							Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : null;
-						let performancePlanStatus =
+						const performancePlanStatus =
 							Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : null;
+						const performancePlanEmailConf =
+							Boolean(response) && response.length && response[2] && response[2].value ? response[2].value : null;
 
 						if (Boolean(performancePlanSetting) && performancePlanSetting?.data?.status === Enums.STATUS_SUCCESS) {
 							const { entity } = performancePlanSetting?.data || {};
@@ -60,20 +76,34 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						}
 						if (Boolean(performancePlanStatus) && performancePlanStatus?.data?.status === Enums.STATUS_SUCCESS) {
 							const { entityList } = performancePlanStatus?.data || {};
-							setPerformancePlanStatusDetails(entityList || []);
+							let updatedPerformancePlanStatusDetails: any[] = entityList && entityList?.length ? [...entityList] : [];
+							updatedPerformancePlanStatusDetails = updatedPerformancePlanStatusDetails.map((item: any, index: any) => {
+								const data = { ...item };
+								data.historyName = data.name;
+								return data;
+							});
+							setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails || []);
+						}
+						if (Boolean(performancePlanEmailConf) && performancePlanEmailConf?.data?.status === Enums.STATUS_SUCCESS) {
+							const { entity } = performancePlanEmailConf?.data || {};
+
+							setPerformancePlanEmailConfDetails(entity || null);
 						}
 						setLoader(false);
 					}
 				})
 				.catch((error) => {
+					console.error(error);
 					setPerformancePlanSettingDetails(null);
 					setPerformancePlanStatusDetails([]);
+					setPerformancePlanEmailConfDetails(null);
 					setLoader(false);
 				});
 		} catch (error) {
 			console.error(error);
 			setPerformancePlanSettingDetails(null);
 			setPerformancePlanStatusDetails([]);
+			setPerformancePlanEmailConfDetails(null);
 			setLoader(false);
 		}
 	};
@@ -128,46 +158,273 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	// ================================================
+	// ================================================
+	const handleStatusNameChangeClick = (e: any, statusItem: any, statusItemIndex: any) => {
+		const { value } = e?.target || {};
+		const updatedPerformancePlanStatusDetails: any[] =
+			performancePlanStatusDetails && performancePlanStatusDetails?.length ? [...performancePlanStatusDetails] : [];
+		updatedPerformancePlanStatusDetails[statusItemIndex].name = value;
+		setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails);
+	};
 	const createNewResolution = (e: any) => {
-		setIsCreateResolution(true);
+		// setIsCreateResolution(true);
+		const updatedPerformancePlanStatusDetails: any[] =
+			performancePlanStatusDetails && performancePlanStatusDetails?.length ? [...performancePlanStatusDetails] : [];
+		const newStatusInsert = {
+			performanceImprovementPlanStatusId: Enums.ZERO,
+			name: '',
+			historyName: '',
+			isDefault: false,
+			isEnabled: true,
+			isEditResolution: false,
+			isCreateResolution: true,
+		};
+		updatedPerformancePlanStatusDetails.unshift(newStatusInsert);
+		setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails);
 	};
-	const cancelCreateResolution = (e: any) => {
-		e.preventDefault();
-		setIsCreateResolution(false);
-	};
-	const editResolution = (e: any) => {
-		setIsEditResolution(true);
-	};
-	const cancelEditResolution = (e: any) => {
-		e.preventDefault();
+	const insertEditResolution = async (e: any, statusItem: any, statusItemIndex: any) => {
+		try {
+			if (statusItem?.name && statusItem.name.trim() !== '') {
+				setLoader(true);
+				const requestParams = {
+					performanceImprovementPlanStatusId: statusItem?.performanceImprovementPlanStatusId || Enums.ZERO,
+					name: statusItem?.name || '',
+					description: '',
+				};
+				const response: any = await dispatch(insertPerformancePlanStatus(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Resolution settings status created successfully.`);
 
-		setIsEditResolution(false);
+					renderDefaultAdminPIPData();
+					// setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
 	};
+	const cancelCreateResolution = (e: any, statusItem: any, statusItemIndex: number) => {
+		e.preventDefault();
+		// setIsCreateResolution(false);
+		const updatedPerformancePlanStatusDetails: any[] =
+			performancePlanStatusDetails && performancePlanStatusDetails?.length ? [...performancePlanStatusDetails] : [];
+		updatedPerformancePlanStatusDetails[statusItemIndex].isCreateResolution = false;
+		setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails);
+	};
+	const editResolution = (e: any, statusItem: any, statusItemIndex: any) => {
+		const updatedPerformancePlanStatusDetails: any[] =
+			performancePlanStatusDetails && performancePlanStatusDetails?.length ? [...performancePlanStatusDetails] : [];
+		updatedPerformancePlanStatusDetails[statusItemIndex].isEditResolution = true;
+		setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails);
+	};
+	const handleStatusChange = async (e: any, statusItem: any, statusItemIndex: any) => {
+		try {
+			if (statusItem?.performanceImprovementPlanStatusId) {
+				setLoader(true);
+				const { checked } = e?.target || {};
+				const requestParams = {
+					performanceImprovementPlanStatusId: statusItem?.performanceImprovementPlanStatusId || Enums.ZERO,
+					isEnabled: checked || false,
+				};
+				const response: any = await dispatch(updatePerformancePlanStatusEnable(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Resolution settings status updated successfully.`);
+
+					renderDefaultAdminPIPData();
+					// setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const updateEditResolution = async (e: any, statusItem: any, statusItemIndex: any) => {
+		try {
+			if (statusItem?.performanceImprovementPlanStatusId) {
+				setLoader(true);
+				const requestParams = {
+					performanceImprovementPlanStatusId: statusItem?.performanceImprovementPlanStatusId || Enums.ZERO,
+					name: statusItem?.name || '',
+					description: '',
+				};
+				const response: any = await dispatch(updatePerformancePlanStatus(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Resolution settings status updated successfully.`);
+
+					renderDefaultAdminPIPData();
+					// setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const cancelEditResolution = (e: any, statusItem: any, statusItemIndex: any) => {
+		e.preventDefault();
+		const updatedPerformancePlanStatusDetails: any[] =
+			performancePlanStatusDetails && performancePlanStatusDetails?.length ? [...performancePlanStatusDetails] : [];
+		updatedPerformancePlanStatusDetails[statusItemIndex].name =
+			updatedPerformancePlanStatusDetails[statusItemIndex].historyName;
+		updatedPerformancePlanStatusDetails[statusItemIndex].isEditResolution = false;
+		// updatedPerformancePlanStatusDetails.map((item: any, index: any) => {
+		// 	const data = { ...item };
+		// 	data.isEditResolution = false;
+		// 	return data;
+		// });
+		setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails);
+	};
+	const deletePerformancePlanStatusApiCall = async (statusItem: any, statusItemIndex: number) => {
+		try {
+			if (statusItem?.performanceImprovementPlanStatusId) {
+				setLoader(true);
+				const requestParams = `performanceImprovementPlanStatusId=${statusItem?.performanceImprovementPlanStatusId}`;
+				const response: any = await dispatch(deletePerformancePlanStatus(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Resolution settings status deleted successfully.`);
+
+					renderDefaultAdminPIPData();
+					// setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const handleDeleteResolution = (e: any, statusItem: any, statusItemIndex: any) => {
+		if (statusItem?.performanceImprovementPlanStatusId) {
+			// setModalProps({
+			// 	open: true,
+			// 	event: null,
+			// 	details: { statusItem, statusItemIndex },
+			// 	type: 'DeleteResolution',
+			// 	message: t('Are you sure you want to delete this performance improvement plan resolution status?'),
+			// });
+			setTwoFactorModalProps({
+				open: true,
+				message: {
+					headingText: '',
+					subHeading: t(
+						'Deleting the Performance Improvement Plan resolution status will delete all reviews (if any) and data cannot be recovered.'
+					),
+				},
+				details: { statusItem, statusItemIndex },
+			});
+		} else {
+			let updatedPerformancePlanStatusDetails =
+				performancePlanStatusDetails && performancePlanStatusDetails?.length ? [...performancePlanStatusDetails] : [];
+			updatedPerformancePlanStatusDetails?.filter((item: any, index: number) => index !== statusItemIndex);
+			setPerformancePlanStatusDetails([...updatedPerformancePlanStatusDetails]);
+		}
+	};
+	const handleTwoFactorCloseModal = async (e: any, type: any) => {
+		if (type === 1) {
+			const { statusItem, statusItemIndex } = twoFactorModalProps?.details || {};
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
+			deletePerformancePlanStatusApiCall(statusItem, statusItemIndex);
+		} else {
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
+		}
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'DeleteResolution') {
+				const { statusItem, statusItemIndex } = modalProps?.details || {};
+				deletePerformancePlanStatusApiCall(statusItem, statusItemIndex);
+			}
+		}
+		setModalProps({ open: false, event: null, message: '' });
+	};
+	// ================================================
+	// ================================================
 
 	return (
-		<Box className='performance-development-settings'>
-			<PipEmailSettings {...props} t={t} />
-			<PipRightsSettings
-				t={t}
-				loader={loader}
-				performancePlanSettingDetails={performancePlanSettingDetails}
-				setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
-				updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
-				resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
-				isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
-				setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
-			/>
-			<PipResolutionSettings
-				t={t}
-				loader={loader}
-				performancePlanStatusDetails={performancePlanStatusDetails}
-				isCreateResolution={isCreateResolution}
-				createNewResolution={createNewResolution}
-				cancelCreateResolution={cancelCreateResolution}
-				isEditResolution={isEditResolution}
-				editResolution={editResolution}
-				cancelEditResolution={cancelEditResolution}
-			/>
-		</Box>
+		<>
+			<Box className='performance-development-settings'>
+				<PipEmailSettings t={t} loader={loader} performancePlanEmailConfDetails={performancePlanEmailConfDetails} />
+				<PipRightsSettings
+					t={t}
+					loader={loader}
+					performancePlanSettingDetails={performancePlanSettingDetails}
+					setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
+					updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
+					resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
+					isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
+					setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
+				/>
+				<PipResolutionSettings
+					t={t}
+					loader={loader}
+					performancePlanStatusDetails={performancePlanStatusDetails}
+					// isCreateResolution={isCreateResolution}
+					createNewResolution={createNewResolution}
+					insertEditResolution={insertEditResolution}
+					cancelCreateResolution={cancelCreateResolution}
+					// isEditResolution={isEditResolution}
+					updateEditResolution={updateEditResolution}
+					editResolution={editResolution}
+					cancelEditResolution={cancelEditResolution}
+					handleDeleteResolution={handleDeleteResolution}
+					handleStatusNameChangeClick={handleStatusNameChangeClick}
+					handleStatusChange={handleStatusChange}
+				/>
+			</Box>
+			{twoFactorModalProps && twoFactorModalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={twoFactorModalProps.open}
+					handleCloseModal={(e: any) => handleTwoFactorCloseModal(e, 2)}
+					matchString={Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleTwoFactorCloseModal(e, 1)}
+					headingText={twoFactorModalProps?.message?.headingText}
+					subHeading={twoFactorModalProps?.message?.subHeading}
+				/>
+			)}
+			{modalProps?.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
 	);
 };

@@ -1,11 +1,13 @@
 import {
 	deletePerformancePlanStatusAPI,
+	getPerformancePlanEmailConfAPI,
 	getPerformancePlanSettingAPI,
 	getPerformancePlanStatusAPI,
 	insertPerformancePlanStatusAPI,
 	updatePerformancePlanSettingAPI,
 	updatePerformancePlanStatusAPI,
 	updatePerformancePlanStatusEnableAPI,
+	updatedPerformancePlanEmailConfAPI,
 } from '../services/adminPerformanceDevelopment';
 
 // ===================================================
@@ -44,6 +46,17 @@ export const deletePerformancePlanStatus = (data) => {
 export const updatePerformancePlanStatusEnable = (data) => {
 	return () => {
 		return updatePerformancePlanStatusEnableAPI(data);
+	};
+};
+// ===================================================
+export const getPerformancePlanEmailConf = (data) => {
+	return () => {
+		return getPerformancePlanEmailConfAPI(data);
+	};
+};
+export const updatedPerformancePlanEmailConf = (data) => {
+	return () => {
+		return updatedPerformancePlanEmailConfAPI(data);
 	};
 };
 // ===================================================

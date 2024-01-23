@@ -5,8 +5,10 @@ import CkEditor from '../../../../Common/CkEditor/CkEditor';
 import { EditIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const PipEmailSettings: React.FC<any> = (props: any) => {
+	const { t, loader, performancePlanEmailConfDetails } = props;
+	console.log('PipEmailSettings ===> ', performancePlanEmailConfDetails);
 	const [isSubjectEdited, setIsSubjectEdited] = useState<boolean>(false);
-	const { t } = props;
+
 	const handleToggleSubjectEdit = () => {
 		setIsSubjectEdited((prev) => !prev);
 	};
