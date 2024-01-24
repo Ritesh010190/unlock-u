@@ -56,7 +56,7 @@ body {
 							min-width: 14px;
 						}
 
-						& > * {
+						&>* {
 							@include transition-default;
 						}
 
@@ -662,7 +662,7 @@ body {
 				padding: 0;
 				@include align-items(center);
 
-				& > * {
+				&>* {
 					@include transition-default;
 				}
 
@@ -676,7 +676,7 @@ body {
 						margin-right: 0.5em;
 					}
 
-					& > * {
+					&>* {
 						@include transition-default;
 					}
 				}
@@ -844,6 +844,7 @@ body {
 					}
 
 					&.notification-btn-alert {
+
 						/*animation: pulse_animation;
 					animation-duration: 1000ms;
 					animation-iteration-count: infinite;
@@ -1099,7 +1100,7 @@ body {
 	background: $color-white;
 	box-shadow: none;
 	z-index: 9990;
-	padding: 10px 15px;
+	padding: 10px 10px;
 	width: 65px;
 	top: 0px;
 	left: 0px;
@@ -1120,9 +1121,11 @@ body {
 			width: 30px;
 			height: 30px;
 			@include border-radius(100%);
+
 			&:hover {
 				background: transparent;
 			}
+
 			.MuiTouchRipple-root {
 				display: none;
 			}
@@ -1130,7 +1133,7 @@ body {
 	}
 
 	ul.left-menu-links {
-		> li {
+		>li {
 			padding: 0px;
 			margin-bottom: 11px;
 			@include justify-content(center);
@@ -1164,6 +1167,7 @@ body {
 					}
 				}
 			}
+
 			// &.help-support-link {
 			// 	.left-sub-menu-dropdown {
 			// 		top: auto;
@@ -1204,7 +1208,7 @@ body {
 
 .menu_divider {
 	margin: 10px 0 25px 0;
-	border-top: 1.4px solid $color-border-tile;
+	border: 1.2px solid $color-border-tile;
 }
 
 li.MuiListItem-root.extra_menu.MuiListItem-gutters {
@@ -1229,7 +1233,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	.app-header & {
-		ul.left-menu-links > li {
+		ul.left-menu-links>li {
 			button {
 				width: 24px;
 
@@ -1256,12 +1260,13 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	overflow: hidden;
 
 	.left-sub-menu-row {
-		> h6 {
+		>h6 {
 			text-align: left;
 			padding: 0 10px 10px 10px;
 		}
+
 		&:last-child {
-			> h6 {
+			>h6 {
 				padding: 10px;
 			}
 		}
@@ -1277,6 +1282,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 			padding: 7px 10px;
 			cursor: pointer;
 			@include border-radius(6px);
+
 			a {
 				@include flex;
 				@include align-items(center);
@@ -1343,7 +1349,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	bottom: 3px;
 	transform: none !important;
 	overflow: hidden;
-	padding: 15px 18px;
+	padding: 15px;
 
 	.user-settings {
 		@include flex;
@@ -1358,7 +1364,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 			margin: 0 8px 0 0;
 
 			&.admin-settings {
-				margin: 0px;
+				//	margin: 0px;
 			}
 
 			.account-head {
@@ -1410,11 +1416,11 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 					}
 
 					.user-quick-search-type2 {
-						min-width: 193px;
+						min-width: 133px;
 						margin-top: 2px;
 
 						.rbt-input-main {
-							min-width: 193px;
+							min-width: 133px;
 							padding-right: 0.625em;
 							padding-left: 2.4em;
 							background-position: 10px 12px;
@@ -1469,20 +1475,23 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	.user-info.user-info-account {
-		padding-bottom: 20px;
+		padding-bottom: 15px;
 
 		.user-img {
 			.MuiAvatar-root {
 				width: 50px;
 				height: 50px;
-				border: 5px solid $color-hover;
-				font-size: $font-size-h4;
+				border: 5px solid $color-bg-teamstag;
 			}
 		}
 
 		.user-info-details {
 			text-align: left;
-			margin-top: 6px;
+			//margin-top: 6px;
+
+			p {
+				font-size: $font-size-h4;
+			}
 
 			.chip-wrapper {
 				margin-top: 4px;
@@ -1512,7 +1521,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	.okr-links {
-		padding: 15px 0 10px;
+		padding: 10px 0 3px;
 
 		ul {
 			padding: 0px;
@@ -1538,7 +1547,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 				}
 
 				.logo-img {
-					max-width: 127px;
+					max-width: 120px;
 					//cursor: pointer;
 				}
 
@@ -1550,7 +1559,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	&.no-admin-settings {
-		width: 360px;
+		width: 390px;
 
 		.user-settings {
 			.user-account-setting {
@@ -1570,6 +1579,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 /**sticky bar active css start here**/
 .sticky-bar-active {
 	.okr-listing-head-right {
+
 		.add-btn,
 		.my-goal-actions {
 			display: none;
@@ -1585,27 +1595,83 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	cursor: default !important;
 }
 
-.about-links {
-	margin-bottom: 20px;
+.about-link-inner {
+	.about-links {
+		margin-bottom: 10px;
+		padding: 0px;
 
-	ul {
-		@include flex;
-		@include align-items(center);
+		ul {
+			@include flex;
+			@include align-items(center);
 
-		li {
-			width: auto;
-			margin-right: 18px;
-			margin-bottom: 0px !important;
+			li {
+				width: 174px;
+				padding: 8px 8px !important;
+				margin: 0 8px 0 -8px;
+				display: block;
+				cursor: pointer;
+				@include border-radius(6px);
+				margin-bottom: 0px;
 
-			.link-txt {
-				button {
-					padding: 6px 0;
+				&:hover {
+					background: $color-hover;
+				}
 
-					&:hover {
-						background: transparent !important;
+				.link-txt {
+					button {
+						padding: 0;
+						height: auto;
+						width: auto;
+
+
 					}
 				}
 			}
 		}
 	}
+
+}
+
+.about-link-inner {
+	.about-links {
+		ul.left-menu-links {
+			li {
+				padding: 0px 8px !important;
+			}
+		}
+	}
+}
+
+.skill-icon svg {
+	width: 12px;
+	height: 20px;
+	margin-left: 4px;
+}
+
+#whats-new {
+
+	.MuiBadge-anchorOriginTopRightCircular {
+		position: absolute;
+		top: -8px;
+		right: -81px;
+
+	}
+}
+
+.left-menu-bottom {
+	position: relative;
+
+	.dot-bubble {
+		position: absolute;
+		top: 10px;
+		right: 6px;
+	}
+
+	.user-tab {
+		.MuiAvatar-root {
+			width: 40px;
+			height: 40px;
+		}
+	}
+
 }

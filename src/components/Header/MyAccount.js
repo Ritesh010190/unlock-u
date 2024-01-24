@@ -12,6 +12,7 @@ import {
 	Paper,
 	Tooltip,
 	Typography,
+	Badge,
 	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../Profile';
@@ -32,6 +33,7 @@ import { CloseIcon } from '../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import Logo from '../../images/okr-logo.svg';
 import { OKRButton } from '../Common/OKRButton';
+import { updateGetUserVersion } from '../../action/common';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -52,6 +54,9 @@ function SimpleDialog(props) {
 			entity && setAboutUsData(entity);
 		}
 	}, [aboutUsDetails]);
+
+
+	
 
 	return (
 		<Dialog
@@ -115,6 +120,7 @@ export default function MyAccount(props) {
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const dispatch = useDispatch();
 	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
+	const { userVersion } = useSelector((state) => state?.commonReducer);
 
 	const openAboutUs = (e, value) => {
 		e.preventDefault();
@@ -163,6 +169,13 @@ export default function MyAccount(props) {
 	const resetPFData = () => {
 		setFeedbackRedirection(false);
 		setShowPersonalFeedback('');
+	};
+
+	const handleWhatsNewOnClick = () => {
+		const showTooltip = false;
+		const requestParam = `versionId=${userVersion.versionId}&isRead=${showTooltip}`;
+		dispatch(updateGetUserVersion(requestParam, showTooltip));
+		window.open(process.env.REACT_APP_WHATS_NEW, '_blank');
 	};
 
 	return (
@@ -221,10 +234,17 @@ export default function MyAccount(props) {
 					showPersonalFeedback={showPersonalFeedback}
 					userDetail={userDetail}
 					resetPFData={resetPFData}
-					setFeedbackData={() => {}}
+					setFeedbackData={() => { }}
 				/>
 			)}
+
+
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
+			{userVersion?.isRead ? (
+				<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+			) : (
+				<></>
+			)}
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 		</>
 	);
