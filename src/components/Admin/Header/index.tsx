@@ -186,7 +186,7 @@ export const Header: React.FC<any> = (props) => {
 								)}
 								<Box className='app-logo'>
 									<Typography variant='h1'>
-										<Tooltip title={`${t('homeLabel')}`} arrow>
+										<Tooltip title={`${t('dashboardLabel')}`} arrow>
 											<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
 												<Logo />
 											</IconButton>
