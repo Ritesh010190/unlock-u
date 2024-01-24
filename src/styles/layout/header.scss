@@ -1113,20 +1113,26 @@ body {
 	@include flex-direction(column);
 
 	.app-logo {
-		margin-bottom: 40px;
+		margin-bottom: 33px;
 
 		button {
 			padding: 5px;
 			width: 30px;
 			height: 30px;
 			@include border-radius(100%);
+			&:hover {
+				background: transparent;
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
 		}
 	}
 
 	ul.left-menu-links {
 		> li {
 			padding: 0px;
-			margin-bottom: 14px;
+			margin-bottom: 11px;
 			@include justify-content(center);
 			text-align: center;
 
@@ -1140,8 +1146,8 @@ body {
 				@include border-radius(6px);
 
 				svg {
-					width: 16px;
-					height: 16px;
+					width: 14px;
+					height: 14px;
 				}
 
 				&:hover {
@@ -1244,7 +1250,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	position: absolute;
 	@include box-shadow(0px 0px 50px rgba(41, 41, 41, 0.1));
 	z-index: 999;
-	left: 47px !important;
+	left: 48px !important;
 	top: -8px;
 	transform: none !important;
 	overflow: hidden;
@@ -1315,7 +1321,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 				&::before {
 					content: '';
 					border-top: 1px solid rgba($color-primary2, 0.2);
-					width: calc(100% - 32px);
+					width: calc(100% - 20px);
 					height: 1.4px;
 					position: absolute;
 					top: -8px;
