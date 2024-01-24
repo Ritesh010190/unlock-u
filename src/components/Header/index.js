@@ -371,7 +371,7 @@ export default function Header(props) {
 			const app_name = unlockEncryptString(UNLOCKAPPNAME);
 
 			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}${
-				target ? '&okrCurrentState=' + encodeURIComponent(history.location.pathname) : ''
+				target ? '&okrCurrentState=' + encodeURIComponent(window.location.href) : ''
 			}`;
 			const params = [];
 			const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
