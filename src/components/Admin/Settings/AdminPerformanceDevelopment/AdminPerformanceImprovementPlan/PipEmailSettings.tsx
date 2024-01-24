@@ -12,6 +12,12 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 	const handleToggleSubjectEdit = () => {
 		setIsSubjectEdited((prev) => !prev);
 	};
+	// {
+	// 	"subject": "A Performance Improvement Plan has been created for you",
+	// 	"bodyHeader": "",
+	// 	"bodyMiddle": "",
+	// 	"bodyFooter": ""
+	// }
 	return (
 		<Box className='performance-development-card full-rectangular-card pip-email-settings'>
 			<Box className='pd-card-header'>
@@ -31,11 +37,16 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 						{isSubjectEdited ? (
 							<Box className='pip-email-subject-in-edit'>
 								<Typography variant='h5'>Subject: </Typography>
-								<TextField className='resolution-text-field' placeholder={t('pipEmailSubjectLabel')} />
+								<TextField
+									className='resolution-text-field'
+									placeholder={performancePlanEmailConfDetails?.subject || t('pipEmailSubjectLabel')}
+								/>
 							</Box>
 						) : (
 							<Box className='pip-email-subject-after-edit'>
-								<Typography variant='h5'>Subject: A Performance Improvement Plan has been created for you</Typography>
+								<Typography variant='h5'>{`Subject: ${
+									performancePlanEmailConfDetails?.subject || 'A Performance Improvement Plan has been created for you'
+								}`}</Typography>
 							</Box>
 						)}
 
@@ -87,7 +98,16 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 					<Typography>If dates are updated or added, you will receive separate mails accordingly.</Typography>
 				</Box>
 				<Box className='pip-email-pad-bottom'>
-					<CkEditor />
+					<CkEditor
+						placeHolderText={t('areaOfImprovementPlaceholder')}
+						showEmoticons={true}
+						value={performancePlanEmailConfDetails?.bodyMiddle || ''}
+						handleEditorChange={(value: string) => {
+							if (performancePlanEmailConfDetails?.bodyMiddle !== value) {
+								// updatePipFormDetails('areaOfImprovements', value || '');
+							}
+						}}
+					/>
 				</Box>
 				<Typography>Regards,</Typography>
 				<Typography>Team Unlock:U</Typography>
@@ -95,8 +115,8 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 			<Box className='pd-setting-card-actions'>
 				<Box className='pd-setting-card-actions-left'></Box>
 				<Box className='pd-setting-card-actions-right'>
-					<OKRButton className='btn-link' text={t('cancelBtn')} />
-					<OKRButton className='btn-primary' text={t('saveBtn')} />
+					<OKRButton className='btn-link' text={t('cancelBtn')} disabled={loader} />
+					<OKRButton className='btn-primary' text={t('saveBtn')} disabled={loader} />
 				</Box>
 			</Box>
 		</Box>
