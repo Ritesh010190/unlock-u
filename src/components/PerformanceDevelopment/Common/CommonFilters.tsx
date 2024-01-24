@@ -174,7 +174,8 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 			<Box className='range-selector-calender'>
 				<ReactDateRangePicker
 					type={'PipDateRange'}
-					hideTooltip={type === 'feedback'}
+					tooltipText={type !== 'feedback' ? t('PipListDateRangeText') : t('FeedbackListDateRangeText')}
+					hideTooltip={type !== 'feedback'}
 					selectedCycleDetails={curCycleData || {}}
 					startDateValue={null}
 					endDateValue={null}
@@ -331,7 +332,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 					<TextField
 						className='search-text-field'
 						id='user-src-field'
-						placeholder={'Search by User'}
+						placeholder={'Search by user'}
 						fullWidth
 						value={searchValue}
 						onChange={(e: any) => handleInputThrottled(e.target.value)}

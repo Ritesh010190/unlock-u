@@ -98,7 +98,7 @@ export default function ReactDateRangePicker(props) {
 		futureCheckInsDisplayDate = '',
 		futureCheckInsIcon = null,
 		extraEndDate = null,
-		hideTooltip = false,
+		tooltipText = '',
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -571,7 +571,7 @@ export default function ReactDateRangePicker(props) {
 				isDateRangeTextFieldVisible && (
 					<>
 						{type === 'PipDateRange' ? (
-							hideTooltip ? (
+							<Tooltip title={tooltipText ? tooltipText : t('PipListDateRangeText')} arrow>
 								<input
 									id='date-range-inputfield'
 									placeholder={placeholderText ? placeholderText : ''}
@@ -591,29 +591,7 @@ export default function ReactDateRangePicker(props) {
 									onClick={handleCalenderToggle}
 									aria-label='CalenderDate'
 								/>
-							) : (
-								<Tooltip title={t('PipListDateRangeText')} arrow>
-									<input
-										id='date-range-inputfield'
-										placeholder={placeholderText ? placeholderText : ''}
-										type='text'
-										className='form-control'
-										readOnly={true}
-										disabled={isDatePickerDisable || false}
-										value={
-											selectionType === 'range'
-												? selectedDateRange && selectedDateRange.start && selectedDateRange.end
-													? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
-													: ''
-												: selectedDateRange
-												? `${getMonthDateYear(selectedDateRange)}`
-												: ''
-										}
-										onClick={handleCalenderToggle}
-										aria-label='CalenderDate'
-									/>
-								</Tooltip>
-							)
+							</Tooltip>
 						) : (
 							<Tooltip
 								title={`${
