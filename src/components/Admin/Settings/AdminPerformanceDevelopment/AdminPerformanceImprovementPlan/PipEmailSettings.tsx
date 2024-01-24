@@ -62,7 +62,16 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 				</Box>
-				<Box className='pip-email-pad-bottom'>
+				{performancePlanEmailConfDetails?.bodyHeader ? (
+					<Box
+						dangerouslySetInnerHTML={{
+							__html: performancePlanEmailConfDetails?.bodyHeader || '',
+						}}
+					></Box>
+				) : (
+					<></>
+				)}
+				{/* <Box className='pip-email-pad-bottom'>
 					<Typography>Hi 'Nominee name',</Typography>
 				</Box>
 				<Box className='pip-email-pad-bottom'>
@@ -96,21 +105,39 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 					<Typography>To add these dates to your calendar, click on the attached ICS files.</Typography>
 
 					<Typography>If dates are updated or added, you will receive separate mails accordingly.</Typography>
-				</Box>
+				</Box> */}
 				<Box className='pip-email-pad-bottom'>
 					<CkEditor
 						placeHolderText={t('areaOfImprovementPlaceholder')}
 						showEmoticons={true}
-						value={performancePlanEmailConfDetails?.bodyMiddle || ''}
+						value={''}
 						handleEditorChange={(value: string) => {
-							if (performancePlanEmailConfDetails?.bodyMiddle !== value) {
-								// updatePipFormDetails('areaOfImprovements', value || '');
-							}
+							// if (performancePlanEmailConfDetails?.bodyMiddle !== value) {
+							// updatePipFormDetails('areaOfImprovements', value || '');
+							// }
 						}}
 					/>
 				</Box>
+				{performancePlanEmailConfDetails?.bodyMiddle ? (
+					<Box
+						dangerouslySetInnerHTML={{
+							__html: performancePlanEmailConfDetails?.bodyMiddle || '',
+						}}
+					></Box>
+				) : (
+					<></>
+				)}
 				<Typography>Regards,</Typography>
 				<Typography>Team Unlock:U</Typography>
+				{performancePlanEmailConfDetails?.bodyFooter ? (
+					<Box
+						dangerouslySetInnerHTML={{
+							__html: performancePlanEmailConfDetails?.bodyFooter || '',
+						}}
+					></Box>
+				) : (
+					<></>
+				)}
 			</Box>
 			<Box className='pd-setting-card-actions'>
 				<Box className='pd-setting-card-actions-left'></Box>

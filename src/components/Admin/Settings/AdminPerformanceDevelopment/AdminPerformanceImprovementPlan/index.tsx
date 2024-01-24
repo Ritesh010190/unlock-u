@@ -190,7 +190,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 				const requestParams = {
 					performanceImprovementPlanStatusId: statusItem?.performanceImprovementPlanStatusId || Enums.ZERO,
 					name: statusItem?.name || '',
-					description: '',
+					description: statusItem?.name || '',
 				};
 				const response: any = await dispatch(insertPerformancePlanStatus(requestParams));
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -264,7 +264,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 				const requestParams = {
 					performanceImprovementPlanStatusId: statusItem?.performanceImprovementPlanStatusId || Enums.ZERO,
 					name: statusItem?.name || '',
-					description: '',
+					description: statusItem?.name || '',
 				};
 				const response: any = await dispatch(updatePerformancePlanStatus(requestParams));
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
