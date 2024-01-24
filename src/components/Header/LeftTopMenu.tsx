@@ -540,7 +540,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{checkSupportPermission(supportModuleLearn) ? (
+			{/* 	{checkSupportPermission(supportModuleLearn) ? (
 					<ListItem>
 						<OKRButton
 							icon={<LearnLinkIcon />}
@@ -553,7 +553,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					</ListItem>
 				) : (
 					<></>
-				)}
+				)} */}
 				{/* {checkSupportPermission(supportModuleLearn) && (
 					<>
 						{tenantData && tenantData.paidServiceTypeId > 0 && (
