@@ -30,6 +30,10 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (employeeFinalRatingData && employeeFinalRatingData.length) {
+			employeeFinalRatingData[0].isShowFinalRatingField = false;
+			if (!employeeFinalRatingData[0].isShowFinalRatingField) {
+				handleFinalRatingClick({ preventDefault: () => {} }, { performanceRatingId: 0, ratingName: '' });
+			}
 			setFinalRatingList(employeeFinalRatingData);
 			//setFinalRatingScore(employeeFinalRatingData[0].finalScore);
 			//setFinalRating(employeeFinalRatingData[0].finalRating);
@@ -102,15 +106,17 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const handleFinalRatingSubmitClick = async () => {
 		try {
 			let data = {
-				finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
+				finalRatingScoreRequest: finalRatingList,
 			};
-			
+			if (showFinalRatingDropdown()) {
+				data.finalRatingScoreRequest = finalRatingList.filter((item: any) => item.finalRatingId > 0);
+			}
 			let errorList: any = {};
 			if (isFinalCommentMandatory && (finalRatingComment === '' || finalRatingComment === '<p><p>')) {
 				errorList.comment = true;
 			}
 
-			if (data && data.finalRatingScoreRequest.length === 0) {
+			if (data && data.finalRatingScoreRequest.length === 0 && showFinalRatingDropdown()) {
 				errorList.rating = true;
 			}
 			setErrorData(errorList);
@@ -142,53 +148,58 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const showFinalRatingDropdown = () => {
+		return finalRatingList && finalRatingList.length > 0 && finalRatingList[0].isShowFinalRatingField;
+	};
 	return (
 		<Box className='assessment-final-rating-area'>
 			<Box className='final-rating-head'>
 				<Typography variant='h4'>{t('finalRatingLabel')}</Typography>
 			</Box>
 			<Box className='final-rating-panel light-blue-panel'>
-				<Box className='select-rating-box'>
-					<Typography>
-						<FinalRatingIcon2 />
-						{t('ratingLabel')}
-						<i style={{ color: 'red' }}>*</i>
-					</Typography>
-					<Box className='final-rating-select-box'>
-						<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
-							<OKRButton
-								disabled={formDisabled}
-								className={`dropdown-button button-placeholder ${errorData?.rating && 'error'}`}
-								text={selectedRating?.ratingName || '- Select -'}
-								icon={<BottomArrowIcon />}
-								handleClick={() => handleRatingDropdown()}
-							></OKRButton>
-							{openFinalRating && (
-								<ClickAwayListener onClickAway={handleRatingClickAway}>
-									<Box className='ques-type-dropdown'>
-										<List component='div' disablePadding>
-											{okrMasterData?.performanceRatings && okrMasterData.performanceRatings?.length ? (
-												okrMasterData?.performanceRatings.map((rating: any) => (
-													<ListItem
-														component='div'
-														className={
-															rating?.performanceRatingId === selectedRating?.performanceRatingId ? 'active' : ''
-														}
-														onClick={(e) => handleFinalRatingClick(e, rating)}
-													>
-														<Typography>{rating?.ratingName || ''}</Typography>
-													</ListItem>
-												))
-											) : (
-												<></>
-											)}
-										</List>
-									</Box>
-								</ClickAwayListener>
-							)}
+				{showFinalRatingDropdown() && (
+					<Box className='select-rating-box'>
+						<Typography>
+							<FinalRatingIcon2 />
+							{t('ratingLabel')}
+							<i style={{ color: 'red' }}>*</i>
+						</Typography>
+						<Box className='final-rating-select-box'>
+							<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
+								<OKRButton
+									disabled={formDisabled}
+									className={`dropdown-button button-placeholder ${errorData?.rating && 'error'}`}
+									text={selectedRating?.ratingName || '- Select -'}
+									icon={<BottomArrowIcon />}
+									handleClick={() => handleRatingDropdown()}
+								></OKRButton>
+								{openFinalRating && (
+									<ClickAwayListener onClickAway={handleRatingClickAway}>
+										<Box className='ques-type-dropdown'>
+											<List component='div' disablePadding>
+												{okrMasterData?.performanceRatings && okrMasterData.performanceRatings?.length ? (
+													okrMasterData?.performanceRatings.map((rating: any) => (
+														<ListItem
+															component='div'
+															className={
+																rating?.performanceRatingId === selectedRating?.performanceRatingId ? 'active' : ''
+															}
+															onClick={(e) => handleFinalRatingClick(e, rating)}
+														>
+															<Typography>{rating?.ratingName || ''}</Typography>
+														</ListItem>
+													))
+												) : (
+													<></>
+												)}
+											</List>
+										</Box>
+									</ClickAwayListener>
+								)}
+							</Box>
 						</Box>
 					</Box>
-				</Box>
+				)}
 				<Box className='final-rating-comment-box'>
 					<Typography>
 						<CommentIcon />
@@ -218,7 +229,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 										setIsFormEdited(true);
 									}}
 								/>
-								{/*errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>*/}
+								{errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>}
 							</>
 						)}
 					</Box>
@@ -231,7 +242,10 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 				{!formDisabled && (
 					<Box className='final-rating-action'>
 						<OKRButton
-							disabled={errorData.rating === true || (isFinalCommentMandatory && errorData.comment === true)}
+							/*disabled={
+								(showFinalRatingDropdown() && errorData.rating === true) ||
+								(isFinalCommentMandatory && errorData.comment === true)
+							}*/
 							className={'btn-primary'}
 							id={'btn-submit'}
 							text={t('Submit')}
