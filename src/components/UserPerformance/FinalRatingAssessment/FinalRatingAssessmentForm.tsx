@@ -154,7 +154,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	return (
 		<Box className='assessment-final-rating-area'>
 			<Box className='final-rating-head'>
-				<Typography variant='h4'>{t('finalRatingLabel')}</Typography>
+				<Typography variant='h4'>{t('finalRating')}</Typography>
 			</Box>
 			<Box className='final-rating-panel light-blue-panel'>
 				{showFinalRatingDropdown() && (
@@ -203,7 +203,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 				<Box className='final-rating-comment-box'>
 					<Typography>
 						<CommentIcon />
-						{t('Comments')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
+						{t('reflectionOrRemarksLabel')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
 					</Typography>
 					<Box
 						className={`final-rating-comment-field editior-pane long-text preview-overlay ${
@@ -236,7 +236,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='final-rating-comment-mssg'>
 					<Typography variant='h6' className='font-weight-normal'>
-						{t('commentEditMessage')}
+						{t('reflectionOrRemarksEditMessage')}
 					</Typography>
 				</Box>
 				{!formDisabled && (
