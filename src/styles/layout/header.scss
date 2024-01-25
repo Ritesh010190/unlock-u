@@ -1659,25 +1659,24 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 }
 
-.left-menu-bottom {
+
+.whats-new-status {
 	position: relative;
 
 	.dot-bubble {
 		position: absolute;
 		top: 10px;
-		right: 6px;
+		right: 5px;
 	}
 
-	.user-tab {
-		.MuiAvatar-root {
-			width: 40px;
-			height: 40px;
-		}
+	.MuiAvatar-root {
+		width: 40px;
+		height: 40px;
 	}
-
 }
 
-.no-admin-settings {
+
+.no-admin-settings, .profile-inner-wrapper {
 	.user-info {
 		@include align-items(center);
 

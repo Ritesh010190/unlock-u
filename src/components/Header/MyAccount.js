@@ -56,7 +56,7 @@ function SimpleDialog(props) {
 	}, [aboutUsDetails]);
 
 
-	
+
 
 	return (
 		<Dialog
@@ -180,7 +180,7 @@ export default function MyAccount(props) {
 
 	return (
 		<>
-			<Box className='user-tab'>
+			<Box className='user-tab whats-new-status'>
 				<Tooltip
 					title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
 					arrow
@@ -205,6 +205,12 @@ export default function MyAccount(props) {
 						)}
 					</IconButton>
 				</Tooltip>
+
+				{userVersion?.isRead ? (
+					<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+				) : (
+					<></>
+				)}
 			</Box>
 			{open && (
 				<ClickAwayListener
@@ -239,12 +245,9 @@ export default function MyAccount(props) {
 			)}
 
 
+
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
-			{userVersion?.isRead ? (
-				<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-			) : (
-				<></>
-			)}
+
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 		</>
 	);
