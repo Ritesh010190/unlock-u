@@ -1134,7 +1134,7 @@
 	"rewardsLabel": "Recognize",
 	"learnLabel": "Learn",
 	"reportsLabel": "Reports",
-	"productFaqLabel": "Product FAQ's",
+	"productFaqLabel": "Product FAQ",
 	"helpSupportLabel": "Help & Support",
 	"myAssessment": "My Assessment",
 	"myTeamsAssessment": "My Teams Assessment",
@@ -1886,7 +1886,6 @@
 	"noFeedbackMsg2":"No feedback given to you given by you or for your review yet.",
 	"allNominations":"All Nominations",
 	"pastFeedbackDate": "You've input past dates in the timeframe. Do you still want to proceed?",
-	"generateOkrMessage":"Please fill in respective criteria and click on 'Generate OKRs' button.",
 	"pipEmailSettingsLabel":"Email content configuration on PIP creation (Email for Nominee)",
 	"rightsSettingsLabel":"Rights settings",
 	"pipResolutionSettingsLabel":"Resolution settings",
@@ -1896,5 +1895,8 @@
 	"allowReviewersToGetRightsPip":"Allow reviewers to get all rights like initiators of a PIP",
 	"allowNomineeReportingManagerPip":"Allow Nominee's reporting managers's to view all PIPs raised for the DR's even if he/she is not initiator or reviewer",
 	"allowReviewersToGetRightsFeedback":"Allow reviewers to get all rights like initiators of a Feedback",
-	"allowNomineeReportingManagerFeedback":"Allow Nominee's reporting managers's to view all Feedback's raised for the DR's even if he/she is not initiator or reviewer"
+	"allowNomineeReportingManagerFeedback":"Allow Nominee's reporting managers's to view all Feedback's raised for the DR's even if he/she is not initiator or reviewer",
+	"generateOkrMessage":"Please fill in respective criteria and click on 'Generate OKR' button.",
+	"searchText": "Search",
+	"skillLabel": "Skill"
 }
