@@ -542,7 +542,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{/* {checkSupportPermission(supportModuleLearn) ? (
+				{/* 	{checkSupportPermission(supportModuleLearn) ? (
 					<ListItem>
 						<OKRButton
 							icon={<LearnLinkIcon />}

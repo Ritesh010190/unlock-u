@@ -362,14 +362,26 @@ export const PerformanceFeedback = (props: any) => {
 				if (payload.visibleFeedbackIndex !== 2) {
 					setPerformanceImprovementList(entityList || []);
 					entityListCount = entityList.length;
+					hasData = hasData || entityList?.length > 0;
+					setMyPagingInfo(pageInfo);
 				} else {
 					setPerformanceImprovementList([]);
+					setMyPagingInfo({
+						pageIndex: 1,
+						pageSize: 3,
+						totalPages: 0,
+						totalRecords: 0,
+					});
 				}
-				setMyPagingInfo(pageInfo);
-				hasData = hasData || entityList?.length > 0;
 			} else {
 				setPerformanceImprovementList([]);
 				loaded = false;
+				setMyPagingInfo({
+					pageIndex: 1,
+					pageSize: 3,
+					totalPages: 0,
+					totalRecords: 0,
+				});
 			}
 			if (otherResp.value && otherResp.value?.status === 200) {
 				const { entityList, pageInfo } = otherResp.value?.data || {};
@@ -535,6 +547,7 @@ export const PerformanceFeedback = (props: any) => {
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					backClicked(feedbackFormType);
 					showMsg('success', `Feedback deleted successfully`);
+					dispatch(reloadFeedbackList(true));
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : [];
@@ -635,6 +648,7 @@ export const PerformanceFeedback = (props: any) => {
 									maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
 									defaultLocalSettings={defaultFinalSettings}
 									pipFiltersList={feedbackFiltersList}
+									type={'feedback'}
 								/>
 							) : (
 								<></>
