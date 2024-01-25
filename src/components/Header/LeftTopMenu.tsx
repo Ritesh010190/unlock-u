@@ -71,7 +71,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { pipAlert, feedbackAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
 	const userDetail = getUserDetails();
 	const [menuOpen, setMenuOpen] = React.useState('');
-	const [isHovered, setIsHovered] = useState(false);
+	const [isHovered, setIsHovered] = useState<boolean>(false);
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string, typeForSO?: any) => {
 		if (okrCreationInProgress) {
