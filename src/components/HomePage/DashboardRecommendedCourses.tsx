@@ -95,7 +95,9 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		const static_token = unlockEncryptString(UNLOCKUTOKEN);
 		const app_name = unlockEncryptString(UNLOCKAPPNAME);
 		const course_accesslink = unlockEncryptString(encodeURI(courseLink));
-		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&course_link=${course_accesslink}`;
+		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&course_link=${course_accesslink}${
+			'&okrCurrentState=' + unlockEncryptString(window.location.href)
+		}`;
 		const params: any = [];
 		const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 		params['requestParams'] = payloadToSend;
@@ -111,7 +113,9 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		const app_name = unlockEncryptString(UNLOCKAPPNAME);
 		const action = unlockEncryptString(UNLOCKACADEMYACTION);
 
-		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&action=${action}`;
+		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&action=${action}${
+			'&okrCurrentState=' + unlockEncryptString(window.location.href)
+		}`;
 		const params: any = [];
 		const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 		params['requestParams'] = payloadToSend;

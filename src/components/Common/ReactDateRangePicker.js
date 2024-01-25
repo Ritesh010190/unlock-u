@@ -98,6 +98,7 @@ export default function ReactDateRangePicker(props) {
 		futureCheckInsDisplayDate = '',
 		futureCheckInsIcon = null,
 		extraEndDate = null,
+		tooltipText = '',
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -570,7 +571,7 @@ export default function ReactDateRangePicker(props) {
 				isDateRangeTextFieldVisible && (
 					<>
 						{type === 'PipDateRange' ? (
-							<Tooltip title={t('PipListDateRangeText')} arrow>
+							<Tooltip title={tooltipText ? tooltipText : t('PipListDateRangeText')} arrow>
 								<input
 									id='date-range-inputfield'
 									placeholder={placeholderText ? placeholderText : ''}
