@@ -13,7 +13,8 @@ import AlertDialog from '../../../Common/Dialog';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { CloneIcon2, DeleteIcon } from '../../../../config/svg/CommonSvgIcon';
-import moment from 'moment';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const ReviewDates = (props: any) => {
 	const {
@@ -34,6 +35,7 @@ export const ReviewDates = (props: any) => {
 	} = props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
+	const moment = extendMoment(Moment);
 	const reviewChangeMessage =
 		'You are editing a past review date or reviewers list. If review comments are added, the same will still show with the dates/reviewers replaced';
 
@@ -163,10 +165,15 @@ export const ReviewDates = (props: any) => {
 				setTimeout(() => {
 					const { range, start, reviewDetail, indexVal } = modalProps?.details || {};
 					if (pipFormDetails?.timeframeStartDate && pipFormDetails?.timeframeEndDate) {
-						const isBetween = moment(new Date(start)).isBetween(
+						// const isBetween = moment(new Date(start)).isBetween(
+						// 	new Date(pipFormDetails?.timeframeStartDate),
+						// 	new Date(pipFormDetails?.timeframeEndDate)
+						// );
+						const range = moment().range(
 							new Date(pipFormDetails?.timeframeStartDate),
 							new Date(pipFormDetails?.timeframeEndDate)
 						);
+						const isBetween = range.contains(new Date(start));
 						const message = 'Review date falls out of the timeframe date range do you want to proceed?';
 						if (!isBetween) {
 							setModalProps({
@@ -323,10 +330,15 @@ export const ReviewDates = (props: any) => {
 																	});
 																} else {
 																	if (pipFormDetails?.timeframeStartDate && pipFormDetails?.timeframeEndDate) {
-																		const isBetween = moment(new Date(start)).isBetween(
+																		// const isBetween = moment(new Date(start)).isBetween(
+																		// 	new Date(pipFormDetails?.timeframeStartDate),
+																		// 	new Date(pipFormDetails?.timeframeEndDate)
+																		// );
+																		const range1 = moment().range(
 																			new Date(pipFormDetails?.timeframeStartDate),
 																			new Date(pipFormDetails?.timeframeEndDate)
 																		);
+																		const isBetween = range1.contains(new Date(start));
 																		const message =
 																			'Review date falls out of the timeframe date range do you want to proceed?';
 																		if (!isBetween) {

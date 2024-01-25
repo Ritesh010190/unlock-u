@@ -181,6 +181,8 @@ export const PipDetails = (props: any) => {
 					setReportingToOptions([]);
 					setEmptyRecords({ ...emptyRecords, reportingTo: true });
 				}
+			} else {
+				setEmptyRecords({ ...emptyRecords, reportingTo: true });
 			}
 		}
 	};
@@ -240,15 +242,15 @@ export const PipDetails = (props: any) => {
 				if (pipFormDetails?.feedbackIds?.length) {
 					setModalProps({ open: false, type: '', message: '', details: null });
 					updatePipFormDetails('nomineeId', modalProps?.details);
-					setTimeout(() => {
-						setModalFeedbackProps({
-							open: true,
-							type: 'NomineeFeedbackList',
-							message: 'The Feedbacks linked to the old nominee have been removed.',
-							details: { empId },
-							isCancel: true,
-						});
-					}, 1500);
+					// setTimeout(() => {
+					setModalFeedbackProps({
+						open: true,
+						type: 'NomineeFeedbackList',
+						message: 'The Feedbacks linked to the old nominee have been removed.',
+						details: { empId },
+						isCancel: true,
+					});
+					// }, 1500);
 				} else {
 					setModalProps({ open: false, type: '', message: '', details: null });
 					await getNomineeFeedbackList(empId);
@@ -271,6 +273,8 @@ export const PipDetails = (props: any) => {
 				setLoader(false);
 				if (isExist) {
 					if (pipFormDetails?.feedbackIds?.length) {
+						await getNomineeFeedbackList(empId);
+						updatePipFormDetails('nomineeId', value);
 						setModalFeedbackProps({
 							open: true,
 							type: 'NomineeFeedbackList',
@@ -278,8 +282,6 @@ export const PipDetails = (props: any) => {
 							details: null,
 							isCancel: true,
 						});
-						await getNomineeFeedbackList(empId);
-						updatePipFormDetails('nomineeId', value);
 					} else {
 						await getNomineeFeedbackList(empId);
 						updatePipFormDetails('nomineeId', value);
