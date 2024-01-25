@@ -1873,6 +1873,7 @@
 	"totalComments":"Total comments",
 	"attachedFiles":"Attached files",
 	"PipListDateRangeText":"View plans where timeline falls in the selected date range",
+	"FeedbackListDateRangeText":"View feedbacks created in the selected date range.",
 	"noRecordPip":"No records match the selected criteria. You may want to try any other criteria to view data.",
 	"pipNoTitleAdded": "(No title added)",
 	"pipNoTimeframeSet":"(No timeline set)",

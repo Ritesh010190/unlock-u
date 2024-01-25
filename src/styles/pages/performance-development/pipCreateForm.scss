@@ -11,6 +11,19 @@
 		.pip-header-right {
 			@include flex;
 			@include align-items(center);
+			.user-menu-btn {
+				width: 24px;
+				height: 24px;
+				@include border-radius(100%);
+				svg {
+					width: 14px;
+					height: 14px;
+					min-width: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
 		}
 		.back-to-main {
 			padding-bottom: 0;
