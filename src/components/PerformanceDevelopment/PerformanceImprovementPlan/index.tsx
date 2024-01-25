@@ -45,7 +45,15 @@ import { setPipFiltersList } from '../../../action/performanceImprovementPlan';
 import { pipFiltersLabels } from '../../../config/constant';
 
 export const PerformanceImprovementPlan = (props: any) => {
-	const { loader, setLoader, feedbackDetailsForPip, setFeedbackDetailsForPip } = props;
+	const {
+		loader,
+		setLoader,
+		feedbackDetailsForPip,
+		setFeedbackDetailsForPip,
+		goBackToFeedback,
+		setGoBackToFeedback,
+		goBackToFeedbackDetails,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
@@ -300,14 +308,17 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 		setExpanded(updatedExpanded);
 	};
-	const updatePipFormDetails = (keyName: string, value: any) => {
+	const updatePipFormDetails = (keyName: string, value: any, fromFeedback = false) => {
 		try {
 			if (keyName === 'nomineeId') {
-				const nomineeDetails = {
+				let nomineeDetails: any = {
 					nomineeId: value ? value[0]?.employeeId : Enums.ZERO,
 					nomineeInfo: value || null,
 					nomineeError: '',
 				};
+				if (fromFeedback) {
+					nomineeDetails = { ...nomineeDetails, feedbackIds: [] };
+				}
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, ...nomineeDetails });
 			} else if (keyName === 'timeFrameDates') {
@@ -764,8 +775,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 			} else if (modalProps?.type === 'NomineeSearch') {
 				handleSavePIPFormAPICall(Enums.TWO, modalProps?.details);
 			}
+			setModalProps({ open: false, event: null, message: '' });
+		} else {
+			if (modalProps?.type === 'NomineeSearchDirect') {
+				setModalProps({ open: false, type: '', message: '', details: null });
+				updatePipFormDetails('nomineeId', null, true);
+			}
 		}
-		setModalProps({ open: false, event: null, message: '' });
 	};
 	const handleCreatePIPClick = (e: any) => {
 		setAllTaskList([]);
@@ -778,7 +794,10 @@ export const PerformanceImprovementPlan = (props: any) => {
 			pipItem: null,
 		});
 	};
-	const handleBackToListClick = (formType: string) => {
+	const handleBackToListClick = (formType: string, clickType = '') => {
+		if (goBackToFeedback && clickType === 'onBackClick') {
+			goBackToFeedbackDetails(goBackToFeedback);
+		}
 		setIsExtendTimeFrameClicked(false);
 		setFinalFilterCondition(defaultFinalSettings);
 		setPIPFormDetails(defaultPIPFormDetails);
@@ -791,6 +810,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			open: false,
 			pipItem: null,
 		});
+		setGoBackToFeedback(null);
 	};
 	const pageSize = 3;
 	const [searchValue, setSearchValue] = useState('');
@@ -1351,6 +1371,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 					setFeedbackDetailsForPip(null);
 					setLoader(false);
 				}
+				setTimeout(() => {
+					checkEmployeePIPCreatedOrNot(feedbackDetails?.nomineeDetails?.employeeId || Enums.ZERO);
+				}, 1000);
 			} else {
 				setFeedbackDetailsForPip(null);
 				showMsg('error', 'Some error occurred');
@@ -1359,6 +1382,25 @@ export const PerformanceImprovementPlan = (props: any) => {
 			console.error(error);
 			showMsg('error', 'Some error occurred');
 			setFeedbackDetailsForPip(null);
+			setLoader(false);
+		}
+	};
+	const checkEmployeePIPCreatedOrNot = async (empId: any) => {
+		try {
+			const { isExist, message } = await checkPipNomineeExistApiCall(empId);
+			setLoader(false);
+			if (!isExist) {
+				setTimeout(() => {
+					setModalProps({
+						open: true,
+						type: 'NomineeSearchDirect',
+						message: message,
+						details: null,
+					});
+				}, 1000);
+			}
+		} catch (error) {
+			console.error(error);
 			setLoader(false);
 		}
 	};
@@ -1385,7 +1427,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 								<Box className='pip-header-left'>
 									<Box className='back-to-main'>
 										<Typography variant='body2'>
-											<Link id='back-btn' onClick={() => handleBackToListClick('Add')}>
+											<Link id='back-btn' onClick={() => handleBackToListClick('Add', 'onBackClick')}>
 												<BackArrow /> {t('back')}
 											</Link>
 										</Typography>
@@ -1517,6 +1559,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 										setIsFormEdited={setIsFormEdited}
 										isFormCleared={isFormCleared}
 										setIsFormCleared={setIsFormCleared}
+										checkEmployeePIPCreatedOrNot={checkEmployeePIPCreatedOrNot}
 									/>
 								</div>
 							) : (

@@ -32,7 +32,18 @@ import { feedbackFiltersLabels } from '../../../config/constant';
 import AlertDialog from '../../Common/Dialog';
 
 export const PerformanceFeedback = (props: any) => {
-	const { loader, setLoader, handleCreatePIPFormOpenClick } = props;
+	const {
+		loader,
+		setLoader,
+		handleCreatePIPFormOpenClick,
+		openViewFeedbackForm,
+		setOpenViewFeedbackForm,
+		handleFeedbackItemClick,
+		openCreateFeedbackForm,
+		setOpenCreateFeedbackForm,
+		setFeedbackDetailsForPip,
+		setGoBackToFeedback,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -71,15 +82,15 @@ export const PerformanceFeedback = (props: any) => {
 		totalPages: 0,
 		totalRecords: 0,
 	});
-	const [openCreatePipForm, setOpenCreatePipForm] = useState<any>({
-		open: false,
-		feedbackFormEditDetails: null,
-		type: 'Add',
-	});
-	const [openViewFeedbackForm, setOpenViewFeedbackForm] = useState<any>({
-		open: false,
-		feedbackItem: null,
-	});
+	// const [openCreateFeedbackForm, setOpenCreateFeedbackForm] = useState<any>({
+	// 	open: false,
+	// 	feedbackFormEditDetails: null,
+	// 	type: 'Add',
+	// });
+	// const [openViewFeedbackForm, setOpenViewFeedbackForm] = useState<any>({
+	// 	open: false,
+	// 	feedbackItem: null,
+	// });
 	const [performanceImprovementList, setPerformanceImprovementList] = useState<any>(null);
 	const [visibleFeedback, setVisibleFeedback] = useState<number>(0);
 	const [performanceOthersImprovementList, setPerformanceOthersImprovementList] = useState<any>(null);
@@ -93,14 +104,12 @@ export const PerformanceFeedback = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 
-	// const [openViewFeedbackForm, setOpenViewFeedbackForm] = useState<any>({
-	// 	open: false,
-	// 	feedbackItem: null,
-	// });
 	const { reloadFeeback, feedbackImprovementData } = useSelector(
 		(state: any) => state?.performanceImprovementPlanReducer
 	);
 	useEffect(() => {
+		setFeedbackDetailsForPip(null);
+		setGoBackToFeedback(null);
 		getResolveStatusAPICall();
 		dispatch(getOkrMasterData());
 		getAllCommonFilters();
@@ -416,7 +425,7 @@ export const PerformanceFeedback = (props: any) => {
 		}
 	};
 	const handleCreateFeedbackClick = (event: any) => {
-		setOpenCreatePipForm({
+		setOpenCreateFeedbackForm({
 			open: true,
 			feedbackFormEditDetails: null,
 			type: 'Add',
@@ -437,16 +446,16 @@ export const PerformanceFeedback = (props: any) => {
 		dispatch(reloadFeedbackList(true));
 	};
 
-	const handleFeedbackItemClick = (event: any, feedbackItem: any) => {
-		try {
-			setOpenViewFeedbackForm({
-				open: true,
-				feedbackItem,
-			});
-		} catch (error) {
-			console.error(error);
-		}
-	};
+	// const handleFeedbackItemClick = (event: any, feedbackItem: any) => {
+	// 	try {
+	// 		setOpenViewFeedbackForm({
+	// 			open: true,
+	// 			feedbackItem,
+	// 		});
+	// 	} catch (error) {
+	// 		console.error(error);
+	// 	}
+	// };
 
 	const loadMoreMyRecords = async (pageIndex = 1) => {
 		try {
@@ -473,7 +482,7 @@ export const PerformanceFeedback = (props: any) => {
 			open: false,
 			feedbackItem: null,
 		});
-		setOpenCreatePipForm({
+		setOpenCreateFeedbackForm({
 			open: false,
 			feedbackFormEditDetails: null,
 			type: 'Add',
@@ -572,7 +581,7 @@ export const PerformanceFeedback = (props: any) => {
 	};
 
 	const handleEditFeedback = (event: any, feedbackItem: any, feedbackFormType: string) => {
-		setOpenCreatePipForm({
+		setOpenCreateFeedbackForm({
 			open: true,
 			feedbackFormEditDetails: feedbackItem,
 			type: 'Edit',
@@ -677,15 +686,15 @@ export const PerformanceFeedback = (props: any) => {
 				) : (
 					<></>
 				)}
-				{openCreatePipForm?.open ? (
+				{openCreateFeedbackForm?.open ? (
 					<CreateFeedback
 						{...props}
-						feedbackFormType={openCreatePipForm?.feedbackFormEditDetails ? 'Edit' : 'Add'}
+						feedbackFormType={openCreateFeedbackForm?.feedbackFormEditDetails ? 'Edit' : 'Add'}
 						loader={loader}
 						setLoader={setLoader}
-						openCreatePipForm={openCreatePipForm}
-						feedbackFormEditDetails={openCreatePipForm?.feedbackFormEditDetails || null}
-						setOpenFeedbackDrawer={setOpenCreatePipForm}
+						openCreatePipForm={openCreateFeedbackForm}
+						feedbackFormEditDetails={openCreateFeedbackForm?.feedbackFormEditDetails || null}
+						setOpenFeedbackDrawer={setOpenCreateFeedbackForm}
 						showMsg={showMsg}
 					/>
 				) : (
