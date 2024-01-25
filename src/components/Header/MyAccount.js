@@ -33,7 +33,6 @@ import { CloseIcon } from '../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import Logo from '../../images/okr-logo.svg';
 import { OKRButton } from '../Common/OKRButton';
-import { updateGetUserVersion } from '../../action/common';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -169,13 +168,6 @@ export default function MyAccount(props) {
 	const resetPFData = () => {
 		setFeedbackRedirection(false);
 		setShowPersonalFeedback('');
-	};
-
-	const handleWhatsNewOnClick = () => {
-		const showTooltip = false;
-		const requestParam = `versionId=${userVersion.versionId}&isRead=${showTooltip}`;
-		dispatch(updateGetUserVersion(requestParam, showTooltip));
-		window.open(process.env.REACT_APP_WHATS_NEW, '_blank');
 	};
 
 	return (
