@@ -1208,7 +1208,8 @@ body {
 
 .menu_divider {
 	margin: 10px 0 25px 0;
-	border: 1.2px solid $color-border-tile;
+	border: none;
+	border-top: 1.2px solid $color-border-tile;
 }
 
 li.MuiListItem-root.extra_menu.MuiListItem-gutters {
@@ -1674,4 +1675,17 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 		}
 	}
 
+}
+
+.no-admin-settings {
+	.user-info {
+		@include align-items(center);
+
+		.user-img {
+
+			.MuiAvatar-root {
+				margin-top: 0px;
+			}
+		}
+	}
 }
