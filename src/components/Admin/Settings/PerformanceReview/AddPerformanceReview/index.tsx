@@ -181,16 +181,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const visibilityFormObject = [
 		{
 			assessmentType: 1,
-			selfFormVisibilty: 1,
-			managerFormVisibilty: 1,
-			threeSixtyFormVisibilty: 1,
+			selfFormVisibilty: 2,
+			managerFormVisibilty: 2,
+			threeSixtyFormVisibilty: 2,
 			
 		},
 		{
 			assessmentType: 2,
 			selfFormVisibilty: 1,
 			managerFormVisibilty: 2,
-			threeSixtyFormVisibilty: 1,
+			threeSixtyFormVisibilty: 2,
 			
 		},
 		{
