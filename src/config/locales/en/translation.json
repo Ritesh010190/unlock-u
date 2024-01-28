@@ -1887,5 +1887,10 @@
 	"NoFeedbackMsg2":"No feedback given to you given by you or for your review yet.",
 	"allNominations":"All Nominations",
 	"pastFeedbackDate": "You've input past dates in the timeframe. Do you still want to proceed?",
-	"generateOkrMessage":"Please fill in respective criteria and click on 'Generate OKR' button."
+	"generateOkrMessage":"Please fill in respective criteria and click on 'Generate OKR' button.",
+	"showRatingField":"Show Rating field",
+	"visibilityRemarksToDr":"Visibility of remarks to DR",
+	"isRemarksMandatory":"is remarks mandatory",
+	"reflectionOrRemarksLabel":"Reflection/Remarks (Share any additional insights that support your evaluation)",
+	"reflectionOrRemarksEditMessage":"Reflection/Remarks cannot be edited, once submitted."
 }
