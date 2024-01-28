@@ -21,7 +21,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
 	const [finalRatingComment, setFinalRatingComment] = React.useState<any>('');
-	const [errorData, setErrorData] = React.useState<any>({ rating: true, comment: true });
+	const [errorData, setErrorData] = React.useState<any>({ rating: false, comment: false });
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
@@ -40,7 +40,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeFinalRatingData]);
 	useEffect(() => {
-		if (selectedUserAssessment && selectedUserAssessment.finalRatingId) {
+		if (selectedUserAssessment && selectedUserAssessment.isPerformanceCycleDone) {
 			setFinalRatingList(employeeFinalRatingData);
 			let updateData = {
 				finalRatingId: selectedUserAssessment.finalRatingId,
@@ -172,6 +172,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 									icon={<BottomArrowIcon />}
 									handleClick={() => handleRatingDropdown()}
 								></OKRButton>
+								{errorData?.rating ? <Typography className='error-text'>Please select rating type</Typography> : <></>}
 								{openFinalRating && (
 									<ClickAwayListener onClickAway={handleRatingClickAway}>
 										<Box className='ques-type-dropdown'>
