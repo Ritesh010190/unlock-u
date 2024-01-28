@@ -417,7 +417,15 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 				<Box className='show-rating-field'>
 					<FormControlLabel
 						className='show-rating-switch-btn'
-						control={<Switch name='showRatingField' />}
+						control={
+							<Switch
+								name='showRatingField'
+								checked={performanceFormData.isShowFinalRatingField}
+								onChange={(event: any) => {
+									setPerformanceFormData({ ...performanceFormData, isShowFinalRatingField: event.target.checked });
+								}}
+							/>
+						}
 						label={t('showRatingField')}
 						disabled={editableDetails?.status === Enums.THREE}
 					/>
