@@ -19,6 +19,7 @@ import {
 	TeamIcon,
 	TeamReviewIcon,
 	LearnLinkIconWhite,
+	SkillsIcon
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
@@ -70,6 +71,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { pipAlert, feedbackAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
 	const userDetail = getUserDetails();
 	const [menuOpen, setMenuOpen] = React.useState('');
+	const [isHovered, setIsHovered] = useState<boolean>(false);
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string, typeForSO?: any) => {
 		if (okrCreationInProgress) {
@@ -644,10 +646,23 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				<hr className='menu_divider' />
 
 				{checkSupportPermission(supportModuleLearn) ? (
-					<ListItem className='learn_skills'>
+					<ListItem 
+  					    className='learn_skills'
+						onMouseEnter={() => setIsHovered(true)}
+						onMouseLeave={() => setIsHovered(false)}>
 						<OKRButton
 							icon={<LearnLinkIconWhite />}
-							title={t('learnLabel')}
+							title={
+								<Box>
+								  {isHovered && (
+									<span style={{ display: 'flex', alignItems: 'center' }} className='skill-icon'>
+										{t('skillLabel')}
+									  {/* Add your icon here */}
+									  <SkillsIcon />
+									</span>
+								  )}
+								</Box>
+							  }
 							tooltipPlacement={'right'}
 							handleClick={(e) => {
 								props.handleNavigateToUnlockU(e, true);

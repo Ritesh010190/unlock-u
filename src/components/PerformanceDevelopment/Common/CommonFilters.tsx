@@ -192,7 +192,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 					numberOfCalendars={Enums.TWO}
 					selectionType={'range'}
 					selectedDateRange={selectedFilterDateRange}
-					setSelectedDateRange={setSelectedFilterDateRange}
+					setSelectedDateRange={() => {}}
 					placeholderText={t('dateRangeText')}
 				/>
 				{selectedFilterDateRange ? (
