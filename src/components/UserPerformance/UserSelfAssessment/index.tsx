@@ -180,6 +180,9 @@ export const UserSelfAssessment = (props: any) => {
 					clonedNativeEvent.initEvent('click', true, false);
 					target.dispatchEvent(clonedNativeEvent);
 				}
+			} else if (modalProps?.type === 'CompletedAlert') {
+				setLoader(true);
+				handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
 			}
 		}
 		setModalProps({ open: false, event: null, message: '' });
@@ -279,7 +282,17 @@ export const UserSelfAssessment = (props: any) => {
 			setLoader(true);
 			if (checkAssessmentFormValidation()) {
 				if (assessmentFormDetails && assessmentFormDetails?.length) {
-					handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
+					if (okrMasterData?.performanceSubmissionMessages[0]?.constantDescription) {
+						setModalProps({
+							open: true,
+							event: null,
+							type: 'CompletedAlert',
+							message: okrMasterData?.performanceSubmissionMessages[1]?.constantDescription,
+						});
+					} else {
+						setLoader(true);
+						handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
+					}
 				} else {
 					setLoader(false);
 				}
