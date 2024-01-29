@@ -158,12 +158,12 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 			<Box className='final-rating-panel light-blue-panel'>
 				{showFinalRatingDropdown() && (
 					<Box className='select-rating-box'>
-						<Typography>
+						<Box className='final-rating-label'>
 							<FinalRatingIcon2 />
 							{t('ratingLabel')}
 							<i style={{ color: 'red' }}>*</i>
-						</Typography>
-						<Box className='final-rating-select-box'>
+						</Box>
+						<Box className='final-rating-select-box helperText-bottom'>
 							<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
 								<OKRButton
 									disabled={formDisabled}
@@ -172,7 +172,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 									icon={<BottomArrowIcon />}
 									handleClick={() => handleRatingDropdown()}
 								></OKRButton>
-								{errorData?.rating ? <Typography className='error-text'>Please select rating type</Typography> : <></>}
+								{errorData?.rating ? <Typography className='error-field'>Please select rating type</Typography> : <></>}
 								{openFinalRating && (
 									<ClickAwayListener onClickAway={handleRatingClickAway}>
 										<Box className='ques-type-dropdown'>
@@ -201,12 +201,12 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 					</Box>
 				)}
 				<Box className='final-rating-comment-box'>
-					<Typography>
+					<Box className='final-rating-label'>
 						<CommentIcon />
 						{t('reflectionOrRemarksLabel')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
-					</Typography>
+					</Box>
 					<Box
-						className={`final-rating-comment-field editior-pane long-text preview-overlay ${
+						className={`final-rating-comment-field helperText-bottom editior-pane long-text preview-overlay ${
 							errorData?.comment && 'error'
 						}`}
 					>
@@ -229,7 +229,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 										setIsFormEdited(true);
 									}}
 								/>
-								{errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>}
+								{errorData?.comment ? <Typography className='error-field'>Please add comment</Typography> : <></>}
 							</>
 						)}
 					</Box>
