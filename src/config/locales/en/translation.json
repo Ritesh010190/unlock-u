@@ -1680,6 +1680,8 @@
 	"threeSixty":"360&#176;",
 	"finalRatingScore":"Final rating score",
 	"afterSelfRating":"After self rating",
+	"ManagerView":"Manager View",
+	"SelfView":"Self View",
 	"hide":"Hide",
 	"afterManagerRating":"After manager rating",
 	"afterFinalManagerRating":"After final rating by manager",
