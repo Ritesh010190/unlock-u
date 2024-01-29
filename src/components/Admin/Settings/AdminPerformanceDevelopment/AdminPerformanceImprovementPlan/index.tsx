@@ -379,7 +379,17 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='performance-development-settings'>
-				<PipEmailSettings t={t} loader={loader} performancePlanEmailConfDetails={performancePlanEmailConfDetails} />
+				{performancePlanEmailConfDetails ? (
+					<PipEmailSettings
+						t={t}
+						loader={loader}
+						setLoader={setLoader}
+						performancePlanEmailConfDetails={performancePlanEmailConfDetails}
+						showMsg={showMsg}
+					/>
+				) : (
+					<></>
+				)}
 				<PipRightsSettings
 					t={t}
 					loader={loader}

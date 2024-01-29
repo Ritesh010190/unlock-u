@@ -3,21 +3,81 @@ import { Box, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
 import CkEditor from '../../../../Common/CkEditor/CkEditor';
 import { EditIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { updatedPerformancePlanEmailConf } from '../../../../../action/adminPerformanceDevelopment';
+import { useDispatch } from 'react-redux';
+import { Enums } from '../../../../../config/enums';
 
 export const PipEmailSettings: React.FC<any> = (props: any) => {
-	const { t, loader, performancePlanEmailConfDetails } = props;
-	console.log('PipEmailSettings ===> ', performancePlanEmailConfDetails);
+	const { t, loader, setLoader, performancePlanEmailConfDetails, showMsg } = props;
+	const dispatch = useDispatch();
+
 	const [isSubjectEdited, setIsSubjectEdited] = useState<boolean>(false);
+	const [emailFormDetails, setEmailFormDetails] = useState<any>(null);
+	const [errorDetails, setErrorDetails] = useState<any>({
+		isSubjectError: '',
+		isMiddleBodyError: '',
+	});
+
+	useEffect(() => {
+		if (performancePlanEmailConfDetails) {
+			setEmailFormDetails(performancePlanEmailConfDetails);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	const handleToggleSubjectEdit = () => {
-		setIsSubjectEdited((prev) => !prev);
+		setIsSubjectEdited(true);
 	};
-	// {
-	// 	"subject": "A Performance Improvement Plan has been created for you",
-	// 	"bodyHeader": "",
-	// 	"bodyMiddle": "",
-	// 	"bodyFooter": ""
-	// }
+	const handleSubjectChange = (e: any) => {
+		const { name, value } = e?.target || {};
+		setEmailFormDetails({ ...emailFormDetails, [name]: value });
+	};
+	const handleMiddleBodyChange = (key: string, value: any) => {
+		setEmailFormDetails({ ...emailFormDetails, [key]: value });
+	};
+	const handleEmailCancelClick = () => {
+		setEmailFormDetails(performancePlanEmailConfDetails);
+		setIsSubjectEdited(false);
+	};
+	const handleEmailSubmitClick = async (e: any) => {
+		try {
+			if (!emailFormDetails?.subject || (emailFormDetails?.subject && emailFormDetails.subject.trim() !== '')) {
+				if (
+					!emailFormDetails?.bodyMiddle ||
+					(emailFormDetails?.bodyMiddle && emailFormDetails.bodyMiddle.trim() !== '')
+				) {
+					setLoader(true);
+					const requestPayload = {
+						subject: emailFormDetails?.subject,
+						bodyMiddle: emailFormDetails?.bodyMiddle,
+					};
+					const response: any = await dispatch(updatedPerformancePlanEmailConf(requestPayload));
+					if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('success', messages || `Email for nominee initiated successfully.`);
+
+						handleEmailCancelClick();
+						setLoader(false);
+					} else {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('error', messages || `Some error occurred`);
+						setLoader(false);
+					}
+				} else {
+					setErrorDetails({ isMiddleBodyError: 'Please enter email content.', isSubjectError: '' });
+				}
+			} else {
+				setErrorDetails({ isMiddleBodyError: '', isSubjectError: 'Please enter subject details.' });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<Box className='performance-development-card full-rectangular-card pip-email-settings'>
 			<Box className='pd-card-header'>
@@ -38,13 +98,16 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 							<Typography variant='h5'>Subject: </Typography>
 							<TextField
 								className='resolution-text-field'
-								placeholder={performancePlanEmailConfDetails?.subject || t('pipEmailSubjectLabel')}
+								name={'subject'}
+								placeholder={emailFormDetails?.subject || t('pipEmailSubjectLabel')}
+								onChange={handleSubjectChange}
 							/>
+							{errorDetails?.isSubjectError ? <Typography>{errorDetails?.isSubjectError || ''}</Typography> : <></>}
 						</Box>
 					) : (
 						<Box className='pip-email-subject-after-edit'>
 							<Typography variant='h5'>{`Subject: ${
-								performancePlanEmailConfDetails?.subject || 'A Performance Improvement Plan has been created for you'
+								emailFormDetails?.subject || 'A Performance Improvement Plan has been created for you'
 							}`}</Typography>
 						</Box>
 					)}
@@ -61,11 +124,11 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 
-				{performancePlanEmailConfDetails?.bodyHeader ? (
+				{emailFormDetails?.bodyHeader ? (
 					<Box className='pip-email-body-part1'>
 						<Box
 							dangerouslySetInnerHTML={{
-								__html: performancePlanEmailConfDetails?.bodyHeader || '',
+								__html: emailFormDetails?.bodyHeader || '',
 							}}
 						></Box>
 					</Box>
@@ -112,20 +175,21 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 					<CkEditor
 						placeHolderText={t('areaOfImprovementPlaceholder')}
 						showEmoticons={true}
-						value={''}
+						value={emailFormDetails?.bodyMiddle || ''}
 						handleEditorChange={(value: string) => {
-							// if (performancePlanEmailConfDetails?.bodyMiddle !== value) {
-							// updatePipFormDetails('areaOfImprovements', value || '');
-							// }
+							if (emailFormDetails?.bodyMiddle !== value) {
+								handleMiddleBodyChange('bodyMiddle', value || '');
+							}
 						}}
 					/>
+					{errorDetails?.isMiddleBodyError ? <Typography>{errorDetails?.isMiddleBodyError || ''}</Typography> : <></>}
 				</Box>
 
-				{performancePlanEmailConfDetails?.bodyMiddle ? (
+				{emailFormDetails?.bodyMiddle ? (
 					<Box className='pip-email-body-part3'>
 						<Box
 							dangerouslySetInnerHTML={{
-								__html: performancePlanEmailConfDetails?.bodyMiddle || '',
+								__html: emailFormDetails?.bodyMiddle || '',
 							}}
 						></Box>
 					</Box>
@@ -134,11 +198,11 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 				)}
 				{/* <Typography>Regards,</Typography>
 				<Typography>Team Unlock:U</Typography> */}
-				{performancePlanEmailConfDetails?.bodyFooter ? (
+				{emailFormDetails?.bodyFooter ? (
 					<Box className='pip-email-footer'>
 						<Box
 							dangerouslySetInnerHTML={{
-								__html: performancePlanEmailConfDetails?.bodyFooter || '',
+								__html: emailFormDetails?.bodyFooter || '',
 							}}
 						></Box>
 					</Box>
@@ -149,8 +213,18 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 			<Box className='pd-setting-card-actions'>
 				<Box className='pd-setting-card-actions-left'></Box>
 				<Box className='pd-setting-card-actions-right'>
-					<OKRButton className='btn-link' text={t('cancelBtn')} disabled={loader} />
-					<OKRButton className='btn-primary' text={t('saveBtn')} disabled={loader} />
+					<OKRButton
+						className='btn-link'
+						text={t('cancelBtn')}
+						disabled={loader}
+						handleClick={handleEmailCancelClick}
+					/>
+					<OKRButton
+						className='btn-primary'
+						text={t('saveBtn')}
+						disabled={loader}
+						handleClick={handleEmailSubmitClick}
+					/>
 				</Box>
 			</Box>
 		</Box>

@@ -6,6 +6,7 @@ import {
 	FEEDBACK_SETTING,
 	FEEDBACK_STATUS,
 	FEEDBACK_STATUS_ENABLE,
+	PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAIL_CONF,
 } from '../config/api-url';
 import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
 
@@ -21,7 +22,8 @@ export const updatePerformancePlanStatusEnableAPI = (data) =>
 	putRequest(PERFORMANCE_IMPROVEMENT_PLAN_STATUS_ENABLE, data);
 
 export const getPerformancePlanEmailConfAPI = (data) => getRequest(PERFORMANCE_IMPROVEMENT_PLAN_EMAIL_CONF, data);
-export const updatedPerformancePlanEmailConfAPI = (data) => postRequest(PERFORMANCE_IMPROVEMENT_PLAN_EMAIL_CONF, data);
+export const updatedPerformancePlanEmailConfAPI = (data) =>
+	postRequest(PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAIL_CONF, data);
 // ============================================================================
 // ============================================================================
 export const getFeedbackSettingAPI = (data) => getRequest(FEEDBACK_SETTING, data);
