@@ -1,9 +1,16 @@
 import {
+	deleteFeedbackStatusAPI,
 	deletePerformancePlanStatusAPI,
+	getFeedbackSettingAPI,
+	getFeedbackStatusAPI,
 	getPerformancePlanEmailConfAPI,
 	getPerformancePlanSettingAPI,
 	getPerformancePlanStatusAPI,
+	insertFeedbackStatusAPI,
 	insertPerformancePlanStatusAPI,
+	updateFeedbackSettingAPI,
+	updateFeedbackStatusAPI,
+	updateFeedbackStatusEnableAPI,
 	updatePerformancePlanSettingAPI,
 	updatePerformancePlanStatusAPI,
 	updatePerformancePlanStatusEnableAPI,
@@ -57,6 +64,45 @@ export const getPerformancePlanEmailConf = (data) => {
 export const updatedPerformancePlanEmailConf = (data) => {
 	return () => {
 		return updatedPerformancePlanEmailConfAPI(data);
+	};
+};
+// ===================================================
+// ===================================================
+export const getFeedbackSetting = (data) => {
+	return () => {
+		return getFeedbackSettingAPI(data);
+	};
+};
+export const updateFeedbackSetting = (data) => {
+	return () => {
+		return updateFeedbackSettingAPI(data);
+	};
+};
+// ===================================================
+export const getFeedbackStatus = (data) => {
+	return () => {
+		return getFeedbackStatusAPI(data);
+	};
+};
+export const insertFeedbackStatus = (data) => {
+	return () => {
+		return insertFeedbackStatusAPI(data);
+	};
+};
+export const updateFeedbackStatus = (data) => {
+	return () => {
+		return updateFeedbackStatusAPI(data);
+	};
+};
+export const deleteFeedbackStatus = (data) => {
+	return () => {
+		return deleteFeedbackStatusAPI(data);
+	};
+};
+// ===================================================
+export const updateFeedbackStatusEnable = (data) => {
+	return () => {
+		return updateFeedbackStatusEnableAPI(data);
 	};
 };
 // ===================================================
