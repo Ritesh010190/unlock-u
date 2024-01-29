@@ -28,10 +28,8 @@
 					padding: 20px;
 					background: $color-bg-form;
 					@include border-radius(6px);
-					.pip-email-pad-bottom {
-						padding-bottom: 15px;
-					}
 					.pip-email-subject-field {
+						padding-bottom: 15px;
 						@include flex;
 						@include align-items(center);
 						.resolution-text-field {
@@ -67,10 +65,26 @@
 							}
 						}
 					}
+					.pip-email-body-part1 {
+						padding-bottom: 15px;
+					}
 					.view-plan-btn {
 						margin-top: 15px;
 						margin-left: 0;
 						font-size: $font-size-base;
+					}
+					table {
+						tr {
+							td {
+								padding-left: 0 !important;
+								padding-right: 0 !important;
+								font-size: $font-size-base !important;
+								a {
+									font-size: $font-size-base !important;
+									pointer-events: none;
+								}
+							}
+						}
 					}
 				}
 			}
