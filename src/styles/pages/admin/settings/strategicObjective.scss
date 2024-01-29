@@ -265,6 +265,9 @@
 						color: $color-primary2;
 						line-height: 1;
 						border: 1px solid $color-bg-tag;
+						.MuiChip-label {
+							line-height: 1.25;
+						}
 						&.draft-chip {
 							color: $color-tags;
 							border: 1px solid $color-tags;

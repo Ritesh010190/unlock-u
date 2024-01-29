@@ -89,7 +89,7 @@ export const FeedbackResolutionSettings: React.FC<any> = (props: any) => {
 							)}
 						</ListItem>
 						<ListItem className='resolution-col2'>
-							<Box className='perspective-cat-chip'>
+							<Box className='resolution-cat-chip'>
 								<Chip label={t('defaultLabel')} />
 							</Box>
 						</ListItem>
@@ -143,7 +143,7 @@ export const FeedbackResolutionSettings: React.FC<any> = (props: any) => {
 							)}
 						</ListItem>
 						<ListItem className='resolution-col2'>
-							<Box className='perspective-cat-chip'>
+							<Box className='resolution-cat-chip'>
 								<Chip label={t('defaultLabel')} />
 							</Box>
 						</ListItem>

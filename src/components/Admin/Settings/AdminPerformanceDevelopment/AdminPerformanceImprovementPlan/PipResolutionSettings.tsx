@@ -141,7 +141,7 @@ export const PipResolutionSettings: React.FC<any> = (props: any) => {
 										)}
 									</ListItem>
 									<ListItem className='resolution-col2'>
-										<Box className='perspective-cat-chip'>
+										<Box className='resolution-cat-chip'>
 											{isDefault ? <Chip label={t('defaultLabel')} /> : <Chip label={t('Created by admin')} />}
 										</Box>
 									</ListItem>

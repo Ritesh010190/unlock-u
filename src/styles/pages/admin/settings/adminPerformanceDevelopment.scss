@@ -222,6 +222,15 @@
 						}
 					}
 				}
+				&.resolution-col2 {
+					.resolution-cat-chip {
+						.MuiChip-root {
+							.MuiChip-label {
+								line-height: 12px;
+							}
+						}
+					}
+				}
 				&.resolution-col3 {
 					.status-switch {
 						.MuiFormControlLabel-root {
