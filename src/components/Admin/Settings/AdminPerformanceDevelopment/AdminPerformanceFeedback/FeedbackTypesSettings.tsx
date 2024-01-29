@@ -95,7 +95,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 						</ListItem>
 						<ListItem className='resolution-col3'>
 							<Box className='status-switch'>
-								<FormControlLabel control={<Switch name='resolutionStatus' />} label={''} />
+								<FormControlLabel control={<Switch name='feedbackTypeStatus' />} label={''} />
 							</Box>
 						</ListItem>
 					</List>
@@ -123,10 +123,10 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 					<List component='ul'>
 						<ListItem className={`resolution-col1 ${isEditFeedbackType ? 'resolution-edit-col' : ''}`}>
 							{isCreateFeedbackType ? (
-								<TextField className='resolution-text-field' placeholder={t('addResolution')} fullWidth />
+								<TextField className='resolution-text-field' placeholder={t('addFeedbackType')} fullWidth />
 							) : isEditFeedbackType ? (
 								<>
-									<TextField className='resolution-text-field' placeholder={t('addResolution')} fullWidth />
+									<TextField className='resolution-text-field' placeholder={t('addFeedbackType')} fullWidth />
 									<Box className='edit-resolution-actions'>
 										<OKRButton
 											handleClick={(e) => cancelEditFeedbackType(e)}
@@ -157,7 +157,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 						</ListItem>
 						<ListItem className='resolution-col3'>
 							<Box className='status-switch'>
-								<FormControlLabel control={<Switch name='resolutionStatus' />} label={''} />
+								<FormControlLabel control={<Switch name='feedbackTypeStatus' />} label={''} />
 							</Box>
 						</ListItem>
 					</List>
