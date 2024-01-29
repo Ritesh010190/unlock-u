@@ -19,6 +19,7 @@ import { BottomArrowIcon, CalendarIcon } from '../../../config/svg/CommonSvgIcon
 import { GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import { getMonthDateYearTime } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
 
 export const LinkToFeedbackDropdown = (props: any) => {
 	const { selectedNomineeFeedbackList, pipFormType, pipFormDetails, handleFeedbackSelection } = props;
@@ -52,7 +53,11 @@ export const LinkToFeedbackDropdown = (props: any) => {
 			</FormLabel>
 			<Box className={`ques-type-selection custom-type-dropdown-top ${openFeedbackDropdown ? 'active' : ''}`}>
 				<Box
-					className={`dropdown-button button-placeholder ${openFeedbackDropdown ? 'active' : ''}`}
+					className={`dropdown-button button-placeholder ${openFeedbackDropdown ? 'active' : ''} ${
+						selectedNomineeFeedbackList && selectedNomineeFeedbackList?.length === Enums.ZERO
+							? 'disabled-feedback-dropdown'
+							: ''
+					}`}
 					onClick={() => handleFeedbackDropdown()}
 				>
 					<span className='dropdown-icon'>
@@ -81,6 +86,13 @@ export const LinkToFeedbackDropdown = (props: any) => {
 						<Typography className='placeholder-txt'>- Select -</Typography>
 					)}
 				</Box>
+				{selectedNomineeFeedbackList && selectedNomineeFeedbackList?.length === Enums.ZERO ? (
+					<Box className='file-des'>
+						<Typography variant='h6'>{'No feedbacks given or reviewed by you, to link'}</Typography>
+					</Box>
+				) : (
+					<></>
+				)}
 				{openFeedbackDropdown && (
 					<ClickAwayListener onClickAway={handleFeedbackClickAway}>
 						<Box className='ques-type-dropdown'>
