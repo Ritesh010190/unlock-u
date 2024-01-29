@@ -138,7 +138,7 @@ export const Align: React.FC<any> = (props: any) => {
 									fetchAsyncData={false}
 									isSingleSelection={false}
 									performSearch={() => {}}
-									closeMenuOnSelect={true}
+									closeMenuOnSelect={false}
 									labelTemplate={'onlyLabel'}
 									isMulti={false}
 									selectClassName={`dropdown-default-wrapper`}

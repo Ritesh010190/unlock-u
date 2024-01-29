@@ -56,7 +56,7 @@ body {
 							min-width: 14px;
 						}
 
-						&>* {
+						& > * {
 							@include transition-default;
 						}
 
@@ -662,7 +662,7 @@ body {
 				padding: 0;
 				@include align-items(center);
 
-				&>* {
+				& > * {
 					@include transition-default;
 				}
 
@@ -676,7 +676,7 @@ body {
 						margin-right: 0.5em;
 					}
 
-					&>* {
+					& > * {
 						@include transition-default;
 					}
 				}
@@ -844,7 +844,6 @@ body {
 					}
 
 					&.notification-btn-alert {
-
 						/*animation: pulse_animation;
 					animation-duration: 1000ms;
 					animation-iteration-count: infinite;
@@ -1133,7 +1132,7 @@ body {
 	}
 
 	ul.left-menu-links {
-		>li {
+		> li {
 			padding: 0px;
 			margin-bottom: 11px;
 			@include justify-content(center);
@@ -1234,7 +1233,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	.app-header & {
-		ul.left-menu-links>li {
+		ul.left-menu-links > li {
 			button {
 				width: 24px;
 
@@ -1261,13 +1260,13 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	overflow: hidden;
 
 	.left-sub-menu-row {
-		>h6 {
+		> h6 {
 			text-align: left;
 			padding: 0 10px 10px 10px;
 		}
 
 		&:last-child {
-			>h6 {
+			> h6 {
 				padding: 10px;
 			}
 		}
@@ -1301,7 +1300,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 			}
 
 			&.active {
-				background: $color-secondary2;
+				background: $color-bg-form;
 			}
 
 			h5 {
@@ -1409,7 +1408,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 					}
 
 					&.active {
-						background: $color-secondary2;
+						background: $color-bg-form;
 					}
 
 					&:hover {
@@ -1581,7 +1580,6 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 /**sticky bar active css start here**/
 .sticky-bar-active {
 	.okr-listing-head-right {
-
 		.add-btn,
 		.my-goal-actions {
 			display: none;
@@ -1624,14 +1622,11 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 						padding: 0;
 						height: auto;
 						width: auto;
-
-
 					}
 				}
 			}
 		}
 	}
-
 }
 
 .about-link-inner {
@@ -1641,7 +1636,6 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 				padding: 0px 8px !important;
 
 				button {
-
 					svg {
 						width: 14px;
 						height: 14px;
@@ -1659,15 +1653,12 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 }
 
 #whats-new {
-
 	.MuiBadge-anchorOriginTopRightCircular {
 		position: absolute;
 		top: -8px;
 		right: -81px;
-
 	}
 }
-
 
 .whats-new-status {
 	position: relative;
@@ -1689,14 +1680,12 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 }
 
-
 .no-admin-settings,
 .profile-inner-wrapper {
 	.user-info {
 		@include align-items(center);
 
 		.user-img {
-
 			.MuiAvatar-root {
 				margin-top: 0px;
 			}
