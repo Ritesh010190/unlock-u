@@ -4,7 +4,7 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { AddIconSvg, DeleteIcon, EditIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { CancelIcon } from '../../../../../config/svg/Action';
 
-export const FeedbackResolutionSettings: React.FC<any> = (props: any) => {
+export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 	const {
 		t,
 		isCreateResolution,
