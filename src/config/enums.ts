@@ -126,4 +126,10 @@ export enum EnumPerformanceScoreVisibilitySettings {
 	After360Rating = 4,
 	AfterFinalRatingByManager = 5,
 	AfterFinalScorePublishes = 6,
+	View = 7,
+}
+
+export enum EnumPerformanceFormVisibilitySettings {
+	Hide = 1,
+	Show = 2,
 }
