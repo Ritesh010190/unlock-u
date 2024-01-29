@@ -101,7 +101,7 @@ export const FeedbackBlock = (props: any) => {
 														<Chip className='review-chip' label={item.feedbackTypeName} />
 													</Box>
 													{item.title ? (
-														<Tooltip title={item.title} arrow placement='bottom-start' >
+														<Tooltip title={item.title} arrow classes={{ popper: 'tooltip-pipfeedbacktitle' }}>
 															<Typography variant='h4'>{item.title}</Typography>
 														</Tooltip>
 													) : (
