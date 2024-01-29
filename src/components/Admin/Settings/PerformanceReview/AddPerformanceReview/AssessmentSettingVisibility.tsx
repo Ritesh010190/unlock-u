@@ -122,6 +122,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
 											{ id: EnumPerformanceScoreVisibilitySettings.AfterSelfRating, label: t('afterSelfRating') },
+											{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
 											{
 												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
 												label: t('afterFinalManagerRating'),
@@ -223,6 +224,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										selectedValue={getValue('threeSixtyScoreVisibilty', 1)}
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+											{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
 											{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
 											{
 												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
@@ -250,6 +252,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										selectedValue={getValue('threeSixtyScoreVisibilty', 2)}
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+											{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
 											{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
 											{
 												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,

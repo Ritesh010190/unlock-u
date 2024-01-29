@@ -30,47 +30,49 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 				</Typography>
 			</Box>
 			<Box className='pip-email-content'>
-				<Box className='pip-email-pad-bottom'>
-					<Typography variant='h5'>From: Unlock</Typography>
-					<Typography variant='h5'>To: 'Nominee name'</Typography>
-					<Box className='pip-email-subject-field'>
-						{isSubjectEdited ? (
-							<Box className='pip-email-subject-in-edit'>
-								<Typography variant='h5'>Subject: </Typography>
-								<TextField
-									className='resolution-text-field'
-									placeholder={performancePlanEmailConfDetails?.subject || t('pipEmailSubjectLabel')}
-								/>
-							</Box>
-						) : (
-							<Box className='pip-email-subject-after-edit'>
-								<Typography variant='h5'>{`Subject: ${
-									performancePlanEmailConfDetails?.subject || 'A Performance Improvement Plan has been created for you'
-								}`}</Typography>
-							</Box>
-						)}
-
-						{!isSubjectEdited ? (
-							<OKRButton
-								handleClick={handleToggleSubjectEdit}
-								className='edit-btn'
-								title={t('editLabel')}
-								icon={<EditIcon />}
+				<Typography variant='h5'>From: Unlock</Typography>
+				<Typography variant='h5'>To: 'Nominee name'</Typography>
+				<Box className='pip-email-subject-field'>
+					{isSubjectEdited ? (
+						<Box className='pip-email-subject-in-edit'>
+							<Typography variant='h5'>Subject: </Typography>
+							<TextField
+								className='resolution-text-field'
+								placeholder={performancePlanEmailConfDetails?.subject || t('pipEmailSubjectLabel')}
 							/>
-						) : (
-							<></>
-						)}
-					</Box>
+						</Box>
+					) : (
+						<Box className='pip-email-subject-after-edit'>
+							<Typography variant='h5'>{`Subject: ${
+								performancePlanEmailConfDetails?.subject || 'A Performance Improvement Plan has been created for you'
+							}`}</Typography>
+						</Box>
+					)}
+
+					{!isSubjectEdited ? (
+						<OKRButton
+							handleClick={handleToggleSubjectEdit}
+							className='edit-btn'
+							title={t('editLabel')}
+							icon={<EditIcon />}
+						/>
+					) : (
+						<></>
+					)}
 				</Box>
+
 				{performancePlanEmailConfDetails?.bodyHeader ? (
-					<Box
-						dangerouslySetInnerHTML={{
-							__html: performancePlanEmailConfDetails?.bodyHeader || '',
-						}}
-					></Box>
+					<Box className='pip-email-body-part1'>
+						<Box
+							dangerouslySetInnerHTML={{
+								__html: performancePlanEmailConfDetails?.bodyHeader || '',
+							}}
+						></Box>
+					</Box>
 				) : (
 					<></>
 				)}
+
 				{/* <Box className='pip-email-pad-bottom'>
 					<Typography>Hi 'Nominee name',</Typography>
 				</Box>
@@ -106,7 +108,7 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 
 					<Typography>If dates are updated or added, you will receive separate mails accordingly.</Typography>
 				</Box> */}
-				<Box className='pip-email-pad-bottom'>
+				<Box className='pip-email-body-part2'>
 					<CkEditor
 						placeHolderText={t('areaOfImprovementPlaceholder')}
 						showEmoticons={true}
@@ -118,23 +120,28 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 						}}
 					/>
 				</Box>
+
 				{performancePlanEmailConfDetails?.bodyMiddle ? (
-					<Box
-						dangerouslySetInnerHTML={{
-							__html: performancePlanEmailConfDetails?.bodyMiddle || '',
-						}}
-					></Box>
+					<Box className='pip-email-body-part3'>
+						<Box
+							dangerouslySetInnerHTML={{
+								__html: performancePlanEmailConfDetails?.bodyMiddle || '',
+							}}
+						></Box>
+					</Box>
 				) : (
 					<></>
 				)}
-				<Typography>Regards,</Typography>
-				<Typography>Team Unlock:U</Typography>
+				{/* <Typography>Regards,</Typography>
+				<Typography>Team Unlock:U</Typography> */}
 				{performancePlanEmailConfDetails?.bodyFooter ? (
-					<Box
-						dangerouslySetInnerHTML={{
-							__html: performancePlanEmailConfDetails?.bodyFooter || '',
-						}}
-					></Box>
+					<Box className='pip-email-footer'>
+						<Box
+							dangerouslySetInnerHTML={{
+								__html: performancePlanEmailConfDetails?.bodyFooter || '',
+							}}
+						></Box>
+					</Box>
 				) : (
 					<></>
 				)}
