@@ -379,7 +379,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 					)}
 
 					{/* Help & Support Column */}
-					<Box className='user-account-setting'>
+					<Box className='user-account-setting help-support-col'>
 						<Typography variant='h6' className='account-head'>
 							Help & Support
 						</Typography>
