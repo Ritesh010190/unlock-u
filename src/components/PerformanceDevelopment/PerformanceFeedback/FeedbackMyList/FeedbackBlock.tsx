@@ -101,7 +101,9 @@ export const FeedbackBlock = (props: any) => {
 														<Chip className='review-chip' label={item.feedbackTypeName} />
 													</Box>
 													{item.title ? (
-														<Typography variant='h4'>{item.title}</Typography>
+														<Tooltip title={item.title} arrow placement='bottom-start' >
+															<Typography variant='h4'>{item.title}</Typography>
+														</Tooltip>
 													) : (
 														<Typography className='no-title' variant='h4'>
 															{t('pipNoTitleAdded')}
