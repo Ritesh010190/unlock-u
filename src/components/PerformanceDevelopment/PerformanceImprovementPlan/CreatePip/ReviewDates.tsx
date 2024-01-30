@@ -169,11 +169,11 @@ export const ReviewDates = (props: any) => {
 						// 	new Date(pipFormDetails?.timeframeStartDate),
 						// 	new Date(pipFormDetails?.timeframeEndDate)
 						// );
-						const range = moment().range(
+						const range1 = moment().range(
 							new Date(pipFormDetails?.timeframeStartDate),
 							new Date(pipFormDetails?.timeframeEndDate)
 						);
-						const isBetween = range.contains(new Date(start));
+						const isBetween = range1.contains(new Date(start));
 						const message = 'Review date falls out of the timeframe date range do you want to proceed?';
 						if (!isBetween) {
 							setModalProps({
