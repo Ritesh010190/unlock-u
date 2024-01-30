@@ -658,13 +658,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 				}
 
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-					// const { messageList } = response?.data || {};
-					// const keys = messageList ? Object.keys(messageList) : [];
-					// const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					// showMsg(
-					// 	'error',
-					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`
-					// );
 					if (status === Enums.ONE && response?.data?.entity) {
 						const pipItem: any = await getPIPViewDetails(response?.data?.entity?.performanceImprovementPlanId);
 						handleEditPip({}, pipItem, formType, false);
@@ -682,6 +675,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 						} else {
 							setNewAddedPip(null);
 						}
+
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('success', messages ? messages : `Successfully saved.`);
+
 						setPIPFormDetails(defaultPIPFormDetails);
 						setLoader(false);
 						handleBackToListClick(formType);
@@ -1600,7 +1599,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 									) : noRecords ? (
 										<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 											<Box textAlign='center' className='pad-container'>
-												
 												<Typography variant='h2'>
 													{selectedFilterDateRange &&
 													selectedFilterDateRange?.start?._d &&
