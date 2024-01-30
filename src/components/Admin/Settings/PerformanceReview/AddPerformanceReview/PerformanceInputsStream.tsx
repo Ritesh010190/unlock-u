@@ -6,11 +6,12 @@ import { CalendarIcon, CommittedIcon, FinalRatingIcon, Perform360Icon } from '..
 import { Enums } from '../../../../../config/enums';
 import { NumberFormatComponent } from '../../../../Common/NumberFormat';
 import { supportModuleAlign } from '../../../AdminConstant';
-import { checkSupportPermissionType } from '../../../../../config/utils';
+import { checkSupportPermissionType, formatDate } from '../../../../../config/utils';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { SelfReviewIcon, TeamReviewIcon, WeightIcon } from '../../../../../config/svg/CommonSvg';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import AlertDialog from '../../../../Common/Dialog';
+import moment from 'moment';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	const {
@@ -40,6 +41,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		setThreeSixtyRatingDurationError,
 		setFinalRatingDurationError,
 		finalRatingTotalError,
+		handleFinalPublishDateTo,
+		scoreVisibilityDuration,
 	} = props;
 	const { t } = useTranslation();
 	const [modalDateChanged, setModalDateChanged] = useState<any>({
@@ -82,6 +85,12 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 			setIsPerformanceFormEdited(true);
 		} else if (key === 'FinalRatingDuration') {
 			setFinalRatingDurationError(staticErrorObj);
+			if (scoreVisibilityDuration && scoreVisibilityDuration !== null) {
+				const diff = moment(new Date(formatDate(scoreVisibilityDuration))).diff(new Date(formatDate(range.start)));
+				if (diff < 0) {
+					handleFinalPublishDateTo(null);
+				}
+			}
 			setFinalRatingDuration(range);
 			setIsPerformanceFormEdited(true);
 		}

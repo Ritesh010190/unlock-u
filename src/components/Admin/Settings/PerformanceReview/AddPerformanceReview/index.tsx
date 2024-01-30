@@ -184,14 +184,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			selfFormVisibilty: 2,
 			managerFormVisibilty: 2,
 			threeSixtyFormVisibilty: 2,
-			
 		},
 		{
 			assessmentType: 2,
 			selfFormVisibilty: 1,
 			managerFormVisibilty: 2,
 			threeSixtyFormVisibilty: 2,
-			
 		},
 		{
 			assessmentType: 3,
@@ -202,7 +200,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	];
 	const [performanceVisibility, setPerformanceVisibility] = useState<any>(visibilitySettingObject);
 	const [performanceFormVisibility, setPerformanceFormVisibility] = useState<any>(visibilityFormObject);
-	
 	const [toggleCoreClick, setToggleCoreClick] = useState<boolean>(false);
 	const [assessmentError, setAssessmentError] = useState<any>({ ...staticErrorObj, errorOn: [] });
 	const [visibilityError, setVisibilityError] = useState<any>(staticErrorObj);
@@ -236,7 +233,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (editableDetails?.performanceCycleFormVisibiltySettingRequest) {
 			let performanceVisibilityCopy = [...performanceFormVisibility];
 			editableDetails?.performanceCycleFormVisibiltySettingRequest.forEach((element: any) => {
-				const indexVal = performanceFormVisibility.findIndex((rec: any) => rec?.assessmentType === element.assessmentType);
+				const indexVal = performanceFormVisibility.findIndex(
+					(rec: any) => rec?.assessmentType === element.assessmentType
+				);
 				if (indexVal !== -1) {
 					performanceVisibilityCopy[indexVal] = Object.assign({}, element);
 				}
@@ -1418,6 +1417,22 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			scoreCalculatedUponText: '',
 		});
 	};
+	const handleFinalPublishDateTo = (value: any) => {
+		setScoreVisibilityDuration(value);
+		setIsPerformanceFormEdited(true);
+		let currentIndex = -1;
+		let performanceVisibilityCopy = performanceVisibility.map((item: any, index: number) => {
+			if (item.assessmentType === 1) {
+				currentIndex = index;
+			}
+			return item;
+		});
+		if (currentIndex === -1) {
+		} else {
+			performanceVisibilityCopy[currentIndex]['finalScoreVisibleFrom'] = null;
+		}
+		setPerformanceVisibility(performanceVisibilityCopy);
+	};
 	return (
 		<>
 			<div ref={refObject}>
@@ -1612,6 +1627,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setFinalRatingDurationError={setFinalRatingDurationError}
 								setFinalRatingTotalError={setFinalRatingTotalError}
 								finalRatingTotalError={finalRatingTotalError}
+								handleFinalPublishDateTo={handleFinalPublishDateTo}
+								scoreVisibilityDuration={scoreVisibilityDuration}
 							/>
 							<Box className='setting-box-error'>
 								{isPerformanceInputStreamError() ? (
@@ -1739,7 +1756,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								scoreVisibilityDuration={scoreVisibilityDuration}
 								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
 								performanceFormVisibility={performanceFormVisibility}
-								 setPerformanceFormVisibility ={setPerformanceFormVisibility}
+								setPerformanceFormVisibility={setPerformanceFormVisibility}
 								performanceFormData={performanceFormData}
 								setVisibilityError={setVisibilityError}
 								visibilityError={visibilityError}
