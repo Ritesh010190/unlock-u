@@ -406,7 +406,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 							setLoader(true);
 							handleSavePIPFormAPICall(Enums.TWO, formType);
 						} else {
-							setLoader(false);
 							setModalProps({
 								open: true,
 								type: 'NomineeSearch',
@@ -448,9 +447,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				updatedPipFormDetails.nomineeError = '';
 			}
 
-			if (scrollToPosition === 1) {
-				scrollTo('pip_nominee_container');
-			}
+			scrollTo('pip_nominee_container');
 
 			setPIPFormDetails(updatedPipFormDetails);
 
@@ -788,7 +785,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 		});
 	};
 	const handleBackToListClick = (formType: string) => {
-		dispatch(reloadPIPList(true));
 		setIsExtendTimeFrameClicked(false);
 		setIsDraftDirectEdit(false);
 		setFinalFilterCondition(defaultFinalSettings);
@@ -1602,8 +1598,31 @@ export const PerformanceImprovementPlan = (props: any) => {
 									) : noRecords ? (
 										<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 											<Box textAlign='center' className='pad-container'>
-												<Typography variant='h2'>{t('NoPipMsg1')}</Typography>
-												<Typography>{t('NoPipMsg2')}</Typography>
+												
+												<Typography variant='h2'>
+													{selectedFilterDateRange &&
+													selectedFilterDateRange?.start?._d &&
+													selectedFilterDateRange?.end?._d
+														? t('noRecordPip')
+														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
+														? t('noRecordPip')
+														: searchValue
+														? t('noRecordPip')
+														: t('NoPipMsg1')}
+												</Typography>
+												<Typography>
+													{selectedFilterDateRange &&
+													selectedFilterDateRange?.start?._d &&
+													selectedFilterDateRange?.end?._d ? (
+														<></>
+													) : finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0 ? (
+														<></>
+													) : searchValue ? (
+														<></>
+													) : (
+														t('NoPipMsg2')
+													)}
+												</Typography>
 												<AnimatedIcon
 													className=''
 													width='516'
