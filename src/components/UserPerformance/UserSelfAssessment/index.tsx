@@ -287,7 +287,7 @@ export const UserSelfAssessment = (props: any) => {
 							open: true,
 							event: null,
 							type: 'CompletedAlert',
-							message: okrMasterData?.performanceSubmissionMessages[1]?.constantDescription,
+							message: okrMasterData?.performanceSubmissionMessages[0]?.constantDescription,
 						});
 					} else {
 						setLoader(true);
