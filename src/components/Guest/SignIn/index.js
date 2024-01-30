@@ -145,6 +145,8 @@ export default function Login(props) {
 		} else if (!auth.isAuthenticated && isSSO === 'false') {
 			props.history.push('/custom-login');
 			removeLocalStorageItem('isStorageClear');
+		} else {
+			localStorage.clear();
 		}
 	};
 

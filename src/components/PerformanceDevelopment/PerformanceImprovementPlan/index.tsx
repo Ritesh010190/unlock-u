@@ -1641,8 +1641,30 @@ export const PerformanceImprovementPlan = (props: any) => {
 									) : noRecords ? (
 										<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 											<Box textAlign='center' className='pad-container'>
-												<Typography variant='h2'>{t('NoPipMsg1')}</Typography>
-												<Typography>{t('NoPipMsg2')}</Typography>
+												<Typography variant='h2'>
+													{selectedFilterDateRange &&
+													selectedFilterDateRange?.start?._d &&
+													selectedFilterDateRange?.end?._d
+														? t('noRecordPip')
+														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
+														? t('noRecordPip')
+														: searchValue
+														? t('noRecordPip')
+														: t('NoPipMsg1')}
+												</Typography>
+												<Typography>
+													{selectedFilterDateRange &&
+													selectedFilterDateRange?.start?._d &&
+													selectedFilterDateRange?.end?._d ? (
+														<></>
+													) : finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0 ? (
+														<></>
+													) : searchValue ? (
+														<></>
+													) : (
+														t('NoPipMsg2')
+													)}
+												</Typography>
 												<AnimatedIcon
 													className=''
 													width='516'
