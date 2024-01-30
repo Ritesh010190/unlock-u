@@ -1894,5 +1894,7 @@
 	"visibilityRemarksToDr":"Visibility of remarks to DR",
 	"isRemarksMandatory":"is remarks mandatory",
 	"reflectionOrRemarksLabel":"Reflection/Remarks (Share any additional insights that support your evaluation)",
-	"reflectionOrRemarksEditMessage":"Reflection/Remarks cannot be edited, once submitted."
+	"reflectionOrRemarksEditMessage":"Reflection/Remarks cannot be edited, once submitted.",
+	"noFeedbackGivenOrReviewed":"No feedbacks given or reviewed by you, to link",
+	"linkToFeedback":"Link to Feedback"
 }
