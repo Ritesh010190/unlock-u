@@ -49,7 +49,7 @@ export const LinkToFeedbackDropdown = (props: any) => {
 		<Box className='link-feedback-dropdown'>
 			<FormLabel id='link-feedback' component='legend' className='form-label'>
 				<GiveFeedbackIcon />
-				{t('Link to Feedback')}
+				{t('linkToFeedback')}
 			</FormLabel>
 			<Box className={`ques-type-selection custom-type-dropdown-top ${openFeedbackDropdown ? 'active' : ''}`}>
 				<Box
@@ -83,12 +83,12 @@ export const LinkToFeedbackDropdown = (props: any) => {
 							)}
 						</Box>
 					) : (
-						<Typography className='placeholder-txt'>- Select -</Typography>
+						<Typography className='placeholder-txt'>{t('selectLabel')}</Typography>
 					)}
 				</Box>
 				{selectedNomineeFeedbackList && selectedNomineeFeedbackList?.length === Enums.ZERO ? (
-					<Box className='file-des'>
-						<Typography variant='h6'>{'No feedbacks given or reviewed by you, to link'}</Typography>
+					<Box className='linked-feedback-des'>
+						<Typography variant='h6'>{t('noFeedbackGivenOrReviewed')}</Typography>
 					</Box>
 				) : (
 					<></>
