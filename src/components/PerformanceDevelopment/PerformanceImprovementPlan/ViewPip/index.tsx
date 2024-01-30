@@ -478,7 +478,7 @@ export const ViewPip = (props: any) => {
 										classes={{ popper: 'timeframe-tooltip' }}
 										title={
 											<>
-												{t('Timeframe extended on:')}
+												{t('timeFrameChangedOn')}
 												<List>
 													{pipDetails?.extendTimeframes?.map((item: any, index: number) => {
 														return (
@@ -522,7 +522,7 @@ export const ViewPip = (props: any) => {
 												alt={t('globalSearchNoRecord')}
 												imagePath={animatedTag}
 											/>
-											<Chip className='grey-chip' label={t('Timeframe Changed ')} />
+											<Chip className='grey-chip' label={t('timeframeChanged')} />
 										</Box>
 									</Tooltip>
 								) : (
