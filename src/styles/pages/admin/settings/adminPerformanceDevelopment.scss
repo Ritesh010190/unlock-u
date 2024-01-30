@@ -439,6 +439,10 @@
 	}
 	/* Feedback category UI*/
 	.feedback-category-area {
+		padding-top: 10px;
+		margin-top: 10px;
+		background-color: $color-bg-form;
+		@include border-radius(6px);
 		.okr-list-panel-head,
 		.feedback-category-listing-content {
 			ul {
@@ -480,7 +484,7 @@
 			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
 			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
 			background-color: $color-bg-form;
-			border: 1.4px solid $color-border-tile;
+			border: 1.4px solid $color-bg-form;
 			@include border-radius(6px);
 			ul {
 				@include flex;
@@ -531,8 +535,6 @@
 				}
 			}
 			&:hover {
-				@include default-shadow;
-				z-index: 1;
 				li {
 					&.feedback-category-col1 {
 						.feedback-category-listing-actions {
