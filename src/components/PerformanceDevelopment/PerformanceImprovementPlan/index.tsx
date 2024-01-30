@@ -208,6 +208,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const searchUserInner = document.getElementsByClassName('search-user-inner');
 		const reviewersDetailsPopover = document.getElementsByClassName('reviewers-details-popover');
 		const customSnackbarError = document.getElementsByClassName('custom-snackbar-error');
+		const ckLinkForm = document.getElementsByClassName('ck-link-form');
 
 		if (event?.target?.download) {
 			//
@@ -226,6 +227,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!searchUserInner.length &&
 				!reviewersDetailsPopover.length &&
 				!customSnackbarError.length &&
+				!ckLinkForm.length &&
 				!requestOneOnOneDrawer?.open
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');

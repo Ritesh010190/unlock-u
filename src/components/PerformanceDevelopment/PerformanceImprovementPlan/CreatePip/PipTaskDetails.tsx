@@ -166,6 +166,10 @@ export const PipTaskDetails = (props: any) => {
 	const resetTabDetails = (resetType: boolean) => {
 		setFormDetailsTask(defaultFormDetails);
 		// setIsLaunchFormEdited(false);
+		if (pipFormType === 'View') {
+			setIsLaunchFormEdited(false);
+			setIsFormEdited(false);
+		}
 		if (resetType) {
 			setFilterDetails(staticFilterObj);
 			setPageIndex(1);
@@ -279,6 +283,7 @@ export const PipTaskDetails = (props: any) => {
 				showMsg('error', messages);
 				setLoader(false);
 			}
+			setIsFormEdited(false);
 		} catch (error) {
 			console.error(error);
 			setLoader(false);
