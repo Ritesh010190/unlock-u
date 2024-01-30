@@ -138,7 +138,7 @@ export const FeedbackBlock = (props: any) => {
 																		classes={{ popper: 'timeframe-tooltip' }}
 																		title={
 																			<>
-																				{t('Timeframe extended on:')}
+																				{t('timeFrameChangedOn')}
 																				<List>
 																					{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
 																						<>
@@ -176,9 +176,9 @@ export const FeedbackBlock = (props: any) => {
 																			className='grey-chip'
 																			label={
 																				item.timeFrameChangedCount === 1
-																					? 'Timeframe changed'
+																					? t('timeframeChanged')
 																					: item.timeFrameChangedCount > 1
-																					? 'Extended: ' + getMonthDateYearTime(item.extendTimeframeEndDate)
+																					? t('Changed: ') + getMonthDateYearTime(item.extendTimeframeEndDate)
 																					: ''
 																			}
 																		/>
