@@ -216,6 +216,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const searchUserInner = document.getElementsByClassName('search-user-inner');
 		const reviewersDetailsPopover = document.getElementsByClassName('reviewers-details-popover');
 		const customSnackbarError = document.getElementsByClassName('custom-snackbar-error');
+		const ckLinkForm = document.getElementsByClassName('ck-link-form');
 
 		if (event?.target?.download) {
 			//
@@ -234,6 +235,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!searchUserInner.length &&
 				!reviewersDetailsPopover.length &&
 				!customSnackbarError.length &&
+				!ckLinkForm.length &&
 				!requestOneOnOneDrawer?.open
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
@@ -417,6 +419,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 							setLoader(true);
 							handleSavePIPFormAPICall(Enums.TWO, formType);
 						} else {
+							setLoader(false);
 							setModalProps({
 								open: true,
 								type: 'NomineeSearch',
@@ -458,7 +461,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				updatedPipFormDetails.nomineeError = '';
 			}
 
-			scrollTo('pip_nominee_container');
+			if (scrollToPosition === 1) {
+				scrollTo('pip_nominee_container');
+			}
 
 			setPIPFormDetails(updatedPipFormDetails);
 
@@ -667,13 +672,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 				}
 
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-					// const { messageList } = response?.data || {};
-					// const keys = messageList ? Object.keys(messageList) : [];
-					// const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					// showMsg(
-					// 	'error',
-					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`
-					// );
 					if (status === Enums.ONE && response?.data?.entity) {
 						const pipItem: any = await getPIPViewDetails(response?.data?.entity?.performanceImprovementPlanId);
 						handleEditPip({}, pipItem, formType, false);
@@ -691,6 +689,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 						} else {
 							setNewAddedPip(null);
 						}
+
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('success', messages ? messages : `Successfully saved.`);
+
 						setPIPFormDetails(defaultPIPFormDetails);
 						setLoader(false);
 						handleBackToListClick(formType);
