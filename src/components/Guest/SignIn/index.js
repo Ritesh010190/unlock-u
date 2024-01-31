@@ -145,6 +145,8 @@ export default function Login(props) {
 		} else if (!auth.isAuthenticated && isSSO === 'false') {
 			props.history.push('/custom-login');
 			removeLocalStorageItem('isStorageClear');
+		} else if (!auth.isAuthenticated && !(paramState[1] || paramsCode[1]) && getLocalStorageItem('isSSO') === 'true') {
+			removeLocalStorageItem('isSSO');
 		}
 	};
 
@@ -165,6 +167,16 @@ export default function Login(props) {
 					}, 3000);
 				}
 			});
+		} else if (getLocalStorageItem('TenantData') && !getLocalStorageItem('userDetail')) {
+			removeLocalStorageItem('TenantData');
+			authenticatedTenantAPI(emailId);
+		} else if (
+			getLocalStorageItem('TenantData') &&
+			getLocalStorageItem('userDetail') &&
+			getLocalStorageItem('currentCycle')
+		) {
+			props.history.push(DASHBOARD);
+			props.updateStatus();
 		}
 	};
 
@@ -173,9 +185,8 @@ export default function Login(props) {
 		let impersonateUserDetail = getLocalStorageItem('impersonateUserDetail')
 			? JSON.parse(getDecryptString(getLocalStorageItem('impersonateUserDetail')))
 			: '';
-		impersonateUserDetail.isImpersonate ? impersonateUserAPI() : signInActionDBAPI();
-
-		props.updateStatus();
+		impersonateUserDetail && impersonateUserDetail.isImpersonate ? impersonateUserAPI() : signInActionDBAPI();
+		//props.updateStatus();
 	};
 
 	const impersonateUserAPI = () => {
