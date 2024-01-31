@@ -36,6 +36,7 @@ import {
 	PERFORM,
 	RECOGNIZE,
 	GLOBAL_Task,
+	PERFORM_DEVELOPMENT,
 } from './app-url';
 import {
 	updateRoute,
@@ -69,6 +70,8 @@ import { Perform } from '../components/Perform';
 import { Recognize } from '../components/Recognize';
 import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
+import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
+import { setPipImprovementData, setFeedbackImprovementData } from '../action/performanceImprovementPlan';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -268,6 +271,9 @@ export default function AppRoutes(props) {
 		} else if (urlType === 'perform') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'perform-development' || urlType === 'perform-feedback') {
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'recognize') {
 			let recognitionId = 0;
 			let commentDetailsId = 0;
@@ -337,6 +343,7 @@ export default function AppRoutes(props) {
 
 			const urlItem = redirectUrl.split('/');
 			const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
+			console.log(urlType);
 			if (
 				urlType === 'organization' &&
 				Boolean(userDetail) &&
@@ -405,6 +412,34 @@ export default function AppRoutes(props) {
 						store.dispatch(updateRoute(PERFORM));
 					}, 3000);
 					history.push(PERFORM);
+				} else if (urlType === 'perform-development') {
+					const pipId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					let pipData = {
+						pipId: pipId,
+						reviewerId: urlItem[2] || 0,
+						commentId: urlItem[3] || 0,
+					};
+					setTimeout(() => {
+						if (pipId) {
+							store.dispatch(setPipImprovementData(pipData));
+						}
+						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));
+					}, 3000);
+					history.push(PERFORM_DEVELOPMENT);
+				} else if (urlType === 'perform-feedback') {
+					setTimeout(() => {
+						if (urlItem[1]) {
+							store.dispatch(
+								setFeedbackImprovementData({
+									feedbackId: urlItem[1] ? parseInt(urlItem[1]) : 0,
+									commentId: urlItem[2] || 0,
+								})
+							);
+						}
+						//store.dispatch(currentDashboardTab(0));
+						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));
+					}, 3000);
+					history.push(PERFORM_DEVELOPMENT);
 				} else if (urlType === 'recognize') {
 					setTimeout(() => {
 						store.dispatch(currentDashboardTabForSO(false));
@@ -536,6 +571,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={PERFORM} exact component={UserPerformance} />
 				<PrivateRoute path={RECOGNIZE} exact component={Recognize} />
 				<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
+				<PrivateRoute path={PERFORM_DEVELOPMENT} exact component={PerformanceDevelopment} />
 			</RenderRoute>
 		</Switch>
 	);

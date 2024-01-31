@@ -116,6 +116,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		scoreCalculatedUponText: '',
 		scoreCalculatedUpon: 5,
 		isFinalCommentMandatory: false,
+		isShowFinalRatingField: false,
 	};
 	const staticData = {
 		selectedUser: [],
@@ -594,6 +595,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			scoreCalculatedUponText: cycleDetails?.scoreCalculatedUpon,
 			scoreCalculatedUpon: cycleDetails?.scoreCalculatedUpon,
 			isFinalCommentMandatory: cycleDetails?.isFinalCommentMandatory,
+			isShowFinalRatingField: cycleDetails?.isShowFinalRatingField,
 		});
 		setExcludedUseList({
 			selectedUser: cycleDetails?.excludedUsersList || [],
@@ -1054,6 +1056,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				isVisibleOnlyFinalIfFinalCompleted: performanceFormData?.isVisibleOnlyFinalIfFinalCompleted || false,
 				isVisibleThreeSixtyCompleted: performanceFormData?.isVisibleThreeSixtyCompleted || false,
 				isFinalCommentMandatory: performanceFormData.isFinalCommentMandatory || false,
+				isShowFinalRatingField: performanceFormData.isShowFinalRatingField || false,
 			};
 
 			let performanceVisibilityCopy = [...performanceVisibility];

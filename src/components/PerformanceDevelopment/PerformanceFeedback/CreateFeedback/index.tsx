@@ -1,0 +1,350 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import { Box, Typography } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { MainDrawer } from '../../../Admin/CommonComponent/MainDrawer';
+import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
+import { Enums } from '../../../../config/enums';
+import { formatFeedbackDate } from '../../../../config/utils';
+import {
+	highlightFeedbackId,
+	postFeedback,
+	putFeedback,
+	reloadDetailsPage,
+	reloadFeedbackList,
+} from '../../../../action/performanceImprovementPlan';
+import { useDispatch } from 'react-redux';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
+import AlertDialog from '../../../Common/Dialog';
+import { useSnackbar } from 'notistack';
+
+export const CreateFeedback: React.FC<any> = (props: any) => {
+	const { openCreatePipForm, setOpenFeedbackDrawer, showMsg } = props;
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [isCategoryVisible, setIsCategoryVisible] = useState<boolean>(false);
+	const [isTimeFrameVisible, setIsTimeFrameVisible] = useState<boolean>(false);
+	const [isTimeFrameRequired, setIsTimeFrameRequired] = useState<boolean>(false);
+	const [isCreateTimeframe, setIsCreateTimeframe] = useState<boolean>(true);
+	const [validationCheck, setValidationCheck] = useState<any>({});
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const moment = extendMoment(Moment);
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '', type: 1 });
+	const { enqueueSnackbar } = useSnackbar();
+	const [isSaveDisabled, setIsSaveDisabled] = useState<boolean>(false);
+
+	const defaultFeedbackFormDetails = {
+		nomineeId: Enums.ZERO,
+		title: '',
+		summary: '',
+		timeframeStartDate: '',
+		timeframeEndDate: '',
+		areaOfImprovements: '',
+		performanceImprovementPlanStatusId: Enums.ONE, // Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5
+		feedbackIds: [], // [1, 2]
+		performanceImprovementPlanReviewDates: [],
+		documents: [],
+		tasks: [],
+	};
+	const [feedbackFormDetails, setFeedbackFormDetails] = useState<any>(defaultFeedbackFormDetails);
+	useEffect(() => {
+		if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
+			let formData: any = { ...openCreatePipForm.feedbackFormEditDetails };
+			formData.timeFrame = {
+				start: openCreatePipForm.feedbackFormEditDetails.timeframeStartDate,
+				end: openCreatePipForm.feedbackFormEditDetails.timeframeEndDate,
+			};
+
+			formData.performanceImprovementPlanReviewDates = [
+				{
+					performanceImprovementPlanReviewers: openCreatePipForm.feedbackFormEditDetails.feedbackReviewerResponse.map(
+						(item: any) => {
+							return { ...item, employeeId: item.reviewerId };
+						}
+					),
+					reviewerIds: openCreatePipForm.feedbackFormEditDetails.feedbackReviewerResponse.map(
+						(item: any) => item.reviewerId
+					),
+				},
+			];
+			formData.nomineeId = openCreatePipForm.feedbackFormEditDetails.nomineeDetails
+				? openCreatePipForm.feedbackFormEditDetails.nomineeDetails?.employeeId
+				: Enums.ZERO;
+			formData.nomineeError = '';
+			formData.nomineeDetails = openCreatePipForm?.feedbackFormEditDetails?.nomineeDetails
+				? [
+						{
+							...openCreatePipForm?.feedbackFormEditDetails?.nomineeDetails,
+							label: openCreatePipForm?.feedbackFormEditDetails?.nomineeDetails.fullName,
+						},
+				  ]
+				: null;
+			formData.feedbackType = {
+				name: openCreatePipForm.feedbackFormEditDetails.feedbackType,
+				feedbackTypeId: openCreatePipForm.feedbackFormEditDetails.feedbackTypeId,
+			};
+			formData.feedbackCategory = {
+				name: openCreatePipForm.feedbackFormEditDetails.feedbackCategory,
+				feedbackCategoryId: openCreatePipForm.feedbackFormEditDetails.feedbackCategoryId,
+			};
+			if (
+				openCreatePipForm.feedbackFormEditDetails.timeframeStartDate &&
+				openCreatePipForm.feedbackFormEditDetails.timeframeEndDate
+			) {
+				const range = moment().range(
+					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate),
+					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate)
+				);
+				setSelectedDateRange(range);
+			}
+
+			if (openCreatePipForm?.feedbackFormEditDetails?.feedbackTypeResponse?.isCategoryRequired) {
+				setIsCategoryVisible(true);
+				if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse) {
+					setIsTimeFrameVisible(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeVisible);
+					setIsTimeFrameRequired(
+						openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeRequired
+					);
+					setIsCreateTimeframe(
+						openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isCreateTimeframe || false
+					);
+				}
+			}
+			setFeedbackFormDetails(formData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [openCreatePipForm]);
+	const { t } = useTranslation();
+	const handleFeedbackDrawerClose = (event: any, type: string, skipDateCheck = false) => {
+		event?.preventDefault && event.preventDefault()
+
+		if (type === 'save') {
+			let errorList: any = {};
+			let scrollToId = '';
+			if (!feedbackFormDetails.nomineeId) {
+				errorList.nomineeId = 'Search and select nominee';
+				scrollToId = 'feedback_nominee_container';
+			}
+			if (!feedbackFormDetails.feedbackType?.feedbackTypeId) {
+				errorList.feedbackType = 'Type is required';
+				if (!scrollToId) {
+					scrollToId = 'feedback_type';
+				}
+			}
+			if (!feedbackFormDetails.title) {
+				errorList.title = 'Title is required';
+				if (!scrollToId) {
+					scrollToId = 'feedback_title';
+				}
+			}
+			if (!feedbackFormDetails.feedbackCategory?.feedbackCategoryId && isCategoryVisible) {
+				errorList.feedbackCategory = 'Category is required';
+				if (!scrollToId) {
+					scrollToId = 'feedback_category';
+				}
+			}
+			if (!feedbackFormDetails.timeFrame?.start?._d && isCategoryVisible && isTimeFrameRequired) {
+				errorList.timeFrame = 'Timeframe is required';
+				if (!scrollToId) {
+					scrollToId = 'feedback_timeframe';
+				}
+			} else if (!skipDateCheck && !isCreateTimeframe && feedbackFormDetails.timeFrame?.start?._d) {
+				let todaysDate = new Date();
+				let startDate = new Date(feedbackFormDetails.timeFrame?.start?._d);
+				if (startDate < todaysDate) {
+					setModalProps({ open: true, type: 2, event: null, message: t('pastFeedbackDate') });
+					return false;
+				}
+			}
+			if (scrollToId) {
+				scrollTo(scrollToId);
+			}
+			setValidationCheck(errorList);
+			if (Object.keys(errorList).length > 0) {
+				return false;
+			}
+			let postData: any = {
+				nomineeId: feedbackFormDetails.nomineeId,
+				feedbackTypeId: feedbackFormDetails.feedbackType?.feedbackTypeId,
+				feedbackCategoryId: feedbackFormDetails.feedbackCategory?.feedbackCategoryId || 0,
+				title: feedbackFormDetails.title,
+				summary: feedbackFormDetails.summary,
+				timeframeStartDate: feedbackFormDetails?.timeFrame?.start?._d
+					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.start?._d)
+					: '',
+				timeframeEndDate: feedbackFormDetails?.timeFrame?.end?._d
+					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.end?._d)
+					: '',
+				reviewerIds: [],
+				documents: feedbackFormDetails.documents,
+			};
+			if (feedbackFormDetails?.performanceImprovementPlanReviewDates.length > 0) {
+				postData.reviewerIds = feedbackFormDetails?.performanceImprovementPlanReviewDates[0].reviewerIds;
+			}
+			if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
+				postData.feedbackId = feedbackFormDetails.feedbackId;
+			}
+			saveFeedback(postData);
+		} else {
+			if (isFormEdited === true) {
+				setModalProps({ open: true, event: null, message: t('checkinUnsavedMessage'), type: 1 });
+			} else {
+				setOpenFeedbackDrawer({
+					open: false,
+					feedbackFormEditDetails: null,
+					type: 'Add',
+				});
+			}
+		}
+	};
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			const element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 0 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 100);
+	};
+	const dispatch = useDispatch();
+	const saveFeedback = async (payload: any) => {
+		let resp: any = null;
+		setIsSaveDisabled(true)
+		if (payload.feedbackId) {
+			resp = await dispatch(putFeedback(payload));
+		} else {
+			resp = await dispatch(postFeedback(payload));
+		}
+		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+			setIsSaveDisabled(false)
+			dispatch(reloadFeedbackList(true));
+			dispatch(reloadDetailsPage(true));
+			enqueueSnackbar(resp?.data?.messageList.message, {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+			dispatch(highlightFeedbackId(resp.data.entity.feedbackId));
+
+			setOpenFeedbackDrawer({
+				open: false,
+				feedbackFormEditDetails: null,
+				type: 'Add',
+			});
+		}
+	};
+
+	const updateFeedbackFormDetails = (keyName: string, value: any) => {
+		try {
+			let errorObject: any = {};
+			if (keyName === 'feedbackType') {
+				errorObject = { feedbackType: '', feedbackCategory: '', timeFrame: '' };
+			} else if (keyName === 'feedbackCategory') {
+				errorObject = { timeFrame: '' };
+			}
+			setValidationCheck({ ...validationCheck, [keyName]: '', ...errorObject });
+			if (keyName === 'nomineeId') {
+				const nomineeDetails = {
+					nomineeId: value ? value[0]?.employeeId : Enums.ZERO,
+					nomineeDetails: value || null,
+					nomineeError: '',
+				};
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, ...nomineeDetails });
+			} else if (keyName === 'timeFrameDates') {
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, ...value, timeFrameError: '' });
+			} else if (keyName === 'feedbackIds') {
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
+			} else {
+				if (keyName !== 'performanceImprovementPlanReviewDates') {
+					if (keyName == 'timeFrame') {
+						if (value !== null) {
+							setIsFormEdited(true);
+						}
+					} else {
+						setIsFormEdited(true);
+					}
+				}
+				const errorObj =
+					keyName === 'title'
+						? { titleError: '' }
+						: keyName === 'summary'
+						? { summaryError: '' }
+						: keyName === 'areaOfImprovements'
+						? { areaOfImprovementsError: '' }
+						: {};
+				setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 1) {
+				setOpenFeedbackDrawer({
+					open: false,
+					feedbackFormEditDetails: null,
+					type: 'Add',
+				});
+			} else if (modalProps.type === 2) {
+				handleFeedbackDrawerClose({}, 'save', true);
+			}
+		}
+		setModalProps({ open: false, event: null, message: '', type: 1 });
+	};
+	return (
+		<>
+			<MainDrawer
+				open={openCreatePipForm?.open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={<Typography variant='h2'>Feedback</Typography>}
+				rightCloseBtn={false}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
+				//loader={loader}
+				saveButtonText={t('submit')}
+				children={
+					<Box className='drawer-inner-content'>
+						<CreateFeedbackDrawer
+							{...props}
+							feedbackFormDetails={feedbackFormDetails}
+							updateFeedbackFormDetails={updateFeedbackFormDetails}
+							feedbackFormType={openCreatePipForm.type}
+							isCategoryVisible={isCategoryVisible}
+							setIsCategoryVisible={setIsCategoryVisible}
+							isTimeFrameVisible={isTimeFrameVisible}
+							setIsTimeFrameVisible={setIsTimeFrameVisible}
+							setFeedbackFormDetails={setFeedbackFormDetails}
+							isTimeFrameRequired={isTimeFrameRequired}
+							setIsTimeFrameRequired={setIsTimeFrameRequired}
+							isCreateTimeframe={isCreateTimeframe}
+							setIsCreateTimeframe={setIsCreateTimeframe}
+							validationCheck={validationCheck}
+							setValidationCheck={setValidationCheck}
+							selectedDateRange={selectedDateRange}
+							setSelectedDateRange={setSelectedDateRange}
+							setIsFormEdited={setIsFormEdited}
+							showMsg={showMsg}
+						/>
+					</Box>
+				}
+				handleDrawerClose={(event: any) => handleFeedbackDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleFeedbackDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleFeedbackDrawerClose(event, 'cancel')}
+				isSaveButtonDisabled={
+					isSaveDisabled
+				}
+			/>
+
+			{modalProps?.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
+	);
+};

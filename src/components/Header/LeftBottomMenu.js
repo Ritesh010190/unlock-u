@@ -64,7 +64,7 @@ export default function LeftBottomMenu(props) {
 	return (
 		<Box>
 			<List className='left-menu-links' disablePadding>
-				<ListItem className='help-support-link'>
+				<ListItem className='help-support-link' style={{'display':'none'}}>
 					<LeftMenuItem
 						btnIcon={<SupportIcon />}
 						btnText={
@@ -149,15 +149,21 @@ export default function LeftBottomMenu(props) {
 							</List>
 						}
 					/>
+					<Typography >Help & Support</Typography>
 				</ListItem>
-				<ListItem>
-					<OKRButton
-						id='improvements-link'
-						icon={<OpinionIcon />}
-						title={t('productFeedback')}
-						tooltipPlacement={'right'}
-						handleClick={(e) => openJiraIssueCollector(e)}
-					/>
+				
+
+				<ListItem onClick={(e) => { openJiraIssueCollector(e) }} id='improvements-link'>
+					<Box className='link-txt'>
+						<OKRButton
+
+							icon={<OpinionIcon />}
+						// title={t('productFeedback')}
+						// tooltipPlacement={'right'}
+						// handleClick={(e) => openJiraIssueCollector(e)}
+						/>
+						<Typography>{t('productFeedback')}</Typography>
+					</Box>
 				</ListItem>
 			</List>
 		</Box>

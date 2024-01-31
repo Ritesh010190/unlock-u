@@ -878,7 +878,7 @@ export const TeamsAssessment = (props: any) => {
 																						onChange={(e) => onUserSelect(e, index)}
 																						key={index}
 																						disabled={
-																							user.finalRatingId > 0 ||
+																							user.isPerformanceCycleDone ||
 																							performanceCycle?.isCycleCompleted ||
 																							!teamAssessmentResponse?.myTeamsAssessment
 																								?.isManagerAssessmentPeriodOpen ||
@@ -1161,7 +1161,7 @@ export const TeamsAssessment = (props: any) => {
 																				user.isManagerAssessmentCompleted &&
 																				(user.isSelfAssessmentCompleted ||
 																					!teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible) ? (
-																					user.finalRatingId <= 0 ? (
+																					!user.isPerformanceCycleDone ? (
 																						<Box className='text-wrap-box'>
 																							{/* <Box className='btn-wrap-box '>
 																								<Typography>{user.finalScore} </Typography>
