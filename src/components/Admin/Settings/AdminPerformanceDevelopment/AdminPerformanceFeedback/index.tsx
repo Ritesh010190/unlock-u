@@ -33,9 +33,16 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 	const [isFeedbackStatusUpdated, setIsFeedbackStatusUpdated] = useState<boolean>(false);
 	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [modalFeedbackProps, setModalFeedbackProps] = useState<any>({
+		open: false,
+		details: null,
+		type: '',
+		message: '',
+		isCancel: false,
+	});
 
 	useEffect(() => {
-		renderDefaultAdminPIPData();
+		renderDefaultAdminFeedbackData();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	// ================================================
@@ -46,7 +53,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
-	const renderDefaultAdminPIPData = async () => {
+	const renderDefaultAdminFeedbackData = async () => {
 		try {
 			setLoader(true);
 			Promise.allSettled([dispatch(getFeedbackSetting()), dispatch(getFeedbackStatus())])
@@ -190,7 +197,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 					showMsg('success', messages || `Resolution settings status created successfully.`);
 
-					renderDefaultAdminPIPData();
+					renderDefaultAdminFeedbackData();
 					// setLoader(false);
 				} else {
 					const { messageList } = response?.data || {};
@@ -218,30 +225,53 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 		updatedFeedbackStatusDetails[statusItemIndex].isEditResolution = true;
 		setFeedbackStatusDetails(updatedFeedbackStatusDetails);
 	};
-	const handleStatusChange = async (e: any, statusItem: any, statusItemIndex: any) => {
+	const handleStatusChange = async (e: any, statusItem: any, statusItemIndex: any, fullList: any) => {
 		try {
 			if (statusItem?.feedbackStatusId) {
-				setLoader(true);
 				const { checked } = e?.target || {};
-				const requestParams = {
-					feedbackStatusId: statusItem?.feedbackStatusId || Enums.ZERO,
-					isEnabled: checked || false,
-				};
-				const response: any = await dispatch(updateFeedbackStatusEnable(requestParams));
-				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					showMsg('success', messages || `Resolution settings status updated successfully.`);
-
-					renderDefaultAdminPIPData();
-					// setLoader(false);
+				let isAPICall: boolean = false;
+				if (!checked) {
+					const updatedFullList = [...fullList].map((rec: any) => {
+						const data = { ...rec };
+						return data;
+					});
+					updatedFullList[statusItemIndex].isEnabled = false;
+					const activeStatusList = updatedFullList?.filter((rec: any) => rec?.isEnabled);
+					if (!activeStatusList?.length) {
+						setModalFeedbackProps({
+							open: true,
+							type: 'resolutionSettings',
+							message: 'At least 1 Resolve status needs to be active.',
+							isCancel: true,
+						});
+					} else {
+						isAPICall = true;
+					}
 				} else {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					showMsg('error', messages || `Some error occurred`);
-					setLoader(false);
+					isAPICall = true;
+				}
+				if (isAPICall) {
+					setLoader(true);
+					const requestParams = {
+						feedbackStatusId: statusItem?.feedbackStatusId || Enums.ZERO,
+						isEnabled: checked || false,
+					};
+					const response: any = await dispatch(updateFeedbackStatusEnable(requestParams));
+					if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('success', messages || `Resolution settings status updated successfully.`);
+
+						renderDefaultAdminFeedbackData();
+						// setLoader(false);
+					} else {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('error', messages || `Some error occurred`);
+						setLoader(false);
+					}
 				}
 			}
 		} catch (error) {
@@ -264,7 +294,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 					showMsg('success', messages || `Resolution settings status updated successfully.`);
 
-					renderDefaultAdminPIPData();
+					renderDefaultAdminFeedbackData();
 					// setLoader(false);
 				} else {
 					const { messageList } = response?.data || {};
@@ -303,7 +333,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 					showMsg('success', messages || `Resolution settings status deleted successfully.`);
 
-					renderDefaultAdminPIPData();
+					renderDefaultAdminFeedbackData();
 					// setLoader(false);
 				} else {
 					const { messageList } = response?.data || {};
@@ -377,6 +407,17 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		setIsEditFeedbackType(false);
 	};
+	const handleCloseFeedbackModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+		} else if (type === 2) {
+			if (modalFeedbackProps?.type === 'resolutionSettings') {
+				// renderDefaultAdminFeedbackData();
+				setModalFeedbackProps({ open: false, type: '', message: '', details: null, isCancel: false });
+			}
+		}
+	};
+
 	return (
 		<>
 			<Box className='performance-development-settings'>
@@ -432,6 +473,14 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+			{modalFeedbackProps?.open && (
+				<AlertDialog
+					message={modalFeedbackProps?.message || ''}
+					handleCloseModal={handleCloseFeedbackModal}
+					modalOpen={modalFeedbackProps.open}
+					isCancel={modalFeedbackProps.isCancel}
 				/>
 			)}
 		</>
