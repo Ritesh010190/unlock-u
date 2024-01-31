@@ -77,11 +77,13 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						if (Boolean(performancePlanStatus) && performancePlanStatus?.data?.status === Enums.STATUS_SUCCESS) {
 							const { entityList } = performancePlanStatus?.data || {};
 							let updatedPerformancePlanStatusDetails: any[] = entityList && entityList?.length ? [...entityList] : [];
-							updatedPerformancePlanStatusDetails = updatedPerformancePlanStatusDetails.map((item: any, index: any) => {
-								const data = { ...item };
-								data.historyName = data.name;
-								return data;
-							});
+							updatedPerformancePlanStatusDetails = updatedPerformancePlanStatusDetails
+								.filter((item: any) => item?.isResolvedStatus)
+								.map((item: any, index: any) => {
+									const data = { ...item };
+									data.historyName = data.name;
+									return data;
+								});
 							setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails || []);
 						}
 						if (Boolean(performancePlanEmailConf) && performancePlanEmailConf?.data?.status === Enums.STATUS_SUCCESS) {

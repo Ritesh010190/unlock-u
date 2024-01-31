@@ -71,11 +71,13 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 						if (Boolean(performancePlanStatus) && performancePlanStatus?.data?.status === Enums.STATUS_SUCCESS) {
 							const { entityList } = performancePlanStatus?.data || {};
 							let updatedFeedbackStatusDetails: any[] = entityList && entityList?.length ? [...entityList] : [];
-							updatedFeedbackStatusDetails = updatedFeedbackStatusDetails.map((item: any, index: any) => {
-								const data = { ...item };
-								data.historyName = data.name;
-								return data;
-							});
+							updatedFeedbackStatusDetails = updatedFeedbackStatusDetails
+								.filter((item: any) => item?.isResolvedStatus)
+								.map((item: any, index: any) => {
+									const data = { ...item };
+									data.historyName = data.name;
+									return data;
+								});
 							setFeedbackStatusDetails(updatedFeedbackStatusDetails || []);
 						}
 						setLoader(false);

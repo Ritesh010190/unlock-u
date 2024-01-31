@@ -150,7 +150,7 @@ export const FeedbackResolutionSettings: React.FC<any> = (props: any) => {
 													<Switch
 														name='resolutionStatus'
 														checked={isEnabled || false}
-														disabled={isDefault || isCreateResolution}
+														disabled={isCreateResolution}
 														onChange={(e) => handleStatusChange(e, item, itemIndex)}
 													/>
 												}
