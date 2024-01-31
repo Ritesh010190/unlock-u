@@ -378,7 +378,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='performance-development-settings'>
-				{/* <FeedbackTypesSettings
+				<FeedbackTypesSettings
 					{...props}
 					t={t}
 					isCreateFeedbackType={isCreateFeedbackType}
@@ -387,7 +387,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 					isEditFeedbackType={isEditFeedbackType}
 					editFeedbackType={editFeedbackType}
 					cancelEditFeedbackType={cancelEditFeedbackType}
-				/> */}
+				/>
 				<FeedbackRightsSettings
 					t={t}
 					loader={loader}
