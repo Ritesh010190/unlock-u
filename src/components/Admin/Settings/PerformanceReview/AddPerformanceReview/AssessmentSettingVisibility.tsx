@@ -406,7 +406,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>
 								<Box className='required-field '>
-									<Typography>{t('finalRatingComment')}</Typography>
+									<Typography>{t('visibilityRemarksToDr')}</Typography>
 								</Box>
 							</ListItem>
 							{
@@ -450,10 +450,25 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 									}}
 								/>
 							}
-							label={t('isCommentsMandatory')}
-							disabled={editableDetails?.status === Enums.THREE}
+							label={t('isRemarksMandatory')}
 						/>
 					</Box>
+				</Box>
+				<Box className='show-rating-field'>
+					<FormControlLabel
+						className='show-rating-switch-btn'
+						control={
+							<Switch
+								name='showRatingField'
+								checked={performanceFormData.isShowFinalRatingField}
+								onChange={(event: any) => {
+									setPerformanceFormData({ ...performanceFormData, isShowFinalRatingField: event.target.checked });
+								}}
+							/>
+						}
+						label={t('showRatingField')}
+						disabled={editableDetails?.status === 2 || editableDetails?.status === 3}
+						/>
 				</Box>
 			</Box>
 		</>

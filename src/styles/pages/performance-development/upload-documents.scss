@@ -120,6 +120,9 @@
 					}
 				}
 			}
+			&.disabled-feedback-dropdown {
+				pointer-events: none;
+			}
 		}
 		.ques-type-dropdown {
 			top: auto;
@@ -169,5 +172,8 @@
 				}
 			}
 		}
+	}
+	.linked-feedback-des {
+		margin-top: 5px;
 	}
 }
