@@ -38,6 +38,7 @@ export const CreatePip = (props: any) => {
 		setIsFormEdited,
 		isFormCleared,
 		setIsFormCleared,
+		checkEmployeePIPCreatedOrNot,
 	} = props;
 	const { t } = useTranslation();
 
@@ -76,6 +77,7 @@ export const CreatePip = (props: any) => {
 						setIsFormEdited={setIsFormEdited}
 						isFormCleared={isFormCleared}
 						setIsFormCleared={setIsFormCleared}
+						checkEmployeePIPCreatedOrNot={checkEmployeePIPCreatedOrNot}
 					/>
 				</AccordionDetails>
 			</Accordion>

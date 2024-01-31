@@ -118,7 +118,7 @@ export const ViewFeedback = (props: any) => {
 		setAnchorEl(null);
 	};
 	const handleCreatePIPClick = (e: any, itemDetails: any) => {
-		handleCreatePIPFormOpenClick(e, itemDetails);
+		handleCreatePIPFormOpenClick(e, itemDetails, feedbackItem);
 	};
 
 	// console.log('feedbackDetails===>', feedbackDetails);
