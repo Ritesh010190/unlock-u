@@ -44,6 +44,7 @@ export const PipDetails = (props: any) => {
 		setIsFormEdited,
 		isFormCleared,
 		setIsFormCleared,
+		checkEmployeePIPCreatedOrNot,
 	} = props;
 
 	const { t } = useTranslation();
@@ -70,6 +71,12 @@ export const PipDetails = (props: any) => {
 	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
 
+	useEffect(() => {
+		if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
+			checkEmployeePIPCreatedOrNot(pipFormDetails?.nomineeId);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [pipFormType]);
 	useEffect(() => {
 		if (isExtendTimeFrameClicked) {
 			scrollTo('pip_time_frame_container');
@@ -256,9 +263,14 @@ export const PipDetails = (props: any) => {
 					await getNomineeFeedbackList(empId);
 					updatePipFormDetails('nomineeId', modalProps?.details);
 				}
+			} else if (modalProps?.type === 'NomineeSearchDirect') {
+				setModalProps({ open: false, type: '', message: '', details: null });
 			}
 		} else {
 			if (modalProps?.type === 'NomineeSearch') {
+				setModalProps({ open: false, type: '', message: '', details: null });
+				updatePipFormDetails('nomineeId', null);
+			} else if (modalProps?.type === 'NomineeSearchDirect') {
 				setModalProps({ open: false, type: '', message: '', details: null });
 				updatePipFormDetails('nomineeId', null);
 			}

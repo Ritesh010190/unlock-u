@@ -232,7 +232,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						<Typography variant='body1'>
 							{userDetail?.firstName} {userDetail?.lastName}
 						</Typography>
-						{userDetail?.designation && <Typography variant='h6'>{userDetail?.designation}</Typography>}
+						{/* {userDetail?.designation && <Typography variant='h6'>{userDetail?.designation}</Typography>} */}
 						{/* <Box className='chip-wrapper'>
 							<Chip label={`${userDetail?.roleName}`} />
 						</Box> */}
@@ -268,7 +268,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 														{...props}
 														module={'profile'}
 														customClass={'user-quick-search-type2'}
-														placeHolderText={t('searchPeopleText')}
+														placeHolderText={t('searchText')}
 														customId={'profile-user-src'}
 														onSelectedUser={onSelectedUser}
 														fetchCycleUsers={true}
@@ -379,7 +379,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 					)}
 
 					{/* Help & Support Column */}
-					<Box className='user-account-setting'>
+					<Box className='user-account-setting help-support-col'>
 						<Typography variant='h6' className='account-head'>
 							Help & Support
 						</Typography>
@@ -434,7 +434,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 
 					{/* End of Help & Support Column */}
 				</Box>
-				<Box className='okr-links'>
+				<Box className='okr-links about-link-inner'>
 					<Box className="about-links">
 						<List>
 							<ListItem>

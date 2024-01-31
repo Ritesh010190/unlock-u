@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { Box, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { PerformanceReview } from './PerformanceReview';
 import { RecognizeSettings } from './Recognize/RecognizeSettings';
@@ -12,6 +12,7 @@ import { supportModulePerform } from '../AdminConstant';
 import { StrategicObjectiveSetting } from './StrategicObjective';
 import { AlignSetting } from './AlignSetting';
 import { EngageSetting } from './EngageSetting';
+import { AdminPerformanceDevelopment } from './AdminPerformanceDevelopment';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -114,6 +115,16 @@ export const Settings: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)
+				) : (
+					<></>
+				)}
+				{currentSettingTab === 'adminPerformanceDevlopment' ? (
+					<AdminPerformanceDevelopment
+						{...props}
+						tabSelected={tabSelected}
+						handleTabChange={handleTabChange}
+						a11yProps={a11yProps}
+					/>
 				) : (
 					<></>
 				)}

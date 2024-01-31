@@ -371,7 +371,6 @@ export default function Header(props) {
 			const app_name = unlockEncryptString(UNLOCKAPPNAME);
 			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}${
 				target ? '&okrCurrentState=' + unlockEncryptString(window.location.href) : ''
-				
 			}`;
 			const params = [];
 			const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
@@ -441,12 +440,12 @@ export default function Header(props) {
 								)} */}
 									<Box className='app-logo'>
 										<Typography variant='h1'>
-											<Tooltip title={`${t('homeLabel')}`} arrow placement={'right'}>
-												<IconButton color='inherit' onClick={(e) => navigateToHomePage(e)} id='logo'>
-													<Logo />
-													<ClientLogo className='client-logo' />
-												</IconButton>
-											</Tooltip>
+											{/* <Tooltip title={`${t('dashboardLabel')}`} arrow placement={'right'}> */}
+											<IconButton color='inherit' onClick={(e) => navigateToHomePage(e)} id='logo'>
+												<Logo />
+												<ClientLogo className='client-logo' />
+											</IconButton>
+											{/* </Tooltip> */}
 										</Typography>
 									</Box>
 									<LeftTopMenu

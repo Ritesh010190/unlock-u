@@ -12,6 +12,7 @@ import {
 	Paper,
 	Tooltip,
 	Typography,
+	Badge,
 	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../Profile';
@@ -52,6 +53,9 @@ function SimpleDialog(props) {
 			entity && setAboutUsData(entity);
 		}
 	}, [aboutUsDetails]);
+
+
+
 
 	return (
 		<Dialog
@@ -115,6 +119,7 @@ export default function MyAccount(props) {
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const dispatch = useDispatch();
 	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
+	const { userVersion } = useSelector((state) => state?.commonReducer);
 
 	const openAboutUs = (e, value) => {
 		e.preventDefault();
@@ -167,7 +172,7 @@ export default function MyAccount(props) {
 
 	return (
 		<>
-			<Box className='user-tab'>
+			<Box className='user-tab whats-new-status'>
 				<Tooltip
 					title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
 					arrow
@@ -192,6 +197,12 @@ export default function MyAccount(props) {
 						)}
 					</IconButton>
 				</Tooltip>
+
+				{userVersion?.isRead ? (
+					<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+				) : (
+					<></>
+				)}
 			</Box>
 			{open && (
 				<ClickAwayListener
@@ -221,10 +232,14 @@ export default function MyAccount(props) {
 					showPersonalFeedback={showPersonalFeedback}
 					userDetail={userDetail}
 					resetPFData={resetPFData}
-					setFeedbackData={() => {}}
+					setFeedbackData={() => { }}
 				/>
 			)}
+
+
+
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
+
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 		</>
 	);

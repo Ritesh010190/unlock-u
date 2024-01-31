@@ -41,6 +41,7 @@ import { AssessmentFormRoleSettings } from './AssessmentFormRoleSettings';
 import { AssessmentSettingVisibility } from './AssessmentSettingVisibility';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { NumberFormatComponent } from '../../../../Common/NumberFormat';
+import { AssessmentFormVisibility } from './AssessmentFormVisibility';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -178,7 +179,28 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			finalScoreVisibilty: 1,
 		},
 	];
+	const visibilityFormObject = [
+		{
+			assessmentType: 1,
+			selfFormVisibilty: 2,
+			managerFormVisibilty: 2,
+			threeSixtyFormVisibilty: 2,
+		},
+		{
+			assessmentType: 2,
+			selfFormVisibilty: 1,
+			managerFormVisibilty: 2,
+			threeSixtyFormVisibilty: 2,
+		},
+		{
+			assessmentType: 3,
+			selfFormVisibilty: 1,
+			managerFormVisibilty: 1,
+			threeSixtyFormVisibilty: 2,
+		},
+	];
 	const [performanceVisibility, setPerformanceVisibility] = useState<any>(visibilitySettingObject);
+	const [performanceFormVisibility, setPerformanceFormVisibility] = useState<any>(visibilityFormObject);
 	const [toggleCoreClick, setToggleCoreClick] = useState<boolean>(false);
 	const [assessmentError, setAssessmentError] = useState<any>({ ...staticErrorObj, errorOn: [] });
 	const [visibilityError, setVisibilityError] = useState<any>(staticErrorObj);
@@ -208,6 +230,20 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	}, [editableDetails?.performanceVisibiltySettingRequest]);
 
+	useEffect(() => {
+		if (editableDetails?.performanceCycleFormVisibiltySettingRequest) {
+			let performanceVisibilityCopy = [...performanceFormVisibility];
+			editableDetails?.performanceCycleFormVisibiltySettingRequest.forEach((element: any) => {
+				const indexVal = performanceFormVisibility.findIndex(
+					(rec: any) => rec?.assessmentType === element.assessmentType
+				);
+				if (indexVal !== -1) {
+					performanceVisibilityCopy[indexVal] = Object.assign({}, element);
+				}
+			});
+			setPerformanceFormVisibility(performanceVisibilityCopy);
+		}
+	}, [editableDetails?.performanceCycleFormVisibiltySettingRequest]);
 	useEffect(() => {
 		if (editableDetails?.ratingFormType) {
 			setToggleCoreClick(editableDetails.ratingFormType === 2 ? true : false);
@@ -1039,6 +1075,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				ratingFormType: toggleCoreClick ? 2 : 1,
 				performanceRoleLinkedFormRequest: [],
 				performanceVisibiltySettingRequest: performanceVisibility, //filter
+				performanceCycleFormVisibiltySettingRequest: performanceFormVisibility,
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
 				status: statusType == 2 ? 4 : statusType,
 				isThreeSixtyEnabled: performanceFormData?.isThreeSixtyEnabled || false,
@@ -1383,6 +1420,22 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			scoreCalculatedUponText: '',
 		});
 	};
+	const handleFinalPublishDateTo = (value: any) => {
+		setScoreVisibilityDuration(value);
+		setIsPerformanceFormEdited(true);
+		let currentIndex = -1;
+		let performanceVisibilityCopy = performanceVisibility.map((item: any, index: number) => {
+			if (item.assessmentType === 1) {
+				currentIndex = index;
+			}
+			return item;
+		});
+		if (currentIndex === -1) {
+		} else {
+			performanceVisibilityCopy[currentIndex]['finalScoreVisibleFrom'] = null;
+		}
+		setPerformanceVisibility(performanceVisibilityCopy);
+	};
 	return (
 		<>
 			<div ref={refObject}>
@@ -1577,6 +1630,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setFinalRatingDurationError={setFinalRatingDurationError}
 								setFinalRatingTotalError={setFinalRatingTotalError}
 								finalRatingTotalError={finalRatingTotalError}
+								handleFinalPublishDateTo={handleFinalPublishDateTo}
+								scoreVisibilityDuration={scoreVisibilityDuration}
 							/>
 							<Box className='setting-box-error'>
 								{isPerformanceInputStreamError() ? (
@@ -1683,6 +1738,28 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
 								performanceVisibility={performanceVisibility}
 								setPerformanceVisibility={setPerformanceVisibility}
+								performanceFormData={performanceFormData}
+								setVisibilityError={setVisibilityError}
+								visibilityError={visibilityError}
+								staticErrorObj={staticErrorObj}
+								editableDetails={editableDetails}
+								setPerformanceFormData={setPerformanceFormData}
+							/>
+						</Box>
+						<Box className={`perform-card perform-input-stream assessment-visibility`}>
+							<Box className='perform-card-head'>
+								<Box>
+									<Typography>New form visibility settings</Typography>
+								</Box>
+							</Box>
+							<AssessmentFormVisibility
+								{...props}
+								finalRatingDuration={finalRatingDuration}
+								setScoreVisibilityDuration={setScoreVisibilityDuration}
+								scoreVisibilityDuration={scoreVisibilityDuration}
+								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
+								performanceFormVisibility={performanceFormVisibility}
+								setPerformanceFormVisibility={setPerformanceFormVisibility}
 								performanceFormData={performanceFormData}
 								setVisibilityError={setVisibilityError}
 								visibilityError={visibilityError}
