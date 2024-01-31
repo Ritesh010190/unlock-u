@@ -6,6 +6,8 @@ import { EditIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { updatedPerformancePlanEmailConf } from '../../../../../action/adminPerformanceDevelopment';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../../../config/enums';
+import { CancelIconSvg } from '../../../../../config/svg/CommonSvg';
+import { CancelIcon } from '../../../../../config/svg/Action';
 
 export const PipEmailSettings: React.FC<any> = (props: any) => {
 	const { t, loader, setLoader, performancePlanEmailConfDetails, showMsg } = props;
@@ -27,6 +29,9 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 
 	const handleToggleSubjectEdit = () => {
 		setIsSubjectEdited(true);
+	};
+	const handleToggleSubjectCancel = () => {
+		setIsSubjectEdited(false);
 	};
 	const handleSubjectChange = (e: any) => {
 		const { name, value } = e?.target || {};
@@ -120,7 +125,12 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 							icon={<EditIcon />}
 						/>
 					) : (
-						<></>
+						<OKRButton
+							handleClick={handleToggleSubjectCancel}
+							className='cancel-btn'
+							title={t('cancelBtn')}
+							icon={<CancelIcon />}
+						/>
 					)}
 				</Box>
 
