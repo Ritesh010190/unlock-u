@@ -214,9 +214,12 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 	const cancelCreateResolution = (e: any, statusItem: any, statusItemIndex: number) => {
 		e.preventDefault();
 		// setIsCreateResolution(false);
-		const updatedFeedbackStatusDetails: any[] =
+		let updatedFeedbackStatusDetails: any[] =
 			feedbackStatusDetails && feedbackStatusDetails?.length ? [...feedbackStatusDetails] : [];
-		updatedFeedbackStatusDetails[statusItemIndex].isCreateResolution = false;
+		updatedFeedbackStatusDetails = updatedFeedbackStatusDetails.filter(
+			(item: any, index: number) => index !== statusItemIndex
+		);
+		// updatedFeedbackStatusDetails[statusItemIndex].isCreateResolution = false;
 		setFeedbackStatusDetails(updatedFeedbackStatusDetails);
 	};
 	const editResolution = (e: any, statusItem: any, statusItemIndex: any) => {
