@@ -185,7 +185,7 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 					{errorDetails?.isMiddleBodyError ? <Typography>{errorDetails?.isMiddleBodyError || ''}</Typography> : <></>}
 				</Box>
 
-				{emailFormDetails?.bodyMiddle ? (
+				{/* {emailFormDetails?.bodyMiddle ? (
 					<Box className='pip-email-body-part3'>
 						<Box
 							dangerouslySetInnerHTML={{
@@ -195,7 +195,7 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 					</Box>
 				) : (
 					<></>
-				)}
+				)} */}
 				{/* <Typography>Regards,</Typography>
 				<Typography>Team Unlock:U</Typography> */}
 				{emailFormDetails?.bodyFooter ? (
