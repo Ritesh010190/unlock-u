@@ -283,7 +283,6 @@ export const UserSelfAssessment = (props: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			setLoader(true);
 			if (checkAssessmentFormValidation()) {
 				if (assessmentFormDetails && assessmentFormDetails?.length) {
 					if (okrMasterData?.performanceSubmissionMessages[0]?.constantDescription) {
