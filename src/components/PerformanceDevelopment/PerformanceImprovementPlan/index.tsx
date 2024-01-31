@@ -408,6 +408,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 							setLoader(true);
 							handleSavePIPFormAPICall(Enums.TWO, formType);
 						} else {
+							setLoader(false);
 							setModalProps({
 								open: true,
 								type: 'NomineeSearch',
@@ -449,7 +450,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				updatedPipFormDetails.nomineeError = '';
 			}
 
-			scrollTo('pip_nominee_container');
+			if (scrollToPosition === 1) {
+				scrollTo('pip_nominee_container');
+			}
 
 			setPIPFormDetails(updatedPipFormDetails);
 
@@ -786,6 +789,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		});
 	};
 	const handleBackToListClick = (formType: string) => {
+		dispatch(reloadPIPList(true));
 		setIsExtendTimeFrameClicked(false);
 		setIsDraftDirectEdit(false);
 		setFinalFilterCondition(defaultFinalSettings);
