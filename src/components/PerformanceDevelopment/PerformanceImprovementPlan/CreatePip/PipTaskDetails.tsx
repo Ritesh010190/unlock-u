@@ -221,7 +221,7 @@ export const PipTaskDetails = (props: any) => {
 
 	const getRecentSearchesList = () => {
 		try {
-			getRecentAssigneeList(`goalKeyId=${Enums.ZERO}`);
+			// getRecentAssigneeList(`goalKeyId=${Enums.ZERO}`);
 		} catch (error) {
 			console.error(error);
 		}
