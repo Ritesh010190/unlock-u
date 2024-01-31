@@ -21,6 +21,7 @@ import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
 import { FinalRatingAssessmentForm } from '../FinalRatingAssessment/FinalRatingAssessmentForm';
 import { NoPerformanceRecord } from '../NoPerformanceRecord';
+import { getOkrMasterData } from '../../../action/myGoal';
 
 export const UserSelfAssessment = (props: any) => {
 	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader, handleOneOnOneClick } = props;
@@ -79,6 +80,9 @@ export const UserSelfAssessment = (props: any) => {
 	useEffect(() => {
 		if (!questionTypeMasterData) {
 			dispatch(getQuestionTypeMasterData());
+		}
+		if (!Boolean(okrMasterData)) {
+			dispatch(getOkrMasterData());
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
