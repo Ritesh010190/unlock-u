@@ -30,6 +30,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const moment = extendMoment(Moment);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '', type: 1 });
 	const { enqueueSnackbar } = useSnackbar();
+	const [isSaveDisabled, setIsSaveDisabled] = useState<boolean>(false);
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -196,7 +197,6 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		}
 	};
 	const scrollTo = (elementId: string) => {
-		console.log('elementId', elementId);
 		setTimeout(function () {
 			const element = document.getElementById(elementId);
 			let topPos = element?.offsetTop;
@@ -209,12 +209,14 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const saveFeedback = async (payload: any) => {
 		let resp: any = null;
+		setIsSaveDisabled(true)
 		if (payload.feedbackId) {
 			resp = await dispatch(putFeedback(payload));
 		} else {
 			resp = await dispatch(postFeedback(payload));
 		}
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+			setIsSaveDisabled(false)
 			dispatch(reloadFeedbackList(true));
 			dispatch(reloadDetailsPage(true));
 			enqueueSnackbar(resp?.data?.messageList.message, {
@@ -331,6 +333,9 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				handleDrawerClose={(event: any) => handleFeedbackDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleFeedbackDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleFeedbackDrawerClose(event, 'cancel')}
+				isSaveButtonDisabled={
+					isSaveDisabled
+				}
 			/>
 
 			{modalProps?.open && (

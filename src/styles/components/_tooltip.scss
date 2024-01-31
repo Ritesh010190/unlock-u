@@ -229,6 +229,11 @@ body {
 				color: $color-text-info;
 			}
 		}
+		&.tooltip-pipfeedbacktitle {
+			.MuiTooltip-tooltip {
+				margin-top: -8px;
+			}
+		}
 	}
 
 	/**tooltip html css start here**/

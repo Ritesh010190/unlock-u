@@ -167,6 +167,16 @@ export default function Login(props) {
 					}, 3000);
 				}
 			});
+		} else if (getLocalStorageItem('TenantData') && !getLocalStorageItem('userDetail')) {
+			removeLocalStorageItem('TenantData');
+			authenticatedTenantAPI(emailId);
+		} else if (
+			getLocalStorageItem('TenantData') &&
+			getLocalStorageItem('userDetail') &&
+			getLocalStorageItem('currentCycle')
+		) {
+			props.history.push(DASHBOARD);
+			props.updateStatus();
 		}
 	};
 
@@ -175,9 +185,8 @@ export default function Login(props) {
 		let impersonateUserDetail = getLocalStorageItem('impersonateUserDetail')
 			? JSON.parse(getDecryptString(getLocalStorageItem('impersonateUserDetail')))
 			: '';
-		impersonateUserDetail.isImpersonate ? impersonateUserAPI() : signInActionDBAPI();
-
-		props.updateStatus();
+		impersonateUserDetail && impersonateUserDetail.isImpersonate ? impersonateUserAPI() : signInActionDBAPI();
+		//props.updateStatus();
 	};
 
 	const impersonateUserAPI = () => {
