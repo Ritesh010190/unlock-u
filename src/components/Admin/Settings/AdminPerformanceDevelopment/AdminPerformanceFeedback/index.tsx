@@ -1,0 +1,439 @@
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Box } from '@material-ui/core';
+import { FeedbackRightsSettings } from './FeedbackRightsSettings';
+import { FeedbackResolutionSettings } from './FeedbackResolutionSettings';
+import { FeedbackTypesSettings } from './FeedbackTypesSettings';
+import { useDispatch } from 'react-redux';
+import { useSnackbar } from 'notistack';
+import { Enums } from '../../../../../config/enums';
+import {
+	deleteFeedbackStatus,
+	getFeedbackSetting,
+	insertFeedbackStatus,
+	updateFeedbackSetting,
+	updateFeedbackStatus,
+	updateFeedbackStatusEnable,
+	getFeedbackStatus,
+} from '../../../../../action/adminPerformanceDevelopment';
+import { DialogComponent } from '../../../CommonComponent/DialogComponent';
+import AlertDialog from '../../../../Common/Dialog';
+
+export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
+	const { loader, setLoader } = props;
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
+
+	const [isCreateFeedbackType, setIsCreateFeedbackType] = useState<boolean>(false);
+	const [isEditFeedbackType, setIsEditFeedbackType] = useState<boolean>(false);
+	const [feedbackSettingDetails, setFeedbackSettingDetails] = useState<any>(null);
+	const [feedbackStatusDetails, setFeedbackStatusDetails] = useState<any>(null);
+	// const [performancePlanEmailConfDetails, setPerformancePlanEmailConfDetails] = useState<any>(null);
+	const [isFeedbackStatusUpdated, setIsFeedbackStatusUpdated] = useState<boolean>(false);
+	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+
+	useEffect(() => {
+		renderDefaultAdminPIPData();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	// ================================================
+	// ================================================
+	const showMsg = (variant: any, messages: any) => {
+		enqueueSnackbar(messages || `Error occurred while fetching comments`, {
+			variant: variant || 'success',
+			autoHideDuration: 3000,
+		});
+	};
+	const renderDefaultAdminPIPData = async () => {
+		try {
+			setLoader(true);
+			Promise.allSettled([dispatch(getFeedbackSetting()), dispatch(getFeedbackStatus())])
+				.then((response: any) => {
+					if (response) {
+						const performancePlanSetting =
+							Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : null;
+						const performancePlanStatus =
+							Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : null;
+
+						if (Boolean(performancePlanSetting) && performancePlanSetting?.data?.status === Enums.STATUS_SUCCESS) {
+							const { entity } = performancePlanSetting?.data || {};
+							const settingDetails = entity
+								? {
+										...entity,
+										allowReviewersToEditFeedbackHistory: entity?.allowReviewersToEditFeedback || false,
+										isFeedbackVisibleToRMHistory: entity?.isFeedbackVisibleToRM || false,
+								  }
+								: null;
+							setFeedbackSettingDetails(settingDetails);
+						}
+						if (Boolean(performancePlanStatus) && performancePlanStatus?.data?.status === Enums.STATUS_SUCCESS) {
+							const { entityList } = performancePlanStatus?.data || {};
+							let updatedFeedbackStatusDetails: any[] = entityList && entityList?.length ? [...entityList] : [];
+							updatedFeedbackStatusDetails = updatedFeedbackStatusDetails
+								.filter((item: any) => item?.isResolvedStatus)
+								.map((item: any, index: any) => {
+									const data = { ...item };
+									data.historyName = data.name;
+									return data;
+								});
+							setFeedbackStatusDetails(updatedFeedbackStatusDetails || []);
+						}
+						setLoader(false);
+					}
+				})
+				.catch((error) => {
+					console.error(error);
+					setFeedbackSettingDetails(null);
+					setFeedbackStatusDetails([]);
+					setLoader(false);
+				});
+		} catch (error) {
+			console.error(error);
+			setFeedbackSettingDetails(null);
+			setFeedbackStatusDetails([]);
+			setLoader(false);
+		}
+	};
+
+	const updateFeedbackSettingAPICall = async () => {
+		try {
+			const requestParams = feedbackSettingDetails ? { ...feedbackSettingDetails } : null;
+			if (requestParams) {
+				setLoader(true);
+				delete requestParams.allowReviewersToEditFeedbackHistory;
+				delete requestParams.isFeedbackVisibleToRMHistory;
+				const response: any = await dispatch(updateFeedbackSetting(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Feedback rights settings updated successfully.`);
+					const settingDetails = requestParams
+						? {
+								...requestParams,
+								allowReviewersToEditFeedbackHistory: requestParams?.allowReviewersToEditFeedback || false,
+								isFeedbackVisibleToRMHistory: requestParams?.isFeedbackVisibleToRM || false,
+						  }
+						: null;
+					setFeedbackSettingDetails(settingDetails);
+					setIsFeedbackStatusUpdated(false);
+					setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const resetFeedbackSetting = () => {
+		try {
+			const settingDetails = feedbackSettingDetails
+				? {
+						...feedbackSettingDetails,
+						allowReviewersToEditFeedback: feedbackSettingDetails?.allowReviewersToEditFeedbackHistory || false,
+						isFeedbackVisibleToRM: feedbackSettingDetails?.isFeedbackVisibleToRMHistory || false,
+				  }
+				: null;
+			setFeedbackSettingDetails(settingDetails);
+			setIsFeedbackStatusUpdated(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	// ================================================
+	// ================================================// ================================================
+	// ================================================
+	const handleStatusNameChangeClick = (e: any, statusItem: any, statusItemIndex: any) => {
+		const { value } = e?.target || {};
+		const updatedFeedbackStatusDetails: any[] =
+			feedbackStatusDetails && feedbackStatusDetails?.length ? [...feedbackStatusDetails] : [];
+		updatedFeedbackStatusDetails[statusItemIndex].name = value;
+		setFeedbackStatusDetails(updatedFeedbackStatusDetails);
+	};
+	const createNewResolution = (e: any) => {
+		// setIsCreateResolution(true);
+		const updatedFeedbackStatusDetails: any[] =
+			feedbackStatusDetails && feedbackStatusDetails?.length ? [...feedbackStatusDetails] : [];
+		const newStatusInsert = {
+			feedbackStatusId: Enums.ZERO,
+			name: '',
+			historyName: '',
+			isDefault: false,
+			isEnabled: true,
+			isEditResolution: false,
+			isCreateResolution: true,
+		};
+		updatedFeedbackStatusDetails.unshift(newStatusInsert);
+		setFeedbackStatusDetails(updatedFeedbackStatusDetails);
+	};
+	const insertEditResolution = async (e: any, statusItem: any, statusItemIndex: any) => {
+		try {
+			if (statusItem?.name && statusItem.name.trim() !== '') {
+				setLoader(true);
+				const requestParams = {
+					feedbackStatusId: statusItem?.feedbackStatusId || Enums.ZERO,
+					name: statusItem?.name || '',
+					description: statusItem?.name || '',
+				};
+				const response: any = await dispatch(insertFeedbackStatus(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Resolution settings status created successfully.`);
+
+					renderDefaultAdminPIPData();
+					// setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const cancelCreateResolution = (e: any, statusItem: any, statusItemIndex: number) => {
+		e.preventDefault();
+		// setIsCreateResolution(false);
+		const updatedFeedbackStatusDetails: any[] =
+			feedbackStatusDetails && feedbackStatusDetails?.length ? [...feedbackStatusDetails] : [];
+		updatedFeedbackStatusDetails[statusItemIndex].isCreateResolution = false;
+		setFeedbackStatusDetails(updatedFeedbackStatusDetails);
+	};
+	const editResolution = (e: any, statusItem: any, statusItemIndex: any) => {
+		const updatedFeedbackStatusDetails: any[] =
+			feedbackStatusDetails && feedbackStatusDetails?.length ? [...feedbackStatusDetails] : [];
+		updatedFeedbackStatusDetails[statusItemIndex].isEditResolution = true;
+		setFeedbackStatusDetails(updatedFeedbackStatusDetails);
+	};
+	const handleStatusChange = async (e: any, statusItem: any, statusItemIndex: any) => {
+		try {
+			if (statusItem?.feedbackStatusId) {
+				setLoader(true);
+				const { checked } = e?.target || {};
+				const requestParams = {
+					feedbackStatusId: statusItem?.feedbackStatusId || Enums.ZERO,
+					isEnabled: checked || false,
+				};
+				const response: any = await dispatch(updateFeedbackStatusEnable(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Resolution settings status updated successfully.`);
+
+					renderDefaultAdminPIPData();
+					// setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const updateEditResolution = async (e: any, statusItem: any, statusItemIndex: any) => {
+		try {
+			if (statusItem?.feedbackStatusId) {
+				setLoader(true);
+				const requestParams = {
+					feedbackStatusId: statusItem?.feedbackStatusId || Enums.ZERO,
+					name: statusItem?.name || '',
+					description: statusItem?.name || '',
+				};
+				const response: any = await dispatch(updateFeedbackStatus(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Resolution settings status updated successfully.`);
+
+					renderDefaultAdminPIPData();
+					// setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const cancelEditResolution = (e: any, statusItem: any, statusItemIndex: any) => {
+		e.preventDefault();
+		const updatedFeedbackStatusDetails: any[] =
+			feedbackStatusDetails && feedbackStatusDetails?.length ? [...feedbackStatusDetails] : [];
+		updatedFeedbackStatusDetails[statusItemIndex].name = updatedFeedbackStatusDetails[statusItemIndex].historyName;
+		updatedFeedbackStatusDetails[statusItemIndex].isEditResolution = false;
+		// updatedFeedbackStatusDetails.map((item: any, index: any) => {
+		// 	const data = { ...item };
+		// 	data.isEditResolution = false;
+		// 	return data;
+		// });
+		setFeedbackStatusDetails(updatedFeedbackStatusDetails);
+	};
+	const deletePerformancePlanStatusApiCall = async (statusItem: any, statusItemIndex: number) => {
+		try {
+			if (statusItem?.feedbackStatusId) {
+				setLoader(true);
+				const requestParams = `feedbackStatusId=${statusItem?.feedbackStatusId}`;
+				const response: any = await dispatch(deleteFeedbackStatus(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Resolution settings status deleted successfully.`);
+
+					renderDefaultAdminPIPData();
+					// setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const handleDeleteResolution = (e: any, statusItem: any, statusItemIndex: any) => {
+		if (statusItem?.feedbackStatusId) {
+			// setModalProps({
+			// 	open: true,
+			// 	event: null,
+			// 	details: { statusItem, statusItemIndex },
+			// 	type: 'DeleteResolution',
+			// 	message: t('Are you sure you want to delete this performance improvement plan resolution status?'),
+			// });
+			setTwoFactorModalProps({
+				open: true,
+				message: {
+					headingText: '',
+					subHeading: t(
+						'Deleting the Performance Improvement Plan resolution status will delete all reviews (if any) and data cannot be recovered.'
+					),
+				},
+				details: { statusItem, statusItemIndex },
+			});
+		} else {
+			let updatedFeedbackStatusDetails =
+				feedbackStatusDetails && feedbackStatusDetails?.length ? [...feedbackStatusDetails] : [];
+			updatedFeedbackStatusDetails?.filter((item: any, index: number) => index !== statusItemIndex);
+			setFeedbackStatusDetails([...updatedFeedbackStatusDetails]);
+		}
+	};
+	const handleTwoFactorCloseModal = async (e: any, type: any) => {
+		if (type === 1) {
+			const { statusItem, statusItemIndex } = twoFactorModalProps?.details || {};
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
+			deletePerformancePlanStatusApiCall(statusItem, statusItemIndex);
+		} else {
+			setTwoFactorModalProps({ open: false, message: '', details: '' });
+		}
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'DeleteResolution') {
+				const { statusItem, statusItemIndex } = modalProps?.details || {};
+				deletePerformancePlanStatusApiCall(statusItem, statusItemIndex);
+			}
+		}
+		setModalProps({ open: false, event: null, message: '' });
+	};
+	const createFeedbackType = (e: any) => {
+		setIsCreateFeedbackType(true);
+	};
+	const cancelCreateFeedbackType = (e: any) => {
+		e.preventDefault();
+		setIsCreateFeedbackType(false);
+	};
+	const editFeedbackType = (e: any) => {
+		setIsEditFeedbackType(true);
+	};
+	const cancelEditFeedbackType = (e: any) => {
+		e.preventDefault();
+		setIsEditFeedbackType(false);
+	};
+	return (
+		<>
+			<Box className='performance-development-settings'>
+				{/* <FeedbackTypesSettings
+					{...props}
+					t={t}
+					isCreateFeedbackType={isCreateFeedbackType}
+					createFeedbackType={createFeedbackType}
+					cancelCreateFeedbackType={cancelCreateFeedbackType}
+					isEditFeedbackType={isEditFeedbackType}
+					editFeedbackType={editFeedbackType}
+					cancelEditFeedbackType={cancelEditFeedbackType}
+				/> */}
+				<FeedbackRightsSettings
+					t={t}
+					loader={loader}
+					feedbackSettingDetails={feedbackSettingDetails}
+					setFeedbackSettingDetails={setFeedbackSettingDetails}
+					updateFeedbackSettingAPICall={updateFeedbackSettingAPICall}
+					resetFeedbackSetting={resetFeedbackSetting}
+					isFeedbackStatusUpdated={isFeedbackStatusUpdated}
+					setIsFeedbackStatusUpdated={setIsFeedbackStatusUpdated}
+				/>
+				<FeedbackResolutionSettings
+					t={t}
+					loader={loader}
+					feedbackStatusDetails={feedbackStatusDetails}
+					createNewResolution={createNewResolution}
+					insertEditResolution={insertEditResolution}
+					cancelCreateResolution={cancelCreateResolution}
+					updateEditResolution={updateEditResolution}
+					editResolution={editResolution}
+					cancelEditResolution={cancelEditResolution}
+					handleDeleteResolution={handleDeleteResolution}
+					handleStatusNameChangeClick={handleStatusNameChangeClick}
+					handleStatusChange={handleStatusChange}
+				/>
+			</Box>
+
+			{twoFactorModalProps && twoFactorModalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={twoFactorModalProps.open}
+					handleCloseModal={(e: any) => handleTwoFactorCloseModal(e, 2)}
+					matchString={Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleTwoFactorCloseModal(e, 1)}
+					headingText={twoFactorModalProps?.message?.headingText}
+					subHeading={twoFactorModalProps?.message?.subHeading}
+				/>
+			)}
+			{modalProps?.open && (
+				<AlertDialog
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
+	);
+};

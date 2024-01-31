@@ -41,7 +41,7 @@
 		}
 	}
 	.so-setting-switch {
-		padding: 15px 15px 30px;
+		padding: 15px 0 30px;
 	}
 	.so-setting-card-row {
 		.so-setting-card-col {
@@ -265,6 +265,9 @@
 						color: $color-primary2;
 						line-height: 1;
 						border: 1px solid $color-bg-tag;
+						.MuiChip-label {
+							line-height: 1.25;
+						}
 						&.draft-chip {
 							color: $color-tags;
 							border: 1px solid $color-tags;

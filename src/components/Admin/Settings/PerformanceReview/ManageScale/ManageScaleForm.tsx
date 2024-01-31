@@ -177,7 +177,7 @@ export const ManageScaleForm: React.FC<any> = (props: any) => {
 												</ListItem>
 												<ListItem className='manage-scale-col3'>
 													<Box>
-														{item?.category ? <Chip label={t('defaultLable')} /> : <Chip label={t('customLevel')} />}
+														{item?.category ? <Chip label={t('defaultLabel')} /> : <Chip label={t('customLevel')} />}
 													</Box>
 												</ListItem>
 												<ListItem className='manage-scale-col4'>

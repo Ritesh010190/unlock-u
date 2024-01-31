@@ -278,7 +278,6 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 							className='user-list-pagination'
 							count={totalUser}
 							page={pageIndex > 1 ? pageIndex - 1 : 0}
-							onChangePage={handleChangePage}
 							onPageChange={handleChangePage}
 							rowsPerPage={pageSize}
 							onRowsPerPageChange={handleChangeRowsPerPage}
