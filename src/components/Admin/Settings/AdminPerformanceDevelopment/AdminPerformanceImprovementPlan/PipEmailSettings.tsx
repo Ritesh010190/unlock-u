@@ -6,7 +6,6 @@ import { EditIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { updatedPerformancePlanEmailConf } from '../../../../../action/adminPerformanceDevelopment';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../../../config/enums';
-import { CancelIconSvg } from '../../../../../config/svg/CommonSvg';
 import { CancelIcon } from '../../../../../config/svg/Action';
 
 export const PipEmailSettings: React.FC<any> = (props: any) => {
