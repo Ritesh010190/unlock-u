@@ -225,9 +225,12 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const cancelCreateResolution = (e: any, statusItem: any, statusItemIndex: number) => {
 		e.preventDefault();
 		// setIsCreateResolution(false);
-		const updatedPerformancePlanStatusDetails: any[] =
+		let updatedPerformancePlanStatusDetails: any[] =
 			performancePlanStatusDetails && performancePlanStatusDetails?.length ? [...performancePlanStatusDetails] : [];
-		updatedPerformancePlanStatusDetails[statusItemIndex].isCreateResolution = false;
+		updatedPerformancePlanStatusDetails = updatedPerformancePlanStatusDetails.filter(
+			(item: any, index: number) => index !== statusItemIndex
+		);
+		// updatedPerformancePlanStatusDetails[statusItemIndex].isCreateResolution = false;
 		setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails);
 	};
 	const editResolution = (e: any, statusItem: any, statusItemIndex: any) => {
