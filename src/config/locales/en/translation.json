@@ -1913,5 +1913,7 @@
 	"typeAndTheirMappings":"Type and their mappings",
 	"addFeedbackType":"Add Type",
 	"feedbackTypeName":"Type Name",
-	"createdBy":"Created by"
+	"addCategory":"Add category",
+	"createdBy":"Created by",
+	"categoryName":"Category Name"
 }

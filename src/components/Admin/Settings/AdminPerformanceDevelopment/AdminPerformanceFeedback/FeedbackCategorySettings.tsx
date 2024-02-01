@@ -15,7 +15,7 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 					<ListItem className='feedback-category-col1'>
 						<Typography variant='body2' className='sort-title'>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Category Name')}</span>
+								<span className='txt-wrap'>{t('categoryName')}</span>
 							</span>
 						</Typography>
 					</ListItem>
