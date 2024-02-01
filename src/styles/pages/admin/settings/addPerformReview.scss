@@ -698,6 +698,12 @@
 			}
 		}
 	}
+	.show-rating-field {
+		.show-rating-switch-btn {
+			margin-top: 20px;
+			margin-left: 0;
+		}
+	}
 }
 .disable-label-txt {
 	color: rgba($color-primary2, 0.5) !important;

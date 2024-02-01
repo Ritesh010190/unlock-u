@@ -32,6 +32,13 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const [isPerformancePlanStatusUpdated, setIsPerformancePlanStatusUpdated] = useState<boolean>(false);
 	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [modalFeedbackProps, setModalFeedbackProps] = useState<any>({
+		open: false,
+		details: null,
+		type: '',
+		message: '',
+		isCancel: false,
+	});
 
 	useEffect(() => {
 		renderDefaultAdminPIPData();
@@ -77,11 +84,13 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						if (Boolean(performancePlanStatus) && performancePlanStatus?.data?.status === Enums.STATUS_SUCCESS) {
 							const { entityList } = performancePlanStatus?.data || {};
 							let updatedPerformancePlanStatusDetails: any[] = entityList && entityList?.length ? [...entityList] : [];
-							updatedPerformancePlanStatusDetails = updatedPerformancePlanStatusDetails.map((item: any, index: any) => {
-								const data = { ...item };
-								data.historyName = data.name;
-								return data;
-							});
+							updatedPerformancePlanStatusDetails = updatedPerformancePlanStatusDetails
+								.filter((item: any) => item?.isResolvedStatus)
+								.map((item: any, index: any) => {
+									const data = { ...item };
+									data.historyName = data.name;
+									return data;
+								});
 							setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails || []);
 						}
 						if (Boolean(performancePlanEmailConf) && performancePlanEmailConf?.data?.status === Enums.STATUS_SUCCESS) {
@@ -216,9 +225,12 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const cancelCreateResolution = (e: any, statusItem: any, statusItemIndex: number) => {
 		e.preventDefault();
 		// setIsCreateResolution(false);
-		const updatedPerformancePlanStatusDetails: any[] =
+		let updatedPerformancePlanStatusDetails: any[] =
 			performancePlanStatusDetails && performancePlanStatusDetails?.length ? [...performancePlanStatusDetails] : [];
-		updatedPerformancePlanStatusDetails[statusItemIndex].isCreateResolution = false;
+		updatedPerformancePlanStatusDetails = updatedPerformancePlanStatusDetails.filter(
+			(item: any, index: number) => index !== statusItemIndex
+		);
+		// updatedPerformancePlanStatusDetails[statusItemIndex].isCreateResolution = false;
 		setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails);
 	};
 	const editResolution = (e: any, statusItem: any, statusItemIndex: any) => {
@@ -227,30 +239,53 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 		updatedPerformancePlanStatusDetails[statusItemIndex].isEditResolution = true;
 		setPerformancePlanStatusDetails(updatedPerformancePlanStatusDetails);
 	};
-	const handleStatusChange = async (e: any, statusItem: any, statusItemIndex: any) => {
+	const handleStatusChange = async (e: any, statusItem: any, statusItemIndex: any, fullList: any) => {
 		try {
 			if (statusItem?.performanceImprovementPlanStatusId) {
-				setLoader(true);
 				const { checked } = e?.target || {};
-				const requestParams = {
-					performanceImprovementPlanStatusId: statusItem?.performanceImprovementPlanStatusId || Enums.ZERO,
-					isEnabled: checked || false,
-				};
-				const response: any = await dispatch(updatePerformancePlanStatusEnable(requestParams));
-				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					showMsg('success', messages || `Resolution settings status updated successfully.`);
-
-					renderDefaultAdminPIPData();
-					// setLoader(false);
+				let isAPICall: boolean = false;
+				if (!checked) {
+					const updatedFullList = [...fullList].map((rec: any) => {
+						const data = { ...rec };
+						return data;
+					});
+					updatedFullList[statusItemIndex].isEnabled = false;
+					const activeStatusList = updatedFullList?.filter((rec: any) => rec?.isEnabled);
+					if (!activeStatusList?.length) {
+						setModalFeedbackProps({
+							open: true,
+							type: 'resolutionSettings',
+							message: 'At least 1 Resolve status needs to be active.',
+							isCancel: true,
+						});
+					} else {
+						isAPICall = true;
+					}
 				} else {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					showMsg('error', messages || `Some error occurred`);
-					setLoader(false);
+					isAPICall = true;
+				}
+				if (isAPICall) {
+					setLoader(true);
+					const requestParams = {
+						performanceImprovementPlanStatusId: statusItem?.performanceImprovementPlanStatusId || Enums.ZERO,
+						isEnabled: checked || false,
+					};
+					const response: any = await dispatch(updatePerformancePlanStatusEnable(requestParams));
+					if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('success', messages || `Resolution settings status updated successfully.`);
+
+						renderDefaultAdminPIPData();
+						// setLoader(false);
+					} else {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('error', messages || `Some error occurred`);
+						setLoader(false);
+					}
 				}
 			}
 		} catch (error) {
@@ -375,6 +410,16 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	};
 	// ================================================
 	// ================================================
+	const handleCloseFeedbackModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+		} else if (type === 2) {
+			if (modalFeedbackProps?.type === 'resolutionSettings') {
+				// renderDefaultAdminPIPData();
+				setModalFeedbackProps({ open: false, type: '', message: '', details: null, isCancel: false });
+			}
+		}
+	};
 
 	return (
 		<>
@@ -433,6 +478,14 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+			{modalFeedbackProps?.open && (
+				<AlertDialog
+					message={modalFeedbackProps?.message || ''}
+					handleCloseModal={handleCloseFeedbackModal}
+					modalOpen={modalFeedbackProps.open}
+					isCancel={modalFeedbackProps.isCancel}
 				/>
 			)}
 		</>
