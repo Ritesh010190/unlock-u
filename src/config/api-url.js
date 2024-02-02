@@ -563,3 +563,6 @@ export const PERFORMANCE_IMPROVEMENT_PLAN_STATUS_ENABLE = `${FEEDBACK_BASE_URL}/
 export const FEEDBACK_SETTING = `${FEEDBACK_BASE_URL}/FeedbackSetting`;
 // export const FEEDBACK_STATUS = `${FEEDBACK_BASE_URL}/FeedbackStatus`;
 export const FEEDBACK_STATUS_ENABLE = `${FEEDBACK_BASE_URL}/FeedbackStatus/Enable`;
+
+export const FEEDBACK_TYPE_ENABLE = `${FEEDBACK_TYPE}/Enable`;
+export const FEEDBACK_CATEGORY_ENABLE = `${FEEDBACK_CATEGORY}/Enable`;

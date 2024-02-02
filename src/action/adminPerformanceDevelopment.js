@@ -15,6 +15,16 @@ import {
 	updatePerformancePlanStatusAPI,
 	updatePerformancePlanStatusEnableAPI,
 	updatedPerformancePlanEmailConfAPI,
+	getFeedbackTypeAPI,
+	insertFeedbackTypeAPI,
+	updateFeedbackTypeAPI,
+	deleteFeedbackTypeAPI,
+	updateFeedbackTypeEnableAPI,
+	getFeedbackCategoryAPI,
+	insertFeedbackCategoryAPI,
+	updateFeedbackCategoryAPI,
+	deleteFeedbackCategoryAPI,
+	updateFeedbackCategoryEnableAPI
 } from '../services/adminPerformanceDevelopment';
 
 // ===================================================
@@ -106,3 +116,58 @@ export const updateFeedbackStatusEnable = (data) => {
 	};
 };
 // ===================================================
+
+// ===================================================
+export const getFeedbackType = (data) => {
+	return () => {
+		return getFeedbackTypeAPI(data);
+	};
+};
+export const insertFeedbackType = (data) => {
+	return () => {
+		return insertFeedbackTypeAPI(data);
+	};
+};
+export const updateFeedbackType = (data) => {
+	return () => {
+		return updateFeedbackTypeAPI(data);
+	};
+};
+export const deleteFeedbackType = (data) => {
+	return () => {
+		return deleteFeedbackTypeAPI(data);
+	};
+};
+// ===================================================
+export const updateFeedbackTypeEnable = (data) => {
+	return () => {
+		return updateFeedbackTypeEnableAPI(data);
+	};
+};
+// ===================================================
+export const getFeedbackCategoryData = (data) => {
+	return () => {
+		return getFeedbackCategoryAPI(data);
+	};
+};
+export const insertFeedbackCategory = (data) => {
+	return () => {
+		return insertFeedbackCategoryAPI(data);
+	};
+};
+export const updateFeedbackCategory = (data) => {
+	return () => {
+		return updateFeedbackCategoryAPI(data);
+	};
+};
+export const deleteFeedbackCategory = (data) => {
+	return () => {
+		return deleteFeedbackCategoryAPI(data);
+	};
+};
+// ===================================================
+export const updateFeedbackCategoryEnable = (data) => {
+	return () => {
+		return updateFeedbackCategoryEnableAPI(data);
+	};
+};

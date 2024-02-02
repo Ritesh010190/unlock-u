@@ -26,7 +26,6 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	const [isCreateFeedbackType, setIsCreateFeedbackType] = useState<boolean>(false);
-	const [isEditFeedbackType, setIsEditFeedbackType] = useState<boolean>(false);
 	const [feedbackSettingDetails, setFeedbackSettingDetails] = useState<any>(null);
 	const [feedbackStatusDetails, setFeedbackStatusDetails] = useState<any>(null);
 	// const [performancePlanEmailConfDetails, setPerformancePlanEmailConfDetails] = useState<any>(null);
@@ -403,13 +402,6 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		setIsCreateFeedbackType(false);
 	};
-	const editFeedbackType = (e: any) => {
-		setIsEditFeedbackType(true);
-	};
-	const cancelEditFeedbackType = (e: any) => {
-		e.preventDefault();
-		setIsEditFeedbackType(false);
-	};
 	const handleCloseFeedbackModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -420,7 +412,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-
+//HERE
 	return (
 		<>
 			<Box className='performance-development-settings'>
@@ -430,9 +422,6 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 					isCreateFeedbackType={isCreateFeedbackType}
 					createFeedbackType={createFeedbackType}
 					cancelCreateFeedbackType={cancelCreateFeedbackType}
-					isEditFeedbackType={isEditFeedbackType}
-					editFeedbackType={editFeedbackType}
-					cancelEditFeedbackType={cancelEditFeedbackType}
 				/>
 				<FeedbackRightsSettings
 					t={t}
