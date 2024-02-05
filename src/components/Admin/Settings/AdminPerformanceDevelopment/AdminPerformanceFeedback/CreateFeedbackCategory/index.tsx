@@ -3,10 +3,21 @@ import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../../../../Admin/CommonComponent/MainDrawer';
 import { CreateAdminFeedbackDrawer } from './CreateAdminFeedbackDrawer';
+import { useDispatch } from 'react-redux';
+import { Enums } from '../../../../../../config/enums';
+import {
+	insertFeedbackCategory,
+	reloadFeebackCategoryList,
+	updateFeedbackCategory,
+} from '../../../../../../action/adminPerformanceDevelopment';
+import { useSnackbar } from 'notistack';
+import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 
 export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
-	const { handleAdminFeedbackDrawerClose, addFeedbackCategoryDrawer } = props;
+	const { handleAdminFeedbackDrawerClose, addFeedbackCategoryDrawer, setLoader } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 
 	const defaultPostData: any = {
 		feedbackCategoryId: 0,
@@ -21,17 +32,103 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 		isEnabled: true,
 	};
 	const [createEditData, setCreateEditData] = useState<any>(defaultPostData);
+	const [formEdited, setFormEdited] = useState<any>(false);
 	const [errorObjectData, setErrorObjectData] = useState<any>({});
+	const [modalOpen, setModalOpen] = useState(false);
 
-	/*useEffect(() => {
-		if (addFeedbackCategoryDrawer.typeData) {
-			setCreateEditData({...defaultPostData, feed})
+	useEffect(() => {
+		if (addFeedbackCategoryDrawer.categoryData) {
+			setCreateEditData({ ...defaultPostData, ...addFeedbackCategoryDrawer.categoryData });
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [addFeedbackCategoryDrawer]);*/
-
+	}, [addFeedbackCategoryDrawer]);
 	const updateFieldData = (name: string, value: any) => {
-		setCreateEditData({ ...createEditData, [name]: value });
+		if (name === 'timeframe' && value !== 1) {
+			if (value !== 1) {
+				setCreateEditData({ ...createEditData, [name]: value, timeframeType: 2, timeframeDuration: 0 });
+			}
+		} else {
+			setCreateEditData({ ...createEditData, [name]: value });
+		}
+		setFormEdited(true);
+	};
+	const validateForm = () => {
+		let isError = false;
+		let errorObjectDataCopy: any = {};
+		if (createEditData.name.trim() === '') {
+			errorObjectDataCopy.name = true;
+			isError = true;
+		}
+
+		if (
+			createEditData?.timeframe === 1 &&
+			createEditData?.timeframeType === 2 &&
+			createEditData.timeframeDuration === 0
+		) {
+			errorObjectDataCopy.timeframeDuration = true;
+			isError = true;
+		}
+
+		if (createEditData?.reminderDuration === 0) {
+			errorObjectDataCopy.reminderDuration = true;
+			isError = true;
+		}
+		setErrorObjectData(errorObjectDataCopy);
+		return isError;
+	};
+	const handleFeedbackCategoryDrawerClose = async () => {
+		let categoryCreateData = { ...createEditData };
+		categoryCreateData.feedbackTypeId = addFeedbackCategoryDrawer.typeData.feedbackTypeId;
+		if (validateForm()) {
+			return false;
+		}
+		try {
+			setLoader(true);
+			let response: any = {};
+			if (categoryCreateData.feedbackCategoryId) {
+				response = await dispatch(updateFeedbackCategory(categoryCreateData));
+			} else {
+				response = await dispatch(insertFeedbackCategory(categoryCreateData));
+			}
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				dispatch(reloadFeebackCategoryList(categoryCreateData.feedbackTypeId));
+				handleAdminFeedbackDrawerClose({}, 'save', response?.data || {});
+				setLoader(false);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || `Error occurred while performing action`, {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+				//showEWrror
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 1) {
+			setFormEdited(false);
+			handleAdminFeedbackDrawerClose({}, 'close');
+		}
+		setModalOpen(false);
+	};
+	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		event.preventDefault();
+		if (type === 'save') {
+			handleFeedbackCategoryDrawerClose();
+		} else {
+			if (formEdited) {
+				setModalOpen(true);
+			} else {
+				handleAdminFeedbackDrawerClose(event, 'cancel');
+			}
+		}
 	};
 	return (
 		<>
@@ -54,11 +151,20 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 				}
-				handleDrawerClose={(event: any) => handleAdminFeedbackDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleAdminFeedbackDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleAdminFeedbackDrawerClose(event, 'cancel')}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 				//isSaveButtonDisabled={isSaveDisabled}
 			/>
+
+			{modalOpen && (
+				<DialogComponent
+					module='information'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen}
+				/>
+			)}
 		</>
 	);
 };

@@ -1916,5 +1916,7 @@
 	"addCategory":"Add category",
 	"createdBy":"Created by",
 	"createdByAdmin":"Created by admin",
-	"categoryName":"Category Name"
+	"categoryName":"Category Name",
+	"deleteFeedbackCategory":"Are you sure you want to delete feedback category {{feedbackCategoryName}} ?",
+	"deleteFeedback":"Are you sure you want to delete feedback {{feedbackName}} ?"
 }

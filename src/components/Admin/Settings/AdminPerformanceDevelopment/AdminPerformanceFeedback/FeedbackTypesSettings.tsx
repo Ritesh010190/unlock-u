@@ -18,13 +18,14 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { AddIconSvg, DeleteIcon, EditIcon, RightArrowIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { CancelIcon } from '../../../../../config/svg/Action';
 import { FeedbackCategorySettings } from './FeedbackCategorySettings';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
 	deleteFeedbackType,
 	getFeedbackCategoryData,
 	getFeedbackType,
 	insertFeedbackType,
+	reloadFeebackCategoryList,
 	updateFeedbackType,
 	updateFeedbackTypeEnable,
 } from '../../../../../action/adminPerformanceDevelopment';
@@ -32,6 +33,7 @@ import { Enums } from '../../../../../config/enums';
 import { PopperMenu } from '../../../CommonComponent/PopperMenu';
 import { CreateFeedbackcategory } from './CreateFeedbackCategory';
 import { useSnackbar } from 'notistack';
+import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 
 export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 	const { loader, setLoader } = props;
@@ -44,24 +46,25 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 	const [isEditFeedbackType, setIsEditFeedbackType] = useState<any>(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const { reloadCategory } = useSelector((state: any) => state?.adminPerformanceDevelopmentReducer);
 	const { enqueueSnackbar } = useSnackbar();
-
 	const defaultPostData: any = {
 		feedbackTypeId: 0,
 		name: '',
 		description: '',
 		isCategoryRequired: false,
 		isDefault: false,
-		isEnabled: false,
+		isEnabled: true,
 	};
 	const [createEditData, setCreateEditData] = useState<any>(defaultPostData);
-
 	const [isCreateFeedbackType, setIsCreateFeedbackType] = useState<boolean>(false);
 	const [addFeedbackCategoryDrawer, setAddFeedbackCategoryDrawer] = useState<any>({
 		open: false,
 		typeData: {},
 	});
 	const [feedbackTypeMappingData, setFeedbackTypeMappingData] = useState<any>({});
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, item: null });
+
 	const handleFeedbackMenuClose = () => {
 		setAnchorEl(null);
 	};
@@ -70,6 +73,14 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 		getFeedbackTypeData();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		if (reloadCategory && reloadCategory !== 0) {
+			getFeedbackTypeCategoryData(reloadCategory);
+			dispatch(reloadFeebackCategoryList(0));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [reloadCategory]);
 
 	const getFeedbackTypeData = async () => {
 		try {
@@ -104,10 +115,22 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 	const handleChange = (event: any, isExpanded: any, panel: any, item: any) => {
 		event.stopPropagation();
 		event.preventDefault();
-		if (isExpanded && !feedbackTypeMappingData[item.feedbackTypeId]) {
-			getFeedbackTypeCategoryData(item.feedbackTypeId, panel);
+		console.log(event.target);
+		if (
+			document.getElementById('feedback-types-text-field')?.contains(event.target) ||
+			document.getElementById('edit-feedback-types-actions')?.contains(event.target) ||
+			document.getElementById('feedback-types-listing-actions')?.contains(event.target) ||
+			document.getElementById('type-more-btn')?.contains(event.target) ||
+			document.getElementById('status-switch')?.contains(event.target) ||
+			document.getElementById('add-category-item')?.contains(event.target)
+		) {
 		} else {
-			setExpanded(isExpanded ? panel : false);
+			setIsEditFeedbackType(null);
+			if (isExpanded && !feedbackTypeMappingData[item.feedbackTypeId]) {
+				getFeedbackTypeCategoryData(item.feedbackTypeId, panel);
+			} else {
+				setExpanded(isExpanded ? panel : false);
+			}
 		}
 	};
 
@@ -146,7 +169,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-	const getFeedbackTypeCategoryData = async (feedbackTypeId: number, panel: any) => {
+	const getFeedbackTypeCategoryData = async (feedbackTypeId: number, panel = '') => {
 		try {
 			setLoader(true);
 			let requestParams: any = `feedbackTypeId=${feedbackTypeId}`;
@@ -154,7 +177,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				let feedbackCatData = response?.data.entityList;
 				setFeedbackTypeMappingData({ ...feedbackTypeMappingData, [feedbackTypeId]: feedbackCatData });
-				setExpanded(panel);
+				panel && setExpanded(panel);
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -167,17 +190,26 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleFeedbackCategoryDrawerOpen = (e: any, item: any) => {
-		setAddFeedbackCategoryDrawer({ open: true, typeDate: item });
+		setAddFeedbackCategoryDrawer({ open: true, typeData: item });
 		setPopperMenuClicked(false);
 	};
-	const handleFeedbackCategoryDrawerClose = (event: any) => {
-		setAddFeedbackCategoryDrawer({ open: false, typeDate: {} });
+	const handleFeedbackCategoryDrawerClose = (event: any, type: string, data = {}) => {
+		if (type === 'save') {
+			showMsg('success', data);
+		}
+		setAddFeedbackCategoryDrawer({ open: false, typeData: {} });
 	};
 	const cancelCreateFeedbackType = async (e: any, isSave = false) => {
 		e?.preventDefault && e.preventDefault();
 		if (!isSave) {
-			setIsCreateFeedbackType(false);
+			if (createEditData.name.trim() !== '') {
+				setModalOpen({ open: true, item: { createUnsaved: true } });
+			} else {
+				setModalOpen({ open: false, item: null });
+				setIsCreateFeedbackType(false);
+			}
 		} else {
+			setModalOpen({ open: false, item: null });
 			if (createEditData.name.trim() === '') {
 				return false;
 			} else {
@@ -239,10 +271,8 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
-	const deleteFeedbackTypeData = async (e: any, item: any) => {
+	const deleteFeedbackTypeData = async (item: any) => {
 		try {
-			e.preventDefault();
-			e.stopPropagation();
 			setLoader(true);
 			setDisableToggle(true);
 			const response: any = await dispatch(deleteFeedbackType(`feedbackTypeId=${item.feedbackTypeId}`));
@@ -261,6 +291,24 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 			setFeedbackTypeList([]);
 			setLoader(false);
 		}
+	};
+
+	const handleDelete = async (e: any, item: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setModalOpen({ open: true, item });
+	};
+
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalOpen?.item.createUnsaved) {
+				setIsCreateFeedbackType(false);
+			} else {
+				deleteFeedbackTypeData(modalOpen.item);
+			}
+		}
+		setModalOpen({ open: false, item: null });
 	};
 	const createFeedbackType = () => {
 		setCreateEditData(defaultPostData);
@@ -317,6 +365,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 										<ListItem className={`feedback-types-col1 feedback-types-edit-col`}>
 											<TextField
 												className='feedback-types-text-field'
+												id='feedback-types-text-field'
 												placeholder={t('addFeedbackType')}
 												fullWidth
 												defaultValue={createEditData.name}
@@ -364,9 +413,6 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 										</Box>
 									</Box>
 								</AccordionSummary>
-								{/*<AccordionDetails>
-									<FeedbackCategorySettings />
-					</AccordionDetails>*/}
 							</Accordion>
 						</Box>
 					)}
@@ -396,9 +442,9 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 												>
 													{isEditFeedbackType && isEditFeedbackType.feedbackTypeId === item.feedbackTypeId ? (
 														<>
-															{isEditFeedbackType.name}
 															<TextField
 																className='feedback-types-text-field'
+																id='feedback-types-text-field'
 																placeholder={t('addFeedbackType')}
 																fullWidth
 																defaultValue={isEditFeedbackType.name}
@@ -410,7 +456,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 																	setIsEditFeedbackType({ ...isEditFeedbackType, name: e.target.value });
 																}}
 															/>
-															<Box className='edit-feedback-types-actions'>
+															<Box className='edit-feedback-types-actions' id='edit-feedback-types-actions'>
 																<OKRButton
 																	handleClick={(e) => cancelEditFeedbackType(e, false)}
 																	className='feedback-types-cancel-btn'
@@ -426,7 +472,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 													) : (
 														<>
 															<Typography>{item.name}</Typography>
-															<Box className='feedback-types-listing-actions'>
+															<Box className='feedback-types-listing-actions' id='feedback-types-listing-actions'>
 																<OKRButton
 																	handleClick={(e) => editFeedbackType(e, item)}
 																	icon={<EditIcon />}
@@ -435,7 +481,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 																<OKRButton
 																	icon={<DeleteIcon />}
 																	title={t('delete')}
-																	handleClick={(e) => deleteFeedbackTypeData(e, item)}
+																	handleClick={(e) => handleDelete(e, item)}
 																/>
 																<PopperMenu
 																	popperClassName={'popper-menu feedback-type-menu'}
@@ -452,6 +498,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 																				onClick={(e) => {
 																					handleFeedbackCategoryDrawerOpen(e, item);
 																				}}
+																				id='add-category-item'
 																			>
 																				<ListItemAvatar>
 																					<AddIconSvg />
@@ -486,7 +533,13 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 											</List>
 										</AccordionSummary>
 										<AccordionDetails>
-											<FeedbackCategorySettings feedbackCategoryData={feedbackTypeMappingData[item.feedbackTypeId]} />
+											<FeedbackCategorySettings
+												feedbackTypeId={item.feedbackTypeId}
+												feedbackCategoryData={feedbackTypeMappingData[item.feedbackTypeId]}
+												addFeedbackCategoryDrawer={addFeedbackCategoryDrawer}
+												setAddFeedbackCategoryDrawer={setAddFeedbackCategoryDrawer}
+												{...props}
+											/>
 										</AccordionDetails>
 									</Accordion>
 								</Box>
@@ -497,9 +550,25 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 						{...props}
 						addFeedbackCategoryDrawer={addFeedbackCategoryDrawer}
 						handleAdminFeedbackDrawerClose={handleFeedbackCategoryDrawerClose}
+						setLoader={setLoader}
 					/>
 				) : (
 					<></>
+				)}
+
+				{modalOpen.open && (
+					<DialogComponent
+						module='information'
+						message={
+							modalOpen?.item.createUnsaved
+								? t('unSavedItemAlert')
+								: t('deleteFeedback', {
+										feedbackName: modalOpen?.item?.name ? '"' + modalOpen?.item?.name + '"' : '',
+								  })
+						}
+						handleCloseModal={handleCloseAlertModal}
+						modalOpen={modalOpen.open}
+					/>
 				)}
 			</Box>
 		</>

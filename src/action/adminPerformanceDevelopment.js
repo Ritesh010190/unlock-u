@@ -27,6 +27,9 @@ import {
 	updateFeedbackCategoryEnableAPI
 } from '../services/adminPerformanceDevelopment';
 
+import {
+	RELOAD_FEEDBACK_CATEGORY_LIST,
+} from '../action/actionTypes';
 // ===================================================
 export const getPerformancePlanSetting = (data) => {
 	return () => {
@@ -169,5 +172,13 @@ export const deleteFeedbackCategory = (data) => {
 export const updateFeedbackCategoryEnable = (data) => {
 	return () => {
 		return updateFeedbackCategoryEnableAPI(data);
+	};
+};
+
+
+export const reloadFeebackCategoryList = (reload = 0) => {
+	return {
+		type: RELOAD_FEEDBACK_CATEGORY_LIST,
+		payload: reload,
 	};
 };

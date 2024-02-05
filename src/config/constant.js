@@ -533,7 +533,7 @@ export const pipFiltersLabels = [
 		performanceImprovementPlanStatusId: 'start',
 		values: [
 			{ performanceImprovementPlanStatusId: 1, name: 'My' },
-			{ performanceImprovementPlanStatusId: 2, name: "All nominations" },
+			{ performanceImprovementPlanStatusId: 2, name: 'All nominations' },
 		],
 		order: 0,
 	},
@@ -571,7 +571,7 @@ export const feedbackFiltersLabels = [
 		performanceImprovementPlanStatusId: 'start',
 		values: [
 			{ performanceImprovementPlanStatusId: 1, name: 'My' },
-			{ performanceImprovementPlanStatusId: 2, name: "All nominations" },
+			{ performanceImprovementPlanStatusId: 2, name: 'All nominations' },
 		],
 		order: 0,
 	},
@@ -597,5 +597,15 @@ export const feedbackFiltersLabels = [
 		values: [],
 		order: 3,
 	},
-	
+];
+
+export const FeedbackTimeFrame = [
+	{ id: 1, name: 'Mandatory' },
+	{ id: 2, name: 'Non Mandatory' },
+	{ id: 3, name: 'Not Required' },
+];
+
+export const FeedbackTimeFrameType = [
+	{ id: 1, name: 'Manual' },
+	{ id: 2, name: 'Select Duration' },
 ];

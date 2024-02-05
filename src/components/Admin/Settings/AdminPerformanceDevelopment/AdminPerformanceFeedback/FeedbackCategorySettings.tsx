@@ -4,11 +4,113 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { AddIconSvg, DeleteIcon, EditIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { CancelIcon } from '../../../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { Enums } from '../../../../../config/enums';
+import { useSnackbar } from 'notistack';
+import {
+	deleteFeedbackCategory,
+	reloadFeebackCategoryList,
+	updateFeedbackCategoryEnable,
+} from '../../../../../action/adminPerformanceDevelopment';
+import { DialogComponent } from '../../../CommonComponent/DialogComponent';
+import { FeedbackTimeFrame, FeedbackTimeFrameType } from '../../../../../config/constant';
 
 export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
-	const { feedbackCategoryData } = props;
+	const { feedbackCategoryData, setLoader, setAddFeedbackCategoryDrawer, feedbackTypeId } = props;
 	const { t } = useTranslation();
+	const [disableToggle, setDisableToggle] = useState<boolean>(false);
+	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
+	const [feedbackTypeList, setFeedbackTypeList] = useState<any>(null);
+	const [noRecords, setNoRecords] = useState<any>(false);
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, item: null });
 
+	const showMsg = (variant: any, data: any) => {
+		const { messageList } = data;
+		const keys = messageList ? Object.keys(messageList) : [];
+		const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+		enqueueSnackbar(messages || `Error occurred while performing action`, {
+			variant: variant || 'success',
+			autoHideDuration: 3000,
+		});
+	};
+	const enableFeedbackCategory = async (e: any, item: any, isChecked = false) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			setLoader(true);
+			setDisableToggle(true);
+			const response: any = await dispatch(
+				updateFeedbackCategoryEnable({
+					feedbackCategoryId: item.feedbackCategoryId,
+					isEnabled: isChecked,
+				})
+			);
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				setDisableToggle(false);
+				dispatch(reloadFeebackCategoryList(item.feedbackTypeId));
+				showMsg('success', response?.data || {});
+			} else {
+				setLoader(false);
+				setDisableToggle(false);
+				showMsg('error', response?.data || {});
+			}
+		} catch (error) {
+			console.error(error);
+			setNoRecords(false);
+			setFeedbackTypeList([]);
+			setLoader(false);
+		}
+	};
+	const handleDelete = async (item: any) => {
+		setModalOpen({ open: true, item });
+	};
+	const deleteCategory = async (item: any) => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(deleteFeedbackCategory(`feedbackCategoryId=${item.feedbackCategoryId}`));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				showMsg('success', response?.data || {});
+				dispatch(reloadFeebackCategoryList(item.feedbackTypeId));
+				setLoader(false);
+			} else {
+				showMsg('error', response?.data || {});
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 1) {
+			deleteCategory(modalOpen.item);
+		}
+		setModalOpen({ open: false, item: null });
+	};
+	const getFeedbackCategoryTimeFrame = (feedbackRec: any) => {
+		if (feedbackRec.timeframe && FeedbackTimeFrame.length > 0) {
+			let selectedRecord = FeedbackTimeFrame.filter((item: any) => item.id === feedbackRec.timeframe);
+			if (selectedRecord && selectedRecord.length > 0) {
+				return selectedRecord[0].name;
+			}
+		} else {
+			return FeedbackTimeFrame[0].name;
+		}
+	};
+
+	const getFeedbackCategoryTimeFrameType = (feedbackRec: any) => {
+		if (feedbackRec.timeframeType && FeedbackTimeFrameType.length > 0) {
+			let selectedRecord = FeedbackTimeFrameType.filter((item: any) => item.id === feedbackRec.timeframeType);
+			if (selectedRecord && selectedRecord.length > 0) {
+				return selectedRecord[0].name;
+			}
+		} else {
+			return FeedbackTimeFrameType[0].name;
+		}
+	};
 	return (
 		<Box className='feedback-category-area'>
 			<Box className='okr-list-panel-head'>
@@ -71,38 +173,66 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 							<ListItem className='feedback-category-col1'>
 								<Typography>{item.name}</Typography>
 								<Box className='feedback-category-listing-actions'>
-									<OKRButton icon={<EditIcon />} title={t('editLabel')} />
-									<OKRButton icon={<DeleteIcon />} title={t('delete')} />
+									<OKRButton
+										icon={<EditIcon />}
+										title={t('editLabel')}
+										handleClick={() => {
+											setAddFeedbackCategoryDrawer({
+												open: true,
+												typeData: { feedbackTypeId: feedbackTypeId },
+												categoryData: item,
+											});
+										}}
+									/>
+									<OKRButton icon={<DeleteIcon />} title={t('delete')} handleClick={(e) => handleDelete(item)} />
 								</Box>
 							</ListItem>
 							<ListItem className='feedback-category-col2'>
-								<Box className='feedback-category-chip'>{item.isDefault && <Chip label={t('defaultLabel')} />}</Box>
+								<Box className='feedback-category-chip'>
+									{<Chip label={item.isDefault ? t('defaultLabel') : t('Created by admin')} />}
+								</Box>
 							</ListItem>
 							<ListItem className='feedback-category-col3'>
 								<Box className='status-switch'>
 									<FormControlLabel
 										control={<Switch name='feedbackTypeStatus' checked={item.isEnabled} />}
 										label={''}
+										disabled={disableToggle}
+										checked={item.isEnabled}
+										onChange={(e: any) => {
+											enableFeedbackCategory(e, item, e.target.checked);
+										}}
 									/>
 								</Box>
 							</ListItem>
 							<ListItem className='feedback-category-col4'>
-								<Typography>Non-mandatory</Typography>
+								<Typography>{getFeedbackCategoryTimeFrame(item)}</Typography>
 							</ListItem>
 							<ListItem className='feedback-category-col5'>
-								<Typography>{item.timeframeType ? 'Manual' : 'NA'}</Typography>
+								<Typography>{getFeedbackCategoryTimeFrameType(item)}</Typography>
 							</ListItem>
 							<ListItem className='feedback-category-col6'>
-								<Typography>{item.timeframeDuration ? 'timeframeDuration' : 'NA'}</Typography>
+								<Typography>{item.timeframeDuration ? item.timeframeDuration : 'NA'}</Typography>
 							</ListItem>
 							<ListItem className='feedback-category-col7'>
-								<Typography>{item.reminderDuration ? 'Required' : 'Not Required'}</Typography>
+								<Typography>{item.reminderDuration ? item.reminderDuration : 'Not Required'}</Typography>
 							</ListItem>
 						</List>
 					</Box>
 				))
 			) : (
 				<Box className='feedback-category-listing-content'> No Records</Box>
+			)}
+
+			{modalOpen.open && (
+				<DialogComponent
+					module='information'
+					message={t('deleteFeedbackCategory', {
+						feedbackCategoryName: modalOpen?.item?.name ? '"' + modalOpen?.item?.name + '"' : '',
+					})}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen.open}
+				/>
 			)}
 		</Box>
 	);

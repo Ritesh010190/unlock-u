@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, ListItem, ListItemText, List, ClickAwayListener } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../../Common/OKRButton';
@@ -8,6 +8,17 @@ export const FeedbackCategoryDropdown: React.FC<any> = (props: any) => {
 	const { feedbackTypesOptions, setSelectedValue, selectedValue } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
+	const [selectedData, setSelectedData] = useState<any>({});
+
+	useEffect(() => {
+		if (selectedValue && feedbackTypesOptions.length > 0) {
+			let selectedRecord = feedbackTypesOptions.filter((item: any) => item.id === selectedValue);
+			if (selectedRecord && selectedRecord.length > 0) {
+				setSelectedData(selectedRecord[0]);
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedValue]);
 
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
@@ -17,8 +28,7 @@ export const FeedbackCategoryDropdown: React.FC<any> = (props: any) => {
 	};
 	const handleSelection = (selectedValue: any) => {
 		handleClickAway();
-		setSelectedValue(selectedValue);
-		
+		setSelectedValue(selectedValue.id);
 	};
 
 	return (
@@ -28,7 +38,7 @@ export const FeedbackCategoryDropdown: React.FC<any> = (props: any) => {
 				disabled={false}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
-				text={selectedValue && selectedValue?.name ? selectedValue?.name : t('selectLabel')}
+				text={selectedData && selectedData?.name ? selectedData?.name : t('selectLabel')}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
