@@ -959,7 +959,7 @@ export const TeamsAssessment = (props: any) => {
 																		<Box className='cell-wrap'>
 																			{teamAssessmentResponse.isFinalRatingEnabled ? (
 																				user.isManagerAssessmentCompleted ? (
-																					user.finalRatingId <= 0 ? (
+																					user.isPerformanceCycleDone ? (
 																						<OKRButton
 																							handleClick={(e: any) => {
 																								teamTakeAssessment(e, user, true);

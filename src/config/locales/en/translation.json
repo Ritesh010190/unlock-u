@@ -1828,5 +1828,10 @@
 	"threeSixtyPerformCycleNotStartedTitle":"The users for whom you have been nominated to score as a 360 reviewer will be seen here once the Performance Cycle starts.",
 	"threeSixtyPerformCycleNotStartedSubTitle":"However, currently Performance Cycle may not be created or may have been created for future date.",
 	"tellMeWhatYouWant":"Tell me what you want?",
-	"generateOkrMessage":"Please fill in respective criteria and click on 'Generate OKR' button."
+	"generateOkrMessage":"Please fill in respective criteria and click on 'Generate OKR' button.",
+	"showRatingField":"Show Rating field",
+	"visibilityRemarksToDr":"Visibility of remarks to DR",
+	"isRemarksMandatory":"is remarks mandatory",
+	"reflectionOrRemarksLabel":"Reflection/Remarks (Share any additional insights that support your evaluation)",
+	"reflectionOrRemarksEditMessage":"Reflection/Remarks cannot be edited, once submitted."
 }

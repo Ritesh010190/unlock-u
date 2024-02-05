@@ -21,7 +21,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
 	const [finalRatingComment, setFinalRatingComment] = React.useState<any>('');
-	const [errorData, setErrorData] = React.useState<any>({ rating: true, comment: true });
+	const [errorData, setErrorData] = React.useState<any>({ rating: false, comment: false });
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
@@ -30,6 +30,9 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (employeeFinalRatingData && employeeFinalRatingData.length) {
+			if (!employeeFinalRatingData[0].isShowFinalRatingField) {
+				handleFinalRatingClick({ preventDefault: () => {} }, { performanceRatingId: 0, ratingName: '' });
+			}
 			setFinalRatingList(employeeFinalRatingData);
 			//setFinalRatingScore(employeeFinalRatingData[0].finalScore);
 			//setFinalRating(employeeFinalRatingData[0].finalRating);
@@ -37,7 +40,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeFinalRatingData]);
 	useEffect(() => {
-		if (selectedUserAssessment && selectedUserAssessment.finalRatingId) {
+		if (selectedUserAssessment && selectedUserAssessment.isPerformanceCycleDone) {
 			setFinalRatingList(employeeFinalRatingData);
 			let updateData = {
 				finalRatingId: selectedUserAssessment.finalRatingId,
@@ -102,15 +105,17 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const handleFinalRatingSubmitClick = async () => {
 		try {
 			let data = {
-				finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
+				finalRatingScoreRequest: finalRatingList,
 			};
-			
+			if (showFinalRatingDropdown()) {
+				data.finalRatingScoreRequest = finalRatingList.filter((item: any) => item.finalRatingId > 0);
+			}
 			let errorList: any = {};
 			if (isFinalCommentMandatory && (finalRatingComment === '' || finalRatingComment === '<p><p>')) {
 				errorList.comment = true;
 			}
 
-			if (data && data.finalRatingScoreRequest.length === 0) {
+			if (data && data.finalRatingScoreRequest.length === 0 && showFinalRatingDropdown()) {
 				errorList.rating = true;
 			}
 			setErrorData(errorList);
@@ -142,60 +147,66 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const showFinalRatingDropdown = () => {
+		return finalRatingList && finalRatingList.length > 0 && finalRatingList[0].isShowFinalRatingField;
+	};
 	return (
 		<Box className='assessment-final-rating-area'>
 			<Box className='final-rating-head'>
-				<Typography variant='h4'>{t('finalRatingLabel')}</Typography>
+				<Typography variant='h4'>{t('finalRating')}</Typography>
 			</Box>
 			<Box className='final-rating-panel light-blue-panel'>
-				<Box className='select-rating-box'>
-					<Typography>
-						<FinalRatingIcon2 />
-						{t('ratingLabel')}
-						<i style={{ color: 'red' }}>*</i>
-					</Typography>
-					<Box className='final-rating-select-box'>
-						<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
-							<OKRButton
-								disabled={formDisabled}
-								className={`dropdown-button button-placeholder ${errorData?.rating && 'error'}`}
-								text={selectedRating?.ratingName || '- Select -'}
-								icon={<BottomArrowIcon />}
-								handleClick={() => handleRatingDropdown()}
-							></OKRButton>
-							{openFinalRating && (
-								<ClickAwayListener onClickAway={handleRatingClickAway}>
-									<Box className='ques-type-dropdown'>
-										<List component='div' disablePadding>
-											{okrMasterData?.performanceRatings && okrMasterData.performanceRatings?.length ? (
-												okrMasterData?.performanceRatings.map((rating: any) => (
-													<ListItem
-														component='div'
-														className={
-															rating?.performanceRatingId === selectedRating?.performanceRatingId ? 'active' : ''
-														}
-														onClick={(e) => handleFinalRatingClick(e, rating)}
-													>
-														<Typography>{rating?.ratingName || ''}</Typography>
-													</ListItem>
-												))
-											) : (
-												<></>
-											)}
-										</List>
-									</Box>
-								</ClickAwayListener>
-							)}
+				{showFinalRatingDropdown() && (
+					<Box className='select-rating-box'>
+						<Box className='final-rating-label'>
+							<FinalRatingIcon2 />
+							{t('ratingLabel')}
+							<i style={{ color: 'red' }}>*</i>
+						</Box>
+						<Box className='final-rating-select-box helperText-bottom'>
+							<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
+								<OKRButton
+									disabled={formDisabled}
+									className={`dropdown-button button-placeholder ${errorData?.rating && 'error'}`}
+									text={selectedRating?.ratingName || '- Select -'}
+									icon={<BottomArrowIcon />}
+									handleClick={() => handleRatingDropdown()}
+								></OKRButton>
+								{errorData?.rating ? <Typography className='error-field'>Please select rating type</Typography> : <></>}
+								{openFinalRating && (
+									<ClickAwayListener onClickAway={handleRatingClickAway}>
+										<Box className='ques-type-dropdown'>
+											<List component='div' disablePadding>
+												{okrMasterData?.performanceRatings && okrMasterData.performanceRatings?.length ? (
+													okrMasterData?.performanceRatings.map((rating: any) => (
+														<ListItem
+															component='div'
+															className={
+																rating?.performanceRatingId === selectedRating?.performanceRatingId ? 'active' : ''
+															}
+															onClick={(e) => handleFinalRatingClick(e, rating)}
+														>
+															<Typography>{rating?.ratingName || ''}</Typography>
+														</ListItem>
+													))
+												) : (
+													<></>
+												)}
+											</List>
+										</Box>
+									</ClickAwayListener>
+								)}
+							</Box>
 						</Box>
 					</Box>
-				</Box>
+				)}
 				<Box className='final-rating-comment-box'>
 					<Typography>
 						<CommentIcon />
-						{t('Comments')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
+						{t('reflectionOrRemarksLabel')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
 					</Typography>
 					<Box
-						className={`final-rating-comment-field editior-pane long-text preview-overlay ${
+						className={`final-rating-comment-field helperText-bottom editior-pane long-text preview-overlay ${
 							errorData?.comment && 'error'
 						}`}
 					>
@@ -218,20 +229,23 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 										setIsFormEdited(true);
 									}}
 								/>
-								{/*errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>*/}
+								{errorData?.comment ? <Typography className='error-field'>Please add comment</Typography> : <></>}
 							</>
 						)}
 					</Box>
 				</Box>
 				<Box className='final-rating-comment-mssg'>
 					<Typography variant='h6' className='font-weight-normal'>
-						{t('commentEditMessage')}
+						{t('reflectionOrRemarksEditMessage')}
 					</Typography>
 				</Box>
 				{!formDisabled && (
 					<Box className='final-rating-action'>
 						<OKRButton
-							disabled={errorData.rating === true || (isFinalCommentMandatory && errorData.comment === true)}
+							/*disabled={
+								(showFinalRatingDropdown() && errorData.rating === true) ||
+								(isFinalCommentMandatory && errorData.comment === true)
+							}*/
 							className={'btn-primary'}
 							id={'btn-submit'}
 							text={t('Submit')}
