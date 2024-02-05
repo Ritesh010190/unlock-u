@@ -138,6 +138,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 										/>
 									</Box>
 								)}
+								{createEditData?.timeframe === 1 && createEditData?.timeframeType === 2 && (
 								<Box className='okr-team-dropdown' id='feedback-category-noti-duration'>
 									<TextField
 										fullWidth
@@ -175,7 +176,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 											)
 										}
 									/>
-								</Box>
+								</Box>)}
 							</Box>
 						</Box>
 					</Box>

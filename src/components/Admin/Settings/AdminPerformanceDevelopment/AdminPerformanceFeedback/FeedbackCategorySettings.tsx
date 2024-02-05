@@ -215,7 +215,7 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 								<Typography>{item.timeframeDuration ? item.timeframeDuration : 'NA'}</Typography>
 							</ListItem>
 							<ListItem className='feedback-category-col7'>
-								<Typography>{item.reminderDuration ? item.reminderDuration : 'Not Required'}</Typography>
+								<Typography>{item.reminderDuration ? item.reminderDuration : 'NA'}</Typography>
 							</ListItem>
 						</List>
 					</Box>
