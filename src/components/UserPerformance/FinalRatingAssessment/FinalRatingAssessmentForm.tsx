@@ -164,7 +164,11 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 							<i style={{ color: 'red' }}>*</i>
 						</Typography>
 						<Box className='final-rating-select-box'>
-							<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
+							<Box
+								className={`ques-type-selection custom-type-dropdown-top helperText-bottom ${
+									openFinalRating ? 'active' : ''
+								}`}
+							>
 								<OKRButton
 									disabled={formDisabled}
 									className={`dropdown-button button-placeholder ${errorData?.rating && 'error'}`}
@@ -172,7 +176,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 									icon={<BottomArrowIcon />}
 									handleClick={() => handleRatingDropdown()}
 								></OKRButton>
-								{errorData?.rating ? <Typography className='error-text'>Please select rating type</Typography> : <></>}
+								{errorData?.rating ? <Typography className='error-field'>Please select rating type</Typography> : <></>}
 								{openFinalRating && (
 									<ClickAwayListener onClickAway={handleRatingClickAway}>
 										<Box className='ques-type-dropdown'>
@@ -206,7 +210,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						{t('reflectionOrRemarksLabel')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
 					</Typography>
 					<Box
-						className={`final-rating-comment-field editior-pane long-text preview-overlay ${
+						className={`final-rating-comment-field editior-pane long-text preview-overlay helperText-bottom ${
 							errorData?.comment && 'error'
 						}`}
 					>
@@ -229,7 +233,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 										setIsFormEdited(true);
 									}}
 								/>
-								{errorData?.comment ? <Typography className='error-text'>Please add comment</Typography> : <></>}
+								{errorData?.comment ? <Typography className='error-field'>Please add comment</Typography> : <></>}
 							</>
 						)}
 					</Box>
