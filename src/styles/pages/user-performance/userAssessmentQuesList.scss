@@ -619,5 +619,14 @@
 			@include flex;
 			@include justify-content(flex-end);
 		}
+		.final-rating-label {
+			@include flex;
+			@include align-items(center);
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+			}
+		}
 	}
 }
