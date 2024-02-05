@@ -6,6 +6,7 @@ import { CancelIcon } from '../../../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 
 export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
+	const { feedbackCategoryData } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -15,7 +16,7 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 					<ListItem className='feedback-category-col1'>
 						<Typography variant='body2' className='sort-title'>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Category Name')}</span>
+								<span className='txt-wrap'>{t('categoryName')}</span>
 							</span>
 						</Typography>
 					</ListItem>
@@ -63,105 +64,46 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 					</ListItem>
 				</List>
 			</Box>
-			<Box className='feedback-category-listing-content'>
-				<List component='ul'>
-					<ListItem className='feedback-category-col1'>
-						<Typography>Positive</Typography>
-						<Box className='feedback-category-listing-actions'>
-							<OKRButton icon={<EditIcon />} title={t('editLabel')} />
-							<OKRButton icon={<DeleteIcon />} title={t('delete')} />
-						</Box>
-					</ListItem>
-					<ListItem className='feedback-category-col2'>
-						<Box className='feedback-category-chip'>
-							<Chip label={t('defaultLabel')} />
-						</Box>
-					</ListItem>
-					<ListItem className='feedback-category-col3'>
-						<Box className='status-switch'>
-							<FormControlLabel control={<Switch name='feedbackTypeStatus' />} label={''} />
-						</Box>
-					</ListItem>
-					<ListItem className='feedback-category-col4'>
-						<Typography>Non-mandatory</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col5'>
-						<Typography>Manual</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col6'>
-						<Typography>NA</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col7'>
-						<Typography>Not Required</Typography>
-					</ListItem>
-				</List>
-			</Box>
-			<Box className='feedback-category-listing-content'>
-				<List component='ul'>
-					<ListItem className='feedback-category-col1'>
-						<Typography>Growth</Typography>
-						<Box className='feedback-category-listing-actions'>
-							<OKRButton icon={<EditIcon />} title={t('editLabel')} />
-							<OKRButton icon={<DeleteIcon />} title={t('delete')} />
-						</Box>
-					</ListItem>
-					<ListItem className='feedback-category-col2'>
-						<Box className='feedback-category-chip'>
-							<Chip label={t('defaultLabel')} />
-						</Box>
-					</ListItem>
-					<ListItem className='feedback-category-col3'>
-						<Box className='status-switch'>
-							<FormControlLabel control={<Switch name='feedbackTypeStatus' />} label={''} />
-						</Box>
-					</ListItem>
-					<ListItem className='feedback-category-col4'>
-						<Typography>Mandatory</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col5'>
-						<Typography>Select duration</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col6'>
-						<Typography>30 days</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col7'>
-						<Typography>7 days</Typography>
-					</ListItem>
-				</List>
-			</Box>
-			<Box className='feedback-category-listing-content'>
-				<List component='ul'>
-					<ListItem className='feedback-category-col1'>
-						<Typography>Improvement</Typography>
-						<Box className='feedback-category-listing-actions'>
-							<OKRButton icon={<EditIcon />} title={t('editLabel')} />
-							<OKRButton icon={<DeleteIcon />} title={t('delete')} />
-						</Box>
-					</ListItem>
-					<ListItem className='feedback-category-col2'>
-						<Box className='feedback-category-chip'>
-							<Chip label={t('Added by admin')} />
-						</Box>
-					</ListItem>
-					<ListItem className='feedback-category-col3'>
-						<Box className='status-switch'>
-							<FormControlLabel control={<Switch name='feedbackTypeStatus' />} label={''} />
-						</Box>
-					</ListItem>
-					<ListItem className='feedback-category-col4'>
-						<Typography>Not Required</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col5'>
-						<Typography>NA</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col6'>
-						<Typography>NA</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col7'>
-						<Typography>NA</Typography>
-					</ListItem>
-				</List>
-			</Box>
+			{feedbackCategoryData && feedbackCategoryData.length > 0 ? (
+				feedbackCategoryData.map((item: any, index: number) => (
+					<Box className='feedback-category-listing-content'>
+						<List component='ul'>
+							<ListItem className='feedback-category-col1'>
+								<Typography>{item.name}</Typography>
+								<Box className='feedback-category-listing-actions'>
+									<OKRButton icon={<EditIcon />} title={t('editLabel')} />
+									<OKRButton icon={<DeleteIcon />} title={t('delete')} />
+								</Box>
+							</ListItem>
+							<ListItem className='feedback-category-col2'>
+								<Box className='feedback-category-chip'>{item.isDefault && <Chip label={t('defaultLabel')} />}</Box>
+							</ListItem>
+							<ListItem className='feedback-category-col3'>
+								<Box className='status-switch'>
+									<FormControlLabel
+										control={<Switch name='feedbackTypeStatus' checked={item.isEnabled} />}
+										label={''}
+									/>
+								</Box>
+							</ListItem>
+							<ListItem className='feedback-category-col4'>
+								<Typography>Non-mandatory</Typography>
+							</ListItem>
+							<ListItem className='feedback-category-col5'>
+								<Typography>{item.timeframeType ? 'Manual' : 'NA'}</Typography>
+							</ListItem>
+							<ListItem className='feedback-category-col6'>
+								<Typography>{item.timeframeDuration ? 'timeframeDuration' : 'NA'}</Typography>
+							</ListItem>
+							<ListItem className='feedback-category-col7'>
+								<Typography>{item.reminderDuration ? 'Required' : 'Not Required'}</Typography>
+							</ListItem>
+						</List>
+					</Box>
+				))
+			) : (
+				<Box className='feedback-category-listing-content'> No Records</Box>
+			)}
 		</Box>
 	);
 };

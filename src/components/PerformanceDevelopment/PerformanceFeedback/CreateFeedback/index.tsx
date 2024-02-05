@@ -115,7 +115,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	}, [openCreatePipForm]);
 	const { t } = useTranslation();
 	const handleFeedbackDrawerClose = (event: any, type: string, skipDateCheck = false) => {
-		event?.preventDefault && event.preventDefault()
+		event?.preventDefault && event.preventDefault();
 
 		if (type === 'save') {
 			let errorList: any = {};
@@ -209,14 +209,14 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const saveFeedback = async (payload: any) => {
 		let resp: any = null;
-		setIsSaveDisabled(true)
+		setIsSaveDisabled(true);
 		if (payload.feedbackId) {
 			resp = await dispatch(putFeedback(payload));
 		} else {
 			resp = await dispatch(postFeedback(payload));
 		}
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
-			setIsSaveDisabled(false)
+			setIsSaveDisabled(false);
 			dispatch(reloadFeedbackList(true));
 			dispatch(reloadDetailsPage(true));
 			enqueueSnackbar(resp?.data?.messageList.message, {
@@ -333,9 +333,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				handleDrawerClose={(event: any) => handleFeedbackDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleFeedbackDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleFeedbackDrawerClose(event, 'cancel')}
-				isSaveButtonDisabled={
-					isSaveDisabled
-				}
+				isSaveButtonDisabled={isSaveDisabled}
 			/>
 
 			{modalProps?.open && (

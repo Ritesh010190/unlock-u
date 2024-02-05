@@ -117,6 +117,7 @@ export enum Enums {
 	topicRecognition = 'TopicRecognition', // For All User --- Refresh Recognize and Dashboard Tab
 	topicRecognitionNotifications = 'TopicRecognitionNotifications', // notify bell Icon
 	topicRequestOneToOne = 'TopicRequestOneToOne', // Notify bell Icon and refresh 1-on-1 and Dashboard,
+	MAX_LENGTH_FEEDBACK_NAME = 15,
 }
 
 export enum EnumPerformanceScoreVisibilitySettings {
