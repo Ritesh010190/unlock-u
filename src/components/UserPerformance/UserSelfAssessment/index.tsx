@@ -21,6 +21,7 @@ import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
 import { FinalRatingAssessmentForm } from '../FinalRatingAssessment/FinalRatingAssessmentForm';
 import { NoPerformanceRecord } from '../NoPerformanceRecord';
+import { getOkrMasterData } from '../../../action/myGoal';
 
 export const UserSelfAssessment = (props: any) => {
 	const { performanceCycle, getSelfAssessmentDetails, loader, setLoader, handleOneOnOneClick } = props;
@@ -79,6 +80,9 @@ export const UserSelfAssessment = (props: any) => {
 	useEffect(() => {
 		if (!questionTypeMasterData) {
 			dispatch(getQuestionTypeMasterData());
+		}
+		if (!Boolean(okrMasterData)) {
+			dispatch(getOkrMasterData());
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -180,6 +184,9 @@ export const UserSelfAssessment = (props: any) => {
 					clonedNativeEvent.initEvent('click', true, false);
 					target.dispatchEvent(clonedNativeEvent);
 				}
+			} else if (modalProps?.type === 'CompletedAlert') {
+				setLoader(true);
+				handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
 			}
 		}
 		setModalProps({ open: false, event: null, message: '' });
@@ -276,10 +283,19 @@ export const UserSelfAssessment = (props: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			setLoader(true);
 			if (checkAssessmentFormValidation()) {
 				if (assessmentFormDetails && assessmentFormDetails?.length) {
-					handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
+					if (okrMasterData?.performanceSubmissionMessages[0]?.constantDescription) {
+						setModalProps({
+							open: true,
+							event: null,
+							type: 'CompletedAlert',
+							message: okrMasterData?.performanceSubmissionMessages[0]?.constantDescription,
+						});
+					} else {
+						setLoader(true);
+						handleSaveAssessmentAPICall(Enums.TWO, Enums.ONE);
+					}
 				} else {
 					setLoader(false);
 				}

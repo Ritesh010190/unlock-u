@@ -158,17 +158,13 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 			<Box className='final-rating-panel light-blue-panel'>
 				{showFinalRatingDropdown() && (
 					<Box className='select-rating-box'>
-						<Typography>
+						<Box className='final-rating-label'>
 							<FinalRatingIcon2 />
 							{t('ratingLabel')}
 							<i style={{ color: 'red' }}>*</i>
-						</Typography>
-						<Box className='final-rating-select-box'>
-							<Box
-								className={`ques-type-selection custom-type-dropdown-top helperText-bottom ${
-									openFinalRating ? 'active' : ''
-								}`}
-							>
+						</Box>
+						<Box className='final-rating-select-box helperText-bottom'>
+							<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
 								<OKRButton
 									disabled={formDisabled}
 									className={`dropdown-button button-placeholder ${errorData?.rating && 'error'}`}
@@ -210,7 +206,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						{t('reflectionOrRemarksLabel')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
 					</Typography>
 					<Box
-						className={`final-rating-comment-field editior-pane long-text preview-overlay helperText-bottom ${
+						className={`final-rating-comment-field helperText-bottom editior-pane long-text preview-overlay ${
 							errorData?.comment && 'error'
 						}`}
 					>

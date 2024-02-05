@@ -427,8 +427,8 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 							/>
 						}
 						label={t('showRatingField')}
-						disabled={editableDetails?.status === Enums.THREE}
-					/>
+						disabled={editableDetails?.status === 2 || editableDetails?.status === 3}
+						/>
 				</Box>
 			</Box>
 		</>
