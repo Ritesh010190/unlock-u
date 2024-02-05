@@ -44,6 +44,7 @@ export const PipDetails = (props: any) => {
 		setIsFormEdited,
 		isFormCleared,
 		setIsFormCleared,
+		checkEmployeePIPCreatedOrNot,
 	} = props;
 
 	const { t } = useTranslation();
@@ -70,6 +71,12 @@ export const PipDetails = (props: any) => {
 	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
 
+	useEffect(() => {
+		if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
+			checkEmployeePIPCreatedOrNot(pipFormDetails?.nomineeId);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [pipFormType]);
 	useEffect(() => {
 		if (isExtendTimeFrameClicked) {
 			scrollTo('pip_time_frame_container');
@@ -181,6 +188,8 @@ export const PipDetails = (props: any) => {
 					setReportingToOptions([]);
 					setEmptyRecords({ ...emptyRecords, reportingTo: true });
 				}
+			} else {
+				setEmptyRecords({ ...emptyRecords, reportingTo: true });
 			}
 		}
 	};
@@ -240,23 +249,28 @@ export const PipDetails = (props: any) => {
 				if (pipFormDetails?.feedbackIds?.length) {
 					setModalProps({ open: false, type: '', message: '', details: null });
 					updatePipFormDetails('nomineeId', modalProps?.details);
-					setTimeout(() => {
-						setModalFeedbackProps({
-							open: true,
-							type: 'NomineeFeedbackList',
-							message: 'The Feedbacks linked to the old nominee have been removed.',
-							details: { empId },
-							isCancel: true,
-						});
-					}, 1500);
+					// setTimeout(() => {
+					setModalFeedbackProps({
+						open: true,
+						type: 'NomineeFeedbackList',
+						message: 'The Feedbacks linked to the old nominee have been removed.',
+						details: { empId },
+						isCancel: true,
+					});
+					// }, 1500);
 				} else {
 					setModalProps({ open: false, type: '', message: '', details: null });
 					await getNomineeFeedbackList(empId);
 					updatePipFormDetails('nomineeId', modalProps?.details);
 				}
+			} else if (modalProps?.type === 'NomineeSearchDirect') {
+				setModalProps({ open: false, type: '', message: '', details: null });
 			}
 		} else {
 			if (modalProps?.type === 'NomineeSearch') {
+				setModalProps({ open: false, type: '', message: '', details: null });
+				updatePipFormDetails('nomineeId', null);
+			} else if (modalProps?.type === 'NomineeSearchDirect') {
 				setModalProps({ open: false, type: '', message: '', details: null });
 				updatePipFormDetails('nomineeId', null);
 			}
@@ -271,6 +285,8 @@ export const PipDetails = (props: any) => {
 				setLoader(false);
 				if (isExist) {
 					if (pipFormDetails?.feedbackIds?.length) {
+						await getNomineeFeedbackList(empId);
+						updatePipFormDetails('nomineeId', value);
 						setModalFeedbackProps({
 							open: true,
 							type: 'NomineeFeedbackList',
@@ -278,8 +294,6 @@ export const PipDetails = (props: any) => {
 							details: null,
 							isCancel: true,
 						});
-						await getNomineeFeedbackList(empId);
-						updatePipFormDetails('nomineeId', value);
 					} else {
 						await getNomineeFeedbackList(empId);
 						updatePipFormDetails('nomineeId', value);

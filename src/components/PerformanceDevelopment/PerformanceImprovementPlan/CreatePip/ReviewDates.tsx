@@ -13,7 +13,8 @@ import AlertDialog from '../../../Common/Dialog';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { CloneIcon2, DeleteIcon } from '../../../../config/svg/CommonSvgIcon';
-import moment from 'moment';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const ReviewDates = (props: any) => {
 	const {
@@ -34,6 +35,7 @@ export const ReviewDates = (props: any) => {
 	} = props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
+	const moment = extendMoment(Moment);
 	const reviewChangeMessage =
 		'You are editing a past review date or reviewers list. If review comments are added, the same will still show with the dates/reviewers replaced';
 
@@ -51,6 +53,7 @@ export const ReviewDates = (props: any) => {
 	const [selectedReviewItemIndex, setSelectedReviewItemIndex] = useState<any>(null);
 	const [reviewDateDetails, setReviewDateDetails] = useState<any>([]);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: null, message: '', details: null });
+	const [reviewDateDetailsForAddUser, setReviewDateDetailsForAddUser] = useState<any>(null);
 
 	useEffect(() => {
 		if (pipFormDetails?.performanceImprovementPlanReviewDates?.length) {
@@ -79,9 +82,10 @@ export const ReviewDates = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [reviewDateDetails]);
 
-	const handleAddReviewerClick = (event: any, reviewItemIndex: number) => {
+	const handleAddReviewerClick = (event: any, reviewItemIndex: number, reviewDetail: number) => {
 		setSelectedReviewItemIndex(reviewItemIndex);
 		setAddReviewerAnchorEl(addReviewerAnchorEl ? null : event.currentTarget);
+		setReviewDateDetailsForAddUser(reviewDetail);
 		setAddReviewerOpen(true);
 	};
 	const handleReviewItemCloneClick = (event: any, indexVal: number, reviewItem: any) => {
@@ -125,6 +129,7 @@ export const ReviewDates = (props: any) => {
 				setIsFormEdited(true);
 				setReviewDateDetails([...updatedReviewDateDetails]);
 			}
+			setReviewDateDetailsForAddUser(null);
 			setAddReviewerOpen(false);
 			setAddReviewerAnchorEl(null);
 			setSelectedReviewItemIndex(null);
@@ -163,10 +168,15 @@ export const ReviewDates = (props: any) => {
 				setTimeout(() => {
 					const { range, start, reviewDetail, indexVal } = modalProps?.details || {};
 					if (pipFormDetails?.timeframeStartDate && pipFormDetails?.timeframeEndDate) {
-						const isBetween = moment(new Date(start)).isBetween(
+						// const isBetween = moment(new Date(start)).isBetween(
+						// 	new Date(pipFormDetails?.timeframeStartDate),
+						// 	new Date(pipFormDetails?.timeframeEndDate)
+						// );
+						const range1 = moment().range(
 							new Date(pipFormDetails?.timeframeStartDate),
 							new Date(pipFormDetails?.timeframeEndDate)
 						);
+						const isBetween = range1.contains(new Date(start));
 						const message = 'Review date falls out of the timeframe date range do you want to proceed?';
 						if (!isBetween) {
 							setModalProps({
@@ -265,7 +275,7 @@ export const ReviewDates = (props: any) => {
 						const reviewDateError = pipFormDetails?.performanceImprovementPlanReviewDates?.length
 							? pipFormDetails?.performanceImprovementPlanReviewDates[indexVal]?.reviewDateError
 							: '';
-
+						console.log('reviewDetail ===>', reviewDetail);
 						return (
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`} id={`pip_review_date_${indexVal}`}>
 								<Box className='review-date-action'>
@@ -313,7 +323,8 @@ export const ReviewDates = (props: any) => {
 																if (
 																	!noValidate &&
 																	pipFormType === 'Edit' &&
-																	pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+																	pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE &&
+																	reviewDetail?.performanceImprovementPlanReviewDateId
 																) {
 																	setModalProps({
 																		open: true,
@@ -323,10 +334,15 @@ export const ReviewDates = (props: any) => {
 																	});
 																} else {
 																	if (pipFormDetails?.timeframeStartDate && pipFormDetails?.timeframeEndDate) {
-																		const isBetween = moment(new Date(start)).isBetween(
+																		// const isBetween = moment(new Date(start)).isBetween(
+																		// 	new Date(pipFormDetails?.timeframeStartDate),
+																		// 	new Date(pipFormDetails?.timeframeEndDate)
+																		// );
+																		const range1 = moment().range(
 																			new Date(pipFormDetails?.timeframeStartDate),
 																			new Date(pipFormDetails?.timeframeEndDate)
 																		);
+																		const isBetween = range1.contains(new Date(start));
 																		const message =
 																			'Review date falls out of the timeframe date range do you want to proceed?';
 																		if (!isBetween) {
@@ -419,7 +435,8 @@ export const ReviewDates = (props: any) => {
 													if (
 														!noValidate &&
 														pipFormType === 'Edit' &&
-														pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+														pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE &&
+														reviewDetail?.performanceImprovementPlanReviewDateId
 													) {
 														setModalProps({
 															open: true,
@@ -441,7 +458,7 @@ export const ReviewDates = (props: any) => {
 										<OKRButton
 											className='add-btn2'
 											icon={<AddIconSvg />}
-											handleClick={(event: any) => handleAddReviewerClick(event, indexVal)}
+											handleClick={(event: any) => handleAddReviewerClick(event, indexVal, reviewDetail)}
 										/>
 									</Box>
 								</Box>
@@ -487,7 +504,8 @@ export const ReviewDates = (props: any) => {
 									if (
 										!noValidate &&
 										pipFormType === 'Edit' &&
-										pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+										pipFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE &&
+										reviewDateDetailsForAddUser?.performanceImprovementPlanReviewDateId
 									) {
 										setModalProps({
 											open: true,

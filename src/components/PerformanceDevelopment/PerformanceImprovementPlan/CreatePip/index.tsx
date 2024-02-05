@@ -38,6 +38,7 @@ export const CreatePip = (props: any) => {
 		setIsFormEdited,
 		isFormCleared,
 		setIsFormCleared,
+		checkEmployeePIPCreatedOrNot,
 	} = props;
 	const { t } = useTranslation();
 
@@ -76,6 +77,7 @@ export const CreatePip = (props: any) => {
 						setIsFormEdited={setIsFormEdited}
 						isFormCleared={isFormCleared}
 						setIsFormCleared={setIsFormCleared}
+						checkEmployeePIPCreatedOrNot={checkEmployeePIPCreatedOrNot}
 					/>
 				</AccordionDetails>
 			</Accordion>
@@ -151,13 +153,13 @@ export const CreatePip = (props: any) => {
 			</Accordion>
 			<Box className='pip-form-action'>
 				<Box>
-					<OKRButton
+					{/* <OKRButton
 						className={'btn-link'}
 						id='pip_create_clear_form'
 						text={t('clearForm')}
 						disabled={loader || !isFormEdited}
 						handleClick={handleClearPIPForm}
-					/>
+					/> */}
 				</Box>
 				<Box>
 					{pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE || pipFormType === 'Add' ? (

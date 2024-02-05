@@ -101,7 +101,9 @@ export const FeedbackBlock = (props: any) => {
 														<Chip className='review-chip' label={item.feedbackTypeName} />
 													</Box>
 													{item.title ? (
-														<Typography variant='h4'>{item.title}</Typography>
+														<Tooltip title={item.title} arrow classes={{ popper: 'tooltip-pipfeedbacktitle' }}>
+															<Typography variant='h4'>{item.title}</Typography>
+														</Tooltip>
 													) : (
 														<Typography className='no-title' variant='h4'>
 															{t('pipNoTitleAdded')}
@@ -136,7 +138,7 @@ export const FeedbackBlock = (props: any) => {
 																		classes={{ popper: 'timeframe-tooltip' }}
 																		title={
 																			<>
-																				{t('Timeframe extended on:')}
+																				{t('timeFrameChangedOn')}
 																				<List>
 																					{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
 																						<>
@@ -174,9 +176,9 @@ export const FeedbackBlock = (props: any) => {
 																			className='grey-chip'
 																			label={
 																				item.timeFrameChangedCount === 1
-																					? 'Timeframe changed'
+																					? t('timeframeChanged')
 																					: item.timeFrameChangedCount > 1
-																					? 'Extended: ' + getMonthDateYearTime(item.extendTimeframeEndDate)
+																					? t('Changed: ') + getMonthDateYearTime(item.extendTimeframeEndDate)
 																					: ''
 																			}
 																		/>

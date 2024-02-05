@@ -515,7 +515,7 @@ export const PerspectiveList: FC<any> = (props: any) => {
 										<ListItem className='perspective-col2'>
 											{record?.isDefault ? (
 												<Box className='perspective-cat-chip'>
-													<Chip label={t('defaultLable')} />
+													<Chip label={t('defaultLabel')} />
 												</Box>
 											) : (
 												<Box className='perspective-cat-chip'>

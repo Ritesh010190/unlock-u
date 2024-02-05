@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, Link, Typography } from '@material-ui/core';
+import { Avatar, Box, Link, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { CreatePip } from './CreatePip';
 import { ViewPip } from './ViewPip';
@@ -43,9 +43,19 @@ import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { fetchGlobalTaskPending, getAllGlobalTask } from '../../../action/globalTask';
 import { setPipFiltersList } from '../../../action/performanceImprovementPlan';
 import { pipFiltersLabels } from '../../../config/constant';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 
 export const PerformanceImprovementPlan = (props: any) => {
-	const { loader, setLoader, feedbackDetailsForPip, setFeedbackDetailsForPip } = props;
+	const {
+		loader,
+		setLoader,
+		feedbackDetailsForPip,
+		setFeedbackDetailsForPip,
+		goBackToFeedback,
+		setGoBackToFeedback,
+		goBackToFeedbackDetails,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
@@ -104,11 +114,14 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [performanceImprovementPlanPermission, setPerformanceImprovementPlanPermission] = useState<any>(null);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 	const [isExtendTimeFrameClicked, setIsExtendTimeFrameClicked] = useState<boolean>(false);
+	const [isDraftDirectEdit, setIsDraftDirectEdit] = useState<boolean>(false);
 	const [resolveStatusTypes, setResolveStatusTypes] = useState<any[]>([]);
 	const [timeFrameChangeReasonTypes, settimeFrameChangeReasonTypes] = useState<any[]>([]);
 	const [selectedNomineeFeedbackList, setSelectedNomineeFeedbackList] = useState<any[]>([]);
 	const [newAddedPip, setNewAddedPip] = useState<any>(null);
 	const [isFormCleared, setIsFormCleared] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 
 	const { statusFilterList, pipFiltersList } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 	useEffect(() => {
@@ -203,6 +216,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const searchUserInner = document.getElementsByClassName('search-user-inner');
 		const reviewersDetailsPopover = document.getElementsByClassName('reviewers-details-popover');
 		const customSnackbarError = document.getElementsByClassName('custom-snackbar-error');
+		const ckLinkForm = document.getElementsByClassName('ck-link-form');
 
 		if (event?.target?.download) {
 			//
@@ -221,6 +235,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				!searchUserInner.length &&
 				!reviewersDetailsPopover.length &&
 				!customSnackbarError.length &&
+				!ckLinkForm.length &&
 				!requestOneOnOneDrawer?.open
 			) {
 				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
@@ -300,14 +315,17 @@ export const PerformanceImprovementPlan = (props: any) => {
 		}
 		setExpanded(updatedExpanded);
 	};
-	const updatePipFormDetails = (keyName: string, value: any) => {
+	const updatePipFormDetails = (keyName: string, value: any, fromFeedback = false) => {
 		try {
 			if (keyName === 'nomineeId') {
-				const nomineeDetails = {
+				let nomineeDetails: any = {
 					nomineeId: value ? value[0]?.employeeId : Enums.ZERO,
 					nomineeInfo: value || null,
 					nomineeError: '',
 				};
+				if (fromFeedback) {
+					nomineeDetails = { ...nomineeDetails, feedbackIds: [] };
+				}
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, ...nomineeDetails });
 			} else if (keyName === 'timeFrameDates') {
@@ -401,6 +419,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 							setLoader(true);
 							handleSavePIPFormAPICall(Enums.TWO, formType);
 						} else {
+							setLoader(false);
 							setModalProps({
 								open: true,
 								type: 'NomineeSearch',
@@ -442,7 +461,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				updatedPipFormDetails.nomineeError = '';
 			}
 
-			scrollTo('pip_nominee_container');
+			if (scrollToPosition === 1) {
+				scrollTo('pip_nominee_container');
+			}
 
 			setPIPFormDetails(updatedPipFormDetails);
 
@@ -651,13 +672,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 				}
 
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-					// const { messageList } = response?.data || {};
-					// const keys = messageList ? Object.keys(messageList) : [];
-					// const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					// showMsg(
-					// 	'error',
-					// 	messages ? messages : status === Enums.TWO ? 'Successfully saved in drafts.' : `Successfully saved.`
-					// );
 					if (status === Enums.ONE && response?.data?.entity) {
 						const pipItem: any = await getPIPViewDetails(response?.data?.entity?.performanceImprovementPlanId);
 						handleEditPip({}, pipItem, formType, false);
@@ -675,10 +689,17 @@ export const PerformanceImprovementPlan = (props: any) => {
 						} else {
 							setNewAddedPip(null);
 						}
+
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('success', messages ? messages : `Successfully saved.`);
+
 						setPIPFormDetails(defaultPIPFormDetails);
 						setLoader(false);
 						handleBackToListClick(formType);
 						window.scrollTo(0, 0);
+						getAllPipData();
 					}
 				} else {
 					const { messageList } = response?.data || {};
@@ -764,8 +785,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 			} else if (modalProps?.type === 'NomineeSearch') {
 				handleSavePIPFormAPICall(Enums.TWO, modalProps?.details);
 			}
+			setModalProps({ open: false, event: null, message: '' });
+		} else {
+			if (modalProps?.type === 'NomineeSearchDirect') {
+				setModalProps({ open: false, type: '', message: '', details: null });
+				updatePipFormDetails('nomineeId', null, true);
+			}
 		}
-		setModalProps({ open: false, event: null, message: '' });
 	};
 	const handleCreatePIPClick = (e: any) => {
 		setAllTaskList([]);
@@ -778,8 +804,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 			pipItem: null,
 		});
 	};
-	const handleBackToListClick = (formType: string) => {
+	const handleBackToListClick = (formType: string, clickType = '') => {
+		if (goBackToFeedback && clickType === 'onBackClick') {
+			goBackToFeedbackDetails(goBackToFeedback);
+		}
 		setIsExtendTimeFrameClicked(false);
+		setIsDraftDirectEdit(false);
 		setFinalFilterCondition(defaultFinalSettings);
 		setPIPFormDetails(defaultPIPFormDetails);
 		setAllTaskList([]);
@@ -791,6 +821,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			open: false,
 			pipItem: null,
 		});
+		setGoBackToFeedback(null);
 	};
 	const pageSize = 3;
 	const [searchValue, setSearchValue] = useState('');
@@ -978,7 +1009,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			if (pipItem?.performanceImprovementPlanStatusId === Enums.ONE) {
 				setLoader(true);
 				const pipItemDetails: any = await getPIPViewDetails(pipItem?.performanceImprovementPlanId);
-				handleEditPip({}, pipItemDetails, 'Edit', false);
+				handleEditPip({}, pipItemDetails, 'Edit', false, true);
 			} else {
 				setOpenViewPipForm({
 					open: true,
@@ -989,7 +1020,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleEditPip = async (event: any, pipItem: any, pipFormType: string, isTimeFrameExtendClick: boolean) => {
+	const handleEditPip = async (
+		event: any,
+		pipItem: any,
+		pipFormType: string,
+		isTimeFrameExtendClick: boolean,
+		isDraftDirectEditClick = false
+	) => {
 		try {
 			setLoader(true);
 			const defaultPipEditInfo = {
@@ -1043,6 +1080,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 
 				setAllTaskList(null);
 				setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
+				setIsDraftDirectEdit(isDraftDirectEditClick);
 				setPIPFormDetails(defaultPipEditInfo);
 				setOpenCreatePipForm({
 					open: true,
@@ -1062,6 +1100,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 
 				setAllTaskList(null);
 				setIsExtendTimeFrameClicked(isTimeFrameExtendClick);
+				setIsDraftDirectEdit(isDraftDirectEditClick);
 				setPIPFormDetails(defaultPipEditInfo);
 				setOpenCreatePipForm({
 					open: true,
@@ -1351,6 +1390,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 					setFeedbackDetailsForPip(null);
 					setLoader(false);
 				}
+				setTimeout(() => {
+					checkEmployeePIPCreatedOrNot(feedbackDetails?.nomineeDetails?.employeeId || Enums.ZERO);
+				}, 1000);
 			} else {
 				setFeedbackDetailsForPip(null);
 				showMsg('error', 'Some error occurred');
@@ -1362,6 +1404,28 @@ export const PerformanceImprovementPlan = (props: any) => {
 			setLoader(false);
 		}
 	};
+	const checkEmployeePIPCreatedOrNot = async (empId: any) => {
+		try {
+			const { isExist, message } = await checkPipNomineeExistApiCall(empId);
+			setLoader(false);
+			if (!isExist) {
+				setTimeout(() => {
+					setModalProps({
+						open: true,
+						type: 'NomineeSearchDirect',
+						message: message,
+						details: null,
+					});
+				}, 1000);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
 
 	return (
 		<>
@@ -1369,6 +1433,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			{!showPermissionMessage() &&
 			performanceImprovementList &&
 			performanceImprovementList.length === 0 &&
+			performanceOthersImprovementList &&
 			performanceOthersImprovementList.length === 0 ? (
 				<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 					<Box textAlign='center' className='pad-container'>
@@ -1385,7 +1450,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 								<Box className='pip-header-left'>
 									<Box className='back-to-main'>
 										<Typography variant='body2'>
-											<Link id='back-btn' onClick={() => handleBackToListClick('Add')}>
+											<Link id='back-btn' onClick={() => handleBackToListClick('Add', 'onBackClick')}>
 												<BackArrow /> {t('back')}
 											</Link>
 										</Typography>
@@ -1427,7 +1492,38 @@ export const PerformanceImprovementPlan = (props: any) => {
 										<Typography variant='body2'>{t('createPipLabel')}</Typography>
 									)}
 								</Box>
-								<Box className='pip-header-right'></Box>
+								<Box className='pip-header-right'>
+									{isDraftDirectEdit ? (
+										<PopperMenu
+											className={'user-menu-btn'}
+											anchorEl={anchorEl}
+											handleClose={handleClose}
+											includeKebabMenu={true}
+											menuClicked={popperMenuClicked}
+											setPopperMenuClicked={setPopperMenuClicked}
+											btnId={`more-btn-c`}
+											{...props}
+											children={
+												<>
+													<ListItem
+														id='delete_pip_details'
+														onClick={(event: any) => {
+															handleClose();
+															handleDeletePip(event, openCreatePipForm?.pipFormEditDetails, 'Edit');
+														}}
+													>
+														<ListItemAvatar>
+															<DeleteIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('delete')} />
+													</ListItem>
+												</>
+											}
+										></PopperMenu>
+									) : (
+										<></>
+									)}
+								</Box>
 							</Box>
 						) : (
 							<></>
@@ -1517,6 +1613,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 										setIsFormEdited={setIsFormEdited}
 										isFormCleared={isFormCleared}
 										setIsFormCleared={setIsFormCleared}
+										checkEmployeePIPCreatedOrNot={checkEmployeePIPCreatedOrNot}
 									/>
 								</div>
 							) : (
@@ -1548,8 +1645,30 @@ export const PerformanceImprovementPlan = (props: any) => {
 									) : noRecords ? (
 										<Box className='welcome-content pip-welcome pip-no-permission' id='pip-welcome'>
 											<Box textAlign='center' className='pad-container'>
-												<Typography variant='h2'>{t('noRecordPip')}</Typography>
-
+												<Typography variant='h2'>
+													{selectedFilterDateRange &&
+													selectedFilterDateRange?.start?._d &&
+													selectedFilterDateRange?.end?._d
+														? t('noRecordPip')
+														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
+														? t('noRecordPip')
+														: searchValue
+														? t('noRecordPip')
+														: t('NoPipMsg1')}
+												</Typography>
+												<Typography>
+													{selectedFilterDateRange &&
+													selectedFilterDateRange?.start?._d &&
+													selectedFilterDateRange?.end?._d ? (
+														<></>
+													) : finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0 ? (
+														<></>
+													) : searchValue ? (
+														<></>
+													) : (
+														t('NoPipMsg2')
+													)}
+												</Typography>
 												<AnimatedIcon
 													className=''
 													width='516'

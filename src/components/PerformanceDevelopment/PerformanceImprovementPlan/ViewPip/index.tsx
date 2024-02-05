@@ -111,6 +111,7 @@ export const ViewPip = (props: any) => {
 	}, [isFormEdited]);
 	const handleClickOutside = (event: any) => {
 		const reviewerDateTabDropdown = document.getElementById('reviewer_date_tab_dropdown');
+		const ckLinkForm = document.getElementsByClassName('ck-link-form');
 		if (ref1?.current?.contains(event.target) || event?.target?.download) {
 			//
 		} else {
@@ -120,6 +121,7 @@ export const ViewPip = (props: any) => {
 				checkUnSavePopUpVisible(event) &&
 				isFormEdited &&
 				!reviewerDateTabDropdown &&
+				!ckLinkForm.length &&
 				(select1on1Tab === Enums.TWO || select1on1Tab === Enums.THREE) &&
 				!requestOneOnOneDrawer?.open
 			) {
@@ -478,7 +480,7 @@ export const ViewPip = (props: any) => {
 										classes={{ popper: 'timeframe-tooltip' }}
 										title={
 											<>
-												{t('Timeframe extended on:')}
+												{t('timeFrameChangedOn')}
 												<List>
 													{pipDetails?.extendTimeframes?.map((item: any, index: number) => {
 														return (
@@ -522,7 +524,7 @@ export const ViewPip = (props: any) => {
 												alt={t('globalSearchNoRecord')}
 												imagePath={animatedTag}
 											/>
-											<Chip className='grey-chip' label={t('Timeframe Changed ')} />
+											<Chip className='grey-chip' label={t('timeframeChanged')} />
 										</Box>
 									</Tooltip>
 								) : (
