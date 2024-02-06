@@ -115,7 +115,6 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 	const handleChange = (event: any, isExpanded: any, panel: any, item: any) => {
 		event.stopPropagation();
 		event.preventDefault();
-		console.log(event.target);
 		if (
 			document.getElementById('feedback-types-text-field')?.contains(event.target) ||
 			document.getElementById('edit-feedback-types-actions')?.contains(event.target) ||
