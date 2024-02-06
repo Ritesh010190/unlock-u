@@ -75,7 +75,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 										</Typography>
 									)}
 								</Box>
-								{createEditData?.timeframe === 1 && (
+								{createEditData?.timeframe !== 3 && (
 									<Box className='helperText-bottom' id='feedback-category-timeframe-type'>
 										<FormLabel id='scale-type' component='legend'>
 											<CalendarIcon />
@@ -98,7 +98,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 								)}
 							</Box>
 							<Box className='drawer-input-field drawer-input-field-col2'>
-								{createEditData?.timeframe === 1 && createEditData?.timeframeType === 2 && (
+								{createEditData?.timeframe !== 3 && createEditData?.timeframeType === 2 && (
 									<Box className='okr-team-dropdown' id='feedback-category-duration'>
 										<TextField
 											fullWidth
@@ -138,7 +138,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 										/>
 									</Box>
 								)}
-								{createEditData?.timeframe === 1 && createEditData?.timeframeType === 2 && (
+								{createEditData?.timeframe !== 3 && createEditData?.timeframeType === 2 && (
 								<Box className='okr-team-dropdown' id='feedback-category-noti-duration'>
 									<TextField
 										fullWidth
