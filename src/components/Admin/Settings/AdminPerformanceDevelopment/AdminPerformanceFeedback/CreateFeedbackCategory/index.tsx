@@ -43,10 +43,14 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addFeedbackCategoryDrawer]);
 	const updateFieldData = (name: string, value: any) => {
-		if (name === 'timeframe' && value !== 1) {
-			if (value !== 1) {
-				setCreateEditData({ ...createEditData, [name]: value, timeframeType: 2, timeframeDuration: 0 });
-			}
+		if (name === 'timeframe' && value === 3) {
+			setCreateEditData({
+				...createEditData,
+				[name]: value,
+				timeframeType: 2,
+				timeframeDuration: 0,
+				reminderDuration: 0,
+			});
 		} else {
 			setCreateEditData({ ...createEditData, [name]: value });
 		}

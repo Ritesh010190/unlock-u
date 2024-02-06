@@ -274,7 +274,12 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 						: keyName === 'areaOfImprovements'
 						? { areaOfImprovementsError: '' }
 						: {};
-				setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
+
+				if (keyName === 'feedbackCategory' && !(value && value.isTimeframeVisible)) {
+					setFeedbackFormDetails({ ...feedbackFormDetails, timeFrame: null, [keyName]: value });
+				} else {
+					setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
+				}
 			}
 		} catch (error) {
 			console.error(error);
