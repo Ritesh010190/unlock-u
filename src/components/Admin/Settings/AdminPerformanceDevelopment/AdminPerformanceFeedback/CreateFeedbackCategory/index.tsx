@@ -69,8 +69,11 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 			isError = true;
 		}
 
-		if (createEditData?.timeframe === 1 &&
-			createEditData?.timeframeType === 2 && createEditData?.reminderDuration === 0) {
+		if (
+			createEditData?.timeframe === 1 &&
+			createEditData?.timeframeType === 2 &&
+			createEditData?.reminderDuration === 0
+		) {
 			errorObjectDataCopy.reminderDuration = true;
 			isError = true;
 		}
