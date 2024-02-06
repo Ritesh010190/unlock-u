@@ -994,7 +994,7 @@ export const PipTaskDetails = (props: any) => {
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<Typography variant='h2'>{t('noTaskHead')}</Typography>
-							<Typography>{t('noTaskMessage')}</Typography>
+							<Typography>{t('noPipTaskMessage')}</Typography>
 							<AnimatedIcon
 								className='no-task-image'
 								width='323px'
