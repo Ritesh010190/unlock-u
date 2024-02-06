@@ -139,28 +139,28 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 					<ListItem className='feedback-category-col4'>
 						<Typography variant='body2' className='sort-title'>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Timeframe')}</span>
+								<span className='txt-wrap'>{t('timeFrameText')}</span>
 							</span>
 						</Typography>
 					</ListItem>
 					<ListItem className='feedback-category-col5'>
 						<Typography variant='body2' className='sort-title'>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Timeframe Type')}</span>
+								<span className='txt-wrap'>{t('timeframeType')}</span>
 							</span>
 						</Typography>
 					</ListItem>
 					<ListItem className='feedback-category-col6'>
 						<Typography variant='body2' className='sort-title'>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Duration')}</span>
+								<span className='txt-wrap'>{t('durationLevel')}</span>
 							</span>
 						</Typography>
 					</ListItem>
 					<ListItem className='feedback-category-col7'>
 						<Typography variant='body2' className='sort-title'>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Notification Duration')}</span>
+								<span className='txt-wrap'>{t('notificationDuration')}</span>
 							</span>
 						</Typography>
 					</ListItem>

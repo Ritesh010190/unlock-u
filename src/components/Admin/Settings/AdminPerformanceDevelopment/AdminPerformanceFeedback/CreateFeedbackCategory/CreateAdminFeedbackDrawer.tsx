@@ -42,7 +42,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 								errorObjectData.name && (
 									<Fragment>
 										<ErrorIcon />
-										Category name is required
+										{t('categoryNameValidation')}
 									</Fragment>
 								)
 							}
@@ -71,7 +71,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 									/>
 									{errorObjectData && errorObjectData.timeframe && (
 										<Typography className='error-field'>
-											<ErrorIcon /> Timeframe is required
+											<ErrorIcon /> {t('timeframeIsRequired')}
 										</Typography>
 									)}
 								</Box>
@@ -79,7 +79,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 									<Box className='helperText-bottom' id='feedback-category-timeframe-type'>
 										<FormLabel id='scale-type' component='legend'>
 											<CalendarIcon />
-											{t('Timeframe Type')}
+											{t('timeframeType')}
 											<i style={{ color: 'red' }}>*</i>
 										</FormLabel>
 										<FeedbackCategoryDropdown
@@ -91,7 +91,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 										/>
 										{errorObjectData && errorObjectData.timeframeType && (
 											<Typography className='error-field'>
-												<ErrorIcon /> Timeframe type is required
+												<ErrorIcon /> {t('timeframeTypeIsRequired')}
 											</Typography>
 										)}
 									</Box>
@@ -105,18 +105,18 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 											label={
 												<Fragment>
 													<NameRenameIcon />
-													{t('Duration')}
+													{t('durationInDays')}
 													<i style={{ color: 'red' }}>*</i>
 												</Fragment>
 											}
 											className='helperText-bottom'
-											placeholder={t('Enter Duration')}
+											placeholder={t('enterDuration')}
 											inputProps={{ maxLength: 50 }}
 											InputLabelProps={{
 												shrink: true,
 											}}
 											InputProps={{
-												'aria-label': t('Duration'),
+												'aria-label': t('durationLevel'),
 												disableUnderline: true,
 												inputComponent: NumberFormatComponent,
 											}}
@@ -145,18 +145,18 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 											label={
 												<Fragment>
 													<NameRenameIcon />
-													{t('Notification Duration')}
+													{t('notificationDurationEveryXDays')}
 													<i style={{ color: 'red' }}>*</i>
 												</Fragment>
 											}
 											className='helperText-bottom'
-											placeholder={t('Enter notification uration')}
+											placeholder={t('enterNotificationDuration')}
 											inputProps={{ maxLength: 50 }}
 											InputLabelProps={{
 												shrink: true,
 											}}
 											InputProps={{
-												'aria-label': t('Duration'),
+												'aria-label': t('notificationDuration'),
 												disableUnderline: true,
 												inputComponent: NumberFormatComponent,
 											}}
@@ -171,7 +171,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 												errorObjectData.reminderDuration && (
 													<Fragment>
 														<ErrorIcon />
-														Notification Duration is required
+														{t('notificationDurationIsRequired')}
 													</Fragment>
 												)
 											}
