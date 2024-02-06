@@ -66,7 +66,8 @@
 							}
 						}
 					}
-					.pip-email-body-part1 {
+					.pip-email-body-part1,
+					.pip-email-body-part2 {
 						padding-bottom: 15px;
 					}
 					.view-plan-btn {
@@ -413,6 +414,9 @@
 			box-shadow: none;
 			.MuiAccordionSummary-root {
 				min-height: 40px;
+				&.Mui-focusVisible {
+					background-color: transparent;
+				}
 			}
 			.MuiAccordionSummary-content {
 				margin: 0;
@@ -452,6 +456,8 @@
 					padding: 0 15px;
 					&.feedback-category-col1 {
 						width: 24%;
+						@include flex;
+						@include justify-content(space-between);
 					}
 					&.feedback-category-col2 {
 						width: 12%;
