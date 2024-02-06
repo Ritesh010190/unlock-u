@@ -14,6 +14,8 @@ import {
 } from '../../../../../action/adminPerformanceDevelopment';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import { FeedbackTimeFrame, FeedbackTimeFrameType } from '../../../../../config/constant';
+import { AnimatedIcon } from '../../../CommonComponent/AnimatedIcon';
+import noRecordFound from '../../../../../images/my-goal-bg.svg';
 
 export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 	const { feedbackCategoryData, setLoader, setAddFeedbackCategoryDrawer, feedbackTypeId } = props;
@@ -113,59 +115,63 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='feedback-category-area'>
-			<Box className='okr-list-panel-head'>
-				<List component='ul'>
-					<ListItem className='feedback-category-col1'>
-						<Typography variant='body2' className='sort-title'>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('categoryName')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col2'>
-						<Typography variant='body2' className='sort-title'>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('createdBy')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col3'>
-						<Typography variant='body2' className='sort-title'>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('statusLabel')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col4'>
-						<Typography variant='body2' className='sort-title'>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Timeframe')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col5'>
-						<Typography variant='body2' className='sort-title'>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Timeframe Type')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col6'>
-						<Typography variant='body2' className='sort-title'>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Duration')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='feedback-category-col7'>
-						<Typography variant='body2' className='sort-title'>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Notification Duration')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-				</List>
-			</Box>
+			{feedbackCategoryData && feedbackCategoryData?.length ? (
+				<Box className='okr-list-panel-head'>
+					<List component='ul'>
+						<ListItem className='feedback-category-col1'>
+							<Typography variant='body2' className='sort-title'>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('categoryName')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='feedback-category-col2'>
+							<Typography variant='body2' className='sort-title'>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('createdBy')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='feedback-category-col3'>
+							<Typography variant='body2' className='sort-title'>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('statusLabel')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='feedback-category-col4'>
+							<Typography variant='body2' className='sort-title'>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('timeFrameText')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='feedback-category-col5'>
+							<Typography variant='body2' className='sort-title'>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('timeframeType')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='feedback-category-col6'>
+							<Typography variant='body2' className='sort-title'>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('durationLevel')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='feedback-category-col7'>
+							<Typography variant='body2' className='sort-title'>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('notificationDuration')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+					</List>
+				</Box>
+			) : (
+				<></>
+			)}
 			{feedbackCategoryData && feedbackCategoryData.length > 0 ? (
 				feedbackCategoryData.map((item: any, index: number) => (
 					<Box className='feedback-category-listing-content'>
@@ -221,7 +227,18 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 					</Box>
 				))
 			) : (
-				<Box className='feedback-category-listing-content'> No Records</Box>
+				<Box className='no-record-message'>
+					<Typography variant='h2' component='h2'>
+						{t('NoRecord')}
+					</Typography>
+					<AnimatedIcon
+						className='no-record-img'
+						width='250'
+						type='image/svg+xml'
+						alt={t('globalSearchNoRecord')}
+						imagePath={noRecordFound}
+					/>
+				</Box>
 			)}
 
 			{modalOpen.open && (
