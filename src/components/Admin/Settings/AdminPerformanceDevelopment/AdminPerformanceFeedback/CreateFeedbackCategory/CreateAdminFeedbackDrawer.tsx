@@ -106,7 +106,8 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 												<Fragment>
 													<NameRenameIcon />
 													{t('durationInDays')}
-													<i style={{ color: 'red' }}>*</i>
+
+													{createEditData.timeframe === 1 && <i style={{ color: 'red' }}>*</i>}
 												</Fragment>
 											}
 											className='helperText-bottom'
@@ -146,7 +147,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 												<Fragment>
 													<NameRenameIcon />
 													{t('notificationDurationEveryXDays')}
-													<i style={{ color: 'red' }}>*</i>
+													{createEditData.timeframe === 1 && <i style={{ color: 'red' }}>*</i>}
 												</Fragment>
 											}
 											className='helperText-bottom'
