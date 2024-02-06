@@ -1913,5 +1913,10 @@
 	"typeAndTheirMappings":"Type and their mappings",
 	"addFeedbackType":"Add Type",
 	"feedbackTypeName":"Type Name",
-	"createdBy":"Created by"
+	"addCategory":"Add category",
+	"createdBy":"Created by",
+	"createdByAdmin":"Created by admin",
+	"categoryName":"Category Name",
+	"deleteFeedbackCategory":"Are you sure you want to delete feedback category {{feedbackCategoryName}} ?",
+	"deleteFeedback":"Are you sure you want to delete feedback {{feedbackName}} ?"
 }

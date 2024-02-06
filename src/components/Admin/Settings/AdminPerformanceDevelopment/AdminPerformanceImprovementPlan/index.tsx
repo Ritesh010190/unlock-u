@@ -53,6 +53,18 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
+	const emailSAubmitData = async () => {
+		const response: any = await dispatch(getPerformancePlanEmailConf());
+		if (response.status === 200) {
+			const { entity } = response?.data || {};
+
+			setPerformancePlanEmailConfDetails(entity || null);
+
+		} else {
+			
+		}
+	};
+
 	const renderDefaultAdminPIPData = async () => {
 		try {
 			setLoader(true);
@@ -431,6 +443,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						setLoader={setLoader}
 						performancePlanEmailConfDetails={performancePlanEmailConfDetails}
 						showMsg={showMsg}
+						emailSAubmitData={emailSAubmitData}
 					/>
 				) : (
 					<></>

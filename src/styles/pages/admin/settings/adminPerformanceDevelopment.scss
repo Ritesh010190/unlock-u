@@ -96,6 +96,7 @@
 				}
 			}
 			.pd-setting-card-actions {
+				padding: 0 20px;
 				margin-top: 20px;
 				@include flex;
 				@include justify-content(space-between);
@@ -544,6 +545,19 @@
 							}
 						}
 					}
+				}
+			}
+		}
+	}
+}
+.feedback-type-menu {
+	ul {
+		li {
+			svg {
+				width: 12px;
+				height: 12px;
+				path {
+					fill: $color-primary2;
 				}
 			}
 		}

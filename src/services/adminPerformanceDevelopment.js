@@ -7,6 +7,10 @@ import {
 	FEEDBACK_STATUS,
 	FEEDBACK_STATUS_ENABLE,
 	PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAIL_CONF,
+	FEEDBACK_TYPE,
+	FEEDBACK_TYPE_ENABLE,
+	FEEDBACK_CATEGORY,
+	FEEDBACK_CATEGORY_ENABLE
 } from '../config/api-url';
 import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
 
@@ -35,3 +39,18 @@ export const updateFeedbackStatusAPI = (data) => putRequest(FEEDBACK_STATUS, dat
 export const deleteFeedbackStatusAPI = (data) => deleteRequest(`${FEEDBACK_STATUS}?${data}`, data);
 
 export const updateFeedbackStatusEnableAPI = (data) => putRequest(FEEDBACK_STATUS_ENABLE, data);
+
+export const getFeedbackTypeAPI = (data) => getRequest(FEEDBACK_TYPE, data);
+export const insertFeedbackTypeAPI = (data) => postRequest(FEEDBACK_TYPE, data);
+export const updateFeedbackTypeAPI = (data) => putRequest(FEEDBACK_TYPE, data);
+export const deleteFeedbackTypeAPI = (data) => deleteRequest(`${FEEDBACK_TYPE}?${data}`, data);
+
+export const updateFeedbackTypeEnableAPI = (data) => putRequest(FEEDBACK_TYPE_ENABLE, data);
+
+
+export const getFeedbackCategoryAPI = (data) => getRequest(`${FEEDBACK_CATEGORY}?${data}`, data);
+export const insertFeedbackCategoryAPI = (data) => postRequest(FEEDBACK_CATEGORY, data);
+export const updateFeedbackCategoryAPI = (data) => putRequest(FEEDBACK_CATEGORY, data);
+export const deleteFeedbackCategoryAPI = (data) => deleteRequest(`${FEEDBACK_CATEGORY}?${data}`, data);
+
+export const updateFeedbackCategoryEnableAPI = (data) => putRequest(FEEDBACK_CATEGORY_ENABLE, data);
