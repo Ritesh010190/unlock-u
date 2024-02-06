@@ -172,7 +172,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const handleCategorySelection = async (feedbackData: any) => {
 		updateFeedbackFormDetails('feedbackCategory', feedbackData);
 		if (!(feedbackData && feedbackData.isTimeframeVisible)) {
-			updateFeedbackFormDetails('timeFrame', null);
+		//	updateFeedbackFormDetails('timeFrame', null);
 		}
 		setIsTimeFrameVisible(feedbackData.isTimeframeVisible || false);
 		setIsTimeFrameRequired(feedbackData.isTimeframeRequired || false);

@@ -112,6 +112,18 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
+	const checkElementInClass = (event: any, className: string) => {
+		let elementExists = false;
+		let elementsList: any = document.getElementsByClassName(className);
+		if (elementsList.length > 0) {
+			for (let i = 0; i < elementsList.length; i++) {
+				if (elementsList[i]?.contains(event.target)) {
+					elementExists = true;
+				}
+			}
+		}
+		return elementExists;
+	};
 	const handleChange = (event: any, isExpanded: any, panel: any, item: any) => {
 		event.stopPropagation();
 		event.preventDefault();
@@ -119,9 +131,9 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 			document.getElementById('feedback-types-text-field')?.contains(event.target) ||
 			document.getElementById('edit-feedback-types-actions')?.contains(event.target) ||
 			document.getElementById('feedback-types-listing-actions')?.contains(event.target) ||
-			document.getElementById('type-more-btn')?.contains(event.target) ||
-			document.getElementById('status-switch')?.contains(event.target) ||
-			document.getElementById('add-category-item')?.contains(event.target)
+			checkElementInClass(event, 'type-more-menu') ||
+			checkElementInClass(event, 'status-switch') ||
+			checkElementInClass(event, 'add-category-item')
 		) {
 		} else {
 			setIsEditFeedbackType(null);
@@ -191,6 +203,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 	const handleFeedbackCategoryDrawerOpen = (e: any, item: any) => {
 		setAddFeedbackCategoryDrawer({ open: true, typeData: item });
 		setPopperMenuClicked(false);
+		handleFeedbackMenuClose();
 	};
 	const handleFeedbackCategoryDrawerClose = (event: any, type: string, data = {}) => {
 		if (type === 'save') {
@@ -471,7 +484,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 													) : (
 														<>
 															<Typography>{item.name}</Typography>
-															<Box className='feedback-types-listing-actions' id='feedback-types-listing-actions'>
+															{!item.isDefault && <Box className='feedback-types-listing-actions' id='feedback-types-listing-actions'>
 																<OKRButton
 																	handleClick={(e) => editFeedbackType(e, item)}
 																	icon={<EditIcon />}
@@ -484,6 +497,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 																/>
 																<PopperMenu
 																	popperClassName={'popper-menu feedback-type-menu'}
+																	className={`type-more-menu`}
 																	anchorEl={anchorEl}
 																	handleClose={handleFeedbackMenuClose}
 																	includeKebabMenu={true}
@@ -497,7 +511,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 																				onClick={(e) => {
 																					handleFeedbackCategoryDrawerOpen(e, item);
 																				}}
-																				id='add-category-item'
+																				className='add-category-item'
 																			>
 																				<ListItemAvatar>
 																					<AddIconSvg />
@@ -507,7 +521,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 																		</>
 																	}
 																/>
-															</Box>
+															</Box>}
 														</>
 													)}
 												</ListItem>
