@@ -9,7 +9,7 @@ import { Enums } from '../../../../../config/enums';
 import { CancelIcon } from '../../../../../config/svg/Action';
 
 export const PipEmailSettings: React.FC<any> = (props: any) => {
-	const { t, loader, setLoader, performancePlanEmailConfDetails, showMsg } = props;
+	const { t, loader, setLoader, performancePlanEmailConfDetails, showMsg, emailSAubmitData } = props;
 	const dispatch = useDispatch();
 
 	const [isSubjectEdited, setIsSubjectEdited] = useState<boolean>(false);
@@ -20,11 +20,12 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 	});
 
 	useEffect(() => {
+		console.log(performancePlanEmailConfDetails)
 		if (performancePlanEmailConfDetails) {
 			setEmailFormDetails(performancePlanEmailConfDetails);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [performancePlanEmailConfDetails]);
 
 	const handleToggleSubjectEdit = () => {
 		setIsSubjectEdited(true);
@@ -57,6 +58,7 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 					};
 					const response: any = await dispatch(updatedPerformancePlanEmailConf(requestPayload));
 					if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+						emailSAubmitData();
 						const { messageList } = response?.data || {};
 						const keys = messageList ? Object.keys(messageList) : [];
 						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
