@@ -25,6 +25,16 @@ export const PerformanceDevelopment = (props: any) => {
 	const [tabSelected, setTabSelected] = useState(Enums.ZERO);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [feedbackDetailsForPip, setFeedbackDetailsForPip] = useState<any>(null);
+	const [goBackToFeedback, setGoBackToFeedback] = useState<any>(null);
+	const [openViewFeedbackForm, setOpenViewFeedbackForm] = useState<any>({
+		open: false,
+		feedbackItem: null,
+	});
+	const [openCreateFeedbackForm, setOpenCreateFeedbackForm] = useState<any>({
+		open: false,
+		feedbackFormEditDetails: null,
+		type: 'Add',
+	});
 
 	useEffect(() => {
 		if (dashboardCurrentTab !== tabSelected) {
@@ -37,12 +47,45 @@ export const PerformanceDevelopment = (props: any) => {
 		setTabSelected(newValue);
 		dispatch(currentDashboardTab(newValue));
 	};
-	const handleCreatePIPFormOpenClick = (e: any, feedbackDetails: any) => {
+	const handleCreatePIPFormOpenClick = (e: any, feedbackDetails: any, feedbackItem: any) => {
 		try {
-			// console.log('handleCreatePIPFormOpenClick ===> ', feedbackDetails);
+			// console.log('handleCreatePIPFormOpenClick ===> ', feedbackDetails, feedbackItem);
+			setGoBackToFeedback(feedbackItem);
 			setFeedbackDetailsForPip(feedbackDetails);
+			setOpenViewFeedbackForm({
+				open: false,
+				feedbackItem: null,
+			});
+			setOpenCreateFeedbackForm({
+				open: false,
+				feedbackFormEditDetails: null,
+				type: 'Add',
+			});
 			setTabSelected(Enums.ONE);
 			dispatch(currentDashboardTab(Enums.ONE));
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const goBackToFeedbackDetails = () => {
+		const goBackToFeedbackDetails = goBackToFeedback ? { ...goBackToFeedback } : null;
+		// console.log(goBackToFeedbackDetails, goBackToFeedbackDetails?.feedbackId);
+		setGoBackToFeedback(null);
+		handleTabChangeDirect(goBackToFeedbackDetails);
+	};
+	const handleTabChangeDirect = (goBackToFeedbackDetails: any) => {
+		setTabSelected(0);
+		setTimeout(() => {
+			handleFeedbackItemClick({}, goBackToFeedbackDetails);
+		}, 1000);
+		dispatch(currentDashboardTab(0));
+	};
+	const handleFeedbackItemClick = (event: any, feedbackItem: any) => {
+		try {
+			setOpenViewFeedbackForm({
+				open: true,
+				feedbackItem,
+			});
 		} catch (error) {
 			console.error(error);
 		}
@@ -75,6 +118,13 @@ export const PerformanceDevelopment = (props: any) => {
 						loader={loader}
 						setLoader={setLoader}
 						handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
+						openViewFeedbackForm={openViewFeedbackForm}
+						setOpenViewFeedbackForm={setOpenViewFeedbackForm}
+						handleFeedbackItemClick={handleFeedbackItemClick}
+						openCreateFeedbackForm={openCreateFeedbackForm}
+						setOpenCreateFeedbackForm={setOpenCreateFeedbackForm}
+						setFeedbackDetailsForPip={setFeedbackDetailsForPip}
+						setGoBackToFeedback={setGoBackToFeedback}
 					/>
 				</PerformanceDevTabPanel>
 				<PerformanceDevTabPanel value={tabSelected} index={1}>
@@ -83,6 +133,9 @@ export const PerformanceDevelopment = (props: any) => {
 						setLoader={setLoader}
 						feedbackDetailsForPip={feedbackDetailsForPip}
 						setFeedbackDetailsForPip={setFeedbackDetailsForPip}
+						goBackToFeedback={goBackToFeedback}
+						setGoBackToFeedback={setGoBackToFeedback}
+						goBackToFeedbackDetails={goBackToFeedbackDetails}
 					/>
 				</PerformanceDevTabPanel>
 			</Box>

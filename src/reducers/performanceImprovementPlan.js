@@ -51,7 +51,7 @@ export default function performanceImprovementPlanReducer(state = INITIAL_STATE,
 			return {
 				...state,
 				statusFilterPending: false,
-				statusFilterList: action.payload.entityList,
+				statusFilterList: action.payload.entityList.filter((x) => x?.isResolvedStatus && x?.isEnabled),
 			};
 		case actionTypes.GET_PIP_LISTING_FILTER_FAILED:
 			return {

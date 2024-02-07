@@ -59,7 +59,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 	const getNextMonthDate = (date: any) => {
 		try {
 			const maxDateValue = new Date(date || new Date());
-			maxDateValue.setDate(maxDateValue.getDate() + 30);
+			maxDateValue.setDate(maxDateValue.getDate() + 60);
 
 			return maxDateValue;
 		} catch (error) {
@@ -107,9 +107,25 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
-								<Box>
-									<Typography>{isSelfRatingOn() ? t('afterSelfRating') : t('Input stream off')}</Typography>
-								</Box>
+								{isSelfRatingOn() ? (
+									<VisibilitySettingDropdown
+										{...props}
+										handleDropdownChange={(name: string, item: any) => {
+											handleDropdownChange(name, item.id, 1);
+										}}
+										selectedValue={getValue('selfScoreVisibilty', 1)}
+										itemData={[
+											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+											{ id: EnumPerformanceScoreVisibilitySettings.AfterSelfRating, label: t('afterSelfRating') },
+										]}
+										isDisabled={editableDetails?.status === Enums.THREE}
+										name={'selfScoreVisibilty'}
+									/>
+								) : (
+									<Box>
+										<Typography>{t('Input stream off')}</Typography>
+									</Box>
+								)}
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
 								{isSelfRatingOn() ? (
@@ -122,6 +138,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
 											{ id: EnumPerformanceScoreVisibilitySettings.AfterSelfRating, label: t('afterSelfRating') },
+											{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
 											{
 												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
 												label: t('afterFinalManagerRating'),
@@ -186,9 +203,19 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								/>
 							</ListItem>
 							<ListItem className='assessment-form-role-col3'>
-								<Box>
-									<Typography>{t('afterManagerRating')}</Typography>
-								</Box>
+								<VisibilitySettingDropdown
+									{...props}
+									handleDropdownChange={(name: string, item: any) => {
+										handleDropdownChange(name, item.id, 2);
+									}}
+									selectedValue={getValue('managerScoreVisibilty', 2)}
+									itemData={[
+										{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+										{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
+									]}
+									isDisabled={editableDetails?.status === Enums.THREE}
+									name={'managerScoreVisibilty'}
+								/>
 							</ListItem>
 							{isThreeSixtyOn() ? (
 								<ListItem className='assessment-form-role-col4'>
@@ -223,6 +250,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										selectedValue={getValue('threeSixtyScoreVisibilty', 1)}
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+											{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
 											{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
 											{
 												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
@@ -250,6 +278,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 										selectedValue={getValue('threeSixtyScoreVisibilty', 2)}
 										itemData={[
 											{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+											{ id: EnumPerformanceScoreVisibilitySettings.AfterManagerRating, label: t('afterManagerRating') },
 											{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
 											{
 												id: EnumPerformanceScoreVisibilitySettings.AfterFinalRatingByManager,
@@ -271,7 +300,19 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								<Box>
 									<Typography>
 										{isThreeSixtyOn() ? (
-											<span dangerouslySetInnerHTML={{ __html: t('afterTSixty') }}></span>
+											<VisibilitySettingDropdown
+												{...props}
+												handleDropdownChange={(name: string, item: any) => {
+													handleDropdownChange(name, item.id, 3);
+												}}
+												selectedValue={getValue('threeSixtyScoreVisibilty', 3)}
+												itemData={[
+													{ id: EnumPerformanceScoreVisibilitySettings.Hide, label: t('hide') },
+													{ id: EnumPerformanceScoreVisibilitySettings.After360Rating, label: t('afterTSixty') },
+												]}
+												isDisabled={editableDetails?.status === Enums.THREE}
+												name={'threeSixtyScoreVisibilty'}
+											/>
 										) : (
 											t('hide')
 										)}
@@ -305,7 +346,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 											startDateValue={getValue('finalScoreVisibleFrom', 1)}
 											selectedCycleDetails={{}}
 											minimumDate={
-												finalRatingDuration && finalRatingDuration.end ? new Date(finalRatingDuration.end) : new Date()
+												finalRatingDuration && finalRatingDuration.start ? new Date(finalRatingDuration.start) : new Date()
 											}
 											maximumDate={getNextMonthDate(
 												finalRatingDuration && finalRatingDuration.end ? new Date(finalRatingDuration.end) : new Date()

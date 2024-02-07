@@ -815,6 +815,10 @@ body {
 					font-weight: $font-weight-bold;
 					white-space: normal;
 				}
+				.MuiTypography-h4 {
+					font-size: $font-size-base;
+					font-weight: $font-weight-regular;
+				}
 				&:hover {
 					background: $color-hover !important;
 				}
@@ -825,6 +829,7 @@ body {
 						background: $color-secondary2 !important;
 					}
 					.MuiTypography-h4 {
+						font-size: $font-size-base;
 						color: $color-primary1;
 					}
 				}

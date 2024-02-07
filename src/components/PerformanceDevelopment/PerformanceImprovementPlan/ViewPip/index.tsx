@@ -431,7 +431,7 @@ export const ViewPip = (props: any) => {
 								) : pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
 									<Chip className='at-risk-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 								) : (
-									<></>
+									<Chip className='grey-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 								)}
 							</Box>
 							<Typography variant='h4'>{pipDetails?.title || ''}</Typography>

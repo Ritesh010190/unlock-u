@@ -172,11 +172,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const handleCategorySelection = async (feedbackData: any) => {
 		updateFeedbackFormDetails('feedbackCategory', feedbackData);
 		if (!(feedbackData && feedbackData.isTimeframeVisible)) {
-			updateFeedbackFormDetails('timeFrame', null);
+		//updateFeedbackFormDetails('timeFrame', null);
 		}
-		setIsTimeFrameVisible(feedbackData.isTimeframeVisible || false);
-		setIsTimeFrameRequired(feedbackData.isTimeframeRequired || false);
-		setIsCreateTimeframe(feedbackData.isCreateTimeframe || false);
+		setIsTimeFrameVisible(feedbackData.timeframe !== 3 || false);
+		setIsTimeFrameRequired(feedbackData.timeframe === 1 || false);
+		setIsCreateTimeframe(feedbackData.timeframeType === 2 || false);
 		setSelectedDateRange(null);
 	};
 
@@ -307,7 +307,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 														};
 														const someDate = new Date(range._d);
 														const numberOfDaysToAdd =
-															feedbackFormDetails.feedbackCategory?.timeframeDurationInDays || 10;
+															feedbackFormDetails.feedbackCategory?.timeframeDuration || 10;
 														const result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
 														date.end._d = result;
 														// const rangeDate = moment().range(new Date(start), new Date(result));

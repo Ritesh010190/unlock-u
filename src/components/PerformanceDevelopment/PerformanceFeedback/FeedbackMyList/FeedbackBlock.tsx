@@ -63,7 +63,7 @@ export const FeedbackBlock = (props: any) => {
 												</Typography>
 											</Box>
 										</Box>
-										{item?.timeframeStartDate && item?.timeframeEndDate ? (
+										{item?.feedbackTypeId !== 1 ? (
 											<Box className='pip-status'>
 												{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
 												{item?.feedbackStatusId === Enums.ONE ? (
@@ -86,7 +86,7 @@ export const FeedbackBlock = (props: any) => {
 												) : item?.feedbackStatusId === Enums.FIVE ? (
 													<Chip className='at-risk-chip' label={item?.feedbackStatusName} />
 												) : (
-													<></>
+													<Chip className='grey-chip' label={item?.feedbackStatusName} />
 												)}
 											</Box>
 										) : (

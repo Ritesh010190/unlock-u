@@ -14,7 +14,15 @@ import {
 	Tabs,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OrgIcon, EditUserIcon, TeamUserIcon, BottomArrowIcon, ManageOrgIcon } from '../../config/svg/CommonSvgIcon';
+import {
+	OrgIcon,
+	EditUserIcon,
+	TeamUserIcon,
+	BottomArrowIcon,
+	ManageOrgIcon,
+	PerformanceDevelopmentIcon,
+	PerformanceAssessmentIcon,
+} from '../../config/svg/CommonSvgIcon';
 import { checkPermission } from '../../config/rolePermission';
 import {
 	supportModulePerform,
@@ -258,7 +266,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem
 												className={currentSettingTab === 'align' ? 'active' : ''}
-												id='strategic-obj-link'
+												id='align-link'
 												onClick={(e) => {
 													setDefaultOkrOpen(false);
 													dispatch(currentSettingTabs('align'));
@@ -273,7 +281,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem
 												className={currentSettingTab === 'engage' ? 'active' : ''}
-												id='strategic-obj-link'
+												id='engage-link'
 												onClick={(e) => {
 													dispatch(currentSettingTabs('engage'));
 													handleClose(e);
@@ -289,7 +297,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											{checkSupportPermissionType(supportModulePerform) ? (
 												<ListItem
 													className={currentSettingTab === 'performReview' ? 'active' : ''}
-													id='perform-link'
+													id='perform-assessment-link'
 													onClick={(e) => {
 														dispatch(currentSettingTabs('performReview'));
 														handleClose(e);
@@ -297,13 +305,27 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													}}
 												>
 													<ListItemAvatar>
-														<PerformanceIcon />
+														<PerformanceAssessmentIcon />
 													</ListItemAvatar>
-													<ListItemText primary={t('performReviewLevel')} />
+													<ListItemText primary={t('performanceAssessment')} />
 												</ListItem>
 											) : (
 												<></>
 											)}
+											<ListItem
+												className={currentSettingTab === 'adminPerformanceDevlopment' ? 'active' : ''}
+												id='performance-development-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('adminPerformanceDevlopment'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<PerformanceDevelopmentIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('prsDevelopment')} />
+											</ListItem>
 											<ListItem
 												className={currentSettingTab === 'recognition' ? 'active' : ''}
 												id='recognition-link'
