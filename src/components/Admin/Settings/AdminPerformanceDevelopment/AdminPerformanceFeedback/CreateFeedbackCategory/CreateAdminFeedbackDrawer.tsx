@@ -28,7 +28,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 							maxRows={3}
 							multiline
 							placeholder={t('enterTitleText')}
-							inputProps={{ maxLength: 15 }}
+							inputProps={{ maxLength: 25 }}
 							InputLabelProps={{
 								shrink: true,
 							}}
