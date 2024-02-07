@@ -484,17 +484,17 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 													) : (
 														<>
 															<Typography>{item.name}</Typography>
-															{!item.isDefault && <Box className='feedback-types-listing-actions' id='feedback-types-listing-actions'>
-																<OKRButton
+															 <Box className='feedback-types-listing-actions' id='feedback-types-listing-actions'>
+															 {!item.isDefault &&	<OKRButton
 																	handleClick={(e) => editFeedbackType(e, item)}
 																	icon={<EditIcon />}
 																	title={t('editLabel')}
-																/>
-																<OKRButton
+																/>}
+															 {!item.isDefault &&	<OKRButton
 																	icon={<DeleteIcon />}
 																	title={t('delete')}
 																	handleClick={(e) => handleDelete(e, item)}
-																/>
+																/>}
 																<PopperMenu
 																	popperClassName={'popper-menu feedback-type-menu'}
 																	className={`type-more-menu`}
@@ -521,7 +521,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 																		</>
 																	}
 																/>
-															</Box>}
+															</Box>
 														</>
 													)}
 												</ListItem>
