@@ -307,7 +307,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 														};
 														const someDate = new Date(range._d);
 														const numberOfDaysToAdd =
-															feedbackFormDetails.feedbackCategory?.timeframeDurationInDays || 10;
+															feedbackFormDetails.feedbackCategory?.timeframeDuration || 10;
 														const result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
 														date.end._d = result;
 														// const rangeDate = moment().range(new Date(start), new Date(result));
