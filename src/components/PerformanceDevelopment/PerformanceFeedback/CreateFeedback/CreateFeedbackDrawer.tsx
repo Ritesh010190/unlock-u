@@ -174,9 +174,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		if (!(feedbackData && feedbackData.isTimeframeVisible)) {
 		//updateFeedbackFormDetails('timeFrame', null);
 		}
-		setIsTimeFrameVisible(feedbackData.timeframeType !== 3 || false);
-		setIsTimeFrameRequired(feedbackData.timeframeType === 1 || false);
-		setIsCreateTimeframe(feedbackData.isCreateTimeframe || false);
+		setIsTimeFrameVisible(feedbackData.timeframe !== 3 || false);
+		setIsTimeFrameRequired(feedbackData.timeframe === 1 || false);
+		setIsCreateTimeframe(feedbackData.timeframeType === 2 || false);
 		setSelectedDateRange(null);
 	};
 
