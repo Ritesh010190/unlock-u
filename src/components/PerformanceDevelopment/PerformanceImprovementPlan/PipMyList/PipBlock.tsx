@@ -69,7 +69,7 @@ export const PipBlock = (props: any) => {
 											) : item?.performanceImprovementPlanStatusId === Enums.FIVE ? (
 												<Chip className='at-risk-chip' label={item?.performanceImprovementPlanStatus} />
 											) : (
-												<></>
+												<Chip className='grey-chip' label={item?.performanceImprovementPlanStatus} />
 											)}
 										</Box>
 									</Box>

@@ -300,7 +300,7 @@ export const ViewFeedback = (props: any) => {
 									) : feedbackDetails?.feedbackStatusId === Enums.FIVE ? (
 										<Chip className='at-risk-chip' label={feedbackDetails?.feedbackStatus} />
 									) : (
-										<Chip className='grey-chip' label={feedbackDetails?.feedbackStatusName} />
+										<Chip className='grey-chip' label={feedbackDetails?.feedbackStatus} />
 									)}
 								</>
 							) : (
