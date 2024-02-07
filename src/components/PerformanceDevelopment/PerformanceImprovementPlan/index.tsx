@@ -261,7 +261,14 @@ export const PerformanceImprovementPlan = (props: any) => {
 			const response: any = await dispatch(getResolveStatus());
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = response?.data || {};
-				setResolveStatusTypes(entityList && entityList?.length ? entityList : []);
+				let updatedStatusDetails: any[] = entityList && entityList?.length ? entityList : [];
+				updatedStatusDetails = updatedStatusDetails
+					.filter((item: any) => item?.isResolvedStatus && item?.isEnabled)
+					.map((item: any, index: any) => {
+						const data = { ...item };
+						return data;
+					});
+				setResolveStatusTypes(updatedStatusDetails);
 				setLoader(false);
 			} else {
 				const { messageList } = response?.data || {};

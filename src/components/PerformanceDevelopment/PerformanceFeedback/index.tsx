@@ -234,7 +234,7 @@ export const PerformanceFeedback = (props: any) => {
 		if (otherResp && otherResp?.value?.data && otherResp?.value?.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = otherResp?.value?.data || {};
 			let list = entityList && entityList?.length ? [...entityList] : [];
-			list = list.filter((item: any) => item.isResolvedStatus);
+			list = list.filter((item: any) => item?.isResolvedStatus && item?.isEnabled);
 			list = list.map((item: any) => {
 				return {
 					...item,
@@ -283,7 +283,14 @@ export const PerformanceFeedback = (props: any) => {
 			const response: any = await dispatch(getFeedbackStatusDetails());
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = response?.data || {};
-				setResolveStatusTypes(entityList && entityList?.length ? entityList : []);
+				let updatedStatusDetails: any[] = entityList && entityList?.length ? entityList : [];
+				updatedStatusDetails = updatedStatusDetails
+					.filter((item: any) => item?.isResolvedStatus && item?.isEnabled)
+					.map((item: any, index: any) => {
+						const data = { ...item };
+						return data;
+					});
+				setResolveStatusTypes(updatedStatusDetails);
 				setLoader(false);
 			} else {
 				const { messageList } = response?.data || {};
