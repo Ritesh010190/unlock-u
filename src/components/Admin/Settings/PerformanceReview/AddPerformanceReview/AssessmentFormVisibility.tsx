@@ -116,9 +116,9 @@ export const AssessmentFormVisibility: React.FC<any> = (props: any) => {
 									<VisibilitySettingDropdown
 										{...props}
 										handleDropdownChange={(name: string, item: any) => {
-											handleDropdownChange(name, item.id, 1);
+											handleDropdownChange(name, item.id, 2);
 										}}
-										selectedValue={getValue('selfFormVisibilty', 1)}
+										selectedValue={getValue('selfFormVisibilty', 2)}
 										itemData={[
 											{ id: EnumPerformanceFormVisibilitySettings.Hide, label: t('hide') },
 											{ id: EnumPerformanceFormVisibilitySettings.Show, label: t('Show') },
