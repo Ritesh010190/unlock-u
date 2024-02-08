@@ -362,9 +362,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 				open: true,
 				message: {
 					headingText: '',
-					subHeading: t(
-						'Deleting the Performance Improvement Plan resolution status will delete all reviews (if any) and data cannot be recovered.'
-					),
+					subHeading: t('pipFeedbackDeletionText'),
 				},
 				details: { statusItem, statusItemIndex },
 			});
@@ -404,14 +402,11 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-//HERE
+	//HERE
 	return (
 		<>
 			<Box className='performance-development-settings'>
-				<FeedbackTypesSettings
-					{...props}
-					t={t}
-				/>
+				<FeedbackTypesSettings {...props} t={t} />
 				<FeedbackRightsSettings
 					t={t}
 					loader={loader}
