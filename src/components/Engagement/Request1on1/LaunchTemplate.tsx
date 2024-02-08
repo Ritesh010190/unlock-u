@@ -24,7 +24,7 @@ import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { ContentCopyIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
+import { AddLinkIcon, ContentCopyIcon } from '../../../config/svg/CommonSvg';
 import { CreateTask } from '../../GlobalTask/CreateTask';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -1415,7 +1415,7 @@ export const LaunchTemplate = (props: any) => {
 							fullWidth
 							label={
 								<Fragment>
-									<MeetingLinkIcon />
+									<AddLinkIcon />
 									{t('meetingLink')}
 								</Fragment>
 							}
