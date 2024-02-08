@@ -1922,7 +1922,7 @@
 	"durationInDays":"Duration (in days)",
 	"enterDuration":"Enter duration",
 	"deleteFeedbackCategory":"Are you sure you want to delete feedback category {{feedbackCategoryName}} ?",
-	"deleteFeedback":"Are you sure you want to delete feedback {{feedbackName}} ?",
+	"deleteFeedback":"Are you sure you want to delete feedback type {{feedbackName}} ?",
 	"durationIsRequired":"Duration is required",
 	"notificationDuration":"Notification Duration",
 	"notificationDurationEveryXDays":"Notification Duration (every X days)",

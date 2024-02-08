@@ -124,10 +124,16 @@ export const TeamAssessmentHeader = (props: any) => {
 							{teamAssessmentResponse?.myTeamsAssessment?.isSelfTileDisplay && (
 								<div
 									className={`assessment-box ${activeTile === 1 && 'active'} ${
-										takeAssessmentData.isSelfScoreVisible ? 'enable-box' : ''
+										takeAssessmentData.isSelfScoreVisible ||
+										(takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0)
+											? 'enable-box'
+											: ''
 									}`}
 									onClick={() => {
-										if (takeAssessmentData.isSelfScoreVisible) {
+										if (
+											takeAssessmentData.isSelfScoreVisible ||
+											(takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0)
+										) {
 											setActiveTileData(1);
 										}
 									}}
@@ -139,6 +145,8 @@ export const TeamAssessmentHeader = (props: any) => {
 											<Box className='box-head-right'>
 												{takeAssessmentData.isSelfScoreVisible ? (
 													<Typography variant='h2'>{takeAssessmentData.selfAssessmentScore}</Typography>
+												) : takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0 ? (
+													<OKRButton className={`btn-link`} color='primary' text={'Done'} icon={''} />
 												) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
 													<Typography variant='h2'>Done</Typography>
 												) : (
