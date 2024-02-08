@@ -49,7 +49,7 @@ export const FeedbackViewTabs = (props: any) => {
 						label={
 							<>
 								<DueDateIcon />
-								{'Reviews'}
+								{t('reviews')}
 							</>
 						}
 						value={Enums.ONE}

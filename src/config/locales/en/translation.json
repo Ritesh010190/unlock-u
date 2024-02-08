@@ -1582,7 +1582,7 @@
 	"copyClipboard":"Copy to Clipboard",
 	"searchHighlightNotFound":"However, you may expand the date range for an exact match",
 	"meetingLink":"Meeting link",
-	"addMeetingLink":"Add Meeting link",
+	"addMeetingLink":"Add meeting link",
 	"copyMeetingLink":"Copy Meeting link",
 	"editMeetingLink":"Edit Meeting link",
 	"copyLink":"Copy Link",
@@ -1931,5 +1931,6 @@
 	"categoryNameValidation":"Category name is required",
 	"timeframeIsRequired":"Timeframe is required",
 	"timeframeTypeIsRequired":"Timeframe type is required",
-	"prsSettingNote":"Note: Some of the settings which are disabled, are not editable, considering its impacts as this is an ongoing cycle."
+	"prsSettingNote":"Note: Some of the settings which are disabled, are not editable, considering its impacts as this is an ongoing cycle.",
+	"reviews":"Reviews"
 }

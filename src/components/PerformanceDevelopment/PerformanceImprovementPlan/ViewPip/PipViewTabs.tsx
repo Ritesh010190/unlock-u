@@ -293,7 +293,19 @@ export const PipViewTabs = (props: any) => {
 																	<ListItemText
 																		primary={
 																			<>
-																				{date?.reviewDate ? getMonthDateYearTime(date?.reviewDate) : date?.reviewDate}
+																				{date.isReviewDateAlert ? (
+																					<Badge variant='dot' className='dot-bubble' overlap='circular'>
+																						{date?.reviewDate
+																							? getMonthDateYearTime(date?.reviewDate)
+																							: date?.reviewDate}
+																					</Badge>
+																				) : (
+																					<>
+																						{date?.reviewDate
+																							? getMonthDateYearTime(date?.reviewDate)
+																							: date?.reviewDate}
+																					</>
+																				)}
 																				{/* <Tooltip
 																				arrow
 																				title={'New Comment'}
