@@ -1582,7 +1582,7 @@
 	"copyClipboard":"Copy to Clipboard",
 	"searchHighlightNotFound":"However, you may expand the date range for an exact match",
 	"meetingLink":"Meeting link",
-	"addMeetingLink":"Add Meeting link",
+	"addMeetingLink":"Add meeting link",
 	"copyMeetingLink":"Copy Meeting link",
 	"editMeetingLink":"Edit Meeting link",
 	"copyLink":"Copy Link",
@@ -1895,7 +1895,7 @@
 	"visibilityRemarksToDr":"Visibility of remarks to DR",
 	"isRemarksMandatory":"is remarks mandatory",
 	"reflectionOrRemarksLabel":"Reflection/Remarks (Share any additional insights that support your evaluation)",
-	"reflectionOrRemarksEditMessage":"Reflection/Remarks cannot be edited, once submitted.",
+	"reflectionOrRemarksEditMessage":"Note: Reflection/Remarks cannot be edited, once submitted.",
 	"noFeedbackGivenOrReviewed":"No feedbacks given or reviewed by you, to link",
 	"linkToFeedback":"Link to Feedback",
 	"pipEmailSettingsLabel":"Email content configuration on PIP creation (Email for Nominee)",
@@ -1922,7 +1922,7 @@
 	"durationInDays":"Duration (in days)",
 	"enterDuration":"Enter duration",
 	"deleteFeedbackCategory":"Are you sure you want to delete feedback category {{feedbackCategoryName}} ?",
-	"deleteFeedback":"Are you sure you want to delete feedback {{feedbackName}} ?",
+	"deleteFeedback":"Are you sure you want to delete feedback type {{feedbackName}} ?",
 	"durationIsRequired":"Duration is required",
 	"notificationDuration":"Notification Duration",
 	"notificationDurationEveryXDays":"Notification Duration (every X days)",
@@ -1930,5 +1930,8 @@
 	"notificationDurationIsRequired":"Notification Duration is required",
 	"categoryNameValidation":"Category name is required",
 	"timeframeIsRequired":"Timeframe is required",
-	"timeframeTypeIsRequired":"Timeframe type is required"
+	"timeframeTypeIsRequired":"Timeframe type is required",
+	"prsSettingNote":"Note: Some of the settings which are disabled, are not editable, considering its impacts as this is an ongoing cycle.",
+	"reviews":"Reviews",
+	"pipFeedbackDeletionText":"If the resolution option you're deleting has been used, it will remain in those plans. However, it won't appear in new or unresolved plans. To confirm deletion, type 'Delete'."
 }

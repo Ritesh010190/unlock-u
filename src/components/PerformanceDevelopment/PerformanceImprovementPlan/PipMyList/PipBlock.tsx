@@ -203,8 +203,22 @@ export const PipBlock = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='pip-card-footer-right' onClick={(event: any) => handlePIPItemClick(event, item)}>
-												<OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} title={t('totalComments')} />
-
+												{item.isCommentAlert ? (
+													<Box className='comment-badge'>
+														<OKRButton
+															icon={<CommentIcon />}
+															text={item.commentCount || '0'}
+															title={t('totalComments')}
+															buttonType={'hasBadge'}
+														/>
+													</Box>
+												) : (
+													<OKRButton
+														icon={<CommentIcon />}
+														text={item.commentCount || '0'}
+														title={t('totalComments')}
+													/>
+												)}
 												<OKRButton
 													icon={<AttachmentIcon />}
 													text={item.attachmentCount || '0'}

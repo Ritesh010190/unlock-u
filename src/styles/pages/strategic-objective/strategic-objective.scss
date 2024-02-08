@@ -91,7 +91,7 @@
 				background: $color-white;
 				.so-okr-card-top {
 					position: relative;
-					padding: 20px 25px;
+					padding: 20px;
 					.so-okr-card-top-inner {
 						@include flex;
 						@include justify-content(space-between);
@@ -190,7 +190,7 @@
 				}
 				.so-okr-card-mid {
 					opacity: 0;
-					padding: 0 25px;
+					padding: 0 20px;
 					position: relative;
 					@include flex;
 					@include align-items(center);
@@ -218,7 +218,7 @@
 					}
 				}
 				.so-okr-card-bottom {
-					padding: 10px 25px 25px;
+					padding: 10px 20px 20px;
 					.so-okr-tags {
 						@include flex;
 						@include align-items(center);

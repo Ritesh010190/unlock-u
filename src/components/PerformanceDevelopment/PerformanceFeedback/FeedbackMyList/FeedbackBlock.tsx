@@ -63,7 +63,7 @@ export const FeedbackBlock = (props: any) => {
 												</Typography>
 											</Box>
 										</Box>
-										{item?.feedbackTypeId !== 1 ? (
+										{item?.feedbackTypeId !== 1 && item?.timeframeStartDate && item?.timeframeEndDate ? (
 											<Box className='pip-status'>
 												{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
 												{item?.feedbackStatusId === Enums.ONE ? (
@@ -237,7 +237,22 @@ export const FeedbackBlock = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='pip-card-footer-right' onClick={(event: any) => handlePIPItemClick(event, item)}>
-												<OKRButton icon={<CommentIcon />} text={item.commentCount || '0'} title={t('totalComments')} />
+												{item.isCommentAlert ? (
+													<Box className='comment-badge'>
+														<OKRButton
+															icon={<CommentIcon />}
+															text={item.commentCount || '0'}
+															title={t('totalComments')}
+															buttonType={'hasBadge'}
+														/>
+													</Box>
+												) : (
+													<OKRButton
+														icon={<CommentIcon />}
+														text={item.commentCount || '0'}
+														title={t('totalComments')}
+													/>
+												)}
 												<OKRButton
 													icon={<AttachmentIcon />}
 													text={item.attachmentCount || '0'}
