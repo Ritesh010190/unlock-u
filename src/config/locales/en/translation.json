@@ -1932,5 +1932,6 @@
 	"timeframeIsRequired":"Timeframe is required",
 	"timeframeTypeIsRequired":"Timeframe type is required",
 	"prsSettingNote":"Note: Some of the settings which are disabled, are not editable, considering its impacts as this is an ongoing cycle.",
-	"reviews":"Reviews"
+	"reviews":"Reviews",
+	"pipFeedbackDeletionText":"If the resolution option you're deleting has been used, it will remain in those plans. However, it won't appear in new or unresolved plans. To confirm deletion, type 'Delete'."
 }
