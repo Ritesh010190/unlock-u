@@ -1895,7 +1895,7 @@
 	"visibilityRemarksToDr":"Visibility of remarks to DR",
 	"isRemarksMandatory":"is remarks mandatory",
 	"reflectionOrRemarksLabel":"Reflection/Remarks (Share any additional insights that support your evaluation)",
-	"reflectionOrRemarksEditMessage":"Reflection/Remarks cannot be edited, once submitted.",
+	"reflectionOrRemarksEditMessage":"Note: Reflection/Remarks cannot be edited, once submitted.",
 	"noFeedbackGivenOrReviewed":"No feedbacks given or reviewed by you, to link",
 	"linkToFeedback":"Link to Feedback",
 	"pipEmailSettingsLabel":"Email content configuration on PIP creation (Email for Nominee)",
@@ -1919,7 +1919,7 @@
 	"createdByAdmin":"Created by admin",
 	"categoryName":"Category Name",
 	"timeframeType":"Timeframe Type",
-	"durationInDays":"Duration (in days)",
+	"durationInDays":"Duration g(in days)",
 	"enterDuration":"Enter duration",
 	"deleteFeedbackCategory":"Are you sure you want to delete feedback category {{feedbackCategoryName}} ?",
 	"deleteFeedback":"Are you sure you want to delete feedback {{feedbackName}} ?",
@@ -1930,5 +1930,6 @@
 	"notificationDurationIsRequired":"Notification Duration is required",
 	"categoryNameValidation":"Category name is required",
 	"timeframeIsRequired":"Timeframe is required",
-	"timeframeTypeIsRequired":"Timeframe type is required"
+	"timeframeTypeIsRequired":"Timeframe type is required",
+	"prsSettingNote":"Note: Some of the settings which are disabled, are not editable, considering its impacts as this is an ongoing cycle."
 }
