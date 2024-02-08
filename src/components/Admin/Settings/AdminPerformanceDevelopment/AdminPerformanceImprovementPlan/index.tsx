@@ -59,9 +59,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 			const { entity } = response?.data || {};
 
 			setPerformancePlanEmailConfDetails(entity || null);
-
 		} else {
-			
 		}
 	};
 
@@ -388,9 +386,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 				open: true,
 				message: {
 					headingText: '',
-					subHeading: t(
-						'Deleting the Performance Improvement Plan resolution status will delete all reviews (if any) and data cannot be recovered.'
-					),
+					subHeading: t('pipFeedbackDeletionText'),
 				},
 				details: { statusItem, statusItemIndex },
 			});
