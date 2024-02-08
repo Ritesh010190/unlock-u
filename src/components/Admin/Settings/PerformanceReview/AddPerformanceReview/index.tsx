@@ -199,6 +199,26 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			threeSixtyFormVisibilty: 2,
 		},
 	];
+	const visibilityFormObjectEditable: any = [
+		{
+			assessmentType: 1,
+			selfFormVisibilty: false,
+			managerFormVisibilty: true,
+			threeSixtyFormVisibilty: true,
+		},
+		{
+			assessmentType: 2,
+			selfFormVisibilty: true,
+			managerFormVisibilty: false,
+			threeSixtyFormVisibilty: true,
+		},
+		{
+			assessmentType: 3,
+			selfFormVisibilty: false,
+			managerFormVisibilty: false,
+			threeSixtyFormVisibilty: false,
+		},
+	];
 	const [performanceVisibility, setPerformanceVisibility] = useState<any>(visibilitySettingObject);
 	const [performanceFormVisibility, setPerformanceFormVisibility] = useState<any>(visibilityFormObject);
 	const [toggleCoreClick, setToggleCoreClick] = useState<boolean>(false);
@@ -238,7 +258,13 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					(rec: any) => rec?.assessmentType === element.assessmentType
 				);
 				if (indexVal !== -1) {
-					performanceVisibilityCopy[indexVal] = Object.assign({}, element);
+					let formVisibilityElement: any = performanceVisibilityCopy[indexVal];
+					Object.keys(element).forEach((key:any) => {
+						if(key !== 'assessmentType' && visibilityFormObjectEditable[indexVal][key]) {
+							formVisibilityElement[key] = element[key];
+						}
+					});
+					performanceVisibilityCopy[indexVal] = Object.assign({}, formVisibilityElement);
 				}
 			});
 			setPerformanceFormVisibility(performanceVisibilityCopy);

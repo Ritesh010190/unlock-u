@@ -936,6 +936,15 @@ export const TeamsAssessment = (props: any) => {
 																							{user.selfAssessmentScore}
 																						</Typography>
 																					</Tooltip>
+																				) : user.isSelfFormVisble && user.selfAssessmentScore > 0 ? (
+																					<Typography
+																						onClick={(e: any) => {
+																							selfAssessmentViewOpen(e, user, 'show');
+																						}}
+																						className='cursor-pointer clickable-text'
+																					>
+																						Done
+																					</Typography>
 																				) : !user.isSelfScoreVisible && user.selfAssessmentScore > 0 ? (
 																					<Typography>Done</Typography>
 																				) : (
