@@ -1768,7 +1768,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setPerformanceFormData={setPerformanceFormData}
 							/>
 						</Box>
-
 						<Box className='perform-card perform-input-stream'>
 							<Box className='perform-card-head'>
 								<Box>
@@ -1800,6 +1799,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
 								editableDetails={editableDetails}
 							/>
+						</Box>
+						<Box className='prs-notes-text'>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('prsSettingNote')}
+							</Typography>
 						</Box>
 						<Box className='add-perform-action'>
 							{type !== 'Edit' ? (
@@ -1857,7 +1861,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 												handleClick={savePerformanceAsPublish}
 												className={'btn-primary'}
 												id={'btn-publish'}
-												text={t('Submit')}
+												text={t('submit')}
 											/>
 										) : (
 											<></>
