@@ -162,9 +162,11 @@ export const UserAssessmentHeader = (props: any) => {
 														}
 														icon={''}
 													/>
-												) : (
-													<></>
-												)}
+												) : selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone && !selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ?(
+													<Typography variant='h2'>
+														Done
+													</Typography>
+												) : (<></>)}
 											</Box>
 										</Box>
 									</Box>
