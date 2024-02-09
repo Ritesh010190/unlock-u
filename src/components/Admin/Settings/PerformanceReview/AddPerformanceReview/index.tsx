@@ -259,8 +259,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				);
 				if (indexVal !== -1) {
 					let formVisibilityElement: any = performanceVisibilityCopy[indexVal];
-					Object.keys(element).forEach((key:any) => {
-						if(key !== 'assessmentType' && visibilityFormObjectEditable[indexVal][key]) {
+					Object.keys(element).forEach((key: any) => {
+						if (key !== 'assessmentType' && visibilityFormObjectEditable[indexVal][key]) {
 							formVisibilityElement[key] = element[key];
 						}
 					});
@@ -1775,7 +1775,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						<Box className={`perform-card perform-input-stream assessment-visibility`}>
 							<Box className='perform-card-head'>
 								<Box>
-									<Typography>New form visibility settings</Typography>
+									<Typography>{t('newFormVisibilitySettings')}</Typography>
 								</Box>
 							</Box>
 							<AssessmentFormVisibility

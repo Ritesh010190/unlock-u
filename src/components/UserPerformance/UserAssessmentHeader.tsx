@@ -131,7 +131,8 @@ export const UserAssessmentHeader = (props: any) => {
 								<Box
 									className={`assessment-box ${
 										selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen &&
-										selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble
+										(selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ||
+											selfAssessmentVisibilityData?.selfAssessment?.isSelfFormVisble)
 											? 'enable-box'
 											: ''
 									} ${
@@ -162,11 +163,12 @@ export const UserAssessmentHeader = (props: any) => {
 														}
 														icon={''}
 													/>
-												) : selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone && !selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ?(
-													<Typography variant='h2'>
-														Done
-													</Typography>
-												) : (<></>)}
+												) : selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone &&
+												  !selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? (
+													<Typography variant='h2'>Done</Typography>
+												) : (
+													<></>
+												)}
 											</Box>
 										</Box>
 									</Box>
@@ -196,10 +198,18 @@ export const UserAssessmentHeader = (props: any) => {
 							{
 								<Box
 									className={`assessment-box  ${activeTile === 2 && 'active'} ${
-										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? 'enable-box' : ''
+										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+										(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
+											selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
+											? 'enable-box'
+											: ''
 									}`}
 									onClick={() => {
-										if (selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible) {
+										if (
+											selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+											(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
+												selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
+										) {
 											showManagerRating();
 										}
 									}}
@@ -215,7 +225,13 @@ export const UserAssessmentHeader = (props: any) => {
 												) : (
 													!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
 													(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
-														<Typography variant='h2'>Done</Typography>
+														selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible ? (
+															<Typography variant='h2' className='hyperlinked'>
+																Done
+															</Typography>
+														) : (
+															<Typography variant='h2'>Done</Typography>
+														)
 													) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
 														<Typography variant='h2' className='blank-text'>
 															--
