@@ -159,7 +159,7 @@ export const UploadDocuments = (props: any) => {
 		}
 	};
 
-	const getFileExtension = (fileName) => {
+	const getFileExtension = async (fileName: any) => {
 		return fileName.slice(((fileName.lastIndexOf('.') - 1) >>> 0) + 2);
 	};
 
