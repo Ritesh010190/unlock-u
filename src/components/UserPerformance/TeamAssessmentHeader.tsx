@@ -146,7 +146,12 @@ export const TeamAssessmentHeader = (props: any) => {
 												{takeAssessmentData.isSelfScoreVisible ? (
 													<Typography variant='h2'>{takeAssessmentData.selfAssessmentScore}</Typography>
 												) : takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0 ? (
-													<OKRButton className={`btn-link`} color='primary' text={'Done'} icon={''} />
+													<OKRButton
+														className={`btn-link`}
+														color='primary'
+														text={<Typography variant='h2'>Done</Typography>}
+														icon={''}
+													/>
 												) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
 													<Typography variant='h2'>Done</Typography>
 												) : (
