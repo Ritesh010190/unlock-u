@@ -65,6 +65,13 @@ export const TeamAssessmentHeader = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeFinalRatingData]);
 	useEffect(() => {
+		if (takeAssessmentData && takeAssessmentData.finalScore) {
+			setFinalRatingScore(takeAssessmentData.finalScore);
+			setFinalRating(takeAssessmentData.finalRating);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [takeAssessmentData]);
+	useEffect(() => {
 		if (assessmentType === 'FinalAssessment') {
 			setOpen(true);
 			setSelectedRating(null);
@@ -344,12 +351,12 @@ export const TeamAssessmentHeader = (props: any) => {
 											<FinalAssessmentIcon />
 											<Box className='box-head-right'>
 												<Typography variant='h2'>
-													{assessmentType === 'FinalAssessment' ? (
+													{takeAssessmentData.finalScore && assessmentType === 'FinalAssessment' ? (
 														finalRatingScore
 													) : selectedUserAssessment?.isManagerAssessmentCompleted &&
-													  selectedUserAssessment?.isSelfAssessmentCompleted ? (
+													  selectedUserAssessment?.isSelfAssessmentCompleted && takeAssessmentData.finalScore ? (
 														finalRatingScore
-													) : takeAssessmentData.isFinalRatingScoreVisible ? (
+													) : takeAssessmentData.isFinalRatingScoreVisible && takeAssessmentData.finalScore > 0 ? (
 														takeAssessmentData.finalScore
 													) : (
 														<Typography variant='h2' className='blank-text'>
