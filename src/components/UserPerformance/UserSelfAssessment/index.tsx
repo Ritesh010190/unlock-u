@@ -100,6 +100,7 @@ export const UserSelfAssessment = (props: any) => {
 				performanceCycle?.performanceCycleId || Enums.ZERO,
 				Enums.ONE
 			);
+			setLoader(false);
 			// getEmployeeAssessmentDetails(
 			// 	userDetails?.employeeId || Enums.ZERO,
 			// 	performanceCycle?.performanceCycleId || Enums.ZERO,
