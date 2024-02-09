@@ -278,7 +278,7 @@ export const ViewFeedback = (props: any) => {
 						<Box className='pip-status'>
 							{/* <Chip className='lagging-chip' label={'Active'} /> */}
 							{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
-							{feedbackDetails?.feedbackTypeId !== 1 ? (
+							{feedbackDetails?.feedbackTypeId !== 1 && feedbackDetails?.timeframeStartDate && feedbackDetails?.timeframeEndDate? (
 								<>
 									{feedbackDetails?.feedbackStatusId === Enums.ONE ? (
 										<Chip className='draft-chip' label={feedbackDetails?.feedbackStatus} />
