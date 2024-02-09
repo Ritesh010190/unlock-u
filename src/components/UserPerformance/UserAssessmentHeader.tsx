@@ -346,7 +346,7 @@ export const UserAssessmentHeader = (props: any) => {
 								} ${
 									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
 									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
-									selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId &&
+									selfAssessmentVisibilityData?.finalRatingAssessment?.isPerformanceCycleDone &&
 									'enable-box'
 								}`}
 								onClick={(e: any) => handleClick(e)}
