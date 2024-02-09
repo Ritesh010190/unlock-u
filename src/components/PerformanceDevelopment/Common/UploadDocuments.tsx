@@ -137,7 +137,7 @@ export const UploadDocuments = (props: any) => {
 					const fileType = file.type;
 					const extension = getFileExtension(file.name);
 					if (size <= 20000) {
-						if (format.includes(fileType.toLowerCase()) || fileExtension.includes(extension.toLowerCase())) {
+						if (format.includes(fileType.toLowerCase()) || fileExtension.includes(extension)) {
 							allFiles.push(file);
 						} else {
 							isFileTypeError = true;
@@ -159,8 +159,8 @@ export const UploadDocuments = (props: any) => {
 		}
 	};
 
-	const getFileExtension = async (fileName: any) => {
-		return fileName.slice(((fileName.lastIndexOf('.') - 1) >>> 0) + 2);
+	const getFileExtension = (fileName: any) => {
+		return fileName.slice(((fileName.lastIndexOf('.') - 1) >>> 0) + 2).toLowerCase();
 	};
 
 	/**
