@@ -14,9 +14,9 @@ import {
 	DirectReportColorIcon,
 	FeedbackColorIcon,
 	FinalAssessmentIcon,
-	ManagerAssessmentIcon,
 	RequestColorIcon,
 	SelfAssessmentIcon,
+	TeamAssessmentIcon,
 } from '../../config/svg/AssessmentSvg';
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
@@ -500,7 +500,7 @@ const Home: React.FC<any> = (props: any) => {
 											)}
 											{widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay && (
 												<DashboardPillerBox
-													icon={<ManagerAssessmentIcon />}
+													icon={<TeamAssessmentIcon />}
 													mainHead={t('teamAssessmentText')}
 													subHead={''} //t('performanceAssessment')
 													description={`${getMonthDateYearTime(

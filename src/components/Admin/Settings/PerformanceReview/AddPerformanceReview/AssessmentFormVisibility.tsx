@@ -3,10 +3,7 @@ import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { VisibilitySettingDropdown } from './VisibilitySettingDropdown';
-import {
-	EnumPerformanceFormVisibilitySettings,
-	Enums,
-} from '../../../../../config/enums';
+import { EnumPerformanceFormVisibilitySettings, Enums } from '../../../../../config/enums';
 
 export const AssessmentFormVisibility: React.FC<any> = (props: any) => {
 	const {
@@ -77,7 +74,7 @@ export const AssessmentFormVisibility: React.FC<any> = (props: any) => {
 						{
 							<ListItem className='assessment-form-role-col2'>
 								<Typography variant='body2' className={'sort-title asc'} id={'assessment-form-role-self'}>
-									<span className='txt-wrap'>{`${t('visibleTo')} ${t('Assessee')}`}</span>
+									<span className='txt-wrap'>{`${t('visibleTo')} ${t('assessee')}`}</span>
 								</Typography>
 							</ListItem>
 						}
@@ -103,7 +100,7 @@ export const AssessmentFormVisibility: React.FC<any> = (props: any) => {
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>
 								<Box>
-									<Typography>{t('selfRatingScore')}</Typography>
+									<Typography>{t('selfRatingForm')}</Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
@@ -150,7 +147,7 @@ export const AssessmentFormVisibility: React.FC<any> = (props: any) => {
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>
 								<Box>
-									<Typography>{t('managerRatingScore')}</Typography>
+									<Typography>{t('managerRatingForm')}</Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>
@@ -193,7 +190,7 @@ export const AssessmentFormVisibility: React.FC<any> = (props: any) => {
 						<List disablePadding>
 							<ListItem className='assessment-form-role-col1'>
 								<Box>
-									<Typography dangerouslySetInnerHTML={{ __html: t('threeSixtyRatingScore') }}></Typography>
+									<Typography dangerouslySetInnerHTML={{ __html: t('threeSixtyRatingForm') }}></Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='assessment-form-role-col2'>

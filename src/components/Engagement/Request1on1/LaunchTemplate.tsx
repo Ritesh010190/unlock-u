@@ -1732,7 +1732,7 @@ export const LaunchTemplate = (props: any) => {
 								</Box>
 								<Box className='user-content-row '>
 									<Box className='editor-fifteen-line'>
-										<Typography variant='h4'>{t('notesLabel')}</Typography>
+										<Typography variant='h4'>{t('meetingNotes')}</Typography>
 										<CkEditor
 											{...props}
 											className={'inactive' || ''}
