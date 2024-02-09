@@ -162,9 +162,11 @@ export const UserAssessmentHeader = (props: any) => {
 														}
 														icon={''}
 													/>
-												) : (
-													<></>
-												)}
+												) : selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone && !selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ?(
+													<Typography variant='h2'>
+														Done
+													</Typography>
+												) : (<></>)}
 											</Box>
 										</Box>
 									</Box>
@@ -346,7 +348,7 @@ export const UserAssessmentHeader = (props: any) => {
 								} ${
 									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
 									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
-									selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId &&
+									selfAssessmentVisibilityData?.finalRatingAssessment?.isPerformanceCycleDone &&
 									'enable-box'
 								}`}
 								onClick={(e: any) => handleClick(e)}
