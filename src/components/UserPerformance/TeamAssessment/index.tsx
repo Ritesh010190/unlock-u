@@ -918,7 +918,9 @@ export const TeamsAssessment = (props: any) => {
 																	{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
-																				{user.isSelfScoreVisible ? (
+																				{!user.isSelfFormVisble && user.isSelfScoreVisible ? (
+																					<Typography>{user.selfAssessmentScore}</Typography>
+																				) : user.isSelfScoreVisible ? (
 																					<Tooltip
 																						arrow
 																						title={
