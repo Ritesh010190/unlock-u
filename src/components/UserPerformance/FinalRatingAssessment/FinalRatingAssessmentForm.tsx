@@ -41,7 +41,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	}, [employeeFinalRatingData]);
 	useEffect(() => {
 		if (selectedUserAssessment && selectedUserAssessment.isPerformanceCycleDone) {
-			setFinalRatingList(employeeFinalRatingData);
+			//setFinalRatingList(employeeFinalRatingData);
 			let updateData = {
 				finalRatingId: selectedUserAssessment.finalRatingId,
 				ratingName: selectedUserAssessment.finalRating,
@@ -123,6 +123,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 				setFormDisabled(true);
 				data.finalRatingScoreRequest[0].finalScoreComment = finalRatingComment;
 				data.finalRatingScoreRequest[0].commitedOkrScore = data.finalRatingScoreRequest[0].okrScore;
+				data.finalRatingScoreRequest[0].finalScore = data.finalRatingScoreRequest[0].calculatedFinalScore;
 				let response: any = await dispatch(saveEmployeesFinalRating(data));
 				if (response.data.status === Enums.STATUS_SUCCESS) {
 					enqueueSnackbar(response.data.messageList.assessment, {
@@ -136,9 +137,13 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						...response.data.entity.finalRatingScoreRequest[0],
 						finalRating: data.finalRatingScoreRequest[0].ratingName,
 					});
-					/*dispatch(
-						setTeamUserDataCompleted({ ...takeAssessmentData, ...response.data.entity.finalRatingScoreRequest[0] })
-					);*/
+					dispatch(
+						setTeamUserDataCompleted({
+							...takeAssessmentData,
+							...response.data.entity.finalRatingScoreRequest[0],
+							finalRating: data.finalRatingScoreRequest[0].ratingName,
+						})
+					);
 				} else {
 					setFormDisabled(false);
 				}
