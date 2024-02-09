@@ -45,6 +45,7 @@ export const UploadDocuments = (props: any) => {
 		'application/msword',
 		'text/plain',
 	];
+	const fileExtension = ['msg'];
 
 	const [uploadFileData, setUploadFileData] = useState<any>(pipFormDetails?.documents || []);
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -134,11 +135,12 @@ export const UploadDocuments = (props: any) => {
 					const fSize = file.size;
 					const size = Math.round(fSize / 1024);
 					const fileType = file.type;
-					if (size <= 5000) {
-						if (!format.includes(fileType.toLowerCase())) {
-							isFileTypeError = true;
-						} else {
+					const extension = getFileExtension(file.name);
+					if (size <= 20000) {
+						if (format.includes(fileType.toLowerCase()) || fileExtension.includes(extension.toLowerCase())) {
 							allFiles.push(file);
+						} else {
+							isFileTypeError = true;
 						}
 					} else {
 						isSizeError = true;
@@ -155,6 +157,10 @@ export const UploadDocuments = (props: any) => {
 		} catch (error) {
 			console.error(error);
 		}
+	};
+
+	const getFileExtension = (fileName) => {
+		return fileName.slice(((fileName.lastIndexOf('.') - 1) >>> 0) + 2);
 	};
 
 	/**
