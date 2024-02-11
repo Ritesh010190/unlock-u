@@ -198,7 +198,7 @@ export const UserAssessmentHeader = (props: any) => {
 							{
 								<Box
 									className={`assessment-box  ${activeTile === 2 && 'active'} ${
-										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ||
 										(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
 											selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
 											? 'enable-box'
@@ -206,7 +206,7 @@ export const UserAssessmentHeader = (props: any) => {
 									}`}
 									onClick={() => {
 										if (
-											selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+											selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ||
 											(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
 												selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
 										) {

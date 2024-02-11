@@ -396,13 +396,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										(performanceAlert &&
 											!performanceAlert?.isManagerAssessmentAlert &&
 											!performanceAlert?.isSelfAssessmentAlert &&
-											!performanceAlert?.isThreeSixtyAssessmentAlert &&
+											!performanceAlert?.isThreeSixtyAssessmentAlert /*&&
 											pipAlert &&
 											!pipAlert?.isNewComment &&
 											!pipAlert?.isTimeFrameAlert &&
 											feedbackAlert &&
 											!feedbackAlert.isTimeFrameAlert &&
-											!feedbackAlert.isNewComment) ||
+											!feedbackAlert.isNewComment*/) ||
 										props.currentRoute === PERFORM ||
 										props.currentRoute === PERFORM_DEVELOPMENT ||
 										menuOpen === 'perform-link'
@@ -414,7 +414,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							}
 							children={
 								<>
-									<Box className='left-sub-menu-row'>
+									{/* <Box className='left-sub-menu-row'>
 										<Typography variant='h6'>{t('prsDevelopment')}</Typography>
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
@@ -450,7 +450,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												></Badge>
 											</ListItem>
 										</List>
-									</Box>
+									</Box> */}
 									<Box className='left-sub-menu-row'>
 										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
 										<List className='left-sub-menu' disablePadding>
