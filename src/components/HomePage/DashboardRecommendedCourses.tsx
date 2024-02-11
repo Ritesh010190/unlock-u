@@ -119,7 +119,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		const params: any = [];
 		const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 		params['requestParams'] = payloadToSend;
-		openPost(finalUrl, params);
+		openPost(finalUrl, params, true);
 	};
 
 	return (
