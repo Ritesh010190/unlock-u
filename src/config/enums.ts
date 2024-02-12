@@ -117,6 +117,7 @@ export enum Enums {
 	topicRecognition = 'TopicRecognition', // For All User --- Refresh Recognize and Dashboard Tab
 	topicRecognitionNotifications = 'TopicRecognitionNotifications', // notify bell Icon
 	topicRequestOneToOne = 'TopicRequestOneToOne', // Notify bell Icon and refresh 1-on-1 and Dashboard,
+	MAX_LENGTH_FEEDBACK_NAME = 25,
 }
 
 export enum EnumPerformanceScoreVisibilitySettings {
@@ -126,4 +127,10 @@ export enum EnumPerformanceScoreVisibilitySettings {
 	After360Rating = 4,
 	AfterFinalRatingByManager = 5,
 	AfterFinalScorePublishes = 6,
+	View = 7,
+}
+
+export enum EnumPerformanceFormVisibilitySettings {
+	Hide = 1,
+	Show = 2,
 }

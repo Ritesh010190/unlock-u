@@ -282,6 +282,7 @@ export const GET_CONVERSATION_REPLY = `${okrConversation}/conversation/Conversat
 //Conversation
 export const GET_CONVERSATION = `${okrConversation}/conversation`;
 export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/UploadConversation`;
+export const MULTI_UPLOAD_CONVERSATION_FILES = `${UserManagement}/User/upload`;
 export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
 export const WALL_OF_FAME_DASHBOARD = `${okrConversation}/recognition/mywalloffamedashboard`;
 
@@ -517,3 +518,51 @@ export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/S
 export const PERFORMANCE_SNAPSHOT_ENGAGEMENT = `${UserManagement}/PerformanceSnapshot/Engagement`;
 export const PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS = `${UserManagement}/PerformanceSnapshot/PerformanceSnapshotDetails`;
 export const PERFORMANCE_SNAPSHOT_PROCESS = `${UserManagement}/PerformanceSnapshot/PerformanceSnapshotScore`;
+
+/**
+ * User PIP API Endpoint
+ */
+export const DELETE_UPLOADED_CONVERSATION = `${okrConversation}/conversation/DeleteStorageFile`;
+export const PIP_NOMINEE_SEARCH = `${OkrUserManagement}/users/NomineeSearch`;
+export const PIP_CREATE_PIP_PLAN = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan`;
+export const PIP_LISTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan`;
+export const PIP_MY_LISTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/GetMyPerformanceImprovementPlanList`;
+export const PIP_OTHERS_LISTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/GetOtherPerformanceImprovementPlanList`;
+export const PIP_VIEW_PIP_PLAN = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/Details`;
+export const PIP_SAVE_COMMENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/Comments`;
+export const PIP_DELETE_COMMENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/DeleteComments`;
+export const PIP_GET_COMMENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/GetComments`;
+export const PIP_GET_REVIEWER_DATE = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/ReviewersDate`;
+export const PIP_RESOLVE_STATUS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/ResolveStatus`;
+export const PIP_RESOLVE_PLAN_STATUS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanStatus`;
+export const PIP_PLAN_REASON = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanReason`;
+export const PIP_CHECK_NOMINEE_EXISTS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/IsNomineeExists`;
+export const PIP_ALERT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/RedDotAlert`;
+
+// Feedback Tab API endpoints
+export const NOMINEE_FEEDBACK_LIST = `${FEEDBACK_BASE_URL}/EmployeeFeedback/Get`;
+export const FEEDBACK_MY_LISTING = `${FEEDBACK_BASE_URL}/EmployeeFeedback/GetMyFeedbackList`;
+export const FEEDBACK_VIEW_PIP_PLAN = `${FEEDBACK_BASE_URL}/EmployeeFeedback/Details`;
+export const FEEDBACK_OTHERS_LISTING = `${FEEDBACK_BASE_URL}/EmployeeFeedback/GetOtherFeedbackList`;
+export const FEEDBACK_CATEGORY = `${FEEDBACK_BASE_URL}/FeedbackCategory`;
+export const FEEDBACK_STATUS = `${FEEDBACK_BASE_URL}/FeedbackStatus`;
+export const FEEDBACK_TYPE = `${FEEDBACK_BASE_URL}/FeedbackType`;
+export const POST_FEEDBACK = `${FEEDBACK_BASE_URL}/EmployeeFeedback`;
+
+export const FEEDBACK_RESOLVE_STATUS = `${FEEDBACK_BASE_URL}/EmployeeFeedback/ResolveStatus`;
+export const FEEDBACK_CREATE_FEEDBACK_PLAN = `${FEEDBACK_BASE_URL}/EmployeeFeedback`;
+export const FEEDBACK_ALERT = `${FEEDBACK_BASE_URL}/EmployeeFeedback/FeedbackAlert`;
+
+// Admin Performance Development API endpoints
+export const PERFORMANCE_IMPROVEMENT_PLAN_SETTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting`;
+export const PERFORMANCE_IMPROVEMENT_PLAN_EMAIL_CONF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/GetEmailSetting`;
+export const PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAIL_CONF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/UpdateEmailSetting`;
+// export const PERFORMANCE_IMPROVEMENT_PLAN_STATUS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanStatus`;
+export const PERFORMANCE_IMPROVEMENT_PLAN_STATUS_ENABLE = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanStatus/Enable`;
+
+export const FEEDBACK_SETTING = `${FEEDBACK_BASE_URL}/FeedbackSetting`;
+// export const FEEDBACK_STATUS = `${FEEDBACK_BASE_URL}/FeedbackStatus`;
+export const FEEDBACK_STATUS_ENABLE = `${FEEDBACK_BASE_URL}/FeedbackStatus/Enable`;
+
+export const FEEDBACK_TYPE_ENABLE = `${FEEDBACK_TYPE}/Enable`;
+export const FEEDBACK_CATEGORY_ENABLE = `${FEEDBACK_CATEGORY}/Enable`;

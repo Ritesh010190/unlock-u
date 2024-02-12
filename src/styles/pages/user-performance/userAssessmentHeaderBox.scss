@@ -130,6 +130,11 @@
 					@include flex;
 					@include flex-direction(column);
 					@include justify-content(center);
+					.btn-link {
+						.MuiTypography-h2 {
+							color: $color-primary1;
+						}
+					}
 				}
 				.MuiTypography-h2 {
 					font-size: $font-size-tile-head;

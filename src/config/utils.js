@@ -160,6 +160,10 @@ export const getGlobalTaskListDueDate = (date) => {
 	return inputDate.format('MMM D, YYYY');
 };
 
+export const getDateMonthTime = (date) => {
+	return moment(new Date(date)).format('D MMM');
+};
+
 export const getMonthDateYearTime = (date) => {
 	return moment(new Date(date)).format('MMM D, YYYY');
 };
@@ -1131,8 +1135,8 @@ export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 	// }
 };
 
-export const openPost = (url, params) => {
-	window.open(url + params.requestParams, 'blank');
+export const openPost = (url, params, target) => {
+	window.open(url + params.requestParams, target ? '_self' : '_blank');
 };
 
 const getRootNodeChild = (apiData, currentItem) => {
@@ -1666,7 +1670,7 @@ export const getLearningUUrl = () => {
 };
 
 export const getCurrentCycleListWithQuarters = (allCycleDetails) => {
-	let cycle = Object.assign({},allCycleDetails);
+	let cycle = Object.assign({}, allCycleDetails);
 	let cycleList = [];
 	let currectCycleData = null;
 	cycle.cycleDetails.forEach((cycleDetails) => {

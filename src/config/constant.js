@@ -526,3 +526,86 @@ export const globalTaskDaysNewFilterLabels = {
 	5: 'This Week',
 	6: 'Delayed',
 };
+
+export const pipFiltersLabels = [
+	{
+		label: 'Type',
+		performanceImprovementPlanStatusId: 'start',
+		values: [
+			{ performanceImprovementPlanStatusId: 1, name: 'My' },
+			{ performanceImprovementPlanStatusId: 2, name: 'All nominations' },
+		],
+		order: 0,
+	},
+	{
+		label: 'By Status',
+		performanceImprovementPlanStatusId: 'status',
+		values: [
+			{ performanceImprovementPlanStatusId: 3, name: 'Draft' },
+			{ performanceImprovementPlanStatusId: 1, name: 'Active' },
+			{ performanceImprovementPlanStatusId: 0, name: 'Not Started' },
+			{ performanceImprovementPlanStatusId: 2, name: 'Resolved' },
+		],
+		order: 1,
+	},
+	{
+		label: 'By Resolved Status',
+		performanceImprovementPlanStatusId: 'resolvedStatus',
+		values: [],
+		order: 3,
+	},
+	{
+		label: 'Timeframe changed?',
+		performanceImprovementPlanStatusId: 'timeframe',
+		values: [
+			{ performanceImprovementPlanStatusId: 1, name: 'Yes' },
+			{ performanceImprovementPlanStatusId: 0, name: 'No' },
+		],
+		order: 3,
+	},
+];
+
+export const feedbackFiltersLabels = [
+	{
+		label: 'Type',
+		performanceImprovementPlanStatusId: 'start',
+		values: [
+			{ performanceImprovementPlanStatusId: 1, name: 'My' },
+			{ performanceImprovementPlanStatusId: 2, name: 'All nominations' },
+		],
+		order: 0,
+	},
+	{
+		label: 'By Status',
+		performanceImprovementPlanStatusId: 'status',
+		values: [
+			{ performanceImprovementPlanStatusId: 1, name: 'Active' },
+			{ performanceImprovementPlanStatusId: 0, name: 'Not Started' },
+			{ performanceImprovementPlanStatusId: 2, name: 'Resolved' },
+		],
+		order: 1,
+	},
+	{
+		label: 'By Category',
+		performanceImprovementPlanStatusId: 'categoryFilters',
+		values: [],
+		order: 3,
+	},
+	{
+		label: 'By Resolved Status',
+		performanceImprovementPlanStatusId: 'resolvedStatus',
+		values: [],
+		order: 3,
+	},
+];
+
+export const FeedbackTimeFrame = [
+	{ id: 1, name: 'Mandatory' },
+	{ id: 2, name: 'Non Mandatory' },
+	{ id: 3, name: 'Not Required' },
+];
+
+export const FeedbackTimeFrameType = [
+	{ id: 1, name: 'Manual' },
+	{ id: 2, name: 'Select Duration' },
+];

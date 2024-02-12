@@ -32,7 +32,16 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../services/StorageService';
-import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL, RECOGNIZE, PERFORM, GLOBAL_Task } from '../../config/app-url';
+import {
+	DASHBOARD,
+	ENGAGE,
+	HOME,
+	LOGIN_INITIATOR_URL,
+	RECOGNIZE,
+	PERFORM,
+	GLOBAL_Task,
+	PERFORM_DEVELOPMENT,
+} from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
 import { ClientLogo } from '../Common/ClientLogo';
@@ -350,7 +359,7 @@ export default function Header(props) {
 		openPost(LEARNING, params);
 	};
 
-	const handleNavigateToUnlockU = (event) => {
+	const handleNavigateToUnlockU = (event, target) => {
 		let navigate = checkEditOkr(event);
 		if (navigate) {
 			let username = unlockEncryptString(tenantData.userEmail);
@@ -360,12 +369,13 @@ export default function Header(props) {
 			const company_identifier = unlockEncryptString(tenantData.tenantId);
 			const static_token = unlockEncryptString(UNLOCKUTOKEN);
 			const app_name = unlockEncryptString(UNLOCKAPPNAME);
-
-			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
+			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}${
+				target ? '&okrCurrentState=' + unlockEncryptString(window.location.href) : ''
+			}`;
 			const params = [];
 			const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 			params['requestParams'] = payloadToSend;
-			openPost(finalUrl, params);
+			openPost(finalUrl, params, target || undefined);
 		}
 	};
 	const handleClickGlobalTask = (event) => {
@@ -430,12 +440,12 @@ export default function Header(props) {
 								)} */}
 									<Box className='app-logo'>
 										<Typography variant='h1'>
-											<Tooltip title={`${t('homeLabel')}`} arrow placement={'right'}>
-												<IconButton color='inherit' onClick={(e) => navigateToHomePage(e)} id='logo'>
-													<Logo />
-													<ClientLogo className='client-logo' />
-												</IconButton>
-											</Tooltip>
+											{/* <Tooltip title={`${t('dashboardLabel')}`} arrow placement={'right'}> */}
+											<IconButton color='inherit' onClick={(e) => navigateToHomePage(e)} id='logo'>
+												<Logo />
+												<ClientLogo className='client-logo' />
+											</IconButton>
+											{/* </Tooltip> */}
 										</Typography>
 									</Box>
 									<LeftTopMenu
@@ -447,7 +457,7 @@ export default function Header(props) {
 									/>
 								</Box>
 								<Box className='left-menu-bottom'>
-									<LeftBottomMenu {...props} checkEditOkr={checkEditOkr} />
+									{/* <LeftBottomMenu {...props} checkEditOkr={checkEditOkr} /> */}
 									<MyAccount
 										{...props}
 										profileOpen={profileOpen}
@@ -515,6 +525,18 @@ export default function Header(props) {
 							</Box>
 						</Box>
 					) : props.isPerform && props.currentRoute === PERFORM ? (
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isPerformDevelopment && props.currentRoute === PERFORM_DEVELOPMENT ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<OKRButton
