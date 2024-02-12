@@ -918,7 +918,9 @@ export const TeamsAssessment = (props: any) => {
 																	{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
-																				{user.isSelfScoreVisible ? (
+																				{!user.isSelfFormVisble && user.isSelfScoreVisible ? (
+																					<Typography>{user.selfAssessmentScore}</Typography>
+																				) : user.isSelfScoreVisible ? (
 																					<Tooltip
 																						arrow
 																						title={
@@ -936,6 +938,15 @@ export const TeamsAssessment = (props: any) => {
 																							{user.selfAssessmentScore}
 																						</Typography>
 																					</Tooltip>
+																				) : user.isSelfFormVisble && user.selfAssessmentScore > 0 ? (
+																					<Typography
+																						onClick={(e: any) => {
+																							selfAssessmentViewOpen(e, user, 'show');
+																						}}
+																						className='cursor-pointer clickable-text'
+																					>
+																						Done
+																					</Typography>
 																				) : !user.isSelfScoreVisible && user.selfAssessmentScore > 0 ? (
 																					<Typography>Done</Typography>
 																				) : (
@@ -946,7 +957,7 @@ export const TeamsAssessment = (props: any) => {
 																	)}
 																	<TableCell className='user-col3 manage-assessment-col'>
 																		<Box className='cell-wrap'>
-																			{user.finalRatingId > 0 ? (
+																			{user.isManagerScoreVisible && user.isManagerAssessmentCompleted ? (
 																				<>
 																					<Tooltip
 																						arrow
@@ -971,6 +982,21 @@ export const TeamsAssessment = (props: any) => {
 																						</Typography>
 																					</Tooltip>
 																				</>
+																			) : user.isManagerFormVisible &&
+																			  !user.isManagerScoreVisible &&
+																			  user.isManagerAssessmentCompleted ? (
+																				<Typography
+																					onClick={(e: any) => {
+																						const isViewModeLocal =
+																							performanceCycle?.isCycleCompleted ||
+																							!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen;
+																						setManagerRatingDateExceeded(isViewModeLocal);
+																						teamTakeAssessment(e, user);
+																					}}
+																					className='cursor-pointer clickable-text'
+																				>
+																					Done
+																				</Typography>
 																			) : (
 																				<>
 																					{user.isManagerAssessmentCompleted ? (

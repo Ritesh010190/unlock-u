@@ -329,7 +329,6 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 									className='user-list-pagination'
 									count={totalUser}
 									page={pageIndex > 1 ? pageIndex - 1 : 0}
-									onChangePage={handleChangePage}
 									onPageChange={handleChangePage}
 									rowsPerPage={pageSize}
 									onRowsPerPageChange={handleChangeRowsPerPage}
@@ -529,7 +528,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 										<ListItem className='recognize-col2'>
 											<Box className='recognize-review-status'>
 												{manageBadgesData.isDefault ? (
-													<Chip label={t('defaultLable')} />
+													<Chip label={t('defaultLabel')} />
 												) : (
 													<Chip label={t('addedByAdmin')} />
 												)}

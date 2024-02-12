@@ -65,6 +65,13 @@ export const TeamAssessmentHeader = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeFinalRatingData]);
 	useEffect(() => {
+		if (takeAssessmentData && takeAssessmentData.finalScore) {
+			setFinalRatingScore(takeAssessmentData.finalScore);
+			setFinalRating(takeAssessmentData.finalRating);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [takeAssessmentData]);
+	useEffect(() => {
 		if (assessmentType === 'FinalAssessment') {
 			setOpen(true);
 			setSelectedRating(null);
@@ -124,10 +131,16 @@ export const TeamAssessmentHeader = (props: any) => {
 							{teamAssessmentResponse?.myTeamsAssessment?.isSelfTileDisplay && (
 								<div
 									className={`assessment-box ${activeTile === 1 && 'active'} ${
-										takeAssessmentData.isSelfScoreVisible ? 'enable-box' : ''
+										takeAssessmentData.isSelfScoreVisible ||
+										(takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0)
+											? 'enable-box'
+											: ''
 									}`}
 									onClick={() => {
-										if (takeAssessmentData.isSelfScoreVisible) {
+										if (
+											takeAssessmentData.isSelfScoreVisible ||
+											(takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0)
+										) {
 											setActiveTileData(1);
 										}
 									}}
@@ -139,6 +152,13 @@ export const TeamAssessmentHeader = (props: any) => {
 											<Box className='box-head-right'>
 												{takeAssessmentData.isSelfScoreVisible ? (
 													<Typography variant='h2'>{takeAssessmentData.selfAssessmentScore}</Typography>
+												) : takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0 ? (
+													<OKRButton
+														className={`btn-link`}
+														color='primary'
+														text={<Typography variant='h2'>Done</Typography>}
+														icon={''}
+													/>
 												) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
 													<Typography variant='h2'>Done</Typography>
 												) : (
@@ -185,6 +205,13 @@ export const TeamAssessmentHeader = (props: any) => {
 										<Box className='box-head-right'>
 											{takeAssessmentData.isManagerScoreVisible ? (
 												<Typography variant='h2'>{takeAssessmentData?.managerAssessmentScore}</Typography>
+											) : takeAssessmentData.isManagerFormVisible && !takeAssessmentData.isManagerScoreVisible && takeAssessmentData.isManagerAssessmentCompleted ? (
+												<OKRButton
+														className={`btn-link`}
+														color='primary'
+														text={<Typography variant='h2'>Done</Typography>}
+														icon={''}
+													/>
 											) : (
 												<OKRButton
 													className={`btn-link take-assessment`}
@@ -324,12 +351,12 @@ export const TeamAssessmentHeader = (props: any) => {
 											<FinalAssessmentIcon />
 											<Box className='box-head-right'>
 												<Typography variant='h2'>
-													{assessmentType === 'FinalAssessment' ? (
+													{takeAssessmentData.finalScore && assessmentType === 'FinalAssessment' ? (
 														finalRatingScore
 													) : selectedUserAssessment?.isManagerAssessmentCompleted &&
-													  selectedUserAssessment?.isSelfAssessmentCompleted ? (
+													  selectedUserAssessment?.isSelfAssessmentCompleted && takeAssessmentData.finalScore ? (
 														finalRatingScore
-													) : takeAssessmentData.isFinalRatingScoreVisible ? (
+													) : takeAssessmentData.isFinalRatingScoreVisible && takeAssessmentData.finalScore > 0 ? (
 														takeAssessmentData.finalScore
 													) : (
 														<Typography variant='h2' className='blank-text'>

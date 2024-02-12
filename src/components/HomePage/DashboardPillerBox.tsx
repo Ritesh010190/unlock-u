@@ -51,7 +51,7 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 							{type === 'requestOneOnOne' ? (
 								<>{feebackData?.request1On1 || 0}</>
 							) : type === 'feedBackRequest' ? (
-								<>{feebackData?.feedbackRequestPending || 0}</>
+								<>{feebackData?.totalFeedbackReceive || 0}</>
 							) : type === 'taskLeft' ? (
 								<>{checkInData?.taskCount || 0}</>
 							) : isAssessment ? (

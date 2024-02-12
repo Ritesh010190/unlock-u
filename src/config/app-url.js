@@ -27,6 +27,7 @@ export const ENGAGE = '/engage';
 export const PERFORM = '/perform';
 export const RECOGNIZE = '/recognize';
 export const GLOBAL_Task = '/task';
+export const PERFORM_DEVELOPMENT = '/perform-development';
 export const USER_ROUTES = [
 	'admin',
 	'unlock-me',
@@ -46,6 +47,7 @@ export const USER_ROUTES = [
 	'engage',
 	'perform',
 	'task',
+	'perform-development',
 ];
 export const VALID_ROUTES = [
 	'admin',
@@ -68,4 +70,5 @@ export const VALID_ROUTES = [
 	'perform',
 	'recognize',
 	'task',
+	'perform-development',
 ];

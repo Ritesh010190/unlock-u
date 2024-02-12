@@ -257,7 +257,7 @@ export const UserAssessmentForm = (props: any) => {
 						<OKRButton
 							className={'btn-link'}
 							id={'btn-delete'}
-							text={t('Clear Form')}
+							text={t('clearForm')}
 							disabled={loader || !isFormEdited}
 							handleClick={handleClearAssessmentForm}
 						/>
@@ -274,7 +274,7 @@ export const UserAssessmentForm = (props: any) => {
 							<OKRButton
 								className={'btn-primary'}
 								id={'btn-submit'}
-								text={t('Submit')}
+								text={t('submit')}
 								disabled={loader}
 								handleClick={handleSubmitAssessmentForm}
 							/>

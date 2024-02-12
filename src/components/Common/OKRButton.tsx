@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Tooltip, withStyles } from '@material-ui/core';
+import { Badge, Button, Tooltip, withStyles } from '@material-ui/core';
 import { minTwoDigits } from '../../config/utils';
 
 type Color = 'inherit' | 'primary' | 'secondary' | 'default';
@@ -68,6 +68,27 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 					)}
 				</Button>
 			</span>
+		) : buttonType === 'hasBadge' ? (
+			<Badge variant='dot' className='dot-bubble' overlap='circular'>
+				<Button
+					className={className || ''}
+					onClick={handleClick}
+					disabled={disabled || false}
+					style={style || {}}
+					onMouseOver={handleOver}
+					onMouseLeave={handleLeave}
+					id={id ? id : ''}
+					disableRipple={disableRipple}
+					aria-label='button'
+				>
+					<span className='icon'>{icon}</span> {text || ''}
+					{percentage && !isNaN(percentage?.teamScore) && (
+						<span style={{ background: `#${percentage.progressCode}` }} className='percentage'>
+							{minTwoDigits(percentage.teamScore)}%
+						</span>
+					)}
+				</Button>
+			</Badge>
 		) : (
 			<Button
 				className={className || ''}

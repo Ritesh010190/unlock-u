@@ -32,7 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
-import { ENGAGE, HOME, PERFORM, USER_VIEW, RECOGNIZE } from '../../config/app-url';
+import { ENGAGE, HOME, PERFORM, USER_VIEW, RECOGNIZE, PERFORM_DEVELOPMENT } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -56,6 +56,7 @@ import {
 	showOnCreatePopup,
 	notificationOkrCycle,
 } from '../../action/common';
+import { setPipImprovementData, setFeedbackImprovementData } from '../../action/performanceImprovementPlan';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
 import { GLOBAL_Task } from '../../config/app-url';
@@ -410,6 +411,40 @@ export default function Notification(props) {
 		dispatch(currentDashboardTab(tabToOpen));
 		dispatch(updateRoute(PERFORM));
 		history.push(PERFORM);
+	};
+
+	const handlePipNotification = (item) => {
+		const { url } = item || {};
+		const urlValues = url && url.includes('/') ? url.split('/') : [];
+		const pipId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+		let selectedTab = 1;
+		if (urlValues[0] === 'perform-feedback') {
+			selectedTab = 0;
+		}
+		handleReadNotification(item);
+		if (pipId) {
+			if (selectedTab === 0) {
+				dispatch(
+					setFeedbackImprovementData({
+						feedbackId: pipId,
+						commentId: urlValues[2] || 0,
+						//commentId: urlValues[3] || 0,
+					})
+				);
+			} else {
+				dispatch(
+					setPipImprovementData({
+						pipId: pipId,
+						reviewerId: urlValues[2] || 0,
+						commentId: urlValues[3] || 0,
+					})
+				);
+			}
+		}
+		dispatch(currentDashboardTab(selectedTab));
+		handleNotificationClose();
+		dispatch(updateRoute(PERFORM_DEVELOPMENT));
+		history.push(PERFORM_DEVELOPMENT);
 	};
 	const handleRecognizeNotification = (item) => {
 		const itemArray = item.url && item.url.split('/');
@@ -1186,6 +1221,35 @@ export default function Notification(props) {
 		return false;
 	};
 
+	const checkPipCommentsNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (notification.url && notification.url.includes('Comments/')) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+	const checkPipNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (
+				(notification.url && notification.url.includes('perform-development/')) ||
+				notification.url.includes('perform-feedback/')
+			) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
 	const checkPerformNotification = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
@@ -1490,6 +1554,24 @@ export default function Notification(props) {
 								</Button>
 							</Box>
 							<Typography id={`created-on-${item.id}`} variant='h6'>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					) : checkPipNotification(item) || checkPipCommentsNotification(item) ? (
+						<ListItemText onClick={(e) => handlePipNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
+							{item.url.includes('ChangeLeader') && (
+								<Box className='notification-actions'>
+									<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+										{t('viewOkr')}
+									</Button>
+								</Box>
+							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
 								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>

@@ -853,7 +853,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				details: record,
 			});
 		} else if (type === 'Clone') {
-			const updatedRecord = { ...record, name: '', endDate: null, startDate: null, reviewDate: null,status:1 };
+			const updatedRecord = { ...record, name: '', endDate: null, startDate: null, reviewDate: null, status: 1 };
 			performanceCycleExcludeEmployeeListDetails(updatedRecord, type);
 		} else if (type === 'Edit') {
 			performanceCycleExcludeEmployeeListDetails(record, type);
@@ -1756,7 +1756,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{!settingDropdownSelected?.open && !settingAssessmentFormSelected?.open ? (
-				<Box className='perform-settings'>
+				<Box className='performance-assessment-settings'>
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
@@ -1817,7 +1817,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 												className='user-list-pagination'
 												count={totalUser}
 												page={pageIndex > 1 ? pageIndex - 1 : 0}
-												//onChangePage={handleChangePage}
 												onPageChange={handleChangePage}
 												rowsPerPage={pageSize}
 												onRowsPerPageChange={handleChangeRowsPerPage}
@@ -1890,7 +1889,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 												className='user-list-pagination'
 												count={totalAssessmentListUser}
 												page={assessmentListPageIndex > 1 ? assessmentListPageIndex - 1 : 0}
-												// onChangePage={handleAssessmentListChangePage}
 												onPageChange={handleAssessmentListChangePage}
 												rowsPerPage={assessmentListPageSize}
 												onRowsPerPageChange={handleAssessmentListChangeRowsPerPage}
