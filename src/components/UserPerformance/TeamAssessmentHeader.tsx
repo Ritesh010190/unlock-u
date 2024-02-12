@@ -131,14 +131,14 @@ export const TeamAssessmentHeader = (props: any) => {
 							{teamAssessmentResponse?.myTeamsAssessment?.isSelfTileDisplay && (
 								<div
 									className={`assessment-box ${activeTile === 1 && 'active'} ${
-										takeAssessmentData.isSelfScoreVisible ||
+										takeAssessmentData.isSelfScoreVisible &&
 										(takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0)
 											? 'enable-box'
 											: ''
 									}`}
 									onClick={() => {
 										if (
-											takeAssessmentData.isSelfScoreVisible ||
+											takeAssessmentData.isSelfScoreVisible &&
 											(takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0)
 										) {
 											setActiveTileData(1);
