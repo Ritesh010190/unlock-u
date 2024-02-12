@@ -16,7 +16,6 @@
 				@include justify-content(space-between);
 				@include align-items(center);
 				.user-info {
-					@include align-items(center);
 					&.terminated-user-info {
 						opacity: 0.5;
 					}
@@ -109,6 +108,16 @@
 			border: 1.4px solid $color-border-tile;
 			background: $color-expanded-tiles;
 			@include border-radius(20px);
+			.MuiButton-label {
+				.icon {
+					opacity: 0;
+					order: 1;
+					svg {
+						width: 14px;
+						height: 14px;
+					}
+				}
+			}
 		}
 	}
 }
