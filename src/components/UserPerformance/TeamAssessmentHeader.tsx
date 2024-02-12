@@ -131,16 +131,12 @@ export const TeamAssessmentHeader = (props: any) => {
 							{teamAssessmentResponse?.myTeamsAssessment?.isSelfTileDisplay && (
 								<div
 									className={`assessment-box ${activeTile === 1 && 'active'} ${
-										takeAssessmentData.isSelfScoreVisible &&
-										(takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0)
+										takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0
 											? 'enable-box'
 											: ''
 									}`}
 									onClick={() => {
-										if (
-											takeAssessmentData.isSelfScoreVisible &&
-											(takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0)
-										) {
+										if (takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0) {
 											setActiveTileData(1);
 										}
 									}}
@@ -205,13 +201,15 @@ export const TeamAssessmentHeader = (props: any) => {
 										<Box className='box-head-right'>
 											{takeAssessmentData.isManagerScoreVisible ? (
 												<Typography variant='h2'>{takeAssessmentData?.managerAssessmentScore}</Typography>
-											) : takeAssessmentData.isManagerFormVisible && !takeAssessmentData.isManagerScoreVisible && takeAssessmentData.isManagerAssessmentCompleted ? (
+											) : takeAssessmentData.isManagerFormVisible &&
+											  !takeAssessmentData.isManagerScoreVisible &&
+											  takeAssessmentData.isManagerAssessmentCompleted ? (
 												<OKRButton
-														className={`btn-link`}
-														color='primary'
-														text={<Typography variant='h2'>Done</Typography>}
-														icon={''}
-													/>
+													className={`btn-link`}
+													color='primary'
+													text={<Typography variant='h2'>Done</Typography>}
+													icon={''}
+												/>
 											) : (
 												<OKRButton
 													className={`btn-link take-assessment`}
@@ -354,7 +352,8 @@ export const TeamAssessmentHeader = (props: any) => {
 													{takeAssessmentData.finalScore && assessmentType === 'FinalAssessment' ? (
 														finalRatingScore
 													) : selectedUserAssessment?.isManagerAssessmentCompleted &&
-													  selectedUserAssessment?.isSelfAssessmentCompleted && takeAssessmentData.finalScore ? (
+													  selectedUserAssessment?.isSelfAssessmentCompleted &&
+													  takeAssessmentData.finalScore ? (
 														finalRatingScore
 													) : takeAssessmentData.isFinalRatingScoreVisible && takeAssessmentData.finalScore > 0 ? (
 														takeAssessmentData.finalScore
