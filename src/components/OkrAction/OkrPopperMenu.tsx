@@ -721,54 +721,54 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										// 		<ListItemText primary={t('nudgePerson')} />
 										// 	</MenuItem>
 										// ),
-										checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
-											[
-												<MenuItem
-													key={`askDirectReport`}
-													id={`ask-direct-report`}
-													onClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-														openDrawer(e, 'askPersonalFeedback', okr.employeeId);
-													}}
-												>
-													<ListItemIcon>
-														<AskFeedbackIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('askFeedbackPF')} />
-												</MenuItem>,
-												<MenuItem
-													key={`giveDirectReport`}
-													id={`give-direct-report`}
-													onClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-														openDrawer(e, 'givePersonalFeedback', okr.employeeId);
-													}}
-												>
-													<ListItemIcon>
-														<GiveFeedbackIcon />
-													</ListItemIcon>
-													<ListItemText primary={t('giveFeedbackPF')} />
-												</MenuItem>,
-												<MenuItem
-													key={`giveDirectReport`}
-													id={`view-direct-report`}
-													onClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-														openDrawer(e, 'viewPersonalFeedback', okr.employeeId, okr);
-													}}
-												>
-													<ListItemIcon>
-														<ViewFeedback />
-													</ListItemIcon>
-													<ListItemText primary={t('viewFeedbackPF')} />
-												</MenuItem>,
-											]
-										) : (
-											<></>
-										),
+										// checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
+										// 	[
+										// 		<MenuItem
+										// 			key={`askDirectReport`}
+										// 			id={`ask-direct-report`}
+										// 			onClick={(e) => {
+										// 				e.preventDefault();
+										// 				e.stopPropagation();
+										// 				openDrawer(e, 'askPersonalFeedback', okr.employeeId);
+										// 			}}
+										// 		>
+										// 			<ListItemIcon>
+										// 				<AskFeedbackIcon />
+										// 			</ListItemIcon>
+										// 			<ListItemText primary={t('askFeedbackPF')} />
+										// 		</MenuItem>,
+										// 		<MenuItem
+										// 			key={`giveDirectReport`}
+										// 			id={`give-direct-report`}
+										// 			onClick={(e) => {
+										// 				e.preventDefault();
+										// 				e.stopPropagation();
+										// 				openDrawer(e, 'givePersonalFeedback', okr.employeeId);
+										// 			}}
+										// 		>
+										// 			<ListItemIcon>
+										// 				<GiveFeedbackIcon />
+										// 			</ListItemIcon>
+										// 			<ListItemText primary={t('giveFeedbackPF')} />
+										// 		</MenuItem>,
+										// 		<MenuItem
+										// 			key={`giveDirectReport`}
+										// 			id={`view-direct-report`}
+										// 			onClick={(e) => {
+										// 				e.preventDefault();
+										// 				e.stopPropagation();
+										// 				openDrawer(e, 'viewPersonalFeedback', okr.employeeId, okr);
+										// 			}}
+										// 		>
+										// 			<ListItemIcon>
+										// 				<ViewFeedback />
+										// 			</ListItemIcon>
+										// 			<ListItemText primary={t('viewFeedbackPF')} />
+										// 		</MenuItem>,
+										// 	]
+										// ) : (
+										// 	<></>
+										// ),
 										checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 											// <MenuItem
 											// 	key={`requestDirectReport`}

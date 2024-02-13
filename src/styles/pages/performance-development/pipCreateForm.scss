@@ -33,10 +33,13 @@
 		}
 		.pip-header-left {
 			.back-to-main {
-				margin-right: 15px;
+				margin-right: 10px;
 			}
 			.user-info {
 				@include align-items(center);
+			}
+			.MuiTypography-body2 {
+				color: rgba($color-primary2, 0.5);
 			}
 		}
 		.pip-header-right {
@@ -739,4 +742,7 @@
 			background: $color-bg-form;
 		}
 	}
+}
+.performance-dev-popper-menu {
+	margin-right: 10px !important;
 }
