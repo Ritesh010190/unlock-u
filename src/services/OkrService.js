@@ -119,6 +119,8 @@ import {
 	CHECKINALREADY_ADDED,
 	TENANT_DOWNTIME,
 	GET_ASSESSMENT_VISIBILITY,
+	PIP_REPORT,
+	UPDATEDFEEDBACKREPORTS
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -274,3 +276,6 @@ export const downloadFileApi = (path) => downloadXLSFile(`${path}`);
 
 export const getRecentSearchAndDirectReporterListAPI = (data) =>
 	getRequest(`${GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST}?${data}`);
+export const fetchUpdatedFeedbackReportAPI = (data) => downloadXLSFile(`${UPDATEDFEEDBACKREPORTS}?${data}`, data);
+export const fetchPipReportAPI = (data) => downloadXLSFile(`${PIP_REPORT}?${data}`, data);
+
