@@ -156,7 +156,6 @@ const Home: React.FC<any> = (props: any) => {
 			setWidgetData(widgetData.data.entity);
 			setWidgetAssessmentData(widgetAssessmentData.data.entity);
 			dispatch(showLoader(false));
-			console.log(widgetAssessmentData);
 			setIsDataLoaded(true);
 		}
 	};
