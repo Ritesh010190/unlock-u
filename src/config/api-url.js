@@ -416,7 +416,7 @@ export const RECOGNITION_SEARCH_WITH_TEAM = `${UserManagement}/User/RecognitionS
 /**
  * API URL Performance Assessment Reports
  */
-export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-quick-report`;
+export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceImprovementPlanReport `;
 export const ASSESSMENT_DETAILED_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-detail-report`;
 
 // API URL Global Task
@@ -566,3 +566,7 @@ export const FEEDBACK_STATUS_ENABLE = `${FEEDBACK_BASE_URL}/FeedbackStatus/Enabl
 
 export const FEEDBACK_TYPE_ENABLE = `${FEEDBACK_TYPE}/Enable`;
 export const FEEDBACK_CATEGORY_ENABLE = `${FEEDBACK_CATEGORY}/Enable`;
+
+// download reports
+export const PIP_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceImprovementPlanReport`;
+export const UPDATEDFEEDBACKREPORTS = `${FEEDBACK_BASE_URL}/Export/FeedBackReport`;

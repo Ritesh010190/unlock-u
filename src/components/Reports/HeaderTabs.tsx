@@ -141,6 +141,7 @@ export const ReportTabs: React.FC<any> = (props) => {
 							</ListItemAvatar>
 							<ListItemText primary={'All Teams'} />
 						</ListItem>
+						{console.log(leadingTeams)}
 						{leadingTeams?.map((team: any) => {
 							return (
 								<ListItem
