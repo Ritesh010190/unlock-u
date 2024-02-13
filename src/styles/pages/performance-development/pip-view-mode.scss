@@ -11,7 +11,7 @@
 			@include align-items(center);
 			.back-to-main {
 				padding-bottom: 0;
-				margin-right: 15px;
+				margin-right: 10px;
 			}
 			.user-info {
 				@include align-items(center);
@@ -21,6 +21,9 @@
 						margin-top: 0px;
 					}
 				}
+			}
+			.MuiTypography-body2 {
+				color: rgba($color-primary2, 0.5);
 			}
 		}
 		.pip-view-sub-head-right {
@@ -62,6 +65,12 @@
 					margin-right: 5px;
 					&:last-child {
 						margin-right: 0px;
+					}
+				}
+				.timeframe-animation {
+					@include flex;
+					.MuiChip-root {
+						margin-right: 5px;
 					}
 				}
 			}
@@ -122,9 +131,6 @@
 			width: 350px;
 			.full-rectangular-card {
 				margin-bottom: 10px;
-				> h6 {
-					margin-bottom: 10px;
-				}
 				&.pip-reviewers-box {
 				}
 				&.pip-linked-feedback-box {
@@ -163,6 +169,12 @@
 								}
 								&:hover {
 									background: $color-hover;
+								}
+								.MuiTypography-h4 {
+									padding-bottom: 0;
+								}
+								.feedback-date-range {
+									margin-top: 10px;
 								}
 							}
 						}

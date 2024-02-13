@@ -80,7 +80,12 @@ export const PipBlock = (props: any) => {
 											<List disablePadding>
 												<ListItem>
 													{item.title ? (
-														<Tooltip title={item.title} arrow classes={{ popper: 'tooltip-pipfeedbacktitle' }}>
+														<Tooltip
+															title={item.title}
+															arrow
+															placement='bottom-start'
+															classes={{ popper: 'tooltip-pipfeedbacktitle' }}
+														>
 															<Typography variant='h4'>{item.title}</Typography>
 														</Tooltip>
 													) : (

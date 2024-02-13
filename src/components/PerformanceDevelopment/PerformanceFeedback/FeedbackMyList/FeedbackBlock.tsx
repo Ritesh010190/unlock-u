@@ -103,9 +103,16 @@ export const FeedbackBlock = (props: any) => {
 														<Chip className='review-chip' label={item.feedbackTypeName} />
 													</Box>
 													{item.title ? (
-														<Tooltip title={item.title} arrow classes={{ popper: 'tooltip-pipfeedbacktitle' }}>
-															<Typography variant='h4'>{item.title}</Typography>
-														</Tooltip>
+														<Box className='performance-dev-block-title'>
+															<Tooltip
+																title={item.title}
+																arrow
+																placement='bottom-start'
+																classes={{ popper: 'tooltip-pipfeedbacktitle' }}
+															>
+																<Typography variant='h4'>{item.title}</Typography>
+															</Tooltip>
+														</Box>
 													) : (
 														<Typography className='no-title' variant='h4'>
 															{t('pipNoTitleAdded')}
@@ -189,7 +196,7 @@ export const FeedbackBlock = (props: any) => {
 														</Box>
 													) : item?.createdOn ? (
 														<Box className='feedback-date-range'>
-															<Tooltip title={t('createOnLabel')} arrow>
+															<Tooltip title={t('createOnLabelNew')} arrow>
 																<Typography variant='h6'>
 																	<CalendarIcon />
 																	{getMonthDateYear(item?.createdOn)}

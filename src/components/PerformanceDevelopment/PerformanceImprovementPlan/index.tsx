@@ -1503,6 +1503,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 									{isDraftDirectEdit ? (
 										<PopperMenu
 											className={'user-menu-btn'}
+											popperClassName={'alignment-popper-menu popper-menu-list'}
 											anchorEl={anchorEl}
 											handleClose={handleClose}
 											includeKebabMenu={true}
