@@ -22,7 +22,7 @@ export default function LetterDrawer() {
     const [selectTemplate, setSelectTemplate] = useState<string>('Select Template');
     const { t } = useTranslation();
 
-    const [openFilter, setOpenFilter] = React.useState(null);
+    const [openFilter, setOpenFilter] = React.useState<HTMLElement | null>(null);
 
     const handleClick = (event: any) => {
         setOpenFilter(openFilter ? null : event.currentTarget);

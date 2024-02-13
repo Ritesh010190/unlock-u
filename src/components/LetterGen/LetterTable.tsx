@@ -12,7 +12,7 @@ const LetterTable = () => {
 
   const userData = [
     {
-      id: 14743, name: 'Priti Tripathi', uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
+      id: 14743, name: 'Priti Tripathi', isChecked: false,uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
         <Box className='cell-wrap'>
           <OKRButton
             className='icon-btn'
@@ -37,7 +37,7 @@ const LetterTable = () => {
         </Box>
     },
     {
-      id: 12560, name: 'Puneet Arora', uploadedDate: '02/08/2023', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
+      id: 12560, name: 'Puneet Arora', isChecked: false,uploadedDate: '02/08/2023', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
         <Box className='cell-wrap'>
           <OKRButton
             className='icon-btn'
@@ -62,7 +62,7 @@ const LetterTable = () => {
         </Box>
     },
     {
-      id: 13642, name: 'Shiv Kushwaha', uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
+      id: 13642, name: 'Shiv Kushwaha', isChecked: false,uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
         <Box className='cell-wrap'>
           <OKRButton
             className='icon-btn'
@@ -87,7 +87,7 @@ const LetterTable = () => {
         </Box>
     },
     {
-      id: 15649, name: 'Suchismita Pramanik', uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
+      id: 15649, name: 'Suchismita Pramanik', isChecked: false,uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
         <Box className='cell-wrap'>
           <OKRButton
             className='icon-btn'
@@ -112,7 +112,7 @@ const LetterTable = () => {
         </Box>
     },
     {
-      id: 12632, name: 'Geeta Maurya', uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
+      id: 12632, name: 'Geeta Maurya', isChecked: false,uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
         <OKRButton
           className='icon-btn'
           icon={<DownloadIcon />}
@@ -136,7 +136,7 @@ const LetterTable = () => {
       </Box>
     },
     {
-      id: 13699, name: 'Bobby Bhola', uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
+      id: 13699, name: 'Bobby Bhola', isChecked: false,uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
         <OKRButton
           className='icon-btn'
           icon={<DownloadIcon />}
@@ -160,7 +160,7 @@ const LetterTable = () => {
       </Box>
     },
     {
-      id: 13609, name: 'Ritesh', uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
+      id: 13609, name: 'Ritesh', isChecked: false,uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
         <OKRButton
           className='icon-btn'
           icon={<DownloadIcon />}
@@ -193,7 +193,7 @@ const LetterTable = () => {
     uploadedDate: string;
     typeOfLetter: string;
     refId: string;
-    action: string;
+    action: JSX.Element;
   }
 
   const [users, setUsers] = useState<User[]>([]);

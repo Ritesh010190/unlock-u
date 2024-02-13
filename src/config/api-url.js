@@ -21,6 +21,7 @@ import {
 	OkrTrialEnv,
 	versionDetails,
 	UnlockUServer,
+	TemplateController,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -511,6 +512,11 @@ export const GET_SELF_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const SAVE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveAssessment`;
 export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveMultipleAssessment`;
+
+/*
+ * User Letter Gen API Endpoints
+ */
+export const GET_TEMPLATE_LIST = `${TemplateController}/TemplateController/GetTemplateList`;
 
 /*
  * User Snapshot API Endpoints

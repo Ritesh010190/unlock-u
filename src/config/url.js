@@ -83,3 +83,6 @@ export const OkrTrialEnv = `${BaseUrl}/okrtrial${apiEndpointSuffix}`;
 export const versionDetails = `${UserManagement}/Master`;
 //bulk user default okr
 export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefaultOKRTemplate.xlsx`;
+
+//TEMPLATE_CONTROLLER
+export const TemplateController = `${UserManagement}/letter`;

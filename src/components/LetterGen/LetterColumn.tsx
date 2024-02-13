@@ -1,4 +1,7 @@
 import React, { useState, ChangeEvent, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { getTemplateList } from '../../action/common';
+import { DefaultOrigin } from '../../config/constant';
 
 import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper, Table, TableCell, FormControlLabel, TableRow, TableBody, Checkbox, TableContainer, TableHead } from '@material-ui/core';
 
@@ -23,6 +26,8 @@ export default function LetterColumn() {
 
     const { t } = useTranslation();
 
+    const dispatch = useDispatch();
+
     const [openFilter, setOpenFilter] = React.useState(null);
 
     const open = Boolean(openFilter);
@@ -44,12 +49,26 @@ export default function LetterColumn() {
     const [isChecked, setIsChecked] = useState<boolean>(false);
     const [checkedCount, setCheckedCount] = useState<number>(0);
     const [showTemplate, isShowTemplate] = useState<boolean>(false);
+    // const [templates, setTemplates] = useState<string[]>([
+    //     'Select Template',
+    //     'Salary Revision Template',
+    //     'Promotion Letter Template',
+    // ]);
+
     const [templates, setTemplates] = useState<string[]>([
         'Select Template',
         'Salary Revision Template',
         'Promotion Letter Template',
     ]);
-    const [newTemplate, setNewTemplate] = useState("");
+
+	useEffect(() => {
+        let data = {
+            subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
+        }
+        console.log(dispatch(getTemplateList(data)));
+	}, []);
+
+    const [newTemplate, setNewTemplate] = useState<any>();
 
     const handleCheckboxChange = () => {
         const newCheckedCount = isChecked ? checkedCount - 1 : checkedCount + 1;
@@ -140,20 +159,20 @@ export default function LetterColumn() {
                                                 }
 
                                                 {showTemplate &&
-                                                <Box className='new-template-field'>
-                                                    <Box className='helperText-bottom'>
-                                                        <FormLabel>
-                                                            New Template <sup> *</sup>
-                                                        </FormLabel>
-                                                        <TextField
-                                                            style={{ width: '100%' }}
-                                                            className='feedback-message helperText-bottom'
-                                                            value={newTemplate}
-                                                            onChange={handleNewTemplateChange}
-                                                        />
+                                                    <Box className='new-template-field'>
+                                                        <Box className='helperText-bottom'>
+                                                            <FormLabel>
+                                                                New Template <sup> *</sup>
+                                                            </FormLabel>
+                                                            <TextField
+                                                                style={{ width: '100%' }}
+                                                                className='feedback-message helperText-bottom'
+                                                                value={newTemplate}
+                                                                onChange={handleNewTemplateChange}
+                                                            />
+                                                        </Box>
                                                     </Box>
-                                                </Box>
-                                                } 
+                                                }
 
 
                                                 <OKRButton

@@ -26,7 +26,8 @@ import {
 	getEngagementAPI,
 	getFeedbackDetailsAPI,
 	getOkrProgressStatusAndPerformanceAPI,
-	getDashboardAssessmentDataApi
+	getDashboardAssessmentDataApi,
+	getTemplateListAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -491,7 +492,18 @@ export const getChatBot = (data) => {
 export const getHistoryChatBot = (data) => {
 	return () => {
 		return getChatHistoryApi(data);
-	}}
+	}
+}
+
+/**
+ * User Template List Actions
+ */
+export const getTemplateList = (data) => {
+	return () => {
+		return getTemplateListAPI(data);
+	};
+};
+
 /**
  * User Performance Snapshot Actions
  */

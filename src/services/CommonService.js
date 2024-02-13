@@ -24,6 +24,7 @@ import {
 	PERFORMANCE_SNAPSHOT_FEEDBACK_DETAILS,
 	PERFORMANCE_SNAPSHOT_PROCESS,
 	DASHBOARD_ASSESSMENT_DATA,
+	GET_TEMPLATE_LIST,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -68,6 +69,11 @@ export const getTenantDowntimeApi = (data) => postRequest(`${TENANT_DOWNTIME}`, 
 
 export const getChatBotAPI = (data) => postRequest(`${"https://aiauthor-api.unlocku.com/chat"}`, data);
 export const getChatHistoryApi = (data) => postRequest(`${"https://aiauthor-api.unlocku.com/chat_history"}`, data);
+
+/**
+ * User Template List API call
+ */
+export const getTemplateListAPI =(data) => getRequest(`${GET_TEMPLATE_LIST}`,data);
 
 /**
  * User Performance Snapshot API call
