@@ -92,6 +92,10 @@
 				.pip-card-content {
 					border-color: rgba($color-border-tile, 0.5);
 				}
+				&:hover {
+					border: 1.4px solid rgba($color-border-tile, 0.3);
+					@include box-shadow(none);
+				}
 			}
 			&.highlighted-pip-item {
 				background: $color-okr-highlighter;
