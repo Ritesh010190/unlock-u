@@ -436,7 +436,7 @@ export const ViewPip = (props: any) => {
 							</Box>
 							<Typography variant='h4'>{pipDetails?.title || ''}</Typography>
 							<Box className='feedback-date-range'>
-								<Tooltip title={t('createOnLabel')} arrow>
+								<Tooltip title={t('createOnLabelNew')} arrow>
 									<Typography variant='h6'>
 										<CreatedDateIcon /> {pipDetails?.createdOn ? getMonthDateYearTime(pipDetails?.createdOn) : ''}
 									</Typography>
