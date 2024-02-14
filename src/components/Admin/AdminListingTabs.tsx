@@ -29,6 +29,7 @@ import {
 	viewOrganizationManagementPage,
 	viewRoleManagement,
 	viewUserManagementPage,
+	supportModulePerformDevelopment
 } from './AdminConstant';
 import { PopperMenu } from './CommonComponent/PopperMenu';
 import {
@@ -312,7 +313,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-										{/* 	<ListItem
+										{checkSupportPermissionType(supportModulePerformDevelopment) ? ( 	<ListItem
 												className={currentSettingTab === 'adminPerformanceDevlopment' ? 'active' : ''}
 												id='performance-development-link'
 												onClick={(e) => {
@@ -325,7 +326,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<PerformanceDevelopmentIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('prsDevelopment')} />
-											</ListItem> */}
+											</ListItem>) :(<></>)}
 											<ListItem
 												className={currentSettingTab === 'recognition' ? 'active' : ''}
 												id='recognition-link'
