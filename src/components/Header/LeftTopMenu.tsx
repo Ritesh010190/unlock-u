@@ -51,7 +51,7 @@ import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentDashboardTabForSO, currentEngageTabs, showOnCreatePopup } from '../../action/common';
 import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
-import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
+import { supportModuleAlign, supportModuleEngage, supportModuleLearn , supportModulePerformDevelopment} from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
 import { getFeedbackAlertData, getPipAlertData } from '../../action/performanceImprovementPlan';
 
@@ -414,7 +414,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							}
 							children={
 								<>
-									{/* <Box className='left-sub-menu-row'>
+								{checkSupportPermission(supportModulePerformDevelopment) && <Box className='left-sub-menu-row'>
 										<Typography variant='h6'>{t('prsDevelopment')}</Typography>
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
@@ -450,7 +450,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												></Badge>
 											</ListItem>
 										</List>
-									</Box> */}
+									</Box> }
 									<Box className='left-sub-menu-row'>
 										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
 										<List className='left-sub-menu' disablePadding>
