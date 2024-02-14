@@ -25,6 +25,9 @@ import {
 	PERFORMANCE_SNAPSHOT_PROCESS,
 	DASHBOARD_ASSESSMENT_DATA,
 	GET_TEMPLATE_LIST,
+	GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID,
+	ADD_COLUMN_IN_TEMPLATE,
+	ADD_NEW_TEMPLATE,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -74,6 +77,9 @@ export const getChatHistoryApi = (data) => postRequest(`${"https://aiauthor-api.
  * User Template List API call
  */
 export const getTemplateListAPI =(data) => getRequest(`${GET_TEMPLATE_LIST}`,data);
+export const getTemplateColumnListByTemplateIdAPI =(data) => getRequest(`${GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID}?tempateId=${data.templateId}`,data);
+export const addColumnInTemplateAPI =(data) => postRequest(`${ADD_COLUMN_IN_TEMPLATE}`,data);
+export const addNewTemplateAPI =(data) => postRequest(`${ADD_NEW_TEMPLATE}`,data);
 
 /**
  * User Performance Snapshot API call

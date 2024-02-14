@@ -28,6 +28,9 @@ import {
 	getOkrProgressStatusAndPerformanceAPI,
 	getDashboardAssessmentDataApi,
 	getTemplateListAPI,
+	getTemplateColumnListByTemplateIdAPI,
+	addColumnInTemplateAPI,
+	addNewTemplateAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -496,13 +499,32 @@ export const getHistoryChatBot = (data) => {
 }
 
 /**
- * User Template List Actions
+ * User Letter Template List Actions
  */
 export const getTemplateList = (data) => {
 	return () => {
 		return getTemplateListAPI(data);
 	};
 };
+
+export const getTemplateColumnListByTemplateId = (data) => {
+	return () => {
+		return getTemplateColumnListByTemplateIdAPI(data);
+	};
+};
+
+export const addColumnInTemplate = (data) => {
+	return () => {
+		return addColumnInTemplateAPI(data);
+	};
+};
+
+export const addNewTemplate = (data) => {
+	return () => {
+		return addNewTemplateAPI(data);
+	};
+};
+
 
 /**
  * User Performance Snapshot Actions

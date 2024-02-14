@@ -24,6 +24,9 @@ export const UserManagement = `${BaseUrl}/admin${apiEndpointSuffix}/api`;
 export const TeamManagement = `${BaseUrl}/user${apiEndpointSuffix}`;
 export const UnlockUServer = `${BaseUnlockU}`;
 
+//Template Controller Letter
+export const TemplateController = `${BaseUrl}/letter${apiEndpointSuffix}`;
+
 /** okr management  */
 export const OkrManagement = `${BaseUrl}/okr${apiEndpointSuffix}/api`;
 export const OkrDBLogin = `${BaseUrl}?/Identity?`;
@@ -83,6 +86,3 @@ export const OkrTrialEnv = `${BaseUrl}/okrtrial${apiEndpointSuffix}`;
 export const versionDetails = `${UserManagement}/Master`;
 //bulk user default okr
 export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefaultOKRTemplate.xlsx`;
-
-//TEMPLATE_CONTROLLER
-export const TemplateController = `${UserManagement}/letter`;

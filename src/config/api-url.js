@@ -517,6 +517,11 @@ export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/S
  * User Letter Gen API Endpoints
  */
 export const GET_TEMPLATE_LIST = `${TemplateController}/TemplateController/GetTemplateList`;
+//TEMPLATE spelling is wrong in api
+export const GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GetTemplateColumnListByTempateId`;
+export const ADD_COLUMN_IN_TEMPLATE = `${TemplateController}/TemplateController/AddTemplateColumn`;
+export const ADD_NEW_TEMPLATE = `${TemplateController}/TemplateController/ADD_NEW_TEMPLATE`;
+
 
 /*
  * User Snapshot API Endpoints

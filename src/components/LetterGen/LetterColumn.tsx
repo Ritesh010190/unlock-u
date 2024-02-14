@@ -1,15 +1,14 @@
-import React, { useState, ChangeEvent, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { getTemplateList } from '../../action/common';
+import { getTemplateList, getTemplateColumnListByTemplateId, addColumnInTemplate, addNewTemplate } from '../../action/common';
 import { DefaultOrigin } from '../../config/constant';
+import { Enums } from '../../config/enums';
 
 import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper, Table, TableCell, FormControlLabel, TableRow, TableBody, Checkbox, TableContainer, TableHead } from '@material-ui/core';
 
 import { AddIconSvg, DummyIcon } from '../../config/svg/CommonSvg';
-import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { AssessedIcon, DownloadIcon, SortingIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
-import { BorderCheckboxIcon, CheckedIcon, LeaderIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
+import { AssessedIcon, DownloadIcon, SortingIcon } from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../Common/OKRButton';
 
 import { useTranslation } from 'react-i18next';
@@ -23,6 +22,11 @@ export default function LetterColumn() {
         bottom: false,
         right: false,
     });
+
+    interface RowData {
+        templateId: string;
+        templateColumnName: string;
+    }
 
     const { t } = useTranslation();
 
@@ -44,62 +48,102 @@ export default function LetterColumn() {
             }
 
             setState({ ...state, [anchor]: open });
+            isShowTemplate(false);
+            setNewTemplate(0);
+            setRows([]);
         };
 
-    const [isChecked, setIsChecked] = useState<boolean>(false);
-    const [checkedCount, setCheckedCount] = useState<number>(0);
     const [showTemplate, isShowTemplate] = useState<boolean>(false);
-    // const [templates, setTemplates] = useState<string[]>([
-    //     'Select Template',
-    //     'Salary Revision Template',
-    //     'Promotion Letter Template',
-    // ]);
+    const [templates, setTemplates] = useState<{ id: string, name: string }[]>([]);
+    const [rows, setRows] = useState<RowData[]>([]);
+    const [newTemplate, setNewTemplate] = useState<any>(0);
+    const [newColumn, setNewColumn] = useState<any>('');
 
-    const [templates, setTemplates] = useState<string[]>([
-        'Select Template',
-        'Salary Revision Template',
-        'Promotion Letter Template',
-    ]);
+    useEffect(() => {
+        addTemplatesInList();
+    }, [dispatch]);
 
-	useEffect(() => {
-        let data = {
-            subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
+    useEffect(() => {
+        if (newTemplate && newTemplate !== 'Select Template') {
+            const selectedTemplate = templates.find(template => template.id === newTemplate);
+            if (selectedTemplate) {
+                placeTemplateColumnList(selectedTemplate);
+            }
         }
-        console.log(dispatch(getTemplateList(data)));
-	}, []);
+    }, [newTemplate, templates, dispatch]);
 
-    const [newTemplate, setNewTemplate] = useState<any>();
+    const placeTemplateColumnList = async (template: { id: string; name: string; }) => {
+        try {
+            let responseTemplateColumnList: any = {};
+            let data = {
+                templateId: template.id,
+                subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
+            };
+            responseTemplateColumnList = await dispatch(getTemplateColumnListByTemplateId(data));
+            if (responseTemplateColumnList.status === Enums.STATUS_SUCCESS) {
+                setRows(responseTemplateColumnList.data);
+            }
+        } catch (error) {
+            console.error('Failed to fetch data for template ID:', error);
+        }
+    };
 
-    const handleCheckboxChange = () => {
-        const newCheckedCount = isChecked ? checkedCount - 1 : checkedCount + 1;
-        setCheckedCount(newCheckedCount);
-        setIsChecked(!isChecked);
+    const addTemplatesInList = async () => {
+        let response: any = {};
+        try {
+            let data = {
+                subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
+            };
+            response = await dispatch(getTemplateList(data));
+            if (response.status === Enums.STATUS_SUCCESS) {
+                const loadedTemplates = response.data.map((element: any) => ({
+                    id: element.templateId,
+                    name: element.templateName
+                }));
+                setTemplates(prevTemplates => [...prevTemplates, ...loadedTemplates]);
+            }
+        } catch (error) {
+            console.error('An error occurred:', error);
+        }
     };
 
     const showAddTemplate = () => {
+        setNewTemplate("");
         isShowTemplate(true);
+        setRows([]);
     }
 
-
-    const handleAddTemplate = () => {
-        if (newTemplate.trim() !== "" && !templates.includes(newTemplate)) {
-            setTemplates((prevTemplates) => [...prevTemplates, newTemplate]);
-            setNewTemplate(""); // Clear the input box after adding
-            isShowTemplate(false);
+    const handleAddTemplateOrColumn = async () => {
+        try {
+            if (showTemplate && newTemplate.trim() !== "") {
+                let response: any = {};
+                const data = { templateName: newTemplate };
+                console.log("API is pending")
+                // response = await dispatch(addNewTemplate(data));
+                if (response.status === Enums.STATUS_SUCCESS) {
+                    console.log("New template added successfully");
+                    addTemplatesInList();
+                }
+            } else if (newTemplate !== '0' && newTemplate !== '' && newColumn.trim() !== '') {
+                let response: any = {};
+                const data = { templateId: newTemplate, templateColumnName: newColumn }
+                response = await dispatch(addColumnInTemplate(data));
+                if (response.status === Enums.STATUS_SUCCESS) {
+                    placeTemplateColumnList({ id: newTemplate, name: templates.find(template => template.id === newTemplate)?.name || '' });
+                }
+            }
+        } catch (error) {
+            console.error('Error in handleAddTemplate:', error);
+        } finally {
+            // setShowTemplate(false);
+            setNewTemplate('0');
+            setNewColumn('');
         }
     };
 
     const handleNewTemplateChange = (e: any) => {
         setNewTemplate(e.target.value);
     };
-
-    const rows = [
-        { id: 14743, name: 'Priti Tripathi', column: 'Name' },
-        { id: 14743, name: 'Priti Tripathi', column: 'Email Id' },
-        { id: 14743, name: 'Priti Tripathi', column: 'Designation' },
-        { id: 14743, name: 'Priti Tripathi', column: 'Current Grade' },
-    ];
-
 
     return (
         <Box>
@@ -148,9 +192,12 @@ export default function LetterColumn() {
                                                                 value={newTemplate}
                                                                 onChange={(e) => setNewTemplate(e.target.value)}
                                                             >
+                                                                <MenuItem disabled value="0">
+                                                                    Select Template
+                                                                </MenuItem>
                                                                 {templates.map((template) => (
-                                                                    <MenuItem key={template} value={template}>
-                                                                        {template}
+                                                                    <MenuItem key={template.id} value={template.id}>
+                                                                        {template.name}
                                                                     </MenuItem>
                                                                 ))}
                                                             </Select>
@@ -174,7 +221,6 @@ export default function LetterColumn() {
                                                     </Box>
                                                 }
 
-
                                                 <OKRButton
                                                     icon={<AddIconSvg />}
                                                     title={t('addTemplate')}
@@ -189,53 +235,19 @@ export default function LetterColumn() {
                                                         New Column <sup> *</sup>
                                                     </FormLabel>
                                                     <TextField
+                                                        value={newColumn}
+                                                        onChange={(e) => setNewColumn(e.target.value)}
                                                         style={{ width: '100%' }}
                                                         className='feedback-message helperText-bottom' />
                                                 </Box>
                                             </Box>
                                         </form>
 
-                                        <Box className='drawer-blue-bg-full'>
+                                        {rows && <Box className='drawer-blue-bg-full'>
                                             <TableContainer className='team-assessment-listing my-team-assessment-listing letter-column-listing'>
                                                 <Table>
                                                     <TableHead>
                                                         <TableRow>
-                                                            <TableCell>
-                                                                <Box className='cell-wrap'>
-                                                                    <FormControlLabel value='end' control={
-                                                                        <Checkbox
-                                                                            color='primary'
-                                                                            checked={isChecked}
-                                                                            onChange={handleCheckboxChange}
-                                                                            icon={<BorderCheckboxIcon />}
-                                                                            checkedIcon={<CheckedIcon />}
-                                                                            indeterminateIcon={<UnCheckedIcon />}
-                                                                        />}
-                                                                        label='' labelPlacement='end' />
-                                                                    <Typography
-                                                                        variant='body2'
-                                                                        id={'sort-name'}
-                                                                        className='sort-title'
-                                                                    >
-                                                                        <span className='sortable-label'>
-                                                                            <span className='txt-wrap'>{t('empId')}</span> <SortingIcon />
-                                                                        </span>
-                                                                    </Typography>
-                                                                </Box>
-                                                            </TableCell>
-                                                            <TableCell>
-                                                                <Box className='cell-wrap'>
-                                                                    <Typography
-                                                                        variant='body2'
-                                                                        id={'sort-name'}
-                                                                        className='sort-title'
-                                                                    >
-                                                                        <span className='sortable-label'>
-                                                                            <span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
-                                                                        </span>
-                                                                    </Typography>
-                                                                </Box>
-                                                            </TableCell>
                                                             <TableCell>
                                                                 <Box className='cell-wrap'>
                                                                     <Typography
@@ -249,35 +261,18 @@ export default function LetterColumn() {
                                                                     </Typography>
                                                                 </Box>
                                                             </TableCell>
-
                                                         </TableRow>
                                                     </TableHead>
                                                     <TableBody>
-                                                        {rows.map((row) => (
-                                                            <TableRow key={row.id} className='team-assessment-row'>
-                                                                <TableCell>
-                                                                    <Box className='cell-wrap'>
-                                                                        <FormControlLabel value='end' control={
-                                                                            <Checkbox
-                                                                                color='primary'
-                                                                                checked={isChecked}
-                                                                                onChange={handleCheckboxChange}
-                                                                                icon={<BorderCheckboxIcon />}
-                                                                                checkedIcon={<CheckedIcon />}
-                                                                                indeterminateIcon={<UnCheckedIcon />}
-                                                                            />}
-                                                                            label='' labelPlacement='end' />
-                                                                        {row.id}
-                                                                    </Box>
-                                                                </TableCell>
-                                                                <TableCell><Box className='cell-wrap'>{row.name}</Box></TableCell>
-                                                                <TableCell><Box className='cell-wrap'>{row.column}</Box></TableCell>
+                                                        {rows.map((row, index) => (
+                                                            <TableRow key={index} className='team-assessment-row'>
+                                                                <TableCell><Box className='cell-wrap'>{row.templateColumnName}</Box></TableCell>
                                                             </TableRow>
                                                         ))}
                                                     </TableBody>
                                                 </Table>
                                             </TableContainer>
-                                        </Box>
+                                        </Box>}
 
                                     </Box>
                                 </Box>
@@ -294,16 +289,16 @@ export default function LetterColumn() {
                                         {t('cancelBtn')}
                                     </Button>
                                 </Box>
-                                <Box>
+                                {((newTemplate !== '0' && newTemplate !== '' && newColumn !== '') || (showTemplate && newTemplate.trim() !== '')) && (<Box>
                                     <Button
                                         className='submitBtn btn-primary'
                                         id='profile-submit-btn'
                                         color='primary'
-                                        onClick={handleAddTemplate}
+                                        onClick={handleAddTemplateOrColumn}
                                     >
                                         {t('Add')}
                                     </Button>
-                                </Box>
+                                </Box>)}
                             </Box>
                         </Box>
                     </Drawer>
