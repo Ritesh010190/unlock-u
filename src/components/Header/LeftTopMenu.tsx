@@ -396,13 +396,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										(performanceAlert &&
 											!performanceAlert?.isManagerAssessmentAlert &&
 											!performanceAlert?.isSelfAssessmentAlert &&
-											!performanceAlert?.isThreeSixtyAssessmentAlert /*&&
+											!performanceAlert?.isThreeSixtyAssessmentAlert &&
 											pipAlert &&
 											!pipAlert?.isNewComment &&
 											!pipAlert?.isTimeFrameAlert &&
 											feedbackAlert &&
 											!feedbackAlert.isTimeFrameAlert &&
-											!feedbackAlert.isNewComment*/) ||
+											!feedbackAlert.isNewComment) ||
 										props.currentRoute === PERFORM ||
 										props.currentRoute === PERFORM_DEVELOPMENT ||
 										menuOpen === 'perform-link'
