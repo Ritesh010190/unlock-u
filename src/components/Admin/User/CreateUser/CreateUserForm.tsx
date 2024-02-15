@@ -832,8 +832,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								/>
 							</Box>
 						</Box>
-						{(!isTrialVersion() || isEditForm === true) && (
-							<Box className='drawer-form-fields-group'>
+						<Box className=''>
+							{(!isTrialVersion() || isEditForm === true) && (
 								<Box className={`drawer-input-field drawer-input-field-col2`}>
 									<Box
 										className={`field-col2  ${
@@ -952,8 +952,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										)}
 									</Box>
 								</Box>
-							</Box>
-						)}
+							)}
+						</Box>
 					</Box>
 				</>
 			</form>
