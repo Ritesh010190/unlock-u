@@ -1,4 +1,4 @@
-import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -184,9 +184,13 @@ export const UserAssessmentHeader = (props: any) => {
 											selfAssessmentVisibilityData?.selfAssessment?.isAlert && 'alert-box-content'
 										}`}
 									>
-										<Typography variant='h5'>
-											{selfAssessmentVisibilityData?.selfAssessment?.isAlert && <AlertInfoIcon />} {t('selfAssessment')}
-										</Typography>
+										
+											{' '}
+											<Typography variant='h5'>
+											<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>	{selfAssessmentVisibilityData?.selfAssessment?.isAlert && <AlertInfoIcon />}</Box></Tooltip>
+												{t('selfAssessment')}
+											</Typography>
+										
 										<Typography variant='h6'>
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingStartDate)} to{' '}
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingEndDate)}
@@ -258,8 +262,9 @@ export const UserAssessmentHeader = (props: any) => {
 										}`}
 									>
 										<Typography variant='h5'>
-											{' '}
-											{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}
+										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+												{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}
+											</Box></Tooltip>
 											{t('managerAssessment')}
 										</Typography>
 										<Typography variant='h6'>
@@ -323,7 +328,9 @@ export const UserAssessmentHeader = (props: any) => {
 										}`}
 									>
 										<Typography variant='h5'>
-											{selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && <AlertInfoIcon />}
+										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+												{selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && <AlertInfoIcon />}</Box>
+											</Tooltip>
 											<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 										</Typography>
 										<Typography variant='h6'>
@@ -400,8 +407,9 @@ export const UserAssessmentHeader = (props: any) => {
 										}`}
 									>
 										<Typography variant='h5'>
-											{' '}
-											{selfAssessmentVisibilityData?.finalRatingAssessment?.isAlert && <AlertInfoIcon />}
+										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+												{selfAssessmentVisibilityData?.finalRatingAssessment?.isAlert && <AlertInfoIcon />}
+											</Box></Tooltip>
 											{t('finalRating')}
 										</Typography>
 										<Typography variant='h6'>
