@@ -620,9 +620,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<OrgReportsIcon />
 									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
 								</ListItem>
-								{props?.userDetail?.isTeamLeader ||
-								props?.userDetail?.directReports ||
-								props?.userDetail?.roleId === 1 ||
+								{props?.userDetail?.roleId === 1 ||
 								props?.userDetail?.roleId === 2 ? (
 									<ListItem
 										className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
