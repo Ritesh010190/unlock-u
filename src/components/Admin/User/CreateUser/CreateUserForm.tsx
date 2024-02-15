@@ -23,7 +23,7 @@ import {
 	BorderCheckboxIcon,
 	CheckedIcon,
 } from '../../../../config/svg/formElementIcons';
-import { EditIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
@@ -278,200 +278,374 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			)}
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
 				<>
-					<Box className='drawer-form-fields-group'>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<TextField
-								id='firstName'
-								className='field-col2 helperText-bottom'
-								required
-								label={
-									<Fragment>
-										<NameIcon />
-										{t('firstNameLabel')}
-									</Fragment>
-								}
-								placeholder={t('firstNameLabel')}
-								value={getUserFieldData(userDataFields.firstName)}
-								name={t('firstNameLabel')}
-								error={(formError && formError[userDataFields.firstName]) || ''}
-								helperText={
-									formError &&
-									formError[userDataFields.firstName] && (
-										<>
-											<ErrorIcon /> {formError[userDataFields.firstName] || ''}
-										</>
-									)
-								}
-								onChange={(e) => {
-									handleChange(e, userDataFields.firstName);
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('firstNameLabel'), disableUnderline: true }}
-							/>
-							<TextField
-								id='lastName'
-								className='field-col2 helperText-bottom'
-								required
-								label={
-									<Fragment>
-										<NameIcon />
-										{t('lastNameLabel')}
-									</Fragment>
-								}
-								placeholder={t('lastNameLabel')}
-								value={getUserFieldData(userDataFields.lastName)}
-								name={t('lastNameLabel')}
-								onChange={(e) => {
-									handleChange(e, userDataFields.lastName);
-								}}
-								error={(formError && formError[userDataFields.lastName]) || ''}
-								helperText={
-									formError &&
-									formError[userDataFields.lastName] && (
-										<>
-											<ErrorIcon /> {formError[userDataFields.lastName] || ''}
-										</>
-									)
-								}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('lastNameLabel'), disableUnderline: true }}
-							/>
-						</Box>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<TextField
-								id='emailAddress'
-								className='field-col2 helperText-bottom'
-								required
-								label={
-									<Fragment>
-										<EmailIdIcon />
-										{t('emailAddressLabel')}
-									</Fragment>
-								}
-								placeholder={t('emailAddressPlaceholder')}
-								error={(formError && formError[userDataFields.emailId]) || ''}
-								// disabled={isEditForm === true}
-								disabled={isEditField === false && isEditForm}
-								helperText={
-									formError &&
-									formError[userDataFields.emailId] && (
-										<>
-											<ErrorIcon /> {formError[userDataFields.emailId] || ''}
-										</>
-									)
-								}
-								value={getUserFieldData(userDataFields.emailId)}
-								name={t('emailAddressLabel')}
-								onChange={(e) => {
-									setUserFieldData(userDataFields.emailId, e.target.value);
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									'aria-label': t('emailAddressPlaceholder'),
-									disableUnderline: true,
-									// endAdornment: <span className='edit-icon-in-label'><EditIcon /></span>,
-									endAdornment: (
-										<span>
-											{isEditForm ? (
-												<span className='edit-icon-in-label' onClick={handleEditField}>
-													{/* {<EditIcon />} */}
-													<OKRButton
-														className='user-edit-icon'
-														// handleClick={(e) => handleMenuClick(e, 'editUser', user)}
-														icon={<EditIcon />}
-														title={t('editUserDetailsText')}
-													/>
-												</span>
-											) : (
-												<></>
-											)}
-										</span>
-									),
-								}}
-							/>
-							<TextField
-								id='employeeID'
-								className='field-col2 helperText-bottom'
-								label={
-									<Fragment>
-										<EmployeeIDIcon />
-										{t('employeeIDLabel')}
-									</Fragment>
-								}
-								placeholder={t('userEmployeeIDPlaceholder')}
-								value={getUserFieldData(userDataFields.employeeCode)}
-								name={t('employeeIDLabel')}
-								onChange={(e) => {
-									setUserFieldData(userDataFields.employeeCode, e.target.value);
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
-								error={(formError && formError[userDataFields.employeeCode]) || ''}
-								helperText={
-									formError &&
-									formError[userDataFields.employeeCode] && (
-										<>
-											<ErrorIcon /> {formError[userDataFields.employeeCode] || ''}
-										</>
-									)
-								}
-							/>
-						</Box>
-					</Box>
-					<Box className='drawer-form-fields-group'>
-						<Box className='field-head'>
-							<Typography variant='h4'>{t('assignJobMgrTeamLabel')}</Typography>
-						</Box>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<Autocomplete
-								freeSolo
-								className='field-col2 autocomplete-text helperText-bottom'
-								classes={{ popper: 'autocomplete-popper' }}
-								disableClearable
-								options={designationList}
-								value={getUserFieldData(userDataFields.designation)}
-								onChange={(e, newValue) => {
-									setUserFieldData(userDataFields.designation, newValue);
-								}}
-								renderInput={(params: any) => (
-									<TextField
-										{...params}
-										label={
-											<Fragment>
-												<JobTitleIcon />
-												{t('designationLabel')}
-											</Fragment>
+					<Box className='drawer-blue-bg-full'>
+						<Box className='drawer-form-fields-group'>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<TextField
+									id='firstName'
+									className='field-col2 helperText-bottom'
+									label={
+										<Fragment>
+											<NameIcon />
+											{t('firstNameLabel')}
+											<i style={{ color: 'red' }}> *</i>
+										</Fragment>
+									}
+									placeholder={t('firstNameLabel')}
+									value={getUserFieldData(userDataFields.firstName)}
+									name={t('firstNameLabel')}
+									error={(formError && formError[userDataFields.firstName]) || ''}
+									helperText={
+										formError &&
+										formError[userDataFields.firstName] && (
+											<>
+												<ErrorIcon /> {formError[userDataFields.firstName] || ''}
+											</>
+										)
+									}
+									onChange={(e) => {
+										handleChange(e, userDataFields.firstName);
+									}}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{ 'aria-label': t('firstNameLabel'), disableUnderline: true }}
+								/>
+								<TextField
+									id='lastName'
+									className='field-col2 helperText-bottom'
+									label={
+										<Fragment>
+											<NameIcon />
+											{t('lastNameLabel')}
+											<i style={{ color: 'red' }}> *</i>
+										</Fragment>
+									}
+									placeholder={t('lastNameLabel')}
+									value={getUserFieldData(userDataFields.lastName)}
+									name={t('lastNameLabel')}
+									onChange={(e) => {
+										handleChange(e, userDataFields.lastName);
+									}}
+									error={(formError && formError[userDataFields.lastName]) || ''}
+									helperText={
+										formError &&
+										formError[userDataFields.lastName] && (
+											<>
+												<ErrorIcon /> {formError[userDataFields.lastName] || ''}
+											</>
+										)
+									}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{ 'aria-label': t('lastNameLabel'), disableUnderline: true }}
+								/>
+							</Box>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<TextField
+									id='emailAddress'
+									className='field-col2 helperText-bottom'
+									label={
+										<Fragment>
+											<EmailIdIcon />
+											{t('emailAddressLabel')}
+											<i style={{ color: 'red' }}> *</i>
+										</Fragment>
+									}
+									placeholder={t('emailAddressPlaceholder')}
+									error={(formError && formError[userDataFields.emailId]) || ''}
+									// disabled={isEditForm === true}
+									disabled={isEditField === false && isEditForm}
+									helperText={
+										formError &&
+										formError[userDataFields.emailId] && (
+											<>
+												<ErrorIcon /> {formError[userDataFields.emailId] || ''}
+											</>
+										)
+									}
+									value={getUserFieldData(userDataFields.emailId)}
+									name={t('emailAddressLabel')}
+									onChange={(e) => {
+										setUserFieldData(userDataFields.emailId, e.target.value);
+									}}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{
+										'aria-label': t('emailAddressPlaceholder'),
+										disableUnderline: true,
+										// endAdornment: <span className='edit-icon-in-label'><EditIcon /></span>,
+										endAdornment: (
+											<span>
+												{isEditForm ? (
+													<span className='edit-icon-in-label' onClick={handleEditField}>
+														{/* {<EditIcon />} */}
+														<OKRButton
+															className='user-edit-icon'
+															// handleClick={(e) => handleMenuClick(e, 'editUser', user)}
+															icon={<EditIcon />}
+															title={t('editUserDetailsText')}
+														/>
+													</span>
+												) : (
+													<></>
+												)}
+											</span>
+										),
+									}}
+								/>
+								<Box className='field-col2'>
+									<Box className='drawer-form-fields-group'>
+										<Box className='drawer-input-field drawer-input-field-col2 drawer-input-field-col2-inner'>
+											<TextField
+												id='employeeID'
+												className='field-col2 helperText-bottom'
+												label={
+													<Fragment>
+														<EmployeeIDIcon />
+														{t('employeeIDLabel')}
+													</Fragment>
+												}
+												placeholder={t('userEmployeeIDPlaceholder')}
+												value={getUserFieldData(userDataFields.employeeCode)}
+												name={t('employeeIDLabel')}
+												onChange={(e) => {
+													setUserFieldData(userDataFields.employeeCode, e.target.value);
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
+												error={(formError && formError[userDataFields.employeeCode]) || ''}
+												helperText={
+													formError &&
+													formError[userDataFields.employeeCode] && (
+														<>
+															<ErrorIcon /> {formError[userDataFields.employeeCode] || ''}
+														</>
+													)
+												}
+											/>
+											<TextField
+												id='joining-date'
+												className='field-col2 helperText-bottom'
+												label={
+													<Fragment>
+														<CalendarIcon />
+														{t('joiningDateLabel')}
+													</Fragment>
+												}
+												placeholder={t('selectDateLabel')}
+												value={getUserFieldData(userDataFields.employeeCode)}
+												name={t('joiningDateLabel')}
+												onChange={(e) => {
+													setUserFieldData(userDataFields.employeeCode, e.target.value);
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												InputProps={{ 'aria-label': t('joiningDateLabel'), disableUnderline: true }}
+												error={(formError && formError[userDataFields.employeeCode]) || ''}
+												helperText={
+													formError &&
+													formError[userDataFields.employeeCode] && (
+														<>
+															<ErrorIcon /> {formError[userDataFields.employeeCode] || ''}
+														</>
+													)
+												}
+											/>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<Box className='field-col2'>
+									<FormControlLabel
+										control={
+											<Switch
+												name='user-probation-period'
+												//checked={getUserFieldData(userDataFields.isEmailSend)}
+												//={(e) => setUserFieldData(userDataFields.isEmailSend, e.target.checked)}
+											/>
 										}
-										onChange={(e) => {
-											handleDesignationThrottled(e);
-											setUserFieldData(userDataFields.designation, e.target.value);
-										}}
-										error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
-										helperText={
-											formError[userDataFields.designation] &&
-											formError[userDataFields.designation] && (
-												<>
-													<ErrorIcon />
-													{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
-												</>
-											)
-										}
-										placeholder={t('searchAddJobTitleText')}
-										InputLabelProps={{
-											shrink: true,
-										}}
+										label={t('Is user serving probation period?')}
+										className='toggle-label'
 									/>
+								</Box>
+								<Box className='field-col2'>
+									{!isEditForm && (
+										<Box className='invite-user-text'>
+											<Box className='invite-user-action'>
+												<FormControlLabel
+													control={
+														<Switch
+															name='inviteUser'
+															checked={getUserFieldData(userDataFields.isEmailSend)}
+															onChange={(e) => setUserFieldData(userDataFields.isEmailSend, e.target.checked)}
+														/>
+													}
+													label={t('inviteUser')}
+													className='toggle-label'
+												/>
+												<Typography className='short-des-text'>
+													{getUserFieldData(userDataFields.isEmailSend)
+														? t('enableInviteLabel')
+														: t('disableInviteLabel')}
+												</Typography>
+											</Box>
+										</Box>
+									)}
+								</Box>
+							</Box>
+						</Box>
+						<Box className='drawer-form-fields-group user-team-info-group'>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<Autocomplete
+									freeSolo
+									className='field-col2 autocomplete-text helperText-bottom'
+									classes={{ popper: 'autocomplete-popper' }}
+									disableClearable
+									options={designationList}
+									value={getUserFieldData(userDataFields.designation)}
+									onChange={(e, newValue) => {
+										setUserFieldData(userDataFields.designation, newValue);
+									}}
+									renderInput={(params: any) => (
+										<TextField
+											{...params}
+											label={
+												<Fragment>
+													<JobTitleIcon />
+													{t('designationLabel')}
+												</Fragment>
+											}
+											onChange={(e) => {
+												handleDesignationThrottled(e);
+												setUserFieldData(userDataFields.designation, e.target.value);
+											}}
+											error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+											helperText={
+												formError[userDataFields.designation] &&
+												formError[userDataFields.designation] && (
+													<>
+														<ErrorIcon />
+														{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+													</>
+												)
+											}
+											placeholder={t('searchAddJobTitleText')}
+											InputLabelProps={{
+												shrink: true,
+											}}
+										/>
+									)}
+								/>
+								{(!isTrialVersion() || isEditForm === true) && (
+									<Box
+										className={`team-field-col2 ${
+											formError[userDataFields.teamId] && formError[userDataFields.teamId]
+												? 'select-error helperText-bottom '
+												: ''
+										}`}
+									>
+										<FormLabel>
+											<TeamsIcon />
+											{t('teamsLabel')}
+											<span className='asterisk'>*</span>
+										</FormLabel>
+										<MultiSelect
+											key={'teamId'}
+											id='team-id-dropdown'
+											selectedOptions={getUserFieldData(userDataFields.teamId)}
+											optionsList={teamsOptions}
+											onSelectOption={(value: any) => {
+												setUserFieldData(userDataFields.teamId, value);
+											}}
+											customFilter={(option: any, searchText: any) => {
+												if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
+													return true;
+												}
+											}}
+											placeHolder={t('assignTeam')}
+											isMulti={true}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={emptyRecords.team === true}
+											fetchAsyncData={false}
+											isSingleSelection={false}
+											performSearch={(searchText: string) => {
+												if (searchText.length > 3) {
+													setEmptyRecords({ ...emptyRecords, team: true });
+												} else {
+													setEmptyRecords({ ...emptyRecords, team: false });
+												}
+												setFormError({ ...formError, teamId: '' });
+											}}
+											blurCalled={() => {
+												setEmptyRecords({ ...emptyRecords, team: false });
+											}}
+											closeMenuOnSelect={true}
+											labelTemplate={'teamAvatarLabel'}
+											selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
+											selectClassNamePrefix={'react-select'}
+											error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+											helperText={
+												formError[userDataFields.teamId] &&
+												formError[userDataFields.teamId] && (
+													<>
+														<ErrorIcon />
+														{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+													</>
+												)
+											}
+										/>
+									</Box>
 								)}
-							/>
-							{(!isTrialVersion() || isEditForm === true) && (
+							</Box>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								{(!isTrialVersion() || isEditForm === true) && (
+									<Box
+										className={`field-col2 ${
+											formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
+												? 'select-error helperText-bottom '
+												: ''
+										}`}
+									>
+										<FormLabel>
+											<ReportingToIcon />
+											{t('reportingToLabel')}
+										</FormLabel>
+										<MultiSelect
+											key={'reportingTo'}
+											id='reporting-to-dropdown'
+											selectedOptions={getUserFieldData(userDataFields.reportingTo)}
+											optionsList={reportingToOptions}
+											onSelectOption={(value: any) => {
+												setUserFieldData(userDataFields.reportingTo, value);
+												setReportingToOptions([]);
+												setEmptyRecords({ ...emptyRecords, reportingTo: false });
+											}}
+											isMulti={true}
+											customFilter={() => {}}
+											placeHolder={t('searchReportingTo')}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={emptyRecords.reportingTo === true}
+											fetchAsyncData={true}
+											isSingleSelection={true}
+											performSearch={searchReportingTo}
+											closeMenuOnSelect={true}
+											labelTemplate={'avatarLabel'}
+											selectClassName={'select-search-dropdown select-search-icon'}
+											selectClassNamePrefix={'react-select'}
+											error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+											helperText={
+												(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''
+											}
+										/>
+									</Box>
+								)}
 								<Box
 									className={`field-col2 ${
 										formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
@@ -481,11 +655,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								>
 									<FormLabel>
 										<ReportingToIcon />
-										{t('reportingToLabel')}
+										{t('Skip Level Manager')}
 									</FormLabel>
 									<MultiSelect
-										key={'reportingTo'}
-										id='reporting-to-dropdown'
+										key={'skipLevelManager'}
+										id='skip-level-manager'
 										selectedOptions={getUserFieldData(userDataFields.reportingTo)}
 										optionsList={reportingToOptions}
 										onSelectOption={(value: any) => {
@@ -495,7 +669,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										}}
 										isMulti={true}
 										customFilter={() => {}}
-										placeHolder={t('searchReportingTo')}
+										placeHolder={t('Search')}
 										noOptionsMessage={<NoSearchRecord />}
 										showNoOptions={emptyRecords.reportingTo === true}
 										fetchAsyncData={true}
@@ -509,78 +683,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 									/>
 								</Box>
-							)}
-						</Box>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<Box className='field-col2 '>
-								<Autocomplete
-									freeSolo
-									className='autocomplete-text helperText-bottom'
-									classes={{ popper: 'autocomplete-popper' }}
-									disableClearable
-									options={performanceRoleNameList}
-									value={getUserFieldData(userDataFields.performanceRoleName)}
-									onChange={(e, newValue) => {
-										setUserFieldData(userDataFields.performanceRoleName, newValue);
-									}}
-									renderInput={(params: any) => (
-										<TextField
-											{...params}
-											label={
-												<Fragment>
-													<PerformanceIcon />
-													{t('performReviewRole')}
-												</Fragment>
-											}
-											onChange={(e) => {
-												handlePerformanceRoleNameThrottled(e);
-												setUserFieldData(userDataFields.performanceRoleName, e.target.value);
-											}}
-											error={
-												(formError[userDataFields.performanceRoleName] &&
-													formError[userDataFields.performanceRoleName]) ||
-												''
-											}
-											helperText={
-												formError[userDataFields.performanceRoleName] &&
-												formError[userDataFields.performanceRoleName] && (
-													<>
-														<ErrorIcon />
-														{(formError[userDataFields.performanceRoleName] &&
-															formError[userDataFields.performanceRoleName]) ||
-															''}
-													</>
-												)
-											}
-											placeholder={t('performReviewRole')}
-											InputLabelProps={{
-												shrink: true,
-											}}
-										/>
-									)}
-								/>
-								{isExcludeFromCurrentPerformanceCycleShow ? (
-									<FormControlLabel
-										control={
-											<Checkbox
-												name='exclude-current-cycle'
-												checked={getUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle)}
-												onChange={(e: any) => {
-													const { checked } = e?.target;
-													setUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle, checked || false);
-												}}
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												id={'exclude-current-cycle'}
-											/>
-										}
-										className={'exclude-check-box'}
-										label={t('excludeCurrentCycle')}
-									/>
-								) : (
-									<></>
-								)}
 							</Box>
+						</Box>
+					</Box>
+					<Box className='drawer-form-fields-group department-fields-group'>
+						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Box className='field-col2 '>
 								<Autocomplete
 									freeSolo
@@ -623,78 +730,54 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									)}
 								/>
 							</Box>
-						</Box>
-						{(!isTrialVersion() || isEditForm === true) && (
-							<Box className={`drawer-input-field drawer-input-field-col2`}>
-								<Box
-									className={`team-field-col2 ${
-										formError[userDataFields.teamId] && formError[userDataFields.teamId]
-											? 'select-error helperText-bottom '
-											: ''
-									}`}
-								>
-									<FormLabel>
-										<TeamsIcon />
-										{t('teamsLabel')}
-										<span className='asterisk'>*</span>
-									</FormLabel>
-									<MultiSelect
-										key={'teamId'}
-										id='team-id-dropdown'
-										selectedOptions={getUserFieldData(userDataFields.teamId)}
-										optionsList={teamsOptions}
-										onSelectOption={(value: any) => {
-											setUserFieldData(userDataFields.teamId, value);
-										}}
-										customFilter={(option: any, searchText: any) => {
-											if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
-												return true;
-											}
-										}}
-										placeHolder={t('assignTeam')}
-										isMulti={true}
-										noOptionsMessage={<NoSearchRecord />}
-										showNoOptions={emptyRecords.team === true}
-										fetchAsyncData={false}
-										isSingleSelection={false}
-										performSearch={(searchText: string) => {
-											if (searchText.length > 3) {
-												setEmptyRecords({ ...emptyRecords, team: true });
-											} else {
-												setEmptyRecords({ ...emptyRecords, team: false });
-											}
-											setFormError({ ...formError, teamId: '' });
-										}}
-										blurCalled={() => {
-											setEmptyRecords({ ...emptyRecords, team: false });
-										}}
-										closeMenuOnSelect={true}
-										labelTemplate={'teamAvatarLabel'}
-										selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
-										selectClassNamePrefix={'react-select'}
-										error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-										helperText={
-											formError[userDataFields.teamId] &&
-											formError[userDataFields.teamId] && (
-												<>
-													<ErrorIcon />
-													{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-												</>
-											)
-										}
-									/>
-								</Box>
+							<Box
+								className={`field-col2 ${
+									formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('Business Unit Head')}
+								</FormLabel>
+								<MultiSelect
+									key={'businessUnitHead'}
+									id='business-unit-head'
+									selectedOptions={getUserFieldData(userDataFields.reportingTo)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.reportingTo, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, reportingTo: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={t('Search')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.reportingTo === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassNamePrefix={'react-select'}
+									error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+								/>
 							</Box>
-						)}
+						</Box>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<Box className='field-col2'></Box>
+							<Box className='field-col2'></Box>
+						</Box>
 					</Box>
 					{(!isTrialVersion() || isEditForm === true) && (
 						<Box className='drawer-form-fields-group'>
-							<Box className='field-head'>
-								<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
-							</Box>
 							<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
 								<Box
-									className={`field-col1  ${
+									className={`field-col2  ${
 										formError[userDataFields.roleId] && formError[userDataFields.roleId]
 											? 'select-error helperText-bottom '
 											: ''
@@ -736,26 +819,75 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										}
 									/>
 								</Box>
-							</Box>
-						</Box>
-					)}
-					{!isEditForm && (
-						<Box className='note-text invite-user-text'>
-							<Box className='invite-user-action'>
-								<FormControlLabel
-									control={
-										<Switch
-											name='inviteUser'
-											checked={getUserFieldData(userDataFields.isEmailSend)}
-											onChange={(e) => setUserFieldData(userDataFields.isEmailSend, e.target.checked)}
+								<Box className='field-col2 '>
+									<Autocomplete
+										freeSolo
+										className='autocomplete-text helperText-bottom'
+										classes={{ popper: 'autocomplete-popper' }}
+										disableClearable
+										options={performanceRoleNameList}
+										value={getUserFieldData(userDataFields.performanceRoleName)}
+										onChange={(e, newValue) => {
+											setUserFieldData(userDataFields.performanceRoleName, newValue);
+										}}
+										renderInput={(params: any) => (
+											<TextField
+												{...params}
+												label={
+													<Fragment>
+														<PerformanceIcon />
+														{t('performReviewRole')}
+													</Fragment>
+												}
+												onChange={(e) => {
+													handlePerformanceRoleNameThrottled(e);
+													setUserFieldData(userDataFields.performanceRoleName, e.target.value);
+												}}
+												error={
+													(formError[userDataFields.performanceRoleName] &&
+														formError[userDataFields.performanceRoleName]) ||
+													''
+												}
+												helperText={
+													formError[userDataFields.performanceRoleName] &&
+													formError[userDataFields.performanceRoleName] && (
+														<>
+															<ErrorIcon />
+															{(formError[userDataFields.performanceRoleName] &&
+																formError[userDataFields.performanceRoleName]) ||
+																''}
+														</>
+													)
+												}
+												placeholder={t('performReviewRole')}
+												InputLabelProps={{
+													shrink: true,
+												}}
+											/>
+										)}
+									/>
+									{isExcludeFromCurrentPerformanceCycleShow ? (
+										<FormControlLabel
+											control={
+												<Checkbox
+													name='exclude-current-cycle'
+													checked={getUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle)}
+													onChange={(e: any) => {
+														const { checked } = e?.target;
+														setUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle, checked || false);
+													}}
+													icon={<BorderCheckboxIcon />}
+													checkedIcon={<CheckedIcon />}
+													id={'exclude-current-cycle'}
+												/>
+											}
+											className={'exclude-check-box'}
+											label={t('excludeCurrentCycle')}
 										/>
-									}
-									label={t('inviteUser')}
-									className='toggle-label'
-								/>
-								<Typography className='short-des-text'>
-									{getUserFieldData(userDataFields.isEmailSend) ? t('enableInviteLabel') : t('disableInviteLabel')}
-								</Typography>
+									) : (
+										<></>
+									)}
+								</Box>
 							</Box>
 						</Box>
 					)}

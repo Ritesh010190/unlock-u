@@ -20,6 +20,15 @@
 					margin-left: 0;
 				}
 			}
+			.pd-card-textfield {
+				margin-top: 15px;
+				margin-bottom: 15px;
+				.resolution-text-field {
+					.MuiInputBase-root {
+						width: 400px;
+					}
+				}
+			}
 			&.pip-email-settings {
 				.pd-card-header {
 					flex-direction: column;

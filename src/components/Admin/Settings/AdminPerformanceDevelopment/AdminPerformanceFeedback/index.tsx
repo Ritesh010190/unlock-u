@@ -407,16 +407,6 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 		<>
 			<Box className='performance-development-settings'>
 				<FeedbackTypesSettings {...props} t={t} />
-				<FeedbackRightsSettings
-					t={t}
-					loader={loader}
-					feedbackSettingDetails={feedbackSettingDetails}
-					setFeedbackSettingDetails={setFeedbackSettingDetails}
-					updateFeedbackSettingAPICall={updateFeedbackSettingAPICall}
-					resetFeedbackSetting={resetFeedbackSetting}
-					isFeedbackStatusUpdated={isFeedbackStatusUpdated}
-					setIsFeedbackStatusUpdated={setIsFeedbackStatusUpdated}
-				/>
 				<FeedbackResolutionSettings
 					t={t}
 					loader={loader}
@@ -430,6 +420,16 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 					handleDeleteResolution={handleDeleteResolution}
 					handleStatusNameChangeClick={handleStatusNameChangeClick}
 					handleStatusChange={handleStatusChange}
+				/>
+				<FeedbackRightsSettings
+					t={t}
+					loader={loader}
+					feedbackSettingDetails={feedbackSettingDetails}
+					setFeedbackSettingDetails={setFeedbackSettingDetails}
+					updateFeedbackSettingAPICall={updateFeedbackSettingAPICall}
+					resetFeedbackSetting={resetFeedbackSetting}
+					isFeedbackStatusUpdated={isFeedbackStatusUpdated}
+					setIsFeedbackStatusUpdated={setIsFeedbackStatusUpdated}
 				/>
 			</Box>
 

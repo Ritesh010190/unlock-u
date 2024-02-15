@@ -704,7 +704,9 @@
 	"bulkEmailUpdateLabel": "Bulk Email Update",
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
-	"userEmployeeIDPlaceholder": "xxxxx (Optional)",
+	"userEmployeeIDPlaceholder": "xxxx",
+	"joiningDateLabel":"Joining Date",
+	"selectDateLabel":"-- Select Date --",
 	"managePermissionsLabel": "Manage Permissions",
 	"managePermissionsHelpText": "Manage specific Permissions for this User",
 	"assignJobMgrTeamLabel": "Assign a designation, manager & team",
@@ -1905,7 +1907,7 @@
 	"noFeedbackGivenOrReviewed":"No feedbacks given or reviewed by you, to link",
 	"linkToFeedback":"Link to Feedback",
 	"pipEmailSettingsLabel":"Email content configuration on PIP creation (Email for Nominee)",
-	"rightsSettingsLabel":"Rights settings",
+	"otherSettingsLabel":"Other settings",
 	"pipResolutionSettingsLabel":"Resolution settings",
 	"resolutionName":"Resolution Name",
 	"addResolution":"Add Resolution",
@@ -1943,9 +1945,7 @@
 	"pipSubhead":"Report of all direct reports against pip activities",
 	"directPipReport": "Direct Reports' Performance Improvement Plan Report",
 	"pipReportSubhead":"Report of all the organization users against pip activities",
-	"orgPipReport": "Performance Improvement Plan  Report"
-
-
-
-
+	"orgPipReport": "Performance Improvement Plan  Report",
+	"pipTitlePrefilled":"PIP title prefilled",
+	"allowEditOfPrefilledValue":"Allow edit of prefilled value"
 }

@@ -69,7 +69,7 @@ body {
 	}
 	.MuiFormLabel-root,
 	.MuiFormLabel-root.custom-form-label {
-		padding-bottom: 0.625em;
+		padding-bottom: 10px;
 		position: static;
 		transform: unset;
 		font-size: $font-size-h5;
@@ -112,7 +112,7 @@ body {
 		}
 	}
 	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] {
-		padding: 0.69em 1em;
+		padding: 12px 16px;
 	}
 	.MuiInputBase-root,
 	.MuiInputBase-input,
@@ -156,7 +156,7 @@ body {
 		@include custom-scrollbar;
 	}
 	.MuiInputBase-root {
-		padding: 0.69em 1em;
+		padding: 10px 16px;
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		&:before,
 		&:after {
@@ -242,9 +242,9 @@ body {
 	.error-field {
 		position: absolute;
 		left: calc(100% + 10px);
-		top: 2.7em;
+		top: 42px;
 		width: 186px;
-		padding: 0.417em 1em;
+		padding: 7px 16px;
 		margin: 0;
 		color: $color-text-info !important;
 		font-weight: $font-weight-bold;
@@ -259,7 +259,7 @@ body {
 			z-index: 1;
 			position: absolute;
 			right: 100%;
-			top: 0.8em;
+			top: 13px;
 			width: 0;
 			height: 0;
 			border-top: 5px solid transparent;
@@ -281,7 +281,7 @@ body {
 			width: 14px;
 			min-width: 14px;
 			height: 14px;
-			margin-right: 0.5em;
+			margin-right: 8px;
 			vertical-align: middle;
 			margin-top: 3px;
 			path {
@@ -296,7 +296,7 @@ body {
 			left: 0;
 			top: auto;
 			bottom: -30px;
-			padding: 0.417em 1em !important;
+			padding: 7px 16px !important;
 			width: auto;
 			@include flex;
 			//@include align-items(center);
@@ -365,8 +365,8 @@ body {
 	}
 	.MuiCheckbox-root {
 		svg {
-			width: 1em;
-			height: 1em;
+			width: 16px;
+			height: 16px;
 			path {
 				fill: rgba($color-primary2, 0.5);
 			}
@@ -441,10 +441,10 @@ body {
 
 .drawer-form-fields {
 	.drawer-form-fields-group {
-		padding-top: 1.875em;
+		padding-top: 30px;
 		border-top: 1.4px solid rgba($color-primary2, 0.2);
 		.field-head {
-			padding: 0 3.75em 1.875em;
+			padding: 0 60px 30px;
 		}
 		&:first-child {
 			border: 0px;
@@ -453,7 +453,7 @@ body {
 	}
 	.drawer-input-field {
 		position: relative;
-		padding: 0 3.75em 1.875em;
+		padding: 0 60px 30px;
 		&.drawer-input-field-col2 {
 			@include flex;
 			@include justify-content(space-between);
@@ -555,19 +555,19 @@ body {
 		}
 		.desc-btn-link {
 			position: absolute;
-			top: -3em;
+			top: -48px;
 			z-index: 1;
 			svg {
-				width: 0.75em;
-				height: 0.75em;
-				margin-right: 0.325em;
+				width: 12px;
+				height: 12px;
+				margin-right: 6px;
 				path {
 					fill: $color-primary1;
 				}
 			}
 		}
 		.desc-wrap-field {
-			margin-top: 0.625em;
+			margin-top: 10px;
 		}
 		.role-status-field {
 			position: relative;
@@ -575,7 +575,7 @@ body {
 		}
 		&.drawer-input-blug-bg {
 			background: $color-bg-form;
-			padding: 1.875em 3.75em;
+			padding: 14px 60px;
 		}
 		.Mui-disabled {
 			opacity: 0.8 !important;
@@ -618,9 +618,9 @@ body {
 	}
 	.drawer-blue-bg-full {
 		background: $color-bg-form;
-		padding: 0 3.75em;
-		//padding-top: 2.5em;
-		margin-bottom: 1.875em;
+		padding: 0 60px;
+		//padding-top: 40px;
+		margin-bottom: 14px;
 		.drawer-input-field {
 			padding-left: 0;
 			padding-right: 0;
@@ -630,7 +630,7 @@ body {
 		}
 		.drawer-form-fields-group {
 			border-color: $color-expanded-tiles;
-			padding-top: 1.875em;
+			padding-top: 14px;
 		}
 	}
 	.MuiFormLabel-root,
@@ -643,7 +643,7 @@ body {
 		}
 	}
 	.note-text {
-		padding: 2em 3.75em;
+		padding: 32px 60px;
 		.MuiTypography-subtitle1 {
 			font-weight: $font-weight-bold;
 			font-style: italic;
@@ -684,7 +684,7 @@ body {
 			max-height: 335px;
 			@include custom-scrollbar;
 			li {
-				padding: 0.875em 1.25em;
+				padding: 14px 20px;
 				font-size: $font-size-h4;
 				line-height: $line-height2;
 				color: $color-primary2;
@@ -717,7 +717,7 @@ body {
 .dropdown-default-wrapper {
 	.dropdown-default__control {
 		background: $color-white;
-		padding: 0.54em 3.75em 0.54em 1.3125em;
+		padding: 8px 60px 8px 16px;
 		min-height: 40px;
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
@@ -751,7 +751,7 @@ body {
 				background: url(../../images/down-arrow.svg) no-repeat center center;
 				width: 13px;
 				height: 13px;
-				margin-right: 0.375em;
+				margin-right: 6px;
 				@include transition(0.3s);
 				position: absolute;
 				right: 4px;
@@ -802,7 +802,7 @@ body {
 			border-top: 1.4px solid $color-hover;
 			.dropdown-default__option {
 				border-bottom: 1.4px solid $color-hover;
-				padding: 0.8125em 4.0625em 0.8125em 1.25em;
+				padding: 14px 65px 14px 20px;
 				@include flex;
 				@include align-items(center);
 				min-height: 50px;
