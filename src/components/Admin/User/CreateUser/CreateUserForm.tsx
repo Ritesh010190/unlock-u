@@ -38,6 +38,7 @@ import { getLocalStorageItem } from '../../../../services/StorageService';
 import { DepartmentIcon, PerformanceIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
 import { performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
+import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -73,6 +74,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [isEditField, setIsEditField] = useState<boolean>(false);
 	const [departmentList, setDepartmentList] = useState<string[]>([]);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 
 	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
@@ -510,6 +512,202 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								</Box>
 							)}
+						</Box>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							{' '}
+							<Box
+								className={`field-col3 ${
+									formError[userDataFields.skipLevelManagerId] && formError[userDataFields.skipLevelManagerId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('skipManager')}
+								</FormLabel>
+								<MultiSelect
+									key={'reportingTo'}
+									id='reporting-to-dropdown'
+									selectedOptions={getUserFieldData(userDataFields.skipLevelManagerId)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.skipLevelManagerId, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, skipLevelManagerId: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={t('searchReportingTo')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.skipLevelManagerId === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassNamePrefix={'react-select'}
+									//error={(formError[userDataFields.skipManager] && formError[userDataFields.skipManager]) || ''}
+									//helperText={(formError[userDataFields.skipManager] && formError[userDataFields.skipManager]) || ''}
+								/>
+							</Box>
+							<Box
+								className={`field-col4 ${
+									formError[userDataFields.hrBuddyId] && formError[userDataFields.hrBuddyId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('hrBuddy')}
+								</FormLabel>
+								<MultiSelect
+									key={'reportingTo'}
+									id='reporting-to-dropdown'
+									selectedOptions={getUserFieldData(userDataFields.hrBuddyId)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.hrBuddyId, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, hrBuddyId: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={t('searchReportingTo')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.hrBuddyId === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassNamePrefix={'react-select'}
+									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+								/>
+							</Box>
+							<Box
+								className={`field-col5 ${
+									formError[userDataFields.hrbpId] && formError[userDataFields.hrbpId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('hrBp')}
+								</FormLabel>
+								<MultiSelect
+									key={'reportingTo'}
+									id='reporting-to-dropdown'
+									selectedOptions={getUserFieldData(userDataFields.hrbpId)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.hrbpId, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, hrbpId: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={t('searchReportingTo')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.hrbpId === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassNamePrefix={'react-select'}
+									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+								/>
+							</Box>
+							<Box
+								className={`field-col6 ${
+									formError[userDataFields.businessUnitHeadId] && formError[userDataFields.businessUnitHeadId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('buHead')}
+								</FormLabel>
+								<MultiSelect
+									key={'reportingTo'}
+									id='reporting-to-dropdown'
+									selectedOptions={getUserFieldData(userDataFields.businessUnitHeadId)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.businessUnitHeadId, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, businessUnitHeadId: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={t('searchReportingTo')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.businessUnitHeadId === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassNamePrefix={'react-select'}
+									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+								/>
+							</Box>
+						</Box>
+						<Box className='range-selector-calender'>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								selectedCycleDetails={props.selectedCycleDetails}
+								startDateValue={new Date()}
+								minimumDate={new Date()}
+								maximumDate={new Date()}
+								handleDateSelection={(
+									range: any,
+									start: any,
+									end: any,
+									selectionType: String,
+									isCycleChanged: Boolean
+								) => {
+									//range && setSelectedDateRange(range);
+									//	valueChanged(new Date(formatDate(start)), 'dueDate', 'date');
+								}}
+								isDateRangeTextFieldVisible={false}
+								isOnlyDueDateVisible={true}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={1}
+								selectionType={'single'}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
+								//isDatePickerDisable={props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
+							/>
+						</Box>
+
+						<Box className='show-rating-field'>
+							<FormControlLabel
+								className='show-rating-switch-btn'
+								control={
+									<Switch
+										name='isProbationPeriod'
+										checked={getUserFieldData(userDataFields.isProbationPeriod)}
+										onChange={(event: any) => {
+											setUserFieldData(userDataFields.isProbationPeriod, event.target.checked ? true : false);
+										}}
+									/>
+								}
+								label={t('isProbationPeriod')}
+							/>
 						</Box>
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Box className='field-col2 '>

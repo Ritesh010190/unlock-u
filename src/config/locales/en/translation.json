@@ -1943,9 +1943,11 @@
 	"pipSubhead":"Report of all direct reports against pip activities",
 	"directPipReport": "Direct Reports' Performance Improvement Plan Report",
 	"pipReportSubhead":"Report of all the organization users against pip activities",
-	"orgPipReport": "Performance Improvement Plan  Report"
-
-
-
+	"orgPipReport": "Performance Improvement Plan  Report",
+	"skipManager":"Skip level manager",
+	"buHead":"BU Head",
+	"hrBuddy":"HR buddy",
+	"hrBp":"HR BP",
+	"joiningDate": "Joining Date"
 
 }

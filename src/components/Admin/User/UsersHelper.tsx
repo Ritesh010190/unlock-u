@@ -17,6 +17,12 @@ export const userDataFields = {
 	isExcludeFromCurrentPerformanceCycle: 'isExcludeFromCurrentPerformanceCycle',
 	department: 'department',
 	performanceRoleId: 'performanceRoleId',
+	skipLevelManagerId: 'skipLevelManagerId',
+	businessUnitHeadId: 'businessUnitHeadId',
+	hrBuddyId: 'hrBuddyId',
+	hrbpId: 'hrbpId',
+	joiningDate: 'joiningDate',
+	isProbationPeriod: 'isProbationPeriod',
 };
 
 export interface UserDataProps {
@@ -34,6 +40,12 @@ export interface UserDataProps {
 	isExcludeFromCurrentPerformanceCycle?: false;
 	department: string;
 	performanceRoleId: number;
+	skipLevelManagerId: number;
+	businessUnitHeadId: number;
+	hrBuddyId: number;
+	hrbpId: number;
+	joiningDate: string;
+	isProbationPeriod: boolean;
 }
 
 /** users section default values */
@@ -49,8 +61,14 @@ export const defaultUserData: UserDataProps = {
 	isEmailSend: false,
 	performanceRoleName: '',
 	isExcludeFromCurrentPerformanceCycle: false,
-	department:'',
-	performanceRoleId:0,
+	department: '',
+	performanceRoleId: 0,
+	skipLevelManagerId: 0,
+	businessUnitHeadId: 0,
+	hrBuddyId: 0,
+	hrbpId: 0,
+	joiningDate: '',
+	isProbationPeriod: false,
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId', 'performanceRoleName'];
@@ -116,11 +134,30 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.performanceRoleId = payload.performanceRoleId || '';
 	createUserPayload.isExcludeFromCurrentPerformanceCycle = payload.isExcludeFromCurrentPerformanceCycle || false;
 	createUserPayload.department = payload.department;
+	createUserPayload.skipLevelManagerId = 0;
+	createUserPayload.businessUnitHeadId = 0;
+	createUserPayload.hrBuddyId = 0;
+	createUserPayload.hrbpId = 0;
+	createUserPayload.joiningDate = payload.joiningDate;
+	createUserPayload.isProbationPeriod = payload.isProbationPeriod;
+
 	if (payload.roleId && payload.roleId.length > 0) {
 		createUserPayload.roleId = payload.roleId[0].value;
 	}
 	if (payload.reportingTo && payload.reportingTo.length > 0) {
 		createUserPayload.reportingTo = payload.reportingTo[0].value;
+	}
+	if (payload.skipLevelManagerId && payload.skipLevelManagerId.length > 0) {
+		createUserPayload.skipLevelManagerId = payload.skipLevelManagerId[0].value;
+	}
+	if (payload.businessUnitHeadId && payload.businessUnitHeadId.length > 0) {
+		createUserPayload.businessUnitHeadId = payload.businessUnitHeadId[0].value;
+	}
+	if (payload.hrBuddyId && payload.hrBuddyId.length > 0) {
+		createUserPayload.hrBuddyId = payload.hrBuddyId[0].value;
+	}
+	if (payload.hrbpId && payload.hrbpId.length > 0) {
+		createUserPayload.hrbpId = payload.hrbpId[0].value;
 	}
 	if (payload.teamId && payload.teamId.length > 0) {
 		createUserPayload.teamId = payload.teamId.map((teamData: any) => {
