@@ -761,7 +761,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									performSearch={searchReportingTo}
 									closeMenuOnSelect={true}
 									labelTemplate={'avatarLabel'}
-									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassName={'select-search-dropdown'}
 									selectClassNamePrefix={'react-select'}
 									error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 									helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
@@ -769,128 +769,192 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 						<Box className='drawer-input-field drawer-input-field-col2'>
-							<Box className='field-col2'></Box>
-							<Box className='field-col2'></Box>
-						</Box>
-					</Box>
-					{(!isTrialVersion() || isEditForm === true) && (
-						<Box className='drawer-form-fields-group'>
-							<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
-								<Box
-									className={`field-col2  ${
-										formError[userDataFields.roleId] && formError[userDataFields.roleId]
-											? 'select-error helperText-bottom '
-											: ''
-									}`}
-								>
-									<MultiSelect
-										key={'rolesIdDropdown'}
-										id='roles-id-dropdown'
-										selectedOptions={getUserFieldData(userDataFields.roleId)}
-										optionsList={rolesOptions}
-										onSelectOption={(value: any) => {
-											setUserFieldData(userDataFields.roleId, value);
-										}}
-										customFilter={(option: any, searchText: any) => {
-											if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-												return true;
-											}
-										}}
-										placeHolder={t('assignRoleLabel')}
-										noOptionsMessage={<NoSearchRecord />}
-										showNoOptions={emptyRecords.roleId === true}
-										fetchAsyncData={false}
-										isSingleSelection={false}
-										performSearch={() => {}}
-										closeMenuOnSelect={true}
-										labelTemplate={'onlyLabel'}
-										isMulti={false}
-										selectClassName={`user-role-dropdown`}
-										selectClassNamePrefix={'user-role'}
-										disableSearch={true}
-										error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
-										helperText={
-											formError[userDataFields.roleId] &&
-											formError[userDataFields.roleId] && (
-												<>
-													<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
-												</>
-											)
-										}
-									/>
-								</Box>
-								<Box className='field-col2 '>
-									<Autocomplete
-										freeSolo
-										className='autocomplete-text helperText-bottom'
-										classes={{ popper: 'autocomplete-popper' }}
-										disableClearable
-										options={performanceRoleNameList}
-										value={getUserFieldData(userDataFields.performanceRoleName)}
-										onChange={(e, newValue) => {
-											setUserFieldData(userDataFields.performanceRoleName, newValue);
-										}}
-										renderInput={(params: any) => (
-											<TextField
-												{...params}
-												label={
-													<Fragment>
-														<PerformanceIcon />
-														{t('performReviewRole')}
-													</Fragment>
-												}
-												onChange={(e) => {
-													handlePerformanceRoleNameThrottled(e);
-													setUserFieldData(userDataFields.performanceRoleName, e.target.value);
-												}}
-												error={
-													(formError[userDataFields.performanceRoleName] &&
-														formError[userDataFields.performanceRoleName]) ||
-													''
-												}
-												helperText={
-													formError[userDataFields.performanceRoleName] &&
-													formError[userDataFields.performanceRoleName] && (
-														<>
-															<ErrorIcon />
-															{(formError[userDataFields.performanceRoleName] &&
-																formError[userDataFields.performanceRoleName]) ||
-																''}
-														</>
-													)
-												}
-												placeholder={t('performReviewRole')}
-												InputLabelProps={{
-													shrink: true,
-												}}
-											/>
-										)}
-									/>
-									{isExcludeFromCurrentPerformanceCycleShow ? (
-										<FormControlLabel
-											control={
-												<Checkbox
-													name='exclude-current-cycle'
-													checked={getUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle)}
-													onChange={(e: any) => {
-														const { checked } = e?.target;
-														setUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle, checked || false);
-													}}
-													icon={<BorderCheckboxIcon />}
-													checkedIcon={<CheckedIcon />}
-													id={'exclude-current-cycle'}
-												/>
-											}
-											className={'exclude-check-box'}
-											label={t('excludeCurrentCycle')}
-										/>
-									) : (
-										<></>
-									)}
-								</Box>
+							<Box className='field-col2'>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('HR BP')}
+								</FormLabel>
+								<MultiSelect
+									key={'hr-bp'}
+									id='hr-bp'
+									selectedOptions={getUserFieldData(userDataFields.reportingTo)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.reportingTo, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, reportingTo: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={t('Search')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.reportingTo === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown'}
+									selectClassNamePrefix={'react-select'}
+									error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+								/>
+							</Box>
+							<Box className='field-col2'>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('HR Buddy')}
+								</FormLabel>
+								<MultiSelect
+									key={'hrBuddy'}
+									id='hr-buddy'
+									selectedOptions={getUserFieldData(userDataFields.reportingTo)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.reportingTo, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, reportingTo: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={t('Search')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.reportingTo === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown'}
+									selectClassNamePrefix={'react-select'}
+									error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+								/>
 							</Box>
 						</Box>
-					)}
+						{(!isTrialVersion() || isEditForm === true) && (
+							<Box className='drawer-form-fields-group'>
+								<Box className={`drawer-input-field drawer-input-field-col2`}>
+									<Box
+										className={`field-col2  ${
+											formError[userDataFields.roleId] && formError[userDataFields.roleId]
+												? 'select-error helperText-bottom '
+												: ''
+										}`}
+									>
+										<FormLabel>
+											<ReportingToIcon />
+											{t('System Role')}
+										</FormLabel>
+										<MultiSelect
+											key={'rolesIdDropdown'}
+											id='roles-id-dropdown'
+											selectedOptions={getUserFieldData(userDataFields.roleId)}
+											optionsList={rolesOptions}
+											onSelectOption={(value: any) => {
+												setUserFieldData(userDataFields.roleId, value);
+											}}
+											customFilter={(option: any, searchText: any) => {
+												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+													return true;
+												}
+											}}
+											placeHolder={t('assignRoleLabel')}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={emptyRecords.roleId === true}
+											fetchAsyncData={false}
+											isSingleSelection={false}
+											performSearch={() => {}}
+											closeMenuOnSelect={true}
+											labelTemplate={'onlyLabel'}
+											isMulti={false}
+											selectClassName={`user-role-dropdown`}
+											selectClassNamePrefix={'user-role'}
+											disableSearch={true}
+											error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+											helperText={
+												formError[userDataFields.roleId] &&
+												formError[userDataFields.roleId] && (
+													<>
+														<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+													</>
+												)
+											}
+										/>
+									</Box>
+									<Box className='field-col2 '>
+										<Autocomplete
+											freeSolo
+											className='autocomplete-text helperText-bottom'
+											classes={{ popper: 'autocomplete-popper' }}
+											disableClearable
+											options={performanceRoleNameList}
+											value={getUserFieldData(userDataFields.performanceRoleName)}
+											onChange={(e, newValue) => {
+												setUserFieldData(userDataFields.performanceRoleName, newValue);
+											}}
+											renderInput={(params: any) => (
+												<TextField
+													{...params}
+													label={
+														<Fragment>
+															<PerformanceIcon />
+															{t('performReviewRole')}
+														</Fragment>
+													}
+													onChange={(e) => {
+														handlePerformanceRoleNameThrottled(e);
+														setUserFieldData(userDataFields.performanceRoleName, e.target.value);
+													}}
+													error={
+														(formError[userDataFields.performanceRoleName] &&
+															formError[userDataFields.performanceRoleName]) ||
+														''
+													}
+													helperText={
+														formError[userDataFields.performanceRoleName] &&
+														formError[userDataFields.performanceRoleName] && (
+															<>
+																<ErrorIcon />
+																{(formError[userDataFields.performanceRoleName] &&
+																	formError[userDataFields.performanceRoleName]) ||
+																	''}
+															</>
+														)
+													}
+													placeholder={t('performReviewRole')}
+													InputLabelProps={{
+														shrink: true,
+													}}
+												/>
+											)}
+										/>
+										{isExcludeFromCurrentPerformanceCycleShow ? (
+											<FormControlLabel
+												control={
+													<Checkbox
+														name='exclude-current-cycle'
+														checked={getUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle)}
+														onChange={(e: any) => {
+															const { checked } = e?.target;
+															setUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle, checked || false);
+														}}
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														id={'exclude-current-cycle'}
+													/>
+												}
+												className={'exclude-check-box'}
+												label={t('excludeCurrentCycle')}
+											/>
+										) : (
+											<></>
+										)}
+									</Box>
+								</Box>
+							</Box>
+						)}
+					</Box>
 				</>
 			</form>
 		</Fragment>
