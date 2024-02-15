@@ -1,4 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { getGeneratedLetter } from '../../action/common';
+import { Enums } from '../../config/enums';
+
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, LeaderIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
 import { AssessedIcon, DownloadIcon, SortingIcon, TickIcon, InviteUserIcon } from '../../config/svg/CommonSvgIcon';
@@ -9,10 +13,54 @@ import { OKRButton } from '../Common/OKRButton';
 
 const LetterTable = () => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
 
+  const handleLetterGenerate = async () => {
+    try {
+      let response: any = {};
+      let data = {
+        templateId: 1,
+        columnDataMappingId:0
+      };
+      response = await dispatch(getGeneratedLetter(data));
+      if (response.status === Enums.STATUS_SUCCESS) {
+        console.log(response);
+      }
+    } catch (error) {
+      console.error('Failed to fetch data for template ID:', error);
+    }
+
+  };
+  
   const userData = [
     {
-      id: 14743, name: 'Priti Tripathi', isChecked: false,uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
+      id: 14743, name: 'Priti Tripathi', isChecked: false, uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
+        <Box className='cell-wrap'>
+          <OKRButton
+            className='icon-btn'
+            icon={<DownloadIcon />}
+            title={t('download')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<LetterIcon />}
+            title={t('letterGen')}
+            handleClick={handleLetterGenerate}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<InviteUserIcon />}
+            title={t('sendEmail')}
+          />
+          <OKRButton
+            className='icon-btn'
+            icon={<DeleteIcon />}
+            title={t('delete')}
+          />
+        </Box>
+    },
+    {
+      id: 12560, name: 'Puneet Arora', isChecked: false, uploadedDate: '02/08/2023', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
         <Box className='cell-wrap'>
           <OKRButton
             className='icon-btn'
@@ -37,7 +85,7 @@ const LetterTable = () => {
         </Box>
     },
     {
-      id: 12560, name: 'Puneet Arora', isChecked: false,uploadedDate: '02/08/2023', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
+      id: 13642, name: 'Shiv Kushwaha', isChecked: false, uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
         <Box className='cell-wrap'>
           <OKRButton
             className='icon-btn'
@@ -62,7 +110,7 @@ const LetterTable = () => {
         </Box>
     },
     {
-      id: 13642, name: 'Shiv Kushwaha', isChecked: false,uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
+      id: 15649, name: 'Suchismita Pramanik', isChecked: false, uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
         <Box className='cell-wrap'>
           <OKRButton
             className='icon-btn'
@@ -87,32 +135,7 @@ const LetterTable = () => {
         </Box>
     },
     {
-      id: 15649, name: 'Suchismita Pramanik', isChecked: false,uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
-        <Box className='cell-wrap'>
-          <OKRButton
-            className='icon-btn'
-            icon={<DownloadIcon />}
-            title={t('download')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<LetterIcon />}
-            title={t('letterGen')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<InviteUserIcon />}
-            title={t('sendEmail')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<DeleteIcon />}
-            title={t('delete')}
-          />
-        </Box>
-    },
-    {
-      id: 12632, name: 'Geeta Maurya', isChecked: false,uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
+      id: 12632, name: 'Geeta Maurya', isChecked: false, uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
         <OKRButton
           className='icon-btn'
           icon={<DownloadIcon />}
@@ -136,7 +159,7 @@ const LetterTable = () => {
       </Box>
     },
     {
-      id: 13699, name: 'Bobby Bhola', isChecked: false,uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
+      id: 13699, name: 'Bobby Bhola', isChecked: false, uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
         <OKRButton
           className='icon-btn'
           icon={<DownloadIcon />}
@@ -160,7 +183,7 @@ const LetterTable = () => {
       </Box>
     },
     {
-      id: 13609, name: 'Ritesh', isChecked: false,uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
+      id: 13609, name: 'Ritesh', isChecked: false, uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
         <OKRButton
           className='icon-btn'
           icon={<DownloadIcon />}

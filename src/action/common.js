@@ -31,6 +31,9 @@ import {
 	getTemplateColumnListByTemplateIdAPI,
 	addColumnInTemplateAPI,
 	addNewTemplateAPI,
+	getSampleTemplateByTemplateIdAPI,
+	uploadTemplateDataAPI,
+	getGeneratedLetterAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -522,6 +525,24 @@ export const addColumnInTemplate = (data) => {
 export const addNewTemplate = (data) => {
 	return () => {
 		return addNewTemplateAPI(data);
+	};
+};
+
+export const getSampleTemplateByTemplateId = (data) => {
+	return () => {
+		return getSampleTemplateByTemplateIdAPI(data);
+	};
+};
+
+export const uploadTemplateData = (data) => {
+	return () => {
+		return uploadTemplateDataAPI(data);
+	};
+};
+
+export const getGeneratedLetter = (data) => {
+	return () => {
+		return getGeneratedLetterAPI(data);
 	};
 };
 

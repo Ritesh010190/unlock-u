@@ -1,9 +1,12 @@
 import React, { useState, ChangeEvent, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { getTemplateList, getSampleTemplateByTemplateId, uploadTemplateData } from '../../action/common';
+import { DefaultOrigin } from '../../config/constant';
+import { Enums } from '../../config/enums';
 
 import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper } from '@material-ui/core';
 
 import { AddIconSvg, CopyOkrsIconColored, DashIcon, PerformanceColoredIcon, DeleteIcon } from '../../config/svg/CommonSvg';
-import { BottomArrowIcon } from '../../config/svg/CommonSvgIcon';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import UploadIcon from '../../images/upload-img-new.svg';
 
@@ -18,8 +21,41 @@ export default function LetterDrawer() {
         bottom: false,
         right: false,
     });
+
+    interface Template {
+        id: string;
+        name: string;
+    }
+
     // const [open, setOpen] = useState<boolean>(false);
     const [selectTemplate, setSelectTemplate] = useState<string>('Select Template');
+    const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
+
+    const [templates, setTemplates] = useState<Template[]>([]);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        const addTemplatesInListDownload = async () => {
+            let response: any = {};
+            try {
+                let data = {
+                    subdomain: window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin,
+                };
+                response = await dispatch(getTemplateList(data));
+                if (response.status === Enums.STATUS_SUCCESS) {
+                    setTemplates(response.data.map((template: any) => ({
+                        id: template.templateId,
+                        name: template.templateName
+                    })));
+                }
+            } catch (error) {
+                console.error('Failed to fetch templates:', error);
+            }
+        };
+
+        addTemplatesInListDownload();
+    }, [dispatch]);
+
     const { t } = useTranslation();
 
     const [openFilter, setOpenFilter] = React.useState<HTMLElement | null>(null);
@@ -38,25 +74,54 @@ export default function LetterDrawer() {
 
 
     const [selectedFile, setSelectedFile] = useState(null);
+    const [inputKey, setInputKey] = useState(Date.now());
+
+    const resetFileInput = () => {
+        setInputKey(Date.now());
+    };
 
     const handleFileChange = (event: any) => {
         const file = event.target.files[0];
         setSelectedFile(file);
     };
 
-
-    const handleFileUpload = () => {
-        // Handle the file upload logic here
-        if (selectedFile) {
-            // Perform your file upload logic, e.g., send the file to the server
-            console.log("File selected:", selectedFile);
-            // Add your file upload logic here, such as making an API call to upload the file
-        } else {
-            alert("Please select a file before uploading.");
+    const handleTemplateSelection = async (templateId: string) => {
+        setSelectedTemplateId(templateId);
+        setOpenFilter(null);
+        try {
+            let response: any = {};
+            response = await dispatch(getSampleTemplateByTemplateId({ templateId }));
+            if (response.status === Enums.STATUS_SUCCESS) {
+                console.log("Template fetched successfully", response.data);
+            } else {
+                console.error("Failed to fetch the template");
+            }
+        } catch (error) {
+            console.error('Error fetching template:', error);
         }
     };
 
-
+    const handleFileUpload = async () => {
+        if (!selectedFile) {
+            alert("Please select a file before uploading.");
+            return;
+        }
+        const formData = new FormData();
+        formData.append('formFile', selectedFile);
+        try {
+            let response: any = {};
+            response = await dispatch(uploadTemplateData(formData));
+            if (response.status === Enums.STATUS_SUCCESS) {
+                setSelectedFile(null);
+                resetFileInput();
+                console.log("File uploaded successfully");
+            } else {
+                console.error("Failed to upload File.");
+            }
+        } catch (error) {
+            console.error('Failed to upload handle.', error);
+        }
+    };
 
     const toggleDrawer = (anchor: Anchor, open: boolean) =>
         (event: React.KeyboardEvent | React.MouseEvent) => {
@@ -74,7 +139,7 @@ export default function LetterDrawer() {
 
     // Add a global click event listener to close the Popper when clicking outside
     useEffect(() => {
-        const handleBodyClick = (event:any) => {
+        const handleBodyClick = (event: any) => {
             if (openFilter && !openFilter.contains(event.target as Node)) {
                 handlePopperClose();
             }
@@ -135,12 +200,11 @@ export default function LetterDrawer() {
                                                     >
                                                         <Box sx={{ border: 1, p: 1, bgcolor: 'background.paper' }} className='popper-menu-temp-inner'>
                                                             <List>
-                                                                <ListItem onClick={handlePopperClose}>
-                                                                    <ListItemText primary={t('Salary Revision Letter')} />
-                                                                </ListItem>
-                                                                <ListItem onClick={handlePopperClose}>
-                                                                    <ListItemText primary={t('Promotion Letter')} />
-                                                                </ListItem>
+                                                                {templates.map((template) => (
+                                                                    <ListItem button key={template.id} onMouseDown={() => handleTemplateSelection(template.id)}>
+                                                                        <ListItemText primary={template.name} />
+                                                                    </ListItem>
+                                                                ))}
                                                             </List>
                                                         </Box>
                                                     </Popper>
@@ -154,9 +218,10 @@ export default function LetterDrawer() {
                                                         <label htmlFor='fileInput' className='file-input-label txt-wrap'>
                                                             {t('UsersBulkUploadBrowseFile')}
                                                             <input
+                                                                key={inputKey}
                                                                 type='file'
                                                                 id='fileInput'
-                                                                accept='.csv, .xlsx, .xls' // Add accepted file types if needed
+                                                                accept='.csv, .xlsx, .xls'
                                                                 onChange={handleFileChange}
                                                                 style={{ display: 'none' }}
                                                             />
@@ -192,6 +257,7 @@ export default function LetterDrawer() {
                                         id='profile-submit-btn'
                                         color='primary'
                                         onClick={(e) => handleFileUpload()}
+                                        disabled={!selectedFile}
                                     >
                                         {t('Add')}
                                     </Button>

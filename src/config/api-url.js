@@ -521,8 +521,9 @@ export const GET_TEMPLATE_LIST = `${TemplateController}/TemplateController/GetTe
 export const GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GetTemplateColumnListByTempateId`;
 export const ADD_COLUMN_IN_TEMPLATE = `${TemplateController}/TemplateController/AddTemplateColumn`;
 export const ADD_NEW_TEMPLATE = `${TemplateController}/TemplateController/ADD_NEW_TEMPLATE`;
-
-
+export const GENERATE_SAMPLE_TEMPLATE_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GenerateSampleTemplateByTeamplateId`;
+export const UPLOAD_TEMPLATE_DATA = `${TemplateController}/TemplateController/UploadTemplateData`;
+export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenrateLetter`;
 /*
  * User Snapshot API Endpoints
  */

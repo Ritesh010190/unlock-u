@@ -1,4 +1,4 @@
-import { downloadXLSFile, getRequest, postRequest, putRequest } from '../config/auth';
+import { downloadXLSFile, getRequest, postRequest, putRequest, uploadFile } from '../config/auth';
 import {
 	CYCLE_DETAILS,
 	IMPORT_CYCLE_DETAILS,
@@ -28,6 +28,9 @@ import {
 	GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID,
 	ADD_COLUMN_IN_TEMPLATE,
 	ADD_NEW_TEMPLATE,
+	GENERATE_SAMPLE_TEMPLATE_BY_TEMPLATE_ID,
+	UPLOAD_TEMPLATE_DATA,
+	GENERATE_LETTER
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -76,10 +79,13 @@ export const getChatHistoryApi = (data) => postRequest(`${"https://aiauthor-api.
 /**
  * User Template List API call
  */
-export const getTemplateListAPI =(data) => getRequest(`${GET_TEMPLATE_LIST}`,data);
-export const getTemplateColumnListByTemplateIdAPI =(data) => getRequest(`${GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID}?tempateId=${data.templateId}`,data);
-export const addColumnInTemplateAPI =(data) => postRequest(`${ADD_COLUMN_IN_TEMPLATE}`,data);
-export const addNewTemplateAPI =(data) => postRequest(`${ADD_NEW_TEMPLATE}`,data);
+export const getTemplateListAPI = (data) => getRequest(`${GET_TEMPLATE_LIST}`, data);
+export const getTemplateColumnListByTemplateIdAPI = (data) => getRequest(`${GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID}?tempateId=${data.templateId}`, data);
+export const addColumnInTemplateAPI = (data) => postRequest(`${ADD_COLUMN_IN_TEMPLATE}`, data);
+export const addNewTemplateAPI = (data) => postRequest(`${ADD_NEW_TEMPLATE}`, data);
+export const getSampleTemplateByTemplateIdAPI = (data) => getRequest(`${GENERATE_SAMPLE_TEMPLATE_BY_TEMPLATE_ID}?tempateId=${data.templateId}`, data);
+export const uploadTemplateDataAPI = (data) => postRequest(`${UPLOAD_TEMPLATE_DATA}`, data);
+export const getGeneratedLetterAPI = (data) => postRequest(`${GENERATE_LETTER}`, data);
 
 /**
  * User Performance Snapshot API call
