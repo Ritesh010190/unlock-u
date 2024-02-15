@@ -217,11 +217,13 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						</Box>
 						<Box
 							className={`final-rating-comment-field helperText-bottom editior-pane long-text preview-overlay ${
-								errorData?.comment && 'error'
+								errorData?.comment ? 'error' : ''
 							}`}
 						>
 							{formDisabled ? (
+								<Box className='view-only-comment long-text'>
 								<span dangerouslySetInnerHTML={{ __html: finalRatingComment || 'No comment' }}></span>
+							</Box>
 							) : (
 								<>
 									<CkEditor
