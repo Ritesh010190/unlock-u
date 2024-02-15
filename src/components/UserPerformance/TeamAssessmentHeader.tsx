@@ -1,4 +1,4 @@
-import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -174,11 +174,12 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 									<Box
 										className={`box-content ${
-											teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && 'alert-box-content'
+											takeAssessmentData?.isSelfAssessmentAlert && 'alert-box-content'
 										}`}
 									>
 										<Typography variant='h5'>
-											{teamAssessmentResponse?.myTeamsAssessment?.isSelfAssessmentAlert && <AlertInfoIcon />}{' '}
+										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+											{takeAssessmentData.isSelfAssessmentAlert && <AlertInfoIcon />}</Box></Tooltip>
 											{t('selfAssessment')}
 										</Typography>
 										<Typography variant='h6'>
@@ -231,11 +232,12 @@ export const TeamAssessmentHeader = (props: any) => {
 								</Box>
 								<Box
 									className={`box-content ${
-										teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert && 'alert-box-content'
+										takeAssessmentData?.isManagerAssessmentAlert && 'alert-box-content'
 									}`}
-								>
+								>{console.log(teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert)}
 									<Typography variant='h5'>
-										{teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert && <AlertInfoIcon />}{' '}
+									<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+										{takeAssessmentData?.isManagerAssessmentAlert && <AlertInfoIcon />}</Box></Tooltip>
 										{t('managerAssessment')}
 									</Typography>
 									<Typography variant='h6'>
@@ -286,11 +288,12 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 									<Box
 										className={`box-content ${
-											teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentALert && 'alert-box-content'
+											takeAssessmentData?.isThreeSixtyAssessmentALert && 'alert-box-content'
 										}`}
 									>
 										<Typography variant='h5'>
-											{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentALert && <AlertInfoIcon />}
+										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+											{takeAssessmentData?.isThreeSixtyAssessmentALert && <AlertInfoIcon />}</Box></Tooltip>
 											<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 										</Typography>
 										<Typography variant='h6'>
@@ -385,11 +388,12 @@ export const TeamAssessmentHeader = (props: any) => {
 
 									<Box
 										className={`box-content ${
-											teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && 'alert-box-content'
+											takeAssessmentData?.isFinalRatingAlert && 'alert-box-content'
 										}`}
 									>
 										<Typography variant='h5'>
-											{teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAlert && <AlertInfoIcon />}{' '}
+										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+											{takeAssessmentData?.isFinalRatingAlert && <AlertInfoIcon />}</Box></Tooltip>
 											{t('finalRating')}
 										</Typography>
 										<Typography variant='h6'>
