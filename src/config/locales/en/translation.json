@@ -1947,5 +1947,6 @@
 	"pipReportSubhead":"Report of all the organization users against pip activities",
 	"orgPipReport": "Performance Improvement Plan  Report",
 	"pipTitlePrefilled":"PIP title prefilled",
-	"allowEditOfPrefilledValue":"Allow edit of prefilled value"
+	"allowEditOfPrefilledValue":"Allow edit of prefilled value",
+	"addDefaultPIPTitleWatermarkText":"Add default title Ex: Performance Improvement Plan"
 }
