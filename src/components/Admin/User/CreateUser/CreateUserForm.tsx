@@ -28,7 +28,7 @@ import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { getTooltipLicense, getUserDetails, isTrialVersion } from '../../../../config/utils';
+import { formatDate, getTooltipLicense, getUserDetails, isTrialVersion } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
@@ -58,6 +58,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		getLicenseDetails,
 		licenseDetailsStatus,
 		isExcludeFromCurrentPerformanceCycleShow,
+		selectedDateRange,
+		setSelectedDateRange,
 	} = props;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -74,7 +76,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [isEditField, setIsEditField] = useState<boolean>(false);
 	const [departmentList, setDepartmentList] = useState<string[]>([]);
-	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+
+	const minDateValue = new Date();
+	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
+	const maxDateValue = new Date();
+	maxDateValue.setFullYear(maxDateValue.getFullYear() + 10);
 
 	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
@@ -666,31 +672,29 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						</Box>
 						<Box className='range-selector-calender'>
 							<ReactDateRangePicker
-								type={'ContributorList'}
-								selectedCycleDetails={props.selectedCycleDetails}
-								startDateValue={new Date()}
-								minimumDate={new Date()}
-								maximumDate={new Date()}
-								handleDateSelection={(
-									range: any,
-									start: any,
-									end: any,
-									selectionType: String,
-									isCycleChanged: Boolean
-								) => {
-									//range && setSelectedDateRange(range);
-									//	valueChanged(new Date(formatDate(start)), 'dueDate', 'date');
+								type={'joiningDate'}
+								startDateValue={null}
+								minimumDate={minDateValue}
+								maximumDate={maxDateValue}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									console.log(start, range)
+									range && setSelectedDateRange(range);
+									setUserFieldData(userDataFields.joiningDate, new Date(formatDate(start)));
 								}}
-								isDateRangeTextFieldVisible={false}
-								isOnlyDueDateVisible={true}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
 								allCycleDetails={[]}
 								isCycleVisible={false}
 								isEndOfMonthVisible={false}
-								numberOfCalendars={1}
+								numberOfCalendars={Enums.ONE}
 								selectionType={'single'}
 								selectedDateRange={selectedDateRange}
-								setSelectedDateRange={setSelectedDateRange}
-								//isDatePickerDisable={props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
+								setSelectedDateRange={(range:any) => {
+									console.log('setSelectedDateRange', range)
+									range && setSelectedDateRange(range);
+								}}
+								placeholderText={t('selectedDate')}
+								isDatePickerDisable={false}
 							/>
 						</Box>
 
