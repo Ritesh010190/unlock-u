@@ -1948,5 +1948,6 @@
 	"orgPipReport": "Performance Improvement Plan  Report",
 	"pipTitlePrefilled":"PIP title prefilled",
 	"allowEditOfPrefilledValue":"Allow edit of prefilled value",
-	"addDefaultPIPTitleWatermarkText":"Add default title Ex: Performance Improvement Plan"
+	"addDefaultPIPTitleWatermarkText":"Add default title Ex: Performance Improvement Plan",
+	"allowPastDatesForPip":"Allow past dates for PIP duration and reviews"
 }

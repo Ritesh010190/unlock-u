@@ -165,6 +165,21 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 					label={t('allowEditOfPrefilledValue')}
 				/>
 			</Box>
+			<Box className='pd-card-switch'>
+				<FormControlLabel
+					control={
+						<Switch
+							id='allowPastDatesForPip'
+							name='allowPastDatesForPip'
+							checked={performancePlanSettingDetails?.allowReviewersToEditPIP || false}
+							inputProps={{ 'aria-label': 'controlled' }}
+							onChange={handleAllowReviewersToEditChange}
+						/>
+					}
+					label={t('allowPastDatesForPip')}
+				/>
+			</Box>
+
 			<Box className='pd-setting-card-actions'>
 				<Box className='pd-setting-card-actions-left'></Box>
 				<Box className='pd-setting-card-actions-right'>
