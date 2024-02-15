@@ -55,8 +55,7 @@ export const UserAssessmentHeader = (props: any) => {
 	const handleClick = (e: any) => {
 		if (
 			selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
-			selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
-			selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId
+			selfAssessmentVisibilityData?.finalRatingAssessment?.isPerformanceCycleDone
 		) {
 			setShowTeamAssessment(5);
 			setActiveTile(5);
@@ -370,7 +369,6 @@ export const UserAssessmentHeader = (props: any) => {
 									activeTile === 5 && 'active'
 								} ${
 									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
-									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
 									selfAssessmentVisibilityData?.finalRatingAssessment?.isPerformanceCycleDone &&
 									'enable-box'
 								}`}
