@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, FormControlLabel, Switch, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
 
 export const PipRightsSettings: React.FC<any> = (props: any) => {
@@ -39,7 +39,7 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 		<Box className='performance-development-card full-rectangular-card pip-rights-settings'>
 			<Box className='pd-card-header'>
 				<Typography variant='h4' className='font-weight-normal'>
-					{t('rightsSettingsLabel')}
+					{t('otherSettingsLabel')}
 				</Typography>
 			</Box>
 			<Box className='pd-card-switch'>
@@ -70,6 +70,52 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 					label={t('allowNomineeReportingManagerPip')}
 				/>
 			</Box>
+			<Box className='pd-card-switch'>
+				<FormControlLabel
+					control={
+						<Switch
+							id='pipTitlePrefilled'
+							name='pipTitlePrefilled'
+							checked={performancePlanSettingDetails?.allowReviewersToEditPIP || true}
+							inputProps={{ 'aria-label': 'controlled' }}
+							onChange={handleAllowReviewersToEditChange}
+						/>
+					}
+					label={t('pipTitlePrefilled')}
+				/>
+			</Box>
+			<Box className='pd-card-textfield'>
+				<TextField className='resolution-text-field' value={''} placeholder={t('Add default title')} />
+			</Box>
+			<Box className='pd-card-switch'>
+				<FormControlLabel
+					control={
+						<Switch
+							id='allowEditOfPrefilledValue'
+							name='allowEditOfPrefilledValue'
+							checked={performancePlanSettingDetails?.allowReviewersToEditPIP || false}
+							inputProps={{ 'aria-label': 'controlled' }}
+							onChange={handleAllowReviewersToEditChange}
+						/>
+					}
+					label={t('allowEditOfPrefilledValue')}
+				/>
+			</Box>
+			<Box className='pd-card-switch'>
+				<FormControlLabel
+					control={
+						<Switch
+							id='allowPastDatesForPip'
+							name='allowPastDatesForPip'
+							checked={performancePlanSettingDetails?.allowReviewersToEditPIP || false}
+							inputProps={{ 'aria-label': 'controlled' }}
+							onChange={handleAllowReviewersToEditChange}
+						/>
+					}
+					label={t('allowPastDatesForPip')}
+				/>
+			</Box>
+
 			<Box className='pd-setting-card-actions'>
 				<Box className='pd-setting-card-actions-left'></Box>
 				<Box className='pd-setting-card-actions-right'>

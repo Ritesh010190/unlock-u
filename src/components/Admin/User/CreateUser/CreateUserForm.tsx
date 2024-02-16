@@ -325,7 +325,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									label={
 										<Fragment>
 											<NameIcon />
-											{t('lastNameLabel')} {<i style={{ color: 'red' }}>*</i>}
+											{t('lastNameLabel')}
+											<i style={{ color: 'red' }}> *</i>
 										</Fragment>
 									}
 									placeholder={t('Last name')}

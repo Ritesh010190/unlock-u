@@ -444,16 +444,6 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				<PipRightsSettings
-					t={t}
-					loader={loader}
-					performancePlanSettingDetails={performancePlanSettingDetails}
-					setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
-					updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
-					resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
-					isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
-					setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
-				/>
 				<PipResolutionSettings
 					t={t}
 					loader={loader}
@@ -469,6 +459,16 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 					handleDeleteResolution={handleDeleteResolution}
 					handleStatusNameChangeClick={handleStatusNameChangeClick}
 					handleStatusChange={handleStatusChange}
+				/>
+				<PipRightsSettings
+					t={t}
+					loader={loader}
+					performancePlanSettingDetails={performancePlanSettingDetails}
+					setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
+					updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
+					resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
+					isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
+					setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
 				/>
 			</Box>
 			{twoFactorModalProps && twoFactorModalProps.open && (
