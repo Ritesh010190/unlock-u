@@ -532,7 +532,7 @@ export const ViewPip = (props: any) => {
 								)}
 							</Box>
 
-							<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
+							{/* <ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} /> */}
 						</Box>
 						<div ref={ref}>
 							<PipViewTabs

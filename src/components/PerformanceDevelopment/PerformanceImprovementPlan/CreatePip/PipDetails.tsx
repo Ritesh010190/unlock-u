@@ -404,20 +404,20 @@ export const PipDetails = (props: any) => {
 							{getRemainingCharacter(pipFormDetails?.title || '', 50)} {t('charactersRemaining')}
 						</Typography>
 					</Box>
-					<Box className='pip-input-field' id='pip_summary_container'>
+					{/* <Box className='pip-input-field' id='pip_summary_container'>
 						<TextField
 							id='pip_summary'
 							label={
 								<Fragment>
 									<DocumentIcon />
-									{t('summaryLabel')}
+									{t('roleExpectationsLabel')}
 									<i style={{ color: 'red' }}>*</i>
 								</Fragment>
 							}
 							className='helperText-bottom'
 							maxRows={3}
 							multiline
-							placeholder={t('explainReasonText')}
+							placeholder={t('acceptablePerformanceExpectedText')}
 							// inputProps={{ maxLength: 150 }}
 							InputLabelProps={{
 								shrink: true,
@@ -442,7 +442,7 @@ export const PipDetails = (props: any) => {
 								)
 							}
 						/>
-					</Box>
+					</Box> */}
 					<Box className='pip-input-field-two-col'>
 						<Box className='pip-input-field ' id='pip_time_frame_container'>
 							<Box className='helperText-bottom'>
