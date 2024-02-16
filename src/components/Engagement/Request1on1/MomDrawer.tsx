@@ -886,7 +886,7 @@ export const MomDrawer = (props: any) => {
 								<Box className='user-search'>
 									<TextField
 										className='search-text-field'
-										placeholder={t('searchPeople')}
+										placeholder={t('searchText')}
 										fullWidth
 										value={searchText}
 										onChange={handleSearchChange}

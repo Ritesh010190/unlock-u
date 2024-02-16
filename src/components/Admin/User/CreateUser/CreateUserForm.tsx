@@ -565,7 +565,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								/>
 								{(!isTrialVersion() || isEditForm === true) && (
 									<Box
-										className={`team-field-col2 ${
+										className={`field-col2 ${
 											formError[userDataFields.teamId] && formError[userDataFields.teamId]
 												? 'select-error helperText-bottom '
 												: ''
@@ -589,7 +589,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 													return true;
 												}
 											}}
-											placeHolder={t('assignTeam')}
+											placeHolder={t('searchText')}
 											isMulti={true}
 											noOptionsMessage={<NoSearchRecord />}
 											showNoOptions={emptyRecords.team === true}
@@ -608,7 +608,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											}}
 											closeMenuOnSelect={true}
 											labelTemplate={'teamAvatarLabel'}
-											selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
+											selectClassName={'select-search-dropdown select-search-team-dropdown'}
 											selectClassNamePrefix={'react-select'}
 											error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
 											helperText={
@@ -649,7 +649,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											}}
 											isMulti={true}
 											customFilter={() => {}}
-											placeHolder={t('searchReportingTo')}
+											placeHolder={t('searchText')}
 											noOptionsMessage={<NoSearchRecord />}
 											showNoOptions={emptyRecords.reportingTo === true}
 											fetchAsyncData={true}
@@ -657,7 +657,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											performSearch={searchReportingTo}
 											closeMenuOnSelect={true}
 											labelTemplate={'avatarLabel'}
-											selectClassName={'select-search-dropdown select-search-icon'}
+											selectClassName={'select-search-dropdown'}
 											selectClassNamePrefix={'react-select'}
 											error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 											helperText={
@@ -689,7 +689,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										}}
 										isMulti={true}
 										customFilter={() => {}}
-										placeHolder={t('searchReportingTo')}
+										placeHolder={t('searchText')}
 										noOptionsMessage={<NoSearchRecord />}
 										showNoOptions={emptyRecords.skipLevelManagerId === true}
 										fetchAsyncData={true}
@@ -697,7 +697,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										performSearch={searchReportingTo}
 										closeMenuOnSelect={true}
 										labelTemplate={'avatarLabel'}
-										selectClassName={'select-search-dropdown select-search-icon'}
+										selectClassName={'select-search-dropdown'}
 										selectClassNamePrefix={'react-select'}
 										//error={(formError[userDataFields.skipManager] && formError[userDataFields.skipManager]) || ''}
 										//helperText={(formError[userDataFields.skipManager] && formError[userDataFields.skipManager]) || ''}
@@ -762,8 +762,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									{t('buHead')}
 								</FormLabel>
 								<MultiSelect
-									key={'reportingTo'}
-									id='reporting-to-dropdown'
+									key={'business-unit-head'}
+									id='business-unit-head'
 									selectedOptions={getUserFieldData(userDataFields.businessUnitHeadId)}
 									optionsList={reportingToOptions}
 									onSelectOption={(value: any) => {
@@ -773,7 +773,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}}
 									isMulti={true}
 									customFilter={() => {}}
-									placeHolder={t('searchReportingTo')}
+									placeHolder={t('searchText')}
 									noOptionsMessage={<NoSearchRecord />}
 									showNoOptions={emptyRecords.businessUnitHeadId === true}
 									fetchAsyncData={true}
@@ -781,7 +781,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									performSearch={searchReportingTo}
 									closeMenuOnSelect={true}
 									labelTemplate={'avatarLabel'}
-									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassName={'select-search-dropdown'}
 									selectClassNamePrefix={'react-select'}
 									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
@@ -801,8 +801,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									{t('hrBp')}
 								</FormLabel>
 								<MultiSelect
-									key={'reportingTo'}
-									id='reporting-to-dropdown'
+									key={'hrBp'}
+									id='hr-bp'
 									selectedOptions={getUserFieldData(userDataFields.hrbpId)}
 									optionsList={reportingToOptions}
 									onSelectOption={(value: any) => {
@@ -812,7 +812,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}}
 									isMulti={true}
 									customFilter={() => {}}
-									placeHolder={t('searchReportingTo')}
+									placeHolder={t('searchText')}
 									noOptionsMessage={<NoSearchRecord />}
 									showNoOptions={emptyRecords.hrbpId === true}
 									fetchAsyncData={true}
@@ -820,7 +820,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									performSearch={searchReportingTo}
 									closeMenuOnSelect={true}
 									labelTemplate={'avatarLabel'}
-									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassName={'select-search-dropdown'}
 									selectClassNamePrefix={'react-select'}
 									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
@@ -838,8 +838,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									{t('hrBuddy')}
 								</FormLabel>
 								<MultiSelect
-									key={'reportingTo'}
-									id='reporting-to-dropdown'
+									key={'hrBuddy'}
+									id='hr-buddy'
 									selectedOptions={getUserFieldData(userDataFields.hrBuddyId)}
 									optionsList={reportingToOptions}
 									onSelectOption={(value: any) => {
@@ -849,7 +849,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}}
 									isMulti={true}
 									customFilter={() => {}}
-									placeHolder={t('searchReportingTo')}
+									placeHolder={t('searchText')}
 									noOptionsMessage={<NoSearchRecord />}
 									showNoOptions={emptyRecords.hrBuddyId === true}
 									fetchAsyncData={true}
@@ -857,7 +857,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									performSearch={searchReportingTo}
 									closeMenuOnSelect={true}
 									labelTemplate={'avatarLabel'}
-									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassName={'select-search-dropdown'}
 									selectClassNamePrefix={'react-select'}
 									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
@@ -878,7 +878,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								>
 									<FormLabel>
 										<ReportingToIcon />
-										{t('System Role')}
+										{t('roleLabel')}
 									</FormLabel>
 									<MultiSelect
 										key={'rolesIdDropdown'}

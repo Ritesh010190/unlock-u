@@ -110,7 +110,6 @@
 	"statusLabel": "Status",
 	"activeLabel": "Active",
 	"inactiveLabel": "Inactive",
-	"searchPeople": "Search",
 	"requestAccount": "Don't have an account? Request an UnlockOKR ID",
 	"notificationDeleteMessage": "You will not be able to retrieve this record. Are you sure you want to delete this notification?",
 	"notificationAllDeleteMessage": "This will delete All the Notifications and you will not be able to retrieve these records. Are you sure you want to delete?",
