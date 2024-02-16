@@ -23,7 +23,7 @@ import {
 	BorderCheckboxIcon,
 	CheckedIcon,
 } from '../../../../config/svg/formElementIcons';
-import { EditIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
@@ -286,226 +286,412 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			)}
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
 				<>
-					<Box className='drawer-form-fields-group'>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<TextField
-								id='firstName'
-								className='field-col2 helperText-bottom'
-								required
-								label={
-									<Fragment>
-										<NameIcon />
-										{t('firstNameLabel')}
-									</Fragment>
-								}
-								placeholder={t('firstNameLabel')}
-								value={getUserFieldData(userDataFields.firstName)}
-								name={t('firstNameLabel')}
-								error={(formError && formError[userDataFields.firstName]) || ''}
-								helperText={
-									formError &&
-									formError[userDataFields.firstName] && (
-										<>
-											<ErrorIcon /> {formError[userDataFields.firstName] || ''}
-										</>
-									)
-								}
-								onChange={(e) => {
-									handleChange(e, userDataFields.firstName);
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('firstNameLabel'), disableUnderline: true }}
-							/>
-							<TextField
-								id='lastName'
-								className='field-col2 helperText-bottom'
-								required
-								label={
-									<Fragment>
-										<NameIcon />
-										{t('lastNameLabel')}
-									</Fragment>
-								}
-								placeholder={t('lastNameLabel')}
-								value={getUserFieldData(userDataFields.lastName)}
-								name={t('lastNameLabel')}
-								onChange={(e) => {
-									handleChange(e, userDataFields.lastName);
-								}}
-								error={(formError && formError[userDataFields.lastName]) || ''}
-								helperText={
-									formError &&
-									formError[userDataFields.lastName] && (
-										<>
-											<ErrorIcon /> {formError[userDataFields.lastName] || ''}
-										</>
-									)
-								}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('lastNameLabel'), disableUnderline: true }}
-							/>
-						</Box>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<TextField
-								id='emailAddress'
-								className='field-col2 helperText-bottom'
-								required
-								label={
-									<Fragment>
-										<EmailIdIcon />
-										{t('emailAddressLabel')}
-									</Fragment>
-								}
-								placeholder={t('emailAddressPlaceholder')}
-								error={(formError && formError[userDataFields.emailId]) || ''}
-								// disabled={isEditForm === true}
-								disabled={isEditField === false && isEditForm}
-								helperText={
-									formError &&
-									formError[userDataFields.emailId] && (
-										<>
-											<ErrorIcon /> {formError[userDataFields.emailId] || ''}
-										</>
-									)
-								}
-								value={getUserFieldData(userDataFields.emailId)}
-								name={t('emailAddressLabel')}
-								onChange={(e) => {
-									setUserFieldData(userDataFields.emailId, e.target.value);
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									'aria-label': t('emailAddressPlaceholder'),
-									disableUnderline: true,
-									// endAdornment: <span className='edit-icon-in-label'><EditIcon /></span>,
-									endAdornment: (
-										<span>
-											{isEditForm ? (
-												<span className='edit-icon-in-label' onClick={handleEditField}>
-													{/* {<EditIcon />} */}
-													<OKRButton
-														className='user-edit-icon'
-														// handleClick={(e) => handleMenuClick(e, 'editUser', user)}
-														icon={<EditIcon />}
-														title={t('editUserDetailsText')}
+					<Box className='drawer-blue-bg-full'>
+						<Box className='drawer-form-fields-group'>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<TextField
+									id='firstName'
+									className='field-col2 helperText-bottom'
+									label={
+										<Fragment>
+											<NameIcon />
+											{t('firstNameLabel')}
+											<i style={{ color: 'red' }}> *</i>
+										</Fragment>
+									}
+									placeholder={t('First name')}
+									value={getUserFieldData(userDataFields.firstName)}
+									name={t('firstNameLabel')}
+									error={(formError && formError[userDataFields.firstName]) || ''}
+									helperText={
+										formError &&
+										formError[userDataFields.firstName] && (
+											<>
+												<ErrorIcon /> {formError[userDataFields.firstName] || ''}
+											</>
+										)
+									}
+									onChange={(e) => {
+										handleChange(e, userDataFields.firstName);
+									}}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{ 'aria-label': t('firstNameLabel'), disableUnderline: true }}
+								/>
+								<TextField
+									id='lastName'
+									className='field-col2 helperText-bottom'
+									label={
+										<Fragment>
+											<NameIcon />
+											{t('lastNameLabel')} {<i style={{ color: 'red' }}>*</i>}
+										</Fragment>
+									}
+									placeholder={t('Last name')}
+									value={getUserFieldData(userDataFields.lastName)}
+									name={t('lastNameLabel')}
+									onChange={(e) => {
+										handleChange(e, userDataFields.lastName);
+									}}
+									error={(formError && formError[userDataFields.lastName]) || ''}
+									helperText={
+										formError &&
+										formError[userDataFields.lastName] && (
+											<>
+												<ErrorIcon /> {formError[userDataFields.lastName] || ''}
+											</>
+										)
+									}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{ 'aria-label': t('lastNameLabel'), disableUnderline: true }}
+								/>
+							</Box>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<TextField
+									id='emailAddress'
+									className='field-col2 helperText-bottom'
+									label={
+										<Fragment>
+											<EmailIdIcon />
+											{t('emailAddressLabel')}
+											<i style={{ color: 'red' }}> *</i>
+										</Fragment>
+									}
+									placeholder={t('emailAddressPlaceholder')}
+									error={(formError && formError[userDataFields.emailId]) || ''}
+									// disabled={isEditForm === true}
+									disabled={isEditField === false && isEditForm}
+									helperText={
+										formError &&
+										formError[userDataFields.emailId] && (
+											<>
+												<ErrorIcon /> {formError[userDataFields.emailId] || ''}
+											</>
+										)
+									}
+									value={getUserFieldData(userDataFields.emailId)}
+									name={t('emailAddressLabel')}
+									onChange={(e) => {
+										setUserFieldData(userDataFields.emailId, e.target.value);
+									}}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{
+										'aria-label': t('emailAddressPlaceholder'),
+										disableUnderline: true,
+										// endAdornment: <span className='edit-icon-in-label'><EditIcon /></span>,
+										endAdornment: (
+											<span>
+												{isEditForm ? (
+													<span className='edit-icon-in-label' onClick={handleEditField}>
+														{/* {<EditIcon />} */}
+														<OKRButton
+															className='user-edit-icon'
+															// handleClick={(e) => handleMenuClick(e, 'editUser', user)}
+															icon={<EditIcon />}
+															title={t('editUserDetailsText')}
+														/>
+													</span>
+												) : (
+													<></>
+												)}
+											</span>
+										),
+									}}
+								/>
+								<Box className='field-col2'>
+									<Box className='drawer-form-fields-group'>
+										<Box className='drawer-input-field drawer-input-field-col2 drawer-input-field-col2-inner'>
+											<TextField
+												id='employeeID'
+												className='field-col2 helperText-bottom'
+												label={
+													<Fragment>
+														<EmployeeIDIcon />
+														{t('employeeIDLabel')}
+													</Fragment>
+												}
+												placeholder={t('userEmployeeIDPlaceholder')}
+												value={getUserFieldData(userDataFields.employeeCode)}
+												name={t('employeeIDLabel')}
+												onChange={(e) => {
+													setUserFieldData(userDataFields.employeeCode, e.target.value);
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+												InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
+												error={(formError && formError[userDataFields.employeeCode]) || ''}
+												helperText={
+													formError &&
+													formError[userDataFields.employeeCode] && (
+														<>
+															<ErrorIcon /> {formError[userDataFields.employeeCode] || ''}
+														</>
+													)
+												}
+											/>
+											<Box className='field-col2'>
+												<FormLabel>
+													<TeamsIcon />
+													{t('joiningDate')}
+													<i style={{ color: 'red' }}> *</i>
+												</FormLabel>
+												<Box className='range-selector-calender drawer-date-field'>
+													<ReactDateRangePicker
+														type={'joiningDate'}
+														startDateValue={null}
+														minimumDate={minDateValue}
+														maximumDate={maxDateValue}
+														handleDateSelection={(
+															range: any,
+															start: any,
+															end: any,
+															selectionType: any,
+															isCycleChanged: any
+														) => {
+															console.log(start, range);
+															range && setSelectedDateRange(range);
+															setUserFieldData(userDataFields.joiningDate, new Date(formatDate(start)));
+														}}
+														isDateRangeTextFieldVisible={true}
+														isOnlyDueDateVisible={false}
+														allCycleDetails={[]}
+														isCycleVisible={false}
+														isEndOfMonthVisible={false}
+														numberOfCalendars={Enums.ONE}
+														selectionType={'single'}
+														selectedDateRange={selectedDateRange}
+														setSelectedDateRange={(range: any) => {
+															console.log('setSelectedDateRange', range);
+															range && setSelectedDateRange(range);
+														}}
+														placeholderText={t('selectDateLabel')}
+														isDatePickerDisable={false}
 													/>
-												</span>
-											) : (
-												<></>
-											)}
-										</span>
-									),
-								}}
-							/>
-							<TextField
-								id='employeeID'
-								className='field-col2 helperText-bottom'
-								label={
-									<Fragment>
-										<EmployeeIDIcon />
-										{t('employeeIDLabel')}
-									</Fragment>
-								}
-								placeholder={t('userEmployeeIDPlaceholder')}
-								value={getUserFieldData(userDataFields.employeeCode)}
-								name={t('employeeIDLabel')}
-								onChange={(e) => {
-									setUserFieldData(userDataFields.employeeCode, e.target.value);
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{ 'aria-label': t('userEmployeeIDPlaceholder'), disableUnderline: true }}
-								error={(formError && formError[userDataFields.employeeCode]) || ''}
-								helperText={
-									formError &&
-									formError[userDataFields.employeeCode] && (
-										<>
-											<ErrorIcon /> {formError[userDataFields.employeeCode] || ''}
-										</>
-									)
-								}
-							/>
-						</Box>
-					</Box>
-					<Box className='drawer-form-fields-group'>
-						<Box className='field-head'>
-							<Typography variant='h4'>{t('assignJobMgrTeamLabel')}</Typography>
-						</Box>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<Autocomplete
-								freeSolo
-								className='field-col2 autocomplete-text helperText-bottom'
-								classes={{ popper: 'autocomplete-popper' }}
-								disableClearable
-								options={designationList}
-								value={getUserFieldData(userDataFields.designation)}
-								onChange={(e, newValue) => {
-									setUserFieldData(userDataFields.designation, newValue);
-								}}
-								renderInput={(params: any) => (
-									<TextField
-										{...params}
-										label={
-											<Fragment>
-												<JobTitleIcon />
-												{t('designationLabel')}
-											</Fragment>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<Box className='field-col2'>
+									<FormControlLabel
+										className='toggle-label'
+										control={
+											<Switch
+												name='isProbationPeriod'
+												checked={getUserFieldData(userDataFields.isProbationPeriod)}
+												onChange={(event: any) => {
+													setUserFieldData(userDataFields.isProbationPeriod, event.target.checked ? true : false);
+												}}
+											/>
 										}
-										onChange={(e) => {
-											handleDesignationThrottled(e);
-											setUserFieldData(userDataFields.designation, e.target.value);
-										}}
-										error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
-										helperText={
-											formError[userDataFields.designation] &&
-											formError[userDataFields.designation] && (
-												<>
-													<ErrorIcon />
-													{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
-												</>
-											)
-										}
-										placeholder={t('searchAddJobTitleText')}
-										InputLabelProps={{
-											shrink: true,
-										}}
+										label={t('isProbationPeriod')}
 									/>
+								</Box>
+								<Box className='field-col2'>
+									{!isEditForm && (
+										<Box className='invite-user-text'>
+											<Box className='invite-user-action'>
+												<FormControlLabel
+													control={
+														<Switch
+															name='inviteUser'
+															checked={getUserFieldData(userDataFields.isEmailSend)}
+															onChange={(e) => setUserFieldData(userDataFields.isEmailSend, e.target.checked)}
+														/>
+													}
+													label={t('inviteUser')}
+													className='toggle-label'
+												/>
+												<Typography className='short-des-text'>
+													{getUserFieldData(userDataFields.isEmailSend)
+														? t('enableInviteLabel')
+														: t('disableInviteLabel')}
+												</Typography>
+											</Box>
+										</Box>
+									)}
+								</Box>
+							</Box>
+						</Box>
+						<Box className='drawer-form-fields-group user-team-info-group'>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<Autocomplete
+									freeSolo
+									className='field-col2 autocomplete-text helperText-bottom'
+									classes={{ popper: 'autocomplete-popper' }}
+									disableClearable
+									options={designationList}
+									value={getUserFieldData(userDataFields.designation)}
+									onChange={(e, newValue) => {
+										setUserFieldData(userDataFields.designation, newValue);
+									}}
+									renderInput={(params: any) => (
+										<TextField
+											{...params}
+											label={
+												<Fragment>
+													<JobTitleIcon />
+													{t('designationLabel')}
+												</Fragment>
+											}
+											onChange={(e) => {
+												handleDesignationThrottled(e);
+												setUserFieldData(userDataFields.designation, e.target.value);
+											}}
+											error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+											helperText={
+												formError[userDataFields.designation] &&
+												formError[userDataFields.designation] && (
+													<>
+														<ErrorIcon />
+														{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+													</>
+												)
+											}
+											placeholder={t('searchAddJobTitleText')}
+											InputLabelProps={{
+												shrink: true,
+											}}
+										/>
+									)}
+								/>
+								{(!isTrialVersion() || isEditForm === true) && (
+									<Box
+										className={`team-field-col2 ${
+											formError[userDataFields.teamId] && formError[userDataFields.teamId]
+												? 'select-error helperText-bottom '
+												: ''
+										}`}
+									>
+										<FormLabel>
+											<TeamsIcon />
+											{t('teamsLabel')}
+											<span className='asterisk'>*</span>
+										</FormLabel>
+										<MultiSelect
+											key={'teamId'}
+											id='team-id-dropdown'
+											selectedOptions={getUserFieldData(userDataFields.teamId)}
+											optionsList={teamsOptions}
+											onSelectOption={(value: any) => {
+												setUserFieldData(userDataFields.teamId, value);
+											}}
+											customFilter={(option: any, searchText: any) => {
+												if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
+													return true;
+												}
+											}}
+											placeHolder={t('assignTeam')}
+											isMulti={true}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={emptyRecords.team === true}
+											fetchAsyncData={false}
+											isSingleSelection={false}
+											performSearch={(searchText: string) => {
+												if (searchText.length > 3) {
+													setEmptyRecords({ ...emptyRecords, team: true });
+												} else {
+													setEmptyRecords({ ...emptyRecords, team: false });
+												}
+												setFormError({ ...formError, teamId: '' });
+											}}
+											blurCalled={() => {
+												setEmptyRecords({ ...emptyRecords, team: false });
+											}}
+											closeMenuOnSelect={true}
+											labelTemplate={'teamAvatarLabel'}
+											selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
+											selectClassNamePrefix={'react-select'}
+											error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+											helperText={
+												formError[userDataFields.teamId] &&
+												formError[userDataFields.teamId] && (
+													<>
+														<ErrorIcon />
+														{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+													</>
+												)
+											}
+										/>
+									</Box>
 								)}
-							/>
-							{(!isTrialVersion() || isEditForm === true) && (
+							</Box>
+							<Box className={`drawer-input-field drawer-input-field-col2`}>
+								{(!isTrialVersion() || isEditForm === true) && (
+									<Box
+										className={`field-col2 ${
+											formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
+												? 'select-error helperText-bottom '
+												: ''
+										}`}
+									>
+										<FormLabel>
+											<ReportingToIcon />
+											{t('reportingToLabel')}
+										</FormLabel>
+										<MultiSelect
+											key={'reportingTo'}
+											id='reporting-to-dropdown'
+											selectedOptions={getUserFieldData(userDataFields.reportingTo)}
+											optionsList={reportingToOptions}
+											onSelectOption={(value: any) => {
+												setUserFieldData(userDataFields.reportingTo, value);
+												setReportingToOptions([]);
+												setEmptyRecords({ ...emptyRecords, reportingTo: false });
+											}}
+											isMulti={true}
+											customFilter={() => {}}
+											placeHolder={t('searchReportingTo')}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={emptyRecords.reportingTo === true}
+											fetchAsyncData={true}
+											isSingleSelection={true}
+											performSearch={searchReportingTo}
+											closeMenuOnSelect={true}
+											labelTemplate={'avatarLabel'}
+											selectClassName={'select-search-dropdown select-search-icon'}
+											selectClassNamePrefix={'react-select'}
+											error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+											helperText={
+												(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''
+											}
+										/>
+									</Box>
+								)}
 								<Box
 									className={`field-col2 ${
-										formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
+										formError[userDataFields.skipLevelManagerId] && formError[userDataFields.skipLevelManagerId]
 											? 'select-error helperText-bottom '
 											: ''
 									}`}
 								>
 									<FormLabel>
 										<ReportingToIcon />
-										{t('reportingToLabel')}
+										{t('skipManager')}
 									</FormLabel>
 									<MultiSelect
-										key={'reportingTo'}
-										id='reporting-to-dropdown'
-										selectedOptions={getUserFieldData(userDataFields.reportingTo)}
+										key={'skipManager'}
+										id='skip-level-manager'
+										selectedOptions={getUserFieldData(userDataFields.skipLevelManagerId)}
 										optionsList={reportingToOptions}
 										onSelectOption={(value: any) => {
-											setUserFieldData(userDataFields.reportingTo, value);
+											setUserFieldData(userDataFields.skipLevelManagerId, value);
 											setReportingToOptions([]);
-											setEmptyRecords({ ...emptyRecords, reportingTo: false });
+											setEmptyRecords({ ...emptyRecords, skipLevelManagerId: false });
 										}}
 										isMulti={true}
 										customFilter={() => {}}
 										placeHolder={t('searchReportingTo')}
 										noOptionsMessage={<NoSearchRecord />}
-										showNoOptions={emptyRecords.reportingTo === true}
+										showNoOptions={emptyRecords.skipLevelManagerId === true}
 										fetchAsyncData={true}
 										isSingleSelection={true}
 										performSearch={searchReportingTo}
@@ -513,127 +699,59 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										labelTemplate={'avatarLabel'}
 										selectClassName={'select-search-dropdown select-search-icon'}
 										selectClassNamePrefix={'react-select'}
-										error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
-										helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+										//error={(formError[userDataFields.skipManager] && formError[userDataFields.skipManager]) || ''}
+										//helperText={(formError[userDataFields.skipManager] && formError[userDataFields.skipManager]) || ''}
 									/>
 								</Box>
-							)}
+							</Box>
 						</Box>
+					</Box>
+					<Box className='drawer-form-fields-group department-fields-group'>
 						<Box className='drawer-input-field drawer-input-field-col2'>
-							{' '}
-							<Box
-								className={`field-col3 ${
-									formError[userDataFields.skipLevelManagerId] && formError[userDataFields.skipLevelManagerId]
-										? 'select-error helperText-bottom '
-										: ''
-								}`}
-							>
-								<FormLabel>
-									<ReportingToIcon />
-									{t('skipManager')}
-								</FormLabel>
-								<MultiSelect
-									key={'reportingTo'}
-									id='reporting-to-dropdown'
-									selectedOptions={getUserFieldData(userDataFields.skipLevelManagerId)}
-									optionsList={reportingToOptions}
-									onSelectOption={(value: any) => {
-										setUserFieldData(userDataFields.skipLevelManagerId, value);
-										setReportingToOptions([]);
-										setEmptyRecords({ ...emptyRecords, skipLevelManagerId: false });
+							<Box className='field-col2'>
+								<Autocomplete
+									freeSolo
+									className='autocomplete-text helperText-bottom'
+									classes={{ popper: 'autocomplete-popper' }}
+									disableClearable
+									options={departmentList}
+									value={getUserFieldData(userDataFields.department)}
+									onChange={(e, newValue) => {
+										setUserFieldData(userDataFields.department, newValue);
 									}}
-									isMulti={true}
-									customFilter={() => {}}
-									placeHolder={t('searchReportingTo')}
-									noOptionsMessage={<NoSearchRecord />}
-									showNoOptions={emptyRecords.skipLevelManagerId === true}
-									fetchAsyncData={true}
-									isSingleSelection={true}
-									performSearch={searchReportingTo}
-									closeMenuOnSelect={true}
-									labelTemplate={'avatarLabel'}
-									selectClassName={'select-search-dropdown select-search-icon'}
-									selectClassNamePrefix={'react-select'}
-									//error={(formError[userDataFields.skipManager] && formError[userDataFields.skipManager]) || ''}
-									//helperText={(formError[userDataFields.skipManager] && formError[userDataFields.skipManager]) || ''}
+									renderInput={(params: any) => (
+										<TextField
+											{...params}
+											label={
+												<Fragment>
+													<DepartmentIcon />
+													{t('departmentLabel')}
+												</Fragment>
+											}
+											onChange={(e) => {
+												handleDepartmentThrottled(e);
+												setUserFieldData(userDataFields.department, e.target.value);
+											}}
+											error={(formError[userDataFields.department] && formError[userDataFields.department]) || ''}
+											helperText={
+												formError[userDataFields.department] &&
+												formError[userDataFields.department] && (
+													<>
+														<ErrorIcon />
+														{(formError[userDataFields.department] && formError[userDataFields.department]) || ''}
+													</>
+												)
+											}
+											placeholder={t('departmentPlaceholdar')}
+											InputLabelProps={{
+												shrink: true,
+											}}
+										/>
+									)}
 								/>
 							</Box>
 							<Box
-								className={`field-col4 ${
-									formError[userDataFields.hrBuddyId] && formError[userDataFields.hrBuddyId]
-										? 'select-error helperText-bottom '
-										: ''
-								}`}
-							>
-								<FormLabel>
-									<ReportingToIcon />
-									{t('hrBuddy')}
-								</FormLabel>
-								<MultiSelect
-									key={'reportingTo'}
-									id='reporting-to-dropdown'
-									selectedOptions={getUserFieldData(userDataFields.hrBuddyId)}
-									optionsList={reportingToOptions}
-									onSelectOption={(value: any) => {
-										setUserFieldData(userDataFields.hrBuddyId, value);
-										setReportingToOptions([]);
-										setEmptyRecords({ ...emptyRecords, hrBuddyId: false });
-									}}
-									isMulti={true}
-									customFilter={() => {}}
-									placeHolder={t('searchReportingTo')}
-									noOptionsMessage={<NoSearchRecord />}
-									showNoOptions={emptyRecords.hrBuddyId === true}
-									fetchAsyncData={true}
-									isSingleSelection={true}
-									performSearch={searchReportingTo}
-									closeMenuOnSelect={true}
-									labelTemplate={'avatarLabel'}
-									selectClassName={'select-search-dropdown select-search-icon'}
-									selectClassNamePrefix={'react-select'}
-									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
-									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
-								/>
-							</Box>
-							<Box
-								className={`field-col5 ${
-									formError[userDataFields.hrbpId] && formError[userDataFields.hrbpId]
-										? 'select-error helperText-bottom '
-										: ''
-								}`}
-							>
-								<FormLabel>
-									<ReportingToIcon />
-									{t('hrBp')}
-								</FormLabel>
-								<MultiSelect
-									key={'reportingTo'}
-									id='reporting-to-dropdown'
-									selectedOptions={getUserFieldData(userDataFields.hrbpId)}
-									optionsList={reportingToOptions}
-									onSelectOption={(value: any) => {
-										setUserFieldData(userDataFields.hrbpId, value);
-										setReportingToOptions([]);
-										setEmptyRecords({ ...emptyRecords, hrbpId: false });
-									}}
-									isMulti={true}
-									customFilter={() => {}}
-									placeHolder={t('searchReportingTo')}
-									noOptionsMessage={<NoSearchRecord />}
-									showNoOptions={emptyRecords.hrbpId === true}
-									fetchAsyncData={true}
-									isSingleSelection={true}
-									performSearch={searchReportingTo}
-									closeMenuOnSelect={true}
-									labelTemplate={'avatarLabel'}
-									selectClassName={'select-search-dropdown select-search-icon'}
-									selectClassNamePrefix={'react-select'}
-									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
-									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
-								/>
-							</Box>
-							<Box
-								className={`field-col6 ${
+								className={`field-col2 ${
 									formError[userDataFields.businessUnitHeadId] && formError[userDataFields.businessUnitHeadId]
 										? 'select-error helperText-bottom '
 										: ''
@@ -670,50 +788,135 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								/>
 							</Box>
 						</Box>
-						<Box className='range-selector-calender'>
-							<ReactDateRangePicker
-								type={'joiningDate'}
-								startDateValue={null}
-								minimumDate={minDateValue}
-								maximumDate={maxDateValue}
-								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									console.log(start, range)
-									range && setSelectedDateRange(range);
-									setUserFieldData(userDataFields.joiningDate, new Date(formatDate(start)));
-								}}
-								isDateRangeTextFieldVisible={true}
-								isOnlyDueDateVisible={false}
-								allCycleDetails={[]}
-								isCycleVisible={false}
-								isEndOfMonthVisible={false}
-								numberOfCalendars={Enums.ONE}
-								selectionType={'single'}
-								selectedDateRange={selectedDateRange}
-								setSelectedDateRange={(range:any) => {
-									console.log('setSelectedDateRange', range)
-									range && setSelectedDateRange(range);
-								}}
-								placeholderText={t('selectedDate')}
-								isDatePickerDisable={false}
-							/>
-						</Box>
-
-						<Box className='show-rating-field'>
-							<FormControlLabel
-								className='show-rating-switch-btn'
-								control={
-									<Switch
-										name='isProbationPeriod'
-										checked={getUserFieldData(userDataFields.isProbationPeriod)}
-										onChange={(event: any) => {
-											setUserFieldData(userDataFields.isProbationPeriod, event.target.checked ? true : false);
-										}}
-									/>
-								}
-								label={t('isProbationPeriod')}
-							/>
-						</Box>
 						<Box className='drawer-input-field drawer-input-field-col2'>
+							<Box
+								className={`field-col2 ${
+									formError[userDataFields.hrbpId] && formError[userDataFields.hrbpId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('hrBp')}
+								</FormLabel>
+								<MultiSelect
+									key={'reportingTo'}
+									id='reporting-to-dropdown'
+									selectedOptions={getUserFieldData(userDataFields.hrbpId)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.hrbpId, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, hrbpId: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={t('searchReportingTo')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.hrbpId === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassNamePrefix={'react-select'}
+									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+								/>
+							</Box>
+							<Box
+								className={`field-col2 ${
+									formError[userDataFields.hrBuddyId] && formError[userDataFields.hrBuddyId]
+										? 'select-error helperText-bottom '
+										: ''
+								}`}
+							>
+								<FormLabel>
+									<ReportingToIcon />
+									{t('hrBuddy')}
+								</FormLabel>
+								<MultiSelect
+									key={'reportingTo'}
+									id='reporting-to-dropdown'
+									selectedOptions={getUserFieldData(userDataFields.hrBuddyId)}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData(userDataFields.hrBuddyId, value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, hrBuddyId: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={t('searchReportingTo')}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.hrBuddyId === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassNamePrefix={'react-select'}
+									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+								/>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='drawer-form-fields-group assign-role-fields-group'>
+						<Box className='assign-role-field-divider'></Box>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							{(!isTrialVersion() || isEditForm === true) && (
+								<Box
+									className={`field-col2  ${
+										formError[userDataFields.roleId] && formError[userDataFields.roleId]
+											? 'select-error helperText-bottom '
+											: ''
+									}`}
+								>
+									<FormLabel>
+										<ReportingToIcon />
+										{t('System Role')}
+									</FormLabel>
+									<MultiSelect
+										key={'rolesIdDropdown'}
+										id='roles-id-dropdown'
+										selectedOptions={getUserFieldData(userDataFields.roleId)}
+										optionsList={rolesOptions}
+										onSelectOption={(value: any) => {
+											setUserFieldData(userDataFields.roleId, value);
+										}}
+										customFilter={(option: any, searchText: any) => {
+											if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+												return true;
+											}
+										}}
+										placeHolder={t('assignRoleLabel')}
+										noOptionsMessage={<NoSearchRecord />}
+										showNoOptions={emptyRecords.roleId === true}
+										fetchAsyncData={false}
+										isSingleSelection={false}
+										performSearch={() => {}}
+										closeMenuOnSelect={true}
+										labelTemplate={'onlyLabel'}
+										isMulti={false}
+										selectClassName={`user-role-dropdown`}
+										selectClassNamePrefix={'user-role'}
+										disableSearch={true}
+										error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+										helperText={
+											formError[userDataFields.roleId] &&
+											formError[userDataFields.roleId] && (
+												<>
+													<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+												</>
+											)
+										}
+									/>
+								</Box>
+							)}
 							<Box className='field-col2 '>
 								<Autocomplete
 									freeSolo
@@ -783,184 +986,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									<></>
 								)}
 							</Box>
-							<Box className='field-col2 '>
-								<Autocomplete
-									freeSolo
-									className='autocomplete-text helperText-bottom'
-									classes={{ popper: 'autocomplete-popper' }}
-									disableClearable
-									options={departmentList}
-									value={getUserFieldData(userDataFields.department)}
-									onChange={(e, newValue) => {
-										setUserFieldData(userDataFields.department, newValue);
-									}}
-									renderInput={(params: any) => (
-										<TextField
-											{...params}
-											label={
-												<Fragment>
-													<DepartmentIcon />
-													{t('departmentLabel')}
-												</Fragment>
-											}
-											onChange={(e) => {
-												handleDepartmentThrottled(e);
-												setUserFieldData(userDataFields.department, e.target.value);
-											}}
-											error={(formError[userDataFields.department] && formError[userDataFields.department]) || ''}
-											helperText={
-												formError[userDataFields.department] &&
-												formError[userDataFields.department] && (
-													<>
-														<ErrorIcon />
-														{(formError[userDataFields.department] && formError[userDataFields.department]) || ''}
-													</>
-												)
-											}
-											placeholder={t('departmentPlaceholdar')}
-											InputLabelProps={{
-												shrink: true,
-											}}
-										/>
-									)}
-								/>
-							</Box>
 						</Box>
-						{(!isTrialVersion() || isEditForm === true) && (
-							<Box className={`drawer-input-field drawer-input-field-col2`}>
-								<Box
-									className={`team-field-col2 ${
-										formError[userDataFields.teamId] && formError[userDataFields.teamId]
-											? 'select-error helperText-bottom '
-											: ''
-									}`}
-								>
-									<FormLabel>
-										<TeamsIcon />
-										{t('teamsLabel')}
-										<span className='asterisk'>*</span>
-									</FormLabel>
-									<MultiSelect
-										key={'teamId'}
-										id='team-id-dropdown'
-										selectedOptions={getUserFieldData(userDataFields.teamId)}
-										optionsList={teamsOptions}
-										onSelectOption={(value: any) => {
-											setUserFieldData(userDataFields.teamId, value);
-										}}
-										customFilter={(option: any, searchText: any) => {
-											if (searchText.length >= 3 && option.label.toLowerCase().includes(searchText.toLowerCase())) {
-												return true;
-											}
-										}}
-										placeHolder={t('assignTeam')}
-										isMulti={true}
-										noOptionsMessage={<NoSearchRecord />}
-										showNoOptions={emptyRecords.team === true}
-										fetchAsyncData={false}
-										isSingleSelection={false}
-										performSearch={(searchText: string) => {
-											if (searchText.length > 3) {
-												setEmptyRecords({ ...emptyRecords, team: true });
-											} else {
-												setEmptyRecords({ ...emptyRecords, team: false });
-											}
-											setFormError({ ...formError, teamId: '' });
-										}}
-										blurCalled={() => {
-											setEmptyRecords({ ...emptyRecords, team: false });
-										}}
-										closeMenuOnSelect={true}
-										labelTemplate={'teamAvatarLabel'}
-										selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
-										selectClassNamePrefix={'react-select'}
-										error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-										helperText={
-											formError[userDataFields.teamId] &&
-											formError[userDataFields.teamId] && (
-												<>
-													<ErrorIcon />
-													{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
-												</>
-											)
-										}
-									/>
-								</Box>
-							</Box>
-						)}
 					</Box>
-					{(!isTrialVersion() || isEditForm === true) && (
-						<Box className='drawer-form-fields-group'>
-							<Box className='field-head'>
-								<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
-							</Box>
-							<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
-								<Box
-									className={`field-col1  ${
-										formError[userDataFields.roleId] && formError[userDataFields.roleId]
-											? 'select-error helperText-bottom '
-											: ''
-									}`}
-								>
-									<MultiSelect
-										key={'rolesIdDropdown'}
-										id='roles-id-dropdown'
-										selectedOptions={getUserFieldData(userDataFields.roleId)}
-										optionsList={rolesOptions}
-										onSelectOption={(value: any) => {
-											setUserFieldData(userDataFields.roleId, value);
-										}}
-										customFilter={(option: any, searchText: any) => {
-											if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-												return true;
-											}
-										}}
-										placeHolder={t('assignRoleLabel')}
-										noOptionsMessage={<NoSearchRecord />}
-										showNoOptions={emptyRecords.roleId === true}
-										fetchAsyncData={false}
-										isSingleSelection={false}
-										performSearch={() => {}}
-										closeMenuOnSelect={true}
-										labelTemplate={'onlyLabel'}
-										isMulti={false}
-										selectClassName={`user-role-dropdown`}
-										selectClassNamePrefix={'user-role'}
-										disableSearch={true}
-										error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
-										helperText={
-											formError[userDataFields.roleId] &&
-											formError[userDataFields.roleId] && (
-												<>
-													<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
-												</>
-											)
-										}
-									/>
-								</Box>
-							</Box>
-						</Box>
-					)}
-					{!isEditForm && (
-						<Box className='note-text invite-user-text'>
-							<Box className='invite-user-action'>
-								<FormControlLabel
-									control={
-										<Switch
-											name='inviteUser'
-											checked={getUserFieldData(userDataFields.isEmailSend)}
-											onChange={(e) => setUserFieldData(userDataFields.isEmailSend, e.target.checked)}
-										/>
-									}
-									label={t('inviteUser')}
-									className='toggle-label'
-								/>
-								<Typography className='short-des-text'>
-									{getUserFieldData(userDataFields.isEmailSend) ? t('enableInviteLabel') : t('disableInviteLabel')}
-								</Typography>
-							</Box>
-						</Box>
-					)}
 				</>
 			</form>
 		</Fragment>

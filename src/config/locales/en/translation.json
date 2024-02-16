@@ -704,7 +704,9 @@
 	"bulkEmailUpdateLabel": "Bulk Email Update",
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
-	"userEmployeeIDPlaceholder": "xxxxx (Optional)",
+	"userEmployeeIDPlaceholder": "xxxx",
+	"joiningDateLabel":"Joining Date",
+	"selectDateLabel":"-- Select Date --",
 	"managePermissionsLabel": "Manage Permissions",
 	"managePermissionsHelpText": "Manage specific Permissions for this User",
 	"assignJobMgrTeamLabel": "Assign a designation, manager & team",
@@ -1905,7 +1907,7 @@
 	"noFeedbackGivenOrReviewed":"No feedbacks given or reviewed by you, to link",
 	"linkToFeedback":"Link to Feedback",
 	"pipEmailSettingsLabel":"Email content configuration on PIP creation (Email for Nominee)",
-	"rightsSettingsLabel":"Rights settings",
+	"otherSettingsLabel":"Other settings",
 	"pipResolutionSettingsLabel":"Resolution settings",
 	"resolutionName":"Resolution Name",
 	"addResolution":"Add Resolution",
@@ -1948,6 +1950,9 @@
 	"buHead":"BU Head",
 	"hrBuddy":"HR buddy",
 	"hrBp":"HR BP",
-	"joiningDate": "Joining Date"
-
+	"joiningDate": "Joining Date",
+	"isProbationPeriod":"Is user serving probation period?",
+	"pipTitlePrefilled":"PIP title prefilled",
+	"allowEditOfPrefilledValue":"Allow edit of prefilled value",
+	"allowPastDatesForPip":"Allow past dates for PIP duration and reviews"
 }
