@@ -11,7 +11,7 @@ import {
 import { UploadDocuments } from '../../Common/UploadDocuments';
 import { MultiSelect } from '../../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../Admin/CommonComponent/NoSearchRecord';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { checkPipNomineeExist, getPIPNomineeSearch } from '../../../../action/performanceImprovementPlan';
 import { Enums } from '../../../../config/enums';
 import { getRemainingCharacter, getUserDetails } from '../../../../config/utils';
@@ -23,6 +23,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import { getOkrMasterData } from '../../../../action/myGoal';
 
 export const PipDetails = (props: any) => {
 	const {
@@ -51,10 +52,6 @@ export const PipDetails = (props: any) => {
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const moment = extendMoment(Moment);
-	const minDateValue = new Date();
-	minDateValue.setMonth(minDateValue.getMonth() - 120);
-	const maxDateValue = new Date();
-	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
@@ -70,6 +67,28 @@ export const PipDetails = (props: any) => {
 		isCancel: false,
 	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	const minDateValue = new Date(); //set minDateValue based on admin condition
+	minDateValue.setMonth(
+		minDateValue.getMonth() -
+			(okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPastDateAllowedForPIP ? 120 : 0)
+	);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+
+	const pipTitlePrefilledText =
+		okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled
+			? okrMasterData?.performanceImprovementPlanPermission?.pipTitlePrefilledText
+			: '';
+
+	const isPIPTitlePrefilledDisabled =
+		okrMasterData &&
+		okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled &&
+		!okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilledEditable;
+
+	useEffect(() => {
+		dispatch(getOkrMasterData());
+	}, []);
 
 	useEffect(() => {
 		if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
@@ -77,12 +96,14 @@ export const PipDetails = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [pipFormType]);
+
 	useEffect(() => {
 		if (isExtendTimeFrameClicked) {
 			scrollTo('pip_time_frame_container');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isExtendTimeFrameClicked]);
+
 	useEffect(() => {
 		if (
 			pipFormDetails?.performanceImprovementPlanReviewDates &&
@@ -376,7 +397,10 @@ export const PipDetails = (props: any) => {
 							maxRows={3}
 							multiline
 							placeholder={t('enterTitleText')}
-							inputProps={{ maxLength: 50 }}
+							inputProps={{
+								maxLength: 50,
+								readOnly: isPIPTitlePrefilledDisabled,
+							}}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -385,7 +409,7 @@ export const PipDetails = (props: any) => {
 								disableUnderline: true,
 							}}
 							name={'title'}
-							value={pipFormDetails?.title || ''}
+							value={pipFormDetails?.title || pipTitlePrefilledText}
 							onChange={(event: any) => {
 								const { value, name } = event?.target || {};
 								updatePipFormDetails(name, value || '');
