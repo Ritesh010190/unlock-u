@@ -1552,7 +1552,7 @@ export const Request1on1 = (props: any) => {
 											<Box className='user-search'>
 												<TextField
 													className='search-text-field'
-													placeholder={t('searchPeople')}
+													placeholder={t('searchText')}
 													fullWidth
 													value={searchValue}
 													onChange={(e) => handleChange(e)}

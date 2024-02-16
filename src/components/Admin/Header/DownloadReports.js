@@ -377,7 +377,7 @@ export default function DownloadReports(props) {
 			const r = await dispatch(
 				fetchDownloadFeedbackReport(
 					`EmployeeId=` +
-						(userDetail.roleId === 1 ? 0 : userDetail.employeeId) +
+						(type === 1 ? userDetail.employeeId : 0) +
 						`&StartDate=` +
 						(type === 1 ? formatDate(feedBackReportStartDate) : formatDate(orgFeedBackReportStartDate)) +
 						`&EndDate=` +
@@ -405,7 +405,7 @@ export default function DownloadReports(props) {
 			const r = await dispatch(
 				fetchDownloadPipReport(
 					`EmployeeId=` +
-						(userDetail.roleId === 1 ? 0 : userDetail.employeeId) +
+					(type === 1 ? userDetail.employeeId : 0) +
 						`&StartDate=` +
 						(type === 1 ? formatDate(feedBackReportStartDate) : formatDate(orgFeedBackReportStartDate)) +
 						`&EndDate=` +

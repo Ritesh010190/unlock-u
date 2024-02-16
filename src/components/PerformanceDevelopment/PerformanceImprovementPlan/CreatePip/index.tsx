@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from '@material-ui/core';
+import { Accordion, AccordionDetails, AccordionSummary, Box, FormLabel, Typography } from '@material-ui/core';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { PipDetails } from './PipDetails';
 import LinearLoader from '../../../Common/Loader';
@@ -151,6 +151,18 @@ export const CreatePip = (props: any) => {
 					</Box>
 				</AccordionDetails>
 			</Accordion>
+			<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
+				<FormLabel>{t('Improvement Goals')}</FormLabel>
+				<Box className='helperText-bottom'>
+					<CkEditor
+						placeHolderText={t(
+							'Define concrete goals that address the areas of concern and agree on milestone to meet the goals'
+						)}
+						showEmoticons={true}
+						value={pipFormDetails?.areaOfImprovements || ''}
+					/>
+				</Box>
+			</Box>
 			<Box className='pip-form-action'>
 				<Box>
 					{/* <OKRButton

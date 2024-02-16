@@ -112,7 +112,7 @@ body {
 		}
 	}
 	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] {
-		padding: 12px 16px;
+		padding: 10px 16px;
 	}
 	.MuiInputBase-root,
 	.MuiInputBase-input,
@@ -620,7 +620,7 @@ body {
 		background: $color-bg-form;
 		padding: 0 60px;
 		//padding-top: 40px;
-		margin-bottom: 14px;
+		margin-bottom: 30px;
 		.drawer-input-field {
 			padding-left: 0;
 			padding-right: 0;
@@ -630,7 +630,7 @@ body {
 		}
 		.drawer-form-fields-group {
 			border-color: $color-expanded-tiles;
-			padding-top: 14px;
+			padding-top: 30px;
 		}
 	}
 	.MuiFormLabel-root,

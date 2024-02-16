@@ -530,6 +530,20 @@
 								&.department-fields-group {
 									border-top: 1.4px solid transparent;
 								}
+								&.assign-role-fields-group {
+									padding-top: 0;
+									border-top: none;
+									.assign-role-field-divider {
+										margin: 0 60px 30px;
+										border-top: 1.4px solid $color-hover;
+									}
+								}
+							}
+							.drawer-date-field {
+								.form-control {
+									width: 100%;
+									padding: 10px 16px;
+								}
 							}
 						}
 					}
