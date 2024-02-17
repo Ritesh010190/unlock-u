@@ -23,7 +23,7 @@ import {
 	BorderCheckboxIcon,
 	CheckedIcon,
 } from '../../../../config/svg/formElementIcons';
-import { CalendarIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, EditIcon, HeadIcon, SkipLevelManager } from '../../../../config/svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
@@ -35,7 +35,7 @@ import { USER_ROLE_ID } from '../../../../config/users';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../../../../styles/pages/admin/users.scss';
 import { getLocalStorageItem } from '../../../../services/StorageService';
-import { DepartmentIcon, PerformanceIcon } from '../../../../config/svg/CommonSvg';
+import { DepartmentIcon, DesignationIcon, PerformanceIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
 import { performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
@@ -438,7 +438,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											/>
 											<Box className='field-col2'>
 												<FormLabel>
-													<TeamsIcon />
+													<CalendarIcon />
 													{t('joiningDate')}
 													<i style={{ color: 'red' }}> *</i>
 												</FormLabel>
@@ -539,7 +539,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											{...params}
 											label={
 												<Fragment>
-													<JobTitleIcon />
+													<DesignationIcon />
 													{t('designationLabel')}
 												</Fragment>
 											}
@@ -675,7 +675,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}`}
 								>
 									<FormLabel>
-										<ReportingToIcon />
+										<SkipLevelManager />
 										{t('skipManager')}
 									</FormLabel>
 									<MultiSelect
@@ -759,7 +759,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								}`}
 							>
 								<FormLabel>
-									<ReportingToIcon />
+									<HeadIcon />
 									{t('buHead')}
 								</FormLabel>
 								<MultiSelect
