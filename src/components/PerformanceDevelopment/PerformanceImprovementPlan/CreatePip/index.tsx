@@ -97,18 +97,18 @@ export const CreatePip = (props: any) => {
 					<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
 						<Box className='helperText-bottom'>
 							<CkEditor
-								placeHolderText={t('areaOfImprovementPlaceholder')}
+								placeHolderText={t('areaOfConcernPlaceholder')}
 								showEmoticons={true}
-								value={pipFormDetails?.areaOfImprovements || ''}
+								value={pipFormDetails?.areasOfConcern || ''}
 								handleEditorChange={(value: string) => {
-									if (pipFormDetails?.areaOfImprovements !== value) {
-										updatePipFormDetails('areaOfImprovements', value || '');
+									if (pipFormDetails?.areasOfConcern !== value) {
+										updatePipFormDetails('areasOfConcern', value || '');
 									}
 								}}
 							/>
-							{pipFormDetails?.areaOfImprovementsError ? (
+							{pipFormDetails?.areasOfConcernError ? (
 								<Typography className='error-field'>
-									<ErrorIcon /> {pipFormDetails?.areaOfImprovementsError}
+									<ErrorIcon /> {pipFormDetails?.areasOfConcernError}
 								</Typography>
 							) : (
 								<></>
@@ -151,16 +151,54 @@ export const CreatePip = (props: any) => {
 					</Box>
 				</AccordionDetails>
 			</Accordion>
-			<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
-				<FormLabel>{t('Improvement Goals')}</FormLabel>
+			<Box className='pip-improvements-area' id='pip_role_expectations_container'>
+				<FormLabel>
+					{t('roleExpectationsLabel')}
+					<i style={{ color: 'red' }}>*</i>
+				</FormLabel>
 				<Box className='helperText-bottom'>
 					<CkEditor
-						placeHolderText={t(
-							'Define concrete goals that address the areas of concern and agree on milestone to meet the goals'
-						)}
+						placeHolderText={t('acceptablePerformanceExpectedText')}
 						showEmoticons={true}
-						value={pipFormDetails?.areaOfImprovements || ''}
+						value={pipFormDetails?.roleExpectations || ''}
+						handleEditorChange={(value: string) => {
+							if (pipFormDetails?.roleExpectations !== value) {
+								updatePipFormDetails('roleExpectations', value || '');
+							}
+						}}
 					/>
+					{pipFormDetails?.roleExpectationsError ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {pipFormDetails?.roleExpectationsError}
+						</Typography>
+					) : (
+						<></>
+					)}
+				</Box>
+			</Box>
+			<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
+				<FormLabel>
+					{t('improvementGoalsLabel')}
+					<i style={{ color: 'red' }}>*</i>
+				</FormLabel>
+				<Box className='helperText-bottom'>
+					<CkEditor
+						placeHolderText={t('improvementGoalsWaterMarks')}
+						showEmoticons={true}
+						value={pipFormDetails?.improvementGoals || ''}
+						handleEditorChange={(value: string) => {
+							if (pipFormDetails?.improvementGoals !== value) {
+								updatePipFormDetails('improvementGoals', value || '');
+							}
+						}}
+					/>
+					{pipFormDetails?.improvementGoalsError ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {pipFormDetails?.improvementGoalsError}
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			<Box className='pip-form-action'>
