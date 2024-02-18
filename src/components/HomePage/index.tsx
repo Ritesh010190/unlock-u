@@ -418,7 +418,7 @@ const Home: React.FC<any> = (props: any) => {
 												isAssessment={false}
 												type={'feedBackRequest'}
 												bgColor={'white-color'}
-												handleCardClick={() => {} /*handleCardClick*/}
+												handleCardClick={handleCardClick}
 												customClassName={
 													widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
 													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
@@ -439,7 +439,7 @@ const Home: React.FC<any> = (props: any) => {
 												isAssessment={false}
 												type={'requestOneOnOne'}
 												bgColor={'white-color'}
-												handleCardClick={() => {} /*handleCardClick*/}
+												handleCardClick={handleCardClick}
 												customClassName={
 													widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
 													widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
