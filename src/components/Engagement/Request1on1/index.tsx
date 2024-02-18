@@ -71,6 +71,7 @@ import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../../config/utils';
 import { getAllGlobalTask } from '../../../action/globalTask';
 import MeetingNotesDownload from './MeetingNotesDownload';
+import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
 
 export const Request1on1 = (props: any) => {
 	const { tabSelected } = props;
@@ -149,11 +150,13 @@ export const Request1on1 = (props: any) => {
 	const ref4 = useRef<any>(null);
 
 	const [momDrawer, setMomDrawer] = useState<boolean>(false);
-
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
 		if (!oneOnOneList) {
 			getOneOnOneRefreshed();
+		}
+		if (!meetingDefaultSettings) {
+			getOneOnOneSettings();
 		}
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1351,6 +1354,23 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 
+	const [meetingDefaultSettings, setMeetingDefaultSettings] = useState<any>(null);
+	const getOneOnOneSettings = async () => {
+		setLoader(true);
+		const response: any = await dispatch(getFeedbackOneToOneSetting(''));
+		if (response && response.data.status === 200) {
+			setMeetingDefaultSettings(response.data?.entity);
+		} else {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages}`, {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+			setLoader(false);
+		}
+	};
 	return (
 		<>
 			{loader && (

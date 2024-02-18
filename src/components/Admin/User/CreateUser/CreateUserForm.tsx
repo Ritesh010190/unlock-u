@@ -455,7 +455,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 															selectionType: any,
 															isCycleChanged: any
 														) => {
-															console.log(start, range);
 															range && setSelectedDateRange(range);
 															setUserFieldData(userDataFields.joiningDate, new Date(formatDate(start)));
 														}}
@@ -468,7 +467,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 														selectionType={'single'}
 														selectedDateRange={selectedDateRange}
 														setSelectedDateRange={(range: any) => {
-															console.log('setSelectedDateRange', range);
 															range && setSelectedDateRange(range);
 														}}
 														placeholderText={t('selectDateLabel')}
