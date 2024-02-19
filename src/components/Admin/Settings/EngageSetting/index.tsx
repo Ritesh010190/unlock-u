@@ -11,7 +11,7 @@ import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { Enums } from '../../../../config/enums';
 import LinearLoader from '../../../Common/Loader';
 import { getUserDetails } from '../../../../config/utils';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {
 	getFeedbackOneToOneSetting,
 	saveFeedbackOneToOneSetting,
@@ -46,11 +46,21 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	});
-
+	const { oneToOneSettings } = useSelector((state: any) => state?.adminPerformanceDevelopmentReducer);
 	useEffect(() => {
 		props.getParentOrganization();
-		getOneOnOneSettings();
+		if (!oneToOneSettings) {
+			dispatch(getFeedbackOneToOneSetting());
+		}
 	}, []);
+
+	useEffect(() => {
+		if (oneToOneSettings) {
+			setOneToOneFormData(oneToOneSettings);
+			setMeetingDefaultSettings(oneToOneSettings);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [oneToOneSettings]);
 
 	useEffect(() => {
 		if (!cycleMasterData.length || !props.checkinMasterData.length) {
@@ -179,7 +189,8 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		const response: any = await dispatch(saveFeedbackOneToOneSetting(orgData));
 		if (response && response.data.status === 200) {
 			setShowLoader(false);
-			setOneToOneFormData({...orgData});
+			setOneToOneFormData({ ...orgData });
+			dispatch(getFeedbackOneToOneSetting());
 			showApiMsgs(t('engageSettingsUpdatedSuccess'), 'success');
 		} else {
 			const responseAPI = response.data.messageList;
@@ -190,28 +201,12 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const getOneOnOneSettings = async () => {
-		setShowLoader(true);
-		const response: any = await dispatch(getFeedbackOneToOneSetting(''));
-		if (response && response.data.status === 200) {
-			setOneToOneFormData(response.data?.entity);
-			setMeetingDefaultSettings(response.data?.entity);
-		} else {
-			const responseAPI = response.data.messageList;
-			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
-			showApiMsgs(`${messages}`, 'error');
-			setShowLoader(false);
-		}
-	};
-	const setOneToOneFormData = (data:any) => {
+	const setOneToOneFormData = (data: any) => {
 		setIsOneToOneAgendaRequired(data?.isOneToOneAgendaRequired);
 		setSelectedMeetingNotesTakenByOption(
-			data?.meetingNotesTakenBy
-				? [{ ...meetingsNotesTakenBy[data?.meetingNotesTakenBy - 1] }]
-				: []
+			data?.meetingNotesTakenBy ? [{ ...meetingsNotesTakenBy[data?.meetingNotesTakenBy - 1] }] : []
 		);
-	}
+	};
 	const handleOneToOneSettingReset = async () => {
 		setOneToOneFormData(meetingDefaultSettings);
 	};
