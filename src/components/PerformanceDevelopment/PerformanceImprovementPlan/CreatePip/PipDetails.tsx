@@ -24,6 +24,7 @@ import AlertDialog from '../../../Common/Dialog';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { getOkrMasterData } from '../../../../action/myGoal';
+import { DueDateIcon } from '../../../../config/svg/CommonSvg';
 
 export const PipDetails = (props: any) => {
 	const {
@@ -441,7 +442,7 @@ export const PipDetails = (props: any) => {
 							className='helperText-bottom'
 							maxRows={3}
 							multiline
-							placeholder={t('acceptablePerformanceExpectedText')}
+							placeholder={t('roleExpectationsPlaceholder')}
 							// inputProps={{ maxLength: 150 }}
 							InputLabelProps={{
 								shrink: true,
@@ -586,7 +587,7 @@ export const PipDetails = (props: any) => {
 
 					<Box className='pip-input-field review-dates-field'>
 						<FormLabel id='pip-review-dates' component='legend'>
-							<CalendarIcon />
+							<DueDateIcon />
 							{t('reviewDates')}
 							<i style={{ color: 'red' }}>*</i>
 						</FormLabel>

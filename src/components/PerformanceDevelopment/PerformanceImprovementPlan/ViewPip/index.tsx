@@ -364,6 +364,7 @@ export const ViewPip = (props: any) => {
 							pipDetails?.performanceImprovementPlanStatusId === Enums.TWO) ? (
 							<PopperMenu
 								className={'user-menu-btn'}
+								popperClassName={'alignment-popper-menu popper-menu-list performance-dev-popper-menu'}
 								anchorEl={anchorEl}
 								handleClose={handleClose}
 								includeKebabMenu={true}

@@ -1271,8 +1271,8 @@
 	"requested1on1withyou":"Requested 1-on-1 with you",
 	"titleLabel":"Title",
 	"agendaLabel":"Agenda",
-	"writeAgendaLabel":"Write Agenda",
-	"writeNotes":"Write Notes",
+	"writeAgendaLabel":"Write agenda",
+	"writeNotes":"Write notes",
 	"privateNotes":"Private Notes",
 	"requested1on1withYou":"Requested 1-on-1 with you",
 	"youRequested1on1":"You Requested 1-on-1",
@@ -1832,7 +1832,7 @@
 	"summaryLabel":"Summary",
 	"roleExpectationsLabel":"Role expectations",
 	"enterTitleText":"Enter the title",
-	"acceptablePerformanceExpectedText":"What is the acceptable performance expected from the team member?",
+	"roleExpectationsPlaceholder":"What is the acceptable performance expected from the team member?",
 	"uploadDocuments":"Upload Documents",
 	"uploadText":"Drag & Drop to Upload, or",
 	"reviewDates":"Review Dates",
@@ -1890,6 +1890,7 @@
 	"noRecordPip":"No records match the selected criteria. You may want to try any other criteria to view data.",
 	"pipNoTitleAdded": "(No title added)",
 	"pipNoTimeframeSet":"(No timeline set)",
+	"areaOfConcern":"Area of concern",
 	"areaOfConcernPlaceholder":"In what areas of performance has the team member not met the expectation and what are the root causes of the issues?",
 	"writeFinalComment":"Write a final comment",
 	"role&PermissionLabel": "Roles & Permissions",
@@ -1958,5 +1959,6 @@
 	"allowPastDatesForPip":"Allow past dates for PIP duration and reviews",
 	"improvementGoalsLabel":"Improvement Goals",
 	"improvementGoalsWaterMarks":"Define concrete goals that address the areas of concern and agree on milestone to meet the goals",
-	"areaOfConcernLabel":"Areas of Concern"
+	"areaOfConcernLabel":"Areas of Concern",
+	"objectiveAndExpectations":"Objectives & Expectations"
 }

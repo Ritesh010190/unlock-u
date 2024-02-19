@@ -12,7 +12,6 @@ import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-	EmailIdIcon,
 	EmployeeIDIcon,
 	ErrorIcon,
 	JobTitleIcon,
@@ -22,8 +21,15 @@ import {
 	RolePermissionIcon,
 	BorderCheckboxIcon,
 	CheckedIcon,
+	HeadIcon,
+	SkipLevelManager,
+	EmailIcon,
+	HrBpIcon,
+	HrBuddyIcon,
+	RoleIcon,
+	JobLevelIcon,
 } from '../../../../config/svg/formElementIcons';
-import { CalendarIcon, EditIcon, HeadIcon, SkipLevelManager } from '../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
@@ -356,7 +362,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									className='field-col2 helperText-bottom'
 									label={
 										<Fragment>
-											<EmailIdIcon />
+											<EmailIcon />
 											{t('emailAddressLabel')}
 											<i style={{ color: 'red' }}> *</i>
 										</Fragment>
@@ -798,7 +804,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								}`}
 							>
 								<FormLabel>
-									<ReportingToIcon />
+									<HrBpIcon />
 									{t('hrBp')}
 								</FormLabel>
 								<MultiSelect
@@ -835,7 +841,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								}`}
 							>
 								<FormLabel>
-									<ReportingToIcon />
+									<HrBuddyIcon />
 									{t('hrBuddy')}
 								</FormLabel>
 								<MultiSelect
@@ -878,7 +884,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}`}
 								>
 									<FormLabel>
-										<ReportingToIcon />
+										<RoleIcon />
 										{t('roleLabel')}
 									</FormLabel>
 									<MultiSelect
@@ -903,8 +909,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										closeMenuOnSelect={true}
 										labelTemplate={'onlyLabel'}
 										isMulti={false}
-										selectClassName={`user-role-dropdown`}
-										selectClassNamePrefix={'user-role'}
+										selectClassName={`dropdown-default-wrapper`}
+										selectClassNamePrefix={'dropdown-default'}
 										disableSearch={true}
 										error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
 										helperText={
@@ -934,7 +940,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											{...params}
 											label={
 												<Fragment>
-													<PerformanceIcon />
+													<JobLevelIcon />
 													{t('performReviewRole')}
 												</Fragment>
 											}
