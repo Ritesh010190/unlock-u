@@ -1,7 +1,7 @@
 /** users section props */
 
 import { USER_ROLE_ID } from '../../../config/users';
-import { checkForSpace, isValidEmail } from '../../../config/utils';
+import { checkForSpace, formatFeedbackDate, isValidEmail } from '../../../config/utils';
 
 export const userDataFields = {
 	firstName: 'firstName',
@@ -17,6 +17,12 @@ export const userDataFields = {
 	isExcludeFromCurrentPerformanceCycle: 'isExcludeFromCurrentPerformanceCycle',
 	department: 'department',
 	performanceRoleId: 'performanceRoleId',
+	skipLevelManagerId: 'skipLevelManagerId',
+	businessUnitHeadId: 'businessUnitHeadId',
+	hrBuddyId: 'hrBuddyId',
+	hrbpId: 'hrbpId',
+	joiningDate: 'joiningDate',
+	isProbationPeriod: 'isProbationPeriod',
 };
 
 export interface UserDataProps {
@@ -34,6 +40,12 @@ export interface UserDataProps {
 	isExcludeFromCurrentPerformanceCycle?: false;
 	department: string;
 	performanceRoleId: number;
+	skipLevelManagerId: number;
+	businessUnitHeadId: number;
+	hrBuddyId: number;
+	hrbpId: number;
+	joiningDate: string | null;
+	isProbationPeriod: boolean;
 }
 
 /** users section default values */
@@ -49,8 +61,14 @@ export const defaultUserData: UserDataProps = {
 	isEmailSend: false,
 	performanceRoleName: '',
 	isExcludeFromCurrentPerformanceCycle: false,
-	department:'',
-	performanceRoleId:0,
+	department: '',
+	performanceRoleId: 0,
+	skipLevelManagerId: 0,
+	businessUnitHeadId: 0,
+	hrBuddyId: 0,
+	hrbpId: 0,
+	joiningDate: null,
+	isProbationPeriod: false,
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId', 'performanceRoleName'];
@@ -116,11 +134,30 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.performanceRoleId = payload.performanceRoleId || '';
 	createUserPayload.isExcludeFromCurrentPerformanceCycle = payload.isExcludeFromCurrentPerformanceCycle || false;
 	createUserPayload.department = payload.department;
+	createUserPayload.skipLevelManagerId = 0;
+	createUserPayload.businessUnitHeadId = 0;
+	createUserPayload.hrBuddyId = 0;
+	createUserPayload.hrbpId = 0;
+	createUserPayload.joiningDate = formatFeedbackDate(payload.joiningDate);
+	createUserPayload.isProbationPeriod = payload.isProbationPeriod;
+
 	if (payload.roleId && payload.roleId.length > 0) {
 		createUserPayload.roleId = payload.roleId[0].value;
 	}
 	if (payload.reportingTo && payload.reportingTo.length > 0) {
 		createUserPayload.reportingTo = payload.reportingTo[0].value;
+	}
+	if (payload.skipLevelManagerId && payload.skipLevelManagerId.length > 0) {
+		createUserPayload.skipLevelManagerId = payload.skipLevelManagerId[0].value;
+	}
+	if (payload.businessUnitHeadId && payload.businessUnitHeadId.length > 0) {
+		createUserPayload.businessUnitHeadId = payload.businessUnitHeadId[0].value;
+	}
+	if (payload.hrBuddyId && payload.hrBuddyId.length > 0) {
+		createUserPayload.hrBuddyId = payload.hrBuddyId[0].value;
+	}
+	if (payload.hrbpId && payload.hrbpId.length > 0) {
+		createUserPayload.hrbpId = payload.hrbpId[0].value;
 	}
 	if (payload.teamId && payload.teamId.length > 0) {
 		createUserPayload.teamId = payload.teamId.map((teamData: any) => {
@@ -149,8 +186,8 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.performanceRoleName = userData.performanceRoleName || '';
 	formDefaultData.isExcludeFromCurrentPerformanceCycle = userData.isExcludeFromCurrentPerformanceCycle || false;
 	formDefaultData.department = userData.department;
+	formDefaultData.isProbationPeriod = userData.isProbationPeriod;
 	if (userData.reportingManagerResponse.reportingManagerId) {
-		//test
 		formDefaultData.reportingTo = [
 			{
 				label: userData.reportingManagerResponse.firstName + ' ' + userData.reportingManagerResponse.lastName,
@@ -161,6 +198,19 @@ export const prepareEditUserFormData = (userData: any) => {
 		];
 	} else {
 		formDefaultData.reportingTo = 0;
+	}
+	
+	if (userData.businessUnitHeadResponse.businessUnitHeadId) {
+		formDefaultData.businessUnitHeadId = [
+			{
+				label: userData.businessUnitHeadResponse.firstName + ' ' + userData.businessUnitHeadResponse.lastName,
+				value: userData.businessUnitHeadResponse.businessUnitHeadId,
+				imagePath: userData.businessUnitHeadResponse.imagePath,
+				secondaryText: userData.businessUnitHeadResponse.designation,
+			},
+		];
+	} else {
+		formDefaultData.businessUnitHeadId = 0;
 	}
 	formDefaultData.teamId = userData.employeeTeamResponses.map((employeeTeam: any) => {
 		return {

@@ -56,7 +56,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 					<Tab label={t('bulkEmailUpdateLabel')} value={2} {...a11yProps(2)} />
 				</Tabs>
 			)}
-			<Box className='drawer-tabs-panel'>
+			<Box className={`drawer-tabs-panel ${selectedAddNewUserTab === 0 ? 'add-user-tab-panel' : ''}`}>
 				{selectedAddNewUserTab === 0 && (
 					<CreateUserForm
 						{...props}

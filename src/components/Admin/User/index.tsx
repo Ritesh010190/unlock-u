@@ -630,7 +630,7 @@ export const User: React.FC<any> = (props) => {
 						<TextField
 							className='search-text-field'
 							id='user-src-field'
-							placeholder={t('searchPeople')}
+							placeholder={t('searchText')}
 							fullWidth
 							value={searchValue}
 							onChange={(e) => handleChange(e)}

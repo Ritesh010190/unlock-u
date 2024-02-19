@@ -231,7 +231,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 									<TextField
 										className='search-text-field'
 										id='user-src-field'
-										placeholder={t('searchPeople')}
+										placeholder={t('searchText')}
 										fullWidth
 										value={searchValue}
 										InputProps={{

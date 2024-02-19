@@ -10,13 +10,23 @@ import { CheckInsIcon } from '../../../../config/svg/MyGoalSvg';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 import { Enums } from '../../../../config/enums';
 import LinearLoader from '../../../Common/Loader';
+import { getUserDetails } from '../../../../config/utils';
+import { useDispatch } from 'react-redux';
+import {
+	getFeedbackOneToOneSetting,
+	saveFeedbackOneToOneSetting,
+} from '../../../../action/adminPerformanceDevelopment';
 
 export const EngageSetting: React.FC<any> = (props: any) => {
 	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation, getCheckinMasterData } =
 		props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-
+	const meetingsNotesTakenBy: any[] = [
+		{ id: 1, label: 'Initiator only' },
+		{ id: 2, label: 'Both participants' },
+	];
+	const loggedInUserDetail = getUserDetails();
 	const [showLoader, setShowLoader] = useState(false);
 	const [checkinVisiblityList, setCheckinVisiblityList] = useState([]);
 	const [selectedCheckinVisiblityOption, setSelectedCheckinVisiblityOption] = useState<any>({});
@@ -25,6 +35,12 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 	const [orgOriginalData, setOrgOriginalData] = useState<any>({});
 	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false);
 	const [formEdited, setFormEdited] = useState<boolean>(false);
+	const [isOneToOneAgendaRequired, setIsOneToOneAgendaRequired] = useState<boolean>(true);
+	const [selectedMeetingNotesTakenByOption, setSelectedMeetingNotesTakenByOption] = useState<any>([
+		{ ...meetingsNotesTakenBy[0] },
+	]);
+	const [meetingDefaultSettings, setMeetingDefaultSettings] = useState<any>({});
+	const dispatch = useDispatch();
 	const [cadenceDaysError, setCadenceDaysError] = useState<any>({
 		error: '',
 		helperText: '',
@@ -33,6 +49,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		props.getParentOrganization();
+		getOneOnOneSettings();
 	}, []);
 
 	useEffect(() => {
@@ -152,6 +169,52 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		setOrganisationDetails(orgOriginalData);
 	};
 
+	const handleOneOnOneSettingsSave = async () => {
+		setShowLoader(true);
+		let orgData = {
+			isOneToOneAgendaRequired: isOneToOneAgendaRequired,
+			meetingNotesTakenBy: selectedMeetingNotesTakenByOption.length > 0 ? selectedMeetingNotesTakenByOption[0]?.id : 1,
+		};
+
+		const response: any = await dispatch(saveFeedbackOneToOneSetting(orgData));
+		if (response && response.data.status === 200) {
+			setShowLoader(false);
+			setOneToOneFormData({...orgData});
+			showApiMsgs(t('engageSettingsUpdatedSuccess'), 'success');
+		} else {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages}`, 'error');
+			setShowLoader(false);
+		}
+	};
+
+	const getOneOnOneSettings = async () => {
+		setShowLoader(true);
+		const response: any = await dispatch(getFeedbackOneToOneSetting(''));
+		if (response && response.data.status === 200) {
+			setOneToOneFormData(response.data?.entity);
+			setMeetingDefaultSettings(response.data?.entity);
+		} else {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages}`, 'error');
+			setShowLoader(false);
+		}
+	};
+	const setOneToOneFormData = (data:any) => {
+		setIsOneToOneAgendaRequired(data?.isOneToOneAgendaRequired);
+		setSelectedMeetingNotesTakenByOption(
+			data?.meetingNotesTakenBy
+				? [{ ...meetingsNotesTakenBy[data?.meetingNotesTakenBy - 1] }]
+				: []
+		);
+	}
+	const handleOneToOneSettingReset = async () => {
+		setOneToOneFormData(meetingDefaultSettings);
+	};
 	return (
 		<>
 			{showLoader && (
@@ -295,6 +358,93 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 						<Box className='so-setting-card-actions-right'>
 							<OKRButton className='btn-link' handleClick={handleEngageSettingReset} text={t('cancelBtn')} />
 							<OKRButton className='btn-primary' handleClick={handleEngageSettingsSave} text={t('saveBtn')} />
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+			<Box className='align-settings'>
+				<Box className='admin-tabpanel-inner'>
+					<Box className='admin-tabpanel-head'>
+						<Box className='admin-tabpanel-head-left'>
+							<Typography variant='h2'>{t('engageSettingsLabel')}</Typography>
+						</Box>
+						<Box className='admin-tabpanel-head-right'></Box>
+					</Box>
+					<Box className='engage-setting-card full-rectangular-card'>
+						<Box className='so-setting-head'>
+							<Box>
+								<Typography variant='h4' className='font-weight-normal'>
+									{t('Meetings')}
+								</Typography>
+							</Box>
+						</Box>
+						<Box className='so-setting-card-row'>
+							<Box className='so-setting-card-col'>
+								<Box className='settings-fields'>
+									<Box className='settings-fields-col'>
+										<FormLabel>
+											<CheckInsIcon />
+											{t('Agenda Mandatory')}
+										</FormLabel>
+										<Box className='engage-setting-switch'>
+											<FormControlLabel
+												control={
+													<Switch
+														id='isChangeCheckInVisibilty'
+														name='isChangeCheckInVisibilty'
+														checked={Boolean(isOneToOneAgendaRequired)}
+														onChange={(e: any) => {
+															const { checked } = e.target;
+															setIsOneToOneAgendaRequired(checked);
+														}}
+														inputProps={{ 'aria-label': 'controlled' }}
+													/>
+												}
+												label={t('checkinsVisibilitySwitch')}
+												labelPlacement='end'
+											/>
+										</Box>
+									</Box>
+									<Box className='settings-fields-col'>
+										<FormLabel>
+											<CheckInsIcon />
+											{t('checkinVisibilitySetting')}
+										</FormLabel>
+										<MultiSelect
+											key={'checkInVisibility'}
+											id='checkInVisibility'
+											selectedOptions={selectedMeetingNotesTakenByOption}
+											optionsList={meetingsNotesTakenBy}
+											onSelectOption={(value: any) => {
+												setSelectedMeetingNotesTakenByOption(value);
+											}}
+											customFilter={(option: any, searchText: any) => {
+												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+													return true;
+												}
+											}}
+											placeHolder={t('timeFramePlaceholdar')}
+											noOptionsMessage={<NoSearchRecord />}
+											fetchAsyncData={false}
+											isSingleSelection={false}
+											performSearch={() => {}}
+											closeMenuOnSelect={true}
+											labelTemplate={'onlyLabel'}
+											isMulti={false}
+											selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
+											selectClassNamePrefix={'dropdown-default'}
+											disableSearch={true}
+										/>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='so-setting-card-actions'>
+						<Box className='so-setting-card-actions-left'></Box>
+						<Box className='so-setting-card-actions-right'>
+							<OKRButton className='btn-link' handleClick={handleOneToOneSettingReset} text={t('cancelBtn')} />
+							<OKRButton className='btn-primary' handleClick={handleOneOnOneSettingsSave} text={t('saveBtn')} />
 						</Box>
 					</Box>
 				</Box>

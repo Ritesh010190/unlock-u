@@ -397,7 +397,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 					onChange={_handleOnChange}
 					onSearch={handleInputThrottled}
 					onInputChange={_handleInputChange}
-					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
+					placeholder={placeHolderText ? placeHolderText : t('searchText')}
 					linkObjectiveData={linkObjectiveData}
 					showTeamsUsersOnly={showTeamsUsersOnly}
 					linkSelectedOwner={linkSelectedOwner}
