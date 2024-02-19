@@ -45,6 +45,7 @@ export const CreatePip = (props: any) => {
 	const { t } = useTranslation();
 	const [createPipTab, setCreatePipTab] = useState<any>(Enums.ONE);
 	const handleTabChange = (event: any, newValue: number) => {
+		scrollTo('pip_review_dates_field_container');
 		setCreatePipTab(newValue);
 	};
 	function a11yProps(index: number) {
