@@ -87,6 +87,8 @@ import {
 	deleteSettingCheckInAPI,
 	checkinAlreadyAdded,
 	downloadFileApi,
+	fetchUpdatedFeedbackReportAPI,
+	fetchPipReportAPI
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1319,5 +1321,17 @@ export const dragDisabled = (payload) => ({
 export const downloadFile = (data) => {
 	return () => {
 		return downloadFileApi(data);
+	};
+};
+/* download report*/
+
+export const fetchDownloadFeedbackReport = (data) => {
+	return () => {
+		return fetchUpdatedFeedbackReportAPI(data);
+	};
+};
+export const fetchDownloadPipReport = (data) => {
+	return () => {
+		return fetchPipReportAPI(data);
 	};
 };

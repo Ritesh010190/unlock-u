@@ -55,8 +55,7 @@ export const UserAssessmentHeader = (props: any) => {
 	const handleClick = (e: any) => {
 		if (
 			selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
-			selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
-			selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId
+			selfAssessmentVisibilityData?.finalRatingAssessment?.isPerformanceCycleDone
 		) {
 			setShowTeamAssessment(5);
 			setActiveTile(5);
@@ -199,16 +198,16 @@ export const UserAssessmentHeader = (props: any) => {
 								<Box
 									className={`assessment-box  ${activeTile === 2 && 'active'} ${
 										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
-										(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
-											selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
+										selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
+										selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0
 											? 'enable-box'
 											: ''
 									}`}
 									onClick={() => {
 										if (
 											selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
-											(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
-												selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
+											selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
+											selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0
 										) {
 											showManagerRating();
 										}
@@ -363,7 +362,6 @@ export const UserAssessmentHeader = (props: any) => {
 									activeTile === 5 && 'active'
 								} ${
 									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
-									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
 									selfAssessmentVisibilityData?.finalRatingAssessment?.isPerformanceCycleDone &&
 									'enable-box'
 								}`}

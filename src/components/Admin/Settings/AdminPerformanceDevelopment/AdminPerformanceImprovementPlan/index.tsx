@@ -32,6 +32,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const [isPerformancePlanStatusUpdated, setIsPerformancePlanStatusUpdated] = useState<boolean>(false);
 	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [isPipTitlePrefilledTextError, setIsPipTitlePrefilledTextError] = useState<boolean>(false);
 	const [modalFeedbackProps, setModalFeedbackProps] = useState<any>({
 		open: false,
 		details: null,
@@ -87,6 +88,10 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 										...entity,
 										allowReviewersToEditPIPHistory: entity?.allowReviewersToEditPIP || false,
 										isPIPVisibleToRMHistory: entity?.isPIPVisibleToRM || false,
+										isPIPTitlePrefilledHistory: entity?.isPIPTitlePrefilled || false,
+										pipTitlePrefilledTextHistory: entity?.pipTitlePrefilledText || '',
+										isPIPTitlePrefilledEditableHistory: entity?.isPIPTitlePrefilledEditable || false,
+										isPastDateAllowedForPIPHistory: entity?.isPastDateAllowedForPIP || false,
 								  }
 								: null;
 							setPerformancePlanSettingDetails(settingDetails);
@@ -130,31 +135,50 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 		try {
 			const requestParams = performancePlanSettingDetails ? { ...performancePlanSettingDetails } : null;
 			if (requestParams) {
-				setLoader(true);
 				delete requestParams.allowReviewersToEditPIPHistory;
 				delete requestParams.isPIPVisibleToRMHistory;
-				const response: any = await dispatch(updatePerformancePlanSetting(requestParams));
-				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					showMsg('success', messages || `Performance improvement plan rights settings updated successfully.`);
-					const settingDetails = requestParams
-						? {
-								...requestParams,
-								allowReviewersToEditPIPHistory: requestParams?.allowReviewersToEditPIP || false,
-								isPIPVisibleToRMHistory: requestParams?.isPIPVisibleToRM || false,
-						  }
-						: null;
-					setPerformancePlanSettingDetails(settingDetails);
-					setIsPerformancePlanStatusUpdated(false);
-					setLoader(false);
+				delete requestParams.isPIPTitlePrefilledHistory;
+				delete requestParams.pipTitlePrefilledTextHistory;
+				delete requestParams.isPIPTitlePrefilledEditableHistory;
+				delete requestParams.isPastDateAllowedForPIPHistory;
+				requestParams.pipTitlePrefilledText = requestParams.isPIPTitlePrefilled
+					? requestParams.pipTitlePrefilledText
+					: '';
+				requestParams.isPIPTitlePrefilledEditable = requestParams.isPIPTitlePrefilled
+					? requestParams.isPIPTitlePrefilledEditable
+					: false;
+				if (requestParams.isPIPTitlePrefilled && requestParams.pipTitlePrefilledText === '') {
+					setIsPipTitlePrefilledTextError(true);
 				} else {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					showMsg('error', messages || `Some error occurred`);
-					setLoader(false);
+					setLoader(true);
+					setIsPipTitlePrefilledTextError(false);
+					const response: any = await dispatch(updatePerformancePlanSetting(requestParams));
+					if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('success', messages || `Performance improvement plan rights settings updated successfully.`);
+						const settingDetails = requestParams
+							? {
+									...requestParams,
+									allowReviewersToEditPIPHistory: requestParams?.allowReviewersToEditPIP || false,
+									isPIPVisibleToRMHistory: requestParams?.isPIPVisibleToRM || false,
+									isPIPTitlePrefilledHistory: requestParams?.isPIPTitlePrefilled || false,
+									pipTitlePrefilledTextHistory: requestParams?.pipTitlePrefilledText || '',
+									isPIPTitlePrefilledEditableHistory: requestParams?.isPIPTitlePrefilledEditable || false,
+									isPastDateAllowedForPIPHistory: requestParams?.isPastDateAllowedForPIP || false,
+							  }
+							: null;
+						setPerformancePlanSettingDetails(settingDetails);
+						setIsPerformancePlanStatusUpdated(false);
+						setLoader(false);
+					} else {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('error', messages || `Some error occurred`);
+						setLoader(false);
+					}
 				}
 			}
 		} catch (error) {
@@ -169,6 +193,10 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						...performancePlanSettingDetails,
 						allowReviewersToEditPIP: performancePlanSettingDetails?.allowReviewersToEditPIPHistory || false,
 						isPIPVisibleToRM: performancePlanSettingDetails?.isPIPVisibleToRMHistory || false,
+						isPIPTitlePrefilled: performancePlanSettingDetails?.isPIPTitlePrefilledHistory || false,
+						pipTitlePrefilledText: performancePlanSettingDetails?.pipTitlePrefilledTextHistory || '',
+						isPIPTitlePrefilledEditable: performancePlanSettingDetails?.isPIPTitlePrefilledEditableHistory || false,
+						isPastDateAllowedForPIP: performancePlanSettingDetails?.isPastDateAllowedForPIP || false,
 				  }
 				: null;
 			setPerformancePlanSettingDetails(settingDetails);
@@ -444,16 +472,6 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				<PipRightsSettings
-					t={t}
-					loader={loader}
-					performancePlanSettingDetails={performancePlanSettingDetails}
-					setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
-					updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
-					resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
-					isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
-					setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
-				/>
 				<PipResolutionSettings
 					t={t}
 					loader={loader}
@@ -469,6 +487,18 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 					handleDeleteResolution={handleDeleteResolution}
 					handleStatusNameChangeClick={handleStatusNameChangeClick}
 					handleStatusChange={handleStatusChange}
+				/>
+				<PipRightsSettings
+					t={t}
+					loader={loader}
+					isPipTitlePrefilledTextError={isPipTitlePrefilledTextError}
+					setIsPipTitlePrefilledTextError={setIsPipTitlePrefilledTextError}
+					setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
+					performancePlanSettingDetails={performancePlanSettingDetails}
+					updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
+					resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
+					isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
+					setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
 				/>
 			</Box>
 			{twoFactorModalProps && twoFactorModalProps.open && (

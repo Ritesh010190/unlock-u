@@ -475,7 +475,11 @@
 
 	&#reporting-to-dropdown,
 	&#team-id-dropdown,
-	&#change-reporting {
+	&#change-reporting,
+	&#skip-level-manager,
+	&#business-unit-head,
+	&#hr-bp,
+	&#hr-buddy {
 		.react-select__indicators {
 			display: none;
 		}
@@ -484,6 +488,66 @@
 		.search-user-img {
 			img {
 				@include border-radius(168px);
+			}
+		}
+	}
+}
+.main-drawer-panel {
+	.drawer-area {
+		.drawer-content {
+			.drawer-inner-content {
+				.drawer-tabs-panel {
+					&.add-user-tab-panel {
+						padding-top: 0;
+						.drawer-form-fields {
+							.drawer-blue-bg-full {
+								padding-top: 30px;
+								padding-bottom: 0;
+								margin-bottom: 0;
+								.drawer-form-fields-group {
+									padding-top: 0;
+									.drawer-input-field {
+										&.drawer-input-field-col2-inner {
+											padding-bottom: 0;
+										}
+										.invite-user-text {
+											.invite-user-action {
+												.short-des-text {
+													margin-left: 35px;
+												}
+											}
+										}
+										.MuiSwitch-root + .MuiFormControlLabel-label {
+											margin-left: 10px;
+										}
+									}
+									&.user-team-info-group {
+										padding-top: 30px;
+									}
+								}
+							}
+							.drawer-form-fields-group {
+								&.department-fields-group {
+									border-top: 1.4px solid transparent;
+								}
+								&.assign-role-fields-group {
+									padding-top: 0;
+									border-top: none;
+									.assign-role-field-divider {
+										margin: 0 60px 30px;
+										border-top: 1.4px solid $color-hover;
+									}
+								}
+							}
+							.drawer-date-field {
+								.form-control {
+									width: 100%;
+									padding: 10px 16px;
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	}

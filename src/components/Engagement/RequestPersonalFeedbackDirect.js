@@ -115,7 +115,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 					sortOrder: sort,
 					searchName: search,
 					pageIndex: pgIndex + 1,
-					pageSize: pageSize || Enums.TEN ,
+					pageSize: pageSize || Enums.TEN,
 				};
 				// `employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
 				dispatch(askDetailsPersonalFeedback(requestPayload))
@@ -224,7 +224,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 							sort: sortFeedback,
 							search: searchFeedback,
 							pgIndex: 0,
-							pageSize: Enums.MAX_USER_SIZE
+							pageSize: Enums.MAX_USER_SIZE,
 						});
 					} else {
 						enqueueSnackbar(`${t('requestCancelForFail')}`, {
@@ -301,9 +301,9 @@ const RequestPersonalFeedbackDirect = (props) => {
 							<Box className='search-btn'>
 								<InputBase
 									className={searchFeedback.trim() ? 'Mui-focused' : ''}
-									placeholder={`${t('searchPeople')}…`}
+									placeholder={`${t('searchText')}…`}
 									value={searchFeedback}
-									inputProps={{ 'aria-label': t('searchPeople') }}
+									inputProps={{ 'aria-label': t('searchText') }}
 									onChange={(e) => handleChange(e)}
 									onKeyDown={(e) => searchClicked(e)}
 									id={'request-pf-src-field'}

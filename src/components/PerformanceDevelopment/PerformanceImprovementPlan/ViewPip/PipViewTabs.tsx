@@ -347,11 +347,24 @@ export const PipViewTabs = (props: any) => {
 									</Typography>
 								</AccordionSummary>
 								<AccordionDetails>
-									<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
+									<Box className='pip-improvements-area' id='pip_role_expectations_container'>
+										<Typography className='font-weight-normal' variant='h4'>
+											{t('roleExpectationsLabel')}
+										</Typography>
 										<Box className='long-text'>
-											<Typography
-												dangerouslySetInnerHTML={{ __html: pipDetails?.areaOfImprovements || '' }}
-											></Typography>
+											<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.roleExpectations || '' }}></Typography>
+										</Box>
+										<Typography className='font-weight-normal' variant='h4'>
+											{t('areaOfConcernLabel')}
+										</Typography>
+										<Box className='long-text'>
+											<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.areasOfConcern || '' }}></Typography>
+										</Box>
+										<Typography className='font-weight-normal' variant='h4'>
+											{t('improvementGoalsLabel')}
+										</Typography>
+										<Box className='long-text'>
+											<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.improvementGoals || '' }}></Typography>
 										</Box>
 									</Box>
 								</AccordionDetails>
