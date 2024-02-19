@@ -35,7 +35,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (fromCreateImport) {
-			setMainTabSelected(1);
+			setMainTabSelected(0);
 		}
 	}, [fromCreateImport]);
 
