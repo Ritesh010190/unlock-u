@@ -553,10 +553,10 @@ body {
 		.team-field-col2 {
 			min-width: calc(50% - 10px);
 		}
+		&.role-desc-input-field {
+			margin-top: -25px;
+		}
 		.desc-btn-link {
-			position: absolute;
-			top: -48px;
-			z-index: 1;
 			svg {
 				width: 12px;
 				height: 12px;

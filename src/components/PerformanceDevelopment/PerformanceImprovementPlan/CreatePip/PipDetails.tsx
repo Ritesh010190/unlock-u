@@ -11,7 +11,7 @@ import {
 import { UploadDocuments } from '../../Common/UploadDocuments';
 import { MultiSelect } from '../../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../Admin/CommonComponent/NoSearchRecord';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { checkPipNomineeExist, getPIPNomineeSearch } from '../../../../action/performanceImprovementPlan';
 import { Enums } from '../../../../config/enums';
 import { getRemainingCharacter, getUserDetails } from '../../../../config/utils';
@@ -23,6 +23,8 @@ import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import { getOkrMasterData } from '../../../../action/myGoal';
+import { DueDateIcon } from '../../../../config/svg/CommonSvg';
 
 export const PipDetails = (props: any) => {
 	const {
@@ -51,10 +53,6 @@ export const PipDetails = (props: any) => {
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const moment = extendMoment(Moment);
-	const minDateValue = new Date();
-	minDateValue.setMonth(minDateValue.getMonth() - 120);
-	const maxDateValue = new Date();
-	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
@@ -70,6 +68,28 @@ export const PipDetails = (props: any) => {
 		isCancel: false,
 	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	const minDateValue = new Date(); //set minDateValue based on admin condition
+	minDateValue.setMonth(
+		minDateValue.getMonth() -
+			(okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPastDateAllowedForPIP ? 120 : 0)
+	);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+
+	const pipTitlePrefilledText =
+		okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled
+			? okrMasterData?.performanceImprovementPlanPermission?.pipTitlePrefilledText
+			: '';
+
+	const isPIPTitlePrefilledDisabled =
+		okrMasterData &&
+		okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled &&
+		!okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilledEditable;
+
+	useEffect(() => {
+		dispatch(getOkrMasterData());
+	}, []);
 
 	useEffect(() => {
 		if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
@@ -77,12 +97,14 @@ export const PipDetails = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [pipFormType]);
+
 	useEffect(() => {
 		if (isExtendTimeFrameClicked) {
 			scrollTo('pip_time_frame_container');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isExtendTimeFrameClicked]);
+
 	useEffect(() => {
 		if (
 			pipFormDetails?.performanceImprovementPlanReviewDates &&
@@ -376,7 +398,10 @@ export const PipDetails = (props: any) => {
 							maxRows={3}
 							multiline
 							placeholder={t('enterTitleText')}
-							inputProps={{ maxLength: 50 }}
+							inputProps={{
+								maxLength: 50,
+								readOnly: isPIPTitlePrefilledDisabled,
+							}}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -385,7 +410,7 @@ export const PipDetails = (props: any) => {
 								disableUnderline: true,
 							}}
 							name={'title'}
-							value={pipFormDetails?.title || ''}
+							value={pipFormDetails?.title || pipTitlePrefilledText}
 							onChange={(event: any) => {
 								const { value, name } = event?.target || {};
 								updatePipFormDetails(name, value || '');
@@ -404,20 +429,20 @@ export const PipDetails = (props: any) => {
 							{getRemainingCharacter(pipFormDetails?.title || '', 50)} {t('charactersRemaining')}
 						</Typography>
 					</Box>
-					<Box className='pip-input-field' id='pip_summary_container'>
+					{/* <Box className='pip-input-field' id='pip_summary_container'>
 						<TextField
 							id='pip_summary'
 							label={
 								<Fragment>
 									<DocumentIcon />
-									{t('summaryLabel')}
+									{t('roleExpectationsLabel')}
 									<i style={{ color: 'red' }}>*</i>
 								</Fragment>
 							}
 							className='helperText-bottom'
 							maxRows={3}
 							multiline
-							placeholder={t('explainReasonText')}
+							placeholder={t('roleExpectationsPlaceholder')}
 							// inputProps={{ maxLength: 150 }}
 							InputLabelProps={{
 								shrink: true,
@@ -442,7 +467,7 @@ export const PipDetails = (props: any) => {
 								)
 							}
 						/>
-					</Box>
+					</Box> */}
 					<Box className='pip-input-field-two-col'>
 						<Box className='pip-input-field ' id='pip_time_frame_container'>
 							<Box className='helperText-bottom'>
@@ -562,7 +587,7 @@ export const PipDetails = (props: any) => {
 
 					<Box className='pip-input-field review-dates-field'>
 						<FormLabel id='pip-review-dates' component='legend'>
-							<CalendarIcon />
+							<DueDateIcon />
 							{t('reviewDates')}
 							<i style={{ color: 'red' }}>*</i>
 						</FormLabel>

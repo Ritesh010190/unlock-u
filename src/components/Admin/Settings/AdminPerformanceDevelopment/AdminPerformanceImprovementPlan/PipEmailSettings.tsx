@@ -184,7 +184,7 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 				</Box> */}
 				<Box className='pip-email-body-part2'>
 					<CkEditor
-						placeHolderText={t('areaOfImprovementPlaceholder')}
+						placeHolderText={t('areaOfConcernPlaceholder')}
 						showEmoticons={true}
 						value={emailFormDetails?.bodyMiddle || ''}
 						handleEditorChange={(value: string) => {

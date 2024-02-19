@@ -12,6 +12,8 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 		resetPerformanceDevelopmentSetting,
 		isPerformancePlanStatusUpdated,
 		setIsPerformancePlanStatusUpdated,
+		isPipTitlePrefilledTextError,
+		setIsPipTitlePrefilledTextError,
 	} = props;
 
 	const handleAllowReviewersToEditChange = (event: any) => {
@@ -30,6 +32,41 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleIsPIPTitlePrefilledChange = (event: any) => {
+		try {
+			const { name, checked } = event?.target || {};
+			setIsPipTitlePrefilledTextError(!checked);
+			updatePerformancePlanSetting(name, checked);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handlePipTitlePrefilledTextChange = (event: any) => {
+		try {
+			const { name, value } = event?.target || {};
+			setIsPipTitlePrefilledTextError(value === '');
+			updatePerformancePlanSetting(name, value);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleIsPIPTitlePrefilledEditableChange = (event: any) => {
+		try {
+			const { name, checked } = event?.target || {};
+			updatePerformancePlanSetting(name, checked);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleIsPastDateAllowedForPIPChange = (event: any) => {
+		try {
+			const { name, checked } = event?.target || {};
+			updatePerformancePlanSetting(name, checked);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	const updatePerformancePlanSetting = (key: string, value: boolean) => {
 		setIsPerformancePlanStatusUpdated(true);
 		setPerformancePlanSettingDetails({ ...performancePlanSettingDetails, [key]: value });
@@ -74,48 +111,60 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 				<FormControlLabel
 					control={
 						<Switch
-							id='pipTitlePrefilled'
-							name='pipTitlePrefilled'
-							checked={performancePlanSettingDetails?.allowReviewersToEditPIP || true}
+							id='isPIPTitlePrefilled'
+							name='isPIPTitlePrefilled'
+							checked={performancePlanSettingDetails?.isPIPTitlePrefilled || false}
 							inputProps={{ 'aria-label': 'controlled' }}
-							onChange={handleAllowReviewersToEditChange}
+							onChange={handleIsPIPTitlePrefilledChange}
 						/>
 					}
 					label={t('pipTitlePrefilled')}
 				/>
 			</Box>
-			<Box className='pd-card-textfield'>
-				<TextField className='resolution-text-field' value={''} placeholder={t('Add default title')} />
-			</Box>
-			<Box className='pd-card-switch'>
-				<FormControlLabel
-					control={
-						<Switch
-							id='allowEditOfPrefilledValue'
-							name='allowEditOfPrefilledValue'
-							checked={performancePlanSettingDetails?.allowReviewersToEditPIP || false}
-							inputProps={{ 'aria-label': 'controlled' }}
-							onChange={handleAllowReviewersToEditChange}
+			{performancePlanSettingDetails?.isPIPTitlePrefilled && (
+				<>
+					<Box className='pd-card-textfield'>
+						<TextField
+							autoFocus
+							id='pipTitlePrefilledText'
+							name='pipTitlePrefilledText'
+							className='resolution-text-field'
+							value={performancePlanSettingDetails?.pipTitlePrefilledText || ''}
+							placeholder={t('addDefaultPIPTitleWatermarkText')}
+							onChange={handlePipTitlePrefilledTextChange}
+							error={isPipTitlePrefilledTextError}
 						/>
-					}
-					label={t('allowEditOfPrefilledValue')}
-				/>
-			</Box>
+					</Box>
+					<Box className='pd-card-switch'>
+						<FormControlLabel
+							control={
+								<Switch
+									id='isPIPTitlePrefilledEditable'
+									name='isPIPTitlePrefilledEditable'
+									checked={performancePlanSettingDetails?.isPIPTitlePrefilledEditable || false}
+									inputProps={{ 'aria-label': 'controlled' }}
+									onChange={handleIsPIPTitlePrefilledEditableChange}
+								/>
+							}
+							label={t('allowEditOfPrefilledValue')}
+						/>
+					</Box>
+				</>
+			)}
 			<Box className='pd-card-switch'>
 				<FormControlLabel
 					control={
 						<Switch
-							id='allowPastDatesForPip'
-							name='allowPastDatesForPip'
-							checked={performancePlanSettingDetails?.allowReviewersToEditPIP || false}
+							id='isPastDateAllowedForPIP'
+							name='isPastDateAllowedForPIP'
+							checked={performancePlanSettingDetails?.isPastDateAllowedForPIP || false}
 							inputProps={{ 'aria-label': 'controlled' }}
-							onChange={handleAllowReviewersToEditChange}
+							onChange={handleIsPastDateAllowedForPIPChange}
 						/>
 					}
 					label={t('allowPastDatesForPip')}
 				/>
 			</Box>
-
 			<Box className='pd-setting-card-actions'>
 				<Box className='pd-setting-card-actions-left'></Box>
 				<Box className='pd-setting-card-actions-right'>
