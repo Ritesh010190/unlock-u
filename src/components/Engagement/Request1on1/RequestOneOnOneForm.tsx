@@ -37,12 +37,23 @@ export const RequestOneOnOneForm = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const [natureMeetingOptions, setNatureMeetingOptions] = useState<any>([
+		{ id: 1, label: 'Online' },
+		{ id: 2, label: 'In-person' },
+	]);
+	const [natureOfMeetingSelected, setNatureOfMeetingSelected] = useState<any>([{ ...natureMeetingOptions[0] }]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
 		roleId: false,
 	});
 
+	useEffect(() => {
+		if (isEdit && formData && formData.natureOfMeeting) {
+			console.log(formData.natureOfMeeting, typeof formData.natureOfMeeting);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [formData]);
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	// console.log('Detail===>', formData, isEdit, editableDetails);
 
@@ -363,35 +374,67 @@ export const RequestOneOnOneForm = (props: any) => {
 							/>
 						</Box>
 						<Box className='drawer-input-field'>
-							<TextField
-								fullWidth
-								className='helperText-bottom'
-								label={
-									<>
-										<AddLinkIcon />
-										{t('meetingLink')}
-									</>
-								}
-								placeholder={t('addMeetingLink')}
-								value={formData?.meetingLink || ''}
-								onChange={handleMeetingLinkChange}
-								name={'meetingLink'}
-								InputLabelProps={{
-									shrink: true,
+							<MultiSelect
+								key={'checkInVisibility'}
+								id='checkInVisibility'
+								selectedOptions={natureOfMeetingSelected}
+								optionsList={natureMeetingOptions}
+								onSelectOption={(value: any) => {
+									console.log(value);
+									setNatureOfMeetingSelected(value);
+									setFormData({ ...formData, natureOfMeeting: value });
+									setIsFormEdited(true);
 								}}
-								InputProps={{ 'aria-label': t('addMeetingLink'), disableUnderline: true }}
-								error={oneToOneMeetingLinkError?.error || false}
-								helperText={
-									(oneToOneMeetingLinkError?.error && (
-										<>
-											<ErrorIcon />
-											{oneToOneMeetingLinkError?.helperText || ''}
-										</>
-									)) ||
-									''
-								}
+								customFilter={(option: any, searchText: any) => {
+									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+										return true;
+									}
+								}}
+								placeHolder={t('timeFramePlaceholdar')}
+								noOptionsMessage={<NoSearchRecord />}
+								fetchAsyncData={false}
+								isSingleSelection={false}
+								performSearch={() => {}}
+								closeMenuOnSelect={true}
+								labelTemplate={'onlyLabel'}
+								isMulti={false}
+								selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
+								selectClassNamePrefix={'dropdown-default'}
+								disableSearch={true}
 							/>
 						</Box>
+						{natureOfMeetingSelected && natureOfMeetingSelected.length > 0 && natureOfMeetingSelected[0].id === 1 && (
+							<Box className='drawer-input-field'>
+								<TextField
+									fullWidth
+									className='helperText-bottom'
+									label={
+										<>
+											<MeetingLinkIcon />
+											{t('meetingLink')}
+										</>
+									}
+									placeholder={t('addMeetingLink')}
+									value={formData?.meetingLink || ''}
+									onChange={handleMeetingLinkChange}
+									name={'meetingLink'}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{ 'aria-label': t('addMeetingLink'), disableUnderline: true }}
+									error={oneToOneMeetingLinkError?.error || false}
+									helperText={
+										(oneToOneMeetingLinkError?.error && (
+											<>
+												<ErrorIcon />
+												{oneToOneMeetingLinkError?.helperText || ''}
+											</>
+										)) ||
+										''
+									}
+								/>
+							</Box>
+						)}
 						<Box className='drawer-input-field helperText-bottom'>
 							<FormLabel>
 								<DocumentIcon /> {t('agendaLabel')}

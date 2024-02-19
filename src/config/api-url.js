@@ -570,3 +570,5 @@ export const FEEDBACK_CATEGORY_ENABLE = `${FEEDBACK_CATEGORY}/Enable`;
 // download reports
 export const PIP_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceImprovementPlanReport`;
 export const UPDATEDFEEDBACKREPORTS = `${FEEDBACK_BASE_URL}/Export/FeedBackReport`;
+
+export const FEEDBACK_ONETOONE_SETTINGS = `${FEEDBACK_BASE_URL}/OneToOneSetting`;

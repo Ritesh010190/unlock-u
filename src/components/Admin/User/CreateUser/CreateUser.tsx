@@ -50,7 +50,6 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [roleChangeModalProps, setRoleChangeModalProps] = useState<any>({ open: false, type: '', message: '' });
 	const [resetModal, setResetModal] = useState<any>({ open: false, type: '', message: '', event: {} });
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
-console.log(selectedDateRange);
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
@@ -66,9 +65,8 @@ console.log(selectedDateRange);
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
 			setUserFormData(prepareEditUserFormData(editUserDetails));
-			console.log(editUserDetails?.joiningDate);
 			if (editUserDetails?.joiningDate) {
-				setSelectedDateRange(moment().range(new Date(editUserDetails?.joiningDate || null), new Date()));
+				setSelectedDateRange(moment(editUserDetails?.joiningDate ? new Date(editUserDetails?.joiningDate) : new Date()));
 			}
 		}
 	}, [editUserDetails]);

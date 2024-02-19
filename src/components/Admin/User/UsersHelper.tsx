@@ -1,7 +1,7 @@
 /** users section props */
 
 import { USER_ROLE_ID } from '../../../config/users';
-import { checkForSpace, isValidEmail } from '../../../config/utils';
+import { checkForSpace, formatFeedbackDate, isValidEmail } from '../../../config/utils';
 
 export const userDataFields = {
 	firstName: 'firstName',
@@ -138,7 +138,7 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.businessUnitHeadId = 0;
 	createUserPayload.hrBuddyId = 0;
 	createUserPayload.hrbpId = 0;
-	createUserPayload.joiningDate = payload.joiningDate;
+	createUserPayload.joiningDate = formatFeedbackDate(payload.joiningDate);
 	createUserPayload.isProbationPeriod = payload.isProbationPeriod;
 
 	if (payload.roleId && payload.roleId.length > 0) {

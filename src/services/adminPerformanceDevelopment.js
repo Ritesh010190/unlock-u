@@ -10,7 +10,8 @@ import {
 	FEEDBACK_TYPE,
 	FEEDBACK_TYPE_ENABLE,
 	FEEDBACK_CATEGORY,
-	FEEDBACK_CATEGORY_ENABLE
+	FEEDBACK_CATEGORY_ENABLE,
+	FEEDBACK_ONETOONE_SETTINGS,
 } from '../config/api-url';
 import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
 
@@ -54,3 +55,6 @@ export const updateFeedbackCategoryAPI = (data) => putRequest(FEEDBACK_CATEGORY,
 export const deleteFeedbackCategoryAPI = (data) => deleteRequest(`${FEEDBACK_CATEGORY}?${data}`, data);
 
 export const updateFeedbackCategoryEnableAPI = (data) => putRequest(FEEDBACK_CATEGORY_ENABLE, data);
+
+export const getFeedbackOneToOneSettingAPI = (data) => getRequest(FEEDBACK_ONETOONE_SETTINGS, data);
+export const saveFeedbackOneToOneSettingAPI = (data) => postRequest(FEEDBACK_ONETOONE_SETTINGS, data);

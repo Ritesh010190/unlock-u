@@ -24,7 +24,9 @@ import {
 	insertFeedbackCategoryAPI,
 	updateFeedbackCategoryAPI,
 	deleteFeedbackCategoryAPI,
-	updateFeedbackCategoryEnableAPI
+	updateFeedbackCategoryEnableAPI,
+	saveFeedbackOneToOneSettingAPI,
+	getFeedbackOneToOneSettingAPI,
 } from '../services/adminPerformanceDevelopment';
 
 import {
@@ -180,5 +182,16 @@ export const reloadFeebackCategoryList = (reload = 0) => {
 	return {
 		type: RELOAD_FEEDBACK_CATEGORY_LIST,
 		payload: reload,
+	};
+};
+
+export const getFeedbackOneToOneSetting = (data) => {
+	return () => {
+		return getFeedbackOneToOneSettingAPI(data);
+	};
+};
+export const saveFeedbackOneToOneSetting = (data) => {
+	return () => {
+		return saveFeedbackOneToOneSettingAPI(data);
 	};
 };
