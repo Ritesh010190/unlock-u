@@ -418,7 +418,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								></Badge>
 							}
 							children={
-								<>
+								<>	{checkSupportPermission(supportModulePerformDevelopment) &&
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('prsDevelopment')}</Typography>
 											<List className='left-sub-menu' disablePadding>
@@ -459,7 +459,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													></Badge>
 												</ListItem>
 											</List>
-										</Box>
+											</Box> }
 								
 									<Box className='left-sub-menu-row'>
 										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
