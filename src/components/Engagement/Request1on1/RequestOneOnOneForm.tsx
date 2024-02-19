@@ -49,8 +49,12 @@ export const RequestOneOnOneForm = (props: any) => {
 	});
 
 	useEffect(() => {
+		console.log('formData', isEdit, formData);
 		if (isEdit && formData && formData.natureOfMeeting) {
-			console.log(formData.natureOfMeeting, typeof formData.natureOfMeeting)
+			console.log(natureMeetingOptions.filter((item: any) => (item.id === formData.natureOfMeeting)));
+			setNatureOfMeetingSelected(
+				formData.natureOfMeeting ? natureMeetingOptions.filter((item: any) => (item.id === formData.natureOfMeeting)) : []
+			);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [formData]);
@@ -64,6 +68,7 @@ export const RequestOneOnOneForm = (props: any) => {
 				oneToOneTitle: editableDetails?.title || '',
 				onetoOneRemark: editableDetails?.oneToOneRemark || null,
 				meetingLink: editableDetails?.meetingLink || '',
+				natureOfMeeting: editableDetails.natureOfMeeting,
 				// selectedUser: [editableDetails],
 				// requestedTo: editableDetails?.employeeId || 0,
 			});
@@ -74,6 +79,7 @@ export const RequestOneOnOneForm = (props: any) => {
 				onetoOneRemark: null,
 				selectedUser: [directEmpDetails],
 				requestedTo: directEmpDetails?.employeeId || 0,
+				natureOfMeeting: directEmpDetails?.natureOfMeeting,
 				meetingLink: '',
 			});
 		}
@@ -375,15 +381,17 @@ export const RequestOneOnOneForm = (props: any) => {
 						</Box>
 						<Box className='drawer-input-field'>
 							<MultiSelect
-								key={'checkInVisibility'}
-								id='checkInVisibility'
+								key={'natureOfMeeting'}
+								id='natureOfMeeting'
 								selectedOptions={natureOfMeetingSelected}
 								optionsList={natureMeetingOptions}
 								onSelectOption={(value: any) => {
 									console.log(value);
-									setNatureOfMeetingSelected(value);
-									setFormData({ ...formData, natureOfMeeting: value });
-									setIsFormEdited(true);
+									if (value.length > 0) {
+										setNatureOfMeetingSelected(value);
+										setFormData({ ...formData, natureOfMeeting: value[0].id });
+										setIsFormEdited(true);
+									}
 								}}
 								customFilter={(option: any, searchText: any) => {
 									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
