@@ -38,6 +38,9 @@ import { getKrListing, updateTask } from '../../../action/myGoal';
 import { RightArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { TaskList } from '../../GlobalTask/TaskList';
 import NotesImg from '../../../images/no-found-notes.svg';
+import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
+import { NatureMeetingOptions } from '../../../config/constant';
+import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -67,6 +70,9 @@ export const LaunchTemplate = (props: any) => {
 		setCopiedTaskList,
 		updateTaskList,
 		resetHighlightOneOnOneTask,
+		oneToOneSettings,
+		oneToOneAgendaError,
+		setOneToOneAgendaError,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -108,6 +114,7 @@ export const LaunchTemplate = (props: any) => {
 	const [isUserAssigned, setIsUserAssigned] = useState<boolean>(false);
 	const [assignedEmployeeId, setAssignedEmployeeId] = useState<Number>(userDetail?.employeeId);
 	const [dueDateError, setDueDateError] = useState<any>(null);
+	const [natureOfMeetingSelected, setNatureOfMeetingSelected] = useState<any>([{ ...NatureMeetingOptions[0] }]);
 
 	useEffect(() => {
 		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
@@ -242,14 +249,32 @@ export const LaunchTemplate = (props: any) => {
 		setFormDetails({ ...formDetails, [fieldName]: value });
 	};
 	const handleSaveLaunchEditRequestClick = (event: any) => {
-		if (!formDetails?.meetingLink || (formDetails?.meetingLink && urlPatternValidation(formDetails?.meetingLink))) {
-			handleSaveLaunchEditRequestAPICall(event, formDetails);
-		} else {
+		let remarkText = formDetails?.oneToOneRemark.trim();
+		let isValid: boolean = true;
+		if (
+			oneToOneSettings?.isOneToOneAgendaRequired &&
+			(!remarkText ||
+				remarkText.trim() === '' ||
+				remarkText.trim() === '<p></p>' ||
+				remarkText.trim() === '<p><br></p>')
+		) {
+			setOneToOneAgendaError({
+				error: true,
+				helperText: 'Please enter Agenda',
+				type: 'oneToOneAgenda',
+			});
+			isValid = false;
+		}
+		if (!(!formDetails?.meetingLink || (formDetails?.meetingLink && urlPatternValidation(formDetails?.meetingLink)))) {
 			setOneToOneMeetingLinkError({
 				error: true,
 				helperText: 'Please enter valid meeting link',
 				type: 'oneToOneMeetingLink',
 			});
+			isValid = false;
+		}
+		if (isValid) {
+			handleSaveLaunchEditRequestAPICall(event, formDetails);
 		}
 	};
 	const handleTaskOnEnterCreate = (e: any) => {
@@ -1408,71 +1433,106 @@ export const LaunchTemplate = (props: any) => {
 						}}
 					/>
 				</Box>
-				<Box className='launch-template-row first-row'>
+
+				<Box className='launch-template-row'>
 					<Box className='meeting-link-row helperText-bottom'>
-						<TextField
-							className='launch-meeting-link'
-							fullWidth
-							label={
-								<Fragment>
-									<AddLinkIcon />
-									{t('meetingLink')}
-								</Fragment>
-							}
-							placeholder={t('addMeetingLink')}
-							value={formDetails?.meetingLink || ''}
-							onChange={handleMeetingLinkChange}
-							name={'meetingLink'}
-							InputLabelProps={{
-								shrink: true,
+						<MultiSelect
+							key={'employeeSelect'}
+							id='employee-select'
+							selectedOptions={natureOfMeetingSelected}
+							optionsList={NatureMeetingOptions}
+							onSelectOption={(value: any) => {
+								if (value.length > 0) {
+									setNatureOfMeetingSelected(value);
+									setFormDetails({ ...formDetails, natureOfMeeting: value[0].id, meetingLink: '' });
+								}
 							}}
-							error={oneToOneMeetingLinkError?.error || false}
-							helperText={
-								(oneToOneMeetingLinkError?.error && (
-									<>
-										<ErrorIcon />
-										{oneToOneMeetingLinkError?.helperText || ''}
-									</>
-								)) ||
-								''
-							}
-							InputProps={{
-								endAdornment: (
-									<InputAdornment position='end'>
-										{isMeetingLinkValid ? (
-											<>
-												<Box className='action-btn'>
-													<OKRButton
-														icon={<ContentCopyIcon />}
-														className={'editIcon copy-btn'}
-														title={t('copyLink')}
-														handleClick={handleCopyMeetingLinkClick}
-														disabled={!isMeetingLinkValid}
-													/>
-													<OKRButton
-														text={'Join'}
-														className={'btn-primary join-btn'}
-														handleClick={handleJoinMeetingLink}
-														disabled={!isMeetingLinkValid}
-													/>
-												</Box>
-											</>
-										) : (
-											<></>
-										)}
-									</InputAdornment>
-								),
+							customFilter={(option: any, searchText: any) => {
+								if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+									return true;
+								}
 							}}
+							placeHolder={t('timeFramePlaceholdar')}
+							noOptionsMessage={<NoSearchRecord />}
+							fetchAsyncData={false}
+							isSingleSelection={false}
+							performSearch={() => {}}
+							closeMenuOnSelect={true}
+							labelTemplate={'onlyLabel'}
+							isMulti={false}
+							selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
+							selectClassNamePrefix={'dropdown-default'}
+							disableSearch={true}
 						/>
-						{isMeetingLinkCopied && isMeetingLinkCopied.copied ? (
-							<Typography variant='body2' className='copied-text'>
-								{t('copiedText')}
-							</Typography>
-						) : (
-							<></>
-						)}
 					</Box>
 				</Box>
+				{natureOfMeetingSelected && natureOfMeetingSelected.length > 0 && natureOfMeetingSelected[0].id === 1 && (
+					<Box className='launch-template-row first-row'>
+						<Box className='meeting-link-row helperText-bottom'>
+							<TextField
+								className='launch-meeting-link'
+								fullWidth
+								label={
+									<Fragment>
+										<AddLinkIcon />
+										{t('meetingLink')}
+									</Fragment>
+								}
+								placeholder={t('addMeetingLink')}
+								value={formDetails?.meetingLink || ''}
+								onChange={handleMeetingLinkChange}
+								name={'meetingLink'}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								error={oneToOneMeetingLinkError?.error || false}
+								helperText={
+									(oneToOneMeetingLinkError?.error && (
+										<>
+											<ErrorIcon />
+											{oneToOneMeetingLinkError?.helperText || ''}
+										</>
+									)) ||
+									''
+								}
+								InputProps={{
+									endAdornment: (
+										<InputAdornment position='end'>
+											{isMeetingLinkValid ? (
+												<>
+													<Box className='action-btn'>
+														<OKRButton
+															icon={<ContentCopyIcon />}
+															className={'editIcon copy-btn'}
+															title={t('copyLink')}
+															handleClick={handleCopyMeetingLinkClick}
+															disabled={!isMeetingLinkValid}
+														/>
+														<OKRButton
+															text={'Join'}
+															className={'btn-primary join-btn'}
+															handleClick={handleJoinMeetingLink}
+															disabled={!isMeetingLinkValid}
+														/>
+													</Box>
+												</>
+											) : (
+												<></>
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+							{isMeetingLinkCopied && isMeetingLinkCopied.copied ? (
+								<Typography variant='body2' className='copied-text'>
+									{t('copiedText')}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
+					</Box>
+				)}
 				<Box className='launch-template-row '>
 					{openLaunchForm?.details?.isReciver ? (
 						<>
@@ -1508,12 +1568,24 @@ export const LaunchTemplate = (props: any) => {
 									skipBlankCheck={true}
 									handleEditorChange={(value: string) => {
 										handleAgendaChange(value, 'oneToOneRemark');
+										setOneToOneAgendaError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
 									}}
 									editorId={`requestOneOnOneAgendaOnLaunch`}
 									removedPlugins={roleRemovePlugin}
 									placeHolderText={t('writeAgendaLabel')}
 									showEmoticons={true}
 								/>
+								{(oneToOneAgendaError?.error && (
+									<>
+										<ErrorIcon />
+										{oneToOneAgendaError?.helperText || ''}
+									</>
+								)) ||
+									''}
 							</Collapse>
 						</>
 					)}
