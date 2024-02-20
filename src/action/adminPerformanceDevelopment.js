@@ -27,6 +27,8 @@ import {
 	updateFeedbackCategoryEnableAPI,
 	saveFeedbackOneToOneSettingAPI,
 	getFeedbackOneToOneSettingAPI,
+	getEmailRecipientAPI,
+	updateEmailRecipientAPI,
 } from '../services/adminPerformanceDevelopment';
 import { Enums } from '../config/enums';
 import {
@@ -34,6 +36,17 @@ import {
 	FEEDBACK_ONE_TO_ONE_SETTINGS_SUCCESS,
 	FEEDBACK_ONE_TO_ONE_SETTINGS_FAILED,
 } from '../action/actionTypes';
+// ===================================================
+export const getEmailRecipient = (data) => {
+	return () => {
+		return getEmailRecipientAPI(data);
+	};
+};
+export const updateEmailRecipient = (data) => {
+	return () => {
+		return updateEmailRecipientAPI(data);
+	};
+};
 // ===================================================
 export const getPerformancePlanSetting = (data) => {
 	return () => {
