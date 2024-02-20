@@ -45,7 +45,7 @@ export const UploadDocuments = (props: any) => {
 		'application/msword',
 		'text/plain',
 	];
-	const fileExtension = ['msg','zip'];
+	const fileExtension = ['msg', 'zip', 'tar', 'rar', 'vtt', 'mp4'];
 
 	const [uploadFileData, setUploadFileData] = useState<any>(pipFormDetails?.documents || []);
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -303,8 +303,8 @@ export const UploadDocuments = (props: any) => {
 					</div>
 					<Box className='file-des'>
 						<Typography variant='h6'>
-							Only .doc, .txt, .xls, .csv, .ppt, .pdf, .msg, .zip, image (jpeg, png, any other) files are allowed.
-							Individual file upload size limit is 30 MB max
+							Only .doc, .txt, .xls, .csv, .ppt, .pdf, .msg, .zip, .tar, .rar, .vtt, .mp4, image (jpeg, png, any other)
+							files are allowed. Individual file upload size limit is 30 MB max
 						</Typography>
 					</Box>
 				</Box>
