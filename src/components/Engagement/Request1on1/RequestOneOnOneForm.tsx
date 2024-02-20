@@ -265,7 +265,7 @@ export const RequestOneOnOneForm = (props: any) => {
 									} `}
 								>
 									<FormLabel>
-										<RequestFeedbackAgain /> {t('oneOnOneWith')} <sup> *</sup>
+										<RequestFeedbackAgain /> {t('oneOnOneWith')} <i style={{ color: 'red' }}>*</i>
 									</FormLabel>
 									<MultiSelect
 										key={'selectedUser'}
@@ -375,6 +375,9 @@ export const RequestOneOnOneForm = (props: any) => {
 							/>
 						</Box>
 						<Box className='drawer-input-field'>
+							<FormLabel>
+								{t('natureOfMeeting')} <i style={{ color: 'red' }}>*</i>
+							</FormLabel>
 							<MultiSelect
 								key={'employeeSelect'}
 								id='employee-select'
@@ -440,7 +443,7 @@ export const RequestOneOnOneForm = (props: any) => {
 						<Box className='drawer-input-field helperText-bottom'>
 							<FormLabel>
 								<DocumentIcon /> {t('agendaLabel')}
-								{oneToOneSettings?.isOneToOneAgendaRequired ? '*' : ''}
+								{oneToOneSettings?.isOneToOneAgendaRequired ? <i style={{ color: 'red' }}>*</i> : ''}
 							</FormLabel>
 							<CkEditor
 								{...props}
@@ -461,10 +464,10 @@ export const RequestOneOnOneForm = (props: any) => {
 								showEmoticons={true}
 							/>
 							{(oneToOneAgendaError?.error && (
-								<>
+								<Typography className='error-field'>
 									<ErrorIcon />
 									{oneToOneAgendaError?.helperText || ''}
-								</>
+								</Typography>
 							)) ||
 								''}
 						</Box>

@@ -470,6 +470,13 @@
 					&:last-child {
 						margin-bottom: 0;
 					}
+					.MuiFormLabel-root {
+						svg {
+							margin-right: 5px;
+							width: 14px;
+							height: 14px;
+						}
+					}
 				}
 				.pip-tasks-area {
 					margin-top: 0;

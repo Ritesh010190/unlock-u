@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Avatar, Box, Collapse, InputAdornment, Tab, Tabs, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Collapse, FormLabel, InputAdornment, Tab, Tabs, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
@@ -1434,8 +1434,9 @@ export const LaunchTemplate = (props: any) => {
 					/>
 				</Box>
 
-				<Box className='launch-template-row'>
+				<Box className='launch-template-row first-row'>
 					<Box className='meeting-link-row helperText-bottom'>
+						<FormLabel>{t('natureOfMeeting')}</FormLabel>
 						<MultiSelect
 							key={'employeeSelect'}
 							id='employee-select'
