@@ -154,7 +154,11 @@ export default function Login(props) {
 		setLocalStorageItem('signInStatus', 200);
 		setLocalStorageItem('isAuthenticated', true);
 
-		if (!getLocalStorageItem('TenantData')) {
+		if (
+			!getLocalStorageItem('TenantData') ||
+			(getLocalStorageItem('TenantData') &&
+				(!getLocalStorageItem('userDetail') || !getLocalStorageItem('currentCycle')))
+		) {
 			props.tenantAction({ subDomain: origin, emailId: emailId }).then((resp) => {
 				if (resp.data.isSuccess) {
 					setLocalStorageItem('TenantData', JSON.stringify(resp.data.entity));
@@ -167,9 +171,6 @@ export default function Login(props) {
 					}, 3000);
 				}
 			});
-		} else if (getLocalStorageItem('TenantData') && !getLocalStorageItem('userDetail')) {
-			removeLocalStorageItem('TenantData');
-			authenticatedTenantAPI(emailId);
 		} else if (
 			getLocalStorageItem('TenantData') &&
 			getLocalStorageItem('userDetail') &&
