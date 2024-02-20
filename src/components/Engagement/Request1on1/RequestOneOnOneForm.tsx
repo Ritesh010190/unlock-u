@@ -15,6 +15,7 @@ import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { AddLinkIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
+import { NatureMeetingOptions } from '../../../config/constant';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const {
@@ -33,28 +34,22 @@ export const RequestOneOnOneForm = (props: any) => {
 		userDetail,
 		oneToOneMeetingLinkError,
 		setOneToOneMeetingLinkError,
+		oneToOneSettings,
+		oneToOneAgendaError,
+		setOneToOneAgendaError,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
-	const [natureMeetingOptions, setNatureMeetingOptions] = useState<any>([
-		{ id: 1, label: 'Online' },
-		{ id: 2, label: 'In-person' },
-	]);
-	const [natureOfMeetingSelected, setNatureOfMeetingSelected] = useState<any>([{ ...natureMeetingOptions[0] }]);
+	const [natureOfMeetingSelected, setNatureOfMeetingSelected] = useState<any>([{ ...NatureMeetingOptions[0] }]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
 		roleId: false,
 	});
-
 	useEffect(() => {
-		console.log('formData', isEdit, formData);
-		if (isEdit && formData && formData.natureOfMeeting) {
-			console.log(natureMeetingOptions.filter((item: any) => (item.id === formData.natureOfMeeting)));
-			setNatureOfMeetingSelected(
-				formData.natureOfMeeting ? natureMeetingOptions.filter((item: any) => (item.id === formData.natureOfMeeting)) : []
-			);
+		if (isEdit && formData && formData.natureOfMeeting !== null && formData.natureOfMeeting !== undefined) {
+			setNatureOfMeetingSelected(NatureMeetingOptions.filter((item: any) => item.id === formData.natureOfMeeting));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [formData]);
@@ -270,7 +265,7 @@ export const RequestOneOnOneForm = (props: any) => {
 									} `}
 								>
 									<FormLabel>
-										<RequestFeedbackAgain /> {t('oneOnOneWith')} <sup> *</sup>
+										<RequestFeedbackAgain /> {t('oneOnOneWith')} <i style={{ color: 'red' }}>*</i>
 									</FormLabel>
 									<MultiSelect
 										key={'selectedUser'}
@@ -380,16 +375,18 @@ export const RequestOneOnOneForm = (props: any) => {
 							/>
 						</Box>
 						<Box className='drawer-input-field'>
+							<FormLabel>
+								{t('natureOfMeeting')} <i style={{ color: 'red' }}>*</i>
+							</FormLabel>
 							<MultiSelect
-								key={'natureOfMeeting'}
-								id='natureOfMeeting'
+								key={'employeeSelect'}
+								id='employee-select'
 								selectedOptions={natureOfMeetingSelected}
-								optionsList={natureMeetingOptions}
+								optionsList={NatureMeetingOptions}
 								onSelectOption={(value: any) => {
-									console.log(value);
 									if (value.length > 0) {
 										setNatureOfMeetingSelected(value);
-										setFormData({ ...formData, natureOfMeeting: value[0].id });
+										setFormData({ ...formData, natureOfMeeting: value[0].id, meetingLink: '' });
 										setIsFormEdited(true);
 									}
 								}}
@@ -446,6 +443,7 @@ export const RequestOneOnOneForm = (props: any) => {
 						<Box className='drawer-input-field helperText-bottom'>
 							<FormLabel>
 								<DocumentIcon /> {t('agendaLabel')}
+								{oneToOneSettings?.isOneToOneAgendaRequired ? <i style={{ color: 'red' }}>*</i> : ''}
 							</FormLabel>
 							<CkEditor
 								{...props}
@@ -454,12 +452,24 @@ export const RequestOneOnOneForm = (props: any) => {
 								skipBlankCheck={true}
 								handleEditorChange={(value: string) => {
 									handleAgendaChange(value);
+									setOneToOneAgendaError({
+										error: '',
+										helperText: '',
+										type: '',
+									});
 								}}
 								editorId={`requestOneOnOneAgenda`}
 								removedPlugins={roleRemovePlugin}
 								placeHolderText={t('writeAgendaLabel')}
 								showEmoticons={true}
 							/>
+							{(oneToOneAgendaError?.error && (
+								<Typography className='error-field'>
+									<ErrorIcon />
+									{oneToOneAgendaError?.helperText || ''}
+								</Typography>
+							)) ||
+								''}
 						</Box>
 					</Box>
 				</form>

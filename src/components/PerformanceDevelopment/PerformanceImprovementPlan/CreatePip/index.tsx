@@ -4,7 +4,12 @@ import { Box, FormLabel, Tab, Tabs, Typography } from '@material-ui/core';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { PipDetails } from './PipDetails';
 import LinearLoader from '../../../Common/Loader';
-import { ObjectiveAndExpectationsIcon } from '../../../../config/svg/CommonSvgIcon';
+import {
+	AreaOfConcernIcon,
+	DocumentIcon,
+	ImprovementGoalsIcon,
+	ObjectiveAndExpectationsIcon,
+} from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { PipTaskDetails } from './PipTaskDetails';
@@ -45,6 +50,7 @@ export const CreatePip = (props: any) => {
 	const { t } = useTranslation();
 	const [createPipTab, setCreatePipTab] = useState<any>(Enums.ONE);
 	const handleTabChange = (event: any, newValue: number) => {
+		scrollTo('pip_review_dates_field_container');
 		setCreatePipTab(newValue);
 	};
 	function a11yProps(index: number) {
@@ -121,6 +127,7 @@ export const CreatePip = (props: any) => {
 						<Box className='pip-section-panel full-rectangular-card'>
 							<Box className='pip-editor-panel' id='area-of-concern'>
 								<FormLabel>
+									<AreaOfConcernIcon />
 									{t('areaOfConcern')}
 									<i style={{ color: 'red' }}>*</i>
 								</FormLabel>
@@ -146,6 +153,7 @@ export const CreatePip = (props: any) => {
 							</Box>
 							<Box className='pip-editor-panel' id='role-expectations'>
 								<FormLabel>
+									<DocumentIcon />
 									{t('roleExpectationsLabel')}
 									<i style={{ color: 'red' }}>*</i>
 								</FormLabel>
@@ -171,6 +179,7 @@ export const CreatePip = (props: any) => {
 							</Box>
 							<Box className='pip-editor-panel' id='improvement-goals'>
 								<FormLabel>
+									<ImprovementGoalsIcon />
 									{t('improvementGoalsLabel')}
 									<i style={{ color: 'red' }}>*</i>
 								</FormLabel>

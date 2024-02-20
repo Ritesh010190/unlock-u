@@ -609,3 +609,8 @@ export const FeedbackTimeFrameType = [
 	{ id: 1, name: 'Manual' },
 	{ id: 2, name: 'Select Duration' },
 ];
+
+export const NatureMeetingOptions = [
+	{ id: 1, label: 'Online' },
+	{ id: 2, label: 'In-person' },
+];

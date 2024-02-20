@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Box } from '@material-ui/core';
 import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
 import { RequestOneOnOneForm } from './RequestOneOnOneForm';
@@ -9,6 +9,7 @@ import { MissionVisionIcon } from '../../../config/svg/CommonSvg';
 import AlertDialog from '../../Common/Dialog';
 import { getUserDetails, urlPatternValidation } from '../../../config/utils';
 import { createOneOneRequest } from '../../../action/oneOnOneRequest';
+import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
 
 export const CreateOneOnOne: React.FC<any> = (props) => {
 	const { requestOneOnOneDrawer, setRequestOneOnOneDrawer, isDirect = 0, callingType = '' } = props;
@@ -41,7 +42,14 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 	const [isFormEdited, setIsFormEdited] = useState<any>(false);
 	const [formData, setFormData] = useState<any>(staticData);
 	const [formDataUpdated, setFormDataUpdated] = useState<any>(false);
-
+	const [oneToOneAgendaError, setOneToOneAgendaError] = useState<any>(staticErrorObject);
+	const { oneToOneSettings } = useSelector((state: any) => state?.adminPerformanceDevelopmentReducer);
+	useEffect(() => {
+		if (!oneToOneSettings) {
+			dispatch(getFeedbackOneToOneSetting());
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 	const validateDetails = (requestPayload: any) => {
 		if (!requestPayload?.requestedTo) {
 			setOneToOneUserError({
@@ -207,6 +215,9 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 							directEmpDetails={requestOneOnOneDrawer?.empInfo || null}
 							staticTitleText={staticTitleText}
 							userDetail={userDetail}
+							setOneToOneAgendaError={setOneToOneAgendaError}
+							oneToOneAgendaError={oneToOneAgendaError}
+							oneOnOneSettings={oneToOneSettings}
 						/>
 					</Box>
 				}

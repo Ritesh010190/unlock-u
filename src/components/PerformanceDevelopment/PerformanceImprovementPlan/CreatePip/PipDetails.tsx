@@ -29,7 +29,7 @@ import { DueDateIcon } from '../../../../config/svg/CommonSvg';
 export const PipDetails = (props: any) => {
 	const {
 		pipFormDetails,
-		// setPIPFormDetails,
+		setPIPFormDetails,
 		updatePipFormDetails,
 		pipFormType,
 		selectedDateRange,
@@ -77,11 +77,6 @@ export const PipDetails = (props: any) => {
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
-	const pipTitlePrefilledText =
-		okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled
-			? okrMasterData?.performanceImprovementPlanPermission?.pipTitlePrefilledText
-			: '';
-
 	const isPIPTitlePrefilledDisabled =
 		okrMasterData &&
 		okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled &&
@@ -89,6 +84,16 @@ export const PipDetails = (props: any) => {
 
 	useEffect(() => {
 		dispatch(getOkrMasterData());
+		//prefilled title
+		const pipTitlePrefilledText =
+			okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled
+				? okrMasterData?.performanceImprovementPlanPermission?.pipTitlePrefilledText
+				: '';
+
+		setPIPFormDetails({
+			...pipFormDetails,
+			title: pipFormDetails?.title || pipTitlePrefilledText,
+		});
 	}, []);
 
 	useEffect(() => {
@@ -410,7 +415,7 @@ export const PipDetails = (props: any) => {
 								disableUnderline: true,
 							}}
 							name={'title'}
-							value={pipFormDetails?.title || pipTitlePrefilledText}
+							value={pipFormDetails?.title}
 							onChange={(event: any) => {
 								const { value, name } = event?.target || {};
 								updatePipFormDetails(name, value || '');
@@ -429,45 +434,6 @@ export const PipDetails = (props: any) => {
 							{getRemainingCharacter(pipFormDetails?.title || '', 50)} {t('charactersRemaining')}
 						</Typography>
 					</Box>
-					{/* <Box className='pip-input-field' id='pip_summary_container'>
-						<TextField
-							id='pip_summary'
-							label={
-								<Fragment>
-									<DocumentIcon />
-									{t('roleExpectationsLabel')}
-									<i style={{ color: 'red' }}>*</i>
-								</Fragment>
-							}
-							className='helperText-bottom'
-							maxRows={3}
-							multiline
-							placeholder={t('roleExpectationsPlaceholder')}
-							// inputProps={{ maxLength: 150 }}
-							InputLabelProps={{
-								shrink: true,
-							}}
-							InputProps={{
-								'aria-label': t('summaryLabel'),
-								disableUnderline: true,
-							}}
-							name={'summary'}
-							value={pipFormDetails?.summary || ''}
-							onChange={(event: any) => {
-								const { value, name } = event?.target || {};
-								updatePipFormDetails(name, value || '');
-							}}
-							//error={Boolean(pipFormDetails?.summaryError)}
-							helperText={
-								Boolean(pipFormDetails?.summaryError) && (
-									<Fragment>
-										<ErrorIcon />
-										{pipFormDetails?.summaryError || ''}
-									</Fragment>
-								)
-							}
-						/>
-					</Box> */}
 					<Box className='pip-input-field-two-col'>
 						<Box className='pip-input-field ' id='pip_time_frame_container'>
 							<Box className='helperText-bottom'>
@@ -585,7 +551,7 @@ export const PipDetails = (props: any) => {
 						)}
 					</Box>
 
-					<Box className='pip-input-field review-dates-field'>
+					<Box className='pip-input-field review-dates-field' id='pip_review_dates_field_container'>
 						<FormLabel id='pip-review-dates' component='legend'>
 							<DueDateIcon />
 							{t('reviewDates')}

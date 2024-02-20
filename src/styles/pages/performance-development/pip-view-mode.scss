@@ -218,10 +218,41 @@
 								margin-left: 5px;
 							}
 						}
+						&.Mui-selected {
+							svg {
+								circle,
+								rect {
+									fill: $color-primary1;
+								}
+							}
+						}
 					}
 				}
 			}
 			.pip-view-tab-content {
+				.pip-section-panel {
+					.pip-editor-panel {
+						margin-bottom: 20px;
+						.long-text {
+							padding: 10px;
+							@include border-radius(6px);
+							border: 1.4px solid rgba($color-input-field, 0.5);
+						}
+						&.last-child {
+							margin-bottom: 0;
+						}
+						.editor-view-label {
+							padding-bottom: 10px;
+							@include flex;
+							@include align-items(center);
+							svg {
+								margin-right: 5px;
+								width: 14px;
+								height: 14px;
+							}
+						}
+					}
+				}
 				.pip-improvements-area {
 					.long-text {
 						padding: 10px;

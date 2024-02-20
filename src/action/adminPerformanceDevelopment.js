@@ -28,9 +28,11 @@ import {
 	saveFeedbackOneToOneSettingAPI,
 	getFeedbackOneToOneSettingAPI,
 } from '../services/adminPerformanceDevelopment';
-
+import { Enums } from '../config/enums';
 import {
 	RELOAD_FEEDBACK_CATEGORY_LIST,
+	FEEDBACK_ONE_TO_ONE_SETTINGS_SUCCESS,
+	FEEDBACK_ONE_TO_ONE_SETTINGS_FAILED,
 } from '../action/actionTypes';
 // ===================================================
 export const getPerformancePlanSetting = (data) => {
@@ -177,7 +179,6 @@ export const updateFeedbackCategoryEnable = (data) => {
 	};
 };
 
-
 export const reloadFeebackCategoryList = (reload = 0) => {
 	return {
 		type: RELOAD_FEEDBACK_CATEGORY_LIST,
@@ -185,9 +186,28 @@ export const reloadFeebackCategoryList = (reload = 0) => {
 	};
 };
 
+const getFeedbackOneToOneSettingSuccess = (payload) => ({
+	type: FEEDBACK_ONE_TO_ONE_SETTINGS_SUCCESS,
+	payload,
+});
+const getFeedbackOneToOneSettingFailed = (error) => ({
+	type: FEEDBACK_ONE_TO_ONE_SETTINGS_FAILED,
+	payload: error,
+});
 export const getFeedbackOneToOneSetting = (data) => {
-	return () => {
-		return getFeedbackOneToOneSettingAPI(data);
+	return (dispatch) => {
+		return getFeedbackOneToOneSettingAPI(data)
+			.then((response) => {
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data;
+					dispatch(getFeedbackOneToOneSettingSuccess(entity));
+				} else {
+					dispatch(getFeedbackOneToOneSettingFailed(null));
+				}
+			})
+			.catch((error) => {
+				dispatch(getFeedbackOneToOneSettingFailed(null));
+			});
 	};
 };
 export const saveFeedbackOneToOneSetting = (data) => {
