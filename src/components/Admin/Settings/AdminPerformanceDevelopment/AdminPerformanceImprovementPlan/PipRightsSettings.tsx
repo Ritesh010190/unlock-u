@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box, FormControlLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
+import { Enums } from '../../../../../config/enums';
 
 export const PipRightsSettings: React.FC<any> = (props: any) => {
 	const {
@@ -128,6 +129,7 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 							autoFocus
 							id='pipTitlePrefilledText'
 							name='pipTitlePrefilledText'
+							inputProps={{ maxLength: 50 }}
 							className='resolution-text-field'
 							value={performancePlanSettingDetails?.pipTitlePrefilledText || ''}
 							placeholder={t('addDefaultPIPTitleWatermarkText')}
