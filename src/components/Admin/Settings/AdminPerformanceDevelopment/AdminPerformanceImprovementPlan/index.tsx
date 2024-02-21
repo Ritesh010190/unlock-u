@@ -18,7 +18,7 @@ import {
 	getEmailRecipient,
 	updateEmailRecipient,
 } from '../../../../../action/adminPerformanceDevelopment';
-import { Enums } from '../../../../../config/enums';
+import { Enums, EnumEmailRecipients, EnumEmailModule } from '../../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import AlertDialog from '../../../../Common/Dialog';
@@ -48,9 +48,9 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const [emailRecipientOptions, setEmailRecipientOptions] = useState<any>([]);
 	const [isEmailRecipientUpdated, setIsEmailRecipientUpdated] = useState<boolean>(false);
 	const [emailRecipientDetails, setEmailRecipientDetails] = useState<any>({
-		emailModuleId: 1,
-		receipientId: [1],
-		recipients: [{ label: 'Default only', value: 1, isNotDeletable: true }],
+		emailModuleId: EnumEmailModule.PIP,
+		receipientId: [EnumEmailRecipients.DefaultOnly],
+		recipients: [{ label: t('defaultOnlyLabel'), value: EnumEmailRecipients.DefaultOnly, isNotDeletable: true }],
 	});
 
 	useEffect(() => {
@@ -62,7 +62,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 					...data,
 					label: data.name,
 					value: data.emailReceipientId,
-					isNotDeletable: data.emailReceipientId === 1,
+					isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
 				};
 			})
 		);
@@ -79,7 +79,9 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 					return data.value;
 				});
 			}
-			const requestParams = emailRecipientDetails ? { ...emailRecipientDetails, emailModuleId: 1 } : null;
+			const requestParams = emailRecipientDetails
+				? { ...emailRecipientDetails, emailModuleId: EnumEmailModule.PIP }
+				: null;
 			if (requestParams) {
 				delete requestParams.recipientsHistory;
 				setLoader(true);
@@ -143,11 +145,10 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 		} else {
 		}
 	};
-
 	const renderDefaultAdminPIPData = async () => {
 		try {
 			setLoader(true);
-			const emailRecipientRequestParams = `emailModuleId=${1}`;
+			const emailRecipientRequestParams = `emailModuleId=${EnumEmailModule.PIP}`;
 			Promise.allSettled([
 				dispatch(getPerformancePlanSetting()),
 				dispatch(getPerformancePlanStatus()),
@@ -206,7 +207,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 									...data,
 									label: data.name,
 									value: data.emailReceipientId,
-									isNotDeletable: data.emailReceipientId === 1,
+									isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
 								};
 							});
 							emailRecipientDetails.recipientsHistory = emailRecipient || [];
