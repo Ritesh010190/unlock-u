@@ -116,17 +116,6 @@
 					@include flex-direction(column);
 				}
 				.select-search-dropdown {
-					.react-select__control {
-						&.react-select__control--menu-is-open {
-							.react-select__indicators {
-								.react-select__dropdown-indicator {
-									svg {
-										@include transform(rotate(45deg!important));
-									}
-								}
-							}
-						}
-					}
 					.react-select__menu {
 						.react-select__menu-list {
 							.react-select__option {
