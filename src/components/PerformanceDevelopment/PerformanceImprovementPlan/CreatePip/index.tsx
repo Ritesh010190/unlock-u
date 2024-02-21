@@ -9,12 +9,13 @@ import {
 	DocumentIcon,
 	ImprovementGoalsIcon,
 	ObjectiveAndExpectationsIcon,
+	RoleExpectationsIcon,
 } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { PipTaskDetails } from './PipTaskDetails';
 import { Enums } from '../../../../config/enums';
-import {  DueDateIcon, TasksIcon } from '../../../../config/svg/CommonSvg';
+import { DueDateIcon, TasksIcon } from '../../../../config/svg/CommonSvg';
 import { AddObjectivesIcon } from '../../../../config/svg/MyGoalSvg';
 
 export const CreatePip = (props: any) => {
@@ -153,7 +154,7 @@ export const CreatePip = (props: any) => {
 							</Box>
 							<Box className='pip-editor-panel' id='role-expectations'>
 								<FormLabel>
-									<DocumentIcon />
+									<RoleExpectationsIcon />
 									{t('roleExpectationsLabel')}
 									<i style={{ color: 'red' }}>*</i>
 								</FormLabel>

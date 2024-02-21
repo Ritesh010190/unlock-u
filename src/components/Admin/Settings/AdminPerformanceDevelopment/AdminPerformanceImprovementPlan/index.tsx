@@ -4,7 +4,8 @@ import { Box } from '@material-ui/core';
 import { PipEmailSettings } from './PipEmailSettings';
 import { PipRightsSettings } from './PipRightsSettings';
 import { PipResolutionSettings } from './PipResolutionSettings';
-import { useDispatch } from 'react-redux';
+import { EmailRecipientSetting } from '../Common/EmailRecipientSetting';
+import { useDispatch, useSelector } from 'react-redux';
 import {
 	deletePerformancePlanStatus,
 	getPerformancePlanEmailConf,
@@ -14,17 +15,21 @@ import {
 	updatePerformancePlanSetting,
 	updatePerformancePlanStatus,
 	updatePerformancePlanStatusEnable,
+	getEmailRecipient,
+	updateEmailRecipient,
 } from '../../../../../action/adminPerformanceDevelopment';
-import { Enums } from '../../../../../config/enums';
+import { Enums, EnumEmailRecipients, EnumEmailModule } from '../../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import AlertDialog from '../../../../Common/Dialog';
+import { getOkrMasterData } from '../../../../../action/myGoal';
 
 export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const { loader, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	const [performancePlanSettingDetails, setPerformancePlanSettingDetails] = useState<any>(null);
 	const [performancePlanStatusDetails, setPerformancePlanStatusDetails] = useState<any>(null);
@@ -40,11 +45,88 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 		message: '',
 		isCancel: false,
 	});
+	const [emailRecipientOptions, setEmailRecipientOptions] = useState<any>([]);
+	const [isEmailRecipientUpdated, setIsEmailRecipientUpdated] = useState<boolean>(false);
+	const [emailRecipientDetails, setEmailRecipientDetails] = useState<any>({
+		emailModuleId: EnumEmailModule.PIP,
+		receipientId: [EnumEmailRecipients.DefaultOnly],
+		recipients: [{ label: t('defaultOnlyLabel'), value: EnumEmailRecipients.DefaultOnly, isNotDeletable: true }],
+	});
 
 	useEffect(() => {
+		dispatch(getOkrMasterData());
 		renderDefaultAdminPIPData();
+		setEmailRecipientOptions(
+			okrMasterData?.emailReceipientResponse.map((data: any) => {
+				return {
+					...data,
+					label: data.name,
+					value: data.emailReceipientId,
+					isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
+				};
+			})
+		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	// ==================EmailRecipientSetting==============================
+	// ==================EmailRecipientSetting==============================
+
+	const updateEmailRecipientAPICall = async () => {
+		try {
+			if (emailRecipientDetails?.recipients && emailRecipientDetails?.recipients.length > 0) {
+				emailRecipientDetails.receipientId = emailRecipientDetails.recipients?.map((data: any) => {
+					return data.value;
+				});
+			}
+			const requestParams = emailRecipientDetails
+				? { ...emailRecipientDetails, emailModuleId: EnumEmailModule.PIP }
+				: null;
+			if (requestParams) {
+				delete requestParams.recipientsHistory;
+				setLoader(true);
+				const response: any = await dispatch(updateEmailRecipient(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Performance improvement plan settings updated successfully.`);
+					const settingDetails = requestParams
+						? {
+								...requestParams,
+								recipientsHistory: requestParams?.recipients || [],
+						  }
+						: null;
+					setEmailRecipientDetails(settingDetails);
+					setIsEmailRecipientUpdated(false);
+					setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const resetEmailRecipient = () => {
+		try {
+			const settingDetails = emailRecipientDetails
+				? {
+						...emailRecipientDetails,
+						recipients: emailRecipientDetails?.recipientsHistory || [],
+				  }
+				: null;
+			setEmailRecipientDetails(settingDetails);
+			setIsEmailRecipientUpdated(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	// ================================================
 	// ================================================
@@ -63,14 +145,15 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 		} else {
 		}
 	};
-
 	const renderDefaultAdminPIPData = async () => {
 		try {
 			setLoader(true);
+			const emailRecipientRequestParams = `emailModuleId=${EnumEmailModule.PIP}`;
 			Promise.allSettled([
 				dispatch(getPerformancePlanSetting()),
 				dispatch(getPerformancePlanStatus()),
 				dispatch(getPerformancePlanEmailConf()),
+				dispatch(getEmailRecipient(emailRecipientRequestParams)),
 			])
 				.then((response: any) => {
 					if (response) {
@@ -80,6 +163,8 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 							Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : null;
 						const performancePlanEmailConf =
 							Boolean(response) && response.length && response[2] && response[2].value ? response[2].value : null;
+						const performancePlanEmailRecipient =
+							Boolean(response) && response.length && response[3] && response[3].value ? response[3].value : null;
 
 						if (Boolean(performancePlanSetting) && performancePlanSetting?.data?.status === Enums.STATUS_SUCCESS) {
 							const { entity } = performancePlanSetting?.data || {};
@@ -113,6 +198,21 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 
 							setPerformancePlanEmailConfDetails(entity || null);
 						}
+						if (
+							Boolean(performancePlanEmailRecipient) &&
+							performancePlanEmailRecipient?.data?.status === Enums.STATUS_SUCCESS
+						) {
+							const emailRecipient = performancePlanEmailRecipient?.data?.entityList?.map((data: any) => {
+								return {
+									...data,
+									label: data.name,
+									value: data.emailReceipientId,
+									isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
+								};
+							});
+							emailRecipientDetails.recipientsHistory = emailRecipient || [];
+							setEmailRecipientDetails({ ...emailRecipientDetails, recipients: emailRecipient || null });
+						}
 						setLoader(false);
 					}
 				})
@@ -121,6 +221,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 					setPerformancePlanSettingDetails(null);
 					setPerformancePlanStatusDetails([]);
 					setPerformancePlanEmailConfDetails(null);
+					setEmailRecipientDetails(null);
 					setLoader(false);
 				});
 		} catch (error) {
@@ -460,6 +561,17 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='performance-development-settings'>
+				<EmailRecipientSetting
+					t={t}
+					loader={loader}
+					isEmailRecipientUpdated={isEmailRecipientUpdated}
+					setIsEmailRecipientUpdated={setIsEmailRecipientUpdated}
+					resetEmailRecipient={resetEmailRecipient}
+					updateEmailRecipientAPICall={updateEmailRecipientAPICall}
+					emailRecipientDetails={emailRecipientDetails}
+					setEmailRecipientDetails={setEmailRecipientDetails}
+					emailRecipientOptions={emailRecipientOptions}
+				/>
 				{performancePlanEmailConfDetails ? (
 					<PipEmailSettings
 						t={t}

@@ -12,8 +12,14 @@ import {
 	FEEDBACK_CATEGORY,
 	FEEDBACK_CATEGORY_ENABLE,
 	FEEDBACK_ONETOONE_SETTINGS,
+	PERFORMANCE_IMPROVEMENT_PLAN_EMAILRECIPIENT,
+	PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAILRECIPIENT,
 } from '../config/api-url';
 import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
+
+export const getEmailRecipientAPI = (data) =>
+	getRequest(`${PERFORMANCE_IMPROVEMENT_PLAN_EMAILRECIPIENT}?${data}`, data);
+export const updateEmailRecipientAPI = (data) => postRequest(PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAILRECIPIENT, data);
 
 export const getPerformancePlanSettingAPI = (data) => getRequest(PERFORMANCE_IMPROVEMENT_PLAN_SETTING, data);
 export const updatePerformancePlanSettingAPI = (data) => postRequest(PERFORMANCE_IMPROVEMENT_PLAN_SETTING, data);
@@ -47,7 +53,6 @@ export const updateFeedbackTypeAPI = (data) => putRequest(FEEDBACK_TYPE, data);
 export const deleteFeedbackTypeAPI = (data) => deleteRequest(`${FEEDBACK_TYPE}?${data}`, data);
 
 export const updateFeedbackTypeEnableAPI = (data) => putRequest(FEEDBACK_TYPE_ENABLE, data);
-
 
 export const getFeedbackCategoryAPI = (data) => getRequest(`${FEEDBACK_CATEGORY}?${data}`, data);
 export const insertFeedbackCategoryAPI = (data) => postRequest(FEEDBACK_CATEGORY, data);

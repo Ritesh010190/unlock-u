@@ -1960,5 +1960,9 @@
 	"improvementGoalsLabel":"Improvement Goals",
 	"improvementGoalsWaterMarks":"Define concrete goals that address the areas of concern and agree on milestone to meet the goals",
 	"objectiveAndExpectations":"Objectives & Expectations",
-	"natureOfMeeting":"Nature of meeting"
+	"natureOfMeeting":"Nature of meeting",
+	"sendUpdateEmailsTo":"Send update emails to",
+	"sendUpdateEmailsToNote":"Along with the nominee, initiator and reviewer, this will send all Feedback related (and in PIP section PIP related) email updates to selected participants",
+	"defaultOnlyLabel":"Default only"
+
 }
