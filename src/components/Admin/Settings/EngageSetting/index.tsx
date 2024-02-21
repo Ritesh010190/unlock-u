@@ -355,21 +355,11 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 							<OKRButton className='btn-primary' handleClick={handleEngageSettingsSave} text={t('saveBtn')} />
 						</Box>
 					</Box>
-				</Box>
-			</Box>
-			<Box className='align-settings'>
-				<Box className='admin-tabpanel-inner'>
-					<Box className='admin-tabpanel-head'>
-						<Box className='admin-tabpanel-head-left'>
-							<Typography variant='h2'>{t('engageSettingsLabel')}</Typography>
-						</Box>
-						<Box className='admin-tabpanel-head-right'></Box>
-					</Box>
 					<Box className='engage-setting-card full-rectangular-card'>
 						<Box className='so-setting-head'>
 							<Box>
 								<Typography variant='h4' className='font-weight-normal'>
-									{t('Meetings')}
+									{t('meetingsLabel')}
 								</Typography>
 							</Box>
 						</Box>
@@ -377,10 +367,6 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 							<Box className='so-setting-card-col'>
 								<Box className='settings-fields'>
 									<Box className='settings-fields-col'>
-										<FormLabel>
-											<CheckInsIcon />
-											{t('Agenda Mandatory')}
-										</FormLabel>
 										<Box className='engage-setting-switch'>
 											<FormControlLabel
 												control={
@@ -395,16 +381,13 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 														inputProps={{ 'aria-label': 'controlled' }}
 													/>
 												}
-												label={t('checkinsVisibilitySwitch')}
+												label={t('Agenda Mandatory')}
 												labelPlacement='end'
 											/>
 										</Box>
 									</Box>
 									<Box className='settings-fields-col'>
-										<FormLabel>
-											<CheckInsIcon />
-											{t('checkinVisibilitySetting')}
-										</FormLabel>
+										<FormLabel>{t('meetingsNotesToBeTaken')}</FormLabel>
 										<MultiSelect
 											key={'checkInVisibility'}
 											id='checkInVisibility'

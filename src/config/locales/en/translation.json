@@ -722,7 +722,7 @@
 	"manageDetailAndUsers": "Manage Details and Users Here!",
 	"goodJob": "Good Job!",
 	"managePermissionMessage": "Manage Permissions and other properties here!",
-	"searchAddJobTitleText": "Search or Add designation",
+	"searchAddJobTitleText": "Search or add designation",
 	"searchReportingTo": "Search reporting to",
 	"assignTeam": "Assign a team",
 	"employeeId": "Empl. Id",
@@ -1185,7 +1185,7 @@
 	"manageScale":"Manage Scale",
 	"mngRatingForm": "Manage Assessment Forms",
 	"performReviewRoles": "Job Levels",
-	"performReviewRole": "Job Level",
+	"performReviewRole": "Job level",
 	"coreValues": "Core Values",
 	"preview": "Preview",
 	"performNoTemplate": "Form cannot be changed during an active cycle",
@@ -1947,9 +1947,9 @@
 	"directPipReport": "Direct Reports' Performance Improvement Plan Report",
 	"pipReportSubhead":"Report of all the organization users against pip activities",
 	"orgPipReport": "Performance Improvement Plan  Report",
-	"skipManager":"Skip level manager",
+	"skipLevelManager":"Skip Level Manager",
 	"buHead":"BU Head",
-	"hrBuddy":"HR buddy",
+	"hrBuddy":"HR Buddy",
 	"hrBp":"HR BP",
 	"joiningDate": "Joining Date",
 	"isProbationPeriod":"Is user serving probation period?",
@@ -1963,6 +1963,8 @@
 	"natureOfMeeting":"Nature of meeting",
 	"sendUpdateEmailsTo":"Send update emails to",
 	"sendUpdateEmailsToNote":"Along with the nominee, initiator and reviewer, this will send all Feedback related (and in PIP section PIP related) email updates to selected participants",
-	"defaultOnlyLabel":"Default only"
+	"defaultOnlyLabel":"Default only",
+	"meetingsLabel":"Meetings",
+	"meetingsNotesToBeTaken":"Meeting notes to be taken by"
 
 }
