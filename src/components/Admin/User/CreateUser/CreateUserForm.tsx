@@ -680,10 +680,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								>
 									<FormLabel>
 										<SkipLevelManager />
-										{t('skipManager')}
+										{t('skipLevelManager')}
 									</FormLabel>
 									<MultiSelect
-										key={'skipManager'}
+										key={'skipLevelManager'}
 										id='skip-level-manager'
 										selectedOptions={getUserFieldData(userDataFields.skipLevelManagerId)}
 										optionsList={reportingToOptions}

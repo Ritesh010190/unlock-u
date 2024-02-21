@@ -554,6 +554,8 @@ export const FEEDBACK_CREATE_FEEDBACK_PLAN = `${FEEDBACK_BASE_URL}/EmployeeFeedb
 export const FEEDBACK_ALERT = `${FEEDBACK_BASE_URL}/EmployeeFeedback/FeedbackAlert`;
 
 // Admin Performance Development API endpoints
+export const PERFORMANCE_IMPROVEMENT_PLAN_EMAILRECIPIENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/GetEmailReceipient`;
+export const PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAILRECIPIENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/UpdateEmailReceipient`;
 export const PERFORMANCE_IMPROVEMENT_PLAN_SETTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting`;
 export const PERFORMANCE_IMPROVEMENT_PLAN_EMAIL_CONF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/GetEmailSetting`;
 export const PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAIL_CONF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/UpdateEmailSetting`;

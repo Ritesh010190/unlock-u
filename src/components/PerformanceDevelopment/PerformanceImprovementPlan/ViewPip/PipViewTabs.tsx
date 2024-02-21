@@ -25,6 +25,7 @@ import {
 	DocumentIcon,
 	ImprovementGoalsIcon,
 	ObjectiveAndExpectationsIcon,
+	RoleExpectationsIcon,
 } from '../../../../config/svg/CommonSvgIcon';
 import { Resolve } from './Resolve';
 import { ReviewersComment } from './ReviewersComment';
@@ -364,7 +365,7 @@ export const PipViewTabs = (props: any) => {
 								</Box>
 								<Box className='pip-editor-panel' id='role-expectations'>
 									<Typography className='editor-view-label'>
-										<DocumentIcon />
+										<RoleExpectationsIcon />
 										{t('roleExpectationsLabel')}
 									</Typography>
 									{pipDetails?.roleExpectations ? (
