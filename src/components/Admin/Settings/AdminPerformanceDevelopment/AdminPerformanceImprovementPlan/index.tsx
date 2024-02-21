@@ -561,17 +561,21 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='performance-development-settings'>
-				<EmailRecipientSetting
-					t={t}
-					loader={loader}
-					isEmailRecipientUpdated={isEmailRecipientUpdated}
-					setIsEmailRecipientUpdated={setIsEmailRecipientUpdated}
-					resetEmailRecipient={resetEmailRecipient}
-					updateEmailRecipientAPICall={updateEmailRecipientAPICall}
-					emailRecipientDetails={emailRecipientDetails}
-					setEmailRecipientDetails={setEmailRecipientDetails}
-					emailRecipientOptions={emailRecipientOptions}
-				/>
+				{emailRecipientDetails ? (
+					<EmailRecipientSetting
+						t={t}
+						loader={loader}
+						isEmailRecipientUpdated={isEmailRecipientUpdated}
+						setIsEmailRecipientUpdated={setIsEmailRecipientUpdated}
+						resetEmailRecipient={resetEmailRecipient}
+						updateEmailRecipientAPICall={updateEmailRecipientAPICall}
+						emailRecipientDetails={emailRecipientDetails}
+						setEmailRecipientDetails={setEmailRecipientDetails}
+						emailRecipientOptions={emailRecipientOptions}
+					/>
+				) : (
+					<></>
+				)}
 				{performancePlanEmailConfDetails ? (
 					<PipEmailSettings
 						t={t}
@@ -584,34 +588,42 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				<PipResolutionSettings
-					t={t}
-					loader={loader}
-					performancePlanStatusDetails={performancePlanStatusDetails}
-					// isCreateResolution={isCreateResolution}
-					createNewResolution={createNewResolution}
-					insertEditResolution={insertEditResolution}
-					cancelCreateResolution={cancelCreateResolution}
-					// isEditResolution={isEditResolution}
-					updateEditResolution={updateEditResolution}
-					editResolution={editResolution}
-					cancelEditResolution={cancelEditResolution}
-					handleDeleteResolution={handleDeleteResolution}
-					handleStatusNameChangeClick={handleStatusNameChangeClick}
-					handleStatusChange={handleStatusChange}
-				/>
-				<PipRightsSettings
-					t={t}
-					loader={loader}
-					isPipTitlePrefilledTextError={isPipTitlePrefilledTextError}
-					setIsPipTitlePrefilledTextError={setIsPipTitlePrefilledTextError}
-					setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
-					performancePlanSettingDetails={performancePlanSettingDetails}
-					updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
-					resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
-					isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
-					setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
-				/>
+				{performancePlanStatusDetails ? (
+					<PipResolutionSettings
+						t={t}
+						loader={loader}
+						performancePlanStatusDetails={performancePlanStatusDetails}
+						// isCreateResolution={isCreateResolution}
+						createNewResolution={createNewResolution}
+						insertEditResolution={insertEditResolution}
+						cancelCreateResolution={cancelCreateResolution}
+						// isEditResolution={isEditResolution}
+						updateEditResolution={updateEditResolution}
+						editResolution={editResolution}
+						cancelEditResolution={cancelEditResolution}
+						handleDeleteResolution={handleDeleteResolution}
+						handleStatusNameChangeClick={handleStatusNameChangeClick}
+						handleStatusChange={handleStatusChange}
+					/>
+				) : (
+					<></>
+				)}
+				{performancePlanSettingDetails ? (
+					<PipRightsSettings
+						t={t}
+						loader={loader}
+						isPipTitlePrefilledTextError={isPipTitlePrefilledTextError}
+						setIsPipTitlePrefilledTextError={setIsPipTitlePrefilledTextError}
+						setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
+						performancePlanSettingDetails={performancePlanSettingDetails}
+						updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
+						resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
+						isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
+						setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
+					/>
+				) : (
+					<></>
+				)}
 			</Box>
 			{twoFactorModalProps && twoFactorModalProps.open && (
 				<DialogComponent
