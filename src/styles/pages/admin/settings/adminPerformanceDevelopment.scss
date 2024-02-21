@@ -106,10 +106,40 @@
 				}
 			}
 			.pd-setting-card-actions {
-				padding: 0 20px;
+				//padding: 0 20px;
 				margin-top: 20px;
 				@include flex;
 				@include justify-content(space-between);
+			}
+			&.pip-send-update-settings {
+				.pd-card-header {
+					@include flex-direction(column);
+				}
+				.select-search-dropdown {
+					.react-select__control {
+						&.react-select__control--menu-is-open {
+							.react-select__indicators {
+								.react-select__dropdown-indicator {
+									svg {
+										@include transform(rotate(45deg!important));
+									}
+								}
+							}
+						}
+					}
+					.react-select__menu {
+						.react-select__menu-list {
+							.react-select__option {
+								.search-user-result {
+									@include align-items(center);
+									.MuiAvatar-root {
+										margin-top: 0;
+									}
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	}
