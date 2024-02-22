@@ -480,6 +480,11 @@
 				}
 				.pip-tasks-area {
 					margin-top: 0;
+					.task-list-area {
+						.task-list-panel-area {
+							padding: 20px;
+						}
+					}
 				}
 			}
 		}
