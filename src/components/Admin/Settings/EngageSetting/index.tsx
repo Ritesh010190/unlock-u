@@ -355,7 +355,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 							<OKRButton className='btn-primary' handleClick={handleEngageSettingsSave} text={t('saveBtn')} />
 						</Box>
 					</Box>
-					<Box className='engage-setting-card full-rectangular-card'>
+					<Box className='engage-setting-card full-rectangular-card meeting-setting-card'>
 						<Box className='so-setting-head'>
 							<Box>
 								<Typography variant='h4' className='font-weight-normal'>
