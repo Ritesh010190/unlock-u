@@ -1961,7 +1961,7 @@ export const LaunchTemplate = (props: any) => {
 								</Box>
 								{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
 									<Box className='user-content-row'>
-										<Typography variant='h4'>Notes</Typography>
+										<Typography variant='h4'>{t('meetingNotes')}</Typography>
 										<Box className='contributor-notes'>
 											{formDetails?.otherNotes?.map((item: any, index: number) => (
 												<Box className='long-text' key={`other_user_notes_${item?.noteId}`}>
