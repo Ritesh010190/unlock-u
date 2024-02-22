@@ -187,6 +187,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.isExcludeFromCurrentPerformanceCycle = userData.isExcludeFromCurrentPerformanceCycle || false;
 	formDefaultData.department = userData.department;
 	formDefaultData.isProbationPeriod = userData.isProbationPeriod;
+	formDefaultData.joiningDate = userData.joiningDate;
 	if (userData.reportingManagerResponse.reportingManagerId) {
 		formDefaultData.reportingTo = [
 			{
@@ -199,7 +200,6 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.reportingTo = 0;
 	}
-	
 	if (userData.businessUnitHeadResponse.businessUnitHeadId) {
 		formDefaultData.businessUnitHeadId = [
 			{
@@ -211,6 +211,45 @@ export const prepareEditUserFormData = (userData: any) => {
 		];
 	} else {
 		formDefaultData.businessUnitHeadId = 0;
+	}
+	
+	if (userData.skipLevelManagerResponse?.skipLevelManagerId) {
+		formDefaultData.skipLevelManagerId = [
+			{
+				label: userData.skipLevelManagerResponse.firstName + ' ' + userData.skipLevelManagerResponse.lastName,
+				value: userData.skipLevelManagerResponse.skipLevelManagerId,
+				imagePath: userData.skipLevelManagerResponse.imagePath,
+				secondaryText: userData.skipLevelManagerResponse.designation,
+			},
+		];
+	} else {
+		formDefaultData.skipLevelManagerId = 0;
+	}
+	
+	if (userData.hrBuddyResponse?.hrBuddyId) {
+		formDefaultData.hrBuddyId = [
+			{
+				label: userData.hrBuddyResponse.firstName + ' ' + userData.hrBuddyResponse.lastName,
+				value: userData.hrBuddyResponse.hrBuddyId,
+				imagePath: userData.hrBuddyResponse.imagePath,
+				secondaryText: userData.hrBuddyResponse.designation,
+			},
+		];
+	} else {
+		formDefaultData.hrBuddyId = 0;
+	}
+	
+	if (userData.hrbpResponse?.hrbpId) {
+		formDefaultData.hrbpId = [
+			{
+				label: userData.hrbpResponse.firstName + ' ' + userData.hrbpResponse.lastName,
+				value: userData.hrbpResponse.hrbpId,
+				imagePath: userData.hrbpResponse.imagePath,
+				secondaryText: userData.hrbpResponse.designation,
+			},
+		];
+	} else {
+		formDefaultData.hrbpId = 0;
 	}
 	formDefaultData.teamId = userData.employeeTeamResponses.map((employeeTeam: any) => {
 		return {
