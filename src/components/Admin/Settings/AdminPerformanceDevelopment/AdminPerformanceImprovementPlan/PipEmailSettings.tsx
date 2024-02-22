@@ -20,7 +20,7 @@ export const PipEmailSettings: React.FC<any> = (props: any) => {
 	});
 
 	useEffect(() => {
-		console.log(performancePlanEmailConfDetails)
+		console.log(performancePlanEmailConfDetails);
 		if (performancePlanEmailConfDetails) {
 			setEmailFormDetails(performancePlanEmailConfDetails);
 		}
