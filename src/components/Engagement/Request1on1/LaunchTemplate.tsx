@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Avatar, Box, Collapse, FormLabel, InputAdornment, Tab, Tabs, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Collapse, FormControlLabel, FormLabel, InputAdornment, Radio, RadioGroup, Tab, Tabs, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
@@ -1437,7 +1437,31 @@ export const LaunchTemplate = (props: any) => {
 				<Box className='launch-template-row first-row'>
 					<Box className='meeting-link-row helperText-bottom'>
 						<FormLabel>{t('natureOfMeeting')}</FormLabel>
-						<MultiSelect
+						<RadioGroup
+							row
+							aria-label='cycleDuration'
+							name='cycleDuration'
+							onChange={(event: any) => {
+								const selectedvalue = parseInt(event.target.value);
+								let selectedRadio = [...NatureMeetingOptions].filter((item: any) => item?.id === selectedvalue);
+								if (selectedRadio.length > 0) {
+									setNatureOfMeetingSelected(selectedRadio);
+									setNatureOfMeetingSelected(selectedRadio);
+									setFormDetails({ ...formDetails, natureOfMeeting: selectedRadio[0].id, meetingLink: '' });
+								}
+							}}
+						>
+							{NatureMeetingOptions.length > 0 &&
+								NatureMeetingOptions.map((meetingOption: any) => (
+									<FormControlLabel
+										disabled={natureOfMeetingSelected?.id === meetingOption?.id}
+										value={meetingOption?.id}
+										control={<Radio />}
+										label={meetingOption.label}
+									/>
+								))}
+						</RadioGroup>
+					{/* 	<MultiSelect
 							key={'employeeSelect'}
 							id='employee-select'
 							selectedOptions={natureOfMeetingSelected}
@@ -1464,7 +1488,7 @@ export const LaunchTemplate = (props: any) => {
 							selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
 							selectClassNamePrefix={'dropdown-default'}
 							disableSearch={true}
-						/>
+						/> */}
 					</Box>
 				</Box>
 				{natureOfMeetingSelected && natureOfMeetingSelected.length > 0 && natureOfMeetingSelected[0].id === 1 && (

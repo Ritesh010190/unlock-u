@@ -1,5 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Typography, FormControl, InputLabel, Avatar, TextField, Tabs, Tab, FormLabel } from '@material-ui/core';
+import {
+	Box,
+	Typography,
+	FormControl,
+	InputLabel,
+	Avatar,
+	TextField,
+	Tabs,
+	Tab,
+	FormLabel,
+	RadioGroup,
+	FormControlLabel,
+	Radio,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import GlobalSearch from '../../Common/GlobalSearch';
 // import { getLocalStorageItem } from '../../../services/StorageService';
@@ -378,7 +391,31 @@ export const RequestOneOnOneForm = (props: any) => {
 							<FormLabel>
 								{t('natureOfMeeting')} <i style={{ color: 'red' }}>*</i>
 							</FormLabel>
-							<MultiSelect
+							<RadioGroup
+								row
+								aria-label='cycleDuration'
+								name='cycleDuration'
+								onChange={(event: any) => {
+									const selectedvalue = parseInt(event.target.value);
+									let selectedRadio = [...NatureMeetingOptions].filter((item: any) => item?.id === selectedvalue);
+									if (selectedRadio.length > 0) {
+										setNatureOfMeetingSelected(selectedRadio);
+										setFormData({ ...formData, natureOfMeeting: selectedRadio[0].id, meetingLink: '' });
+										setIsFormEdited(true);
+									}
+								}}
+							>
+								{NatureMeetingOptions.length > 0 &&
+									NatureMeetingOptions.map((meetingOption: any) => (
+										<FormControlLabel
+											disabled={natureOfMeetingSelected?.id === meetingOption?.id}
+											value={meetingOption?.id}
+											control={<Radio />}
+											label={meetingOption.label}
+										/>
+									))}
+							</RadioGroup>
+							{/* <MultiSelect
 								key={'employeeSelect'}
 								id='employee-select'
 								selectedOptions={natureOfMeetingSelected}
@@ -406,7 +443,7 @@ export const RequestOneOnOneForm = (props: any) => {
 								selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
 								selectClassNamePrefix={'dropdown-default'}
 								disableSearch={true}
-							/>
+							/> */}
 						</Box>
 						{natureOfMeetingSelected && natureOfMeetingSelected.length > 0 && natureOfMeetingSelected[0].id === 1 && (
 							<Box className='drawer-input-field'>
