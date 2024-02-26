@@ -704,7 +704,6 @@
 	"emailAddressLabel": "Email Address",
 	"emailAddressPlaceholder": "example@domainname.com",
 	"userEmployeeIDPlaceholder": "xxxx",
-	"joiningDateLabel":"Joining Date",
 	"selectDateLabel":"-- Select Date --",
 	"managePermissionsLabel": "Manage Permissions",
 	"managePermissionsHelpText": "Manage specific Permissions for this User",
