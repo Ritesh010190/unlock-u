@@ -72,6 +72,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		saveButtonText,
 		onDeleteContributor,
 		updateGroupTargetValue,
+		isDeleteInProgress,
 	} = props;
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
@@ -768,7 +769,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																				/>
 																			</Box>
 																		</Box>
-																		{!selectedUser.isKrOwner && (
+																		{!isDeleteInProgress && !selectedUser.isKrOwner && (
 																			<OKRButton
 																				className='assign-target-delete'
 																				icon={<DeleteIcon />}
@@ -805,6 +806,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						hideDefaultButton={false}
 						saveButtonText={'Save'}
 						showBackButton={true}
+						isSaveButtonDisabled={isDeleteInProgress}
 						backButton={
 							<Button
 								className='btn-link'
