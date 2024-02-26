@@ -1467,10 +1467,11 @@ export const LaunchTemplate = (props: any) => {
 							{NatureMeetingOptions.length > 0 &&
 								NatureMeetingOptions.map((meetingOption: any) => (
 									<FormControlLabel
-										disabled={natureOfMeetingSelected?.id === meetingOption?.id}
+										//disabled={natureOfMeetingSelected?.id === meetingOption?.id}
 										value={meetingOption?.id}
 										control={<Radio />}
 										label={meetingOption.label}
+										checked={formDetails.natureOfMeeting === meetingOption?.id}
 									/>
 								))}
 						</RadioGroup>
