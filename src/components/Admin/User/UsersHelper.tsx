@@ -138,7 +138,7 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.businessUnitHeadId = 0;
 	createUserPayload.hrBuddyId = 0;
 	createUserPayload.hrbpId = 0;
-	createUserPayload.joiningDate = formatFeedbackDate(payload.joiningDate);
+	createUserPayload.joiningDate = payload.joiningDate ? formatFeedbackDate(payload.joiningDate) : null;
 	createUserPayload.isProbationPeriod = payload.isProbationPeriod;
 
 	if (payload.roleId && payload.roleId.length > 0) {
@@ -187,7 +187,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.isExcludeFromCurrentPerformanceCycle = userData.isExcludeFromCurrentPerformanceCycle || false;
 	formDefaultData.department = userData.department;
 	formDefaultData.isProbationPeriod = userData.isProbationPeriod;
-	formDefaultData.joiningDate = userData.joiningDate;
+	formDefaultData.joiningDate = userData.joiningDate || null;
 	if (userData.reportingManagerResponse.reportingManagerId) {
 		formDefaultData.reportingTo = [
 			{

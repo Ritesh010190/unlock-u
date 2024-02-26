@@ -167,10 +167,19 @@ export const LaunchTemplate = (props: any) => {
 						privateNoteId: oneToOnePrivateNotesData?.noteId || 0,
 						oneToOnePrivateNotes: oneToOnePrivateNotesData?.description || '',
 				  };
-
+			if (
+				openLaunchForm?.details &&
+				openLaunchForm?.details.natureOfMeeting !== null &&
+				openLaunchForm?.details.natureOfMeeting !== undefined
+			) {
+				setNatureOfMeetingSelected(
+					NatureMeetingOptions.filter((item: any) => item.id === openLaunchForm?.details.natureOfMeeting)
+				);
+			}
 			setFormDetails({
 				...openLaunchForm?.details,
 				...notesData,
+				natureOfMeeting: openLaunchForm?.details.natureOfMeeting,
 				otherNotes: otherNotes && otherNotes.length > 0 ? otherNotes.filter((item: any) => !item?.isPrivate) : [],
 			});
 			const isTrueVal = openLaunchForm?.details?.meetingLink
@@ -286,6 +295,7 @@ export const LaunchTemplate = (props: any) => {
 			});
 			isValid = false;
 		}
+		console.log(formDetails);
 		if (isValid) {
 			handleSaveLaunchEditRequestAPICall(event, formDetails);
 		}
@@ -1467,11 +1477,12 @@ export const LaunchTemplate = (props: any) => {
 							{NatureMeetingOptions.length > 0 &&
 								NatureMeetingOptions.map((meetingOption: any) => (
 									<FormControlLabel
-										//disabled={natureOfMeetingSelected?.id === meetingOption?.id}
 										value={meetingOption?.id}
 										control={<Radio />}
 										label={meetingOption.label}
-										checked={formDetails.natureOfMeeting === meetingOption?.id}
+										checked={
+											natureOfMeetingSelected.length > 0 ? natureOfMeetingSelected[0].id === meetingOption?.id : false
+										}
 									/>
 								))}
 						</RadioGroup>

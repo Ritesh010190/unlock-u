@@ -389,7 +389,7 @@ export const RequestOneOnOneForm = (props: any) => {
 						</Box>
 						<Box className='drawer-input-field'>
 							<FormLabel>
-								{t('natureOfMeeting')} <i style={{ color: 'red' }}>*</i>
+								{t('natureOfMeeting')}
 							</FormLabel>
 							<RadioGroup
 								row
@@ -408,11 +408,12 @@ export const RequestOneOnOneForm = (props: any) => {
 								{NatureMeetingOptions.length > 0 &&
 									NatureMeetingOptions.map((meetingOption: any) => (
 										<FormControlLabel
-											disabled={natureOfMeetingSelected?.id === meetingOption?.id}
 											value={meetingOption?.id}
 											control={<Radio />}
 											label={meetingOption.label}
-											checked={formData.natureOfMeeting === meetingOption?.id}
+											checked={
+												natureOfMeetingSelected.length > 0 ? natureOfMeetingSelected[0].id === meetingOption?.id : false
+											}
 										/>
 									))}
 							</RadioGroup>

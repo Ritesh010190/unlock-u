@@ -63,7 +63,6 @@ export const CreateUser: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
-		console.log(editUserDetails, isEditForm);
 		if (isEditForm === true && editUserDetails) {
 			setUserFormData(prepareEditUserFormData(editUserDetails));
 			if (editUserDetails?.joiningDate) {
