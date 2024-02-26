@@ -412,6 +412,7 @@ export const RequestOneOnOneForm = (props: any) => {
 											value={meetingOption?.id}
 											control={<Radio />}
 											label={meetingOption.label}
+											checked={formData.natureOfMeeting === meetingOption?.id}
 										/>
 									))}
 							</RadioGroup>
