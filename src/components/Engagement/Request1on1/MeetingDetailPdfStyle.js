@@ -425,4 +425,7 @@ export const styles = StyleSheet.create({
 		alignItems: 'center',
 		width: '100%',
 	},
+	nature_of_meeting: {
+		paddingBottom: 20,
+	},
 });
