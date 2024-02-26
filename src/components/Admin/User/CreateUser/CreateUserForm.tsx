@@ -446,7 +446,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 												<FormLabel>
 													<CalendarIcon />
 													{t('joiningDate')}
-													<i style={{ color: 'red' }}> *</i>
 												</FormLabel>
 												<Box className='range-selector-calender drawer-date-field'>
 													<ReactDateRangePicker

@@ -1,5 +1,18 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Avatar, Box, Collapse, FormControlLabel, FormLabel, InputAdornment, Radio, RadioGroup, Tab, Tabs, TextField, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Collapse,
+	FormControlLabel,
+	FormLabel,
+	InputAdornment,
+	Radio,
+	RadioGroup,
+	Tab,
+	Tabs,
+	TextField,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
@@ -1461,7 +1474,7 @@ export const LaunchTemplate = (props: any) => {
 									/>
 								))}
 						</RadioGroup>
-					{/* 	<MultiSelect
+						{/* 	<MultiSelect
 							key={'employeeSelect'}
 							id='employee-select'
 							selectedOptions={natureOfMeetingSelected}
@@ -1578,7 +1591,7 @@ export const LaunchTemplate = (props: any) => {
 							</Collapse>
 						</>
 					) : (
-						<>
+						<Box className='helperText-bottom'>
 							<OKRButton
 								className={`btn-toggle ${collapse ? 'btn-collapsed' : ''}`}
 								text={t('agendaLabel')}
@@ -1605,14 +1618,14 @@ export const LaunchTemplate = (props: any) => {
 									showEmoticons={true}
 								/>
 								{(oneToOneAgendaError?.error && (
-									<>
+									<Typography className='error-field'>
 										<ErrorIcon />
 										{oneToOneAgendaError?.helperText || ''}
-									</>
+									</Typography>
 								)) ||
 									''}
 							</Collapse>
-						</>
+						</Box>
 					)}
 				</Box>
 				<Box className='launch-template-row'>
