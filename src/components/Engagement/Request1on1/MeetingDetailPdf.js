@@ -33,6 +33,7 @@ export function MeetingDetailPdf(props) {
 	const rowOtherCount = data?.otherEmployeeTasks.length;
 	return (
 		<Fragment>
+			{console.log(data)}
 			<Document>
 				<Page size='A4' style={styles.page} wrap>
 					<View style={styles.page_wrap}>
@@ -61,7 +62,12 @@ export function MeetingDetailPdf(props) {
 									<Text style={styles.meeting_title_content}>{data?.oneToOneTitle}</Text>
 								</View>
 							</View>
-
+							<View style={styles.nature_of_meeting}>
+								<Text style={styles.meeting_title_text}>{t('natureOfMeeting')}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>{data?.natureOfMeeting}</Text>
+								</View>
+							</View>
 							<View style={styles.meeting_attendees}>
 								<Text style={styles.meeting_title_text}>{t('Attendees')}</Text>
 								<View style={styles.meeting_title_wrap}>
