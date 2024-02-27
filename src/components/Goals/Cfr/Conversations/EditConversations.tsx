@@ -21,7 +21,7 @@ export const EditConversations: React.FC<any> = (props) => {
 	React.useEffect(() => {
 		setEditedConversationsContent(description);
 		setShowEditEditor(true);
-		setEditedImageList(editedConversation.conversationFiles);
+		setEditedImageList(editedConversation.conversationFiles ? editedConversation.conversationFiles : []);
 	}, [description]);
 
 	React.useEffect(() => {

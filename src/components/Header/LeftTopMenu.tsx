@@ -18,7 +18,7 @@ import {
 	TeamIcon,
 	TeamReviewIcon,
 	LearnLinkIconWhite,
-	SkillsIcon
+	SkillsIcon,
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
@@ -51,7 +51,12 @@ import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentDashboardTabForSO, currentEngageTabs, showOnCreatePopup } from '../../action/common';
 import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
-import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
+import {
+	supportModuleAlign,
+	supportModuleEngage,
+	supportModuleLearn,
+	supportModulePerformDevelopment,
+} from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
 import { getFeedbackAlertData, getPipAlertData } from '../../action/performanceImprovementPlan';
 
@@ -396,13 +401,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										(performanceAlert &&
 											!performanceAlert?.isManagerAssessmentAlert &&
 											!performanceAlert?.isSelfAssessmentAlert &&
-											!performanceAlert?.isThreeSixtyAssessmentAlert &&
+											!performanceAlert?.isThreeSixtyAssessmentAlert) &&
 											pipAlert &&
 											!pipAlert?.isNewComment &&
 											!pipAlert?.isTimeFrameAlert &&
 											feedbackAlert &&
 											!feedbackAlert.isTimeFrameAlert &&
-											!feedbackAlert.isNewComment) ||
+											!feedbackAlert.isNewComment ||
 										props.currentRoute === PERFORM ||
 										props.currentRoute === PERFORM_DEVELOPMENT ||
 										menuOpen === 'perform-link'
@@ -413,44 +418,49 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								></Badge>
 							}
 							children={
-								<>
-									<Box className='left-sub-menu-row'>
-										<Typography variant='h6'>{t('prsDevelopment')}</Typography>
-										<List className='left-sub-menu' disablePadding>
-											<ListItem
-												id='feedback-link'
-												className={`${
-													props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0 ? 'active' : ''
-												}`}
-												onClick={(e) => handleMenuClick(e, 0, PERFORM_DEVELOPMENT)}
-											>
-												<GiveFeedbackIcon />
-												<Typography variant='h5'>{t('feedbackLabel')}</Typography>
-												<Badge
-													invisible={feedbackAlert && !feedbackAlert.isTimeFrameAlert && !feedbackAlert.isNewComment}
-													variant='dot'
-													className='dot-bubble'
-													overlap='circular'
-												></Badge>
-											</ListItem>
-											<ListItem
-												id='prs-improvement-plan'
-												className={`${
-													props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 1 ? 'active' : ''
-												}`}
-												onClick={(e) => handleMenuClick(e, 1, PERFORM_DEVELOPMENT)}
-											>
-												<PipIcon />
-												<Typography variant='h5'>{t('prsImprovementPlan')}</Typography>
-												<Badge
-													invisible={pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert}
-													variant='dot'
-													className='dot-bubble'
-													overlap='circular'
-												></Badge>
-											</ListItem>
-										</List>
-									</Box>
+								<>	{checkSupportPermission(supportModulePerformDevelopment) &&
+										<Box className='left-sub-menu-row'>
+											<Typography variant='h6'>{t('prsDevelopment')}</Typography>
+											<List className='left-sub-menu' disablePadding>
+												<ListItem
+													id='feedback-link'
+													className={`${
+														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0
+															? 'active'
+															: ''
+													}`}
+													onClick={(e) => handleMenuClick(e, 0, PERFORM_DEVELOPMENT)}
+												>
+													<GiveFeedbackIcon />
+													<Typography variant='h5'>{t('feedbackLabel')}</Typography>
+													<Badge
+														invisible={feedbackAlert && !feedbackAlert.isTimeFrameAlert && !feedbackAlert.isNewComment}
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+													></Badge>
+												</ListItem>
+												<ListItem
+													id='prs-improvement-plan'
+													className={`${
+														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 1
+															? 'active'
+															: ''
+													}`}
+													onClick={(e) => handleMenuClick(e, 1, PERFORM_DEVELOPMENT)}
+												>
+													<PipIcon />
+													<Typography variant='h5'>{t('prsImprovementPlan')}</Typography>
+													<Badge
+														invisible={pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert}
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+													></Badge>
+												</ListItem>
+											</List>
+											</Box> }
+								
 									<Box className='left-sub-menu-row'>
 										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
 										<List className='left-sub-menu' disablePadding>
@@ -620,10 +630,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<OrgReportsIcon />
 									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
 								</ListItem>
-								{props?.userDetail?.isTeamLeader ||
-								props?.userDetail?.directReports ||
-								props?.userDetail?.roleId === 1 ||
-								props?.userDetail?.roleId === 2 ? (
+								{props?.userDetail?.roleId === 1 || props?.userDetail?.roleId === 2 ? (
 									<ListItem
 										className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
 										onClick={(e) => {
@@ -646,23 +653,24 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				<hr className='menu_divider' />
 
 				{checkSupportPermission(supportModuleLearn) ? (
-					<ListItem 
-  					    className='learn_skills'
+					<ListItem
+						className='learn_skills'
 						onMouseEnter={() => setIsHovered(true)}
-						onMouseLeave={() => setIsHovered(false)}>
+						onMouseLeave={() => setIsHovered(false)}
+					>
 						<OKRButton
 							icon={<LearnLinkIconWhite />}
 							title={
 								<Box>
-								  {isHovered && (
-									<span style={{ display: 'flex', alignItems: 'center' }} className='skill-icon'>
-										{t('skillLabel')}
-									  {/* Add your icon here */}
-									  <SkillsIcon />
-									</span>
-								  )}
+									{isHovered && (
+										<span style={{ display: 'flex', alignItems: 'center' }} className='skill-icon'>
+											{t('skillLabel')}
+											{/* Add your icon here */}
+											<SkillsIcon />
+										</span>
+									)}
 								</Box>
-							  }
+							}
 							tooltipPlacement={'right'}
 							handleClick={(e) => {
 								props.handleNavigateToUnlockU(e, true);

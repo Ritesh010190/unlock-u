@@ -29,7 +29,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 		ratingFormName: '',
 		ratingFormSectionResponse: [],
 	});
-	const [nonRatingQuestion, setNonRatingQuestion] = useState<any>(null);
+	const [nonRatingQuestion, setNonRatingQuestion] = useState<any[]>([]);
 	const [toggleClick, setToggleClick] = useState<boolean>(false);
 	const [errorMsg, setErrorMsg] = useState<boolean>(false);
 
@@ -53,10 +53,10 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 			);
 			let finalObject = { ...formObjectData, ...copyObj };
 			let formObjectDataCopy: any[] = [];
-			let nonRaitingQuestion: any = null;
+			let nonRaitingQuestion: any[] = [];
 			finalObject?.ratingFormSectionResponse.forEach((element: any) => {
 				if (element['isRatingQuestion'] !== undefined && !element.isRatingQuestion) {
-					nonRaitingQuestion = element;
+					nonRaitingQuestion.push(element);
 				} else {
 					formObjectDataCopy.push(element);
 				}
@@ -114,7 +114,9 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 				}),
 			};
 			if (nonRatingQuestion) {
-				dataToSet[selectionType].ratingFormSectionResponse.push({ ...nonRatingQuestion, weightagePercentage: 0 });
+				nonRatingQuestion.forEach((nonRatingQues:any) => {
+					dataToSet[selectionType].ratingFormSectionResponse.push({ ...nonRatingQues, weightagePercentage: 0 });
+				});
 			}
 			assessmentFormSettingCopy[openAssessmentSettingForm.data.performanceRoleId] = dataToSet;
 			setAssessmentFormSetting(assessmentFormSettingCopy);
