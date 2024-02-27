@@ -1964,6 +1964,8 @@
 	"sendUpdateEmailsToNote":"Along with the nominee, initiator and reviewer, this will send all Feedback related (and in PIP section PIP related) email updates to selected participants",
 	"defaultOnlyLabel":"Default only",
 	"meetingsLabel":"Meetings",
-	"meetingsNotesToBeTaken":"Meeting notes to be taken by"
-
+	"meetingsNotesToBeTaken":"Meeting notes to be taken by",
+	"editEndDateType":"Edit end date type",
+	"autoExtendByDays":"Auto-Extend by days",
+	"noOfExtensionsAllowed":"No. of extensions allowed"
 }
