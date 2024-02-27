@@ -54,6 +54,7 @@ import NotesImg from '../../../images/no-found-notes.svg';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NatureMeetingOptions } from '../../../config/constant';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { getOkrMasterData } from '../../../action/myGoal';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -106,6 +107,7 @@ export const LaunchTemplate = (props: any) => {
 		isCheckedInLinked: false,
 	};
 	const [taskPagingInfo, setTaskPagingInfo] = useState<any>(null);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	const [formDetails, setFormDetails] = useState<any>({
 		taskName: '',
@@ -130,6 +132,8 @@ export const LaunchTemplate = (props: any) => {
 	const [natureOfMeetingSelected, setNatureOfMeetingSelected] = useState<any>([{ ...NatureMeetingOptions[0] }]);
 
 	useEffect(() => {
+		dispatch(getOkrMasterData());
+
 		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
 		if (otherTasks && otherTasks.length > 5) {
 			const element = document.querySelectorAll('.task-list-wrap-other .accomplish-task');
@@ -152,6 +156,7 @@ export const LaunchTemplate = (props: any) => {
 	}, [formDetails]);
 
 	useEffect(() => {
+	console.log(openLaunchForm.details.isReciver,openLaunchForm.details)
 		if (openLaunchForm && openLaunchForm?.open && openLaunchForm?.details) {
 			const { notesDetails, tasksDetails, isTaskAddUpdated } = openLaunchForm?.details || {};
 			const { myNotes, otherNotes } = notesDetails || {};
@@ -167,6 +172,9 @@ export const LaunchTemplate = (props: any) => {
 						privateNoteId: oneToOnePrivateNotesData?.noteId || 0,
 						oneToOnePrivateNotes: oneToOnePrivateNotesData?.description || '',
 				  };
+				  if(openLaunchForm.details.isReciver && okrMasterData?.oneToOneSettingResponse?.meetingNotesTakenBy === 1){
+                      setSelect1on1Tab(2)
+				  }
 			if (
 				openLaunchForm?.details &&
 				openLaunchForm?.details.natureOfMeeting !== null &&
@@ -1641,7 +1649,7 @@ export const LaunchTemplate = (props: any) => {
 					)}
 				</Box>
 				<Box className='launch-template-row'>
-					<Box className='user-head'>
+				{okrMasterData?.oneToOneSettingResponse?.meetingNotesTakenBy === 2 &&<Box className='user-head'>
 						<Tabs
 							className='okr-tab-button okr-tab-white-button'
 							value={select1on1Tab}
@@ -1702,7 +1710,7 @@ export const LaunchTemplate = (props: any) => {
 								{...a11yProps(Enums.TWO)}
 							/>
 						</Tabs>
-					</Box>
+					</Box>}
 					<Box className='user-tab-wrapper user-content'>
 						{select1on1Tab === Enums.ONE && (
 							<Box className='user-tab-content '>
