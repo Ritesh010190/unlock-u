@@ -1918,7 +1918,7 @@
 	"allowNomineeReportingManagerFeedback":"Allow Nominee's reporting managers's to view all Feedback's raised for the DR's even if he/she is not initiator or reviewer",
 	"generateOkrMessage":"Please fill in respective criteria and click on 'Generate OKR' button.",
 	"searchText": "Search",
-	"skillLabel": "Skill",
+	"skillLabel": "Skills",
 	"typeAndTheirMappings":"Type and their mappings",
 	"addFeedbackType":"Add Type",
 	"feedbackTypeName":"Type name",
