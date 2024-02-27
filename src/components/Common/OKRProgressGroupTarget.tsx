@@ -84,7 +84,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		popperError,
 		setPopperError,
 		isEditable,
-		setErrorOpen
+		setErrorOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -105,6 +105,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 	let currentYear = getLocalStorageItem('currentYear');
 	useEffect(() => {
 		if (anchorEl !== null) {
+			console.log('in here');
 			setScoreInNumber(kr?.currentValue);
 			let percentage: any;
 			if (kr?.ownStartValue === 0 && kr?.ownTargetValue === 0) {
@@ -113,7 +114,7 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 				percentage = getPercentageOfKr(kr?.ownStartValue, kr?.currentValue, kr?.ownTargetValue);
 			}
 			//setProgressValuePercentage(loginUserAvatar.realScore);
-			
+
 			if (loginUserAvatar.employeeId === userDetail.employeeId) {
 				setProgressValuePercentage(loginUserAvatar.contributorsContribution);
 				setProgressValue(loginUserAvatar.contributorsContribution);
@@ -132,7 +133,6 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			setOpenKrId(kr.goalKeyId);
 			setIsProgressUpdated(false);
 			setErrorOpen(false);
-
 		} else {
 			setOpenKrId(0);
 		}
@@ -156,10 +156,13 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(false);
 		setErrorOpen(false);
-
+		setPopperError(false);
 	};
 
 	const handleFieldChange = (newValue: any) => {
+		if (newValue === scoreInNumber) {
+			return true;
+		}
 		let assignmentTypeId = kr.assignmentTypeId;
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
@@ -172,7 +175,6 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			if (!isReset) {
 				setIsProgressUpdated(true);
 				setErrorOpen(true);
-
 			} else {
 				setIsReset(false);
 			}
@@ -206,9 +208,9 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		}
 		setProgressPercentageValue(percentage);
 		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
+		console.log('handleSliderChange');
 		setIsProgressUpdated(true);
 		setErrorOpen(true);
-
 	};
 
 	const saveProgress = () => {
@@ -222,12 +224,12 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 			setOpenProgressDetail(false);
 			setIsProgressUpdated(false);
 			setErrorOpen(false);
-
 		}
 	};
 	const editAllowed = () => {
 		return !isScoreLocked && !currentUser && !props.isTeamView && isEditable;
 	};
+	console.log(scoreInNumber);
 	return (
 		<Box className='group-progress-block'>
 			<Box className={`group-progress-top ${!currentUser && !props.isTeamView && isEditable ? '' : 'no-editable'} `}>
@@ -273,7 +275,9 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 									/>
 								</Box>
 							</Box>
-							<Typography variant='h6'>{progressValuePercentage ? getPercentageUpperValue(progressValuePercentage) : 0}%</Typography>
+							<Typography variant='h6'>
+								{progressValuePercentage ? getPercentageUpperValue(progressValuePercentage) : 0}%
+							</Typography>
 						</Box>
 						{isEditable && (
 							<Box className='progress-input-area'>
@@ -294,18 +298,13 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 														{kr.metricId === 1
 															? '%'
 															: kr.metricId === 2
-															? getCurrencyIcon(
-																	getCurrencyName(
-																		kr?.metricId,
-																		kr?.currencyId,
-																		props.okrMasterData
-																	)
-															  )
+															? getCurrencyIcon(getCurrencyName(kr?.metricId, kr?.currencyId, props.okrMasterData))
 															: '#'}
 													</InputAdornment>
 												),
 											}}
 											onChange={(e: any) => {
+												console.log('change happened');
 												handleFieldChange(e.target.value);
 											}}
 										/>
