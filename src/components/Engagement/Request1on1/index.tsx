@@ -1049,6 +1049,7 @@ export const Request1on1 = (props: any) => {
 			oneToOneTitle: requestPayload?.title || staticTitleText,
 			isNoteAdded: isNoteAdded,
 			meetingLink: requestPayload?.meetingLink || '',
+			natureOfMeeting: requestPayload?.natureOfMeeting,
 			taskCreateRequests,
 			noteCreateRequests,
 		};
