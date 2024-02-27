@@ -192,7 +192,6 @@ export const OKRListProgressBar: React.FC<any> = (props) => {
 			newValue = !Boolean(newValue) ? '' : newValue;
 			// setProgressValue(newValue);
 			setProgressPercentageValue(newValue);
-			console.log('handleFieldChange', newValue, 'sdf')
 			if (!isReset) {
 				setIsProgressUpdated(true);
 				setErrorOpen(true);

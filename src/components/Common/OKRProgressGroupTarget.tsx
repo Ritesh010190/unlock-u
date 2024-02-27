@@ -105,7 +105,6 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 	let currentYear = getLocalStorageItem('currentYear');
 	useEffect(() => {
 		if (anchorEl !== null) {
-			console.log('in here');
 			setScoreInNumber(kr?.currentValue);
 			let percentage: any;
 			if (kr?.ownStartValue === 0 && kr?.ownTargetValue === 0) {
@@ -208,7 +207,6 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 		}
 		setProgressPercentageValue(percentage);
 		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
-		console.log('handleSliderChange');
 		setIsProgressUpdated(true);
 		setErrorOpen(true);
 	};
@@ -229,7 +227,6 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 	const editAllowed = () => {
 		return !isScoreLocked && !currentUser && !props.isTeamView && isEditable;
 	};
-	console.log(scoreInNumber);
 	return (
 		<Box className='group-progress-block'>
 			<Box className={`group-progress-top ${!currentUser && !props.isTeamView && isEditable ? '' : 'no-editable'} `}>
@@ -304,7 +301,6 @@ export const OKRProgressGroupTarget: React.FC<any> = (props) => {
 												),
 											}}
 											onChange={(e: any) => {
-												console.log('change happened');
 												handleFieldChange(e.target.value);
 											}}
 										/>
