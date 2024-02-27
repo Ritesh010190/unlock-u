@@ -610,14 +610,14 @@ export const FeedbackTimeFrameType = [
 	{ id: 2, name: 'Select Duration' },
 ];
 export const FeedbackEditTimeFrame = [
-	{ id: 1, label: 'Allow editing start or end dates after creation' },
-	{ id: 2, label: 'Do not allow editing dates' },
-	{ id: 3, label: 'Allow editing end date only' },
+	{ id: 1, name: 'Allow editing start or end dates after creation' },
+	{ id: 2, name: 'Do not allow editing dates' },
+	{ id: 3, name: 'Allow editing end date only' },
 ];
 export const FeedbackEditEndDateType = [
-	{ id: 1, label: 'Allow manual edit to any value' },
-	{ id: 2, label: 'Allow manual extension only' },
-	{ id: 3, label: 'Auto extend based on duration' },
+	{ id: 1, name: 'Allow manual edit to any value' },
+	{ id: 2, name: 'Allow manual extension only' },
+	{ id: 3, name: 'Auto extend based on duration' },
 ];
 export const NatureMeetingOptions = [
 	{ id: 1, label: 'Online' },

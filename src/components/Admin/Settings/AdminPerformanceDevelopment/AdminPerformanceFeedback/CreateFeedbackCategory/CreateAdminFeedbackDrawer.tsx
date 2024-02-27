@@ -17,7 +17,6 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	return (
 		<>
-			{console.log(updateFieldData)}
 			<Box className='drawer-content-panel create-feedback-drawer'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					<Box className='drawer-form-fields'>
@@ -104,124 +103,132 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 										</Box>
 									)}
 								</Box>
-								<Box className='drawer-input-field drawer-input-field-col2'>
-									<Box className='field-col2 helperText-bottom' id='feedback-edit-timeframe'>
-										<FormLabel id='edit-timeframe' component='legend'>
-											<CalendarIcon />
-											{t('editTimeFrame')}
-											<i style={{ color: 'red' }}>*</i>
-										</FormLabel>
-										<FeedbackCategoryDropdown
-											feedbackTypesOptions={FeedbackEditTimeFrame}
-											setSelectedValue={(e: any) => {
-												updateFieldData('timeframeType', e);
-											}}
-											selectedValue={createEditData.timeframeType}
-										/>
-										{errorObjectData && errorObjectData.timeframeType && (
-											<Typography className='error-field'>
-												<ErrorIcon /> {t('timeframeTypeIsRequired')}
-											</Typography>
-										)}
-									</Box>
-									<Box className='field-col2 helperText-bottom' id='feedback-edit-end-date-type'>
-										<FormLabel id='edit-end-date-type' component='legend'>
-											<CalendarIcon />
-											{t('editEndDateType')}
-											<i style={{ color: 'red' }}>*</i>
-										</FormLabel>
-										<FeedbackCategoryDropdown
-											feedbackTypesOptions={FeedbackEditEndDateType}
-											setSelectedValue={(e: any) => {
-												updateFieldData('timeframeType', e);
-											}}
-											selectedValue={createEditData.timeframeType}
-										/>
-										{errorObjectData && errorObjectData.timeframeType && (
-											<Typography className='error-field'>
-												<ErrorIcon /> {t('timeframeTypeIsRequired')}
-											</Typography>
-										)}
-									</Box>
-								</Box>
-								<Box className='drawer-input-field drawer-input-field-col2'>
-									<Box className='field-col2' id='feedback-auto-extend-by-days'>
-										<TextField
-											fullWidth
-											label={
-												<Fragment>
-													<NameRenameIcon />
-													{t('autoExtendByDays')}
+								{createEditData?.timeframe !== 3 && createEditData?.timeframeType === 1 &&(
+									<>
+										<Box className='drawer-input-field drawer-input-field-col2'>
+											<Box className='field-col2 helperText-bottom' id='feedback-edit-timeframe'>
+												<FormLabel id='edit-timeframe' component='legend'>
+													<CalendarIcon />
+													{t('editTimeFrame')}
 													<i style={{ color: 'red' }}>*</i>
-												</Fragment>
-											}
-											className='helperText-bottom'
-											placeholder={t('enterDuration')}
-											inputProps={{ maxLength: 50 }}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											InputProps={{
-												'aria-label': t('autoExtendByDays'),
-												disableUnderline: true,
-												inputComponent: NumberFormatComponent,
-											}}
-											name={'title'}
-											onChange={(e: any) => {
-												updateFieldData('timeframeDuration', e.target.value);
-												setErrorObjectData({ ...errorObjectData, timeframeDuration: false });
-											}}
-											defaultValue={createEditData.timeframeDuration}
-											helperText={
-												errorObjectData &&
-												errorObjectData.timeframeDuration && (
-													<Fragment>
-														<ErrorIcon />
-														{t('durationIsRequired')}
-													</Fragment>
-												)
-											}
-										/>
-									</Box>
-									<Box className='field-col2' id='feedback-no-of-extensions-allowed'>
-										<TextField
-											fullWidth
-											label={
-												<Fragment>
-													<NameRenameIcon />
-													{t('noOfExtensionsAllowed')}
+												</FormLabel>
+												<FeedbackCategoryDropdown
+													feedbackTypesOptions={FeedbackEditTimeFrame}
+													setSelectedValue={(e: any) => {
+														updateFieldData('editTimeFrameType', e);
+														setErrorObjectData({ ...errorObjectData, editTimeFrameType: false });
+
+													}}
+													selectedValue={createEditData.editTimeFrameType}
+												/>
+												{errorObjectData && errorObjectData.editTimeFrameType && (
+													<Typography className='error-field'>
+														<ErrorIcon /> {t('timeframeTypeIsRequired')}
+													</Typography>
+												)}
+											</Box>
+											{createEditData.editTimeFrameType === 3 && <Box className='field-col2 helperText-bottom' id='feedback-edit-end-date-type'>
+												<FormLabel id='edit-end-date-type' component='legend'>
+													<CalendarIcon />
+													{t('editEndDateType')}
 													<i style={{ color: 'red' }}>*</i>
-												</Fragment>
-											}
-											className='helperText-bottom'
-											placeholder={t('enterDuration')}
-											inputProps={{ maxLength: 50 }}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											InputProps={{
-												'aria-label': t('noOfExtensionsAllowed'),
-												disableUnderline: true,
-												inputComponent: NumberFormatComponent,
-											}}
-											name={'title'}
-											onChange={(e: any) => {
-												updateFieldData('timeframeDuration', e.target.value);
-												setErrorObjectData({ ...errorObjectData, timeframeDuration: false });
-											}}
-											defaultValue={createEditData.timeframeDuration}
-											helperText={
-												errorObjectData &&
-												errorObjectData.timeframeDuration && (
-													<Fragment>
-														<ErrorIcon />
-														{t('durationIsRequired')}
-													</Fragment>
-												)
-											}
-										/>
-									</Box>
-								</Box>
+												</FormLabel>
+												<FeedbackCategoryDropdown
+													feedbackTypesOptions={FeedbackEditEndDateType}
+													setSelectedValue={(e: any) => {
+														updateFieldData('editEndDateType', e);
+														setErrorObjectData({ ...errorObjectData, editEndDateType: false });
+
+													}}
+													selectedValue={createEditData.editEndDateType}
+												/>
+												{errorObjectData && errorObjectData.editEndDateType && (
+													<Typography className='error-field'>
+														<ErrorIcon /> {t('timeframeTypeIsRequired')}
+													</Typography>
+												)}
+											</Box>}
+										</Box>
+										{createEditData.editEndDateType === 3 && <Box className='drawer-input-field drawer-input-field-col2'>
+											<Box className='field-col2' id='feedback-auto-extend-by-days'>
+												<TextField
+													fullWidth
+													label={
+														<Fragment>
+															<NameRenameIcon />
+															{t('autoExtendByDays')}
+															<i style={{ color: 'red' }}>*</i>
+														</Fragment>
+													}
+													className='helperText-bottom'
+													placeholder={t('enterDuration')}
+													inputProps={{ maxLength: 50 }}
+													InputLabelProps={{
+														shrink: true,
+													}}
+													InputProps={{
+														'aria-label': t('autoExtendByDays'),
+														disableUnderline: true,
+														inputComponent: NumberFormatComponent,
+													}}
+													name={'title'}
+													onChange={(e: any) => {
+														updateFieldData('autoExtensionsDays', e.target.value);
+														setErrorObjectData({ ...errorObjectData, autoExtensionsDays: false });
+													}}
+													defaultValue={createEditData.autoExtensionsDays}
+													helperText={
+														errorObjectData &&
+														errorObjectData.autoExtensionsDays && (
+															<Fragment>
+																<ErrorIcon />
+																{t('durationIsRequired')}
+															</Fragment>
+														)
+													}
+												/>
+											</Box>
+											<Box className='field-col2' id='feedback-no-of-extensions-allowed'>
+												<TextField
+													fullWidth
+													label={
+														<Fragment>
+															<NameRenameIcon />
+															{t('noOfExtensionsAllowed')}
+															<i style={{ color: 'red' }}>*</i>
+														</Fragment>
+													}
+													className='helperText-bottom'
+													placeholder={t('enterDuration')}
+													inputProps={{ maxLength: 50 }}
+													InputLabelProps={{
+														shrink: true,
+													}}
+													InputProps={{
+														'aria-label': t('noOfExtensionsAllowed'),
+														disableUnderline: true,
+														inputComponent: NumberFormatComponent,
+													}}
+													name={'title'}
+													onChange={(e: any) => {
+														updateFieldData('noOfExtensionsAllows', e.target.value);
+														setErrorObjectData({ ...errorObjectData, noOfExtensionsAllows: false });
+													}}
+													defaultValue={createEditData.noOfExtensionsAllows}
+													helperText={
+														errorObjectData &&
+														errorObjectData.noOfExtensionsAllows && (
+															<Fragment>
+																<ErrorIcon />
+																{t('durationIsRequired')}
+															</Fragment>
+														)
+													}
+												/>
+											</Box>
+										</Box>}
+									</>
+								)}
 								<Box className='drawer-input-field drawer-input-field-col2'>
 									{createEditData?.timeframe !== 3 && createEditData?.timeframeType === 2 && (
 										<Box className='field-col2' id='feedback-category-duration'>
