@@ -41,7 +41,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	}, [employeeFinalRatingData]);
 	useEffect(() => {
 		if (selectedUserAssessment && selectedUserAssessment.isPerformanceCycleDone) {
-			//setFinalRatingList(employeeFinalRatingData);
+			setFinalRatingList(employeeFinalRatingData);
 			let updateData = {
 				finalRatingId: selectedUserAssessment.finalRatingId,
 				ratingName: selectedUserAssessment.finalRating,
@@ -166,8 +166,10 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						<Box className='select-rating-box'>
 							<Box className='final-rating-label'>
 								<FinalRatingIcon2 />
-								{t('ratingLabel')}
-								<i style={{ color: 'red' }}>*</i>
+								<Typography variant='h4' className='font-weight-normal'>
+									{t('ratingLabel')}
+									<i style={{ color: 'red' }}>*</i>
+								</Typography>
 							</Box>
 							<Box className='final-rating-select-box helperText-bottom'>
 								<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
@@ -213,15 +215,19 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 					<Box className='final-rating-comment-box'>
 						<Box className='final-rating-label'>
 							<CommentIcon />
-							{t('reflectionOrRemarksLabel')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
+							<Typography variant='h4' className='font-weight-normal'>
+								{t('reflectionOrRemarksLabel')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
+							</Typography>
 						</Box>
 						<Box
 							className={`final-rating-comment-field helperText-bottom editior-pane long-text preview-overlay ${
-								errorData?.comment && 'error'
+								errorData?.comment ? 'error' : ''
 							}`}
 						>
 							{formDisabled ? (
-								<span dangerouslySetInnerHTML={{ __html: finalRatingComment || 'No comment' }}></span>
+								<Box className='view-only-comment long-text'>
+									<span dangerouslySetInnerHTML={{ __html: finalRatingComment || 'No comment' }}></span>
+								</Box>
 							) : (
 								<>
 									<CkEditor

@@ -185,50 +185,52 @@ export const AssessmentFormsSettingDrawer: React.FC<any> = (props: any) => {
 														</Box>
 													</Box>
 												))}
-												{nonRatingQuestion ? (
-													<Box className='score-row trap-row'>
-														<Box className='col-1'>
-															<Typography variant='h5'>{nonRatingQuestion.name}</Typography>
-														</Box>
-														<Box className='col-2'>
-															<Box className='weightage-wrap'>
-																<TextField
-																	className='field-col2 '
-																	placeholder={t('points')}
-																	value={0}
-																	name={t('points')}
-																	disabled={true}
-																	InputLabelProps={{
-																		shrink: true,
-																	}}
-																	InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
-																/>
+												{nonRatingQuestion && nonRatingQuestion.length > 0 ? (
+													nonRatingQuestion.map((nonRatingQues: any, index: number) => (
+														<Box className='score-row trap-row'>
+															<Box className='col-1'>
+																<Typography variant='h5'>{nonRatingQues.name}</Typography>
 															</Box>
-															<Box
-																aria-owns={open ? 'mouse-over-popover' : undefined}
-																aria-haspopup='true'
-																onClick={handleOpen}
-																//onMouseLeave={handleClose}
-																component={'div'}
-																className='filter-info-box'
-															>
-																<OKRButton id={'btnId'} icon={<ReportsTooltipIcon />} className={'info-icon'} />
-																<Popper
-																	className={'role-description-popup point-tooltip'}
-																	open={open}
-																	anchorEl={anchorEl}
-																	transition
-																	placement={'bottom-end'}
+															<Box className='col-2'>
+																<Box className='weightage-wrap'>
+																	<TextField
+																		className='field-col2 '
+																		placeholder={t('points')}
+																		value={0}
+																		name={t('points')}
+																		disabled={true}
+																		InputLabelProps={{
+																			shrink: true,
+																		}}
+																		InputProps={{ 'aria-label': t('points'), disableUnderline: true }}
+																	/>
+																</Box>
+																<Box
+																	aria-owns={open ? 'mouse-over-popover' : undefined}
+																	aria-haspopup='true'
+																	onClick={handleOpen}
+																	//onMouseLeave={handleClose}
+																	component={'div'}
+																	className='filter-info-box'
 																>
-																	<ClickAwayListener onClickAway={handleClose}>
-																		<Box className='textarea-expand generate-okr-filter-selected'>
-																			<Typography variant='body1'>{t('noQuestionSection')}</Typography>
-																		</Box>
-																	</ClickAwayListener>
-																</Popper>
+																	<OKRButton id={'btnId'} icon={<ReportsTooltipIcon />} className={'info-icon'} />
+																	<Popper
+																		className={'role-description-popup point-tooltip'}
+																		open={open}
+																		anchorEl={anchorEl}
+																		transition
+																		placement={'bottom-end'}
+																	>
+																		<ClickAwayListener onClickAway={handleClose}>
+																			<Box className='textarea-expand generate-okr-filter-selected'>
+																				<Typography variant='body1'>{t('noQuestionSection')}</Typography>
+																			</Box>
+																		</ClickAwayListener>
+																	</Popper>
+																</Box>
 															</Box>
 														</Box>
-													</Box>
+													))
 												) : (
 													<></>
 												)}

@@ -86,11 +86,11 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				ratingFormSectionResponse: [],
 				performanceCycleId: formObjectData.performanceCycleId,
 			};
-			let nonRaitingQuestion: any = null;
+			let nonRaitingQuestion: any[] = [];
 			if (value.ratingFormSectionResponse) {
 				value.ratingFormSectionResponse.forEach((element: any) => {
-					if (element["isRatingQuestion"] !== undefined && !element.isRatingQuestion) {
-						nonRaitingQuestion = element;
+					if (element['isRatingQuestion'] !== undefined && !element.isRatingQuestion) {
+						nonRaitingQuestion.push(element);
 					} else {
 						formObjectDataCopy.ratingFormSectionResponse.push({
 							...element,
@@ -100,8 +100,8 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 				});
 			} else if (value.formQuestionListRequest) {
 				value.formQuestionListRequest.forEach((element: any) => {
-					if (element["isRatingQuestion"] !== undefined && !element.isRatingQuestion) {
-						nonRaitingQuestion = element;
+					if (element['isRatingQuestion'] !== undefined && !element.isRatingQuestion) {
+						nonRaitingQuestion.push(element);
 					} else {
 						formObjectDataCopy.ratingFormSectionResponse.push({
 							...element,
@@ -110,7 +110,9 @@ export const FormSelectPopper: React.FC<any> = (props: any) => {
 					}
 				});
 			}
-			setNonRatingQuestion(nonRaitingQuestion);
+			if (!noToggle) {
+				setNonRatingQuestion(nonRaitingQuestion);
+			}
 			formObjectDataCopy.ratingFormId = value.ratingFormId;
 			formObjectDataCopy.ratingFormName = value.name;
 			formObjectDataCopy.totalSectionsCount = value.totalSectionsCount;

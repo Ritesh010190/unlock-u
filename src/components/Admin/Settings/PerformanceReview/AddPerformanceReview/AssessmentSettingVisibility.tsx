@@ -451,6 +451,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								/>
 							}
 							label={t('isRemarksMandatory')}
+							disabled={editableDetails?.status === Enums.THREE}
 						/>
 					</Box>
 				</Box>

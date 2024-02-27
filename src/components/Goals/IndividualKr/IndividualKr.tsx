@@ -44,6 +44,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 		setSelectedUsersData,
 		openScreen,
 		setOpenScreen,
+		isDeleteInProgress,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -281,6 +282,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							calloutsData={calloutsData}
 							saveButtonText={'Assign'}
 							onDeleteContributor={onDeleteContributor}
+							isDeleteInProgress={isDeleteInProgress}
 						/>
 					) : (
 						<IndividualKrMembersList
