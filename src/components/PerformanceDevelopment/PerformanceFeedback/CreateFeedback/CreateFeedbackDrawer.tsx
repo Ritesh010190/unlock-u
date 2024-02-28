@@ -172,7 +172,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const handleCategorySelection = async (feedbackData: any) => {
 		updateFeedbackFormDetails('feedbackCategory', feedbackData);
 		if (!(feedbackData && feedbackData.isTimeframeVisible)) {
-		//updateFeedbackFormDetails('timeFrame', null);
+			//updateFeedbackFormDetails('timeFrame', null);
 		}
 		setIsTimeFrameVisible(feedbackData.timeframe !== 3 || false);
 		setIsTimeFrameRequired(feedbackData.timeframe === 1 || false);
@@ -231,7 +231,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-form-fields-group'>
 							<Box className='drawer-input-field drawer-input-field-col2'>
-								<Box className='helperText-bottom' id='feedback_type'>
+								<Box className='field-col2 helperText-bottom' id='feedback_type'>
 									<FormLabel id='scale-type' component='legend'>
 										<ScaleType />
 										{t('typeLabel')}
@@ -251,7 +251,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 								{feedbackFormDetails?.feedbackType &&
 								feedbackFormDetails?.feedbackType?.feedbackTypeId &&
 								isCategoryVisible ? (
-									<Box className='helperText-bottom' id='feedback_category'>
+									<Box className='field-col2 helperText-bottom' id='feedback_category'>
 										<FormLabel id='scale-type' component='legend'>
 											<CategoryIcon />
 											{t('categoryLevel')}
@@ -277,7 +277,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 							</Box>
 							{isTimeFrameVisible && (
 								<Box className='drawer-input-field drawer-input-field-col2' id='feedback_timeframe'>
-									<Box className='helperText-bottom'>
+									<Box className='field-col2 helperText-bottom'>
 										<FormLabel id='pip-timeframe' component='legend'>
 											<CalendarIcon />
 											{t('timeFrameText')}
@@ -306,8 +306,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 															},
 														};
 														const someDate = new Date(range._d);
-														const numberOfDaysToAdd =
-															feedbackFormDetails.feedbackCategory?.timeframeDuration || 10;
+														const numberOfDaysToAdd = feedbackFormDetails.feedbackCategory?.timeframeDuration || 10;
 														const result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
 														date.end._d = result;
 														// const rangeDate = moment().range(new Date(start), new Date(result));

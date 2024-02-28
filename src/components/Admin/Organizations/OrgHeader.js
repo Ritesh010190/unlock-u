@@ -59,11 +59,11 @@ export default function OrgHeader(props) {
 							<SearchIcon />
 						</Box>
 						<InputBase
-							placeholder={`${t('searchPeople')}...`}
+							placeholder={`${t('searchText')}...`}
 							value={searchValue}
 							onChange={(e) => handleChange(e)}
 							onKeyDown={(e) => searchClicked(e)}
-							inputProps={{ 'aria-label': t('searchPeople') }}
+							inputProps={{ 'aria-label': t('searchText') }}
 							id='org-src'
 						/>
 					</Box>

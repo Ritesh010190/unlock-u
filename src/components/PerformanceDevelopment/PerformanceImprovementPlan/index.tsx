@@ -85,7 +85,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 		summary: '',
 		timeframeStartDate: '',
 		timeframeEndDate: '',
-		areaOfImprovements: '',
+		areasOfConcern: '',
+		roleExpectations: '',
+		improvementGoals: '',
 		performanceImprovementPlanStatusId: Enums.ONE, // Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5
 		feedbackIds: [], // [1, 2]
 		performanceImprovementPlanReviewDates: [],
@@ -351,8 +353,12 @@ export const PerformanceImprovementPlan = (props: any) => {
 						? { titleError: '' }
 						: keyName === 'summary'
 						? { summaryError: '' }
-						: keyName === 'areaOfImprovements'
-						? { areaOfImprovementsError: '' }
+						: keyName === 'areasOfConcern'
+						? { areasOfConcernError: '' }
+						: keyName === 'roleExpectations'
+						? { roleExpectationsError: '' }
+						: keyName === 'improvementGoals'
+						? { improvementGoalsError: '' }
 						: {};
 				setPIPFormDetails({ ...pipFormDetails, ...errorObj, [keyName]: value });
 			}
@@ -505,19 +511,19 @@ export const PerformanceImprovementPlan = (props: any) => {
 				updatedPipFormDetails.titleError = '';
 			}
 
-			if (!updatedPipFormDetails?.summary || updatedPipFormDetails?.summary?.trim() === '') {
-				updatedPipFormDetails.summaryError = 'Summary is required';
-				if (!scrollToPosition) {
-					scrollToPosition = 3;
-				}
-				let updatedExpanded = [...expanded];
-				if (!updatedExpanded.includes(1)) {
-					setExpanded([...updatedExpanded, 1]);
-				}
-				isFormValidated = false;
-			} else if (updatedPipFormDetails?.summary && updatedPipFormDetails?.summary?.trim() !== '') {
-				updatedPipFormDetails.summaryError = '';
-			}
+			// if (!updatedPipFormDetails?.summary || updatedPipFormDetails?.summary?.trim() === '') {
+			// 	updatedPipFormDetails.summaryError = 'Summary is required';
+			// 	if (!scrollToPosition) {
+			// 		scrollToPosition = 3;
+			// 	}
+			// 	let updatedExpanded = [...expanded];
+			// 	if (!updatedExpanded.includes(1)) {
+			// 		setExpanded([...updatedExpanded, 1]);
+			// 	}
+			// 	isFormValidated = false;
+			// } else if (updatedPipFormDetails?.summary && updatedPipFormDetails?.summary?.trim() !== '') {
+			// 	updatedPipFormDetails.summaryError = '';
+			// }
 
 			if (!updatedPipFormDetails?.timeframeStartDate || !updatedPipFormDetails?.timeframeEndDate) {
 				updatedPipFormDetails.timeFrameError = 'Timeframe is required';
@@ -570,23 +576,30 @@ export const PerformanceImprovementPlan = (props: any) => {
 				}
 			}
 
-			if (!updatedPipFormDetails?.areaOfImprovements || updatedPipFormDetails?.areaOfImprovements?.trim() === '') {
-				updatedPipFormDetails.areaOfImprovementsError = 'Area of improvements is required';
+			if (!updatedPipFormDetails?.areasOfConcern || updatedPipFormDetails?.areasOfConcern?.trim() === '') {
+				updatedPipFormDetails.areasOfConcernError = 'Area of concern is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 5;
 				}
-				// handleChange({}, 2);
 				let updatedExpanded = [...expanded];
 				if (!updatedExpanded.includes(2)) {
 					setExpanded([...updatedExpanded, 2]);
 				}
-
 				isFormValidated = false;
-			} else if (
-				updatedPipFormDetails?.areaOfImprovements ||
-				updatedPipFormDetails?.areaOfImprovements?.trim() !== ''
-			) {
-				updatedPipFormDetails.areaOfImprovementsError = '';
+			} else if (updatedPipFormDetails?.areasOfConcern || updatedPipFormDetails?.areasOfConcern?.trim() !== '') {
+				updatedPipFormDetails.areasOfConcernError = '';
+			}
+			if (!updatedPipFormDetails?.roleExpectations || updatedPipFormDetails?.roleExpectations?.trim() === '') {
+				updatedPipFormDetails.roleExpectationsError = 'Role expectations is required';
+				isFormValidated = false;
+			} else if (updatedPipFormDetails?.roleExpectations || updatedPipFormDetails?.roleExpectations?.trim() !== '') {
+				updatedPipFormDetails.roleExpectationsError = '';
+			}
+			if (!updatedPipFormDetails?.improvementGoals || updatedPipFormDetails?.improvementGoals?.trim() === '') {
+				updatedPipFormDetails.improvementGoalsError = 'Improvement Goals is required';
+				isFormValidated = false;
+			} else if (updatedPipFormDetails?.improvementGoals || updatedPipFormDetails?.improvementGoals?.trim() !== '') {
+				updatedPipFormDetails.improvementGoalsError = '';
 			}
 
 			if (scrollToPosition === 1) {
@@ -623,7 +636,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				delete updatedPipFormDetails.titleError;
 				delete updatedPipFormDetails.summaryError;
 				delete updatedPipFormDetails.timeFrameError;
-				delete updatedPipFormDetails.areaOfImprovementsError;
+				delete updatedPipFormDetails.areasOfConcernError;
+				delete updatedPipFormDetails.roleExpectationsError;
+				delete updatedPipFormDetails.improvementGoalsError;
 				delete updatedPipFormDetails.nomineeInfo;
 				delete updatedPipFormDetails.reviewDatesError;
 
@@ -1057,7 +1072,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 				historyTimeframeStartDate: pipItem?.timeframeStartDate || '',
 				historyTimeframeEndDate: pipItem?.timeframeEndDate || '',
 				historyExtendTimeframe: pipItem?.extendTimeframes || '',
-				areaOfImprovements: pipItem?.areaOfImprovements || '',
+				areasOfConcern: pipItem?.areasOfConcern || '',
+				roleExpectations: pipItem?.roleExpectations || '',
+				improvementGoals: pipItem?.improvementGoals || '',
 				performanceImprovementPlanStatusId: pipItem?.performanceImprovementPlanStatusId || Enums.ONE,
 				feedbackIds: pipItem?.linkedFeedbacks?.length ? pipItem?.linkedFeedbacks.map((rec: any) => rec.feedbackId) : [],
 				performanceImprovementPlanReviewDates:
@@ -1369,7 +1386,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 					timeframeStartDate: '',
 					timeframeEndDate: '',
 					extendTimeframes: [],
-					areaOfImprovements: '',
+					areasOfConcern: '',
+					roleExpectations: '',
+					improvementGoals: '',
 					performanceImprovementPlanStatusId: Enums.ONE,
 					feedbackIds: [],
 					performanceImprovementPlanReviewDates: [],

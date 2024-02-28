@@ -45,7 +45,7 @@ export const UploadDocuments = (props: any) => {
 		'application/msword',
 		'text/plain',
 	];
-	const fileExtension = ['msg'];
+	const fileExtension = ['msg', 'zip', 'tar', 'rar', 'vtt', 'mp4'];
 
 	const [uploadFileData, setUploadFileData] = useState<any>(pipFormDetails?.documents || []);
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -136,7 +136,7 @@ export const UploadDocuments = (props: any) => {
 					const size = Math.round(fSize / 1024);
 					const fileType = file.type;
 					const extension = getFileExtension(file.name);
-					if (size <= 20000) {
+					if (size <= 30000) {
 						if (format.includes(fileType.toLowerCase()) || fileExtension.includes(extension)) {
 							allFiles.push(file);
 						} else {
@@ -147,7 +147,7 @@ export const UploadDocuments = (props: any) => {
 					}
 				});
 				if (isSizeError) {
-					showApiMsgs(`File size exceeds the maximum allowed size of 5 MB.`, 'error');
+					showApiMsgs(`File size exceeds the maximum allowed size of 30 MB.`, 'error');
 				} else if (isFileTypeError) {
 					showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
 				} else {
@@ -303,8 +303,8 @@ export const UploadDocuments = (props: any) => {
 					</div>
 					<Box className='file-des'>
 						<Typography variant='h6'>
-							Only .doc, .txt, .xls, .csv, .ppt, .pdf, image (jpeg, png, any other) files are allowed. Individual file
-							upload size limit is 5 MB max
+							Only .doc, .txt, .xls, .csv, .ppt, .pdf, .msg, .zip, .tar, .rar, .vtt, .mp4, image (jpeg, png, any other)
+							files are allowed. Individual file upload size limit is 30 MB max
 						</Typography>
 					</Box>
 				</Box>

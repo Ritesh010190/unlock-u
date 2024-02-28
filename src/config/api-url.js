@@ -416,7 +416,7 @@ export const RECOGNITION_SEARCH_WITH_TEAM = `${UserManagement}/User/RecognitionS
 /**
  * API URL Performance Assessment Reports
  */
-export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-quick-report`;
+export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceImprovementPlanReport `;
 export const ASSESSMENT_DETAILED_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-detail-report`;
 
 // API URL Global Task
@@ -554,6 +554,8 @@ export const FEEDBACK_CREATE_FEEDBACK_PLAN = `${FEEDBACK_BASE_URL}/EmployeeFeedb
 export const FEEDBACK_ALERT = `${FEEDBACK_BASE_URL}/EmployeeFeedback/FeedbackAlert`;
 
 // Admin Performance Development API endpoints
+export const PERFORMANCE_IMPROVEMENT_PLAN_EMAILRECIPIENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/GetEmailReceipient`;
+export const PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAILRECIPIENT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/UpdateEmailReceipient`;
 export const PERFORMANCE_IMPROVEMENT_PLAN_SETTING = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting`;
 export const PERFORMANCE_IMPROVEMENT_PLAN_EMAIL_CONF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/GetEmailSetting`;
 export const PERFORMANCE_IMPROVEMENT_PLAN_UPDATE_EMAIL_CONF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanSetting/UpdateEmailSetting`;
@@ -566,3 +568,9 @@ export const FEEDBACK_STATUS_ENABLE = `${FEEDBACK_BASE_URL}/FeedbackStatus/Enabl
 
 export const FEEDBACK_TYPE_ENABLE = `${FEEDBACK_TYPE}/Enable`;
 export const FEEDBACK_CATEGORY_ENABLE = `${FEEDBACK_CATEGORY}/Enable`;
+
+// download reports
+export const PIP_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceImprovementPlanReport`;
+export const UPDATEDFEEDBACKREPORTS = `${FEEDBACK_BASE_URL}/Export/FeedBackReport`;
+
+export const FEEDBACK_ONETOONE_SETTINGS = `${FEEDBACK_BASE_URL}/OneToOneSetting`;

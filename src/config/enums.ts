@@ -134,3 +134,16 @@ export enum EnumPerformanceFormVisibilitySettings {
 	Hide = 1,
 	Show = 2,
 }
+
+export enum EnumEmailRecipients {
+	DefaultOnly = 1,
+	BULeader = 2,
+	HRBP = 3,
+	HRBuddy = 4,
+	SkipManager = 5,
+}
+
+export enum EnumEmailModule {
+	PIP = 1,
+	Feedback = 2,
+}

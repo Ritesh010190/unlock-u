@@ -24,12 +24,29 @@ import {
 	insertFeedbackCategoryAPI,
 	updateFeedbackCategoryAPI,
 	deleteFeedbackCategoryAPI,
-	updateFeedbackCategoryEnableAPI
+	updateFeedbackCategoryEnableAPI,
+	saveFeedbackOneToOneSettingAPI,
+	getFeedbackOneToOneSettingAPI,
+	getEmailRecipientAPI,
+	updateEmailRecipientAPI,
 } from '../services/adminPerformanceDevelopment';
-
+import { Enums } from '../config/enums';
 import {
 	RELOAD_FEEDBACK_CATEGORY_LIST,
+	FEEDBACK_ONE_TO_ONE_SETTINGS_SUCCESS,
+	FEEDBACK_ONE_TO_ONE_SETTINGS_FAILED,
 } from '../action/actionTypes';
+// ===================================================
+export const getEmailRecipient = (data) => {
+	return () => {
+		return getEmailRecipientAPI(data);
+	};
+};
+export const updateEmailRecipient = (data) => {
+	return () => {
+		return updateEmailRecipientAPI(data);
+	};
+};
 // ===================================================
 export const getPerformancePlanSetting = (data) => {
 	return () => {
@@ -175,10 +192,39 @@ export const updateFeedbackCategoryEnable = (data) => {
 	};
 };
 
-
 export const reloadFeebackCategoryList = (reload = 0) => {
 	return {
 		type: RELOAD_FEEDBACK_CATEGORY_LIST,
 		payload: reload,
+	};
+};
+
+const getFeedbackOneToOneSettingSuccess = (payload) => ({
+	type: FEEDBACK_ONE_TO_ONE_SETTINGS_SUCCESS,
+	payload,
+});
+const getFeedbackOneToOneSettingFailed = (error) => ({
+	type: FEEDBACK_ONE_TO_ONE_SETTINGS_FAILED,
+	payload: error,
+});
+export const getFeedbackOneToOneSetting = (data) => {
+	return (dispatch) => {
+		return getFeedbackOneToOneSettingAPI(data)
+			.then((response) => {
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data;
+					dispatch(getFeedbackOneToOneSettingSuccess(entity));
+				} else {
+					dispatch(getFeedbackOneToOneSettingFailed(null));
+				}
+			})
+			.catch((error) => {
+				dispatch(getFeedbackOneToOneSettingFailed(null));
+			});
+	};
+};
+export const saveFeedbackOneToOneSetting = (data) => {
+	return () => {
+		return saveFeedbackOneToOneSettingAPI(data);
 	};
 };

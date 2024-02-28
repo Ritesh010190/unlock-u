@@ -33,6 +33,7 @@ export function MeetingDetailPdf(props) {
 	const rowOtherCount = data?.otherEmployeeTasks.length;
 	return (
 		<Fragment>
+			{console.log(data)}
 			<Document>
 				<Page size='A4' style={styles.page} wrap>
 					<View style={styles.page_wrap}>
@@ -61,7 +62,12 @@ export function MeetingDetailPdf(props) {
 									<Text style={styles.meeting_title_content}>{data?.oneToOneTitle}</Text>
 								</View>
 							</View>
-
+							<View style={styles.nature_of_meeting}>
+								<Text style={styles.meeting_title_text}>{t('natureOfMeeting')}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>{data?.natureOfMeeting}</Text>
+								</View>
+							</View>
 							<View style={styles.meeting_attendees}>
 								<Text style={styles.meeting_title_text}>{t('Attendees')}</Text>
 								<View style={styles.meeting_title_wrap}>
@@ -120,7 +126,7 @@ export function MeetingDetailPdf(props) {
 											{/* <Text style={styles.meeting_title_text}>{t('privateNotes')}</Text> */}
 											<View style={styles.meeting_notes_inner}>
 												<View style={styles.meeting_notes_inner_wrap}>
-													<Text style={styles.not_found}>{t('There are no notes or tasks yet.')}</Text>
+													<Text style={styles.not_found}>{t('There are no meeting notes or tasks yet.')}</Text>
 												</View>
 											</View>
 										</View>
@@ -211,7 +217,7 @@ export function MeetingDetailPdf(props) {
 											)}
 											{data?.loggedInEmployeeNotes ? (
 												<View style={styles.meeting_notes}>
-													<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
+													<Text style={styles.meeting_title_text}>{t('meetingNotes')}</Text>
 													<View style={styles.meeting_notes_inner}>
 														<View style={styles.meeting_notes_inner_wrap}>
 															{data?.loggedInEmployeeNotes ? (
@@ -219,7 +225,7 @@ export function MeetingDetailPdf(props) {
 																	{data?.loggedInEmployeeNotes?.description.replace(/figure/g, 'div')}
 																</Html>
 															) : (
-																<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
+																<Text style={styles.not_found}>{t('There are no meeting notes yet.')}</Text>
 															)}
 														</View>
 													</View>
@@ -237,7 +243,7 @@ export function MeetingDetailPdf(props) {
 																	{data?.loggedInPrivateEmployeeNotes?.description.replace(/figure/g, 'div')}
 																</Html>
 															) : (
-																<Text style={styles.not_found}>{t('There are no Private Notes yet.')}</Text>
+																<Text style={styles.not_found}>{t('There are no private notes yet.')}</Text>
 															)}
 														</View>
 													</View>
@@ -279,7 +285,7 @@ export function MeetingDetailPdf(props) {
 										<View style={styles.meeting_notes}>
 											<View style={styles.meeting_notes_inner}>
 												<View style={styles.meeting_notes_inner_wrap}>
-													<Text style={styles.not_found}>{t('There are no notes or tasks yet.')}</Text>
+													<Text style={styles.not_found}>{t('There are no meeting notes or tasks yet.')}</Text>
 												</View>
 											</View>
 										</View>
@@ -370,7 +376,7 @@ export function MeetingDetailPdf(props) {
 											)}
 											{data?.otherEmployeeNotes ? (
 												<View style={styles.other_meeting_notes}>
-													<Text style={styles.meeting_title_text}>{t('notesLabel')}</Text>
+													<Text style={styles.meeting_title_text}>{t('meetingNotes')}</Text>
 													<View style={styles.meeting_notes_inner}>
 														<View style={styles.meeting_notes_inner_wrap}>
 															{data?.otherEmployeeNotes ? (
@@ -378,7 +384,7 @@ export function MeetingDetailPdf(props) {
 																	{data?.otherEmployeeNotes?.description.replace(/figure/g, 'div')}
 																</Html>
 															) : (
-																<Text style={styles.not_found}>{t('There are no Notes yet.')}</Text>
+																<Text style={styles.not_found}>{t('There are no meeting notes yet.')}</Text>
 															)}
 														</View>
 													</View>
