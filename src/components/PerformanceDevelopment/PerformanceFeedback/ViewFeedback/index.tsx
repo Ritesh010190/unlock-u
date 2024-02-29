@@ -196,6 +196,27 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
+						{feedbackDetails?.isExtensionsAllowed ? (
+							<Typography
+								variant='body2'
+								onClick={(event: any) => {
+									handleEditFeedback(event, feedbackDetails, feedbackFormType);
+								}}
+							>
+								<Link id='open_resolve_form_tab' className='btn-link-type1 font-weight-bold'>
+									<ResolveIcon /> {t('enabled')}
+								</Link>
+							</Typography>
+						) : (
+							<Typography
+								variant='body2'
+		
+							>
+								<Link id='open_resolve_form_tab' className='btn-link-type1 font-weight-bold'>
+									<ResolveIcon /> {t('disabled')}
+								</Link>
+							</Typography>
+						)}
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
 							<>
 								{/* Changed this for Unsave popup */}

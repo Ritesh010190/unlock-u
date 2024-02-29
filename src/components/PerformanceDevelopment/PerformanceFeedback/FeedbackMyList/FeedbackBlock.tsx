@@ -149,7 +149,7 @@ export const FeedbackBlock = (props: any) => {
 																			<>
 																				{t('timeFrameChangedOn')}
 																				<List>
-																					{item?.performanceImprovementPlanTimeframes.map((extendedDate: any) => (
+																					{item?.feedbackTimeframeResponse.map((extendedDate: any) => (
 																						<>
 																							<ListItem>
 																								<span>
