@@ -3,6 +3,8 @@ import { useDispatch } from 'react-redux';
 import { getTemplateList, getSampleTemplateByTemplateId, uploadTemplateData } from '../../action/common';
 import { DefaultOrigin } from '../../config/constant';
 import { Enums } from '../../config/enums';
+import { saveAs } from 'file-saver';
+import * as XLSX from 'xlsx';
 
 import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper } from '@material-ui/core';
 
@@ -85,14 +87,24 @@ export default function LetterDrawer() {
         setSelectedFile(file);
     };
 
-    const handleTemplateSelection = async (templateId: string) => {
+    const handleTemplateSelection = async (templateId: string, templateName: string) => {
         setSelectedTemplateId(templateId);
         setOpenFilter(null);
         try {
             let response: any = {};
             response = await dispatch(getSampleTemplateByTemplateId({ templateId }));
             if (response.status === Enums.STATUS_SUCCESS) {
-                console.log("Template fetched successfully", response.data);
+                const templateHeaders = response.data.reduce((acc: any, template: any) => {
+                    acc[template.templateColumnName] = '';
+                    return acc;
+                }, {});
+                const worksheetData = [templateHeaders];
+                const worksheet = XLSX.utils.json_to_sheet(worksheetData);
+                const workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, worksheet, "TemplateData");
+                const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+                const data = new Blob([excelBuffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                saveAs(data, (templateName + '.xlsx'));
             } else {
                 console.error("Failed to fetch the template");
             }
@@ -100,6 +112,7 @@ export default function LetterDrawer() {
             console.error('Error fetching template:', error);
         }
     };
+
 
     const handleFileUpload = async () => {
         if (!selectedFile) {
@@ -201,7 +214,7 @@ export default function LetterDrawer() {
                                                         <Box sx={{ border: 1, p: 1, bgcolor: 'background.paper' }} className='popper-menu-temp-inner'>
                                                             <List>
                                                                 {templates.map((template) => (
-                                                                    <ListItem button key={template.id} onMouseDown={() => handleTemplateSelection(template.id)}>
+                                                                    <ListItem button key={template.id} onMouseDown={() => handleTemplateSelection(template.id, template.name)}>
                                                                         <ListItemText primary={template.name} />
                                                                     </ListItem>
                                                                 ))}

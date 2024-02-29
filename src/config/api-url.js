@@ -524,6 +524,9 @@ export const ADD_NEW_TEMPLATE = `${TemplateController}/TemplateController/ADD_NE
 export const GENERATE_SAMPLE_TEMPLATE_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GenerateSampleTemplateByTeamplateId`;
 export const UPLOAD_TEMPLATE_DATA = `${TemplateController}/TemplateController/UploadTemplateData`;
 export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenrateLetter`;
+export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewLetter`;
+export const GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS = `${TemplateController}/TemplateController/GetUploadedLetterInformationByParameters`;
+
 /*
  * User Snapshot API Endpoints
  */

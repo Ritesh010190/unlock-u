@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { getGeneratedLetter } from '../../action/common';
+import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter } from '../../action/common';
 import { Enums } from '../../config/enums';
+import { saveAs } from 'file-saver';
 
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, LeaderIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
@@ -15,23 +16,91 @@ const LetterTable = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
+  interface employee {
+    id: number;
+    name: string;
+    isChecked: boolean;
+    uploadedDate: string;
+    typeOfLetter: string;
+    refId: string;
+    action: JSX.Element;
+  }
+
+  const [employees, setEmployees] = useState<employee[]>([]);
+
   const handleLetterGenerate = async () => {
     try {
       let response: any = {};
       let data = {
         templateId: 1,
-        columnDataMappingId:0
+        columnDataMappingId: 0
       };
       response = await dispatch(getGeneratedLetter(data));
       if (response.status === Enums.STATUS_SUCCESS) {
-        console.log(response);
+        console.log(response.date);
       }
     } catch (error) {
       console.error('Failed to fetch data for template ID:', error);
     }
 
   };
-  
+
+  const handlePreviewLetter = async (letterInformationId: any, templateName: any) => {
+    try {
+      let response: any = {};
+      let data = {
+        letterInformationId: letterInformationId
+      };
+      response = await dispatch(getPreviewLetter(data));
+      if (response.status === Enums.STATUS_SUCCESS) {
+        if (response.data.filePath) {
+          saveAs(response.data.filePath, templateName + ".pdf");
+        } else {
+          console.error('File URL not found');
+        }
+      }
+    } catch (error) {
+      console.error('Error downloading file:', error);
+    }
+
+  };
+
+  const handleUserData = async (templateId: number, year: number) => {
+    try {
+      let response: any = {};
+      response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
+      if (response.status === Enums.STATUS_SUCCESS) {
+        console.log(response.data);
+        const formattedData = response.data.map((emp: any) => ({
+          id: emp.employeeCode,
+          name: emp.empName,
+          isChecked: false,
+          uploadedDate: emp.uploadedDate,
+          typeOfLetter: emp.templateName,
+          refId: emp.referenceNumber,
+          action: (
+            <Box className="cell-wrap">
+              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.letterInformationId, emp.templateName)} />
+              <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate()} />
+              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} />
+              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} />
+            </Box>
+          )
+        }));
+        const initialCheckedCount = userData.filter((user) => user.isChecked).length;
+        setCheckedCount(initialCheckedCount);
+        setEmployees(formattedData);
+      }
+    } catch (error) {
+      console.error('Failed to fetch data for template ID:', error);
+    }
+  };
+
+
+  useEffect(() => {
+    handleUserData(2, 2024);
+  }, []);
+
   const userData = [
     {
       id: 14743, name: 'Priti Tripathi', isChecked: false, uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
@@ -231,16 +300,16 @@ const LetterTable = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, checked } = e.target;
     if (name === "allSelect") {
-      let tempUser = users.map((user) => {
+      let tempUser = employees.map((user) => {
         return { ...user, isChecked: checked };
       });
-      setUsers(tempUser);
+      setEmployees(tempUser);
       setCheckedCount(tempUser.filter((user) => user.isChecked).length);
     } else {
-      let tempUser = users.map((user) =>
+      let tempUser = employees.map((user) =>
         user.name === name ? { ...user, isChecked: checked } : user
       );
-      setUsers(tempUser);
+      setEmployees(tempUser);
       setCheckedCount(tempUser.filter((user) => user.isChecked).length);
     }
   };
@@ -259,7 +328,7 @@ const LetterTable = () => {
                     <Checkbox
                       color='primary'
                       name="allSelect"
-                      checked={!users.some((user) => user?.isChecked !== true)}
+                      checked={!employees.some((employee) => employee?.isChecked !== true)}
                       onChange={handleChange}
                       icon={<BorderCheckboxIcon />}
                       checkedIcon={<CheckedIcon />}
@@ -335,15 +404,15 @@ const LetterTable = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {users.map((user, index) => (
-              <TableRow key={user.id} className='team-assessment-row'>
+            {employees.map((employee, index) => (
+              <TableRow key={employee.id} className='team-assessment-row'>
                 <TableCell>
                   <Box className='cell-wrap'>
                     <FormControlLabel value='end' control={
                       <Checkbox
                         color='primary'
-                        name={user.name}
-                        checked={user?.isChecked || false}
+                        name={employee.name}
+                        checked={employee?.isChecked || false}
                         onChange={handleChange}
                         icon={<BorderCheckboxIcon />}
                         checkedIcon={<CheckedIcon />}
@@ -359,9 +428,9 @@ const LetterTable = () => {
                       </Box>
                       <Box className='user-info-details'>
 
-                        <Tooltip title={user.name} arrow>
+                        <Tooltip title={employee.name} arrow>
                           <Typography variant='h4' className='font-weight-normal'>
-                            {(user.name).substring(0, 12)}
+                            {(employee.name).substring(0, 12)}
                             ...
                           </Typography>
                         </Tooltip>
@@ -369,11 +438,11 @@ const LetterTable = () => {
                     </Box>
                   </Box>
                 </TableCell>
-                <TableCell><Box className='cell-wrap'>{user.id}</Box></TableCell>
-                <TableCell><Box className='cell-wrap'>{user.uploadedDate}</Box></TableCell>
-                <TableCell><Box className='cell-wrap'>{user.typeOfLetter}</Box></TableCell>
-                <TableCell><Box className='cell-wrap'>{user.refId}</Box></TableCell>
-                <TableCell align="right"><Box className='cell-wrap'>{user.action}</Box></TableCell>
+                <TableCell><Box className='cell-wrap'>{employee.id}</Box></TableCell>
+                <TableCell><Box className='cell-wrap'>{employee.uploadedDate}</Box></TableCell>
+                <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
+                <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
+                <TableCell align="right"><Box className='cell-wrap'>{employee.action}</Box></TableCell>
               </TableRow>
             ))}
           </TableBody>

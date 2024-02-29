@@ -34,6 +34,8 @@ import {
 	getSampleTemplateByTemplateIdAPI,
 	uploadTemplateDataAPI,
 	getGeneratedLetterAPI,
+	getUploadedLetterInformationByParametersAPI,
+	getPreviewLetterAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -546,6 +548,17 @@ export const getGeneratedLetter = (data) => {
 	};
 };
 
+export const getUploadedLetterInformationByParameters = (data) => {
+	return () => {
+		return getUploadedLetterInformationByParametersAPI(data);
+	};
+};
+
+export const getPreviewLetter = (data) => {
+	return () => {
+		return getPreviewLetterAPI(data);
+	};
+};
 
 /**
  * User Performance Snapshot Actions
