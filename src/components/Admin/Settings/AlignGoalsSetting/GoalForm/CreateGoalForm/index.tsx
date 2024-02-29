@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Link, TextField, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, Link, Switch, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../../config/svg/GlobalSvg';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkr.scss';
@@ -34,11 +34,34 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				</Box>
 				<div ref={refObject}>
 					<Box className='full-rectangular-card create-goal-form-card'>
-						<Box className={`helperText-bottom create-goal-form-field`}>
-							<TextField className='add-goal-field' placeholder={t('addGoalFormName')} fullWidth />
-							<Box className='add-goal-form-actions'>
-								<OKRButton className='add-goal-cancel-btn' icon={<CancelIcon />} />
-								<OKRButton className='add-goal-save-btn' icon={<TickIcon />} />
+						<Box className='add-goal-form-wrapper'>
+							<Box className='add-goal-form-field-edit'>
+								<Typography variant='h4'>Bench Sales</Typography>
+							</Box>
+							<Box className='helperText-bottom add-goal-form-field'>
+								<TextField className='add-goal-field' placeholder={t('addGoalFormName')} fullWidth />
+								<Box className='add-goal-form-actions'>
+									<OKRButton className='add-goal-cancel-btn' icon={<CancelIcon />} />
+									<OKRButton className='add-goal-save-btn' icon={<TickIcon />} />
+								</Box>
+							</Box>
+						</Box>
+						<Box className='weightage-toggle-wrapper'>
+							<Box className='weightage-switch'>
+								<FormControlLabel
+									control={<Switch name='categoryWeightage' checked={false} />}
+									label={t('categoryWeightage')}
+									labelPlacement='end'
+									className='toggle-label'
+								/>
+							</Box>
+							<Box className='weightage-switch'>
+								<FormControlLabel
+									control={<Switch name='goalWeightage' checked={false} />}
+									label={t('goalWeightage')}
+									labelPlacement='end'
+									className='toggle-label'
+								/>
 							</Box>
 						</Box>
 					</Box>

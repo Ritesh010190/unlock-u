@@ -1972,5 +1972,7 @@
 	"goalFormLabel":"Goal form",
 	"goalFormsLabel":"Goal forms",
 	"goalFormCreation":"Goal form creation",
-	"addGoalFormName":"Add goal form name"
+	"addGoalFormName":"Add goal form name",
+	"categoryWeightage":"Category weightage",
+	"goalWeightage":"Goal weightage"
 }
