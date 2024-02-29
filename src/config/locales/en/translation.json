@@ -1964,6 +1964,13 @@
 	"sendUpdateEmailsToNote":"Along with the nominee, initiator and reviewer, this will send all Feedback related (and in PIP section PIP related) email updates to selected participants",
 	"defaultOnlyLabel":"Default only",
 	"meetingsLabel":"Meetings",
-	"meetingsNotesToBeTaken":"Meeting notes to be taken by"
-
+	"meetingsNotesToBeTaken":"Meeting notes to be taken by",
+	"alignOkrsLabel":"Align - OKRs",
+	"alignGoalsLabel":"Align - Goals",
+	"goalCycleLabel":"Goal cycle",
+	"goalCyclesLabel":"Goal cycles",
+	"goalFormLabel":"Goal form",
+	"goalFormsLabel":"Goal forms",
+	"goalFormCreation":"Goal form creation",
+	"addGoalFormName":"Add goal form name"
 }

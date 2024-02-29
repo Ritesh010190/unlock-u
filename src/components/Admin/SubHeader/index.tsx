@@ -38,6 +38,9 @@ export const SubHeader: React.FC<any> = (props) => {
 		setDefaultOkrOpen,
 		defaultOkrOpen,
 		handleImportDrawerOpen,
+		goalFormOpen,
+		setGoalFormOpen,
+		handleGoalFormOpen,
 		openImportOkr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -99,6 +102,7 @@ export const SubHeader: React.FC<any> = (props) => {
 						handleTabMenuChange={handleTabMenuChange}
 						handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
 						setDefaultOkrOpen={setDefaultOkrOpen}
+						setGoalFormOpen={setGoalFormOpen}
 						{...props}
 					/>
 				</Box>
@@ -320,6 +324,55 @@ export const SubHeader: React.FC<any> = (props) => {
 									}
 									connectorIcon={true}
 								></PopperMenu>
+							</>
+						) : (
+							<></>
+						)}
+						{props.tabSelected === 3 && currentSettingTab === 'alignGoals' ? (
+							<>
+								<Button
+									className={open ? 'add-btn active' : 'add-btn'}
+									color='primary'
+									onClick={handleClick}
+									id={'quick-link-add'}
+								>
+									<AddIconSvg />
+								</Button>
+								<PopperMenu
+									{...props}
+									anchorEl={anchorEl}
+									open={open}
+									handleClose={handleClose}
+									children={
+										<>
+											<ListItem
+												id='add-goal-cycle-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													//handleAddPerformanceReviewBtnClick(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<PerformanceColoredIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('goalCycleLabel')} />
+											</ListItem>
+											<ListItem
+												id='add-goal-form-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleGoalFormOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<AssessmentFormsColoredIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('goalFormLabel')} />
+											</ListItem>
+										</>
+									}
+									connectorIcon={true}
+								/>
 							</>
 						) : (
 							<></>
