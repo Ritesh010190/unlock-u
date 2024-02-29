@@ -5,6 +5,7 @@ import { SettingsTabPanel } from '..';
 import { AlignGoalsSettingsTab } from './AlignGoalsSettingsTab';
 import '../../../../styles/pages/admin/settings/align-goals/createGoalForm.scss';
 import { CreateGoalForm } from './GoalForm/CreateGoalForm';
+import { GoalsFormsList } from './GoalForm/GoalListing/GoalsFormsList';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const { handleTabChange, a11yProps, tabSelected, goalFormOpen, setGoalFormOpen, handleGoalFormOpen } = props;
@@ -31,7 +32,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 							<>Goal Cycles List</>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>
-							<>Goal Form List</>
+							<GoalsFormsList />
 						</SettingsTabPanel>
 					</Box>
 				</Box>

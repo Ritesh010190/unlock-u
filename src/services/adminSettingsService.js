@@ -23,6 +23,7 @@ import {
 	DELETE_MANAGE_SCALE,
 	UPDATE_MANAGE_SCALE_STATUS,
 	ADMIN_PREVIEW_FORM,
+	GET_GOALS_FORM
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -59,3 +60,5 @@ export const getPerformanceTabCountAPI = (data) => getRequest(PERFORMANCE_TAB_CO
 export const updateManageScaleStatusAPI = (data, queryParams) =>
 	putRequest(`${UPDATE_MANAGE_SCALE_STATUS}?${queryParams}`, data);
 export const deleteManageScaleAPI = (data) => deleteRequest(`${DELETE_MANAGE_SCALE}?${data}`, data);
+export const goalFormListAPI = (data) => postRequest(`${GET_GOALS_FORM}`, data);
+
