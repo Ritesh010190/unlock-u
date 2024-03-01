@@ -1,25 +1,13 @@
-import {
-	Box,
-	TextField,
-	Typography,
-	FormLabel,
-	InputAdornment,
-	Switch,
-	FormControlLabel,
-	Checkbox,
-	Tooltip,
-} from '@material-ui/core';
+import { Box, TextField, Typography, FormLabel, Switch, FormControlLabel, Checkbox } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	EmployeeIDIcon,
 	ErrorIcon,
-	JobTitleIcon,
 	NameIcon,
 	ReportingToIcon,
 	TeamsIcon,
-	RolePermissionIcon,
 	BorderCheckboxIcon,
 	CheckedIcon,
 	HeadIcon,
@@ -35,18 +23,16 @@ import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { formatDate, getTooltipLicense, getUserDetails, isTrialVersion } from '../../../../config/utils';
+import { formatDate, getTooltipLicense, isTrialVersion } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../../../../styles/pages/admin/users.scss';
-import { getLocalStorageItem } from '../../../../services/StorageService';
-import { DepartmentIcon, DesignationIcon, PerformanceIcon } from '../../../../config/svg/CommonSvg';
+import { DepartmentIcon, DesignationIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
 import { goalFormList, performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
-import { MultiSelectLoadMore } from '../../CommonComponent/MultiSelectLoadMore';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -86,7 +72,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [isEditField, setIsEditField] = useState<boolean>(false);
 	const [departmentList, setDepartmentList] = useState<string[]>([]);
-	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
@@ -1046,7 +1031,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</Box>
-					<Box className={`drawer-form-fields-group department-fields-group ${isMenuOpen ? 'label-active' : ''}`}>
+					<Box className={`drawer-form-fields-group department-fields-group`}>
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Box className='field-col2'>
 								<FormLabel>
