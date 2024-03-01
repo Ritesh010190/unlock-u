@@ -1965,6 +1965,7 @@
 	"defaultOnlyLabel":"Default only",
 	"meetingsLabel":"Meetings",
 	"meetingsNotesToBeTaken":"Meeting notes to be taken by",
+	"goalFormPlaceholder":"Search or select Goal Form",
 	"alignOkrsLabel":"Align - OKRs",
 	"alignGoalsLabel":"Align - Goals",
 	"goalCycleLabel":"Goal cycle",
