@@ -143,6 +143,7 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.hrbpId = 0;
 	createUserPayload.joiningDate = payload.joiningDate ? formatFeedbackDate(payload.joiningDate) : null;
 	createUserPayload.isProbationPeriod = payload.isProbationPeriod;
+	createUserPayload.performanceGoalFormId = payload.performanceGoalFormId;
 
 	if (payload.performanceGoalFormId && payload.performanceGoalFormId.length > 0) {
 		createUserPayload.performanceGoalFormId = payload.performanceGoalFormId[0].value;
@@ -274,6 +275,12 @@ export const prepareEditUserFormData = (userData: any) => {
 		{
 			label: userData.roleName,
 			value: userData.roleId,
+		},
+	];
+	formDefaultData.performanceGoalFormId = [
+		{
+			label: userData.performanceGoalFormName,
+			value: userData.performanceGoalFormId,
 		},
 	];
 

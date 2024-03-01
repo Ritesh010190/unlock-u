@@ -44,7 +44,7 @@ import '../../../../styles/pages/admin/users.scss';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { DepartmentIcon, DesignationIcon, PerformanceIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
-import { performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
+import { goalFormList, performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { MultiSelectLoadMore } from '../../CommonComponent/MultiSelectLoadMore';
 
@@ -73,10 +73,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
 	const [rolesOptions, setRolesOptions] = useState<any>([]);
+	const [goalFormOptions, setGoalFormOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
 		roleId: false,
+		performanceGoalFormId: false,
 	});
 	const [performanceRoleNameList, setPerformanceRoleName] = useState<string[]>([]);
 
@@ -92,10 +94,22 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	maxDateValue.setFullYear(maxDateValue.getFullYear() + 10);
 
 	useEffect(() => {
+		getGoalFormListDetails({
+			finder: '',
+			pageIndex: 1,
+			sortingText: 'name',
+			order: 'asc',
+			pageSize: 99999,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
 		}
 	}, [licenseDetails, licenseDetailsStatus]);
+
 	useEffect(() => {
 		if (rolesDataResult.length === 0) {
 			getActiveRoles();
@@ -145,6 +159,26 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			}
 		}
 	}, [listOrgResult]);
+
+	const getGoalFormListDetails = async (requestPayload: any) => {
+		const response: any = await dispatch(goalFormList(requestPayload));
+		if (response) {
+			if (response && response.data && response.data.status === 200) {
+				const { entity } = response.data;
+				const { records } = entity;
+				let optionsList = records.map((data: any) => {
+					return {
+						...data,
+						label: data.name,
+						value: data.performanceGoalFormId,
+					};
+				});
+				setGoalFormOptions(optionsList);
+			} else {
+				setGoalFormOptions([]);
+			}
+		}
+	};
 
 	/**
 	 * Designation on change funtion to initiate throttle call
@@ -240,9 +274,26 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						};
 					})
 				);
+				setEmptyRecords({ ...emptyRecords, reportingTo: false });
 			} else {
 				setEmptyRecords({ ...emptyRecords, reportingTo: true });
 				setReportingToOptions([]);
+			}
+		}
+	};
+
+	const searchPerformanceGoalForm = async (value: string) => {
+		if (value.length >= 3) {
+			await getGoalFormListDetails({
+				finder: value,
+				pageIndex: 1,
+				sortingText: 'name',
+				order: 'asc',
+				pageSize: 99999,
+			});
+			setEmptyRecords({ ...emptyRecords, performanceGoalFormId: false });
+			if (goalFormOptions.length <= 0) {
+				setEmptyRecords({ ...emptyRecords, performanceGoalFormId: true });
 			}
 		}
 	};
@@ -1003,63 +1054,34 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									{t('goalFormLabel')}
 								</FormLabel>
 								{
-									<Tooltip
-										arrow
-										classes={{ popper: 'tooltip-layout4' }}
-										title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
-									>
-										<Box>
-											<MultiSelect
-												key={'performanceGoalFormDropdown'}
-												id='performance-goal-form-dropdown'
-												selectedOptions={getUserFieldData(userDataFields.performanceGoalFormId)}
-												optionsList={rolesOptions}
-												onSelectOption={(value: any) => {
-													setUserFieldData(userDataFields.performanceGoalFormId, value);
-												}}
-												customFilter={(option: any, searchText: any) => {
-													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-														return true;
-													}
-												}}
-												placeHolder={t('goalFormPlaceholder')}
-												noOptionsMessage={<NoSearchRecord />}
-												showNoOptions={emptyRecords.roleId === true}
-												fetchAsyncData={false}
-												isSingleSelection={false}
-												performSearch={() => {}}
-												closeMenuOnSelect={true}
-												labelTemplate={'onlyLabel'}
-												isMulti={false}
-												selectClassName={`dropdown-default-wrapper`}
-												selectClassNamePrefix={'dropdown-default'}
-												disableSearch={false}
-											/>
-											{/* <MultiSelect
-												key={'performanceGoalFormId'}
-												id='performance-Goal-Form-dropdown'
-												selectedOptions={userDataFields.performanceGoalFormId}
-												onSelectOption={(value: any) => {
-													setUserFieldData(userDataFields.performanceGoalFormId, value);
-												}}
-												// fieldMap={{
-												// 	label: 'firstName',
-												// 	value: 'employeeId',
-												// }}
-												placeHolder={t('goalFormPlaceholder')}
-												isMulti={true}
-												isSingleSelection={true}
-												optionsList={reportingToOptions}
-												//getOptions={reportingToOptions}
-												closeMenuOnSelect={true}
-												selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
-												selectClassNamePrefix={'react-select'}
-												disabled={isEditForm === true}
-												isMenuOpen={setIsMenuOpen}
-												hideLoadMore={true}
-											/> */}
-										</Box>
-									</Tooltip>
+									<Box>
+										<MultiSelect
+											key={'performanceGoalFormDropdown'}
+											id='performance-goal-form-dropdown'
+											selectedOptions={getUserFieldData(userDataFields.performanceGoalFormId)}
+											optionsList={goalFormOptions}
+											onSelectOption={(value: any) => {
+												setUserFieldData(userDataFields.performanceGoalFormId, value);
+											}}
+											customFilter={(option: any, searchText: any) => {
+												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+													return true;
+												}
+											}}
+											placeHolder={t('goalFormPlaceholder')}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={emptyRecords.performanceGoalFormId === true}
+											fetchAsyncData={false}
+											isSingleSelection={false}
+											performSearch={searchPerformanceGoalForm}
+											closeMenuOnSelect={true}
+											labelTemplate={'onlyLabel'}
+											isMulti={false}
+											selectClassName={`dropdown-default-wrapper`}
+											selectClassNamePrefix={'dropdown-default'}
+											disableSearch={false}
+										/>
+									</Box>
 								}
 							</Box>
 						</Box>
