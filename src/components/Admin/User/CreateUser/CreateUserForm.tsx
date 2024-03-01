@@ -7,6 +7,7 @@ import {
 	Switch,
 	FormControlLabel,
 	Checkbox,
+	Tooltip,
 } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
@@ -45,6 +46,7 @@ import { DepartmentIcon, DesignationIcon, PerformanceIcon } from '../../../../co
 import { useDispatch } from 'react-redux';
 import { performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
+import { MultiSelectLoadMore } from '../../CommonComponent/MultiSelectLoadMore';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -82,6 +84,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [isEditField, setIsEditField] = useState<boolean>(false);
 	const [departmentList, setDepartmentList] = useState<string[]>([]);
+	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
@@ -989,6 +992,75 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
+							</Box>
+						</Box>
+					</Box>
+					<Box className={`drawer-form-fields-group department-fields-group ${isMenuOpen ? 'label-active' : ''}`}>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<Box className='field-col2'>
+								<FormLabel>
+									<TeamsIcon />
+									{t('goalFormLabel')}
+								</FormLabel>
+								{
+									<Tooltip
+										arrow
+										classes={{ popper: 'tooltip-layout4' }}
+										title={(isEditForm === true && t('parentTeamTooltipText')) || ''}
+									>
+										<Box>
+											<MultiSelect
+												key={'performanceGoalFormDropdown'}
+												id='performance-goal-form-dropdown'
+												selectedOptions={getUserFieldData(userDataFields.performanceGoalFormId)}
+												optionsList={rolesOptions}
+												onSelectOption={(value: any) => {
+													setUserFieldData(userDataFields.performanceGoalFormId, value);
+												}}
+												customFilter={(option: any, searchText: any) => {
+													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+														return true;
+													}
+												}}
+												placeHolder={t('goalFormPlaceholder')}
+												noOptionsMessage={<NoSearchRecord />}
+												showNoOptions={emptyRecords.roleId === true}
+												fetchAsyncData={false}
+												isSingleSelection={false}
+												performSearch={() => {}}
+												closeMenuOnSelect={true}
+												labelTemplate={'onlyLabel'}
+												isMulti={false}
+												selectClassName={`dropdown-default-wrapper`}
+												selectClassNamePrefix={'dropdown-default'}
+												disableSearch={false}
+											/>
+											{/* <MultiSelect
+												key={'performanceGoalFormId'}
+												id='performance-Goal-Form-dropdown'
+												selectedOptions={userDataFields.performanceGoalFormId}
+												onSelectOption={(value: any) => {
+													setUserFieldData(userDataFields.performanceGoalFormId, value);
+												}}
+												// fieldMap={{
+												// 	label: 'firstName',
+												// 	value: 'employeeId',
+												// }}
+												placeHolder={t('goalFormPlaceholder')}
+												isMulti={true}
+												isSingleSelection={true}
+												optionsList={reportingToOptions}
+												//getOptions={reportingToOptions}
+												closeMenuOnSelect={true}
+												selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
+												selectClassNamePrefix={'react-select'}
+												disabled={isEditForm === true}
+												isMenuOpen={setIsMenuOpen}
+												hideLoadMore={true}
+											/> */}
+										</Box>
+									</Tooltip>
+								}
 							</Box>
 						</Box>
 					</Box>

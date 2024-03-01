@@ -23,6 +23,7 @@ export const userDataFields = {
 	hrbpId: 'hrbpId',
 	joiningDate: 'joiningDate',
 	isProbationPeriod: 'isProbationPeriod',
+	performanceGoalFormId: 'performanceGoalFormId',
 };
 
 export interface UserDataProps {
@@ -46,6 +47,7 @@ export interface UserDataProps {
 	hrbpId: number;
 	joiningDate: string | null;
 	isProbationPeriod: boolean;
+	performanceGoalFormId: number;
 }
 
 /** users section default values */
@@ -69,6 +71,7 @@ export const defaultUserData: UserDataProps = {
 	hrbpId: 0,
 	joiningDate: null,
 	isProbationPeriod: false,
+	performanceGoalFormId: 0,
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId', 'performanceRoleName'];
@@ -141,6 +144,9 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.joiningDate = payload.joiningDate ? formatFeedbackDate(payload.joiningDate) : null;
 	createUserPayload.isProbationPeriod = payload.isProbationPeriod;
 
+	if (payload.performanceGoalFormId && payload.performanceGoalFormId.length > 0) {
+		createUserPayload.performanceGoalFormId = payload.performanceGoalFormId[0].value;
+	}
 	if (payload.roleId && payload.roleId.length > 0) {
 		createUserPayload.roleId = payload.roleId[0].value;
 	}
@@ -188,6 +194,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.department = userData.department;
 	formDefaultData.isProbationPeriod = userData.isProbationPeriod;
 	formDefaultData.joiningDate = userData.joiningDate || null;
+	formDefaultData.performanceGoalFormId = userData.performanceGoalFormId;
 	if (userData.reportingManagerResponse.reportingManagerId) {
 		formDefaultData.reportingTo = [
 			{
@@ -212,7 +219,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.businessUnitHeadId = 0;
 	}
-	
+
 	if (userData.skipLevelManagerResponse?.skipLevelManagerId) {
 		formDefaultData.skipLevelManagerId = [
 			{
@@ -225,7 +232,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.skipLevelManagerId = 0;
 	}
-	
+
 	if (userData.hrBuddyResponse?.hrBuddyId) {
 		formDefaultData.hrBuddyId = [
 			{
@@ -238,7 +245,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.hrBuddyId = 0;
 	}
-	
+
 	if (userData.hrbpResponse?.hrbpId) {
 		formDefaultData.hrbpId = [
 			{
