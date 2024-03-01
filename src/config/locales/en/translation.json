@@ -1965,7 +1965,16 @@
 	"defaultOnlyLabel":"Default only",
 	"meetingsLabel":"Meetings",
 	"meetingsNotesToBeTaken":"Meeting notes to be taken by",
-	"goalFormLabel":"Goal Form",
-	"goalFormPlaceholder":"Search or select Goal Form"
-
+	"goalFormUserLabel":"Goal Form",
+	"goalFormPlaceholder":"Search or select Goal Form",
+	"alignOkrsLabel":"Align - OKRs",
+	"alignGoalsLabel":"Align - Goals",
+	"goalCycleLabel":"Goal cycle",
+	"goalCyclesLabel":"Goal cycles",
+	"goalFormLabel":"Goal form",
+	"goalFormsLabel":"Goal forms",
+	"goalFormCreation":"Goal form creation",
+	"addGoalFormName":"Add goal form name",
+	"categoryWeightage":"Category weightage",
+	"goalWeightage":"Goal weightage"
 }

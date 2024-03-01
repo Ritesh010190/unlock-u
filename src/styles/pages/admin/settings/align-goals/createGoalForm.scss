@@ -1,0 +1,103 @@
+@import '../../../../sass-utils/variables';
+
+.create-goal-form {
+	.admin-tabpanel-inner {
+		.admin-tabpanel-head {
+			padding-bottom: 20px;
+			padding-top: 10px;
+			min-height: auto;
+			@include justify-content(flex-start);
+			.back-to-main {
+				margin-right: 15px;
+				padding-bottom: 0;
+			}
+			.MuiTypography-h2 {
+				text-transform: capitalize;
+			}
+		}
+	}
+	.create-goal-form-card {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.add-goal-form-wrapper {
+			width: 449px;
+			position: relative;
+			.add-goal-form-field-edit {
+				padding: 5px 10px;
+				border: 1.4px solid transparent;
+				@include border-radius(6px);
+				@include flex;
+				width: 100%;
+				cursor: pointer;
+				&:hover {
+					border: 1.4px solid rgba($color-input-field, 0.5);
+				}
+			}
+			.add-goal-form-field {
+				position: relative;
+				@include animation(fade-in 1.1s);
+				.MuiInputBase-root {
+					padding: 5px 10px;
+					border: 1.4px solid $color-primary1;
+					@include border-radius(6px 6px 0 6px);
+					.MuiInputBase-input {
+						font-size: $font-size-h4;
+						font-weight: $font-weight-bold;
+						line-height: $line-height2;
+					}
+					&.Mui-focused {
+						@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
+					}
+				}
+				.add-goal-form-actions {
+					@include flex;
+					@include justify-content(flex-end);
+					button {
+						padding-top: 4px;
+						padding-bottom: 4px;
+						min-height: 26px;
+						&:hover {
+							background-color: transparent;
+						}
+						svg {
+							width: 14px;
+							height: 14px;
+						}
+						&.add-goal-save-btn {
+							padding-left: 12px;
+							padding-right: 12px;
+							@include border-radius(0 0 6px 6px);
+							background-color: $color-primary1;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-white;
+								}
+							}
+						}
+						&.add-goal-cancel-btn {
+							svg {
+								path {
+									fill: $color-primary1;
+									stroke: $color-primary1;
+								}
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+				}
+			}
+		}
+		.weightage-toggle-wrapper {
+			@include flex;
+			margin-right: 10px;
+			.weightage-switch {
+				margin-left: 30px;
+			}
+		}
+	}
+}

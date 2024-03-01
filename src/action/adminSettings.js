@@ -27,7 +27,8 @@ import {
 	getPerformanceTabCountAPI,
 	updateManageScaleStatusAPI,
 	deleteManageScaleAPI,
-	performPreviewForm
+	performPreviewForm,
+	goalFormListAPI
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -174,6 +175,11 @@ export const userDepartmentList = (data) => {
 export const ratingFormList = (data) => {
 	return () => {
 		return ratingFormListAPI(data);
+	};
+};
+export const goalFormList = (data) => {
+	return () => {
+		return goalFormListAPI(data);
 	};
 };
 
