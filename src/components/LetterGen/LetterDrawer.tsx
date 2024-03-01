@@ -121,9 +121,15 @@ export default function LetterDrawer() {
         }
         const formData = new FormData();
         formData.append('formFile', selectedFile);
+// Dynamic data required for templeteId and createdBy
+        let data = {
+            formData: formData,
+            templeteId: 2,
+            createdBy: 1
+        };
         try {
             let response: any = {};
-            response = await dispatch(uploadTemplateData(formData));
+            response = await dispatch(uploadTemplateData(data));
             if (response.status === Enums.STATUS_SUCCESS) {
                 setSelectedFile(null);
                 resetFileInput();
