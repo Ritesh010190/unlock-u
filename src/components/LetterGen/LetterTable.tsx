@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux';
 import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter } from '../../action/common';
 import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
+import moment from 'moment';
 
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, LeaderIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
@@ -70,12 +71,11 @@ const LetterTable = () => {
       let response: any = {};
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
-        console.log(response.data);
         const formattedData = response.data.map((emp: any) => ({
           id: emp.employeeCode,
           name: emp.empName,
           isChecked: false,
-          uploadedDate: emp.uploadedDate,
+          uploadedDate: moment(emp.createdOn).format('DD-MMM-YYYY'),
           typeOfLetter: emp.templateName,
           refId: emp.referenceNumber,
           action: (
@@ -87,7 +87,7 @@ const LetterTable = () => {
             </Box>
           )
         }));
-        const initialCheckedCount = userData.filter((user) => user.isChecked).length;
+        const initialCheckedCount = employees.filter((employee) => employee.isChecked).length;
         setCheckedCount(initialCheckedCount);
         setEmployees(formattedData);
       }
@@ -98,219 +98,26 @@ const LetterTable = () => {
 
 
   useEffect(() => {
+    // Dynamic data required
     handleUserData(2, 2024);
   }, []);
 
-  const userData = [
-    {
-      id: 14743, name: 'Priti Tripathi', isChecked: false, uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
-        <Box className='cell-wrap'>
-          <OKRButton
-            className='icon-btn'
-            icon={<DownloadIcon />}
-            title={t('download')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<LetterIcon />}
-            title={t('letterGen')}
-            handleClick={handleLetterGenerate}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<InviteUserIcon />}
-            title={t('sendEmail')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<DeleteIcon />}
-            title={t('delete')}
-          />
-        </Box>
-    },
-    {
-      id: 12560, name: 'Puneet Arora', isChecked: false, uploadedDate: '02/08/2023', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
-        <Box className='cell-wrap'>
-          <OKRButton
-            className='icon-btn'
-            icon={<DownloadIcon />}
-            title={t('download')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<LetterIcon />}
-            title={t('letterGen')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<InviteUserIcon />}
-            title={t('sendEmail')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<DeleteIcon />}
-            title={t('delete')}
-          />
-        </Box>
-    },
-    {
-      id: 13642, name: 'Shiv Kushwaha', isChecked: false, uploadedDate: '02/08/2023', typeOfLetter: 'Salary Revision', refId: 'COMP/SRL/21/0666', action:
-        <Box className='cell-wrap'>
-          <OKRButton
-            className='icon-btn'
-            icon={<DownloadIcon />}
-            title={t('download')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<LetterIcon />}
-            title={t('letterGen')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<InviteUserIcon />}
-            title={t('sendEmail')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<DeleteIcon />}
-            title={t('delete')}
-          />
-        </Box>
-    },
-    {
-      id: 15649, name: 'Suchismita Pramanik', isChecked: false, uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action:
-        <Box className='cell-wrap'>
-          <OKRButton
-            className='icon-btn'
-            icon={<DownloadIcon />}
-            title={t('download')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<LetterIcon />}
-            title={t('letterGen')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<InviteUserIcon />}
-            title={t('sendEmail')}
-          />
-          <OKRButton
-            className='icon-btn'
-            icon={<DeleteIcon />}
-            title={t('delete')}
-          />
-        </Box>
-    },
-    {
-      id: 12632, name: 'Geeta Maurya', isChecked: false, uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
-        <OKRButton
-          className='icon-btn'
-          icon={<DownloadIcon />}
-          title={t('download')}
-        />
-        <OKRButton
-          className='icon-btn'
-          icon={<LetterIcon />}
-          title={t('letterGen')}
-        />
-        <OKRButton
-          className='icon-btn'
-          icon={<InviteUserIcon />}
-          title={t('sendEmail')}
-        />
-        <OKRButton
-          className='icon-btn'
-          icon={<DeleteIcon />}
-          title={t('delete')}
-        />
-      </Box>
-    },
-    {
-      id: 13699, name: 'Bobby Bhola', isChecked: false, uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
-        <OKRButton
-          className='icon-btn'
-          icon={<DownloadIcon />}
-          title={t('download')}
-        />
-        <OKRButton
-          className='icon-btn'
-          icon={<LetterIcon />}
-          title={t('letterGen')}
-        />
-        <OKRButton
-          className='icon-btn'
-          icon={<InviteUserIcon />}
-          title={t('sendEmail')}
-        />
-        <OKRButton
-          className='icon-btn'
-          icon={<DeleteIcon />}
-          title={t('delete')}
-        />
-      </Box>
-    },
-    {
-      id: 13609, name: 'Ritesh', isChecked: false, uploadedDate: '02/08/2022', typeOfLetter: 'Promotion', refId: 'COMP/SRL/21/0666', action: <Box className='cell-wrap'>
-        <OKRButton
-          className='icon-btn'
-          icon={<DownloadIcon />}
-          title={t('download')}
-        />
-        <OKRButton
-          className='icon-btn'
-          icon={<LetterIcon />}
-          title={t('letterGen')}
-        />
-        <OKRButton
-          className='icon-btn'
-          icon={<InviteUserIcon />}
-          title={t('sendEmail')}
-        />
-        <OKRButton
-          className='icon-btn'
-          icon={<DeleteIcon />}
-          title={t('delete')}
-        />
-      </Box>
-    },
-  ];
-
-
-  interface User {
-    id: number;
-    name: string;
-    isChecked: boolean;
-    uploadedDate: string;
-    typeOfLetter: string;
-    refId: string;
-    action: JSX.Element;
-  }
-
-  const [users, setUsers] = useState<User[]>([]);
   const [checkedCount, setCheckedCount] = useState(0);
-
-  useEffect(() => {
-    const initialCheckedCount = userData.filter((user) => user.isChecked).length;
-    setCheckedCount(initialCheckedCount);
-    setUsers(userData);
-  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, checked } = e.target;
     if (name === "allSelect") {
-      let tempUser = employees.map((user) => {
-        return { ...user, isChecked: checked };
+      let tempemployee = employees.map((employee) => {
+        return { ...employee, isChecked: checked };
       });
-      setEmployees(tempUser);
-      setCheckedCount(tempUser.filter((user) => user.isChecked).length);
+      setEmployees(tempemployee);
+      setCheckedCount(tempemployee.filter((employee) => employee.isChecked).length);
     } else {
-      let tempUser = employees.map((user) =>
-        user.name === name ? { ...user, isChecked: checked } : user
+      let tempemployee = employees.map((employee) =>
+        employee.name === name ? { ...employee, isChecked: checked } : employee
       );
-      setEmployees(tempUser);
-      setCheckedCount(tempUser.filter((user) => user.isChecked).length);
+      setEmployees(tempemployee);
+      setCheckedCount(tempemployee.filter((employee) => employee.isChecked).length);
     }
   };
 
@@ -430,8 +237,7 @@ const LetterTable = () => {
 
                         <Tooltip title={employee.name} arrow>
                           <Typography variant='h4' className='font-weight-normal'>
-                            {(employee.name).substring(0, 12)}
-                            ...
+                            {(employee.name)}
                           </Typography>
                         </Tooltip>
                       </Box>

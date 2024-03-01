@@ -90,12 +90,15 @@ export default function LetterDrawer() {
         setSelectedFile(file);
     };
 
-    const handleTemplateSelection = async (templateId: string, templateName: string) => {
-        setSelectedTemplateId(templateId);
+    const handleTemplateSelection = async () => {
+        if (selectTemplate === '0') return;
+        const matchingTemplate = templates.find(template => template.id === selectTemplate);
+        setSelectedTemplateId(selectTemplate);
         setOpenFilter(null);
+        const templateName = matchingTemplate ? matchingTemplate.name : undefined;
         try {
             let response: any = {};
-            response = await dispatch(getSampleTemplateByTemplateId({ templateId }));
+            response = await dispatch(getSampleTemplateByTemplateId({ templateId: selectTemplate }));
             if (response.status === Enums.STATUS_SUCCESS) {
                 const templateHeaders = response.data.reduce((acc: any, template: any) => {
                     acc[template.templateColumnName] = '';
@@ -124,7 +127,7 @@ export default function LetterDrawer() {
         }
         const formData = new FormData();
         formData.append('formFile', selectedFile);
-// Dynamic data required for templeteId and createdBy
+        // Dynamic data required for templeteId and createdBy
         let data = {
             formData: formData,
             templeteId: 2,
@@ -237,13 +240,14 @@ export default function LetterDrawer() {
                                                     <FormLabel> Select Template <sup>*</sup></FormLabel>
                                                     <Select value={selectTemplate} onChange={selectionChangeHandler}>
                                                         <MenuItem disabled value="0">Select Template</MenuItem>
-                                                        <MenuItem value="Promotion Letter">Promotion Letter</MenuItem>
-                                                        <MenuItem value="Salary Revision Letter">Salary Revision Letter</MenuItem>
+                                                        {templates.map((template) => (
+                                                            <MenuItem key={template.id} value={template.id} >{template.name}</MenuItem>
+                                                        ))}
                                                     </Select>
                                                 </FormControl>
 
                                                 {selectTemplate !== "0" && (
-                                                    <Button> <DownloadIcon /> </Button>
+                                                    <Button onMouseDown={() => handleTemplateSelection()}> <DownloadIcon /> </Button>
                                                 )}
                                                 {/* Updated Code for select letter */}
 
@@ -294,7 +298,7 @@ export default function LetterDrawer() {
                                         id='profile-submit-btn'
                                         color='primary'
                                         onClick={(e) => handleFileUpload()}
-                                        disabled={!selectedFile}
+                                        disabled={selectTemplate === '0' || !selectedFile}
                                     >
                                         {t('Add')}
                                     </Button>
@@ -303,7 +307,8 @@ export default function LetterDrawer() {
                         </Box>
                     </Drawer>
                 </React.Fragment>
-            ))}
-        </Box>
+            ))
+            }
+        </Box >
     );
 }
