@@ -6,9 +6,9 @@ import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 
-import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper } from '@material-ui/core';
+import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper, InputLabel } from '@material-ui/core';
 
-import { AddIconSvg, CopyOkrsIconColored, DashIcon, PerformanceColoredIcon, DeleteIcon } from '../../config/svg/CommonSvg';
+import { AddIconSvg, CopyOkrsIconColored, DashIcon, PerformanceColoredIcon, DeleteIcon, DownloadIcon } from '../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import UploadIcon from '../../images/upload-img-new.svg';
 
@@ -30,7 +30,7 @@ export default function LetterDrawer() {
     }
 
     // const [open, setOpen] = useState<boolean>(false);
-    const [selectTemplate, setSelectTemplate] = useState<string>('Select Template');
+    const [selectTemplate, setSelectTemplate] = useState<string>('0');
     const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
 
     const [templates, setTemplates] = useState<Template[]>([]);
@@ -66,6 +66,9 @@ export default function LetterDrawer() {
         setOpenFilter(openFilter ? null : event.currentTarget);
     };
 
+    const selectionChangeHandler = (event: any) => {
+        setSelectTemplate(event.target.value);
+    };
 
     const handlePopperClose = () => {
         setOpenFilter(null);
@@ -205,7 +208,7 @@ export default function LetterDrawer() {
 
                                         <Box className='bulk-user-content'>
                                             <Box className='upload-head'>
-                                                <Typography variant='h5'>
+                                                {/* <Typography variant='h5'>
 
                                                     <Link aria-describedby={id} type="button" onClick={handleClick}>
                                                         Download Template
@@ -227,8 +230,23 @@ export default function LetterDrawer() {
                                                             </List>
                                                         </Box>
                                                     </Popper>
-                                                    {/* <span dangerouslySetInnerHTML={{ __html: t('bulkUpdateHeading') }}></span> */}
-                                                </Typography>
+                                                </Typography> */}
+
+                                                {/* Updated Code for select letter */}
+                                                <FormControl>
+                                                    <FormLabel> Select Template <sup>*</sup></FormLabel>
+                                                    <Select value={selectTemplate} onChange={selectionChangeHandler}>
+                                                        <MenuItem disabled value="0">Select Template</MenuItem>
+                                                        <MenuItem value="Promotion Letter">Promotion Letter</MenuItem>
+                                                        <MenuItem value="Salary Revision Letter">Salary Revision Letter</MenuItem>
+                                                    </Select>
+                                                </FormControl>
+
+                                                {selectTemplate !== "0" && (
+                                                    <Button> <DownloadIcon /> </Button>
+                                                )}
+                                                {/* Updated Code for select letter */}
+
                                             </Box>
                                             <div className='upload-file'>
                                                 <div className='upload-file-inner'>
