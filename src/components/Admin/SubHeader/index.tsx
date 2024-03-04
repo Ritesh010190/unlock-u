@@ -41,6 +41,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		goalFormOpen,
 		setGoalFormOpen,
 		handleGoalFormOpen,
+		handleGoalCycleOpen,
 		openImportOkr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -349,6 +350,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												id='add-goal-cycle-tab'
 												onClick={(e: any) => {
 													handleClose(e);
+													handleGoalCycleOpen(e, true, '');
 													//handleAddPerformanceReviewBtnClick(e, true, '');
 												}}
 											>

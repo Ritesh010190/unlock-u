@@ -1987,5 +1987,7 @@
 	"selectResponseType":"Select response type",
 	"noneLable":"None",
 	"goalCycleLable":"Goal cycle",
-	"needAdditionalComments":"Need additional Comments?"
+	"needAdditionalComments":"Need additional Comments?",
+	"timeframeLabel":"Timeframe ",
+	"settingDurationLabel":"Setting Duration"
 }

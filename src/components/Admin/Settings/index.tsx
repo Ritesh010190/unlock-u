@@ -66,6 +66,9 @@ export const Settings: React.FC<any> = (props: any) => {
 		goalFormOpen,
 		setGoalFormOpen,
 		handleGoalFormOpen,
+		goalCycleOpen,
+		setGoalCycleOpen,
+		handleGoalCycleOpen,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(checkSupportPermissionType(supportModulePerform) ? 0 : 1);
@@ -98,12 +101,16 @@ export const Settings: React.FC<any> = (props: any) => {
 				)}
 				{currentSettingTab === 'alignGoals' ? (
 					<AlignGoalsSetting
+						setTabSelected={setTabSelected}
 						tabSelected={tabSelected}
 						handleTabChange={handleTabChange}
 						a11yProps={a11yProps}
 						goalFormOpen={goalFormOpen}
 						setGoalFormOpen={setGoalFormOpen}
 						handleGoalFormOpen={handleGoalFormOpen}
+						goalCycleOpen={goalCycleOpen}
+						setGoalCycleOpen={setGoalCycleOpen}
+						handleGoalCycleOpen={handleGoalCycleOpen}
 						{...props}
 					/>
 				) : (
