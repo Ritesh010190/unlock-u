@@ -10,16 +10,33 @@ import { GoalsFormsList } from './GoalForm/GoalFormListing/GoalsFormsList';
 import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
-	const { handleTabChange, a11yProps, tabSelected, goalFormOpen, setGoalFormOpen, handleGoalFormOpen } = props;
+	const {
+		handleTabChange,
+		a11yProps,
+		setTabSelected,
+		tabSelected,
+		goalFormOpen,
+		setGoalFormOpen,
+		handleGoalFormOpen,
+		goalCycleOpen,
+		setGoalCycleOpen,
+		handleGoalCycleOpen,
+	} = props;
 	const { t } = useTranslation();
 
 	return (
 		<>
 			{goalFormOpen ? (
-				<>
-					<CreateGoalForm />
-					<CreateCycleForm />
-				</>
+				<CreateGoalForm />
+			) : goalCycleOpen ? (
+				<CreateCycleForm
+					{...props}
+					tabSelected={tabSelected}
+					setTabSelected={setTabSelected}
+					goalCycleOpen={goalCycleOpen}
+					setGoalCycleOpen={setGoalCycleOpen}
+					handleGoalCycleOpen={handleGoalCycleOpen}
+				/>
 			) : (
 				<Box className='align-settings'>
 					<Box className='admin-tabpanel-inner'>

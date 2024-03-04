@@ -52,6 +52,7 @@ export const Admin: React.FC<any> = (props: any) => {
 
 	const [defaultOkrOpen, setDefaultOkrOpen] = useState<boolean>(false);
 	const [goalFormOpen, setGoalFormOpen] = useState<boolean>(false);
+	const [goalCycleOpen, setGoalCycleOpen] = useState<boolean>(false);
 	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
 
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
@@ -84,6 +85,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		dispatch(currentSettingTabs(null));
 		setDefaultOkrOpen(false);
 		setGoalFormOpen(false);
+		setGoalCycleOpen(false);
 	};
 	const handleTabMenuChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -149,6 +151,9 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleGoalFormOpen = (event: any) => {
 		setGoalFormOpen(true);
 	};
+	const handleGoalCycleOpen = (event: any) => {
+		setGoalCycleOpen(true);
+	};
 	return (
 		<Fragment>
 			<SubHeader
@@ -173,6 +178,9 @@ export const Admin: React.FC<any> = (props: any) => {
 				goalFormOpen={goalFormOpen}
 				setGoalFormOpen={setGoalFormOpen}
 				handleGoalFormOpen={handleGoalFormOpen}
+				goalCycleOpen={goalCycleOpen}
+				setGoalCycleOpen={setGoalCycleOpen}
+				handleGoalCycleOpen={handleGoalCycleOpen}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -247,6 +255,9 @@ export const Admin: React.FC<any> = (props: any) => {
 						goalFormOpen={goalFormOpen}
 						setGoalFormOpen={setGoalFormOpen}
 						handleGoalFormOpen={handleGoalFormOpen}
+						goalCycleOpen={goalCycleOpen}
+						setGoalCycleOpen={setGoalCycleOpen}
+						handleGoalCycleOpen={handleGoalCycleOpen}
 					/>
 				</AdminTabPanel>
 

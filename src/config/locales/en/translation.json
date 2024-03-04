@@ -1985,5 +1985,7 @@
 	"enterGoals":"Enter goals",
 	"selectResponseType":"Select response type",
 	"noneLable":"None",
-	"goalCycleLable":"Goal cycle"
+	"goalCycleLable":"Goal cycle",
+	"timeframeLabel":"Timeframe ",
+	"settingDurationLabel":"Setting Duration"
 }
