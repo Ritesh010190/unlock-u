@@ -85,15 +85,15 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		const response: any = await dispatch(goalFormList(requestPayload));
 		if (response) {
 			if (response && response.data && response.data.status === 200) {
-			const { entity } = response.data;
-			const { records } = entity;
-		const updatedData = { records: records };
-		setGoalFormListData(updatedData);
-			//setTotalAssessmentListUser(entity && entity.totalRecords);
-		//setLoader(false);
-	} else {
-			//setLoader(false);
-		}
+				const { entity } = response.data;
+				const { records } = entity;
+				const updatedData = { records: records };
+				setGoalFormListData(updatedData);
+				//setTotalAssessmentListUser(entity && entity.totalRecords);
+				//setLoader(false);
+			} else {
+				//setLoader(false);
+			}
 		}
 		//setLoader(false);
 	};
@@ -117,7 +117,6 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		setSortingAssessmentListColumn(column);
 	};
 
-	
 	const handleCloseModal = async (e: any, type: any) => {
 		//e.preventDefault();
 		if (type === 1) {
