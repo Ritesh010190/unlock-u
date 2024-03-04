@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkr.scss';
-import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
-import { DeleteIcon, ScaleType, WeightageIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { Box, FormLabel, Grid, Switch, TextField, Typography } from '@material-ui/core';
+import { DeleteIcon, DocumentIcon, ScaleType, WeightageIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { CreateOKRIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { ResponseTypeDropdown } from './ResponseTypeDropdown';
@@ -61,9 +61,62 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 			<Box className='goal-response-type'>
 				<FormLabel component='legend'>
 					<ScaleType />
-					{t('Response Type')}
+					{t('responseTypeLabel')}
 				</FormLabel>
 				<ResponseTypeDropdown />
+			</Box>
+			<Box className='goal-reponse-description'>
+				<TextField
+					fullWidth
+					className='helperText-bottom'
+					placeholder={t('Assessee can enter the answer, upload images, add links etc')}
+					label={
+						<>
+							<DocumentIcon /> <Typography>{t('descriptionLabel')}</Typography>
+						</>
+					}
+					name={t('descriptionLabel')}
+					InputLabelProps={{
+						shrink: true,
+					}}
+					InputProps={{
+						'aria-label': t('descriptionLabel'),
+						disableUnderline: true,
+					}}
+					disabled={true}
+				/>
+			</Box>
+			<Box className='response-action'>
+				<Box className='col'>
+					<Grid component='label' container>
+						<Grid item>
+							<Box>
+								<Switch inputProps={{ 'aria-label': 'controlled' }} />
+							</Box>
+						</Grid>
+						<Grid item>{t('isQuesMandatory')}</Grid>
+					</Grid>
+				</Box>
+				<Box className={'col'}>
+					<Grid component='label' container>
+						<Grid item>
+							<Box>
+								<Switch inputProps={{ 'aria-label': 'controlled' }} />
+							</Box>
+						</Grid>
+						<Grid item>{t('needAdditionalComments')}</Grid>
+					</Grid>
+				</Box>
+				<Box className={`col disable-radio`}>
+					<Grid component='label' container>
+						<Grid item>
+							<Box>
+								<Switch disabled={true} inputProps={{ 'aria-label': 'controlled' }} />
+							</Box>
+						</Grid>
+						<Grid item>{t('isCommentsMandatory')}</Grid>
+					</Grid>
+				</Box>
 			</Box>
 		</Box>
 	);
