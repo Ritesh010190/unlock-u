@@ -812,6 +812,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 			if (modalProps?.type === 'NomineeSearchDirect') {
 				setModalProps({ open: false, type: '', message: '', details: null });
 				updatePipFormDetails('nomineeId', null, true);
+			} else if (modalProps?.type === 'UnSaveChanges') {
+				setModalProps({ open: false, type: '', message: '', details: null });
+	
 			}
 		}
 	};

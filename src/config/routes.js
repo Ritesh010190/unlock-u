@@ -419,13 +419,17 @@ export default function AppRoutes(props) {
 						reviewerId: urlItem[2] || 0,
 						commentId: urlItem[3] || 0,
 					};
+					
+					setTimeout(() => {
+						history.push(PERFORM_DEVELOPMENT);
+					}, 1000);
 					setTimeout(() => {
 						if (pipId) {
 							store.dispatch(setPipImprovementData(pipData));
+							store.dispatch(currentDashboardTab(1));
 						}
 						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));
-					}, 3000);
-					history.push(PERFORM_DEVELOPMENT);
+					}, 2000);
 				} else if (urlType === 'perform-feedback') {
 					setTimeout(() => {
 						if (urlItem[1]) {
@@ -435,6 +439,7 @@ export default function AppRoutes(props) {
 									commentId: urlItem[2] || 0,
 								})
 							);
+							store.dispatch(currentDashboardTab(0));
 						}
 						//store.dispatch(currentDashboardTab(0));
 						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));

@@ -172,7 +172,8 @@ export const ViewFeedback = (props: any) => {
 								handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
 							}
 						/>
-						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						{!feedbackDetails?.resolvedBy && 
+						feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.TWO ||
 							feedbackDetails?.feedbackStatusId === Enums.FOUR ||

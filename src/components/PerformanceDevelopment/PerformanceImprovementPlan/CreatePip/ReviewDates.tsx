@@ -275,7 +275,6 @@ export const ReviewDates = (props: any) => {
 						const reviewDateError = pipFormDetails?.performanceImprovementPlanReviewDates?.length
 							? pipFormDetails?.performanceImprovementPlanReviewDates[indexVal]?.reviewDateError
 							: '';
-						console.log('reviewDetail ===>', reviewDetail);
 						return (
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`} id={`pip_review_date_${indexVal}`}>
 								<Box className='review-date-action'>
