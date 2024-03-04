@@ -1969,7 +1969,7 @@
 	"alignOkrsLabel":"Align - OKRs",
 	"alignGoalsLabel":"Align - Goals",
 	"categoryLabel":"Category",
-	"GoalLabel":"Goal",
+	"goalLabel":"Goal",
 	"goalCycleLabel":"Goal cycle",
 	"goalCyclesLabel":"Goal cycles",
 	"goalFormLabel":"Goal form",
@@ -1982,5 +1982,8 @@
 	"goalWeightage":"Goal weightage",
 	"enterWeightage":"Enter Weightage",
 	"addCategoryName":"Add category name (e.g. Growth & Development)",
-	"enterGoals":"Enter goals"
+	"enterGoals":"Enter goals",
+	"selectResponseType":"Select response type",
+	"noneLable":"None",
+	"goalCycleLable":"Goal cycle"
 }

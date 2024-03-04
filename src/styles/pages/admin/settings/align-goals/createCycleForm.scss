@@ -1,0 +1,40 @@
+@import '../../../../sass-utils/variables';
+
+.create-cycle-form {
+	.admin-tabpanel-inner {
+		.admin-tabpanel-head {
+			padding-bottom: 20px;
+			padding-top: 10px;
+			min-height: auto;
+			@include justify-content(flex-start);
+			.back-to-main {
+				margin-right: 15px;
+				padding-bottom: 0;
+			}
+			.MuiTypography-h2 {
+				text-transform: capitalize;
+			}
+		}
+	}
+	.create-cycle-form-card {
+		.add-cycle-form-wrapper {
+			@include flex;
+			@include justify-content(space-between);
+		}
+	}
+	.create-goal-cycle-actions {
+		margin-bottom: 20px;
+		visibility: visible;
+		opacity: 1;
+		@include flex;
+		@include justify-content(flex-end);
+		@include align-items(center);
+		.btn-primary {
+			padding: 6px 23px;
+			margin-left: 0;
+		}
+		.btn-link {
+			margin-right: 30px;
+		}
+	}
+}

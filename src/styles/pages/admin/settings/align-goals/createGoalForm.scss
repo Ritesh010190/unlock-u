@@ -25,7 +25,7 @@
 			width: 449px;
 			position: relative;
 			.add-goal-form-field-edit {
-				padding: 5px 10px;
+				padding: 4px 10px;
 				border: 1.4px solid transparent;
 				@include border-radius(6px);
 				@include flex;
@@ -39,7 +39,7 @@
 				position: relative;
 				@include animation(fade-in 1.1s);
 				.MuiInputBase-root {
-					padding: 5px 10px;
+					padding: 4px 10px;
 					border: 1.4px solid $color-primary1;
 					@include border-radius(6px 6px 0 6px);
 					.MuiInputBase-input {
@@ -182,12 +182,16 @@
 			}
 		}
 		.weightage-wrapper {
-			width: 33%;
+			padding-right: 20px;
+			width: calc(33.333% - 8px);
 			@include flex;
 			@include justify-content(space-between);
+			.editIcon {
+				margin-top: 28px;
+			}
 		}
 		.weightage-field {
-			width: calc(100% - 30px);
+			width: calc(100% - 45px);
 			.MuiFormLabel-root {
 				padding-bottom: 5px;
 				svg {
@@ -200,15 +204,15 @@
 				padding: 6px 10px;
 			}
 		}
-		.assessment-section-content {
-			.assessment-section-content-inner {
+		.create-goal-content {
+			.create-goal-content-inner {
 				padding: 0px 20px 20px;
 				&.disable-state {
-					.assessment-question-row {
+					.create-goal-row {
 						opacity: 0.5;
 						mix-blend-mode: luminosity;
 						pointer-events: none;
-						.question-info {
+						.goal-info {
 							.editIcon {
 								svg {
 									path {
@@ -247,8 +251,8 @@
 			}
 		}
 
-		/**question row css start here**/
-		.assessment-question-row {
+		/**Goal row css start here**/
+		.create-goal-row {
 			background: $color-bg-form;
 			padding: 20px;
 			margin-bottom: 10px;
@@ -265,23 +269,19 @@
 					vertical-align: middle;
 				}
 			}
-			.question-info {
+			.goal-info {
 				@include flex;
 				@include justify-content(space-between);
 
 				.col-1 {
-					width: 66%;
+					width: calc(66.666% - 15px);
 				}
 				.col-2 {
-					width: 33%;
-					padding-left: 20px;
+					width: calc(33.333% - 15px);
 					@include flex;
 					@include align-items(center);
-					.helperText-bottom {
-						width: calc(100% - 40px);
-					}
+					@include justify-content(space-between);
 					.editIcon {
-						margin-left: 10px !important;
 						margin-top: 28px;
 					}
 				}
@@ -311,6 +311,9 @@
 						}
 					}
 				}
+			}
+			.goal-response-type {
+				margin-top: 20px;
 			}
 			.question-action {
 				@include flex;
@@ -353,6 +356,21 @@
 					}
 				}
 			}
+		}
+	}
+	.create-goal-form-actions {
+		margin-bottom: 20px;
+		visibility: visible;
+		opacity: 1;
+		@include flex;
+		@include justify-content(flex-end);
+		@include align-items(center);
+		.btn-primary {
+			padding: 6px 23px;
+			margin-left: 0;
+		}
+		.btn-link {
+			margin-right: 30px;
 		}
 	}
 }

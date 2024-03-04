@@ -46,107 +46,109 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						<Typography variant='h2'>{t('goalFormCreation')}</Typography>
 					</Box>
 				</Box>
-				<div ref={refObject}>
-					<Box className='full-rectangular-card create-goal-form-card'>
-						<Box className='add-goal-form-wrapper'>
-							<Box className='add-goal-form-field-edit'>
-								<Typography variant='h4'>Bench Sales</Typography>
-							</Box>
-							<Box className='helperText-bottom add-goal-form-field'>
-								<TextField className='add-goal-field' placeholder={t('addGoalFormName')} fullWidth />
-								<Box className='add-goal-form-actions'>
-									<OKRButton className='add-goal-cancel-btn' icon={<CancelIcon />} />
-									<OKRButton className='add-goal-save-btn' icon={<TickIcon />} />
-								</Box>
-							</Box>
+				<Box className='full-rectangular-card create-goal-form-card'>
+					<Box className='add-goal-form-wrapper'>
+						<Box className='add-goal-form-field-edit'>
+							<Typography variant='h4'>Bench Sales</Typography>
 						</Box>
-						<Box className='weightage-toggle-wrapper'>
-							<Box className='weightage-switch'>
-								<FormControlLabel
-									control={<Switch name='categoryWeightage' checked={false} />}
-									label={t('categoryWeightage')}
-									labelPlacement='end'
-									className='toggle-label'
-								/>
-							</Box>
-							<Box className='weightage-switch'>
-								<FormControlLabel
-									control={<Switch name='goalWeightage' checked={false} />}
-									label={t('goalWeightage')}
-									labelPlacement='end'
-									className='toggle-label'
-								/>
+						<Box className='helperText-bottom add-goal-form-field'>
+							<TextField className='add-goal-field' placeholder={t('addGoalFormName')} fullWidth />
+							<Box className='add-goal-form-actions'>
+								<OKRButton className='add-goal-cancel-btn' icon={<CancelIcon />} />
+								<OKRButton className='add-goal-save-btn' icon={<TickIcon />} />
 							</Box>
 						</Box>
 					</Box>
-					<Box className='full-rectangular-card create-cat-goal-list-row'>
-						<Box className='create-category-head'>
-							<Box className={`rotating-arrow`} onClick={handleExpandCollapse}>
-								<RightArrowIcon />
-							</Box>
-							<Box className='create-category-title'>
-								<Typography variant='subtitle2' className='section-count input-label-pad'>
-									{t('categoryLabel')} 1 of 1
-								</Typography>
-								<Box className='section-title-wrap'>
-									<Box className='title-read-mode'>
-										<Typography>Growth & Development</Typography>
-									</Box>
+					<Box className='weightage-toggle-wrapper'>
+						<Box className='weightage-switch'>
+							<FormControlLabel
+								control={<Switch name='categoryWeightage' checked={false} />}
+								label={t('categoryWeightage')}
+								labelPlacement='end'
+								className='toggle-label'
+							/>
+						</Box>
+						<Box className='weightage-switch'>
+							<FormControlLabel
+								control={<Switch name='goalWeightage' checked={false} />}
+								label={t('goalWeightage')}
+								labelPlacement='end'
+								className='toggle-label'
+							/>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='full-rectangular-card create-cat-goal-list-row'>
+					<Box className='create-category-head'>
+						<Box className={`rotating-arrow`} onClick={handleExpandCollapse}>
+							<RightArrowIcon />
+						</Box>
+						<Box className='create-category-title'>
+							<Typography variant='subtitle2' className='section-count input-label-pad'>
+								{t('categoryLabel')} 1 of 1
+							</Typography>
+							<Box className='section-title-wrap'>
+								<Box className='title-read-mode'>
+									<Typography>Growth & Development</Typography>
 								</Box>
-								<Box className='section-title-wrap'>
-									<Box className='title-edit-mode'>
-										<TextField
-											id='section-title'
-											className='error-top-pos'
-											maxRows={3}
-											multiline
-											placeholder={t('addCategoryName')}
-											name={t('addCategoryName')}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											InputProps={{
-												'aria-label': t('addCategoryName'),
-												disableUnderline: true,
-											}}
-										/>
-									</Box>
-								</Box>
 							</Box>
-							<Box className='weightage-wrapper'>
-								<Box className='weightage-field'>
+							<Box className='section-title-wrap'>
+								<Box className='title-edit-mode'>
 									<TextField
-										fullWidth
-										className='helperText-bottom'
-										placeholder={t('enterWeightage')}
-										label={
-											<>
-												<WeightageIcon /> <Typography>{t('weightageLabel')}</Typography>
-											</>
-										}
-										name={t('weightageLabel')}
+										id='section-title'
+										className='error-top-pos'
+										maxRows={3}
+										multiline
+										placeholder={t('addCategoryName')}
+										name={t('addCategoryName')}
 										InputLabelProps={{
 											shrink: true,
 										}}
-										inputProps={{
-											maxLength: 3,
-										}}
 										InputProps={{
-											'aria-label': t('weightageLabel'),
+											'aria-label': t('addCategoryName'),
 											disableUnderline: true,
 										}}
 									/>
 								</Box>
-								<OKRButton icon={<DeleteIcon />} className='editIcon' title={t('delete')} />
 							</Box>
 						</Box>
-						<Collapse className='assessment-section-content' in={isExpand} timeout='auto'>
-							<Box className='assessment-section-content-inner'>
-								<CreateGoalSettings />
+						<Box className='weightage-wrapper'>
+							<Box className='weightage-field'>
+								<TextField
+									fullWidth
+									className='helperText-bottom'
+									placeholder={t('enterWeightage')}
+									label={
+										<>
+											<WeightageIcon /> <Typography>{t('weightageLabel')}</Typography>
+										</>
+									}
+									name={t('weightageLabel')}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									inputProps={{
+										maxLength: 3,
+									}}
+									InputProps={{
+										'aria-label': t('weightageLabel'),
+										disableUnderline: true,
+									}}
+								/>
 							</Box>
-						</Collapse>
+							<OKRButton icon={<DeleteIcon />} className='editIcon' title={t('delete')} />
+						</Box>
 					</Box>
-				</div>
+					<Collapse className='create-goal-content' in={isExpand} timeout='auto'>
+						<Box className='create-goal-content-inner'>
+							<CreateGoalSettings />
+						</Box>
+					</Collapse>
+				</Box>
+				<Box className='create-goal-form-actions'>
+					<OKRButton className='btn-link' id='save-as-draft' text={t('saveAsDraft')} />
+					<OKRButton className='btn-primary' id='save-btn' text={t('saveBtn')} />
+				</Box>
 			</Box>
 		</>
 	);

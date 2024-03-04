@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { SettingsTabPanel } from '..';
 import { AlignGoalsSettingsTab } from './AlignGoalsSettingsTab';
 import '../../../../styles/pages/admin/settings/align-goals/createGoalForm.scss';
+import '../../../../styles/pages/admin/settings/align-goals/createCycleForm.scss';
 import { CreateGoalForm } from './GoalForm/CreateGoalForm';
-import { GoalsFormsList } from './GoalForm/GoalListing/GoalsFormsList';
+import { GoalsFormsList } from './GoalForm/GoalFormListing/GoalsFormsList';
+import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const { handleTabChange, a11yProps, tabSelected, goalFormOpen, setGoalFormOpen, handleGoalFormOpen } = props;
@@ -14,7 +16,10 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	return (
 		<>
 			{goalFormOpen ? (
-				<CreateGoalForm />
+				<>
+					<CreateGoalForm />
+					<CreateCycleForm />
+				</>
 			) : (
 				<Box className='align-settings'>
 					<Box className='admin-tabpanel-inner'>
