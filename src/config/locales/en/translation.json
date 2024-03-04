@@ -1989,5 +1989,7 @@
 	"goalCycleLable":"Goal cycle",
 	"needAdditionalComments":"Need additional Comments?",
 	"timeframeLabel":"Timeframe ",
-	"settingDurationLabel":"Setting Duration"
+	"settingDurationLabel":"Setting Duration",
+	"addGoalLabel":"Add Goal",
+	"addCategoryLabel":"Add Category"
 }
