@@ -31,6 +31,7 @@
 			width: 449px;
 			position: relative;
 			.add-goal-form-field-edit {
+				padding: 4px 10px;
 				border: 1.4px solid transparent;
 				@include border-radius(6px);
 				@include flex;
