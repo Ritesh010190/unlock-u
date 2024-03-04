@@ -1,22 +1,36 @@
 import React, { useEffect, useState } from 'react';
-import { Box, FormControlLabel, Link, Switch, TextField, Tooltip, Typography } from '@material-ui/core';
+import {
+	Box,
+	Collapse,
+	FormControlLabel,
+	FormLabel,
+	Link,
+	Switch,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../../config/svg/GlobalSvg';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkr.scss';
-import { TickIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, RightArrowIcon, TickIcon, WeightageIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { CancelIcon } from '../../../../../../config/svg/Action';
+import { CreateGoalSettings } from './CreateGoalSettings';
 
 export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const { setGoalFormOpen, setTabSelected, refObject } = props;
 
 	const { t } = useTranslation();
+	const [isExpand, setIsExpand] = useState<boolean>(false);
 
 	const handleBackButtonOnClick = () => {
 		setGoalFormOpen(false);
 		setTabSelected(1);
 	};
-
+	const handleExpandCollapse = () => {
+		setIsExpand((prev) => !prev);
+	};
 	return (
 		<>
 			<Box className='create-goal-form'>
@@ -64,6 +78,73 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 						</Box>
+					</Box>
+					<Box className='full-rectangular-card create-cat-goal-list-row'>
+						<Box className='create-category-head'>
+							<Box className={`rotating-arrow`} onClick={handleExpandCollapse}>
+								<RightArrowIcon />
+							</Box>
+							<Box className='create-category-title'>
+								<Typography variant='subtitle2' className='section-count input-label-pad'>
+									{t('categoryLabel')} 1 of 1
+								</Typography>
+								<Box className='section-title-wrap'>
+									<Box className='title-read-mode'>
+										<Typography>Growth & Development</Typography>
+									</Box>
+								</Box>
+								<Box className='section-title-wrap'>
+									<Box className='title-edit-mode'>
+										<TextField
+											id='section-title'
+											className='error-top-pos'
+											maxRows={3}
+											multiline
+											placeholder={t('addCategoryName')}
+											name={t('addCategoryName')}
+											InputLabelProps={{
+												shrink: true,
+											}}
+											InputProps={{
+												'aria-label': t('addCategoryName'),
+												disableUnderline: true,
+											}}
+										/>
+									</Box>
+								</Box>
+							</Box>
+							<Box className='weightage-wrapper'>
+								<Box className='weightage-field'>
+									<TextField
+										fullWidth
+										className='helperText-bottom'
+										placeholder={t('enterWeightage')}
+										label={
+											<>
+												<WeightageIcon /> <Typography>{t('weightageLabel')}</Typography>
+											</>
+										}
+										name={t('weightageLabel')}
+										InputLabelProps={{
+											shrink: true,
+										}}
+										inputProps={{
+											maxLength: 3,
+										}}
+										InputProps={{
+											'aria-label': t('weightageLabel'),
+											disableUnderline: true,
+										}}
+									/>
+								</Box>
+								<OKRButton icon={<DeleteIcon />} className='editIcon' title={t('delete')} />
+							</Box>
+						</Box>
+						<Collapse className='assessment-section-content' in={isExpand} timeout='auto'>
+							<Box className='assessment-section-content-inner'>
+								<CreateGoalSettings />
+							</Box>
+						</Collapse>
 					</Box>
 				</div>
 			</Box>

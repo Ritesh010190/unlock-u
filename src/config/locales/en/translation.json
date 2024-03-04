@@ -1967,12 +1967,19 @@
 	"meetingsNotesToBeTaken":"Meeting notes to be taken by",
 	"alignOkrsLabel":"Align - OKRs",
 	"alignGoalsLabel":"Align - Goals",
+	"categoryLabel":"Category",
+	"GoalLabel":"Goal",
 	"goalCycleLabel":"Goal cycle",
 	"goalCyclesLabel":"Goal cycles",
 	"goalFormLabel":"Goal form",
 	"goalFormsLabel":"Goal forms",
 	"goalFormCreation":"Goal form creation",
 	"addGoalFormName":"Add goal form name",
+	"weightageLabel":"Weightage",
+	"totalWeightage":"Total Weightage",
 	"categoryWeightage":"Category weightage",
-	"goalWeightage":"Goal weightage"
+	"goalWeightage":"Goal weightage",
+	"enterWeightage":"Enter Weightage",
+	"addCategoryName":"Add category name (e.g. Growth & Development)",
+	"enterGoals":"Enter goals"
 }
