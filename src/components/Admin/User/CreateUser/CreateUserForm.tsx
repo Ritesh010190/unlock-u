@@ -1,24 +1,13 @@
-import {
-	Box,
-	TextField,
-	Typography,
-	FormLabel,
-	InputAdornment,
-	Switch,
-	FormControlLabel,
-	Checkbox,
-} from '@material-ui/core';
+import { Box, TextField, Typography, FormLabel, Switch, FormControlLabel, Checkbox } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	EmployeeIDIcon,
 	ErrorIcon,
-	JobTitleIcon,
 	NameIcon,
 	ReportingToIcon,
 	TeamsIcon,
-	RolePermissionIcon,
 	BorderCheckboxIcon,
 	CheckedIcon,
 	HeadIcon,
@@ -34,16 +23,15 @@ import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { formatDate, getTooltipLicense, getUserDetails, isTrialVersion } from '../../../../config/utils';
+import { formatDate, getTooltipLicense, isTrialVersion } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../../../../styles/pages/admin/users.scss';
-import { getLocalStorageItem } from '../../../../services/StorageService';
-import { DepartmentIcon, DesignationIcon, PerformanceIcon } from '../../../../config/svg/CommonSvg';
+import { DepartmentIcon, DesignationIcon } from '../../../../config/svg/CommonSvg';
 import { useDispatch } from 'react-redux';
-import { performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
+import { goalFormList, performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 
 export const CreateUserForm: React.FC<any> = (props) => {
@@ -71,10 +59,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
 	const [rolesOptions, setRolesOptions] = useState<any>([]);
+	const [goalFormOptions, setGoalFormOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
 		roleId: false,
+		performanceGoalFormId: false,
 	});
 	const [performanceRoleNameList, setPerformanceRoleName] = useState<string[]>([]);
 
@@ -89,10 +79,22 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	maxDateValue.setFullYear(maxDateValue.getFullYear() + 10);
 
 	useEffect(() => {
+		getGoalFormListDetails({
+			finder: '',
+			pageIndex: 1,
+			sortingText: 'name',
+			order: 'asc',
+			pageSize: 99999,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
 		if (licenseDetailsStatus === '' && (!licenseDetails || Object.keys(licenseDetails).length === 0)) {
 			getLicenseDetails();
 		}
 	}, [licenseDetails, licenseDetailsStatus]);
+
 	useEffect(() => {
 		if (rolesDataResult.length === 0) {
 			getActiveRoles();
@@ -142,6 +144,26 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			}
 		}
 	}, [listOrgResult]);
+
+	const getGoalFormListDetails = async (requestPayload: any) => {
+		const response: any = await dispatch(goalFormList(requestPayload));
+		if (response) {
+			if (response && response.data && response.data.status === 200) {
+				const { entity } = response.data;
+				const { records } = entity;
+				let optionsList = records.map((data: any) => {
+					return {
+						...data,
+						label: data.name,
+						value: data.performanceGoalFormId,
+					};
+				});
+				setGoalFormOptions(optionsList);
+			} else {
+				setGoalFormOptions([]);
+			}
+		}
+	};
 
 	/**
 	 * Designation on change funtion to initiate throttle call
@@ -237,9 +259,26 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						};
 					})
 				);
+				setEmptyRecords({ ...emptyRecords, reportingTo: false });
 			} else {
 				setEmptyRecords({ ...emptyRecords, reportingTo: true });
 				setReportingToOptions([]);
+			}
+		}
+	};
+
+	const searchPerformanceGoalForm = async (value: string) => {
+		if (value.length >= 3) {
+			await getGoalFormListDetails({
+				finder: value,
+				pageIndex: 1,
+				sortingText: 'name',
+				order: 'asc',
+				pageSize: 99999,
+			});
+			setEmptyRecords({ ...emptyRecords, performanceGoalFormId: false });
+			if (goalFormOptions.length <= 0) {
+				setEmptyRecords({ ...emptyRecords, performanceGoalFormId: true });
 			}
 		}
 	};
@@ -989,6 +1028,46 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
+							</Box>
+						</Box>
+					</Box>
+					<Box className={`drawer-form-fields-group department-fields-group`}>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<Box className='field-col2'>
+								<FormLabel>
+									<TeamsIcon />
+									{t('goalFormLabel')}
+								</FormLabel>
+								{
+									<Box>
+										<MultiSelect
+											key={'performanceGoalFormDropdown'}
+											id='performance-goal-form-dropdown'
+											selectedOptions={getUserFieldData(userDataFields.performanceGoalFormId)}
+											optionsList={goalFormOptions}
+											onSelectOption={(value: any) => {
+												setUserFieldData(userDataFields.performanceGoalFormId, value);
+											}}
+											customFilter={(option: any, searchText: any) => {
+												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+													return true;
+												}
+											}}
+											placeHolder={t('goalFormPlaceholder')}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={emptyRecords.performanceGoalFormId === true}
+											fetchAsyncData={false}
+											isSingleSelection={false}
+											performSearch={searchPerformanceGoalForm}
+											closeMenuOnSelect={true}
+											labelTemplate={'onlyLabel'}
+											isMulti={false}
+											selectClassName={`dropdown-default-wrapper`}
+											selectClassNamePrefix={'dropdown-default'}
+											disableSearch={false}
+										/>
+									</Box>
+								}
 							</Box>
 						</Box>
 					</Box>
