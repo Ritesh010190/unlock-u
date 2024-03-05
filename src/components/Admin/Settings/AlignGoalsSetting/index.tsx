@@ -13,6 +13,7 @@ import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { goalCycleList, addGoalCycle } from '../../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
+import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -317,7 +318,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 							<Box className='admin-tabpanel-head-right'></Box>
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
-							<>Goal Cycles List</>
+							<GoalCyclesList />
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>
 							<GoalsFormsList />
