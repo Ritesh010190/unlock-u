@@ -216,7 +216,9 @@ export const FeedbackBlock = (props: any) => {
 										</Box>
 									</Box>
 									<Box className='pip-card-footer'>
-										<Typography variant='body2'>{t('reviewersLabel')}</Typography>
+										<Typography variant='body2' className='font-weight-normal'>
+											{t('reviewersLabel')}
+										</Typography>
 										<Box className='pip-card-footer-content'>
 											<Box className='pip-card-footer-left'>
 												<Box className='pip-reviewers-list'>
