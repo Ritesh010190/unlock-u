@@ -17,7 +17,7 @@ export const ResponseTypeDropdown: React.FC<any> = (props: any) => {
 	};
 
 	return (
-		<Box className={`okr-team-dropdown scale-type-dropdown  ${open ? 'active' : ''} `}>
+		<Box className={`okr-team-dropdown response-type-dropdown  ${open ? 'active' : ''} `}>
 			<OKRButton
 				className={'dropdown-button'}
 				icon={<BottomArrowIcon />}

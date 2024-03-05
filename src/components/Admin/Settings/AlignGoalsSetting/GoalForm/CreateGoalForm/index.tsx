@@ -78,7 +78,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='full-rectangular-card create-cat-goal-list-row'>
+				<Box className={`full-rectangular-card create-cat-goal-list-row ${isExpand ? 'expand-row' : ''}`}>
 					<Box className='create-category-head'>
 						<Box className={`rotating-arrow`} onClick={handleExpandCollapse}>
 							<RightArrowIcon />
