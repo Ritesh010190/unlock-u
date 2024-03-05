@@ -28,7 +28,9 @@ import {
 	updateManageScaleStatusAPI,
 	deleteManageScaleAPI,
 	performPreviewForm,
-	goalFormListAPI
+	goalFormListAPI,
+	goalCycleListAPI,
+	addGoalCycleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -308,5 +310,15 @@ export const updateManageScaleStatus = (payload, queryParams) => {
 export const deleteManageScale = (payload) => {
 	return () => {
 		return deleteManageScaleAPI(payload);
+	};
+};
+export const goalCycleList = (data) => {
+	return () => {
+		return goalCycleListAPI(data);
+	};
+};
+export const addGoalCycle = (data) => {
+	return () => {
+		return addGoalCycleAPI(data);
 	};
 };

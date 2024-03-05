@@ -79,6 +79,8 @@ export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
 export const VALIDATE_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
 export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
 export const GET_GOALS_FORM = `${UserManagement}/PerformanceGoalForm/List`;
+export const GET_GOALS_CYCLE_LIST = `${UserManagement}/PerformanceGoalCycle/List`;
+export const ADD_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;

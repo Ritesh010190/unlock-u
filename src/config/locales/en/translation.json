@@ -1987,5 +1987,9 @@
 	"noneLable":"None",
 	"goalCycleLable":"Goal cycle",
 	"timeframeLabel":"Timeframe ",
-	"settingDurationLabel":"Setting Duration"
+	"settingDurationLabel":"Setting Duration",
+	"goalCycleNamePlaceholder":"Enter the cycle name",
+	"goalCycleNameErrorMsg": "Please enter cycle name",
+	"goalCycleTimeframeErrorMsg": "Please select Timeframe Date",
+	"goalCycleDurationErrorMsg": "Please select Setting Duration Date"
 }

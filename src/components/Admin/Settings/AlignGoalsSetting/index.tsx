@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { SettingsTabPanel } from '..';
@@ -8,9 +8,15 @@ import '../../../../styles/pages/admin/settings/align-goals/createCycleForm.scss
 import { CreateGoalForm } from './GoalForm/CreateGoalForm';
 import { GoalsFormsList } from './GoalForm/GoalFormListing/GoalsFormsList';
 import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
+import { Enums } from '../../../../config/enums';
+import { formatFeedbackDate } from '../../../../config/utils';
+import { useSnackbar } from 'notistack';
+import { goalCycleList, addGoalCycle } from '../../../../action/adminSettings';
+import { useDispatch } from 'react-redux';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
+		type,
 		handleTabChange,
 		a11yProps,
 		setTabSelected,
@@ -23,6 +29,257 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		handleGoalCycleOpen,
 	} = props;
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
+	const dispatch = useDispatch();
+
+	const goalCycleObj = {
+		performanceGoalCycleId: Enums.ZERO,
+		name: '',
+		startDate: null,
+		endDate: null,
+		settingDurationStartDate: null,
+		settingDurationEndDate: null,
+		isAssignToAllEmployee: true,
+		status: 1,
+		assignedEmployeeIds: [],
+	};
+	const staticErrorObj = {
+		error: '',
+		helperText: '',
+		type: '',
+	};
+
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 18);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+
+	const [selectedTimeframeDateRange, setSelectedTimeframeDateRange] = useState<any>(null);
+	const [selectedDurationDateRange, setSelectedDurationDateRange] = useState<any>(null);
+	const [goalCycleData, setGoalCycleData] = useState(goalCycleObj);
+	const [goalCycleError, setGoalCycleError] = useState<any>(staticErrorObj);
+	const [goalCycleFormType, setGoalCycleFormType] = useState<string>('Add');
+	const [isgoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
+
+	const [pageIndex, setPageIndex] = useState<any>(0);
+	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [goalCycleSortingColumn, setGoalCycleSortingColumn] = useState<string>('');
+	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
+	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
+
+	useEffect(() => {
+		if (tabSelected === 0) {
+			handleClickGoalCycle();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [tabSelected]);
+
+	// ==============================================================================
+	//                Goal Cycle List Start
+	// ===============================================================================
+
+	const handleClickGoalCycle = () => {
+		//setLoader(true);
+		setPageIndex(1);
+		getGoalCycleList({
+			pageIndex: 1,
+			sortingText: goalCycleSortingColumn,
+			order: sortOrder,
+			finder: goalCycleSearchTextArray,
+			pageSize: pageSize,
+		});
+	};
+
+	const getGoalCycleList = async (requestPayload: any) => {
+		try {
+			const response: any = await dispatch(goalCycleList(requestPayload));
+			if (response) {
+				!goalCycleListData && setGoalCycleListData({ records: [], paggingInfo: {} });
+				if (response && response.data && response.data.status === 200) {
+					const { entity } = response.data;
+					if (entity) {
+						const { records } = entity || {};
+						if (records && records.length) {
+							const updatedData = { records: records };
+							setGoalCycleListData(updatedData);
+							//setTotalUser(entity && entity.totalRecords);
+						} else {
+							setGoalCycleListData({ records: [] });
+						}
+					} else {
+						setGoalCycleListData({ records: [] });
+					}
+					//setLoader(false);
+				} else {
+					//setLoader(false);
+					setGoalCycleListData({ records: [] });
+				}
+			}
+		} catch (e) {
+			//setLoader(false);
+			console.error(e);
+		}
+	};
+
+	// ==============================================================================
+	//                Goal Cycle List End
+	// ===============================================================================
+	// ==============================================================================
+	//                Goal Cycle Create/Edit Start
+	// ===============================================================================
+
+	const handleGoalCycleBackButtonOnClick = () => {
+		setGoalCycleOpen(false);
+		setGoalCycleData(goalCycleObj);
+		setGoalCycleFormType('Add');
+		setTabSelected(0);
+	};
+
+	const handleGoalCycleValueChange = (event: any) => {
+		const { value, name, checked } = event?.target;
+		if (name === 'name' && value) {
+			setGoalCycleError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+
+			setIsGoalCycleFormEdited(true);
+			setGoalCycleData({ ...goalCycleData, [name]: value });
+		} else {
+			setGoalCycleData({ ...goalCycleData, [name]: '' });
+		}
+	};
+
+	const saveGoalCycleAsDraft = (e: any) => {
+		submitGoalCycleCreateRequest(1);
+	};
+
+	const saveGoalCycleAsSubmit = (e: any) => {
+		submitGoalCycleCreateRequest(2);
+	};
+
+	const validateForm = (statusType: number) => {
+		let returnFlag: boolean = true;
+		if (!goalCycleData?.name) {
+			setGoalCycleError({
+				error: t('goalCycleNameErrorMsg'),
+				helperText: t('goalCycleNameErrorMsg'),
+				type: 'name',
+			});
+			returnFlag = false;
+		}
+		if (statusType === 2) {
+			if (!selectedTimeframeDateRange) {
+				setGoalCycleError({
+					error: t('goalCycleTimeframeErrorMsg'),
+					helperText: t('goalCycleTimeframeErrorMsg'),
+					type: 'timeframeDate',
+				});
+				returnFlag = false;
+			}
+			if (!selectedDurationDateRange) {
+				setGoalCycleError({
+					error: t('goalCycleDurationErrorMsg'),
+					helperText: t('goalCycleDurationErrorMsg'),
+					type: 'settingDurationDate',
+				});
+				returnFlag = false;
+			}
+		}
+		return returnFlag;
+	};
+
+	const submitGoalCycleCreateRequest = async (statusType: number) => {
+		if (validateForm(statusType)) {
+			setGoalCycleError(staticErrorObj);
+
+			const startDate = selectedTimeframeDateRange?.start?._d || '';
+			const endDate = selectedTimeframeDateRange?.end?._d || '';
+			const settingDurationStartDate = selectedDurationDateRange?.start?._d || '';
+			const settingDurationEndDate = selectedDurationDateRange?.end?._d || '';
+
+			const requestPayload: any = {
+				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId ? goalCycleData.performanceGoalCycleId : 0,
+				name: goalCycleData?.name ? goalCycleData.name.trim() : '',
+				startDate: startDate ? formatFeedbackDate(startDate) : '',
+				endDate: endDate ? formatFeedbackDate(endDate) : '',
+				settingDurationStartDate: settingDurationStartDate ? formatFeedbackDate(settingDurationStartDate) : null,
+				settingDurationEndDate: settingDurationEndDate ? formatFeedbackDate(settingDurationEndDate) : null,
+				isAssignToAllEmployee: true,
+				status: statusType,
+				assignedEmployeeIds: [],
+			};
+			handleGoalCycleForm(requestPayload, type);
+		}
+	};
+
+	const handleGoalCycleForm = async (requestPayload: any, type: string) => {
+		//setLoader(true);
+		const updatedRequestPayload = { ...requestPayload };
+		let response: any = null;
+		if (type === 'Edit') {
+			//response = await dispatch(UpdateGoalCycle(updatedRequestPayload));
+		} else {
+			response = await dispatch(addGoalCycle(updatedRequestPayload));
+		}
+		//setLoader(false);
+		if (response) {
+			if (response?.data && response?.data?.status === 200) {
+				const { messageList, isSuccess } = response.data;
+				if (isSuccess) {
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(
+						messages && messages.length > 0
+							? messages
+							: `Goal cycle ${
+									type === 'Edit' && updatedRequestPayload.status === 2
+										? 'created'
+										: type === 'Edit'
+										? 'updated'
+										: 'created'
+							  } successfully`,
+						{
+							variant: 'success',
+							autoHideDuration: 3000,
+						}
+					);
+					//setLoader(true);
+					setPageIndex(1);
+					setGoalCycleFormType('Add');
+					handleGoalCycleBackButtonOnClick();
+					getGoalCycleList({
+						pageIndex: 1,
+						sortingText: goalCycleSortingColumn,
+						order: sortOrder,
+						finder: goalCycleSearchTextArray,
+						pageSize: pageSize,
+					});
+				} else {
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		}
+	};
+
+	// ==============================================================================
+	//                Goal Cycle Create/Update End
+	// ===============================================================================
 
 	return (
 		<>
@@ -31,11 +288,20 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			) : goalCycleOpen ? (
 				<CreateCycleForm
 					{...props}
-					tabSelected={tabSelected}
-					setTabSelected={setTabSelected}
-					goalCycleOpen={goalCycleOpen}
-					setGoalCycleOpen={setGoalCycleOpen}
-					handleGoalCycleOpen={handleGoalCycleOpen}
+					minDateValue={minDateValue}
+					maxDateValue={maxDateValue}
+					handleGoalCycleBackButtonOnClick={handleGoalCycleBackButtonOnClick}
+					selectedTimeframeDateRange={selectedTimeframeDateRange}
+					setSelectedTimeframeDateRange={setSelectedTimeframeDateRange}
+					selectedDurationDateRange={selectedDurationDateRange}
+					setSelectedDurationDateRange={setSelectedDurationDateRange}
+					goalCycleData={goalCycleData}
+					setGoalCycleData={setGoalCycleData}
+					handleGoalCycleValueChange={handleGoalCycleValueChange}
+					goalCycleError={goalCycleError}
+					setGoalCycleError={setGoalCycleError}
+					saveGoalCycleAsDraft={saveGoalCycleAsDraft}
+					saveGoalCycleAsSubmit={saveGoalCycleAsSubmit}
 				/>
 			) : (
 				<Box className='align-settings'>
