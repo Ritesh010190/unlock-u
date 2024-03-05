@@ -1995,5 +1995,6 @@
 	"goalCycleTimeframeErrorMsg": "Please select Timeframe Date",
 	"goalCycleDurationErrorMsg": "Please select Setting Duration Date",
 	"addGoalLabel":"Add Goal",
-	"addCategoryLabel":"Add Category"
+	"addCategoryLabel":"Add Category",
+	"timeframeExtension":"Timeframe Extension"
 }
