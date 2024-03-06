@@ -73,6 +73,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
 	const [totalGoalCycle, setTotalGoalCycle] = useState(0);
+	const [highlightGoalCycleRecordId, setHighlightGoalCycleRecordId] = useState<any>(null);
 
 	useEffect(() => {
 		if (tabSelected === 0) {
@@ -80,6 +81,20 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
+
+	useEffect(() => {
+		if (
+			goalCycleListData &&
+			goalCycleListData?.records &&
+			goalCycleListData?.records?.length &&
+			highlightGoalCycleRecordId
+		) {
+			setTimeout(() => {
+				setHighlightGoalCycleRecordId(null);
+			}, 10000);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalCycleListData, highlightGoalCycleRecordId]);
 
 	// ==============================================================================
 	//                Goal Cycle List Start
@@ -341,6 +356,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					setPageIndex(1);
 					setGoalCycleFormType('Add');
 					handleGoalCycleBackButtonOnClick();
+					setHighlightGoalCycleRecordId(response?.data?.entity);
 					getGoalCycleList({
 						pageIndex: 1,
 						sortingText: goalCycleSortingColumn,
@@ -430,6 +446,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								handleGoalCycleChange={handleGoalCycleChange}
 								goalCycleSearchClicked={goalCycleSearchClicked}
 								goalCycleSearchValue={goalCycleSearchValue}
+								highlightGoalCycleRecordId={highlightGoalCycleRecordId}
 							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>

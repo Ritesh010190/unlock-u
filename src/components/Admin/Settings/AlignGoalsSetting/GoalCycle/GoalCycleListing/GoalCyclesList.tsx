@@ -35,6 +35,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 		handleGoalCycleChange,
 		goalCycleSearchClicked,
 		goalCycleSearchValue,
+		highlightGoalCycleRecordId,
 	} = props;
 	const { t } = useTranslation();
 
@@ -209,8 +210,12 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 				{goalCycleListData && goalCycleListData?.records && goalCycleListData?.records.length > 0 ? (
 					goalCycleListData?.records.map((record: any, index: number) => {
 						return (
-							<Box className={`goal-cycles-list-content`}>
-								<List component='ul' disablePadding key={`review-form-list-${record?.goalCycleId}`}>
+							<Box
+								className={`goal-cycles-list-content ${
+									highlightGoalCycleRecordId === record?.performanceGoalCycleId ? 'heighlight-row' : ''
+								}`}
+							>
+								<List component='ul' disablePadding key={`review-form-list-${record?.performanceGoalCycleId}`}>
 									<ListItem className='goal-cycles-col1'>
 										{record?.name && record?.name.length > 35 ? (
 											<Tooltip arrow title={record?.name || ''}>
