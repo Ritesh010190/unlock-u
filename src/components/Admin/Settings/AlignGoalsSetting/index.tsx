@@ -14,6 +14,7 @@ import { useSnackbar } from 'notistack';
 import { goalCycleList, addGoalCycle } from '../../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
+import LinearLoader from '../../../Common/Loader';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -55,6 +56,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 
+	const [loader, setLoader] = useState<any>(false);
+
 	const [selectedTimeframeDateRange, setSelectedTimeframeDateRange] = useState<any>(null);
 	const [selectedDurationDateRange, setSelectedDurationDateRange] = useState<any>(null);
 	const [goalCycleData, setGoalCycleData] = useState(goalCycleObj);
@@ -64,10 +67,12 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
-	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [goalCycleSortingOrder, setGoalCycleSortingOrder] = useState<string>('asc');
 	const [goalCycleSortingColumn, setGoalCycleSortingColumn] = useState<string>('');
+	const [goalCycleSearchValue, setGoalCycleSearchValue] = useState<string>('');
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
+	const [totalGoalCycle, setTotalGoalCycle] = useState(0);
 
 	useEffect(() => {
 		if (tabSelected === 0) {
@@ -86,7 +91,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		getGoalCycleList({
 			pageIndex: 1,
 			sortingText: goalCycleSortingColumn,
-			order: sortOrder,
+			order: goalCycleSortingOrder,
 			finder: goalCycleSearchTextArray,
 			pageSize: pageSize,
 		});
@@ -94,6 +99,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 	const getGoalCycleList = async (requestPayload: any) => {
 		try {
+			setLoader(true);
 			const response: any = await dispatch(goalCycleList(requestPayload));
 			if (response) {
 				!goalCycleListData && setGoalCycleListData({ records: [], paggingInfo: {} });
@@ -104,23 +110,107 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 						if (records && records.length) {
 							const updatedData = { records: records };
 							setGoalCycleListData(updatedData);
-							//setTotalUser(entity && entity.totalRecords);
+							setTotalGoalCycle(entity && entity.totalRecords);
 						} else {
 							setGoalCycleListData({ records: [] });
 						}
 					} else {
 						setGoalCycleListData({ records: [] });
 					}
-					//setLoader(false);
+					setLoader(false);
 				} else {
-					//setLoader(false);
+					setLoader(false);
 					setGoalCycleListData({ records: [] });
 				}
 			}
 		} catch (e) {
-			//setLoader(false);
+			setLoader(false);
 			console.error(e);
 		}
+	};
+
+	const sortCycleList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === goalCycleSortingColumn) {
+			setGoalCycleSortingOrder(goalCycleSortingOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = goalCycleSortingOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setGoalCycleSortingOrder('desc');
+		}
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: 1,
+			sortingText: column,
+			order: newSortOrder,
+			finder: goalCycleSearchTextArray,
+			pageSize: pageSize,
+		});
+
+		setGoalCycleSortingColumn(column);
+	};
+
+	const handleGoalCycleChange = (e: any) => {
+		setGoalCycleSearchValue(e.target.value);
+	};
+	const goalCycleSearchClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleGoalCycleSearch(e.target.value);
+			}
+			setGoalCycleSearchValue('');
+		}
+	};
+	const handleGoalCycleSearch = (value: any) => {
+		setPageIndex(1);
+		setGoalCycleSearchTextArray(value);
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: value,
+			pageSize: pageSize,
+		});
+	};
+
+	const clearGoalCycleSearch = () => {
+		setPageIndex(1);
+		setGoalCycleSearchTextArray('');
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: '',
+			pageSize: pageSize,
+		});
+	};
+
+	const handleGoalCycleChangePage = (event: any, newPage: number) => {
+		newPage = newPage + 1;
+		setPageIndex(newPage);
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: newPage,
+			sortingText: goalCycleSortingColumn,
+			order: goalCycleSortingOrder,
+			finder: goalCycleSearchTextArray,
+			pageSize: pageSize,
+		});
+	};
+
+	const handleGoalCycleChangeRowsPerPage = async (event: any) => {
+		const pSize = event.target.value;
+		setPageSize(pSize);
+		setPageIndex(1);
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: 1,
+			sortingText: goalCycleSortingColumn,
+			order: goalCycleSortingOrder,
+			finder: goalCycleSearchTextArray,
+			pageSize: pageSize,
+		});
 	};
 
 	// ==============================================================================
@@ -204,8 +294,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			const requestPayload: any = {
 				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId ? goalCycleData.performanceGoalCycleId : 0,
 				name: goalCycleData?.name ? goalCycleData.name.trim() : '',
-				startDate: startDate ? formatFeedbackDate(startDate) : '',
-				endDate: endDate ? formatFeedbackDate(endDate) : '',
+				startDate: startDate ? formatFeedbackDate(startDate) : null,
+				endDate: endDate ? formatFeedbackDate(endDate) : null,
 				settingDurationStartDate: settingDurationStartDate ? formatFeedbackDate(settingDurationStartDate) : null,
 				settingDurationEndDate: settingDurationEndDate ? formatFeedbackDate(settingDurationEndDate) : null,
 				isAssignToAllEmployee: true,
@@ -217,7 +307,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	};
 
 	const handleGoalCycleForm = async (requestPayload: any, type: string) => {
-		//setLoader(true);
+		setLoader(true);
 		const updatedRequestPayload = { ...requestPayload };
 		let response: any = null;
 		if (type === 'Edit') {
@@ -225,7 +315,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		} else {
 			response = await dispatch(addGoalCycle(updatedRequestPayload));
 		}
-		//setLoader(false);
+		setLoader(false);
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
 				const { messageList, isSuccess } = response.data;
@@ -254,7 +344,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					getGoalCycleList({
 						pageIndex: 1,
 						sortingText: goalCycleSortingColumn,
-						order: sortOrder,
+						order: goalCycleSortingOrder,
 						finder: goalCycleSearchTextArray,
 						pageSize: pageSize,
 					});
@@ -284,6 +374,12 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 	return (
 		<>
+			{loader && (
+				<Box className='loader-wrap-type1'>
+					<LinearLoader />
+				</Box>
+			)}
+
 			{goalFormOpen ? (
 				<CreateGoalForm />
 			) : goalCycleOpen ? (
@@ -318,7 +414,23 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 							<Box className='admin-tabpanel-head-right'></Box>
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
-							<GoalCyclesList />
+							<GoalCyclesList
+								{...props}
+								goalCycleListData={goalCycleListData}
+								sortCycleList={sortCycleList}
+								goalCycleSortingColumn={goalCycleSortingColumn}
+								goalCycleSortingOrder={goalCycleSortingOrder}
+								totalGoalCycle={totalGoalCycle}
+								goalCycleSearchTextArray={goalCycleSearchTextArray}
+								clearGoalCycleSearch={clearGoalCycleSearch}
+								pageIndex={pageIndex}
+								pageSize={pageSize}
+								handleGoalCycleChangePage={handleGoalCycleChangePage}
+								handleGoalCycleChangeRowsPerPage={handleGoalCycleChangeRowsPerPage}
+								handleGoalCycleChange={handleGoalCycleChange}
+								goalCycleSearchClicked={goalCycleSearchClicked}
+								goalCycleSearchValue={goalCycleSearchValue}
+							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>
 							<GoalsFormsList />

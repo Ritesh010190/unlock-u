@@ -31,6 +31,7 @@ import {
 	goalFormListAPI,
 	goalCycleListAPI,
 	addGoalCycleAPI,
+	getPerformanceGoalTabCountAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -320,5 +321,10 @@ export const goalCycleList = (data) => {
 export const addGoalCycle = (data) => {
 	return () => {
 		return addGoalCycleAPI(data);
+	};
+};
+export const getPerformanceGoalTabCount = (data) => {
+	return () => {
+		return getPerformanceGoalTabCountAPI(data);
 	};
 };
