@@ -151,13 +151,15 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			if (response && response.data && response.data.status === 200) {
 				const { entity } = response.data;
 				const { records } = entity;
-				let optionsList = records.map((data: any) => {
-					return {
-						...data,
-						label: data.name,
-						value: data.performanceGoalFormId,
-					};
-				});
+				let optionsList = records
+					.filter((data: any) => data.status === 2)
+					.map((data: any) => {
+						return {
+							...data,
+							label: data.name,
+							value: data.performanceGoalFormId,
+						};
+					});
 				setGoalFormOptions(optionsList);
 			} else {
 				setGoalFormOptions([]);

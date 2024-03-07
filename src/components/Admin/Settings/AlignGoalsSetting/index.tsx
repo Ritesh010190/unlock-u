@@ -61,7 +61,9 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const [selectedTimeframeDateRange, setSelectedTimeframeDateRange] = useState<any>(null);
 	const [selectedDurationDateRange, setSelectedDurationDateRange] = useState<any>(null);
 	const [goalCycleData, setGoalCycleData] = useState(goalCycleObj);
-	const [goalCycleError, setGoalCycleError] = useState<any>(staticErrorObj);
+	const [goalCycleNameError, setGoalCycleNameError] = useState<any>(staticErrorObj);
+	const [goalCycleTimeframeError, setGoalCycleTimeframeError] = useState<any>(staticErrorObj);
+	const [goalCycleDurationError, setGoalCycleDurationError] = useState<any>(staticErrorObj);
 	const [goalCycleFormType, setGoalCycleFormType] = useState<string>('Add');
 	const [isgoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
 
@@ -245,7 +247,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const handleGoalCycleValueChange = (event: any) => {
 		const { value, name, checked } = event?.target;
 		if (name === 'name' && value) {
-			setGoalCycleError({
+			setGoalCycleNameError({
 				error: '',
 				helperText: '',
 				type: '',
@@ -269,7 +271,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const validateForm = (statusType: number) => {
 		let returnFlag: boolean = true;
 		if (!goalCycleData?.name) {
-			setGoalCycleError({
+			setGoalCycleNameError({
 				error: t('goalCycleNameErrorMsg'),
 				helperText: t('goalCycleNameErrorMsg'),
 				type: 'name',
@@ -278,7 +280,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		}
 		if (statusType === 2) {
 			if (!selectedTimeframeDateRange) {
-				setGoalCycleError({
+				setGoalCycleTimeframeError({
 					error: t('goalCycleTimeframeErrorMsg'),
 					helperText: t('goalCycleTimeframeErrorMsg'),
 					type: 'timeframeDate',
@@ -286,7 +288,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 				returnFlag = false;
 			}
 			if (!selectedDurationDateRange) {
-				setGoalCycleError({
+				setGoalCycleDurationError({
 					error: t('goalCycleDurationErrorMsg'),
 					helperText: t('goalCycleDurationErrorMsg'),
 					type: 'settingDurationDate',
@@ -299,7 +301,9 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 	const submitGoalCycleCreateRequest = async (statusType: number) => {
 		if (validateForm(statusType)) {
-			setGoalCycleError(staticErrorObj);
+			setGoalCycleNameError(staticErrorObj);
+			setGoalCycleTimeframeError(staticErrorObj);
+			setGoalCycleDurationError(staticErrorObj);
 
 			const startDate = selectedTimeframeDateRange?.start?._d || '';
 			const endDate = selectedTimeframeDateRange?.end?._d || '';
@@ -411,10 +415,15 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					goalCycleData={goalCycleData}
 					setGoalCycleData={setGoalCycleData}
 					handleGoalCycleValueChange={handleGoalCycleValueChange}
-					goalCycleError={goalCycleError}
-					setGoalCycleError={setGoalCycleError}
+					goalCycleNameError={goalCycleNameError}
+					setGoalCycleNameError={setGoalCycleNameError}
+					goalCycleTimeframeError={goalCycleTimeframeError}
+					setGoalCycleTimeframeError={setGoalCycleTimeframeError}
+					goalCycleDurationError={goalCycleDurationError}
+					setGoalCycleDurationError={setGoalCycleDurationError}
 					saveGoalCycleAsDraft={saveGoalCycleAsDraft}
 					saveGoalCycleAsSubmit={saveGoalCycleAsSubmit}
+					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
 				/>
 			) : (
 				<Box className='align-settings'>
