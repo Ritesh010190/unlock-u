@@ -20,6 +20,43 @@
 		.add-cycle-form-wrapper {
 			@include flex;
 			@include justify-content(space-between);
+			.MuiFormLabel-root {
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+				}
+			}
+			.add-cycle-form-fields {
+				width: calc(60% - 15px);
+				.add-cycle-name-field {
+					margin-bottom: 30px;
+					width: 50%;
+				}
+				.calendar-fields {
+					@include flex;
+					.add-timeframe-field {
+						margin-right: 30px;
+						input {
+							&.form-control {
+								width: 210px;
+								padding: 4px 10px;
+								font-size: $font-size-h5;
+								line-height: $line-height2;
+								border: 1.4px solid rgba($color-input-field, 0.5);
+								@include border-radius(6px);
+								font-family: $font-family-lato;
+							}
+						}
+					}
+				}
+			}
+			.default-assign {
+				width: calc(40% - 15px);
+				padding: 24px 36px;
+				background: $color-bg-form;
+				@include border-radius(6px);
+			}
 		}
 	}
 	.create-goal-cycle-actions {
@@ -82,7 +119,7 @@
 		}
 	}
 	.goal-cycles-list-content {
-		min-height: 80px;
+		min-height: 65px;
 		position: relative;
 		padding: 1em 0;
 		margin-bottom: -1px;
