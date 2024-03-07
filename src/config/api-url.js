@@ -359,6 +359,7 @@ export const ADD_UPDATE_SCALE = `${UserManagement}/PerformanceScale`;
 export const PERFORMANCE_TAB_COUNT = `${UserManagement}/RatingForm/PerformanceTabCount`;
 export const UPDATE_MANAGE_SCALE_STATUS = `${UserManagement}/PerformanceScale/UpdateStatus`;
 export const DELETE_MANAGE_SCALE = `${UserManagement}/PerformanceScale/DeleteScale`;
+export const PERFORMANCE_GOAL_TAB_COUNT = `${UserManagement}/PerformanceGoalForm/PerformanceGoalTabCount`;
 
 /**
  * Perform
