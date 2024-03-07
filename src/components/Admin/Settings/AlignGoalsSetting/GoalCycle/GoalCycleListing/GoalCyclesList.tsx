@@ -41,79 +41,6 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Box>
-				{totalGoalCycle ? (
-					<Box className='admin-tabpanel-head-right'>
-						<Box>
-							<TablePagination
-								component='div'
-								className='user-list-pagination'
-								count={totalGoalCycle}
-								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onPageChange={handleGoalCycleChangePage}
-								rowsPerPage={pageSize}
-								onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
-								SelectProps={{
-									MenuProps: {
-										PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-									},
-								}}
-							/>
-						</Box>
-						<Box className='user-search'>
-							<TextField
-								className='search-text-field'
-								id='user-src-field'
-								placeholder={t('cycleSearchPlaceHolder')}
-								fullWidth
-								value={goalCycleSearchValue}
-								onChange={(e) => handleGoalCycleChange(e)}
-								onKeyDown={(e) => goalCycleSearchClicked(e)}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											<SearchIcon />
-										</InputAdornment>
-									),
-								}}
-							/>
-							{goalCycleSearchTextArray && (
-								<Box className='user-search-chip'>
-									<List>
-										<ListItem>
-											{goalCycleSearchTextArray.length > 20 ? (
-												<Tooltip title={goalCycleSearchTextArray} arrow>
-													<Chip
-														label={goalCycleSearchTextArray.substring(0, 20) + '...'}
-														onDelete={clearGoalCycleSearch}
-														deleteIcon={
-															<span>
-																<CrossIcon />
-															</span>
-														}
-													/>
-												</Tooltip>
-											) : (
-												<Chip
-													label={goalCycleSearchTextArray}
-													onDelete={clearGoalCycleSearch}
-													deleteIcon={
-														<span>
-															<CrossIcon />
-														</span>
-													}
-												/>
-											)}
-										</ListItem>
-									</List>
-								</Box>
-							)}
-						</Box>
-					</Box>
-				) : (
-					<></>
-				)}
-			</Box>
 			<Box className='goal-cycles-listing'>
 				{goalCycleListData && goalCycleListData.records && goalCycleListData.records.length > 0 ? (
 					<Box className='okr-list-panel-head'>
@@ -224,7 +151,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 										) : (
 											<Typography>{record?.name || ''}</Typography>
 										)}
-										<Box className='goal-cycles-list-actions'>
+										{/* <Box className='goal-cycles-list-actions'>
 											<OKRButton
 												//handleClick={(event: any) => handleRecordClick(event, record, 'Clone')}
 												icon={<CloneIcon />}
@@ -240,7 +167,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 												icon={<DeleteIcon />}
 												title={t('delete')}
 											/>
-										</Box>
+										</Box> */}
 									</ListItem>
 									<ListItem className='goal-cycles-col2'>
 										<Typography variant='h4'>

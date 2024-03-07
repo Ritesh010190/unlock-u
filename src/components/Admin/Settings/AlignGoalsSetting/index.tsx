@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box } from '@material-ui/core';
+import { Box, Chip, InputAdornment, List, ListItem, TablePagination, TextField, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { SettingsTabPanel } from '..';
 import { AlignGoalsSettingsTab } from './AlignGoalsSettingsTab';
@@ -15,6 +15,8 @@ import { goalCycleList, addGoalCycle } from '../../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
+import { SearchIcon } from '../../../../config/svg/CommonSvg';
+import { CrossIcon } from '../../../../config/svg/CommonSvgIcon';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -427,7 +429,79 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									handleTabChange={handleTabChange}
 								/>
 							</Box>
-							<Box className='admin-tabpanel-head-right'></Box>
+							<Box className='admin-tabpanel-head-right'>
+								{totalGoalCycle ? (
+									<>
+										<Box>
+											<TablePagination
+												component='div'
+												className='user-list-pagination'
+												count={totalGoalCycle}
+												page={pageIndex > 1 ? pageIndex - 1 : 0}
+												onPageChange={handleGoalCycleChangePage}
+												rowsPerPage={pageSize}
+												onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
+												SelectProps={{
+													MenuProps: {
+														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+													},
+												}}
+											/>
+										</Box>
+										<Box className='user-search'>
+											<TextField
+												className='search-text-field'
+												id='user-src-field'
+												placeholder={t('cycleSearchPlaceHolder')}
+												fullWidth
+												value={goalCycleSearchValue}
+												onChange={(e) => handleGoalCycleChange(e)}
+												onKeyDown={(e) => goalCycleSearchClicked(e)}
+												InputProps={{
+													startAdornment: (
+														<InputAdornment position='start'>
+															<SearchIcon />
+														</InputAdornment>
+													),
+												}}
+											/>
+											{goalCycleSearchTextArray && (
+												<Box className='user-search-chip'>
+													<List>
+														<ListItem>
+															{goalCycleSearchTextArray.length > 20 ? (
+																<Tooltip title={goalCycleSearchTextArray} arrow>
+																	<Chip
+																		label={goalCycleSearchTextArray.substring(0, 20) + '...'}
+																		onDelete={clearGoalCycleSearch}
+																		deleteIcon={
+																			<span>
+																				<CrossIcon />
+																			</span>
+																		}
+																	/>
+																</Tooltip>
+															) : (
+																<Chip
+																	label={goalCycleSearchTextArray}
+																	onDelete={clearGoalCycleSearch}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															)}
+														</ListItem>
+													</List>
+												</Box>
+											)}
+										</Box>
+									</>
+								) : (
+									<></>
+								)}
+							</Box>
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<GoalCyclesList
