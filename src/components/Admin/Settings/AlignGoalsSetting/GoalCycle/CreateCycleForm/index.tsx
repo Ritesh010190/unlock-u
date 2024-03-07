@@ -9,7 +9,7 @@ import { CancelIcon } from '../../../../../../config/svg/Action';
 import { GoalCycleAssignUsers } from '../GoalCycleAssignUsers';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
-import { formatDate } from '../../../../../../config/utils';
+import { formatDate, getRemainingCharacter } from '../../../../../../config/utils';
 import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../../../../config/enums';
@@ -86,7 +86,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 								}
 							/>
 							<Typography variant='h6' className='input-label-pad'>
-								{t('charactersRemaining')}: 50
+								{t('charactersRemaining')}: {getRemainingCharacter(goalCycleData?.name || '', 50)}
 							</Typography>
 						</Box>
 						<GoalCycleAssignUsers />
