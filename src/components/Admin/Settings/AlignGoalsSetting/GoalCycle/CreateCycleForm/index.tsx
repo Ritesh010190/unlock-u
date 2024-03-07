@@ -56,7 +56,11 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				<Box className='full-rectangular-card create-cycle-form-card'>
 					<Box className='add-cycle-form-wrapper'>
 						<Box className='add-cycle-form-fields'>
-							<Box className='add-cycle-name-field'>
+							<Box
+								className={`add-cycle-name-field ${
+									goalCycleNameError?.type === 'name' && goalCycleNameError?.helperText ? 'custom-error-field' : ''
+								}`}
+							>
 								<TextField
 									id='name'
 									fullWidth
@@ -65,7 +69,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 									value={goalCycleData?.name || ''}
 									label={
 										<>
-											<GoalCycleIcon /> <Typography>{t('nameLabel')}</Typography>
+											<GoalCycleIcon /> {t('nameLabel')}
 											<i style={{ color: 'red' }}>*</i>
 										</>
 									}
@@ -83,10 +87,10 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 									helperText={
 										goalCycleNameError?.type === 'name' &&
 										goalCycleNameError?.helperText && (
-											<Typography className='error-field'>
+											<>
 												<ErrorIcon />
 												{goalCycleNameError?.helperText}
-											</Typography>
+											</>
 										)
 									}
 								/>
@@ -95,8 +99,14 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 								</Typography>
 							</Box>
 							<Box className={`calendar-fields`}>
-								<Box className={`add-timeframe-field helperText-bottom`}>
-									<FormLabel id='set-a-duration' component='legend' className='form-label-required'>
+								<Box
+									className={`add-timeframe-field helperText-bottom ${
+										goalCycleTimeframeError?.type === 'timeframeDate' && goalCycleTimeframeError?.helperText
+											? 'custom-error-field'
+											: ''
+									}`}
+								>
+									<FormLabel id='add-timeframe' component='legend' className='form-label-required'>
 										<CalendarIcon />
 										{t('timeframeLabel')}
 										<i style={{ color: 'red' }}>*</i>
@@ -141,7 +151,13 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 										<></>
 									)}
 								</Box>
-								<Box className={`add-timeframe-field helperText-bottom`}>
+								<Box
+									className={`add-timeframe-field helperText-bottom ${
+										goalCycleDurationError?.type === 'settingDurationDate' && goalCycleDurationError?.helperText
+											? 'custom-error-field'
+											: ''
+									}`}
+								>
 									<FormLabel id='set-a-duration' component='legend' className='form-label-required'>
 										<CalendarIcon />
 										{t('settingDurationLabel')}
