@@ -15,6 +15,7 @@ import { goalCycleList, addGoalCycle } from '../../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
+import AlertDialog from '../../../Common/Dialog';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -65,7 +66,13 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const [goalCycleTimeframeError, setGoalCycleTimeframeError] = useState<any>(staticErrorObj);
 	const [goalCycleDurationError, setGoalCycleDurationError] = useState<any>(staticErrorObj);
 	const [goalCycleFormType, setGoalCycleFormType] = useState<string>('Add');
-	const [isgoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
+	const [isGoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
+	const [goalCycleModalProps, setGoalCycleModalProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+		type: '',
+	});
 
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
@@ -169,6 +176,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const handleGoalCycleChange = (e: any) => {
 		setGoalCycleSearchValue(e.target.value);
 	};
+
 	const goalCycleSearchClicked = (e: any) => {
 		if (e.key === 'Enter') {
 			if (e.target.value && e.target.value.trim() !== '') {
@@ -177,6 +185,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			setGoalCycleSearchValue('');
 		}
 	};
+
 	const handleGoalCycleSearch = (value: any) => {
 		setPageIndex(1);
 		setGoalCycleSearchTextArray(value);
@@ -238,10 +247,34 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	// ===============================================================================
 
 	const handleGoalCycleBackButtonOnClick = () => {
+		if (isGoalCycleFormEdited) {
+			setGoalCycleModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: '' });
+		} else {
+			goalCycleBackButtonClick();
+		}
+	};
+
+	const goalCycleBackButtonClick = () => {
 		setGoalCycleOpen(false);
 		setGoalCycleData(goalCycleObj);
 		setGoalCycleFormType('Add');
 		setTabSelected(0);
+
+		setGoalCycleNameError(staticErrorObj);
+		setGoalCycleTimeframeError(staticErrorObj);
+		setGoalCycleDurationError(staticErrorObj);
+	};
+
+	const handleCloseGoalCycleModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			goalCycleBackButtonClick();
+		} else {
+			if (goalCycleModalProps.type === 'goalCycleCreate') {
+				setIsGoalCycleFormEdited(true);
+			}
+		}
+		setGoalCycleModalProps({ open: false, message: '', details: '', type: '' });
 	};
 
 	const handleGoalCycleValueChange = (event: any) => {
@@ -463,6 +496,16 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 						</SettingsTabPanel>
 					</Box>
 				</Box>
+			)}
+
+			{goalCycleModalProps && goalCycleModalProps.open && (
+				<AlertDialog
+					module='goalCycleCreate'
+					isCancel={false}
+					message={goalCycleModalProps?.message || ''}
+					handleCloseModal={handleCloseGoalCycleModal}
+					modalOpen={goalCycleModalProps.open}
+				/>
 			)}
 		</>
 	);
