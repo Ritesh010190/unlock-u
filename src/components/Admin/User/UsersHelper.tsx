@@ -143,10 +143,10 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.hrbpId = 0;
 	createUserPayload.joiningDate = payload.joiningDate ? formatFeedbackDate(payload.joiningDate) : null;
 	createUserPayload.isProbationPeriod = payload.isProbationPeriod;
-	createUserPayload.performanceGoalFormId = payload.performanceGoalFormId;
+	createUserPayload.performanceGoalFormId = payload.performanceGoalFormId || 0;
 
 	if (payload.performanceGoalFormId && payload.performanceGoalFormId.length > 0) {
-		createUserPayload.performanceGoalFormId = payload.performanceGoalFormId[0].value;
+		createUserPayload.performanceGoalFormId = payload.performanceGoalFormId[0].value || 0;
 	}
 	if (payload.roleId && payload.roleId.length > 0) {
 		createUserPayload.roleId = payload.roleId[0].value;
@@ -195,7 +195,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.department = userData.department;
 	formDefaultData.isProbationPeriod = userData.isProbationPeriod;
 	formDefaultData.joiningDate = userData.joiningDate || null;
-	formDefaultData.performanceGoalFormId = userData.performanceGoalFormId;
+	formDefaultData.performanceGoalFormId = userData.performanceGoalFormId || 0;
 	if (userData.reportingManagerResponse.reportingManagerId) {
 		formDefaultData.reportingTo = [
 			{
@@ -279,8 +279,8 @@ export const prepareEditUserFormData = (userData: any) => {
 	];
 	formDefaultData.performanceGoalFormId = [
 		{
-			label: userData.performanceGoalFormName,
-			value: userData.performanceGoalFormId,
+			label: userData.performanceGoalFormName || 'Search or select goal form',
+			value: userData.performanceGoalFormId || 0,
 		},
 	];
 

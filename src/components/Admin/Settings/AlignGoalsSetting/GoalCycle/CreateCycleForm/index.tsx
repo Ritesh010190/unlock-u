@@ -27,10 +27,14 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 		goalCycleData,
 		setGoalCycleData,
 		handleGoalCycleValueChange,
-		goalCycleError,
-		setGoalCycleError,
+		goalCycleNameError,
+		goalCycleTimeframeError,
+		setGoalCycleTimeframeError,
+		goalCycleDurationError,
+		setGoalCycleDurationError,
 		saveGoalCycleAsDraft,
 		saveGoalCycleAsSubmit,
+		setIsGoalCycleFormEdited,
 	} = props;
 	const { t } = useTranslation();
 
@@ -75,19 +79,19 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 										'aria-label': t('nameLabel'),
 										disableUnderline: true,
 									}}
-									error={goalCycleError?.type === 'name' && goalCycleError?.helperText ? true : false}
+									error={goalCycleNameError?.type === 'name' && goalCycleNameError?.helperText ? true : false}
 									helperText={
-										goalCycleError?.type === 'name' &&
-										goalCycleError?.helperText && (
+										goalCycleNameError?.type === 'name' &&
+										goalCycleNameError?.helperText && (
 											<Typography className='error-field'>
 												<ErrorIcon />
-												{goalCycleError?.helperText}
+												{goalCycleNameError?.helperText}
 											</Typography>
 										)
 									}
 								/>
 								<Typography variant='h6' className='input-label-pad'>
-									{t('charactersRemaining')}: 50
+									{t('charactersRemaining')}: {getRemainingCharacter(goalCycleData?.name || '', 50)}
 								</Typography>
 							</Box>
 							<Box className={`calendar-fields`}>
@@ -107,9 +111,10 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range && start && end) {
+												setIsGoalCycleFormEdited(true);
 												setSelectedTimeframeDateRange(range);
 												setGoalCycleData({ ...goalCycleData, startDate: start, endDate: end });
-												setGoalCycleError({
+												setGoalCycleTimeframeError({
 													error: '',
 													helperText: '',
 													type: '',
@@ -128,9 +133,9 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 										placeholderText={t('selectedDateRange')}
 										isDatePickerDisable={false}
 									/>
-									{goalCycleError?.type === 'timeframeDate' && goalCycleError?.helperText ? (
+									{goalCycleTimeframeError?.type === 'timeframeDate' && goalCycleTimeframeError?.helperText ? (
 										<Typography className='error-field'>
-											<ErrorIcon /> {goalCycleError?.helperText}
+											<ErrorIcon /> {goalCycleTimeframeError?.helperText}
 										</Typography>
 									) : (
 										<></>
@@ -156,13 +161,14 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range && start && end) {
+												setIsGoalCycleFormEdited(true);
 												setSelectedDurationDateRange(range);
 												setGoalCycleData({
 													...goalCycleData,
 													settingDurationStartDate: start,
 													settingDurationEndDate: end,
 												});
-												setGoalCycleError({
+												setGoalCycleDurationError({
 													error: '',
 													helperText: '',
 													type: '',
@@ -182,9 +188,9 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 										isDatePickerDisable={false}
 									/>
 
-									{goalCycleError?.type === 'settingDurationDate' && goalCycleError?.helperText ? (
+									{goalCycleDurationError?.type === 'settingDurationDate' && goalCycleDurationError?.helperText ? (
 										<Typography className='error-field'>
-											<ErrorIcon /> {goalCycleError?.helperText}
+											<ErrorIcon /> {goalCycleDurationError?.helperText}
 										</Typography>
 									) : (
 										<></>
