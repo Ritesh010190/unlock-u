@@ -21,12 +21,6 @@
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
-		.MuiInputBase-root {
-			padding: 4px 10px;
-			input {
-				line-height: $line-height2;
-			}
-		}
 		.add-goal-form-wrapper {
 			width: 449px;
 			position: relative;
@@ -109,12 +103,6 @@
 	.create-cat-goal-list-row {
 		padding: 0;
 		position: relative;
-		.MuiInputBase-root {
-			padding: 4px 10px;
-			input {
-				line-height: $line-height2;
-			}
-		}
 		&.expand-row {
 			@include box-shadow(0px 10px 15px 0px rgba($color-primary2, 0.3));
 			.create-category-head {
@@ -197,7 +185,7 @@
 			@include flex;
 			@include justify-content(space-between);
 			.editIcon {
-				margin-top: 28px;
+				margin-top: 32px;
 			}
 		}
 		.weightage-field {
@@ -394,8 +382,8 @@
 	max-width: 297px;
 	.dropdown-button {
 		width: 297px;
-		padding: 4px 7px;
-		line-height: 22px;
+		padding: 4px 10px;
+		line-height: $line-height2;
 		span.MuiButton-label {
 			text-overflow: ellipsis;
 			overflow: hidden;
@@ -440,8 +428,8 @@
 			width: 100%;
 			min-width: 100%;
 			max-width: 100%;
-			padding: 10px 1em;
-			line-height: $line-height4;
+			padding: 4px 10px;
+			line-height: $line-height2;
 			.text-content {
 				display: inline-block;
 				text-align: left;
@@ -456,6 +444,128 @@
 			.MuiList-root {
 				.MuiListItem-root {
 					padding: 10px 14px;
+				}
+			}
+		}
+	}
+}
+
+/* Goal forms listing CSS*/
+.goal-forms-listing {
+	.okr-list-panel-head,
+	.goal-forms-list-content {
+		ul {
+			li {
+				&.goal-forms-col1 {
+					width: 28%;
+				}
+				&.goal-forms-col2 {
+					width: 12%;
+				}
+				&.goal-forms-col3 {
+					width: 15%;
+				}
+				&.goal-forms-col4 {
+					width: 15%;
+				}
+				&.goal-forms-col5 {
+					width: 15%;
+				}
+				&.goal-forms-col6 {
+					width: 15%;
+				}
+			}
+		}
+	}
+	.goal-forms-list-content {
+		.goal-forms-chip {
+			&.MuiChip-root {
+				padding: 0 7px;
+				color: $color-primary2;
+				line-height: 1;
+				border: 1px solid $color-bg-tag;
+				&.draft-chip {
+					color: $color-tags;
+					border: 1px solid $color-tags;
+					background-color: $color-okr-highlighter;
+				}
+			}
+		}
+		&.heighlight-row {
+			background-color: $color-okr-highlighter !important;
+		}
+	}
+	.goal-forms-list-content {
+		min-height: 65px;
+		position: relative;
+		padding: 1em 0;
+		margin-bottom: -1px;
+		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		background-color: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(6px);
+		ul {
+			@include flex;
+			@include align-items(center);
+			padding: 0;
+			li {
+				padding: 0 12px 0 20px;
+				flex: auto;
+				&.goal-forms-col1 {
+					@include flex;
+					@include justify-content(space-between);
+					.goal-forms-list-actions {
+						@include flex;
+						@include align-items(center);
+						button {
+							padding: 0;
+							min-width: auto;
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							margin-left: 0.5em;
+							@include transition(0.25s);
+							opacity: 0;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+					}
+				}
+				&.goal-forms-col5,
+				&.goal-forms-col6 {
+					.MuiTypography-h4 {
+						font-weight: $font-weight-regular;
+					}
+					.MuiTypography-body2 {
+						color: $color-secondary1;
+						font-weight: $font-weight-regular;
+						line-height: $line-height2;
+					}
+					svg {
+						path {
+							stroke: $color-primary2;
+						}
+					}
+				}
+			}
+		}
+		&:hover {
+			@include default-shadow;
+			z-index: 1;
+			li {
+				&.goal-forms-col1 {
+					.goal-forms-list-actions {
+						button {
+							opacity: 1;
+						}
+					}
 				}
 			}
 		}

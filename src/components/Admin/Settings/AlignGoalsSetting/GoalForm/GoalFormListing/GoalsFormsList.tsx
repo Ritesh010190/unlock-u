@@ -189,11 +189,11 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	};
 
 	return (
-		<Box className='assessment-forms-listing'>
+		<Box className='goal-forms-listing'>
 			{goalFormListData && goalFormListData?.records && goalFormListData?.records.length > 0 ? (
 				<Box className='okr-list-panel-head'>
 					<List component='ul' disablePadding>
-						<ListItem className='assessment-col1'>
+						<ListItem className='goal-forms-col1'>
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'name')}
@@ -208,7 +208,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='assessment-col2'>
+						<ListItem className='goal-forms-col2'>
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'isPublish')}
@@ -225,7 +225,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='assessment-col3'>
+						<ListItem className='goal-forms-col3'>
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'totalSectionsCount')}
@@ -242,7 +242,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='assessment-col4'>
+						<ListItem className='goal-forms-col4'>
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'totalQuestionsCount')}
@@ -259,7 +259,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='assessment-col5'>
+						<ListItem className='goal-forms-col5'>
 							{/* <Typography variant='body2' className='sort-title' id={'created-on'}>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('createdLevel')}</span>
@@ -281,7 +281,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='assessment-col6'>
+						<ListItem className='goal-forms-col6'>
 							{/* <Typography variant='body2' className='sort-title' id={'created-on'}>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('lastUpdatedLevel')}</span>
@@ -315,12 +315,12 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 
 					return (
 						<Box
-							className={`assessment-list-content ${
+							className={`goal-forms-list-content ${
 								highlightRecordId === record?.ratingFormId ? 'heighlight-row' : ''
 							}`}
 						>
 							<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
-								<ListItem className='assessment-col1'>
+								<ListItem className='goal-forms-col1'>
 									{record?.name && record?.name.length > 35 ? (
 										<Tooltip arrow title={record?.name || ''}>
 											<Typography>{record?.name.substring(0, 35)}...</Typography>
@@ -328,7 +328,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 									) : (
 										<Typography>{record?.name || ''}</Typography>
 									)}
-									<Box className='perform-review-actions'>
+									{/* <Box className='goal-forms-list-actions'>
 										<OKRButton
 											handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Clone')}
 											icon={<CloneIcon />}
@@ -352,22 +352,22 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 											icon={<DeleteIcon />}
 											title={t('delete')}
 										/>
-									</Box>
+									</Box> */}
 								</ListItem>
-								<ListItem className='assessment-col2'>
+								<ListItem className='goal-forms-col2'>
 									{record?.isPublish ? (
-										<Chip className='assessment-chip' label={t('publishedLevel')} />
+										<Chip className='goal-forms-chip' label={t('publishedLevel')} />
 									) : (
-										<Chip className='assessment-chip draft-chip' label={t('draftLevel')} />
+										<Chip className='goal-forms-chip draft-chip' label={t('draftLevel')} />
 									)}
 								</ListItem>
-								<ListItem className='assessment-col3'>
+								<ListItem className='goal-forms-col3'>
 									<Typography>{record?.totalCategoryCount}</Typography>
 								</ListItem>
-								<ListItem className='assessment-col4'>
+								<ListItem className='goal-forms-col4'>
 									<Typography>{record?.totalGoalCount || 0}</Typography>
 								</ListItem>
-								<ListItem className='assessment-col5'>
+								<ListItem className='goal-forms-col5'>
 									<Box>
 										<Typography>{getMonthDateYear(record?.createdOn)}</Typography>
 										{/* <Typography variant='body2'>{getFullName(record?.createdByDetails)}</Typography> */}
@@ -380,7 +380,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 										)}
 									</Box>
 								</ListItem>
-								<ListItem className='assessment-col6'>
+								<ListItem className='goal-forms-col6'>
 									<Box className=''>
 										<Typography>{getMonthDateYear(record?.updatedOn)}</Typography>
 										{userFullName && userFullName.length > maxLen ? (

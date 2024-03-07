@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box } from '@material-ui/core';
+import { Box, Chip, InputAdornment, List, ListItem, TablePagination, TextField, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { SettingsTabPanel } from '..';
 import { AlignGoalsSettingsTab } from './AlignGoalsSettingsTab';
@@ -13,6 +13,11 @@ import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { goalCycleList, addGoalCycle } from '../../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
+import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
+import LinearLoader from '../../../Common/Loader';
+import { SearchIcon } from '../../../../config/svg/CommonSvg';
+import { CrossIcon } from '../../../../config/svg/CommonSvgIcon';
+import AlertDialog from '../../../Common/Dialog';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -54,19 +59,32 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 
+	const [loader, setLoader] = useState<any>(false);
+
 	const [selectedTimeframeDateRange, setSelectedTimeframeDateRange] = useState<any>(null);
 	const [selectedDurationDateRange, setSelectedDurationDateRange] = useState<any>(null);
 	const [goalCycleData, setGoalCycleData] = useState(goalCycleObj);
-	const [goalCycleError, setGoalCycleError] = useState<any>(staticErrorObj);
+	const [goalCycleNameError, setGoalCycleNameError] = useState<any>(staticErrorObj);
+	const [goalCycleTimeframeError, setGoalCycleTimeframeError] = useState<any>(staticErrorObj);
+	const [goalCycleDurationError, setGoalCycleDurationError] = useState<any>(staticErrorObj);
 	const [goalCycleFormType, setGoalCycleFormType] = useState<string>('Add');
-	const [isgoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
+	const [isGoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
+	const [goalCycleModalProps, setGoalCycleModalProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+		type: '',
+	});
 
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
-	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [goalCycleSortingOrder, setGoalCycleSortingOrder] = useState<string>('asc');
 	const [goalCycleSortingColumn, setGoalCycleSortingColumn] = useState<string>('');
+	const [goalCycleSearchValue, setGoalCycleSearchValue] = useState<string>('');
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
+	const [totalGoalCycle, setTotalGoalCycle] = useState(0);
+	const [highlightGoalCycleRecordId, setHighlightGoalCycleRecordId] = useState<any>(null);
 
 	useEffect(() => {
 		if (tabSelected === 0) {
@@ -74,6 +92,20 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
+
+	useEffect(() => {
+		if (
+			goalCycleListData &&
+			goalCycleListData?.records &&
+			goalCycleListData?.records?.length &&
+			highlightGoalCycleRecordId
+		) {
+			setTimeout(() => {
+				setHighlightGoalCycleRecordId(null);
+			}, 10000);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalCycleListData, highlightGoalCycleRecordId]);
 
 	// ==============================================================================
 	//                Goal Cycle List Start
@@ -85,7 +117,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		getGoalCycleList({
 			pageIndex: 1,
 			sortingText: goalCycleSortingColumn,
-			order: sortOrder,
+			order: goalCycleSortingOrder,
 			finder: goalCycleSearchTextArray,
 			pageSize: pageSize,
 		});
@@ -93,6 +125,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 	const getGoalCycleList = async (requestPayload: any) => {
 		try {
+			setLoader(true);
 			const response: any = await dispatch(goalCycleList(requestPayload));
 			if (response) {
 				!goalCycleListData && setGoalCycleListData({ records: [], paggingInfo: {} });
@@ -103,23 +136,109 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 						if (records && records.length) {
 							const updatedData = { records: records };
 							setGoalCycleListData(updatedData);
-							//setTotalUser(entity && entity.totalRecords);
+							setTotalGoalCycle(entity && entity.totalRecords);
 						} else {
 							setGoalCycleListData({ records: [] });
 						}
 					} else {
 						setGoalCycleListData({ records: [] });
 					}
-					//setLoader(false);
+					setLoader(false);
 				} else {
-					//setLoader(false);
+					setLoader(false);
 					setGoalCycleListData({ records: [] });
 				}
 			}
 		} catch (e) {
-			//setLoader(false);
+			setLoader(false);
 			console.error(e);
 		}
+	};
+
+	const sortCycleList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === goalCycleSortingColumn) {
+			setGoalCycleSortingOrder(goalCycleSortingOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = goalCycleSortingOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setGoalCycleSortingOrder('desc');
+		}
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: 1,
+			sortingText: column,
+			order: newSortOrder,
+			finder: goalCycleSearchTextArray,
+			pageSize: pageSize,
+		});
+
+		setGoalCycleSortingColumn(column);
+	};
+
+	const handleGoalCycleChange = (e: any) => {
+		setGoalCycleSearchValue(e.target.value);
+	};
+
+	const goalCycleSearchClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleGoalCycleSearch(e.target.value);
+			}
+			setGoalCycleSearchValue('');
+		}
+	};
+
+	const handleGoalCycleSearch = (value: any) => {
+		setPageIndex(1);
+		setGoalCycleSearchTextArray(value);
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: value,
+			pageSize: pageSize,
+		});
+	};
+
+	const clearGoalCycleSearch = () => {
+		setPageIndex(1);
+		setGoalCycleSearchTextArray('');
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: '',
+			pageSize: pageSize,
+		});
+	};
+
+	const handleGoalCycleChangePage = (event: any, newPage: number) => {
+		newPage = newPage + 1;
+		setPageIndex(newPage);
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: newPage,
+			sortingText: goalCycleSortingColumn,
+			order: goalCycleSortingOrder,
+			finder: goalCycleSearchTextArray,
+			pageSize: pageSize,
+		});
+	};
+
+	const handleGoalCycleChangeRowsPerPage = async (event: any) => {
+		const pSize = event.target.value;
+		setPageSize(pSize);
+		setPageIndex(1);
+		setLoader(true);
+		getGoalCycleList({
+			pageIndex: 1,
+			sortingText: goalCycleSortingColumn,
+			order: goalCycleSortingOrder,
+			finder: goalCycleSearchTextArray,
+			pageSize: pageSize,
+		});
 	};
 
 	// ==============================================================================
@@ -130,16 +249,40 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	// ===============================================================================
 
 	const handleGoalCycleBackButtonOnClick = () => {
+		if (isGoalCycleFormEdited) {
+			setGoalCycleModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: '' });
+		} else {
+			goalCycleBackButtonClick();
+		}
+	};
+
+	const goalCycleBackButtonClick = () => {
 		setGoalCycleOpen(false);
 		setGoalCycleData(goalCycleObj);
 		setGoalCycleFormType('Add');
 		setTabSelected(0);
+
+		setGoalCycleNameError(staticErrorObj);
+		setGoalCycleTimeframeError(staticErrorObj);
+		setGoalCycleDurationError(staticErrorObj);
+	};
+
+	const handleCloseGoalCycleModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			goalCycleBackButtonClick();
+		} else {
+			if (goalCycleModalProps.type === 'goalCycleCreate') {
+				setIsGoalCycleFormEdited(true);
+			}
+		}
+		setGoalCycleModalProps({ open: false, message: '', details: '', type: '' });
 	};
 
 	const handleGoalCycleValueChange = (event: any) => {
 		const { value, name, checked } = event?.target;
 		if (name === 'name' && value) {
-			setGoalCycleError({
+			setGoalCycleNameError({
 				error: '',
 				helperText: '',
 				type: '',
@@ -163,7 +306,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const validateForm = (statusType: number) => {
 		let returnFlag: boolean = true;
 		if (!goalCycleData?.name) {
-			setGoalCycleError({
+			setGoalCycleNameError({
 				error: t('goalCycleNameErrorMsg'),
 				helperText: t('goalCycleNameErrorMsg'),
 				type: 'name',
@@ -172,7 +315,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		}
 		if (statusType === 2) {
 			if (!selectedTimeframeDateRange) {
-				setGoalCycleError({
+				setGoalCycleTimeframeError({
 					error: t('goalCycleTimeframeErrorMsg'),
 					helperText: t('goalCycleTimeframeErrorMsg'),
 					type: 'timeframeDate',
@@ -180,7 +323,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 				returnFlag = false;
 			}
 			if (!selectedDurationDateRange) {
-				setGoalCycleError({
+				setGoalCycleDurationError({
 					error: t('goalCycleDurationErrorMsg'),
 					helperText: t('goalCycleDurationErrorMsg'),
 					type: 'settingDurationDate',
@@ -193,7 +336,9 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 	const submitGoalCycleCreateRequest = async (statusType: number) => {
 		if (validateForm(statusType)) {
-			setGoalCycleError(staticErrorObj);
+			setGoalCycleNameError(staticErrorObj);
+			setGoalCycleTimeframeError(staticErrorObj);
+			setGoalCycleDurationError(staticErrorObj);
 
 			const startDate = selectedTimeframeDateRange?.start?._d || '';
 			const endDate = selectedTimeframeDateRange?.end?._d || '';
@@ -203,8 +348,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			const requestPayload: any = {
 				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId ? goalCycleData.performanceGoalCycleId : 0,
 				name: goalCycleData?.name ? goalCycleData.name.trim() : '',
-				startDate: startDate ? formatFeedbackDate(startDate) : '',
-				endDate: endDate ? formatFeedbackDate(endDate) : '',
+				startDate: startDate ? formatFeedbackDate(startDate) : null,
+				endDate: endDate ? formatFeedbackDate(endDate) : null,
 				settingDurationStartDate: settingDurationStartDate ? formatFeedbackDate(settingDurationStartDate) : null,
 				settingDurationEndDate: settingDurationEndDate ? formatFeedbackDate(settingDurationEndDate) : null,
 				isAssignToAllEmployee: true,
@@ -216,7 +361,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	};
 
 	const handleGoalCycleForm = async (requestPayload: any, type: string) => {
-		//setLoader(true);
+		setLoader(true);
 		const updatedRequestPayload = { ...requestPayload };
 		let response: any = null;
 		if (type === 'Edit') {
@@ -224,7 +369,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		} else {
 			response = await dispatch(addGoalCycle(updatedRequestPayload));
 		}
-		//setLoader(false);
+		setLoader(false);
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
 				const { messageList, isSuccess } = response.data;
@@ -250,10 +395,11 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					setPageIndex(1);
 					setGoalCycleFormType('Add');
 					handleGoalCycleBackButtonOnClick();
+					setHighlightGoalCycleRecordId(response?.data?.entity);
 					getGoalCycleList({
 						pageIndex: 1,
 						sortingText: goalCycleSortingColumn,
-						order: sortOrder,
+						order: goalCycleSortingOrder,
 						finder: goalCycleSearchTextArray,
 						pageSize: pageSize,
 					});
@@ -283,6 +429,12 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 	return (
 		<>
+			{loader && (
+				<Box className='loader-wrap-type1'>
+					<LinearLoader />
+				</Box>
+			)}
+
 			{goalFormOpen ? (
 				<CreateGoalForm />
 			) : goalCycleOpen ? (
@@ -298,10 +450,15 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					goalCycleData={goalCycleData}
 					setGoalCycleData={setGoalCycleData}
 					handleGoalCycleValueChange={handleGoalCycleValueChange}
-					goalCycleError={goalCycleError}
-					setGoalCycleError={setGoalCycleError}
+					goalCycleNameError={goalCycleNameError}
+					setGoalCycleNameError={setGoalCycleNameError}
+					goalCycleTimeframeError={goalCycleTimeframeError}
+					setGoalCycleTimeframeError={setGoalCycleTimeframeError}
+					goalCycleDurationError={goalCycleDurationError}
+					setGoalCycleDurationError={setGoalCycleDurationError}
 					saveGoalCycleAsDraft={saveGoalCycleAsDraft}
 					saveGoalCycleAsSubmit={saveGoalCycleAsSubmit}
+					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
 				/>
 			) : (
 				<Box className='align-settings'>
@@ -314,16 +471,115 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									handleTabChange={handleTabChange}
 								/>
 							</Box>
-							<Box className='admin-tabpanel-head-right'></Box>
+							<Box className='admin-tabpanel-head-right'>
+								{totalGoalCycle ? (
+									<>
+										<Box>
+											<TablePagination
+												component='div'
+												className='user-list-pagination'
+												count={totalGoalCycle}
+												page={pageIndex > 1 ? pageIndex - 1 : 0}
+												onPageChange={handleGoalCycleChangePage}
+												rowsPerPage={pageSize}
+												onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
+												SelectProps={{
+													MenuProps: {
+														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+													},
+												}}
+											/>
+										</Box>
+										<Box className='user-search'>
+											<TextField
+												className='search-text-field'
+												id='user-src-field'
+												placeholder={t('cycleSearchPlaceHolder')}
+												fullWidth
+												value={goalCycleSearchValue}
+												onChange={(e) => handleGoalCycleChange(e)}
+												onKeyDown={(e) => goalCycleSearchClicked(e)}
+												InputProps={{
+													startAdornment: (
+														<InputAdornment position='start'>
+															<SearchIcon />
+														</InputAdornment>
+													),
+												}}
+											/>
+											{goalCycleSearchTextArray && (
+												<Box className='user-search-chip'>
+													<List>
+														<ListItem>
+															{goalCycleSearchTextArray.length > 20 ? (
+																<Tooltip title={goalCycleSearchTextArray} arrow>
+																	<Chip
+																		label={goalCycleSearchTextArray.substring(0, 20) + '...'}
+																		onDelete={clearGoalCycleSearch}
+																		deleteIcon={
+																			<span>
+																				<CrossIcon />
+																			</span>
+																		}
+																	/>
+																</Tooltip>
+															) : (
+																<Chip
+																	label={goalCycleSearchTextArray}
+																	onDelete={clearGoalCycleSearch}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															)}
+														</ListItem>
+													</List>
+												</Box>
+											)}
+										</Box>
+									</>
+								) : (
+									<></>
+								)}
+							</Box>
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
-							<>Goal Cycles List</>
+							<GoalCyclesList
+								{...props}
+								goalCycleListData={goalCycleListData}
+								sortCycleList={sortCycleList}
+								goalCycleSortingColumn={goalCycleSortingColumn}
+								goalCycleSortingOrder={goalCycleSortingOrder}
+								totalGoalCycle={totalGoalCycle}
+								goalCycleSearchTextArray={goalCycleSearchTextArray}
+								clearGoalCycleSearch={clearGoalCycleSearch}
+								pageIndex={pageIndex}
+								pageSize={pageSize}
+								handleGoalCycleChangePage={handleGoalCycleChangePage}
+								handleGoalCycleChangeRowsPerPage={handleGoalCycleChangeRowsPerPage}
+								handleGoalCycleChange={handleGoalCycleChange}
+								goalCycleSearchClicked={goalCycleSearchClicked}
+								goalCycleSearchValue={goalCycleSearchValue}
+								highlightGoalCycleRecordId={highlightGoalCycleRecordId}
+							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>
 							<GoalsFormsList />
 						</SettingsTabPanel>
 					</Box>
 				</Box>
+			)}
+
+			{goalCycleModalProps && goalCycleModalProps.open && (
+				<AlertDialog
+					module='goalCycleCreate'
+					isCancel={false}
+					message={goalCycleModalProps?.message || ''}
+					handleCloseModal={handleCloseGoalCycleModal}
+					modalOpen={goalCycleModalProps.open}
+				/>
 			)}
 		</>
 	);
