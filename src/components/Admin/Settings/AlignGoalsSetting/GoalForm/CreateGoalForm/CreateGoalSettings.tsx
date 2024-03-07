@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkr.scss';
-import { Box, FormLabel, Grid, Switch, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, Grid, Switch, TextField, Tooltip, Typography } from '@material-ui/core';
 import {
 	AddIconSvg,
 	DeleteIcon,
@@ -13,9 +13,22 @@ import { OKRButton } from '../../../../../Common/OKRButton';
 import { CreateOKRIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { ResponseTypeDropdown } from './ResponseTypeDropdown';
 import { DragIndicator } from '../../../../../../config/svg/CommonSvg';
+import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 
 export const CreateGoalSettings: React.FC<any> = (props: any) => {
-	const { provided, getItemStyle, snapshot, indexVal, goalIndex, updateGoalDetails, goalItem } = props;
+	const {
+		provided,
+		getItemStyle,
+		snapshot,
+		indexVal,
+		goalIndex,
+		updateGoalDetails,
+		goalItem,
+		goalLength,
+		handleDeleteGoal,
+		category,
+		goalFormData,
+	} = props;
 
 	const { t } = useTranslation();
 
@@ -23,18 +36,18 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 		<>
 			<Box className='create-goal-row'>
 				<Box
-					ref={provided.innerRef}
-					{...provided.draggableProps}
-					{...provided.dragHandleProps}
-					style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
+					//ref={provided.innerRef}
+					//{...provided.draggableProps}
+					//{...provided.dragHandleProps}
+					//style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
 					className='assessment-question-row'
 					id={`form_section_item_index_${indexVal}_question_index_${goalIndex}`}
 				>
-					<Tooltip arrow title={t('dragDropLabel')}>
+					{/*<Tooltip arrow title={t('dragDropLabel')}>
 						<span className='drag-icon'>
 							<DragIndicator />
 						</span>
-					</Tooltip>
+	</Tooltip>*/}
 
 					<Box className='goal-info'>
 						<Box className='col-1'>
@@ -56,35 +69,66 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 								value={goalItem?.name || ''}
 								onChange={(e: any) => updateGoalDetails('name', e?.target?.value || '', 'goal', goalIndex)}
 								InputProps={{ 'aria-label': t('goalLabel'), disableUnderline: true }}
+								error={goalItem?.isGoalQuestionNameError || false}
+								helperText={
+									goalItem?.isGoalQuestionNameError && goalItem?.sectionQuestionNameErrorMessage ? (
+										<>
+											<ErrorIcon /> {goalItem?.sectionQuestionNameErrorMessage || ''}
+										</>
+									) : null
+								}
 							/>
 						</Box>
 						<Box className='col-2'>
-							<Box className='weightage-field'>
-								<TextField
-									fullWidth
-									className='helperText-bottom'
-									placeholder={t('enterWeightage')}
-									label={
-										<>
-											<WeightageIcon /> <Typography>{t('weightageLabel')}</Typography>
-										</>
-									}
-									name={t('weightageLabel')}
-									InputLabelProps={{
-										shrink: true,
-									}}
-									inputProps={{
-										maxLength: 3,
-									}}
-									InputProps={{
-										'aria-label': t('weightageLabel'),
-										disableUnderline: true,
-									}}
-									value={goalItem?.weightage || ''}
-									onChange={(e: any) => updateGoalDetails('weightage', e?.target?.value || '', 'goal', goalIndex)}
+							{goalFormData.isQuestionWeightage && (
+								<Box className='weightage-field'>
+									<TextField
+										fullWidth
+										className='helperText-bottom'
+										placeholder={t('enterWeightage')}
+										label={
+											<>
+												<WeightageIcon /> <Typography>{t('weightageLabel')}</Typography>
+											</>
+										}
+										name={t('weightageLabel')}
+										InputLabelProps={{
+											shrink: true,
+										}}
+										inputProps={{
+											maxLength: 3,
+										}}
+										InputProps={{
+											'aria-label': t('weightageLabel'),
+											disableUnderline: true,
+										}}
+										error={goalItem?.isWeightageError || false}
+										helperText={
+											goalItem?.isWeightageError && goalItem?.isWeightageErrorMessage ? (
+												<>
+													<ErrorIcon /> {goalItem?.isWeightageErrorMessage || ''}
+												</>
+											) : null
+										}
+										value={goalItem?.weightage || ''}
+										onChange={(e: any) => {
+											const regexpNumber = /^[0-9\b]+$/;
+											let flValue = e?.target?.value;
+											if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
+												updateGoalDetails('weightage', flValue || '', 'goal', goalIndex);
+											}
+										}}
+									/>
+								</Box>
+							)}
+							{goalLength !== 1 && (
+								<OKRButton
+									icon={<DeleteIcon />}
+									className='editIcon'
+									title={t('delete')}
+									handleClick={(e: any) => handleDeleteGoal(e, goalItem, goalIndex, category, indexVal)}
 								/>
-							</Box>
-							<OKRButton icon={<DeleteIcon />} className='editIcon' title={t('delete')} />
+							)}
 						</Box>
 					</Box>
 					<Box className='goal-response-type'>
@@ -92,58 +136,61 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 							<ScaleType />
 							{t('responseTypeLabel')}
 						</FormLabel>
-						<ResponseTypeDropdown />
-					</Box>
-					<Box className='goal-reponse-description'>
-						<TextField
-							fullWidth
-							className='helperText-bottom'
-							placeholder={t('Assessee can enter the answer, upload images, add links etc')}
-							label={
-								<>
-									<DocumentIcon /> <Typography>{t('descriptionLabel')}</Typography>
-								</>
-							}
-							name={t('descriptionLabel')}
-							InputLabelProps={{
-								shrink: true,
+						<ResponseTypeDropdown
+							selectedVal={goalItem?.questionType}
+							handleChange={(item: any) => {
+								updateGoalDetails('questionType', item.id, 'goal', goalIndex);
 							}}
-							InputProps={{
-								'aria-label': t('descriptionLabel'),
-								disableUnderline: true,
-							}}
-							disabled={true}
+							optionsList={[
+								{ id: 0, name: 'None' },
+								{ id: 1, name: 'Description' },
+							]}
 						/>
 					</Box>
+					{goalItem?.questionType === 1 && (
+						<Box className='goal-reponse-description'>
+							<TextField
+								fullWidth
+								className='helperText-bottom'
+								placeholder={t('Assessee can enter the answer, upload images, add links etc')}
+								label={
+									<>
+										<DocumentIcon /> <Typography>{t('descriptionLabel')}</Typography>
+									</>
+								}
+								name={t('descriptionLabel')}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{
+									'aria-label': t('descriptionLabel'),
+									disableUnderline: true,
+								}}
+								disabled={true}
+								//value={goalItem?.description || ''}
+								//onChange={(e: any) => updateGoalDetails('description', e?.target?.value || '', 'goal', goalIndex)}
+							/>
+						</Box>
+					)}
 					<Box className='response-action'>
 						<Box className='col'>
 							<Grid component='label' container>
-								<Grid item>
+								<FormControlLabel
+									control={<Switch name='categoryWeightage' checked={goalItem.isMandatory} />}
+									label={t('isQuesMandatory')}
+									labelPlacement='end'
+									className='toggle-label'
+									checked={goalItem.isMandatory}
+									onChange={(e: any) => {
+										updateGoalDetails('isMandatory', e?.target?.checked || false, 'goal', goalIndex);
+									}}
+								/>
+								{/*<Grid item>
 									<Box>
 										<Switch inputProps={{ 'aria-label': 'controlled' }} />
 									</Box>
 								</Grid>
-								<Grid item>{t('isQuesMandatory')}</Grid>
-							</Grid>
-						</Box>
-						<Box className={'col'}>
-							<Grid component='label' container>
-								<Grid item>
-									<Box>
-										<Switch inputProps={{ 'aria-label': 'controlled' }} />
-									</Box>
-								</Grid>
-								<Grid item>{t('needAdditionalComments')}</Grid>
-							</Grid>
-						</Box>
-						<Box className={`col disable-radio`}>
-							<Grid component='label' container>
-								<Grid item>
-									<Box>
-										<Switch disabled={true} inputProps={{ 'aria-label': 'controlled' }} />
-									</Box>
-								</Grid>
-								<Grid item>{t('isCommentsMandatory')}</Grid>
+								<Grid item>{t('isQuesMandatory')}</Grid>*/}
 							</Grid>
 						</Box>
 					</Box>

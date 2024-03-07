@@ -436,7 +436,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			)}
 
 			{goalFormOpen ? (
-				<CreateGoalForm />
+				<CreateGoalForm {...props} />
 			) : goalCycleOpen ? (
 				<CreateCycleForm
 					{...props}

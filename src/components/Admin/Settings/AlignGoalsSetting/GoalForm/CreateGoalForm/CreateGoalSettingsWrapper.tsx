@@ -26,6 +26,8 @@ export const CreateGoalSettingsWrapper: React.FC<any> = (props: any) => {
 		getItemStyle,
 		goalFormData,
 		setGoalFormData,
+		goalLength,
+		handleDeleteGoal,
 	} = props;
 
 	const { t } = useTranslation();
@@ -69,45 +71,52 @@ export const CreateGoalSettingsWrapper: React.FC<any> = (props: any) => {
 		<>
 			{goalFormList && goalFormList?.length ? (
 				<Fragment>
-					<DragDropContext onDragEnd={(result: any) => onDragEnd(result, goalFormList, indexVal)}>
+					{/*<DragDropContext onDragEnd={(result: any) => onDragEnd(result, goalFormList, indexVal)}>
 						<Droppable droppableId='list'>
 							{(provided: any) => (
-								<div ref={provided.innerRef} className='' {...provided.droppableProps}>
-									{goalFormList && goalFormList?.length ? (
-										goalFormList.map((goalItem: any, goalIndex: number) => (
-											<Draggable
+								<div ref={provided.innerRef} className='' {...provided.droppableProps}>*/}
+					{goalFormList && goalFormList?.length ? (
+						goalFormList.map((goalItem: any, goalIndex: number) => (
+							<>
+								{
+									/*<Draggable
 												key={`draggable_${goalItem.sequence}_index_${goalIndex}_section_${indexVal}`}
 												draggableId={`draggable_${goalItem.sequence}_questionIndex_${goalIndex}`}
 												index={goalIndex}
 												isDragDisabled={false}
 											>
-												{(provided: any, snapshot: any) => (
-													<Fragment>
-														<>
-															<CreateGoalSettings
-																handleAddNewCategory={handleAddNewCategory}
-																handleAddNewGoal={handleAddNewGoal}
-																category={category}
-																indexVal={indexVal}
-																goalIndex={goalIndex}
-																goalItem={goalItem}
-																provided={provided}
-																getItemStyle={getItemStyle}
-																snapshot={snapshot}
-																updateGoalDetails={updateGoalDetails}
-															/>
-														</>
-													</Fragment>
-												)}
-											</Draggable>
-										))
-									) : (
-										<></>
-									)}
-								</div>
+												{(provided: any, snapshot: any) => (*/
+									<Fragment>
+										<>
+											<CreateGoalSettings
+												handleAddNewCategory={handleAddNewCategory}
+												handleAddNewGoal={handleAddNewGoal}
+												category={category}
+												indexVal={indexVal}
+												goalIndex={goalIndex}
+												goalItem={goalItem}
+												//provided={provided}
+												getItemStyle={getItemStyle}
+												//snapshot={snapshot}
+												updateGoalDetails={updateGoalDetails}
+												handleDeleteGoal={handleDeleteGoal}
+												goalLength={goalLength}
+												goalFormData={goalFormData}
+											/>
+										</>
+									</Fragment>
+									/*)}
+										</Draggable>*/
+								}
+							</>
+						))
+					) : (
+						<></>
+					)}
+					{/*</div>
 							)}
 						</Droppable>
-					</DragDropContext>
+					</DragDropContext>*/}
 				</Fragment>
 			) : (
 				<></>
