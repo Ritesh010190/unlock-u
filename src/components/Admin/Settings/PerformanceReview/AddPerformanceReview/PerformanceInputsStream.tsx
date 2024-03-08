@@ -137,7 +137,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								placeholder={t('percentScore')}
 								label={
 									<>
-										<WeightIcon /> {t('Weightage')}
+										<WeightIcon /> {t('weightageLabel')}
 									</>
 								}
 								disabled={
@@ -205,7 +205,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Weightage')}
+									<WeightIcon /> {t('weightageLabel')}
 								</>
 							}
 							disabled={
@@ -318,7 +318,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Weightage')}
+									<WeightIcon /> {t('weightageLabel')}
 								</>
 							}
 							disabled={
@@ -431,7 +431,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Weightage')}
+									<WeightIcon /> {t('weightageLabel')}
 								</>
 							}
 							disabled={
@@ -531,7 +531,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						control={<></>}
 						label={
 							<>
-								<WeightIcon /> {t('Weightage')}
+								<WeightIcon /> {t('weightageLabel')}
 							</>
 						}
 					/> */}
@@ -543,7 +543,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Total Weightage')}
+									<WeightIcon /> {t('totalWeightage')}
 								</>
 							}
 							disabled={true}

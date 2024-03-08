@@ -82,6 +82,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		orgDropdownSelected,
 		handleTabMenuChange,
 		setDefaultOkrOpen,
+		setGoalFormOpen,
 	} = props;
 	const { t } = useTranslation();
 	const divRef = React.useRef<any>();
@@ -278,7 +279,22 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<ListItemAvatar>
 													<AlignIcon />
 												</ListItemAvatar>
-												<ListItemText primary={t('alignLabel')} />
+												<ListItemText primary={t('alignOkrsLabel')} />
+											</ListItem>
+											<ListItem
+												className={currentSettingTab === 'alignGoals' ? 'active' : ''}
+												id='align-goals-link'
+												onClick={(e) => {
+													setGoalFormOpen(false);
+													dispatch(currentSettingTabs('alignGoals'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<AlignIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('alignGoalsLabel')} />
 											</ListItem>
 											<ListItem
 												className={currentSettingTab === 'engage' ? 'active' : ''}
@@ -314,20 +330,24 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<></>
 											)}
 
-{checkSupportPermissionType(supportModulePerformDevelopment) ? ( 								<ListItem
-												className={currentSettingTab === 'adminPerformanceDevlopment' ? 'active' : ''}
-												id='performance-development-link'
-												onClick={(e) => {
-													dispatch(currentSettingTabs('adminPerformanceDevlopment'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<PerformanceDevelopmentIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('prsDevelopment')} />
-												</ListItem>) :(<></>)}
+											{checkSupportPermissionType(supportModulePerformDevelopment) ? (
+												<ListItem
+													className={currentSettingTab === 'adminPerformanceDevlopment' ? 'active' : ''}
+													id='performance-development-link'
+													onClick={(e) => {
+														dispatch(currentSettingTabs('adminPerformanceDevlopment'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<PerformanceDevelopmentIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('prsDevelopment')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
 
 											<ListItem
 												className={currentSettingTab === 'recognition' ? 'active' : ''}

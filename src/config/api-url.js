@@ -78,6 +78,9 @@ export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
 export const VALIDATE_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
 export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
+export const GET_GOALS_FORM = `${UserManagement}/PerformanceGoalForm/List`;
+export const GET_GOALS_CYCLE_LIST = `${UserManagement}/PerformanceGoalCycle/List`;
+export const ADD_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;
@@ -356,6 +359,7 @@ export const ADD_UPDATE_SCALE = `${UserManagement}/PerformanceScale`;
 export const PERFORMANCE_TAB_COUNT = `${UserManagement}/RatingForm/PerformanceTabCount`;
 export const UPDATE_MANAGE_SCALE_STATUS = `${UserManagement}/PerformanceScale/UpdateStatus`;
 export const DELETE_MANAGE_SCALE = `${UserManagement}/PerformanceScale/DeleteScale`;
+export const PERFORMANCE_GOAL_TAB_COUNT = `${UserManagement}/PerformanceGoalForm/PerformanceGoalTabCount`;
 
 /**
  * Perform
@@ -574,3 +578,5 @@ export const PIP_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceImprovementPla
 export const UPDATEDFEEDBACKREPORTS = `${FEEDBACK_BASE_URL}/Export/FeedBackReport`;
 
 export const FEEDBACK_ONETOONE_SETTINGS = `${FEEDBACK_BASE_URL}/OneToOneSetting`;
+export const PERFORMACE_GOAL_FORM = `${UserManagement}/PerformanceGoalForm`;
+export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/ResponseType`;
