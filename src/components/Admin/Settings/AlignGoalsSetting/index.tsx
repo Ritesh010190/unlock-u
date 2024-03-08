@@ -336,6 +336,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 	const submitGoalCycleCreateRequest = async (statusType: number) => {
 		if (validateForm(statusType)) {
+			setIsGoalCycleFormEdited(false);
 			setGoalCycleNameError(staticErrorObj);
 			setGoalCycleTimeframeError(staticErrorObj);
 			setGoalCycleDurationError(staticErrorObj);
@@ -394,7 +395,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					//setLoader(true);
 					setPageIndex(1);
 					setGoalCycleFormType('Add');
-					handleGoalCycleBackButtonOnClick();
+					goalCycleBackButtonClick();
 					setHighlightGoalCycleRecordId(response?.data?.entity);
 					getGoalCycleList({
 						pageIndex: 1,
@@ -479,7 +480,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
-								{totalGoalCycle ? (
+								{tabSelected === 0 && totalGoalCycle ? (
 									<>
 										<Box>
 											<TablePagination
