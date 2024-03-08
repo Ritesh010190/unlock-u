@@ -51,15 +51,18 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 	</Tooltip>*/}
 
 					<Box className='goal-info'>
-						<Box className='col-1'>
+						<Box
+							className={`col-1 ${
+								goalItem?.isGoalQuestionNameError && goalItem?.sectionQuestionNameErrorMessage
+									? 'custom-error-field'
+									: ''
+							}`}
+						>
 							<TextField
 								className='helperText-bottom'
 								label={
 									<>
-										<CreateOKRIcon />{' '}
-										<Typography>
-											{t('goalLabel')} {goalIndex + 1}
-										</Typography>
+										<CreateOKRIcon /> {t('goalLabel')} {goalIndex + 1}
 									</>
 								}
 								placeholder={t('enterGoals')}
@@ -82,14 +85,18 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='col-2'>
 							{goalFormData.isQuestionWeightage && (
-								<Box className='weightage-field'>
+								<Box
+									className={`weightage-field ${
+										goalItem?.isWeightageError && goalItem?.isWeightageErrorMessage ? 'custom-error-field' : ''
+									}`}
+								>
 									<TextField
 										fullWidth
 										className='helperText-bottom'
 										placeholder={t('enterWeightage')}
 										label={
 											<>
-												<WeightageIcon /> <Typography>{t('weightageLabel')}</Typography>
+												<WeightageIcon /> {t('weightageLabel')}
 											</>
 										}
 										name={t('weightageLabel')}
@@ -153,7 +160,7 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 								placeholder={t('Assessee can enter the answer, upload images, add links etc')}
 								label={
 									<>
-										<DocumentIcon /> <Typography>{t('descriptionLabel')}</Typography>
+										<DocumentIcon /> {t('descriptionLabel')}
 									</>
 								}
 								name={t('descriptionLabel')}
