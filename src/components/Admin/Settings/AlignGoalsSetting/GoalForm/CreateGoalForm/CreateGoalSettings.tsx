@@ -28,6 +28,7 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 		handleDeleteGoal,
 		category,
 		goalFormData,
+		responseTypeList,
 	} = props;
 
 	const { t } = useTranslation();
@@ -139,15 +140,12 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 						<ResponseTypeDropdown
 							selectedVal={goalItem?.questionType}
 							handleChange={(item: any) => {
-								updateGoalDetails('questionType', item.id, 'goal', goalIndex);
+								updateGoalDetails('questionType', item.responseTypeId, 'goal', goalIndex);
 							}}
-							optionsList={[
-								{ id: 0, name: 'None' },
-								{ id: 1, name: 'Description' },
-							]}
+							optionsList={responseTypeList}
 						/>
 					</Box>
-					{goalItem?.questionType === 1 && (
+					{goalItem?.questionType === 2 && (
 						<Box className='goal-reponse-description'>
 							<TextField
 								fullWidth

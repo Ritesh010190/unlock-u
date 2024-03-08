@@ -16,7 +16,7 @@ export const ResponseTypeDropdown: React.FC<any> = (props: any) => {
 	 */
 	useEffect(() => {
 		if (selectedVal) {
-			let selectedItem = optionsList.filter((item: any) => item.id === selectedVal);
+			let selectedItem = optionsList.filter((item: any) => item.responseTypeId === selectedVal);
 			setSelectedValue(selectedItem.length > 0 ? selectedItem[0] : optionsList[0]);
 		} else {
 			setSelectedValue(optionsList[0]);
@@ -43,7 +43,7 @@ export const ResponseTypeDropdown: React.FC<any> = (props: any) => {
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
 				disabled={false}
-				text={selectedValue && selectedValue?.name ? selectedValue?.name : t('noneLable')}
+				text={selectedValue && selectedValue?.responseTypeName ? selectedValue?.responseTypeName : t('noneLable')}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
@@ -55,12 +55,12 @@ export const ResponseTypeDropdown: React.FC<any> = (props: any) => {
 										{optionsList?.map((item: any) => (
 											<ListItem
 												component='div'
-												className={selectedValue?.name === item?.name ? 'active' : ''}
+												className={selectedValue?.responseTypeId === item?.responseTypeId ? 'active' : ''}
 												onClick={() => {
 													handleSelection(item);
 												}}
 											>
-												<ListItemText>{item.name}</ListItemText>
+												<ListItemText>{item.responseTypeName}</ListItemText>
 											</ListItem>
 										))}
 									</List>

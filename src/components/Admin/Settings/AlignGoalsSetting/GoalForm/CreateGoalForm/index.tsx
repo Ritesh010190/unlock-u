@@ -31,7 +31,12 @@ import AlertDialog from '../../../../../Common/Dialog';
 import { Enums } from '../../../../../../config/enums';
 import { NumberFormatComponent } from '../../../../../Common/NumberFormat';
 import { useDispatch } from 'react-redux';
-import { getManageScaleListWIthReduxState, getPerformanceGoalForm } from '../../../../../../action/adminSettings';
+import {
+	getManageScaleListWIthReduxState,
+	getPerformanceGoalForm,
+	getPerformanceGoalResponseType,
+	setHighlightGoalFormId,
+} from '../../../../../../action/adminSettings';
 import { useSnackbar } from 'notistack';
 
 export const CreateGoalForm: React.FC<any> = (props: any) => {
@@ -57,7 +62,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						name: '',
 						description: '',
 						weightage: 0,
-						questionType: 0,
+						questionType: 1,
 						isMandatory: true,
 						sequence: 1,
 					},
@@ -67,7 +72,12 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	};
 	const [goalFormData, setGoalFormData] = useState<any>(defaultGoalFormData);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, message: '', details: null, type: '' });
+	const [responseTypeList, setResponseTypeList] = useState<any[]>([]);
 
+	useEffect(() => {
+		getResponseTypeList();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 	const handleBackButtonOnClick = () => {
 		setGoalFormOpen(false);
 		setTabSelected(1);
@@ -84,7 +94,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					{
 						name: '',
 						weightage: 0,
-						questionType: 0,
+						questionType: 1,
 						isMandatory: true,
 						sequence: 0,
 					},
@@ -122,7 +132,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 			currentCatCopy.performanceGoalFormDetailRequest?.push({
 				name: '',
 				weightage: 0,
-				questionType: 0,
+				questionType: 1,
 				isMandatory: true,
 				sequence: currentCatCopy && currentCatCopy.sequence ? currentCatCopy?.sequence + 1 : 1,
 			});
@@ -395,19 +405,14 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const sortManageScaleList = (e: any, column: any) => {
-		const requestParam = {
-			pageIndex: Enums.ONE,
-			pageSize: Enums.MAX_USER_SIZE,
-			sortingText: '',
-			order: 'asc',
-		};
+	const getResponseTypeList = async () => {
 		try {
-			//setLoader(true);
-			dispatch(getManageScaleListWIthReduxState(requestParam));
+			let response: any = await dispatch(getPerformanceGoalResponseType());
+			if (response && response.data && response.data.status === 200) {
+				setResponseTypeList(response?.data?.entityList ? response.data.entityList : []);
+			}
 		} catch (error) {
 			console.error(error);
-			//setLoader(false);
 		}
 	};
 
@@ -477,8 +482,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		setTabSelected(1);
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
-				const { messageList, isSuccess } = response.data;
+				const { messageList, isSuccess, entity } = response.data;
 				if (isSuccess) {
+					dispatch(setHighlightGoalFormId(entity));
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
 					enqueueSnackbar(messages && messages.length > 0 ? messages : `Goal form created successfully`, {
@@ -812,6 +818,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 															setGoalFormData={setGoalFormData}
 															goalLength={catItem?.performanceGoalFormDetailRequest?.length}
 															handleDeleteGoal={handleDeleteGoal}
+															responseTypeList={responseTypeList}
 														/>
 													</Box>
 													<Box className='section-actions'>
