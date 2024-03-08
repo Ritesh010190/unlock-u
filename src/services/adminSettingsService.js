@@ -28,6 +28,7 @@ import {
 	ADD_GOALS_CYCLE,
 	PERFORMANCE_GOAL_TAB_COUNT,
 	PERFORMACE_GOAL_FORM,
+	PERFORMACE_RESPONSE_TYPE,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -68,3 +69,4 @@ export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`,
 export const addGoalCycleAPI = (data) => postRequest(`${ADD_GOALS_CYCLE}`, data);
 export const getPerformanceGoalTabCountAPI = (data) => getRequest(PERFORMANCE_GOAL_TAB_COUNT, data);
 export const getPerformanceGoalFormAPI = (data) => postRequest(`${PERFORMACE_GOAL_FORM}`, data);
+export const getPerformanceGoalResponseTypeAPI = (data) => getRequest(PERFORMACE_RESPONSE_TYPE, data);

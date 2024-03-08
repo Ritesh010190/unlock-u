@@ -579,3 +579,4 @@ export const UPDATEDFEEDBACKREPORTS = `${FEEDBACK_BASE_URL}/Export/FeedBackRepor
 
 export const FEEDBACK_ONETOONE_SETTINGS = `${FEEDBACK_BASE_URL}/OneToOneSetting`;
 export const PERFORMACE_GOAL_FORM = `${UserManagement}/PerformanceGoalForm`;
+export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/ResponseType`;

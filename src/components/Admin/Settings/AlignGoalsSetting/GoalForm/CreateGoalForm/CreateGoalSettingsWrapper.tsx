@@ -28,6 +28,7 @@ export const CreateGoalSettingsWrapper: React.FC<any> = (props: any) => {
 		setGoalFormData,
 		goalLength,
 		handleDeleteGoal,
+		responseTypeList,
 	} = props;
 
 	const { t } = useTranslation();
@@ -102,6 +103,7 @@ export const CreateGoalSettingsWrapper: React.FC<any> = (props: any) => {
 												handleDeleteGoal={handleDeleteGoal}
 												goalLength={goalLength}
 												goalFormData={goalFormData}
+												responseTypeList={responseTypeList}
 											/>
 										</>
 									</Fragment>
