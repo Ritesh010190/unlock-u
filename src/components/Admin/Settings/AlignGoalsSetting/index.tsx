@@ -480,7 +480,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
-								{totalGoalCycle ? (
+								{tabSelected === 0 && totalGoalCycle ? (
 									<>
 										<Box>
 											<TablePagination
