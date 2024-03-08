@@ -282,6 +282,7 @@ export const LaunchTemplate = (props: any) => {
 		let remarkText = formDetails?.oneToOneRemark.trim();
 		let isValid: boolean = true;
 		if (
+			!openLaunchForm?.details?.isReciver &&
 			oneToOneSettings?.isOneToOneAgendaRequired &&
 			(!remarkText ||
 				remarkText.trim() === '' ||
@@ -293,7 +294,7 @@ export const LaunchTemplate = (props: any) => {
 				helperText: 'Please enter Agenda',
 				type: 'oneToOneAgenda',
 			});
-			setCollapse(!collapse);
+			setCollapse(true);
 			window.scrollTo(0, 0);
 			isValid = false;
 		}
