@@ -27,7 +27,13 @@ import {
 	getPerformanceTabCountAPI,
 	updateManageScaleStatusAPI,
 	deleteManageScaleAPI,
-	performPreviewForm
+	performPreviewForm,
+	goalFormListAPI,
+	goalCycleListAPI,
+	addGoalCycleAPI,
+	getPerformanceGoalTabCountAPI,
+	getPerformanceGoalFormAPI,
+	getPerformanceGoalResponseTypeAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -40,6 +46,7 @@ import {
 	QUESTION_TYPE_MASTER_FAILED,
 	MANAGE_SCALE_LIST_SUCCESS,
 	MANAGE_SCALE_LIST_FAILED,
+	HIGHLIGHT_GOAL_FORM_ID,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -176,6 +183,11 @@ export const ratingFormList = (data) => {
 		return ratingFormListAPI(data);
 	};
 };
+export const goalFormList = (data) => {
+	return () => {
+		return goalFormListAPI(data);
+	};
+};
 
 export const cycleDateOverlap = (data) => {
 	return () => {
@@ -304,3 +316,35 @@ export const deleteManageScale = (payload) => {
 		return deleteManageScaleAPI(payload);
 	};
 };
+export const goalCycleList = (data) => {
+	return () => {
+		return goalCycleListAPI(data);
+	};
+};
+export const addGoalCycle = (data) => {
+	return () => {
+		return addGoalCycleAPI(data);
+	};
+};
+export const getPerformanceGoalTabCount = (data) => {
+	return () => {
+		return getPerformanceGoalTabCountAPI(data);
+	};
+};
+
+export const getPerformanceGoalForm = (payload) => {
+	return () => {
+		return getPerformanceGoalFormAPI(payload);
+	};
+};
+
+export const getPerformanceGoalResponseType = (payload) => {
+	return () => {
+		return getPerformanceGoalResponseTypeAPI(payload);
+	};
+};
+
+export const setHighlightGoalFormId = (payload) => ({
+	type: HIGHLIGHT_GOAL_FORM_ID,
+	payload,
+});
