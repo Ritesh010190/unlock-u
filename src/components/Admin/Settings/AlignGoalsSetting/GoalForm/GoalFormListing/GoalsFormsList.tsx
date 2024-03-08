@@ -65,7 +65,6 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
-		
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -212,7 +211,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>
-										{t('assessmentFormNameLevel')} <SortingIcon />
+										{t('goalFormName')} <SortingIcon />
 									</span>
 								</span>
 							</Typography>
@@ -246,7 +245,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
-										{t('totalSections')} <SortingIcon />
+										{t('totalCategories')} <SortingIcon />
 									</span>
 								</span>
 							</Typography>
@@ -263,17 +262,12 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
-										{t('totalQuestions')} <SortingIcon />
+										{t('totalGoals')} <SortingIcon />
 									</span>
 								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='goal-forms-col5'>
-							{/* <Typography variant='body2' className='sort-title' id={'created-on'}>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('createdLevel')}</span>
-								</span>
-							</Typography> */}
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'createdOn')}
@@ -291,11 +285,6 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 							</Typography>
 						</ListItem>
 						<ListItem className='goal-forms-col6'>
-							{/* <Typography variant='body2' className='sort-title' id={'created-on'}>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('lastUpdatedLevel')}</span>
-								</span>
-							</Typography> */}
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'updatedOn')}

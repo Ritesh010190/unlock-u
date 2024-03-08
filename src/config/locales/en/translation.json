@@ -1974,6 +1974,7 @@
 	"goalCyclesLabel":"Goal cycles",
 	"goalFormLabel":"Goal form",
 	"goalFormsLabel":"Goal forms",
+	"goalFormName":"Goal form name",
 	"goalFormCreation":"Goal form creation",
 	"addGoalFormName":"Add goal form name",
 	"weightageLabel":"Weightage",
@@ -1997,5 +1998,7 @@
 	"addGoalLabel":"Add Goal",
 	"addCategoryLabel":"Add Category",
 	"timeframeExtension":"Timeframe Extension",
-	"cycleSearchPlaceHolder":"Search by cycle name"
+	"cycleSearchPlaceHolder":"Search by cycle name",
+	"totalCategories":"Total categories",
+	"totalGoals":"Total goals"
 }

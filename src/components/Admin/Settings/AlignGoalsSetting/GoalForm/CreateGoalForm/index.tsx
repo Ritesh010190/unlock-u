@@ -38,6 +38,7 @@ import {
 	setHighlightGoalFormId,
 } from '../../../../../../action/adminSettings';
 import { useSnackbar } from 'notistack';
+import { GoalCycleIcon } from '../../../../../../config/svg/MyGoalSvg';
 
 export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const { setGoalFormOpen, setTabSelected, refObject } = props;
@@ -427,20 +428,20 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		let isError: boolean = false;
 		if (updatedGoalFormData.name.trim() === '') {
 			updatedGoalFormData.isNameError = true;
-			updatedGoalFormData.nameErrorMessage = 'Please Enter Goal Form name';
+			updatedGoalFormData.nameErrorMessage = 'Please enter Goal Form name';
 		}
 		copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
 			totalSum += parseInt(item.weightage);
 			if (item.name.trim() === '') {
 				item.isCategoryNameError = true;
-				item.categoryNameErrorMessage = 'Please Enter Category name';
+				item.categoryNameErrorMessage = 'Please enter Category name';
 			}
 			let goalSum = 0;
 			item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
 				goalSum += parseInt(goalItem.weightage);
 				if (goalItem.name.trim() === '') {
 					goalItem.isGoalQuestionNameError = true;
-					goalItem.sectionQuestionNameErrorMessage = 'Please Enter Goal name';
+					goalItem.sectionQuestionNameErrorMessage = 'Please enter Goal name';
 				}
 				return goalItem;
 			});
@@ -529,9 +530,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='full-rectangular-card create-goal-form-card'>
 					<Box className='add-goal-form-wrapper'>
-						<Box className='add-goal-form-field-edit'>
+						{/* <Box className='add-goal-form-field-edit'>
 							<Typography variant='h4'>Bench Sales</Typography>
-						</Box>
+						</Box> */}
 						<Box className='helperText-bottom add-goal-form-field'>
 							<TextField
 								className='add-goal-field'
@@ -709,7 +710,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																<Box className='title-edit-mode'>
 																	<TextField
 																		id='section-title'
-																		className='error-top-pos'
+																		className='helperText-bottom'
 																		maxRows={3}
 																		multiline
 																		placeholder={t('addCategoryName')}
@@ -745,14 +746,20 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 													</Box>
 													{goalFormData.isCategoryWeightage && (
 														<Box className='weightage-wrapper'>
-															<Box className='weightage-field'>
+															<Box
+																className={`weightage-field ${
+																	catItem?.isWeightageError && catItem?.isWeightageErrorMessage
+																		? 'custom-error-field'
+																		: ''
+																}`}
+															>
 																<TextField
 																	fullWidth
 																	className='helperText-bottom'
 																	placeholder={t('enterWeightage')}
 																	label={
 																		<>
-																			<WeightageIcon /> <Typography>{t('weightageLabel')}</Typography>
+																			<WeightageIcon /> {t('weightageLabel')}
 																		</>
 																	}
 																	name={t('weightageLabel')}
@@ -820,22 +827,22 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 															handleDeleteGoal={handleDeleteGoal}
 															responseTypeList={responseTypeList}
 														/>
-													</Box>
-													<Box className='section-actions'>
-														<OKRButton
-															className='btn-add-key'
-															icon={<AddIconSvg />}
-															text={t('addGoalLabel')}
-															id={'add-goal-btn'}
-															handleClick={(e: any) => handleAddNewGoal(e, catItem, catIndex)}
-														/>
+														<Box className='section-actions'>
+															<OKRButton
+																className='btn-add-key'
+																icon={<AddIconSvg />}
+																text={t('addGoalLabel')}
+																id={'add-goal-btn'}
+																handleClick={(e: any) => handleAddNewGoal(e, catItem, catIndex)}
+															/>
 
-														<OKRButton
-															className='btn-text'
-															text={t('addCategoryLabel')}
-															id={'add-category-btn'}
-															handleClick={(e: any) => handleAddNewCategory(e, catItem, catIndex)}
-														/>
+															<OKRButton
+																className='btn-text'
+																text={t('addCategoryLabel')}
+																id={'add-category-btn'}
+																handleClick={(e: any) => handleAddNewCategory(e, catItem, catIndex)}
+															/>
+														</Box>
 													</Box>
 												</Collapse>
 											</Box>
