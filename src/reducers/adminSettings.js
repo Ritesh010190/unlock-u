@@ -9,6 +9,7 @@ import {
 	QUESTION_TYPE_MASTER_SUCCESS,
 	MANAGE_SCALE_LIST_FAILED,
 	MANAGE_SCALE_LIST_SUCCESS,
+	HIGHLIGHT_GOAL_FORM_ID,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -22,6 +23,7 @@ const INITIAL_STATE = {
 	questionTypeMasterError: null,
 	manageScaleListResponse: null,
 	manageScaleListError: null,
+	highlightGoalFormId: null,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -85,6 +87,11 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				manageScaleListError: action.payload,
 			};
 
+		case HIGHLIGHT_GOAL_FORM_ID:
+			return {
+				...state,
+				highlightGoalFormId: action.payload || null,
+			};
 		default:
 			return state;
 	}

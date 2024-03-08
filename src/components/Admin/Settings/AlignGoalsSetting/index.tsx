@@ -422,7 +422,11 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-
+	const resetSearchAndPagination = () => {
+		setPageSize(Enums.TEN);
+		setPageIndex(0);
+		setGoalCycleSearchTextArray('');
+	};
 	// ==============================================================================
 	//                Goal Cycle Create/Update End
 	// ===============================================================================
@@ -436,7 +440,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			)}
 
 			{goalFormOpen ? (
-				<CreateGoalForm />
+				<CreateGoalForm {...props} />
 			) : goalCycleOpen ? (
 				<CreateCycleForm
 					{...props}
@@ -468,7 +472,10 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								<AlignGoalsSettingsTab
 									a11yProps={a11yProps}
 									tabSelected={tabSelected}
-									handleTabChange={handleTabChange}
+									handleTabChange={(event: any, newValue: Number) => {
+										resetSearchAndPagination();
+										handleTabChange(event, newValue);
+									}}
 								/>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
@@ -566,7 +573,12 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>
-							<GoalsFormsList />
+							<GoalsFormsList
+								goalCycleSearchTextArray={goalCycleSearchTextArray}
+								clearGoalCycleSearch={clearGoalCycleSearch}
+								pageIndex={pageIndex}
+								pageSize={pageSize}
+							/>
 						</SettingsTabPanel>
 					</Box>
 				</Box>

@@ -578,3 +578,5 @@ export const PIP_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceImprovementPla
 export const UPDATEDFEEDBACKREPORTS = `${FEEDBACK_BASE_URL}/Export/FeedBackReport`;
 
 export const FEEDBACK_ONETOONE_SETTINGS = `${FEEDBACK_BASE_URL}/OneToOneSetting`;
+export const PERFORMACE_GOAL_FORM = `${UserManagement}/PerformanceGoalForm`;
+export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/ResponseType`;

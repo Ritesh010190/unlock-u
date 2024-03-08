@@ -8,7 +8,7 @@ import { Visibility } from '../../../../../../config/svg/ProfileSvg';
 import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
 // import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { useDispatch } from 'react-redux';
-import { goalFormList, ratingFormDelete } from '../../../../../../action/adminSettings';
+import { goalFormList, ratingFormDelete, setHighlightGoalFormId } from '../../../../../../action/adminSettings';
 import { Enums } from '../../../../../../config/enums';
 import { getFullName, getMonthDateYear } from '../../../../../../config/utils';
 import { useSnackbar } from 'notistack';
@@ -43,12 +43,15 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		setAssessmentFormType,
 		setHighlightRecordId,
 		highlightRecordId,
+		goalCycleSearchTextArray,
+		pageIndex,
+		pageSize,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const maxLen = 15;
-
+	//highlightGoalFormId
 	// const [anchorEl, setAnchorEl] = useState(null);
 	// const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [goalFormListData, setGoalFormListData] = useState<any>(null);
@@ -62,19 +65,25 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
-		getGoalFormListDetails({
-			finder: '',
-			pageIndex: 1,
-			sortingText: '',
-			order: 'asc',
-			pageSize: 5,
-		});
+		
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		console.log('goalCycleSearchTextArray', goalCycleSearchTextArray, pageIndex, pageSize);
+		getGoalFormListDetails({
+			finder: goalCycleSearchTextArray,
+			pageIndex: pageIndex,
+			sortingText: '',
+			order: 'asc',
+			pageSize: pageSize,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalCycleSearchTextArray, pageIndex, pageSize]);
 	useEffect(() => {
 		if (goalFormListData && goalFormListData?.records && goalFormListData?.records?.length && highlightRecordId) {
 			setTimeout(() => {
-				setHighlightRecordId(null);
+				dispatch(setHighlightGoalFormId(null));
 			}, 10000);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -314,11 +323,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 					const userFullName = getFullName(record?.updatedByDetails);
 
 					return (
-						<Box
-							className={`goal-forms-list-content ${
-								highlightRecordId === record?.ratingFormId ? 'heighlight-row' : ''
-							}`}
-						>
+						<Box className={'goal-forms-list-content'}>
 							<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 								<ListItem className='goal-forms-col1'>
 									{record?.name && record?.name.length > 35 ? (
@@ -355,10 +360,12 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 									</Box> */}
 								</ListItem>
 								<ListItem className='goal-forms-col2'>
-									{record?.isPublish ? (
+									{record?.status === 2 ? (
 										<Chip className='goal-forms-chip' label={t('publishedLevel')} />
-									) : (
+									) : record?.status === 1 ? (
 										<Chip className='goal-forms-chip draft-chip' label={t('draftLevel')} />
+									) : (
+										<></>
 									)}
 								</ListItem>
 								<ListItem className='goal-forms-col3'>

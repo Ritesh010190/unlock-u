@@ -32,6 +32,8 @@ import {
 	goalCycleListAPI,
 	addGoalCycleAPI,
 	getPerformanceGoalTabCountAPI,
+	getPerformanceGoalFormAPI,
+	getPerformanceGoalResponseTypeAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -44,6 +46,7 @@ import {
 	QUESTION_TYPE_MASTER_FAILED,
 	MANAGE_SCALE_LIST_SUCCESS,
 	MANAGE_SCALE_LIST_FAILED,
+	HIGHLIGHT_GOAL_FORM_ID,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -328,3 +331,20 @@ export const getPerformanceGoalTabCount = (data) => {
 		return getPerformanceGoalTabCountAPI(data);
 	};
 };
+
+export const getPerformanceGoalForm = (payload) => {
+	return () => {
+		return getPerformanceGoalFormAPI(payload);
+	};
+};
+
+export const getPerformanceGoalResponseType = (payload) => {
+	return () => {
+		return getPerformanceGoalResponseTypeAPI(payload);
+	};
+};
+
+export const setHighlightGoalFormId = (payload) => ({
+	type: HIGHLIGHT_GOAL_FORM_ID,
+	payload,
+});
