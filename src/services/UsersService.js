@@ -25,6 +25,8 @@ import {
 	GET_USER_DETAILS,
 	INVITE_USER,
 	ANY_DEFAULT_OKR,
+	VALIDATE_BULK_GOAL_ROLE,
+	UPLOAD_BULK_GOAL_ROLE,
 } from '../config/api-url';
 
 export const getUsersListAPI = (data) => postRequest(`${LIST_USER}`, data);
@@ -54,3 +56,5 @@ export const validateBulkFileUploadAPI = (data) => postRequest(`${VALIDATE_BULK_
 export const validateBulkEmailsUploadAPI = (data) => postRequest(`${VALIDATE_BULK_EMAILS}`, data);
 export const getUserDetailsApi = (data) => getRequest(`${GET_USER_DETAILS}?${data}`, data);
 export const resetAnyDefaultOkr = (data) => getRequest(`${ANY_DEFAULT_OKR}?${data}`, data);
+export const validateBulkGoalRoleUploadAPI = (data) => postRequest(`${VALIDATE_BULK_GOAL_ROLE}`, data);
+export const uploadGoalRoleAPI = (data) => postRequest(`${UPLOAD_BULK_GOAL_ROLE}`, data);
