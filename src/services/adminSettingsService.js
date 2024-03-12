@@ -1,4 +1,4 @@
-import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
+import { deleteRequest, getRequest, postRequest, putRequest, downloadXLSFile } from '../config/auth';
 import {
 	ADD_PERFORMANCE_CYCLE,
 	PERFORMANCE_CYCLE_EMPLOYEE,
@@ -29,6 +29,7 @@ import {
 	PERFORMANCE_GOAL_TAB_COUNT,
 	PERFORMACE_GOAL_FORM,
 	PERFORMACE_RESPONSE_TYPE,
+	GOAL_FORM_DOWNLOAD
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -70,3 +71,4 @@ export const addGoalCycleAPI = (data) => postRequest(`${ADD_GOALS_CYCLE}`, data)
 export const getPerformanceGoalTabCountAPI = (data) => getRequest(PERFORMANCE_GOAL_TAB_COUNT, data);
 export const getPerformanceGoalFormAPI = (data) => postRequest(`${PERFORMACE_GOAL_FORM}`, data);
 export const getPerformanceGoalResponseTypeAPI = (data) => getRequest(PERFORMACE_RESPONSE_TYPE, data);
+export const exportGoalFormAPI = (data) => downloadXLSFile(`${GOAL_FORM_DOWNLOAD}${data}`, data);

@@ -34,6 +34,7 @@ import {
 	getPerformanceGoalTabCountAPI,
 	getPerformanceGoalFormAPI,
 	getPerformanceGoalResponseTypeAPI,
+	exportGoalFormAPI
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -344,6 +345,12 @@ export const getPerformanceGoalForm = (payload) => {
 export const getPerformanceGoalResponseType = (payload) => {
 	return () => {
 		return getPerformanceGoalResponseTypeAPI(payload);
+	};
+};
+
+export const exportGoalFormListReport = (data) => {
+	return () => {
+		return exportGoalFormAPI(data);
 	};
 };
 
