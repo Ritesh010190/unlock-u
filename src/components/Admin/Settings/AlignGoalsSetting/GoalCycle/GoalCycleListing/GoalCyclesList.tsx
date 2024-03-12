@@ -18,26 +18,95 @@ import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
 import { AvatarGroup } from '@material-ui/lab';
 import { getFullName, getMonthDateYear } from '../../../../../../config/utils';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
+import { useDispatch } from 'react-redux';
+import { goalCycleList } from '../../../../../../action/adminSettings';
 
 export const GoalCyclesList: React.FC<any> = (props: any) => {
 	const {
-		goalCycleListData,
-		sortCycleList,
-		goalCycleSortingColumn,
-		goalCycleSortingOrder,
-		totalGoalCycle,
 		goalCycleSearchTextArray,
-		clearGoalCycleSearch,
 		pageIndex,
 		pageSize,
-		handleGoalCycleChangePage,
-		handleGoalCycleChangeRowsPerPage,
-		handleGoalCycleChange,
-		goalCycleSearchClicked,
-		goalCycleSearchValue,
-		highlightGoalCycleRecordId,
+		setPageIndex,
+		setLoader,
+		setPaginationData,
+		highlightGoalCycleId,
+		setHighlightGoalCycleId,
 	} = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+
+	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
+	const [sortingData, setSortingData] = useState<any>({ column: 'createdOn', order: 'desc' });
+
+	useEffect(() => {
+		getGoalCycleList({
+			finder: goalCycleSearchTextArray,
+			pageIndex: pageIndex,
+			sortingText: sortingData.column,
+			order: sortingData.order,
+			pageSize: pageSize,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalCycleSearchTextArray, pageIndex, pageSize]);
+
+	useEffect(() => {
+		if (goalCycleListData && goalCycleListData?.records && goalCycleListData?.records?.length && highlightGoalCycleId) {
+			setTimeout(() => {
+				dispatch(setHighlightGoalCycleId(null));
+			}, 10000);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalCycleListData, highlightGoalCycleId]);
+
+	const getGoalCycleList = async (requestPayload: any) => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(goalCycleList(requestPayload));
+			if (response) {
+				!goalCycleListData && setGoalCycleListData({ records: [], paggingInfo: {} });
+				if (response && response.data && response.data.status === 200) {
+					const { entity } = response.data;
+					if (entity) {
+						const { records } = entity || {};
+						if (records && records.length) {
+							const updatedData = { records: records };
+							setGoalCycleListData(updatedData);
+
+							let responseData = { ...entity };
+							delete responseData.records;
+							dispatch(setPaginationData(responseData));
+						} else {
+							setGoalCycleListData({ records: [] });
+						}
+					} else {
+						setGoalCycleListData({ records: [] });
+					}
+					setLoader(false);
+				} else {
+					setLoader(false);
+					setGoalCycleListData({ records: [] });
+				}
+			}
+		} catch (e) {
+			setLoader(false);
+			console.error(e);
+		}
+	};
+
+	const sortCycleList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingData.column) {
+			newSortOrder = sortingData.order === 'asc' ? 'desc' : 'asc';
+		}
+		setSortingData({ column: column, order: newSortOrder });
+		getGoalCycleList({
+			finder: goalCycleSearchTextArray,
+			pageIndex: 1,
+			sortingText: column,
+			order: newSortOrder,
+			pageSize: pageSize,
+		});
+	};
 
 	return (
 		<>
@@ -50,9 +119,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 									onClick={(e) => sortCycleList(e, 'name')}
 									variant='body2'
 									id={'cycle-name'}
-									className={
-										goalCycleSortingColumn === 'name' ? `sort-title ${goalCycleSortingOrder}` : 'sort-title asc'
-									}
+									className={sortingData.column === 'name' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
 								>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>
@@ -66,9 +133,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 									onClick={(e) => sortCycleList(e, 'startDate')}
 									variant='body2'
 									id={'start-Date'}
-									className={
-										goalCycleSortingColumn === 'startDate' ? `sort-title ${goalCycleSortingOrder}` : 'sort-title asc'
-									}
+									className={sortingData.column === 'startDate' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
 								>
 									<span className={`sortable-label `}>
 										<span className='txt-wrap'>
@@ -83,8 +148,8 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 									variant='body2'
 									id={'setting-duration-Date'}
 									className={
-										goalCycleSortingColumn === 'settingDurationStartDate'
-											? `sort-title ${goalCycleSortingOrder}`
+										sortingData.column === 'settingDurationStartDate'
+											? `sort-title ${sortingData.order}`
 											: 'sort-title asc'
 									}
 								>
@@ -101,9 +166,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 									variant='body2'
 									id={'assiged-users-count'}
 									className={
-										goalCycleSortingColumn === 'assigedUsersCount'
-											? `sort-title ${goalCycleSortingOrder}`
-											: 'sort-title asc'
+										sortingData.column === 'assigedUsersCount' ? `sort-title ${sortingData.order}` : 'sort-title asc'
 									}
 								>
 									<span className={`sortable-label `}>
@@ -118,9 +181,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 									onClick={(e) => sortCycleList(e, 'statusName')}
 									variant='body2'
 									id={'status-name'}
-									className={
-										goalCycleSortingColumn === 'statusName' ? `sort-title ${goalCycleSortingOrder}` : 'sort-title asc'
-									}
+									className={sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
 								>
 									<span className={`sortable-label `}>
 										<span className='txt-wrap'>
@@ -139,7 +200,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 						return (
 							<Box
 								className={`goal-cycles-list-content ${
-									highlightGoalCycleRecordId === record?.performanceGoalCycleId ? 'heighlight-row' : ''
+									highlightGoalCycleId === record?.performanceGoalCycleId ? 'heighlight-row' : ''
 								}`}
 							>
 								<List component='ul' disablePadding key={`review-form-list-${record?.performanceGoalCycleId}`}>
