@@ -285,7 +285,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												className={currentSettingTab === 'alignGoals' ? 'active' : ''}
 												id='align-goals-link'
 												onClick={(e) => {
-													setGoalFormOpen(false);
+													setGoalFormOpen({ open: false, data: {} });
 													dispatch(currentSettingTabs('alignGoals'));
 													handleClose(e);
 													handleTabMenuChange(e, 3);

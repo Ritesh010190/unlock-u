@@ -41,7 +41,7 @@ import { useSnackbar } from 'notistack';
 import { GoalCycleIcon } from '../../../../../../config/svg/MyGoalSvg';
 
 export const CreateGoalForm: React.FC<any> = (props: any) => {
-	const { setGoalFormOpen, setTabSelected, refObject } = props;
+	const { setGoalFormOpen, setTabSelected, refObject, goalFormOpen } = props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -79,8 +79,24 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		getResponseTypeList();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		if (goalFormOpen && goalFormOpen.data && Object.keys(goalFormOpen.data).length > 0) {
+			let goalFormDataCopy: any = {
+				...goalFormData,
+				isCategoryWeightage: goalFormOpen.data.isCategoryWeightage,
+				isQuestionWeightage: goalFormOpen.data.isQuestionWeightage,
+				name: goalFormOpen.data.name,
+				performanceGoalFormId: goalFormOpen.data.performanceGoalFormId,
+				performanceGoalFormCategoryRequest: goalFormOpen.data.performanceGoalFormCategoryResponse,
+			};
+			setGoalFormData(goalFormDataCopy);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalFormOpen]);
+
 	const handleBackButtonOnClick = () => {
-		setGoalFormOpen(false);
+		setGoalFormOpen({ open: false, data: {} });
 		setTabSelected(1);
 	};
 
@@ -479,7 +495,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	};
 	const saveForm = async (goalData: any) => {
 		let response: any = await dispatch(getPerformanceGoalForm(goalData));
-		setGoalFormOpen(false);
+		setGoalFormOpen({ open: false, data: {} });
 		setTabSelected(1);
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
@@ -492,7 +508,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
-					setGoalFormOpen(false);
+					setGoalFormOpen({ open: false, data: {} });
 					setTabSelected(1);
 				} else {
 					const keys = Object.keys(messageList);
