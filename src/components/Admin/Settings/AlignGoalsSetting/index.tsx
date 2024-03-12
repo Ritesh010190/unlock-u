@@ -11,8 +11,8 @@ import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
-import { goalCycleList, addGoalCycle } from '../../../../action/adminSettings';
-import { useDispatch } from 'react-redux';
+import { goalCycleList, addGoalCycle, setPaginationData } from '../../../../action/adminSettings';
+import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
 import { SearchIcon } from '../../../../config/svg/CommonSvg';
@@ -76,7 +76,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		type: '',
 	});
 
-	const [pageIndex, setPageIndex] = useState<any>(0);
+	const [pageIndex, setPageIndex] = useState<any>(1);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [goalCycleSortingOrder, setGoalCycleSortingOrder] = useState<string>('asc');
 	const [goalCycleSortingColumn, setGoalCycleSortingColumn] = useState<string>('');
@@ -85,6 +85,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
 	const [totalGoalCycle, setTotalGoalCycle] = useState(0);
 	const [highlightGoalCycleRecordId, setHighlightGoalCycleRecordId] = useState<any>(null);
+
+	const { paginationData } = useSelector((state: any) => state?.adminSettingReducer);
 
 	useEffect(() => {
 		if (tabSelected === 0) {
@@ -137,6 +139,10 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 							const updatedData = { records: records };
 							setGoalCycleListData(updatedData);
 							setTotalGoalCycle(entity && entity.totalRecords);
+
+							let responseData = { ...entity };
+							delete responseData.records;
+							dispatch(setPaginationData(responseData));
 						} else {
 							setGoalCycleListData({ records: [] });
 						}
@@ -431,6 +437,9 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	//                Goal Cycle Create/Update End
 	// ===============================================================================
 
+	const handleGoalFormAction = (record: any, isEdit = false, type: string) => {
+		setGoalFormOpen({ open: true, data: record });
+	};
 	return (
 		<>
 			{loader && (
@@ -439,8 +448,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 
-			{goalFormOpen ? (
-				<CreateGoalForm {...props} />
+			{goalFormOpen && goalFormOpen.open ? (
+				<CreateGoalForm {...props} goalFormOpen={goalFormOpen} />
 			) : goalCycleOpen ? (
 				<CreateCycleForm
 					{...props}
@@ -481,22 +490,24 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 							<Box className='admin-tabpanel-head-right'>
 								{totalGoalCycle ? (
 									<>
-										<Box>
-											<TablePagination
-												component='div'
-												className='user-list-pagination'
-												count={totalGoalCycle}
-												page={pageIndex > 1 ? pageIndex - 1 : 0}
-												onPageChange={handleGoalCycleChangePage}
-												rowsPerPage={pageSize}
-												onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
-												SelectProps={{
-													MenuProps: {
-														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-													},
-												}}
-											/>
-										</Box>
+										{paginationData && paginationData.totalRecords && (
+											<Box>
+												<TablePagination
+													component='div'
+													className='user-list-pagination'
+													count={paginationData.totalRecords}
+													page={pageIndex > 1 ? pageIndex - 1 : 0}
+													onPageChange={handleGoalCycleChangePage}
+													rowsPerPage={pageSize}
+													onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
+													SelectProps={{
+														MenuProps: {
+															PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+														},
+													}}
+												/>
+											</Box>
+										)}
 										<Box className='user-search'>
 											<TextField
 												className='search-text-field'
@@ -578,6 +589,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								clearGoalCycleSearch={clearGoalCycleSearch}
 								pageIndex={pageIndex}
 								pageSize={pageSize}
+								handleGoalFormAction={handleGoalFormAction}
 							/>
 						</SettingsTabPanel>
 					</Box>

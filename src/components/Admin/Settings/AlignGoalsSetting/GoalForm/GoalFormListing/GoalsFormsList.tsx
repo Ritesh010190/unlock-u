@@ -7,8 +7,13 @@ import { OKRButton } from '../../../../../Common/OKRButton';
 import { Visibility } from '../../../../../../config/svg/ProfileSvg';
 import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
 // import { PopperMenu } from '../../CommonComponent/PopperMenu';
-import { useDispatch } from 'react-redux';
-import { goalFormList, ratingFormDelete, setHighlightGoalFormId } from '../../../../../../action/adminSettings';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	goalFormList,
+	ratingFormDelete,
+	setHighlightGoalFormId,
+	setPaginationData,
+} from '../../../../../../action/adminSettings';
 import { Enums } from '../../../../../../config/enums';
 import { getFullName, getMonthDateYear } from '../../../../../../config/utils';
 import { useSnackbar } from 'notistack';
@@ -18,29 +23,12 @@ import { NoRecord } from '../../../../CommonComponent/NoRecord';
 export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const {
 		setLoader,
-		// openAssessmentForm,
-		// setAssessmentTabSelected,
-		// handleSelectedManageRatingItem,
-		// assessmentPreview,
-		// setAssessmentPreview,
-		// totalAssessmentListUser,
-		// setTotalAssessmentListUser,
-		// assessmentListPageIndex,
-		// setAssessmentListPageIndex,
 		assessmentListPageSize,
-		// setAssessmentListPageSize,
 		getRatingFormListDetails,
 		publishType,
-		//reviewFormList,
-		// setReviewFormList,
 		searchAssessmentListTextArray,
-		// setSearchAssessmentListTextArray,
 		sortAssessmentListOrder,
-		setSortAssessmentListOrder,
-		sortingAssessmentListColumn,
-		setSortingAssessmentListColumn,
-		handleAddAssessmentFormBtnClick,
-		setAssessmentFormType,
+		handleGoalFormAction,
 		setHighlightRecordId,
 		highlightRecordId,
 		goalCycleSearchTextArray,
@@ -52,30 +40,20 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const maxLen = 15;
 	//highlightGoalFormId
-	// const [anchorEl, setAnchorEl] = useState(null);
-	// const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [goalFormListData, setGoalFormListData] = useState<any>(null);
-	// const [totalUser, setTotalUser] = useState(0);
-	// const [pageIndex, setPageIndex] = useState<any>(0);
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	// const [searchAssessmentListTextArray, setSearchTextArray] = useState<string>('');
-	// const [pageSize, setPageSize] = useState<any>(Enums.TEN);
-	// const [sortAssessmentListOrder, setSortAssessmentListOrder] = useState<string>('asc');
-	// const [sortingAssessmentListColumn, setSortingAssessmentListColumn] = useState<string>('');
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [sortingData, setSortingData] = useState<any>({ column: 'createdOn', order: 'desc' });
 
 	useEffect(() => {
-		
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	useEffect(() => {
-		console.log('goalCycleSearchTextArray', goalCycleSearchTextArray, pageIndex, pageSize);
 		getGoalFormListDetails({
 			finder: goalCycleSearchTextArray,
 			pageIndex: pageIndex,
-			sortingText: '',
-			order: 'asc',
+			sortingText: sortingData.column,
+			order: sortingData.order,
 			pageSize: pageSize,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -98,6 +76,9 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 				const { records } = entity;
 				const updatedData = { records: records };
 				setGoalFormListData(updatedData);
+				let responseData = { ...entity };
+				delete responseData.records;
+				dispatch(setPaginationData(responseData));
 				//setTotalAssessmentListUser(entity && entity.totalRecords);
 				//setLoader(false);
 			} else {
@@ -108,22 +89,17 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	};
 	const sortUserList = (e: any, column: any) => {
 		let newSortOrder = 'desc';
-		if (column === sortingAssessmentListColumn) {
-			setSortAssessmentListOrder(sortAssessmentListOrder === 'asc' ? 'desc' : 'asc');
+		if (column === sortingData.column) {
 			newSortOrder = sortAssessmentListOrder === 'asc' ? 'desc' : 'asc';
-		} else {
-			setSortAssessmentListOrder('desc');
 		}
-
-		getRatingFormListDetails({
-			publishType: publishType || 1,
-			finder: searchAssessmentListTextArray,
+		setSortingData({ column: column, order: newSortOrder });
+		getGoalFormListDetails({
+			finder: goalCycleSearchTextArray,
 			pageIndex: 1,
 			sortingText: column,
 			order: newSortOrder,
-			pageSize: assessmentListPageSize,
+			pageSize: pageSize,
 		});
-		setSortingAssessmentListColumn(column);
 	};
 
 	const handleCloseModal = async (e: any, type: any) => {
@@ -137,7 +113,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const handleDeleteRecordClick = (e: any, record: any, type: string) => {
 		e.preventDefault();
 		e.stopPropagation();
-		if (record && record.ratingFormId) {
+		if (record && record.performanceGoalFormId) {
 			if (type === 'Delete') {
 				setModalProps({
 					open: true,
@@ -147,14 +123,11 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 					details: record,
 				});
 			} else if (type === 'Clone') {
-				setAssessmentFormType({ type: type, details: record });
-				handleAddAssessmentFormBtnClick({}, true, type);
+				handleGoalFormAction(record, true, type);
 			} else if (type === 'Edit') {
-				setAssessmentFormType({ type: type, details: record });
-				handleAddAssessmentFormBtnClick({}, true, type);
+				handleGoalFormAction(record, true, type);
 			} else if (type === 'View') {
-				// setAssessmentFormType(type);
-				// handleAddAssessmentFormBtnClick({}, true, type);
+				// handleGoalFormAction({}, true, type);
 			}
 		}
 	};
@@ -178,7 +151,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						publishType: publishType || 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
 						finder: searchAssessmentListTextArray,
 						pageIndex: 1,
-						sortingText: sortingAssessmentListColumn,
+						sortingText: sortingData.column,
 						order: sortAssessmentListOrder,
 						pageSize: assessmentListPageSize,
 					});
@@ -206,9 +179,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'name')}
-								className={
-									sortingAssessmentListColumn === 'name' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
-								}
+								className={sortingData.column === 'name' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'}
 							>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>
@@ -222,9 +193,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'isPublish')}
 								className={
-									sortingAssessmentListColumn === 'isPublish'
-										? `sort-title ${sortAssessmentListOrder}`
-										: 'sort-title asc'
+									sortingData.column === 'isPublish' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>
@@ -239,7 +208,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'totalSectionsCount')}
 								className={
-									sortingAssessmentListColumn === 'totalSectionsCount'
+									sortingData.column === 'totalSectionsCount'
 										? `sort-title ${sortAssessmentListOrder}`
 										: 'sort-title asc'
 								}
@@ -256,7 +225,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'totalQuestionsCount')}
 								className={
-									sortingAssessmentListColumn === 'totalQuestionsCount'
+									sortingData.column === 'totalQuestionsCount'
 										? `sort-title ${sortAssessmentListOrder}`
 										: 'sort-title asc'
 								}
@@ -278,9 +247,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'createdOn')}
 								className={
-									sortingAssessmentListColumn === 'createdOn'
-										? `sort-title ${sortAssessmentListOrder}`
-										: 'sort-title asc'
+									sortingData.column === 'createdOn' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>
@@ -300,9 +267,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'updatedOn')}
 								className={
-									sortingAssessmentListColumn === 'updatedOn'
-										? `sort-title ${sortAssessmentListOrder}`
-										: 'sort-title asc'
+									sortingData.column === 'updatedOn' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>
@@ -333,31 +298,33 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 									) : (
 										<Typography>{record?.name || ''}</Typography>
 									)}
-									{/* <Box className='goal-forms-list-actions'>
-										<OKRButton
-											handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Clone')}
-											icon={<CloneIcon />}
-											title={t('clone')}
-										/>
-										{record?.status === Enums.THREE ? (
+									{
+										/*<Box className='goal-forms-list-actions'>
 											<OKRButton
-												handleClick={(event: any) => handleDeleteRecordClick(event, record, 'View')}
-												icon={<Visibility />}
-												title={'View'}
+												handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Clone')}
+												icon={<CloneIcon />}
+												title={t('clone')}
 											/>
-										) : (
+											{record?.status === Enums.THREE ? (
+												<OKRButton
+													handleClick={(event: any) => handleDeleteRecordClick(event, record, 'View')}
+													icon={<Visibility />}
+													title={'View'}
+												/>
+											) : (
+												<OKRButton
+													handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Edit')}
+													icon={<EditIcon />}
+													title={t('editLabel')}
+												/>
+											)}
 											<OKRButton
-												handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Edit')}
-												icon={<EditIcon />}
-												title={t('editLabel')}
+												handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Delete')}
+												icon={<DeleteIcon />}
+												title={t('delete')}
 											/>
-										)}
-										<OKRButton
-											handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Delete')}
-											icon={<DeleteIcon />}
-											title={t('delete')}
-										/>
-									</Box> */}
+										</Box>*/
+									}
 								</ListItem>
 								<ListItem className='goal-forms-col2'>
 									{record?.status === 2 ? (
