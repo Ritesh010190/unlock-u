@@ -358,49 +358,61 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
-								{paginationData && paginationData.totalRecords && (
-									<Box>
-										<TablePagination
-											component='div'
-											className='user-list-pagination'
-											count={paginationData.totalRecords}
-											page={pageIndex > 1 ? pageIndex - 1 : 0}
-											onPageChange={handleGoalCycleChangePage}
-											rowsPerPage={pageSize}
-											onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
-											SelectProps={{
-												MenuProps: {
-													PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-												},
+								<>
+									{paginationData && paginationData.totalRecords && (
+										<Box>
+											<TablePagination
+												component='div'
+												className='user-list-pagination'
+												count={paginationData.totalRecords}
+												page={pageIndex > 1 ? pageIndex - 1 : 0}
+												onPageChange={handleGoalCycleChangePage}
+												rowsPerPage={pageSize}
+												onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
+												SelectProps={{
+													MenuProps: {
+														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+													},
+												}}
+											/>
+										</Box>
+									)}
+									<Box className='user-search'>
+										<TextField
+											className='search-text-field'
+											id='user-src-field'
+											placeholder={t('cycleSearchPlaceHolder')}
+											fullWidth
+											value={goalCycleSearchValue}
+											onChange={(e) => handleGoalCycleChange(e)}
+											onKeyDown={(e) => goalCycleSearchClicked(e)}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														<SearchIcon />
+													</InputAdornment>
+												),
 											}}
 										/>
-									</Box>
-								)}
-								<Box className='user-search'>
-									<TextField
-										className='search-text-field'
-										id='user-src-field'
-										placeholder={t('cycleSearchPlaceHolder')}
-										fullWidth
-										value={goalCycleSearchValue}
-										onChange={(e) => handleGoalCycleChange(e)}
-										onKeyDown={(e) => goalCycleSearchClicked(e)}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													<SearchIcon />
-												</InputAdornment>
-											),
-										}}
-									/>
-									{goalCycleSearchTextArray && (
-										<Box className='user-search-chip'>
-											<List>
-												<ListItem>
-													{goalCycleSearchTextArray.length > 20 ? (
-														<Tooltip title={goalCycleSearchTextArray} arrow>
+										{goalCycleSearchTextArray && (
+											<Box className='user-search-chip'>
+												<List>
+													<ListItem>
+														{goalCycleSearchTextArray.length > 20 ? (
+															<Tooltip title={goalCycleSearchTextArray} arrow>
+																<Chip
+																	label={goalCycleSearchTextArray.substring(0, 20) + '...'}
+																	onDelete={clearGoalCycleSearch}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															</Tooltip>
+														) : (
 															<Chip
-																label={goalCycleSearchTextArray.substring(0, 20) + '...'}
+																label={goalCycleSearchTextArray}
 																onDelete={clearGoalCycleSearch}
 																deleteIcon={
 																	<span>
@@ -408,23 +420,13 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 																	</span>
 																}
 															/>
-														</Tooltip>
-													) : (
-														<Chip
-															label={goalCycleSearchTextArray}
-															onDelete={clearGoalCycleSearch}
-															deleteIcon={
-																<span>
-																	<CrossIcon />
-																</span>
-															}
-														/>
-													)}
-												</ListItem>
-											</List>
-										</Box>
-									)}
-								</Box>
+														)}
+													</ListItem>
+												</List>
+											</Box>
+										)}
+									</Box>
+								</>
 							</Box>
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
