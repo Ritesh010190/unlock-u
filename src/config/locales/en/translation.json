@@ -1551,7 +1551,6 @@
 	"isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them",
 	"visibiltySoUserMessg":"Add members who should be able to see the Strategic Objectives",
 	"generateOKRs":"Generate OKRs",
-	"designationText":"Designation",
 	"generateMoreOKRs":"Generate More OKRs",
 	"generateKeyResult": "Generate Key Results",
 	"addDashboard":"Add to Dashboard",
@@ -1731,8 +1730,8 @@
 	"defaultObjective":"Assign Default Objective",
 	"savePublishLater":"Save and Publish Later",
 	"saveRePublishLater":"Save and Republish Later",
-	"JobLevels":"Job Levels",
-	"Designations":"Designations",
+	"jobLevels":"Job Levels",
+	"designations":"Designations",
 	"mainNoRecord":"Assign this to either a designation, job level, or user",
 	"subNoRecord":"Search and select to start assigning ",
 	"numberUser":"# of Users",
@@ -2002,5 +2001,8 @@
 	"totalCategories":"Total categories",
 	"totalGoals":"Total goals",
 	"bulkGoalRoleUpdateLabel":"Bulk Goal Role Update",
-	"bulkGoalRoleUpdateHeading": "to change existing user goal role in bulk."
+	"bulkGoalRoleUpdateHeading": "to change existing user goal role in bulk.",
+	"byName":"By name",
+	"byGoalRole":"By goal role",
+	"byDateOfJoining":"By date of joining"
 }

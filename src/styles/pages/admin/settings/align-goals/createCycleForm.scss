@@ -197,3 +197,20 @@
 		}
 	}
 }
+/*Assign users CSS*/
+.assign-users-card {
+	.assign-users-header {
+		padding-bottom: 20px;
+	}
+	.assign-users-tab-section {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.okr-tab-button {
+			min-height: 34px !important;
+			.MuiTab-root {
+				text-transform: capitalize !important;
+			}
+		}
+	}
+}

@@ -129,7 +129,7 @@ export const DesignationRole: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='drawer-blue-bg-full'>
 				<ListRole
-					titleHead={t('Designations')}
+					titleHead={t('designations')}
 					listHeadCol2={t('numberUser')}
 					selectedItemList={selectedDesignationOptions || []}
 					defaultOkrFormDetails={defaultOkrFormDetails}

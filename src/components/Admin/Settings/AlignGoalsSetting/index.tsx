@@ -27,11 +27,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		setTabSelected,
 		tabSelected,
 		goalFormOpen,
-		setGoalFormOpen,
-		handleGoalFormOpen,
 		goalCycleOpen,
 		setGoalCycleOpen,
-		handleGoalCycleOpen,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();

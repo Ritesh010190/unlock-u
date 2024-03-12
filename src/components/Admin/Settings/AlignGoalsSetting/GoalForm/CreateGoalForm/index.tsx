@@ -38,7 +38,6 @@ import {
 	setHighlightGoalFormId,
 } from '../../../../../../action/adminSettings';
 import { useSnackbar } from 'notistack';
-import { GoalCycleIcon } from '../../../../../../config/svg/MyGoalSvg';
 
 export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const { setGoalFormOpen, setTabSelected, refObject } = props;
