@@ -11,7 +11,7 @@ import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
-import { goalCycleList, addGoalCycle, setPaginationData } from '../../../../action/adminSettings';
+import { addGoalCycle, setPaginationData, setHighlightGoalCycleId } from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
@@ -78,108 +78,14 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 	const [pageIndex, setPageIndex] = useState<any>(1);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
-	const [goalCycleSortingOrder, setGoalCycleSortingOrder] = useState<string>('asc');
-	const [goalCycleSortingColumn, setGoalCycleSortingColumn] = useState<string>('');
+
 	const [goalCycleSearchValue, setGoalCycleSearchValue] = useState<string>('');
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
-	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
-	const [totalGoalCycle, setTotalGoalCycle] = useState(0);
-	const [highlightGoalCycleRecordId, setHighlightGoalCycleRecordId] = useState<any>(null);
-
-	const { paginationData } = useSelector((state: any) => state?.adminSettingReducer);
-
-	useEffect(() => {
-		if (tabSelected === 0) {
-			handleClickGoalCycle();
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [tabSelected]);
-
-	useEffect(() => {
-		if (
-			goalCycleListData &&
-			goalCycleListData?.records &&
-			goalCycleListData?.records?.length &&
-			highlightGoalCycleRecordId
-		) {
-			setTimeout(() => {
-				setHighlightGoalCycleRecordId(null);
-			}, 10000);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [goalCycleListData, highlightGoalCycleRecordId]);
+	const { paginationData, highlightGoalCycleId } = useSelector((state: any) => state?.adminSettingReducer);
 
 	// ==============================================================================
 	//                Goal Cycle List Start
 	// ===============================================================================
-
-	const handleClickGoalCycle = () => {
-		//setLoader(true);
-		setPageIndex(1);
-		getGoalCycleList({
-			pageIndex: 1,
-			sortingText: goalCycleSortingColumn,
-			order: goalCycleSortingOrder,
-			finder: goalCycleSearchTextArray,
-			pageSize: pageSize,
-		});
-	};
-
-	const getGoalCycleList = async (requestPayload: any) => {
-		try {
-			setLoader(true);
-			const response: any = await dispatch(goalCycleList(requestPayload));
-			if (response) {
-				!goalCycleListData && setGoalCycleListData({ records: [], paggingInfo: {} });
-				if (response && response.data && response.data.status === 200) {
-					const { entity } = response.data;
-					if (entity) {
-						const { records } = entity || {};
-						if (records && records.length) {
-							const updatedData = { records: records };
-							setGoalCycleListData(updatedData);
-							setTotalGoalCycle(entity && entity.totalRecords);
-
-							let responseData = { ...entity };
-							delete responseData.records;
-							dispatch(setPaginationData(responseData));
-						} else {
-							setGoalCycleListData({ records: [] });
-						}
-					} else {
-						setGoalCycleListData({ records: [] });
-					}
-					setLoader(false);
-				} else {
-					setLoader(false);
-					setGoalCycleListData({ records: [] });
-				}
-			}
-		} catch (e) {
-			setLoader(false);
-			console.error(e);
-		}
-	};
-
-	const sortCycleList = (e: any, column: any) => {
-		let newSortOrder = 'desc';
-		if (column === goalCycleSortingColumn) {
-			setGoalCycleSortingOrder(goalCycleSortingOrder === 'asc' ? 'desc' : 'asc');
-			newSortOrder = goalCycleSortingOrder === 'asc' ? 'desc' : 'asc';
-		} else {
-			setGoalCycleSortingOrder('desc');
-		}
-		setLoader(true);
-		getGoalCycleList({
-			pageIndex: 1,
-			sortingText: column,
-			order: newSortOrder,
-			finder: goalCycleSearchTextArray,
-			pageSize: pageSize,
-		});
-
-		setGoalCycleSortingColumn(column);
-	};
 
 	const handleGoalCycleChange = (e: any) => {
 		setGoalCycleSearchValue(e.target.value);
@@ -198,53 +104,28 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		setPageIndex(1);
 		setGoalCycleSearchTextArray(value);
 		setLoader(true);
-		getGoalCycleList({
-			pageIndex: 1,
-			sortingText: '',
-			order: '',
-			finder: value,
-			pageSize: pageSize,
-		});
 	};
 
 	const clearGoalCycleSearch = () => {
 		setPageIndex(1);
 		setGoalCycleSearchTextArray('');
-		setLoader(true);
-		getGoalCycleList({
-			pageIndex: 1,
-			sortingText: '',
-			order: '',
-			finder: '',
-			pageSize: pageSize,
-		});
 	};
 
 	const handleGoalCycleChangePage = (event: any, newPage: number) => {
 		newPage = newPage + 1;
 		setPageIndex(newPage);
-		setLoader(true);
-		getGoalCycleList({
-			pageIndex: newPage,
-			sortingText: goalCycleSortingColumn,
-			order: goalCycleSortingOrder,
-			finder: goalCycleSearchTextArray,
-			pageSize: pageSize,
-		});
 	};
 
 	const handleGoalCycleChangeRowsPerPage = async (event: any) => {
 		const pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
-		setLoader(true);
-		getGoalCycleList({
-			pageIndex: 1,
-			sortingText: goalCycleSortingColumn,
-			order: goalCycleSortingOrder,
-			finder: goalCycleSearchTextArray,
-			pageSize: pageSize,
-		});
+	};
+
+	const resetSearchAndPagination = () => {
+		setPageSize(Enums.TEN);
+		setPageIndex(1);
+		setGoalCycleSearchTextArray('');
 	};
 
 	// ==============================================================================
@@ -263,11 +144,11 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	};
 
 	const goalCycleBackButtonClick = () => {
+		resetSearchAndPagination();
 		setGoalCycleOpen(false);
 		setGoalCycleData(goalCycleObj);
 		setGoalCycleFormType('Add');
 		setTabSelected(0);
-
 		setGoalCycleNameError(staticErrorObj);
 		setGoalCycleTimeframeError(staticErrorObj);
 		setGoalCycleDurationError(staticErrorObj);
@@ -379,8 +260,9 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		setLoader(false);
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
-				const { messageList, isSuccess } = response.data;
+				const { messageList, isSuccess, entity } = response.data;
 				if (isSuccess) {
+					dispatch(setHighlightGoalCycleId(entity));
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
 					enqueueSnackbar(
@@ -400,16 +282,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					);
 					//setLoader(true);
 					setPageIndex(1);
-					setGoalCycleFormType('Add');
 					goalCycleBackButtonClick();
-					setHighlightGoalCycleRecordId(response?.data?.entity);
-					getGoalCycleList({
-						pageIndex: 1,
-						sortingText: goalCycleSortingColumn,
-						order: goalCycleSortingOrder,
-						finder: goalCycleSearchTextArray,
-						pageSize: pageSize,
-					});
 				} else {
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
@@ -429,11 +302,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-	const resetSearchAndPagination = () => {
-		setPageSize(Enums.TEN);
-		setPageIndex(0);
-		setGoalCycleSearchTextArray('');
-	};
+
 	// ==============================================================================
 	//                Goal Cycle Create/Update End
 	// ===============================================================================
@@ -489,99 +358,86 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
-								{tabSelected === 0 && totalGoalCycle ? (
-									<>
-										{paginationData && paginationData.totalRecords && (
-											<Box>
-												<TablePagination
-													component='div'
-													className='user-list-pagination'
-													count={paginationData.totalRecords}
-													page={pageIndex > 1 ? pageIndex - 1 : 0}
-													onPageChange={handleGoalCycleChangePage}
-													rowsPerPage={pageSize}
-													onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
-													SelectProps={{
-														MenuProps: {
-															PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-														},
-													}}
-												/>
-											</Box>
-										)}
-										<Box className='user-search'>
-											<TextField
-												className='search-text-field'
-												id='user-src-field'
-												placeholder={t('cycleSearchPlaceHolder')}
-												fullWidth
-												value={goalCycleSearchValue}
-												onChange={(e) => handleGoalCycleChange(e)}
-												onKeyDown={(e) => goalCycleSearchClicked(e)}
-												InputProps={{
-													startAdornment: (
-														<InputAdornment position='start'>
-															<SearchIcon />
-														</InputAdornment>
-													),
-												}}
-											/>
-											{goalCycleSearchTextArray && (
-												<Box className='user-search-chip'>
-													<List>
-														<ListItem>
-															{goalCycleSearchTextArray.length > 20 ? (
-																<Tooltip title={goalCycleSearchTextArray} arrow>
-																	<Chip
-																		label={goalCycleSearchTextArray.substring(0, 20) + '...'}
-																		onDelete={clearGoalCycleSearch}
-																		deleteIcon={
-																			<span>
-																				<CrossIcon />
-																			</span>
-																		}
-																	/>
-																</Tooltip>
-															) : (
-																<Chip
-																	label={goalCycleSearchTextArray}
-																	onDelete={clearGoalCycleSearch}
-																	deleteIcon={
-																		<span>
-																			<CrossIcon />
-																		</span>
-																	}
-																/>
-															)}
-														</ListItem>
-													</List>
-												</Box>
-											)}
-										</Box>
-									</>
-								) : (
-									<></>
+								{paginationData && paginationData.totalRecords && (
+									<Box>
+										<TablePagination
+											component='div'
+											className='user-list-pagination'
+											count={paginationData.totalRecords}
+											page={pageIndex > 1 ? pageIndex - 1 : 0}
+											onPageChange={handleGoalCycleChangePage}
+											rowsPerPage={pageSize}
+											onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
+											SelectProps={{
+												MenuProps: {
+													PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+												},
+											}}
+										/>
+									</Box>
 								)}
+								<Box className='user-search'>
+									<TextField
+										className='search-text-field'
+										id='user-src-field'
+										placeholder={t('cycleSearchPlaceHolder')}
+										fullWidth
+										value={goalCycleSearchValue}
+										onChange={(e) => handleGoalCycleChange(e)}
+										onKeyDown={(e) => goalCycleSearchClicked(e)}
+										InputProps={{
+											startAdornment: (
+												<InputAdornment position='start'>
+													<SearchIcon />
+												</InputAdornment>
+											),
+										}}
+									/>
+									{goalCycleSearchTextArray && (
+										<Box className='user-search-chip'>
+											<List>
+												<ListItem>
+													{goalCycleSearchTextArray.length > 20 ? (
+														<Tooltip title={goalCycleSearchTextArray} arrow>
+															<Chip
+																label={goalCycleSearchTextArray.substring(0, 20) + '...'}
+																onDelete={clearGoalCycleSearch}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														</Tooltip>
+													) : (
+														<Chip
+															label={goalCycleSearchTextArray}
+															onDelete={clearGoalCycleSearch}
+															deleteIcon={
+																<span>
+																	<CrossIcon />
+																</span>
+															}
+														/>
+													)}
+												</ListItem>
+											</List>
+										</Box>
+									)}
+								</Box>
 							</Box>
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<GoalCyclesList
 								{...props}
-								goalCycleListData={goalCycleListData}
-								sortCycleList={sortCycleList}
-								goalCycleSortingColumn={goalCycleSortingColumn}
-								goalCycleSortingOrder={goalCycleSortingOrder}
-								totalGoalCycle={totalGoalCycle}
 								goalCycleSearchTextArray={goalCycleSearchTextArray}
-								clearGoalCycleSearch={clearGoalCycleSearch}
 								pageIndex={pageIndex}
 								pageSize={pageSize}
-								handleGoalCycleChangePage={handleGoalCycleChangePage}
-								handleGoalCycleChangeRowsPerPage={handleGoalCycleChangeRowsPerPage}
-								handleGoalCycleChange={handleGoalCycleChange}
-								goalCycleSearchClicked={goalCycleSearchClicked}
-								goalCycleSearchValue={goalCycleSearchValue}
-								highlightGoalCycleRecordId={highlightGoalCycleRecordId}
+								setLoader={setLoader}
+								setPaginationData={setPaginationData}
+								highlightGoalCycleId={highlightGoalCycleId}
+								setHighlightGoalCycleId={setHighlightGoalCycleId}
+								setPageIndex={setPageIndex}
 							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>
