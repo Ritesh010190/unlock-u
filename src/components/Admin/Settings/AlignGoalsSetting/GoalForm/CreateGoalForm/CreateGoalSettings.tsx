@@ -177,7 +177,7 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 					)}
-					<Box className='response-action'>
+					{goalItem?.questionType === 2 && (<Box className='response-action'>
 						<Box className='col'>
 							<Grid component='label' container>
 								<FormControlLabel
@@ -198,7 +198,7 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 								<Grid item>{t('isQuesMandatory')}</Grid>*/}
 							</Grid>
 						</Box>
-					</Box>
+					</Box>)}
 				</Box>
 			</Box>
 		</>

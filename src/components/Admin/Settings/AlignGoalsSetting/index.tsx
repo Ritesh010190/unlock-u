@@ -11,13 +11,19 @@ import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
-import { goalCycleList, addGoalCycle, setPaginationData } from '../../../../action/adminSettings';
+import {
+	goalCycleList,
+	addGoalCycle,
+	setPaginationData,
+	exportGoalFormListReport,
+} from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
-import { SearchIcon } from '../../../../config/svg/CommonSvg';
+import { DownloadIcon, SearchIcon } from '../../../../config/svg/CommonSvg';
 import { CrossIcon } from '../../../../config/svg/CommonSvgIcon';
 import AlertDialog from '../../../Common/Dialog';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -441,6 +447,26 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const handleGoalFormAction = (record: any, isEdit = false, type: string) => {
 		setGoalFormOpen({ open: true, data: record });
 	};
+	const handleExportGoalFormReport = async () => {
+		try {
+			const response: any = await dispatch(exportGoalFormListReport(''));
+			if (response) {
+				const defaultName = 'goalFormList.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	return (
 		<>
 			{loader && (
@@ -489,61 +515,50 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
-									<>
-										{paginationData && paginationData.totalRecords && (
-											<Box>
-												<TablePagination
-													component='div'
-													className='user-list-pagination'
-													count={paginationData.totalRecords}
-													page={pageIndex > 1 ? pageIndex - 1 : 0}
-													onPageChange={handleGoalCycleChangePage}
-													rowsPerPage={pageSize}
-													onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
-													SelectProps={{
-														MenuProps: {
-															PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-														},
-													}}
-												/>
-											</Box>
-										)}
-										<Box className='user-search'>
-											<TextField
-												className='search-text-field'
-												id='user-src-field'
-												placeholder={t('cycleSearchPlaceHolder')}
-												fullWidth
-												value={goalCycleSearchValue}
-												onChange={(e) => handleGoalCycleChange(e)}
-												onKeyDown={(e) => goalCycleSearchClicked(e)}
-												InputProps={{
-													startAdornment: (
-														<InputAdornment position='start'>
-															<SearchIcon />
-														</InputAdornment>
-													),
+								<>
+									{paginationData && paginationData.totalRecords && (
+										<Box>
+											<TablePagination
+												component='div'
+												className='user-list-pagination'
+												count={paginationData.totalRecords}
+												page={pageIndex > 1 ? pageIndex - 1 : 0}
+												onPageChange={handleGoalCycleChangePage}
+												rowsPerPage={pageSize}
+												onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
+												SelectProps={{
+													MenuProps: {
+														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+													},
 												}}
 											/>
-											{goalCycleSearchTextArray && (
-												<Box className='user-search-chip'>
-													<List>
-														<ListItem>
-															{goalCycleSearchTextArray.length > 20 ? (
-																<Tooltip title={goalCycleSearchTextArray} arrow>
-																	<Chip
-																		label={goalCycleSearchTextArray.substring(0, 20) + '...'}
-																		onDelete={clearGoalCycleSearch}
-																		deleteIcon={
-																			<span>
-																				<CrossIcon />
-																			</span>
-																		}
-																	/>
-																</Tooltip>
-															) : (
+										</Box>
+									)}
+									<Box className='user-search'>
+										<TextField
+											className='search-text-field'
+											id='user-src-field'
+											placeholder={t('cycleSearchPlaceHolder')}
+											fullWidth
+											value={goalCycleSearchValue}
+											onChange={(e) => handleGoalCycleChange(e)}
+											onKeyDown={(e) => goalCycleSearchClicked(e)}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														<SearchIcon />
+													</InputAdornment>
+												),
+											}}
+										/>
+										{goalCycleSearchTextArray && (
+											<Box className='user-search-chip'>
+												<List>
+													<ListItem>
+														{goalCycleSearchTextArray.length > 20 ? (
+															<Tooltip title={goalCycleSearchTextArray} arrow>
 																<Chip
-																	label={goalCycleSearchTextArray}
+																	label={goalCycleSearchTextArray.substring(0, 20) + '...'}
 																	onDelete={clearGoalCycleSearch}
 																	deleteIcon={
 																		<span>
@@ -551,14 +566,34 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 																		</span>
 																	}
 																/>
-															)}
-														</ListItem>
-													</List>
-												</Box>
-											)}
+															</Tooltip>
+														) : (
+															<Chip
+																label={goalCycleSearchTextArray}
+																onDelete={clearGoalCycleSearch}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														)}
+													</ListItem>
+												</List>
+											</Box>
+										)}
+									</Box>
+									{tabSelected === 1 && paginationData.totalRecords > 0 && (
+										<Box className='default-okr-list-head-right'>
+											<OKRButton
+												className='btn-circle-white download-btn'
+												icon={<DownloadIcon />}
+												title={t('Download Goal forms details')}
+												handleClick={handleExportGoalFormReport}
+											></OKRButton>
 										</Box>
-									</>
-								
+									)}
+								</>
 							</Box>
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
