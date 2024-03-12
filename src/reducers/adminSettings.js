@@ -10,6 +10,9 @@ import {
 	MANAGE_SCALE_LIST_FAILED,
 	MANAGE_SCALE_LIST_SUCCESS,
 	HIGHLIGHT_GOAL_FORM_ID,
+	ALIGN_GOAL_PAGINATION_DATA,
+	HIGHLIGHT_GOAL_CYCLE_ID,
+	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -24,6 +27,8 @@ const INITIAL_STATE = {
 	manageScaleListResponse: null,
 	manageScaleListError: null,
 	highlightGoalFormId: null,
+	paginationData: null,
+	highlightGoalCycleId: null,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -86,11 +91,25 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				manageScaleListResponse: [],
 				manageScaleListError: action.payload,
 			};
-
 		case HIGHLIGHT_GOAL_FORM_ID:
 			return {
 				...state,
 				highlightGoalFormId: action.payload || null,
+			};
+		case ALIGN_GOAL_PAGINATION_DATA:
+			return {
+				...state,
+				paginationData: action.payload || {},
+			};
+		case HIGHLIGHT_GOAL_CYCLE_ID:
+			return {
+				...state,
+				highlightGoalCycleId: action.payload || null,
+			};
+		case ALIGN_GOAL_CYCLE_PAGINATION_DATA:
+			return {
+				...state,
+				paginationData: action.payload || {},
 			};
 		default:
 			return state;
