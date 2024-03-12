@@ -2000,5 +2000,7 @@
 	"timeframeExtension":"Timeframe Extension",
 	"cycleSearchPlaceHolder":"Search by cycle name",
 	"totalCategories":"Total categories",
-	"totalGoals":"Total goals"
+	"totalGoals":"Total goals",
+	"bulkGoalRoleUpdateLabel":"Bulk Goal Role Update",
+	"bulkGoalRoleUpdateHeading": "to change existing user goal role in bulk."
 }

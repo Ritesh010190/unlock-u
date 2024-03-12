@@ -47,6 +47,7 @@ import {
 	MANAGE_SCALE_LIST_SUCCESS,
 	MANAGE_SCALE_LIST_FAILED,
 	HIGHLIGHT_GOAL_FORM_ID,
+	ALIGN_GOAL_PAGINATION_DATA,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -346,5 +347,10 @@ export const getPerformanceGoalResponseType = (payload) => {
 
 export const setHighlightGoalFormId = (payload) => ({
 	type: HIGHLIGHT_GOAL_FORM_ID,
+	payload,
+});
+
+export const setPaginationData = (payload) => ({
+	type: ALIGN_GOAL_PAGINATION_DATA,
 	payload,
 });
