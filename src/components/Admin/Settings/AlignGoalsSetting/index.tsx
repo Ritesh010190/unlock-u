@@ -11,13 +11,14 @@ import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
-import { addGoalCycle, setPaginationData, setHighlightGoalCycleId } from '../../../../action/adminSettings';
+import { addGoalCycle, setPaginationData, setHighlightGoalCycleId, exportGoalFormListReport } from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
-import { SearchIcon } from '../../../../config/svg/CommonSvg';
+import { DownloadIcon, SearchIcon } from '../../../../config/svg/CommonSvg';
 import { CrossIcon } from '../../../../config/svg/CommonSvgIcon';
 import AlertDialog from '../../../Common/Dialog';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -310,6 +311,26 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const handleGoalFormAction = (record: any, isEdit = false, type: string) => {
 		setGoalFormOpen({ open: true, data: record });
 	};
+	const handleExportGoalFormReport = async () => {
+		try {
+			const response: any = await dispatch(exportGoalFormListReport(''));
+			if (response) {
+				const defaultName = 'goalFormList.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	return (
 		<>
 			{loader && (
@@ -426,6 +447,16 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											</Box>
 										)}
 									</Box>
+									{tabSelected === 1 && paginationData.totalRecords > 0 && (
+										<Box className='default-okr-list-head-right'>
+											<OKRButton
+												className='btn-circle-white download-btn'
+												icon={<DownloadIcon />}
+												title={t('Download Goal forms details')}
+												handleClick={handleExportGoalFormReport}
+											></OKRButton>
+										</Box>
+									)}
 								</>
 							</Box>
 						</Box>
