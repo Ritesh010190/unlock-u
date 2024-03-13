@@ -432,7 +432,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const validateForm = () => {
+	const validateForm = (isDraft = false) => {
 		const updatedGoalFormData = { ...goalFormData };
 		const { performanceGoalFormCategoryRequest } = updatedGoalFormData || {};
 		let copyPerformanceGoalFormCategoryRequest =
@@ -445,38 +445,42 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 			updatedGoalFormData.isNameError = true;
 			updatedGoalFormData.nameErrorMessage = 'Please enter Goal Form name';
 		}
-		copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
-			totalSum += parseInt(item.weightage);
-			if (item.name.trim() === '') {
-				item.isCategoryNameError = true;
-				item.categoryNameErrorMessage = 'Please enter Category name';
-			}
-			let goalSum = 0;
-			item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
-				goalSum += parseInt(goalItem.weightage);
-				if (goalItem.name.trim() === '') {
-					goalItem.isGoalQuestionNameError = true;
-					goalItem.sectionQuestionNameErrorMessage = 'Please enter Goal name';
+		if (!isDraft) {
+			copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
+				totalSum += parseInt(item.weightage);
+				if (item.name.trim() === '') {
+					isError = true;
+					item.isCategoryNameError = true;
+					item.categoryNameErrorMessage = 'Please enter Category name';
 				}
-				return goalItem;
-			});
-			if (goalSum !== 100) {
-				isError = true;
+				let goalSum = 0;
 				item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
-					goalItem.isWeightageError = true;
-					goalItem.isWeightageErrorMessage = 'Goal Weightage sum should be 100';
+					goalSum += parseInt(goalItem.weightage);
+					if (goalItem.name.trim() === '') {
+						isError = true;
+						goalItem.isGoalQuestionNameError = true;
+						goalItem.sectionQuestionNameErrorMessage = 'Please enter Goal name';
+					}
 					return goalItem;
 				});
-			}
-			return item;
-		});
-		if (totalSum !== 100) {
-			isError = true;
-			copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
-				item.isWeightageError = true;
-				item.isWeightageErrorMessage = 'Category Weightage sum should be 100';
+				if (goalSum !== 100) {
+					isError = true;
+					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
+						goalItem.isWeightageError = true;
+						goalItem.isWeightageErrorMessage = 'Goal Weightage sum should be 100';
+						return goalItem;
+					});
+				}
 				return item;
 			});
+			if (totalSum !== 100) {
+				isError = true;
+				copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
+					item.isWeightageError = true;
+					item.isWeightageErrorMessage = 'Category Weightage sum should be 100';
+					return item;
+				});
+			}
 		}
 		setGoalFormData({
 			...updatedGoalFormData,
@@ -488,14 +492,12 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const handleSave = (saveAsDraft = false) => {
 		let goalFormCopy = { ...goalFormData };
 		goalFormCopy.status = saveAsDraft ? 1 : 2;
-		if (validateForm()) {
+		if (validateForm(saveAsDraft)) {
 			saveForm(goalFormCopy);
 		}
 	};
 	const saveForm = async (goalData: any) => {
 		let response: any = await dispatch(getPerformanceGoalForm(goalData));
-		setGoalFormOpen({ open: false, data: {} });
-		setTabSelected(1);
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
 				const { messageList, isSuccess, entity } = response.data;

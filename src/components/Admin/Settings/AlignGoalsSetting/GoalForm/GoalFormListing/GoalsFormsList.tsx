@@ -123,7 +123,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 					details: record,
 				});
 			} else if (type === 'Clone') {
-				handleGoalFormAction(record, true, type);
+				handleGoalFormAction({ ...record, name: 'Cloned ' + record?.name }, true, type);
 			} else if (type === 'Edit') {
 				handleGoalFormAction(record, true, type);
 			} else if (type === 'View') {
@@ -289,7 +289,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 										<Typography>{record?.name || ''}</Typography>
 									)}
 									{
-										/*<Box className='goal-forms-list-actions'>
+										<Box className='goal-forms-list-actions'>
 											<OKRButton
 												handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Clone')}
 												icon={<CloneIcon />}
@@ -313,7 +313,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 												icon={<DeleteIcon />}
 												title={t('delete')}
 											/>
-										</Box>*/
+										</Box>
 									}
 								</ListItem>
 								<ListItem className='goal-forms-col2'>

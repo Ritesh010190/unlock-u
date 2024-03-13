@@ -1659,6 +1659,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								finalRatingTotalError={finalRatingTotalError}
 								handleFinalPublishDateTo={handleFinalPublishDateTo}
 								scoreVisibilityDuration={scoreVisibilityDuration}
+								setPerformanceVisibility={setPerformanceVisibility}
+								performanceVisibility={performanceVisibility}
 							/>
 							<Box className='setting-box-error'>
 								{isPerformanceInputStreamError() ? (
