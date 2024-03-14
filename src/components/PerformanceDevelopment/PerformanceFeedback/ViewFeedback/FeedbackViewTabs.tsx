@@ -61,6 +61,7 @@ export const FeedbackViewTabs = (props: any) => {
 					(feedbackDetails?.feedbackStatusId === Enums.TWO ||
 						feedbackDetails?.feedbackStatusId === Enums.FOUR ||
 						feedbackDetails?.feedbackStatusId === Enums.FIVE) &&
+						feedbackDetails.isFeedbackEditRights &&
 					feedbackDetails?.timeframeStartDate &&
 					feedbackDetails?.timeframeEndDate ? (
 						<Tab
