@@ -2,6 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { AssignUsersTab, AssignUsersTabPanel } from './AssignUsersTab';
+import { GoalCycleAssignUsersList } from '../GoalCycle/GoalCycleAssignUsersList';
 
 export const AssignUsers: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -32,7 +33,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className=''>
 				<AssignUsersTabPanel value={selectedAssignUsersTab} index={0}>
-					<>Name</>
+					<GoalCycleAssignUsersList />
 				</AssignUsersTabPanel>
 				<AssignUsersTabPanel value={selectedAssignUsersTab} index={1}>
 					<>Goal Roles</>

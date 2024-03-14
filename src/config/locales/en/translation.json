@@ -2004,5 +2004,8 @@
 	"bulkGoalRoleUpdateHeading": "to change existing user goal role in bulk.",
 	"byName":"By name",
 	"byGoalRole":"By goal role",
-	"byDateOfJoining":"By date of joining"
+	"byDateOfJoining":"By date of joining",
+	"addedUsers":"Added users",
+	"goleRole":"Gole role",
+	"doj":"DOJ"
 }
