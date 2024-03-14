@@ -132,6 +132,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 			const { entityList } = resp?.data || {};
 			let list = entityList && entityList?.length ? [...entityList] : [];
 			if (list && list.length > 0) {
+				list = list.filter((item: any) => item.isEnabled);
 				setFeedbackTypesOptions(list);
 				if (feedbackFormDetails?.feedbackType?.feedbackTypeId) {
 					getCategories(feedbackFormDetails.feedbackType.feedbackTypeId);
