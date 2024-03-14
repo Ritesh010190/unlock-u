@@ -179,7 +179,7 @@ export const ViewFeedback = (props: any) => {
 							feedbackDetails?.feedbackStatusId === Enums.FOUR ||
 							feedbackDetails?.feedbackStatusId === Enums.FIVE) &&
 						feedbackDetails?.timeframeStartDate &&
-						feedbackDetails?.timeframeEndDate ? (
+						feedbackDetails?.timeframeEndDate && feedbackDetails?.isFeedbackEditRights ? (
 							<>
 								{/* Changed this for Unsave popup */}
 								<Typography variant='body2' onClick={(e: any) => handleResolveClick(e)}>

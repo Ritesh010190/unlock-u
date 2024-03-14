@@ -44,7 +44,7 @@ export const FeedbackTypeDropdown: React.FC<any> = (props: any) => {
 													handleSelection(item);
 												}}
 											>
-												<ListItemText>{item.isEnabled ? item.name : ''}</ListItemText>
+												<ListItemText>{item.name}</ListItemText>
 											</ListItem>
 										))}
 									</List>

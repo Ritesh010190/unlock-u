@@ -100,7 +100,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			if (openCreatePipForm?.feedbackFormEditDetails?.feedbackTypeResponse?.isCategoryRequired) {
 				setIsCategoryVisible(true);
 				if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse) {
-					setIsTimeFrameVisible(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeVisible);
+					setIsTimeFrameVisible(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.timeframeType !== 3);
+
 					setIsTimeFrameRequired(
 						openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeRequired
 					);
