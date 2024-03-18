@@ -216,6 +216,7 @@ export const styles = StyleSheet.create({
 	},
 	meeting_agenda_wrap: {
 		maxWidth: '100%',
+		color: '#292929!important',
 	},
 	meeting_tasks_inner_wrap: {
 		maxWidth: '100%',
@@ -228,7 +229,7 @@ export const styles = StyleSheet.create({
 	not_agenda: {
 		fontSize: 11,
 		fontWeight: 400,
-		color: '#292929',
+		color: '#292929!important',
 	},
 	meeting_col2: {
 		paddingTop: 0,
