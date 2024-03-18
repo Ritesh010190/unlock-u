@@ -1889,7 +1889,7 @@
 	"noRecordPip":"No records match the selected criteria. You may want to try any other criteria to view data.",
 	"pipNoTitleAdded": "(No title added)",
 	"pipNoTimeframeSet":"(No timeline set)",
-	"areaOfConcern":"Area of concern",
+	"areaOfConcern":"Areas of concern",
 	"areaOfConcernPlaceholder":"In what areas of performance has the team member not met the expectation and what are the root causes of the issues?",
 	"writeFinalComment":"Write a final comment",
 	"role&PermissionLabel": "Roles & Permissions",
@@ -2002,5 +2002,7 @@
 	"totalCategories":"Total categories",
 	"totalGoals":"Total goals",
 	"bulkGoalRoleUpdateLabel":"Bulk Goal Role Update",
-	"bulkGoalRoleUpdateHeading": "to change existing user goal role in bulk."
+	"bulkGoalRoleUpdateHeading": "to change existing user goal role in bulk.",
+	"noLinkMentioned":"No Link Mentioned",
+	"meetingLinkLabel":"Meeting link"
 }
