@@ -33,7 +33,8 @@ import { NumberFormatComponent } from '../../../../../Common/NumberFormat';
 import { useDispatch } from 'react-redux';
 import {
 	getManageScaleListWIthReduxState,
-	getPerformanceGoalForm,
+	postPerformanceGoalForm,
+	putPerformanceGoalForm,
 	getPerformanceGoalResponseType,
 	setHighlightGoalFormId,
 } from '../../../../../../action/adminSettings';
@@ -76,7 +77,10 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const [responseTypeList, setResponseTypeList] = useState<any[]>([]);
 
 	useEffect(() => {
+		//if (!(goalFormOpen && goalFormOpen.data && Object.keys(goalFormOpen.data).length > 0)) {
+		//	console.log('KKR');
 		getResponseTypeList();
+		//}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -84,12 +88,42 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		if (goalFormOpen && goalFormOpen.data && Object.keys(goalFormOpen.data).length > 0) {
 			let goalFormDataCopy: any = {
 				...goalFormData,
-				isCategoryWeightage: goalFormOpen.data.isCategoryWeightage,
-				isQuestionWeightage: goalFormOpen.data.isQuestionWeightage,
-				name: goalFormOpen.data.name,
-				performanceGoalFormId: goalFormOpen.data.performanceGoalFormId,
-				performanceGoalFormCategoryRequest: goalFormOpen.data.performanceGoalFormCategoryResponse,
+				performanceGoalFormCategoryRequest: [],
 			};
+			if (goalFormOpen.type === 'Clone') {
+				goalFormDataCopy = {
+					...goalFormDataCopy,
+					name: goalFormOpen.data.name,
+					isCategoryWeightage: goalFormOpen.data.isCategoryWeightage,
+					isQuestionWeightage: goalFormOpen.data.isQuestionWeightage,
+					performanceGoalFormCategoryRequest: [],
+				};
+				goalFormOpen.data.performanceGoalFormCategoryRequest.map((catItem: any, catIndex: number) => {
+					let goalsList: any[] = [];
+					catItem.performanceGoalFormDetailRequest.map((goalItem: any) => {
+						goalsList.push({
+							name: goalItem.name,
+							description: goalItem.description,
+							weightage: goalItem.weightage,
+							questionType: goalItem.questionType,
+							isMandatory: goalItem.isMandatory,
+							sequence: goalItem.sequence,
+						});
+					});
+					goalFormDataCopy.performanceGoalFormCategoryRequest.push({
+						name: catItem.name,
+						description: catItem.description,
+						weightage: catItem.weightage,
+						sequence: catItem.sequence,
+						performanceGoalFormDetailRequest: goalsList,
+					});
+				});
+			} else {
+				goalFormDataCopy = {
+					...goalFormData,
+					...goalFormOpen.data,
+				};
+			}
 			setGoalFormData(goalFormDataCopy);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -464,7 +498,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					}
 					return goalItem;
 				});
-				if (goalSum !== 100) {
+				if (updatedGoalFormData.isQuestionWeightage && goalSum !== 100) {
 					isError = true;
 					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
 						goalItem.isWeightageError = true;
@@ -474,7 +508,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				}
 				return item;
 			});
-			if (totalSum !== 100) {
+			if (updatedGoalFormData.isCategoryWeightage && totalSum !== 100) {
 				isError = true;
 				copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
 					item.isWeightageError = true;
@@ -498,7 +532,12 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 	};
 	const saveForm = async (goalData: any) => {
-		let response: any = await dispatch(getPerformanceGoalForm(goalData));
+		let response: any = null;
+		if (goalData.performanceGoalFormId) {
+			response = await dispatch(putPerformanceGoalForm(goalData));
+		} else {
+			response = await dispatch(postPerformanceGoalForm(goalData));
+		}
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
 				const { messageList, isSuccess, entity } = response.data;
