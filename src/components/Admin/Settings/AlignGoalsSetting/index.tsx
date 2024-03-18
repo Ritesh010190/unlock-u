@@ -309,7 +309,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	// ===============================================================================
 
 	const handleGoalFormAction = (record: any, isEdit = false, type: string) => {
-		setGoalFormOpen({ open: true, data: record });
+		setGoalFormOpen({ open: true, data: record, type });
 	};
 	const handleExportGoalFormReport = async () => {
 		try {
