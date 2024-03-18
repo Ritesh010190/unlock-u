@@ -429,4 +429,18 @@ export const styles = StyleSheet.create({
 	nature_of_meeting: {
 		paddingBottom: 20,
 	},
+	meeting_link: {
+		paddingBottom: 20,
+	},
+	meeting_link_content: {
+		color: '#0664b1',
+		fontSize: 11,
+		fontWeight: 400,
+		paddingRight: 5,
+	},
+	not_link_text: {
+		fontSize: 11,
+		fontWeight: 400,
+		color: '#292929',
+	},
 });
