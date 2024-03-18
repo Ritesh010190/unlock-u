@@ -577,7 +577,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			}
 
 			if (!updatedPipFormDetails?.areasOfConcern || updatedPipFormDetails?.areasOfConcern?.trim() === '') {
-				updatedPipFormDetails.areasOfConcernError = 'Area of concern is required';
+				updatedPipFormDetails.areasOfConcernError = 'Areas of concern is required';
 				if (!scrollToPosition) {
 					scrollToPosition = 5;
 				}
