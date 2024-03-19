@@ -102,31 +102,33 @@ export function MeetingDetailPdf(props) {
 							</View>
 						</View>
 						<View style={styles.meeting_section}>
-							<View style={styles.meeting_content_head}>
-								<View style={styles.meeting_col2}>
-									<View style={styles.profile_details}>
-										{Boolean(data?.loggedInEmployee?.imagePath) && data?.loggedInEmployee?.imagePath.trim() !== '' ? (
-											<Image style={styles.user_image} source={getSource(data?.loggedInEmployee?.imagePath, 1)} />
-										) : (
-											<View style={styles.user_initial}>
-												<Text style={styles.user_initial_name}>
-													{getUserName({
-														fullName: data?.loggedInEmployee?.employeeName,
-														firstName: '',
-														lastName: '',
-													})}
-												</Text>
+							{Boolean(!data?.isInitiatorOnly) && (
+								<View style={styles.meeting_content_head}>
+									<View style={styles.meeting_col2}>
+										<View style={styles.profile_details}>
+											{Boolean(data?.loggedInEmployee?.imagePath) && data?.loggedInEmployee?.imagePath.trim() !== '' ? (
+												<Image style={styles.user_image} source={getSource(data?.loggedInEmployee?.imagePath, 1)} />
+											) : (
+												<View style={styles.user_initial}>
+													<Text style={styles.user_initial_name}>
+														{getUserName({
+															fullName: data?.loggedInEmployee?.employeeName,
+															firstName: '',
+															lastName: '',
+														})}
+													</Text>
+												</View>
+											)}
+											<View style={styles.profile_info}>
+												<Text style={styles.user_name}>{data?.loggedInEmployee?.employeeName}</Text>
 											</View>
-										)}
-										<View style={styles.profile_info}>
-											<Text style={styles.user_name}>{data?.loggedInEmployee?.employeeName}</Text>
-										</View>
-										<View style={styles.profile_owner}>
-											<Text style={styles.profile_owner_name}>{t('mySelfTab')}</Text>
+											<View style={styles.profile_owner}>
+												<Text style={styles.profile_owner_name}>{t('mySelfTab')}</Text>
+											</View>
 										</View>
 									</View>
 								</View>
-							</View>
+							)}
 							<View style={styles.meeting_content}>
 								<View style={styles.meeting_col2}>
 									{data?.loggedInEmployeeTasks.length <= 0 &&
