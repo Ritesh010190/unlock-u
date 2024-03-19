@@ -27,7 +27,7 @@ import { ErrorIcon, ReportingToIcon, TitleIcon } from '../../../config/svg/formE
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { AddLinkIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
+import { AddLinkIcon } from '../../../config/svg/CommonSvg';
 import { NatureMeetingOptions } from '../../../config/constant';
 
 export const RequestOneOnOneForm = (props: any) => {
@@ -388,9 +388,7 @@ export const RequestOneOnOneForm = (props: any) => {
 							/>
 						</Box>
 						<Box className='drawer-input-field'>
-							<FormLabel>
-								{t('natureOfMeeting')}
-							</FormLabel>
+							<FormLabel>{t('natureOfMeeting')}</FormLabel>
 							<RadioGroup
 								row
 								aria-label='cycleDuration'
@@ -454,7 +452,7 @@ export const RequestOneOnOneForm = (props: any) => {
 									className='helperText-bottom'
 									label={
 										<>
-											<MeetingLinkIcon />
+											<AddLinkIcon />
 											{t('meetingLink')}
 										</>
 									}

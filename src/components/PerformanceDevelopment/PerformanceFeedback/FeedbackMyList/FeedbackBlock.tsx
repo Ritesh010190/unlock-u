@@ -216,7 +216,11 @@ export const FeedbackBlock = (props: any) => {
 										</Box>
 									</Box>
 									<Box className='pip-card-footer'>
-										<Typography variant='body2' className='font-weight-normal'>
+										<Typography
+											variant='body2'
+											className='font-weight-normal'
+											onClick={(event: any) => handlePIPItemClick(event, item)}
+										>
 											{t('reviewersLabel')}
 										</Typography>
 										<Box className='pip-card-footer-content'>

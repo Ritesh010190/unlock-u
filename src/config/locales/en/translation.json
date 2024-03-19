@@ -1967,5 +1967,9 @@
 	"meetingsNotesToBeTaken":"Meeting notes to be taken by",
 	"timeframeExtension":"Timeframe Extension",
 	"noLinkMentioned":"No Link Mentioned",
-	"meetingLinkLabel":"Meeting link"
+	"meetingLinkLabel":"Meeting link",
+	"noFeedbackLinked":"No feedback linked",
+	"noAssociatedFeedback":"No associated feedback to this",
+	"noAttachmentsUploaded":"No attachments uploaded",
+	"editPlanToUploadAttachments":"Edit plan to upload attachments"
 }
