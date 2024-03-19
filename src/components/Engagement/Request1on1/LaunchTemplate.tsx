@@ -156,7 +156,7 @@ export const LaunchTemplate = (props: any) => {
 	}, [formDetails]);
 
 	useEffect(() => {
-	console.log(openLaunchForm.details.isReciver,openLaunchForm.details)
+		console.log(openLaunchForm.details.isReciver, openLaunchForm.details);
 		if (openLaunchForm && openLaunchForm?.open && openLaunchForm?.details) {
 			const { notesDetails, tasksDetails, isTaskAddUpdated } = openLaunchForm?.details || {};
 			const { myNotes, otherNotes } = notesDetails || {};
@@ -172,9 +172,9 @@ export const LaunchTemplate = (props: any) => {
 						privateNoteId: oneToOnePrivateNotesData?.noteId || 0,
 						oneToOnePrivateNotes: oneToOnePrivateNotesData?.description || '',
 				  };
-				  if(openLaunchForm.details.isReciver && okrMasterData?.oneToOneSettingResponse?.meetingNotesTakenBy === 1){
-                      setSelect1on1Tab(2)
-				  }
+			if (openLaunchForm.details.isReciver && okrMasterData?.oneToOneSettingResponse?.meetingNotesTakenBy === 1) {
+				setSelect1on1Tab(2);
+			}
 			if (
 				openLaunchForm?.details &&
 				openLaunchForm?.details.natureOfMeeting !== null &&
@@ -282,6 +282,7 @@ export const LaunchTemplate = (props: any) => {
 		let remarkText = formDetails?.oneToOneRemark.trim();
 		let isValid: boolean = true;
 		if (
+			!openLaunchForm?.details?.isReciver &&
 			oneToOneSettings?.isOneToOneAgendaRequired &&
 			(!remarkText ||
 				remarkText.trim() === '' ||
@@ -293,6 +294,8 @@ export const LaunchTemplate = (props: any) => {
 				helperText: 'Please enter Agenda',
 				type: 'oneToOneAgenda',
 			});
+			setCollapse(true);
+			window.scrollTo(0, 0);
 			isValid = false;
 		}
 		if (!(!formDetails?.meetingLink || (formDetails?.meetingLink && urlPatternValidation(formDetails?.meetingLink)))) {
@@ -1438,6 +1441,7 @@ export const LaunchTemplate = (props: any) => {
 						label={
 							<Fragment>
 								<TitleIcon /> {t('titleLabel')}
+								<i style={{ color: 'red' }}>*</i>
 							</Fragment>
 						}
 						placeholder={t('addTitle')}
@@ -1614,10 +1618,16 @@ export const LaunchTemplate = (props: any) => {
 						<Box className='helperText-bottom'>
 							<OKRButton
 								className={`btn-toggle ${collapse ? 'btn-collapsed' : ''}`}
-								text={t('agendaLabel')}
+								text={
+									<>
+										{t('agendaLabel')}
+										{oneToOneSettings?.isOneToOneAgendaRequired && <i style={{ color: 'red' }}>*</i>}
+									</>
+								}
 								icon={<RightArrowIcon />}
 								handleClick={() => handleToggle('AgendaToggle')}
 							/>
+
 							<Collapse in={collapse} className='toggle-wrap-field editor-five-line'>
 								<CkEditor
 									{...props}
@@ -1649,68 +1659,70 @@ export const LaunchTemplate = (props: any) => {
 					)}
 				</Box>
 				<Box className='launch-template-row'>
-				{okrMasterData?.oneToOneSettingResponse?.meetingNotesTakenBy === 2 &&<Box className='user-head'>
-						<Tabs
-							className='okr-tab-button okr-tab-white-button'
-							value={select1on1Tab}
-							onChange={handleTabChange}
-							aria-label='User Tabs'
-						>
-							<Tab
-								label={
-									<>
-										<Box className='user-info v-center'>
-											<Box className='user-img'>
-												{Boolean(userDetail?.imagePath) ? (
-													<Avatar
-														className='avatar-default'
-														alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
-														src={userDetail?.imagePath}
-													/>
-												) : (
-													<Avatar>{getUserName(userDetail)}</Avatar>
-												)}
+					{okrMasterData?.oneToOneSettingResponse?.meetingNotesTakenBy === 2 && (
+						<Box className='user-head'>
+							<Tabs
+								className='okr-tab-button okr-tab-white-button'
+								value={select1on1Tab}
+								onChange={handleTabChange}
+								aria-label='User Tabs'
+							>
+								<Tab
+									label={
+										<>
+											<Box className='user-info v-center'>
+												<Box className='user-img'>
+													{Boolean(userDetail?.imagePath) ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
+															src={userDetail?.imagePath}
+														/>
+													) : (
+														<Avatar>{getUserName(userDetail)}</Avatar>
+													)}
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h6'>
+														{userDetail?.firstName || ''} {userDetail?.lastName || ''}
+													</Typography>
+												</Box>
+												<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
 											</Box>
-											<Box className='user-info-details'>
-												<Typography variant='h6'>
-													{userDetail?.firstName || ''} {userDetail?.lastName || ''}
-												</Typography>
+										</>
+									}
+									value={Enums.ONE}
+									{...a11yProps(Enums.ONE)}
+								/>
+								<Tab
+									label={
+										<>
+											<Box className='user-info v-center'>
+												<Box className='user-img'>
+													{Boolean(openLaunchForm?.details?.imagePath) ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
+															src={openLaunchForm?.details.imagePath}
+														/>
+													) : (
+														<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
+													)}
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h6'>
+														{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
+													</Typography>
+												</Box>
 											</Box>
-											<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-										</Box>
-									</>
-								}
-								value={Enums.ONE}
-								{...a11yProps(Enums.ONE)}
-							/>
-							<Tab
-								label={
-									<>
-										<Box className='user-info v-center'>
-											<Box className='user-img'>
-												{Boolean(openLaunchForm?.details?.imagePath) ? (
-													<Avatar
-														className='avatar-default'
-														alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
-														src={openLaunchForm?.details.imagePath}
-													/>
-												) : (
-													<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
-												)}
-											</Box>
-											<Box className='user-info-details'>
-												<Typography variant='h6'>
-													{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
-												</Typography>
-											</Box>
-										</Box>
-									</>
-								}
-								value={Enums.TWO}
-								{...a11yProps(Enums.TWO)}
-							/>
-						</Tabs>
-					</Box>}
+										</>
+									}
+									value={Enums.TWO}
+									{...a11yProps(Enums.TWO)}
+								/>
+							</Tabs>
+						</Box>
+					)}
 					<Box className='user-tab-wrapper user-content'>
 						{select1on1Tab === Enums.ONE && (
 							<Box className='user-tab-content '>
