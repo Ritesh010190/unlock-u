@@ -160,13 +160,24 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							value: data.performanceGoalFormId,
 						};
 					});
+				setEmptyRecords({ ...emptyRecords, performanceGoalFormId: false });
 				setGoalFormOptions(optionsList);
 			} else {
+				setEmptyRecords({ ...emptyRecords, performanceGoalFormId: true });
 				setGoalFormOptions([]);
 			}
 		}
 	};
 
+	const searchPerformanceGoalForm = async (value: string) => {
+		await getGoalFormListDetails({
+			finder: value,
+			pageIndex: Enums.ONE,
+			sortingText: 'name',
+			order: 'asc',
+			pageSize: Enums.MAX_USER_SIZE,
+		});
+	};
 	/**
 	 * Designation on change funtion to initiate throttle call
 	 * @param e event
@@ -265,22 +276,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			} else {
 				setEmptyRecords({ ...emptyRecords, reportingTo: true });
 				setReportingToOptions([]);
-			}
-		}
-	};
-
-	const searchPerformanceGoalForm = async (value: string) => {
-		if (value.length >= 3) {
-			await getGoalFormListDetails({
-				finder: value,
-				pageIndex: 1,
-				sortingText: 'name',
-				order: 'asc',
-				pageSize: 99999,
-			});
-			setEmptyRecords({ ...emptyRecords, performanceGoalFormId: false });
-			if (goalFormOptions.length <= 0) {
-				setEmptyRecords({ ...emptyRecords, performanceGoalFormId: true });
 			}
 		}
 	};
@@ -1050,15 +1045,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											onSelectOption={(value: any) => {
 												setUserFieldData(userDataFields.performanceGoalFormId, value);
 											}}
-											customFilter={(option: any, searchText: any) => {
-												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-													return true;
-												}
-											}}
+											customFilter={() => {}}
 											placeHolder={t('goalFormPlaceholder')}
 											noOptionsMessage={<NoSearchRecord />}
 											showNoOptions={emptyRecords.performanceGoalFormId === true}
-											fetchAsyncData={false}
+											fetchAsyncData={true}
 											isSingleSelection={false}
 											performSearch={searchPerformanceGoalForm}
 											closeMenuOnSelect={true}
