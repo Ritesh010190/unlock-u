@@ -1045,13 +1045,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											onSelectOption={(value: any) => {
 												setUserFieldData(userDataFields.performanceGoalFormId, value);
 											}}
-											customFilter={(option: any, searchText: any) => {
-												return true;
-											}}
+											customFilter={() => {}}
 											placeHolder={t('goalFormPlaceholder')}
 											noOptionsMessage={<NoSearchRecord />}
 											showNoOptions={emptyRecords.performanceGoalFormId === true}
-											fetchAsyncData={false}
+											fetchAsyncData={true}
 											isSingleSelection={false}
 											performSearch={searchPerformanceGoalForm}
 											closeMenuOnSelect={true}
