@@ -3,17 +3,13 @@ import { Box, FormControlLabel, FormLabel, Link, Switch, TextField, Typography }
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../../config/svg/GlobalSvg';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkr.scss';
-import { CalendarIcon, TickIcon, WeightageIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, DummyIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../../Common/OKRButton';
-import { CancelIcon } from '../../../../../../config/svg/Action';
-import { GoalCycleAssignUsers } from '../GoalCycleAssignUsers';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
-import { formatDate, getRemainingCharacter } from '../../../../../../config/utils';
-import moment from 'moment';
-import { useSnackbar } from 'notistack';
+import { getRemainingCharacter } from '../../../../../../config/utils';
 import { Enums } from '../../../../../../config/enums';
-import { GoalCycleIcon } from '../../../../../../config/svg/MyGoalSvg';
+import { AssignUsers } from '../../AssignUsers';
 
 export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const {
@@ -69,7 +65,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 									value={goalCycleData?.name || ''}
 									label={
 										<>
-											<GoalCycleIcon /> {t('nameLabel')}
+											<DummyIcon /> {t('nameLabel')}
 											<i style={{ color: 'red' }}>*</i>
 										</>
 									}
@@ -215,8 +211,8 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 					</Box>
-					{/* <GoalCycleAssignUsers /> */}
 				</Box>
+				<AssignUsers />
 				<Box className='create-goal-cycle-actions'>
 					<OKRButton
 						className='btn-link'

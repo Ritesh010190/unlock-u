@@ -197,3 +197,60 @@
 		}
 	}
 }
+/*Assign users CSS*/
+.assign-users-card {
+	.assign-users-header {
+		padding-bottom: 20px;
+	}
+	.assign-users-tab-section {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.okr-tab-button {
+			min-height: 34px !important;
+			.MuiTab-root {
+				text-transform: capitalize !important;
+			}
+		}
+	}
+}
+/*Assigned users list*/
+.assigned-users-list-area {
+	padding: 20px 0;
+	.title-head {
+		.MuiTypography-h6 {
+			text-transform: uppercase;
+		}
+	}
+	.assigned-users-listing {
+		.okr-list-panel-head,
+		.assigned-users-list-content {
+			ul {
+				li {
+					height: 30px;
+					margin: 10px 0;
+					&.assigned-user-col1 {
+						width: 27%;
+						padding-left: 5px;
+					}
+
+					&.assigned-user-col2 {
+						width: 33%;
+					}
+					&.assigned-user-col3 {
+						width: 27.5%;
+					}
+					&.assigned-user-col4 {
+						width: 12.5%;
+					}
+				}
+			}
+		}
+		.assigned-users-list-content {
+			ul {
+				@include flex;
+				@include align-items(center);
+			}
+		}
+	}
+}

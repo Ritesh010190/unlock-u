@@ -11,7 +11,12 @@ import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
-import { addGoalCycle, setPaginationData, setHighlightGoalCycleId, exportGoalFormListReport } from '../../../../action/adminSettings';
+import {
+	addGoalCycle,
+	setPaginationData,
+	setHighlightGoalCycleId,
+	exportGoalFormListReport,
+} from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
@@ -29,10 +34,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		tabSelected,
 		goalFormOpen,
 		setGoalFormOpen,
-		handleGoalFormOpen,
 		goalCycleOpen,
 		setGoalCycleOpen,
-		handleGoalCycleOpen,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
