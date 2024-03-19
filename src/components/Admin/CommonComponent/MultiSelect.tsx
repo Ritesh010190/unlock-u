@@ -267,10 +267,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 		[]
 	);
 	const _handleSearch = async (value: string, allReviewersListVal: any) => {
-		if (value.trim() !== '') {
-			setSearchText(value);
-			performInternalSearch(value, 1, paggingInfo.pageSize, false, allReviewersListVal);
-		}
+		setSearchText(value);
+		performInternalSearch(value, 1, paggingInfo.pageSize, false, allReviewersListVal);
 	};
 
 	const updateSelection = (selectedVal: any, actionMeta: any) => {

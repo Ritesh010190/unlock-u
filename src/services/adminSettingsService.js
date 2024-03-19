@@ -69,6 +69,7 @@ export const goalFormListAPI = (data) => postRequest(`${GET_GOALS_FORM}`, data);
 export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`, data);
 export const addGoalCycleAPI = (data) => postRequest(`${ADD_GOALS_CYCLE}`, data);
 export const getPerformanceGoalTabCountAPI = (data) => getRequest(PERFORMANCE_GOAL_TAB_COUNT, data);
-export const getPerformanceGoalFormAPI = (data) => postRequest(`${PERFORMACE_GOAL_FORM}`, data);
+export const savePerformanceGoalFormAPI = (data) => postRequest(`${PERFORMACE_GOAL_FORM}`, data);
+export const updatePerformanceGoalFormAPI = (data) => putRequest(`${PERFORMACE_GOAL_FORM}`, data);
 export const getPerformanceGoalResponseTypeAPI = (data) => getRequest(PERFORMACE_RESPONSE_TYPE, data);
 export const exportGoalFormAPI = (data) => downloadXLSFile(`${GOAL_FORM_DOWNLOAD}${data}`, data);

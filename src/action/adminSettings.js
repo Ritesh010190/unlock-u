@@ -32,9 +32,10 @@ import {
 	goalCycleListAPI,
 	addGoalCycleAPI,
 	getPerformanceGoalTabCountAPI,
-	getPerformanceGoalFormAPI,
+	savePerformanceGoalFormAPI,
 	getPerformanceGoalResponseTypeAPI,
-	exportGoalFormAPI
+	exportGoalFormAPI,
+	updatePerformanceGoalFormAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -336,9 +337,15 @@ export const getPerformanceGoalTabCount = (data) => {
 	};
 };
 
-export const getPerformanceGoalForm = (payload) => {
+export const postPerformanceGoalForm = (payload) => {
 	return () => {
-		return getPerformanceGoalFormAPI(payload);
+		return savePerformanceGoalFormAPI(payload);
+	};
+};
+
+export const putPerformanceGoalForm = (payload) => {
+	return () => {
+		return updatePerformanceGoalFormAPI(payload);
 	};
 };
 

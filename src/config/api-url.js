@@ -77,8 +77,8 @@ export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
 export const VALIDATE_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
-export const VALIDATE_BULK_GOAL_ROLE = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
-export const UPLOAD_BULK_GOAL_ROLE = `${OkrUserManagement}/users/bulkEditEmails`;
+export const VALIDATE_BULK_GOAL_ROLE = `${OkrUserManagement}/users/bulkRoleFormMappingValidate`;
+export const UPLOAD_BULK_GOAL_ROLE = `${OkrUserManagement}/users/bulkRoleFormMapping`;
 
 export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
 export const GET_GOALS_FORM = `${UserManagement}/PerformanceGoalForm/List`;
