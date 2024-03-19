@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter } from '../../action/common';
+import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter, deleteLetterInformation, sendLetterEmail } from '../../action/common';
 import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
 import moment from 'moment';
@@ -29,21 +29,53 @@ const LetterTable = () => {
 
   const [employees, setEmployees] = useState<employee[]>([]);
 
-  const handleLetterGenerate = async () => {
+  const handleLetterGenerate = async (letterInformationId: any, templateName: any) => {
     try {
       let response: any = {};
       let data = {
-        templateId: 1,
+        templateId: letterInformationId,
         columnDataMappingId: 0
       };
       response = await dispatch(getGeneratedLetter(data));
       if (response.status === Enums.STATUS_SUCCESS) {
-        console.log(response.date);
+        console.log(response);
       }
     } catch (error) {
       console.error('Failed to fetch data for template ID:', error);
     }
 
+  };
+
+  const handleSendLetterEmail = async (letterInformationId: any, templateName: any) => {
+    try {
+      let response: any = {};
+      let data = {
+        columnDataMappingId: 0,
+        letterInformationId: letterInformationId,
+        templateId: 0
+      };
+      response = await dispatch(sendLetterEmail(data));
+      if (response.status === Enums.STATUS_SUCCESS) {
+        console.log(response);
+      }
+    } catch (error) {
+      console.error('Error delete :', error);
+    }
+  };
+
+  const handleDeleteLetterInformation = async (letterInformationId: any, templateName: any) => {
+    try {
+      let response: any = {};
+      let data = {
+        columnDataMappingId: 0
+      };
+      response = await dispatch(deleteLetterInformation(data));
+      if (response.status === Enums.STATUS_SUCCESS) {
+        console.log(response);
+      }
+    } catch (error) {
+      console.error('Error delete :', error);
+    }
   };
 
   const handlePreviewLetter = async (letterInformationId: any, templateName: any) => {
@@ -81,9 +113,9 @@ const LetterTable = () => {
           action: (
             <Box className="cell-wrap">
               <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.letterInformationId, emp.templateName)} />
-              <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate()} />
-              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} />
-              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} />
+              <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateName)} />
+              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={emp.isLetterGenerated ? undefined : () => handleSendLetterEmail(emp.letterInformationId, emp.templateName)} />
+              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={emp.isLetterGenerated ? undefined : () => handleDeleteLetterInformation(emp.letterInformationId, emp.templateName)} />
             </Box>
           )
         }));

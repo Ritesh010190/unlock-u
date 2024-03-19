@@ -526,6 +526,8 @@ export const UPLOAD_TEMPLATE_DATA = `${TemplateController}/TemplateController/Up
 export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenrateLetter`;
 export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewLetter`;
 export const GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS = `${TemplateController}/TemplateController/GetUploadedLetterInformationByParameters`;
+export const DELETE_LETTER_INFORMATION = `${TemplateController}/TemplateController/DeleteLetterInformation`;
+export const SEND_LETTER_EMAIL = `${TemplateController}/TemplateController/SendLetterEmail`;
 
 /*
  * User Snapshot API Endpoints

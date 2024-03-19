@@ -36,6 +36,8 @@ import {
 	getGeneratedLetterAPI,
 	getUploadedLetterInformationByParametersAPI,
 	getPreviewLetterAPI,
+	deleteLetterInformationAPI,
+	sendLetterEmailAPI
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -557,6 +559,18 @@ export const getUploadedLetterInformationByParameters = (data) => {
 export const getPreviewLetter = (data) => {
 	return () => {
 		return getPreviewLetterAPI(data);
+	};
+};
+
+export const deleteLetterInformation = (data) => {
+	return () => {
+		return deleteLetterInformationAPI(data);
+	};
+};
+
+export const sendLetterEmail = (data) => {
+	return () => {
+		return sendLetterEmailAPI(data);
 	};
 };
 
