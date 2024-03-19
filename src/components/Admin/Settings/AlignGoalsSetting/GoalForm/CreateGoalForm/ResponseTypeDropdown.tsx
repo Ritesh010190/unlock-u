@@ -22,7 +22,7 @@ export const ResponseTypeDropdown: React.FC<any> = (props: any) => {
 			setSelectedValue(optionsList[0]);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedVal]);
+	}, [selectedVal, optionsList]);
 
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
