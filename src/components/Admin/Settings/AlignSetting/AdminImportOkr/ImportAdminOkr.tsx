@@ -106,7 +106,13 @@ export const ImportAdminOkr: React.FC<any> = (props) => {
 	};
 
 	const exportToExcel = () => {
-		exportFromJSON({ data: errorLogMessage, fileName: 'error_report', exportType: 'csv' });
+		const updatedErrorLogMessage = errorLogMessage.map((item: any) => {
+			return {
+				'Record Row & Name': item.key, // Replace 'key' with 'Record Row & Name'
+				'Error Description': item.value, // Replace 'value' with 'Error Description'
+			};
+		});
+		exportFromJSON({ data: updatedErrorLogMessage, fileName: 'error_report', exportType: 'csv' });
 	};
 
 	const removeFile = () => {

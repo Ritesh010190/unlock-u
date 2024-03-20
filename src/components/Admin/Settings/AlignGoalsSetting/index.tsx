@@ -366,6 +366,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					saveGoalCycleAsDraft={saveGoalCycleAsDraft}
 					saveGoalCycleAsSubmit={saveGoalCycleAsSubmit}
 					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
+					setLoader={setLoader}
 				/>
 			) : (
 				<Box className='align-settings'>

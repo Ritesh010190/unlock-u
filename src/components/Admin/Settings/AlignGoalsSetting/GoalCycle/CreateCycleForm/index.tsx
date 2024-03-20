@@ -31,9 +31,11 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 		saveGoalCycleAsDraft,
 		saveGoalCycleAsSubmit,
 		setIsGoalCycleFormEdited,
+		setLoader,
 	} = props;
 	const { t } = useTranslation();
 
+	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
 	return (
 		<>
 			<Box className='create-cycle-form'>
@@ -212,7 +214,13 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<AssignUsers />
+				<AssignUsers
+					{...props}
+					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
+					selectedUsersOptions={selectedUsersOptions}
+					setSelectedUsersOptions={setSelectedUsersOptions}
+					setLoader={setLoader}
+				/>
 				<Box className='create-goal-cycle-actions'>
 					<OKRButton
 						className='btn-link'

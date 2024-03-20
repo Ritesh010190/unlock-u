@@ -2000,14 +2000,16 @@
 	"cycleSearchPlaceHolder":"Search by name",
 	"totalCategories":"Total categories",
 	"totalGoals":"Total goals",
-	"bulkGoalRoleUpdateLabel":"Bulk Goal Role Update",
-	"bulkGoalRoleUpdateHeading": "to change existing user goal role in bulk.",
+	"bulkGoalFormUpdateLabel":"Bulk Goal Form Update",
+	"bulkGoalFormUpdateHeading": "to change existing user goal form in bulk.",
 	"byName":"By name",
-	"byGoalRole":"By goal role",
+	"byGoalForm":"By goal form",
 	"byDateOfJoining":"By date of joining",
-	"addedUsers":"Added users",
-	"goleRole":"Gole role",
+	"addedUsers":"Users Added to Assign",
+	"goalForm":"Goal form",
 	"doj":"DOJ",
 	"noLinkMentioned":"No Link Mentioned",
-	"meetingLinkLabel":"Meeting link"
+	"meetingLinkLabel":"Meeting link",
+	"erroredRecords":"Errored records",
+	"erroredRecordsNote":"These users cannot be added to the cycle as there are errors. Download file for more details."
 }

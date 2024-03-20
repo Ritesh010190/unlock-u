@@ -1,153 +1,374 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Typography, List, ListItem, Avatar, FormControlLabel, Checkbox, Chip } from '@material-ui/core';
+import {
+	Box,
+	Typography,
+	List,
+	ListItem,
+	Avatar,
+	FormControlLabel,
+	Checkbox,
+	Chip,
+	Tooltip,
+	TextField,
+	InputAdornment,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { DeleteIcon } from '../../../../../config/svg/CommonSvg';
-import { SortingIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, SearchIcon } from '../../../../../config/svg/CommonSvg';
+import { CrossIcon, SortingIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../../../config/svg/formElementIcons';
 import { Enums } from '../../../../../config/enums';
 import { useSelector } from 'react-redux';
+import { AnimatedIcon } from '../../../CommonComponent/AnimatedIcon';
+import { getFullName, getMonthDateYear, getUserName } from '../../../../../config/utils';
+import NouserImg from '../../../../../images/search-no-colleagues.svg';
 
 export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
+	const { selectedUsersOptions } = props;
 	const { t } = useTranslation();
+
+	const [localUserList, setLocalUserList] = useState<any>([]);
+	const [searchValue, setSearchValue] = useState('');
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [checkedUser, setCheckedUser] = useState<any>([]);
+	const [checkedAll, setCheckedAll] = useState(false);
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+
+	useEffect(() => {
+		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
+		resetCheckState();
+	}, [selectedUsersOptions]);
+
+	// ===================================================
+	const resetCheckState = () => {
+		setCheckedAll(false);
+		setCheckedUser([]);
+	};
+	const clearSearch = () => {
+		setSearchTextArray('');
+		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
+		resetCheckState();
+	};
+	const handleSearchClicked = (e: any) => {
+		setSearchValue(e.target.value);
+	};
+	const searchClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			const { value } = e?.target || {};
+			if (value && value.trim() !== '') {
+				setSearchTextArray(value);
+				let updatedRoleList = selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : [];
+				updatedRoleList = updatedRoleList?.filter(
+					(rec: any) => rec?.label && rec?.label?.toLowerCase().includes(value.toLowerCase())
+				);
+				setLocalUserList(updatedRoleList);
+				resetCheckState();
+			}
+			setSearchValue('');
+		}
+	};
+	// =====================================================
+
+	const handleAllChecked = (e: any) => {
+		if (e.target.checked) {
+			setCheckedAll(true);
+			//======= filter Already selected userId
+			const newUserList = localUserList.filter((user: any) => {
+				if (typeof checkedUser.find((item: any) => item.value === user.value) === 'undefined') {
+					return true;
+				} else {
+					return false;
+				}
+			});
+			//====== get all userId in the page
+			let newList = newUserList.map(
+				(user: any) =>
+					typeof checkedUser.find((item: any) => item.value === user.value) === 'undefined' && {
+						...user,
+					}
+			);
+			setCheckedUser(newList.concat(checkedUser) || []);
+		} else {
+			setCheckedAll(false);
+
+			const filterUnselected = checkedUser.filter((chkUser: any) => {
+				if (typeof localUserList.find((item: any) => item.value === chkUser.value) === 'undefined') {
+					return true;
+				} else {
+					return false;
+				}
+			});
+			setCheckedUser(filterUnselected);
+		}
+	};
+	const getSelectedUserLength = () => {
+		const selectedUserCount = localUserList.filter((chkUser: any) => {
+			if (typeof checkedUser.find((item: any) => item.value === chkUser.value) === 'undefined') {
+				return false;
+			} else {
+				return true;
+			}
+		});
+		return selectedUserCount.length;
+	};
+	const onUserSelect = (e: any, rec: any, index: number) => {
+		const { checked } = e.target;
+		if (checked) {
+			const isExist = checkedUser.find((chkUser: any) => rec?.value === chkUser?.value);
+			if (!isExist) {
+				setCheckedUser([...checkedUser, rec]);
+			}
+		} else {
+			const filteredList = checkedUser.filter((chkUser: any) => rec?.value !== chkUser?.value);
+			setCheckedUser([...filteredList]);
+		}
+	};
+
+	const sortUserList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingColumn) {
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setSortOrder('desc');
+		}
+		let updatedEmpList = sortArrayByKey(localUserList, column, newSortOrder);
+		updatedEmpList = dataPerPage(updatedEmpList, 1, Enums.MAX_USER_SIZE);
+		setSortingColumn(column);
+		setLocalUserList(updatedEmpList);
+		resetCheckState();
+	};
+	const sortArrayByKey = (arrayList: any, keyName: string, sortingType: string) => {
+		arrayList.sort(function (a: any, b: any) {
+			const keyA = a[keyName];
+			const keyB = b[keyName];
+			if (sortingType === 'asc') {
+				if (keyA < keyB) return -1;
+				if (keyA > keyB) return 1;
+			} else if (sortingType === 'desc') {
+				if (keyA > keyB) return -1;
+				if (keyA < keyB) return 1;
+			}
+			return 0;
+		});
+
+		return arrayList;
+	};
+	const dataPerPage = (arrayList: any, currPage: any, pageSizeValue: any) => {
+		const startIndex = currPage - 1;
+		const updatedList = arrayList.slice(startIndex * pageSizeValue, pageSizeValue * currPage);
+
+		return updatedList;
+	};
+
+	const handleSelectedUserDeletion = (
+		event: any, // button event
+		item: any, // array for single or bulk
+		indexVal: number, // item index for single item
+		deleteType: string // single bulk
+	) => {
+		// setModalProps({
+		// 	open: true,
+		// 	message: '',
+		// 	module: 'confirmation',
+		// 	details: {
+		// 		headingText: t('assignRoleDelete'),
+		// 		subHeading: ' ',
+		// 		matchString: Enums.DELETE_TEXT,
+		// 		item,
+		// 		indexVal,
+		// 		deleteType: 'ROLE',
+		// 	},
+		// });
+	};
 
 	return (
 		<>
 			<Box className='assigned-users-list-area'>
-				<Box className='title-head'>
-					<Typography variant='h6'>{t('addedUsers')}(266)</Typography>
-				</Box>
-				<Box className='assigned-users-listing'>
-					<Box className='okr-list-panel-head'>
-						<List component='ul' disablePadding>
-							<ListItem className='assigned-user-col1'>
-								<FormControlLabel
-									control={
-										<Checkbox
-											// checked={checkedAll}
-											// onChange={(e) => handleAllChecked(e)}
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-											indeterminateIcon={<UnCheckedIcon />}
-											// indeterminate={
-											// 	checkedUser &&
-											// 	checkedUser.length > 0 &&
-											// 	getSelectedUserLength() > 0 &&
-											// 	localRoleList.length > getSelectedUserLength()
-											// }
-										/>
-									}
-									label=''
-								/>
-								<Typography variant='body2' className={`sort-title sort-title asc`} id='sort-name'>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>
-											{t('nameLabel')} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='assigned-user-col2'>
-								<Typography variant='body2' className={`sort-title asc`}>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{t('emailLabel')} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='assigned-user-col3'>
-								<Typography variant='body2' className={`sort-title asc`}>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{t('goleRole')} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='assigned-user-col4'>
-								<Typography variant='body2' className={`sort-title asc`}>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{t('doj')} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-						</List>
-					</Box>
-					<Box className='assigned-users-list-content'>
-						<List component='ul' disablePadding>
-							<ListItem className='assigned-user-col1'>
-								<FormControlLabel
-									control={
-										<Checkbox
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-											indeterminateIcon={<UnCheckedIcon />}
-										/>
-									}
-									label=''
-								/>
-								<Box className='user-info v-center'>
-									<Box className='user-img'>
-										<Avatar className='avatar-default'>PK</Avatar>
-									</Box>
+				{searchTextArray || (localUserList && localUserList?.length) ? (
+					<Box className='title-head'>
+						<Typography variant='h6'>
+							{t('addedUsers')} ({localUserList && localUserList?.length ? localUserList?.length : 0})
+						</Typography>
+						<Box className='user-search'>
+							<TextField
+								className='search-text-field'
+								id='user-src-field'
+								placeholder={t('searchText')}
+								fullWidth
+								value={searchValue}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											<SearchIcon />
+										</InputAdornment>
+									),
+								}}
+								onChange={(e) => handleSearchClicked(e)}
+								onKeyDown={(e) => searchClicked(e)}
+							/>
 
-									<Box className='user-info-details'>
-										<Typography variant='body1'>Puja Kumari</Typography>
-									</Box>
+							{searchTextArray && (
+								<Box className='user-search-chip'>
+									<List>
+										<ListItem>
+											{searchTextArray.length > 20 ? (
+												<Tooltip title={searchTextArray} arrow>
+													<Chip
+														label={searchTextArray.substring(0, 20) + '...'}
+														onDelete={clearSearch}
+														deleteIcon={
+															<span>
+																<CrossIcon />
+															</span>
+														}
+													/>
+												</Tooltip>
+											) : (
+												<Chip
+													label={searchTextArray}
+													onDelete={clearSearch}
+													deleteIcon={
+														<span>
+															<CrossIcon />
+														</span>
+													}
+												/>
+											)}
+										</ListItem>
+									</List>
 								</Box>
-							</ListItem>
-							<ListItem className='assigned-user-col2'>
-								<Typography variant='body1'>ben.alexander@example.com</Typography>
-							</ListItem>
-							<ListItem className='assigned-user-col3'>
-								<Typography>Business Analyst</Typography>
-							</ListItem>
-							<ListItem className='assigned-user-col4'>
-								<Typography>Jan 25, 2013</Typography>
-								{/* <OKRButton icon={<DeleteIcon />} className='editIcon' /> */}
-							</ListItem>
-						</List>
+							)}
+						</Box>
 					</Box>
-					<Box className='assigned-users-list-content'>
-						<List component='ul' disablePadding>
-							<ListItem className='assigned-user-col1'>
-								<FormControlLabel
-									control={
-										<Checkbox
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-											indeterminateIcon={<UnCheckedIcon />}
-										/>
-									}
-									label=''
-								/>
-								<Box className='user-info v-center'>
-									<Box className='user-img'>
-										<Avatar className='avatar-default'>PK</Avatar>
-									</Box>
+				) : (
+					<></>
+				)}
+				{localUserList && localUserList?.length ? (
+					<Box className='assigned-users-listing'>
+						<Box className='okr-list-panel-head'>
+							<List component='ul' disablePadding>
+								<ListItem className='assigned-user-col1'>
+									<FormControlLabel
+										control={
+											<Checkbox
+												// checked={checkedAll}
+												// onChange={(e) => handleAllChecked(e)}
+												icon={<BorderCheckboxIcon />}
+												checkedIcon={<CheckedIcon />}
+												indeterminateIcon={<UnCheckedIcon />}
+												// indeterminate={
+												// 	checkedUser &&
+												// 	checkedUser.length > 0 &&
+												// 	getSelectedUserLength() > 0 &&
+												// 	localUserList.length > getSelectedUserLength()
+												// }
+											/>
+										}
+										label=''
+									/>
+									<Typography variant='body2' className={`sort-title sort-title asc`} id='sort-name'>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>
+												{t('nameLabel')} <SortingIcon />
+											</span>
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='assigned-user-col2'>
+									<Typography variant='body2' className={`sort-title asc`}>
+										<span className={`sortable-label `}>
+											<span className='txt-wrap'>
+												{t('emailLabel')} <SortingIcon />
+											</span>
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='assigned-user-col3'>
+									<Typography variant='body2' className={`sort-title asc`}>
+										<span className={`sortable-label `}>
+											<span className='txt-wrap'>
+												{t('goalForm')} <SortingIcon />
+											</span>
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='assigned-user-col4'>
+									<Typography variant='body2' className={`sort-title asc`}>
+										<span className={`sortable-label `}>
+											<span className='txt-wrap'>
+												{t('doj')} <SortingIcon />
+											</span>
+										</span>
+									</Typography>
+								</ListItem>
+							</List>
+						</Box>
+						<Box className='assigned-users-list-content'>
+							{localUserList?.map((item: any, indexVal: number) => {
+								return (
+									<Box
+										className={`users-list-row ${item?.isActive ? '' : 'deleted-user-row'}`}
+										key={`selected_user_role_designation_index_${indexVal}`}
+										id={`selected_user_role_designation_index_${indexVal}`}
+									>
+										<List component='ul' disablePadding>
+											<ListItem className='assigned-user-col1'>
+												<FormControlLabel
+													control={
+														<Checkbox
+															checked={
+																typeof checkedUser.find((user: any) => item.value === user?.value) !== 'undefined'
+															}
+															onChange={(e) => onUserSelect(e, item, indexVal)}
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															indeterminateIcon={<UnCheckedIcon />}
+														/>
+													}
+													label=''
+												/>
+												<Box className='user-info v-center'>
+													<Box className='user-img'>
+														<Avatar className='avatar-default' src={item?.imagePath || ''}>
+															{getUserName({
+																firstName: item?.firstName || '',
+																lastName: item?.lastName || '',
+																fullName: item?.label || '',
+															})}
+														</Avatar>
+													</Box>
 
-									<Box className='user-info-details'>
-										<Typography variant='body1'>Puja Kumari</Typography>
+													<Box className='user-info-details'>
+														<Typography variant='body1'>{getFullName(item)}</Typography>
+													</Box>
+												</Box>
+											</ListItem>
+											<ListItem className='assigned-user-col2'>
+												<Typography variant='body1'> {item?.emailId || ''}</Typography>
+											</ListItem>
+											<ListItem className='assigned-user-col3'>
+												<Typography>{item?.performanceGoalForm || ''}</Typography>
+											</ListItem>
+											<ListItem className='assigned-user-col4'>
+												<Typography>{item?.joiningDate ? getMonthDateYear(item?.joiningDate) : ''}</Typography>
+												<OKRButton
+													icon={<DeleteIcon />}
+													className='editIcon'
+													handleClick={(event) => handleSelectedUserDeletion(event, [{ ...item }], indexVal, 'single')}
+												/>
+											</ListItem>
+										</List>
 									</Box>
-								</Box>
-							</ListItem>
-							<ListItem className='assigned-user-col2'>
-								<Typography variant='body1'>ben.alexander@example.com</Typography>
-							</ListItem>
-							<ListItem className='assigned-user-col3'>
-								<Typography>Business Analyst</Typography>
-							</ListItem>
-							<ListItem className='assigned-user-col4'>
-								<Typography>Jan 25, 2013</Typography>
-								{/* <OKRButton icon={<DeleteIcon />} className='editIcon' /> */}
-							</ListItem>
-						</List>
+								);
+							})}
+						</Box>
 					</Box>
-				</Box>
-				{/* {localRoleList && localRoleList?.length === 0 ? (
+				) : (
+					<></>
+				)}
+				{localUserList && localUserList?.length === 0 ? (
 					<Box className='user-no-record'>
 						<Typography variant='h2'>{t('mainNoRecord')}</Typography>
 						<Typography variant='body1'>{t('subNoRecord')}</Typography>
@@ -155,22 +376,26 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 					</Box>
 				) : (
 					<></>
-				)} */}
-				<Box className='bulk-user-edit-bar'>
-					<Box className='bulk-user-selected'>
-						<Typography variant='body1'>
-							<TickIcon />
-							{t('selectedLabel')}
-						</Typography>
+				)}
+				{checkedUser && checkedUser?.length > 1 ? (
+					<Box className='bulk-user-edit-bar'>
+						<Box className='bulk-user-selected'>
+							<Typography variant='body1'>
+								<TickIcon />
+								{t('selectedLabel')}
+							</Typography>
+						</Box>
+						<Box className='bulk-user-action'>
+							<List component='ul' disablePadding>
+								<ListItem>
+									<OKRButton icon={<DeleteIcon />} title={t('delete')} className='action-btn'></OKRButton>
+								</ListItem>
+							</List>
+						</Box>
 					</Box>
-					<Box className='bulk-user-action'>
-						<List component='ul' disablePadding>
-							<ListItem>
-								<OKRButton icon={<DeleteIcon />} title={t('delete')} className='action-btn'></OKRButton>
-							</ListItem>
-						</List>
-					</Box>
-				</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 		</>
 	);

@@ -55,7 +55,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 					<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
 					<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
 					<Tab label={t('bulkEmailUpdateLabel')} value={2} {...a11yProps(2)} />
-					<Tab label={t('bulkGoalRoleUpdateLabel')} value={3} {...a11yProps(3)} />
+					<Tab label={t('bulkGoalFormUpdateLabel')} value={3} {...a11yProps(3)} />
 				</Tabs>
 			)}
 			<Box className={`drawer-tabs-panel ${selectedAddNewUserTab === 0 ? 'add-user-tab-panel' : ''}`}>
