@@ -974,7 +974,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			}
 			returnFlag = false;
 		}
-		return returnFlag;
+		let visibilityReturnFlag = validateAssessmentDuration(statusType)
+		return returnFlag && visibilityReturnFlag;
 		// if (statusType !== 1 && totalValueCount !== 100) {
 		// 	return false;
 		// }
@@ -1056,8 +1057,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (
 			validateForm(statusType) &&
 			totalValueCount === 100 &&
-			!isAssessmentVisibilitySettingSelected &&
-			validateAssessmentDuration(statusType)
+			!isAssessmentVisibilitySettingSelected 
+			
 		) {
 			setLoader(true);
 			setCycleDurationError(staticErrorObj);
@@ -1658,6 +1659,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								finalRatingTotalError={finalRatingTotalError}
 								handleFinalPublishDateTo={handleFinalPublishDateTo}
 								scoreVisibilityDuration={scoreVisibilityDuration}
+								setPerformanceVisibility={setPerformanceVisibility}
+								performanceVisibility={performanceVisibility}
 							/>
 							<Box className='setting-box-error'>
 								{isPerformanceInputStreamError() ? (

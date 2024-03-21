@@ -1,0 +1,276 @@
+import React, { Fragment, useState, useEffect } from 'react';
+import {
+	Box,
+	Chip,
+	List,
+	ListItem,
+	Typography,
+	Tooltip,
+	Avatar,
+	TextField,
+	TablePagination,
+	InputAdornment,
+} from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { CloneIcon, CrossIcon, EditIcon, SortingIcon, UserAvtarIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../../../../Common/OKRButton';
+import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
+import { AvatarGroup } from '@material-ui/lab';
+import { getFullName, getMonthDateYear } from '../../../../../../config/utils';
+import { NoRecord } from '../../../../CommonComponent/NoRecord';
+import { useDispatch } from 'react-redux';
+import { goalCycleList } from '../../../../../../action/adminSettings';
+
+export const GoalCyclesList: React.FC<any> = (props: any) => {
+	const {
+		goalCycleSearchTextArray,
+		pageIndex,
+		pageSize,
+		setPageIndex,
+		setLoader,
+		setPaginationData,
+		highlightGoalCycleId,
+		setHighlightGoalCycleId,
+	} = props;
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+
+	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
+	const [sortingData, setSortingData] = useState<any>({ column: 'createdOn', order: 'desc' });
+
+	useEffect(() => {
+		getGoalCycleList({
+			finder: goalCycleSearchTextArray,
+			pageIndex: pageIndex,
+			sortingText: sortingData.column,
+			order: sortingData.order,
+			pageSize: pageSize,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalCycleSearchTextArray, pageIndex, pageSize]);
+
+	useEffect(() => {
+		if (goalCycleListData && goalCycleListData?.records && goalCycleListData?.records?.length && highlightGoalCycleId) {
+			setTimeout(() => {
+				dispatch(setHighlightGoalCycleId(null));
+			}, 10000);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalCycleListData, highlightGoalCycleId]);
+
+	const getGoalCycleList = async (requestPayload: any) => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(goalCycleList(requestPayload));
+			if (response) {
+				!goalCycleListData && setGoalCycleListData({ records: [], paggingInfo: {} });
+				if (response && response.data && response.data.status === 200) {
+					const { entity } = response.data;
+					if (entity) {
+						const { records } = entity || {};
+						if (records && records.length) {
+							const updatedData = { records: records };
+							setGoalCycleListData(updatedData);
+
+							let responseData = { ...entity };
+							delete responseData.records;
+							dispatch(setPaginationData(responseData));
+						} else {
+							setGoalCycleListData({ records: [] });
+						}
+					} else {
+						setGoalCycleListData({ records: [] });
+					}
+					setLoader(false);
+				} else {
+					setLoader(false);
+					setGoalCycleListData({ records: [] });
+				}
+			}
+		} catch (e) {
+			setLoader(false);
+			console.error(e);
+		}
+	};
+
+	const sortCycleList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingData.column) {
+			newSortOrder = sortingData.order === 'asc' ? 'desc' : 'asc';
+		}
+		setSortingData({ column: column, order: newSortOrder });
+		getGoalCycleList({
+			finder: goalCycleSearchTextArray,
+			pageIndex: 1,
+			sortingText: column,
+			order: newSortOrder,
+			pageSize: pageSize,
+		});
+	};
+
+	return (
+		<>
+			<Box className='goal-cycles-listing'>
+				{goalCycleListData && goalCycleListData.records && goalCycleListData.records.length > 0 ? (
+					<Box className='okr-list-panel-head'>
+						<List component='ul' disablePadding>
+							<ListItem className='goal-cycles-col1'>
+								<Typography
+									onClick={(e) => sortCycleList(e, 'name')}
+									variant='body2'
+									id={'cycle-name'}
+									className={sortingData.column === 'name' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>
+											{t('nameLabel')} <SortingIcon />
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='goal-cycles-col2'>
+								<Typography
+									onClick={(e) => sortCycleList(e, 'startDate')}
+									variant='body2'
+									id={'start-Date'}
+									className={sortingData.column === 'startDate' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
+								>
+									<span className={`sortable-label `}>
+										<span className='txt-wrap'>
+											{t('timeFrameText')} <SortingIcon />
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='goal-cycles-col3'>
+								<Typography
+									onClick={(e) => sortCycleList(e, 'settingDurationStartDate')}
+									variant='body2'
+									id={'setting-duration-Date'}
+									className={
+										sortingData.column === 'settingDurationStartDate'
+											? `sort-title ${sortingData.order}`
+											: 'sort-title asc'
+									}
+								>
+									<span className={`sortable-label `}>
+										<span className='txt-wrap'>
+											{t('settingDurationLabel')} <SortingIcon />
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='goal-cycles-col4'>
+								<Typography
+									onClick={(e) => sortCycleList(e, 'assigedUsersCount')}
+									variant='body2'
+									id={'assiged-users-count'}
+									className={
+										sortingData.column === 'assigedUsersCount' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+									}
+								>
+									<span className={`sortable-label `}>
+										<span className='txt-wrap'>
+											{t('numberUser')} <SortingIcon />
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='goal-cycles-col5'>
+								<Typography
+									onClick={(e) => sortCycleList(e, 'statusName')}
+									variant='body2'
+									id={'status-name'}
+									className={sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
+								>
+									<span className={`sortable-label `}>
+										<span className='txt-wrap'>
+											{t('statusLabel')} <SortingIcon />
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+						</List>
+					</Box>
+				) : (
+					<></>
+				)}
+				{goalCycleListData && goalCycleListData?.records && goalCycleListData?.records.length > 0 ? (
+					goalCycleListData?.records.map((record: any, index: number) => {
+						return (
+							<Box
+								className={`goal-cycles-list-content ${
+									highlightGoalCycleId === record?.performanceGoalCycleId ? 'heighlight-row' : ''
+								}`}
+							>
+								<List component='ul' disablePadding key={`review-form-list-${record?.performanceGoalCycleId}`}>
+									<ListItem className='goal-cycles-col1'>
+										{record?.name && record?.name.length > 35 ? (
+											<Tooltip arrow title={record?.name || ''}>
+												<Typography>{record?.name.substring(0, 35)}...</Typography>
+											</Tooltip>
+										) : (
+											<Typography>{record?.name || ''}</Typography>
+										)}
+										{/* <Box className='goal-cycles-list-actions'>
+											<OKRButton
+												//handleClick={(event: any) => handleRecordClick(event, record, 'Clone')}
+												icon={<CloneIcon />}
+												title={t('clone')}
+											/>
+											<OKRButton
+												//handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
+												icon={<EditIcon />}
+												title={t('editLabel')}
+											/>
+											<OKRButton
+												//handleClick={(event: any) => handleRecordClick(event, record, 'Delete')}
+												icon={<DeleteIcon />}
+												title={t('delete')}
+											/>
+										</Box> */}
+									</ListItem>
+									<ListItem className='goal-cycles-col2'>
+										<Typography variant='h4'>
+											{record?.startDate
+												? getMonthDateYear(record.startDate) + ' - ' + getMonthDateYear(record.endDate)
+												: ''}
+										</Typography>
+									</ListItem>
+									<ListItem className='goal-cycles-col3'>
+										<Typography variant='h4'>
+											{record?.settingDurationStartDate
+												? getMonthDateYear(record?.settingDurationStartDate) +
+												  ' - ' +
+												  getMonthDateYear(record?.settingDurationEndDate)
+												: ''}
+										</Typography>
+									</ListItem>
+									<ListItem className='goal-cycles-col4'>
+										<Box className='user-avatar-count'>
+											<AvatarGroup className='avatar-count-group' max={1}>
+												<Avatar className='avatar-default-grey' alt='User Avtar'>
+													<UserAvtarIcon />
+												</Avatar>
+												<Avatar alt='User Avtar Count' className='count-more-then-two'>
+													{record?.assigedUsersCount || 0}
+												</Avatar>
+											</AvatarGroup>
+										</Box>
+									</ListItem>
+									<ListItem className='goal-cycles-col5'>
+										<Chip className='goal-cycles-chip' label={record?.statusName} />
+									</ListItem>
+								</List>
+							</Box>
+						);
+					})
+				) : goalCycleListData ? (
+					<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
+				) : (
+					<></>
+				)}
+			</Box>
+		</>
+	);
+};

@@ -388,9 +388,7 @@ export const RequestOneOnOneForm = (props: any) => {
 							/>
 						</Box>
 						<Box className='drawer-input-field'>
-							<FormLabel>
-								{t('natureOfMeeting')}
-							</FormLabel>
+							<FormLabel>{t('natureOfMeeting')}</FormLabel>
 							<RadioGroup
 								row
 								aria-label='cycleDuration'

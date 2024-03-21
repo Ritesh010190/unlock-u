@@ -1,4 +1,4 @@
-import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
+import { deleteRequest, getRequest, postRequest, putRequest, downloadXLSFile } from '../config/auth';
 import {
 	ADD_PERFORMANCE_CYCLE,
 	PERFORMANCE_CYCLE_EMPLOYEE,
@@ -23,6 +23,13 @@ import {
 	DELETE_MANAGE_SCALE,
 	UPDATE_MANAGE_SCALE_STATUS,
 	ADMIN_PREVIEW_FORM,
+	GET_GOALS_FORM,
+	GET_GOALS_CYCLE_LIST,
+	ADD_GOALS_CYCLE,
+	PERFORMANCE_GOAL_TAB_COUNT,
+	PERFORMACE_GOAL_FORM,
+	PERFORMACE_RESPONSE_TYPE,
+	GOAL_FORM_DOWNLOAD
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -42,7 +49,6 @@ export const performanceCycleActiveCycleAPI = (data) => getRequest(`${PERFORMANC
 export const isNewPerformanceRoleAPI = (data) => getRequest(`${IS_NEW_PERFORMANCE_ROLE}?${data}`, data);
 export const performPreviewForm = (data) => getRequest(`${ADMIN_PREVIEW_FORM}?${data}`, data);
 
-
 export const ratingFormListAPI = (data) => postRequest(`${RATING_FORM_LIST}`, data);
 export const cycleDateOverlapAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_OVERLAP}?${data}`, data);
 export const ratingFormCreateAPI = (data) => postRequest(`${RATING_FORM}`, data);
@@ -59,3 +65,11 @@ export const getPerformanceTabCountAPI = (data) => getRequest(PERFORMANCE_TAB_CO
 export const updateManageScaleStatusAPI = (data, queryParams) =>
 	putRequest(`${UPDATE_MANAGE_SCALE_STATUS}?${queryParams}`, data);
 export const deleteManageScaleAPI = (data) => deleteRequest(`${DELETE_MANAGE_SCALE}?${data}`, data);
+export const goalFormListAPI = (data) => postRequest(`${GET_GOALS_FORM}`, data);
+export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`, data);
+export const addGoalCycleAPI = (data) => postRequest(`${ADD_GOALS_CYCLE}`, data);
+export const getPerformanceGoalTabCountAPI = (data) => getRequest(PERFORMANCE_GOAL_TAB_COUNT, data);
+export const savePerformanceGoalFormAPI = (data) => postRequest(`${PERFORMACE_GOAL_FORM}`, data);
+export const updatePerformanceGoalFormAPI = (data) => putRequest(`${PERFORMACE_GOAL_FORM}`, data);
+export const getPerformanceGoalResponseTypeAPI = (data) => getRequest(PERFORMACE_RESPONSE_TYPE, data);
+export const exportGoalFormAPI = (data) => downloadXLSFile(`${GOAL_FORM_DOWNLOAD}${data}`, data);

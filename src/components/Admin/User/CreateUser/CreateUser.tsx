@@ -34,7 +34,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
-	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
+	const [selectedAddNewUserTab, setSelectedAddNewUserTab] = useState<any>(0);
 	const [userFormData, setUserFormData] = useState<any>(defaultUserData);
 	const [formError, setFormError] = useState<any>({});
 	const [formEdited, setFormEdited] = useState<boolean>(false);
@@ -66,7 +66,9 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (isEditForm === true && editUserDetails) {
 			setUserFormData(prepareEditUserFormData(editUserDetails));
 			if (editUserDetails?.joiningDate) {
-				setSelectedDateRange(moment(editUserDetails?.joiningDate ? new Date(editUserDetails?.joiningDate) : new Date()));
+				setSelectedDateRange(
+					moment(editUserDetails?.joiningDate ? new Date(editUserDetails?.joiningDate) : new Date())
+				);
 			}
 		}
 	}, [editUserDetails]);
@@ -172,6 +174,9 @@ export const CreateUser: React.FC<any> = (props) => {
 				setValidationInProgress(true);
 			} else if (selectedAddNewUserTab === 2) {
 				uploadBulkEmails(event);
+				setValidationInProgress(true);
+			} else if (selectedAddNewUserTab === 3) {
+				uploadBulkGoalRole(event);
 				setValidationInProgress(true);
 			}
 		} else if (type === 'cancel' || type === 'close') {
@@ -316,7 +321,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	 */
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
-		setselectedAddNewUserTab(newValue);
+		setSelectedAddNewUserTab(newValue);
 		setErrorLogMessage([]);
 		setUploadFileData({
 			filePath: '',
@@ -427,6 +432,56 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	};
 
+	const uploadGoalRoleHandler = async () => {
+		if (uploadFileData.filePath) {
+			const formData = new FormData();
+			formData.append('formFile', uploadFileData.filePath);
+			const response = await props.uploadGoalRole(formData);
+			if (Boolean(response) && response.data) {
+				setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+				return response.data;
+			}
+		}
+	};
+
+	const uploadBulkGoalRole = async (e: any) => {
+		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
+			try {
+				const fileUploadDetails = await uploadGoalRoleHandler();
+
+				const responseAPI = fileUploadDetails?.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				setLoader(true);
+				if (fileUploadDetails.status === 200) {
+					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+					props.getLicenseDetails();
+					refreshOrgList();
+					handleMenuClick(e, 'addNewUsers');
+					setFormError({});
+					setLoader(false);
+				} else {
+					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+					setFormError({ bulkUserError: messages });
+					setLoader(false);
+				}
+				if (
+					fileUploadDetails.entity &&
+					fileUploadDetails.entity.bulkErrors &&
+					fileUploadDetails.entity.bulkErrors.length > 0
+				) {
+					const errorDetail = fileUploadDetails.entity.bulkErrors;
+					setErrorLogMessage(errorDetail);
+					setLoader(false);
+				}
+			} catch (err) {
+				enqueueSnackbar(t('errorUploadingFile'), { variant: 'error', autoHideDuration: 5000 });
+			}
+		} else {
+			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
+		}
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -465,7 +520,9 @@ export const CreateUser: React.FC<any> = (props) => {
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				showAddAnother={!isEditForm && selectedAddNewUserTab !== 1 && selectedAddNewUserTab !== 2}
+				showAddAnother={
+					!isEditForm && selectedAddNewUserTab !== 1 && selectedAddNewUserTab !== 2 && selectedAddNewUserTab !== 3
+				}
 				addAnother={addAnother}
 				isSaveButtonDisabled={(isEditForm && !formEdited) || validationInProgress}
 				addAnotherTooltipText={t('addAnotherTooltipText')}

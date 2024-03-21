@@ -363,6 +363,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 													setScoreVisibilityDuration(range);
 													setIsPerformanceFormEdited(true);
 													setVisibilityError(staticErrorObj);
+													//HERE
 													handleDropdownChange('finalScoreVisibleFrom', formatFeedbackDate(new Date(start)), 1);
 												}
 											}}
@@ -451,6 +452,7 @@ export const AssessmentSettingVisibility: React.FC<any> = (props: any) => {
 								/>
 							}
 							label={t('isRemarksMandatory')}
+							disabled={editableDetails?.status === Enums.THREE}
 						/>
 					</Box>
 				</Box>
