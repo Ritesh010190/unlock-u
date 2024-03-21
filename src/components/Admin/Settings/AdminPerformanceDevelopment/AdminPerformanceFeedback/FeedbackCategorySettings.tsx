@@ -139,7 +139,7 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 								</span>
 							</Typography>
 						</ListItem>
-						<ListItem className='feedback-category-col4'>
+						{/* <ListItem className='feedback-category-col4'>
 							<Typography variant='body2' className='sort-title'>
 								<span className='sortable-label'>
 									<span className='txt-wrap'>{t('timeFrameText')}</span>
@@ -166,7 +166,7 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 									<span className='txt-wrap'>{t('notificationDuration')}</span>
 								</span>
 							</Typography>
-						</ListItem>
+						</ListItem> */}
 					</List>
 				</Box>
 			) : (
@@ -211,7 +211,7 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 									/>
 								</Box>
 							</ListItem>
-							<ListItem className='feedback-category-col4'>
+							{/* <ListItem className='feedback-category-col4'>
 								<Typography>{getFeedbackCategoryTimeFrame(item)}</Typography>
 							</ListItem>
 							<ListItem className='feedback-category-col5'>
@@ -222,7 +222,7 @@ export const FeedbackCategorySettings: React.FC<any> = (props: any) => {
 							</ListItem>
 							<ListItem className='feedback-category-col7'>
 								<Typography>{item.reminderDuration ? item.reminderDuration : 'NA'}</Typography>
-							</ListItem>
+							</ListItem> */}
 						</List>
 					</Box>
 				))
