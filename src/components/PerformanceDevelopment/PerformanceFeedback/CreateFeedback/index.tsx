@@ -34,6 +34,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '', type: 1 });
 	const { enqueueSnackbar } = useSnackbar();
 	const [isSaveDisabled, setIsSaveDisabled] = useState<boolean>(false);
+	const [extendDateToggle, setExtendDateToggle] = useState<boolean>(true);
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -90,14 +91,19 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				feedbackCategoryId: openCreatePipForm.feedbackFormEditDetails.feedbackCategoryId,
 			};
 			if (openCreatePipForm.feedbackFormEditDetails.timeframeStartDate) {
-				setSelectedStartDate(
-					moment(new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate))
-				);
+				setSelectedStartDate(moment(new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate)));
 			}
+			let endDateValue: any = null;
 			if (openCreatePipForm.feedbackFormEditDetails.timeframeEndDate) {
-				setSelectedEndDate(
-					moment(new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate))
-				);
+				endDateValue = new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate);
+				if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse?.editEndDateType === 3) {
+					endDateValue = moment(
+						endDateValue.setDate(
+							endDateValue.getDate() +
+								openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.autoExtensionsDays
+						)
+					);
+				}
 			}
 			if (openCreatePipForm?.feedbackFormEditDetails?.feedbackTypeResponse?.isCategoryRequired) {
 				setIsCategoryVisible(true);
@@ -111,7 +117,9 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 					);
 				}
 			}
+			setSelectedEndDate(endDateValue);
 			setFeedbackFormDetails(formData);
+			setExtendDateToggle(!(feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType !== 3));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openCreatePipForm]);
@@ -351,6 +359,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 							setSelectedStartDate={setSelectedStartDate}
 							selectedEndDate={selectedEndDate}
 							setSelectedEndDate={setSelectedEndDate}
+							extendDateToggle={extendDateToggle}
+							setExtendDateToggle={setExtendDateToggle}
 						/>
 					</Box>
 				}

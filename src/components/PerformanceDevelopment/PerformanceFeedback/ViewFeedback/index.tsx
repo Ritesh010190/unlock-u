@@ -22,6 +22,7 @@ import {
 	DeleteIcon,
 	EditIcon,
 	ResolveIcon,
+	ExtendTimeframeIcon,
 } from '../../../../config/svg/CommonSvg';
 import { CalendarIcon, PipIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../../../Goals/Cfr/ReadMore';
@@ -196,26 +197,18 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						{feedbackDetails?.isExtensionsAllowed ? (
-							<Typography
-								variant='body2'
-								onClick={(event: any) => {
-									handleEditFeedback(event, feedbackDetails, feedbackFormType);
+						{feedbackDetails?.feedbackCategoryResponse?.editEndDateType === 3 ? (
+							<OKRButton
+								className='btn-link-type1 font-weight-bold'
+								icon={<ExtendTimeframeIcon />}
+								text={t('Extend End Date')}
+								handleClick={(event: any) => {
+									handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
 								}}
-							>
-								<Link id='open_resolve_form_tab' className='btn-link-type1 font-weight-bold'>
-									<ResolveIcon /> {t('Extend')}
-								</Link>
-							</Typography>
+								disabled={!feedbackDetails?.isExtensionsAllowed}
+							/>
 						) : (
-							<Typography
-								variant='body2'
-		
-							>
-								<Link id='open_resolve_form_tab' className='btn-link-type1 font-weight-bold'>
-									<ResolveIcon /> {t('disabled')}
-								</Link>
-							</Typography>
+							<></>
 						)}
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
 							<>

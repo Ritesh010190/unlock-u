@@ -1,5 +1,5 @@
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
-import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import {
 	CalendarIcon,
@@ -53,6 +53,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setSelectedStartDate,
 		selectedEndDate,
 		setSelectedEndDate,
+		extendDateToggle,
+		setExtendDateToggle,
 	} = props;
 	const { t } = useTranslation();
 
@@ -184,6 +186,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setSelectedDateRange(null);
 		setSelectedStartDate(null);
 		setSelectedEndDate(null);
+		setExtendDateToggle(true);
 	};
 
 	const handleInputThrottled = (value: any, key: string) => {
@@ -249,6 +252,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 										feedbackTypesOptions={feedbackTypesOptions}
 										setSelectedValue={handleTypeSelection}
 										selectedValue={feedbackFormDetails.feedbackType}
+										disabled={feedbackFormDetails?.fromExtension}
 									/>
 									{Boolean(validationCheck?.feedbackType) && (
 										<Typography className='error-field'>
@@ -269,6 +273,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 											feedbackTypesOptions={categoriesOptions}
 											setSelectedValue={handleCategorySelection}
 											selectedValue={feedbackFormDetails.feedbackCategory}
+											disabled={feedbackFormDetails?.fromExtension}
 										/>
 										{Boolean(validationCheck?.feedbackCategory) && (
 											<Typography className='error-field'>
@@ -340,6 +345,10 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 													}
 												}}
 												placeholderText={t('selectedDate')}
+												isDatePickerDisable={
+													!extendDateToggle ||
+													(extendDateToggle && feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType === 2)
+												}
 											/>
 										</Box>
 										{Boolean(validationCheck?.timeframeStartDate) && (
@@ -393,7 +402,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 													}
 												}}
 												placeholderText={t('selectedDate')}
-												isDatePickerDisable={isCreateTimeframe}
+												isDatePickerDisable={isCreateTimeframe || !extendDateToggle}
 											/>
 										</Box>
 										{Boolean(validationCheck?.timeframeEndDate) && (
@@ -402,6 +411,22 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 											</Typography>
 										)}
 									</Box>
+									{feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType !== 3 && (
+										<Box>
+											<FormControlLabel
+												control={<Switch name='feedbackTypeStatus' checked={extendDateToggle} />}
+												label={
+													feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType === 1
+														? 'Edit End Date'
+														: 'Extend End Date'
+												}
+												checked={extendDateToggle}
+												onChange={(e: any) => {
+													setExtendDateToggle(e.target.checked);
+												}}
+											/>
+										</Box>
+									)}
 								</Box>
 							)}
 							<Box className='drawer-input-field' id='feedback_title'>
