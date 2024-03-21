@@ -334,8 +334,8 @@ export default function ReactDateRangePicker(props) {
 									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
 										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
 										: ''
-									: selectedDateRange && extraEndDate
-									? `${getMonthDateYear(selectedDateRange)} - ${getMonthDateYear(extraEndDate)}`
+									: selectedDateRange
+									? `${getMonthDateYear(selectedDateRange)}`
 									: ''
 							}
 							onClick={handleCalenderToggle}

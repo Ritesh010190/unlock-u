@@ -22,6 +22,7 @@ import {
 	DeleteIcon,
 	EditIcon,
 	ResolveIcon,
+	ExtendTimeframeIcon,
 } from '../../../../config/svg/CommonSvg';
 import { CalendarIcon, PipIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../../../Goals/Cfr/ReadMore';
@@ -193,6 +194,19 @@ export const ViewFeedback = (props: any) => {
 									handleClick={handleResolveClick}
 								/> */}
 							</>
+						) : (
+							<></>
+						)}
+						{feedbackDetails?.feedbackCategoryResponse?.editEndDateType === 3 ? (
+							<OKRButton
+								className='btn-link-type1 font-weight-bold'
+								icon={<ExtendTimeframeIcon />}
+								text={t('Extend End Date')}
+								handleClick={(event: any) => {
+									handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
+								}}
+								disabled={!feedbackDetails?.isExtensionsAllowed}
+							/>
 						) : (
 							<></>
 						)}
