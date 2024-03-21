@@ -14,6 +14,7 @@ import {
 } from '../../../../action/performanceImprovementPlan';
 import { useDispatch } from 'react-redux';
 import * as Moment from 'moment';
+
 import { extendMoment } from 'moment-range';
 import AlertDialog from '../../../Common/Dialog';
 import { useSnackbar } from 'notistack';
@@ -27,6 +28,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [isCreateTimeframe, setIsCreateTimeframe] = useState<boolean>(true);
 	const [validationCheck, setValidationCheck] = useState<any>({});
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [selectedStartDate, setSelectedStartDate] = useState<any>(null);
+	const [selectedEndDate, setSelectedEndDate] = useState<any>(null);
 	const moment = extendMoment(Moment);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '', type: 1 });
 	const { enqueueSnackbar } = useSnackbar();
@@ -86,17 +89,16 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				name: openCreatePipForm.feedbackFormEditDetails.feedbackCategory,
 				feedbackCategoryId: openCreatePipForm.feedbackFormEditDetails.feedbackCategoryId,
 			};
-			if (
-				openCreatePipForm.feedbackFormEditDetails.timeframeStartDate &&
-				openCreatePipForm.feedbackFormEditDetails.timeframeEndDate
-			) {
-				const range = moment().range(
-					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate),
-					new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate)
+			if (openCreatePipForm.feedbackFormEditDetails.timeframeStartDate) {
+				setSelectedStartDate(
+					moment(new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate))
 				);
-				setSelectedDateRange(range);
 			}
-
+			if (openCreatePipForm.feedbackFormEditDetails.timeframeEndDate) {
+				setSelectedEndDate(
+					moment(new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate))
+				);
+			}
 			if (openCreatePipForm?.feedbackFormEditDetails?.feedbackTypeResponse?.isCategoryRequired) {
 				setIsCategoryVisible(true);
 				if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse) {
@@ -142,23 +144,36 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 					scrollToId = 'feedback_category';
 				}
 			}
-			if (!feedbackFormDetails.timeFrame?.start?._d && isCategoryVisible && isTimeFrameRequired) {
-				errorList.timeFrame = 'Timeframe is required';
+			if (
+				(!feedbackFormDetails.timeframeStartDate?._d || !feedbackFormDetails.timeframeEndDate?._d) &&
+				isCategoryVisible &&
+				isTimeFrameRequired
+			) {
+				if (!feedbackFormDetails.timeframeStartDate?._d) {
+					errorList.timeframeStartDate = 'Timeframe is required';
+				}
+				if (!feedbackFormDetails.timeframeEndDate?._d) {
+					errorList.timeframeEndDate = 'Timeframe is required';
+				}
 				if (!scrollToId) {
 					scrollToId = 'feedback_timeframe';
 				}
-			} else if (!skipDateCheck && !isCreateTimeframe && feedbackFormDetails.timeFrame?.start?._d) {
+			} else if (!skipDateCheck && !isCreateTimeframe && feedbackFormDetails.timeframeEndDate?._d) {
 				let todaysDate = new Date();
-				let startDate = new Date(feedbackFormDetails.timeFrame?.start?._d);
+				let startDate = new Date(feedbackFormDetails.timeframeStartDate?._d);
+				let endDate = new Date(feedbackFormDetails.timeframeEndDate?._d);
 				if (startDate < todaysDate) {
 					setModalProps({ open: true, type: 2, event: null, message: t('pastFeedbackDate') });
 					return false;
+				} else if (endDate < startDate) {
+					errorList.timeframeEndDate = 'End date should be greater than start date';
 				}
 			}
 			if (scrollToId) {
 				scrollTo(scrollToId);
 			}
 			setValidationCheck(errorList);
+			console.log(errorList);
 			if (Object.keys(errorList).length > 0) {
 				return false;
 			}
@@ -168,11 +183,11 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				feedbackCategoryId: feedbackFormDetails.feedbackCategory?.feedbackCategoryId || 0,
 				title: feedbackFormDetails.title,
 				summary: feedbackFormDetails.summary,
-				timeframeStartDate: feedbackFormDetails?.timeFrame?.start?._d
-					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.start?._d)
+				timeframeStartDate: feedbackFormDetails.timeframeStartDate?._d
+					? formatFeedbackDate(feedbackFormDetails.timeframeStartDate?._d)
 					: '',
-				timeframeEndDate: feedbackFormDetails?.timeFrame?.end?._d
-					? formatFeedbackDate(feedbackFormDetails?.timeFrame?.end?._d)
+				timeframeEndDate: feedbackFormDetails.timeframeEndDate?._d
+					? formatFeedbackDate(feedbackFormDetails.timeframeEndDate?._d)
 					: '',
 				reviewerIds: [],
 				documents: feedbackFormDetails.documents,
@@ -332,6 +347,10 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 							setSelectedDateRange={setSelectedDateRange}
 							setIsFormEdited={setIsFormEdited}
 							showMsg={showMsg}
+							selectedStartDate={selectedStartDate}
+							setSelectedStartDate={setSelectedStartDate}
+							selectedEndDate={selectedEndDate}
+							setSelectedEndDate={setSelectedEndDate}
 						/>
 					</Box>
 				}

@@ -204,7 +204,7 @@ export const ViewFeedback = (props: any) => {
 								}}
 							>
 								<Link id='open_resolve_form_tab' className='btn-link-type1 font-weight-bold'>
-									<ResolveIcon /> {t('enabled')}
+									<ResolveIcon /> {t('Extend')}
 								</Link>
 							</Typography>
 						) : (
