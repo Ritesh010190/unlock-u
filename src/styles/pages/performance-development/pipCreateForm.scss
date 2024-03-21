@@ -33,10 +33,13 @@
 		}
 		.pip-header-left {
 			.back-to-main {
-				margin-right: 15px;
+				margin-right: 10px;
 			}
 			.user-info {
 				@include align-items(center);
+			}
+			.MuiTypography-body2 {
+				color: rgba($color-primary2, 0.5);
 			}
 		}
 		.pip-header-right {
@@ -130,8 +133,13 @@
 		}
 	}
 	.pip-content-area {
-		.pip-details-area,
-		.pip-improvements-area,
+		.pip-details-area {
+			width: 100%;
+			margin-top: 20px;
+		}
+		.pip-improvements-area {
+			width: 100%;
+		}
 		.pip-tasks-area {
 			width: 100%;
 			margin-top: 20px;
@@ -386,6 +394,96 @@
 				.ck-placeholder {
 					&:before {
 						color: rgba($color-primary2, 0.5);
+					}
+				}
+			}
+		}
+		.pip-section-panel {
+			@include box-shadow(none);
+			&:before {
+				display: none;
+			}
+			.MuiAccordionSummary-root {
+				padding: 0;
+				min-height: auto;
+				.MuiAccordionSummary-content {
+					margin: 0;
+				}
+				.MuiAccordionSummary-expandIcon {
+					margin-right: 0;
+					margin-left: -12px;
+					order: -1;
+					svg {
+						path {
+							fill: $color-primary2;
+							stroke: $color-primary2;
+						}
+					}
+					&.Mui-expanded {
+						transform: rotate(90deg);
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+			}
+			.MuiCollapse-root {
+				.MuiAccordionDetails-root {
+					padding: 0;
+				}
+			}
+		}
+		.create-pip-tabs {
+			.create-pip-tab-head {
+				padding: 20px 0 10px;
+				.okr-tab-button {
+					min-height: auto !important;
+					.MuiTab-root {
+						min-width: auto;
+						&.arrow-tab {
+							.MuiBadge-dot {
+								top: -8px;
+							}
+							.arrowIcon {
+								margin-left: 5px;
+							}
+						}
+						&.Mui-selected {
+							svg {
+								circle,
+								rect {
+									fill: $color-primary1;
+								}
+							}
+						}
+					}
+				}
+			}
+			.create-pip-tab-content {
+				.pip-editor-panel {
+					margin-bottom: 20px;
+					.long-text {
+						padding: 10px;
+						@include border-radius(6px);
+						border: 1.4px solid rgba($color-input-field, 0.5);
+					}
+					&:last-child {
+						margin-bottom: 0;
+					}
+					.MuiFormLabel-root {
+						svg {
+							margin-right: 5px;
+							width: 14px;
+							height: 14px;
+						}
+					}
+				}
+				.pip-tasks-area {
+					margin-top: 0;
+					.task-list-area {
+						.task-list-panel-area {
+							padding: 20px;
+						}
 					}
 				}
 			}
@@ -739,4 +837,7 @@
 			background: $color-bg-form;
 		}
 	}
+}
+.performance-dev-popper-menu {
+	margin-right: 10px !important;
 }

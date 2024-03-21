@@ -195,7 +195,7 @@
 	@include align-items(center);
 	min-height: 92px;
 	position: relative;
-	padding: 1em 0;
+	padding: 14px 0;
 	margin-bottom: -1px;
 	transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
 	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
@@ -400,7 +400,7 @@
 		.user-content {
 			.user-content-row {
 				background: $color-bg-form;
-				padding: 24px 30px;
+				padding: 20px;
 				margin-bottom: 20px;
 				@include border-radius(6px);
 				border: 1.4px solid $color-border-tile;

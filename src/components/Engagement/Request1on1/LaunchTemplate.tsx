@@ -1,5 +1,18 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Avatar, Box, Collapse, InputAdornment, Tab, Tabs, TextField, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Collapse,
+	FormControlLabel,
+	FormLabel,
+	InputAdornment,
+	Radio,
+	RadioGroup,
+	Tab,
+	Tabs,
+	TextField,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
@@ -24,7 +37,7 @@ import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { ContentCopyIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
+import { AddLinkIcon, ContentCopyIcon } from '../../../config/svg/CommonSvg';
 import { CreateTask } from '../../GlobalTask/CreateTask';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -38,6 +51,10 @@ import { getKrListing, updateTask } from '../../../action/myGoal';
 import { RightArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { TaskList } from '../../GlobalTask/TaskList';
 import NotesImg from '../../../images/no-found-notes.svg';
+import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
+import { NatureMeetingOptions } from '../../../config/constant';
+import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { getOkrMasterData } from '../../../action/myGoal';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -67,6 +84,9 @@ export const LaunchTemplate = (props: any) => {
 		setCopiedTaskList,
 		updateTaskList,
 		resetHighlightOneOnOneTask,
+		oneToOneSettings,
+		oneToOneAgendaError,
+		setOneToOneAgendaError,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -87,6 +107,7 @@ export const LaunchTemplate = (props: any) => {
 		isCheckedInLinked: false,
 	};
 	const [taskPagingInfo, setTaskPagingInfo] = useState<any>(null);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	const [formDetails, setFormDetails] = useState<any>({
 		taskName: '',
@@ -108,8 +129,11 @@ export const LaunchTemplate = (props: any) => {
 	const [isUserAssigned, setIsUserAssigned] = useState<boolean>(false);
 	const [assignedEmployeeId, setAssignedEmployeeId] = useState<Number>(userDetail?.employeeId);
 	const [dueDateError, setDueDateError] = useState<any>(null);
+	const [natureOfMeetingSelected, setNatureOfMeetingSelected] = useState<any>([{ ...NatureMeetingOptions[0] }]);
 
 	useEffect(() => {
+		dispatch(getOkrMasterData());
+
 		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
 		if (otherTasks && otherTasks.length > 5) {
 			const element = document.querySelectorAll('.task-list-wrap-other .accomplish-task');
@@ -132,6 +156,7 @@ export const LaunchTemplate = (props: any) => {
 	}, [formDetails]);
 
 	useEffect(() => {
+		console.log(openLaunchForm.details.isReciver, openLaunchForm.details);
 		if (openLaunchForm && openLaunchForm?.open && openLaunchForm?.details) {
 			const { notesDetails, tasksDetails, isTaskAddUpdated } = openLaunchForm?.details || {};
 			const { myNotes, otherNotes } = notesDetails || {};
@@ -147,10 +172,22 @@ export const LaunchTemplate = (props: any) => {
 						privateNoteId: oneToOnePrivateNotesData?.noteId || 0,
 						oneToOnePrivateNotes: oneToOnePrivateNotesData?.description || '',
 				  };
-
+			if (openLaunchForm.details.isReciver && okrMasterData?.oneToOneSettingResponse?.meetingNotesTakenBy === 1) {
+				setSelect1on1Tab(2);
+			}
+			if (
+				openLaunchForm?.details &&
+				openLaunchForm?.details.natureOfMeeting !== null &&
+				openLaunchForm?.details.natureOfMeeting !== undefined
+			) {
+				setNatureOfMeetingSelected(
+					NatureMeetingOptions.filter((item: any) => item.id === openLaunchForm?.details.natureOfMeeting)
+				);
+			}
 			setFormDetails({
 				...openLaunchForm?.details,
 				...notesData,
+				natureOfMeeting: openLaunchForm?.details.natureOfMeeting,
 				otherNotes: otherNotes && otherNotes.length > 0 ? otherNotes.filter((item: any) => !item?.isPrivate) : [],
 			});
 			const isTrueVal = openLaunchForm?.details?.meetingLink
@@ -242,14 +279,36 @@ export const LaunchTemplate = (props: any) => {
 		setFormDetails({ ...formDetails, [fieldName]: value });
 	};
 	const handleSaveLaunchEditRequestClick = (event: any) => {
-		if (!formDetails?.meetingLink || (formDetails?.meetingLink && urlPatternValidation(formDetails?.meetingLink))) {
-			handleSaveLaunchEditRequestAPICall(event, formDetails);
-		} else {
+		let remarkText = formDetails?.oneToOneRemark.trim();
+		let isValid: boolean = true;
+		if (
+			!openLaunchForm?.details?.isReciver &&
+			oneToOneSettings?.isOneToOneAgendaRequired &&
+			(!remarkText ||
+				remarkText.trim() === '' ||
+				remarkText.trim() === '<p></p>' ||
+				remarkText.trim() === '<p><br></p>')
+		) {
+			setOneToOneAgendaError({
+				error: true,
+				helperText: 'Please enter Agenda',
+				type: 'oneToOneAgenda',
+			});
+			setCollapse(true);
+			window.scrollTo(0, 0);
+			isValid = false;
+		}
+		if (!(!formDetails?.meetingLink || (formDetails?.meetingLink && urlPatternValidation(formDetails?.meetingLink)))) {
 			setOneToOneMeetingLinkError({
 				error: true,
 				helperText: 'Please enter valid meeting link',
 				type: 'oneToOneMeetingLink',
 			});
+			isValid = false;
+		}
+		console.log(formDetails);
+		if (isValid) {
+			handleSaveLaunchEditRequestAPICall(event, formDetails);
 		}
 	};
 	const handleTaskOnEnterCreate = (e: any) => {
@@ -1382,6 +1441,7 @@ export const LaunchTemplate = (props: any) => {
 						label={
 							<Fragment>
 								<TitleIcon /> {t('titleLabel')}
+								<i style={{ color: 'red' }}>*</i>
 							</Fragment>
 						}
 						placeholder={t('addTitle')}
@@ -1408,71 +1468,133 @@ export const LaunchTemplate = (props: any) => {
 						}}
 					/>
 				</Box>
+
 				<Box className='launch-template-row first-row'>
 					<Box className='meeting-link-row helperText-bottom'>
-						<TextField
-							className='launch-meeting-link'
-							fullWidth
-							label={
-								<Fragment>
-									<MeetingLinkIcon />
-									{t('meetingLink')}
-								</Fragment>
-							}
-							placeholder={t('addMeetingLink')}
-							value={formDetails?.meetingLink || ''}
-							onChange={handleMeetingLinkChange}
-							name={'meetingLink'}
-							InputLabelProps={{
-								shrink: true,
+						<FormLabel>{t('natureOfMeeting')}</FormLabel>
+						<RadioGroup
+							row
+							aria-label='cycleDuration'
+							name='cycleDuration'
+							onChange={(event: any) => {
+								const selectedvalue = parseInt(event.target.value);
+								let selectedRadio = [...NatureMeetingOptions].filter((item: any) => item?.id === selectedvalue);
+								if (selectedRadio.length > 0) {
+									setNatureOfMeetingSelected(selectedRadio);
+									setNatureOfMeetingSelected(selectedRadio);
+									setFormDetails({ ...formDetails, natureOfMeeting: selectedRadio[0].id, meetingLink: '' });
+								}
 							}}
-							error={oneToOneMeetingLinkError?.error || false}
-							helperText={
-								(oneToOneMeetingLinkError?.error && (
-									<>
-										<ErrorIcon />
-										{oneToOneMeetingLinkError?.helperText || ''}
-									</>
-								)) ||
-								''
-							}
-							InputProps={{
-								endAdornment: (
-									<InputAdornment position='end'>
-										{isMeetingLinkValid ? (
-											<>
-												<Box className='action-btn'>
-													<OKRButton
-														icon={<ContentCopyIcon />}
-														className={'editIcon copy-btn'}
-														title={t('copyLink')}
-														handleClick={handleCopyMeetingLinkClick}
-														disabled={!isMeetingLinkValid}
-													/>
-													<OKRButton
-														text={'Join'}
-														className={'btn-primary join-btn'}
-														handleClick={handleJoinMeetingLink}
-														disabled={!isMeetingLinkValid}
-													/>
-												</Box>
-											</>
-										) : (
-											<></>
-										)}
-									</InputAdornment>
-								),
+						>
+							{NatureMeetingOptions.length > 0 &&
+								NatureMeetingOptions.map((meetingOption: any) => (
+									<FormControlLabel
+										value={meetingOption?.id}
+										control={<Radio />}
+										label={meetingOption.label}
+										checked={
+											natureOfMeetingSelected.length > 0 ? natureOfMeetingSelected[0].id === meetingOption?.id : false
+										}
+									/>
+								))}
+						</RadioGroup>
+						{/* 	<MultiSelect
+							key={'employeeSelect'}
+							id='employee-select'
+							selectedOptions={natureOfMeetingSelected}
+							optionsList={NatureMeetingOptions}
+							onSelectOption={(value: any) => {
+								if (value.length > 0) {
+									setNatureOfMeetingSelected(value);
+									setFormDetails({ ...formDetails, natureOfMeeting: value[0].id, meetingLink: '' });
+								}
 							}}
-						/>
-						{isMeetingLinkCopied && isMeetingLinkCopied.copied ? (
-							<Typography variant='body2' className='copied-text'>
-								{t('copiedText')}
-							</Typography>
-						) : (
-							<></>
-						)}
+							customFilter={(option: any, searchText: any) => {
+								if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+									return true;
+								}
+							}}
+							placeHolder={t('timeFramePlaceholdar')}
+							noOptionsMessage={<NoSearchRecord />}
+							fetchAsyncData={false}
+							isSingleSelection={false}
+							performSearch={() => {}}
+							closeMenuOnSelect={true}
+							labelTemplate={'onlyLabel'}
+							isMulti={false}
+							selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
+							selectClassNamePrefix={'dropdown-default'}
+							disableSearch={true}
+						/> */}
 					</Box>
 				</Box>
+				{natureOfMeetingSelected && natureOfMeetingSelected.length > 0 && natureOfMeetingSelected[0].id === 1 && (
+					<Box className='launch-template-row first-row'>
+						<Box className='meeting-link-row helperText-bottom'>
+							<TextField
+								className='launch-meeting-link'
+								fullWidth
+								label={
+									<Fragment>
+										<AddLinkIcon />
+										{t('meetingLink')}
+									</Fragment>
+								}
+								placeholder={t('addMeetingLink')}
+								value={formDetails?.meetingLink || ''}
+								onChange={handleMeetingLinkChange}
+								name={'meetingLink'}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								error={oneToOneMeetingLinkError?.error || false}
+								helperText={
+									(oneToOneMeetingLinkError?.error && (
+										<>
+											<ErrorIcon />
+											{oneToOneMeetingLinkError?.helperText || ''}
+										</>
+									)) ||
+									''
+								}
+								InputProps={{
+									endAdornment: (
+										<InputAdornment position='end'>
+											{isMeetingLinkValid ? (
+												<>
+													<Box className='action-btn'>
+														<OKRButton
+															icon={<ContentCopyIcon />}
+															className={'editIcon copy-btn'}
+															title={t('copyLink')}
+															handleClick={handleCopyMeetingLinkClick}
+															disabled={!isMeetingLinkValid}
+														/>
+														<OKRButton
+															text={'Join'}
+															className={'btn-primary join-btn'}
+															handleClick={handleJoinMeetingLink}
+															disabled={!isMeetingLinkValid}
+														/>
+													</Box>
+												</>
+											) : (
+												<></>
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+							{isMeetingLinkCopied && isMeetingLinkCopied.copied ? (
+								<Typography variant='body2' className='copied-text'>
+									{t('copiedText')}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
+					</Box>
+				)}
 				<Box className='launch-template-row '>
 					{openLaunchForm?.details?.isReciver ? (
 						<>
@@ -1493,13 +1615,19 @@ export const LaunchTemplate = (props: any) => {
 							</Collapse>
 						</>
 					) : (
-						<>
+						<Box className='helperText-bottom'>
 							<OKRButton
 								className={`btn-toggle ${collapse ? 'btn-collapsed' : ''}`}
-								text={t('agendaLabel')}
+								text={
+									<>
+										{t('agendaLabel')}
+										{oneToOneSettings?.isOneToOneAgendaRequired && <i style={{ color: 'red' }}>*</i>}
+									</>
+								}
 								icon={<RightArrowIcon />}
 								handleClick={() => handleToggle('AgendaToggle')}
 							/>
+
 							<Collapse in={collapse} className='toggle-wrap-field editor-five-line'>
 								<CkEditor
 									{...props}
@@ -1508,79 +1636,93 @@ export const LaunchTemplate = (props: any) => {
 									skipBlankCheck={true}
 									handleEditorChange={(value: string) => {
 										handleAgendaChange(value, 'oneToOneRemark');
+										setOneToOneAgendaError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
 									}}
 									editorId={`requestOneOnOneAgendaOnLaunch`}
 									removedPlugins={roleRemovePlugin}
 									placeHolderText={t('writeAgendaLabel')}
 									showEmoticons={true}
 								/>
+								{(oneToOneAgendaError?.error && (
+									<Typography className='error-field'>
+										<ErrorIcon />
+										{oneToOneAgendaError?.helperText || ''}
+									</Typography>
+								)) ||
+									''}
 							</Collapse>
-						</>
+						</Box>
 					)}
 				</Box>
 				<Box className='launch-template-row'>
-					<Box className='user-head'>
-						<Tabs
-							className='okr-tab-button okr-tab-white-button'
-							value={select1on1Tab}
-							onChange={handleTabChange}
-							aria-label='User Tabs'
-						>
-							<Tab
-								label={
-									<>
-										<Box className='user-info v-center'>
-											<Box className='user-img'>
-												{Boolean(userDetail?.imagePath) ? (
-													<Avatar
-														className='avatar-default'
-														alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
-														src={userDetail?.imagePath}
-													/>
-												) : (
-													<Avatar>{getUserName(userDetail)}</Avatar>
-												)}
+					{okrMasterData?.oneToOneSettingResponse?.meetingNotesTakenBy === 2 && (
+						<Box className='user-head'>
+							<Tabs
+								className='okr-tab-button okr-tab-white-button'
+								value={select1on1Tab}
+								onChange={handleTabChange}
+								aria-label='User Tabs'
+							>
+								<Tab
+									label={
+										<>
+											<Box className='user-info v-center'>
+												<Box className='user-img'>
+													{Boolean(userDetail?.imagePath) ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
+															src={userDetail?.imagePath}
+														/>
+													) : (
+														<Avatar>{getUserName(userDetail)}</Avatar>
+													)}
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h6'>
+														{userDetail?.firstName || ''} {userDetail?.lastName || ''}
+													</Typography>
+												</Box>
+												<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
 											</Box>
-											<Box className='user-info-details'>
-												<Typography variant='h6'>
-													{userDetail?.firstName || ''} {userDetail?.lastName || ''}
-												</Typography>
+										</>
+									}
+									value={Enums.ONE}
+									{...a11yProps(Enums.ONE)}
+								/>
+								<Tab
+									label={
+										<>
+											<Box className='user-info v-center'>
+												<Box className='user-img'>
+													{Boolean(openLaunchForm?.details?.imagePath) ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
+															src={openLaunchForm?.details.imagePath}
+														/>
+													) : (
+														<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
+													)}
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h6'>
+														{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
+													</Typography>
+												</Box>
 											</Box>
-											<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-										</Box>
-									</>
-								}
-								value={Enums.ONE}
-								{...a11yProps(Enums.ONE)}
-							/>
-							<Tab
-								label={
-									<>
-										<Box className='user-info v-center'>
-											<Box className='user-img'>
-												{Boolean(openLaunchForm?.details?.imagePath) ? (
-													<Avatar
-														className='avatar-default'
-														alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
-														src={openLaunchForm?.details.imagePath}
-													/>
-												) : (
-													<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
-												)}
-											</Box>
-											<Box className='user-info-details'>
-												<Typography variant='h6'>
-													{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
-												</Typography>
-											</Box>
-										</Box>
-									</>
-								}
-								value={Enums.TWO}
-								{...a11yProps(Enums.TWO)}
-							/>
-						</Tabs>
-					</Box>
+										</>
+									}
+									value={Enums.TWO}
+									{...a11yProps(Enums.TWO)}
+								/>
+							</Tabs>
+						</Box>
+					)}
 					<Box className='user-tab-wrapper user-content'>
 						{select1on1Tab === Enums.ONE && (
 							<Box className='user-tab-content '>
@@ -1732,7 +1874,7 @@ export const LaunchTemplate = (props: any) => {
 								</Box>
 								<Box className='user-content-row '>
 									<Box className='editor-fifteen-line'>
-										<Typography variant='h4'>{t('notesLabel')}</Typography>
+										<Typography variant='h4'>{t('meetingNotes')}</Typography>
 										<CkEditor
 											{...props}
 											className={'inactive' || ''}
@@ -1888,7 +2030,7 @@ export const LaunchTemplate = (props: any) => {
 								</Box>
 								{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
 									<Box className='user-content-row'>
-										<Typography variant='h4'>Notes</Typography>
+										<Typography variant='h4'>{t('meetingNotes')}</Typography>
 										<Box className='contributor-notes'>
 											{formDetails?.otherNotes?.map((item: any, index: number) => (
 												<Box className='long-text' key={`other_user_notes_${item?.noteId}`}>

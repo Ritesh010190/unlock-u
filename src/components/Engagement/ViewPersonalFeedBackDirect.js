@@ -188,9 +188,9 @@ export const ViewPersonalFeedBackDirect = (props) => {
 							<Box className='search-btn'>
 								<InputBase
 									className={searchFeedback.trim() ? 'Mui-focused' : ''}
-									placeholder={`${t('searchPeople')}…`}
+									placeholder={`${t('searchText')}…`}
 									value={searchFeedback}
-									inputProps={{ 'aria-label': t('searchPeople') }}
+									inputProps={{ 'aria-label': t('searchText') }}
 									onChange={(e) => handleChange(e)}
 									onKeyDown={(e) => searchClicked(e)}
 									id={'view-pf-src-field'}
@@ -265,7 +265,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 													sort: sortFeedback,
 													search: searchFeedback,
 													pgIndex: 0,
-													pageSize:Enums.MAX_USER_SIZE
+													pageSize: Enums.MAX_USER_SIZE,
 												})
 											}
 											isPeoplePage={isPeoplePage}

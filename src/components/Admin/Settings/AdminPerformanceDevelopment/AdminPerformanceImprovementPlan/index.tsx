@@ -4,7 +4,8 @@ import { Box } from '@material-ui/core';
 import { PipEmailSettings } from './PipEmailSettings';
 import { PipRightsSettings } from './PipRightsSettings';
 import { PipResolutionSettings } from './PipResolutionSettings';
-import { useDispatch } from 'react-redux';
+import { EmailRecipientSetting } from '../Common/EmailRecipientSetting';
+import { useDispatch, useSelector } from 'react-redux';
 import {
 	deletePerformancePlanStatus,
 	getPerformancePlanEmailConf,
@@ -14,17 +15,21 @@ import {
 	updatePerformancePlanSetting,
 	updatePerformancePlanStatus,
 	updatePerformancePlanStatusEnable,
+	getEmailRecipient,
+	updateEmailRecipient,
 } from '../../../../../action/adminPerformanceDevelopment';
-import { Enums } from '../../../../../config/enums';
+import { Enums, EnumEmailRecipients, EnumEmailModule } from '../../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import AlertDialog from '../../../../Common/Dialog';
+import { getOkrMasterData } from '../../../../../action/myGoal';
 
 export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const { loader, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	const [performancePlanSettingDetails, setPerformancePlanSettingDetails] = useState<any>(null);
 	const [performancePlanStatusDetails, setPerformancePlanStatusDetails] = useState<any>(null);
@@ -32,6 +37,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	const [isPerformancePlanStatusUpdated, setIsPerformancePlanStatusUpdated] = useState<boolean>(false);
 	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [isPipTitlePrefilledTextError, setIsPipTitlePrefilledTextError] = useState<boolean>(false);
 	const [modalFeedbackProps, setModalFeedbackProps] = useState<any>({
 		open: false,
 		details: null,
@@ -39,11 +45,88 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 		message: '',
 		isCancel: false,
 	});
+	const [emailRecipientOptions, setEmailRecipientOptions] = useState<any>([]);
+	const [isEmailRecipientUpdated, setIsEmailRecipientUpdated] = useState<boolean>(false);
+	const [emailRecipientDetails, setEmailRecipientDetails] = useState<any>({
+		emailModuleId: EnumEmailModule.PIP,
+		receipientId: [EnumEmailRecipients.DefaultOnly],
+		recipients: [{ label: t('defaultOnlyLabel'), value: EnumEmailRecipients.DefaultOnly, isNotDeletable: true }],
+	});
 
 	useEffect(() => {
+		dispatch(getOkrMasterData());
 		renderDefaultAdminPIPData();
+		setEmailRecipientOptions(
+			okrMasterData?.emailReceipientResponse.map((data: any) => {
+				return {
+					...data,
+					label: data.name,
+					value: data.emailReceipientId,
+					isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
+				};
+			})
+		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	// ==================EmailRecipientSetting==============================
+	// ==================EmailRecipientSetting==============================
+
+	const updateEmailRecipientAPICall = async () => {
+		try {
+			if (emailRecipientDetails?.recipients && emailRecipientDetails?.recipients.length > 0) {
+				emailRecipientDetails.receipientId = emailRecipientDetails.recipients?.map((data: any) => {
+					return data.value;
+				});
+			}
+			const requestParams = emailRecipientDetails
+				? { ...emailRecipientDetails, emailModuleId: EnumEmailModule.PIP }
+				: null;
+			if (requestParams) {
+				delete requestParams.recipientsHistory;
+				setLoader(true);
+				const response: any = await dispatch(updateEmailRecipient(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Performance improvement plan settings updated successfully.`);
+					const settingDetails = requestParams
+						? {
+								...requestParams,
+								recipientsHistory: requestParams?.recipients || [],
+						  }
+						: null;
+					setEmailRecipientDetails(settingDetails);
+					setIsEmailRecipientUpdated(false);
+					setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const resetEmailRecipient = () => {
+		try {
+			const settingDetails = emailRecipientDetails
+				? {
+						...emailRecipientDetails,
+						recipients: emailRecipientDetails?.recipientsHistory || [],
+				  }
+				: null;
+			setEmailRecipientDetails(settingDetails);
+			setIsEmailRecipientUpdated(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	// ================================================
 	// ================================================
@@ -53,13 +136,24 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
+	const emailSAubmitData = async () => {
+		const response: any = await dispatch(getPerformancePlanEmailConf());
+		if (response.status === 200) {
+			const { entity } = response?.data || {};
+
+			setPerformancePlanEmailConfDetails(entity || null);
+		} else {
+		}
+	};
 	const renderDefaultAdminPIPData = async () => {
 		try {
 			setLoader(true);
+			const emailRecipientRequestParams = `emailModuleId=${EnumEmailModule.PIP}`;
 			Promise.allSettled([
 				dispatch(getPerformancePlanSetting()),
 				dispatch(getPerformancePlanStatus()),
 				dispatch(getPerformancePlanEmailConf()),
+				dispatch(getEmailRecipient(emailRecipientRequestParams)),
 			])
 				.then((response: any) => {
 					if (response) {
@@ -69,6 +163,8 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 							Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : null;
 						const performancePlanEmailConf =
 							Boolean(response) && response.length && response[2] && response[2].value ? response[2].value : null;
+						const performancePlanEmailRecipient =
+							Boolean(response) && response.length && response[3] && response[3].value ? response[3].value : null;
 
 						if (Boolean(performancePlanSetting) && performancePlanSetting?.data?.status === Enums.STATUS_SUCCESS) {
 							const { entity } = performancePlanSetting?.data || {};
@@ -77,6 +173,10 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 										...entity,
 										allowReviewersToEditPIPHistory: entity?.allowReviewersToEditPIP || false,
 										isPIPVisibleToRMHistory: entity?.isPIPVisibleToRM || false,
+										isPIPTitlePrefilledHistory: entity?.isPIPTitlePrefilled || false,
+										pipTitlePrefilledTextHistory: entity?.pipTitlePrefilledText || '',
+										isPIPTitlePrefilledEditableHistory: entity?.isPIPTitlePrefilledEditable || false,
+										isPastDateAllowedForPIPHistory: entity?.isPastDateAllowedForPIP || false,
 								  }
 								: null;
 							setPerformancePlanSettingDetails(settingDetails);
@@ -98,6 +198,21 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 
 							setPerformancePlanEmailConfDetails(entity || null);
 						}
+						if (
+							Boolean(performancePlanEmailRecipient) &&
+							performancePlanEmailRecipient?.data?.status === Enums.STATUS_SUCCESS
+						) {
+							const emailRecipient = performancePlanEmailRecipient?.data?.entityList?.map((data: any) => {
+								return {
+									...data,
+									label: data.name,
+									value: data.emailReceipientId,
+									isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
+								};
+							});
+							emailRecipientDetails.recipientsHistory = emailRecipient || [];
+							setEmailRecipientDetails({ ...emailRecipientDetails, recipients: emailRecipient || null });
+						}
 						setLoader(false);
 					}
 				})
@@ -106,6 +221,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 					setPerformancePlanSettingDetails(null);
 					setPerformancePlanStatusDetails([]);
 					setPerformancePlanEmailConfDetails(null);
+					setEmailRecipientDetails(null);
 					setLoader(false);
 				});
 		} catch (error) {
@@ -120,31 +236,50 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 		try {
 			const requestParams = performancePlanSettingDetails ? { ...performancePlanSettingDetails } : null;
 			if (requestParams) {
-				setLoader(true);
 				delete requestParams.allowReviewersToEditPIPHistory;
 				delete requestParams.isPIPVisibleToRMHistory;
-				const response: any = await dispatch(updatePerformancePlanSetting(requestParams));
-				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					showMsg('success', messages || `Performance improvement plan rights settings updated successfully.`);
-					const settingDetails = requestParams
-						? {
-								...requestParams,
-								allowReviewersToEditPIPHistory: requestParams?.allowReviewersToEditPIP || false,
-								isPIPVisibleToRMHistory: requestParams?.isPIPVisibleToRM || false,
-						  }
-						: null;
-					setPerformancePlanSettingDetails(settingDetails);
-					setIsPerformancePlanStatusUpdated(false);
-					setLoader(false);
+				delete requestParams.isPIPTitlePrefilledHistory;
+				delete requestParams.pipTitlePrefilledTextHistory;
+				delete requestParams.isPIPTitlePrefilledEditableHistory;
+				delete requestParams.isPastDateAllowedForPIPHistory;
+				requestParams.pipTitlePrefilledText = requestParams.isPIPTitlePrefilled
+					? requestParams.pipTitlePrefilledText
+					: '';
+				requestParams.isPIPTitlePrefilledEditable = requestParams.isPIPTitlePrefilled
+					? requestParams.isPIPTitlePrefilledEditable
+					: false;
+				if (requestParams.isPIPTitlePrefilled && requestParams.pipTitlePrefilledText === '') {
+					setIsPipTitlePrefilledTextError(true);
 				} else {
-					const { messageList } = response?.data || {};
-					const keys = messageList ? Object.keys(messageList) : [];
-					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-					showMsg('error', messages || `Some error occurred`);
-					setLoader(false);
+					setLoader(true);
+					setIsPipTitlePrefilledTextError(false);
+					const response: any = await dispatch(updatePerformancePlanSetting(requestParams));
+					if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('success', messages || `Performance improvement plan rights settings updated successfully.`);
+						const settingDetails = requestParams
+							? {
+									...requestParams,
+									allowReviewersToEditPIPHistory: requestParams?.allowReviewersToEditPIP || false,
+									isPIPVisibleToRMHistory: requestParams?.isPIPVisibleToRM || false,
+									isPIPTitlePrefilledHistory: requestParams?.isPIPTitlePrefilled || false,
+									pipTitlePrefilledTextHistory: requestParams?.pipTitlePrefilledText || '',
+									isPIPTitlePrefilledEditableHistory: requestParams?.isPIPTitlePrefilledEditable || false,
+									isPastDateAllowedForPIPHistory: requestParams?.isPastDateAllowedForPIP || false,
+							  }
+							: null;
+						setPerformancePlanSettingDetails(settingDetails);
+						setIsPerformancePlanStatusUpdated(false);
+						setLoader(false);
+					} else {
+						const { messageList } = response?.data || {};
+						const keys = messageList ? Object.keys(messageList) : [];
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						showMsg('error', messages || `Some error occurred`);
+						setLoader(false);
+					}
 				}
 			}
 		} catch (error) {
@@ -159,6 +294,10 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						...performancePlanSettingDetails,
 						allowReviewersToEditPIP: performancePlanSettingDetails?.allowReviewersToEditPIPHistory || false,
 						isPIPVisibleToRM: performancePlanSettingDetails?.isPIPVisibleToRMHistory || false,
+						isPIPTitlePrefilled: performancePlanSettingDetails?.isPIPTitlePrefilledHistory || false,
+						pipTitlePrefilledText: performancePlanSettingDetails?.pipTitlePrefilledTextHistory || '',
+						isPIPTitlePrefilledEditable: performancePlanSettingDetails?.isPIPTitlePrefilledEditableHistory || false,
+						isPastDateAllowedForPIP: performancePlanSettingDetails?.isPastDateAllowedForPIP || false,
 				  }
 				: null;
 			setPerformancePlanSettingDetails(settingDetails);
@@ -376,9 +515,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 				open: true,
 				message: {
 					headingText: '',
-					subHeading: t(
-						'Deleting the Performance Improvement Plan resolution status will delete all reviews (if any) and data cannot be recovered.'
-					),
+					subHeading: t('pipFeedbackDeletionText'),
 				},
 				details: { statusItem, statusItemIndex },
 			});
@@ -424,6 +561,21 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='performance-development-settings'>
+				{emailRecipientDetails ? (
+					<EmailRecipientSetting
+						t={t}
+						loader={loader}
+						isEmailRecipientUpdated={isEmailRecipientUpdated}
+						setIsEmailRecipientUpdated={setIsEmailRecipientUpdated}
+						resetEmailRecipient={resetEmailRecipient}
+						updateEmailRecipientAPICall={updateEmailRecipientAPICall}
+						emailRecipientDetails={emailRecipientDetails}
+						setEmailRecipientDetails={setEmailRecipientDetails}
+						emailRecipientOptions={emailRecipientOptions}
+					/>
+				) : (
+					<></>
+				)}
 				{performancePlanEmailConfDetails ? (
 					<PipEmailSettings
 						t={t}
@@ -431,36 +583,47 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						setLoader={setLoader}
 						performancePlanEmailConfDetails={performancePlanEmailConfDetails}
 						showMsg={showMsg}
+						emailSAubmitData={emailSAubmitData}
 					/>
 				) : (
 					<></>
 				)}
-				<PipRightsSettings
-					t={t}
-					loader={loader}
-					performancePlanSettingDetails={performancePlanSettingDetails}
-					setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
-					updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
-					resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
-					isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
-					setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
-				/>
-				<PipResolutionSettings
-					t={t}
-					loader={loader}
-					performancePlanStatusDetails={performancePlanStatusDetails}
-					// isCreateResolution={isCreateResolution}
-					createNewResolution={createNewResolution}
-					insertEditResolution={insertEditResolution}
-					cancelCreateResolution={cancelCreateResolution}
-					// isEditResolution={isEditResolution}
-					updateEditResolution={updateEditResolution}
-					editResolution={editResolution}
-					cancelEditResolution={cancelEditResolution}
-					handleDeleteResolution={handleDeleteResolution}
-					handleStatusNameChangeClick={handleStatusNameChangeClick}
-					handleStatusChange={handleStatusChange}
-				/>
+				{performancePlanStatusDetails ? (
+					<PipResolutionSettings
+						t={t}
+						loader={loader}
+						performancePlanStatusDetails={performancePlanStatusDetails}
+						// isCreateResolution={isCreateResolution}
+						createNewResolution={createNewResolution}
+						insertEditResolution={insertEditResolution}
+						cancelCreateResolution={cancelCreateResolution}
+						// isEditResolution={isEditResolution}
+						updateEditResolution={updateEditResolution}
+						editResolution={editResolution}
+						cancelEditResolution={cancelEditResolution}
+						handleDeleteResolution={handleDeleteResolution}
+						handleStatusNameChangeClick={handleStatusNameChangeClick}
+						handleStatusChange={handleStatusChange}
+					/>
+				) : (
+					<></>
+				)}
+				{performancePlanSettingDetails ? (
+					<PipRightsSettings
+						t={t}
+						loader={loader}
+						isPipTitlePrefilledTextError={isPipTitlePrefilledTextError}
+						setIsPipTitlePrefilledTextError={setIsPipTitlePrefilledTextError}
+						setPerformancePlanSettingDetails={setPerformancePlanSettingDetails}
+						performancePlanSettingDetails={performancePlanSettingDetails}
+						updatePerformancePlanSettingAPICall={updatePerformancePlanSettingAPICall}
+						resetPerformanceDevelopmentSetting={resetPerformanceDevelopmentSetting}
+						isPerformancePlanStatusUpdated={isPerformancePlanStatusUpdated}
+						setIsPerformancePlanStatusUpdated={setIsPerformancePlanStatusUpdated}
+					/>
+				) : (
+					<></>
+				)}
 			</Box>
 			{twoFactorModalProps && twoFactorModalProps.open && (
 				<DialogComponent

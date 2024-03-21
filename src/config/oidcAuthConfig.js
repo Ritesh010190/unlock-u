@@ -47,11 +47,11 @@ export const oidcConfigData = () => {
 		};
 	} else if (window.location.host.split('.')[0] === 'infoprolearning') {
 		return {
-			client_id: process.env.REACT_APP_CLIENT_ID_COMPUNNEL,
+			client_id: process.env.REACT_APP_CLIENT_ID_INFOPROLEARNING,
 			redirect_uri: `${window.location.origin}/secretlogin`,
 			silent_redirect_uri: `${window.location.origin}/secretlogin`,
 			scope: process.env.REACT_APP_SSO_SCOPE,
-			authority: process.env.REACT_APP_AUTHORITY_COMPUNNEL,
+			authority: process.env.REACT_APP_AUTHORITY_INFOPROLEARNING,
 			post_logout_redirect_uri: `${window.location.origin}/logout`,
 		};
 	} else if (window.location.host.split('.')[0] === 'innovant') {
@@ -64,13 +64,23 @@ export const oidcConfigData = () => {
 			client_secret: process.env.REACT_APP_SECRET_KEY_INNOVANT,
 			post_logout_redirect_uri: `${window.location.origin}/logout`,
 		};
-	} else {
+	} else if (window.location.host.split('.')[0] === 'compunnel') {
 		return {
 			client_id: process.env.REACT_APP_CLIENT_ID_COMPUNNEL,
 			redirect_uri: `${window.location.origin}/secretlogin`,
 			silent_redirect_uri: `${window.location.origin}/secretlogin`,
 			scope: process.env.REACT_APP_SSO_SCOPE,
 			authority: process.env.REACT_APP_AUTHORITY_COMPUNNEL,
+			post_logout_redirect_uri: `${window.location.origin}/logout`,
+			client_assertion: process.env.REACT_APP_SECRET_KEY_COMPUNNEL,
+		};
+	} else {
+		return {
+			client_id: process.env.REACT_APP_CLIENT_ID_INFOPROLEARNING,
+			redirect_uri: `${window.location.origin}/secretlogin`,
+			silent_redirect_uri: `${window.location.origin}/secretlogin`,
+			scope: process.env.REACT_APP_SSO_SCOPE,
+			authority: process.env.REACT_APP_AUTHORITY_INFOPROLEARNING,
 			post_logout_redirect_uri: `${window.location.origin}/logout`,
 		};
 	}

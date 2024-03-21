@@ -16,7 +16,6 @@
 				@include justify-content(space-between);
 				@include align-items(center);
 				.user-info {
-					@include align-items(center);
 					&.terminated-user-info {
 						opacity: 0.5;
 					}
@@ -66,6 +65,13 @@
 								}
 							}
 						}
+						.comment-badge {
+							.dot-bubble {
+								.MuiBadge-badge {
+									right: 0px;
+								}
+							}
+						}
 					}
 				}
 			}
@@ -86,22 +92,51 @@
 				.pip-card-content {
 					border-color: rgba($color-border-tile, 0.5);
 				}
+				&:hover {
+					border: 1.4px solid rgba($color-border-tile, 0.3);
+					@include box-shadow(none);
+				}
 			}
 			&.highlighted-pip-item {
 				background: $color-okr-highlighter;
 				border: 1.4px solid $color-okr-highlighter;
+			}
+			&:hover {
+				border: 1.4px solid $color-primary1;
+				@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
 			}
 		}
 	}
 	.load-more-box {
 		margin-top: 5px;
 		.load-more-btn {
-			padding: 8px 15px;
+			padding: 0 20px;
+			height: 32px;
 			font-size: $font-size-h6;
 			font-weight: $font-weight-bold;
 			border: 1.4px solid $color-border-tile;
 			background: $color-expanded-tiles;
 			@include border-radius(20px);
+			@include transition(0.25s);
+			.MuiButton-label {
+				.icon {
+					margin-left: 5px;
+					display: none;
+					order: 1;
+					svg {
+						width: 14px;
+						height: 14px;
+					}
+				}
+			}
+			&:hover {
+				padding-right: 15px;
+				.MuiButton-label {
+					.icon {
+						display: flex;
+					}
+				}
+			}
 		}
 	}
 }

@@ -15,8 +15,38 @@ import {
 	updatePerformancePlanStatusAPI,
 	updatePerformancePlanStatusEnableAPI,
 	updatedPerformancePlanEmailConfAPI,
+	getFeedbackTypeAPI,
+	insertFeedbackTypeAPI,
+	updateFeedbackTypeAPI,
+	deleteFeedbackTypeAPI,
+	updateFeedbackTypeEnableAPI,
+	getFeedbackCategoryAPI,
+	insertFeedbackCategoryAPI,
+	updateFeedbackCategoryAPI,
+	deleteFeedbackCategoryAPI,
+	updateFeedbackCategoryEnableAPI,
+	saveFeedbackOneToOneSettingAPI,
+	getFeedbackOneToOneSettingAPI,
+	getEmailRecipientAPI,
+	updateEmailRecipientAPI,
 } from '../services/adminPerformanceDevelopment';
-
+import { Enums } from '../config/enums';
+import {
+	RELOAD_FEEDBACK_CATEGORY_LIST,
+	FEEDBACK_ONE_TO_ONE_SETTINGS_SUCCESS,
+	FEEDBACK_ONE_TO_ONE_SETTINGS_FAILED,
+} from '../action/actionTypes';
+// ===================================================
+export const getEmailRecipient = (data) => {
+	return () => {
+		return getEmailRecipientAPI(data);
+	};
+};
+export const updateEmailRecipient = (data) => {
+	return () => {
+		return updateEmailRecipientAPI(data);
+	};
+};
 // ===================================================
 export const getPerformancePlanSetting = (data) => {
 	return () => {
@@ -106,3 +136,95 @@ export const updateFeedbackStatusEnable = (data) => {
 	};
 };
 // ===================================================
+
+// ===================================================
+export const getFeedbackType = (data) => {
+	return () => {
+		return getFeedbackTypeAPI(data);
+	};
+};
+export const insertFeedbackType = (data) => {
+	return () => {
+		return insertFeedbackTypeAPI(data);
+	};
+};
+export const updateFeedbackType = (data) => {
+	return () => {
+		return updateFeedbackTypeAPI(data);
+	};
+};
+export const deleteFeedbackType = (data) => {
+	return () => {
+		return deleteFeedbackTypeAPI(data);
+	};
+};
+// ===================================================
+export const updateFeedbackTypeEnable = (data) => {
+	return () => {
+		return updateFeedbackTypeEnableAPI(data);
+	};
+};
+// ===================================================
+export const getFeedbackCategoryData = (data) => {
+	return () => {
+		return getFeedbackCategoryAPI(data);
+	};
+};
+export const insertFeedbackCategory = (data) => {
+	return () => {
+		return insertFeedbackCategoryAPI(data);
+	};
+};
+export const updateFeedbackCategory = (data) => {
+	return () => {
+		return updateFeedbackCategoryAPI(data);
+	};
+};
+export const deleteFeedbackCategory = (data) => {
+	return () => {
+		return deleteFeedbackCategoryAPI(data);
+	};
+};
+// ===================================================
+export const updateFeedbackCategoryEnable = (data) => {
+	return () => {
+		return updateFeedbackCategoryEnableAPI(data);
+	};
+};
+
+export const reloadFeebackCategoryList = (reload = 0) => {
+	return {
+		type: RELOAD_FEEDBACK_CATEGORY_LIST,
+		payload: reload,
+	};
+};
+
+const getFeedbackOneToOneSettingSuccess = (payload) => ({
+	type: FEEDBACK_ONE_TO_ONE_SETTINGS_SUCCESS,
+	payload,
+});
+const getFeedbackOneToOneSettingFailed = (error) => ({
+	type: FEEDBACK_ONE_TO_ONE_SETTINGS_FAILED,
+	payload: error,
+});
+export const getFeedbackOneToOneSetting = (data) => {
+	return (dispatch) => {
+		return getFeedbackOneToOneSettingAPI(data)
+			.then((response) => {
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data;
+					dispatch(getFeedbackOneToOneSettingSuccess(entity));
+				} else {
+					dispatch(getFeedbackOneToOneSettingFailed(null));
+				}
+			})
+			.catch((error) => {
+				dispatch(getFeedbackOneToOneSettingFailed(null));
+			});
+	};
+};
+export const saveFeedbackOneToOneSetting = (data) => {
+	return () => {
+		return saveFeedbackOneToOneSettingAPI(data);
+	};
+};

@@ -4,7 +4,6 @@
 	.user-img {
 		margin-right: 10px;
 		.MuiAvatar-root {
-			// margin-top: 0.3125em;
 			width: 30px;
 			height: 30px;
 		}
@@ -13,16 +12,16 @@
 		@include flex;
 		.MuiTypography-root {
 			&:last-child {
-				margin-left: 0.5em;
+				margin-left: 8px;
 				&::before {
 					content: '';
 					background: $color-bg-dot;
 					width: 4px;
 					height: 4px;
-					border-radius: 5px;
+					@include border-radius(5px);
 					display: inline-block;
 					vertical-align: middle;
-					margin-right: 0.5em;
+					margin-right: 8px;
 				}
 			}
 		}
@@ -50,14 +49,11 @@
 		}
 	}
 	&.v-center {
+		@include align-items(center);
 		.user-img {
 			.MuiAvatar-root {
 				margin-top: 0;
 			}
 		}
 	}
-}
-.v-center {
-	@include flex;
-	@include align-items(center);
 }

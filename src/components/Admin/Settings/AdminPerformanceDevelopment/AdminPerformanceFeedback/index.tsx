@@ -4,9 +4,10 @@ import { Box } from '@material-ui/core';
 import { FeedbackRightsSettings } from './FeedbackRightsSettings';
 import { FeedbackResolutionSettings } from './FeedbackResolutionSettings';
 import { FeedbackTypesSettings } from './FeedbackTypesSettings';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
-import { Enums } from '../../../../../config/enums';
+import { EmailRecipientSetting } from '../Common/EmailRecipientSetting';
+import { EnumEmailModule, EnumEmailRecipients, Enums } from '../../../../../config/enums';
 import {
 	deleteFeedbackStatus,
 	getFeedbackSetting,
@@ -15,18 +16,20 @@ import {
 	updateFeedbackStatus,
 	updateFeedbackStatusEnable,
 	getFeedbackStatus,
+	getEmailRecipient,
+	updateEmailRecipient,
 } from '../../../../../action/adminPerformanceDevelopment';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import AlertDialog from '../../../../Common/Dialog';
+import { getOkrMasterData } from '../../../../../action/myGoal';
 
 export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 	const { loader, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
-	const [isCreateFeedbackType, setIsCreateFeedbackType] = useState<boolean>(false);
-	const [isEditFeedbackType, setIsEditFeedbackType] = useState<boolean>(false);
 	const [feedbackSettingDetails, setFeedbackSettingDetails] = useState<any>(null);
 	const [feedbackStatusDetails, setFeedbackStatusDetails] = useState<any>(null);
 	// const [performancePlanEmailConfDetails, setPerformancePlanEmailConfDetails] = useState<any>(null);
@@ -40,11 +43,87 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 		message: '',
 		isCancel: false,
 	});
+	const [emailRecipientOptions, setEmailRecipientOptions] = useState<any>([]);
+	const [isEmailRecipientUpdated, setIsEmailRecipientUpdated] = useState<boolean>(false);
+	const [emailRecipientDetails, setEmailRecipientDetails] = useState<any>({
+		emailModuleId: EnumEmailModule.Feedback,
+		receipientId: [EnumEmailRecipients.DefaultOnly],
+		recipients: [{ label: t('defaultOnlyLabel'), value: EnumEmailRecipients.DefaultOnly, isNotDeletable: true }],
+	});
 
 	useEffect(() => {
+		dispatch(getOkrMasterData());
 		renderDefaultAdminFeedbackData();
+		setEmailRecipientOptions(
+			okrMasterData?.emailReceipientResponse.map((data: any) => {
+				return {
+					...data,
+					label: data.name,
+					value: data.emailReceipientId,
+					isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
+				};
+			})
+		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	// ==================EmailRecipientSetting==============================
+	// ==================EmailRecipientSetting==============================
+
+	const updateEmailRecipientAPICall = async () => {
+		try {
+			if (emailRecipientDetails?.recipients && emailRecipientDetails?.recipients.length > 0) {
+				emailRecipientDetails.receipientId = emailRecipientDetails.recipients?.map((data: any) => {
+					return data.value;
+				});
+			}
+			const requestParams = emailRecipientDetails
+				? { ...emailRecipientDetails, emailModuleId: EnumEmailModule.Feedback }
+				: null;
+			if (requestParams) {
+				delete requestParams.recipientsHistory;
+				setLoader(true);
+				const response: any = await dispatch(updateEmailRecipient(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('success', messages || `Performance improvement plan settings updated successfully.`);
+					const settingDetails = requestParams
+						? {
+								...requestParams,
+								recipientsHistory: requestParams?.recipients || [],
+						  }
+						: null;
+					setEmailRecipientDetails(settingDetails);
+					setIsEmailRecipientUpdated(false);
+					setLoader(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showMsg('error', messages || `Some error occurred`);
+					setLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const resetEmailRecipient = () => {
+		try {
+			const settingDetails = emailRecipientDetails
+				? {
+						...emailRecipientDetails,
+						recipients: emailRecipientDetails?.recipientsHistory || [],
+				  }
+				: null;
+			setEmailRecipientDetails(settingDetails);
+			setIsEmailRecipientUpdated(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	// ================================================
 	// ================================================
 	const showMsg = (variant: any, messages: any) => {
@@ -56,13 +135,20 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 	const renderDefaultAdminFeedbackData = async () => {
 		try {
 			setLoader(true);
-			Promise.allSettled([dispatch(getFeedbackSetting()), dispatch(getFeedbackStatus())])
+			const emailRecipientRequestParams = `emailModuleId=${EnumEmailModule.Feedback}`;
+			Promise.allSettled([
+				dispatch(getFeedbackSetting()),
+				dispatch(getFeedbackStatus()),
+				dispatch(getEmailRecipient(emailRecipientRequestParams)),
+			])
 				.then((response: any) => {
 					if (response) {
 						const performancePlanSetting =
 							Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : null;
 						const performancePlanStatus =
 							Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : null;
+						const performancePlanEmailRecipient =
+							Boolean(response) && response.length && response[2] && response[2].value ? response[2].value : null;
 
 						if (Boolean(performancePlanSetting) && performancePlanSetting?.data?.status === Enums.STATUS_SUCCESS) {
 							const { entity } = performancePlanSetting?.data || {};
@@ -86,6 +172,21 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 									return data;
 								});
 							setFeedbackStatusDetails(updatedFeedbackStatusDetails || []);
+						}
+						if (
+							Boolean(performancePlanEmailRecipient) &&
+							performancePlanEmailRecipient?.data?.status === Enums.STATUS_SUCCESS
+						) {
+							const emailRecipient = performancePlanEmailRecipient?.data?.entityList?.map((data: any) => {
+								return {
+									...data,
+									label: data.name,
+									value: data.emailReceipientId,
+									isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
+								};
+							});
+							emailRecipientDetails.recipientsHistory = emailRecipient || [];
+							setEmailRecipientDetails({ ...emailRecipientDetails, recipients: emailRecipient || null });
 						}
 						setLoader(false);
 					}
@@ -364,9 +465,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 				open: true,
 				message: {
 					headingText: '',
-					subHeading: t(
-						'Deleting the Performance Improvement Plan resolution status will delete all reviews (if any) and data cannot be recovered.'
-					),
+					subHeading: t('pipFeedbackDeletionText'),
 				},
 				details: { statusItem, statusItemIndex },
 			});
@@ -396,20 +495,6 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 		}
 		setModalProps({ open: false, event: null, message: '' });
 	};
-	const createFeedbackType = (e: any) => {
-		setIsCreateFeedbackType(true);
-	};
-	const cancelCreateFeedbackType = (e: any) => {
-		e.preventDefault();
-		setIsCreateFeedbackType(false);
-	};
-	const editFeedbackType = (e: any) => {
-		setIsEditFeedbackType(true);
-	};
-	const cancelEditFeedbackType = (e: any) => {
-		e.preventDefault();
-		setIsEditFeedbackType(false);
-	};
 	const handleCloseFeedbackModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -420,30 +505,22 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-
+	//HERE
 	return (
 		<>
 			<Box className='performance-development-settings'>
-				{/* <FeedbackTypesSettings
-					{...props}
-					t={t}
-					isCreateFeedbackType={isCreateFeedbackType}
-					createFeedbackType={createFeedbackType}
-					cancelCreateFeedbackType={cancelCreateFeedbackType}
-					isEditFeedbackType={isEditFeedbackType}
-					editFeedbackType={editFeedbackType}
-					cancelEditFeedbackType={cancelEditFeedbackType}
-				/> */}
-				<FeedbackRightsSettings
+				<EmailRecipientSetting
 					t={t}
 					loader={loader}
-					feedbackSettingDetails={feedbackSettingDetails}
-					setFeedbackSettingDetails={setFeedbackSettingDetails}
-					updateFeedbackSettingAPICall={updateFeedbackSettingAPICall}
-					resetFeedbackSetting={resetFeedbackSetting}
-					isFeedbackStatusUpdated={isFeedbackStatusUpdated}
-					setIsFeedbackStatusUpdated={setIsFeedbackStatusUpdated}
+					isEmailRecipientUpdated={isEmailRecipientUpdated}
+					setIsEmailRecipientUpdated={setIsEmailRecipientUpdated}
+					resetEmailRecipient={resetEmailRecipient}
+					updateEmailRecipientAPICall={updateEmailRecipientAPICall}
+					emailRecipientDetails={emailRecipientDetails}
+					setEmailRecipientDetails={setEmailRecipientDetails}
+					emailRecipientOptions={emailRecipientOptions}
 				/>
+				<FeedbackTypesSettings {...props} t={t} />
 				<FeedbackResolutionSettings
 					t={t}
 					loader={loader}
@@ -457,6 +534,16 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 					handleDeleteResolution={handleDeleteResolution}
 					handleStatusNameChangeClick={handleStatusNameChangeClick}
 					handleStatusChange={handleStatusChange}
+				/>
+				<FeedbackRightsSettings
+					t={t}
+					loader={loader}
+					feedbackSettingDetails={feedbackSettingDetails}
+					setFeedbackSettingDetails={setFeedbackSettingDetails}
+					updateFeedbackSettingAPICall={updateFeedbackSettingAPICall}
+					resetFeedbackSetting={resetFeedbackSetting}
+					isFeedbackStatusUpdated={isFeedbackStatusUpdated}
+					setIsFeedbackStatusUpdated={setIsFeedbackStatusUpdated}
 				/>
 			</Box>
 

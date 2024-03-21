@@ -14,9 +14,9 @@ import {
 	DirectReportColorIcon,
 	FeedbackColorIcon,
 	FinalAssessmentIcon,
-	ManagerAssessmentIcon,
 	RequestColorIcon,
 	SelfAssessmentIcon,
+	TeamAssessmentIcon,
 } from '../../config/svg/AssessmentSvg';
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
@@ -156,7 +156,6 @@ const Home: React.FC<any> = (props: any) => {
 			setWidgetData(widgetData.data.entity);
 			setWidgetAssessmentData(widgetAssessmentData.data.entity);
 			dispatch(showLoader(false));
-			console.log(widgetAssessmentData);
 			setIsDataLoaded(true);
 		}
 	};
@@ -467,11 +466,17 @@ const Home: React.FC<any> = (props: any) => {
 													feebackData={feebackData}
 													isAssessment={true}
 													takeAssessmentText={
-														widgetAssessmentData?.selfDashboardWidget?.isSelfAssessmentDone ? (
+														widgetAssessmentData?.selfDashboardWidget?.isSelfAssessmentDone &&
+														widgetAssessmentData?.selfDashboardWidget?.isSelfScoreVisible ? (
 															<>
 																<Typography variant='h2'>
 																	{widgetAssessmentData?.selfDashboardWidget?.selfAssessmentScore}
 																</Typography>
+															</>
+														) : widgetAssessmentData?.selfDashboardWidget?.isSelfAssessmentDone &&
+														  !widgetAssessmentData?.selfDashboardWidget?.isSelfScoreVisible ? (
+															<>
+																<Typography variant='h2'>Done</Typography>
 															</>
 														) : (
 															<>
@@ -500,7 +505,7 @@ const Home: React.FC<any> = (props: any) => {
 											)}
 											{widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay && (
 												<DashboardPillerBox
-													icon={<ManagerAssessmentIcon />}
+													icon={<TeamAssessmentIcon />}
 													mainHead={t('teamAssessmentText')}
 													subHead={''} //t('performanceAssessment')
 													description={`${getMonthDateYearTime(

@@ -96,6 +96,7 @@ export default function Header(props) {
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
 	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
+	const [loader, setLoader] = useState(false);
 
 	//SignalR implement
 	useEffect(() => {
@@ -282,23 +283,23 @@ export default function Header(props) {
 		}
 	};
 
-	useEffect(() => {
-		window.onfocus = function () {
-			const url = getLocalStorageItem('currentRoute');
-			if (url && url !== props.currentRoute) {
-				props.updateRoute(url);
-				window.location.href = url;
-			} else if (
-				getLocalStorageItem('userDetail') &&
-				userDetail &&
-				userDetail.employeeId !== JSON.parse(getLocalStorageItem('userDetail'))?.employeeId
-			) {
-				props.updateRoute(url);
-				window.location.href = url;
-			}
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [props]);
+	// useEffect(() => {
+	// 	window.onfocus = function () {
+	// 		const url = getLocalStorageItem('currentRoute');
+	// 		if (url && url !== props.currentRoute) {
+	// 			props.updateRoute(url);
+	// 			window.location.href = url;
+	// 		} else if (
+	// 			getLocalStorageItem('userDetail') &&
+	// 			userDetail &&
+	// 			userDetail.employeeId !== JSON.parse(getLocalStorageItem('userDetail'))?.employeeId
+	// 		) {
+	// 			props.updateRoute(url);
+	// 			window.location.href = url;
+	// 		}
+	// 	};
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [props]);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -363,6 +364,7 @@ export default function Header(props) {
 	const handleNavigateToUnlockU = (event, target) => {
 		let navigate = checkEditOkr(event);
 		if (navigate) {
+			setLoader(true);
 			let username = unlockEncryptString(tenantData.userEmail);
 			if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
 				username = unlockEncryptString(userDetail?.emailId);
@@ -399,6 +401,11 @@ export default function Header(props) {
 		<Fragment>
 			{userDetail && (
 				<Fragment>
+					{loader && (
+						<Box className='loader-wrap'>
+							<LinearLoader data={true} />
+						</Box>
+					)}
 					{!props.fromTab && (
 						<>
 							<header className='app-header'>

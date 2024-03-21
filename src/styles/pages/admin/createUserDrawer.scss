@@ -4,7 +4,7 @@
 .user-role-dropdown {
 	.user-role__control {
 		background: $color-bg-form;
-		padding: 0.5em 3.75em 0.5em 1.3125em;
+		padding: 8px 60px 8px 21px;
 		min-height: 40px;
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
@@ -38,7 +38,7 @@
 				background: url(../../../images/down-arrow.svg) no-repeat center center;
 				width: 13px;
 				height: 13px;
-				margin-right: 0.375em;
+				margin-right: 6px;
 				@include transition(0.3s);
 				position: absolute;
 				right: 10px;
@@ -83,7 +83,7 @@
 			max-height: 217px;
 			.user-role__option {
 				border-bottom: 1.4px solid $color-hover;
-				padding: 0.625em 4.0625em 0.625em 1.25em;
+				padding: 10px 65px 10px 20px;
 				@include flex;
 				@include align-items(center);
 				min-height: 40px;
@@ -144,8 +144,8 @@
 /**search select dropdown css start here**/
 .select-search-dropdown {
 	.react-select__control {
-		min-height: 40px;
-		max-height: 40px;
+		min-height: 32px;
+		max-height: 32px;
 		overflow-y: auto;
 		@include custom-scrollbar;
 		@include border-radius(6px);
@@ -163,7 +163,7 @@
 		}
 
 		.react-select__value-container {
-			padding: 0.3em 1em;
+			padding: 3px 10px;
 			margin: 0px;
 			.react-select__input-container {
 				margin: 0px;
@@ -173,8 +173,8 @@
 			.react-select__multi-value {
 				background: $color-bg-info;
 				@include border-radius(24px);
-				min-height: 1.5em;
-				padding-right: 0.125em;
+				min-height: 24px;
+				padding-right: 2px;
 
 				.react-select__multi-value__label {
 					padding: 0px;
@@ -196,7 +196,7 @@
 							top: -1.4px;
 						}
 						.search-user-info {
-							padding-left: 0.625em;
+							padding-left: 10px;
 							.MuiTypography-subtitle2 {
 								display: none;
 							}
@@ -235,13 +235,13 @@
 				}
 			}
 			.react-select__multi-value__remove {
-				//margin-left: 0.3125em;
+				//margin-left: 5px;
 				width: 24px;
 				height: 24px;
 				text-align: center;
 				@include justify-content(center);
 				cursor: pointer;
-				//padding-right: 0.3125em;
+				//padding-right: 5px;
 				padding: 0px;
 				&:hover {
 					background: none;
@@ -330,7 +330,7 @@
 			}
 		}
 		.delete-icon-select {
-			margin-left: 0.3125em;
+			margin-left: 5px;
 			width: 24px;
 			height: 24px;
 			text-align: center;
@@ -385,8 +385,8 @@
 		@include border-radius(0 0 6px 6px);
 		border: 1.4px solid $color-primary1;
 		border-top: 0px;
-		margin: -0.3125em 0 0 0;
-		padding-top: 0.3125em;
+		margin: -5px 0 0 0;
+		padding-top: 5px;
 		z-index: 99;
 		overflow: hidden;
 		> div {
@@ -394,22 +394,22 @@
 		}
 		.react-select__menu-list {
 			padding: 0px;
-			max-height: 16.25em;
+			max-height: 260px;
 			border-top: 1.4px solid $color-hover;
 
 			.react-select__option {
 				background: transparent;
-				padding: 0.625em 0.8125em;
+				padding: 10px 13px;
 				cursor: pointer;
 				.search-user-result {
 					@include flex;
 					.MuiAvatar-root {
-						margin-right: 0.8125em;
+						margin-right: 13px;
 						//width: 30px;
 						//height: 30px;
 						font-size: $font-size-h5;
 						//font-weight: $font-weight-bold;
-						margin-top: 0.3125em;
+						margin-top: 5px;
 					}
 					.search-user-info {
 						ul {
@@ -475,7 +475,11 @@
 
 	&#reporting-to-dropdown,
 	&#team-id-dropdown,
-	&#change-reporting {
+	&#change-reporting,
+	&#skip-level-manager,
+	&#business-unit-head,
+	&#hr-bp,
+	&#hr-buddy {
 		.react-select__indicators {
 			display: none;
 		}
@@ -484,6 +488,68 @@
 		.search-user-img {
 			img {
 				@include border-radius(168px);
+			}
+		}
+	}
+}
+.main-drawer-panel {
+	.drawer-area {
+		.drawer-content {
+			.drawer-inner-content {
+				.drawer-tabs-panel {
+					&.add-user-tab-panel {
+						padding-top: 0;
+						.drawer-form-fields {
+							.drawer-blue-bg-full {
+								padding-top: 30px;
+								padding-bottom: 0;
+								margin-bottom: 0;
+								.drawer-form-fields-group {
+									padding-top: 0;
+									.drawer-input-field {
+										&.drawer-input-field-col2-inner {
+											padding-bottom: 0;
+										}
+										.invite-user-text {
+											.invite-user-action {
+												.short-des-text {
+													margin-left: 35px;
+												}
+											}
+										}
+										.MuiSwitch-root + .MuiFormControlLabel-label {
+											margin-left: 10px;
+										}
+									}
+									&.user-team-info-group {
+										padding-top: 30px;
+									}
+								}
+							}
+							.drawer-form-fields-group {
+								&.department-fields-group {
+									border-top: 1.4px solid transparent;
+								}
+								&.assign-role-fields-group {
+									padding-top: 0;
+									border-top: none;
+									.assign-role-field-divider {
+										margin: 0 60px 30px;
+										border-top: 1.4px solid $color-hover;
+									}
+								}
+							}
+							.drawer-date-field {
+								.form-control {
+									width: 100%;
+								}
+							}
+						}
+						.MuiFormLabel-root {
+							text-transform: capitalize;
+						}
+					}
+				}
 			}
 		}
 	}

@@ -222,6 +222,7 @@ export const ViewFeedback = (props: any) => {
 							feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
 							<PopperMenu
 								className={'user-menu-btn'}
+								popperClassName={'alignment-popper-menu popper-menu-list performance-dev-popper-menu'}
 								anchorEl={anchorEl}
 								handleClose={handleClose}
 								includeKebabMenu={true}
@@ -278,7 +279,9 @@ export const ViewFeedback = (props: any) => {
 						<Box className='pip-status'>
 							{/* <Chip className='lagging-chip' label={'Active'} /> */}
 							{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
-							{feedbackDetails?.timeframeStartDate && feedbackDetails?.timeframeEndDate ? (
+							{feedbackDetails?.feedbackTypeId !== 1 &&
+							feedbackDetails?.timeframeStartDate &&
+							feedbackDetails?.timeframeEndDate ? (
 								<>
 									{feedbackDetails?.feedbackStatusId === Enums.ONE ? (
 										<Chip className='draft-chip' label={feedbackDetails?.feedbackStatus} />
@@ -300,7 +303,7 @@ export const ViewFeedback = (props: any) => {
 									) : feedbackDetails?.feedbackStatusId === Enums.FIVE ? (
 										<Chip className='at-risk-chip' label={feedbackDetails?.feedbackStatus} />
 									) : (
-										<></>
+										<Chip className='grey-chip' label={feedbackDetails?.feedbackStatus} />
 									)}
 								</>
 							) : (
@@ -329,7 +332,7 @@ export const ViewFeedback = (props: any) => {
 						</Box>
 						<Typography variant='h4'>{feedbackDetails?.title || ''}</Typography>
 						<Box className='feedback-date-range'>
-							<Tooltip title={t('createOnLabel')} arrow>
+							<Tooltip title={t('createOnLabelNew')} arrow>
 								<Typography variant='h6'>
 									<CreatedDateIcon />{' '}
 									{feedbackDetails?.createdOn ? getMonthDateYearTime(feedbackDetails?.createdOn) : ''}

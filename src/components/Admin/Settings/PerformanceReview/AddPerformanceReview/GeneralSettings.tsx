@@ -2,7 +2,7 @@ import React, { Fragment, useState } from 'react';
 import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
-import { CalendarIcon, EmailIdIcon, ErrorIcon, NameIcon } from '../../../../../config/svg/formElementIcons';
+import { CalendarIcon, EmailIcon, ErrorIcon, NameIcon } from '../../../../../config/svg/formElementIcons';
 import { UserAvatarGroup } from '../../../CommonComponent/UserAvatarGroup';
 import { RequestOneOnOneIcon } from '../../../../../config/svg/PersonalFeedbackSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
@@ -123,7 +123,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						required
 						label={
 							<Fragment>
-								<EmailIdIcon />
+								<EmailIcon />
 								{t('performanceReviewName')}
 							</Fragment>
 						}
@@ -291,7 +291,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 									if (range) {
-										handlePerformancePeriodDateOverlapCheck(range,start,end)
+										handlePerformancePeriodDateOverlapCheck(range, start, end);
 										/*setPerformancePeriodByError({
 											error: '',
 											helperText: '',

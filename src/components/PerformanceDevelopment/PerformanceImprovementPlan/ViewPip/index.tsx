@@ -364,6 +364,7 @@ export const ViewPip = (props: any) => {
 							pipDetails?.performanceImprovementPlanStatusId === Enums.TWO) ? (
 							<PopperMenu
 								className={'user-menu-btn'}
+								popperClassName={'alignment-popper-menu popper-menu-list performance-dev-popper-menu'}
 								anchorEl={anchorEl}
 								handleClose={handleClose}
 								includeKebabMenu={true}
@@ -431,12 +432,12 @@ export const ViewPip = (props: any) => {
 								) : pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
 									<Chip className='at-risk-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 								) : (
-									<></>
+									<Chip className='grey-chip' label={pipDetails?.performanceImprovementPlanStatus} />
 								)}
 							</Box>
 							<Typography variant='h4'>{pipDetails?.title || ''}</Typography>
 							<Box className='feedback-date-range'>
-								<Tooltip title={t('createOnLabel')} arrow>
+								<Tooltip title={t('createOnLabelNew')} arrow>
 									<Typography variant='h6'>
 										<CreatedDateIcon /> {pipDetails?.createdOn ? getMonthDateYearTime(pipDetails?.createdOn) : ''}
 									</Typography>
@@ -532,7 +533,7 @@ export const ViewPip = (props: any) => {
 								)}
 							</Box>
 
-							<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
+							{/* <ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} /> */}
 						</Box>
 						<div ref={ref}>
 							<PipViewTabs

@@ -11,7 +11,7 @@ export const FeedbackSkeleton = (props: any) => {
 	return (
 		<Box className='pip-card-panel pip-card-panel-skeleton'>
 			<Box className='pip-card-header'>
-				<Box className='user-info'>
+				<Box className='user-info v-center'>
 					<Box className='user-img'>
 						<Skeleton animation={false} variant='circle' width={30} height={30}>
 							<Avatar />

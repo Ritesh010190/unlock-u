@@ -23,15 +23,18 @@ import { useDispatch, useSelector } from 'react-redux';
 import { isNewPerformanceRole, performanceCycleActiveCycle } from '../../../../action/adminSettings';
 import AlertDialog from '../../../Common/Dialog';
 import { userResetDefaultOkr } from '../../../../action/users';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
 		props;
+	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
-	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
+	const [selectedAddNewUserTab, setSelectedAddNewUserTab] = useState<any>(0);
 	const [userFormData, setUserFormData] = useState<any>(defaultUserData);
 	const [formError, setFormError] = useState<any>({});
 	const [formEdited, setFormEdited] = useState<boolean>(false);
@@ -46,7 +49,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	});
 	const [roleChangeModalProps, setRoleChangeModalProps] = useState<any>({ open: false, type: '', message: '' });
 	const [resetModal, setResetModal] = useState<any>({ open: false, type: '', message: '', event: {} });
-
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
@@ -62,6 +65,11 @@ export const CreateUser: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
 			setUserFormData(prepareEditUserFormData(editUserDetails));
+			if (editUserDetails?.joiningDate) {
+				setSelectedDateRange(
+					moment(editUserDetails?.joiningDate ? new Date(editUserDetails?.joiningDate) : new Date())
+				);
+			}
 		}
 	}, [editUserDetails]);
 
@@ -91,7 +99,9 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (type === 1) {
 			let editUserDetailsDataRoleId: any = resetModal.data.editUserDetailsData.performanceRoleId;
 			let designationName: any = resetModal.data.payload.designation;
-			const resp: any = await dispatch(userResetDefaultOkr(`designationName=${designationName}&roleId=${editUserDetailsDataRoleId}`));
+			const resp: any = await dispatch(
+				userResetDefaultOkr(`designationName=${designationName}&roleId=${editUserDetailsDataRoleId}`)
+			);
 			if (resp && resp?.data && resp?.data?.status === 200) {
 				createUser(resetModal.event, userFormData);
 			}
@@ -122,16 +132,20 @@ export const CreateUser: React.FC<any> = (props) => {
 		let createUserPayload: any = prepareApiPayload(userFormData);
 
 		if (type === 'save') {
-			if (isEditForm && (createUserPayload?.designation !== editUserDetails.designation || createUserPayload?.performanceRoleName !== editUserDetails.performanceRoleName)) {
+			if (
+				isEditForm &&
+				(createUserPayload?.designation !== editUserDetails.designation ||
+					createUserPayload?.performanceRoleName !== editUserDetails.performanceRoleName)
+			) {
 				setResetModal({
 					open: true,
 					type: 'resetDefault',
 					message: t('resetDefaultOkr', { defaultOKRs: okrMasterData.defaultOkrTagName }),
 					data: {
 						payload: createUserPayload,
-						editUserDetailsData: editUserDetails
+						editUserDetailsData: editUserDetails,
 					},
-					event
+					event,
 				});
 				return false;
 			}
@@ -160,6 +174,9 @@ export const CreateUser: React.FC<any> = (props) => {
 				setValidationInProgress(true);
 			} else if (selectedAddNewUserTab === 2) {
 				uploadBulkEmails(event);
+				setValidationInProgress(true);
+			} else if (selectedAddNewUserTab === 3) {
+				uploadBulkGoalRole(event);
 				setValidationInProgress(true);
 			}
 		} else if (type === 'cancel' || type === 'close') {
@@ -304,7 +321,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	 */
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
-		setselectedAddNewUserTab(newValue);
+		setSelectedAddNewUserTab(newValue);
 		setErrorLogMessage([]);
 		setUploadFileData({
 			filePath: '',
@@ -415,6 +432,56 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	};
 
+	const uploadGoalRoleHandler = async () => {
+		if (uploadFileData.filePath) {
+			const formData = new FormData();
+			formData.append('formFile', uploadFileData.filePath);
+			const response = await props.uploadGoalRole(formData);
+			if (Boolean(response) && response.data) {
+				setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+				return response.data;
+			}
+		}
+	};
+
+	const uploadBulkGoalRole = async (e: any) => {
+		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
+			try {
+				const fileUploadDetails = await uploadGoalRoleHandler();
+
+				const responseAPI = fileUploadDetails?.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				setLoader(true);
+				if (fileUploadDetails.status === 200) {
+					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+					props.getLicenseDetails();
+					refreshOrgList();
+					handleMenuClick(e, 'addNewUsers');
+					setFormError({});
+					setLoader(false);
+				} else {
+					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+					setFormError({ bulkUserError: messages });
+					setLoader(false);
+				}
+				if (
+					fileUploadDetails.entity &&
+					fileUploadDetails.entity.bulkErrors &&
+					fileUploadDetails.entity.bulkErrors.length > 0
+				) {
+					const errorDetail = fileUploadDetails.entity.bulkErrors;
+					setErrorLogMessage(errorDetail);
+					setLoader(false);
+				}
+			} catch (err) {
+				enqueueSnackbar(t('errorUploadingFile'), { variant: 'error', autoHideDuration: 5000 });
+			}
+		} else {
+			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
+		}
+	};
+
 	return (
 		<Fragment>
 			<MainDrawer
@@ -444,6 +511,8 @@ export const CreateUser: React.FC<any> = (props) => {
 							setIsInviteUser={setIsInviteUser}
 							isInviteUser={isInviteUser}
 							isExcludeFromCurrentPerformanceCycleShow={isExcludeFromCurrentPerformanceCycleShow}
+							selectedDateRange={selectedDateRange}
+							setSelectedDateRange={setSelectedDateRange}
 						/>
 					</Box>
 				}
@@ -451,7 +520,9 @@ export const CreateUser: React.FC<any> = (props) => {
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				showAddAnother={!isEditForm && selectedAddNewUserTab !== 1 && selectedAddNewUserTab !== 2}
+				showAddAnother={
+					!isEditForm && selectedAddNewUserTab !== 1 && selectedAddNewUserTab !== 2 && selectedAddNewUserTab !== 3
+				}
 				addAnother={addAnother}
 				isSaveButtonDisabled={(isEditForm && !formEdited) || validationInProgress}
 				addAnotherTooltipText={t('addAnotherTooltipText')}

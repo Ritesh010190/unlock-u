@@ -1,4 +1,4 @@
-import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -55,8 +55,7 @@ export const UserAssessmentHeader = (props: any) => {
 	const handleClick = (e: any) => {
 		if (
 			selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
-			selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
-			selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId
+			selfAssessmentVisibilityData?.finalRatingAssessment?.isPerformanceCycleDone
 		) {
 			setShowTeamAssessment(5);
 			setActiveTile(5);
@@ -131,7 +130,8 @@ export const UserAssessmentHeader = (props: any) => {
 								<Box
 									className={`assessment-box ${
 										selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentPeriodOpen &&
-										selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble
+										(selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ||
+											selfAssessmentVisibilityData?.selfAssessment?.isSelfFormVisble)
 											? 'enable-box'
 											: ''
 									} ${
@@ -162,6 +162,9 @@ export const UserAssessmentHeader = (props: any) => {
 														}
 														icon={''}
 													/>
+												) : selfAssessmentVisibilityData?.selfAssessment?.isSelfAssessmentDone &&
+												  !selfAssessmentVisibilityData?.selfAssessment?.isSelfScoreVisble ? (
+													<Typography variant='h2'>Done</Typography>
 												) : (
 													<></>
 												)}
@@ -180,9 +183,13 @@ export const UserAssessmentHeader = (props: any) => {
 											selfAssessmentVisibilityData?.selfAssessment?.isAlert && 'alert-box-content'
 										}`}
 									>
-										<Typography variant='h5'>
-											{selfAssessmentVisibilityData?.selfAssessment?.isAlert && <AlertInfoIcon />} {t('selfAssessment')}
-										</Typography>
+										
+											{' '}
+											<Typography variant='h5'>
+											<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>	{selfAssessmentVisibilityData?.selfAssessment?.isAlert && <AlertInfoIcon />}</Box></Tooltip>
+												{t('selfAssessment')}
+											</Typography>
+										
 										<Typography variant='h6'>
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingStartDate)} to{' '}
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingEndDate)}
@@ -194,10 +201,18 @@ export const UserAssessmentHeader = (props: any) => {
 							{
 								<Box
 									className={`assessment-box  ${activeTile === 2 && 'active'} ${
-										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? 'enable-box' : ''
+										selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ||
+										(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
+											selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
+											? 'enable-box'
+											: ''
 									}`}
 									onClick={() => {
-										if (selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible) {
+										if (
+											selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ||
+											(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
+												selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
+										) {
 											showManagerRating();
 										}
 									}}
@@ -213,7 +228,13 @@ export const UserAssessmentHeader = (props: any) => {
 												) : (
 													!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
 													(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
-														<Typography variant='h2'>Done</Typography>
+														selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible ? (
+															<Typography variant='h2' className='hyperlinked'>
+																Done
+															</Typography>
+														) : (
+															<Typography variant='h2'>Done</Typography>
+														)
 													) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
 														<Typography variant='h2' className='blank-text'>
 															--
@@ -240,8 +261,9 @@ export const UserAssessmentHeader = (props: any) => {
 										}`}
 									>
 										<Typography variant='h5'>
-											{' '}
-											{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}
+										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+												{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}
+											</Box></Tooltip>
 											{t('managerAssessment')}
 										</Typography>
 										<Typography variant='h6'>
@@ -305,7 +327,9 @@ export const UserAssessmentHeader = (props: any) => {
 										}`}
 									>
 										<Typography variant='h5'>
-											{selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && <AlertInfoIcon />}
+										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+												{selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && <AlertInfoIcon />}</Box>
+											</Tooltip>
 											<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 										</Typography>
 										<Typography variant='h6'>
@@ -345,8 +369,7 @@ export const UserAssessmentHeader = (props: any) => {
 									activeTile === 5 && 'active'
 								} ${
 									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
-									selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingCommentsVisible &&
-									selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId &&
+									selfAssessmentVisibilityData?.finalRatingAssessment?.isPerformanceCycleDone &&
 									'enable-box'
 								}`}
 								onClick={(e: any) => handleClick(e)}
@@ -382,8 +405,9 @@ export const UserAssessmentHeader = (props: any) => {
 										}`}
 									>
 										<Typography variant='h5'>
-											{' '}
-											{selfAssessmentVisibilityData?.finalRatingAssessment?.isAlert && <AlertInfoIcon />}
+										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
+												{selfAssessmentVisibilityData?.finalRatingAssessment?.isAlert && <AlertInfoIcon />}
+											</Box></Tooltip>
 											{t('finalRating')}
 										</Typography>
 										<Typography variant='h6'>

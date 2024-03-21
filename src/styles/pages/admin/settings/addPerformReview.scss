@@ -344,7 +344,7 @@
 	@include flex;
 	@include justify-content(flex-end);
 	@include align-items(center);
-	margin-top: 34px;
+	margin-top: 10px;
 	.btn-primary {
 		margin-left: 0px;
 	}
@@ -601,7 +601,7 @@
 					.error-field {
 						bottom: auto;
 						top: -37px;
-						min-width: 176px;
+						min-width: 186px;
 						left: -20px;
 						font-size: $font-size-h6;
 

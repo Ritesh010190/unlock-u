@@ -161,9 +161,9 @@ const ViewPersonalFeedback = (props) => {
 					<Box className='search-btn'>
 						<InputBase
 							className={searchFeedback.trim() ? 'Mui-focused' : ''}
-							placeholder={`${t('searchPeople')}…`}
+							placeholder={`${t('searchText')}…`}
 							value={searchFeedback}
-							inputProps={{ 'aria-label': t('searchPeople') }}
+							inputProps={{ 'aria-label': t('searchText') }}
 							onChange={(e) => handleChange(e)}
 							onKeyDown={(e) => searchClicked(e)}
 							id={'view-pf-src-field'}

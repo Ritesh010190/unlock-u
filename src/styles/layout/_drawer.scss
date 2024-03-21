@@ -29,7 +29,7 @@
 			padding: 0 1em;
 		}
 		.MuiSelect-select {
-			padding: 0.5em 1em 0.5em 0;
+			padding: 8px 1em 8px 0;
 			width: auto;
 			font-size: $font-size-h4;
 			background: none;
@@ -80,7 +80,7 @@
 			@include flex;
 			@include align-items(center);
 			@include justify-content(space-between);
-			padding: 1em 3.75em 1em;
+			padding: 16px 60px 16px;
 			min-height: 60px;
 			svg {
 				width: 14px;
@@ -102,7 +102,7 @@
 					min-height: calc(100vh - 215px);
 					overflow-y: auto;
 					@include custom-scrollbar;
-					padding: 1.875em 0;
+					padding: 30px 0;
 					margin: 0;
 					position: relative;
 					&.import-okr-tabpanel {
@@ -119,8 +119,8 @@
 			}
 		}
 		.drawer-footer-actions {
-			min-height: 5.8125em;
-			padding: 1.625em 3.75em;
+			min-height: 93px;
+			padding: 26px 60px;
 			@include box-shadow(0px 0px 17px rgba(0, 0, 0, 0.08));
 			@include flex;
 			@include align-items(center);
@@ -146,7 +146,7 @@
 						min-height: calc(100vh - 153px);
 						overflow-y: auto;
 						@include custom-scrollbar;
-						padding: 1.875em 0;
+						padding: 30px 0;
 						margin: 0;
 						position: relative;
 					}
@@ -168,15 +168,15 @@
 						min-height: calc(100vh - 60px);
 						overflow-y: auto;
 						@include custom-scrollbar;
-						padding: 1.875em 0;
+						padding: 30px 0;
 						margin: 0;
 						position: relative;
 						&.okr-drawer-form-area {
-							padding-left: 3.75em;
-							padding-right: 3.75em;
+							padding-left: 60px;
+							padding-right: 60px;
 						}
 						&.kr-weekly-trends-area {
-							padding-top: 2em;
+							padding-top: 32px;
 						}
 					}
 				}
@@ -214,7 +214,7 @@
 					.drawer-tabs-panel {
 						max-height: calc(100vh - 153px);
 						min-height: calc(100vh - 153px);
-						padding: 1.875em 3em;
+						padding: 30px 60px;
 						&.drawer-upload-image-panel {
 							padding: 0;
 							max-height: calc(100vh - 89px);
@@ -223,7 +223,7 @@
 					}
 					.drawer-content-subpanel {
 						@extend .drawer-tabs-panel;
-						padding: 1.875em 3.75em;
+						padding: 30px 60px;
 					}
 				}
 			}
@@ -233,7 +233,7 @@
 		}
 		.drawer-form-fields {
 			.drawer-input-field {
-				padding: 0 0 1.875em;
+				padding: 0 0 30px;
 			}
 		}
 	}
@@ -262,7 +262,7 @@
 				.drawer-tabs-panel {
 					padding-top: 0;
 					.drawer-form-fields {
-						padding-top: 1.875em;
+						padding-top: 30px;
 					}
 				}
 			}
@@ -271,10 +271,10 @@
 }
 /**drawer field row**/
 .drawer-field-bottom {
-	margin-bottom: 1.875em !important;
+	margin-bottom: 30px !important;
 }
 .drawer-field-row {
-	padding: 0 3.75em 1.875em;
+	padding: 0 60px 30px;
 }
 .key-result-head {
 	@include flex;
@@ -288,7 +288,7 @@
 		padding: 0px;
 		background: none;
 		@include border-radius(100%);
-		margin-left: 1em;
+		margin-left: 16px;
 		svg {
 			width: 18px;
 			height: 18px;
@@ -310,7 +310,7 @@
 		}
 	}
 	.form-label {
-		padding-bottom: 0.625em;
+		padding-bottom: 10px;
 		position: static;
 		transform: unset;
 		font-size: $font-size-h5;
@@ -328,16 +328,16 @@
 	input {
 		&.form-control {
 			width: 240px;
-			padding: 0.714em 1em;
+			padding: 4px 10px;
 			font-size: $font-size-h5;
-			line-height: $line-height4;
+			line-height: $line-height2;
 			border: 1.4px solid rgba($color-input-field, 0.5);
 			@include border-radius(6px);
 			font-family: $font-family-lato;
 		}
 	}
 	.cycle-and-remaining-days {
-		margin-top: 0.5em;
+		margin-top: 8px;
 		max-width: 240px;
 		@include flex;
 		@include justify-content(space-between);
@@ -349,15 +349,15 @@
 		@include flex;
 		@include align-items(center);
 		img {
-			margin-right: 0.5em;
+			margin-right: 8px;
 		}
 	}
 	margin-bottom: 1em;
 	.tags {
-		margin-top: 0.5em;
-		margin-left: 1.75em;
+		margin-top: 8px;
+		margin-left: 28px;
 		button {
-			margin-right: 0.625em;
+			margin-right: 10px;
 		}
 	}
 }

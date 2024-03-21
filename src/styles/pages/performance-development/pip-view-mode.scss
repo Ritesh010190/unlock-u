@@ -11,7 +11,7 @@
 			@include align-items(center);
 			.back-to-main {
 				padding-bottom: 0;
-				margin-right: 15px;
+				margin-right: 10px;
 			}
 			.user-info {
 				@include align-items(center);
@@ -21,6 +21,9 @@
 						margin-top: 0px;
 					}
 				}
+			}
+			.MuiTypography-body2 {
+				color: rgba($color-primary2, 0.5);
 			}
 		}
 		.pip-view-sub-head-right {
@@ -62,6 +65,12 @@
 					margin-right: 5px;
 					&:last-child {
 						margin-right: 0px;
+					}
+				}
+				.timeframe-animation {
+					@include flex;
+					.MuiChip-root {
+						margin-right: 5px;
 					}
 				}
 			}
@@ -122,9 +131,6 @@
 			width: 350px;
 			.full-rectangular-card {
 				margin-bottom: 10px;
-				> h6 {
-					margin-bottom: 10px;
-				}
 				&.pip-reviewers-box {
 				}
 				&.pip-linked-feedback-box {
@@ -163,6 +169,12 @@
 								}
 								&:hover {
 									background: $color-hover;
+								}
+								.MuiTypography-h4 {
+									padding-bottom: 0;
+								}
+								.feedback-date-range {
+									margin-top: 10px;
 								}
 							}
 						}
@@ -206,10 +218,41 @@
 								margin-left: 5px;
 							}
 						}
+						&.Mui-selected {
+							svg {
+								circle,
+								rect {
+									fill: $color-primary1;
+								}
+							}
+						}
 					}
 				}
 			}
 			.pip-view-tab-content {
+				.pip-section-panel {
+					.pip-editor-panel {
+						margin-bottom: 20px;
+						.long-text {
+							padding: 10px;
+							@include border-radius(6px);
+							border: 1.4px solid rgba($color-input-field, 0.5);
+						}
+						&.last-child {
+							margin-bottom: 0;
+						}
+						.editor-view-label {
+							padding-bottom: 10px;
+							@include flex;
+							@include align-items(center);
+							svg {
+								margin-right: 5px;
+								width: 14px;
+								height: 14px;
+							}
+						}
+					}
+				}
 				.pip-improvements-area {
 					.long-text {
 						padding: 10px;
@@ -267,6 +310,11 @@
 					@include justify-content(space-between);
 					.MuiBadge-root {
 						margin-right: 10px;
+					}
+				}
+				.dot-bubble {
+					.MuiBadge-badge {
+						right: 0;
 					}
 				}
 			}
