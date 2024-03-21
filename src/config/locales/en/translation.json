@@ -1061,9 +1061,9 @@
 	"lastTwoCycles": "Last 2 Cycles",
 	"copyBtnLevel": "Copy",
 	"importBtnLevel": "Import",
-	"inviteUser": "Send Unlock:Talent invitation to user?",
-	"disableInviteLabel": "This user will not receive an email invitation upon saving.",
-	"enableInviteLabel": "This user will receive an email invitation upon saving.",
+	"inviteUser": "Send Unlock:U invitation to users?",
+	"disableInviteLabel": "When off, this user will not receive login credentials welcome email on Save.",
+	"enableInviteLabel": "When on, this user will receive login credentials welcome email on Save.",
 	"inviteUserKebabLabel": "Invite User",
 	"inviteAgainKebabLabel": "Invite Again",
 	"impersonatingUser": "You are impersonating {{name}}",
@@ -1971,5 +1971,6 @@
 	"noFeedbackLinked":"No feedback linked",
 	"noAssociatedFeedback":"No associated feedback to this",
 	"noAttachmentsUploaded":"No attachments uploaded",
-	"editPlanToUploadAttachments":"Edit plan to upload attachments"
+	"editPlanToUploadAttachments":"Edit plan to upload attachments",
+	"defaultTitleRequiredMsg":"Default title is required."
 }

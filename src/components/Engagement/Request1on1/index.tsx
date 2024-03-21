@@ -499,6 +499,8 @@ export const Request1on1 = (props: any) => {
 			// const requestPayload = { ...formData };
 			delete requestPayload?.selectedUser;
 			delete requestPayload?.isError;
+			requestPayload.meetingLink =
+				requestPayload?.natureOfMeeting === Enums.ONE ? requestPayload?.meetingLink || '' : '';
 			let response: any = null;
 			if (requestType === 'Add' || requestType === 'Direct') {
 				response = await dispatch(createOneOneRequest(requestPayload));
@@ -1048,7 +1050,7 @@ export const Request1on1 = (props: any) => {
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
 			oneToOneTitle: requestPayload?.title || staticTitleText,
 			isNoteAdded: isNoteAdded,
-			meetingLink: requestPayload?.meetingLink || '',
+			meetingLink: requestPayload?.natureOfMeeting === Enums.ONE ? requestPayload?.meetingLink || '' : '',
 			natureOfMeeting: requestPayload?.natureOfMeeting,
 			taskCreateRequests,
 			noteCreateRequests,

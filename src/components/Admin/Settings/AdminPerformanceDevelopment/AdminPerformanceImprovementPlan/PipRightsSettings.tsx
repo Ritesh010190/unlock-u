@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Box, FormControlLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { Enums } from '../../../../../config/enums';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const PipRightsSettings: React.FC<any> = (props: any) => {
 	const {
@@ -134,7 +135,14 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 							value={performancePlanSettingDetails?.pipTitlePrefilledText || ''}
 							placeholder={t('addDefaultPIPTitleWatermarkText')}
 							onChange={handlePipTitlePrefilledTextChange}
-							error={isPipTitlePrefilledTextError}
+							error={isPipTitlePrefilledTextError || ''}
+							helperText={
+								isPipTitlePrefilledTextError && (
+									<>
+										<ErrorIcon /> {t('defaultTitleRequiredMsg')}
+									</>
+								)
+							}
 						/>
 					</Box>
 					<Box className='pd-card-switch'>

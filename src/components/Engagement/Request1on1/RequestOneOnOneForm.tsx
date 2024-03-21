@@ -398,7 +398,10 @@ export const RequestOneOnOneForm = (props: any) => {
 									let selectedRadio = [...NatureMeetingOptions].filter((item: any) => item?.id === selectedvalue);
 									if (selectedRadio.length > 0) {
 										setNatureOfMeetingSelected(selectedRadio);
-										setFormData({ ...formData, natureOfMeeting: selectedRadio[0].id, meetingLink: '' });
+										setFormData({
+											...formData,
+											natureOfMeeting: selectedRadio[0].id,
+										});
 										setIsFormEdited(true);
 									}
 								}}

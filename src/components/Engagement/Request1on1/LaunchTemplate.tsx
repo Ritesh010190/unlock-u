@@ -1482,7 +1482,7 @@ export const LaunchTemplate = (props: any) => {
 								if (selectedRadio.length > 0) {
 									setNatureOfMeetingSelected(selectedRadio);
 									setNatureOfMeetingSelected(selectedRadio);
-									setFormDetails({ ...formDetails, natureOfMeeting: selectedRadio[0].id, meetingLink: '' });
+									setFormDetails({ ...formDetails, natureOfMeeting: selectedRadio[0].id });
 								}
 							}}
 						>

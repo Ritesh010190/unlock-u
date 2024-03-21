@@ -407,6 +407,7 @@ export const PipDetails = (props: any) => {
 								maxLength: 50,
 								readOnly: isPIPTitlePrefilledDisabled,
 							}}
+							disabled={isPIPTitlePrefilledDisabled}
 							InputLabelProps={{
 								shrink: true,
 							}}
