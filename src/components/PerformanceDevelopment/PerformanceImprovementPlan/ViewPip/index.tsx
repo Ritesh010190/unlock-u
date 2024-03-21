@@ -467,7 +467,7 @@ export const ViewPip = (props: any) => {
 									</Typography>
 								</Tooltip>
 								{pipDetails?.resolvedOn ? (
-									<Tooltip title={t('Resolved On')} arrow>
+									<Tooltip title={t('resolvedOn')} arrow>
 										<Typography variant='h6'>
 											<CompletedDateIcon />
 											{pipDetails?.resolvedOn ? getMonthDateYearTime(pipDetails?.resolvedOn) : ''}

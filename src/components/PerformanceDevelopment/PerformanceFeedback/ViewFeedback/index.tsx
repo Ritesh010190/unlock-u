@@ -172,14 +172,15 @@ export const ViewFeedback = (props: any) => {
 								handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
 							}
 						/>
-						{!feedbackDetails?.resolvedBy && 
+						{!feedbackDetails?.resolvedBy &&
 						feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.TWO ||
 							feedbackDetails?.feedbackStatusId === Enums.FOUR ||
 							feedbackDetails?.feedbackStatusId === Enums.FIVE) &&
 						feedbackDetails?.timeframeStartDate &&
-						feedbackDetails?.timeframeEndDate && feedbackDetails?.isFeedbackEditRights ? (
+						feedbackDetails?.timeframeEndDate &&
+						feedbackDetails?.isFeedbackEditRights ? (
 							<>
 								{/* Changed this for Unsave popup */}
 								<Typography variant='body2' onClick={(e: any) => handleResolveClick(e)}>
@@ -366,7 +367,7 @@ export const ViewFeedback = (props: any) => {
 								</Typography>
 							</Tooltip>
 							{feedbackDetails?.resolvedOn ? (
-								<Tooltip title={t('Resolved On')} arrow>
+								<Tooltip title={t('resolvedOn')} arrow>
 									<Typography variant='h6'>
 										<CompletedDateIcon />
 										{feedbackDetails?.resolvedOn ? getMonthDateYearTime(feedbackDetails?.resolvedOn) : ''}

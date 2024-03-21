@@ -596,7 +596,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				updatedPipFormDetails.roleExpectationsError = '';
 			}
 			if (!updatedPipFormDetails?.improvementGoals || updatedPipFormDetails?.improvementGoals?.trim() === '') {
-				updatedPipFormDetails.improvementGoalsError = 'Improvement Goals is required';
+				updatedPipFormDetails.improvementGoalsError = 'Improvement goals is required';
 				isFormValidated = false;
 			} else if (updatedPipFormDetails?.improvementGoals || updatedPipFormDetails?.improvementGoals?.trim() !== '') {
 				updatedPipFormDetails.improvementGoalsError = '';
@@ -814,7 +814,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 				updatePipFormDetails('nomineeId', null, true);
 			} else if (modalProps?.type === 'UnSaveChanges') {
 				setModalProps({ open: false, type: '', message: '', details: null });
-	
 			}
 		}
 	};
