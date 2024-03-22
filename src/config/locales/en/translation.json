@@ -1002,6 +1002,7 @@
 	"weeklyTrendLabel": "Weekly Trend",
 	"dateRangeTitle": "Set: Start Date - End Date",
 	"singleDateTitle": "Set: End Date",
+	"singleDateStartDateTitle": "Set: Start Date",
 	"dueDateCalenderTitle": "Set: Due Date",
 	"removeDate":"Remove Date",
 	"dateRangeBottomRightText": "Selected Timeline",
@@ -1969,6 +1970,6 @@
 	"noFeedbackLinked":"No feedback linked",
 	"noAssociatedFeedback":"No associated feedback to this",
 	"noAttachmentsUploaded":"No attachments uploaded",
-	"editPlanToUploadAttachments":"Edit plan to upload attachments",
+	"editPlanToUploadAttachments":"Attachments are supporting documentation for better evaluation & can be added by the initiator if needed.",
 	"defaultTitleRequiredMsg":"Default title is required."
 }

@@ -220,7 +220,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const customSnackbarError = document.getElementsByClassName('custom-snackbar-error');
 		const ckLinkForm = document.getElementsByClassName('ck-link-form');
 
-		if (event?.target?.download) {
+		if (
+			event?.target?.download ||
+			(isDraftDirectEdit && event?.currentTarget?.activeElement?.id === 'more-btn-c') ||
+			event?.target?.offsetParent?.id === 'delete_pip_details'
+		) {
 			//
 		} else {
 			if (
@@ -344,7 +348,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, [keyName]: value });
 			} else {
-				if (keyName !== 'performanceImprovementPlanReviewDates') {
+				if (keyName !== 'performanceImprovementPlanReviewDates' && keyName !== 'roleExpectations') {
 					setIsFormEdited(true);
 				}
 				// setIsFormEdited(true);
@@ -1397,11 +1401,21 @@ export const PerformanceImprovementPlan = (props: any) => {
 					documents: [],
 					tasks: [],
 				};
+				//prefilled title
+				const pipTitlePrefilledText =
+					okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled
+						? okrMasterData?.performanceImprovementPlanPermission?.pipTitlePrefilledText
+						: '';
+				defaultPipEditInfo.title = pipFormDetails?.title || pipTitlePrefilledText;
 				const response: any = await dispatch(getNomineeFeedbackList(feedbackDetails?.nomineeDetails?.employeeId));
 				if (response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { entityList } = response?.data || {};
 					defaultPipEditInfo.feedbackIds =
-						entityList && entityList?.length ? entityList?.map((item: any) => item.feedbackId) : [];
+						entityList && entityList?.length
+							? entityList
+									?.filter((item: any) => item.feedbackId === feedbackDetails?.feedbackId)
+									.map((item: any) => item.feedbackId)
+							: [];
 					setSelectedNomineeFeedbackList(entityList || []);
 					setAllTaskList(null);
 					setPIPFormDetails(defaultPipEditInfo);

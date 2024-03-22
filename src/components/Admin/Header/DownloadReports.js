@@ -868,10 +868,10 @@ export default function DownloadReports(props) {
 										text={'Download'}
 										className='btn-primary'
 										handleClick={() => {
-											pipReport(1);
+											pipReport(3);
 										}}
 									/>
-									{feedbackLoader === 1 && (
+									{feedbackLoader === 3 && (
 										<Box className='spinner'>
 											<Box className='bounce1'></Box>
 											<Box className='bounce2'></Box>
@@ -909,10 +909,10 @@ export default function DownloadReports(props) {
 										text={'Download'}
 										className='btn-primary'
 										handleClick={() => {
-											pipReport(2);
+											pipReport(4);
 										}}
 									/>
-									{feedbackLoader === 2 && (
+									{feedbackLoader === 4 && (
 										<Box className='spinner'>
 											<Box className='bounce1'></Box>
 											<Box className='bounce2'></Box>
