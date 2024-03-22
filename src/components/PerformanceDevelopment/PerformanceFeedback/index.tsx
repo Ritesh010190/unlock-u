@@ -739,15 +739,13 @@ export const PerformanceFeedback = (props: any) => {
 									: t('noFeedbackMsg1')}
 							</Typography>
 							<Typography>
-								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d ? (
-									<></>
-								) : finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0 ? (
-									<></>
-								) : searchValue ? (
-									<></>
-								) : (
-									t('noFeedbackMsg2')
-								)}
+								{selectedFilterDateRange && selectedFilterDateRange?.start?._d && selectedFilterDateRange?.end?._d
+									? t('noRecordPipText')
+									: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
+									? t('noRecordPipText')
+									: searchValue
+									? t('noRecordPipText')
+									: t('noFeedbackMsg2')}
 							</Typography>
 							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 						</Box>
