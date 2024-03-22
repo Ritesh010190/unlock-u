@@ -582,6 +582,7 @@ export const feedbackFiltersLabels = [
 			{ performanceImprovementPlanStatusId: 1, name: 'Active' },
 			{ performanceImprovementPlanStatusId: 0, name: 'Not Started' },
 			{ performanceImprovementPlanStatusId: 2, name: 'Resolved' },
+			{ performanceImprovementPlanStatusId: 3, name: 'No Timeframe' },
 		],
 		order: 1,
 	},
