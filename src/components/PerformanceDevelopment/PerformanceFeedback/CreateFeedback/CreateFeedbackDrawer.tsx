@@ -388,7 +388,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 										)
 									}
 								/>
-								<Typography variant='h6' className='input-label-pad'>
+								<Typography variant='h6' className='input-label-pad text-lowercase'>
 									{50 - feedbackFormDetails.title.length} {t('charactersRemaining')}
 								</Typography>
 							</Box>

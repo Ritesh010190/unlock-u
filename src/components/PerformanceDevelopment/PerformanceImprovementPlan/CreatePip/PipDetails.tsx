@@ -431,7 +431,7 @@ export const PipDetails = (props: any) => {
 								)
 							}
 						/>
-						<Typography variant='h6' className='input-label-pad'>
+						<Typography variant='h6' className='input-label-pad text-lowercase'>
 							{getRemainingCharacter(pipFormDetails?.title || '', 50)} {t('charactersRemaining')}
 						</Typography>
 					</Box>
