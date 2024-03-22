@@ -105,7 +105,7 @@ export const PipDetails = (props: any) => {
 
 	useEffect(() => {
 		if (isExtendTimeFrameClicked) {
-			scrollTo('pip_time_frame_container');
+			scrollTo('pip_title_container');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isExtendTimeFrameClicked]);
