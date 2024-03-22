@@ -696,7 +696,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					if (status === Enums.ONE && response?.data?.entity) {
 						const pipItem: any = await getPIPViewDetails(response?.data?.entity?.performanceImprovementPlanId);
-						handleEditPip({}, pipItem, formType, false);
+						handleEditPip({}, pipItem, formType, false, true);
 						getTaskDetailsForDraftSave();
 						// const { messageList } = response?.data || {};
 						// const keys = messageList ? Object.keys(messageList) : [];

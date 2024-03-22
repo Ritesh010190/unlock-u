@@ -1061,9 +1061,9 @@
 	"lastTwoCycles": "Last 2 Cycles",
 	"copyBtnLevel": "Copy",
 	"importBtnLevel": "Import",
-	"inviteUser": "Send Unlock:Talent invitation to user?",
-	"disableInviteLabel": "This user will not receive an email invitation upon saving.",
-	"enableInviteLabel": "This user will receive an email invitation upon saving.",
+	"inviteUser": "Send Unlock:U invitation to users?",
+	"disableInviteLabel": "When off, this user will not receive login credentials welcome email on Save.",
+	"enableInviteLabel": "When on, this user will receive login credentials welcome email on Save.",
 	"inviteUserKebabLabel": "Invite User",
 	"inviteAgainKebabLabel": "Invite Again",
 	"impersonatingUser": "You are impersonating {{name}}",
@@ -1756,8 +1756,6 @@
 	"addDefaultKr":"Add Default Key Result",
 	"startTargetLabel":"Start/Target",
 	"sameForAllLabel":"Same for all",
-	"noTaskFoundHeadMssg":"No Tasks found that match your searched/selected criteria",
-	"noTaskFoundSubHeadMssg":"Please consider refining your choices to find the information you are looking for!",
 	"downloadDefaultOKRs":"Download Default OKRs",
 	"assignRoleDelete":"Deleting selected items will remove the objectives from their dashboard.",
 	"defaultAttributeText":"You do not have the permission to change these attributes, they are set by the administrator.",
@@ -1856,7 +1854,7 @@
 	"tellMeWhatYouWant":"Tell me what you want?",
 	"dateRangeText":"Date range",
 	"NoPipMsg1":"No Performance Improvement Plan exists",
-	"NoPipMsg2":"No Performance Improvement Plans created for you, by you or for your review OR you may not have rights to view.",
+	"NoPipMsg2":"No performance improvement plans created for you, by you or for your review or you may not have rights to view.",
 	"reviewersLabel":"Reviewers",
 	"reviewersListLabel":"Reviewers in this review",
 	"writeYourComment":"Write your comment",
@@ -1971,5 +1969,6 @@
 	"noFeedbackLinked":"No feedback linked",
 	"noAssociatedFeedback":"No associated feedback to this",
 	"noAttachmentsUploaded":"No attachments uploaded",
-	"editPlanToUploadAttachments":"Edit plan to upload attachments"
+	"editPlanToUploadAttachments":"Edit plan to upload attachments",
+	"defaultTitleRequiredMsg":"Default title is required."
 }
