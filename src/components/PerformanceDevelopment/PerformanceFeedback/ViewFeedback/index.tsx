@@ -198,7 +198,7 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
+						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() && feedbackDetails?.isFeedbackEditRights ? (
 							<>
 								{/* Changed this for Unsave popup */}
 								<Typography variant='body2' onClick={(e: any) => handleCreatePIPClick(e, feedbackDetails)}>
@@ -221,7 +221,7 @@ export const ViewFeedback = (props: any) => {
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.THREE ||
 							feedbackDetails?.feedbackStatusId === Enums.ONE ||
-							feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
+							feedbackDetails?.feedbackStatusId === Enums.TWO) && feedbackDetails?.isFeedbackEditRights ? (
 							<PopperMenu
 								className={'user-menu-btn'}
 								popperClassName={'alignment-popper-menu popper-menu-list performance-dev-popper-menu'}
