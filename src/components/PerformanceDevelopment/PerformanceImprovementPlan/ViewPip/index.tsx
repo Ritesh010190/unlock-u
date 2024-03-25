@@ -273,7 +273,7 @@ export const ViewPip = (props: any) => {
 		setAnchorEl(null);
 	};
 	const handleResolveClick = () => {
-		setSelect1on1Tab(Enums.THREE);
+		setSelect1on1Tab(Enums.FOUR);
 	};
 	const getTimeFrameChangeReasonName = (timeFrame: any) => {
 		const reasonDetail =
