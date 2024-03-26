@@ -332,6 +332,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 												setSelectedDateRange={(range: any) => {
 													updateFeedbackFormDetails('timeFrame', range);
 												}}
+												calendarTitle={isCreateTimeframe ? 'Set: Start Date': ''}
 												placeholderText={t('selectedDateRange')}
 												extraEndDate={feedbackFormDetails?.timeFrame?.end?._d || ''}
 											/>

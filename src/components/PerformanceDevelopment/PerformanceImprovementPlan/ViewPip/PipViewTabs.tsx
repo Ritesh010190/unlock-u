@@ -249,7 +249,7 @@ export const PipViewTabs = (props: any) => {
 							isUserHavePIPEditPermission()) &&
 						(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
 							pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
-							pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) ? (
+							pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) && pipDetails?.isPerformanceImprovementPlanReviewersRights ? (
 							<Tab
 								label={
 									<>
