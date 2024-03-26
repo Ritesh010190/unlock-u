@@ -497,6 +497,7 @@ export const PerformanceFeedback = (props: any) => {
 		loadMoreOtherRecords(otherPagingInfo.pageIndex + 1);
 	};
 	const backClicked = (backType: any) => {
+		getAllFeedbackData();
 		setOpenViewFeedbackForm({
 			open: false,
 			feedbackItem: null,
