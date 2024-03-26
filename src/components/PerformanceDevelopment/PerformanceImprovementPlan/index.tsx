@@ -832,6 +832,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		if (goBackToFeedback && clickType === 'onBackClick') {
 			goBackToFeedbackDetails(goBackToFeedback);
 		}
+		dispatch(reloadPIPList(true));
 		setIsExtendTimeFrameClicked(false);
 		setIsDraftDirectEdit(false);
 		setFinalFilterCondition(defaultFinalSettings);
