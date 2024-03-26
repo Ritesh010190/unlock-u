@@ -57,10 +57,8 @@ export const FeedbackViewTabs = (props: any) => {
 					/>
 					{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
 					(feedbackDetails?.feedbackReviewerResponse?.find((rec: any) => rec?.reviewerId === userDetails?.employeeId) ||
-						isUserHaveFeedbackEditPermission()) &&
-					(feedbackDetails?.feedbackStatusId === Enums.TWO ||
-						feedbackDetails?.feedbackStatusId === Enums.FOUR ||
-						feedbackDetails?.feedbackStatusId === Enums.FIVE) &&
+						isUserHaveFeedbackEditPermission()) && (feedbackDetails?.resolvedOn || select1on1Tab === Enums.TWO)
+					 &&
 						feedbackDetails.isFeedbackEditRights &&
 					feedbackDetails?.timeframeStartDate &&
 					feedbackDetails?.timeframeEndDate ? (

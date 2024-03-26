@@ -247,9 +247,7 @@ export const PipViewTabs = (props: any) => {
 							(rec: any) => rec?.reviewerId === userDetails?.employeeId
 						) ||
 							isUserHavePIPEditPermission()) &&
-						(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
-							pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
-							pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) && pipDetails?.isPerformanceImprovementPlanReviewersRights ? (
+						(pipDetails?.resolvedOn || select1on1Tab === Enums.FOUR) ? (
 							<Tab
 								label={
 									<>
