@@ -5,7 +5,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 
 export const FeedbackTypeDropdown: React.FC<any> = (props: any) => {
-	const { feedbackTypesOptions, setSelectedValue, selectedValue } = props;
+	const { feedbackTypesOptions, setSelectedValue, selectedValue, disabled = false } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 
@@ -24,7 +24,7 @@ export const FeedbackTypeDropdown: React.FC<any> = (props: any) => {
 		<Box className={`okr-team-dropdown feedback-type-dropdown  ${open ? 'active' : ''} `}>
 			<OKRButton
 				className={'dropdown-button'}
-				disabled={false}
+				disabled={disabled}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
 				text={selectedValue && selectedValue?.name ? selectedValue?.name : t('selectLabel')}
