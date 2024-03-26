@@ -13,6 +13,7 @@ import {
 	Popper,
 	Tab,
 	Tabs,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 
@@ -306,11 +307,13 @@ export const PipViewTabs = (props: any) => {
 																		primary={
 																			<>
 																				{date.isReviewDateAlert ? (
-																					<Badge variant='dot' className='dot-bubble' overlap='circular'>
-																						{date?.reviewDate
-																							? getMonthDateYearTime(date?.reviewDate)
-																							: date?.reviewDate}
-																					</Badge>
+																					<Tooltip title={date.isReviewDateAlert ? t('newComment') : <></>}>
+																						<Badge variant='dot' className='dot-bubble' overlap='circular'>
+																							{date?.reviewDate
+																								? getMonthDateYearTime(date?.reviewDate)
+																								: date?.reviewDate}
+																						</Badge>
+																					</Tooltip>
 																				) : (
 																					<>
 																						{date?.reviewDate
