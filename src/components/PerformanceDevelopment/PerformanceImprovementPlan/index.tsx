@@ -31,6 +31,8 @@ import {
 	reloadPIPList,
 	setPipImprovementData,
 	updatePIPPlan,
+	getFeedbackAlertData,
+	getPipAlertData,
 } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { getOkrMasterData } from '../../../action/myGoal';
@@ -962,6 +964,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 			let hasData = false;
 			let entityListCount = 0;
 			if (myResp.value && myResp.value?.status === 200) {
+				// call alert api
+				dispatch(getFeedbackAlertData());
+				dispatch(getPipAlertData());
 				const { entityList, pageInfo } = myResp.value?.data || {};
 				if (payload.visiblePipIndex !== 2) {
 					setPerformanceImprovementList(entityList || []);

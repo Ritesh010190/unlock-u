@@ -199,12 +199,14 @@ export const ViewPip = (props: any) => {
 				if (updatedEntityList && updatedEntityList?.length) {
 					let defaultDate = updatedEntityList && updatedEntityList?.length ? updatedEntityList[0] : null;
 					if (pipImprovementData?.reviewerId) {
-						getPipCommentsApiCall(pipImprovementData?.reviewerId, pipViewDetails, updatedEntityList, true);
+						getPipCommentsApiCall(pipImprovementData?.reviewerId, pipViewDetails, updatedEntityList, true, true);
 					} else {
 						getPipCommentsApiCall(
 							defaultDate?.performanceImprovementPlanReviewDateId,
 							pipViewDetails,
-							updatedEntityList
+							updatedEntityList,
+							true,
+							true
 						);
 					}
 				} else {
@@ -232,7 +234,8 @@ export const ViewPip = (props: any) => {
 		reviewersDateId: any,
 		pipViewDetails: any,
 		reviewDatesData: any,
-		highlight = false
+		highlight = false,
+		isDefaultLoad = false
 	) => {
 		try {
 			const requestParam = `moduleDetailsId=${reviewersDateId || Enums.ZERO}&pageIndex=${1}&pageSize=${
@@ -241,7 +244,13 @@ export const ViewPip = (props: any) => {
 			const response: any = await dispatch(getPipComments(requestParam));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				setReviewDatesComments(response?.data?.entity || null);
-				setReviewDates(reviewDatesData || null);
+				const updatedReviewDates = reviewDatesData.map((date: any) => {
+					if (!isDefaultLoad && date.performanceImprovementPlanReviewDateId === reviewersDateId) {
+						return { ...date, isReviewDateAlert: false };
+					}
+					return date;
+				});
+				setReviewDates(updatedReviewDates || null);
 				setPipDetails(pipViewDetails || null);
 				setLoader(false);
 				if (highlight) {
@@ -476,7 +485,7 @@ export const ViewPip = (props: any) => {
 								) : (
 									<></>
 								)}
-								{pipDetails?.extendTimeframes && pipDetails?.extendTimeframes?.length ? (
+								{pipDetails?.timeFrameChangedCount && pipDetails?.timeFrameChangedCount > 0 ? (
 									<Tooltip
 										classes={{ popper: 'timeframe-tooltip' }}
 										title={

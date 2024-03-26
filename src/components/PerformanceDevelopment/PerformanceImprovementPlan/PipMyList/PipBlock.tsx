@@ -118,7 +118,7 @@ export const PipBlock = (props: any) => {
 																<></>
 															)}
 
-															{item?.performanceImprovementPlanTimeframes.length > 0 && (
+															{item.timeFrameChangedCount > 0 && (
 																<Tooltip
 																	classes={{ popper: 'timeframe-tooltip' }}
 																	title={

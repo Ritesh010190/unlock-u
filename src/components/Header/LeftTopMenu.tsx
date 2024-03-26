@@ -401,13 +401,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										(performanceAlert &&
 											!performanceAlert?.isManagerAssessmentAlert &&
 											!performanceAlert?.isSelfAssessmentAlert &&
-											!performanceAlert?.isThreeSixtyAssessmentAlert) &&
+											!performanceAlert?.isThreeSixtyAssessmentAlert &&
 											pipAlert &&
 											!pipAlert?.isNewComment &&
 											!pipAlert?.isTimeFrameAlert &&
 											feedbackAlert &&
 											!feedbackAlert.isTimeFrameAlert &&
-											!feedbackAlert.isNewComment ||
+											!feedbackAlert.isNewComment) ||
 										props.currentRoute === PERFORM ||
 										props.currentRoute === PERFORM_DEVELOPMENT ||
 										menuOpen === 'perform-link'
@@ -418,7 +418,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								></Badge>
 							}
 							children={
-								<>	{checkSupportPermission(supportModulePerformDevelopment) &&
+								<>
+									{checkSupportPermission(supportModulePerformDevelopment) && (
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('prsDevelopment')}</Typography>
 											<List className='left-sub-menu' disablePadding>
@@ -433,12 +434,30 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												>
 													<GiveFeedbackIcon />
 													<Typography variant='h5'>{t('feedbackLabel')}</Typography>
-													<Badge
-														invisible={feedbackAlert && !feedbackAlert.isTimeFrameAlert && !feedbackAlert.isNewComment}
-														variant='dot'
-														className='dot-bubble'
-														overlap='circular'
-													></Badge>
+													<Tooltip
+														title={
+															feedbackAlert && feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
+																<>
+																	{t('timeFramePassed')} <br /> {t('newComment')}
+																</>
+															) : feedbackAlert && feedbackAlert?.isNewComment ? (
+																t('newComment')
+															) : feedbackAlert && feedbackAlert?.isTimeFrameAlert ? (
+																t('timeFramePassed')
+															) : (
+																<></>
+															)
+														}
+													>
+														<Badge
+															invisible={
+																feedbackAlert && !feedbackAlert.isTimeFrameAlert && !feedbackAlert.isNewComment
+															}
+															variant='dot'
+															className='dot-bubble'
+															overlap='circular'
+														></Badge>
+													</Tooltip>
 												</ListItem>
 												<ListItem
 													id='prs-improvement-plan'
@@ -451,16 +470,32 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												>
 													<PipIcon />
 													<Typography variant='h5'>{t('prsImprovementPlan')}</Typography>
-													<Badge
-														invisible={pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert}
-														variant='dot'
-														className='dot-bubble'
-														overlap='circular'
-													></Badge>
+													<Tooltip
+														title={
+															pipAlert && pipAlert?.isNewComment && pipAlert?.isTimeFrameAlert ? (
+																<>
+																	{t('timeFramePassed')} <br /> {t('newComment')}
+																</>
+															) : pipAlert && pipAlert?.isNewComment ? (
+																t('newComment')
+															) : pipAlert && pipAlert?.isTimeFrameAlert ? (
+																t('timeFramePassed')
+															) : (
+																<></>
+															)
+														}
+													>
+														<Badge
+															invisible={pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert}
+															variant='dot'
+															className='dot-bubble'
+															overlap='circular'
+														></Badge>
+													</Tooltip>
 												</ListItem>
 											</List>
-											</Box> }
-								
+										</Box>
+									)}
 									<Box className='left-sub-menu-row'>
 										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
 										<List className='left-sub-menu' disablePadding>

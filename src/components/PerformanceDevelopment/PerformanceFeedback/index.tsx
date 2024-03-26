@@ -17,6 +17,8 @@ import {
 	reloadFeedbackList,
 	getFeedbackCategoryData,
 	setFeedbackImprovementData,
+	getFeedbackAlertData,
+	getPipAlertData,
 } from '../../../action/performanceImprovementPlan';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails } from '../../../config/utils';
@@ -221,6 +223,9 @@ export const PerformanceFeedback = (props: any) => {
 		]);
 		let filtersList: any = {};
 		if (myResp && myResp?.value?.data && myResp?.value?.data?.status === Enums.STATUS_SUCCESS) {
+			// call alert api
+			dispatch(getFeedbackAlertData());
+			dispatch(getPipAlertData());
 			const { entityList } = myResp?.value?.data || {};
 			let list = entityList && entityList?.length ? [...entityList] : [];
 			list = list.map((item: any) => {
