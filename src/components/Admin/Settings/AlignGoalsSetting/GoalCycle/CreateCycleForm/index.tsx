@@ -165,9 +165,9 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				endDate: endDate ? formatFeedbackDate(endDate) : null,
 				settingDurationStartDate: settingDurationStartDate ? formatFeedbackDate(settingDurationStartDate) : null,
 				settingDurationEndDate: settingDurationEndDate ? formatFeedbackDate(settingDurationEndDate) : null,
-				isAssignToAllEmployee: true,
+				isAssignToAllEmployee: false,
 				status: statusType,
-				assignedEmployeeIds: [],
+				assignedUsers: selectedUsersOptions,
 			};
 			handleGoalCycleForm(requestPayload, goalCycleFormType);
 		}

@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Link, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, Link, Radio, RadioGroup, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import exportFromJSON from 'export-from-json';
@@ -14,12 +14,19 @@ import { assignUserSearchByName, validateManualAssignedUser } from '../../../../
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { DownloadIcon } from '../../../../../config/svg/CommonSvg';
+import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 
 export const AssignUsers: React.FC<any> = (props: any) => {
 	const { setIsGoalCycleFormEdited, selectedUsersOptions, setSelectedUsersOptions, setLoader } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
+
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 18);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+
 	const [selectedAssignUsersTab, setSelectedAssignUsersTab] = useState<any>(0);
 	const [selectedUser, setSelectedUser] = useState([]);
 	const [userListOptions, setUserListOptions] = useState<any>([]);
@@ -135,31 +142,6 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 			});
 		}
 		setSelectedUser([]);
-
-		// if (selectedUsersOptions && selectedUsersOptions?.length) {
-		// 	const uniqueItem: any = [...selectedUsersOptions];
-		// 	selectedUser &&
-		// 		selectedUser?.length &&
-		// 		selectedUser.forEach((item: any) => {
-		// 			const isExist = selectedUsersOptions?.find((rec: any) => rec?.value === item?.value);
-		// 			if (!isExist) {
-		// 				uniqueItem.push({ ...item });
-		// 			}
-		// 		});
-
-		// 	const employeeIds = uniqueItem.map((emp: any) => emp.employeeId);
-		// 	await validateManualAssignedUserList({
-		// 		employeeIds: employeeIds,
-		// 		performanceGoalCycleId: Enums.ZERO,
-		// 		settingDurationStartDate: null,
-		// 		settingDurationEndDate: null,
-		// 	});
-
-		// 	setSelectedUsersOptions(uniqueItem);
-		// } else {
-		// 	setSelectedUsersOptions(selectedUser);
-		// }
-		// setSelectedUser([]);
 	};
 
 	const handleUsersCancel = () => {
@@ -247,8 +229,58 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 				</AssignUsersTabPanel>
-				<AssignUsersTabPanel value={selectedAssignUsersTab} index={1}></AssignUsersTabPanel>
-				<AssignUsersTabPanel value={selectedAssignUsersTab} index={2}></AssignUsersTabPanel>
+				{/* <AssignUsersTabPanel value={selectedAssignUsersTab} index={1}></AssignUsersTabPanel> */}
+				<AssignUsersTabPanel value={selectedAssignUsersTab} index={2}>
+					<>
+						<RadioGroup
+							row
+							aria-label='cycleDuration'
+							name='cycleDuration'
+							//value={`${orgData.cycleDuration}`}
+							//onChange={(e) => handleChange(e, 'cycleDuration')}
+						>
+							<FormControlLabel value={'1'} control={<Radio />} label={t('inBetweenLabel')} />
+							<FormControlLabel value={'2'} control={<Radio />} label={t('beforeLabel')} />
+							<FormControlLabel value={'3'} control={<Radio />} label={t('afterLabel')} />
+						</RadioGroup>
+
+						<ReactDateRangePicker
+							type={'ContributorList'}
+							selectedCycleDetails={{}}
+							minimumDate={
+								//feedbackFormDetails?.timeframeStartDate
+								//	? new Date(feedbackFormDetails?.timeframeStartDate)
+								//	: minDateValue
+								//	? new Date(minDateValue)
+								//	: new Date()
+								minDateValue
+							}
+							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+								if (range) {
+									//setSelectedEndDate(range);
+									//updateFeedbackFormDetails('timeframeEndDate', range);
+								}
+							}}
+							isDateRangeTextFieldVisible={true}
+							isOnlyDueDateVisible={false}
+							allCycleDetails={[]}
+							isCycleVisible={false}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.ONE}
+							selectionType={'single'}
+							//selectedDateRange={selectedEndDate || null}
+							setSelectedDateRange={(range: any) => {
+								if (range) {
+									//updateFeedbackFormDetails('timeframeEndDate', range);
+									//setSelectedEndDate(range);
+								}
+							}}
+							placeholderText={t('selectedDate')}
+							//isDatePickerDisable={isCreateTimeframe || !extendDateToggle}
+						/>
+					</>
+				</AssignUsersTabPanel>
 
 				{errorLogMessage && errorLogMessage.length > 0 && (
 					<Box className='upload-result'>
