@@ -110,6 +110,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [existAlreadyShown, setExistAlreadyShown] = useState<boolean>(false);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [pipFormDetails, setPIPFormDetails] = useState<any>(defaultPIPFormDetails);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
@@ -432,7 +433,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			if (checkPIPFormValidation(Enums.TWO)) {
 				// if (assessmentFormDetails && assessmentFormDetails?.length) {
 				if (formType === 'Add' || pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
-					if (pipFormDetails?.nomineeId) {
+					if (pipFormDetails?.nomineeId && !existAlreadyShown) {
 						const { isExist, message } = await checkPipNomineeExistApiCall(pipFormDetails?.nomineeId);
 						if (isExist) {
 							setLoader(true);
@@ -446,6 +447,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 								details: formType,
 							});
 						}
+					} else {
+						setLoader(true);
+						handleSavePIPFormAPICall(Enums.TWO, formType);
 					}
 				} else {
 					setLoader(true);
@@ -630,6 +634,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const handleSavePIPFormAPICall = async (status: any, formType: any) => {
 		try {
 			setLoader(true);
+			setExistAlreadyShown(false);
 			if (pipFormDetails) {
 				let updatedPipFormDetails = pipFormDetails
 					? {
@@ -727,7 +732,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						setLoader(false);
 						handleBackToListClick(formType);
 						window.scrollTo(0, 0);
-						getAllPipData();
+						//getAllPipData();
 					}
 				} else {
 					const { messageList } = response?.data || {};
@@ -1464,6 +1469,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						message: message,
 						details: null,
 					});
+					setExistAlreadyShown(true);
 				}, 1000);
 			}
 		} catch (error) {
