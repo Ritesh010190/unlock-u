@@ -120,18 +120,16 @@ export default function LetterDrawer() {
     };
 
 
-    const handleFileUpload = async () => {
+    const handleFileUpload = async (anchor: Anchor) => {
         if (!selectedFile) {
             alert("Please select a file before uploading.");
             return;
         }
         const formData = new FormData();
         formData.append('formFile', selectedFile);
-        // Dynamic data required for templeteId and createdBy
         let data = {
             formData: formData,
-            templeteId: 2,
-            createdBy: 1
+            templateId: parseInt(selectTemplate)
         };
         try {
             let response: any = {};
@@ -139,6 +137,7 @@ export default function LetterDrawer() {
             if (response.status === Enums.STATUS_SUCCESS) {
                 setSelectedFile(null);
                 resetFileInput();
+                closeDrawer(anchor, false);
                 console.log("File uploaded successfully");
             } else {
                 console.error("Failed to upload File.");
@@ -146,6 +145,10 @@ export default function LetterDrawer() {
         } catch (error) {
             console.error('Failed to upload handle.', error);
         }
+    };
+
+    const closeDrawer = (anchor: Anchor, open: boolean) =>{
+        setState({ ...state, [anchor]: open });
     };
 
     const toggleDrawer = (anchor: Anchor, open: boolean) =>
@@ -297,7 +300,7 @@ export default function LetterDrawer() {
                                         className='submitBtn btn-primary'
                                         id='profile-submit-btn'
                                         color='primary'
-                                        onClick={(e) => handleFileUpload()}
+                                        onClick={(e) => handleFileUpload(anchor)}
                                         disabled={selectTemplate === '0' || !selectedFile}
                                     >
                                         {t('Add')}

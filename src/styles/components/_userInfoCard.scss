@@ -1,6 +1,6 @@
 .user-info {
 	@include flex;
-	@include align-items(center);
+	@include align-items(flex-start);
 	.user-img {
 		margin-right: 10px;
 		.MuiAvatar-root {

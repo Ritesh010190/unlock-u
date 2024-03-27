@@ -1477,6 +1477,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 
 	.user-info.user-info-account {
 		padding-bottom: 15px;
+		@include align-items(center);
 
 		.user-img {
 			.MuiAvatar-root {
@@ -1621,31 +1622,12 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 					button {
 						padding: 0;
 						height: auto;
-						width: auto;
 					}
-				}
-
-				.link-txt {
-					button {
-						padding: 0;
-						height: auto;
-					}
-
 				}
 			}
 
 		}
 
-	}
-}
-
-.about-link-inner {
-	.about-links {
-		ul.left-menu-links {
-			li {
-				padding: 0px 8px !important;
-			}
-		}
 	}
 }
 

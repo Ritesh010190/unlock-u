@@ -28,6 +28,11 @@ const LetterTable = () => {
   }
 
   const [employees, setEmployees] = useState<employee[]>([]);
+  const [listUpdated, setListUpdated] = useState<boolean>(false);
+
+  const toggleListData = () => {
+    (listUpdated) ? setListUpdated(!listUpdated) : setListUpdated(!listUpdated)
+  }
 
   const handleLetterGenerate = async (letterInformationId: any, templateName: any) => {
     try {
@@ -46,13 +51,13 @@ const LetterTable = () => {
 
   };
 
-  const handleSendLetterEmail = async (letterInformationId: any, templateName: any) => {
+  const handleSendLetterEmail = async (letterInformationId: any, templateId: any, columnDataMappingId: any) => {
     try {
       let response: any = {};
       let data = {
-        columnDataMappingId: 0,
+        columnDataMappingId: columnDataMappingId,
         letterInformationId: letterInformationId,
-        templateId: 0
+        templateId: templateId
       };
       response = await dispatch(sendLetterEmail(data));
       if (response.status === Enums.STATUS_SUCCESS) {
@@ -63,15 +68,15 @@ const LetterTable = () => {
     }
   };
 
-  const handleDeleteLetterInformation = async (letterInformationId: any, templateName: any) => {
+  const handleDeleteLetterInformation = async (columnDataMappingId: any) => {
     try {
       let response: any = {};
       let data = {
-        columnDataMappingId: 0
+        columnDataMappingId: columnDataMappingId
       };
       response = await dispatch(deleteLetterInformation(data));
       if (response.status === Enums.STATUS_SUCCESS) {
-        console.log(response);
+        toggleListData();
       }
     } catch (error) {
       console.error('Error delete :', error);
@@ -103,6 +108,7 @@ const LetterTable = () => {
       let response: any = {};
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
+        console.log(response.data);
         const formattedData = response.data.map((emp: any) => ({
           id: emp.employeeCode,
           name: emp.empName,
@@ -113,9 +119,9 @@ const LetterTable = () => {
           action: (
             <Box className="cell-wrap">
               <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.letterInformationId, emp.templateName)} />
-              <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateName)} />
-              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={emp.isLetterGenerated ? undefined : () => handleSendLetterEmail(emp.letterInformationId, emp.templateName)} />
-              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={emp.isLetterGenerated ? undefined : () => handleDeleteLetterInformation(emp.letterInformationId, emp.templateName)} />
+              <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} />
+              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={emp.isLetterGenerated ? undefined : () => handleSendLetterEmail(emp.letterInformationId, emp.templateName, emp.columnDataMappingId)} />
+              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={emp.isLetterGenerated ? undefined : () => handleDeleteLetterInformation(emp.columnDataMappingId)} />
             </Box>
           )
         }));
@@ -132,7 +138,7 @@ const LetterTable = () => {
   useEffect(() => {
     // Dynamic data required
     handleUserData(2, 2024);
-  }, []);
+  }, [listUpdated]);
 
   const [checkedCount, setCheckedCount] = useState(0);
 
