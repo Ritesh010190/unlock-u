@@ -1,5 +1,5 @@
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
-import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import {
 	CalendarIcon,
@@ -49,6 +49,12 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setSelectedDateRange,
 		setIsFormEdited,
 		showMsg,
+		selectedStartDate,
+		setSelectedStartDate,
+		selectedEndDate,
+		setSelectedEndDate,
+		extendDateToggle,
+		setExtendDateToggle,
 	} = props;
 	const { t } = useTranslation();
 
@@ -178,6 +184,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setIsTimeFrameRequired(feedbackData.timeframe === 1 || false);
 		setIsCreateTimeframe(feedbackData.timeframeType === 2 || false);
 		setSelectedDateRange(null);
+		setSelectedStartDate(null);
+		setSelectedEndDate(null);
+		setExtendDateToggle(true);
 	};
 
 	const handleInputThrottled = (value: any, key: string) => {
@@ -200,7 +209,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => handleUserSelectionClick(value)}
 								disabled={
-									feedbackFormType !== 'Add' && feedbackFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE
+									feedbackFormType !== 'Add' &&
+									(feedbackFormDetails?.performanceImprovementPlanStatusId !== Enums.ONE ||
+										feedbackFormDetails?.isExtensionsAllowed)
 								}
 								isMulti={true}
 								customFilter={() => {}}
@@ -241,6 +252,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 										feedbackTypesOptions={feedbackTypesOptions}
 										setSelectedValue={handleTypeSelection}
 										selectedValue={feedbackFormDetails.feedbackType}
+										disabled={feedbackFormDetails?.fromExtension}
 									/>
 									{Boolean(validationCheck?.feedbackType) && (
 										<Typography className='error-field'>
@@ -261,6 +273,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 											feedbackTypesOptions={categoriesOptions}
 											setSelectedValue={handleCategorySelection}
 											selectedValue={feedbackFormDetails.feedbackCategory}
+											disabled={feedbackFormDetails?.fromExtension}
 										/>
 										{Boolean(validationCheck?.feedbackCategory) && (
 											<Typography className='error-field'>
@@ -275,20 +288,21 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									<></>
 								)}
 							</Box>
+							{/**
+							 * isTimeFrameVisible &&
+							 */}
 							{isTimeFrameVisible && (
 								<Box className='drawer-input-field drawer-input-field-col2' id='feedback_timeframe'>
 									<Box className='field-col2 helperText-bottom'>
 										<FormLabel id='pip-timeframe' component='legend'>
 											<CalendarIcon />
-											{t('timeFrameText')}
+											{t('startDate')}
 											{isTimeFrameRequired && <i style={{ color: 'red' }}>*</i>}
 										</FormLabel>
 										<Box className='range-selector-calender'>
 											<ReactDateRangePicker
 												type={'FeedbackDates'}
 												selectedCycleDetails={{}}
-												startDateValue={feedbackFormDetails?.timeFrame?.start || null}
-												endDateValue={feedbackFormDetails?.timeFrame?.end || null}
 												minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
 												maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 												handleDateSelection={(
@@ -298,23 +312,22 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 													selectionType: any,
 													isCycleChanged: any
 												) => {
-													if (isCreateTimeframe) {
-														let date: any = {
-															start: range,
-															end: {
-																_d: '',
-															},
-														};
-														const someDate = new Date(range._d);
-														const numberOfDaysToAdd = feedbackFormDetails.feedbackCategory?.timeframeDuration || 10;
-														const result = new Date(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
-														date.end._d = result;
-														// const rangeDate = moment().range(new Date(start), new Date(result));
-														updateFeedbackFormDetails('timeFrame', date);
-														setSelectedDateRange(date);
-													} else {
-														updateFeedbackFormDetails('timeFrame', range);
-														setSelectedDateRange(range);
+													if (range) {
+														if (isCreateTimeframe) {
+															const someDate = new Date(range._d);
+															const numberOfDaysToAdd = feedbackFormDetails.feedbackCategory?.timeframeDuration || 10;
+															const result = moment(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
+															setFeedbackFormDetails({
+																...feedbackFormDetails,
+																...{ timeframeStartDate: range, timeframeEndDate: result },
+															});
+															setValidationCheck({ ...validationCheck, timeframeStartDate: '', timeframeEndDate: '' });
+															setSelectedStartDate(range);
+															setSelectedEndDate(result);
+														} else {
+															setSelectedStartDate(range);
+															updateFeedbackFormDetails('timeframeStartDate', range);
+														}
 													}
 												}}
 												isDateRangeTextFieldVisible={true}
@@ -322,34 +335,98 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 												allCycleDetails={[]}
 												isCycleVisible={false}
 												isEndOfMonthVisible={false}
-												numberOfCalendars={isCreateTimeframe ? Enums.ONE : Enums.TWO}
-												selectionType={isCreateTimeframe ? 'single' : 'range'}
-												selectedDateRange={
-													isCreateTimeframe ? selectedDateRange?.start || null : selectedDateRange || null
-												}
+												numberOfCalendars={Enums.ONE}
+												selectionType={'single'}
+												selectedDateRange={selectedStartDate || null}
 												setSelectedDateRange={(range: any) => {
-													updateFeedbackFormDetails('timeFrame', range);
+													if (range) {
+														updateFeedbackFormDetails('timeframeStartDate', range);
+														setSelectedStartDate(range);
+													}
 												}}
-												placeholderText={t('selectedDateRange')}
-												extraEndDate={feedbackFormDetails?.timeFrame?.end?._d || ''}
+												placeholderText={t('selectedDate')}
+												isDatePickerDisable={
+													!extendDateToggle ||
+													(extendDateToggle && feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType === 2)
+												}
 											/>
-											{/* {isCreateTimeframe && feedbackFormDetails?.timeFrame?.end ? (
-												<>{getMonthDateYearTime(feedbackFormDetails?.timeFrame?.end?._d)}</>
-											) : (
-												''
-											)} */}
 										</Box>
-										{/* {feedbackFormDetails?.feedbackCategory?.timeframeDurationInDays ? (
-											<>{feedbackFormDetails.feedbackCategory?.timeframeDurationInDays} days duration</>
-										) : (
-											''
-										)} */}
-										{Boolean(validationCheck?.timeFrame) && (
+										{Boolean(validationCheck?.timeframeStartDate) && (
 											<Typography className='error-field'>
-												<ErrorIcon /> {validationCheck?.timeFrame || ''}
+												<ErrorIcon /> {validationCheck?.timeframeStartDate || ''}
 											</Typography>
 										)}
 									</Box>
+									<Box className='field-col2 helperText-bottom'>
+										<FormLabel id='pip-timeframe' component='legend'>
+											<CalendarIcon />
+											{t('EndDate')}
+											{isTimeFrameRequired && <i style={{ color: 'red' }}>*</i>}
+										</FormLabel>
+										<Box className='range-selector-calender'>
+											<ReactDateRangePicker
+												type={'FeedbackDates'}
+												selectedCycleDetails={{}}
+												minimumDate={
+													feedbackFormDetails?.timeframeStartDate
+														? new Date(feedbackFormDetails?.timeframeStartDate)
+														: minDateValue
+														? new Date(minDateValue)
+														: new Date()
+												}
+												maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+												handleDateSelection={(
+													range: any,
+													start: any,
+													end: any,
+													selectionType: any,
+													isCycleChanged: any
+												) => {
+													if (range) {
+														setSelectedEndDate(range);
+														updateFeedbackFormDetails('timeframeEndDate', range);
+													}
+												}}
+												isDateRangeTextFieldVisible={true}
+												isOnlyDueDateVisible={false}
+												allCycleDetails={[]}
+												isCycleVisible={false}
+												isEndOfMonthVisible={false}
+												numberOfCalendars={Enums.ONE}
+												selectionType={'single'}
+												selectedDateRange={selectedEndDate || null}
+												setSelectedDateRange={(range: any) => {
+													if (range) {
+														updateFeedbackFormDetails('timeframeEndDate', range);
+														setSelectedEndDate(range);
+													}
+												}}
+												placeholderText={t('selectedDate')}
+												isDatePickerDisable={isCreateTimeframe || !extendDateToggle}
+											/>
+										</Box>
+										{Boolean(validationCheck?.timeframeEndDate) && (
+											<Typography className='error-field'>
+												<ErrorIcon /> {validationCheck?.timeframeEndDate || ''}
+											</Typography>
+										)}
+									</Box>
+									{feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType !== 3 && (
+										<Box>
+											<FormControlLabel
+												control={<Switch name='feedbackTypeStatus' checked={extendDateToggle} />}
+												label={
+													feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType === 1
+														? 'Edit End Date'
+														: 'Extend End Date'
+												}
+												checked={extendDateToggle}
+												onChange={(e: any) => {
+													setExtendDateToggle(e.target.checked);
+												}}
+											/>
+										</Box>
+									)}
 								</Box>
 							)}
 							<Box className='drawer-input-field' id='feedback_title'>
