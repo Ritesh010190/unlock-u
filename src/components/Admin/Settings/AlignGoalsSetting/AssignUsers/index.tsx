@@ -110,14 +110,17 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 
 				if (response.data.entity && response.data.entity.assignedUserCount > 0) {
 					const { entity } = response.data;
-					setSelectedUsersOptions(entity?.performanceGoalCycleEmployeeResponse);
+					const uniqueSelectedUsers: any = [];
+					entity?.performanceGoalCycleEmployeeResponse.forEach((item: any) => {
+						const isExist =
+							selectedUsersOptions && selectedUsersOptions?.find((rec: any) => rec?.employeeId === item?.employeeId);
+						if (!isExist) {
+							uniqueSelectedUsers.push({ ...item });
+						}
+					});
+					setSelectedUsersOptions([...selectedUsersOptions, ...uniqueSelectedUsers]);
 				}
-
-				//setValidationInProgress(false);
 				setLoader(false);
-				//setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
-				//showApiMsgs(t('bulkEmailsSuccess'), 'success');
-				//return response.data;
 			}
 		} else {
 			setLoader(false);
@@ -141,6 +144,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 			const employeeIds = selectedUser.map((emp: any) => emp.employeeId);
 			await validateManualAssignedUserList({
 				employeeIds: employeeIds,
+				joiningDateSelectionType: Enums.ZERO,
+				isAssignToAllEmployee: false,
 				performanceGoalCycleId: Enums.ZERO,
 				settingDurationStartDate: null,
 				settingDurationEndDate: null,
@@ -150,6 +155,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		if (type === 2 && selectedEndDate) {
 			await validateManualAssignedUserList({
 				employeeIds: [],
+				joiningDateSelectionType: parseInt(radioButtonDefaultValue),
+				isAssignToAllEmployee: false,
 				performanceGoalCycleId: Enums.ZERO,
 				settingDurationStartDate: isSingleDateRangePicker
 					? selectedEndDate
