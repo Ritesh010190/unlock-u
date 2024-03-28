@@ -40,6 +40,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 	const [isSingleDateRangePicker, setIsSingleDateRangePicker] = useState<boolean>(false);
 	const [radioButtonDefaultValue, setRadioButtonDefaultValue] = useState<any>('1');
 	const [selectedEndDate, setSelectedEndDate] = useState<any>(null);
+	const [disableToggle, setDisableToggle] = useState<boolean>(false);
 
 	const setTabValue = (newValue: Number) => {
 		setSelectedAssignUsersTab(newValue);
@@ -169,6 +170,18 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 			});
 			setSelectedEndDate(null);
 		}
+		if (type === 3) {
+			setDisableToggle(true);
+			await validateManualAssignedUserList({
+				employeeIds: [],
+				joiningDateSelectionType: Enums.ZERO,
+				isAssignToAllEmployee: true,
+				performanceGoalCycleId: Enums.ZERO,
+				settingDurationStartDate: null,
+				settingDurationEndDate: null,
+			});
+			setDisableToggle(false);
+		}
 	};
 
 	const handleUsersCancel = (type: any) => {
@@ -177,6 +190,9 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		}
 		if (type === 2) {
 			setSelectedEndDate(null);
+		}
+		if (type === 3) {
+			setSelectedUsersOptions([]);
 		}
 	};
 
@@ -206,6 +222,10 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					{...props}
 					selectedAssignUsersTab={selectedAssignUsersTab}
 					handleAssignUsersTabChange={handleAssignUsersTabChange}
+					handleUsersSave={handleUsersSave}
+					handleUsersCancel={handleUsersCancel}
+					setSelectedUsersOptions={setSelectedUsersOptions}
+					disableToggle={disableToggle}
 				/>
 			</Box>
 			<Box className=''>
@@ -352,7 +372,12 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				)}
-				<GoalCycleAssignUsersList {...props} selectedUsersOptions={selectedUsersOptions} />
+				<GoalCycleAssignUsersList
+					{...props}
+					selectedUsersOptions={selectedUsersOptions}
+					setSelectedUsersOptions={setSelectedUsersOptions}
+					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
+				/>
 			</Box>
 		</Box>
 	);

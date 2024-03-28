@@ -22,21 +22,26 @@ import { useSelector } from 'react-redux';
 import { AnimatedIcon } from '../../../CommonComponent/AnimatedIcon';
 import { getFullName, getMonthDateYear, getUserName } from '../../../../../config/utils';
 import NouserImg from '../../../../../images/search-no-colleagues.svg';
+import AlertDialog from '../../../../Common/Dialog';
 
 export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
-	const { selectedUsersOptions } = props;
+	const { selectedUsersOptions, setSelectedUsersOptions, setIsGoalCycleFormEdited } = props;
 	const { t } = useTranslation();
 
-	const [localUserList, setLocalUserList] = useState<any>([]);
 	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [checkedUser, setCheckedUser] = useState<any>([]);
 	const [checkedAll, setCheckedAll] = useState(false);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		message: '',
+		details: '',
+		type: '',
+	});
 
 	useEffect(() => {
-		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
 		resetCheckState();
 	}, [selectedUsersOptions]);
 
@@ -45,24 +50,26 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		setCheckedAll(false);
 		setCheckedUser([]);
 	};
+
 	const clearSearch = () => {
 		setSearchTextArray('');
-		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
 		resetCheckState();
 	};
+
 	const handleSearchClicked = (e: any) => {
 		setSearchValue(e.target.value);
 	};
+
 	const searchClicked = (e: any) => {
 		if (e.key === 'Enter') {
 			const { value } = e?.target || {};
 			if (value && value.trim() !== '') {
 				setSearchTextArray(value);
-				let updatedRoleList = selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : [];
-				updatedRoleList = updatedRoleList?.filter(
-					(rec: any) => rec?.label && rec?.label?.toLowerCase().includes(value.toLowerCase())
+				let updatedUserList = selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : [];
+				updatedUserList = updatedUserList?.filter(
+					(rec: any) => rec?.firstName && rec?.firstName?.toLowerCase().includes(value.toLowerCase())
 				);
-				setLocalUserList(updatedRoleList);
+				setSelectedUsersOptions(updatedUserList);
 				resetCheckState();
 			}
 			setSearchValue('');
@@ -74,8 +81,8 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		if (e.target.checked) {
 			setCheckedAll(true);
 			//======= filter Already selected userId
-			const newUserList = localUserList.filter((user: any) => {
-				if (typeof checkedUser.find((item: any) => item.value === user.value) === 'undefined') {
+			const newUserList = selectedUsersOptions.filter((user: any) => {
+				if (typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) === 'undefined') {
 					return true;
 				} else {
 					return false;
@@ -84,7 +91,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 			//====== get all userId in the page
 			let newList = newUserList.map(
 				(user: any) =>
-					typeof checkedUser.find((item: any) => item.value === user.value) === 'undefined' && {
+					typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) === 'undefined' && {
 						...user,
 					}
 			);
@@ -93,7 +100,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 			setCheckedAll(false);
 
 			const filterUnselected = checkedUser.filter((chkUser: any) => {
-				if (typeof localUserList.find((item: any) => item.value === chkUser.value) === 'undefined') {
+				if (typeof selectedUsersOptions.find((item: any) => item.employeeId === chkUser.employeeId) === 'undefined') {
 					return true;
 				} else {
 					return false;
@@ -102,8 +109,9 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 			setCheckedUser(filterUnselected);
 		}
 	};
+
 	const getSelectedUserLength = () => {
-		const selectedUserCount = localUserList.filter((chkUser: any) => {
+		const selectedUserCount = selectedUsersOptions.filter((chkUser: any) => {
 			if (typeof checkedUser.find((item: any) => item.value === chkUser.value) === 'undefined') {
 				return false;
 			} else {
@@ -112,15 +120,16 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		});
 		return selectedUserCount.length;
 	};
+
 	const onUserSelect = (e: any, rec: any, index: number) => {
 		const { checked } = e.target;
 		if (checked) {
-			const isExist = checkedUser.find((chkUser: any) => rec?.value === chkUser?.value);
+			const isExist = checkedUser.find((chkUser: any) => rec?.employeeId === chkUser?.employeeId);
 			if (!isExist) {
 				setCheckedUser([...checkedUser, rec]);
 			}
 		} else {
-			const filteredList = checkedUser.filter((chkUser: any) => rec?.value !== chkUser?.value);
+			const filteredList = checkedUser.filter((chkUser: any) => rec?.employeeId !== chkUser?.employeeId);
 			setCheckedUser([...filteredList]);
 		}
 	};
@@ -133,12 +142,13 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		} else {
 			setSortOrder('desc');
 		}
-		let updatedEmpList = sortArrayByKey(localUserList, column, newSortOrder);
+		let updatedEmpList = sortArrayByKey(selectedUsersOptions, column, newSortOrder);
 		updatedEmpList = dataPerPage(updatedEmpList, 1, Enums.MAX_USER_SIZE);
 		setSortingColumn(column);
-		setLocalUserList(updatedEmpList);
+		setSelectedUsersOptions(updatedEmpList);
 		resetCheckState();
 	};
+
 	const sortArrayByKey = (arrayList: any, keyName: string, sortingType: string) => {
 		arrayList.sort(function (a: any, b: any) {
 			const keyA = a[keyName];
@@ -152,9 +162,9 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 			}
 			return 0;
 		});
-
 		return arrayList;
 	};
+
 	const dataPerPage = (arrayList: any, currPage: any, pageSizeValue: any) => {
 		const startIndex = currPage - 1;
 		const updatedList = arrayList.slice(startIndex * pageSizeValue, pageSizeValue * currPage);
@@ -168,28 +178,41 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		indexVal: number, // item index for single item
 		deleteType: string // single bulk
 	) => {
-		// setModalProps({
-		// 	open: true,
-		// 	message: '',
-		// 	module: 'confirmation',
-		// 	details: {
-		// 		headingText: t('assignRoleDelete'),
-		// 		subHeading: ' ',
-		// 		matchString: Enums.DELETE_TEXT,
-		// 		item,
-		// 		indexVal,
-		// 		deleteType: 'ROLE',
-		// 	},
-		// });
+		setModalProps({
+			open: true,
+			message: t('selectedRecordsDelete'),
+			module: 'confirmation',
+			details: {
+				headingText: t('selectedRecordsDelete'),
+				subHeading: ' ',
+				item,
+				indexVal,
+			},
+		});
+	};
+
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			const { item } = modalProps?.details || {};
+			let updatedList = [...selectedUsersOptions];
+			updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.employeeId === rec.employeeId));
+			setSelectedUsersOptions(updatedList);
+			setIsGoalCycleFormEdited(true);
+			setModalProps({ open: false, message: '', details: '', type: '' });
+		} else {
+			setModalProps({ open: false, message: '', details: '', type: '' });
+		}
 	};
 
 	return (
 		<>
 			<Box className='assigned-users-list-area'>
-				{searchTextArray || (localUserList && localUserList?.length) ? (
+				{searchTextArray || (selectedUsersOptions && selectedUsersOptions?.length) ? (
 					<Box className='title-head'>
 						<Typography variant='h6'>
-							{t('addedUsers')} ({localUserList && localUserList?.length ? localUserList?.length : 0})
+							{t('addedUsers')} (
+							{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
 						</Typography>
 						<Box className='user-search'>
 							<TextField
@@ -245,7 +268,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{localUserList && localUserList?.length ? (
+				{selectedUsersOptions && selectedUsersOptions?.length ? (
 					<Box className='assigned-users-listing'>
 						<Box className='okr-list-panel-head'>
 							<List component='ul' disablePadding>
@@ -253,22 +276,27 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 									<FormControlLabel
 										control={
 											<Checkbox
-												// checked={checkedAll}
-												// onChange={(e) => handleAllChecked(e)}
+												checked={checkedAll}
+												onChange={(e) => handleAllChecked(e)}
 												icon={<BorderCheckboxIcon />}
 												checkedIcon={<CheckedIcon />}
 												indeterminateIcon={<UnCheckedIcon />}
-												// indeterminate={
-												// 	checkedUser &&
-												// 	checkedUser.length > 0 &&
-												// 	getSelectedUserLength() > 0 &&
-												// 	localUserList.length > getSelectedUserLength()
-												// }
+												indeterminate={
+													checkedUser &&
+													checkedUser.length > 0 &&
+													getSelectedUserLength() > 0 &&
+													selectedUsersOptions.length > getSelectedUserLength()
+												}
 											/>
 										}
 										label=''
 									/>
-									<Typography variant='body2' className={`sort-title sort-title asc`} id='sort-name'>
+									<Typography
+										onClick={(e) => sortUserList(e, 'firstName')}
+										variant='body2'
+										className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										id='sort-name'
+									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>
 												{t('nameLabel')} <SortingIcon />
@@ -277,7 +305,11 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 									</Typography>
 								</ListItem>
 								<ListItem className='assigned-user-col2'>
-									<Typography variant='body2' className={`sort-title asc`}>
+									<Typography
+										onClick={(e) => sortUserList(e, 'emailId')}
+										className={sortingColumn === 'emailId' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										variant='body2'
+									>
 										<span className={`sortable-label `}>
 											<span className='txt-wrap'>
 												{t('emailLabel')} <SortingIcon />
@@ -286,7 +318,11 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 									</Typography>
 								</ListItem>
 								<ListItem className='assigned-user-col3'>
-									<Typography variant='body2' className={`sort-title asc`}>
+									<Typography
+										onClick={(e) => sortUserList(e, 'performanceGoalForm')}
+										className={sortingColumn === 'performanceGoalForm' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										variant='body2'
+									>
 										<span className={`sortable-label `}>
 											<span className='txt-wrap'>
 												{t('goalForm')} <SortingIcon />
@@ -295,7 +331,11 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 									</Typography>
 								</ListItem>
 								<ListItem className='assigned-user-col4'>
-									<Typography variant='body2' className={`sort-title asc`}>
+									<Typography
+										onClick={(e) => sortUserList(e, 'joiningDate')}
+										className={sortingColumn === 'joiningDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										variant='body2'
+									>
 										<span className={`sortable-label `}>
 											<span className='txt-wrap'>
 												{t('doj')} <SortingIcon />
@@ -306,7 +346,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 							</List>
 						</Box>
 						<Box className='assigned-users-list-content'>
-							{localUserList?.map((item: any, indexVal: number) => {
+							{selectedUsersOptions?.map((item: any, indexVal: number) => {
 								return (
 									<Box
 										className={`users-list-row ${item?.isActive ? '' : 'deleted-user-row'}`}
@@ -319,7 +359,8 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 													control={
 														<Checkbox
 															checked={
-																typeof checkedUser.find((user: any) => item.value === user?.value) !== 'undefined'
+																typeof checkedUser.find((user: any) => item.employeeId === user?.employeeId) !==
+																'undefined'
 															}
 															onChange={(e) => onUserSelect(e, item, indexVal)}
 															icon={<BorderCheckboxIcon />}
@@ -368,7 +409,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{localUserList && localUserList?.length === 0 ? (
+				{selectedUsersOptions && selectedUsersOptions?.length === 0 ? (
 					<Box className='user-no-record'>
 						<Typography variant='h2'>{t('mainNoRecord')}</Typography>
 						<Typography variant='body1'>{t('subNoRecord')}</Typography>
@@ -388,7 +429,12 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 						<Box className='bulk-user-action'>
 							<List component='ul' disablePadding>
 								<ListItem>
-									<OKRButton icon={<DeleteIcon />} title={t('delete')} className='action-btn'></OKRButton>
+									<OKRButton
+										icon={<DeleteIcon />}
+										title={t('delete')}
+										handleClick={(event) => handleSelectedUserDeletion(event, checkedUser, 0, 'bulk')}
+										className='action-btn'
+									></OKRButton>
 								</ListItem>
 							</List>
 						</Box>
@@ -397,6 +443,15 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 					<></>
 				)}
 			</Box>
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</>
 	);
 };

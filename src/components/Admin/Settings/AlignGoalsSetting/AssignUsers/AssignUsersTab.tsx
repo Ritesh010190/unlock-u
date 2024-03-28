@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, FormControlLabel, Switch, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
@@ -34,8 +34,30 @@ function a11yProps(index: number) {
 }
 
 export const AssignUsersTab: React.FC<any> = (props) => {
-	const { handleAssignUsersTabChange = {}, selectedAssignUsersTab = 0 } = props;
+	const {
+		handleAssignUsersTabChange = {},
+		selectedAssignUsersTab = 0,
+		handleUsersSave,
+		handleUsersCancel,
+		setSelectedUsersOptions,
+		disableToggle,
+	} = props;
 	const { t } = useTranslation();
+
+	const handleIsAllEmployees = async (e: any, isChecked = false) => {
+		try {
+			e.preventDefault();
+			e.stopPropagation();
+			if (isChecked) {
+				handleUsersSave(3);
+			} else {
+				handleUsersCancel(3);
+			}
+		} catch (error) {
+			console.error(error);
+			setSelectedUsersOptions([]);
+		}
+	};
 	return (
 		<>
 			<Tabs
@@ -54,6 +76,10 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 					label={t('assignAllEmployees')}
 					labelPlacement='end'
 					className='toggle-label'
+					disabled={disableToggle}
+					onChange={(e: any) => {
+						handleIsAllEmployees(e, e.target.checked);
+					}}
 				/>
 			</Box>
 		</>
