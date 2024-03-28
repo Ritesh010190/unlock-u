@@ -582,6 +582,7 @@ export const feedbackFiltersLabels = [
 			{ performanceImprovementPlanStatusId: 1, name: 'Active' },
 			{ performanceImprovementPlanStatusId: 0, name: 'Not Started' },
 			{ performanceImprovementPlanStatusId: 2, name: 'Resolved' },
+			{ performanceImprovementPlanStatusId: 3, name: 'No Timeframe' },
 		],
 		order: 1,
 	},
@@ -608,4 +609,9 @@ export const FeedbackTimeFrame = [
 export const FeedbackTimeFrameType = [
 	{ id: 1, name: 'Manual' },
 	{ id: 2, name: 'Select Duration' },
+];
+
+export const NatureMeetingOptions = [
+	{ id: 1, label: 'Online' },
+	{ id: 2, label: 'In-person' },
 ];

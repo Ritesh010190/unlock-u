@@ -7,7 +7,7 @@
 		text-align: center;
 		h2 {
 			margin-bottom: 0.5em;
-			text-transform: initial;
+			text-transform: capitalize;
 		}
 		object {
 			margin-top: 1.5625em;
@@ -17,6 +17,7 @@
 .no-record-message {
 	h2 {
 		margin-bottom: 5px;
+		text-transform: capitalize;
 	}
 	.MuiTypography-h3 {
 		font-size: $font-size-h4;

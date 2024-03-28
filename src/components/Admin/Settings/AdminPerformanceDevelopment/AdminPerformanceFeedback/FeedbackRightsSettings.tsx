@@ -39,7 +39,7 @@ export const FeedbackRightsSettings: React.FC<any> = (props: any) => {
 		<Box className='performance-development-card full-rectangular-card feedback-rights-settings'>
 			<Box className='pd-card-header'>
 				<Typography variant='h4' className='font-weight-normal'>
-					{t('rightsSettingsLabel')}
+					{t('otherSettingsLabel')}
 				</Typography>
 			</Box>
 			<Box className='pd-card-switch'>

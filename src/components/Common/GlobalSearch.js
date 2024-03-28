@@ -406,7 +406,7 @@ const GlobalSearch = (props) => {
 					onSearch={handleInputThrottled}
 					onInputChange={_handleInputChange}
 					emptyLabel={!searchTyped ? <NoRecordFound text={''} /> : t('apiLoading')}
-					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
+					placeholder={placeHolderText ? placeHolderText : t('searchText')}
 					selected={initial.selected}
 					//labelKey={(option) => `${option.firstName} ${option.lastName}`}
 					labelKey={(option) => getLabelKey(option)}

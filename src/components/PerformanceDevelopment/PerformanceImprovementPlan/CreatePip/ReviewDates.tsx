@@ -37,7 +37,7 @@ export const ReviewDates = (props: any) => {
 	const userDetail = getUserDetails();
 	const moment = extendMoment(Moment);
 	const reviewChangeMessage =
-		'You are editing a past review date or reviewers list. If review comments are added, the same will still show with the dates/reviewers replaced';
+		'Modifying review dates or updating reviewers list will overwrite existing dates and reviewers in the review comments section. Are you sure you want to proceed?';
 
 	const reviewDateStaticObj = {
 		performanceImprovementPlanReviewDateId: Enums.ZERO,
@@ -275,7 +275,6 @@ export const ReviewDates = (props: any) => {
 						const reviewDateError = pipFormDetails?.performanceImprovementPlanReviewDates?.length
 							? pipFormDetails?.performanceImprovementPlanReviewDates[indexVal]?.reviewDateError
 							: '';
-						console.log('reviewDetail ===>', reviewDetail);
 						return (
 							<Box className='review-date-box' key={`pip_review_date_${indexVal}`} id={`pip_review_date_${indexVal}`}>
 								<Box className='review-date-action'>

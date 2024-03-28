@@ -16,6 +16,7 @@ import {
 	recognitionReport,
 	checkInReport,
 } from '../../../action/common';
+import { fetchDownloadFeedbackReport, getOkrMasterData, fetchDownloadPipReport } from '../../../action/myGoal';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 import { OKRButton } from '../../Common/OKRButton';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
@@ -24,6 +25,7 @@ import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
 import { CycleDropdownDownloadReport } from '../../Common/CycleDropdownDownloadReport';
 import { downloadReportsDropdownText } from '../../../config/constant';
 import { useSnackbar } from 'notistack';
+import { useSelector } from 'react-redux';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -39,9 +41,11 @@ export default function DownloadReports(props) {
 	const progressRef = useRef();
 	const quarterRef = useRef();
 	const statusRef = useRef();
-
+	const { okrMasterData } = useSelector((state) => state.okrReducer);
 	const reportEndDate = new Date();
 	const [feedBackReportStartDate, setFeedBackReportStartDate] = useState(getDownloadableReportStartDate(0));
+	const [directPipReportStartDate, setDirectPipReportStartDate] = useState(getDownloadableReportStartDate(0));
+	const [orgPipReportStartDate, setOrgPipReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [orgFeedBackReportStartDate, setOrgFeedBackReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [orgUserListReportStartDate, setOrgUserListReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [oneOnOneReportStartDate, setOneOnOneReportStartDate] = useState(getDownloadableReportStartDate(0));
@@ -138,6 +142,9 @@ export default function DownloadReports(props) {
 		checkCycleDetails();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 		setCycleDetails(userCycleDetails);
+		if (!Boolean(okrMasterData)) {
+			dispatch(getOkrMasterData());
+		}
 	}, []);
 
 	useEffect(() => {
@@ -206,6 +213,27 @@ export default function DownloadReports(props) {
 
 		setCheckInReportData({
 			...checkInReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+
+		setPipReportData({
+			...pipReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+		setOrgPipReportData({
+			...OrgPipReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+		setDirectPipReportStartDate({
+			...directPipReportStartDate,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+		setOrgPipReportStartDate({
+			...orgPipReportStartDate,
 			performanceCycleId: list[0].performanceCycleId,
 			name: list[0].name,
 		});
@@ -355,32 +383,60 @@ export default function DownloadReports(props) {
 			name: name,
 		});
 	};
-
 	const feedbackReport = async (type) => {
 		if (!feedbackLoader) {
 			setFeedbackLoader(type);
-			await props
-				.fetchFeedbackReport(
-					`empId=0&type=` +
-						type +
-						`&startDate=` +
+			const r = await dispatch(
+				fetchDownloadFeedbackReport(
+					`EmployeeId=` +
+						(type === 1 ? userDetail.employeeId : 0) +
+						`&StartDate=` +
 						(type === 1 ? formatDate(feedBackReportStartDate) : formatDate(orgFeedBackReportStartDate)) +
-						`&endDate=` +
+						`&EndDate=` +
 						formatDate(reportEndDate)
 				)
-				.then((r) => {
-					const url = window.URL.createObjectURL(new Blob([r.data]));
-					const link = document.createElement('a');
-					link.href = url;
-					const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-					const matches = filenameRegex.exec(r.headers['content-disposition']);
-					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Feedback.xlsx');
-					document.body.appendChild(link);
-					link.click();
-					document.body.removeChild(link);
-					setFeedbackLoader(0);
-				})
-				.catch((e) => console.log(e));
+			);
+
+			if (r) {
+				const url = window.URL.createObjectURL(new Blob([r.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(r.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Feedback.xlsx');
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+				setFeedbackLoader(0);
+			}
+		}
+	};
+	const pipReport = async (type) => {
+		if (!feedbackLoader) {
+			setFeedbackLoader(type);
+			const r = await dispatch(
+				fetchDownloadPipReport(
+					`EmployeeId=` +
+						(type === 3 ? userDetail.employeeId : 0) +
+						`&StartDate=` +
+						(type === 3 ? formatDate(directPipReportStartDate) : formatDate(orgPipReportStartDate)) +
+						`&EndDate=` +
+						formatDate(reportEndDate)
+				)
+			);
+
+			if (r) {
+				const url = window.URL.createObjectURL(new Blob([r.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(r.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Feedback.xlsx');
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+				setFeedbackLoader(0);
+			}
 		}
 	};
 	/* DirectPersonalFeedback report end*/
@@ -584,7 +640,33 @@ export default function DownloadReports(props) {
 		});
 	};
 	/* perform quick report end*/
+	const [feedBackPipReportStartDate, setFeedBackPipReportStartDate] = useState(getDownloadableReportStartDate(0));
 
+	const [pipReportData, setPipReportData] = useState({
+		performanceCycleId: 0,
+		name: '',
+	});
+	const handleDirectPipReportClick = async (performanceCycleId, name) => {
+		setDirectPipReportStartDate(getDownloadableReportStartDate(performanceCycleId));
+		setPipReportData({
+			performanceCycleId: performanceCycleId,
+			name: name,
+		});
+	};
+	const [pipReportStartDate, setPipReportStartDate] = useState(getDownloadableReportStartDate(0));
+
+	const [OrgPipReportData, setOrgPipReportData] = useState({
+		performanceCycleId: 0,
+		name: '',
+	});
+	const handleOrgPipReportClick = async (performanceCycleId, name) => {
+		setOrgPipReportStartDate(getDownloadableReportStartDate(performanceCycleId));
+
+		setOrgPipReportData({
+			performanceCycleId: performanceCycleId,
+			name: name,
+		});
+	};
 	return (
 		<Fragment>
 			{/* {roleId !== 1 && !directReports ? (
@@ -689,7 +771,7 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-						{directReports ? (
+						{directReports && okrMasterData?.employeeFeedbackPermission?.isFeedbackVisibleToRM ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('directPersonalFeedbackReport')}</Typography>
@@ -760,6 +842,88 @@ export default function DownloadReports(props) {
 										}}
 									/>
 									{feedbackLoader === 2 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{directReports && okrMasterData?.performanceImprovementPlanPermission?.isPIPVisibleToRM ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('directPipReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('pipSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleDirectPipReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setPipReportData}
+											performList={pipReportData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											pipReport(3);
+										}}
+									/>
+									{feedbackLoader === 3 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{roleId === 1 ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('orgPipReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('pipReportSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleOrgPipReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setOrgPipReportData}
+											performList={OrgPipReportData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											pipReport(4);
+										}}
+									/>
+									{feedbackLoader === 4 && (
 										<Box className='spinner'>
 											<Box className='bounce1'></Box>
 											<Box className='bounce2'></Box>

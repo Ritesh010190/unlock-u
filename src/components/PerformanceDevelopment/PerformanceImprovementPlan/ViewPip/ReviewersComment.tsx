@@ -342,7 +342,7 @@ export const ReviewersComment = (props: any) => {
 					<Box className='reviewers-post-comment-list'>
 						{reviewDateDetails?.commentCount ? (
 							<Typography variant='h6' className='cmt-count'>
-								{`${reviewDateDetails?.commentCount} Comments`}
+								{`${reviewDateDetails?.commentCount} ${t('commentsLabel')}`}
 							</Typography>
 						) : (
 							<></>

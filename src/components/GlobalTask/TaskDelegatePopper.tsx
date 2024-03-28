@@ -187,7 +187,7 @@ export const TaskDelegatePopper: React.FC<any> = (props: any) => {
 								}}
 								defaultFocus={true}
 								onInputChange={handleSearchUserInputChange}
-								placeHolderText={t('searchPeople')}
+								placeHolderText={t('searchText')}
 								isTeamSearch={false}
 								globalSearchAPIWithTeam={globalSearchWithTeam}
 								searchEmployeeInRole={searchEmployeeInRoleCheck}

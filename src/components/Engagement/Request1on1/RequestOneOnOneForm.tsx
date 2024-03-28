@@ -1,5 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Typography, FormControl, InputLabel, Avatar, TextField, Tabs, Tab, FormLabel } from '@material-ui/core';
+import {
+	Box,
+	Typography,
+	FormControl,
+	InputLabel,
+	Avatar,
+	TextField,
+	Tabs,
+	Tab,
+	FormLabel,
+	RadioGroup,
+	FormControlLabel,
+	Radio,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import GlobalSearch from '../../Common/GlobalSearch';
 // import { getLocalStorageItem } from '../../../services/StorageService';
@@ -14,7 +27,8 @@ import { ErrorIcon, ReportingToIcon, TitleIcon } from '../../../config/svg/formE
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { MeetingLinkIcon } from '../../../config/svg/CommonSvg';
+import { AddLinkIcon } from '../../../config/svg/CommonSvg';
+import { NatureMeetingOptions } from '../../../config/constant';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const {
@@ -33,16 +47,25 @@ export const RequestOneOnOneForm = (props: any) => {
 		userDetail,
 		oneToOneMeetingLinkError,
 		setOneToOneMeetingLinkError,
+		oneToOneSettings,
+		oneToOneAgendaError,
+		setOneToOneAgendaError,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const [natureOfMeetingSelected, setNatureOfMeetingSelected] = useState<any>([{ ...NatureMeetingOptions[0] }]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
 		roleId: false,
 	});
-
+	useEffect(() => {
+		if (isEdit && formData && formData.natureOfMeeting !== null && formData.natureOfMeeting !== undefined) {
+			setNatureOfMeetingSelected(NatureMeetingOptions.filter((item: any) => item.id === formData.natureOfMeeting));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [formData]);
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	// console.log('Detail===>', formData, isEdit, editableDetails);
 
@@ -53,6 +76,7 @@ export const RequestOneOnOneForm = (props: any) => {
 				oneToOneTitle: editableDetails?.title || '',
 				onetoOneRemark: editableDetails?.oneToOneRemark || null,
 				meetingLink: editableDetails?.meetingLink || '',
+				natureOfMeeting: editableDetails.natureOfMeeting,
 				// selectedUser: [editableDetails],
 				// requestedTo: editableDetails?.employeeId || 0,
 			});
@@ -63,6 +87,7 @@ export const RequestOneOnOneForm = (props: any) => {
 				onetoOneRemark: null,
 				selectedUser: [directEmpDetails],
 				requestedTo: directEmpDetails?.employeeId || 0,
+				natureOfMeeting: directEmpDetails?.natureOfMeeting,
 				meetingLink: '',
 			});
 		}
@@ -253,7 +278,7 @@ export const RequestOneOnOneForm = (props: any) => {
 									} `}
 								>
 									<FormLabel>
-										<RequestFeedbackAgain /> {t('oneOnOneWith')} <sup> *</sup>
+										<RequestFeedbackAgain /> {t('oneOnOneWith')} <i style={{ color: 'red' }}>*</i>
 									</FormLabel>
 									<MultiSelect
 										key={'selectedUser'}
@@ -363,38 +388,102 @@ export const RequestOneOnOneForm = (props: any) => {
 							/>
 						</Box>
 						<Box className='drawer-input-field'>
-							<TextField
-								fullWidth
-								className='helperText-bottom'
-								label={
-									<>
-										<MeetingLinkIcon />
-										{t('meetingLink')}
-									</>
-								}
-								placeholder={t('addMeetingLink')}
-								value={formData?.meetingLink || ''}
-								onChange={handleMeetingLinkChange}
-								name={'meetingLink'}
-								InputLabelProps={{
-									shrink: true,
+							<FormLabel>{t('natureOfMeeting')}</FormLabel>
+							<RadioGroup
+								row
+								aria-label='cycleDuration'
+								name='cycleDuration'
+								onChange={(event: any) => {
+									const selectedvalue = parseInt(event.target.value);
+									let selectedRadio = [...NatureMeetingOptions].filter((item: any) => item?.id === selectedvalue);
+									if (selectedRadio.length > 0) {
+										setNatureOfMeetingSelected(selectedRadio);
+										setFormData({
+											...formData,
+											natureOfMeeting: selectedRadio[0].id,
+										});
+										setIsFormEdited(true);
+									}
 								}}
-								InputProps={{ 'aria-label': t('addMeetingLink'), disableUnderline: true }}
-								error={oneToOneMeetingLinkError?.error || false}
-								helperText={
-									(oneToOneMeetingLinkError?.error && (
-										<>
-											<ErrorIcon />
-											{oneToOneMeetingLinkError?.helperText || ''}
-										</>
-									)) ||
-									''
-								}
-							/>
+							>
+								{NatureMeetingOptions.length > 0 &&
+									NatureMeetingOptions.map((meetingOption: any) => (
+										<FormControlLabel
+											value={meetingOption?.id}
+											control={<Radio />}
+											label={meetingOption.label}
+											checked={
+												natureOfMeetingSelected.length > 0 ? natureOfMeetingSelected[0].id === meetingOption?.id : false
+											}
+										/>
+									))}
+							</RadioGroup>
+							{/* <MultiSelect
+								key={'employeeSelect'}
+								id='employee-select'
+								selectedOptions={natureOfMeetingSelected}
+								optionsList={NatureMeetingOptions}
+								onSelectOption={(value: any) => {
+									if (value.length > 0) {
+										setNatureOfMeetingSelected(value);
+										setFormData({ ...formData, natureOfMeeting: value[0].id, meetingLink: '' });
+										setIsFormEdited(true);
+									}
+								}}
+								customFilter={(option: any, searchText: any) => {
+									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+										return true;
+									}
+								}}
+								placeHolder={t('timeFramePlaceholdar')}
+								noOptionsMessage={<NoSearchRecord />}
+								fetchAsyncData={false}
+								isSingleSelection={false}
+								performSearch={() => {}}
+								closeMenuOnSelect={true}
+								labelTemplate={'onlyLabel'}
+								isMulti={false}
+								selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
+								selectClassNamePrefix={'dropdown-default'}
+								disableSearch={true}
+							/> */}
 						</Box>
+						{natureOfMeetingSelected && natureOfMeetingSelected.length > 0 && natureOfMeetingSelected[0].id === 1 && (
+							<Box className='drawer-input-field'>
+								<TextField
+									fullWidth
+									className='helperText-bottom'
+									label={
+										<>
+											<AddLinkIcon />
+											{t('meetingLink')}
+										</>
+									}
+									placeholder={t('addMeetingLink')}
+									value={formData?.meetingLink || ''}
+									onChange={handleMeetingLinkChange}
+									name={'meetingLink'}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{ 'aria-label': t('addMeetingLink'), disableUnderline: true }}
+									error={oneToOneMeetingLinkError?.error || false}
+									helperText={
+										(oneToOneMeetingLinkError?.error && (
+											<>
+												<ErrorIcon />
+												{oneToOneMeetingLinkError?.helperText || ''}
+											</>
+										)) ||
+										''
+									}
+								/>
+							</Box>
+						)}
 						<Box className='drawer-input-field helperText-bottom'>
 							<FormLabel>
 								<DocumentIcon /> {t('agendaLabel')}
+								{oneToOneSettings?.isOneToOneAgendaRequired ? <i style={{ color: 'red' }}>*</i> : ''}
 							</FormLabel>
 							<CkEditor
 								{...props}
@@ -403,12 +492,24 @@ export const RequestOneOnOneForm = (props: any) => {
 								skipBlankCheck={true}
 								handleEditorChange={(value: string) => {
 									handleAgendaChange(value);
+									setOneToOneAgendaError({
+										error: '',
+										helperText: '',
+										type: '',
+									});
 								}}
 								editorId={`requestOneOnOneAgenda`}
 								removedPlugins={roleRemovePlugin}
 								placeHolderText={t('writeAgendaLabel')}
 								showEmoticons={true}
 							/>
+							{(oneToOneAgendaError?.error && (
+								<Typography className='error-field'>
+									<ErrorIcon />
+									{oneToOneAgendaError?.helperText || ''}
+								</Typography>
+							)) ||
+								''}
 						</Box>
 					</Box>
 				</form>

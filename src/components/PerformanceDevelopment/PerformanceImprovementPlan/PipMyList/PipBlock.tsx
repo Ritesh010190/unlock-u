@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Chip, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
-import { AttachmentIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
+import { AttachmentIcon, CalendarIcon, LoadMoreIcon } from '../../../../config/svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { AlertInfoIcon, CommentIcon } from '../../../../config/svg/CommonSvg';
@@ -27,7 +27,9 @@ export const PipBlock = (props: any) => {
 							<>
 								<Box className={`pip-card-panel ${item?.isHighlighted ? 'highlighted-pip-item' : ''}`}>
 									<Box className='pip-card-header' onClick={(event: any) => handlePIPItemClick(event, item)}>
-										<Box className={`user-info ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}>
+										<Box
+											className={`user-info v-center ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}
+										>
 											<Box className='user-img'>
 												<Avatar
 													className='avatar-default'
@@ -78,7 +80,12 @@ export const PipBlock = (props: any) => {
 											<List disablePadding>
 												<ListItem>
 													{item.title ? (
-														<Tooltip title={item.title} arrow classes={{ popper: 'tooltip-pipfeedbacktitle' }}>
+														<Tooltip
+															title={item.title}
+															arrow
+															placement='bottom-start'
+															classes={{ popper: 'tooltip-pipfeedbacktitle' }}
+														>
 															<Typography variant='h4'>{item.title}</Typography>
 														</Tooltip>
 													) : (
@@ -111,7 +118,7 @@ export const PipBlock = (props: any) => {
 																<></>
 															)}
 
-															{item?.performanceImprovementPlanTimeframes.length > 0 && (
+															{item.timeFrameChangedCount > 0 && (
 																<Tooltip
 																	classes={{ popper: 'timeframe-tooltip' }}
 																	title={
@@ -173,7 +180,13 @@ export const PipBlock = (props: any) => {
 										</Box>
 									</Box>
 									<Box className='pip-card-footer'>
-										<Typography variant='body2'>{t('reviewersLabel')}</Typography>
+										<Typography
+											variant='body2'
+											className='font-weight-normal'
+											onClick={(event: any) => handlePIPItemClick(event, item)}
+										>
+											{t('reviewersLabel')}
+										</Typography>
 										<Box className='pip-card-footer-content'>
 											<Box className='pip-card-footer-left'>
 												<Box className='pip-reviewers-list'>
@@ -239,7 +252,7 @@ export const PipBlock = (props: any) => {
 			</Box>
 			{showLoadMore && (
 				<Box className='load-more-box'>
-					<OKRButton className='load-more-btn' text={t('loadMore')} handleClick={loadMore} />
+					<OKRButton className='load-more-btn' icon={<LoadMoreIcon />} text={t('loadMore')} handleClick={loadMore} />
 				</Box>
 			)}
 		</Box>

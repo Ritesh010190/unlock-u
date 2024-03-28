@@ -1834,7 +1834,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 										<TextField
 											className='search-text-field'
 											id='user-src-field'
-											placeholder={t('searchPeople')}
+											placeholder={t('searchText')}
 											fullWidth
 											value={searchValue}
 											onChange={(e) => handleChange(e)}
@@ -1906,7 +1906,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 										<TextField
 											className='search-text-field'
 											id='user-src-field'
-											placeholder={t('searchPeople')}
+											placeholder={t('searchText')}
 											fullWidth
 											value={searchAssessmentListValue}
 											onChange={(e) => handleAssessmentListChange(e)}

@@ -216,6 +216,7 @@ export const styles = StyleSheet.create({
 	},
 	meeting_agenda_wrap: {
 		maxWidth: '100%',
+		color: '#292929!important',
 	},
 	meeting_tasks_inner_wrap: {
 		maxWidth: '100%',
@@ -228,7 +229,7 @@ export const styles = StyleSheet.create({
 	not_agenda: {
 		fontSize: 11,
 		fontWeight: 400,
-		color: '#292929',
+		color: '#292929!important',
 	},
 	meeting_col2: {
 		paddingTop: 0,
@@ -424,5 +425,22 @@ export const styles = StyleSheet.create({
 		flexDirection: 'row',
 		alignItems: 'center',
 		width: '100%',
+	},
+	nature_of_meeting: {
+		paddingBottom: 20,
+	},
+	meeting_link: {
+		paddingBottom: 20,
+	},
+	meeting_link_content: {
+		color: '#0664b1',
+		fontSize: 11,
+		fontWeight: 400,
+		paddingRight: 5,
+	},
+	not_link_text: {
+		fontSize: 11,
+		fontWeight: 400,
+		color: '#292929',
 	},
 });

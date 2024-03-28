@@ -283,9 +283,9 @@ const GivePersonalFeedbackDirect = (props) => {
 								<InputBase
 									className={searchFeedback.trim() ? 'Mui-focused' : ''}
 									id='give-pf-search'
-									placeholder={t('searchPeople')}
+									placeholder={t('searchText')}
 									value={searchFeedback}
-									inputProps={{ 'aria-label': t('searchPeople') }}
+									inputProps={{ 'aria-label': t('searchText') }}
 									onChange={(e) => handleSearchUserChange(e)}
 									onKeyDown={(e) => handleSearchUserClicked(e)}
 								/>

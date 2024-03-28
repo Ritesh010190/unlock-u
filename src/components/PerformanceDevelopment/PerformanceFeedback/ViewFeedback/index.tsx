@@ -172,13 +172,15 @@ export const ViewFeedback = (props: any) => {
 								handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
 							}
 						/>
-						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						{!feedbackDetails?.resolvedBy &&
+						feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.TWO ||
 							feedbackDetails?.feedbackStatusId === Enums.FOUR ||
 							feedbackDetails?.feedbackStatusId === Enums.FIVE) &&
 						feedbackDetails?.timeframeStartDate &&
-						feedbackDetails?.timeframeEndDate ? (
+						feedbackDetails?.timeframeEndDate &&
+						feedbackDetails?.isFeedbackEditRights ? (
 							<>
 								{/* Changed this for Unsave popup */}
 								<Typography variant='body2' onClick={(e: any) => handleResolveClick(e)}>
@@ -196,7 +198,7 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
+						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() && feedbackDetails?.isFeedbackEditRights ? (
 							<>
 								{/* Changed this for Unsave popup */}
 								<Typography variant='body2' onClick={(e: any) => handleCreatePIPClick(e, feedbackDetails)}>
@@ -219,9 +221,10 @@ export const ViewFeedback = (props: any) => {
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.THREE ||
 							feedbackDetails?.feedbackStatusId === Enums.ONE ||
-							feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
+							feedbackDetails?.feedbackStatusId === Enums.TWO) && feedbackDetails?.isFeedbackEditRights ? (
 							<PopperMenu
 								className={'user-menu-btn'}
+								popperClassName={'alignment-popper-menu popper-menu-list performance-dev-popper-menu'}
 								anchorEl={anchorEl}
 								handleClose={handleClose}
 								includeKebabMenu={true}
@@ -278,7 +281,9 @@ export const ViewFeedback = (props: any) => {
 						<Box className='pip-status'>
 							{/* <Chip className='lagging-chip' label={'Active'} /> */}
 							{/* Draft = 1, Submitted = 2, Active = 3, SuccessfullyCleared = 4, Terminate = 5 */}
-							{feedbackDetails?.feedbackTypeId !== 1 && feedbackDetails?.timeframeStartDate && feedbackDetails?.timeframeEndDate? (
+							{feedbackDetails?.feedbackTypeId !== 1 &&
+							feedbackDetails?.timeframeStartDate &&
+							feedbackDetails?.timeframeEndDate ? (
 								<>
 									{feedbackDetails?.feedbackStatusId === Enums.ONE ? (
 										<Chip className='draft-chip' label={feedbackDetails?.feedbackStatus} />
@@ -329,7 +334,7 @@ export const ViewFeedback = (props: any) => {
 						</Box>
 						<Typography variant='h4'>{feedbackDetails?.title || ''}</Typography>
 						<Box className='feedback-date-range'>
-							<Tooltip title={t('createOnLabel')} arrow>
+							<Tooltip title={t('createOnLabelNew')} arrow>
 								<Typography variant='h6'>
 									<CreatedDateIcon />{' '}
 									{feedbackDetails?.createdOn ? getMonthDateYearTime(feedbackDetails?.createdOn) : ''}
@@ -362,7 +367,7 @@ export const ViewFeedback = (props: any) => {
 								</Typography>
 							</Tooltip>
 							{feedbackDetails?.resolvedOn ? (
-								<Tooltip title={t('Resolved On')} arrow>
+								<Tooltip title={t('resolvedOn')} arrow>
 									<Typography variant='h6'>
 										<CompletedDateIcon />
 										{feedbackDetails?.resolvedOn ? getMonthDateYearTime(feedbackDetails?.resolvedOn) : ''}

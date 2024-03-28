@@ -421,7 +421,7 @@ export const MomDrawer = (props: any) => {
 							{publicNotes ? (
 								<Box className='participants-user-notes'>
 									<Box className='user-notes-head'>
-										<Typography variant='h6'>{t('notesLabel')}</Typography>
+										<Typography variant='h6'>{t('meetingNotes')}</Typography>
 									</Box>
 									<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 								</Box>
@@ -651,7 +651,7 @@ export const MomDrawer = (props: any) => {
 					{publicNotes ? (
 						<Box className='participants-user-notes'>
 							<Box className='user-notes-head'>
-								<Typography variant='h6'>{t('notesLabel')}</Typography>
+								<Typography variant='h6'>{t('meetingNotes')}</Typography>
 							</Box>
 							<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
 						</Box>
@@ -886,7 +886,7 @@ export const MomDrawer = (props: any) => {
 								<Box className='user-search'>
 									<TextField
 										className='search-text-field'
-										placeholder={t('searchPeople')}
+										placeholder={t('searchText')}
 										fullWidth
 										value={searchText}
 										onChange={handleSearchChange}

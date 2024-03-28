@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Chip, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import '../../../../styles/pages/performance-development/pipList.scss';
-import { AttachmentIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
+import { AttachmentIcon, CalendarIcon, LoadMoreIcon } from '../../../../config/svg/CommonSvgIcon';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OKRButton } from '../../../Common/OKRButton';
 import { AlertInfoIcon, CommentIcon } from '../../../../config/svg/CommonSvg';
@@ -43,7 +43,9 @@ export const FeedbackBlock = (props: any) => {
 									}`}
 								>
 									<Box className='pip-card-header' onClick={(event: any) => handlePIPItemClick(event, item)}>
-										<Box className={`user-info ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}>
+										<Box
+											className={`user-info v-center ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}
+										>
 											<Box className='user-img'>
 												<Avatar
 													className='avatar-default'
@@ -101,9 +103,16 @@ export const FeedbackBlock = (props: any) => {
 														<Chip className='review-chip' label={item.feedbackTypeName} />
 													</Box>
 													{item.title ? (
-														<Tooltip title={item.title} arrow classes={{ popper: 'tooltip-pipfeedbacktitle' }}>
-															<Typography variant='h4'>{item.title}</Typography>
-														</Tooltip>
+														<Box className='performance-dev-block-title'>
+															<Tooltip
+																title={item.title}
+																arrow
+																placement='bottom-start'
+																classes={{ popper: 'tooltip-pipfeedbacktitle' }}
+															>
+																<Typography variant='h4'>{item.title}</Typography>
+															</Tooltip>
+														</Box>
 													) : (
 														<Typography className='no-title' variant='h4'>
 															{t('pipNoTitleAdded')}
@@ -187,7 +196,7 @@ export const FeedbackBlock = (props: any) => {
 														</Box>
 													) : item?.createdOn ? (
 														<Box className='feedback-date-range'>
-															<Tooltip title={t('createOnLabel')} arrow>
+															<Tooltip title={t('createOnLabelNew')} arrow>
 																<Typography variant='h6'>
 																	<CalendarIcon />
 																	{getMonthDateYear(item?.createdOn)}
@@ -207,7 +216,13 @@ export const FeedbackBlock = (props: any) => {
 										</Box>
 									</Box>
 									<Box className='pip-card-footer'>
-										<Typography variant='body2'>{t('reviewersLabel')}</Typography>
+										<Typography
+											variant='body2'
+											className='font-weight-normal'
+											onClick={(event: any) => handlePIPItemClick(event, item)}
+										>
+											{t('reviewersLabel')}
+										</Typography>
 										<Box className='pip-card-footer-content'>
 											<Box className='pip-card-footer-left'>
 												<Box className='pip-reviewers-list'>
@@ -273,7 +288,7 @@ export const FeedbackBlock = (props: any) => {
 			</Box>
 			{showLoadMore && (
 				<Box className='load-more-box'>
-					<OKRButton className='load-more-btn' text={t('loadMore')} handleClick={loadMore} />
+					<OKRButton className='load-more-btn' icon={<LoadMoreIcon />} text={t('loadMore')} handleClick={loadMore} />
 				</Box>
 			)}
 		</Box>

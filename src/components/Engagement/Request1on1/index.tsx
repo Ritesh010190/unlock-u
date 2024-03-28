@@ -71,6 +71,7 @@ import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../../config/utils';
 import { getAllGlobalTask } from '../../../action/globalTask';
 import MeetingNotesDownload from './MeetingNotesDownload';
+import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
 
 export const Request1on1 = (props: any) => {
 	const { tabSelected } = props;
@@ -113,6 +114,7 @@ export const Request1on1 = (props: any) => {
 	const [formDataUpdated, setFormDataUpdated] = useState<any>(false);
 	const [isFormEdited, setIsFormEdited] = useState<any>(false);
 	const [oneToOneTitleError, setOneToOneTitleError] = useState<any>(staticErrorObject);
+	const [oneToOneAgendaError, setOneToOneAgendaError] = useState<any>(staticErrorObject);
 	const [oneToOneUserError, setOneToOneUserError] = useState<any>(staticErrorObject);
 	const [oneToOneTitleOnLaunchError, setOneToOneTitleLaunchError] = useState<any>(staticErrorObject);
 	const [oneToOneMeetingLinkError, setOneToOneMeetingLinkError] = useState<any>(staticErrorObject);
@@ -150,10 +152,14 @@ export const Request1on1 = (props: any) => {
 
 	const [momDrawer, setMomDrawer] = useState<boolean>(false);
 
+	const { oneToOneSettings } = useSelector((state: any) => state?.adminPerformanceDevelopmentReducer);
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
 		if (!oneOnOneList) {
 			getOneOnOneRefreshed();
+		}
+		if (!oneToOneSettings) {
+			dispatch(getFeedbackOneToOneSetting());
 		}
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -458,6 +464,21 @@ export const Request1on1 = (props: any) => {
 			});
 			return false;
 		}
+		let remarkText = requestPayload.onetoOneRemark.trim();
+		if (
+			oneToOneSettings?.isOneToOneAgendaRequired &&
+			(!remarkText ||
+				remarkText.trim() === '' ||
+				remarkText.trim() === '<p></p>' ||
+				remarkText.trim() === '<p><br></p>')
+		) {
+			setOneToOneAgendaError({
+				error: true,
+				helperText: 'Please enter Agenda',
+				type: 'oneToOneAgenda',
+			});
+			return false;
+		}
 		if (requestPayload?.meetingLink && !urlPatternValidation(requestPayload?.meetingLink)) {
 			setOneToOneMeetingLinkError({
 				error: true,
@@ -478,6 +499,8 @@ export const Request1on1 = (props: any) => {
 			// const requestPayload = { ...formData };
 			delete requestPayload?.selectedUser;
 			delete requestPayload?.isError;
+			requestPayload.meetingLink =
+				requestPayload?.natureOfMeeting === Enums.ONE ? requestPayload?.meetingLink || '' : '';
 			let response: any = null;
 			if (requestType === 'Add' || requestType === 'Direct') {
 				response = await dispatch(createOneOneRequest(requestPayload));
@@ -1027,7 +1050,8 @@ export const Request1on1 = (props: any) => {
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
 			oneToOneTitle: requestPayload?.title || staticTitleText,
 			isNoteAdded: isNoteAdded,
-			meetingLink: requestPayload?.meetingLink || '',
+			meetingLink: requestPayload?.natureOfMeeting === Enums.ONE ? requestPayload?.meetingLink || '' : '',
+			natureOfMeeting: requestPayload?.natureOfMeeting,
 			taskCreateRequests,
 			noteCreateRequests,
 		};
@@ -1516,6 +1540,9 @@ export const Request1on1 = (props: any) => {
 							setOtherAllTaskList={setOtherAllTaskList}
 							updateTaskList={updateTaskList}
 							resetHighlightOneOnOneTask={resetHighlightOneOnOneTask}
+							oneToOneSettings={oneToOneSettings}
+							setOneToOneAgendaError={setOneToOneAgendaError}
+							oneToOneAgendaError={oneToOneAgendaError}
 						/>
 					</div>
 				) : (
@@ -1552,7 +1579,7 @@ export const Request1on1 = (props: any) => {
 											<Box className='user-search'>
 												<TextField
 													className='search-text-field'
-													placeholder={t('searchPeople')}
+													placeholder={t('searchText')}
 													fullWidth
 													value={searchValue}
 													onChange={(e) => handleChange(e)}
@@ -1765,6 +1792,8 @@ export const Request1on1 = (props: any) => {
 								oneToOneUserError={oneToOneUserError}
 								setOneToOneUserError={setOneToOneUserError}
 								setOneToOneTitleError={setOneToOneTitleError}
+								setOneToOneAgendaError={setOneToOneAgendaError}
+								oneToOneAgendaError={oneToOneAgendaError}
 								isEdit={requestOneOnOneDrawer?.type === 'Edit' ? true : false}
 								editableDetails={requestOneOnOneDrawer?.details || null}
 								isDirect={requestOneOnOneDrawer?.type === 'Direct' ? true : false}
@@ -1773,6 +1802,7 @@ export const Request1on1 = (props: any) => {
 								userDetail={userDetail}
 								oneToOneMeetingLinkError={oneToOneMeetingLinkError}
 								setOneToOneMeetingLinkError={setOneToOneMeetingLinkError}
+								oneToOneSettings={oneToOneSettings}
 							/>
 						</Box>
 					}

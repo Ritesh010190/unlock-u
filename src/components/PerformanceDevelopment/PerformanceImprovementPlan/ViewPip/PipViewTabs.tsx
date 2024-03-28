@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-	Accordion,
-	AccordionDetails,
-	AccordionSummary,
 	Badge,
 	Box,
 	ClickAwayListener,
@@ -21,8 +18,16 @@ import {
 } from '@material-ui/core';
 
 import { Enums } from '../../../../config/enums';
-import { AreasImprovementsIcon, DueDateIcon, ResolveIcon } from '../../../../config/svg/CommonSvg';
-import { BottomArrowIcon, CalendarIcon, RightArrowIcon } from '../../../../config/svg/CommonSvgIcon';
+import { DueDateIcon, ResolveIcon, TasksIcon } from '../../../../config/svg/CommonSvg';
+import {
+	AreaOfConcernIcon,
+	BottomArrowIcon,
+	CalendarIcon,
+	DocumentIcon,
+	ImprovementGoalsIcon,
+	ObjectiveAndExpectationsIcon,
+	RoleExpectationsIcon,
+} from '../../../../config/svg/CommonSvgIcon';
 import { Resolve } from './Resolve';
 import { ReviewersComment } from './ReviewersComment';
 import { getMonthDateYearTime } from '../../../../config/utils';
@@ -73,7 +78,7 @@ export const PipViewTabs = (props: any) => {
 	}, [reviewDateComments]);
 
 	const handleTabChange = (event: any, newValue: number) => {
-		if (newValue !== Enums.TWO) {
+		if (newValue !== Enums.THREE) {
 			if (isFormEdited) {
 				setModalProps({
 					open: true,
@@ -120,7 +125,7 @@ export const PipViewTabs = (props: any) => {
 			if (isFormEdited) {
 				setModalProps({
 					open: true,
-					details: { newValue: Enums.TWO, type: 'dateChange', e, date, dateIndex },
+					details: { newValue: Enums.THREE, type: 'dateChange', e, date, dateIndex },
 					type: 'UnSaveTabChanges',
 					message: t('checkinUnsavedMessage'),
 				});
@@ -149,7 +154,7 @@ export const PipViewTabs = (props: any) => {
 				getSelectedReviewDate(updatedReviewDates);
 				refreshCommentList(date?.performanceImprovementPlanReviewDateId, updatedReviewDates);
 				handleClose(e);
-				setSelect1on1Tab(Enums.TWO);
+				setSelect1on1Tab(Enums.THREE);
 				setIsFormEdited(false);
 				setLoader(true);
 			}
@@ -203,12 +208,22 @@ export const PipViewTabs = (props: any) => {
 						<Tab
 							label={
 								<>
-									<AreasImprovementsIcon />
-									{t('areaOfImprovements')}
+									<ObjectiveAndExpectationsIcon />
+									{t('objectiveAndExpectations')}
 								</>
 							}
 							value={Enums.ONE}
 							{...a11yProps(Enums.ONE)}
+						/>
+						<Tab
+							label={
+								<>
+									<TasksIcon />
+									{t('tasksLabel')}
+								</>
+							}
+							value={Enums.TWO}
+							{...a11yProps(Enums.TWO)}
 						/>
 						<Tab
 							className='arrow-tab'
@@ -225,17 +240,15 @@ export const PipViewTabs = (props: any) => {
 									</span>
 								</>
 							}
-							value={Enums.TWO}
+							value={Enums.THREE}
 							onClick={(e) => handleClick(e, 1)}
-							{...a11yProps(Enums.TWO)}
+							{...a11yProps(Enums.THREE)}
 						/>
 						{(pipDetails?.distinctPerformanceImprovementPlanReviewers?.find(
 							(rec: any) => rec?.reviewerId === userDetails?.employeeId
 						) ||
 							isUserHavePIPEditPermission()) &&
-						(pipDetails?.performanceImprovementPlanStatusId === Enums.THREE ||
-							pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
-							pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE) ? (
+						(pipDetails?.resolvedOn || select1on1Tab === Enums.FOUR) ? (
 							<Tab
 								label={
 									<>
@@ -243,8 +256,8 @@ export const PipViewTabs = (props: any) => {
 										{t('resolve')}
 									</>
 								}
-								value={Enums.THREE}
-								{...a11yProps(Enums.THREE)}
+								value={Enums.FOUR}
+								{...a11yProps(Enums.FOUR)}
 							/>
 						) : (
 							<></>
@@ -294,11 +307,13 @@ export const PipViewTabs = (props: any) => {
 																		primary={
 																			<>
 																				{date.isReviewDateAlert ? (
-																					<Badge variant='dot' className='dot-bubble' overlap='circular'>
-																						{date?.reviewDate
-																							? getMonthDateYearTime(date?.reviewDate)
-																							: date?.reviewDate}
-																					</Badge>
+																					<Tooltip title={date.isReviewDateAlert ? t('newComment') : <></>}>
+																						<Badge variant='dot' className='dot-bubble' overlap='circular'>
+																							{date?.reviewDate
+																								? getMonthDateYearTime(date?.reviewDate)
+																								: date?.reviewDate}
+																						</Badge>
+																					</Tooltip>
 																				) : (
 																					<>
 																						{date?.reviewDate
@@ -335,7 +350,48 @@ export const PipViewTabs = (props: any) => {
 				<Box className='pip-view-tab-content'>
 					{select1on1Tab === Enums.ONE && (
 						<>
-							<Accordion
+							<Box className='pip-section-panel full-rectangular-card'>
+								<Box className='pip-editor-panel' id='area-of-concern'>
+									<Typography className='editor-view-label'>
+										<AreaOfConcernIcon />
+										{t('areaOfConcern')}
+									</Typography>
+									{pipDetails?.areasOfConcern ? (
+										<Box className='long-text'>
+											<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.areasOfConcern || '' }}></Typography>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+								<Box className='pip-editor-panel' id='role-expectations'>
+									<Typography className='editor-view-label'>
+										<RoleExpectationsIcon />
+										{t('roleExpectationsLabel')}
+									</Typography>
+									{pipDetails?.roleExpectations ? (
+										<Box className='long-text'>
+											<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.roleExpectations || '' }}></Typography>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+								<Box className='pip-editor-panel' id='improvement-goals'>
+									<Typography className='editor-view-label'>
+										<ImprovementGoalsIcon />
+										{t('improvementGoalsLabel')}
+									</Typography>
+									{pipDetails?.improvementGoals ? (
+										<Box className='long-text'>
+											<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.improvementGoals || '' }}></Typography>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+							</Box>
+							{/* <Accordion
 								className='pip-accordion-panel full-rectangular-card'
 								square
 								expanded={expanded.includes(1)}
@@ -347,16 +403,29 @@ export const PipViewTabs = (props: any) => {
 									</Typography>
 								</AccordionSummary>
 								<AccordionDetails>
-									<Box className='pip-improvements-area' id='pip_area_of_improvements_container'>
+									<Box className='pip-improvements-area' id='pip_role_expectations_container'>
+										<Typography className='font-weight-normal' variant='h4'>
+											{t('roleExpectationsLabel')}
+										</Typography>
 										<Box className='long-text'>
-											<Typography
-												dangerouslySetInnerHTML={{ __html: pipDetails?.areaOfImprovements || '' }}
-											></Typography>
+											<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.roleExpectations || '' }}></Typography>
+										</Box>
+										<Typography className='font-weight-normal' variant='h4'>
+											{t('areaOfConcernLabel')}
+										</Typography>
+										<Box className='long-text'>
+											<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.areasOfConcern || '' }}></Typography>
+										</Box>
+										<Typography className='font-weight-normal' variant='h4'>
+											{t('improvementGoalsLabel')}
+										</Typography>
+										<Box className='long-text'>
+											<Typography dangerouslySetInnerHTML={{ __html: pipDetails?.improvementGoals || '' }}></Typography>
 										</Box>
 									</Box>
 								</AccordionDetails>
-							</Accordion>
-							<Accordion
+							</Accordion> */}
+							{/* <Accordion
 								className='pip-accordion-panel full-rectangular-card'
 								square
 								expanded={expanded.includes(2)}
@@ -388,10 +457,31 @@ export const PipViewTabs = (props: any) => {
 										)}
 									</Box>
 								</AccordionDetails>
-							</Accordion>
+							</Accordion> */}
 						</>
 					)}
 					{select1on1Tab === Enums.TWO && (
+						<>
+							{pipDetails?.performanceImprovementPlanId ? (
+								<PipTaskDetails
+									t={t}
+									pipFormType={pipFormType}
+									loader={loader}
+									setLoader={setLoader}
+									pipFormDetails={pipDetails}
+									// setPIPFormDetails={setPIPFormDetails}
+									// updatePipFormDetails={updatePipFormDetails}
+									allTaskList={allTaskList}
+									setAllTaskList={setAllTaskList}
+									showMsg={showMsg}
+									setIsFormEdited={setIsFormEdited}
+								/>
+							) : (
+								<></>
+							)}
+						</>
+					)}
+					{select1on1Tab === Enums.THREE && (
 						<>
 							<ReviewersComment
 								pipDetails={pipDetails}
@@ -409,7 +499,7 @@ export const PipViewTabs = (props: any) => {
 							/>
 						</>
 					)}
-					{select1on1Tab === Enums.THREE && (
+					{select1on1Tab === Enums.FOUR && (
 						<>
 							<Resolve
 								loader={loader}

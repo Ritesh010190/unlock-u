@@ -115,6 +115,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
 	const [openScreen, setOpenScreen] = useState<number>(0);
+	const [isDeleteInProgress, setIsDeleteInProgress] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -718,9 +719,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 					let treeNodesDataCp: any = treeNodesData.map((item: any) => item);
 					if (goalTypeId === 2 && treeNodesDataCp.length > 0 && treeNodesDataCp[0].isKrOwner) {
 						if (isPositiveFlow) {
-							treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + differenceValue;
+							treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + targetValue;
 						} else {
-							treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + differenceValue;
+							treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + startValue;
 						}
 					} else if (goalTypeId === 1) {
 						if (
@@ -730,10 +731,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 						) {
 							if (isPositiveFlow) {
 								treeNodesDataCp.children[0].targetValue =
-									parseInt(treeNodesDataCp.children[0].targetValue) + differenceValue;
+									parseInt(treeNodesDataCp.children[0].targetValue) + targetValue;
 							} else {
 								treeNodesDataCp.children[0].startValue =
-									parseInt(treeNodesDataCp.children[0].startValue) + differenceValue;
+									parseInt(treeNodesDataCp.children[0].startValue) + startValue;
 							}
 						}
 					}
@@ -744,6 +745,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				}
 			}
 		} else {
+			setIsDeleteInProgress(true); // comment if we do not want disabling delete and save icon
 			const data = `goalKeyId=${goalId || 0}&employeeId=${employeeId}`;
 			const response = await deleteContributor(data);
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -752,17 +754,41 @@ export const AssignContributors: React.FC<any> = (props) => {
 					if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
 						if (isPositiveFlow) {
 							updatedContributorDetails[0].targetValue =
-								parseInt(updatedContributorDetails[0].targetValue) + differenceValue;
+								parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
 						} else {
 							updatedContributorDetails[0].startValue =
-								parseInt(updatedContributorDetails[0].startValue) + differenceValue;
+								parseInt(updatedContributorDetails[0].startValue) + parseInt(startValue);
 						}
 					}
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
+					let treeNodesDataCp: any = treeNodesData.map((item: any) => item);
+					if (goalTypeId === 2 && treeNodesDataCp.length > 0 && treeNodesDataCp[0].isKrOwner) {
+						if (isPositiveFlow) {
+							treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + targetValue;
+						} else {
+							treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + startValue;
+						}
+					} else if (goalTypeId === 1) {
+						if (
+							treeNodesDataCp.length > 0 &&
+							treeNodesDataCp[0]?.children?.length > 0 &&
+							treeNodesDataCp[0]?.children[0].isKrOwner
+						) {
+							if (isPositiveFlow) {
+								treeNodesDataCp[0].children[0].targetValue =
+									parseInt(treeNodesDataCp[0].children[0].targetValue) + targetValue;
+							} else {
+								treeNodesDataCp[0].children[0].startValue =
+									parseInt(treeNodesDataCp[0].children[0].startValue) + startValue;
+							}
+						}
+					}
+					setTreeNodesData(treeNodesDataCp);
 					if (updatedContributorDetails.length === 0) {
 						setIsListEnabled(false);
 					}
+					setIsDeleteInProgress(false);
 				}
 				if (showMessage) {
 					/*enqueueSnackbar(response?.data?.messageList?.Result, {
@@ -926,7 +952,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			}
 		} else if (modalProps.type === 'DeleteKRContributor') {
 			if (type === 1) {
-				deleteContributorFromKR(modalProps.data);
+				deleteContributorFromKR(modalProps.data, true, true, true);
 			}
 		}
 		setModalProps(staticModalProps);
@@ -1204,6 +1230,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setSelectedUsersData={setSelectedUsersData}
 					selectedTeamIds={selectedTeamIds}
 					setSelectedTeamIds={setSelectedTeamIds}
+					isDeleteInProgress={isDeleteInProgress}
 				/>
 			)}
 
@@ -1254,6 +1281,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setOpenScreen={setOpenScreen}
 					selectedUsersData={selectedUsersData}
 					setSelectedUsersData={setSelectedUsersData}
+					isDeleteInProgress={isDeleteInProgress}
 				/>
 			) : (
 				<></>

@@ -11,7 +11,7 @@ import {
 import { UploadDocuments } from '../../Common/UploadDocuments';
 import { MultiSelect } from '../../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../Admin/CommonComponent/NoSearchRecord';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { checkPipNomineeExist, getPIPNomineeSearch } from '../../../../action/performanceImprovementPlan';
 import { Enums } from '../../../../config/enums';
 import { getRemainingCharacter, getUserDetails } from '../../../../config/utils';
@@ -23,11 +23,13 @@ import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import { getOkrMasterData } from '../../../../action/myGoal';
+import { DueDateIcon } from '../../../../config/svg/CommonSvg';
 
 export const PipDetails = (props: any) => {
 	const {
 		pipFormDetails,
-		// setPIPFormDetails,
+		setPIPFormDetails,
 		updatePipFormDetails,
 		pipFormType,
 		selectedDateRange,
@@ -51,10 +53,6 @@ export const PipDetails = (props: any) => {
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const moment = extendMoment(Moment);
-	const minDateValue = new Date();
-	minDateValue.setMonth(minDateValue.getMonth() - 120);
-	const maxDateValue = new Date();
-	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
@@ -70,6 +68,33 @@ export const PipDetails = (props: any) => {
 		isCancel: false,
 	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	const minDateValue = new Date(); //set minDateValue based on admin condition
+	minDateValue.setMonth(
+		minDateValue.getMonth() -
+			(okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPastDateAllowedForPIP ? 120 : 0)
+	);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+
+	const isPIPTitlePrefilledDisabled =
+		okrMasterData &&
+		okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled &&
+		!okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilledEditable;
+
+	useEffect(() => {
+		dispatch(getOkrMasterData());
+		//prefilled title
+		const pipTitlePrefilledText =
+			okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled
+				? okrMasterData?.performanceImprovementPlanPermission?.pipTitlePrefilledText
+				: '';
+
+		setPIPFormDetails({
+			...pipFormDetails,
+			title: pipFormDetails?.title || pipTitlePrefilledText,
+		});
+	}, []);
 
 	useEffect(() => {
 		if (pipFormType === 'Edit' && pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
@@ -77,12 +102,14 @@ export const PipDetails = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [pipFormType]);
+
 	useEffect(() => {
 		if (isExtendTimeFrameClicked) {
-			scrollTo('pip_time_frame_container');
+			scrollTo('pip_title_container');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isExtendTimeFrameClicked]);
+
 	useEffect(() => {
 		if (
 			pipFormDetails?.performanceImprovementPlanReviewDates &&
@@ -159,9 +186,11 @@ export const PipDetails = (props: any) => {
 		// finder: any,
 		// pageIndex: any,
 		// pageSize: any,
-		allReviewersListValue: any
+		allReviewersListValue: any,
+		allowBlankSearch = false
+
 	) => {
-		if (value.length >= 3) {
+		if (value.length >= 3 || allowBlankSearch) {
 			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
 			const resp: any = await dispatch(getPIPNomineeSearch(requestParam));
 			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
@@ -348,6 +377,9 @@ export const PipDetails = (props: any) => {
 								selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
 								selectClassNamePrefix={'react-select'}
 								error={Boolean(pipFormDetails?.nomineeError)}
+								onInputFocus={() => {
+									searchReportingTo('', allReviewersList, true);
+								}}
 								helperText={
 									Boolean(pipFormDetails?.nomineeError) && (
 										<Fragment>
@@ -376,7 +408,11 @@ export const PipDetails = (props: any) => {
 							maxRows={3}
 							multiline
 							placeholder={t('enterTitleText')}
-							inputProps={{ maxLength: 50 }}
+							inputProps={{
+								maxLength: 50,
+								readOnly: isPIPTitlePrefilledDisabled,
+							}}
+							disabled={isPIPTitlePrefilledDisabled}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -385,7 +421,7 @@ export const PipDetails = (props: any) => {
 								disableUnderline: true,
 							}}
 							name={'title'}
-							value={pipFormDetails?.title || ''}
+							value={pipFormDetails?.title}
 							onChange={(event: any) => {
 								const { value, name } = event?.target || {};
 								updatePipFormDetails(name, value || '');
@@ -400,48 +436,9 @@ export const PipDetails = (props: any) => {
 								)
 							}
 						/>
-						<Typography variant='h6' className='input-label-pad'>
+						<Typography variant='h6' className='input-label-pad text-lowercase'>
 							{getRemainingCharacter(pipFormDetails?.title || '', 50)} {t('charactersRemaining')}
 						</Typography>
-					</Box>
-					<Box className='pip-input-field' id='pip_summary_container'>
-						<TextField
-							id='pip_summary'
-							label={
-								<Fragment>
-									<DocumentIcon />
-									{t('summaryLabel')}
-									<i style={{ color: 'red' }}>*</i>
-								</Fragment>
-							}
-							className='helperText-bottom'
-							maxRows={3}
-							multiline
-							placeholder={t('explainReasonText')}
-							// inputProps={{ maxLength: 150 }}
-							InputLabelProps={{
-								shrink: true,
-							}}
-							InputProps={{
-								'aria-label': t('summaryLabel'),
-								disableUnderline: true,
-							}}
-							name={'summary'}
-							value={pipFormDetails?.summary || ''}
-							onChange={(event: any) => {
-								const { value, name } = event?.target || {};
-								updatePipFormDetails(name, value || '');
-							}}
-							//error={Boolean(pipFormDetails?.summaryError)}
-							helperText={
-								Boolean(pipFormDetails?.summaryError) && (
-									<Fragment>
-										<ErrorIcon />
-										{pipFormDetails?.summaryError || ''}
-									</Fragment>
-								)
-							}
-						/>
 					</Box>
 					<Box className='pip-input-field-two-col'>
 						<Box className='pip-input-field ' id='pip_time_frame_container'>
@@ -560,9 +557,9 @@ export const PipDetails = (props: any) => {
 						)}
 					</Box>
 
-					<Box className='pip-input-field review-dates-field'>
+					<Box className='pip-input-field review-dates-field' id='pip_review_dates_field_container'>
 						<FormLabel id='pip-review-dates' component='legend'>
-							<CalendarIcon />
+							<DueDateIcon />
 							{t('reviewDates')}
 							<i style={{ color: 'red' }}>*</i>
 						</FormLabel>

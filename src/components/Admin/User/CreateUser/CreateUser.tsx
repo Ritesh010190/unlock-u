@@ -23,10 +23,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { isNewPerformanceRole, performanceCycleActiveCycle } from '../../../../action/adminSettings';
 import AlertDialog from '../../../Common/Dialog';
 import { userResetDefaultOkr } from '../../../../action/users';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
 		props;
+	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const dispatch = useDispatch();
@@ -46,7 +49,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	});
 	const [roleChangeModalProps, setRoleChangeModalProps] = useState<any>({ open: false, type: '', message: '' });
 	const [resetModal, setResetModal] = useState<any>({ open: false, type: '', message: '', event: {} });
-
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
@@ -62,6 +65,9 @@ export const CreateUser: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
 			setUserFormData(prepareEditUserFormData(editUserDetails));
+			if (editUserDetails?.joiningDate) {
+				setSelectedDateRange(moment(editUserDetails?.joiningDate ? new Date(editUserDetails?.joiningDate) : new Date()));
+			}
 		}
 	}, [editUserDetails]);
 
@@ -91,7 +97,9 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (type === 1) {
 			let editUserDetailsDataRoleId: any = resetModal.data.editUserDetailsData.performanceRoleId;
 			let designationName: any = resetModal.data.payload.designation;
-			const resp: any = await dispatch(userResetDefaultOkr(`designationName=${designationName}&roleId=${editUserDetailsDataRoleId}`));
+			const resp: any = await dispatch(
+				userResetDefaultOkr(`designationName=${designationName}&roleId=${editUserDetailsDataRoleId}`)
+			);
 			if (resp && resp?.data && resp?.data?.status === 200) {
 				createUser(resetModal.event, userFormData);
 			}
@@ -122,16 +130,20 @@ export const CreateUser: React.FC<any> = (props) => {
 		let createUserPayload: any = prepareApiPayload(userFormData);
 
 		if (type === 'save') {
-			if (isEditForm && (createUserPayload?.designation !== editUserDetails.designation || createUserPayload?.performanceRoleName !== editUserDetails.performanceRoleName)) {
+			if (
+				isEditForm &&
+				(createUserPayload?.designation !== editUserDetails.designation ||
+					createUserPayload?.performanceRoleName !== editUserDetails.performanceRoleName)
+			) {
 				setResetModal({
 					open: true,
 					type: 'resetDefault',
 					message: t('resetDefaultOkr', { defaultOKRs: okrMasterData.defaultOkrTagName }),
 					data: {
 						payload: createUserPayload,
-						editUserDetailsData: editUserDetails
+						editUserDetailsData: editUserDetails,
 					},
-					event
+					event,
 				});
 				return false;
 			}
@@ -444,6 +456,8 @@ export const CreateUser: React.FC<any> = (props) => {
 							setIsInviteUser={setIsInviteUser}
 							isInviteUser={isInviteUser}
 							isExcludeFromCurrentPerformanceCycleShow={isExcludeFromCurrentPerformanceCycleShow}
+							selectedDateRange={selectedDateRange}
+							setSelectedDateRange={setSelectedDateRange}
 						/>
 					</Box>
 				}

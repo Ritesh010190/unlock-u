@@ -300,7 +300,7 @@ export const FeedbackReviewersComment = (props: any) => {
 					{feedbackFormType !== 'PIP' &&
 					(feedbackDetails?.feedbackStatusId === Enums.THREE ||
 						feedbackDetails?.feedbackStatusId === Enums.ONE ||
-						feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
+						feedbackDetails?.feedbackStatusId === Enums.TWO) && feedbackDetails?.isFeedbackEditRights ? (
 						<Box className='reviewers-comment-top'>
 							<Box className='user-info'>
 								<Box className='user-img'>
@@ -338,12 +338,9 @@ export const FeedbackReviewersComment = (props: any) => {
 						<></>
 					)}
 					<Box className='reviewers-post-comment-list'>
-						{/* <Typography variant='h6' className='cmt-count'>
-						3 Comments
-					</Typography> */}
 						{reviewDatesComments?.commentCount ? (
 							<Typography variant='h6' className='cmt-count'>
-								{`${reviewDatesComments?.commentCount} Comments`}
+								{`${reviewDatesComments?.commentCount} ${t('commentsLabel')}`}
 							</Typography>
 						) : (
 							<></>

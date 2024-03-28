@@ -231,7 +231,16 @@ body {
 		}
 		&.tooltip-pipfeedbacktitle {
 			.MuiTooltip-tooltip {
-				margin-top: -8px;
+				max-width: 100% !important;
+				margin-top: -6px;
+			}
+			&[x-placement~='top-start'] {
+				margin-top: 0px;
+				margin-bottom: -8px;
+			}
+			.MuiTooltip-arrow {
+				left: 50% !important;
+				margin-left: -6px;
 			}
 		}
 	}

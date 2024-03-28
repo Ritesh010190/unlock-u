@@ -666,6 +666,7 @@
 		.MuiTypography-h2 {
 			padding-bottom: 0.25em;
 			margin-bottom: 0;
+			text-transform: capitalize;
 		}
 		.get-started-card {
 			padding: 20px 13px 13px;
@@ -821,11 +822,11 @@
 }
 /**back to main link**/
 .back-to-main {
-	padding-bottom: 0.625em;
+	padding-bottom: 10px;
 	a {
 		color: $color-primary1;
 		font-style: normal;
-		margin-right: 0.625em;
+		margin-right: 5px;
 		svg {
 			display: inline-block;
 			vertical-align: middle;

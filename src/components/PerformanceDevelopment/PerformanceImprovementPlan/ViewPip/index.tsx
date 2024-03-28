@@ -199,12 +199,14 @@ export const ViewPip = (props: any) => {
 				if (updatedEntityList && updatedEntityList?.length) {
 					let defaultDate = updatedEntityList && updatedEntityList?.length ? updatedEntityList[0] : null;
 					if (pipImprovementData?.reviewerId) {
-						getPipCommentsApiCall(pipImprovementData?.reviewerId, pipViewDetails, updatedEntityList, true);
+						getPipCommentsApiCall(pipImprovementData?.reviewerId, pipViewDetails, updatedEntityList, true, true);
 					} else {
 						getPipCommentsApiCall(
 							defaultDate?.performanceImprovementPlanReviewDateId,
 							pipViewDetails,
-							updatedEntityList
+							updatedEntityList,
+							true,
+							true
 						);
 					}
 				} else {
@@ -232,7 +234,8 @@ export const ViewPip = (props: any) => {
 		reviewersDateId: any,
 		pipViewDetails: any,
 		reviewDatesData: any,
-		highlight = false
+		highlight = false,
+		isDefaultLoad = false
 	) => {
 		try {
 			const requestParam = `moduleDetailsId=${reviewersDateId || Enums.ZERO}&pageIndex=${1}&pageSize=${
@@ -241,7 +244,13 @@ export const ViewPip = (props: any) => {
 			const response: any = await dispatch(getPipComments(requestParam));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				setReviewDatesComments(response?.data?.entity || null);
-				setReviewDates(reviewDatesData || null);
+				const updatedReviewDates = reviewDatesData.map((date: any) => {
+					if (!isDefaultLoad && date.performanceImprovementPlanReviewDateId === reviewersDateId) {
+						return { ...date, isReviewDateAlert: false };
+					}
+					return date;
+				});
+				setReviewDates(updatedReviewDates || null);
 				setPipDetails(pipViewDetails || null);
 				setLoader(false);
 				if (highlight) {
@@ -273,7 +282,7 @@ export const ViewPip = (props: any) => {
 		setAnchorEl(null);
 	};
 	const handleResolveClick = () => {
-		setSelect1on1Tab(Enums.THREE);
+		setSelect1on1Tab(Enums.FOUR);
 	};
 	const getTimeFrameChangeReasonName = (timeFrame: any) => {
 		const reasonDetail =
@@ -364,6 +373,7 @@ export const ViewPip = (props: any) => {
 							pipDetails?.performanceImprovementPlanStatusId === Enums.TWO) ? (
 							<PopperMenu
 								className={'user-menu-btn'}
+								popperClassName={'alignment-popper-menu popper-menu-list performance-dev-popper-menu'}
 								anchorEl={anchorEl}
 								handleClose={handleClose}
 								includeKebabMenu={true}
@@ -436,7 +446,7 @@ export const ViewPip = (props: any) => {
 							</Box>
 							<Typography variant='h4'>{pipDetails?.title || ''}</Typography>
 							<Box className='feedback-date-range'>
-								<Tooltip title={t('createOnLabel')} arrow>
+								<Tooltip title={t('createOnLabelNew')} arrow>
 									<Typography variant='h6'>
 										<CreatedDateIcon /> {pipDetails?.createdOn ? getMonthDateYearTime(pipDetails?.createdOn) : ''}
 									</Typography>
@@ -466,7 +476,7 @@ export const ViewPip = (props: any) => {
 									</Typography>
 								</Tooltip>
 								{pipDetails?.resolvedOn ? (
-									<Tooltip title={t('Resolved On')} arrow>
+									<Tooltip title={t('resolvedOn')} arrow>
 										<Typography variant='h6'>
 											<CompletedDateIcon />
 											{pipDetails?.resolvedOn ? getMonthDateYearTime(pipDetails?.resolvedOn) : ''}
@@ -475,7 +485,7 @@ export const ViewPip = (props: any) => {
 								) : (
 									<></>
 								)}
-								{pipDetails?.extendTimeframes && pipDetails?.extendTimeframes?.length ? (
+								{pipDetails?.timeFrameChangedCount && pipDetails?.timeFrameChangedCount > 0 ? (
 									<Tooltip
 										classes={{ popper: 'timeframe-tooltip' }}
 										title={
@@ -532,7 +542,7 @@ export const ViewPip = (props: any) => {
 								)}
 							</Box>
 
-							<ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} />
+							{/* <ReadMore text={pipDetails?.summary || ''} isHtmlContent={true} /> */}
 						</Box>
 						<div ref={ref}>
 							<PipViewTabs
