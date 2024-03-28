@@ -1003,6 +1003,7 @@
 	"dateRangeTitle": "Set: Start Date - End Date",
 	"singleDateTitle": "Set: End Date",
 	"dueDateCalenderTitle": "Set: Due Date",
+	"dateCalenderTitle": "Set: Date",
 	"removeDate":"Remove Date",
 	"dateRangeBottomRightText": "Selected Timeline",
 	"blankSelection": "Set a timeline",

@@ -15,6 +15,7 @@ import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { DownloadIcon } from '../../../../../config/svg/CommonSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
+import { formatFeedbackDate } from '../../../../../config/utils';
 
 export const AssignUsers: React.FC<any> = (props: any) => {
 	const { setIsGoalCycleFormEdited, selectedUsersOptions, setSelectedUsersOptions, setLoader } = props;
@@ -36,6 +37,9 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 	const [focussed, setFocussed] = React.useState<boolean>(false);
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [errorRecordCount, setErrorRecordCount] = useState<any>({});
+	const [isSingleDateRangePicker, setIsSingleDateRangePicker] = useState<boolean>(false);
+	const [radioButtonDefaultValue, setRadioButtonDefaultValue] = useState<any>('1');
+	const [selectedEndDate, setSelectedEndDate] = useState<any>(null);
 
 	const setTabValue = (newValue: Number) => {
 		setSelectedAssignUsersTab(newValue);
@@ -49,12 +53,13 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 	// ==============================================================================
 	//               User name Tab Start
 	// ===============================================================================
-	const showApiMsgs = (msg: string, variant: any) => {
-		enqueueSnackbar(msg, {
-			variant: variant,
-			autoHideDuration: 5000,
-		});
+	const handleRadioButtonChange = (e: any) => {
+		const { target } = e;
+		setSelectedEndDate(null);
+		setRadioButtonDefaultValue(target.value);
+		setIsSingleDateRangePicker(target.checked && target.value === '1' ? false : true);
 	};
+
 	const onSelectedUser = (user: any) => {
 		setSelectedUser(user);
 		setUserListOptions([]);
@@ -131,8 +136,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const handleUsersSave = async () => {
-		if (selectedUser && selectedUser?.length) {
+	const handleUsersSave = async (type: any) => {
+		if (type === 1 && selectedUser && selectedUser?.length) {
 			const employeeIds = selectedUser.map((emp: any) => emp.employeeId);
 			await validateManualAssignedUserList({
 				employeeIds: employeeIds,
@@ -140,12 +145,32 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 				settingDurationStartDate: null,
 				settingDurationEndDate: null,
 			});
+			setSelectedUser([]);
 		}
-		setSelectedUser([]);
+		if (type === 2 && selectedEndDate) {
+			await validateManualAssignedUserList({
+				employeeIds: [],
+				performanceGoalCycleId: Enums.ZERO,
+				settingDurationStartDate: isSingleDateRangePicker
+					? selectedEndDate
+						? formatFeedbackDate(selectedEndDate)
+						: null
+					: selectedEndDate.start
+					? formatFeedbackDate(selectedEndDate.start)
+					: null,
+				settingDurationEndDate: selectedEndDate.end ? formatFeedbackDate(selectedEndDate.end) : null,
+			});
+			setSelectedEndDate(null);
+		}
 	};
 
-	const handleUsersCancel = () => {
-		setSelectedUser([]);
+	const handleUsersCancel = (type: any) => {
+		if (type === 1) {
+			setSelectedUser([]);
+		}
+		if (type === 2) {
+			setSelectedEndDate(null);
+		}
 	};
 
 	const exportToExcel = () => {
@@ -220,9 +245,18 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 									className='cancel-btn'
 									id={'cancel-btn'}
 									icon={<CancelIcon />}
-									handleClick={handleUsersCancel}
+									handleClick={() => {
+										handleUsersCancel(1);
+									}}
 								/>
-								<OKRButton className='save-btn' id={'save-btn'} icon={<TickIcon />} handleClick={handleUsersSave} />
+								<OKRButton
+									className='save-btn'
+									id={'save-btn'}
+									icon={<TickIcon />}
+									handleClick={() => {
+										handleUsersSave(1);
+									}}
+								/>
 							</Box>
 						) : (
 							<></>
@@ -236,8 +270,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							row
 							aria-label='cycleDuration'
 							name='cycleDuration'
-							//value={`${orgData.cycleDuration}`}
-							//onChange={(e) => handleChange(e, 'cycleDuration')}
+							value={`${radioButtonDefaultValue}`}
+							onChange={(e) => handleRadioButtonChange(e)}
 						>
 							<FormControlLabel value={'1'} control={<Radio />} label={t('inBetweenLabel')} />
 							<FormControlLabel value={'2'} control={<Radio />} label={t('beforeLabel')} />
@@ -247,18 +281,11 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 						<ReactDateRangePicker
 							type={'ContributorList'}
 							selectedCycleDetails={{}}
-							minimumDate={
-								//feedbackFormDetails?.timeframeStartDate
-								//	? new Date(feedbackFormDetails?.timeframeStartDate)
-								//	: minDateValue
-								//	? new Date(minDateValue)
-								//	: new Date()
-								minDateValue
-							}
+							minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
 							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 								if (range) {
-									//setSelectedEndDate(range);
+									setSelectedEndDate(range);
 									//updateFeedbackFormDetails('timeframeEndDate', range);
 								}
 							}}
@@ -267,18 +294,41 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							allCycleDetails={[]}
 							isCycleVisible={false}
 							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.ONE}
-							selectionType={'single'}
-							//selectedDateRange={selectedEndDate || null}
+							numberOfCalendars={isSingleDateRangePicker ? Enums.ONE : Enums.TWO}
+							selectionType={isSingleDateRangePicker ? 'single' : 'range'}
+							calendarTitle={isSingleDateRangePicker ? t('dateCalenderTitle') : t('dateRangeTitle')}
+							selectedDateRange={selectedEndDate || null}
 							setSelectedDateRange={(range: any) => {
 								if (range) {
 									//updateFeedbackFormDetails('timeframeEndDate', range);
-									//setSelectedEndDate(range);
+									setSelectedEndDate(range);
 								}
 							}}
-							placeholderText={t('selectedDate')}
-							//isDatePickerDisable={isCreateTimeframe || !extendDateToggle}
+							placeholderText={isSingleDateRangePicker ? t('selectedDate') : t('selectedDateRange')}
 						/>
+
+						{selectedEndDate ? (
+							<Box className='textfield-action-btn'>
+								<OKRButton
+									className='cancel-btn'
+									id={'cancel-btn-joining-date'}
+									icon={<CancelIcon />}
+									handleClick={() => {
+										handleUsersCancel(2);
+									}}
+								/>
+								<OKRButton
+									className='save-btn'
+									id={'save-btn-joining-date'}
+									icon={<TickIcon />}
+									handleClick={() => {
+										handleUsersSave(2);
+									}}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
 					</>
 				</AssignUsersTabPanel>
 
