@@ -282,7 +282,7 @@ export default function Header(props) {
 		}
 	};
 
-	useEffect(() => {
+	/* useEffect(() => {
 		window.onfocus = function () {
 			const url = getLocalStorageItem('currentRoute');
 			if (url && url !== props.currentRoute) {
@@ -298,7 +298,7 @@ export default function Header(props) {
 			}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [props]);
+	}, [props]); */
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {

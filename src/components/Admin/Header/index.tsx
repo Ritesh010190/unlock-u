@@ -113,7 +113,7 @@ export const Header: React.FC<any> = (props) => {
 		}
 	};
 
-	useEffect(() => {
+	/* useEffect(() => {
 		window.onfocus = function () {
 			const url = getLocalStorageItem('currentRoute');
 			if (url && url !== props.currentRoute) {
@@ -122,7 +122,7 @@ export const Header: React.FC<any> = (props) => {
 			}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [props]);
+	}, [props]); */
 
 	const handleDialogClose = () => {
 		setAlreadyShown(true);
