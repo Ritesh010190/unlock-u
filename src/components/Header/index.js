@@ -41,6 +41,7 @@ import {
 	PERFORM,
 	GLOBAL_Task,
 	PERFORM_DEVELOPMENT,
+	LETTER_GEN,
 } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
@@ -508,6 +509,18 @@ export default function Header(props) {
 							</Box>
 						</Box>
 					) : props.isEngage && props.currentRoute === ENGAGE ? (
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isLetter && props.currentRoute === LETTER_GEN ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<OKRButton
