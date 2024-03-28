@@ -282,23 +282,23 @@ export default function Header(props) {
 		}
 	};
 
-	/* useEffect(() => {
-		window.onfocus = function () {
-			const url = getLocalStorageItem('currentRoute');
-			if (url && url !== props.currentRoute) {
-				props.updateRoute(url);
-				window.location.href = url;
-			} else if (
-				getLocalStorageItem('userDetail') &&
-				userDetail &&
-				userDetail.employeeId !== JSON.parse(getLocalStorageItem('userDetail'))?.employeeId
-			) {
-				props.updateRoute(url);
-				window.location.href = url;
-			}
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [props]); */
+	// useEffect(() => {
+	// 	window.onfocus = function () {
+	// 		const url = getLocalStorageItem('currentRoute');
+	// 		if (url && url !== props.currentRoute) {
+	// 			props.updateRoute(url);
+	// 			window.location.href = url;
+	// 		} else if (
+	// 			getLocalStorageItem('userDetail') &&
+	// 			userDetail &&
+	// 			userDetail.employeeId !== JSON.parse(getLocalStorageItem('userDetail'))?.employeeId
+	// 		) {
+	// 			props.updateRoute(url);
+	// 			window.location.href = url;
+	// 		}
+	// 	};
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [props]);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
