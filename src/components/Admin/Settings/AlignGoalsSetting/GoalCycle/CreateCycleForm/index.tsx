@@ -57,6 +57,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const [goalCycleNameError, setGoalCycleNameError] = useState<any>(staticErrorObj);
 	const [goalCycleTimeframeError, setGoalCycleTimeframeError] = useState<any>(staticErrorObj);
 	const [goalCycleDurationError, setGoalCycleDurationError] = useState<any>(staticErrorObj);
+	const [goalCycleAssignedUserError, setGoalCycleAssignedUserError] = useState<any>(staticErrorObj);
 	const [selectedTimeframeDateRange, setSelectedTimeframeDateRange] = useState<any>(null);
 	const [selectedDurationDateRange, setSelectedDurationDateRange] = useState<any>(null);
 
@@ -89,6 +90,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 		setGoalCycleNameError(staticErrorObj);
 		setGoalCycleTimeframeError(staticErrorObj);
 		setGoalCycleDurationError(staticErrorObj);
+		setGoalCycleAssignedUserError(staticErrorObj);
 	};
 
 	const handleGoalCycleValueChange = (event: any) => {
@@ -142,6 +144,14 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				});
 				returnFlag = false;
 			}
+			if (selectedUsersOptions && selectedUsersOptions.length <= 0) {
+				setGoalCycleAssignedUserError({
+					error: t('goalCycleAssignUserErrorMsg'),
+					helperText: t('goalCycleAssignUserErrorMsg'),
+					type: 'assignedUser',
+				});
+				returnFlag = false;
+			}
 		}
 		return returnFlag;
 	};
@@ -152,6 +162,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 			setGoalCycleNameError(staticErrorObj);
 			setGoalCycleTimeframeError(staticErrorObj);
 			setGoalCycleDurationError(staticErrorObj);
+			setGoalCycleAssignedUserError(staticErrorObj);
 
 			const startDate = selectedTimeframeDateRange?.start?._d || '';
 			const endDate = selectedTimeframeDateRange?.end?._d || '';
@@ -411,6 +422,8 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 					selectedUsersOptions={selectedUsersOptions}
 					setSelectedUsersOptions={setSelectedUsersOptions}
 					setLoader={setLoader}
+					goalCycleAssignedUserError={goalCycleAssignedUserError}
+					setGoalCycleAssignedUserError={setGoalCycleAssignedUserError}
 				/>
 				<Box className='create-goal-cycle-actions'>
 					<OKRButton

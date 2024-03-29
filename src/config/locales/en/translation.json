@@ -2015,6 +2015,7 @@
 	"goalCycleNameErrorMsg": "Please enter cycle name",
 	"goalCycleTimeframeErrorMsg": "Please select timeframe",
 	"goalCycleDurationErrorMsg": "Please select setting duration",
+	"goalCycleAssignUserErrorMsg": "Please assign user",
 	"addGoalLabel":"Add Goal",
 	"addCategoryLabel":"Add Category",
 	"timeframeExtension":"Timeframe Extension",

@@ -18,7 +18,14 @@ import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { formatFeedbackDate } from '../../../../../config/utils';
 
 export const AssignUsers: React.FC<any> = (props: any) => {
-	const { setIsGoalCycleFormEdited, selectedUsersOptions, setSelectedUsersOptions, setLoader } = props;
+	const {
+		setIsGoalCycleFormEdited,
+		selectedUsersOptions,
+		setSelectedUsersOptions,
+		setLoader,
+		goalCycleAssignedUserError,
+		setGoalCycleAssignedUserError,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
@@ -67,6 +74,11 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		setIsGoalCycleFormEdited(true);
 		setFocussed(true);
 		setEmptyRecords({ ...emptyRecords, user: false });
+		setGoalCycleAssignedUserError({
+			error: '',
+			helperText: '',
+			type: '',
+		});
 	};
 
 	const getUserListDetails = async (requestPayload: any) => {
@@ -255,7 +267,9 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							closeMenuOnSelect={true}
 							labelTemplate={'avatarLabel'}
 							selectClassName={`select-search-dropdown select-search-icon ${
-								selectedUser.length === 0 && focussed ? 'error' : ''
+								goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText
+									? 'error'
+									: ''
 							}`}
 							selectClassNamePrefix={'react-select'}
 							onInputFocus={() => {}}
@@ -265,6 +279,13 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							emptyRecords={emptyRecords}
 							setEmptyRecords={setEmptyRecords}
 						/>
+						{goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText ? (
+							<Typography className='error-field'>
+								<ErrorIcon /> {goalCycleAssignedUserError?.helperText}
+							</Typography>
+						) : (
+							<></>
+						)}
 
 						{selectedUser && selectedUser?.length ? (
 							<Box className='textfield-action-btn'>

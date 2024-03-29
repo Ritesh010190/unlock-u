@@ -28,6 +28,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 	const { selectedUsersOptions, setSelectedUsersOptions, setIsGoalCycleFormEdited } = props;
 	const { t } = useTranslation();
 
+	const [localUserList, setLocalUserList] = useState<any>([]);
 	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [checkedUser, setCheckedUser] = useState<any>([]);
@@ -42,6 +43,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 	});
 
 	useEffect(() => {
+		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
 		resetCheckState();
 	}, [selectedUsersOptions]);
 
@@ -52,6 +54,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 	};
 
 	const clearSearch = () => {
+		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
 		setSearchTextArray('');
 		resetCheckState();
 	};
@@ -69,7 +72,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 				updatedUserList = updatedUserList?.filter(
 					(rec: any) => rec?.firstName && rec?.firstName?.toLowerCase().includes(value.toLowerCase())
 				);
-				setSelectedUsersOptions(updatedUserList);
+				setLocalUserList(updatedUserList);
 				resetCheckState();
 			}
 			setSearchValue('');
@@ -81,7 +84,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		if (e.target.checked) {
 			setCheckedAll(true);
 			//======= filter Already selected userId
-			const newUserList = selectedUsersOptions.filter((user: any) => {
+			const newUserList = localUserList.filter((user: any) => {
 				if (typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) === 'undefined') {
 					return true;
 				} else {
@@ -100,7 +103,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 			setCheckedAll(false);
 
 			const filterUnselected = checkedUser.filter((chkUser: any) => {
-				if (typeof selectedUsersOptions.find((item: any) => item.employeeId === chkUser.employeeId) === 'undefined') {
+				if (typeof localUserList.find((item: any) => item.employeeId === chkUser.employeeId) === 'undefined') {
 					return true;
 				} else {
 					return false;
@@ -111,7 +114,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 	};
 
 	const getSelectedUserLength = () => {
-		const selectedUserCount = selectedUsersOptions.filter((chkUser: any) => {
+		const selectedUserCount = localUserList.filter((chkUser: any) => {
 			if (typeof checkedUser.find((item: any) => item.value === chkUser.value) === 'undefined') {
 				return false;
 			} else {
@@ -142,10 +145,10 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		} else {
 			setSortOrder('desc');
 		}
-		let updatedEmpList = sortArrayByKey(selectedUsersOptions, column, newSortOrder);
+		let updatedEmpList = sortArrayByKey(localUserList, column, newSortOrder);
 		updatedEmpList = dataPerPage(updatedEmpList, 1, Enums.MAX_USER_SIZE);
 		setSortingColumn(column);
-		setSelectedUsersOptions(updatedEmpList);
+		setLocalUserList(updatedEmpList);
 		resetCheckState();
 	};
 
@@ -208,11 +211,10 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='assigned-users-list-area'>
-				{searchTextArray || (selectedUsersOptions && selectedUsersOptions?.length) ? (
+				{searchTextArray || (localUserList && localUserList?.length) ? (
 					<Box className='title-head'>
 						<Typography variant='h6'>
-							{t('addedUsers')} (
-							{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+							{t('addedUsers')} ({localUserList && localUserList?.length ? localUserList?.length : 0})
 						</Typography>
 						<Box className='user-search'>
 							<TextField
@@ -268,7 +270,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{selectedUsersOptions && selectedUsersOptions?.length ? (
+				{localUserList && localUserList?.length ? (
 					<Box className='assigned-users-listing'>
 						<Box className='okr-list-panel-head'>
 							<List component='ul' disablePadding>
@@ -285,7 +287,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 													checkedUser &&
 													checkedUser.length > 0 &&
 													getSelectedUserLength() > 0 &&
-													selectedUsersOptions.length > getSelectedUserLength()
+													localUserList.length > getSelectedUserLength()
 												}
 											/>
 										}
@@ -346,7 +348,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 							</List>
 						</Box>
 						<Box className='assigned-users-list-content'>
-							{selectedUsersOptions?.map((item: any, indexVal: number) => {
+							{localUserList?.map((item: any, indexVal: number) => {
 								return (
 									<Box
 										className={`users-list-row ${item?.isActive ? '' : 'deleted-user-row'}`}
@@ -409,7 +411,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{selectedUsersOptions && selectedUsersOptions?.length === 0 ? (
+				{localUserList && localUserList?.length === 0 ? (
 					<Box className='user-no-record'>
 						<Typography variant='h2'>{t('mainNoRecord')}</Typography>
 						<Typography variant='body1'>{t('subNoRecord')}</Typography>

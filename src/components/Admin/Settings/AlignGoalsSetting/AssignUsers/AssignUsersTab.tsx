@@ -46,8 +46,8 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 
 	const handleIsAllEmployees = async (e: any, isChecked = false) => {
 		try {
-			e.preventDefault();
-			e.stopPropagation();
+			// e.preventDefault();
+			// e.stopPropagation();
 			if (isChecked) {
 				handleUsersSave(3);
 			} else {
