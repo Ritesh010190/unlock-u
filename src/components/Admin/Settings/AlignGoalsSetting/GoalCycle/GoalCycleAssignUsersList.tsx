@@ -23,6 +23,7 @@ import { AnimatedIcon } from '../../../CommonComponent/AnimatedIcon';
 import { getFullName, getMonthDateYear, getUserName } from '../../../../../config/utils';
 import NouserImg from '../../../../../images/search-no-colleagues.svg';
 import AlertDialog from '../../../../Common/Dialog';
+import { NoRecord } from '../../../CommonComponent/NoRecord';
 
 export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 	const { selectedUsersOptions, setSelectedUsersOptions, setIsGoalCycleFormEdited } = props;
@@ -412,11 +413,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				{localUserList && localUserList?.length === 0 ? (
-					<Box className='user-no-record'>
-						<Typography variant='h2'>{t('mainNoRecord')}</Typography>
-						<Typography variant='body1'>{t('subNoRecord')}</Typography>
-						<AnimatedIcon className='' width='260' type='image/svg+xml' alt='UserImage' imagePath={NouserImg} />
-					</Box>
+					<NoRecord noRecordMessage={t('mainNoRecord')} subHead={t('subNoRecord')} noImg={NouserImg} {...props} />
 				) : (
 					<></>
 				)}

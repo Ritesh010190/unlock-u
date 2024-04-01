@@ -1,16 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import {
-	Box,
-	Chip,
-	List,
-	ListItem,
-	Typography,
-	Tooltip,
-	Avatar,
-	TextField,
-	TablePagination,
-	InputAdornment,
-} from '@material-ui/core';
+import { Box, Chip, List, ListItem, Typography, Tooltip, Avatar } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { CloneIcon, CrossIcon, EditIcon, SortingIcon, UserAvtarIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../../Common/OKRButton';
@@ -20,6 +9,7 @@ import { getFullName, getMonthDateYear } from '../../../../../../config/utils';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
 import { useDispatch } from 'react-redux';
 import { goalCycleList } from '../../../../../../action/adminSettings';
+import NoDataImg from '../../../../../../images/my-goal-bg.svg';
 
 export const GoalCyclesList: React.FC<any> = (props: any) => {
 	const {
@@ -268,7 +258,13 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 						);
 					})
 				) : (
-					<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
+					<NoRecord
+						noRecordMessage={t('noGoalCyclesCreatedYet')}
+						subHead={t('clickPlusIconToAddCycles')}
+						noDataImgWidth={'516'}
+						noImg={NoDataImg}
+						{...props}
+					/>
 				)}
 			</Box>
 		</>

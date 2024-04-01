@@ -120,7 +120,7 @@ export const FeedbackAttachmentList = (props: any) => {
 				{uploadFileData && uploadFileData?.length === 0 ? (
 					<Box className='user-no-record'>
 						<Typography variant='h4'>No Attachments uploaded.</Typography>
-						<Typography className='font-weight-normal'>Edit plan to upload attachments</Typography>
+						<Typography>Edit plan to upload attachments</Typography>
 						<AnimatedIcon
 							className=''
 							width='188'
