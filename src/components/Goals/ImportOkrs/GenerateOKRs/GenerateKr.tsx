@@ -45,7 +45,6 @@ export const GenerateKr: React.FC<any> = (props) => {
 	const [krIdMapping, setKrIdMappingMapping] = useState<any>({});
 	const [recommendationId, setRecommendationId] = useState<number>(0);
 
-
 	const pageSize = 5;
 	useEffect(() => {
 		loadSearchCriteria();
@@ -75,7 +74,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 			objectiveId: aiObjective.goalObjectiveId,
 			recommendationType: 2,
 			isUserGeneration: apiData.isUserGeneration ? true : false,
-			recommendationId:recommendationId
+			recommendationId: recommendationId,
 		};
 		const response: any = await dispatch(aiListKeyResult(data));
 		if (Boolean(response) && response.data.status === 200) {
@@ -83,7 +82,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 			setPageNumbers(response.data.entity.sectionDatas.map(() => 1));
 			setGenerateDisabled(false);
 			setIsListApiPending(false);
-			setRecommendationId(response.data.entity.recommendationId)
+			setRecommendationId(response.data.entity.recommendationId);
 		} else {
 			setIsListApiPending(false);
 		}
@@ -94,8 +93,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 		let requestPayload: any = {
 			sectionId: sectionId,
 			objectiveId: aiObjective.goalObjectiveId,
-			recommendationId:recommendationId
-
+			recommendationId: recommendationId,
 		};
 		const response: any = await dispatch(generateMoreKrData(requestPayload));
 		if (Boolean(response) && response.data.status === 200) {
@@ -210,10 +208,9 @@ export const GenerateKr: React.FC<any> = (props) => {
 							okrListData?.length === 0 ? (
 								<Box className='search-no-record-global'>
 									<Box className='no-record-message'>
-										<Typography variant='h5' component='h5'>
+										<Typography variant='h2' component='h2'>
 											{t('aiNoResponse')}
 										</Typography>
-
 										<AnimatedIcon
 											className=''
 											width='230'

@@ -2292,9 +2292,6 @@ body {
 		}
 		.search-no-record {
 			padding: 0;
-			h2 {
-				margin-bottom: 5px;
-			}
 			object {
 				margin-top: 20px;
 			}
@@ -2393,7 +2390,7 @@ body {
 		text-align: center;
 		border-top: 1px solid $color-hover;
 		h2 {
-			margin-bottom: 0.5em;
+			text-transform: capitalize;
 		}
 		object {
 			margin-top: 1.5625em;

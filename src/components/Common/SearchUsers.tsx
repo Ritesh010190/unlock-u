@@ -186,9 +186,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 			<Box className='search-no-record'>
 				<Box className='no-record-message'>
 					<Typography variant='h2'>{notFoundTextType1 ? t('noRecordFound') : t('CommonOOPS')}</Typography>
-					<Typography variant='h6' className='no-sentence-case'>
-						{notFoundTextType1 ? t('noRecordFoundSecondary') : t('globalSearchNoRecord')}
-					</Typography>
+					<Typography>{notFoundTextType1 ? t('noRecordFoundSecondary') : t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>
 					<AnimatedIcon
 						className=''

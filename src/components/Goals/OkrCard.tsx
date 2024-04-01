@@ -809,7 +809,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						tabValue={tabValue}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
-					<Box className='pad-container'>No Teams Available</Box>
+					<Box className='pad-container'></Box>
 				) : (
 					<Box></Box>
 				)
@@ -909,7 +909,7 @@ export const OkrCard: React.FC<any> = (props) => {
 							</Box>
 						))
 					) : teamDetails && teamDetails.length === 0 ? (
-						<Box className='team-no-record'>No Teams Available</Box>
+						<Box className='team-no-record'></Box>
 					) : (
 						<Box></Box>
 					)}

@@ -349,6 +349,7 @@
 	"requestOneOnOneForSuccess": "1-on-1 request submitted successfully!",
 	"requestOneOnOneForFail": "1-on-1 request failed",
 	"requestAgainForSuccess": "Feedback request re-sent successfully!",
+	"feedbackResolved":"Feedback has been resolved.",
 	"requestAgainForFail": "Request re-sent failed",
 	"requestCancelForSuccess": "Request cancelled successfully!",
 	"requestCancelForFail": "Request cancelled failed",
