@@ -11,7 +11,7 @@ import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
-import { addGoalCycle, setPaginationData, setHighlightGoalCycleId, exportGoalFormListReport } from '../../../../action/adminSettings';
+import { setPaginationData, setHighlightGoalCycleId, exportGoalFormListReport } from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
@@ -29,57 +29,15 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		tabSelected,
 		goalFormOpen,
 		setGoalFormOpen,
-		handleGoalFormOpen,
 		goalCycleOpen,
 		setGoalCycleOpen,
-		handleGoalCycleOpen,
 	} = props;
 	const { t } = useTranslation();
-	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 
-	const goalCycleObj = {
-		performanceGoalCycleId: Enums.ZERO,
-		name: '',
-		startDate: null,
-		endDate: null,
-		settingDurationStartDate: null,
-		settingDurationEndDate: null,
-		isAssignToAllEmployee: true,
-		status: 1,
-		assignedEmployeeIds: [],
-	};
-	const staticErrorObj = {
-		error: '',
-		helperText: '',
-		type: '',
-	};
-
-	const minDateValue = new Date();
-	minDateValue.setMonth(minDateValue.getMonth() - 18);
-	const maxDateValue = new Date();
-	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
-
 	const [loader, setLoader] = useState<any>(false);
-
-	const [selectedTimeframeDateRange, setSelectedTimeframeDateRange] = useState<any>(null);
-	const [selectedDurationDateRange, setSelectedDurationDateRange] = useState<any>(null);
-	const [goalCycleData, setGoalCycleData] = useState(goalCycleObj);
-	const [goalCycleNameError, setGoalCycleNameError] = useState<any>(staticErrorObj);
-	const [goalCycleTimeframeError, setGoalCycleTimeframeError] = useState<any>(staticErrorObj);
-	const [goalCycleDurationError, setGoalCycleDurationError] = useState<any>(staticErrorObj);
-	const [goalCycleFormType, setGoalCycleFormType] = useState<string>('Add');
-	const [isGoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
-	const [goalCycleModalProps, setGoalCycleModalProps] = useState<any>({
-		open: false,
-		message: '',
-		details: '',
-		type: '',
-	});
-
 	const [pageIndex, setPageIndex] = useState<any>(1);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
-
 	const [goalCycleSearchValue, setGoalCycleSearchValue] = useState<string>('');
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const { paginationData, highlightGoalCycleId } = useSelector((state: any) => state?.adminSettingReducer);
@@ -132,181 +90,6 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	// ==============================================================================
 	//                Goal Cycle List End
 	// ===============================================================================
-	// ==============================================================================
-	//                Goal Cycle Create/Edit Start
-	// ===============================================================================
-
-	const handleGoalCycleBackButtonOnClick = () => {
-		if (isGoalCycleFormEdited) {
-			setGoalCycleModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: '' });
-		} else {
-			goalCycleBackButtonClick();
-		}
-	};
-
-	const goalCycleBackButtonClick = () => {
-		resetSearchAndPagination();
-		setGoalCycleOpen(false);
-		setGoalCycleData(goalCycleObj);
-		setGoalCycleFormType('Add');
-		setTabSelected(0);
-		setGoalCycleNameError(staticErrorObj);
-		setGoalCycleTimeframeError(staticErrorObj);
-		setGoalCycleDurationError(staticErrorObj);
-	};
-
-	const handleCloseGoalCycleModal = async (e: any, type: any) => {
-		e.preventDefault();
-		if (type === 1) {
-			goalCycleBackButtonClick();
-		} else {
-			if (goalCycleModalProps.type === 'goalCycleCreate') {
-				setIsGoalCycleFormEdited(true);
-			}
-		}
-		setGoalCycleModalProps({ open: false, message: '', details: '', type: '' });
-	};
-
-	const handleGoalCycleValueChange = (event: any) => {
-		const { value, name, checked } = event?.target;
-		if (name === 'name' && value) {
-			setGoalCycleNameError({
-				error: '',
-				helperText: '',
-				type: '',
-			});
-
-			setIsGoalCycleFormEdited(true);
-			setGoalCycleData({ ...goalCycleData, [name]: value });
-		} else {
-			setGoalCycleData({ ...goalCycleData, [name]: '' });
-		}
-	};
-
-	const saveGoalCycleAsDraft = (e: any) => {
-		submitGoalCycleCreateRequest(1);
-	};
-
-	const saveGoalCycleAsSubmit = (e: any) => {
-		submitGoalCycleCreateRequest(2);
-	};
-
-	const validateForm = (statusType: number) => {
-		let returnFlag: boolean = true;
-		if (!goalCycleData?.name) {
-			setGoalCycleNameError({
-				error: t('goalCycleNameErrorMsg'),
-				helperText: t('goalCycleNameErrorMsg'),
-				type: 'name',
-			});
-			returnFlag = false;
-		}
-		if (statusType === 2) {
-			if (!selectedTimeframeDateRange) {
-				setGoalCycleTimeframeError({
-					error: t('goalCycleTimeframeErrorMsg'),
-					helperText: t('goalCycleTimeframeErrorMsg'),
-					type: 'timeframeDate',
-				});
-				returnFlag = false;
-			}
-			if (!selectedDurationDateRange) {
-				setGoalCycleDurationError({
-					error: t('goalCycleDurationErrorMsg'),
-					helperText: t('goalCycleDurationErrorMsg'),
-					type: 'settingDurationDate',
-				});
-				returnFlag = false;
-			}
-		}
-		return returnFlag;
-	};
-
-	const submitGoalCycleCreateRequest = async (statusType: number) => {
-		if (validateForm(statusType)) {
-			setIsGoalCycleFormEdited(false);
-			setGoalCycleNameError(staticErrorObj);
-			setGoalCycleTimeframeError(staticErrorObj);
-			setGoalCycleDurationError(staticErrorObj);
-
-			const startDate = selectedTimeframeDateRange?.start?._d || '';
-			const endDate = selectedTimeframeDateRange?.end?._d || '';
-			const settingDurationStartDate = selectedDurationDateRange?.start?._d || '';
-			const settingDurationEndDate = selectedDurationDateRange?.end?._d || '';
-
-			const requestPayload: any = {
-				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId ? goalCycleData.performanceGoalCycleId : 0,
-				name: goalCycleData?.name ? goalCycleData.name.trim() : '',
-				startDate: startDate ? formatFeedbackDate(startDate) : null,
-				endDate: endDate ? formatFeedbackDate(endDate) : null,
-				settingDurationStartDate: settingDurationStartDate ? formatFeedbackDate(settingDurationStartDate) : null,
-				settingDurationEndDate: settingDurationEndDate ? formatFeedbackDate(settingDurationEndDate) : null,
-				isAssignToAllEmployee: true,
-				status: statusType,
-				assignedEmployeeIds: [],
-			};
-			handleGoalCycleForm(requestPayload, type);
-		}
-	};
-
-	const handleGoalCycleForm = async (requestPayload: any, type: string) => {
-		setLoader(true);
-		const updatedRequestPayload = { ...requestPayload };
-		let response: any = null;
-		if (type === 'Edit') {
-			//response = await dispatch(UpdateGoalCycle(updatedRequestPayload));
-		} else {
-			response = await dispatch(addGoalCycle(updatedRequestPayload));
-		}
-		setLoader(false);
-		if (response) {
-			if (response?.data && response?.data?.status === 200) {
-				const { messageList, isSuccess, entity } = response.data;
-				if (isSuccess) {
-					dispatch(setHighlightGoalCycleId(entity));
-					const keys = Object.keys(messageList);
-					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(
-						messages && messages.length > 0
-							? messages
-							: `Goal cycle ${
-									type === 'Edit' && updatedRequestPayload.status === 2
-										? 'created'
-										: type === 'Edit'
-										? 'updated'
-										: 'created'
-							  } successfully`,
-						{
-							variant: 'success',
-							autoHideDuration: 3000,
-						}
-					);
-					//setLoader(true);
-					setPageIndex(1);
-					goalCycleBackButtonClick();
-				} else {
-					const keys = Object.keys(messageList);
-					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || 'Error occurred while adding performance review', {
-						variant: 'error',
-						autoHideDuration: 3000,
-					});
-				}
-			} else {
-				const { messageList } = response.data;
-				const keys = Object.keys(messageList);
-				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || 'Error occurred while adding performance review', {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
-			}
-		}
-	};
-
-	// ==============================================================================
-	//                Goal Cycle Create/Update End
-	// ===============================================================================
 
 	const handleGoalFormAction = (record: any, isEdit = false, type: string) => {
 		setGoalFormOpen({ open: true, data: record, type });
@@ -344,25 +127,10 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			) : goalCycleOpen ? (
 				<CreateCycleForm
 					{...props}
-					minDateValue={minDateValue}
-					maxDateValue={maxDateValue}
-					handleGoalCycleBackButtonOnClick={handleGoalCycleBackButtonOnClick}
-					selectedTimeframeDateRange={selectedTimeframeDateRange}
-					setSelectedTimeframeDateRange={setSelectedTimeframeDateRange}
-					selectedDurationDateRange={selectedDurationDateRange}
-					setSelectedDurationDateRange={setSelectedDurationDateRange}
-					goalCycleData={goalCycleData}
-					setGoalCycleData={setGoalCycleData}
-					handleGoalCycleValueChange={handleGoalCycleValueChange}
-					goalCycleNameError={goalCycleNameError}
-					setGoalCycleNameError={setGoalCycleNameError}
-					goalCycleTimeframeError={goalCycleTimeframeError}
-					setGoalCycleTimeframeError={setGoalCycleTimeframeError}
-					goalCycleDurationError={goalCycleDurationError}
-					setGoalCycleDurationError={setGoalCycleDurationError}
-					saveGoalCycleAsDraft={saveGoalCycleAsDraft}
-					saveGoalCycleAsSubmit={saveGoalCycleAsSubmit}
-					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
+					setLoader={setLoader}
+					setTabSelected={setTabSelected}
+					resetSearchAndPagination={resetSearchAndPagination}
+					setGoalCycleOpen={setGoalCycleOpen}
 				/>
 			) : (
 				<Box className='align-settings'>
@@ -484,16 +252,6 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 						</SettingsTabPanel>
 					</Box>
 				</Box>
-			)}
-
-			{goalCycleModalProps && goalCycleModalProps.open && (
-				<AlertDialog
-					module='goalCycleCreate'
-					isCancel={false}
-					message={goalCycleModalProps?.message || ''}
-					handleCloseModal={handleCloseGoalCycleModal}
-					modalOpen={goalCycleModalProps.open}
-				/>
 			)}
 		</>
 	);

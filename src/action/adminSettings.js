@@ -31,6 +31,8 @@ import {
 	goalFormListAPI,
 	goalCycleListAPI,
 	addGoalCycleAPI,
+	assignUserSearchByNameAPI,
+	validateManualAssignedUserAPI,
 	getPerformanceGoalTabCountAPI,
 	savePerformanceGoalFormAPI,
 	getPerformanceGoalResponseTypeAPI,
@@ -329,6 +331,16 @@ export const goalCycleList = (data) => {
 export const addGoalCycle = (data) => {
 	return () => {
 		return addGoalCycleAPI(data);
+	};
+};
+export const assignUserSearchByName = (data) => {
+	return () => {
+		return assignUserSearchByNameAPI(data);
+	};
+};
+export const validateManualAssignedUser = (data) => {
+	return () => {
+		return validateManualAssignedUserAPI(data);
 	};
 };
 export const getPerformanceGoalTabCount = (data) => {

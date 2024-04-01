@@ -33,6 +33,7 @@ import { DepartmentIcon, DesignationIcon } from '../../../../config/svg/CommonSv
 import { useDispatch } from 'react-redux';
 import { goalFormList, performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
+import { GoalsIcon } from '../../../../config/svg/MyGoalSvg';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -1032,7 +1033,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Box className='field-col2'>
 								<FormLabel>
-									<TeamsIcon />
+									<GoalsIcon />
 									{t('goalFormLabel')}
 								</FormLabel>
 								{
