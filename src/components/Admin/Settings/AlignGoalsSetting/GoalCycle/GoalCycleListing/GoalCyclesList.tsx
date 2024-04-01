@@ -18,8 +18,8 @@ import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
 import { AvatarGroup } from '@material-ui/lab';
 import { getFullName, getMonthDateYear } from '../../../../../../config/utils';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
-import { useDispatch } from 'react-redux';
-import { goalCycleList } from '../../../../../../action/adminSettings';
+import { useDispatch, useSelector } from 'react-redux';
+import { goalCycleList, setHighlightGoalCycleId } from '../../../../../../action/adminSettings';
 
 export const GoalCyclesList: React.FC<any> = (props: any) => {
 	const {
@@ -29,14 +29,14 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 		setPageIndex,
 		setLoader,
 		setPaginationData,
-		highlightGoalCycleId,
-		setHighlightGoalCycleId,
+		handleGoalCycleAction,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
 	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
 	const [sortingData, setSortingData] = useState<any>({ column: 'createdOn', order: 'desc' });
+	const { highlightGoalCycleId } = useSelector((state: any) => state?.adminSettingReducer);
 
 	useEffect(() => {
 		getGoalCycleList({
@@ -108,6 +108,25 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 		});
 	};
 
+	const handleRecordClick = (e: any, record: any, type: string) => {
+		e.preventDefault();
+		e.stopPropagation();
+		if (record && record.performanceGoalCycleId) {
+			if (type === 'Delete') {
+				// setModalProps({
+				// 	open: true,
+				// 	message: t('deleteConfirmationForAlignment', {
+				// 		type: 'assessment rating form',
+				// 	}),
+				// 	details: record,
+				// });
+			} else if (type === 'Clone') {
+				//handleGoalCycleAction({ ...record, name: 'Cloned ' + record?.name }, true, type);
+			} else if (type === 'Edit') {
+				handleGoalCycleAction(record, true, type);
+			}
+		}
+	};
 	return (
 		<>
 			<Box className='goal-cycles-listing'>
@@ -212,23 +231,23 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 										) : (
 											<Typography>{record?.name || ''}</Typography>
 										)}
-										{/* <Box className='goal-cycles-list-actions'>
-											<OKRButton
+										<Box className='goal-cycles-list-actions'>
+											{/* <OKRButton
 												//handleClick={(event: any) => handleRecordClick(event, record, 'Clone')}
 												icon={<CloneIcon />}
 												title={t('clone')}
-											/>
+											/> */}
 											<OKRButton
-												//handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
+												handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
 												icon={<EditIcon />}
 												title={t('editLabel')}
 											/>
 											<OKRButton
-												//handleClick={(event: any) => handleRecordClick(event, record, 'Delete')}
+												handleClick={(event: any) => handleRecordClick(event, record, 'Delete')}
 												icon={<DeleteIcon />}
 												title={t('delete')}
 											/>
-										</Box> */}
+										</Box>
 									</ListItem>
 									<ListItem className='goal-cycles-col2'>
 										<Typography variant='h4'>

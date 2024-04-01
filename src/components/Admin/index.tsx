@@ -52,7 +52,7 @@ export const Admin: React.FC<any> = (props: any) => {
 
 	const [defaultOkrOpen, setDefaultOkrOpen] = useState<boolean>(false);
 	const [goalFormOpen, setGoalFormOpen] = useState<any>({ open: false, data: {} });
-	const [goalCycleOpen, setGoalCycleOpen] = useState<boolean>(false);
+	const [goalCycleOpen, setGoalCycleOpen] = useState<any>({ open: false, data: {} });
 	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
 
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
@@ -85,7 +85,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		dispatch(currentSettingTabs(null));
 		setDefaultOkrOpen(false);
 		setGoalFormOpen({ open: false, data: {} });
-		setGoalCycleOpen(false);
+		setGoalCycleOpen({ open: false, data: {} });
 	};
 	const handleTabMenuChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -152,7 +152,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		setGoalFormOpen({ open: true, data: {} });
 	};
 	const handleGoalCycleOpen = (event: any) => {
-		setGoalCycleOpen(true);
+		setGoalCycleOpen({ open: true, data: {} });
 	};
 	return (
 		<Fragment>

@@ -12,14 +12,22 @@ import { Enums } from '../../../../../../config/enums';
 import { AssignUsers } from '../../AssignUsers';
 import { useDispatch } from 'react-redux';
 import AlertDialog from '../../../../../Common/Dialog';
-import { addGoalCycle, setHighlightGoalCycleId } from '../../../../../../action/adminSettings';
+import {
+	addGoalCycle,
+	updateGoalCycle,
+	goalCycleDetails,
+	setHighlightGoalCycleId,
+} from '../../../../../../action/adminSettings';
 import { useSnackbar } from 'notistack';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const CreateCycleForm: React.FC<any> = (props: any) => {
-	const { setLoader, setTabSelected, resetSearchAndPagination, setGoalCycleOpen } = props;
+	const { loader, setLoader, setTabSelected, resetSearchAndPagination, setGoalCycleOpen, goalCycleOpen } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
+	const moment = extendMoment(Moment);
 
 	const goalCycleObj = {
 		performanceGoalCycleId: Enums.ZERO,
@@ -60,6 +68,55 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const [goalCycleAssignedUserError, setGoalCycleAssignedUserError] = useState<any>(staticErrorObj);
 	const [selectedTimeframeDateRange, setSelectedTimeframeDateRange] = useState<any>(null);
 	const [selectedDurationDateRange, setSelectedDurationDateRange] = useState<any>(null);
+
+	useEffect(() => {
+		if (goalCycleOpen && goalCycleOpen.data && Object.keys(goalCycleOpen.data).length > 0) {
+			getGoalCycleDetails(goalCycleOpen.data && goalCycleOpen.data?.performanceGoalCycleId);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalCycleOpen]);
+
+	const getGoalCycleDetails = async (performanceGoalCycleId: number) => {
+		try {
+			setLoader(true);
+			if (performanceGoalCycleId && performanceGoalCycleId > 0) {
+				const requestParam = `performanceGoalCycleId=${performanceGoalCycleId}`;
+				const response: any = await dispatch(goalCycleDetails(requestParam));
+				if (response) {
+					if (response && response.data && response.data.status === 200) {
+						const { entity } = response.data;
+						if (entity) {
+							setSelectedUsersOptions(entity.assignedUsers || []);
+							setSelectedTimeframeDateRange(
+								entity.startDate ? moment().range(new Date(entity.startDate), new Date(entity.endDate)) : null
+							);
+							setSelectedDurationDateRange(
+								entity.settingDurationStartDate
+									? moment().range(new Date(entity.settingDurationStartDate), new Date(entity.settingDurationEndDate))
+									: null
+							);
+							setGoalCycleData({
+								...goalCycleData,
+								...entity,
+							});
+						} else {
+							setGoalCycleData(goalCycleObj);
+						}
+						setLoader(false);
+					} else {
+						setLoader(false);
+						setGoalCycleData(goalCycleObj);
+					}
+				}
+			} else {
+				setLoader(false);
+				setGoalCycleData(goalCycleObj);
+			}
+		} catch (e) {
+			setLoader(false);
+			console.error(e);
+		}
+	};
 
 	const handleGoalCycleBackButtonOnClick = () => {
 		if (isGoalCycleFormEdited) {
@@ -189,7 +246,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 		const updatedRequestPayload = { ...requestPayload };
 		let response: any = null;
 		if (type === 'Edit') {
-			//response = await dispatch(UpdateGoalCycle(updatedRequestPayload));
+			response = await dispatch(updateGoalCycle(updatedRequestPayload));
 		} else {
 			response = await dispatch(addGoalCycle(updatedRequestPayload));
 		}
@@ -205,7 +262,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 						messages && messages.length > 0
 							? messages
 							: `Goal cycle ${
-									type === 'Edit' && updatedRequestPayload.status === 2
+									type === 'Add' && updatedRequestPayload.status === 2
 										? 'created'
 										: type === 'Edit'
 										? 'updated'
@@ -426,13 +483,24 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 					setGoalCycleAssignedUserError={setGoalCycleAssignedUserError}
 				/>
 				<Box className='create-goal-cycle-actions'>
+					{goalCycleData?.performanceGoalCycleId === 0 || goalCycleData?.status === Enums.ONE ? (
+						<OKRButton
+							className='btn-link'
+							id='save-as-draft'
+							handleClick={saveGoalCycleAsDraft}
+							text={t('saveAsDraft')}
+							disabled={loader}
+						/>
+					) : (
+						<></>
+					)}
 					<OKRButton
-						className='btn-link'
-						id='save-as-draft'
-						handleClick={saveGoalCycleAsDraft}
-						text={t('saveAsDraft')}
+						className='btn-primary'
+						id='save-btn'
+						disabled={loader}
+						handleClick={saveGoalCycleAsSubmit}
+						text={t('saveBtn')}
 					/>
-					<OKRButton className='btn-primary' id='save-btn' handleClick={saveGoalCycleAsSubmit} text={t('saveBtn')} />
 				</Box>
 			</Box>
 
