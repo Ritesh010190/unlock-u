@@ -2036,5 +2036,8 @@
 	"erroredRecordsNote":"These users cannot be added to the cycle as there are errors. Download file for more details.",
 	"afterLabel":"After",
 	"beforeLabel":"Before",
-	"inBetweenLabel":"In between"
+	"inBetweenLabel":"In between",
+	"setLetterGenLabel": "Allow organisation to set letter generation permission",
+	"lgSettingSubHead": "Setting based on which a user can add letter generation permission",
+	"visibiltyLGSettingLabel": "Visibility of the Letter Generation"
 }
