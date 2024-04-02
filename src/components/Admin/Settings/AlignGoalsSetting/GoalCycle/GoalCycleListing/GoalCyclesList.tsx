@@ -178,10 +178,10 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 							</ListItem>
 							<ListItem className='goal-cycles-col5'>
 								<Typography
-									onClick={(e) => sortCycleList(e, 'statusName')}
+									onClick={(e) => sortCycleList(e, 'status')}
 									variant='body2'
 									id={'status-name'}
-									className={sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
+									className={sortingData.column === 'status' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
 								>
 									<span className={`sortable-label `}>
 										<span className='txt-wrap'>
