@@ -19,6 +19,7 @@ import {
 	TeamReviewIcon,
 	LearnLinkIconWhite,
 	SkillsIcon,
+	LetterIcon,
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
@@ -550,6 +551,23 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								handleMenuClick(e, 1, RECOGNIZE);
 							}}
 							className={`${props.currentRoute === RECOGNIZE ? 'active' : ''}`}
+						/>
+					</ListItem>
+				) : (
+					<></>
+				)}
+
+				{checkSupportPermission(supportModulePerform) ? (
+					<ListItem>
+						<OKRButton
+							icon={<LetterIcon />}
+							title={t('letterGenTitle')}
+							tooltipPlacement={'right'}
+							id={'letter-link'}
+							handleClick={(e) => {
+								handleMenuClick(e, 1, LETTER_GEN);
+							}}
+							className={`${props.currentRoute === LETTER_GEN ? 'active' : ''}`}
 						/>
 					</ListItem>
 				) : (

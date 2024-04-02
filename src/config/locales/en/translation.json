@@ -2024,5 +2024,8 @@
 	"bulkGoalRoleUpdateLabel":"Bulk Goal Role Update",
 	"bulkGoalRoleUpdateHeading": "to change existing user goal role in bulk.",
 	"noLinkMentioned":"No Link Mentioned",
-	"meetingLinkLabel":"Meeting link"
+	"meetingLinkLabel":"Meeting link",
+	"setLetterGenLabel": "Allow organisation to set letter generation permission",
+	"lgSettingSubHead": "Setting based on which a user can add letter generation permission",
+	"visibiltyLGSettingLabel": "Visibility of the Letter Generation"
 }
