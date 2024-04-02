@@ -35,6 +35,7 @@ import { PopperMenu } from './CommonComponent/PopperMenu';
 import {
 	AlignIcon,
 	EngageIcon,
+	LetterIcon,
 	OrgChartIcon,
 	PerformanceIcon,
 	RewardsIcon,
@@ -362,6 +363,21 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<RewardsIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('recognition')} />
+											</ListItem>
+
+											<ListItem
+												className={currentSettingTab === 'lettergen' ? 'active' : ''}
+												id='lettergen-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('lettergen'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<LetterIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('letterGenTitle')} />
 											</ListItem>
 										</List>
 									</Box>

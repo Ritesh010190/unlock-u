@@ -14,6 +14,7 @@ import { AlignSetting } from './AlignSetting';
 import { EngageSetting } from './EngageSetting';
 import { AdminPerformanceDevelopment } from './AdminPerformanceDevelopment';
 import { AlignGoalsSetting } from './AlignGoalsSetting';
+import { LetterGeneration } from './LetterGeneration';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -161,6 +162,8 @@ export const Settings: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
+
+				{currentSettingTab === 'lettergen' ? <LetterGeneration /> : <></>}
 			</Box>
 		</Box>
 	);
