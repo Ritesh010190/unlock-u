@@ -19,6 +19,7 @@ import { getFullName, getMonthDateYear } from '../../../../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
+import NoDataImg from '../../../../../../images/my-goal-bg.svg';
 
 export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const {
@@ -360,10 +361,14 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						</Box>
 					);
 				})
-			) : goalFormListData ? (
-				<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
 			) : (
-				<></>
+				<NoRecord
+					noRecordMessage={t('noGoalFormsCreatedYet')}
+					subHead={t('clickPlusIconToAddForms')}
+					noDataImgWidth={'516'}
+					noImg={NoDataImg}
+					{...props}
+				/>
 			)}
 
 			{modalProps && modalProps.open && (

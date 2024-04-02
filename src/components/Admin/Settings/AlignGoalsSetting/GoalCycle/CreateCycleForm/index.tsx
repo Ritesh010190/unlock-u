@@ -21,6 +21,7 @@ import {
 import { useSnackbar } from 'notistack';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import LinearLoader from '../../../../../Common/Loader';
 
 export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const { loader, setLoader, setTabSelected, resetSearchAndPagination, setGoalCycleOpen, goalCycleOpen } = props;
@@ -236,6 +237,8 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				assignedUsers: selectedUsersOptions,
 			};
 			handleGoalCycleForm(requestPayload, goalCycleOpen.type);
+		} else {
+			window.scrollTo(0, 0);
 		}
 	};
 

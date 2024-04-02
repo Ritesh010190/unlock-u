@@ -13,7 +13,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { assignUserSearchByName, validateManualAssignedUser } from '../../../../../action/adminSettings';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
-import { DownloadIcon } from '../../../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DownloadIcon } from '../../../../../config/svg/CommonSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { formatFeedbackDate } from '../../../../../config/utils';
 
@@ -240,7 +240,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					disableToggle={disableToggle}
 				/>
 			</Box>
-			<Box className=''>
+			<Box className='assign-users-tab-content'>
 				<AssignUsersTabPanel value={selectedAssignUsersTab} index={0}>
 					<Box className={`select-role-fields ${selectedUser && selectedUser?.length ? 'selected' : ''}`}>
 						<MultiSelect
@@ -279,14 +279,6 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							emptyRecords={emptyRecords}
 							setEmptyRecords={setEmptyRecords}
 						/>
-						{goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText ? (
-							<Typography className='error-field'>
-								<ErrorIcon /> {goalCycleAssignedUserError?.helperText}
-							</Typography>
-						) : (
-							<></>
-						)}
-
 						{selectedUser && selectedUser?.length ? (
 							<Box className='textfield-action-btn'>
 								<OKRButton
@@ -313,7 +305,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 				</AssignUsersTabPanel>
 				{/* <AssignUsersTabPanel value={selectedAssignUsersTab} index={1}></AssignUsersTabPanel> */}
 				<AssignUsersTabPanel value={selectedAssignUsersTab} index={2}>
-					<>
+					<Box className='select-doj-fields'>
 						<RadioGroup
 							row
 							aria-label='cycleDuration'
@@ -325,72 +317,82 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							<FormControlLabel value={'2'} control={<Radio />} label={t('beforeLabel')} />
 							<FormControlLabel value={'3'} control={<Radio />} label={t('afterLabel')} />
 						</RadioGroup>
-
-						<ReactDateRangePicker
-							type={'ContributorList'}
-							selectedCycleDetails={{}}
-							minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								if (range) {
-									setSelectedEndDate(range);
-									//updateFeedbackFormDetails('timeframeEndDate', range);
-								}
-							}}
-							isDateRangeTextFieldVisible={true}
-							isOnlyDueDateVisible={false}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={isSingleDateRangePicker ? Enums.ONE : Enums.TWO}
-							selectionType={isSingleDateRangePicker ? 'single' : 'range'}
-							calendarTitle={isSingleDateRangePicker ? t('dateCalenderTitle') : t('dateRangeTitle')}
-							selectedDateRange={selectedEndDate || null}
-							setSelectedDateRange={(range: any) => {
-								if (range) {
-									//updateFeedbackFormDetails('timeframeEndDate', range);
-									setSelectedEndDate(range);
-								}
-							}}
-							placeholderText={isSingleDateRangePicker ? t('selectedDate') : t('selectedDateRange')}
-						/>
-
-						{selectedEndDate ? (
-							<Box className='textfield-action-btn'>
-								<OKRButton
-									className='cancel-btn'
-									id={'cancel-btn-joining-date'}
-									icon={<CancelIcon />}
-									handleClick={() => {
-										handleUsersCancel(2);
-									}}
-								/>
-								<OKRButton
-									className='save-btn'
-									id={'save-btn-joining-date'}
-									icon={<TickIcon />}
-									handleClick={() => {
-										handleUsersSave(2);
-									}}
-								/>
-							</Box>
-						) : (
-							<></>
-						)}
-					</>
+						<Box className={`select-doj-range ${selectedEndDate ? 'date-range-selected' : ''}`}>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								selectedCycleDetails={{}}
+								minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									if (range) {
+										setSelectedEndDate(range);
+										//updateFeedbackFormDetails('timeframeEndDate', range);
+									}
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={isSingleDateRangePicker ? Enums.ONE : Enums.TWO}
+								selectionType={isSingleDateRangePicker ? 'single' : 'range'}
+								calendarTitle={isSingleDateRangePicker ? t('dateCalenderTitle') : t('dateRangeTitle')}
+								selectedDateRange={selectedEndDate || null}
+								setSelectedDateRange={(range: any) => {
+									if (range) {
+										//updateFeedbackFormDetails('timeframeEndDate', range);
+										setSelectedEndDate(range);
+									}
+								}}
+								placeholderText={isSingleDateRangePicker ? t('selectedDate') : t('selectedDateRange')}
+							/>
+							{selectedEndDate ? (
+								<Box className='textfield-action-btn'>
+									<OKRButton
+										className='cancel-btn'
+										id={'cancel-btn-joining-date'}
+										icon={<CancelIcon />}
+										handleClick={() => {
+											handleUsersCancel(2);
+										}}
+									/>
+									<OKRButton
+										className='save-btn'
+										id={'save-btn-joining-date'}
+										icon={<TickIcon />}
+										handleClick={() => {
+											handleUsersSave(2);
+										}}
+									/>
+								</Box>
+							) : (
+								<></>
+							)}
+						</Box>
+					</Box>
 				</AssignUsersTabPanel>
-
+				{goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText ? (
+					<Typography className='error-field'>
+						<ErrorIcon /> {goalCycleAssignedUserError?.helperText}
+					</Typography>
+				) : (
+					<></>
+				)}
 				{errorLogMessage && errorLogMessage.length > 0 && (
-					<Box className='upload-result'>
-						<Box className='no-error-mssg'>
-							<ErrorIcon />
-							<Typography variant='h5'>{errorRecordCount && t(`erroredRecords (${errorRecordCount})`)}</Typography>
+					<Box className='upload-error-result'>
+						<Box className='upload-error-mssg'>
+							<Typography variant='h5'>
+								<AlertInfoIcon />
+								{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
+							</Typography>
 							<p>{t('erroredRecordsNote')}</p>
 						</Box>
-						<Box className='download-error-link' onClick={exportToExcel}>
-							<DownloadIcon />
-							<Link>{t('downloadErrorReportsText')}</Link>
-						</Box>
+						<OKRButton
+							className='btn-circle-white download-btn'
+							icon={<DownloadIcon />}
+							title={t('downloadErrorReportsText')}
+							handleClick={exportToExcel}
+						/>
 					</Box>
 				)}
 				<GoalCycleAssignUsersList

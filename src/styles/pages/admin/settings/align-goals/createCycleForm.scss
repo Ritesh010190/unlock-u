@@ -203,6 +203,7 @@
 		padding-bottom: 20px;
 	}
 	.assign-users-tab-section {
+		margin-bottom: 15px;
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
@@ -213,11 +214,125 @@
 			}
 		}
 	}
+	.assign-users-tab-content {
+		.select-role-fields {
+			padding: 0 0 20px;
+			width: 100%;
+			.MuiFormControl-root {
+				width: 100%;
+			}
+			.textfield-action-btn {
+				@include justify-content(flex-end);
+			}
+			&.selected {
+				.select-search-dropdown {
+					.react-select__control {
+						@include border-radius(6px 6px 0 6px);
+					}
+				}
+			}
+			.react-select__indicators {
+				display: none;
+			}
+		}
+		.select-search-dropdown.select-search-icon {
+			.react-select__control {
+				max-height: 65px;
+
+				.react-select__indicators {
+					max-height: 40px;
+				}
+				.secondary-text {
+					display: none;
+				}
+			}
+			.react-select__menu {
+				.selected-chip {
+					@include flex;
+					.primary-text {
+						width: 60%;
+						padding-right: 20px;
+						font-size: $font-size-base;
+						line-height: $line-height2;
+						color: $color-primary2;
+						font-weight: $font-weight-regular;
+					}
+					.secondary-text {
+						width: 40%;
+						font-size: $font-size-base;
+						line-height: $line-height2;
+						color: $color-primary2;
+						font-weight: $font-weight-regular;
+					}
+				}
+			}
+			&.react-select--is-disabled {
+				.react-select__control {
+					.react-select__value-container {
+						.react-select__placeholder {
+							background: url(/static/media/search-sprite.8e257541.svg) no-repeat 0 0;
+							background-position: 0px 2px;
+							padding-left: 26px;
+							margin-left: 0px;
+						}
+					}
+				}
+			}
+		}
+		.upload-error-result {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(space-between);
+			.upload-error-mssg {
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+				}
+				.MuiTypography-h5 {
+					@include flex;
+					@include align-items(center);
+				}
+			}
+		}
+		.select-doj-fields {
+			.MuiFormGroup-root {
+				margin-bottom: 5px;
+			}
+			.select-doj-range {
+				width: 210px;
+				input {
+					&.form-control {
+						width: 100%;
+						padding: 4px 10px;
+						font-size: $font-size-h5;
+						line-height: $line-height2;
+						border: 1.4px solid rgba($color-input-field, 0.5);
+						@include border-radius(6px);
+						font-family: $font-family-lato;
+					}
+				}
+				.textfield-action-btn {
+					@include justify-content(flex-end);
+				}
+				&.date-range-selected {
+					input {
+						&.form-control {
+							@include border-radius(6px 6px 0 6px);
+						}
+					}
+				}
+			}
+		}
+	}
 }
 /*Assigned users list*/
 .assigned-users-list-area {
 	padding: 20px 0;
 	.title-head {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
 		.MuiTypography-h6 {
 			text-transform: uppercase;
 		}
