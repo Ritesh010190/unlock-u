@@ -413,7 +413,12 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				{localUserList && localUserList?.length === 0 ? (
-					<NoRecord noRecordMessage={t('mainNoRecord')} subHead={t('subNoRecord')} noImg={NouserImg} {...props} />
+					<NoRecord
+						noRecordMessage={t('goalCycleAssignUserMainNoRecord')}
+						subHead={t('subNoRecord')}
+						noImg={NouserImg}
+						{...props}
+					/>
 				) : (
 					<></>
 				)}

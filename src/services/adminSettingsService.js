@@ -25,6 +25,7 @@ import {
 	ADMIN_PREVIEW_FORM,
 	GET_GOALS_FORM,
 	GET_GOALS_CYCLE_LIST,
+	GET_GOALS_CYCLE_DETAILS,
 	ADD_GOALS_CYCLE,
 	ASSIGN_USER_SEARCH_BY_NAME,
 	VALIDATE_MANUAL_ASSIGNED_USER,
@@ -69,7 +70,9 @@ export const updateManageScaleStatusAPI = (data, queryParams) =>
 export const deleteManageScaleAPI = (data) => deleteRequest(`${DELETE_MANAGE_SCALE}?${data}`, data);
 export const goalFormListAPI = (data) => postRequest(`${GET_GOALS_FORM}`, data);
 export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`, data);
+export const goalCycleDetailsAPI = (data) => getRequest(`${GET_GOALS_CYCLE_DETAILS}?${data}`, data);
 export const addGoalCycleAPI = (data) => postRequest(`${ADD_GOALS_CYCLE}`, data);
+export const updateGoalCycleAPI = (data) => putRequest(`${ADD_GOALS_CYCLE}`, data);
 export const assignUserSearchByNameAPI = (data) => postRequest(`${ASSIGN_USER_SEARCH_BY_NAME}`, data);
 export const validateManualAssignedUserAPI = (data) => postRequest(`${VALIDATE_MANUAL_ASSIGNED_USER}`, data);
 export const getPerformanceGoalTabCountAPI = (data) => getRequest(PERFORMANCE_GOAL_TAB_COUNT, data);

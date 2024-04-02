@@ -279,14 +279,6 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							emptyRecords={emptyRecords}
 							setEmptyRecords={setEmptyRecords}
 						/>
-						{goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText ? (
-							<Typography className='error-field'>
-								<ErrorIcon /> {goalCycleAssignedUserError?.helperText}
-							</Typography>
-						) : (
-							<></>
-						)}
-
 						{selectedUser && selectedUser?.length ? (
 							<Box className='textfield-action-btn'>
 								<OKRButton
@@ -310,29 +302,6 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							<></>
 						)}
 					</Box>
-					{errorLogMessage && errorLogMessage.length > 0 && (
-						<Box className='upload-error-result'>
-							<Box className='upload-error-mssg'>
-								<Typography variant='h5'>
-									<AlertInfoIcon />
-									{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
-								</Typography>
-								<p>{t('erroredRecordsNote')}</p>
-							</Box>
-							<OKRButton
-								className='btn-circle-white download-btn'
-								icon={<DownloadIcon />}
-								title={t('downloadErrorReportsText')}
-								handleClick={exportToExcel}
-							/>
-						</Box>
-					)}
-					<GoalCycleAssignUsersList
-						{...props}
-						selectedUsersOptions={selectedUsersOptions}
-						setSelectedUsersOptions={setSelectedUsersOptions}
-						setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
-					/>
 				</AssignUsersTabPanel>
 				{/* <AssignUsersTabPanel value={selectedAssignUsersTab} index={1}></AssignUsersTabPanel> */}
 				<AssignUsersTabPanel value={selectedAssignUsersTab} index={2}>
@@ -402,6 +371,36 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</AssignUsersTabPanel>
+				{goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText ? (
+					<Typography className='error-field'>
+						<ErrorIcon /> {goalCycleAssignedUserError?.helperText}
+					</Typography>
+				) : (
+					<></>
+				)}
+				{errorLogMessage && errorLogMessage.length > 0 && (
+					<Box className='upload-error-result'>
+						<Box className='upload-error-mssg'>
+							<Typography variant='h5'>
+								<AlertInfoIcon />
+								{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
+							</Typography>
+							<p>{t('erroredRecordsNote')}</p>
+						</Box>
+						<OKRButton
+							className='btn-circle-white download-btn'
+							icon={<DownloadIcon />}
+							title={t('downloadErrorReportsText')}
+							handleClick={exportToExcel}
+						/>
+					</Box>
+				)}
+				<GoalCycleAssignUsersList
+					{...props}
+					selectedUsersOptions={selectedUsersOptions}
+					setSelectedUsersOptions={setSelectedUsersOptions}
+					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
+				/>
 			</Box>
 		</Box>
 	);

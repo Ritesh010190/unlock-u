@@ -11,7 +11,7 @@ import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
-import { setPaginationData, setHighlightGoalCycleId, exportGoalFormListReport } from '../../../../action/adminSettings';
+import { setPaginationData, exportGoalFormListReport } from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
@@ -40,7 +40,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [goalCycleSearchValue, setGoalCycleSearchValue] = useState<string>('');
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
-	const { paginationData, highlightGoalCycleId } = useSelector((state: any) => state?.adminSettingReducer);
+	const { paginationData } = useSelector((state: any) => state?.adminSettingReducer);
 
 	// ==============================================================================
 	//                Goal Cycle List Start
@@ -87,6 +87,10 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		setGoalCycleSearchTextArray('');
 	};
 
+	const handleGoalCycleAction = (record: any, isEdit = false, type: string) => {
+		setGoalCycleOpen({ open: true, data: record, type });
+	};
+
 	// ==============================================================================
 	//                Goal Cycle List End
 	// ===============================================================================
@@ -124,12 +128,14 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 
 			{goalFormOpen && goalFormOpen.open ? (
 				<CreateGoalForm {...props} goalFormOpen={goalFormOpen} />
-			) : goalCycleOpen ? (
+			) : goalCycleOpen && goalCycleOpen.open ? (
 				<CreateCycleForm
 					{...props}
+					loader={loader}
 					setLoader={setLoader}
 					setTabSelected={setTabSelected}
 					resetSearchAndPagination={resetSearchAndPagination}
+					goalCycleOpen={goalCycleOpen}
 					setGoalCycleOpen={setGoalCycleOpen}
 				/>
 			) : (
@@ -236,9 +242,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								pageSize={pageSize}
 								setLoader={setLoader}
 								setPaginationData={setPaginationData}
-								highlightGoalCycleId={highlightGoalCycleId}
-								setHighlightGoalCycleId={setHighlightGoalCycleId}
 								setPageIndex={setPageIndex}
+								handleGoalCycleAction={handleGoalCycleAction}
 							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>
