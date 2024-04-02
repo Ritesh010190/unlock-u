@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { AlignSettingIcon } from '../../../../config/svg/CommonSvg';
-import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
+import { CreateOKRIcon, GoalsIcon } from '../../../../config/svg/MyGoalSvg';
 import { getPerformanceGoalTabCount } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { useDispatch } from 'react-redux';
@@ -49,7 +49,7 @@ export const AlignGoalsSettingsTab: React.FC<any> = (props) => {
 					{...a11yProps(0)}
 				/>
 				<Tab
-					icon={<CreateOKRIcon />}
+					icon={<GoalsIcon />}
 					label={`${t('goalFormLabel')} (${tabsCount?.goalFormCount || 0})`}
 					onClick={(e) => handleTabClick(e, 1)}
 					value={1}

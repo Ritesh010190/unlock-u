@@ -62,7 +62,13 @@ export const AddBulkTeamForm: React.FC<any> = (props) => {
 	 * handle export file
 	 */
 	const exportToExcel = () => {
-		exportFromJSON({ data: statusLogMessage, fileName: 'status_report', exportType: 'csv' });
+		const updatedErrorLogMessage = statusLogMessage.map((item: any) => {
+			return {
+				'Record Row & Name': item.key, // Replace 'key' with 'Record Row & Name'
+				'Error Description': item.value, // Replace 'value' with 'Error Description'
+			};
+		});
+		exportFromJSON({ data: updatedErrorLogMessage, fileName: 'status_report', exportType: 'csv' });
 	};
 
 	/**

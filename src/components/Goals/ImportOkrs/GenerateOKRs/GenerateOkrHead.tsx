@@ -65,7 +65,9 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 								<TextField
 									className='src-field'
 									id='src-field-okr'
-									placeholder={t('Add keywords to enhance your results. E.g. Business Planning, Geographical expansion ')}
+									placeholder={t(
+										'Add keywords to enhance your results. E.g. Business Planning, Geographical expansion '
+									)}
 									fullWidth
 									multiline
 									maxRows={3}
@@ -116,12 +118,12 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												label={
 													<>
 														<DesignationIcon />
-														{t('designationText')}
+														{t('designationLabel')}
 													</>
 												}
-												placeholder={t('designationText')}
+												placeholder={t('designationLabel')}
 												value={advanceSearchData?.designation}
-												name={t('designationText')}
+												name={t('designationLabel')}
 												//error={''}
 												// helperText={
 												// 	<>
@@ -135,7 +137,7 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 												InputLabelProps={{
 													shrink: true,
 												}}
-												InputProps={{ 'aria-label': t('designationText'), disableUnderline: true }}
+												InputProps={{ 'aria-label': t('designationLabel'), disableUnderline: true }}
 											/>
 										</Tooltip>
 										<Tooltip arrow title={advanceSearchData?.department || ''}>

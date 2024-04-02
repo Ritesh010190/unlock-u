@@ -106,7 +106,13 @@ export const BulkGoalRoleUpdate: React.FC<any> = (props) => {
 	};
 
 	const exportToExcel = () => {
-		exportFromJSON({ data: errorLogMessage, fileName: 'error_report', exportType: 'csv' });
+		const updatedErrorLogMessage = errorLogMessage.map((item: any) => {
+			return {
+				'Record Row & Name': item.key, // Replace 'key' with 'Record Row & Name'
+				'Error Description': item.value, // Replace 'value' with 'Error Description'
+			};
+		});
+		exportFromJSON({ data: updatedErrorLogMessage, fileName: 'error_report', exportType: 'csv' });
 	};
 	const preventDefault = (event: any) => event.preventDefault();
 	return (
@@ -118,7 +124,7 @@ export const BulkGoalRoleUpdate: React.FC<any> = (props) => {
 						<Link id={'download-temp'} target='_blank' rel='noopener noreferrer' href={BulkGoalRoleCsvTemplateUrl}>
 							{t('downloadTemplate')}
 						</Link>{' '}
-						<span dangerouslySetInnerHTML={{ __html: t('bulkGoalRoleUpdateHeading') }}></span>
+						<span dangerouslySetInnerHTML={{ __html: t('bulkGoalFormUpdateHeading') }}></span>
 					</Typography>
 				</Box>
 				<Box
