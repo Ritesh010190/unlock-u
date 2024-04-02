@@ -2036,5 +2036,8 @@
 	"noGoalCyclesCreatedYet":"No goal cycles created yet",
 	"clickPlusIconToAddCycles":"Click on the + icon to start adding cycles.",
 	"noGoalFormsCreatedYet":"No goal forms created yet",
-	"clickPlusIconToAddForms":"Click on the + icon to start adding forms."
+	"clickPlusIconToAddForms":"Click on the + icon to start adding forms.",
+	"setLetterGenLabel": "Allow organisation to set letter generation permission",
+	"lgSettingSubHead": "Setting based on which a user can add letter generation permission",
+	"visibiltyLGSettingLabel": "Visibility of the Letter Generation"
 }
