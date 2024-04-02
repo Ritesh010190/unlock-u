@@ -6,6 +6,7 @@ import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import {
+	getPlanReason,
 	highlightFeedbackId,
 	postFeedback,
 	putFeedback,
@@ -34,7 +35,13 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '', type: 1 });
 	const { enqueueSnackbar } = useSnackbar();
 	const [isSaveDisabled, setIsSaveDisabled] = useState<boolean>(false);
-	const [extendDateToggle, setExtendDateToggle] = useState<boolean>(true);
+	const [extendDateToggle, setExtendDateToggle] = useState<boolean>(false);
+	const [isDatesDisabled, setIsDatesDisabled] = useState<any>({ start: false, end: false });
+
+	const defaultMinDateVal = new Date();
+	defaultMinDateVal.setMonth(defaultMinDateVal.getMonth() - 120);
+	const [minDateValue, setMinDateValue] = useState<any>(defaultMinDateVal);
+	const [timeFrameChangeReasonTypes, settimeFrameChangeReasonTypes] = useState<any[]>([]);
 
 	const defaultFeedbackFormDetails = {
 		nomineeId: Enums.ZERO,
@@ -48,8 +55,13 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		performanceImprovementPlanReviewDates: [],
 		documents: [],
 		tasks: [],
+		feedbackTimeframeResponse: [],
 	};
 	const [feedbackFormDetails, setFeedbackFormDetails] = useState<any>(defaultFeedbackFormDetails);
+	useEffect(() => {
+		getTimeFrameReasonAPICall();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [openCreatePipForm]);
 	useEffect(() => {
 		if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
 			let formData: any = { ...openCreatePipForm.feedbackFormEditDetails };
@@ -91,19 +103,13 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				feedbackCategoryId: openCreatePipForm.feedbackFormEditDetails.feedbackCategoryId,
 			};
 			if (openCreatePipForm.feedbackFormEditDetails.timeframeStartDate) {
-				setSelectedStartDate(moment(new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate)));
+				let momentStartDate = moment(new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate));
+				setSelectedStartDate(momentStartDate);
+				formData.timeframeStartDate = momentStartDate;
 			}
 			let endDateValue: any = null;
 			if (openCreatePipForm.feedbackFormEditDetails.timeframeEndDate) {
 				endDateValue = new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate);
-				if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse?.editEndDateType === 3) {
-					endDateValue = moment(
-						endDateValue.setDate(
-							endDateValue.getDate() +
-								openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.autoExtensionsDays
-						)
-					);
-				}
 			}
 			if (openCreatePipForm?.feedbackFormEditDetails?.feedbackTypeResponse?.isCategoryRequired) {
 				setIsCategoryVisible(true);
@@ -118,11 +124,21 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				}
 			}
 			setSelectedEndDate(endDateValue);
+			formData.timeframeEndDate = moment(endDateValue);
 			setFeedbackFormDetails(formData);
-			setExtendDateToggle(!(feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType !== 3));
+			setIsDatesDisabled({ start: true, end: formData?.feedbackCategoryResponse?.editEndDateType === 3 });
+			if (formData?.feedbackCategoryResponse?.editEndDateType !== 3) {
+				let minEndDateValue: any = new Date();
+				if (formData?.feedbackCategoryResponse?.editEndDateType === 1) {
+					minEndDateValue = new Date(openCreatePipForm.feedbackFormEditDetails.timeframeStartDate);
+				}
+				setMinDateValue(minEndDateValue);
+			}
+			console.log(formData);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openCreatePipForm]);
+	console.log(feedbackFormDetails, 'feedbackFormDetails');
 	const { t } = useTranslation();
 	const handleFeedbackDrawerClose = (event: any, type: string, skipDateCheck = false) => {
 		event?.preventDefault && event.preventDefault();
@@ -177,11 +193,23 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 					errorList.timeframeEndDate = 'End date should be greater than start date';
 				}
 			}
+
+			if (feedbackFormDetails?.fromExtension && feedbackFormDetails?.isTimeFrameChanged) {
+				const selectedItem =
+					feedbackFormDetails?.feedbackTimeframeResponse && feedbackFormDetails?.feedbackTimeframeResponse?.length
+						? feedbackFormDetails?.feedbackTimeframeResponse.find(
+								(item: any) => item?.feedbackTimeframeId === Enums.ZERO
+						  )
+						: null;
+				if (!selectedItem) {
+					errorList.reason = 'Reason is required';
+				}
+			}
+
 			if (scrollToId) {
 				scrollTo(scrollToId);
 			}
 			setValidationCheck(errorList);
-			console.log(errorList);
 			if (Object.keys(errorList).length > 0) {
 				return false;
 			}
@@ -199,6 +227,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 					: '',
 				reviewerIds: [],
 				documents: feedbackFormDetails.documents,
+				isTimeFrameChanged: feedbackFormDetails.isTimeFrameChanged,
+				feedbackTimeframeResponse: feedbackFormDetails.feedbackTimeframeResponse,
 			};
 			if (feedbackFormDetails?.performanceImprovementPlanReviewDates.length > 0) {
 				postData.reviewerIds = feedbackFormDetails?.performanceImprovementPlanReviewDates[0].reviewerIds;
@@ -300,6 +330,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 
 				if (keyName === 'feedbackCategory' && !(value && value.isTimeframeVisible)) {
 					setFeedbackFormDetails({ ...feedbackFormDetails, timeFrame: null, [keyName]: value });
+				} else if (keyName === 'feedbackType') {
+					setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value, feedbackCategory: null });
 				} else {
 					setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value });
 				}
@@ -322,6 +354,23 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			}
 		}
 		setModalProps({ open: false, event: null, message: '', type: 1 });
+	};
+	const getTimeFrameReasonAPICall = async () => {
+		try {
+			const response: any = await dispatch(getPlanReason());
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = response?.data || {};
+				settimeFrameChangeReasonTypes(entityList && entityList?.length ? entityList : []);
+			} else {
+				const { messageList } = response?.data || {};
+				const keys = messageList ? Object.keys(messageList) : [];
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+				showMsg('error', messages || `Some error occurred`);
+			}
+		} catch (error) {
+			console.error(error);
+			showMsg('error', `Some error occurred`);
+		}
 	};
 	return (
 		<>
@@ -361,6 +410,12 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 							setSelectedEndDate={setSelectedEndDate}
 							extendDateToggle={extendDateToggle}
 							setExtendDateToggle={setExtendDateToggle}
+							openCreatePipForm={openCreatePipForm}
+							setIsDatesDisabled={setIsDatesDisabled}
+							isDatesDisabled={isDatesDisabled}
+							minEndDateValue={minDateValue}
+							setMinDateValue={setMinDateValue}
+							timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
 						/>
 					</Box>
 				}

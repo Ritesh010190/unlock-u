@@ -68,14 +68,20 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setSelectedEndDate,
 		extendDateToggle,
 		setExtendDateToggle,
+		openCreatePipForm,
+		setIsDatesDisabled,
+		isDatesDisabled,
+		minEndDateValue,
+		setMinDateValue,
+		timeFrameChangeReasonTypes,
 	} = props;
 	const { t } = useTranslation();
-
 	const moment = extendMoment(Moment);
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 120);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
+
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [categoriesOptions, setCategoriesOptions] = useState<any>([]);
 	const [feedbackTypesOptions, setFeedbackTypesOptions] = useState<any>([]);
@@ -187,6 +193,13 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 			setFeedbackFormDetails({ ...feedbackFormDetails, ...{ feedbackCategory: null, feedbackType: feedbackData } });
 			setValidationCheck({ ...validationCheck, feedbackType: '', feedbackCategory: '', timeFrame: '' });
 		}
+		setSelectedDateRange(null);
+		setSelectedStartDate(null);
+		setSelectedEndDate(null);
+		setIsTimeFrameVisible(false);
+		if (!feedbackFormDetails?.fromExtension) {
+			setIsDatesDisabled({ start: false, end: false });
+		}
 	};
 
 	const handleCategorySelection = async (feedbackData: any) => {
@@ -216,6 +229,55 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	};
 	const handleReasonClickAway = () => {
 		setOpenReasonDropdown(false);
+	};
+	const handleReasonSelect = (reasonType: any) => {
+		let hasAlreadySelectedValue = feedbackFormDetails?.feedbackTimeframeResponse.find(
+			(item: any) => item?.feedbackTimeframeId === Enums.ZERO
+		);
+		let timeFrameResponse = feedbackFormDetails?.feedbackTimeframeResponse;
+		if (!hasAlreadySelectedValue || hasAlreadySelectedValue.length === 0) {
+			timeFrameResponse.push({
+				feedbackTimeframeId: Enums.ZERO,
+				feedbackId: 0,
+				extendTimeframeStartDate: feedbackFormDetails?.timeframeStartDate,
+				extendTimeframeEndDate: feedbackFormDetails?.timeframeEndDate,
+				feedbackReasonId: reasonType?.performanceImprovementPlanReasonId,
+				createdBy: userDetail.employeeId,
+			});
+		}
+		const extendedTimeFrameData = {
+			isTimeFrameChanged: true,
+			feedbackTimeframeResponse:
+				timeFrameResponse && timeFrameResponse?.length
+					? timeFrameResponse?.map((rec: any) => {
+							const item = { ...rec };
+							if (item?.feedbackTimeframeId === Enums.ZERO) {
+								item.feedbackReasonId = reasonType?.performanceImprovementPlanReasonId;
+							}
+							return item;
+					  })
+					: [],
+		};
+		handleReasonClickAway();
+		updateFeedbackFormDetails('timeFrameDates', {
+			...extendedTimeFrameData,
+			timeframeStartDate: feedbackFormDetails?.timeframeStartDate,
+			timeframeEndDate: feedbackFormDetails?.timeframeEndDate,
+		});
+
+		setValidationCheck({
+			...validationCheck,
+			reason: '',
+		});
+		handleReasonClickAway();
+	};
+	const getSelectedReasonLabelName = () => {
+		const selectedItem =
+			feedbackFormDetails?.feedbackTimeframeResponse && feedbackFormDetails?.feedbackTimeframeResponse?.length
+				? feedbackFormDetails?.feedbackTimeframeResponse.find((item: any) => item?.feedbackTimeframeId === Enums.ZERO)
+				: null;
+		// check here
+		return selectedItem?.feedbackReasonId || Enums.ONE;
 	};
 	return (
 		<Box className='drawer-content-panel create-feedback-drawer'>
@@ -351,10 +413,12 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																				timeframeStartDate: '',
 																				timeframeEndDate: '',
 																			});
+																			setMinDateValue(range);
 																			setSelectedStartDate(range);
 																			setSelectedEndDate(result);
 																		} else {
 																			setSelectedStartDate(range);
+																			setMinDateValue(range);
 																			updateFeedbackFormDetails('timeframeStartDate', range);
 																		}
 																	}
@@ -374,11 +438,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																	}
 																}}
 																placeholderText={t('selectedDate')}
-																isDatePickerDisable={
-																	!extendDateToggle ||
-																	(extendDateToggle &&
-																		feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType === 2)
-																}
+																isDatePickerDisable={isDatesDisabled.start}
 															/>
 														</Box>
 														{Boolean(validationCheck?.timeframeStartDate) && (
@@ -399,13 +459,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 															<ReactDateRangePicker
 																type={'FeedbackDates'}
 																selectedCycleDetails={{}}
-																minimumDate={
-																	feedbackFormDetails?.timeframeStartDate
-																		? new Date(feedbackFormDetails?.timeframeStartDate)
-																		: minDateValue
-																		? new Date(minDateValue)
-																		: new Date()
-																}
+																minimumDate={minEndDateValue ? new Date(minEndDateValue) : new Date()}
 																maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 																handleDateSelection={(
 																	range: any,
@@ -416,7 +470,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																) => {
 																	if (range) {
 																		setSelectedEndDate(range);
-																		updateFeedbackFormDetails('timeframeEndDate', range);
+																		setFeedbackFormDetails({
+																			...feedbackFormDetails,
+																			timeframeEndDate: range,
+																			isTimeFrameChanged: true,
+																		});
 																	}
 																}}
 																isDateRangeTextFieldVisible={true}
@@ -434,7 +492,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																	}
 																}}
 																placeholderText={t('selectedDate')}
-																isDatePickerDisable={isCreateTimeframe || !extendDateToggle}
+																isDatePickerDisable={isDatesDisabled.end}
 															/>
 														</Box>
 														{Boolean(validationCheck?.timeframeEndDate) && (
@@ -447,26 +505,42 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 											</Box>
 										</Box>
 										<Box className='field-col2'>
-											{feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType !== 3 && (
-												<Box className='extend-edit-date'>
-													<FormControlLabel
-														control={<Switch name='feedbackTypeStatus' checked={extendDateToggle} />}
-														label={
-															feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType === 1
-																? 'Edit End Date'
-																: 'Extend End Date'
-														}
-														checked={extendDateToggle}
-														onChange={(e: any) => {
-															setExtendDateToggle(e.target.checked);
-														}}
-													/>
-												</Box>
-											)}
+											{openCreatePipForm.type === 'Edit' &&
+												feedbackFormDetails?.fromExtension &&
+												feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType === 3 && (
+													<Box className='extend-edit-date'>
+														<FormControlLabel
+															control={<Switch name='feedbackTypeStatus' checked={extendDateToggle} />}
+															label={'Extend End Date'}
+															checked={extendDateToggle}
+															onChange={(e: any) => {
+																setExtendDateToggle(e.target.checked);
+																let endDateValue: any = new Date(
+																	openCreatePipForm.feedbackFormEditDetails.timeframeEndDate
+																);
+																if (e.target.checked) {
+																	endDateValue = moment(
+																		endDateValue.setDate(
+																			endDateValue.getDate() +
+																				openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
+																					.autoExtensionsDays
+																		)
+																	);
+																}
+																setFeedbackFormDetails({
+																	...feedbackFormDetails,
+																	timeframeEndDate: endDateValue,
+																	isTimeFrameChanged: e.target.checked,
+																});
+																setSelectedEndDate(endDateValue);
+															}}
+														/>
+													</Box>
+												)}
 										</Box>
 									</Box>
 									<Box className='drawer-input-field' id='feedback_extend_reason'>
-										{feedbackFormDetails?.feedbackCategoryResponse?.editEndDateType !== 3 && (
+										{feedbackFormDetails?.fromExtension && feedbackFormDetails?.isTimeFrameChanged && (
 											<Box className='pip-input-field '>
 												<Box className='helperText-bottom'>
 													<FormLabel id='pip-reason' component='legend'>
@@ -481,7 +555,15 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 													>
 														<OKRButton
 															className={'dropdown-button button-placeholder'}
-															text={'- Select -'}
+															text={
+																feedbackFormDetails?.feedbackTimeframeResponse?.length
+																	? getSelectedReasonLabelName() === Enums.ONE
+																		? t('timeframeExtension')
+																		: getSelectedReasonLabelName() === Enums.TWO
+																		? t('changeOfPlan')
+																		: '- Select -'
+																	: '- Select -'
+															}
 															icon={<BottomArrowIcon />}
 															handleClick={() => handleReasonDropdown()}
 														></OKRButton>
@@ -490,17 +572,37 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 															<ClickAwayListener onClickAway={handleReasonClickAway}>
 																<Box className='ques-type-dropdown'>
 																	<List component='div' disablePadding>
-																		<ListItem component='div' className={'active'}>
-																			<Typography>Test 1</Typography>
-																		</ListItem>
-																		<ListItem component='div' className={'active'}>
-																			<Typography>Test 2</Typography>
-																		</ListItem>
+																		{timeFrameChangeReasonTypes && timeFrameChangeReasonTypes?.length ? (
+																			timeFrameChangeReasonTypes?.map((item: any, reasonIndex: number) => {
+																				return (
+																					<ListItem
+																						component='div'
+																						className={
+																							getSelectedReasonLabelName() === item?.performanceImprovementPlanReasonId
+																								? 'active'
+																								: ''
+																						}
+																						onClick={() => {
+																							handleReasonSelect(item);
+																						}}
+																					>
+																						<Typography>{item?.name || ''}</Typography>
+																					</ListItem>
+																				);
+																			})
+																		) : (
+																			<></>
+																		)}
 																	</List>
 																</Box>
 															</ClickAwayListener>
 														)}
 													</Box>
+													{Boolean(validationCheck?.reason) && (
+														<Typography className='error-field'>
+															<ErrorIcon /> {validationCheck?.reason || ''}
+														</Typography>
+													)}
 												</Box>
 												<Typography variant='h6' className='input-label-pad'>
 													{t('reasonNote')}
