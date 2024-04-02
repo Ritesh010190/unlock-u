@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormControlLabel, Link, Radio, RadioGroup, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, Link, Radio, RadioGroup, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import exportFromJSON from 'export-from-json';
@@ -224,10 +224,21 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='full-rectangular-card assign-users-card'>
-			<Box className='assign-users-header'>
+			<Box
+				className={`assign-users-header ${
+					goalCycleAssignedUserError?.type === 'assignedUser' ? 'helperText-bottom' : ''
+				}`}
+			>
 				<Typography variant='h4' className='font-weight-normal'>
 					{t('assigneUser')}
 				</Typography>
+				{goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText ? (
+					<Typography className='error-field'>
+						<ErrorIcon /> {goalCycleAssignedUserError?.helperText}
+					</Typography>
+				) : (
+					<></>
+				)}
 			</Box>
 			<Box className='assign-users-tab-section'>
 				<AssignUsersTab
@@ -266,11 +277,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							isSingleSelection={false}
 							closeMenuOnSelect={true}
 							labelTemplate={'avatarLabel'}
-							selectClassName={`select-search-dropdown select-search-icon ${
-								goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText
-									? 'error'
-									: ''
-							}`}
+							selectClassName={`select-search-dropdown select-search-icon`}
 							selectClassNamePrefix={'react-select'}
 							onInputFocus={() => {}}
 							performSearch={handleUserSearch}
@@ -371,13 +378,6 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</AssignUsersTabPanel>
-				{goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText ? (
-					<Typography className='error-field'>
-						<ErrorIcon /> {goalCycleAssignedUserError?.helperText}
-					</Typography>
-				) : (
-					<></>
-				)}
 				{errorLogMessage && errorLogMessage.length > 0 && (
 					<Box className='upload-error-result'>
 						<Box className='upload-error-mssg'>
