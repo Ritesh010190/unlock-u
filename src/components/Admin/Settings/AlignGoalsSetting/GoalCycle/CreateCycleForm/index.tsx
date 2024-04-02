@@ -59,7 +59,6 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 
 	const [goalCycleData, setGoalCycleData] = useState(goalCycleObj);
-	const [goalCycleFormType, setGoalCycleFormType] = useState<string>('Add');
 	const [isGoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
 	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
 	const [goalCycleNameError, setGoalCycleNameError] = useState<any>(staticErrorObj);
@@ -140,9 +139,8 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 
 	const goalCycleBackButtonClick = () => {
 		resetSearchAndPagination();
-		setGoalCycleOpen(false);
+		setGoalCycleOpen({ open: false, data: {}, type: 'Add' });
 		setGoalCycleData(goalCycleObj);
-		setGoalCycleFormType('Add');
 		setTabSelected(0);
 		setGoalCycleNameError(staticErrorObj);
 		setGoalCycleTimeframeError(staticErrorObj);
@@ -227,7 +225,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 			const settingDurationEndDate = selectedDurationDateRange?.end?._d || '';
 
 			const requestPayload: any = {
-				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId ? goalCycleData.performanceGoalCycleId : 0,
+				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId || Enums.ZERO,
 				name: goalCycleData?.name ? goalCycleData.name.trim() : '',
 				startDate: startDate ? formatFeedbackDate(startDate) : null,
 				endDate: endDate ? formatFeedbackDate(endDate) : null,
@@ -237,7 +235,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				status: statusType,
 				assignedUsers: selectedUsersOptions,
 			};
-			handleGoalCycleForm(requestPayload, goalCycleFormType);
+			handleGoalCycleForm(requestPayload, goalCycleOpen.type);
 		}
 	};
 
