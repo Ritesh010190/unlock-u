@@ -197,19 +197,17 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						{feedbackDetails?.feedbackCategoryResponse?.editEndDateType === 3 ? (
-							<OKRButton
-								className='btn-link-type1 font-weight-bold'
-								icon={<ExtendTimeframeIcon />}
-								text={t('Extend End Date')}
-								handleClick={(event: any) => {
-									handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
-								}}
-								disabled={!feedbackDetails?.isExtensionsAllowed}
-							/>
-						) : (
-							<></>
-						)}
+						{feedbackDetails?.feedbackStatusId === 2 &&<OKRButton
+							className='btn-link-type1 font-weight-bold'
+							icon={<ExtendTimeframeIcon />}
+							text={
+								feedbackDetails?.feedbackCategoryResponse?.editEndDateType === 1 ? 'Edit End Date' : 'Extend End Date'
+							}
+							handleClick={(event: any) => {
+								handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
+							}}
+							disabled={!feedbackDetails?.isExtensionsAllowed}
+						/>}
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
 							<>
 								{/* Changed this for Unsave popup */}
