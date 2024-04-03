@@ -74,11 +74,6 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		setIsGoalCycleFormEdited(true);
 		setFocussed(true);
 		setEmptyRecords({ ...emptyRecords, user: false });
-		setGoalCycleAssignedUserError({
-			error: '',
-			helperText: '',
-			type: '',
-		});
 	};
 
 	const getUserListDetails = async (requestPayload: any) => {
@@ -132,6 +127,11 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 						}
 					});
 					setSelectedUsersOptions([...selectedUsersOptions, ...uniqueSelectedUsers]);
+					setGoalCycleAssignedUserError({
+						error: '',
+						helperText: '',
+						type: '',
+					});
 				}
 				setLoader(false);
 			}
