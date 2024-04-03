@@ -7,8 +7,15 @@ import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 
 import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper, InputLabel } from '@material-ui/core';
+import {
+	ErrorIcon,
+	RoleIcon,
+} from '../../config/svg/formElementIcons';
+import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
 
 import { AddIconSvg, CopyOkrsIconColored, DashIcon, PerformanceColoredIcon, DeleteIcon, DownloadIcon } from '../../config/svg/CommonSvg';
+import {	ScaleType } from '../../config/svg/CommonSvgIcon';
+import { FeedbackTypeDropdown } from '../../components/PerformanceDevelopment/PerformanceFeedback/CreateFeedback/FeedbackTypeDropdown';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import UploadIcon from '../../images/upload-img-new.svg';
 
@@ -213,7 +220,7 @@ export default function LetterDrawer() {
                                     <Box className='okr-drawer-form-area drawer-content-panel'>
 
                                         <Box className='bulk-user-content'>
-                                            <Box className='upload-head'>
+                                            <Box className='upload-head select-template-box'>
                                                 {/* <Typography variant='h5'>
 
                                                     <Link aria-describedby={id} type="button" onClick={handleClick}>
@@ -240,7 +247,8 @@ export default function LetterDrawer() {
 
                                                 {/* Updated Code for select letter */}
                                                 <FormControl>
-                                                    <FormLabel> Select Template <sup>*</sup></FormLabel>
+                                                    <FormLabel> Select Template 	
+                                                        	<i style={{ color: 'red' }}>*</i></FormLabel>
                                                     <Select value={selectTemplate} onChange={selectionChangeHandler}>
                                                         <MenuItem disabled value="0">Select Template</MenuItem>
                                                         {templates.map((template) => (
@@ -255,8 +263,9 @@ export default function LetterDrawer() {
                                                 {/* Updated Code for select letter */}
 
                                             </Box>
-                                            <div className='upload-file'>
-                                                <div className='upload-file-inner'>
+
+                                            <Box className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
+                                                <Box className='upload-file-inner'>
                                                     <img src={UploadIcon} alt='Upload File' className='upload-img' />
                                                     <Typography variant='h4'>
                                                         <label htmlFor='fileInput' className='file-input-label txt-wrap'>
@@ -271,9 +280,10 @@ export default function LetterDrawer() {
                                                             />
                                                         </label>
                                                     </Typography>
-                                                </div>
-                                            </div>
-                                            <Box className='note-text' id='uploaded-file-details'>
+                                                </Box>
+                                            </Box>
+ 
+                                            <Box id='uploaded-file-details' className={`note-text ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
                                                 <Typography variant='body1' className='short-des-text'>
                                                     <strong>{t('RoleEditNote')}:</strong> <br />
                                                     {t('bulkUpdateEmailNotify')}
