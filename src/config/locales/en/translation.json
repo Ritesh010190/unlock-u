@@ -2025,6 +2025,7 @@
 	"byGoalForm":"By goal form",
 	"byDateOfJoining":"By date of joining",
 	"addedUsers":"Users Added to Assign",
+	"addedUsersNotes":"Directly click assign to add all these users to this cycle. Before assigning, you can also select using check box and delete records, if needed.",
 	"goalForm":"Goal form",
 	"doj":"DOJ",
 	"noLinkMentioned":"No Link Mentioned",

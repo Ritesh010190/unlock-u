@@ -385,7 +385,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 								<AlertInfoIcon />
 								{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
 							</Typography>
-							<p>{t('erroredRecordsNote')}</p>
+							<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
 						</Box>
 						<OKRButton
 							className='btn-circle-white download-btn'
