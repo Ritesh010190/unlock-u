@@ -31,6 +31,7 @@ import {
 	getFeedbackAlertApi,
 	uploadPIPMultiDocumentAPI,
 	deleteUploadedFilesAPI,
+	getFeedbackReasonAPI
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -143,6 +144,11 @@ export const checkPipNomineeExist = (data) => {
 export const getPlanReason = (data) => {
 	return () => {
 		return getPlanReasonAPI(data);
+	};
+};
+export const getFeedbackReason = (data) => {
+	return () => {
+		return getFeedbackReasonAPI(data);
 	};
 };
 const fetchPipFilterPending = () => ({
