@@ -7,15 +7,8 @@ import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 
 import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper, InputLabel } from '@material-ui/core';
-import {
-	ErrorIcon,
-	RoleIcon,
-} from '../../config/svg/formElementIcons';
-import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
 
 import { AddIconSvg, CopyOkrsIconColored, DashIcon, PerformanceColoredIcon, DeleteIcon, DownloadIcon } from '../../config/svg/CommonSvg';
-import {	ScaleType } from '../../config/svg/CommonSvgIcon';
-import { FeedbackTypeDropdown } from '../../components/PerformanceDevelopment/PerformanceFeedback/CreateFeedback/FeedbackTypeDropdown';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import UploadIcon from '../../images/upload-img-new.svg';
 
