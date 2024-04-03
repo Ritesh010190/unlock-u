@@ -214,9 +214,12 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 			<Box className='assigned-users-list-area'>
 				{searchTextArray || (localUserList && localUserList?.length) ? (
 					<Box className='title-head'>
-						<Typography variant='h6'>
-							{t('addedUsers')} ({localUserList && localUserList?.length ? localUserList?.length : 0})
-						</Typography>
+						<Box>
+							<Typography variant='h6' className='text-upper-case'>
+								{t('addedUsers')} ({localUserList && localUserList?.length ? localUserList?.length : 0})
+							</Typography>
+							<Typography variant='h6'>{t('addedUsersNotes')}</Typography>
+						</Box>
 						<Box className='user-search'>
 							<TextField
 								className='search-text-field'
