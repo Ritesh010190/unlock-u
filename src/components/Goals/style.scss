@@ -700,11 +700,13 @@
 			@include flex;
 			@include align-items(baseline);
 			position: relative;
-			padding-left: 22px;
+			padding-left: 20px;
 			.MuiTypography-root {
 				color: $color-text-info;
 			}
 			svg {
+				width: 14px;
+				height: 14px;
 				margin-right: 5px;
 				position: absolute;
 				left: 0;

@@ -248,7 +248,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
-										{t('createdLevel')} <SortingIcon />
+										{t('submittedDate')} <SortingIcon />
 									</span>
 								</span>
 							</Typography>
