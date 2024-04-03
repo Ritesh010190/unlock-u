@@ -1266,7 +1266,6 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	const moveScrollToBox = (elementId: string) => {
 		const element = document.getElementById(elementId);
 		if (element) {
-			console.log(element);
 			element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 		}
 	};

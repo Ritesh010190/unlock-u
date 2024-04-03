@@ -6,6 +6,7 @@ import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import {
+	getFeedbackReason,
 	getPlanReason,
 	highlightFeedbackId,
 	postFeedback,
@@ -138,7 +139,6 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openCreatePipForm]);
-	console.log(feedbackFormDetails, 'feedbackFormDetails');
 	const { t } = useTranslation();
 	const handleFeedbackDrawerClose = (event: any, type: string, skipDateCheck = false) => {
 		event?.preventDefault && event.preventDefault();
@@ -357,7 +357,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 	};
 	const getTimeFrameReasonAPICall = async () => {
 		try {
-			const response: any = await dispatch(getPlanReason());
+			const response: any = await dispatch(getFeedbackReason());
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = response?.data || {};
 				settimeFrameChangeReasonTypes(entityList && entityList?.length ? entityList : []);

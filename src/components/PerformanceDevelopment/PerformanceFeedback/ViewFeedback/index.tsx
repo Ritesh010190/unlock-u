@@ -197,7 +197,7 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						<OKRButton
+						{feedbackDetails?.feedbackStatusId === 2 &&<OKRButton
 							className='btn-link-type1 font-weight-bold'
 							icon={<ExtendTimeframeIcon />}
 							text={
@@ -206,8 +206,8 @@ export const ViewFeedback = (props: any) => {
 							handleClick={(event: any) => {
 								handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
 							}}
-							//disabled={!feedbackDetails?.isExtensionsAllowed}
-						/>
+							disabled={!feedbackDetails?.isExtensionsAllowed}
+						/>}
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
 							<>
 								{/* Changed this for Unsave popup */}

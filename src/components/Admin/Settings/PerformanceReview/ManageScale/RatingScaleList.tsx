@@ -73,7 +73,6 @@ export const RatingScaleList: React.FC<any> = (props: any) => {
 				});
 			}
 
-			console.log(data);
 			handleUpdateDragDropSequence(data);
 		} catch (e) {
 			console.error(e);
