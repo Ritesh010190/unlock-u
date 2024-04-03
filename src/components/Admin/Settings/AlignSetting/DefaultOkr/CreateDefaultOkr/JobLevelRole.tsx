@@ -137,7 +137,7 @@ export const JobLevelRole: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='drawer-blue-bg-full'>
 				<ListRole
-					titleHead={t('JobLevels')}
+					titleHead={t('jobLevels')}
 					listHeadCol2={t('numberUser')}
 					selectedItemList={selectedPerformanceRoleOptions || []}
 					defaultOkrFormDetails={defaultOkrFormDetails}

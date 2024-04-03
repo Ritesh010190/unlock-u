@@ -30,7 +30,11 @@ import {
 	performPreviewForm,
 	goalFormListAPI,
 	goalCycleListAPI,
+	goalCycleDetailsAPI,
 	addGoalCycleAPI,
+	updateGoalCycleAPI,
+	assignUserSearchByNameAPI,
+	validateManualAssignedUserAPI,
 	getPerformanceGoalTabCountAPI,
 	savePerformanceGoalFormAPI,
 	getPerformanceGoalResponseTypeAPI,
@@ -326,9 +330,29 @@ export const goalCycleList = (data) => {
 		return goalCycleListAPI(data);
 	};
 };
+export const goalCycleDetails = (data) => {
+	return () => {
+		return goalCycleDetailsAPI(data);
+	};
+};
 export const addGoalCycle = (data) => {
 	return () => {
 		return addGoalCycleAPI(data);
+	};
+};
+export const updateGoalCycle = (data) => {
+	return () => {
+		return updateGoalCycleAPI(data);
+	};
+};
+export const assignUserSearchByName = (data) => {
+	return () => {
+		return assignUserSearchByNameAPI(data);
+	};
+};
+export const validateManualAssignedUser = (data) => {
+	return () => {
+		return validateManualAssignedUserAPI(data);
 	};
 };
 export const getPerformanceGoalTabCount = (data) => {

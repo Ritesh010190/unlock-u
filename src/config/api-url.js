@@ -21,6 +21,7 @@ import {
 	OkrTrialEnv,
 	versionDetails,
 	UnlockUServer,
+	TemplateController,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -83,7 +84,10 @@ export const UPLOAD_BULK_GOAL_ROLE = `${OkrUserManagement}/users/bulkRoleFormMap
 export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
 export const GET_GOALS_FORM = `${UserManagement}/PerformanceGoalForm/List`;
 export const GET_GOALS_CYCLE_LIST = `${UserManagement}/PerformanceGoalCycle/List`;
+export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/GetDetails`;
 export const ADD_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
+export const ASSIGN_USER_SEARCH_BY_NAME = `${UserManagement}/PerformanceGoalCycleEmployee/SearchAssignUserByName`;
+export const VALIDATE_MANUAL_ASSIGNED_USER = `${UserManagement}/PerformanceGoalCycleEmployee/ValidateManualAssignedUser`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;
@@ -518,6 +522,22 @@ export const GET_SELF_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const SAVE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveAssessment`;
 export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveMultipleAssessment`;
+
+/*
+ * User Letter Gen API Endpoints
+ */
+export const GET_TEMPLATE_LIST = `${TemplateController}/TemplateController/GetTemplateList`;
+//TEMPLATE spelling is wrong in api
+export const GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GetTemplateColumnListByTemplateId`;
+export const ADD_COLUMN_IN_TEMPLATE = `${TemplateController}/TemplateController/AddTemplateColumn`;
+export const ADD_NEW_TEMPLATE = `${TemplateController}/TemplateController/ADD_NEW_TEMPLATE`;
+export const GENERATE_SAMPLE_TEMPLATE_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GenerateSampleTemplateByTemplateId`;
+export const UPLOAD_TEMPLATE_DATA = `${TemplateController}/TemplateController/UploadTemplateData`;
+export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenerateLetter`;
+export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewLetter`;
+export const GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS = `${TemplateController}/TemplateController/GetUploadedLetterInformationByParameters`;
+export const DELETE_LETTER_INFORMATION = `${TemplateController}/TemplateController/DeleteLetterInformation`;
+export const SEND_LETTER_EMAIL = `${TemplateController}/TemplateController/SendLetterEmail`;
 
 /*
  * User Snapshot API Endpoints

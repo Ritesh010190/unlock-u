@@ -35,6 +35,7 @@ import { PopperMenu } from './CommonComponent/PopperMenu';
 import {
 	AlignIcon,
 	EngageIcon,
+	LetterIcon,
 	OrgChartIcon,
 	PerformanceIcon,
 	RewardsIcon,
@@ -43,6 +44,7 @@ import {
 import { useSelector, useDispatch } from 'react-redux';
 import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 import { checkSupportPermissionType } from '../../config/utils';
+import { GoalsIcon } from '../../config/svg/MyGoalSvg';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -292,7 +294,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												}}
 											>
 												<ListItemAvatar>
-													<AlignIcon />
+													<GoalsIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('alignGoalsLabel')} />
 											</ListItem>
@@ -362,6 +364,21 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<RewardsIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('recognition')} />
+											</ListItem>
+
+											<ListItem
+												className={currentSettingTab === 'lettergen' ? 'active' : ''}
+												id='lettergen-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('lettergen'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<LetterIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('letterGenTitle')} />
 											</ListItem>
 										</List>
 									</Box>

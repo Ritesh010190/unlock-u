@@ -189,7 +189,7 @@
 				}
 			}
 			.editIcon {
-				margin-top: 32px;
+				margin-top: 28px;
 			}
 		}
 		.weightage-field {
@@ -388,6 +388,7 @@
 		width: 297px;
 		padding: 4px 10px;
 		line-height: $line-height2;
+		background: $color-white;
 		span.MuiButton-label {
 			text-overflow: ellipsis;
 			overflow: hidden;

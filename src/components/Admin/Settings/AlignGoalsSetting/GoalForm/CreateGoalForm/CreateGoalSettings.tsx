@@ -10,7 +10,7 @@ import {
 	WeightageIcon,
 } from '../../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../../Common/OKRButton';
-import { CreateOKRIcon } from '../../../../../../config/svg/MyGoalSvg';
+import { CreateOKRIcon, GoalsIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { ResponseTypeDropdown } from './ResponseTypeDropdown';
 import { DragIndicator } from '../../../../../../config/svg/CommonSvg';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
@@ -62,7 +62,7 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 								className='helperText-bottom'
 								label={
 									<>
-										<CreateOKRIcon /> {t('goalLabel')} {goalIndex + 1}
+										<GoalsIcon /> {t('goalLabel')} {goalIndex + 1}
 									</>
 								}
 								placeholder={t('enterGoals')}
@@ -177,28 +177,30 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 					)}
-					{goalItem?.questionType === 2 && (<Box className='response-action'>
-						<Box className='col'>
-							<Grid component='label' container>
-								<FormControlLabel
-									control={<Switch name='categoryWeightage' checked={goalItem.isMandatory} />}
-									label={t('isQuesMandatory')}
-									labelPlacement='end'
-									className='toggle-label'
-									checked={goalItem.isMandatory}
-									onChange={(e: any) => {
-										updateGoalDetails('isMandatory', e?.target?.checked || false, 'goal', goalIndex);
-									}}
-								/>
-								{/*<Grid item>
+					{goalItem?.questionType === 2 && (
+						<Box className='response-action'>
+							<Box className='col'>
+								<Grid component='label' container>
+									<FormControlLabel
+										control={<Switch name='categoryWeightage' checked={goalItem.isMandatory} />}
+										label={t('isQuesMandatory')}
+										labelPlacement='end'
+										className='toggle-label'
+										checked={goalItem.isMandatory}
+										onChange={(e: any) => {
+											updateGoalDetails('isMandatory', e?.target?.checked || false, 'goal', goalIndex);
+										}}
+									/>
+									{/*<Grid item>
 									<Box>
 										<Switch inputProps={{ 'aria-label': 'controlled' }} />
 									</Box>
 								</Grid>
 								<Grid item>{t('isQuesMandatory')}</Grid>*/}
-							</Grid>
+								</Grid>
+							</Box>
 						</Box>
-					</Box>)}
+					)}
 				</Box>
 			</Box>
 		</>

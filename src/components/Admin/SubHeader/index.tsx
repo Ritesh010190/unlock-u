@@ -17,7 +17,7 @@ import {
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkSupportPermissionType } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
-import { ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { GoalsColoredIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { openAdminCopyOkr } from '../../../action/adminDefaultOkr';
 
 export const SubHeader: React.FC<any> = (props) => {
@@ -367,7 +367,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												}}
 											>
 												<ListItemAvatar>
-													<AssessmentFormsColoredIcon />
+													<GoalsColoredIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('goalFormLabel')} />
 											</ListItem>
