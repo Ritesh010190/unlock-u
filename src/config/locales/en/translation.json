@@ -2042,5 +2042,6 @@
 	"clickPlusIconToAddForms":"Click on the + icon to start adding forms.",
 	"setLetterGenLabel": "Allow organisation to set letter generation permission",
 	"lgSettingSubHead": "Setting based on which a user can add letter generation permission",
-	"visibiltyLGSettingLabel": "Visibility of the Letter Generation"
+	"visibiltyLGSettingLabel": "Visibility of the Letter Generation",
+	"submittedDate":"Submitted date"
 }
