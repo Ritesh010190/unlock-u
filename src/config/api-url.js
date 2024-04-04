@@ -85,7 +85,7 @@ export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
 export const GET_GOALS_FORM = `${UserManagement}/PerformanceGoalForm/List`;
 export const GET_GOALS_CYCLE_LIST = `${UserManagement}/PerformanceGoalCycle/List`;
 export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/GetDetails`;
-export const ADD_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
+export const PERFORMANCE_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
 export const ASSIGN_USER_SEARCH_BY_NAME = `${UserManagement}/PerformanceGoalCycleEmployee/SearchAssignUserByName`;
 export const VALIDATE_MANUAL_ASSIGNED_USER = `${UserManagement}/PerformanceGoalCycleEmployee/ValidateManualAssignedUser`;
 

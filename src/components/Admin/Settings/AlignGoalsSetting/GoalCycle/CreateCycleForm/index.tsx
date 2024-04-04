@@ -98,6 +98,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 							setGoalCycleData({
 								...goalCycleData,
 								...entity,
+								assignedUsersHistory: entity.assignedUsers || [],
 							});
 						} else {
 							setGoalCycleData(goalCycleObj);
@@ -482,6 +483,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 					setLoader={setLoader}
 					goalCycleAssignedUserError={goalCycleAssignedUserError}
 					setGoalCycleAssignedUserError={setGoalCycleAssignedUserError}
+					goalCycleData={goalCycleData}
 				/>
 				<Box className='create-goal-cycle-actions'>
 					{goalCycleData?.performanceGoalCycleId === 0 || goalCycleData?.status === Enums.ONE ? (

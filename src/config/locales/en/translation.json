@@ -2043,5 +2043,9 @@
 	"setLetterGenLabel": "Allow organisation to set letter generation permission",
 	"lgSettingSubHead": "Setting based on which a user can add letter generation permission",
 	"visibiltyLGSettingLabel": "Visibility of the Letter Generation",
-	"submittedDate":"Submitted date"
+	"submittedDate":"Submitted date",
+	"deletePerformanceCycleHeadingText":"Deleting Goal setting cycle?",
+	"deleteDraftGoalCycleText":"You will not be able to retrieve the data added in this cycle.",
+	"deleteOngoingGoalCycleText":"Will remove the entry, from the listing. All users that were added to this ongoing cycle, will now not see this assessment range date selector (if there were multiple goal settings cycles done) & if it was the first cycle, then these users will now see blank page like when no goals are set.",
+	"deleteCompleteGoalCycleText":"You will not be able to retrieve the data added in this cycle. However, goals set by the users will continue to show."
 }
