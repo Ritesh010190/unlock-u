@@ -1,0 +1,106 @@
+@import '../../sass-utils/variables';
+
+.user-goal-listing-head {
+	margin-bottom: 10px;
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(center);
+	.user-goal-listing-head-left,
+	.user-goal-listing-head-right {
+		@include flex;
+		@include align-items(center);
+	}
+}
+.user-goals-listing-content {
+	ul {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(initial);
+		li {
+			display: block;
+			padding: 0;
+			&.user-goals-col1 {
+				width: 100%;
+			}
+		}
+	}
+	.user-goals-list-panel {
+		margin-bottom: 10px;
+		position: relative;
+		.user-goals-list-panel-inner {
+			position: relative;
+			@include transition-default;
+			background-color: $color-white;
+			@include border-radius(6px);
+			@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
+			border: 1.4px solid $color-border-tile;
+			.user-goals-name-panel {
+				padding: 6px 20px 18px 20px;
+				position: relative;
+			}
+			.user-goal-collapse-panel {
+				padding: 0 10px 10px 20px;
+				@include transition-default;
+				@include animation(slide-down 1s);
+				position: relative;
+				.user-goal-list-inner {
+					min-height: 88px;
+					padding-top: 7px;
+					padding-bottom: 13px;
+					padding-left: 20px;
+					padding-right: 20px;
+					margin-bottom: 10px;
+					background: $color-bg-form;
+					@include border-radius(6px);
+					.user-goal-name {
+						margin-bottom: 10px;
+					}
+				}
+			}
+		}
+		.user-goals-actions {
+			@include inline-flex;
+			@include align-items(center);
+			button {
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+				&.btn-blue-chip {
+					color: $color-primary1;
+					background: $color-border-tile;
+					@include border-radius(30px);
+					svg {
+						@include transition-rotate;
+						margin-right: 4px;
+						width: 10px;
+						height: 10px;
+						path {
+							fill: $color-primary1;
+							stroke: $color-primary1;
+						}
+					}
+					&:hover {
+						@include box-shadow(6px 9px 26px $color-border-tile);
+					}
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+			}
+		}
+	}
+
+	.no-record-message {
+		padding-top: 2em;
+	}
+	&.highlight-goals-row {
+		.user-goals-list-panel-inner {
+			background-color: $color-okr-highlighter !important;
+			border: 2px solid $color-border-info;
+		}
+	}
+}
