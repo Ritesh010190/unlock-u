@@ -59,6 +59,7 @@ import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
 import '../../../styles/pages/okr-listing/okr-listing.scss';
+import { PerformanceGoals } from '../../PerformanceGoals';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2505,11 +2506,12 @@ export const OkrListing: React.FC<any> = (props) => {
 					) : (
 						<>
 							<OkrTabPanel value={tabValue} index={0}>
-								{!dashboardCurrentTabForSO ? (
+								{/* {!dashboardCurrentTabForSO ? (
 									getListing()
 								) : (
 									<StrategicObjectives handleBackButtonOnClick={handleBackButtonOnClick} />
-								)}
+								)} */}
+								<PerformanceGoals />
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={1}>
 								<OkrCard

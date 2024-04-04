@@ -45,7 +45,7 @@
 	"AllTabLabel": "All",
 	"TeamOkrsLabel": "Team OKRs",
 	"DirectReportsLable": "Direct Reports",
-	"OkrLevel": "Objectives & Key Results",
+	"OkrLabel": "Objectives & Key Results",
 	"filterLabel": "Filters",
 	"moreTeams": "More Teams",
 	"moreOptions": "More Options",
@@ -614,8 +614,8 @@
 	"objectiveTypeError": "Please select objective type",
 	"startDateHelpText": "Define when this OKR progress should commence",
 	"dueDateHelpText": "Define when this OKR should be achieved by",
-	"operationalLevel": "Committed",
-	"aspirationalLevel": "Aspirational",
+	"operationalLabel": "Committed",
+	"aspirationalLabel": "Aspirational",
 	"natureOfOkr": "What is the Nature of this OKR?",
 	"errorTxtNatureOfOKR": "Please select Nature of OKR",
 	"letsAssignContributorGuidedText": "Select contributors who can add value to this Key Result. You can select all or pick a few individuals. Hit Next button to assign targets.",
@@ -2043,5 +2043,6 @@
 	"setLetterGenLabel": "Allow organisation to set letter generation permission",
 	"lgSettingSubHead": "Setting based on which a user can add letter generation permission",
 	"visibiltyLGSettingLabel": "Visibility of the Letter Generation",
-	"submittedDate":"Submitted date"
+	"submittedDate":"Submitted date",
+	"goalsLabel":"Goals"
 }
