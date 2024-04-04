@@ -2047,5 +2047,9 @@
 	"goalFormEditDialogContent":"This form is mapped to user/(s) who are part of either ongoing goal cycle, submitted goal cycle or both. Updating the form will have impacts on users goals. Select carefully:",
 	"goalFormDailogCheckbox1":"Update form in ongoing goal cycle - existing goals for the users with this form in the ongoing cycle will be reset to the updated form and new goals will need to be set and approved again.",
 	"goalFormDailogCheckbox2":"Update form in submitted (not started) goal cycle - The new changes would reflect to the users mapped with this form in the submitted goal cycle, once their goal setting period begins.",
-	"goalFormDailogCheckbox3":"Update form only but do not impact users who are mapped this form ongoing or submitted cycles."
+	"goalFormDailogCheckbox3":"Update form only but do not impact users who are mapped this form ongoing or submitted cycles.",
+	"deletePerformanceCycleHeadingText":"Deleting Goal setting cycle?",
+	"deleteDraftGoalCycleText":"You will not be able to retrieve the data added in this cycle.",
+	"deleteOngoingGoalCycleText":"Will remove the entry, from the listing. All users that were added to this ongoing cycle, will now not see this assessment range date selector (if there were multiple goal settings cycles done) & if it was the first cycle, then these users will now see blank page like when no goals are set.",
+	"deleteCompleteGoalCycleText":"You will not be able to retrieve the data added in this cycle. However, goals set by the users will continue to show."
 }
