@@ -241,7 +241,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 				feedbackId: 0,
 				extendTimeframeStartDate: feedbackFormDetails?.timeframeStartDate,
 				extendTimeframeEndDate: feedbackFormDetails?.timeframeEndDate,
-				feedbackReasonId: reasonType?.performanceImprovementPlanReasonId,
+				feedbackReasonId: reasonType?.feedbackReasonId,
 				createdBy: userDetail.employeeId,
 			});
 		}
@@ -252,7 +252,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 					? timeFrameResponse?.map((rec: any) => {
 							const item = { ...rec };
 							if (item?.feedbackTimeframeId === Enums.ZERO) {
-								item.feedbackReasonId = reasonType?.performanceImprovementPlanReasonId;
+								item.feedbackReasonId = reasonType?.feedbackReasonId;
 							}
 							return item;
 					  })
@@ -578,7 +578,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																					<ListItem
 																						component='div'
 																						className={
-																							getSelectedReasonLabelName() === item?.performanceImprovementPlanReasonId
+																							getSelectedReasonLabelName() === item?.feedbackReasonId
 																								? 'active'
 																								: ''
 																						}
