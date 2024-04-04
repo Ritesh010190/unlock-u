@@ -19,7 +19,7 @@ export default function CheckBoxAlertDialog(props) {
 	const [checkBoxData, setCheckBoxData] = useState({});
 	const { t } = useTranslation();
 	const getButtonText = (type) => {
-		return type === 1 ? t('noLabel') : t('yesLabel');
+		return type === 1 ? t('cancelBtn') : t('proceedToEdit');
 	};
 
 	const Transition = React.forwardRef(function Transition(props, ref) {
@@ -28,7 +28,7 @@ export default function CheckBoxAlertDialog(props) {
 
 	return (
 		<Dialog
-			className={`left-align-dialog`}
+			className={`left-align-dialog goal-form-edit-dialog`}
 			open={modalOpen}
 			keepMounted
 			transitionDuration={DrawerTransitionSetting}

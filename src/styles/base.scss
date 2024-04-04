@@ -878,6 +878,12 @@ body {
 			@include justify-content(flex-end);
 		}
 	}
+	&.goal-form-edit-dialog {
+		.MuiDialog-paper {
+			min-width: 532px;
+			max-width: 532px;
+		}
+	}
 }
 
 // /*Search Contributor Popup css*/
