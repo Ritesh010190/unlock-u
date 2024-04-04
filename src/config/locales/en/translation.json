@@ -2043,5 +2043,8 @@
 	"setLetterGenLabel": "Allow organisation to set letter generation permission",
 	"lgSettingSubHead": "Setting based on which a user can add letter generation permission",
 	"visibiltyLGSettingLabel": "Visibility of the Letter Generation",
-	"submittedDate":"Submitted date"
+	"submittedDate":"Submitted date",
+	"goalDeleteForm":"Some users are mapped to this Goal form. Here is a list of users DOWNLOAD LINK. You can either update their mapping first from user management page or if you choose delete this form first then, the role mapping of these users will be reset to blank. To confirm, please enter Delete!",
+	"goalDraftDelete":"Are you sure you want to delete this goal form"
+
 }
