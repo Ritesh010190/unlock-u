@@ -156,7 +156,6 @@ export const LaunchTemplate = (props: any) => {
 	}, [formDetails]);
 
 	useEffect(() => {
-		console.log(openLaunchForm.details.isReciver, openLaunchForm.details);
 		if (openLaunchForm && openLaunchForm?.open && openLaunchForm?.details) {
 			const { notesDetails, tasksDetails, isTaskAddUpdated } = openLaunchForm?.details || {};
 			const { myNotes, otherNotes } = notesDetails || {};
@@ -306,7 +305,6 @@ export const LaunchTemplate = (props: any) => {
 			});
 			isValid = false;
 		}
-		console.log(formDetails);
 		if (isValid) {
 			handleSaveLaunchEditRequestAPICall(event, formDetails);
 		}

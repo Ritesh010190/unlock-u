@@ -698,6 +698,10 @@
 			@include align-items(center);
 			.alert-text {
 				@include align-items(flex-start);
+				svg {
+					width: 14px;
+					height: 14px;
+				}
 			}
 			.days-remaining {
 				margin-right: 40px;
