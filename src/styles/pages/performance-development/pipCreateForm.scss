@@ -277,9 +277,9 @@
 				}
 				#date-range-inputfield {
 					width: 355px;
-					padding: 10px 15px;
+					padding: 4px 10px;
 					font-size: $font-size-h5;
-					line-height: $line-height4;
+					line-height: $line-height2;
 					border: 1.4px solid rgba($color-input-field, 0.5);
 					@include border-radius(6px);
 					font-family: $font-family-lato;
@@ -668,6 +668,8 @@
 			.alert-icon {
 				@include flex;
 				svg {
+					width: 14px;
+					height: 14px;
 					path {
 						fill: $color-white;
 					}

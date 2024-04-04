@@ -19,8 +19,11 @@ import { AvatarGroup } from '@material-ui/lab';
 import { getFullName, getMonthDateYear } from '../../../../../../config/utils';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
 import { useDispatch, useSelector } from 'react-redux';
-import { goalCycleList, setHighlightGoalCycleId } from '../../../../../../action/adminSettings';
+import { goalCycleList, deleteGoalCycle, setHighlightGoalCycleId } from '../../../../../../action/adminSettings';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
+import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
+import { EnumPerformanceGoalCycleStatus, Enums } from '../../../../../../config/enums';
+import { useSnackbar } from 'notistack';
 
 export const GoalCyclesList: React.FC<any> = (props: any) => {
 	const {
@@ -34,10 +37,12 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 
 	const [goalCycleListData, setGoalCycleListData] = useState<any>(null);
 	const [sortingData, setSortingData] = useState<any>({ column: 'createdOn', order: 'desc' });
 	const { highlightGoalCycleId } = useSelector((state: any) => state?.adminSettingReducer);
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
 		getGoalCycleList({
@@ -114,13 +119,17 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 		e.stopPropagation();
 		if (record && record.performanceGoalCycleId) {
 			if (type === 'Delete') {
-				// setModalProps({
-				// 	open: true,
-				// 	message: t('deleteConfirmationForAlignment', {
-				// 		type: 'assessment rating form',
-				// 	}),
-				// 	details: record,
-				// });
+				setModalProps({
+					open: true,
+					message:
+						record.status === EnumPerformanceGoalCycleStatus.Draft ||
+						record.status === EnumPerformanceGoalCycleStatus.Submitted
+							? t('deleteDraftGoalCycleText')
+							: record.status === EnumPerformanceGoalCycleStatus.Published
+							? t('deleteOngoingGoalCycleText')
+							: t('deleteCompleteGoalCycleText'),
+					details: record,
+				});
 			} else if (type === 'Clone') {
 				//handleGoalCycleAction({ ...record, name: 'Cloned ' + record?.name }, true, type);
 			} else if (type === 'Edit') {
@@ -128,6 +137,51 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 			}
 		}
 	};
+	const handleCloseModal = async (e: any, type: any) => {
+		//e.preventDefault();
+		if (type === 1) {
+			handleDeletePerformanceCycle();
+		} else {
+			setModalProps({ open: false, message: '', details: '' });
+		}
+	};
+	const handleDeletePerformanceCycle = async () => {
+		if (modalProps.details && modalProps.details.performanceGoalCycleId) {
+			setLoader(true);
+			const queryParams = `performanceGoalCycleId=${modalProps.details.performanceGoalCycleId}`;
+			setModalProps({ open: false, message: '', details: '' });
+			const response: any = await dispatch(deleteGoalCycle(queryParams));
+			if (response) {
+				if (response && response?.data && response.data.status === 200) {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'cycle deleted successfully', {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+					getGoalCycleList({
+						finder: goalCycleSearchTextArray,
+						pageIndex: pageIndex,
+						sortingText: sortingData.column,
+						order: sortingData.order,
+						pageSize: pageSize,
+					});
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while deleting assessment form', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				setLoader(false);
+			}
+		}
+	};
+
 	return (
 		<>
 			<Box className='goal-cycles-listing'>
@@ -294,6 +348,18 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 						noDataImgWidth={'516'}
 						noImg={NoDataImg}
 						{...props}
+					/>
+				)}
+
+				{modalProps && modalProps.open && (
+					<DialogComponent
+						module='confirmation'
+						modalOpen={modalProps.open}
+						handleCloseModal={(e: any) => handleCloseModal(e, 2)}
+						matchString={Enums.DELETE_TEXT}
+						handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
+						headingText={t('deletePerformanceCycleHeadingText')}
+						subHeading={modalProps.message}
 					/>
 				)}
 			</Box>

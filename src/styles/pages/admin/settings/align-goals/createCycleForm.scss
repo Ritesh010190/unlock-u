@@ -344,9 +344,6 @@
 		@include justify-content(space-between);
 		@include align-items(center);
 		margin-bottom: 20px;
-		.MuiTypography-h6 {
-			text-transform: uppercase;
-		}
 	}
 	.assigned-users-listing {
 		.okr-list-panel-head,

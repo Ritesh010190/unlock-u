@@ -1887,7 +1887,8 @@
 	"attachedFiles":"Attached files",
 	"PipListDateRangeText":"View plans where timeline falls in the selected date range",
 	"FeedbackListDateRangeText":"View feedbacks created in the selected date range.",
-	"noRecordPip":"No records match the selected criteria. You may want to try any other criteria to view data.",
+	"noRecordPip":"No records match the selected criteria.",
+	"noRecordPipText":"You may want to try any other criteria to view data.",
 	"pipNoTitleAdded": "(No title added)",
 	"pipNoTimeframeSet":"(No timeline set)",
 	"areaOfConcern":"Areas of concern",
@@ -2025,6 +2026,7 @@
 	"byGoalForm":"By goal form",
 	"byDateOfJoining":"By date of joining",
 	"addedUsers":"Users Added to Assign",
+	"addedUsersNotes":"Directly click assign to add all these users to this cycle. Before assigning, you can also select using check box and delete records, if needed.",
 	"goalForm":"Goal form",
 	"doj":"DOJ",
 	"noLinkMentioned":"No Link Mentioned",
@@ -2040,5 +2042,10 @@
 	"clickPlusIconToAddForms":"Click on the + icon to start adding forms.",
 	"setLetterGenLabel": "Allow organisation to set letter generation permission",
 	"lgSettingSubHead": "Setting based on which a user can add letter generation permission",
-	"visibiltyLGSettingLabel": "Visibility of the Letter Generation"
+	"visibiltyLGSettingLabel": "Visibility of the Letter Generation",
+	"submittedDate":"Submitted date",
+	"deletePerformanceCycleHeadingText":"Deleting Goal setting cycle?",
+	"deleteDraftGoalCycleText":"You will not be able to retrieve the data added in this cycle.",
+	"deleteOngoingGoalCycleText":"Will remove the entry, from the listing. All users that were added to this ongoing cycle, will now not see this assessment range date selector (if there were multiple goal settings cycles done) & if it was the first cycle, then these users will now see blank page like when no goals are set.",
+	"deleteCompleteGoalCycleText":"You will not be able to retrieve the data added in this cycle. However, goals set by the users will continue to show."
 }

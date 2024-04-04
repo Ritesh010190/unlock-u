@@ -25,6 +25,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		setLoader,
 		goalCycleAssignedUserError,
 		setGoalCycleAssignedUserError,
+		goalCycleData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -204,7 +205,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 			setSelectedEndDate(null);
 		}
 		if (type === 3) {
-			setSelectedUsersOptions([]);
+			setSelectedUsersOptions(goalCycleData?.assignedUsersHistory || []);
 		}
 	};
 
@@ -385,7 +386,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 								<AlertInfoIcon />
 								{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
 							</Typography>
-							<p>{t('erroredRecordsNote')}</p>
+							<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
 						</Box>
 						<OKRButton
 							className='btn-circle-white download-btn'
