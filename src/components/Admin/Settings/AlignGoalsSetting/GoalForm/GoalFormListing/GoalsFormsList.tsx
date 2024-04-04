@@ -279,7 +279,11 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 					const userFullName = getFullName(record?.updatedByDetails);
 
 					return (
-						<Box className={'goal-forms-list-content'}>
+						<Box
+									className={`goal-forms-list-content ${
+										highlightRecordId === record?.ratingFormId ? 'heighlight-row' : ''
+									}`}
+								>
 							<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 								<ListItem className='goal-forms-col1'>
 									{record?.name && record?.name.length > 35 ? (
