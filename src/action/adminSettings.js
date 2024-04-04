@@ -33,6 +33,7 @@ import {
 	goalCycleDetailsAPI,
 	addGoalCycleAPI,
 	updateGoalCycleAPI,
+	deleteGoalCycleAPI,
 	assignUserSearchByNameAPI,
 	validateManualAssignedUserAPI,
 	getPerformanceGoalTabCountAPI,
@@ -344,6 +345,11 @@ export const addGoalCycle = (data) => {
 export const updateGoalCycle = (data) => {
 	return () => {
 		return updateGoalCycleAPI(data);
+	};
+};
+export const deleteGoalCycle = (data) => {
+	return () => {
+		return deleteGoalCycleAPI(data);
 	};
 };
 export const assignUserSearchByName = (data) => {

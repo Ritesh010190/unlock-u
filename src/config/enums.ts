@@ -147,3 +147,10 @@ export enum EnumEmailModule {
 	PIP = 1,
 	Feedback = 2,
 }
+
+export enum EnumPerformanceGoalCycleStatus {
+	Draft = 1,
+	Submitted,
+	Published,
+	Completed,
+}
