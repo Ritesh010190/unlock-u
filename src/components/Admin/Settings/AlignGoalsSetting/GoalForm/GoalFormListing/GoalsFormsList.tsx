@@ -192,9 +192,9 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						<ListItem className='goal-forms-col2'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'isPublish')}
+								onClick={(e) => sortUserList(e, 'status')}
 								className={
-									sortingData.column === 'isPublish' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
+									sortingData.column === 'status' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>
@@ -207,9 +207,9 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						<ListItem className='goal-forms-col3'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'totalSectionsCount')}
+								onClick={(e) => sortUserList(e, 'totalCategoryCount')}
 								className={
-									sortingData.column === 'totalSectionsCount'
+									sortingData.column === 'totalCategoryCount'
 										? `sort-title ${sortAssessmentListOrder}`
 										: 'sort-title asc'
 								}
@@ -224,9 +224,9 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						<ListItem className='goal-forms-col4'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'totalQuestionsCount')}
+								onClick={(e) => sortUserList(e, 'totalGoalCount')}
 								className={
-									sortingData.column === 'totalQuestionsCount'
+									sortingData.column === 'totalGoalCount'
 										? `sort-title ${sortAssessmentListOrder}`
 										: 'sort-title asc'
 								}
@@ -279,11 +279,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 					const userFullName = getFullName(record?.updatedByDetails);
 
 					return (
-						<Box
-									className={`goal-forms-list-content ${
-										highlightRecordId === record?.ratingFormId ? 'heighlight-row' : ''
-									}`}
-								>
+						<Box className={'goal-forms-list-content'}>
 							<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 								<ListItem className='goal-forms-col1'>
 									{record?.name && record?.name.length > 35 ? (
