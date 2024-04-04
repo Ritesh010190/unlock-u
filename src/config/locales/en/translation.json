@@ -2045,7 +2045,7 @@
 	"visibiltyLGSettingLabel": "Visibility of the Letter Generation",
 	"submittedDate":"Submitted date",
 	"goalFormEditDialogContent":"This form is mapped to user/(s) who are part of either ongoing goal cycle, submitted goal cycle or both. Updating the form will have impacts on users goals. Select carefully:",
-	"goalFormDailogCheckbox1":"Update form in ongoing Goal cycle - Existing goals for the users with this form in the ongoing cycle will be reset to the updated form and new goals will need to be set and approved again.",
-	"goalFormDailogCheckbox2":"Update form in submitted (not started) Goal cycle - The new changes would reflect to the users mapped with this form in the submitted goal cycle, once their goal setting period begins.",
+	"goalFormDailogCheckbox1":"Update form in ongoing goal cycle - existing goals for the users with this form in the ongoing cycle will be reset to the updated form and new goals will need to be set and approved again.",
+	"goalFormDailogCheckbox2":"Update form in submitted (not started) goal cycle - The new changes would reflect to the users mapped with this form in the submitted goal cycle, once their goal setting period begins.",
 	"goalFormDailogCheckbox3":"Update form only but do not impact users who are mapped this form ongoing or submitted cycles."
 }
