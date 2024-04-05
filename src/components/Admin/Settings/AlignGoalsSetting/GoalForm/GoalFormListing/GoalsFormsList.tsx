@@ -20,6 +20,7 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
+import CheckBoxAlertDialog from '../../../../../Common/CheckBoxDialog';
 
 export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const {
@@ -45,6 +46,17 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [sortingData, setSortingData] = useState<any>({ column: 'createdOn', order: 'desc' });
 
+	const [checkBoxListData, setCheckBoxListData] = useState<any[]>([
+		{ id: 1, name: t('goalFormDailogCheckbox1') },
+		{ id: 2, name: t('goalFormDailogCheckbox2') },
+		{ id: 3, name: t('goalFormDailogCheckbox3'), onlyAllowed: true },
+	]);
+
+	const [goalSubmitPopup, setGoalSubmitPopup] = useState<any>({
+		open: false,
+		message: '',
+		data: {},
+	});
 	useEffect(() => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -126,11 +138,38 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 			} else if (type === 'Clone') {
 				handleGoalFormAction({ ...record, name: 'Cloned ' + record?.name }, true, type);
 			} else if (type === 'Edit') {
-				handleGoalFormAction(record, true, type);
+				if (record.status === 1) {
+					handleGoalFormAction(record, true, type);
+				} else {
+					setGoalSubmitPopup({
+						open: true,
+						message: t('goalFormEditDialogContent'),
+						data: { record, actionType: true, type },
+					});
+				}
 			} else if (type === 'View') {
 				// handleGoalFormAction({}, true, type);
 			}
 		}
+	};
+
+	const handleGoalSubmitPopup = (e: any, type: any, data: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			let formData = {...goalSubmitPopup.data.record};
+			if(data[1] === true) {
+				formData.formMappedWithGoalCycleStatusSubmitted = true;
+			}
+			if(data[2] === true) {
+				formData.formMappedWithGoalCycleStatusOngoing = true;
+			}
+			handleGoalFormAction(
+				{ ...formData },
+				goalSubmitPopup.data.actionType,
+				goalSubmitPopup.data.type
+			);
+		}
+		setGoalSubmitPopup({ open: false, message: '', data: {} });
 	};
 
 	const callDeleteRatingFormAPI = async () => {
@@ -380,6 +419,17 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 					handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
 					headingText={t('deleteAssessmentForm')}
 					subHeading={t('deleteAssessmentFormSubHead')}
+				/>
+			)}
+
+			{goalSubmitPopup && goalSubmitPopup.open && (
+				<CheckBoxAlertDialog
+					module='goalCycleCreate'
+					isCancel={false}
+					message={goalSubmitPopup?.message || ''}
+					handleCloseModal={handleGoalSubmitPopup}
+					modalOpen={goalSubmitPopup.open}
+					checkBoxListData={checkBoxListData}
 				/>
 			)}
 		</Box>
