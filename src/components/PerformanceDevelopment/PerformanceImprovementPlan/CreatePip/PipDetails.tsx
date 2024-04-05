@@ -105,7 +105,7 @@ export const PipDetails = (props: any) => {
 
 	useEffect(() => {
 		if (isExtendTimeFrameClicked) {
-			scrollTo('pip_time_frame_container');
+			scrollTo('pip_title_container');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isExtendTimeFrameClicked]);
@@ -186,9 +186,11 @@ export const PipDetails = (props: any) => {
 		// finder: any,
 		// pageIndex: any,
 		// pageSize: any,
-		allReviewersListValue: any
+		allReviewersListValue: any,
+		allowBlankSearch = false
+
 	) => {
-		if (value.length >= 3) {
+		if (value.length >= 3 || allowBlankSearch) {
 			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
 			const resp: any = await dispatch(getPIPNomineeSearch(requestParam));
 			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
@@ -375,6 +377,9 @@ export const PipDetails = (props: any) => {
 								selectClassName={'select-search-dropdown select-search-icon pip-search-field '}
 								selectClassNamePrefix={'react-select'}
 								error={Boolean(pipFormDetails?.nomineeError)}
+								onInputFocus={() => {
+									searchReportingTo('', allReviewersList, true);
+								}}
 								helperText={
 									Boolean(pipFormDetails?.nomineeError) && (
 										<Fragment>

@@ -131,7 +131,7 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 							id='pipTitlePrefilledText'
 							name='pipTitlePrefilledText'
 							inputProps={{ maxLength: 50 }}
-							className='resolution-text-field'
+							className='resolution-text-field helperText-bottom'
 							value={performancePlanSettingDetails?.pipTitlePrefilledText || ''}
 							placeholder={t('addDefaultPIPTitleWatermarkText')}
 							onChange={handlePipTitlePrefilledTextChange}

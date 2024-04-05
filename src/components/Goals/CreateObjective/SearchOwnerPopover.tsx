@@ -34,9 +34,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 				<Typography variant='h2' component='h2'>
 					{t('CommonOOPS')}
 				</Typography>
-				<Typography variant='h3' component='h3'>
-					{t('globalSearchNoRecord')}
-				</Typography>
+				<Typography>{t('globalSearchNoRecord')}</Typography>
 				<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 			</Box>
 		);

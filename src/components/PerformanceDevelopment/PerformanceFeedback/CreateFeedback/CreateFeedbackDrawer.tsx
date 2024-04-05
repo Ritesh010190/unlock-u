@@ -325,6 +325,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 												isEndOfMonthVisible={false}
 												numberOfCalendars={isCreateTimeframe ? Enums.ONE : Enums.TWO}
 												selectionType={isCreateTimeframe ? 'single' : 'range'}
+												calendarTitle={isCreateTimeframe ? t('singleDateStartDateTitle') : t('dateRangeTitle')}
 												selectedDateRange={
 													isCreateTimeframe ? selectedDateRange?.start || null : selectedDateRange || null
 												}

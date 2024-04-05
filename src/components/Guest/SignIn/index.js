@@ -392,9 +392,10 @@ export default function Login(props) {
 	};
 
 	if (auth.isAuthenticated && !getLocalStorageItem('isAuthenticated')) {
-		setLocalStorageItem('authEmailId', auth.user?.profile.email);
 		setLocalStorageItem('authName', auth.user?.profile.name);
-		authenticatedTenantAPI(auth.user?.profile.email);
+		const emailId = auth.user?.profile?.email || auth.user?.profile?.unique_name || auth.user?.profile?.upn;
+		setLocalStorageItem('authEmailId', emailId);
+		authenticatedTenantAPI(emailId);
 	}
 	if (isInActiveDomain) {
 		return (

@@ -162,9 +162,7 @@ const GlobalSearch = (props) => {
 					<Typography variant='h2' component='h2'>
 						{t('CommonOOPS')}
 					</Typography>
-					<Typography variant='h6' className='no-sentence-case'>
-						{t('globalSearchNoRecord')}
-					</Typography>
+					<Typography>{t('globalSearchNoRecord')}</Typography>
 
 					<Typography>{text}</Typography>
 					<AnimatedIcon
