@@ -320,7 +320,6 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 				goalFormListData?.records.map((record: any, index: number) => {
 					const creatureName = getFullName(record?.submittedByDetails);
 					const userFullName = getFullName(record?.updatedByDetails);
-
 					return (
 						<Box className={'goal-forms-list-content'}>
 							<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
