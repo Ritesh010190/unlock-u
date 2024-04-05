@@ -318,7 +318,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 			)}
 			{goalFormListData && goalFormListData?.records && goalFormListData?.records.length > 0 ? (
 				goalFormListData?.records.map((record: any, index: number) => {
-					const creatureName = getFullName(record?.createdByDetails);
+					const creatureName = getFullName(record?.submittedByDetails);
 					const userFullName = getFullName(record?.updatedByDetails);
 
 					return (
