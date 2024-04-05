@@ -69,7 +69,7 @@ export function MeetingDetailPdf(props) {
 								</View>
 							</View>
 							<View style={styles.meeting_link}>
-								<Text style={styles.meeting_title_text}>{t('meetingLinkLabel')}</Text>
+								<Text style={styles.meeting_title_text}>{t('meetingLink')}</Text>
 								<View style={styles.meeting_title_wrap}>
 									{data?.meetingLink ? (
 										<Text style={styles.meeting_link_content}>{data?.meetingLink}</Text>

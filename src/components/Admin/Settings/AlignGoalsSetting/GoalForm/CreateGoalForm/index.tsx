@@ -39,6 +39,7 @@ import {
 	setHighlightGoalFormId,
 } from '../../../../../../action/adminSettings';
 import { useSnackbar } from 'notistack';
+import CheckBoxAlertDialog from '../../../../../Common/CheckBoxDialog';
 
 export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const { setGoalFormOpen, setTabSelected, refObject, goalFormOpen } = props;
@@ -79,7 +80,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		//if (!(goalFormOpen && goalFormOpen.data && Object.keys(goalFormOpen.data).length > 0)) {
-		//	console.log('KKR');
+		//  console.log('KKR');
 		getResponseTypeList();
 		//}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -526,6 +527,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	};
 
 	const handleSave = (saveAsDraft = false) => {
+		handleSaveForm(saveAsDraft);
+	};
+	const handleSaveForm = (saveAsDraft = false) => {
 		let goalFormCopy = { ...goalFormData };
 		goalFormCopy.status = saveAsDraft ? 1 : 2;
 		if (validateForm(saveAsDraft)) {
@@ -591,8 +595,8 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				<Box className='full-rectangular-card create-goal-form-card'>
 					<Box className='add-goal-form-wrapper'>
 						{/* <Box className='add-goal-form-field-edit'>
-							<Typography variant='h4'>Bench Sales</Typography>
-						</Box> */}
+                            <Typography variant='h4'>Bench Sales</Typography>
+                        </Box> */}
 						<Box className='helperText-bottom add-goal-form-field'>
 							<TextField
 								className='add-goal-field'
@@ -617,9 +621,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 								}
 							/>
 							{/*<Box className='add-goal-form-actions'>
-								<OKRButton className='add-goal-cancel-btn' icon={<CancelIcon />} />
-								<OKRButton className='add-goal-save-btn' icon={<TickIcon />} />
-							</Box>*/}
+                                <OKRButton className='add-goal-cancel-btn' icon={<CancelIcon />} />
+                                <OKRButton className='add-goal-save-btn' icon={<TickIcon />} />
+                            </Box>*/}
 						</Box>
 					</Box>
 					<Box className='weightage-toggle-wrapper'>
@@ -705,21 +709,21 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				goalFormData?.performanceGoalFormCategoryRequest?.length ? (
 					<Fragment>
 						{/*<DragDropContext
-							onDragEnd={(result: any) => onDragEndCategory(result, goalFormData?.performanceGoalFormCategoryRequest)}
-						>
-							<Droppable droppableId='list'>
-								{(provided: any) => (
-									<div ref={provided.innerRef} className='' {...provided.droppableProps}>*/}
+                            onDragEnd={(result: any) => onDragEndCategory(result, goalFormData?.performanceGoalFormCategoryRequest)}
+                        >
+                            <Droppable droppableId='list'>
+                                {(provided: any) => (
+                                    <div ref={provided.innerRef} className='' {...provided.droppableProps}>*/}
 						{goalFormData.performanceGoalFormCategoryRequest.map((catItem: any, catIndex: number) => (
 							<>
 								{
 									/*<Draggable
-								key={`draggable_${catItem.sequence}_index_${catIndex}_section_`}
-								draggableId={`draggable_${catItem.sequence}_questionIndex_`}
-								index={catIndex}
-								isDragDisabled={false}
-							>
-								{(provided: any, snapshot: any) => (*/
+                                key={`draggable_${catItem.sequence}_index_${catIndex}_section_`}
+                                draggableId={`draggable_${catItem.sequence}_questionIndex_`}
+                                index={catIndex}
+                                isDragDisabled={false}
+                            >
+                                {(provided: any, snapshot: any) => (*/
 									<Fragment>
 										<Box
 											//ref={provided.innerRef}
@@ -730,10 +734,10 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 											id={`form_section_item_index_${catIndex}`}
 										>
 											{/*<Tooltip arrow title={t('dragDropLabel')}>
-												<span className='drag-icon'>
-													<DragIndicator />
-												</span>
-								</Tooltip>*/}
+                                                <span className='drag-icon'>
+                                                    <DragIndicator />
+                                                </span>
+                                </Tooltip>*/}
 											<Box
 												className={`full-rectangular-card create-cat-goal-list-row ${
 													catItem.isExpand ? 'expand-row' : ''
@@ -909,14 +913,14 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 										</Box>
 									</Fragment>
 									/*)}
-								</Draggable>*/
+                                </Draggable>*/
 								}
 							</>
 						))}
 						{/*</div>
-								</DragDropContext>)}
-							</Droppable>
-						</DragDropContext>*/}
+                                </DragDropContext>)}
+                            </Droppable>
+                        </DragDropContext>*/}
 					</Fragment>
 				) : (
 					<></>
