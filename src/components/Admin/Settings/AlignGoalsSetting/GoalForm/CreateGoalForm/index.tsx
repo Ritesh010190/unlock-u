@@ -5,6 +5,9 @@ import {
 	FormControlLabel,
 	FormLabel,
 	Link,
+	List,
+	ListItem,
+	ListItemText,
 	Switch,
 	TextField,
 	Tooltip,
@@ -24,7 +27,7 @@ import { OKRButton } from '../../../../../Common/OKRButton';
 import { CancelIcon } from '../../../../../../config/svg/Action';
 import { CreateGoalSettings } from './CreateGoalSettings';
 import { DragDropContext, Draggable, Droppable } from 'react-beautiful-dnd';
-import { DragIndicator } from '../../../../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DragIndicator } from '../../../../../../config/svg/CommonSvg';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import { CreateGoalSettingsWrapper } from './CreateGoalSettingsWrapper';
 import AlertDialog from '../../../../../Common/Dialog';
@@ -537,7 +540,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 	};
 	const saveForm = async (goalData: any) => {
-		setIsButtonDisabled(true)
+		setIsButtonDisabled(true);
 		let response: any = null;
 		if (goalData.performanceGoalFormId) {
 			response = await dispatch(putPerformanceGoalForm(goalData));
@@ -546,7 +549,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
-				setIsButtonDisabled(false)
+				setIsButtonDisabled(false);
 				const { messageList, isSuccess, entity } = response.data;
 				if (isSuccess) {
 					dispatch(setHighlightGoalFormId(entity));
@@ -590,6 +593,49 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 							</Typography>
 						</Box>
 						<Typography variant='h2'>{t('goalFormCreation')}</Typography>
+					</Box>
+					<Box className='goal-form-ticker'>
+						<AlertInfoIcon />
+						<Box>
+							<Box className='goal-form-ticker-content'>
+								<Typography>{t('goalFormTickerCase1Text1')}</Typography>
+								<List>
+									<ListItem>
+										<ListItemText primary={t('goalFormTickerCase1Text2')} />
+									</ListItem>
+								</List>
+							</Box>
+							<Box className='goal-form-ticker-content'>
+								<Typography>{t('goalFormTickerCase2Text1')}</Typography>
+								<List>
+									<ListItem>
+										<ListItemText primary={t('goalFormTickerCase2Text2')} />
+									</ListItem>
+								</List>
+							</Box>
+							<Box className='goal-form-ticker-content'>
+								<Typography>{t('goalFormTickerCase3Text1')}</Typography>
+								<List>
+									<ListItem>
+										<ListItemText primary={t('goalFormTickerCase3Text2')} />
+									</ListItem>
+									<ListItem>
+										<ListItemText primary={t('goalFormTickerCase3Text3')} />
+									</ListItem>
+								</List>
+							</Box>
+							<Box className='goal-form-ticker-content'>
+								<Typography>{t('goalFormTickerCase4Text1')}</Typography>
+								<List>
+									<ListItem>
+										<ListItemText primary={t('goalFormTickerCase4Text2')} />
+									</ListItem>
+									<ListItem>
+										<ListItemText primary={t('goalFormTickerCase4Text3')} />
+									</ListItem>
+								</List>
+							</Box>
+						</Box>
 					</Box>
 				</Box>
 				<Box className='full-rectangular-card create-goal-form-card'>
@@ -936,7 +982,6 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					<OKRButton
 						className='btn-primary'
 						id='save-btn'
-						
 						text={t('saveBtn')}
 						handleClick={() => handleSave(false)}
 						disabled={isButtonDisabled}

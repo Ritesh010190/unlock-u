@@ -690,7 +690,7 @@
 	"manageRolesAndUsers": "Manage System roles and Users",
 	"manageRolesAndMembers": "Manage System roles and Members",
 	"defaultRoleMessage": "This is a default System role and cannot be made inactive",
-	"PermissionsText": "Permissions",
+	"permissionsText": "Permissions",
 	"disabledRemovePermission": "Users cannot be removed from the default System role. Assign this user a different System role and the user would be removed from System role",
 	"activeMemberMsg": "There are active members in this System role, please assign those members a different System role before deactivating the System role.",
 	"noUsersLabel": "Create & Manage Users",
@@ -2053,5 +2053,15 @@
 	"deleteDraftGoalCycleText":"You will not be able to retrieve the data added in this cycle.",
 	"deleteOngoingGoalCycleText":"Will remove the entry, from the listing. All users that were added to this ongoing cycle, will now not see this assessment range date selector (if there were multiple goal settings cycles done) & if it was the first cycle, then these users will now see blank page like when no goals are set.",
 	"deleteCompleteGoalCycleText":"You will not be able to retrieve the data added in this cycle. However, goals set by the users will continue to show.",
-	"proceedToEdit":"Proceed to Edit"
+	"proceedToEdit":"Proceed to Edit",
+	"goalFormTickerCase1Text1":"Based on your selection, of updating form only in ongoing cycles, once you have saved the edits made to the form, below will be the impacts:",
+	"goalFormTickerCase1Text2":"Existing goals for the users with this form in the ongoing cycle will be reset to the updated form and new goals will need to be set and approved again.",
+	"goalFormTickerCase2Text1":"Based on your selection, of updating form only in submitted (not started) cycles, once you have saved the edits made to the form, below will be the impacts:",
+	"goalFormTickerCase2Text2":"The new changes would reflect to the users mapped with this form in the submitted goal cycle, once their goal setting period begins.",
+	"goalFormTickerCase3Text1":"Based on your selection, of updating form in ongoing & submitted (not started) cycles, once you have saved the edits made to the form, below will be the impacts:",
+	"goalFormTickerCase3Text2":"Existing goals for the users with this form in the ongoing cycle will be reset to the updated form and new goals will need to be set and approved again.",
+	"goalFormTickerCase3Text3":"The new changes would reflect to the users mapped with this form in the submitted goal cycle, once their goal setting period begins.",
+	"goalFormTickerCase4Text1":"Based on your selection, of not updating form in ongoing & submitted (not started) cycles, once you have saved the edits made to the form, below will be the impacts:",
+	"goalFormTickerCase4Text2":"Form will be updated for all mapped users but data of the users who are added to any ongoing or submitted cycles with this form mapped, will not be impacted.",
+	"goalFormTickerCase4Text3":"However, any new cycle created, will have add users will the updated forms mapped."
 }
