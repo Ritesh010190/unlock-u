@@ -6,6 +6,7 @@ import { DeleteIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import {
+	AddLinkIcon,
 	EditIcon,
 	EditTemplateIcon,
 	LinkIcon,
@@ -159,7 +160,7 @@ export const MeetingList = (props: any) => {
 								{item?.meetingLink ? (
 									<OKRButton
 										className='meeting-btn'
-										icon={<MeetingLinkIcon />}
+										icon={<AddLinkIcon />}
 										// handleClick={() => {
 										// 	window.open(item?.meetingLink, '_blank');
 										// }}

@@ -792,7 +792,7 @@ body {
 .default-dialog {
 	z-index: 99999 !important;
 	.MuiDialog-paper {
-		padding: 1.5em 1.25em 1.25em;
+		padding: 24px 20px 20px;
 		min-width: 432px;
 		max-width: 432px;
 		.MuiDialogContent-root {
@@ -838,6 +838,50 @@ body {
 					margin: 0;
 				}
 			}
+		}
+	}
+}
+.left-align-dialog {
+	z-index: 99999 !important;
+	.MuiDialog-paper {
+		padding: 24px 20px 20px;
+		min-width: 432px;
+		max-width: 432px;
+		.MuiDialogContent-root {
+			padding: 0;
+			max-width: 100%;
+			@include flex;
+			@include flex-direction(column);
+			@include animation(fade-in 1.8s);
+			svg {
+				margin-bottom: 20px;
+			}
+			p {
+				padding-bottom: 20px;
+				margin: 0;
+			}
+			.MuiFormControlLabel-root {
+				margin-left: 0;
+				margin-bottom: 10px;
+				@include align-items(flex-start);
+				svg {
+					margin: 0;
+				}
+				.MuiCheckbox-root {
+					margin-top: -5px;
+				}
+			}
+		}
+		.MuiDialogActions-root {
+			padding: 0;
+			@include animation(fade-in 2.1s);
+			@include justify-content(flex-end);
+		}
+	}
+	&.goal-form-edit-dialog {
+		.MuiDialog-paper {
+			min-width: 532px;
+			max-width: 532px;
 		}
 	}
 }
