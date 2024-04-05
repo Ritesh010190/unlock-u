@@ -2044,6 +2044,9 @@
 	"lgSettingSubHead": "Setting based on which a user can add letter generation permission",
 	"visibiltyLGSettingLabel": "Visibility of the Letter Generation",
 	"submittedDate":"Submitted date",
+	"goalDeleteForm":"Some users are mapped to this Goal form. Here is a list of users DOWNLOAD LINK. You can either update their mapping first from user management page or if you choose delete this form first then, the role mapping of these users will be reset to blank. To confirm, please enter Delete!",
+	"goalDraftDelete":"Are you sure you want to delete this goal form",
+
 	"deletePerformanceCycleHeadingText":"Deleting Goal setting cycle?",
 	"deleteDraftGoalCycleText":"You will not be able to retrieve the data added in this cycle.",
 	"deleteOngoingGoalCycleText":"Will remove the entry, from the listing. All users that were added to this ongoing cycle, will now not see this assessment range date selector (if there were multiple goal settings cycles done) & if it was the first cycle, then these users will now see blank page like when no goals are set.",

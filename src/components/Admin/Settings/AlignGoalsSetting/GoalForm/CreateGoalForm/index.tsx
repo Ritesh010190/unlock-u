@@ -47,6 +47,8 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [isButtonDisabled, setIsButtonDisabled] = useState<boolean>(false);
+
 	const defaultGoalFormData: any = {
 		name: '',
 		isCategoryWeightage: true,
@@ -531,6 +533,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 	};
 	const saveForm = async (goalData: any) => {
+		setIsButtonDisabled(true)
 		let response: any = null;
 		if (goalData.performanceGoalFormId) {
 			response = await dispatch(putPerformanceGoalForm(goalData));
@@ -539,6 +542,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
+				setIsButtonDisabled(false)
 				const { messageList, isSuccess, entity } = response.data;
 				if (isSuccess) {
 					dispatch(setHighlightGoalFormId(entity));
@@ -923,8 +927,16 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						id='save-as-draft'
 						text={t('saveAsDraft')}
 						handleClick={() => handleSave(true)}
+						disabled={isButtonDisabled}
 					/>
-					<OKRButton className='btn-primary' id='save-btn' text={t('saveBtn')} handleClick={() => handleSave(false)} />
+					<OKRButton
+						className='btn-primary'
+						id='save-btn'
+						
+						text={t('saveBtn')}
+						handleClick={() => handleSave(false)}
+						disabled={isButtonDisabled}
+					/>
 				</Box>
 				{openDeleteDialog && openDeleteDialog?.open && (
 					<AlertDialog
