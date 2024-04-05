@@ -48,6 +48,8 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [isButtonDisabled, setIsButtonDisabled] = useState<boolean>(false);
+
 	const defaultGoalFormData: any = {
 		name: '',
 		isCategoryWeightage: true,
@@ -75,17 +77,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const [goalFormData, setGoalFormData] = useState<any>(defaultGoalFormData);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, message: '', details: null, type: '' });
 	const [responseTypeList, setResponseTypeList] = useState<any[]>([]);
-	const [checkBoxListData, setCheckBoxListData] = useState<any[]>([
-		{ id: 1, name: 'Checkbox 1' },
-		{ id: 2, name: 'Checkbox 2' },
-		{ id: 3, name: 'Checkbox 3' },
-	]);
 
-	const [goalSubmitPopup, setGoalSubmitPopup] = useState<any>({
-		open: false,
-		message: '',
-		data: {},
-	});
 	useEffect(() => {
 		//if (!(goalFormOpen && goalFormOpen.data && Object.keys(goalFormOpen.data).length > 0)) {
 		//  console.log('KKR');
@@ -535,15 +527,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	};
 
 	const handleSave = (saveAsDraft = false) => {
-		if (!saveAsDraft) {
-			setGoalSubmitPopup({
-				open: true,
-				message: t('goalFormEditDialogContent'),
-				data: {},
-			});
-		} else {
-			handleSaveForm(saveAsDraft);
-		}
+		handleSaveForm(saveAsDraft);
 	};
 	const handleSaveForm = (saveAsDraft = false) => {
 		let goalFormCopy = { ...goalFormData };
@@ -553,6 +537,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 	};
 	const saveForm = async (goalData: any) => {
+		setIsButtonDisabled(true)
 		let response: any = null;
 		if (goalData.performanceGoalFormId) {
 			response = await dispatch(putPerformanceGoalForm(goalData));
@@ -561,6 +546,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
+				setIsButtonDisabled(false)
 				const { messageList, isSuccess, entity } = response.data;
 				if (isSuccess) {
 					dispatch(setHighlightGoalFormId(entity));
@@ -590,14 +576,6 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				});
 			}
 		}
-	};
-	const handleGoalSubmitPopup = (e: any, type: any, data: any) => {
-		e.preventDefault();
-		if (type === 2) {
-			console.log(data);
-			//handleSaveForm(false);
-		}
-		setGoalSubmitPopup({ open: false, message: '', data: {} });
 	};
 	return (
 		<>
@@ -953,8 +931,16 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						id='save-as-draft'
 						text={t('saveAsDraft')}
 						handleClick={() => handleSave(true)}
+						disabled={isButtonDisabled}
 					/>
-					<OKRButton className='btn-primary' id='save-btn' text={t('saveBtn')} handleClick={() => handleSave(false)} />
+					<OKRButton
+						className='btn-primary'
+						id='save-btn'
+						
+						text={t('saveBtn')}
+						handleClick={() => handleSave(false)}
+						disabled={isButtonDisabled}
+					/>
 				</Box>
 				{openDeleteDialog && openDeleteDialog?.open && (
 					<AlertDialog
@@ -962,16 +948,6 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						message={openDeleteDialog?.message || t('deleteRatingScale')}
 						handleCloseModal={handleDialogDeleteClick}
 						modalOpen={openDeleteDialog?.open}
-					/>
-				)}
-				{goalSubmitPopup && goalSubmitPopup.open && (
-					<CheckBoxAlertDialog
-						module='goalCycleCreate'
-						isCancel={false}
-						message={goalSubmitPopup?.message || ''}
-						handleCloseModal={handleGoalSubmitPopup}
-						modalOpen={goalSubmitPopup.open}
-						//checkBoxListData={checkBoxListData}
 					/>
 				)}
 			</Box>

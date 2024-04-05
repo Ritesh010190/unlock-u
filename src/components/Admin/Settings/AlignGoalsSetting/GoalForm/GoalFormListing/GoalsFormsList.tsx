@@ -9,6 +9,7 @@ import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
 // import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+	deleteGoalForm,
 	goalFormList,
 	ratingFormDelete,
 	setHighlightGoalFormId,
@@ -20,6 +21,7 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
+import CheckBoxAlertDialog from '../../../../../Common/CheckBoxDialog';
 
 export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const {
@@ -45,6 +47,17 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [sortingData, setSortingData] = useState<any>({ column: 'createdOn', order: 'desc' });
 
+	const [checkBoxListData, setCheckBoxListData] = useState<any[]>([
+		{ id: 1, name: t('goalFormDailogCheckbox1') },
+		{ id: 2, name: t('goalFormDailogCheckbox2') },
+		{ id: 3, name: t('goalFormDailogCheckbox3'), onlyAllowed: true },
+	]);
+
+	const [goalSubmitPopup, setGoalSubmitPopup] = useState<any>({
+		open: false,
+		message: '',
+		data: {},
+	});
 	useEffect(() => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -69,7 +82,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	}, [goalFormListData, highlightRecordId]);
 
 	const getGoalFormListDetails = async (requestPayload: any) => {
-		//setLoader(true);
+		setLoader(true);
 		const response: any = await dispatch(goalFormList(requestPayload));
 		if (response) {
 			if (response && response.data && response.data.status === 200) {
@@ -81,12 +94,12 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 				delete responseData.records;
 				dispatch(setPaginationData(responseData));
 				//setTotalAssessmentListUser(entity && entity.totalRecords);
-				//setLoader(false);
+				setLoader(false);
 			} else {
-				//setLoader(false);
+				setLoader(false);
 			}
 		}
-		//setLoader(false);
+		setLoader(false);
 	};
 	const sortUserList = (e: any, column: any) => {
 		let newSortOrder = 'desc';
@@ -106,7 +119,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const handleCloseModal = async (e: any, type: any) => {
 		//e.preventDefault();
 		if (type === 1) {
-			callDeleteRatingFormAPI();
+			callDeleteGoalFormAPI();
 		} else {
 			setModalProps({ open: false, message: '', details: '' });
 		}
@@ -118,49 +131,79 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 			if (type === 'Delete') {
 				setModalProps({
 					open: true,
-					message: t('deleteConfirmationForAlignment', {
-						type: 'assessment rating form',
-					}),
+					message: record.status === 1 ? t('goalDraftDelete') : t('goalDeleteForm'),
 					details: record,
 				});
 			} else if (type === 'Clone') {
 				handleGoalFormAction({ ...record, name: 'Cloned ' + record?.name }, true, type);
 			} else if (type === 'Edit') {
-				handleGoalFormAction(record, true, type);
+				if (record.status === 1) {
+					handleGoalFormAction(record, true, type);
+				} else {
+					setGoalSubmitPopup({
+						open: true,
+						message: t('goalFormEditDialogContent'),
+						data: { record, actionType: true, type },
+					});
+				}
 			} else if (type === 'View') {
 				// handleGoalFormAction({}, true, type);
 			}
 		}
 	};
 
-	const callDeleteRatingFormAPI = async () => {
-		if (modalProps.details && modalProps.details.ratingFormId) {
+	const handleGoalSubmitPopup = (e: any, type: any, data: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			let formData = {...goalSubmitPopup.data.record};
+			if(data[1] === true) {
+				formData.formMappedWithGoalCycleStatusSubmitted = true;
+			}
+			if(data[2] === true) {
+				formData.formMappedWithGoalCycleStatusOngoing = true;
+			}
+			if(data[3] === true) {
+				formData.formMappedWithGoalCycleStatusSubmitted = true;
+				formData.formMappedWithGoalCycleStatusOngoing = true;
+			}
+			handleGoalFormAction(
+				{ ...formData },
+				goalSubmitPopup.data.actionType,
+				goalSubmitPopup.data.type
+			);
+		}
+		setGoalSubmitPopup({ open: false, message: '', data: {} });
+	};
+
+	
+	const callDeleteGoalFormAPI = async () => {
+		if (modalProps.details && modalProps.details.performanceGoalFormId) {
 			setLoader(true);
-			const queryParams = `ratingFormId=${modalProps.details.ratingFormId}`;
+			const queryParams = `performanceGoalFormId=${modalProps.details.performanceGoalFormId}`;
 			setModalProps({ open: false, message: '', details: '' });
-			const response: any = await dispatch(ratingFormDelete(queryParams));
+			const response: any = await dispatch(deleteGoalForm(queryParams));
 			if (response) {
 				if (response && response?.data && response.data.status === 200) {
 					const { messageList } = response.data;
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || 'Rating form deleted successfully', {
+					enqueueSnackbar(messages || 'Goal form deleted successfully', {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
-					getRatingFormListDetails({
-						publishType: publishType || 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
-						finder: searchAssessmentListTextArray,
-						pageIndex: 1,
+					setLoader(false);
+					getGoalFormListDetails({
+						finder: goalCycleSearchTextArray,
+						pageIndex: pageIndex,
 						sortingText: sortingData.column,
-						order: sortAssessmentListOrder,
-						pageSize: assessmentListPageSize,
+						order: sortingData.order,
+						pageSize: pageSize,
 					});
 				} else {
 					const { messageList } = response.data;
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || 'Error occurred while deleting assessment form', {
+					enqueueSnackbar(messages || 'Error occurred while deleting goal form', {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
@@ -192,9 +235,9 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						<ListItem className='goal-forms-col2'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'isPublish')}
+								onClick={(e) => sortUserList(e, 'status')}
 								className={
-									sortingData.column === 'isPublish' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
+									sortingData.column === 'status' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>
@@ -207,9 +250,9 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						<ListItem className='goal-forms-col3'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'totalSectionsCount')}
+								onClick={(e) => sortUserList(e, 'totalCategoryCount')}
 								className={
-									sortingData.column === 'totalSectionsCount'
+									sortingData.column === 'totalCategoryCount'
 										? `sort-title ${sortAssessmentListOrder}`
 										: 'sort-title asc'
 								}
@@ -224,9 +267,9 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						<ListItem className='goal-forms-col4'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'totalQuestionsCount')}
+								onClick={(e) => sortUserList(e, 'totalGoalCount')}
 								className={
-									sortingData.column === 'totalQuestionsCount'
+									sortingData.column === 'totalGoalCount'
 										? `sort-title ${sortAssessmentListOrder}`
 										: 'sort-title asc'
 								}
@@ -378,8 +421,19 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 					handleCloseModal={(e: any) => handleCloseModal(e, 2)}
 					matchString={Enums.DELETE_TEXT}
 					handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
-					headingText={t('deleteAssessmentForm')}
-					subHeading={t('deleteAssessmentFormSubHead')}
+					//headingText={t('deleteAssessmentForm')}
+					subHeading={modalProps.message}
+				/>
+			)}
+
+			{goalSubmitPopup && goalSubmitPopup.open && (
+				<CheckBoxAlertDialog
+					module='goalCycleCreate'
+					isCancel={false}
+					message={goalSubmitPopup?.message || ''}
+					handleCloseModal={handleGoalSubmitPopup}
+					modalOpen={goalSubmitPopup.open}
+					checkBoxListData={checkBoxListData}
 				/>
 			)}
 		</Box>

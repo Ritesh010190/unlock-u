@@ -12,19 +12,16 @@ import {
 import { AlertUnsavedIcon } from '../../config/svg/GlobalSvg';
 import { useTranslation } from 'react-i18next';
 import { DrawerTransitionSetting } from '../../config/utils';
-import { CheckedIcon, BorderCheckboxIcon } from '../../config/svg/formElementIcons';
+import { CheckedIcon, BorderCheckboxIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
 
 export default function CheckBoxAlertDialog(props) {
 	const { message, handleCloseModal, modalOpen, module, isCancel, checkBoxListData } = props;
 	const [checkBoxData, setCheckBoxData] = useState({});
+	const [onlyAllowedCheckboxChecked, setOnlyAllowedCheckboxChecked] = useState(false);
 	const { t } = useTranslation();
 	const getButtonText = (type) => {
 		return type === 1 ? t('cancelBtn') : t('proceedToEdit');
 	};
-
-	const Transition = React.forwardRef(function Transition(props, ref) {
-		return React.createElement(Slide, Object.assign({ direction: 'down', ref: ref }, props));
-	});
 
 	return (
 		<Dialog
@@ -32,8 +29,7 @@ export default function CheckBoxAlertDialog(props) {
 			open={modalOpen}
 			keepMounted
 			transitionDuration={DrawerTransitionSetting}
-			TransitionComponent={Transition}
-			onClose={(e) => handleCloseModal(e, module === 'goalCycleCreate' ? 1 : 2)}
+			onClose={(e) => handleCloseModal(e, 2, checkBoxData)}
 			aria-labelledby='alert-dialog-slide-title'
 			aria-describedby='alert-dialog-slide-description'
 		>
@@ -43,69 +39,57 @@ export default function CheckBoxAlertDialog(props) {
 					id='alert-dialog-slide-description'
 					dangerouslySetInnerHTML={{ __html: message }}
 				></DialogContentText>
-				{module === 'goalCycleCreate' ? (
-					<>
-						<FormControlLabel
-							control={
-								<Checkbox
-									checkedIcon={<CheckedIcon />}
-									icon={<BorderCheckboxIcon />}
-									aria-label='Performance Goal Checkbox'
-									name={`checkbox-1`}
-								/>
-							}
-							label={t('goalFormDailogCheckbox1')}
-						/>
-						<FormControlLabel
-							control={
-								<Checkbox
-									checkedIcon={<CheckedIcon />}
-									icon={<BorderCheckboxIcon />}
-									aria-label='Performance Goal Checkbox'
-									name={`checkbox-2`}
-								/>
-							}
-							label={t('goalFormDailogCheckbox2')}
-						/>
-						<FormControlLabel
-							control={
-								<Checkbox
-									checkedIcon={<CheckedIcon />}
-									icon={<BorderCheckboxIcon />}
-									aria-label='Performance Goal Checkbox'
-									name={`checkbox-3`}
-								/>
-							}
-							label={t('goalFormDailogCheckbox3')}
-						/>
-					</>
-				) : (
-					<></>
-				)}
-				{/* {checkBoxListData.length > 0 ? (
+				{checkBoxListData.length > 0 ? (
 					checkBoxListData.map((checkboxItem, index) => (
-						<Checkbox
-							checkedIcon={<CheckedIcon />}
-							indeterminateIcon={<UnCheckedIcon />}
-							aria-label='Permission Checkbox'
-							name={`checkbox-1`}
-							checked={checkBoxData[checkboxItem.id] === true}
-							onChange={(e) => {
-								setCheckBoxData({ ...checkBoxData, [checkboxItem.id]: e.target.checked });
-							}}
+						<FormControlLabel
+							control={
+								<Checkbox
+									checkedIcon={<CheckedIcon />}
+									icon={<BorderCheckboxIcon />}
+									aria-label='Permission Checkbox'
+									name={`checkbox-${index}`}
+									checked={checkBoxData[checkboxItem.id] === true}
+									onChange={(e) => {
+										let checkBoxDataCp = { ...checkBoxData };
+										if (e.target.checked === false) {
+											delete checkBoxDataCp[checkboxItem.id];
+											setCheckBoxData(checkBoxDataCp);
+											if (checkboxItem.onlyAllowed === true) {
+												setOnlyAllowedCheckboxChecked(false);
+											}
+										} else {
+											if (checkboxItem.onlyAllowed === true) {
+												setOnlyAllowedCheckboxChecked(e.target.checked);
+												setCheckBoxData({ [checkboxItem.id]: e.target.checked });
+											} else {
+												setOnlyAllowedCheckboxChecked(false);
+												setCheckBoxData({ ...checkBoxData, [checkboxItem.id]: e.target.checked });
+											}
+										}
+									}}
+									disabled={onlyAllowedCheckboxChecked && !checkboxItem.onlyAllowed}
+								/>
+							}
+							label={checkboxItem.name}
+							disabled={onlyAllowedCheckboxChecked && !checkboxItem.onlyAllowed}
 						/>
 					))
 				) : (
 					<></>
-				)} */}
+				)}
 			</DialogContent>
 			<DialogActions>
 				<Fragment>
-					<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+					<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2, checkBoxData)} color='primary'>
 						{getButtonText(1)}
 					</Button>
 
-					<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1, checkBoxData)} color='primary'>
+					<Button
+						className='btn-primary'
+						onClick={(e) => handleCloseModal(e, 1, checkBoxData)}
+						color='primary'
+						disabled={Object.keys(checkBoxData).length === 0}
+					>
 						{getButtonText(2)}
 					</Button>
 				</Fragment>
