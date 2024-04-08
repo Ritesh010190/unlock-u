@@ -35,11 +35,16 @@
 				}
 				.calendar-fields {
 					@include flex;
+					@include justify-content(space-between);
+					.calendar-start-end-fields {
+						@include flex;
+						@include justify-content(space-between);
+					}
 					.add-timeframe-field {
-						margin-right: 30px;
+						width: calc(50% - 15px);
 						input {
 							&.form-control {
-								width: 210px;
+								width: calc(50% - 10px);
 								padding: 4px 10px;
 								font-size: $font-size-h5;
 								line-height: $line-height2;

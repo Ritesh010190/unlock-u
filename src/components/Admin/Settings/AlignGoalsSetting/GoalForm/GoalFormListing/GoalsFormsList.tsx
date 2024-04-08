@@ -33,7 +33,6 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		sortAssessmentListOrder,
 		handleGoalFormAction,
 		setHighlightRecordId,
-		highlightRecordId,
 		goalCycleSearchTextArray,
 		pageIndex,
 		pageSize,
@@ -42,11 +41,10 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const maxLen = 15;
-	//highlightGoalFormId
 	const [goalFormListData, setGoalFormListData] = useState<any>(null);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [sortingData, setSortingData] = useState<any>({ column: 'createdOn', order: 'desc' });
-
+	const { highlightGoalFormId } = useSelector((state: any) => state?.adminSettingReducer);
 	const [checkBoxListData, setCheckBoxListData] = useState<any[]>([
 		{ id: 1, name: t('goalFormDailogCheckbox1') },
 		{ id: 2, name: t('goalFormDailogCheckbox2') },
@@ -73,13 +71,13 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalCycleSearchTextArray, pageIndex, pageSize]);
 	useEffect(() => {
-		if (goalFormListData && goalFormListData?.records && goalFormListData?.records?.length && highlightRecordId) {
+		if (goalFormListData && goalFormListData?.records && goalFormListData?.records?.length) {
 			setTimeout(() => {
 				dispatch(setHighlightGoalFormId(null));
 			}, 10000);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [goalFormListData, highlightRecordId]);
+	}, [goalFormListData]);
 
 	const getGoalFormListDetails = async (requestPayload: any) => {
 		setLoader(true);
@@ -155,27 +153,22 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const handleGoalSubmitPopup = (e: any, type: any, data: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			let formData = {...goalSubmitPopup.data.record};
-			if(data[1] === true) {
+			let formData = { ...goalSubmitPopup.data.record };
+			if (data[1] === true) {
 				formData.formMappedWithGoalCycleStatusSubmitted = true;
 			}
-			if(data[2] === true) {
+			if (data[2] === true) {
 				formData.formMappedWithGoalCycleStatusOngoing = true;
 			}
-			if(data[3] === true) {
+			if (data[3] === true) {
 				formData.formMappedWithGoalCycleStatusSubmitted = true;
 				formData.formMappedWithGoalCycleStatusOngoing = true;
 			}
-			handleGoalFormAction(
-				{ ...formData },
-				goalSubmitPopup.data.actionType,
-				goalSubmitPopup.data.type
-			);
+			handleGoalFormAction({ ...formData }, goalSubmitPopup.data.actionType, goalSubmitPopup.data.type);
 		}
 		setGoalSubmitPopup({ open: false, message: '', data: {} });
 	};
 
-	
 	const callDeleteGoalFormAPI = async () => {
 		if (modalProps.details && modalProps.details.performanceGoalFormId) {
 			setLoader(true);
@@ -236,9 +229,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 							<Typography
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'status')}
-								className={
-									sortingData.column === 'status' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
-								}
+								className={sortingData.column === 'status' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'}
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
@@ -269,9 +260,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								variant='body2'
 								onClick={(e) => sortUserList(e, 'totalGoalCount')}
 								className={
-									sortingData.column === 'totalGoalCount'
-										? `sort-title ${sortAssessmentListOrder}`
-										: 'sort-title asc'
+									sortingData.column === 'totalGoalCount' ? `sort-title ${sortAssessmentListOrder}` : 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>
@@ -306,7 +295,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
-										{t('lastUpdatedLevel')} <SortingIcon />
+										{t('lastUpdatedDate')} <SortingIcon />
 									</span>
 								</span>
 							</Typography>
@@ -321,7 +310,11 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 					const creatureName = getFullName(record?.submittedByDetails);
 					const userFullName = getFullName(record?.updatedByDetails);
 					return (
-						<Box className={'goal-forms-list-content'}>
+						<Box
+							className={`goal-forms-list-content ${
+								highlightGoalFormId === record?.performanceGoalFormId ? 'heighlight-row' : ''
+							}`}
+						>
 							<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 								<ListItem className='goal-forms-col1'>
 									{record?.name && record?.name.length > 35 ? (
@@ -369,10 +362,10 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 									)}
 								</ListItem>
 								<ListItem className='goal-forms-col3'>
-									<Typography>{record?.totalCategoryCount}</Typography>
+									<Typography>{record?.totalCategoryCount || ''}</Typography>
 								</ListItem>
 								<ListItem className='goal-forms-col4'>
-									<Typography>{record?.totalGoalCount || 0}</Typography>
+									<Typography>{record?.totalGoalCount || ''}</Typography>
 								</ListItem>
 								<ListItem className='goal-forms-col5'>
 									<Box>

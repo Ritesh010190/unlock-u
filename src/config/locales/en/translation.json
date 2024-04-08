@@ -705,6 +705,8 @@
 	"emailAddressPlaceholder": "example@domainname.com",
 	"userEmployeeIDPlaceholder": "xxxx",
 	"selectDateLabel":"-- Select Date --",
+	"selectStartDateLabel":"-- Start date --",
+	"selectEndDateLabel":"-- End date --",
 	"managePermissionsLabel": "Manage Permissions",
 	"managePermissionsHelpText": "Manage specific Permissions for this User",
 	"assignJobMgrTeamLabel": "Assign a designation, manager & team",
@@ -2007,12 +2009,12 @@
 	"noneLable":"None",
 	"goalCycleLable":"Goal cycle",
 	"needAdditionalComments":"Need additional Comments?",
-	"timeframeLabel":"Timeframe ",
+	"timeframeLabel":"Timeframe",
 	"settingDurationLabel":"Setting Duration",
 	"goalCycleNamePlaceholder":"Enter the cycle name",
 	"goalCycleNameErrorMsg": "Please enter cycle name",
 	"goalCycleTimeframeErrorMsg": "Please select timeframe",
-	"goalCycleDurationErrorMsg": "Please select setting duration",
+	"goalCycleDurationErrorMsg": "Please select duration",
 	"goalCycleAssignUserErrorMsg": "Please assign user",
 	"addGoalLabel":"Add Goal",
 	"addCategoryLabel":"Add Category",
@@ -2054,5 +2056,6 @@
 	"deleteDraftGoalCycleText":"You will not be able to retrieve the data added in this cycle.",
 	"deleteOngoingGoalCycleText":"Will remove the entry, from the listing. All users that were added to this ongoing cycle, will now not see this assessment range date selector (if there were multiple goal settings cycles done) & if it was the first cycle, then these users will now see blank page like when no goals are set.",
 	"deleteCompleteGoalCycleText":"You will not be able to retrieve the data added in this cycle. However, goals set by the users will continue to show.",
-	"proceedToEdit":"Proceed to Edit"
+	"proceedToEdit":"Proceed to Edit",
+	"lastUpdatedDate":"Last updated date"
 }
