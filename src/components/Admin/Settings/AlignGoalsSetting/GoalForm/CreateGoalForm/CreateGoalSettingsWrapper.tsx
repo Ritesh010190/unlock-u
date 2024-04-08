@@ -58,6 +58,7 @@ export const CreateGoalSettingsWrapper: React.FC<any> = (props: any) => {
 					} else {
 						copyPerformanceGoalFormDetailRequest[key] = value;
 					}
+					copyPerformanceGoalFormDetailRequest.isEdited = true;
 				}
 			}
 			setGoalFormData({

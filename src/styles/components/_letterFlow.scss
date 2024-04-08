@@ -262,3 +262,14 @@ $color_1: #416390;
 		}
 	}
 }
+
+.select-template-box {
+	.MuiFormControl-root {
+		width: 50%;
+	}
+}
+
+.disabled-upload-file {
+	opacity: 0.5;
+	pointer-events: none;
+}
