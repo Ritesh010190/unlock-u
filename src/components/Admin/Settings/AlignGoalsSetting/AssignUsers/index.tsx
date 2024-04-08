@@ -25,6 +25,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		setLoader,
 		goalCycleAssignedUserError,
 		setGoalCycleAssignedUserError,
+		goalCycleData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -204,7 +205,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 			setSelectedEndDate(null);
 		}
 		if (type === 3) {
-			setSelectedUsersOptions([]);
+			setSelectedUsersOptions(goalCycleData?.assignedUsersHistory || []);
 		}
 	};
 

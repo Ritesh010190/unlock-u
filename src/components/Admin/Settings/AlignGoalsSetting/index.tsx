@@ -253,6 +253,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								pageIndex={pageIndex}
 								pageSize={pageSize}
 								handleGoalFormAction={handleGoalFormAction}
+								setLoader={setLoader}
+
 							/>
 						</SettingsTabPanel>
 					</Box>

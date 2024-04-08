@@ -33,6 +33,7 @@ import {
 	goalCycleDetailsAPI,
 	addGoalCycleAPI,
 	updateGoalCycleAPI,
+	deleteGoalCycleAPI,
 	assignUserSearchByNameAPI,
 	validateManualAssignedUserAPI,
 	getPerformanceGoalTabCountAPI,
@@ -40,6 +41,7 @@ import {
 	getPerformanceGoalResponseTypeAPI,
 	exportGoalFormAPI,
 	updatePerformanceGoalFormAPI,
+	deleteGoalFormAPI
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -345,6 +347,11 @@ export const updateGoalCycle = (data) => {
 		return updateGoalCycleAPI(data);
 	};
 };
+export const deleteGoalCycle = (data) => {
+	return () => {
+		return deleteGoalCycleAPI(data);
+	};
+};
 export const assignUserSearchByName = (data) => {
 	return () => {
 		return assignUserSearchByNameAPI(data);
@@ -364,6 +371,11 @@ export const getPerformanceGoalTabCount = (data) => {
 export const postPerformanceGoalForm = (payload) => {
 	return () => {
 		return savePerformanceGoalFormAPI(payload);
+	};
+};
+export const deleteGoalForm = (payload) => {
+	return () => {
+		return deleteGoalFormAPI(payload);
 	};
 };
 
