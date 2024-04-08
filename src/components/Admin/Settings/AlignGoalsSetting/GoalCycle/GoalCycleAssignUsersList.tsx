@@ -17,7 +17,7 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { DeleteIcon, SearchIcon } from '../../../../../config/svg/CommonSvg';
 import { CrossIcon, SortingIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../../../config/svg/formElementIcons';
-import { Enums } from '../../../../../config/enums';
+import { EnumPerformanceGoalCycleStatus, Enums } from '../../../../../config/enums';
 import { useSelector } from 'react-redux';
 import { AnimatedIcon } from '../../../CommonComponent/AnimatedIcon';
 import { getFullName, getMonthDateYear, getUserName } from '../../../../../config/utils';
@@ -26,7 +26,7 @@ import AlertDialog from '../../../../Common/Dialog';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 
 export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
-	const { selectedUsersOptions, setSelectedUsersOptions, setIsGoalCycleFormEdited } = props;
+	const { selectedUsersOptions, setSelectedUsersOptions, setIsGoalCycleFormEdited, goalCycleData } = props;
 	const { t } = useTranslation();
 
 	const [localUserList, setLocalUserList] = useState<any>([]);
@@ -293,6 +293,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 													getSelectedUserLength() > 0 &&
 													localUserList.length > getSelectedUserLength()
 												}
+												disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 											/>
 										}
 										label=''
@@ -372,6 +373,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 															icon={<BorderCheckboxIcon />}
 															checkedIcon={<CheckedIcon />}
 															indeterminateIcon={<UnCheckedIcon />}
+															disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 														/>
 													}
 													label=''
@@ -404,6 +406,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 													icon={<DeleteIcon />}
 													className='editIcon'
 													handleClick={(event) => handleSelectedUserDeletion(event, [{ ...item }], indexVal, 'single')}
+													disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 												/>
 											</ListItem>
 										</List>

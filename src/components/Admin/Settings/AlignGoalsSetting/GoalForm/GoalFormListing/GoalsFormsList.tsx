@@ -362,10 +362,10 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 									)}
 								</ListItem>
 								<ListItem className='goal-forms-col3'>
-									<Typography>{record?.totalCategoryCount}</Typography>
+									<Typography>{record?.totalCategoryCount || ''}</Typography>
 								</ListItem>
 								<ListItem className='goal-forms-col4'>
-									<Typography>{record?.totalGoalCount || 0}</Typography>
+									<Typography>{record?.totalGoalCount || ''}</Typography>
 								</ListItem>
 								<ListItem className='goal-forms-col5'>
 									<Box>
