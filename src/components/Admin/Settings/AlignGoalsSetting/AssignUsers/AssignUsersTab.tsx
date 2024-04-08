@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { Box, FormControlLabel, Switch, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { DummyIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { EnumPerformanceGoalCycleStatus } from '../../../../../config/enums';
 
 export const AssignUsersTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -41,6 +42,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 		handleUsersCancel,
 		setSelectedUsersOptions,
 		disableToggle,
+		goalCycleData,
 	} = props;
 	const { t } = useTranslation();
 
@@ -66,9 +68,21 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 				onChange={handleAssignUsersTabChange}
 				aria-label='Assign user tabs'
 			>
-				<Tab icon={<DummyIcon />} label={t('byName')} value={0} {...a11yProps(0)} />
+				<Tab
+					icon={<DummyIcon />}
+					label={t('byName')}
+					value={0}
+					{...a11yProps(0)}
+					disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+				/>
 				{/* <Tab icon={<DummyIcon />} label={t('byGoalForm')} value={1} {...a11yProps(1)} /> */}
-				<Tab icon={<DummyIcon />} label={t('byDateOfJoining')} value={2} {...a11yProps(2)} />
+				<Tab
+					icon={<DummyIcon />}
+					label={t('byDateOfJoining')}
+					value={2}
+					{...a11yProps(2)}
+					disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+				/>
 			</Tabs>
 			<Box className='so-setting-switch switch-button'>
 				<FormControlLabel
@@ -76,7 +90,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 					label={t('assignAllEmployees')}
 					labelPlacement='end'
 					className='toggle-label'
-					disabled={disableToggle}
+					disabled={disableToggle || goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 					onChange={(e: any) => {
 						handleIsAllEmployees(e, e.target.checked);
 					}}
