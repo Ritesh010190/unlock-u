@@ -452,7 +452,7 @@ export const RequestOneOnOneForm = (props: any) => {
 									className='helperText-bottom'
 									label={
 										<>
-											<MeetingLinkIcon />
+											<AddLinkIcon />
 											{t('meetingLink')}
 										</>
 									}

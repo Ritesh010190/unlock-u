@@ -105,13 +105,6 @@
 				width: 14px;
 				height: 14px;
 			}
-			&.MuiCheckbox-indeterminate {
-				svg {
-					path {
-						fill: $color-white;
-					}
-				}
-			}
 			&.department-checkbox {
 				position: absolute;
 				left: 22px;
@@ -163,13 +156,7 @@
 		&:hover {
 			background: transparent !important;
 		}
-		&.MuiCheckbox-indeterminate {
-			svg {
-				path {
-					fill: $color-white;
-				}
-			}
-		}
+
 		.MuiTouchRipple-root {
 			display: none;
 		}

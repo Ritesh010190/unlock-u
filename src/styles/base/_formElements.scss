@@ -365,19 +365,19 @@ body {
 	}
 	.MuiCheckbox-root {
 		svg {
-			width: 16px;
-			height: 16px;
-			path {
-				fill: rgba($color-primary2, 0.5);
-			}
+			width: 14px;
+			height: 14px;
+			// path {
+			// 	fill: rgba($color-primary2, 0.5);
+			// }
 		}
 		&.Mui-checked {
 			color: $color-expanded-tiles !important;
-			svg {
-				path {
-					fill: $color-primary1;
-				}
-			}
+			// svg {
+			// 	path {
+			// 		fill: $color-primary1;
+			// 	}
+			// }
 		}
 		&:hover {
 			background-color: $color-expanded-tiles !important;
@@ -418,24 +418,6 @@ body {
 	}
 	.MuiFormHelperText-root {
 		color: $color-text-info;
-	}
-}
-
-.roles-listing {
-	.MuiCheckbox-root {
-		svg {
-			path {
-				fill: $color-primary1;
-			}
-		}
-		&.MuiCheckbox-indeterminate,
-		&.not-checked {
-			svg {
-				path {
-					fill: $color-white;
-				}
-			}
-		}
 	}
 }
 

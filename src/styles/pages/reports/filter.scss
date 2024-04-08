@@ -116,13 +116,6 @@
 					height: 19px;
 				}
 			}
-			.MuiCheckbox-root.MuiCheckbox-indeterminate {
-				svg {
-					path {
-						fill: $color-white;
-					}
-				}
-			}
 		}
 		.col-content {
 			@include flex;

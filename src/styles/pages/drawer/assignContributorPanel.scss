@@ -18,13 +18,6 @@
 			padding: 1.875em 0;
 			.assigned-team {
 				padding: 0.625em 0;
-				.MuiCheckbox-indeterminate {
-					svg {
-						path {
-							fill: $color-white;
-						}
-					}
-				}
 			}
 			.MuiListItemIcon-root {
 				min-width: 26px;
