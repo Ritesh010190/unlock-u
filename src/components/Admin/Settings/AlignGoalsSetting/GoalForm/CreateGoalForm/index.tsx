@@ -537,8 +537,13 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 	};
 	const saveForm = async (goalData: any) => {
-		setIsButtonDisabled(true)
+		setIsButtonDisabled(true);
 		let response: any = null;
+		if (goalData.status === 1 && goalFormOpen.type !== 'Edit') {
+			goalData.performanceGoalFormCategoryRequest = goalData.performanceGoalFormCategoryRequest.filter(
+				(item: any) => item.name !== null && item.name != ''
+			);
+		}
 		if (goalData.performanceGoalFormId) {
 			response = await dispatch(putPerformanceGoalForm(goalData));
 		} else {
@@ -546,7 +551,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
-				setIsButtonDisabled(false)
+				setIsButtonDisabled(false);
 				const { messageList, isSuccess, entity } = response.data;
 				if (isSuccess) {
 					dispatch(setHighlightGoalFormId(entity));
@@ -936,7 +941,6 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					<OKRButton
 						className='btn-primary'
 						id='save-btn'
-						
 						text={t('saveBtn')}
 						handleClick={() => handleSave(false)}
 						disabled={isButtonDisabled}
