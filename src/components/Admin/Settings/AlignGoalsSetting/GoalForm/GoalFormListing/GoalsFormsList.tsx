@@ -85,7 +85,10 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		if (response) {
 			if (response && response.data && response.data.status === 200) {
 				const { entity } = response.data;
-				const { records } = entity;
+				let records: any[] = [];
+				if (entity) {
+					records = entity.records;
+				}
 				const updatedData = { records: records };
 				setGoalFormListData(updatedData);
 				let responseData = { ...entity };
