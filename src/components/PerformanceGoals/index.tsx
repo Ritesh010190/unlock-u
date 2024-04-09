@@ -36,7 +36,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										</Box>
 										<Box className='user-goals-section-actions'>
 											<OKRButton
-												className={`btn-blue-chip expand`}
+												className={`btn-blue-chip ${expanded ? 'expand' : 'collapse'}`}
 												icon={<RightArrowIcon />}
 												text={'1 Goals'}
 												id={`goals-toggle-btn`}
