@@ -764,6 +764,9 @@ body {
 			font-weight: $font-weight-bold;
 			white-space: normal;
 		}
+		.dropdown-default__input-container {
+			margin: 0;
+		}
 	}
 
 	.dropdown-default__menu {
