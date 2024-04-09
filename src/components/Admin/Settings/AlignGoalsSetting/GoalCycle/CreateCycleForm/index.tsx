@@ -8,7 +8,7 @@ import { OKRButton } from '../../../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
 import { formatFeedbackDate, getRemainingCharacter } from '../../../../../../config/utils';
-import { Enums } from '../../../../../../config/enums';
+import { EnumPerformanceGoalCycleStatus, Enums } from '../../../../../../config/enums';
 import { AssignUsers } from '../../AssignUsers';
 import { useDispatch } from 'react-redux';
 import AlertDialog from '../../../../../Common/Dialog';
@@ -66,8 +66,10 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const [goalCycleTimeframeError, setGoalCycleTimeframeError] = useState<any>(staticErrorObj);
 	const [goalCycleDurationError, setGoalCycleDurationError] = useState<any>(staticErrorObj);
 	const [goalCycleAssignedUserError, setGoalCycleAssignedUserError] = useState<any>(staticErrorObj);
-	const [selectedTimeframeDateRange, setSelectedTimeframeDateRange] = useState<any>(null);
-	const [selectedDurationDateRange, setSelectedDurationDateRange] = useState<any>(null);
+	const [selectedTimeframeStartDateRange, setSelectedTimeframeStartDateRange] = useState<any>(null);
+	const [selectedTimeframeEndDateRange, setSelectedTimeframeEndDateRange] = useState<any>(null);
+	const [selectedDurationStartDateRange, setSelectedDurationStartDateRange] = useState<any>(null);
+	const [selectedDurationEndDateRange, setSelectedDurationEndDateRange] = useState<any>(null);
 
 	useEffect(() => {
 		if (goalCycleOpen && goalCycleOpen.data && Object.keys(goalCycleOpen.data).length > 0) {
@@ -87,13 +89,13 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 						const { entity } = response.data;
 						if (entity) {
 							setSelectedUsersOptions(entity.assignedUsers || []);
-							setSelectedTimeframeDateRange(
-								entity.startDate ? moment().range(new Date(entity.startDate), new Date(entity.endDate)) : null
+							setSelectedTimeframeStartDateRange(entity.startDate ? new Date(entity.startDate) : null);
+							setSelectedTimeframeEndDateRange(entity.endDate ? new Date(entity.endDate) : null);
+							setSelectedDurationStartDateRange(
+								entity.settingDurationStartDate ? new Date(entity.settingDurationStartDate) : null
 							);
-							setSelectedDurationDateRange(
-								entity.settingDurationStartDate
-									? moment().range(new Date(entity.settingDurationStartDate), new Date(entity.settingDurationEndDate))
-									: null
+							setSelectedDurationEndDateRange(
+								entity.settingDurationEndDate ? new Date(entity.settingDurationEndDate) : null
 							);
 							setGoalCycleData({
 								...goalCycleData,
@@ -185,7 +187,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 			returnFlag = false;
 		}
 		if (statusType === 2) {
-			if (!selectedTimeframeDateRange) {
+			if (!selectedTimeframeStartDateRange || !selectedTimeframeEndDateRange) {
 				setGoalCycleTimeframeError({
 					error: t('goalCycleTimeframeErrorMsg'),
 					helperText: t('goalCycleTimeframeErrorMsg'),
@@ -193,7 +195,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				});
 				returnFlag = false;
 			}
-			if (!selectedDurationDateRange) {
+			if (!selectedDurationStartDateRange || !selectedDurationEndDateRange) {
 				setGoalCycleDurationError({
 					error: t('goalCycleDurationErrorMsg'),
 					helperText: t('goalCycleDurationErrorMsg'),
@@ -221,10 +223,10 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 			setGoalCycleDurationError(staticErrorObj);
 			setGoalCycleAssignedUserError(staticErrorObj);
 
-			const startDate = selectedTimeframeDateRange?.start?._d || '';
-			const endDate = selectedTimeframeDateRange?.end?._d || '';
-			const settingDurationStartDate = selectedDurationDateRange?.start?._d || '';
-			const settingDurationEndDate = selectedDurationDateRange?.end?._d || '';
+			const startDate = selectedTimeframeStartDateRange?._d || selectedTimeframeStartDateRange;
+			const endDate = selectedTimeframeEndDateRange?._d || selectedTimeframeEndDateRange;
+			const settingDurationStartDate = selectedDurationStartDateRange?._d || selectedDurationStartDateRange;
+			const settingDurationEndDate = selectedDurationEndDateRange?._d || selectedDurationEndDateRange;
 
 			const requestPayload: any = {
 				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId || Enums.ZERO,
@@ -341,6 +343,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 									InputProps={{
 										'aria-label': t('nameLabel'),
 										disableUnderline: true,
+										disabled: goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed,
 									}}
 									error={goalCycleNameError?.type === 'name' && goalCycleNameError?.helperText ? true : false}
 									helperText={
@@ -365,50 +368,91 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 											: ''
 									}`}
 								>
-									<FormLabel id='add-timeframe' component='legend' className='form-label-required'>
+									<FormLabel id='add-timeframe-start' component='legend' className='form-label-required'>
 										<CalendarIcon />
 										{t('timeframeLabel')}
 										<i style={{ color: 'red' }}>*</i>
 									</FormLabel>
-									<ReactDateRangePicker
-										type={'ContributorList'}
-										name='timeframeDate'
-										selectedCycleDetails={{}}
-										startDateValue={goalCycleData?.startDate ? new Date(goalCycleData?.startDate) : null}
-										endDateValue={goalCycleData?.endDate ? new Date(goalCycleData?.endDate) : null}
-										minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-										handleDateSelection={(range: any, start: any, end: any) => {
-											if (range && start && end) {
-												setIsGoalCycleFormEdited(true);
-												setSelectedTimeframeDateRange(range);
-												setGoalCycleData({ ...goalCycleData, startDate: start, endDate: end });
-												setGoalCycleTimeframeError({
-													error: '',
-													helperText: '',
-													type: '',
-												});
-											}
-										}}
-										isDateRangeTextFieldVisible={true}
-										isOnlyDueDateVisible={false}
-										allCycleDetails={[]}
-										isCycleVisible={false}
-										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.TWO}
-										selectionType={'range'}
-										selectedDateRange={selectedTimeframeDateRange}
-										setSelectedDateRange={setSelectedTimeframeDateRange}
-										placeholderText={t('selectedDateRange')}
-										isDatePickerDisable={false}
-									/>
-									{goalCycleTimeframeError?.type === 'timeframeDate' && goalCycleTimeframeError?.helperText ? (
-										<Typography className='error-field'>
-											<ErrorIcon /> {goalCycleTimeframeError?.helperText}
-										</Typography>
-									) : (
-										<></>
-									)}
+									<Box className='calendar-start-end-fields'>
+										<ReactDateRangePicker
+											type={'ContributorList'}
+											name='timeframeStartDate'
+											selectedCycleDetails={{}}
+											startDateValue={goalCycleData?.startDate ? new Date(goalCycleData?.startDate) : null}
+											minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+											maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+											handleDateSelection={(range: any, start: any, end: any) => {
+												if (range) {
+													setIsGoalCycleFormEdited(true);
+													setSelectedTimeframeStartDateRange(range);
+													setGoalCycleData({ ...goalCycleData, startDate: range });
+													setGoalCycleTimeframeError({
+														error: '',
+														helperText: '',
+														type: '',
+													});
+												}
+											}}
+											isDateRangeTextFieldVisible={true}
+											isOnlyDueDateVisible={false}
+											allCycleDetails={[]}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+											numberOfCalendars={Enums.ONE}
+											selectionType={'single'}
+											selectedDateRange={selectedTimeframeStartDateRange || null}
+											setSelectedDateRange={(range: any) => {
+												if (range) {
+													setSelectedTimeframeStartDateRange(range);
+												}
+											}}
+											placeholderText={t('selectStartDateLabel')}
+											isDatePickerDisable={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+										/>
+										{goalCycleTimeframeError?.type === 'timeframeDate' && goalCycleTimeframeError?.helperText ? (
+											<Typography className='error-field'>
+												<ErrorIcon /> {goalCycleTimeframeError?.helperText}
+											</Typography>
+										) : (
+											<></>
+										)}
+
+										<ReactDateRangePicker
+											type={'ContributorList'}
+											name='timeframeEndDate'
+											selectedCycleDetails={{}}
+											startDateValue={goalCycleData?.startDate ? new Date(goalCycleData?.startDate) : null}
+											minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+											maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+											handleDateSelection={(range: any, start: any, end: any) => {
+												if (range) {
+													setIsGoalCycleFormEdited(true);
+													setSelectedTimeframeEndDateRange(range);
+													setGoalCycleData({ ...goalCycleData, endDate: range });
+													setGoalCycleTimeframeError({
+														error: '',
+														helperText: '',
+														type: '',
+													});
+												}
+											}}
+											isDateRangeTextFieldVisible={true}
+											isOnlyDueDateVisible={false}
+											allCycleDetails={[]}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+											numberOfCalendars={Enums.ONE}
+											selectionType={'single'}
+											selectedDateRange={selectedTimeframeEndDateRange || null}
+											setSelectedDateRange={(range: any) => {
+												if (range) {
+													setSelectedTimeframeEndDateRange(range);
+												}
+											}}
+											placeholderText={t('selectEndDateLabel')}
+											isDatePickerDisable={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+										/>
+									</Box>
 								</Box>
 								<Box
 									className={`add-timeframe-field helperText-bottom ${
@@ -417,59 +461,100 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 											: ''
 									}`}
 								>
-									<FormLabel id='set-a-duration' component='legend' className='form-label-required'>
+									<FormLabel id='add-duration-start' component='legend' className='form-label-required'>
 										<CalendarIcon />
 										{t('settingDurationLabel')}
 										<i style={{ color: 'red' }}>*</i>
 									</FormLabel>
-									<ReactDateRangePicker
-										type={'ContributorList'}
-										name='settingDurationDate'
-										selectedCycleDetails={{}}
-										startDateValue={
-											goalCycleData?.settingDurationStartDate ? new Date(goalCycleData?.settingDurationStartDate) : null
-										}
-										endDateValue={
-											goalCycleData?.settingDurationEndDate ? new Date(goalCycleData?.settingDurationEndDate) : null
-										}
-										minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-										handleDateSelection={(range: any, start: any, end: any) => {
-											if (range && start && end) {
-												setIsGoalCycleFormEdited(true);
-												setSelectedDurationDateRange(range);
-												setGoalCycleData({
-													...goalCycleData,
-													settingDurationStartDate: start,
-													settingDurationEndDate: end,
-												});
-												setGoalCycleDurationError({
-													error: '',
-													helperText: '',
-													type: '',
-												});
+									<Box className='calendar-start-end-fields'>
+										<ReactDateRangePicker
+											type={'ContributorList'}
+											name='settingDurationStartDate'
+											selectedCycleDetails={{}}
+											startDateValue={
+												goalCycleData?.settingDurationStartDate
+													? new Date(goalCycleData?.settingDurationStartDate)
+													: null
 											}
-										}}
-										isDateRangeTextFieldVisible={true}
-										isOnlyDueDateVisible={false}
-										allCycleDetails={[]}
-										isCycleVisible={false}
-										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.TWO}
-										selectionType={'range'}
-										selectedDateRange={selectedDurationDateRange}
-										setSelectedDateRange={setSelectedDurationDateRange}
-										placeholderText={t('selectedDateRange')}
-										isDatePickerDisable={false}
-									/>
+											minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+											maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+											handleDateSelection={(range: any, start: any, end: any) => {
+												if (range) {
+													setIsGoalCycleFormEdited(true);
+													setSelectedDurationStartDateRange(range);
+													setGoalCycleData({ ...goalCycleData, settingDurationStartDate: range });
+													setGoalCycleDurationError({
+														error: '',
+														helperText: '',
+														type: '',
+													});
+												}
+											}}
+											isDateRangeTextFieldVisible={true}
+											isOnlyDueDateVisible={false}
+											allCycleDetails={[]}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+											numberOfCalendars={Enums.ONE}
+											selectionType={'single'}
+											selectedDateRange={selectedDurationStartDateRange || null}
+											setSelectedDateRange={(range: any) => {
+												if (range) {
+													selectedDurationStartDateRange(range);
+												}
+											}}
+											placeholderText={t('selectStartDateLabel')}
+											isDatePickerDisable={
+												goalCycleData?.status === EnumPerformanceGoalCycleStatus.Published ||
+												goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed
+											}
+										/>
+										{goalCycleDurationError?.type === 'settingDurationDate' && goalCycleDurationError?.helperText ? (
+											<Typography className='error-field'>
+												<ErrorIcon /> {goalCycleDurationError?.helperText}
+											</Typography>
+										) : (
+											<></>
+										)}
 
-									{goalCycleDurationError?.type === 'settingDurationDate' && goalCycleDurationError?.helperText ? (
-										<Typography className='error-field'>
-											<ErrorIcon /> {goalCycleDurationError?.helperText}
-										</Typography>
-									) : (
-										<></>
-									)}
+										<ReactDateRangePicker
+											type={'ContributorList'}
+											name='settingDurationEndDate'
+											selectedCycleDetails={{}}
+											startDateValue={
+												goalCycleData?.settingDurationEndDate ? new Date(goalCycleData?.settingDurationEndDate) : null
+											}
+											minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+											maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+											handleDateSelection={(range: any, start: any, end: any) => {
+												if (range) {
+													setIsGoalCycleFormEdited(true);
+													setSelectedDurationEndDateRange(range);
+													setGoalCycleData({ ...goalCycleData, settingDurationEndDate: range });
+													setGoalCycleDurationError({
+														error: '',
+														helperText: '',
+														type: '',
+													});
+												}
+											}}
+											isDateRangeTextFieldVisible={true}
+											isOnlyDueDateVisible={false}
+											allCycleDetails={[]}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+											numberOfCalendars={Enums.ONE}
+											selectionType={'single'}
+											selectedDateRange={selectedDurationEndDateRange || null}
+											setSelectedDateRange={(range: any) => {
+												if (range) {
+													selectedDurationEndDateRange(range);
+												}
+											}}
+											placeholderText={t('selectEndDateLabel')}
+											isDatePickerDisable={false}
+										/>
+									</Box>
 								</Box>
 							</Box>
 						</Box>
@@ -481,6 +566,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 					selectedUsersOptions={selectedUsersOptions}
 					setSelectedUsersOptions={setSelectedUsersOptions}
 					setLoader={setLoader}
+					loader={loader}
 					goalCycleAssignedUserError={goalCycleAssignedUserError}
 					setGoalCycleAssignedUserError={setGoalCycleAssignedUserError}
 					goalCycleData={goalCycleData}

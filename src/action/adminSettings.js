@@ -58,6 +58,7 @@ import {
 	ALIGN_GOAL_PAGINATION_DATA,
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	SET_GOAL_CYCLE_FORM,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -414,5 +415,10 @@ export const setHighlightGoalCycleId = (payload) => ({
 
 export const setGoalCyclePaginationData = (payload) => ({
 	type: ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	payload,
+});
+
+export const setGoalFormCount = (payload) => ({
+	type: SET_GOAL_CYCLE_FORM,
 	payload,
 });

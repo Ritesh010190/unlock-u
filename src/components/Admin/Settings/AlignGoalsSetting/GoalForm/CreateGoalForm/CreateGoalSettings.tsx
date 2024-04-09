@@ -14,6 +14,7 @@ import { CreateOKRIcon, GoalsIcon } from '../../../../../../config/svg/MyGoalSvg
 import { ResponseTypeDropdown } from './ResponseTypeDropdown';
 import { DragIndicator } from '../../../../../../config/svg/CommonSvg';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
+import { NumberFormatComponent } from '../../../../../Common/NumberFormat';
 
 export const CreateGoalSettings: React.FC<any> = (props: any) => {
 	const {
@@ -104,11 +105,14 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 											shrink: true,
 										}}
 										inputProps={{
-											maxLength: 3,
+											maxLength: 5,
+											inputType: 'numberFieldProgress',
+											inputComponent: NumberFormatComponent,
 										}}
 										InputProps={{
 											'aria-label': t('weightageLabel'),
 											disableUnderline: true,
+											inputComponent: NumberFormatComponent,
 										}}
 										error={goalItem?.isWeightageError || false}
 										helperText={
@@ -122,9 +126,9 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 										onChange={(e: any) => {
 											const regexpNumber = /^[0-9\b]+$/;
 											let flValue = e?.target?.value;
-											if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
+										//	if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
 												updateGoalDetails('weightage', flValue || '', 'goal', goalIndex);
-											}
+											//}
 										}}
 									/>
 								</Box>

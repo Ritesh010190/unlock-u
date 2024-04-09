@@ -8,7 +8,7 @@ import { GoalCycleAssignUsersList } from '../GoalCycle/GoalCycleAssignUsersList'
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../../../config/svg/Action';
-import { Enums } from '../../../../../config/enums';
+import { EnumPerformanceGoalCycleStatus, Enums } from '../../../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { assignUserSearchByName, validateManualAssignedUser } from '../../../../../action/adminSettings';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
@@ -23,6 +23,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		selectedUsersOptions,
 		setSelectedUsersOptions,
 		setLoader,
+		loader,
 		goalCycleAssignedUserError,
 		setGoalCycleAssignedUserError,
 		goalCycleData,
@@ -250,6 +251,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					handleUsersCancel={handleUsersCancel}
 					setSelectedUsersOptions={setSelectedUsersOptions}
 					disableToggle={disableToggle}
+					goalCycleData={goalCycleData}
 				/>
 			</Box>
 			<Box className='assign-users-tab-content'>
@@ -286,6 +288,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							loggedInUserIds={[]}
 							emptyRecords={emptyRecords}
 							setEmptyRecords={setEmptyRecords}
+							disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 						/>
 						{selectedUser && selectedUser?.length ? (
 							<Box className='textfield-action-btn'>
@@ -353,6 +356,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 									}
 								}}
 								placeholderText={isSingleDateRangePicker ? t('selectedDate') : t('selectedDateRange')}
+								isDatePickerDisable={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 							/>
 							{selectedEndDate ? (
 								<Box className='textfield-action-btn'>
@@ -401,6 +405,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					selectedUsersOptions={selectedUsersOptions}
 					setSelectedUsersOptions={setSelectedUsersOptions}
 					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
+					goalCycleData={goalCycleData}
+					loader={loader}
 				/>
 			</Box>
 		</Box>

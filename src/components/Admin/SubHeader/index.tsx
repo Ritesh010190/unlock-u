@@ -52,6 +52,7 @@ export const SubHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { selectedPastCycle } = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { goalCycleFormCount } = useSelector((state: any) => state.adminSettingReducer);
 	useEffect(() => {
 		// if (tabSelected) {
 		setAnchorEl(null);
@@ -210,26 +211,27 @@ export const SubHeader: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								<PopperMenu
-									{...props}
-									anchorEl={anchorEl}
-									open={open}
-									handleClose={handleClose}
-									children={
-										<>
-											<ListItem
-												id='add-perform-tab'
-												onClick={(e: any) => {
-													handleClose(e);
-													handleAddPerformanceReviewBtnClick(e, true, '');
-												}}
-											>
-												<ListItemAvatar>
-													<PerformanceColoredIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('performanceCycleLevel')} />
-											</ListItem>
-											{/* <ListItem
+								{currentSettingTab !== 'alignGoals' && (
+									<PopperMenu
+										{...props}
+										anchorEl={anchorEl}
+										open={open}
+										handleClose={handleClose}
+										children={
+											<>
+												<ListItem
+													id='add-perform-tab'
+													onClick={(e: any) => {
+														handleClose(e);
+														handleAddPerformanceReviewBtnClick(e, true, '');
+													}}
+												>
+													<ListItemAvatar>
+														<PerformanceColoredIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('performanceCycleLevel')} />
+												</ListItem>
+												{/* <ListItem
 											id='add-review-tab'
 											onClick={(e: any) => {
 												handleClose(e);
@@ -242,22 +244,23 @@ export const SubHeader: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<ListItemText primary={t('addReviewTemplate')} />
 										</ListItem> */}
-											<ListItem
-												id='add-review-tab'
-												onClick={(e: any) => {
-													handleClose(e);
-													handleAddAssessmentFormBtnClick(e, true, '');
-												}}
-											>
-												<ListItemAvatar>
-													<AssessmentFormsColoredIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('assessmentFormLevel')} />
-											</ListItem>
-										</>
-									}
-									connectorIcon={true}
-								></PopperMenu>
+												<ListItem
+													id='add-review-tab'
+													onClick={(e: any) => {
+														handleClose(e);
+														handleAddAssessmentFormBtnClick(e, true, '');
+													}}
+												>
+													<ListItemAvatar>
+														<AssessmentFormsColoredIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('assessmentFormLevel')} />
+												</ListItem>
+											</>
+										}
+										connectorIcon={true}
+									></PopperMenu>
+								)}
 							</>
 						)}
 						{props.tabSelected === 2 && orgDropdownSelected === 0 ? (
@@ -359,18 +362,22 @@ export const SubHeader: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('goalCycleLabel')} />
 											</ListItem>
-											<ListItem
-												id='add-goal-form-tab'
-												onClick={(e: any) => {
-													handleClose(e);
-													handleGoalFormOpen(e, true, '');
-												}}
-											>
-												<ListItemAvatar>
-													<GoalsColoredIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('goalFormLabel')} />
-											</ListItem>
+											{goalCycleFormCount > 0 ? (
+												<ListItem
+													id='add-goal-form-tab'
+													onClick={(e: any) => {
+														handleClose(e);
+														handleGoalFormOpen(e, true, '');
+													}}
+												>
+													<ListItemAvatar>
+														<GoalsColoredIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('goalFormLabel')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
 										</>
 									}
 									connectorIcon={true}

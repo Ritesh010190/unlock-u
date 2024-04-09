@@ -507,7 +507,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					isError = true;
 					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
 						goalItem.isWeightageError = true;
-						goalItem.isWeightageErrorMessage = 'Goal Weightage sum should be 100';
+						goalItem.isWeightageErrorMessage = 'Sum of weightages of all Goals defined within a Category should be equal to 100';
 						return goalItem;
 					});
 				}
@@ -517,7 +517,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				isError = true;
 				copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
 					item.isWeightageError = true;
-					item.isWeightageErrorMessage = 'Category Weightage sum should be 100';
+					item.isWeightageErrorMessage = 'Sum of weightages of all Categories defined should be equal to 100';
 					return item;
 				});
 			}
@@ -542,6 +542,11 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const saveForm = async (goalData: any) => {
 		setIsButtonDisabled(true);
 		let response: any = null;
+		if (goalData.status === 1 && goalFormOpen.type !== 'Edit') {
+			goalData.performanceGoalFormCategoryRequest = goalData.performanceGoalFormCategoryRequest.filter(
+				(item: any) => item.name !== null && item.name != ''
+			);
+		}
 		if (goalData.performanceGoalFormId) {
 			response = await dispatch(putPerformanceGoalForm(goalData));
 		} else {
@@ -892,13 +897,14 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																		shrink: true,
 																	}}
 																	inputProps={{
-																		maxLength: 3,
+																		maxLength: 5,
 																		inputType: 'numberFieldProgress',
 																		inputComponent: NumberFormatComponent,
 																	}}
 																	InputProps={{
 																		'aria-label': t('weightageLabel'),
 																		disableUnderline: true,
+																		inputComponent: NumberFormatComponent,
 																	}}
 																	error={catItem?.isWeightageError || false}
 																	helperText={
@@ -912,9 +918,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																	onChange={(e: any) => {
 																		const regexpNumber = /^[0-9\b]+$/;
 																		let flValue = e?.target?.value;
-																		if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
+																		//if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
 																			updateFormCategory(catItem, 'weightage', flValue || '', 'category');
-																		}
+																		//}
 																	}}
 																/>
 															</Box>
