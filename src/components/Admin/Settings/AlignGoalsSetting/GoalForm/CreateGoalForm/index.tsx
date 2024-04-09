@@ -593,50 +593,65 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 							</Typography>
 						</Box>
 						<Typography variant='h2'>{t('goalFormCreation')}</Typography>
-					</Box>{console.log(goalFormData.formMappedWithGoalCycleStatusSubmitted, goalFormData.formMappedWithGoalCycleStatusOngoing, )}
-				{goalFormData.formMappedWithGoalCycleStatusSubmitted || goalFormData.formMappedWithGoalCycleStatusOngoing ?	<Box className='goal-form-ticker'>
-						<AlertInfoIcon />
-						<Box>
-							{goalFormData.formMappedWithGoalCycleStatusSubmitted && <Box className='goal-form-ticker-content'>
-								<Typography>{t('goalFormTickerCase1Text1')}</Typography>
-								<List>
-									<ListItem>
-										<ListItemText primary={t('goalFormTickerCase1Text2')} />
-									</ListItem>
-								</List>
-							</Box>}
-							{goalFormData.formMappedWithGoalCycleStatusOngoing && <Box className='goal-form-ticker-content'>
-								<Typography>{t('goalFormTickerCase2Text1')}</Typography>
-								<List>
-									<ListItem>
-										<ListItemText primary={t('goalFormTickerCase2Text2')} />
-									</ListItem>
-								</List>
-							</Box>}
-							{<Box className='goal-form-ticker-content'>
-								<Typography>{t('goalFormTickerCase3Text1')}</Typography>
-								<List>
-									<ListItem>
-										<ListItemText primary={t('goalFormTickerCase3Text2')} />
-									</ListItem>
-									<ListItem>
-										<ListItemText primary={t('goalFormTickerCase3Text3')} />
-									</ListItem>
-								</List>
-							</Box>}
-							<Box className='goal-form-ticker-content'>
-								<Typography>{t('goalFormTickerCase4Text1')}</Typography>
-								<List>
-									<ListItem>
-										<ListItemText primary={t('goalFormTickerCase4Text2')} />
-									</ListItem>
-									<ListItem>
-										<ListItemText primary={t('goalFormTickerCase4Text3')} />
-									</ListItem>
-								</List>
+					</Box>
+					{goalFormData.formMappedWithGoalCycleStatusSubmitted || goalFormData.formMappedWithGoalCycleStatusOngoing ||
+					(!goalFormData.formMappedWithGoalCycleStatusOngoing && !goalFormData.formMappedWithGoalCycleStatusSubmitted)  ? (
+						<Box className='goal-form-ticker'>
+							<AlertInfoIcon />
+							<Box>
+								{goalFormData.formMappedWithGoalCycleStatusSubmitted &&
+									goalFormData.formMappedWithGoalCycleStatusOngoing ? (
+										<Box className='goal-form-ticker-content'>
+											<Typography>{t('goalFormTickerCase3Text1')}</Typography>
+											<List>
+												<ListItem>
+													<ListItemText primary={t('goalFormTickerCase3Text2')} />
+												</ListItem>
+												<ListItem>
+													<ListItemText primary={t('goalFormTickerCase3Text3')} />
+												</ListItem>
+											</List>
+										</Box>
+									) : goalFormData.formMappedWithGoalCycleStatusSubmitted ? (
+									<Box className='goal-form-ticker-content'>
+										<Typography>{t('goalFormTickerCase1Text1')}</Typography>
+										<List>
+											<ListItem>
+												<ListItemText primary={t('goalFormTickerCase1Text2')} />
+											</ListItem>
+										</List>
+									</Box>
+								) : goalFormData.formMappedWithGoalCycleStatusOngoing ? (
+									<Box className='goal-form-ticker-content'>
+										<Typography>{t('goalFormTickerCase2Text1')}</Typography>
+										<List>
+											<ListItem>
+												<ListItemText primary={t('goalFormTickerCase2Text2')} />
+											</ListItem>
+										</List>
+									</Box>
+								) : !goalFormData.formMappedWithGoalCycleStatusSubmitted &&
+										!goalFormData.formMappedWithGoalCycleStatusOngoing ? (
+											<Box className='goal-form-ticker-content'>
+												<Typography>{t('goalFormTickerCase4Text1')}</Typography>
+												<List>
+													<ListItem>
+														<ListItemText primary={t('goalFormTickerCase4Text2')} />
+													</ListItem>
+													<ListItem>
+														<ListItemText primary={t('goalFormTickerCase4Text3')} />
+													</ListItem>
+												</List>
+											</Box>
+										) : <></>}
+							
+							
+								
 							</Box>
 						</Box>
-					</Box> :<></>}
+					) : (
+						<></>
+					)}
 				</Box>
 				<Box className='full-rectangular-card create-goal-form-card'>
 					<Box className='add-goal-form-wrapper'>

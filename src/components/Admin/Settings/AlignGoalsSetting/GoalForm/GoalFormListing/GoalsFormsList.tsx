@@ -163,8 +163,8 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 				formData.formMappedWithGoalCycleStatusOngoing = true;
 			}
 			if(data[3] === true) {
-				formData.formMappedWithGoalCycleStatusSubmitted = true;
-				formData.formMappedWithGoalCycleStatusOngoing = true;
+				formData.formMappedWithGoalCycleStatusSubmitted = false;
+				formData.formMappedWithGoalCycleStatusOngoing = false;
 			}
 			handleGoalFormAction(
 				{ ...formData },
