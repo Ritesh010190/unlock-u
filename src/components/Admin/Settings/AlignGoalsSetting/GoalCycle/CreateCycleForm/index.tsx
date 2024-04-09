@@ -89,11 +89,13 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 	}, [isGoalCycleFormEdited]);
 
 	const handleClickOutside = (event: any) => {
+		const datePickerPopup = document.getElementsByClassName('DateRangePicker');
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
-			isGoalCycleFormEdited
+			isGoalCycleFormEdited &&
+			!datePickerPopup.length
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0) {
