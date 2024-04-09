@@ -576,3 +576,47 @@
 		}
 	}
 }
+.goal-form-ticker {
+	margin-bottom: 20px;
+	padding: 10px 25px;
+	width: 100%;
+	@include flex;
+	@include align-items(flex-start);
+	@include border-radius(6px);
+	border: 1.4px solid $color-border-tile;
+	background: $color-bg-form;
+	svg {
+		width: 14px;
+		height: 14px;
+		min-width: 14px;
+		margin-right: 10px;
+		margin-top: 3px;
+		path {
+			fill: $color-white;
+		}
+	}
+	.MuiTypography-body1 {
+		font-size: $font-size-h5;
+		line-height: $line-height3;
+	}
+	ul {
+		li {
+			display: block;
+			position: relative;
+			padding: 0 0 10px 15px;
+			&:after {
+				position: absolute;
+				left: 0;
+				top: 8px;
+				content: '';
+				width: 4px;
+				height: 4px;
+				@include border-radius(4px);
+				background: $color-primary2;
+			}
+			&:last-child {
+				padding-bottom: 0;
+			}
+		}
+	}
+}

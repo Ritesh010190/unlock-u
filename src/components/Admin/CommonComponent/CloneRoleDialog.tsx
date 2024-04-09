@@ -94,7 +94,7 @@ const CloneRoleComponent: React.FC<CloneRoleComponentProps> = (props) => {
 									id={'is-permission'}
 								/>
 							}
-							label={t('PermissionsText')}
+							label={t('permissionsText')}
 						/>
 					</Box>
 					<Box className='clone-image'>
