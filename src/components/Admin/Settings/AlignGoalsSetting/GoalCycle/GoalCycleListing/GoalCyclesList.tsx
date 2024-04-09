@@ -19,7 +19,12 @@ import { AvatarGroup } from '@material-ui/lab';
 import { getFullName, getMonthDateYear } from '../../../../../../config/utils';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
 import { useDispatch, useSelector } from 'react-redux';
-import { goalCycleList, deleteGoalCycle, setHighlightGoalCycleId } from '../../../../../../action/adminSettings';
+import {
+	goalCycleList,
+	deleteGoalCycle,
+	setHighlightGoalCycleId,
+	setGoalFormCount,
+} from '../../../../../../action/adminSettings';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
 import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 import { EnumPerformanceGoalCycleStatus, Enums } from '../../../../../../config/enums';
@@ -81,8 +86,10 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 							let responseData = { ...entity };
 							delete responseData.records;
 							dispatch(setPaginationData(responseData));
+							dispatch(setGoalFormCount(records.length));
 						} else {
 							setGoalCycleListData({ records: [] });
+							dispatch(setGoalFormCount(0));
 						}
 					} else {
 						setGoalCycleListData({ records: [] });

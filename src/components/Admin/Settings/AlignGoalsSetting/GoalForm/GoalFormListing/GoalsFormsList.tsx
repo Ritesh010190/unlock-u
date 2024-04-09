@@ -85,7 +85,10 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		if (response) {
 			if (response && response.data && response.data.status === 200) {
 				const { entity } = response.data;
-				const { records } = entity;
+				let records: any[] = [];
+				if (entity) {
+					records = entity.records;
+				}
 				const updatedData = { records: records };
 				setGoalFormListData(updatedData);
 				let responseData = { ...entity };
@@ -362,10 +365,10 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 									)}
 								</ListItem>
 								<ListItem className='goal-forms-col3'>
-									<Typography>{record?.totalCategoryCount || ''}</Typography>
+									<Typography>{record?.totalCategoryCount}</Typography>
 								</ListItem>
 								<ListItem className='goal-forms-col4'>
-									<Typography>{record?.totalGoalCount || ''}</Typography>
+									<Typography>{record?.totalGoalCount}</Typography>
 								</ListItem>
 								<ListItem className='goal-forms-col5'>
 									<Box>
