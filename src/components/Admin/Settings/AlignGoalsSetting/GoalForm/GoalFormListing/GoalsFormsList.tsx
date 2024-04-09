@@ -372,7 +372,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 								</ListItem>
 								<ListItem className='goal-forms-col5'>
 									<Box>
-										<Typography>{getMonthDateYear(record?.createdOn)}</Typography>
+										<Typography>{record?.submittedDate ? getMonthDateYear(record?.submittedDate) : ''}</Typography>
 										{/* <Typography variant='body2'>{getFullName(record?.createdByDetails)}</Typography> */}
 										{creatureName && creatureName.length > maxLen ? (
 											<Tooltip arrow title={creatureName} aria-label='Email'>
