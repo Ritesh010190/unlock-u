@@ -23,6 +23,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		selectedUsersOptions,
 		setSelectedUsersOptions,
 		setLoader,
+		loader,
 		goalCycleAssignedUserError,
 		setGoalCycleAssignedUserError,
 		goalCycleData,
@@ -405,6 +406,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					setSelectedUsersOptions={setSelectedUsersOptions}
 					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
 					goalCycleData={goalCycleData}
+					loader={loader}
 				/>
 			</Box>
 		</Box>
