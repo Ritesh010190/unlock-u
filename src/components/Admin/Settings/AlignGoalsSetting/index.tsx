@@ -172,31 +172,45 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											/>
 										</Box>
 									)}
-									<Box className='user-search'>
-										<TextField
-											className='search-text-field'
-											id='user-src-field'
-											placeholder={t('cycleSearchPlaceHolder')}
-											fullWidth
-											value={goalCycleSearchValue}
-											onChange={(e) => handleGoalCycleChange(e)}
-											onKeyDown={(e) => goalCycleSearchClicked(e)}
-											InputProps={{
-												startAdornment: (
-													<InputAdornment position='start'>
-														<SearchIcon />
-													</InputAdornment>
-												),
-											}}
-										/>
-										{goalCycleSearchTextArray && (
-											<Box className='user-search-chip'>
-												<List>
-													<ListItem>
-														{goalCycleSearchTextArray.length > 20 ? (
-															<Tooltip title={goalCycleSearchTextArray} arrow>
+									{!(paginationData && paginationData.totalRecords) && goalCycleSearchValue === '' ? (
+										<></>
+									) : (
+										<Box className='user-search'>
+											<TextField
+												className='search-text-field'
+												id='user-src-field'
+												placeholder={t('cycleSearchPlaceHolder')}
+												fullWidth
+												value={goalCycleSearchValue}
+												onChange={(e) => handleGoalCycleChange(e)}
+												onKeyDown={(e) => goalCycleSearchClicked(e)}
+												InputProps={{
+													startAdornment: (
+														<InputAdornment position='start'>
+															<SearchIcon />
+														</InputAdornment>
+													),
+												}}
+											/>
+											{goalCycleSearchTextArray && (
+												<Box className='user-search-chip'>
+													<List>
+														<ListItem>
+															{goalCycleSearchTextArray.length > 20 ? (
+																<Tooltip title={goalCycleSearchTextArray} arrow>
+																	<Chip
+																		label={goalCycleSearchTextArray.substring(0, 20) + '...'}
+																		onDelete={clearGoalCycleSearch}
+																		deleteIcon={
+																			<span>
+																				<CrossIcon />
+																			</span>
+																		}
+																	/>
+																</Tooltip>
+															) : (
 																<Chip
-																	label={goalCycleSearchTextArray.substring(0, 20) + '...'}
+																	label={goalCycleSearchTextArray}
 																	onDelete={clearGoalCycleSearch}
 																	deleteIcon={
 																		<span>
@@ -204,23 +218,13 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 																		</span>
 																	}
 																/>
-															</Tooltip>
-														) : (
-															<Chip
-																label={goalCycleSearchTextArray}
-																onDelete={clearGoalCycleSearch}
-																deleteIcon={
-																	<span>
-																		<CrossIcon />
-																	</span>
-																}
-															/>
-														)}
-													</ListItem>
-												</List>
-											</Box>
-										)}
-									</Box>
+															)}
+														</ListItem>
+													</List>
+												</Box>
+											)}
+										</Box>
+									)}
 									{tabSelected === 1 && paginationData.totalRecords > 0 && (
 										<Box className='default-okr-list-head-right'>
 											<OKRButton
@@ -254,7 +258,6 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								pageSize={pageSize}
 								handleGoalFormAction={handleGoalFormAction}
 								setLoader={setLoader}
-
 							/>
 						</SettingsTabPanel>
 					</Box>
