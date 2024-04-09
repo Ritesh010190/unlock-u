@@ -504,7 +504,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					isError = true;
 					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
 						goalItem.isWeightageError = true;
-						goalItem.isWeightageErrorMessage = 'Goal Weightage sum should be 100';
+						goalItem.isWeightageErrorMessage = 'Sum of weightages of all Goals defined within a Category should be equal to 100';
 						return goalItem;
 					});
 				}
@@ -514,7 +514,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				isError = true;
 				copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
 					item.isWeightageError = true;
-					item.isWeightageErrorMessage = 'Category Weightage sum should be 100';
+					item.isWeightageErrorMessage = 'Sum of weightages of all Categories defined should be equal to 100';
 					return item;
 				});
 			}
