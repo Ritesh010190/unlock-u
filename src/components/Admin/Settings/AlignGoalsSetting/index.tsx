@@ -152,7 +152,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									}}
 								/>
 							</Box>
-							<Box className='admin-tabpanel-head-right'>
+							<Box className='admin-tabpanel-head-right align-goals-head-right'>
 								<>
 									{paginationData && paginationData.totalRecords && (
 										<Box>
@@ -226,7 +226,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 										</Box>
 									)}
 									{tabSelected === 1 && paginationData.totalRecords > 0 && (
-										<Box className='default-okr-list-head-right'>
+										<Box className='align-goals-download'>
 											<OKRButton
 												className='btn-circle-white download-btn'
 												icon={<DownloadIcon />}
