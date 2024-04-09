@@ -13,6 +13,7 @@ import {
 	ALIGN_GOAL_PAGINATION_DATA,
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	SET_GOAL_CYCLE_FORM,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -29,6 +30,7 @@ const INITIAL_STATE = {
 	highlightGoalFormId: null,
 	paginationData: null,
 	highlightGoalCycleId: null,
+	goalCycleFormCount: 0,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -110,6 +112,11 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				paginationData: action.payload || {},
+			};
+		case SET_GOAL_CYCLE_FORM:
+			return {
+				...state,
+				goalCycleFormCount: action.payload || 0,
 			};
 		default:
 			return state;

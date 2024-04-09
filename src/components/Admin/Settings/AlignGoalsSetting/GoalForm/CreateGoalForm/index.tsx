@@ -836,13 +836,14 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																		shrink: true,
 																	}}
 																	inputProps={{
-																		maxLength: 3,
+																		maxLength: 5,
 																		inputType: 'numberFieldProgress',
 																		inputComponent: NumberFormatComponent,
 																	}}
 																	InputProps={{
 																		'aria-label': t('weightageLabel'),
 																		disableUnderline: true,
+																		inputComponent: NumberFormatComponent,
 																	}}
 																	error={catItem?.isWeightageError || false}
 																	helperText={
@@ -856,9 +857,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																	onChange={(e: any) => {
 																		const regexpNumber = /^[0-9\b]+$/;
 																		let flValue = e?.target?.value;
-																		if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
+																		//if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
 																			updateFormCategory(catItem, 'weightage', flValue || '', 'category');
-																		}
+																		//}
 																	}}
 																/>
 															</Box>
