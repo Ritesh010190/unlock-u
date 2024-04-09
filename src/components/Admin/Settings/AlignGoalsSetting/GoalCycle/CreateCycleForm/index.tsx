@@ -566,6 +566,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 					selectedUsersOptions={selectedUsersOptions}
 					setSelectedUsersOptions={setSelectedUsersOptions}
 					setLoader={setLoader}
+					loader={loader}
 					goalCycleAssignedUserError={goalCycleAssignedUserError}
 					setGoalCycleAssignedUserError={setGoalCycleAssignedUserError}
 					goalCycleData={goalCycleData}

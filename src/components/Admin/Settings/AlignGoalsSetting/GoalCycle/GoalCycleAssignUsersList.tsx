@@ -26,7 +26,7 @@ import AlertDialog from '../../../../Common/Dialog';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 
 export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
-	const { selectedUsersOptions, setSelectedUsersOptions, setIsGoalCycleFormEdited, goalCycleData } = props;
+	const { selectedUsersOptions, setSelectedUsersOptions, setIsGoalCycleFormEdited, goalCycleData, loader } = props;
 	const { t } = useTranslation();
 
 	const [localUserList, setLocalUserList] = useState<any>([]);
@@ -36,6 +36,8 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 	const [checkedAll, setCheckedAll] = useState(false);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [pageIndex, setPageIndex] = useState<number>(1);
+	const [visibleCount, setVisibleCount] = useState<number>(10);
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
 		message: '',
@@ -49,6 +51,12 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 	}, [selectedUsersOptions]);
 
 	// ===================================================
+
+	const fetchLoadMoreList = async (pageIndex: any) => {
+		setPageIndex(pageIndex + 1);
+		setVisibleCount((x) => x + 10); // add 10 more data
+	};
+
 	const resetCheckState = () => {
 		setCheckedAll(false);
 		setCheckedUser([]);
@@ -275,146 +283,174 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				{localUserList && localUserList?.length ? (
-					<Box className='assigned-users-listing'>
-						<Box className='okr-list-panel-head'>
-							<List component='ul' disablePadding>
-								<ListItem className='assigned-user-col1'>
-									<FormControlLabel
-										control={
-											<Checkbox
-												checked={checkedAll}
-												onChange={(e) => handleAllChecked(e)}
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												indeterminateIcon={<UnCheckedIcon />}
-												indeterminate={
-													checkedUser &&
-													checkedUser.length > 0 &&
-													getSelectedUserLength() > 0 &&
-													localUserList.length > getSelectedUserLength()
-												}
-												disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
-											/>
-										}
-										label=''
-									/>
-									<Typography
-										onClick={(e) => sortUserList(e, 'firstName')}
-										variant='body2'
-										className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-										id='sort-name'
-									>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>
-												{t('nameLabel')} <SortingIcon />
-											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								<ListItem className='assigned-user-col2'>
-									<Typography
-										onClick={(e) => sortUserList(e, 'emailId')}
-										className={sortingColumn === 'emailId' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-										variant='body2'
-									>
-										<span className={`sortable-label `}>
-											<span className='txt-wrap'>
-												{t('emailLabel')} <SortingIcon />
-											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								<ListItem className='assigned-user-col3'>
-									<Typography
-										onClick={(e) => sortUserList(e, 'performanceGoalForm')}
-										className={sortingColumn === 'performanceGoalForm' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-										variant='body2'
-									>
-										<span className={`sortable-label `}>
-											<span className='txt-wrap'>
-												{t('goalForm')} <SortingIcon />
-											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								<ListItem className='assigned-user-col4'>
-									<Typography
-										onClick={(e) => sortUserList(e, 'joiningDate')}
-										className={sortingColumn === 'joiningDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-										variant='body2'
-									>
-										<span className={`sortable-label `}>
-											<span className='txt-wrap'>
-												{t('doj')} <SortingIcon />
-											</span>
-										</span>
-									</Typography>
-								</ListItem>
-							</List>
-						</Box>
-						<Box className='assigned-users-list-content'>
-							{localUserList?.map((item: any, indexVal: number) => {
-								return (
-									<Box
-										className={`users-list-row ${item?.isActive ? '' : 'deleted-user-row'}`}
-										key={`selected_user_role_designation_index_${indexVal}`}
-										id={`selected_user_role_designation_index_${indexVal}`}
-									>
-										<List component='ul' disablePadding>
-											<ListItem className='assigned-user-col1'>
-												<FormControlLabel
-													control={
-														<Checkbox
-															checked={
-																typeof checkedUser.find((user: any) => item.employeeId === user?.employeeId) !==
-																'undefined'
-															}
-															onChange={(e) => onUserSelect(e, item, indexVal)}
-															icon={<BorderCheckboxIcon />}
-															checkedIcon={<CheckedIcon />}
-															indeterminateIcon={<UnCheckedIcon />}
-															disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
-														/>
+					<>
+						<Box className='assigned-users-listing'>
+							<Box className='okr-list-panel-head'>
+								<List component='ul' disablePadding>
+									<ListItem className='assigned-user-col1'>
+										<FormControlLabel
+											control={
+												<Checkbox
+													checked={checkedAll}
+													onChange={(e) => handleAllChecked(e)}
+													icon={<BorderCheckboxIcon />}
+													checkedIcon={<CheckedIcon />}
+													indeterminateIcon={<UnCheckedIcon />}
+													indeterminate={
+														checkedUser &&
+														checkedUser.length > 0 &&
+														getSelectedUserLength() > 0 &&
+														localUserList.length > getSelectedUserLength()
 													}
-													label=''
-												/>
-												<Box className='user-info v-center'>
-													<Box className='user-img'>
-														<Avatar className='avatar-default' src={item?.imagePath || ''}>
-															{getUserName({
-																firstName: item?.firstName || '',
-																lastName: item?.lastName || '',
-																fullName: item?.label || '',
-															})}
-														</Avatar>
-													</Box>
-
-													<Box className='user-info-details'>
-														<Typography variant='body1'>{getFullName(item)}</Typography>
-													</Box>
-												</Box>
-											</ListItem>
-											<ListItem className='assigned-user-col2'>
-												<Typography variant='body1'> {item?.emailId || ''}</Typography>
-											</ListItem>
-											<ListItem className='assigned-user-col3'>
-												<Typography>{item?.performanceGoalForm || ''}</Typography>
-											</ListItem>
-											<ListItem className='assigned-user-col4'>
-												<Typography>{item?.joiningDate ? getMonthDateYear(item?.joiningDate) : ''}</Typography>
-												<OKRButton
-													icon={<DeleteIcon />}
-													className='editIcon'
-													handleClick={(event) => handleSelectedUserDeletion(event, [{ ...item }], indexVal, 'single')}
 													disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 												/>
-											</ListItem>
-										</List>
-									</Box>
-								);
-							})}
+											}
+											label=''
+										/>
+										<Typography
+											onClick={(e) => sortUserList(e, 'firstName')}
+											variant='body2'
+											className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											id='sort-name'
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>
+													{t('nameLabel')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='assigned-user-col2'>
+										<Typography
+											onClick={(e) => sortUserList(e, 'emailId')}
+											className={sortingColumn === 'emailId' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											variant='body2'
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{t('emailLabel')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='assigned-user-col3'>
+										<Typography
+											onClick={(e) => sortUserList(e, 'performanceGoalForm')}
+											className={sortingColumn === 'performanceGoalForm' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											variant='body2'
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{t('goalForm')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='assigned-user-col4'>
+										<Typography
+											onClick={(e) => sortUserList(e, 'joiningDate')}
+											className={sortingColumn === 'joiningDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											variant='body2'
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{t('doj')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+								</List>
+							</Box>
+							<Box className='assigned-users-list-content'>
+								{localUserList &&
+									localUserList.slice(0, visibleCount)?.map((item: any, indexVal: number) => {
+										return (
+											<Box
+												className={`users-list-row ${item?.isActive ? '' : 'deleted-user-row'}`}
+												key={`selected_user_role_designation_index_${indexVal}`}
+												id={`selected_user_role_designation_index_${indexVal}`}
+											>
+												<List component='ul' disablePadding>
+													<ListItem className='assigned-user-col1'>
+														<FormControlLabel
+															control={
+																<Checkbox
+																	checked={
+																		typeof checkedUser.find((user: any) => item.employeeId === user?.employeeId) !==
+																		'undefined'
+																	}
+																	onChange={(e) => onUserSelect(e, item, indexVal)}
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																	indeterminateIcon={<UnCheckedIcon />}
+																	disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+																/>
+															}
+															label=''
+														/>
+														<Box className='user-info v-center'>
+															<Box className='user-img'>
+																<Avatar className='avatar-default' src={item?.imagePath || ''}>
+																	{getUserName({
+																		firstName: item?.firstName || '',
+																		lastName: item?.lastName || '',
+																		fullName: item?.label || '',
+																	})}
+																</Avatar>
+															</Box>
+
+															<Box className='user-info-details'>
+																<Typography variant='body1'>{getFullName(item)}</Typography>
+															</Box>
+														</Box>
+													</ListItem>
+													<ListItem className='assigned-user-col2'>
+														<Typography variant='body1'> {item?.emailId || ''}</Typography>
+													</ListItem>
+													<ListItem className='assigned-user-col3'>
+														<Typography>{item?.performanceGoalForm || ''}</Typography>
+													</ListItem>
+													<ListItem className='assigned-user-col4'>
+														<Typography>{item?.joiningDate ? getMonthDateYear(item?.joiningDate) : ''}</Typography>
+														<OKRButton
+															icon={<DeleteIcon />}
+															className='editIcon'
+															handleClick={(event) =>
+																handleSelectedUserDeletion(event, [{ ...item }], indexVal, 'single')
+															}
+															disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+														/>
+													</ListItem>
+												</List>
+											</Box>
+										);
+									})}
+							</Box>
 						</Box>
-					</Box>
+						{visibleCount < localUserList?.length ? (
+							<Box className='load-more-area'>
+								<OKRButton
+									className='load-more-btn btn-small-text'
+									handleClick={() => {
+										fetchLoadMoreList(pageIndex || 1);
+									}}
+									text={
+										loader ? (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										) : (
+											t('loadMore')
+										)
+									}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
+					</>
 				) : (
 					<></>
 				)}
