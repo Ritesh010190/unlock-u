@@ -14,6 +14,12 @@
 		}
 		.admin-tabpanel-head-right {
 			@include flex;
+			&.align-goals-head-right {
+				@include align-items(center);
+				.align-goals-download {
+					margin-left: 10px;
+				}
+			}
 		}
 	}
 }
