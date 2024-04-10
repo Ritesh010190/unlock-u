@@ -27,6 +27,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		goalCycleAssignedUserError,
 		setGoalCycleAssignedUserError,
 		goalCycleData,
+		setGoalCycleData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -79,10 +80,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 	};
 
 	const getUserListDetails = async (requestPayload: any) => {
-		setLoader(true);
 		const response: any = await dispatch(assignUserSearchByName(requestPayload));
 		if (response) {
-			setLoader(false);
 			if (response && response.data && response.data.status === 200) {
 				const { entity } = response.data;
 				const { records } = entity;
@@ -102,6 +101,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 			}
 		} else {
 			setLoader(false);
+			setEmptyRecords({ ...emptyRecords, user: false });
 		}
 	};
 
@@ -128,7 +128,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							uniqueSelectedUsers.push({ ...item });
 						}
 					});
-					setSelectedUsersOptions([...selectedUsersOptions, ...uniqueSelectedUsers]);
+					setSelectedUsersOptions([...uniqueSelectedUsers, ...selectedUsersOptions]);
 					setGoalCycleAssignedUserError({
 						error: '',
 						helperText: '',
@@ -300,7 +300,9 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							labelTemplate={'avatarLabel'}
 							selectClassName={`select-search-dropdown select-search-icon`}
 							selectClassNamePrefix={'react-select'}
-							onInputFocus={() => {}}
+							onInputFocus={() => {
+								setEmptyRecords({ ...emptyRecords, user: false });
+							}}
 							performSearch={handleUserSearch}
 							hideLoggedIn={true}
 							loggedInUserIds={[]}
@@ -401,31 +403,34 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</AssignUsersTabPanel>
-				{errorLogMessage && errorLogMessage.length > 0 && (
-					<Box className='upload-error-result'>
-						<Box className='upload-error-mssg'>
-							<Typography variant='h5'>
-								<AlertInfoIcon />
-								{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
-							</Typography>
-							<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
+				<Box className='assigned-users-list-area-outer'>
+					{errorLogMessage && errorLogMessage.length > 0 && (
+						<Box className='upload-error-result'>
+							<Box className='upload-error-mssg'>
+								<Typography variant='h6' className='text-upper-case'>
+									<AlertInfoIcon />
+									{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
+								</Typography>
+								<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
+							</Box>
+							<OKRButton
+								className='btn-circle-white download-btn'
+								icon={<DownloadIcon />}
+								title={t('downloadErrorReportsText')}
+								handleClick={exportToExcel}
+							/>
 						</Box>
-						<OKRButton
-							className='btn-circle-white download-btn'
-							icon={<DownloadIcon />}
-							title={t('downloadErrorReportsText')}
-							handleClick={exportToExcel}
-						/>
-					</Box>
-				)}
-				<GoalCycleAssignUsersList
-					{...props}
-					selectedUsersOptions={selectedUsersOptions}
-					setSelectedUsersOptions={setSelectedUsersOptions}
-					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
-					goalCycleData={goalCycleData}
-					loader={loader}
-				/>
+					)}
+					<GoalCycleAssignUsersList
+						{...props}
+						selectedUsersOptions={selectedUsersOptions}
+						setSelectedUsersOptions={setSelectedUsersOptions}
+						setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
+						goalCycleData={goalCycleData}
+						loader={loader}
+						setGoalCycleData={setGoalCycleData}
+					/>
+				</Box>
 			</Box>
 		</Box>
 	);

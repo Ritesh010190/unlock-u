@@ -294,17 +294,19 @@
 			}
 		}
 		.upload-error-result {
-			margin-top: 20px;
+			padding-bottom: 20px;
+			margin-bottom: 20px;
 			@include flex;
 			@include align-items(center);
 			@include justify-content(space-between);
+			border-bottom: 1.4px solid $color-border-tile;
 			.upload-error-mssg {
 				svg {
 					width: 14px;
 					height: 14px;
 					margin-right: 5px;
 				}
-				.MuiTypography-h5 {
+				.MuiTypography-h6 {
 					@include flex;
 					@include align-items(center);
 				}
@@ -342,8 +344,13 @@
 	}
 }
 /*Assigned users list*/
+.assigned-users-list-area-outer {
+	margin-top: 20px;
+	padding: 20px;
+	background: $color-bg-form;
+	@include border-radius(6px);
+}
 .assigned-users-list-area {
-	padding: 20px 0;
 	.title-head {
 		@include flex;
 		@include justify-content(space-between);
@@ -366,10 +373,10 @@
 						width: 33%;
 					}
 					&.assigned-user-col3 {
-						width: 27.5%;
+						width: 27%;
 					}
 					&.assigned-user-col4 {
-						width: 12.5%;
+						width: 13%;
 					}
 				}
 			}
@@ -380,10 +387,15 @@
 				@include align-items(center);
 				li {
 					&.assigned-user-col4 {
-						justify-content: flex-end;
+						@include justify-content(flex-end);
 					}
 				}
 			}
+		}
+	}
+	.user-search {
+		.MuiInputBase-root {
+			background: $color-white;
 		}
 	}
 }

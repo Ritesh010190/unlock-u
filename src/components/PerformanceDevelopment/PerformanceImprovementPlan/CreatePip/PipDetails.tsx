@@ -188,7 +188,6 @@ export const PipDetails = (props: any) => {
 		// pageSize: any,
 		allReviewersListValue: any,
 		allowBlankSearch = false
-
 	) => {
 		if (value.length >= 3 || allowBlankSearch) {
 			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
@@ -391,9 +390,7 @@ export const PipDetails = (props: any) => {
 								// hideLoggedIn={true}
 								// loggedInUserIds={allReviewersList}
 								allReviewersList={allReviewersList}
-								onInputFocus={() => {}}
 								blurInputOnSelect={true}
-
 							/>
 						</Box>
 					)}
