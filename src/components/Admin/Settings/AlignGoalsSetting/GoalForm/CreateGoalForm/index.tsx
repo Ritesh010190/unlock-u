@@ -296,6 +296,10 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						}
 						rec.isExpand = true;
 					}
+					if (key === 'weightage') {
+						rec.isWeightageError = false;
+						rec.isWeightageErrorMessage = '';
+					}
 					return rec;
 				});
 			}
@@ -487,7 +491,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		}
 		if (!isDraft) {
 			copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
-				totalSum += parseInt(item.weightage);
+				totalSum += parseFloat(item.weightage);
 				if (item.name.trim() === '') {
 					isError = true;
 					item.isCategoryNameError = true;
@@ -495,7 +499,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				}
 				let goalSum = 0;
 				item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
-					goalSum += parseInt(goalItem.weightage);
+					goalSum += parseFloat(goalItem.weightage);
 					if (goalItem.name.trim() === '') {
 						isError = true;
 						goalItem.isGoalQuestionNameError = true;
@@ -507,7 +511,8 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					isError = true;
 					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
 						goalItem.isWeightageError = true;
-						goalItem.isWeightageErrorMessage = 'Sum of weightages of all Goals defined within a Category should be equal to 100';
+						goalItem.isWeightageErrorMessage =
+							'Sum of weightages of all Goals defined within a Category should be equal to 100';
 						return goalItem;
 					});
 				}
@@ -599,25 +604,28 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						</Box>
 						<Typography variant='h2'>{t('goalFormCreation')}</Typography>
 					</Box>
-					{goalFormData.formMappedWithGoalCycleStatusSubmitted || goalFormData.formMappedWithGoalCycleStatusOngoing ||
-					(!goalFormData.formMappedWithGoalCycleStatusOngoing && !goalFormData.formMappedWithGoalCycleStatusSubmitted)  ? (
+					{(goalFormData.formMappedWithGoalCycleStatusSubmitted ||
+						goalFormData.formMappedWithGoalCycleStatusOngoing ||
+						(!goalFormData.formMappedWithGoalCycleStatusOngoing &&
+							!goalFormData.formMappedWithGoalCycleStatusSubmitted)) &&
+					goalFormOpen.type === 'Edit' ? (
 						<Box className='goal-form-ticker'>
 							<AlertInfoIcon />
 							<Box>
 								{goalFormData.formMappedWithGoalCycleStatusSubmitted &&
-									goalFormData.formMappedWithGoalCycleStatusOngoing ? (
-										<Box className='goal-form-ticker-content'>
-											<Typography>{t('goalFormTickerCase3Text1')}</Typography>
-											<List>
-												<ListItem>
-													<ListItemText primary={t('goalFormTickerCase3Text2')} />
-												</ListItem>
-												<ListItem>
-													<ListItemText primary={t('goalFormTickerCase3Text3')} />
-												</ListItem>
-											</List>
-										</Box>
-									) : goalFormData.formMappedWithGoalCycleStatusSubmitted ? (
+								goalFormData.formMappedWithGoalCycleStatusOngoing ? (
+									<Box className='goal-form-ticker-content'>
+										<Typography>{t('goalFormTickerCase3Text1')}</Typography>
+										<List>
+											<ListItem>
+												<ListItemText primary={t('goalFormTickerCase3Text2')} />
+											</ListItem>
+											<ListItem>
+												<ListItemText primary={t('goalFormTickerCase3Text3')} />
+											</ListItem>
+										</List>
+									</Box>
+								) : goalFormData.formMappedWithGoalCycleStatusSubmitted ? (
 									<Box className='goal-form-ticker-content'>
 										<Typography>{t('goalFormTickerCase1Text1')}</Typography>
 										<List>
@@ -636,22 +644,21 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 										</List>
 									</Box>
 								) : !goalFormData.formMappedWithGoalCycleStatusSubmitted &&
-										!goalFormData.formMappedWithGoalCycleStatusOngoing ? (
-											<Box className='goal-form-ticker-content'>
-												<Typography>{t('goalFormTickerCase4Text1')}</Typography>
-												<List>
-													<ListItem>
-														<ListItemText primary={t('goalFormTickerCase4Text2')} />
-													</ListItem>
-													<ListItem>
-														<ListItemText primary={t('goalFormTickerCase4Text3')} />
-													</ListItem>
-												</List>
-											</Box>
-										) : <></>}
-							
-							
-								
+								  !goalFormData.formMappedWithGoalCycleStatusOngoing ? (
+									<Box className='goal-form-ticker-content'>
+										<Typography>{t('goalFormTickerCase4Text1')}</Typography>
+										<List>
+											<ListItem>
+												<ListItemText primary={t('goalFormTickerCase4Text2')} />
+											</ListItem>
+											<ListItem>
+												<ListItemText primary={t('goalFormTickerCase4Text3')} />
+											</ListItem>
+										</List>
+									</Box>
+								) : (
+									<></>
+								)}
 							</Box>
 						</Box>
 					) : (
@@ -919,7 +926,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																		const regexpNumber = /^[0-9\b]+$/;
 																		let flValue = e?.target?.value;
 																		//if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
-																			updateFormCategory(catItem, 'weightage', flValue || '', 'category');
+																		updateFormCategory(catItem, 'weightage', flValue || '', 'category');
 																		//}
 																	}}
 																/>
