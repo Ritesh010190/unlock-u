@@ -401,31 +401,33 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</AssignUsersTabPanel>
-				{errorLogMessage && errorLogMessage.length > 0 && (
-					<Box className='upload-error-result'>
-						<Box className='upload-error-mssg'>
-							<Typography variant='h5'>
-								<AlertInfoIcon />
-								{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
-							</Typography>
-							<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
+				<Box className='assigned-users-list-area-outer'>
+					{errorLogMessage && errorLogMessage.length > 0 && (
+						<Box className='upload-error-result'>
+							<Box className='upload-error-mssg'>
+								<Typography variant='h6' className='text-upper-case'>
+									<AlertInfoIcon />
+									{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
+								</Typography>
+								<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
+							</Box>
+							<OKRButton
+								className='btn-circle-white download-btn'
+								icon={<DownloadIcon />}
+								title={t('downloadErrorReportsText')}
+								handleClick={exportToExcel}
+							/>
 						</Box>
-						<OKRButton
-							className='btn-circle-white download-btn'
-							icon={<DownloadIcon />}
-							title={t('downloadErrorReportsText')}
-							handleClick={exportToExcel}
-						/>
-					</Box>
-				)}
-				<GoalCycleAssignUsersList
-					{...props}
-					selectedUsersOptions={selectedUsersOptions}
-					setSelectedUsersOptions={setSelectedUsersOptions}
-					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
-					goalCycleData={goalCycleData}
-					loader={loader}
-				/>
+					)}
+					<GoalCycleAssignUsersList
+						{...props}
+						selectedUsersOptions={selectedUsersOptions}
+						setSelectedUsersOptions={setSelectedUsersOptions}
+						setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
+						goalCycleData={goalCycleData}
+						loader={loader}
+					/>
+				</Box>
 			</Box>
 		</Box>
 	);
