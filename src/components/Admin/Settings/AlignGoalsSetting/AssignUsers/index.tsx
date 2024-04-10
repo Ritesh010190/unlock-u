@@ -414,6 +414,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 								<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
 							</Box>
 							<OKRButton
+								id='download-error-btn'
 								className='btn-circle-white download-btn'
 								icon={<DownloadIcon />}
 								title={t('downloadErrorReportsText')}

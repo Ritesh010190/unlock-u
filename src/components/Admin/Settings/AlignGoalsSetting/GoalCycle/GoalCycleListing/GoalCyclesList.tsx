@@ -361,8 +361,8 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 							})
 						) : (
 							<NoRecord
-								noRecordMessage={t('noGoalCyclesCreatedYet')}
-								subHead={t('clickPlusIconToAddCycles')}
+								noRecordMessage={goalCycleSearchTextArray ? t('noRecordPip') : t('noGoalCyclesCreatedYet')}
+								subHead={goalCycleSearchTextArray ? t('noRecordPipText') : t('clickPlusIconToAddCycles')}
 								noDataImgWidth={'516'}
 								noImg={NoDataImg}
 								{...props}

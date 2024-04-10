@@ -90,21 +90,26 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 
 	const handleClickOutside = (event: any) => {
 		const datePickerPopup = document.getElementsByClassName('DateRangePicker');
-		if (
-			ref.current &&
-			!ref.current?.contains(event.target) &&
-			checkUnSavePopUpVisible(event) &&
-			isGoalCycleFormEdited &&
-			!datePickerPopup.length
-		) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0) {
-				event.preventDefault();
-				event.stopPropagation();
-				setGoalCycleModalProps({ open: true, event: event, message: t('taskUnsavedChanges'), details: '', type: '' });
-			}
-		} else {
+
+		if (event?.currentTarget?.activeElement?.id === 'download-error-btn') {
 			//
+		} else {
+			if (
+				ref.current &&
+				!ref.current?.contains(event.target) &&
+				checkUnSavePopUpVisible(event) &&
+				isGoalCycleFormEdited &&
+				!datePickerPopup.length
+			) {
+				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+				if (dialogDiv.length === 0) {
+					event.preventDefault();
+					event.stopPropagation();
+					setGoalCycleModalProps({ open: true, event: event, message: t('taskUnsavedChanges'), details: '', type: '' });
+				}
+			} else {
+				//
+			}
 		}
 	};
 
