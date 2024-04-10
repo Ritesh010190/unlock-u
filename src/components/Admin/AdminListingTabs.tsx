@@ -35,6 +35,7 @@ import { PopperMenu } from './CommonComponent/PopperMenu';
 import {
 	AlignIcon,
 	EngageIcon,
+	LetterIcon,
 	OrgChartIcon,
 	PerformanceIcon,
 	RewardsIcon,
@@ -43,6 +44,7 @@ import {
 import { useSelector, useDispatch } from 'react-redux';
 import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 import { checkSupportPermissionType } from '../../config/utils';
+import { GoalsIcon } from '../../config/svg/MyGoalSvg';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -82,6 +84,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		orgDropdownSelected,
 		handleTabMenuChange,
 		setDefaultOkrOpen,
+		setGoalFormOpen,
 	} = props;
 	const { t } = useTranslation();
 	const divRef = React.useRef<any>();
@@ -278,7 +281,22 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<ListItemAvatar>
 													<AlignIcon />
 												</ListItemAvatar>
-												<ListItemText primary={t('alignLabel')} />
+												<ListItemText primary={t('alignOkrsLabel')} />
+											</ListItem>
+											<ListItem
+												className={currentSettingTab === 'alignGoals' ? 'active' : ''}
+												id='align-goals-link'
+												onClick={(e) => {
+													setGoalFormOpen({ open: false, data: {} });
+													dispatch(currentSettingTabs('alignGoals'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<GoalsIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('alignGoalsLabel')} />
 											</ListItem>
 											<ListItem
 												className={currentSettingTab === 'engage' ? 'active' : ''}
@@ -314,20 +332,24 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<></>
 											)}
 
-{checkSupportPermissionType(supportModulePerformDevelopment) ? ( 								<ListItem
-												className={currentSettingTab === 'adminPerformanceDevlopment' ? 'active' : ''}
-												id='performance-development-link'
-												onClick={(e) => {
-													dispatch(currentSettingTabs('adminPerformanceDevlopment'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<PerformanceDevelopmentIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('prsDevelopment')} />
-												</ListItem>) :(<></>)}
+											{checkSupportPermissionType(supportModulePerformDevelopment) ? (
+												<ListItem
+													className={currentSettingTab === 'adminPerformanceDevlopment' ? 'active' : ''}
+													id='performance-development-link'
+													onClick={(e) => {
+														dispatch(currentSettingTabs('adminPerformanceDevlopment'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<PerformanceDevelopmentIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('prsDevelopment')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
 
 											<ListItem
 												className={currentSettingTab === 'recognition' ? 'active' : ''}
@@ -342,6 +364,21 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<RewardsIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('recognition')} />
+											</ListItem>
+
+											<ListItem
+												className={currentSettingTab === 'lettergen' ? 'active' : ''}
+												id='lettergen-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('lettergen'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<LetterIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('letterGenTitle')} />
 											</ListItem>
 										</List>
 									</Box>

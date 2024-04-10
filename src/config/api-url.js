@@ -21,6 +21,7 @@ import {
 	OkrTrialEnv,
 	versionDetails,
 	UnlockUServer,
+	TemplateController,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -77,7 +78,16 @@ export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
 export const VALIDATE_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
+export const VALIDATE_BULK_GOAL_ROLE = `${OkrUserManagement}/users/bulkRoleFormMappingValidate`;
+export const UPLOAD_BULK_GOAL_ROLE = `${OkrUserManagement}/users/bulkRoleFormMapping`;
+
 export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
+export const GET_GOALS_FORM = `${UserManagement}/PerformanceGoalForm/List`;
+export const GET_GOALS_CYCLE_LIST = `${UserManagement}/PerformanceGoalCycle/List`;
+export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/GetDetails`;
+export const PERFORMANCE_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
+export const ASSIGN_USER_SEARCH_BY_NAME = `${UserManagement}/PerformanceGoalCycleEmployee/SearchAssignUserByName`;
+export const VALIDATE_MANUAL_ASSIGNED_USER = `${UserManagement}/PerformanceGoalCycleEmployee/ValidateManualAssignedUser`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;
@@ -356,6 +366,7 @@ export const ADD_UPDATE_SCALE = `${UserManagement}/PerformanceScale`;
 export const PERFORMANCE_TAB_COUNT = `${UserManagement}/RatingForm/PerformanceTabCount`;
 export const UPDATE_MANAGE_SCALE_STATUS = `${UserManagement}/PerformanceScale/UpdateStatus`;
 export const DELETE_MANAGE_SCALE = `${UserManagement}/PerformanceScale/DeleteScale`;
+export const PERFORMANCE_GOAL_TAB_COUNT = `${UserManagement}/PerformanceGoalForm/PerformanceGoalTabCount`;
 
 /**
  * Perform
@@ -513,6 +524,22 @@ export const SAVE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveAssess
 export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveMultipleAssessment`;
 
 /*
+ * User Letter Gen API Endpoints
+ */
+export const GET_TEMPLATE_LIST = `${TemplateController}/TemplateController/GetTemplateList`;
+//TEMPLATE spelling is wrong in api
+export const GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GetTemplateColumnListByTemplateId`;
+export const ADD_COLUMN_IN_TEMPLATE = `${TemplateController}/TemplateController/AddTemplateColumn`;
+export const ADD_NEW_TEMPLATE = `${TemplateController}/TemplateController/ADD_NEW_TEMPLATE`;
+export const GENERATE_SAMPLE_TEMPLATE_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GenerateSampleTemplateByTemplateId`;
+export const UPLOAD_TEMPLATE_DATA = `${TemplateController}/TemplateController/UploadTemplateData`;
+export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenerateLetter`;
+export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewLetter`;
+export const GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS = `${TemplateController}/TemplateController/GetUploadedLetterInformationByParameters`;
+export const DELETE_LETTER_INFORMATION = `${TemplateController}/TemplateController/DeleteLetterInformation`;
+export const SEND_LETTER_EMAIL = `${TemplateController}/TemplateController/SendLetterEmail`;
+
+/*
  * User Snapshot API Endpoints
  */
 export const PERFORMANCE_SNAPSHOT_ENGAGEMENT = `${UserManagement}/PerformanceSnapshot/Engagement`;
@@ -536,6 +563,7 @@ export const PIP_GET_REVIEWER_DATE = `${FEEDBACK_BASE_URL}/PerformanceImprovemen
 export const PIP_RESOLVE_STATUS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/ResolveStatus`;
 export const PIP_RESOLVE_PLAN_STATUS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanStatus`;
 export const PIP_PLAN_REASON = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanReason`;
+export const FEEDBACK_PLAN_REASON = `${FEEDBACK_BASE_URL}/FeedbackReason`;
 export const PIP_CHECK_NOMINEE_EXISTS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/IsNomineeExists`;
 export const PIP_ALERT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/RedDotAlert`;
 
@@ -574,3 +602,7 @@ export const PIP_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceImprovementPla
 export const UPDATEDFEEDBACKREPORTS = `${FEEDBACK_BASE_URL}/Export/FeedBackReport`;
 
 export const FEEDBACK_ONETOONE_SETTINGS = `${FEEDBACK_BASE_URL}/OneToOneSetting`;
+export const PERFORMACE_GOAL_FORM = `${UserManagement}/PerformanceGoalForm`;
+export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/ResponseType`;
+export const GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormReport `;
+

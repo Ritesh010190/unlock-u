@@ -1148,8 +1148,8 @@ body {
 				@include border-radius(6px);
 
 				svg {
-					width: 16px;
-					height: 16px;
+					width: 14px;
+					height: 14px;
 				}
 
 				&:hover {
@@ -1478,6 +1478,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 
 	.user-info.user-info-account {
 		padding-bottom: 15px;
+		@include align-items(center);
 
 		.user-img {
 			.MuiAvatar-root {
@@ -1622,11 +1623,12 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 					button {
 						padding: 0;
 						height: auto;
-						width: auto;
 					}
 				}
 			}
+
 		}
+
 	}
 }
 

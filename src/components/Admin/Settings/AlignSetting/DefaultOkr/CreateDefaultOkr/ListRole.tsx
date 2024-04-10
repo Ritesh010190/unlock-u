@@ -24,6 +24,7 @@ import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../../../.
 import { Enums } from '../../../../../../config/enums';
 import { getFullName, getUserName } from '../../../../../../config/utils';
 import { useSelector } from 'react-redux';
+import { NoRecord } from '../../../../CommonComponent/NoRecord';
 
 export const ListRole: React.FC<any> = (props: any) => {
 	const {
@@ -422,11 +423,7 @@ export const ListRole: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 					{localRoleList && localRoleList?.length === 0 ? (
-						<Box className='user-no-record'>
-							<Typography variant='h2'>{t('mainNoRecord')}</Typography>
-							<Typography variant='body1'>{t('subNoRecord')}</Typography>
-							<AnimatedIcon className='' width='260' type='image/svg+xml' alt='UserImage' imagePath={NouserImg} />
-						</Box>
+						<NoRecord noRecordMessage={t('mainNoRecord')} subHead={t('subNoRecord')} noImg={NouserImg} {...props} />
 					) : (
 						<></>
 					)}

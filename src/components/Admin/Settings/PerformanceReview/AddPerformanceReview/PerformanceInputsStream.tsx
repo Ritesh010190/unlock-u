@@ -43,6 +43,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		finalRatingTotalError,
 		handleFinalPublishDateTo,
 		scoreVisibilityDuration,
+		performanceVisibility,
+		setPerformanceVisibility,
 	} = props;
 	const { t } = useTranslation();
 	const [modalDateChanged, setModalDateChanged] = useState<any>({
@@ -92,6 +94,30 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 				}
 			}
 			setFinalRatingDuration(range);
+			let currentIndex = -1;
+			let performanceVisibilityCopy = performanceVisibility.map((item: any, index: number) => {
+				if (item.assessmentType === 1) {
+					currentIndex = index;
+				}
+				return item;
+			});
+			if (
+				performanceVisibilityCopy &&
+				performanceVisibilityCopy[currentIndex] &&
+				performanceVisibilityCopy[currentIndex]['finalScoreVisibleFrom']
+			) {
+				const diff = moment(
+					new Date(formatDate(performanceVisibilityCopy[currentIndex]['finalScoreVisibleFrom']))
+				).diff(new Date(formatDate(range.end)));
+				if (diff < 0) {
+					if (currentIndex === -1) {
+					} else {
+						performanceVisibilityCopy[currentIndex]['finalScoreVisibleFrom'] = null;
+					}
+					setPerformanceVisibility(performanceVisibilityCopy);
+				}
+			}
+
 			setIsPerformanceFormEdited(true);
 		}
 	};
@@ -137,7 +163,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								placeholder={t('percentScore')}
 								label={
 									<>
-										<WeightIcon /> {t('Weightage')}
+										<WeightIcon /> {t('weightageLabel')}
 									</>
 								}
 								disabled={
@@ -205,7 +231,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Weightage')}
+									<WeightIcon /> {t('weightageLabel')}
 								</>
 							}
 							disabled={
@@ -318,7 +344,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Weightage')}
+									<WeightIcon /> {t('weightageLabel')}
 								</>
 							}
 							disabled={
@@ -431,7 +457,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Weightage')}
+									<WeightIcon /> {t('weightageLabel')}
 								</>
 							}
 							disabled={
@@ -531,7 +557,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						control={<></>}
 						label={
 							<>
-								<WeightIcon /> {t('Weightage')}
+								<WeightIcon /> {t('weightageLabel')}
 							</>
 						}
 					/> */}
@@ -543,7 +569,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Total Weightage')}
+									<WeightIcon /> {t('totalWeightage')}
 								</>
 							}
 							disabled={true}

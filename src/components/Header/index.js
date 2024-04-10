@@ -41,6 +41,7 @@ import {
 	PERFORM,
 	GLOBAL_Task,
 	PERFORM_DEVELOPMENT,
+	LETTER_GEN,
 } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
@@ -363,7 +364,7 @@ export default function Header(props) {
 	const handleNavigateToUnlockU = (event, target) => {
 		let navigate = checkEditOkr(event);
 		if (navigate) {
-			setLoader(true)
+			setLoader(true);
 			let username = unlockEncryptString(tenantData.userEmail);
 			if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
 				username = unlockEncryptString(userDetail?.emailId);
@@ -401,10 +402,10 @@ export default function Header(props) {
 			{userDetail && (
 				<Fragment>
 					{loader && (
-				<Box className='loader-wrap'>
-					<LinearLoader data={true} />
-				</Box>
-			)}
+						<Box className='loader-wrap'>
+							<LinearLoader data={true} />
+						</Box>
+					)}
 					{!props.fromTab && (
 						<>
 							<header className='app-header'>
@@ -508,6 +509,18 @@ export default function Header(props) {
 							</Box>
 						</Box>
 					) : props.isEngage && props.currentRoute === ENGAGE ? (
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isLetter && props.currentRoute === LETTER_GEN ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<OKRButton

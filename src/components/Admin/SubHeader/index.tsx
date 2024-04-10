@@ -17,7 +17,7 @@ import {
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkSupportPermissionType } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
-import { ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { GoalsColoredIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { openAdminCopyOkr } from '../../../action/adminDefaultOkr';
 
 export const SubHeader: React.FC<any> = (props) => {
@@ -38,6 +38,10 @@ export const SubHeader: React.FC<any> = (props) => {
 		setDefaultOkrOpen,
 		defaultOkrOpen,
 		handleImportDrawerOpen,
+		goalFormOpen,
+		setGoalFormOpen,
+		handleGoalFormOpen,
+		handleGoalCycleOpen,
 		openImportOkr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -48,6 +52,7 @@ export const SubHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { selectedPastCycle } = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { goalCycleFormCount } = useSelector((state: any) => state.adminSettingReducer);
 	useEffect(() => {
 		// if (tabSelected) {
 		setAnchorEl(null);
@@ -99,6 +104,7 @@ export const SubHeader: React.FC<any> = (props) => {
 						handleTabMenuChange={handleTabMenuChange}
 						handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
 						setDefaultOkrOpen={setDefaultOkrOpen}
+						setGoalFormOpen={setGoalFormOpen}
 						{...props}
 					/>
 				</Box>
@@ -205,26 +211,27 @@ export const SubHeader: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								<PopperMenu
-									{...props}
-									anchorEl={anchorEl}
-									open={open}
-									handleClose={handleClose}
-									children={
-										<>
-											<ListItem
-												id='add-perform-tab'
-												onClick={(e: any) => {
-													handleClose(e);
-													handleAddPerformanceReviewBtnClick(e, true, '');
-												}}
-											>
-												<ListItemAvatar>
-													<PerformanceColoredIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('performanceCycleLevel')} />
-											</ListItem>
-											{/* <ListItem
+								{currentSettingTab !== 'alignGoals' && (
+									<PopperMenu
+										{...props}
+										anchorEl={anchorEl}
+										open={open}
+										handleClose={handleClose}
+										children={
+											<>
+												<ListItem
+													id='add-perform-tab'
+													onClick={(e: any) => {
+														handleClose(e);
+														handleAddPerformanceReviewBtnClick(e, true, '');
+													}}
+												>
+													<ListItemAvatar>
+														<PerformanceColoredIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('performanceCycleLevel')} />
+												</ListItem>
+												{/* <ListItem
 											id='add-review-tab'
 											onClick={(e: any) => {
 												handleClose(e);
@@ -237,22 +244,23 @@ export const SubHeader: React.FC<any> = (props) => {
 											</ListItemAvatar>
 											<ListItemText primary={t('addReviewTemplate')} />
 										</ListItem> */}
-											<ListItem
-												id='add-review-tab'
-												onClick={(e: any) => {
-													handleClose(e);
-													handleAddAssessmentFormBtnClick(e, true, '');
-												}}
-											>
-												<ListItemAvatar>
-													<AssessmentFormsColoredIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('assessmentFormLevel')} />
-											</ListItem>
-										</>
-									}
-									connectorIcon={true}
-								></PopperMenu>
+												<ListItem
+													id='add-review-tab'
+													onClick={(e: any) => {
+														handleClose(e);
+														handleAddAssessmentFormBtnClick(e, true, '');
+													}}
+												>
+													<ListItemAvatar>
+														<AssessmentFormsColoredIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('assessmentFormLevel')} />
+												</ListItem>
+											</>
+										}
+										connectorIcon={true}
+									></PopperMenu>
+								)}
 							</>
 						)}
 						{props.tabSelected === 2 && orgDropdownSelected === 0 ? (
@@ -320,6 +328,60 @@ export const SubHeader: React.FC<any> = (props) => {
 									}
 									connectorIcon={true}
 								></PopperMenu>
+							</>
+						) : (
+							<></>
+						)}
+						{props.tabSelected === 3 && currentSettingTab === 'alignGoals' ? (
+							<>
+								<Button
+									className={open ? 'add-btn active' : 'add-btn'}
+									color='primary'
+									onClick={handleClick}
+									id={'quick-link-add'}
+								>
+									<AddIconSvg />
+								</Button>
+								<PopperMenu
+									{...props}
+									anchorEl={anchorEl}
+									open={open}
+									handleClose={handleClose}
+									children={
+										<>
+											<ListItem
+												id='add-goal-cycle-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleGoalCycleOpen(e, true, '');
+													//handleAddPerformanceReviewBtnClick(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<PerformanceColoredIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('goalCycleLabel')} />
+											</ListItem>
+											{goalCycleFormCount > 0 ? (
+												<ListItem
+													id='add-goal-form-tab'
+													onClick={(e: any) => {
+														handleClose(e);
+														handleGoalFormOpen(e, true, '');
+													}}
+												>
+													<ListItemAvatar>
+														<GoalsColoredIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('goalFormLabel')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
+										</>
+									}
+									connectorIcon={true}
+								/>
 							</>
 						) : (
 							<></>

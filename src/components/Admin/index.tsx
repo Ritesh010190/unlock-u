@@ -51,6 +51,8 @@ export const Admin: React.FC<any> = (props: any) => {
 	});
 
 	const [defaultOkrOpen, setDefaultOkrOpen] = useState<boolean>(false);
+	const [goalFormOpen, setGoalFormOpen] = useState<any>({ open: false, data: {} });
+	const [goalCycleOpen, setGoalCycleOpen] = useState<any>({ open: false, data: {} });
 	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
 
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
@@ -82,6 +84,8 @@ export const Admin: React.FC<any> = (props: any) => {
 		dispatch(currentOrgTabs(null));
 		dispatch(currentSettingTabs(null));
 		setDefaultOkrOpen(false);
+		setGoalFormOpen({ open: false, data: {} });
+		setGoalCycleOpen({ open: false, data: {} });
 	};
 	const handleTabMenuChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -144,6 +148,12 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleImportDrawerOpen = () => {
 		setOpenImportOkr(true);
 	};
+	const handleGoalFormOpen = (event: any) => {
+		setGoalFormOpen({ open: true, data: {} });
+	};
+	const handleGoalCycleOpen = (event: any) => {
+		setGoalCycleOpen({ open: true, data: {} });
+	};
 	return (
 		<Fragment>
 			<SubHeader
@@ -165,6 +175,12 @@ export const Admin: React.FC<any> = (props: any) => {
 				setDefaultOkrOpen={setDefaultOkrOpen}
 				defaultOkrOpen={defaultOkrOpen}
 				handleImportDrawerOpen={handleImportDrawerOpen}
+				goalFormOpen={goalFormOpen}
+				setGoalFormOpen={setGoalFormOpen}
+				handleGoalFormOpen={handleGoalFormOpen}
+				goalCycleOpen={goalCycleOpen}
+				setGoalCycleOpen={setGoalCycleOpen}
+				handleGoalCycleOpen={handleGoalCycleOpen}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -236,6 +252,12 @@ export const Admin: React.FC<any> = (props: any) => {
 						handleClickDefaultOkr={handleClickDefaultOkr}
 						openImportOkr={openImportOkr}
 						setOpenImportOkr={setOpenImportOkr}
+						goalFormOpen={goalFormOpen}
+						setGoalFormOpen={setGoalFormOpen}
+						handleGoalFormOpen={handleGoalFormOpen}
+						goalCycleOpen={goalCycleOpen}
+						setGoalCycleOpen={setGoalCycleOpen}
+						handleGoalCycleOpen={handleGoalCycleOpen}
 					/>
 				</AdminTabPanel>
 

@@ -328,9 +328,9 @@
 	input {
 		&.form-control {
 			width: 240px;
-			padding: 12px 16px;
+			padding: 4px 10px;
 			font-size: $font-size-h5;
-			line-height: $line-height4;
+			line-height: $line-height2;
 			border: 1.4px solid rgba($color-input-field, 0.5);
 			@include border-radius(6px);
 			font-family: $font-family-lato;

@@ -521,6 +521,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 					emailRecipientDetails={emailRecipientDetails}
 					setEmailRecipientDetails={setEmailRecipientDetails}
 					emailRecipientOptions={emailRecipientOptions}
+					moduleName={'Feedback'}
 				/>
 				<FeedbackTypesSettings {...props} t={t} />
 				<FeedbackResolutionSettings

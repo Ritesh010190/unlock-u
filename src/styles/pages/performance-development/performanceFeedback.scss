@@ -5,7 +5,11 @@
 }
 .okr-team-dropdown {
 	&.feedback-type-dropdown {
+		width: 100%;
+		min-width: 100%;
+		max-width: 100%;
 		.dropdown-button {
+			width: 100%;
 			background: $color-white;
 			&:hover {
 				background: $color-white;
@@ -33,10 +37,10 @@
 									}
 								}
 								#date-range-inputfield {
-									width: 365px;
-									padding: 10px 15px;
+									width: 100%;
+									padding: 4px 10px;
 									font-size: $font-size-h5;
-									line-height: $line-height4;
+									line-height: $line-height2;
 									border: 1.4px solid rgba($color-input-field, 0.5);
 									@include border-radius(6px);
 									font-family: $font-family-lato;
@@ -60,10 +64,21 @@
 										}
 									}
 								}
+								.feedback-start-end-date {
+									padding-bottom: 0;
+									@include flex;
+									@include justify-content(space-between);
+								}
 							}
 							.drawer-form-fields-group {
 								padding-top: 30px;
 								padding-bottom: 15px;
+							}
+							.extend-edit-date {
+								margin-top: 28px;
+								.MuiFormControlLabel-root {
+									margin-left: 0;
+								}
 							}
 						}
 					}

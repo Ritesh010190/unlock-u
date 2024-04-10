@@ -391,6 +391,9 @@ export const PipDetails = (props: any) => {
 								// hideLoggedIn={true}
 								// loggedInUserIds={allReviewersList}
 								allReviewersList={allReviewersList}
+								onInputFocus={() => {}}
+								blurInputOnSelect={true}
+
 							/>
 						</Box>
 					)}

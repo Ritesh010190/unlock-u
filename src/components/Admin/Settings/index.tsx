@@ -13,6 +13,8 @@ import { StrategicObjectiveSetting } from './StrategicObjective';
 import { AlignSetting } from './AlignSetting';
 import { EngageSetting } from './EngageSetting';
 import { AdminPerformanceDevelopment } from './AdminPerformanceDevelopment';
+import { AlignGoalsSetting } from './AlignGoalsSetting';
+import { LetterGeneration } from './LetterGeneration';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -62,6 +64,12 @@ export const Settings: React.FC<any> = (props: any) => {
 		handleClickDefaultOkr,
 		openImportOkr,
 		setOpenImportOkr,
+		goalFormOpen,
+		setGoalFormOpen,
+		handleGoalFormOpen,
+		goalCycleOpen,
+		setGoalCycleOpen,
+		handleGoalCycleOpen,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(checkSupportPermissionType(supportModulePerform) ? 0 : 1);
@@ -88,6 +96,23 @@ export const Settings: React.FC<any> = (props: any) => {
 						handleClickDefaultOkr={handleClickDefaultOkr}
 						openImportOkr={openImportOkr}
 						setOpenImportOkr={setOpenImportOkr}
+					/>
+				) : (
+					<></>
+				)}
+				{currentSettingTab === 'alignGoals' ? (
+					<AlignGoalsSetting
+						setTabSelected={setTabSelected}
+						tabSelected={tabSelected}
+						handleTabChange={handleTabChange}
+						a11yProps={a11yProps}
+						goalFormOpen={goalFormOpen}
+						setGoalFormOpen={setGoalFormOpen}
+						handleGoalFormOpen={handleGoalFormOpen}
+						goalCycleOpen={goalCycleOpen}
+						setGoalCycleOpen={setGoalCycleOpen}
+						handleGoalCycleOpen={handleGoalCycleOpen}
+						{...props}
 					/>
 				) : (
 					<></>
@@ -137,6 +162,8 @@ export const Settings: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
+
+				{currentSettingTab === 'lettergen' ? <LetterGeneration /> : <></>}
 			</Box>
 		</Box>
 	);
