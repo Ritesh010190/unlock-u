@@ -173,13 +173,15 @@ export const ViewFeedback = (props: any) => {
 								handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
 							}
 						/>
-						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						{!feedbackDetails?.resolvedBy &&
+						feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.TWO ||
 							feedbackDetails?.feedbackStatusId === Enums.FOUR ||
 							feedbackDetails?.feedbackStatusId === Enums.FIVE) &&
 						feedbackDetails?.timeframeStartDate &&
-						feedbackDetails?.timeframeEndDate ? (
+						feedbackDetails?.timeframeEndDate &&
+						feedbackDetails?.isFeedbackEditRights ? (
 							<>
 								{/* Changed this for Unsave popup */}
 								<Typography variant='body2' onClick={(e: any) => handleResolveClick(e)}>
@@ -197,18 +199,7 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						{feedbackDetails?.feedbackStatusId === 2 &&<OKRButton
-							className='btn-link-type1 font-weight-bold'
-							icon={<ExtendTimeframeIcon />}
-							text={
-								feedbackDetails?.feedbackCategoryResponse?.editEndDateType === 1 ? 'Edit End Date' : 'Extend End Date'
-							}
-							handleClick={(event: any) => {
-								handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
-							}}
-							disabled={!feedbackDetails?.isExtensionsAllowed}
-						/>}
-						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
+						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() && feedbackDetails?.isFeedbackEditRights ? (
 							<>
 								{/* Changed this for Unsave popup */}
 								<Typography variant='body2' onClick={(e: any) => handleCreatePIPClick(e, feedbackDetails)}>
@@ -231,7 +222,7 @@ export const ViewFeedback = (props: any) => {
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.THREE ||
 							feedbackDetails?.feedbackStatusId === Enums.ONE ||
-							feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
+							feedbackDetails?.feedbackStatusId === Enums.TWO) && feedbackDetails?.isFeedbackEditRights ? (
 							<PopperMenu
 								className={'user-menu-btn'}
 								popperClassName={'alignment-popper-menu popper-menu-list performance-dev-popper-menu'}
@@ -377,7 +368,7 @@ export const ViewFeedback = (props: any) => {
 								</Typography>
 							</Tooltip>
 							{feedbackDetails?.resolvedOn ? (
-								<Tooltip title={t('Resolved On')} arrow>
+								<Tooltip title={t('resolvedOn')} arrow>
 									<Typography variant='h6'>
 										<CompletedDateIcon />
 										{feedbackDetails?.resolvedOn ? getMonthDateYearTime(feedbackDetails?.resolvedOn) : ''}

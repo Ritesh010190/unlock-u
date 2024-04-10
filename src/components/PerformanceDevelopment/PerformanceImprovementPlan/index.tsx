@@ -31,6 +31,8 @@ import {
 	reloadPIPList,
 	setPipImprovementData,
 	updatePIPPlan,
+	getFeedbackAlertData,
+	getPipAlertData,
 } from '../../../action/performanceImprovementPlan';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import { getOkrMasterData } from '../../../action/myGoal';
@@ -108,6 +110,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [twoFactorModalProps, setTwoFactorModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [existAlreadyShown, setExistAlreadyShown] = useState<boolean>(false);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [pipFormDetails, setPIPFormDetails] = useState<any>(defaultPIPFormDetails);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
@@ -220,7 +223,11 @@ export const PerformanceImprovementPlan = (props: any) => {
 		const customSnackbarError = document.getElementsByClassName('custom-snackbar-error');
 		const ckLinkForm = document.getElementsByClassName('ck-link-form');
 
-		if (event?.target?.download) {
+		if (
+			event?.target?.download ||
+			(isDraftDirectEdit && event?.currentTarget?.activeElement?.id === 'more-btn-c') ||
+			event?.target?.offsetParent?.id === 'delete_pip_details'
+		) {
 			//
 		} else {
 			if (
@@ -344,7 +351,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				setIsFormEdited(true);
 				setPIPFormDetails({ ...pipFormDetails, [keyName]: value });
 			} else {
-				if (keyName !== 'performanceImprovementPlanReviewDates') {
+				if (keyName !== 'performanceImprovementPlanReviewDates' && keyName !== 'roleExpectations') {
 					setIsFormEdited(true);
 				}
 				// setIsFormEdited(true);
@@ -426,7 +433,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 			if (checkPIPFormValidation(Enums.TWO)) {
 				// if (assessmentFormDetails && assessmentFormDetails?.length) {
 				if (formType === 'Add' || pipFormDetails?.performanceImprovementPlanStatusId === Enums.ONE) {
-					if (pipFormDetails?.nomineeId) {
+					if (pipFormDetails?.nomineeId && !existAlreadyShown) {
 						const { isExist, message } = await checkPipNomineeExistApiCall(pipFormDetails?.nomineeId);
 						if (isExist) {
 							setLoader(true);
@@ -440,6 +447,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 								details: formType,
 							});
 						}
+					} else {
+						setLoader(true);
+						handleSavePIPFormAPICall(Enums.TWO, formType);
 					}
 				} else {
 					setLoader(true);
@@ -596,7 +606,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				updatedPipFormDetails.roleExpectationsError = '';
 			}
 			if (!updatedPipFormDetails?.improvementGoals || updatedPipFormDetails?.improvementGoals?.trim() === '') {
-				updatedPipFormDetails.improvementGoalsError = 'Improvement Goals is required';
+				updatedPipFormDetails.improvementGoalsError = 'Improvement goals is required';
 				isFormValidated = false;
 			} else if (updatedPipFormDetails?.improvementGoals || updatedPipFormDetails?.improvementGoals?.trim() !== '') {
 				updatedPipFormDetails.improvementGoalsError = '';
@@ -624,6 +634,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const handleSavePIPFormAPICall = async (status: any, formType: any) => {
 		try {
 			setLoader(true);
+			setExistAlreadyShown(false);
 			if (pipFormDetails) {
 				let updatedPipFormDetails = pipFormDetails
 					? {
@@ -696,7 +707,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 					if (status === Enums.ONE && response?.data?.entity) {
 						const pipItem: any = await getPIPViewDetails(response?.data?.entity?.performanceImprovementPlanId);
-						handleEditPip({}, pipItem, formType, false);
+						handleEditPip({}, pipItem, formType, false, true);
 						getTaskDetailsForDraftSave();
 						// const { messageList } = response?.data || {};
 						// const keys = messageList ? Object.keys(messageList) : [];
@@ -721,7 +732,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						setLoader(false);
 						handleBackToListClick(formType);
 						window.scrollTo(0, 0);
-						getAllPipData();
+						//getAllPipData();
 					}
 				} else {
 					const { messageList } = response?.data || {};
@@ -812,6 +823,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 			if (modalProps?.type === 'NomineeSearchDirect') {
 				setModalProps({ open: false, type: '', message: '', details: null });
 				updatePipFormDetails('nomineeId', null, true);
+			} else if (modalProps?.type === 'UnSaveChanges') {
+				setModalProps({ open: false, type: '', message: '', details: null });
 			}
 		}
 	};
@@ -830,6 +843,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 		if (goBackToFeedback && clickType === 'onBackClick') {
 			goBackToFeedbackDetails(goBackToFeedback);
 		}
+		dispatch(reloadPIPList(true));
 		setIsExtendTimeFrameClicked(false);
 		setIsDraftDirectEdit(false);
 		setFinalFilterCondition(defaultFinalSettings);
@@ -955,6 +969,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 			let hasData = false;
 			let entityListCount = 0;
 			if (myResp.value && myResp.value?.status === 200) {
+				// call alert api
+				dispatch(getFeedbackAlertData());
+				dispatch(getPipAlertData());
 				const { entityList, pageInfo } = myResp.value?.data || {};
 				if (payload.visiblePipIndex !== 2) {
 					setPerformanceImprovementList(entityList || []);
@@ -1395,11 +1412,21 @@ export const PerformanceImprovementPlan = (props: any) => {
 					documents: [],
 					tasks: [],
 				};
+				//prefilled title
+				const pipTitlePrefilledText =
+					okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPIPTitlePrefilled
+						? okrMasterData?.performanceImprovementPlanPermission?.pipTitlePrefilledText
+						: '';
+				defaultPipEditInfo.title = pipFormDetails?.title || pipTitlePrefilledText;
 				const response: any = await dispatch(getNomineeFeedbackList(feedbackDetails?.nomineeDetails?.employeeId));
 				if (response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { entityList } = response?.data || {};
 					defaultPipEditInfo.feedbackIds =
-						entityList && entityList?.length ? entityList?.map((item: any) => item.feedbackId) : [];
+						entityList && entityList?.length
+							? entityList
+									?.filter((item: any) => item.feedbackId === feedbackDetails?.feedbackId)
+									.map((item: any) => item.feedbackId)
+							: [];
 					setSelectedNomineeFeedbackList(entityList || []);
 					setAllTaskList(null);
 					setPIPFormDetails(defaultPipEditInfo);
@@ -1442,6 +1469,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 						message: message,
 						details: null,
 					});
+					setExistAlreadyShown(true);
 				}, 1000);
 			}
 		} catch (error) {

@@ -300,7 +300,7 @@ export const FeedbackReviewersComment = (props: any) => {
 					{feedbackFormType !== 'PIP' &&
 					(feedbackDetails?.feedbackStatusId === Enums.THREE ||
 						feedbackDetails?.feedbackStatusId === Enums.ONE ||
-						feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
+						feedbackDetails?.feedbackStatusId === Enums.TWO) && feedbackDetails?.isFeedbackEditRights ? (
 						<Box className='reviewers-comment-top'>
 							<Box className='user-info'>
 								<Box className='user-img'>
@@ -490,7 +490,7 @@ export const FeedbackReviewersComment = (props: any) => {
 					!commentListDetails?.length &&
 					(feedbackDetails?.feedbackStatusId === Enums.FOUR || feedbackDetails?.feedbackStatusId === Enums.FIVE) ? (
 						<Box className='user-no-record'>
-							<Typography variant='h2'>{t('Feedback has been resolved.')}</Typography>
+							<Typography variant='h2'>{t('feedbackResolved')}</Typography>
 							<AnimatedIcon
 								className=''
 								width='230'
@@ -502,9 +502,7 @@ export const FeedbackReviewersComment = (props: any) => {
 					) : !reviewDatesComments?.commentCount && !commentListDetails?.length ? (
 						<Box className='user-no-record'>
 							<Typography variant='h2'>{t('noCommentsYet')}</Typography>
-							<Typography variant='h4' className='font-weight-normal'>
-								{t('firstReviewerComment')}
-							</Typography>
+							<Typography>{t('firstReviewerComment')}</Typography>
 							<AnimatedIcon
 								className=''
 								width='230'
