@@ -4,14 +4,25 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
 import '../../styles/pages/user-goals-listing/user-goals-listing.scss';
-import { ConversationIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
+import CkEditor from '../Common/CkEditor/CkEditor';
+import { CategorySettings } from './CategorySettings';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [expanded, setExpanded] = useState(false);
-
+	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
 	const handleExpandClick = () => {
 		setExpanded(!expanded);
+	};
+	const handleSettingsDrawerOpen = (event: any) => {
+		setCategorySettingsOpen({ open: true, data: '' });
+	};
+
+	const handleSettingsDrawerClose = (event: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setCategorySettingsOpen({ open: false, data: '' });
 	};
 	return (
 		<>
@@ -21,6 +32,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					<Typography variant='h2'>{t('goalsLabel')}</Typography>
 					<Chip className='draft-chip' label={t('draft')} />
 					<Chip className='default-grey-chip' label={t('notSetLabel')} />
+					<Box className='goals-remaining-days'>
+						<AlertInfoIcon />
+						<Typography variant='h6'>{`3 days Remaining`}</Typography>
+					</Box>
 				</Box>
 				<Box className='user-goal-section-head-right'></Box>
 			</Box>
@@ -48,6 +63,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 													className={`attachments-btn`}
 													icon={<AttachmentIcon />}
 													title={t('attachmentsLabel')}
+													handleClick={(event: any) => handleSettingsDrawerOpen(event)}
 												/>
 												<OKRButton
 													className={`conversation-btn`}
@@ -62,7 +78,17 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							<Collapse in={expanded} className='user-goals-list-panel'>
 								<Box className='user-goals-list-panel-inner'>
 									<Box className='user-goal-name'>
-										<Typography>Strive for Customer-Centric Service Excellence and Satisfaction Maximize</Typography>
+										<Typography variant='h4' className='font-weight-normal'>
+											Strive for Customer-Centric Service Excellence and Satisfaction Maximize
+										</Typography>
+									</Box>
+									<Box className='user-goal-description'>
+										<CkEditor
+											placeHolderText={t('descriptionLabel')}
+											showEmoticons={true}
+											value={''}
+											handleEditorChange={(value: string) => {}}
+										/>
 									</Box>
 									<Box className='user-goals-actions'>
 										<OKRButton title={t('goalWeightage')} className='btn-oval-shape' text={'20%'} />
@@ -74,6 +100,14 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			{/* </Box> */}
+			{categorySettingsOpen.open && (
+				<CategorySettings
+					{...props}
+					t={t}
+					categorySettingsOpen={categorySettingsOpen}
+					handleSettingsDrawerClose={handleSettingsDrawerClose}
+				/>
+			)}
 		</>
 	);
 };

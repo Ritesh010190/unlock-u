@@ -14,6 +14,19 @@
 		.MuiTypography-h2 {
 			margin-right: 15px;
 		}
+		.goals-remaining-days {
+			margin-left: 10px;
+			@include flex;
+			@include align-items(center);
+			.MuiTypography-h6 {
+				color: $color-tags-new;
+			}
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+			}
+		}
 	}
 	.MuiChip-root {
 		height: auto;
@@ -73,8 +86,11 @@
 					margin-bottom: 10px;
 					background: $color-bg-teamstag;
 					@include border-radius(6px);
-					.user-goal-name {
-						margin-bottom: 10px;
+					.user-goal-description {
+						margin-top: 10px;
+					}
+					.user-goals-actions {
+						margin-top: 15px;
 					}
 				}
 			}

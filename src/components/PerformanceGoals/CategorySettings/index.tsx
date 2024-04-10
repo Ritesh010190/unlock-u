@@ -1,0 +1,37 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import { Box, Typography } from '@material-ui/core';
+import { CategorySettingsDrawer } from './CategorySettingsDrawer';
+
+export const CategorySettings: React.FC<any> = (props) => {
+	const { t, categorySettingsOpen, handleSettingsDrawerClose, loader } = props;
+	const [tabSelected, setTabSelected] = useState<Number>(0);
+
+	const handleTabChange = (event: any, newValue: Number) => {
+		setTabSelected(newValue);
+	};
+	return (
+		<Fragment>
+			<OKRDrawer
+				open={categorySettingsOpen.open}
+				drawerClassName='main-drawer-panel main-drawer-panel-space'
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('categoryLevel')}
+				children={
+					<Box className='drawer-inner-content'>
+						<CategorySettingsDrawer {...props} t={t} handleTabChange={handleTabChange} tabSelected={tabSelected} />
+					</Box>
+				}
+				moreButton={<></>}
+				handleDrawerClose={(event) => handleSettingsDrawerClose(event)}
+				handleSaveClick={(event) => handleSettingsDrawerClose(event)}
+				handleCancelClick={(event) => handleSettingsDrawerClose(event)}
+				hideDefaultButton={false}
+				loader={loader}
+				isSaveButtonDisabled={false}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
+			/>
+		</Fragment>
+	);
+};

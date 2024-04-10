@@ -378,6 +378,11 @@
 			ul {
 				@include flex;
 				@include align-items(center);
+				li {
+					&.assigned-user-col4 {
+						justify-content: flex-end;
+					}
+				}
 			}
 		}
 	}
