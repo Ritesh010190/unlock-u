@@ -248,6 +248,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								setPaginationData={setPaginationData}
 								setPageIndex={setPageIndex}
 								handleGoalCycleAction={handleGoalCycleAction}
+								loader={loader}
 							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>

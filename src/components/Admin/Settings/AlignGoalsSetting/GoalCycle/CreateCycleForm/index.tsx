@@ -90,21 +90,26 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 
 	const handleClickOutside = (event: any) => {
 		const datePickerPopup = document.getElementsByClassName('DateRangePicker');
-		if (
-			ref.current &&
-			!ref.current?.contains(event.target) &&
-			checkUnSavePopUpVisible(event) &&
-			isGoalCycleFormEdited &&
-			!datePickerPopup.length
-		) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0) {
-				event.preventDefault();
-				event.stopPropagation();
-				setGoalCycleModalProps({ open: true, event: event, message: t('taskUnsavedChanges'), details: '', type: '' });
-			}
-		} else {
+
+		if (event?.currentTarget?.activeElement?.id === 'download-error-btn') {
 			//
+		} else {
+			if (
+				ref.current &&
+				!ref.current?.contains(event.target) &&
+				checkUnSavePopUpVisible(event) &&
+				isGoalCycleFormEdited &&
+				!datePickerPopup.length
+			) {
+				const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+				if (dialogDiv.length === 0) {
+					event.preventDefault();
+					event.stopPropagation();
+					setGoalCycleModalProps({ open: true, event: event, message: t('taskUnsavedChanges'), details: '', type: '' });
+				}
+			} else {
+				//
+			}
 		}
 	};
 
@@ -242,7 +247,11 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				});
 				returnFlag = false;
 			}
-			if (selectedUsersOptions && selectedUsersOptions.length <= 0) {
+			if (
+				goalCycleData?.status !== EnumPerformanceGoalCycleStatus.Completed &&
+				selectedUsersOptions &&
+				selectedUsersOptions.length <= 0
+			) {
 				setGoalCycleAssignedUserError({
 					error: t('goalCycleAssignUserErrorMsg'),
 					helperText: t('goalCycleAssignUserErrorMsg'),
@@ -325,6 +334,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
+					window.scrollTo(0, 0);
 				}
 			} else {
 				const { messageList } = response.data;
@@ -334,6 +344,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});
+				window.scrollTo(0, 0);
 			}
 		}
 	};
@@ -610,6 +621,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 						goalCycleAssignedUserError={goalCycleAssignedUserError}
 						setGoalCycleAssignedUserError={setGoalCycleAssignedUserError}
 						goalCycleData={goalCycleData}
+						setGoalCycleData={setGoalCycleData}
 					/>
 					<Box className='create-goal-cycle-actions'>
 						{goalCycleData?.performanceGoalCycleId === 0 || goalCycleData?.status === Enums.ONE ? (
