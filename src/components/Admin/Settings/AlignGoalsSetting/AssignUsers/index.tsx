@@ -23,6 +23,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		selectedUsersOptions,
 		setSelectedUsersOptions,
 		setLoader,
+		loader,
 		goalCycleAssignedUserError,
 		setGoalCycleAssignedUserError,
 		goalCycleData,
@@ -161,8 +162,14 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 				joiningDateSelectionType: Enums.ZERO,
 				isAssignToAllEmployee: false,
 				performanceGoalCycleId: Enums.ZERO,
-				settingDurationStartDate: null,
-				settingDurationEndDate: null,
+				settingDurationStartDate: goalCycleData?.settingDurationStartDate
+					? formatFeedbackDate(goalCycleData?.settingDurationStartDate)
+					: null,
+				settingDurationEndDate: goalCycleData?.settingDurationEndDate
+					? formatFeedbackDate(goalCycleData?.settingDurationEndDate)
+					: null,
+				joiningDateStart: null,
+				joiningDateEnd: null,
 			});
 			setSelectedUser([]);
 		}
@@ -172,14 +179,20 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 				joiningDateSelectionType: parseInt(radioButtonDefaultValue),
 				isAssignToAllEmployee: false,
 				performanceGoalCycleId: Enums.ZERO,
-				settingDurationStartDate: isSingleDateRangePicker
+				settingDurationStartDate: goalCycleData?.settingDurationStartDate
+					? formatFeedbackDate(goalCycleData?.settingDurationStartDate)
+					: null,
+				settingDurationEndDate: goalCycleData?.settingDurationEndDate
+					? formatFeedbackDate(goalCycleData?.settingDurationEndDate)
+					: null,
+				joiningDateStart: isSingleDateRangePicker
 					? selectedEndDate
 						? formatFeedbackDate(selectedEndDate)
 						: null
 					: selectedEndDate.start
 					? formatFeedbackDate(selectedEndDate.start)
 					: null,
-				settingDurationEndDate: selectedEndDate.end ? formatFeedbackDate(selectedEndDate.end) : null,
+				joiningDateEnd: selectedEndDate.end ? formatFeedbackDate(selectedEndDate.end) : null,
 			});
 			setSelectedEndDate(null);
 		}
@@ -190,8 +203,14 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 				joiningDateSelectionType: Enums.ZERO,
 				isAssignToAllEmployee: true,
 				performanceGoalCycleId: Enums.ZERO,
-				settingDurationStartDate: null,
-				settingDurationEndDate: null,
+				settingDurationStartDate: goalCycleData?.settingDurationStartDate
+					? formatFeedbackDate(goalCycleData?.settingDurationStartDate)
+					: null,
+				settingDurationEndDate: goalCycleData?.settingDurationEndDate
+					? formatFeedbackDate(goalCycleData?.settingDurationEndDate)
+					: null,
+				joiningDateStart: null,
+				joiningDateEnd: null,
 			});
 			setDisableToggle(false);
 		}
@@ -405,6 +424,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					setSelectedUsersOptions={setSelectedUsersOptions}
 					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
 					goalCycleData={goalCycleData}
+					loader={loader}
 				/>
 			</Box>
 		</Box>

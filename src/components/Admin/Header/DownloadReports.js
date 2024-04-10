@@ -44,6 +44,8 @@ export default function DownloadReports(props) {
 	const { okrMasterData } = useSelector((state) => state.okrReducer);
 	const reportEndDate = new Date();
 	const [feedBackReportStartDate, setFeedBackReportStartDate] = useState(getDownloadableReportStartDate(0));
+	const [directPipReportStartDate, setDirectPipReportStartDate] = useState(getDownloadableReportStartDate(0));
+	const [orgPipReportStartDate, setOrgPipReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [orgFeedBackReportStartDate, setOrgFeedBackReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [orgUserListReportStartDate, setOrgUserListReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [oneOnOneReportStartDate, setOneOnOneReportStartDate] = useState(getDownloadableReportStartDate(0));
@@ -222,6 +224,16 @@ export default function DownloadReports(props) {
 		});
 		setOrgPipReportData({
 			...OrgPipReportData,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+		setDirectPipReportStartDate({
+			...directPipReportStartDate,
+			performanceCycleId: list[0].performanceCycleId,
+			name: list[0].name,
+		});
+		setOrgPipReportStartDate({
+			...orgPipReportStartDate,
 			performanceCycleId: list[0].performanceCycleId,
 			name: list[0].name,
 		});
@@ -405,9 +417,9 @@ export default function DownloadReports(props) {
 			const r = await dispatch(
 				fetchDownloadPipReport(
 					`EmployeeId=` +
-					(type === 1 ? userDetail.employeeId : 0) +
+						(type === 3 ? userDetail.employeeId : 0) +
 						`&StartDate=` +
-						(type === 1 ? formatDate(feedBackReportStartDate) : formatDate(orgFeedBackReportStartDate)) +
+						(type === 3 ? formatDate(directPipReportStartDate) : formatDate(orgPipReportStartDate)) +
 						`&EndDate=` +
 						formatDate(reportEndDate)
 				)
@@ -635,8 +647,7 @@ export default function DownloadReports(props) {
 		name: '',
 	});
 	const handleDirectPipReportClick = async (performanceCycleId, name) => {
-		setFeedBackReportStartDate(getDownloadableReportStartDate(performanceCycleId));
-
+		setDirectPipReportStartDate(getDownloadableReportStartDate(performanceCycleId));
 		setPipReportData({
 			performanceCycleId: performanceCycleId,
 			name: name,
@@ -649,7 +660,7 @@ export default function DownloadReports(props) {
 		name: '',
 	});
 	const handleOrgPipReportClick = async (performanceCycleId, name) => {
-		setFeedBackReportStartDate(getDownloadableReportStartDate(performanceCycleId));
+		setOrgPipReportStartDate(getDownloadableReportStartDate(performanceCycleId));
 
 		setOrgPipReportData({
 			performanceCycleId: performanceCycleId,
@@ -868,10 +879,10 @@ export default function DownloadReports(props) {
 										text={'Download'}
 										className='btn-primary'
 										handleClick={() => {
-											pipReport(1);
+											pipReport(3);
 										}}
 									/>
-									{feedbackLoader === 1 && (
+									{feedbackLoader === 3 && (
 										<Box className='spinner'>
 											<Box className='bounce1'></Box>
 											<Box className='bounce2'></Box>
@@ -909,10 +920,10 @@ export default function DownloadReports(props) {
 										text={'Download'}
 										className='btn-primary'
 										handleClick={() => {
-											pipReport(2);
+											pipReport(4);
 										}}
 									/>
-									{feedbackLoader === 2 && (
+									{feedbackLoader === 4 && (
 										<Box className='spinner'>
 											<Box className='bounce1'></Box>
 											<Box className='bounce2'></Box>

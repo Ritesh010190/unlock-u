@@ -977,6 +977,9 @@ body {
 	object {
 		margin-bottom: 2em;
 	}
+	.MuiTypography-h2 {
+		text-transform: capitalize;
+	}
 }
 /*Bounce Loading effect*/
 .spinner {

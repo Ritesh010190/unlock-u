@@ -56,16 +56,18 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		dispatch(getOkrMasterData());
 		renderDefaultAdminPIPData();
-		setEmailRecipientOptions(
-			okrMasterData?.emailReceipientResponse.map((data: any) => {
-				return {
-					...data,
-					label: data.name,
-					value: data.emailReceipientId,
-					isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
-				};
-			})
-		);
+		if (okrMasterData && okrMasterData?.emailReceipientResponse) {
+			setEmailRecipientOptions(
+				okrMasterData?.emailReceipientResponse.map((data: any) => {
+					return {
+						...data,
+						label: data.name,
+						value: data.emailReceipientId,
+						isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
+					};
+				})
+			);
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -572,6 +574,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						emailRecipientDetails={emailRecipientDetails}
 						setEmailRecipientDetails={setEmailRecipientDetails}
 						emailRecipientOptions={emailRecipientOptions}
+						moduleName={'PIP'}
 					/>
 				) : (
 					<></>

@@ -41,7 +41,14 @@ export const CreateGoalSettingsWrapper: React.FC<any> = (props: any) => {
 					: [];
 			if (updateType === 'goal') {
 				const goalDetails = copyPerformanceGoalFormCategoryRequest[indexVal];
-				const { performanceGoalFormDetailRequest } = goalDetails || {};
+				let { performanceGoalFormDetailRequest } = goalDetails || {};
+				if (key === 'weightage') {
+					performanceGoalFormDetailRequest = performanceGoalFormDetailRequest.map((rec: any) => {
+						rec.isWeightageError = false;
+						rec.isWeightageErrorMessage = '';
+						return rec;
+					});
+				}
 				const copyPerformanceGoalFormDetailRequest =
 					performanceGoalFormDetailRequest && performanceGoalFormDetailRequest?.length
 						? performanceGoalFormDetailRequest[goalIndex]

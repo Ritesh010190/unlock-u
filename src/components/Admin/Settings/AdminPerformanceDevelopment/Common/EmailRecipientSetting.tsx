@@ -14,6 +14,7 @@ export const EmailRecipientSetting: React.FC<any> = (props: any) => {
 		emailRecipientDetails,
 		setEmailRecipientDetails,
 		emailRecipientOptions,
+		moduleName,
 	} = props;
 
 	const handleEmailRecipientData = (field: string, value: any) => {
@@ -26,7 +27,7 @@ export const EmailRecipientSetting: React.FC<any> = (props: any) => {
 				<Typography variant='h4' className='font-weight-normal'>
 					{t('sendUpdateEmailsTo')}
 				</Typography>
-				<Typography variant='h6'>{t('sendUpdateEmailsToNote')}</Typography>
+				<Typography variant='h6'>{t('sendUpdateEmailsToNote', { moduleName: moduleName })}</Typography>
 			</Box>
 			<MultiSelect
 				key={'receipientId'}

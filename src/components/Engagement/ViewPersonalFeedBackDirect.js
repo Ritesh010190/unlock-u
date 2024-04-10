@@ -299,9 +299,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 										<Typography variant='h2' component='h2'>
 											{t('CommonOOPS')}
 										</Typography>
-										<Typography variant='h6' className='no-sentence-case'>
-											{t('globalSearchNoRecord')}
-										</Typography>
+										<Typography>{t('globalSearchNoRecord')}</Typography>
 									</Fragment>
 								) : (
 									<Typography variant='h2' component='h2'>
