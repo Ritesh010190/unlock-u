@@ -27,7 +27,7 @@ import { ErrorIcon, ReportingToIcon, TitleIcon } from '../../../config/svg/formE
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { AddLinkIcon, MeetingLinkIcon } from '../../../config/svg/CommonSvg';
+import { AddLinkIcon } from '../../../config/svg/CommonSvg';
 import { NatureMeetingOptions } from '../../../config/constant';
 
 export const RequestOneOnOneForm = (props: any) => {
@@ -398,7 +398,10 @@ export const RequestOneOnOneForm = (props: any) => {
 									let selectedRadio = [...NatureMeetingOptions].filter((item: any) => item?.id === selectedvalue);
 									if (selectedRadio.length > 0) {
 										setNatureOfMeetingSelected(selectedRadio);
-										setFormData({ ...formData, natureOfMeeting: selectedRadio[0].id, meetingLink: '' });
+										setFormData({
+											...formData,
+											natureOfMeeting: selectedRadio[0].id,
+										});
 										setIsFormEdited(true);
 									}
 								}}

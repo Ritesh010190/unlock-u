@@ -118,7 +118,7 @@ export const PipBlock = (props: any) => {
 																<></>
 															)}
 
-															{item?.performanceImprovementPlanTimeframes.length > 0 && (
+															{item.timeFrameChangedCount > 0 && (
 																<Tooltip
 																	classes={{ popper: 'timeframe-tooltip' }}
 																	title={
@@ -180,7 +180,11 @@ export const PipBlock = (props: any) => {
 										</Box>
 									</Box>
 									<Box className='pip-card-footer'>
-										<Typography variant='body2' className='font-weight-normal'>
+										<Typography
+											variant='body2'
+											className='font-weight-normal'
+											onClick={(event: any) => handlePIPItemClick(event, item)}
+										>
 											{t('reviewersLabel')}
 										</Typography>
 										<Box className='pip-card-footer-content'>

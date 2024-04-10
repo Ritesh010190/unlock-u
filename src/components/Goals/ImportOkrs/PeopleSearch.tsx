@@ -132,7 +132,7 @@ export const PeopleSearch: React.FC<any> = (props) => {
 						<Typography variant='h2' component='h2'>
 							{t('peopleOkrHead')}
 						</Typography>
-						<Typography variant='h6' dangerouslySetInnerHTML={{ __html: t('peopleOkrDes') }}></Typography>
+						<Typography dangerouslySetInnerHTML={{ __html: t('peopleOkrDes') }}></Typography>
 						<AnimatedIcon
 							className=''
 							width='230'

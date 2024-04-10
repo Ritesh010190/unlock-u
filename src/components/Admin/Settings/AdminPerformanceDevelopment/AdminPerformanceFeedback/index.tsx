@@ -54,16 +54,18 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		dispatch(getOkrMasterData());
 		renderDefaultAdminFeedbackData();
-		setEmailRecipientOptions(
-			okrMasterData?.emailReceipientResponse.map((data: any) => {
-				return {
-					...data,
-					label: data.name,
-					value: data.emailReceipientId,
-					isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
-				};
-			})
-		);
+		if (okrMasterData && okrMasterData?.emailReceipientResponse) {
+			setEmailRecipientOptions(
+				okrMasterData?.emailReceipientResponse.map((data: any) => {
+					return {
+						...data,
+						label: data.name,
+						value: data.emailReceipientId,
+						isNotDeletable: data.emailReceipientId === EnumEmailRecipients.DefaultOnly,
+					};
+				})
+			);
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	// ==================EmailRecipientSetting==============================
