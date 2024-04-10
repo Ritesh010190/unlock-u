@@ -122,7 +122,7 @@ export const NoListFound: React.FC<any> = (props) => {
 						<Typography variant='h2' component='h2'>
 							{t('NoRecord')}
 						</Typography>
-						<Typography variant='h3'>{t('allDone')}</Typography>
+						<Typography>{t('allDone')}</Typography>
 						{/* <Typography>{t('noOkr')}</Typography> */}
 						<AnimatedIcon
 							className='no-record-img'

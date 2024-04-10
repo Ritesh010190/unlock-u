@@ -321,7 +321,7 @@ export default function ReactDateRangePicker(props) {
 		<>
 			{type === 'FeedbackDates' && (
 				<>
-					<Tooltip title={t('PipListDateRangeText')} arrow>
+					<Tooltip title={t('')} arrow>
 						<input
 							id='date-range-inputfield'
 							placeholder={placeholderText ? placeholderText : ''}
