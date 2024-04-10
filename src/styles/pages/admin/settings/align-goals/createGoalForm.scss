@@ -201,6 +201,12 @@
 					margin-right: 5px;
 				}
 			}
+			&.custom-error-field{
+				.MuiFormHelperText-root{
+					bottom: auto;
+					top:55px;
+				}
+			}
 		}
 		.create-goal-content {
 			.create-goal-content-inner {
