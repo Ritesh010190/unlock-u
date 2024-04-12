@@ -33,7 +33,7 @@ import {
 	performanceRoleAssignedForCodeValue,
 } from '../../../../../action/adminSettings';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
-import { supportModuleAlign } from '../../../AdminConstant';
+import { supportModuleAlignOkr } from '../../../AdminConstant';
 import { Enums } from '../../../../../config/enums';
 import AlertDialog from '../../../../Common/Dialog';
 import { CancelIcon } from '../../../../../config/svg/Action';
@@ -345,7 +345,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		let totalValue = 0;
 		let isVisibleErrorInfo = false;
-		if (checkSupportPermissionType(supportModuleAlign)) {
+		if (checkSupportPermissionType(supportModuleAlignOkr)) {
 			if (performanceFormData?.isOkrProgressPercentage) {
 				totalValue = totalValue + parseFloat(performanceFormData?.okrProgressPercentage);
 			}
@@ -481,7 +481,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			const totalValue = 100;
 			let count = 0;
 			let updatedData = { ...performanceFormData, [name]: checked };
-			if (checkSupportPermissionType(supportModuleAlign)) {
+			if (checkSupportPermissionType(supportModuleAlignOkr)) {
 				if (updatedData?.isOkrProgressPercentage) {
 					count = count + 1;
 				}
@@ -637,10 +637,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			excludedUsersList: cycleDetails?.excludedUsersList || [],
 			excludedEmployeeId: cycleDetails?.excludedEmployeeId || [],
 			isOneToOneReview: cycleDetails?.isOneToOneReview || false,
-			isOkrProgressPercentage: checkSupportPermissionType(supportModuleAlign)
+			isOkrProgressPercentage: checkSupportPermissionType(supportModuleAlignOkr)
 				? cycleDetails?.isOkrProgressPercentage || false
 				: false,
-			okrProgressPercentage: checkSupportPermissionType(supportModuleAlign)
+			okrProgressPercentage: checkSupportPermissionType(supportModuleAlignOkr)
 				? cycleDetails?.okrProgressPercentage || 0
 				: 0,
 			isSelfRatingPercentage: cycleDetails?.isSelfRatingPercentage || false,
@@ -974,7 +974,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			}
 			returnFlag = false;
 		}
-		let visibilityReturnFlag = validateAssessmentDuration(statusType)
+		let visibilityReturnFlag = validateAssessmentDuration(statusType);
 		return returnFlag && visibilityReturnFlag;
 		// if (statusType !== 1 && totalValueCount !== 100) {
 		// 	return false;
@@ -1054,12 +1054,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const submitPerformanceReviewCreateRequest = async (statusType: number) => {
-		if (
-			validateForm(statusType) &&
-			totalValueCount === 100 &&
-			!isAssessmentVisibilitySettingSelected 
-			
-		) {
+		if (validateForm(statusType) && totalValueCount === 100 && !isAssessmentVisibilitySettingSelected) {
 			setLoader(true);
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
