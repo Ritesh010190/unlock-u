@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
-import { supportModulePerform, supportModuleRecognize } from '../Admin/AdminConstant';
+import { supportModulePerformAssessment, supportModuleRecognize } from '../Admin/AdminConstant';
 import {
 	AlignIcon,
 	DashboardIcon,
@@ -54,7 +54,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { currentDashboardTabForSO, currentEngageTabs, showOnCreatePopup } from '../../action/common';
 import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import {
-	supportModuleAlign,
+	supportModuleAlignOkr,
 	supportModuleEngage,
 	supportModuleLearn,
 	supportModulePerformDevelopment,
@@ -211,7 +211,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
 					/>
 				</ListItem>
-				{checkSupportPermission(supportModuleAlign) && (
+				{checkSupportPermission(supportModuleAlignOkr) && (
 					<ListItem>
 						<LeftMenuItem
 							btnIcon={<AlignIcon />}
@@ -393,7 +393,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					</ListItem>
 				)}
 
-				{checkSupportPermission(supportModulePerform) ? (
+				{checkSupportPermission(supportModulePerformAssessment) ? (
 					<ListItem>
 						<LeftMenuItem
 							btnIcon={<PerformanceIcon />}
@@ -507,8 +507,9 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
-												className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''
-													}`}
+												className={`${
+													props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''
+												}`}
 												id='my-assessment-link'
 												onClick={(e) => handleMenuClick(e, 0, PERFORM)}
 											>
@@ -517,37 +518,39 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												<Typography variant='h5'>{t('myAssessment')}</Typography>
 												{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 0) ||
 													props.currentRoute !== PERFORM) && (
-														<Badge
-															invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-															variant='dot'
-															className='dot-bubble'
-															overlap='circular'
-														></Badge>
-													)}
+													<Badge
+														invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+													></Badge>
+												)}
 											</ListItem>
 											{props?.userDetail?.directReports && (
 												<ListItem
 													id='my-team-assessment-link'
-													className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''
-														}`}
+													className={`${
+														props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''
+													}`}
 													onClick={(e) => handleMenuClick(e, 1, PERFORM)}
 												>
 													<TeamUserIcon />
 													<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
 													{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 1) ||
 														props.currentRoute !== PERFORM) && (
-															<Badge
-																invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
-																variant='dot'
-																className='dot-bubble'
-																overlap='circular'
-															></Badge>
-														)}
+														<Badge
+															invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
+															variant='dot'
+															className='dot-bubble'
+															overlap='circular'
+														></Badge>
+													)}
 												</ListItem>
 											)}
 											<ListItem
-												className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''
-													}`}
+												className={`${
+													props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''
+												}`}
 												id='assessment-three-sixty-link'
 												onClick={(e) => handleMenuClick(e, 2, PERFORM)}
 											>
@@ -558,13 +561,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												></Typography>
 												{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 2) ||
 													props.currentRoute !== PERFORM) && (
-														<Badge
-															invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
-															variant='dot'
-															className='dot-bubble'
-															overlap='circular'
-														></Badge>
-													)}
+													<Badge
+														invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+													></Badge>
+												)}
 											</ListItem>
 										</List>
 									</Box>
@@ -592,7 +595,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<></>
 				)}
 
-				{checkSupportPermission(supportModulePerform) ? (
+				{checkSupportPermission(supportModulePerformAssessment) ? (
 					<ListItem>
 						<OKRButton
 							icon={<LetterIcon />}
@@ -708,7 +711,6 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 
 				<hr className='menu_divider' />
 
-				
 				{checkSupportPermission(supportModuleLearn) ? (
 					<ListItem
 						className='learn_skills'
@@ -733,8 +735,6 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								props.handleNavigateToUnlockU(e, true);
 							}}
 						/>
-
-						
 					</ListItem>
 				) : (
 					<></>

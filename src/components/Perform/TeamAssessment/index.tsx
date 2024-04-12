@@ -50,7 +50,7 @@ import { MultipleFinalAssessment } from './MultipleFinalAssessment';
 import { EmployeeAssessment } from '../EmployeeAssessment';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
-import { supportModuleAlign } from '../../Admin/AdminConstant';
+import { supportModuleAlignOkr } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { TeamNomineeeAssessment } from '../ThreeSixtyAssessment/TeamNomineeeAssessment';
@@ -676,7 +676,7 @@ export const TeamsAssessment = (props: any) => {
 																</Box>
 															</TableCell>
 														)}
-														{checkSupportPermission(supportModuleAlign) &&
+														{checkSupportPermission(supportModuleAlignOkr) &&
 															teamAssessmentResponse?.isOkrProgressPercentage && (
 																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4 col-small'>
 																	<Box className='cell-wrap'>
@@ -947,7 +947,7 @@ export const TeamsAssessment = (props: any) => {
 																			</Box>
 																		</TableCell>
 																	)}
-																	{checkSupportPermission(supportModuleAlign) &&
+																	{checkSupportPermission(supportModuleAlignOkr) &&
 																		teamAssessmentResponse?.isOkrProgressPercentage && (
 																			<TableCell className='user-col4 blue-color-column col-small'>
 																				<Box className='cell-wrap'>
