@@ -85,6 +85,14 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		//if (!(goalFormOpen && goalFormOpen.data && Object.keys(goalFormOpen.data).length > 0)) {
 		//  console.log('KKR');
 		getResponseTypeList();
+		let element = document.getElementById('top-section');
+		let topPos = element?.offsetTop;
+		topPos = topPos ? topPos - 100 : 0;
+		if (element) {
+			console.log(element);
+			element.scrollIntoView({ behavior: 'smooth' });
+			window.scroll({ top: topPos, behavior: 'smooth' });
+		}
 		//}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -599,7 +607,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		<>
 			<Box className='create-goal-form'>
 				<Box className='admin-tabpanel-inner'>
-					<Box className='admin-tabpanel-head'>
+					<Box className='admin-tabpanel-head' id='top-section'>
 						<Box className='back-to-main' onClick={handleBackButtonOnClick}>
 							<Typography variant='body2'>
 								<Link id='back-btn'>
@@ -614,7 +622,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						(!goalFormData.formMappedWithGoalCycleStatusOngoing &&
 							!goalFormData.formMappedWithGoalCycleStatusSubmitted)) &&
 					goalFormOpen.type === 'Edit' ? (
-						<Box className='goal-form-ticker'>
+						<Box className='goal-form-ticker' id='scroll-section'>
 							<AlertInfoIcon />
 							<Box>
 								{goalFormData.formMappedWithGoalCycleStatusSubmitted &&
