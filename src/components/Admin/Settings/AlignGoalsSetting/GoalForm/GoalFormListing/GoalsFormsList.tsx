@@ -54,8 +54,6 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		message: '',
 		data: {},
 	});
-	
-
 	useEffect(() => {
 		getGoalFormListDetails({
 			finder: goalCycleSearchTextArray,
@@ -390,10 +388,18 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						</Box>
 					);
 				})
-			) : (
+			) : !goalCycleSearchTextArray || goalCycleSearchTextArray.length === 0 ? (
 				<NoRecord
 					noRecordMessage={t('noGoalFormsCreatedYet')}
 					subHead={t('clickPlusIconToAddForms')}
+					noDataImgWidth={'516'}
+					noImg={NoDataImg}
+					{...props}
+				/>
+			) : (
+				<NoRecord
+					noRecordMessage={t('No recrods found for this search resule')}
+					subHead={''}
 					noDataImgWidth={'516'}
 					noImg={NoDataImg}
 					{...props}

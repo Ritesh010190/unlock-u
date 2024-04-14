@@ -172,7 +172,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											/>
 										</Box>
 									)}
-									{!(paginationData && paginationData.totalRecords) && goalCycleSearchValue === '' ? (
+									{!(paginationData && paginationData.totalRecords) &&
+									(!goalCycleSearchTextArray || goalCycleSearchTextArray.length === 0) ? (
 										<></>
 									) : (
 										<Box className='user-search'>

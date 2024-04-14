@@ -503,6 +503,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					if (goalItem.name.trim() === '') {
 						isError = true;
 						goalItem.isGoalQuestionNameError = true;
+						goalItem.isExpand = true;
 						goalItem.sectionQuestionNameErrorMessage = 'Please enter Goal name';
 					}
 					return goalItem;
@@ -511,6 +512,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					isError = true;
 					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
 						goalItem.isWeightageError = true;
+						goalItem.isExpand = true;
 						goalItem.isWeightageErrorMessage =
 							'Sum of weightages of all Goals defined within a Category should be equal to 100';
 						return goalItem;
@@ -522,6 +524,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				isError = true;
 				copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
 					item.isWeightageError = true;
+					item.isExpand = true;
 					item.isWeightageErrorMessage = 'Sum of weightages of all Categories defined should be equal to 100';
 					return item;
 				});
@@ -578,8 +581,10 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
+					setIsButtonDisabled(false);
 				}
 			} else {
+				setIsButtonDisabled(false);
 				const { messageList } = response.data;
 				const keys = Object.keys(messageList);
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
