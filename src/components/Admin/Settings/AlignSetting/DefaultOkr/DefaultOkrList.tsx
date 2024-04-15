@@ -376,7 +376,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 					<Typography>{t('loading')}</Typography>
 				</Box>
 			) : listingData.length === 0 ? (
-				selectedCycleDetails.cycleStatus !== 1 ? (
+				selectedCycleDetails?.cycleStatus !== 1 ? (
 					<Box className='no-records-area'>
 						<Box className='no-record-message'>
 							<Typography variant='h2' component='h2'>
@@ -473,7 +473,7 @@ export const DefaultOkrList: React.FC<any> = (props: any) => {
 														</Box>
 													</Box>
 												</Box>
-												{selectedCycleDetails.cycleStatus !== 1 && (
+												{selectedCycleDetails?.cycleStatus !== 1 && (
 													<Box className='default-okr-field-actions'>
 														<OKRButton
 															className='clone-btn'

@@ -46,7 +46,7 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addFeedbackCategoryDrawer]);
-	const updateFieldData = (name: string, value: any) => {
+	const updateFieldData = (name: string, value: any, extraData: any = {}) => {
 		if (name === 'timeframe' && value === 3) {
 			setCreateEditData({
 				...createEditData,
@@ -60,7 +60,11 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 				autoExtensionsDays: 0,
 			});
 		} else {
-			setCreateEditData({ ...createEditData, [name]: value });
+			if (Object.keys(extraData).length > 0) {
+				setCreateEditData({ ...createEditData, ...extraData, [name]: value });
+			} else {
+				setCreateEditData({ ...createEditData, [name]: value });
+			}
 		}
 		setFormEdited(true);
 	};
