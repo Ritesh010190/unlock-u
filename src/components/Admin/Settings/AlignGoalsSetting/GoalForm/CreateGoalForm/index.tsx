@@ -89,10 +89,10 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		let topPos = element?.offsetTop;
 		topPos = topPos ? topPos - 100 : 0;
 		if (element) {
-			console.log(element);
 			element.scrollIntoView({ behavior: 'smooth' });
 			window.scroll({ top: topPos, behavior: 'smooth' });
 		}
+		
 		//}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
