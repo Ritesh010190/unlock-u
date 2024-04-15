@@ -503,6 +503,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				if (item.name.trim() === '') {
 					isError = true;
 					item.isCategoryNameError = true;
+					item.isExpand = true;
 					item.categoryNameErrorMessage = 'Please enter Category name';
 				}
 				let goalSum = 0;
