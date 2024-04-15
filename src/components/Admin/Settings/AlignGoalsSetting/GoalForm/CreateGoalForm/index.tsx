@@ -85,6 +85,14 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		//if (!(goalFormOpen && goalFormOpen.data && Object.keys(goalFormOpen.data).length > 0)) {
 		//  console.log('KKR');
 		getResponseTypeList();
+		let element = document.getElementById('top-section');
+		let topPos = element?.offsetTop;
+		topPos = topPos ? topPos - 100 : 0;
+		if (element) {
+			element.scrollIntoView({ behavior: 'smooth' });
+			window.scroll({ top: topPos, behavior: 'smooth' });
+		}
+
 		//}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -495,6 +503,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				if (item.name.trim() === '') {
 					isError = true;
 					item.isCategoryNameError = true;
+					item.isExpand = true;
 					item.categoryNameErrorMessage = 'Please enter Category name';
 				}
 				let goalSum = 0;
@@ -503,6 +512,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					if (goalItem.name.trim() === '') {
 						isError = true;
 						goalItem.isGoalQuestionNameError = true;
+						goalItem.isExpand = true;
 						goalItem.sectionQuestionNameErrorMessage = 'Please enter Goal name';
 					}
 					return goalItem;
@@ -511,6 +521,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					isError = true;
 					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
 						goalItem.isWeightageError = true;
+						goalItem.isExpand = true;
 						goalItem.isWeightageErrorMessage =
 							'Sum of weightages of all Goals defined within a Category should be equal to 100';
 						return goalItem;
@@ -522,6 +533,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				isError = true;
 				copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
 					item.isWeightageError = true;
+					item.isExpand = true;
 					item.isWeightageErrorMessage = 'Sum of weightages of all Categories defined should be equal to 100';
 					return item;
 				});
@@ -578,8 +590,10 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
+					setIsButtonDisabled(false);
 				}
 			} else {
+				setIsButtonDisabled(false);
 				const { messageList } = response.data;
 				const keys = Object.keys(messageList);
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
@@ -594,7 +608,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		<>
 			<Box className='create-goal-form'>
 				<Box className='admin-tabpanel-inner'>
-					<Box className='admin-tabpanel-head'>
+					<Box className='admin-tabpanel-head' id='top-section'>
 						<Box className='back-to-main' onClick={handleBackButtonOnClick}>
 							<Typography variant='body2'>
 								<Link id='back-btn'>
@@ -608,8 +622,10 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						goalFormData.formMappedWithGoalCycleStatusOngoing ||
 						(!goalFormData.formMappedWithGoalCycleStatusOngoing &&
 							!goalFormData.formMappedWithGoalCycleStatusSubmitted)) &&
+					goalFormData.status !== 1 &&
+					goalFormData.isFormMappedWithEmployee &&
 					goalFormOpen.type === 'Edit' ? (
-						<Box className='goal-form-ticker'>
+						<Box className='goal-form-ticker' id='scroll-section'>
 							<AlertInfoIcon />
 							<Box>
 								{goalFormData.formMappedWithGoalCycleStatusSubmitted &&
@@ -1000,13 +1016,15 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				<Box className='create-goal-form-actions'>
-					<OKRButton
-						className='btn-link'
-						id='save-as-draft'
-						text={t('saveAsDraft')}
-						handleClick={() => handleSave(true)}
-						disabled={isButtonDisabled}
-					/>
+					{goalFormData.status !== 2 && (
+						<OKRButton
+							className='btn-link'
+							id='save-as-draft'
+							text={t('saveAsDraft')}
+							handleClick={() => handleSave(true)}
+							disabled={isButtonDisabled}
+						/>
+					)}
 					<OKRButton
 						className='btn-primary'
 						id='save-btn'

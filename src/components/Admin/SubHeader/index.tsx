@@ -362,7 +362,6 @@ export const SubHeader: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('goalCycleLabel')} />
 											</ListItem>
-											{goalCycleFormCount > 0 ? (
 												<ListItem
 													id='add-goal-form-tab'
 													onClick={(e: any) => {
@@ -375,9 +374,7 @@ export const SubHeader: React.FC<any> = (props) => {
 													</ListItemAvatar>
 													<ListItemText primary={t('goalFormLabel')} />
 												</ListItem>
-											) : (
-												<></>
-											)}
+											
 										</>
 									}
 									connectorIcon={true}
