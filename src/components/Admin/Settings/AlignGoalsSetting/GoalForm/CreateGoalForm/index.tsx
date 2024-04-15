@@ -136,8 +136,18 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					...goalFormData,
 					...goalFormOpen.data,
 				};
+				if (
+					!goalFormDataCopy.performanceGoalFormCategoryRequest ||
+					goalFormDataCopy.performanceGoalFormCategoryRequest.length === 0
+				) {
+					goalFormDataCopy.performanceGoalFormCategoryRequest = [
+						...defaultGoalFormData.performanceGoalFormCategoryRequest,
+					];
+				}
 			}
 			setGoalFormData(goalFormDataCopy);
+		} else {
+			setGoalFormData({ ...defaultGoalFormData });
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalFormOpen]);
@@ -495,6 +505,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		let isError: boolean = false;
 		if (updatedGoalFormData.name.trim() === '') {
 			updatedGoalFormData.isNameError = true;
+			isError = true;
 			updatedGoalFormData.nameErrorMessage = 'Please enter Goal Form name';
 		}
 		if (!isDraft) {
@@ -519,9 +530,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				});
 				if (updatedGoalFormData.isQuestionWeightage && goalSum !== 100) {
 					isError = true;
+					item.isExpand = true;
 					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
 						goalItem.isWeightageError = true;
-						goalItem.isExpand = true;
 						goalItem.isWeightageErrorMessage =
 							'Sum of weightages of all Goals defined within a Category should be equal to 100';
 						return goalItem;
