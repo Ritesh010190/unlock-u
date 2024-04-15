@@ -22,6 +22,8 @@ import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
 import CheckBoxAlertDialog from '../../../../../Common/CheckBoxDialog';
+import { AnimatedIcon } from '../../../../CommonComponent/AnimatedIcon';
+import noRecordFound from '../../../../../../images/my-goal-bg.svg';
 
 export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const {
@@ -398,12 +400,12 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 				/>
 			) : (
 				<NoRecord
-					noRecordMessage={t('No recrods found for this search resule')}
-					subHead={''}
-					noDataImgWidth={'516'}
-					noImg={NoDataImg}
-					{...props}
-				/>
+								noRecordMessage={t('noRecordPip')}
+								subHead={t('noRecordPipText')}
+								noDataImgWidth={'516'}
+								noImg={NoDataImg}
+								{...props}
+							/>
 			)}
 
 			{modalProps && modalProps.open && (
