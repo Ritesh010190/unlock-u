@@ -2072,5 +2072,6 @@
 	"noAssociatedFeedback":"No associated feedback to this",
 	"noAttachmentsUploaded":"No attachments uploaded",
 	"editPlanToUploadAttachments":"Attachments are supporting documentation for better evaluation & can be added by the initiator if needed.",
-	"defaultTitleRequiredMsg":"Default title is required."
+	"defaultTitleRequiredMsg":"Default title is required.",
+	"noteCompleteGoalCycle":"Note: As the set duration date has expired, any modifications (edits or deletions) to the user list require an adjustment to the setting duration. Please update the duration to make changes."
 }
