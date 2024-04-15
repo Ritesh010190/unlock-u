@@ -610,6 +610,12 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
+
+						{goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed && (
+							<Box className='goal-cycle-notes'>
+								<Typography variant='h6'>{t('noteCompleteGoalCycle')}</Typography>
+							</Box>
+						)}
 					</Box>
 					<AssignUsers
 						{...props}
