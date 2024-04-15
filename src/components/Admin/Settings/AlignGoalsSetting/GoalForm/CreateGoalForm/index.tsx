@@ -620,7 +620,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					{(goalFormData.formMappedWithGoalCycleStatusSubmitted ||
 						goalFormData.formMappedWithGoalCycleStatusOngoing ||
 						(!goalFormData.formMappedWithGoalCycleStatusOngoing &&
-							!goalFormData.formMappedWithGoalCycleStatusSubmitted)) &&
+							!goalFormData.formMappedWithGoalCycleStatusSubmitted)) && goalFormData.status !== 1 && goalFormData.isFormMappedWithEmployee &&
 					goalFormOpen.type === 'Edit' ? (
 						<Box className='goal-form-ticker' id='scroll-section'>
 							<AlertInfoIcon />
