@@ -172,7 +172,9 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											/>
 										</Box>
 									)}
-									{!(paginationData && paginationData.totalRecords) && goalCycleSearchValue === '' ? (
+									{!(paginationData && paginationData.totalRecords) &&
+									goalCycleSearchValue === '' &&
+									goalCycleSearchTextArray.length === 0 ? (
 										<></>
 									) : (
 										<Box className='user-search'>
@@ -225,7 +227,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									)}
-									{tabSelected === 1 && paginationData.totalRecords > 0 && (
+									{tabSelected === 1 && paginationData.totalRecords && (
 										<Box className='align-goals-download'>
 											<OKRButton
 												className='btn-circle-white download-btn'
