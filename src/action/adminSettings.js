@@ -41,7 +41,7 @@ import {
 	getPerformanceGoalResponseTypeAPI,
 	exportGoalFormAPI,
 	updatePerformanceGoalFormAPI,
-	deleteGoalFormAPI
+	deleteGoalFormAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -59,6 +59,8 @@ import {
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
 	SET_GOAL_CYCLE_FORM,
+	MANAGE_GOAL_TAB_COUNT_SUCCESS,
+	MANAGE_GOAL_TAB_COUNT_FAILED,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -363,12 +365,31 @@ export const validateManualAssignedUser = (data) => {
 		return validateManualAssignedUserAPI(data);
 	};
 };
+
+const getPerformanceGoalTabCountSuccess = (payload) => ({
+	type: MANAGE_GOAL_TAB_COUNT_SUCCESS,
+	payload,
+});
+const getPerformanceGoalTabCountFailed = (error) => ({
+	type: MANAGE_GOAL_TAB_COUNT_FAILED,
+	payload: error,
+});
 export const getPerformanceGoalTabCount = (data) => {
-	return () => {
-		return getPerformanceGoalTabCountAPI(data);
+	return (dispatch) => {
+		return getPerformanceGoalTabCountAPI(data)
+			.then((response) => {
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data;
+					dispatch(getPerformanceGoalTabCountSuccess(entity));
+				} else {
+					dispatch(getPerformanceGoalTabCountFailed({}));
+				}
+			})
+			.catch((error) => {
+				dispatch(getPerformanceGoalTabCountFailed({}));
+			});
 	};
 };
-
 export const postPerformanceGoalForm = (payload) => {
 	return () => {
 		return savePerformanceGoalFormAPI(payload);
