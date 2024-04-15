@@ -24,6 +24,7 @@ import {
 	deleteGoalCycle,
 	setHighlightGoalCycleId,
 	setGoalFormCount,
+	setGoalCyclePaginationData,
 } from '../../../../../../action/adminSettings';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
 import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
@@ -78,6 +79,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 				!goalCycleListData && setGoalCycleListData({ records: [], paggingInfo: {} });
 				if (response && response.data && response.data.status === 200) {
 					const { entity } = response.data;
+					dispatch(setGoalCyclePaginationData(entity));
 					if (entity) {
 						const { records } = entity || {};
 						if (records && records.length) {
