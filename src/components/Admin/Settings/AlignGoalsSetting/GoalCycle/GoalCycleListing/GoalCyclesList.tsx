@@ -187,6 +187,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 			} else {
 				setLoader(false);
 			}
+			
 		}
 	};
 
