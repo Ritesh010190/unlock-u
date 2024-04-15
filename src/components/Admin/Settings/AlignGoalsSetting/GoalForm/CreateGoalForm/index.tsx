@@ -1013,13 +1013,13 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				<Box className='create-goal-form-actions'>
-					<OKRButton
+					{goalFormData.status !== 2 && <OKRButton
 						className='btn-link'
 						id='save-as-draft'
 						text={t('saveAsDraft')}
 						handleClick={() => handleSave(true)}
 						disabled={isButtonDisabled}
-					/>
+					/>}
 					<OKRButton
 						className='btn-primary'
 						id='save-btn'
