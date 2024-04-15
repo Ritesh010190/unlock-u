@@ -92,7 +92,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 			element.scrollIntoView({ behavior: 'smooth' });
 			window.scroll({ top: topPos, behavior: 'smooth' });
 		}
-		
+
 		//}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -620,7 +620,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					{(goalFormData.formMappedWithGoalCycleStatusSubmitted ||
 						goalFormData.formMappedWithGoalCycleStatusOngoing ||
 						(!goalFormData.formMappedWithGoalCycleStatusOngoing &&
-							!goalFormData.formMappedWithGoalCycleStatusSubmitted)) && goalFormData.status !== 1 && goalFormData.isFormMappedWithEmployee &&
+							!goalFormData.formMappedWithGoalCycleStatusSubmitted)) &&
+					goalFormData.status !== 1 &&
+					goalFormData.isFormMappedWithEmployee &&
 					goalFormOpen.type === 'Edit' ? (
 						<Box className='goal-form-ticker' id='scroll-section'>
 							<AlertInfoIcon />
@@ -1013,13 +1015,15 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				<Box className='create-goal-form-actions'>
-					{goalFormData.status !== 2 && <OKRButton
-						className='btn-link'
-						id='save-as-draft'
-						text={t('saveAsDraft')}
-						handleClick={() => handleSave(true)}
-						disabled={isButtonDisabled}
-					/>}
+					{goalFormData.status !== 2 && (
+						<OKRButton
+							className='btn-link'
+							id='save-as-draft'
+							text={t('saveAsDraft')}
+							handleClick={() => handleSave(true)}
+							disabled={isButtonDisabled}
+						/>
+					)}
 					<OKRButton
 						className='btn-primary'
 						id='save-btn'
