@@ -3,6 +3,7 @@ import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CreateBulkUserForm } from './CreateBulkUserForm';
 import { BulkEmailUpdateForm } from './BulkEmailUpdateForm';
+import { BulkGoalRoleUpdate } from './BulkGoalRoleUpdate';
 import { CreateUserForm } from './CreateUserForm';
 
 export const CreateUserDrawerForm: React.FC<any> = (props) => {
@@ -54,6 +55,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 					<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
 					<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
 					<Tab label={t('bulkEmailUpdateLabel')} value={2} {...a11yProps(2)} />
+					<Tab label={t('bulkGoalFormUpdateLabel')} value={3} {...a11yProps(3)} />
 				</Tabs>
 			)}
 			<Box className={`drawer-tabs-panel ${selectedAddNewUserTab === 0 ? 'add-user-tab-panel' : ''}`}>
@@ -81,6 +83,16 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 				)}
 				{selectedAddNewUserTab === 2 && (
 					<BulkEmailUpdateForm
+						{...props}
+						uploadFileData={uploadFileData}
+						setUploadFileData={setUploadFileData}
+						errorLogMessage={errorLogMessage}
+						setErrorLogMessage={setErrorLogMessage}
+						formError={formError}
+					/>
+				)}
+				{selectedAddNewUserTab === 3 && (
+					<BulkGoalRoleUpdate
 						{...props}
 						uploadFileData={uploadFileData}
 						setUploadFileData={setUploadFileData}

@@ -21,10 +21,12 @@ import {
 	getLicenseAPI,
 	validateBulkFileUploadAPI,
 	validateBulkEmailsUploadAPI,
+	validateBulkGoalRoleUploadAPI,
 	uploadEmailsAPI,
 	getUserDetailsApi,
 	inviteUsersAPI,
 	resetAnyDefaultOkr,
+	uploadGoalRoleAPI,
 } from '../services/UsersService';
 import { showLoader } from './common';
 
@@ -168,6 +170,11 @@ export const uploadEmails = (data) => {
 		return uploadEmailsAPI(data);
 	};
 };
+export const uploadGoalRole = (data) => {
+	return () => {
+		return uploadGoalRoleAPI(data);
+	};
+};
 
 export const getDesignation = (data) => {
 	return () => {
@@ -258,6 +265,12 @@ export const validateBulkFileUpload = (data) => {
 export const validateBulkEmailsUpload = (data) => {
 	return () => {
 		return validateBulkEmailsUploadAPI(data);
+	};
+};
+
+export const validateBulkGoalRoleUpload = (data) => {
+	return () => {
+		return validateBulkGoalRoleUploadAPI(data);
 	};
 };
 

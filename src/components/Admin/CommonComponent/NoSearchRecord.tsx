@@ -14,9 +14,7 @@ export const NoSearchRecord: React.FC<any> = (props) => {
 				<Typography variant='h2' component='h2'>
 					{selectForm ? t('noSearch') : t('CommonOOPS')}
 				</Typography>
-				<Typography variant='h6' className='no-sentence-case'>
-					{selectForm ? t('differentKeyword') : t('globalSearchNoRecord')}
-				</Typography>
+				<Typography>{selectForm ? t('differentKeyword') : t('globalSearchNoRecord')}</Typography>
 
 				<AnimatedIcon
 					className=''

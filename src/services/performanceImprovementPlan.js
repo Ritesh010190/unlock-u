@@ -28,6 +28,7 @@ import {
 	FEEDBACK_ALERT,
 	MULTI_UPLOAD_CONVERSATION_FILES,
 	DELETE_UPLOADED_CONVERSATION,
+	FEEDBACK_PLAN_REASON
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
@@ -50,6 +51,7 @@ export const getReviewerDatesAPI = (data) => getRequest(`${PIP_GET_REVIEWER_DATE
 export const pipResolveStatusAPI = (data) => putRequest(`${PIP_RESOLVE_STATUS}`, data);
 export const getResolveStatusAPI = (data) => getRequest(`${PIP_RESOLVE_PLAN_STATUS}`, data);
 export const getPlanReasonAPI = (data) => getRequest(`${PIP_PLAN_REASON}`, data);
+export const getFeedbackReasonAPI = (data) => getRequest(`${FEEDBACK_PLAN_REASON}`, data);
 export const checkPipNomineeExistAPI = (data) => getRequest(`${PIP_CHECK_NOMINEE_EXISTS}/${data}`, data);
 export const getPipAlertApi = (data) => getRequest(`${PIP_ALERT}`, data);
 

@@ -119,8 +119,8 @@ export const AttachmentList = (props: any) => {
 				{/* No Record content */}
 				{uploadFileData && uploadFileData?.length === 0 ? (
 					<Box className='user-no-record'>
-						<Typography variant='h4'>{t('noAttachmentsUploaded')}</Typography>
-						<Typography className='font-weight-normal'>{t('editPlanToUploadAttachments')}</Typography>
+						<Typography variant='h2'>{t('noAttachmentsUploaded')}</Typography>
+						<Typography>{t('editPlanToUploadAttachments')}</Typography>
 						<AnimatedIcon
 							className=''
 							width='188'

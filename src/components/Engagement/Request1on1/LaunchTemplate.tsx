@@ -306,7 +306,6 @@ export const LaunchTemplate = (props: any) => {
 			});
 			isValid = false;
 		}
-		console.log(formDetails);
 		if (isValid) {
 			handleSaveLaunchEditRequestAPICall(event, formDetails);
 		}

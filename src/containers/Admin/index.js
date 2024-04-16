@@ -76,7 +76,9 @@ import {
 	refetchUserDetails,
 	validateBulkFileUpload,
 	validateBulkEmailsUpload,
+	validateBulkGoalRoleUpload,
 	inviteUser,
+	uploadGoalRole,
 } from '../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -212,6 +214,7 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersReportingTo,
 			uploadUser,
 			uploadEmails,
+			uploadGoalRole,
 			downloadUserSample,
 			getPermissions,
 			getEmployeePermission,
@@ -258,6 +261,7 @@ const mapDispatchToProps = (dispatch) =>
 			getManageOrgList,
 			currentDashboardTab,
 			getOkrMasterData,
+			validateBulkGoalRoleUpload,
 		},
 		dispatch
 	);
