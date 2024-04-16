@@ -41,7 +41,8 @@ import {
 	getPerformanceGoalResponseTypeAPI,
 	exportGoalFormAPI,
 	updatePerformanceGoalFormAPI,
-	deleteGoalFormAPI
+	deleteGoalFormAPI,
+	getPerformanceGoalListAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -64,6 +65,12 @@ import {
 export const getPerformanceCycleList = (data) => {
 	return () => {
 		return performanceCycleListAPI(data);
+	};
+};
+
+export const getPerformanceGoalList = (data) => {
+	return () => {
+		return getPerformanceGoalListAPI(data);
 	};
 };
 export const getPreviewFormData = (data) => {
