@@ -154,7 +154,7 @@ export const Request1on1 = (props: any) => {
 
 	const { oneToOneSettings } = useSelector((state: any) => state?.adminPerformanceDevelopmentReducer);
 	useEffect(() => {
-		// if (checkSupportPermissionType(supportModulePerform)) {}
+		// if (checkSupportPermissionType(supportModulePerformAssessment)) {}
 		if (!oneOnOneList) {
 			getOneOnOneRefreshed();
 		}

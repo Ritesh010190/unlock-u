@@ -162,12 +162,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 				joiningDateSelectionType: Enums.ZERO,
 				isAssignToAllEmployee: false,
 				performanceGoalCycleId: Enums.ZERO,
-				settingDurationStartDate: goalCycleData?.settingDurationStartDate
-					? formatFeedbackDate(goalCycleData?.settingDurationStartDate)
-					: null,
-				settingDurationEndDate: goalCycleData?.settingDurationEndDate
-					? formatFeedbackDate(goalCycleData?.settingDurationEndDate)
-					: null,
+				startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
+				endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
 				joiningDateStart: null,
 				joiningDateEnd: null,
 			});
@@ -179,12 +175,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 				joiningDateSelectionType: parseInt(radioButtonDefaultValue),
 				isAssignToAllEmployee: false,
 				performanceGoalCycleId: Enums.ZERO,
-				settingDurationStartDate: goalCycleData?.settingDurationStartDate
-					? formatFeedbackDate(goalCycleData?.settingDurationStartDate)
-					: null,
-				settingDurationEndDate: goalCycleData?.settingDurationEndDate
-					? formatFeedbackDate(goalCycleData?.settingDurationEndDate)
-					: null,
+				startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
+				endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
 				joiningDateStart: isSingleDateRangePicker
 					? selectedEndDate
 						? formatFeedbackDate(selectedEndDate)
@@ -203,12 +195,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 				joiningDateSelectionType: Enums.ZERO,
 				isAssignToAllEmployee: true,
 				performanceGoalCycleId: Enums.ZERO,
-				settingDurationStartDate: goalCycleData?.settingDurationStartDate
-					? formatFeedbackDate(goalCycleData?.settingDurationStartDate)
-					: null,
-				settingDurationEndDate: goalCycleData?.settingDurationEndDate
-					? formatFeedbackDate(goalCycleData?.settingDurationEndDate)
-					: null,
+				startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
+				endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
 				joiningDateStart: null,
 				joiningDateEnd: null,
 			});
@@ -414,6 +402,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 								<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
 							</Box>
 							<OKRButton
+								id='download-error-btn'
 								className='btn-circle-white download-btn'
 								icon={<DownloadIcon />}
 								title={t('downloadErrorReportsText')}
