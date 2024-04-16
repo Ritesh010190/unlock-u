@@ -122,7 +122,7 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 												</>
 											) : null
 										}
-										value={goalItem?.weightage || ''}
+										defaultValue={goalItem?.weightage || ''}
 										onChange={(e: any) => {
 											const regexpNumber = /^[0-9\b]+$/;
 											let flValue = e?.target?.value;
