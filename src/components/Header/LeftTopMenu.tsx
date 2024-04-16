@@ -595,7 +595,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<></>
 				)}
 
-				{checkSupportPermission(supportModulePerformAssessment) ? (
+				{/* {checkSupportPermission(supportModulePerformAssessment) ? (
 					<ListItem>
 						<OKRButton
 							icon={<LetterIcon />}
@@ -610,7 +610,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					</ListItem>
 				) : (
 					<></>
-				)}
+				)} */}
 				{/* 	{checkSupportPermission(supportModuleLearn) ? (
 					<ListItem>
 						<OKRButton

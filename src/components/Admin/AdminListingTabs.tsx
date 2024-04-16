@@ -380,7 +380,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<ListItemText primary={t('recognition')} />
 											</ListItem>
 
-											<ListItem
+											{/* <ListItem
 												className={currentSettingTab === 'lettergen' ? 'active' : ''}
 												id='lettergen-link'
 												onClick={(e) => {
@@ -393,7 +393,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<LetterIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('letterGenTitle')} />
-											</ListItem>
+											</ListItem> */}
 										</List>
 									</Box>
 								</ClickAwayListener>
