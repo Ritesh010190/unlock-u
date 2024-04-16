@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { Box, Tab, Tabs, Typography } from '@material-ui/core';
+import { CategoryColoredIcon } from '../../../config/svg/MyGoalSvg';
+import { CategoryAttachments } from './CategoryAttachements';
+import { CategoryConversations } from './CategoryConversations';
 
 export const CategorySettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -9,8 +12,8 @@ export const CategorySettingsTabPanel: React.FC<any> = (props: any) => {
 		<Box
 			role='tabpanel'
 			hidden={value !== index}
-			id={`admin-tab-${index}`}
-			aria-labelledby={`admin-tab-${index}`}
+			id={`category-settings-tab-${index}`}
+			aria-labelledby={`category-settings-tab-${index}`}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
@@ -36,10 +39,24 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 
 	return (
 		<>
+			<Box className='added-category-name'>
+				<Typography variant='h4'>
+					<CategoryColoredIcon />
+					Revenue Growth - Expanding Markets and Diversifying Revenue Streams
+				</Typography>
+			</Box>
 			<Tabs className='okr-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
 				<Tab className='arrow-tab' label={t('attachmentsLabel')} value={0} {...a11yProps(0)} />
 				<Tab className='arrow-tab' label={t('conversationLabel')} value={1} {...a11yProps(1)} />
 			</Tabs>
+			<Box className={`drawer-tabs-panel`}>
+				<CategorySettingsTabPanel value={tabSelected} index={0}>
+					<CategoryAttachments {...props} />
+				</CategorySettingsTabPanel>
+				<CategorySettingsTabPanel value={tabSelected} index={1}>
+					<CategoryConversations {...props} />
+				</CategorySettingsTabPanel>
+			</Box>
 		</>
 	);
 };

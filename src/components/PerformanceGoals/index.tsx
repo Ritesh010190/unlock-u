@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Chip, Collapse, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Chip, Collapse, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
@@ -47,7 +47,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 								<List disablePadding>
 									<ListItem className='user-goals-col1'>
 										<Box className='user-goal-title'>
-											<Typography variant='h4'>Company Values</Typography>
+											<Tooltip arrow title={'Company Values'}>
+												<Typography variant='h4'>Company Values</Typography>
+											</Tooltip>
 										</Box>
 										<Box className='user-goals-section-actions'>
 											<OKRButton
@@ -78,9 +80,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							<Collapse in={expanded} className='user-goals-list-panel'>
 								<Box className='user-goals-list-panel-inner'>
 									<Box className='user-goal-name'>
-										<Typography variant='h4' className='font-weight-normal'>
-											Strive for Customer-Centric Service Excellence and Satisfaction Maximize
-										</Typography>
+										<Tooltip arrow title={'Strive for Customer-Centric Service Excellence and Satisfaction Maximize'}>
+											<Typography variant='h4' className='font-weight-normal'>
+												Strive for Customer-Centric Service Excellence and Satisfaction Maximize
+											</Typography>
+										</Tooltip>
 									</Box>
 									<Box className='user-goal-description'>
 										<CkEditor
