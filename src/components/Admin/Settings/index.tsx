@@ -8,7 +8,7 @@ import { CoreValuesIcon, PerformReviewRolesIcon } from '../../../config/svg/Comm
 import { updateCurrenTabSelection } from '../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkSupportPermissionType } from '../../../config/utils';
-import { supportModulePerform } from '../AdminConstant';
+import { supportModulePerformAssessment } from '../AdminConstant';
 import { StrategicObjectiveSetting } from './StrategicObjective';
 import { AlignSetting } from './AlignSetting';
 import { EngageSetting } from './EngageSetting';
@@ -72,7 +72,9 @@ export const Settings: React.FC<any> = (props: any) => {
 		handleGoalCycleOpen,
 	} = props;
 	const { t } = useTranslation();
-	const [tabSelected, setTabSelected] = useState<Number>(checkSupportPermissionType(supportModulePerform) ? 0 : 1);
+	const [tabSelected, setTabSelected] = useState<Number>(
+		checkSupportPermissionType(supportModulePerformAssessment) ? 0 : 1
+	);
 	const dispatch = useDispatch();
 	const { currentSettingTab } = useSelector((state: any) => state.commonReducer);
 
@@ -119,7 +121,7 @@ export const Settings: React.FC<any> = (props: any) => {
 				)}
 				{currentSettingTab === 'engage' ? <EngageSetting {...props} /> : <></>}
 
-				{checkSupportPermissionType(supportModulePerform) ? (
+				{checkSupportPermissionType(supportModulePerformAssessment) ? (
 					currentSettingTab === 'performReview' ? (
 						<PerformanceReview
 							{...props}

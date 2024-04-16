@@ -154,12 +154,12 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 							</Box>
 							<Box className='admin-tabpanel-head-right align-goals-head-right'>
 								<>
-									{paginationData && paginationData.totalRecords && (
+									{paginationData && paginationData?.totalRecords && (
 										<Box>
 											<TablePagination
 												component='div'
 												className='user-list-pagination'
-												count={paginationData.totalRecords}
+												count={paginationData?.totalRecords}
 												page={pageIndex > 1 ? pageIndex - 1 : 0}
 												onPageChange={handleGoalCycleChangePage}
 												rowsPerPage={pageSize}
@@ -172,7 +172,9 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											/>
 										</Box>
 									)}
-									{!(paginationData && paginationData.totalRecords) && goalCycleSearchValue === '' ? (
+									{!(paginationData && paginationData?.totalRecords) &&
+									goalCycleSearchValue === '' &&
+									goalCycleSearchTextArray.length === 0 ? (
 										<></>
 									) : (
 										<Box className='user-search'>
@@ -225,7 +227,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									)}
-									{tabSelected === 1 && paginationData.totalRecords > 0 && (
+									{tabSelected === 1 && paginationData?.totalRecords > 0 && (
 										<Box className='align-goals-download'>
 											<OKRButton
 												className='btn-circle-white download-btn'
@@ -248,6 +250,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								setPaginationData={setPaginationData}
 								setPageIndex={setPageIndex}
 								handleGoalCycleAction={handleGoalCycleAction}
+								loader={loader}
 							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={1}>
