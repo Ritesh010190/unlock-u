@@ -2073,5 +2073,5 @@
 	"noAttachmentsUploaded":"No attachments uploaded",
 	"editPlanToUploadAttachments":"Attachments are supporting documentation for better evaluation & can be added by the initiator if needed.",
 	"defaultTitleRequiredMsg":"Default title is required.",
-	"noteCompleteGoalCycle":"Note: As the set duration date has expired, any modifications (edits or deletions) to the user list require an adjustment to the setting duration. Please update the duration to make changes."
+	"noteCompleteGoalCycle":"Note: As the setting duration is completed i.e. expired, if any modifications need to be made to the cycle details or users list, you will need to first update the end date to current or future date to make it active."
 }
