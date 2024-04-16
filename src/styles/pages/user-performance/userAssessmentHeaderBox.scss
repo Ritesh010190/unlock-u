@@ -98,7 +98,7 @@
 								}
 							}
 							.dropdown-button {
-								padding: 10px 10px;
+								padding: 4px 10px;
 							}
 						}
 						.final-rating-action {
@@ -195,6 +195,8 @@
 						@include flex;
 						@include align-items(center);
 						svg {
+							width: 14px;
+							height: 14px;
 							margin-right: 5px;
 						}
 					}

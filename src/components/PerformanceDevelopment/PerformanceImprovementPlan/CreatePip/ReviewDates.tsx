@@ -318,7 +318,6 @@ export const ReviewDates = (props: any) => {
 															_isCycleChanged: any
 														) => {
 															if (range) {
-																// console.log('handleDateSelection ===> ', range, start);
 																if (
 																	!noValidate &&
 																	pipFormType === 'Edit' &&

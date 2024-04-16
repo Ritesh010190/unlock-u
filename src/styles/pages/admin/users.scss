@@ -800,6 +800,9 @@
 .user-no-record {
 	text-align: center;
 	padding: 1.875em 0 1.875em;
+	.MuiTypography-h2 {
+		text-transform: capitalize;
+	}
 	.MuiTypography-h4 {
 		margin-bottom: 10px;
 		text-transform: capitalize;

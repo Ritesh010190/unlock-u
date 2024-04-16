@@ -574,6 +574,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						emailRecipientDetails={emailRecipientDetails}
 						setEmailRecipientDetails={setEmailRecipientDetails}
 						emailRecipientOptions={emailRecipientOptions}
+						moduleName={'PIP'}
 					/>
 				) : (
 					<></>

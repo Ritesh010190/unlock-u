@@ -8,11 +8,13 @@ import { CoreValuesIcon, PerformReviewRolesIcon } from '../../../config/svg/Comm
 import { updateCurrenTabSelection } from '../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkSupportPermissionType } from '../../../config/utils';
-import { supportModulePerform } from '../AdminConstant';
+import { supportModulePerformAssessment } from '../AdminConstant';
 import { StrategicObjectiveSetting } from './StrategicObjective';
 import { AlignSetting } from './AlignSetting';
 import { EngageSetting } from './EngageSetting';
 import { AdminPerformanceDevelopment } from './AdminPerformanceDevelopment';
+import { AlignGoalsSetting } from './AlignGoalsSetting';
+import { LetterGeneration } from './LetterGeneration';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -62,9 +64,17 @@ export const Settings: React.FC<any> = (props: any) => {
 		handleClickDefaultOkr,
 		openImportOkr,
 		setOpenImportOkr,
+		goalFormOpen,
+		setGoalFormOpen,
+		handleGoalFormOpen,
+		goalCycleOpen,
+		setGoalCycleOpen,
+		handleGoalCycleOpen,
 	} = props;
 	const { t } = useTranslation();
-	const [tabSelected, setTabSelected] = useState<Number>(checkSupportPermissionType(supportModulePerform) ? 0 : 1);
+	const [tabSelected, setTabSelected] = useState<Number>(
+		checkSupportPermissionType(supportModulePerformAssessment) ? 0 : 1
+	);
 	const dispatch = useDispatch();
 	const { currentSettingTab } = useSelector((state: any) => state.commonReducer);
 
@@ -92,9 +102,26 @@ export const Settings: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
+				{currentSettingTab === 'alignGoals' ? (
+					<AlignGoalsSetting
+						setTabSelected={setTabSelected}
+						tabSelected={tabSelected}
+						handleTabChange={handleTabChange}
+						a11yProps={a11yProps}
+						goalFormOpen={goalFormOpen}
+						setGoalFormOpen={setGoalFormOpen}
+						handleGoalFormOpen={handleGoalFormOpen}
+						goalCycleOpen={goalCycleOpen}
+						setGoalCycleOpen={setGoalCycleOpen}
+						handleGoalCycleOpen={handleGoalCycleOpen}
+						{...props}
+					/>
+				) : (
+					<></>
+				)}
 				{currentSettingTab === 'engage' ? <EngageSetting {...props} /> : <></>}
 
-				{checkSupportPermissionType(supportModulePerform) ? (
+				{checkSupportPermissionType(supportModulePerformAssessment) ? (
 					currentSettingTab === 'performReview' ? (
 						<PerformanceReview
 							{...props}
@@ -137,6 +164,8 @@ export const Settings: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
+
+				{currentSettingTab === 'lettergen' ? <LetterGeneration /> : <></>}
 			</Box>
 		</Box>
 	);

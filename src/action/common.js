@@ -26,7 +26,18 @@ import {
 	getEngagementAPI,
 	getFeedbackDetailsAPI,
 	getOkrProgressStatusAndPerformanceAPI,
-	getDashboardAssessmentDataApi
+	getDashboardAssessmentDataApi,
+	getTemplateListAPI,
+	getTemplateColumnListByTemplateIdAPI,
+	addColumnInTemplateAPI,
+	addNewTemplateAPI,
+	getSampleTemplateByTemplateIdAPI,
+	uploadTemplateDataAPI,
+	getGeneratedLetterAPI,
+	getUploadedLetterInformationByParametersAPI,
+	getPreviewLetterAPI,
+	deleteLetterInformationAPI,
+	sendLetterEmailAPI
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -491,7 +502,78 @@ export const getChatBot = (data) => {
 export const getHistoryChatBot = (data) => {
 	return () => {
 		return getChatHistoryApi(data);
-	}}
+	}
+}
+
+/**
+ * User Letter Template List Actions
+ */
+export const getTemplateList = (data) => {
+	return () => {
+		return getTemplateListAPI(data);
+	};
+};
+
+export const getTemplateColumnListByTemplateId = (data) => {
+	return () => {
+		return getTemplateColumnListByTemplateIdAPI(data);
+	};
+};
+
+export const addColumnInTemplate = (data) => {
+	return () => {
+		return addColumnInTemplateAPI(data);
+	};
+};
+
+export const addNewTemplate = (data) => {
+	return () => {
+		return addNewTemplateAPI(data);
+	};
+};
+
+export const getSampleTemplateByTemplateId = (data) => {
+	return () => {
+		return getSampleTemplateByTemplateIdAPI(data);
+	};
+};
+
+export const uploadTemplateData = (data) => {
+	return () => {
+		return uploadTemplateDataAPI(data);
+	};
+};
+
+export const getGeneratedLetter = (data) => {
+	return () => {
+		return getGeneratedLetterAPI(data);
+	};
+};
+
+export const getUploadedLetterInformationByParameters = (data) => {
+	return () => {
+		return getUploadedLetterInformationByParametersAPI(data);
+	};
+};
+
+export const getPreviewLetter = (data) => {
+	return () => {
+		return getPreviewLetterAPI(data);
+	};
+};
+
+export const deleteLetterInformation = (data) => {
+	return () => {
+		return deleteLetterInformationAPI(data);
+	};
+};
+
+export const sendLetterEmail = (data) => {
+	return () => {
+		return sendLetterEmailAPI(data);
+	};
+};
+
 /**
  * User Performance Snapshot Actions
  */

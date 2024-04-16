@@ -92,7 +92,6 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 			} else {
 				setFormData(staticData);
 				setLoader(false);
-				console.log('No RequestType Found');
 			}
 		}
 	};

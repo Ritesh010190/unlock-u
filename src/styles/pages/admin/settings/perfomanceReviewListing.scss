@@ -676,8 +676,8 @@
 	max-width: 297px;
 	.dropdown-button {
 		width: 297px;
-		padding: 4px 7px;
-		line-height: 22px;
+		padding: 4px 10px;
+		line-height: $line-height2;
 		span.MuiButton-label {
 			text-overflow: ellipsis;
 			overflow: hidden;
@@ -722,8 +722,8 @@
 			width: 100%;
 			min-width: 100%;
 			max-width: 100%;
-			padding: 10px 1em;
-			line-height: $line-height4;
+			padding: 7px 10px;
+			line-height: $line-height2;
 			.text-content {
 				display: inline-block;
 				text-align: left;
@@ -1009,6 +1009,7 @@
 		.user-no-record {
 			.MuiTypography-h4 {
 				margin-bottom: 5px;
+				text-transform: capitalize;
 			}
 			.no-sentence-case {
 				font-weight: normal;

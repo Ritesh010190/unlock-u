@@ -22,6 +22,7 @@ import {
 	DeleteIcon,
 	EditIcon,
 	ResolveIcon,
+	ExtendTimeframeIcon,
 } from '../../../../config/svg/CommonSvg';
 import { CalendarIcon, PipIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../../../Goals/Cfr/ReadMore';

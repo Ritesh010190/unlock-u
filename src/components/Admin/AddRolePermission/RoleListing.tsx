@@ -62,7 +62,7 @@ export const RoleListing: React.FC<any> = (props) => {
 							<TableRow>
 								<TableCell align='center' id={`role-cell-0`}>
 									<Box className='cell-wrap'>
-										<Typography variant='subtitle2'>{t('PermissionsText')}</Typography>
+										<Typography variant='subtitle2'>{t('permissionsText')}</Typography>
 										<Tooltip
 											open={activeRoleId > 0 && props.clonedRoleId > 0}
 											title={

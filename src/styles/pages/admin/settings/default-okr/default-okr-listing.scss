@@ -19,6 +19,8 @@
 			@include flex;
 			@include align-items(center);
 			svg {
+				width: 14px;
+				height: 14px;
 				margin-right: 5px;
 			}
 			.MuiTypography-body2 {

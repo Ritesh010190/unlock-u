@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
-import { supportModulePerform, supportModuleRecognize } from '../Admin/AdminConstant';
+import { supportModulePerformAssessment, supportModuleRecognize } from '../Admin/AdminConstant';
 import {
 	AlignIcon,
 	DashboardIcon,
@@ -19,6 +19,7 @@ import {
 	TeamReviewIcon,
 	LearnLinkIconWhite,
 	SkillsIcon,
+	LetterIcon,
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
@@ -34,6 +35,7 @@ import {
 	PERFORM,
 	RECOGNIZE,
 	PERFORM_DEVELOPMENT,
+	LETTER_GEN,
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import {
@@ -52,7 +54,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { currentDashboardTabForSO, currentEngageTabs, showOnCreatePopup } from '../../action/common';
 import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import {
-	supportModuleAlign,
+	supportModuleAlignOkr,
 	supportModuleEngage,
 	supportModuleLearn,
 	supportModulePerformDevelopment,
@@ -110,6 +112,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(RECOGNIZE);
 			props.switchUser(e, 'user', RECOGNIZE);
+		} else if (routeToOpen === LETTER_GEN) {
+			dispatch(currentDashboardTabForSO(false));
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute(LETTER_GEN);
+			props.switchUser(e, 'user', LETTER_GEN);
 		} else {
 			removeLocalStorageItem('backUrl');
 			if (tabToOpen === 0 && routeToOpen === HOME && typeForSO === 'SO') {
@@ -204,7 +211,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
 					/>
 				</ListItem>
-				{checkSupportPermission(supportModuleAlign) && (
+				{checkSupportPermission(supportModuleAlignOkr) && (
 					<ListItem>
 						<LeftMenuItem
 							btnIcon={<AlignIcon />}
@@ -386,7 +393,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					</ListItem>
 				)}
 
-				{checkSupportPermission(supportModulePerform) ? (
+				{checkSupportPermission(supportModulePerformAssessment) ? (
 					<ListItem>
 						<LeftMenuItem
 							btnIcon={<PerformanceIcon />}
@@ -582,6 +589,23 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								handleMenuClick(e, 1, RECOGNIZE);
 							}}
 							className={`${props.currentRoute === RECOGNIZE ? 'active' : ''}`}
+						/>
+					</ListItem>
+				) : (
+					<></>
+				)}
+
+				{checkSupportPermission(supportModulePerformAssessment) ? (
+					<ListItem>
+						<OKRButton
+							icon={<LetterIcon />}
+							title={t('letterGenTitle')}
+							tooltipPlacement={'right'}
+							id={'letter-link'}
+							handleClick={(e) => {
+								handleMenuClick(e, 1, LETTER_GEN);
+							}}
+							className={`${props.currentRoute === LETTER_GEN ? 'active' : ''}`}
 						/>
 					</ListItem>
 				) : (

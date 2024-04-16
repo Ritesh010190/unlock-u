@@ -143,8 +143,8 @@ export const LinkedFeedbackList = (props: any) => {
 			{/* No Record content */}
 			{!pipDetails?.linkedFeedbacks || pipDetails?.linkedFeedbacks?.length === 0 ? (
 				<Box className='user-no-record'>
-					<Typography variant='h4'>{t('noFeedbackLinked')}</Typography>
-					<Typography className='font-weight-normal'>{t('noAssociatedFeedback')}</Typography>
+					<Typography variant='h2'>{t('noFeedbackLinked')}</Typography>
+					<Typography>{t('noAssociatedFeedback')}</Typography>
 					<AnimatedIcon
 						className=''
 						width='150'

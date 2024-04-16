@@ -501,9 +501,7 @@ export const ReviewersComment = (props: any) => {
 					) : !reviewDateDetails?.commentCount && !reviewDateDetails?.commentResponses?.results?.length ? (
 						<Box className='user-no-record'>
 							<Typography variant='h2'>{t('noCommentsYet')}</Typography>
-							<Typography variant='h4' className='font-weight-normal'>
-								{t('firstReviewerComment')}
-							</Typography>
+							<Typography>{t('firstReviewerComment')}</Typography>
 							<AnimatedIcon
 								className=''
 								width='230'

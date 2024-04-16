@@ -35,6 +35,7 @@ import {
 	DASHBOARD,
 	PERFORM,
 	RECOGNIZE,
+	LETTER_GEN,
 	GLOBAL_Task,
 	PERFORM_DEVELOPMENT,
 } from './app-url';
@@ -68,6 +69,7 @@ import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
 import { Perform } from '../components/Perform';
 import { Recognize } from '../components/Recognize';
+import LetterGen from '../components/LetterGen/LetterGen';
 import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
@@ -575,6 +577,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={ENGAGE} exact component={Engagement} />
 				<PrivateRoute path={PERFORM} exact component={UserPerformance} />
 				<PrivateRoute path={RECOGNIZE} exact component={Recognize} />
+				<PrivateRoute path={LETTER_GEN} exact component={LetterGen} />
 				<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
 				<PrivateRoute path={PERFORM_DEVELOPMENT} exact component={PerformanceDevelopment} />
 			</RenderRoute>

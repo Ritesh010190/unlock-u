@@ -1,0 +1,275 @@
+$color_1: #416390;
+
+
+.letter-listing-content {
+	min-height: 92px;
+	position: relative;
+	padding: 1em 0;
+	margin-bottom: -1px;
+	transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	transition: box-shadow 0.4s, -webkit-transform 0.2s, -webkit-filter 0.2s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-transform 0.2s, -webkit-filter 0.2s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	background-color: $color-white;
+	border: 1.4px solid $color-border-tile;
+	border-radius: 6px;
+
+	&:hover {
+		box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
+		z-index: 1;
+	}
+
+	ul {
+		display: flex;
+		padding: 0px;
+
+		li.user-col1 {
+			display: flex;
+			width: 28%;
+			padding-left: 1.5em;
+		}
+	}
+
+
+	.MuiChip-sizeSmall {
+		background: rgba($color-secondary2, 0.7);
+		margin-right: 5px;
+
+		.MuiChip-labelSmall {
+			@include border-radius(20px);
+			padding: 0px 7px;
+			line-height: 16px;
+			height: auto;
+			font-size: 10px;
+			text-transform: uppercase;
+			color: $color-secondary1;
+			letter-spacing: 0.00714em;
+		}
+	}
+
+}
+
+.column-listing-content {
+	@extend .letter-listing-content;
+	min-height: auto;
+}
+
+.letter-col1-left {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	width: 100%;
+}
+
+.letter-info {
+	padding: 0 30px 0 0;
+	align-items: center;
+	display: flex;
+
+	.user-img {
+		padding-right: 10px;
+	}
+}
+
+.letter-container {
+	padding: 25px;
+
+	.reports-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+}
+
+.txt-wrap {
+	font-weight: 700;
+	color: $color_1;
+	font-size: 12px !important;
+}
+
+.select-template {
+	margin-top: 0px !important;
+
+	.select-template_inner {
+		display: flex;
+		justify-content: flex-start;
+		align-content: center;
+		padding-top: 20px;
+
+		.MuiSelect-selectMenu {
+			width: 170px;
+		}
+	}
+}
+
+.letter-action-btn {
+	.btn-outline {
+		font-size: 12px;
+		padding: 5px;
+		margin: 0 5px;
+	}
+}
+
+.form-outer {
+	form {
+		display: flex;
+		justify-content: flex-start;
+		margin: 20px 0 30px 0;
+	}
+
+	.MuiBox-root {
+		flex-basis: 35%;
+		margin-right: 20px;
+	}
+}
+
+.MuiBox-root-27.select-template {
+	margin-top: 0px;
+}
+
+.select_field {
+	padding: 0.69em 1em;
+	border: 1.4px solid rgba(161, 171, 185, 0.5);
+	background: transparent;
+	border-radius: 4px;
+}
+
+.letter-actions {
+	display: flex;
+	align-items: center;
+
+	button svg {
+		width: 14px;
+		height: 24px;
+	}
+}
+
+.letter-actions {
+	opacity: 0;
+}
+
+.letter-listing-content:hover .letter-actions {
+	opacity: 1;
+}
+
+.letter-head-top {
+	@include flex;
+	justify-content: space-between;
+
+	.letter-head-right {
+		@include flex;
+		align-items: center;
+	}
+}
+
+.letter-head-right {
+	.user-search {
+		margin-right: 15px;
+
+		.user-search .MuiInputBase-root {
+			max-width: 255px;
+		}
+
+	}
+
+	.btn-circle-white {
+		margin-left: 15px;
+	}
+}
+.icon-btn.disabled {
+    color: #aaa; /* Dimmed text color */
+    cursor: not-allowed;
+    pointer-events: none; /* Prevent clicking */
+}
+
+.select-template-content {
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(flex-end);
+
+	.select-template-field, .new-template-field {
+		width: 90%
+	}
+
+	.add-btn2 {
+		margin-bottom: 5px
+	}
+}
+
+.letter-filter {
+
+	.action-btn {
+		@include flex;
+		@include justify-content(flex-end);
+		padding: 1em;
+	}
+}
+
+
+.letter-drawer.main-drawer-panel {
+	.drawer-area {
+		.drawer-footer-actions {
+			min-height: 6.6em;
+		}
+	}
+}
+
+
+.letter-column-content {
+	.drawer-blue-bg-full {
+		background: #f4f8ff;
+
+		.letter-column-listing {
+			padding: 0 3.75em 1.875em;
+
+			.MuiTableCell-root.MuiTableCell-head {
+				background: #f4f8ff;
+			}
+
+		}
+	}
+}
+
+.popper-menu-temp {
+	z-index: 9999;
+
+	.popper-menu-temp-inner {
+		box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
+		border-radius: 6px;
+		padding: 0px;
+
+		&::before {
+			width: 0.75em;
+			height: 0.75em;
+			content: '';
+			position: absolute;
+			right: 0.6em;
+			top: 0.5em;
+			background: #ffffff;
+			-webkit-transform: rotate(45deg);
+			transform: rotate(45deg);
+		}
+
+		ul {
+			padding: 0px;
+
+			li {
+				padding: 0.625em;
+				border-bottom: 1.4px solid #efefef;
+				cursor: pointer;
+			}
+		}
+	}
+}
+
+.select-template-box {
+	.MuiFormControl-root {
+		width: 50%;
+	}
+}
+
+.disabled-upload-file {
+	opacity: 0.5;
+	pointer-events: none;
+}

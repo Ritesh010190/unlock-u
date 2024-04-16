@@ -1714,15 +1714,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 												<Typography>
 													{selectedFilterDateRange &&
 													selectedFilterDateRange?.start?._d &&
-													selectedFilterDateRange?.end?._d ? (
-														<></>
-													) : finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0 ? (
-														<></>
-													) : searchValue ? (
-														<></>
-													) : (
-														t('NoPipMsg2')
-													)}
+													selectedFilterDateRange?.end?._d
+														? t('noRecordPipText')
+														: finalFilterCondition.filterData && finalFilterCondition.filterData.length > 0
+														? t('noRecordPipText')
+														: searchValue
+														? t('noRecordPipText')
+														: t('NoPipMsg2')}
 												</Typography>
 												<AnimatedIcon
 													className=''
