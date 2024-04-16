@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { AddIconSvg, CopyOkrsIconColored, DashIcon, PerformanceColoredIcon } from '../../../config/svg/CommonSvg';
-import { addNewRole, addNewUsers, createTeams, supportModulePerform } from '../AdminConstant';
+import { addNewRole, addNewUsers, createTeams, supportModulePerformAssessment } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import {
@@ -193,7 +193,7 @@ export const SubHeader: React.FC<any> = (props) => {
 								)}
 							</>
 						)}
-						{props.tabSelected === 3 && checkSupportPermissionType(supportModulePerform) && (
+						{props.tabSelected === 3 && checkSupportPermissionType(supportModulePerformAssessment) && (
 							<>
 								{currentSettingTab === 'recognition' ? (
 									<Button className={'add-btn'} color='primary' onClick={handleClickRecognize} id={'add-badge-link'}>
@@ -362,7 +362,6 @@ export const SubHeader: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('goalCycleLabel')} />
 											</ListItem>
-											{goalCycleFormCount > 0 ? (
 												<ListItem
 													id='add-goal-form-tab'
 													onClick={(e: any) => {
@@ -375,9 +374,7 @@ export const SubHeader: React.FC<any> = (props) => {
 													</ListItemAvatar>
 													<ListItemText primary={t('goalFormLabel')} />
 												</ListItem>
-											) : (
-												<></>
-											)}
+											
 										</>
 									}
 									connectorIcon={true}

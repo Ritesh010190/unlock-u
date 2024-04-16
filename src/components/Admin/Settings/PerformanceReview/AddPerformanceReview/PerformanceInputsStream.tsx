@@ -5,7 +5,7 @@ import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { CalendarIcon, CommittedIcon, FinalRatingIcon, Perform360Icon } from '../../../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../../../config/enums';
 import { NumberFormatComponent } from '../../../../Common/NumberFormat';
-import { supportModuleAlign } from '../../../AdminConstant';
+import { supportModuleAlignOkr } from '../../../AdminConstant';
 import { checkSupportPermissionType, formatDate } from '../../../../../config/utils';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { SelfReviewIcon, TeamReviewIcon, WeightIcon } from '../../../../../config/svg/CommonSvg';
@@ -133,7 +133,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='col-full '>
-			{checkSupportPermissionType(supportModuleAlign) ? (
+			{checkSupportPermissionType(supportModuleAlignOkr) ? (
 				<Box className='setting-blue-box committed-okr-box'>
 					<Box className='setting-blue-box-head'>
 						<Box className='head-left'>

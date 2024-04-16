@@ -25,7 +25,7 @@ import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../act
 import { getUserName } from '../../../config/utils';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
-import { supportModuleAlign } from '../../Admin/AdminConstant';
+import { supportModuleAlignOkr } from '../../Admin/AdminConstant';
 
 export const MultipleFinalAssessment = (props: any) => {
 	const { handleBack, checkSupportPermission, performanceCycle, teamAssessmentResponse } = props;
@@ -182,7 +182,7 @@ export const MultipleFinalAssessment = (props: any) => {
 												</TableCell>
 											))}
 									</TableRow>
-									{checkSupportPermission(supportModuleAlign) &&
+									{checkSupportPermission(supportModuleAlignOkr) &&
 										teamAssessmentResponse?.myTeamsAssessment?.isOkrProgressPercentage && (
 											<TableRow className='team-assessment-row'>
 												<TableCell className='user-col1'>

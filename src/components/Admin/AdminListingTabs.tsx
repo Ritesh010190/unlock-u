@@ -25,11 +25,13 @@ import {
 } from '../../config/svg/CommonSvgIcon';
 import { checkPermission } from '../../config/rolePermission';
 import {
-	supportModulePerform,
+	supportModulePerformAssessment,
 	viewOrganizationManagementPage,
 	viewRoleManagement,
 	viewUserManagementPage,
 	supportModulePerformDevelopment,
+	supportModuleAlignOkr,
+	supportModuleAlignGoals,
 } from './AdminConstant';
 import { PopperMenu } from './CommonComponent/PopperMenu';
 import {
@@ -254,50 +256,62 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 								>
 									<Box className='popper-menu-inner'>
 										<List>
-											<ListItem
-												className={currentSettingTab === 'strategicObj' ? 'active' : ''}
-												id='strategic-obj-link'
-												onClick={(e) => {
-													dispatch(currentSettingTabs('strategicObj'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<StrategicObjIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('strategicObjLabel')} />
-											</ListItem>
-											<ListItem
-												className={currentSettingTab === 'align' ? 'active' : ''}
-												id='align-link'
-												onClick={(e) => {
-													setDefaultOkrOpen(false);
-													dispatch(currentSettingTabs('align'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<AlignIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('alignOkrsLabel')} />
-											</ListItem>
-											<ListItem
-												className={currentSettingTab === 'alignGoals' ? 'active' : ''}
-												id='align-goals-link'
-												onClick={(e) => {
-													setGoalFormOpen({ open: false, data: {} });
-													dispatch(currentSettingTabs('alignGoals'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<GoalsIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('alignGoalsLabel')} />
-											</ListItem>
+											{checkSupportPermissionType(supportModuleAlignOkr) ? (
+												<ListItem
+													className={currentSettingTab === 'strategicObj' ? 'active' : ''}
+													id='strategic-obj-link'
+													onClick={(e) => {
+														dispatch(currentSettingTabs('strategicObj'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<StrategicObjIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('strategicObjLabel')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
+											{checkSupportPermissionType(supportModuleAlignOkr) ? (
+												<ListItem
+													className={currentSettingTab === 'align' ? 'active' : ''}
+													id='align-link'
+													onClick={(e) => {
+														setDefaultOkrOpen(false);
+														dispatch(currentSettingTabs('align'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<AlignIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('alignOkrsLabel')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
+											{checkSupportPermissionType(supportModuleAlignGoals) ? (
+												<ListItem
+													className={currentSettingTab === 'alignGoals' ? 'active' : ''}
+													id='align-goals-link'
+													onClick={(e) => {
+														setGoalFormOpen({ open: false, data: {} });
+														dispatch(currentSettingTabs('alignGoals'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<GoalsIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('alignGoalsLabel')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
 											<ListItem
 												className={currentSettingTab === 'engage' ? 'active' : ''}
 												id='engage-link'
@@ -313,7 +327,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<ListItemText primary={t('engageLabel')} />
 											</ListItem>
 
-											{checkSupportPermissionType(supportModulePerform) ? (
+											{checkSupportPermissionType(supportModulePerformAssessment) ? (
 												<ListItem
 													className={currentSettingTab === 'performReview' ? 'active' : ''}
 													id='perform-assessment-link'

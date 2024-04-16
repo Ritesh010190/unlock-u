@@ -24,6 +24,7 @@ import {
 	deleteGoalCycle,
 	setHighlightGoalCycleId,
 	setGoalFormCount,
+	setGoalCyclePaginationData,
 } from '../../../../../../action/adminSettings';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
 import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
@@ -39,6 +40,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 		setLoader,
 		setPaginationData,
 		handleGoalCycleAction,
+		loader,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -77,6 +79,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 				!goalCycleListData && setGoalCycleListData({ records: [], paggingInfo: {} });
 				if (response && response.data && response.data.status === 200) {
 					const { entity } = response.data;
+					dispatch(setGoalCyclePaginationData(entity));
 					if (entity) {
 						const { records } = entity || {};
 						if (records && records.length) {
@@ -186,190 +189,203 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 			} else {
 				setLoader(false);
 			}
+			
 		}
 	};
 
 	return (
 		<>
-			<Box className='goal-cycles-listing'>
-				{goalCycleListData && goalCycleListData.records && goalCycleListData.records.length > 0 ? (
-					<Box className='okr-list-panel-head'>
-						<List component='ul' disablePadding>
-							<ListItem className='goal-cycles-col1'>
-								<Typography
-									onClick={(e) => sortCycleList(e, 'name')}
-									variant='body2'
-									id={'cycle-name'}
-									className={sortingData.column === 'name' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
-								>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>
-											{t('nameLabel')} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='goal-cycles-col2'>
-								<Typography
-									onClick={(e) => sortCycleList(e, 'startDate')}
-									variant='body2'
-									id={'start-Date'}
-									className={sortingData.column === 'startDate' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
-								>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{t('timeFrameText')} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='goal-cycles-col3'>
-								<Typography
-									onClick={(e) => sortCycleList(e, 'settingDurationStartDate')}
-									variant='body2'
-									id={'setting-duration-Date'}
-									className={
-										sortingData.column === 'settingDurationStartDate'
-											? `sort-title ${sortingData.order}`
-											: 'sort-title asc'
-									}
-								>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{t('settingDurationLabel')} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='goal-cycles-col4'>
-								<Typography
-									onClick={(e) => sortCycleList(e, 'assigedUsersCount')}
-									variant='body2'
-									id={'assiged-users-count'}
-									className={
-										sortingData.column === 'assigedUsersCount' ? `sort-title ${sortingData.order}` : 'sort-title asc'
-									}
-								>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{t('numberUser')} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='goal-cycles-col5'>
-								<Typography
-									onClick={(e) => sortCycleList(e, 'status')}
-									variant='body2'
-									id={'status-name'}
-									className={sortingData.column === 'status' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
-								>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{t('statusLabel')} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-						</List>
-					</Box>
-				) : (
-					<></>
-				)}
-				{goalCycleListData && goalCycleListData?.records && goalCycleListData?.records.length > 0 ? (
-					goalCycleListData?.records.map((record: any, index: number) => {
-						return (
-							<>
-								<Box
-									className={`goal-cycles-list-content ${
-										highlightGoalCycleId === record?.performanceGoalCycleId ? 'heighlight-row' : ''
-									}`}
-								>
-									<List component='ul' disablePadding key={`review-form-list-${record?.performanceGoalCycleId}`}>
-										<ListItem className='goal-cycles-col1'>
-											{record?.name && record?.name.length > 35 ? (
-												<Tooltip arrow title={record?.name || ''}>
-													<Typography>{record?.name.substring(0, 35)}...</Typography>
-												</Tooltip>
-											) : (
-												<Typography>{record?.name || ''}</Typography>
-											)}
-											<Box className='goal-cycles-list-actions'>
-												{/* <OKRButton
+			{loader ? (
+				<Box className='loading-center-global'>
+					<Typography>Loading...</Typography>
+				</Box>
+			) : (
+				<>
+					<Box className='goal-cycles-listing'>
+						{goalCycleListData && goalCycleListData.records && goalCycleListData.records.length > 0 ? (
+							<Box className='okr-list-panel-head'>
+								<List component='ul' disablePadding>
+									<ListItem className='goal-cycles-col1'>
+										<Typography
+											onClick={(e) => sortCycleList(e, 'name')}
+											variant='body2'
+											id={'cycle-name'}
+											className={sortingData.column === 'name' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>
+													{t('nameLabel')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='goal-cycles-col2'>
+										<Typography
+											onClick={(e) => sortCycleList(e, 'startDate')}
+											variant='body2'
+											id={'start-Date'}
+											className={
+												sortingData.column === 'startDate' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+											}
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{t('timeFrameText')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='goal-cycles-col3'>
+										<Typography
+											onClick={(e) => sortCycleList(e, 'settingDurationStartDate')}
+											variant='body2'
+											id={'setting-duration-Date'}
+											className={
+												sortingData.column === 'settingDurationStartDate'
+													? `sort-title ${sortingData.order}`
+													: 'sort-title asc'
+											}
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{t('settingDurationLabel')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='goal-cycles-col4'>
+										<Typography
+											onClick={(e) => sortCycleList(e, 'assigedUsersCount')}
+											variant='body2'
+											id={'assiged-users-count'}
+											className={
+												sortingData.column === 'assigedUsersCount'
+													? `sort-title ${sortingData.order}`
+													: 'sort-title asc'
+											}
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{t('numberUser')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='goal-cycles-col5'>
+										<Typography
+											onClick={(e) => sortCycleList(e, 'status')}
+											variant='body2'
+											id={'status-name'}
+											className={sortingData.column === 'status' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{t('statusLabel')} <SortingIcon />
+												</span>
+											</span>
+										</Typography>
+									</ListItem>
+								</List>
+							</Box>
+						) : (
+							<></>
+						)}
+						{goalCycleListData && goalCycleListData?.records && goalCycleListData?.records.length > 0 ? (
+							goalCycleListData?.records.map((record: any, index: number) => {
+								return (
+									<>
+										<Box
+											className={`goal-cycles-list-content ${
+												highlightGoalCycleId === record?.performanceGoalCycleId ? 'heighlight-row' : ''
+											}`}
+										>
+											<List component='ul' disablePadding key={`review-form-list-${record?.performanceGoalCycleId}`}>
+												<ListItem className='goal-cycles-col1'>
+													{record?.name && record?.name.length > 35 ? (
+														<Tooltip arrow title={record?.name || ''}>
+															<Typography>{record?.name.substring(0, 35)}...</Typography>
+														</Tooltip>
+													) : (
+														<Typography>{record?.name || ''}</Typography>
+													)}
+													<Box className='goal-cycles-list-actions'>
+														{/* <OKRButton
 												//handleClick={(event: any) => handleRecordClick(event, record, 'Clone')}
 												icon={<CloneIcon />}
 												title={t('clone')}
 											/> */}
-												<OKRButton
-													handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
-													icon={<EditIcon />}
-													title={t('editLabel')}
-												/>
-												<OKRButton
-													handleClick={(event: any) => handleRecordClick(event, record, 'Delete')}
-													icon={<DeleteIcon />}
-													title={t('delete')}
-												/>
-											</Box>
-										</ListItem>
-										<ListItem className='goal-cycles-col2'>
-											<Typography variant='h4'>
-												{record?.startDate
-													? getMonthDateYear(record.startDate) + ' - ' + getMonthDateYear(record.endDate)
-													: ''}
-											</Typography>
-										</ListItem>
-										<ListItem className='goal-cycles-col3'>
-											<Typography variant='h4'>
-												{record?.settingDurationStartDate
-													? getMonthDateYear(record?.settingDurationStartDate) +
-													  ' - ' +
-													  getMonthDateYear(record?.settingDurationEndDate)
-													: ''}
-											</Typography>
-										</ListItem>
-										<ListItem className='goal-cycles-col4'>
-											<Box className='user-avatar-count'>
-												<AvatarGroup className='avatar-count-group' max={1}>
-													<Avatar className='avatar-default-grey' alt='User Avtar'>
-														<UserAvtarIcon />
-													</Avatar>
-													<Avatar alt='User Avtar Count' className='count-more-then-two'>
-														{record?.assigedUsersCount || 0}
-													</Avatar>
-												</AvatarGroup>
-											</Box>
-										</ListItem>
-										<ListItem className='goal-cycles-col5'>
-											<Chip className='goal-cycles-chip' label={record?.statusName} />
-										</ListItem>
-									</List>
-								</Box>
-							</>
-						);
-					})
-				) : (
-					<NoRecord
-						noRecordMessage={t('noGoalCyclesCreatedYet')}
-						subHead={t('clickPlusIconToAddCycles')}
-						noDataImgWidth={'516'}
-						noImg={NoDataImg}
-						{...props}
-					/>
-				)}
+														<OKRButton
+															handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
+															icon={<EditIcon />}
+															title={t('editLabel')}
+														/>
+														<OKRButton
+															handleClick={(event: any) => handleRecordClick(event, record, 'Delete')}
+															icon={<DeleteIcon />}
+															title={t('delete')}
+														/>
+													</Box>
+												</ListItem>
+												<ListItem className='goal-cycles-col2'>
+													<Typography variant='h4'>
+														{record?.startDate
+															? getMonthDateYear(record.startDate) + ' - ' + getMonthDateYear(record.endDate)
+															: ''}
+													</Typography>
+												</ListItem>
+												<ListItem className='goal-cycles-col3'>
+													<Typography variant='h4'>
+														{record?.settingDurationStartDate
+															? getMonthDateYear(record?.settingDurationStartDate) +
+															  ' - ' +
+															  getMonthDateYear(record?.settingDurationEndDate)
+															: ''}
+													</Typography>
+												</ListItem>
+												<ListItem className='goal-cycles-col4'>
+													<Box className='user-avatar-count'>
+														<AvatarGroup className='avatar-count-group' max={1}>
+															<Avatar className='avatar-default-grey' alt='User Avtar'>
+																<UserAvtarIcon />
+															</Avatar>
+															<Avatar alt='User Avtar Count' className='count-more-then-two'>
+																{record?.assigedUsersCount || 0}
+															</Avatar>
+														</AvatarGroup>
+													</Box>
+												</ListItem>
+												<ListItem className='goal-cycles-col5'>
+													<Chip className='goal-cycles-chip' label={record?.statusName} />
+												</ListItem>
+											</List>
+										</Box>
+									</>
+								);
+							})
+						) : (
+							<NoRecord
+								noRecordMessage={goalCycleSearchTextArray ? t('noRecordPip') : t('noGoalCyclesCreatedYet')}
+								subHead={goalCycleSearchTextArray ? t('noRecordPipText') : t('clickPlusIconToAddCycles')}
+								noDataImgWidth={'516'}
+								noImg={NoDataImg}
+								{...props}
+							/>
+						)}
 
-				{modalProps && modalProps.open && (
-					<DialogComponent
-						module='confirmation'
-						modalOpen={modalProps.open}
-						handleCloseModal={(e: any) => handleCloseModal(e, 2)}
-						matchString={Enums.DELETE_TEXT}
-						handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
-						headingText={t('deletePerformanceCycleHeadingText')}
-						subHeading={modalProps.message}
-					/>
-				)}
-			</Box>
+						{modalProps && modalProps.open && (
+							<DialogComponent
+								module='confirmation'
+								modalOpen={modalProps.open}
+								handleCloseModal={(e: any) => handleCloseModal(e, 2)}
+								matchString={Enums.DELETE_TEXT}
+								handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
+								headingText={t('deletePerformanceCycleHeadingText')}
+								subHeading={modalProps.message}
+							/>
+						)}
+					</Box>
+				</>
+			)}
 		</>
 	);
 };
