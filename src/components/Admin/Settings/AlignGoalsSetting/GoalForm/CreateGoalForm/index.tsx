@@ -977,8 +977,6 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																		<TextField
 																			id='section-title'
 																			className='helperText-bottom'
-																			maxRows={3}
-																			multiline
 																			placeholder={t('addCategoryName')}
 																			name={t('addCategoryName')}
 																			InputLabelProps={{
@@ -1002,7 +1000,6 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																				event.stopPropagation();
 																			}}
 																			onChange={(e: any) => handleFormCategoryNameChange(e, catItem)}
-																			inputProps={{ maxLength: 50 }}
 																		/>
 																	</Box>
 																</Box>
