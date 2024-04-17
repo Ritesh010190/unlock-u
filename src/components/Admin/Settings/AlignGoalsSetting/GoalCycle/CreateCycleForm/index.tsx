@@ -3,7 +3,7 @@ import { Box, FormControlLabel, FormLabel, Link, Switch, TextField, Typography }
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../../config/svg/GlobalSvg';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkr.scss';
-import { CalendarIcon, DummyIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, NameRenameIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../../../../Common/ReactDateRangePicker';
@@ -381,7 +381,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 										value={goalCycleData?.name || ''}
 										label={
 											<>
-												<DummyIcon /> {t('nameLabel')}
+												<NameRenameIcon /> {t('nameLabel')}
 												<i style={{ color: 'red' }}>*</i>
 											</>
 										}

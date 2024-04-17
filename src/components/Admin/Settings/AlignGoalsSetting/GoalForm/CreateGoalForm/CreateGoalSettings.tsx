@@ -10,9 +10,8 @@ import {
 	WeightageIcon,
 } from '../../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../../Common/OKRButton';
-import { CreateOKRIcon, GoalsIcon } from '../../../../../../config/svg/MyGoalSvg';
+import { GoalFormIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { ResponseTypeDropdown } from './ResponseTypeDropdown';
-import { DragIndicator } from '../../../../../../config/svg/CommonSvg';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import { NumberFormatComponent } from '../../../../../Common/NumberFormat';
 
@@ -63,7 +62,7 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 								className='helperText-bottom'
 								label={
 									<>
-										<GoalsIcon /> {t('goalLabel')} {goalIndex + 1}
+										<GoalFormIcon /> {t('goalLabel')} {goalIndex + 1}
 									</>
 								}
 								placeholder={t('enterGoals')}
@@ -126,8 +125,8 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 										onChange={(e: any) => {
 											const regexpNumber = /^[0-9\b]+$/;
 											let flValue = e?.target?.value;
-										//	if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
-												updateGoalDetails('weightage', flValue || '', 'goal', goalIndex);
+											//	if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
+											updateGoalDetails('weightage', flValue || '', 'goal', goalIndex);
 											//}
 										}}
 									/>

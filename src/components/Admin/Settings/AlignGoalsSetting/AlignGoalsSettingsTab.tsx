@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Tab, Tabs } from '@material-ui/core';
-import { AlignSettingIcon } from '../../../../config/svg/CommonSvg';
-import { CreateOKRIcon, GoalsIcon } from '../../../../config/svg/MyGoalSvg';
+import { GoalCycleIcon, GoalFormIcon } from '../../../../config/svg/MyGoalSvg';
 import { getPerformanceGoalTabCount } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
@@ -28,14 +27,14 @@ export const AlignGoalsSettingsTab: React.FC<any> = (props) => {
 		<>
 			<Tabs className='okr-tab-button align-setting-tab-button ' value={tabSelected} aria-label='Align Tabs'>
 				<Tab
-					icon={<AlignSettingIcon />}
+					icon={<GoalCycleIcon />}
 					label={`${t('goalCycleLabel')} (${goalTabCount?.goalCycleCount || 0})`}
 					onClick={(e) => handleTabClick(e, 0)}
 					value={0}
 					{...a11yProps(0)}
 				/>
 				<Tab
-					icon={<GoalsIcon />}
+					icon={<GoalFormIcon />}
 					label={`${t('goalFormLabel')} (${goalTabCount?.goalFormCount || 0})`}
 					onClick={(e) => handleTabClick(e, 1)}
 					value={1}
