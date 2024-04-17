@@ -85,18 +85,22 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		//if (!(goalFormOpen && goalFormOpen.data && Object.keys(goalFormOpen.data).length > 0)) {
 		//  console.log('KKR');
 		getResponseTypeList();
-		let element = document.getElementById('top-section');
-		let topPos = element?.offsetTop;
-		topPos = topPos ? topPos - 100 : 0;
-		if (element) {
-			element.scrollIntoView({ behavior: 'smooth' });
-			window.scroll({ top: topPos, behavior: 'smooth' });
-		}
-
+		scrollTo('top-section');
 		//}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	const scrollTo = (scrollId = '') => {
+		if (scrollId) {
+			let element = document.getElementById(scrollId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 100 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}
+	};
 	useEffect(() => {
 		if (goalFormOpen && goalFormOpen.data && Object.keys(goalFormOpen.data).length > 0) {
 			let goalFormDataCopy: any = {
@@ -503,43 +507,58 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 				: [];
 		let totalSum = 0;
 		let isError: boolean = false;
+		let scrollToId = '';
 		if (updatedGoalFormData.name.trim() === '') {
 			updatedGoalFormData.isNameError = true;
 			isError = true;
 			updatedGoalFormData.nameErrorMessage = 'Please enter Goal Form name';
+			scrollToId = 'goal-form-name';
 		}
 		if (!isDraft) {
-			copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
-				totalSum += parseFloat(item.weightage);
-				if (item.name.trim() === '') {
-					isError = true;
-					item.isCategoryNameError = true;
-					item.isExpand = true;
-					item.categoryNameErrorMessage = 'Please enter Category name';
-				}
-				let goalSum = 0;
-				item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
-					goalSum += parseFloat(goalItem.weightage);
-					if (goalItem.name.trim() === '') {
+			copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map(
+				(item: any, catIndex: number) => {
+					totalSum += parseFloat(item.weightage);
+					if (item.name.trim() === '') {
 						isError = true;
-						goalItem.isGoalQuestionNameError = true;
-						goalItem.isExpand = true;
-						goalItem.sectionQuestionNameErrorMessage = 'Please enter Goal name';
+						item.isCategoryNameError = true;
+						item.isExpand = true;
+						item.categoryNameErrorMessage = 'Please enter Category name';
+						if (scrollToId === '') {
+							scrollToId = 'form_section_item_index_' + catIndex;
+						}
 					}
-					return goalItem;
-				});
-				if (updatedGoalFormData.isQuestionWeightage && goalSum !== 100) {
-					isError = true;
-					item.isExpand = true;
-					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
-						goalItem.isWeightageError = true;
-						goalItem.isWeightageErrorMessage =
-							'Sum of weightages of all Goals defined within a Category should be equal to 100';
-						return goalItem;
-					});
+					let goalSum = 0;
+					item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map(
+						(goalItem: any, goalIndex: number) => {
+							goalSum += parseFloat(goalItem.weightage);
+							if (goalItem.name.trim() === '') {
+								isError = true;
+								goalItem.isGoalQuestionNameError = true;
+								goalItem.isExpand = true;
+								goalItem.sectionQuestionNameErrorMessage = 'Please enter Goal name';
+								if (scrollToId === '') {
+									scrollToId = `form_section_item_index_${catIndex}_question_index_${goalIndex}`;
+								}
+							}
+							return goalItem;
+						}
+					);
+					if (updatedGoalFormData.isQuestionWeightage && goalSum !== 100) {
+						isError = true;
+						item.isExpand = true;
+						item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map((goalItem: any) => {
+							goalItem.isWeightageError = true;
+							goalItem.isWeightageErrorMessage =
+								'Sum of weightages of all Goals defined within a Category should be equal to 100';
+							return goalItem;
+						});
+						if (scrollToId === '') {
+							scrollToId = `form_section_item_index_${catIndex}_question_index_0`;
+						}
+					}
+					return item;
 				}
-				return item;
-			});
+			);
 			if (updatedGoalFormData.isCategoryWeightage && totalSum !== 100) {
 				isError = true;
 				copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map((item: any) => {
@@ -548,7 +567,14 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 					item.isWeightageErrorMessage = 'Sum of weightages of all Categories defined should be equal to 100';
 					return item;
 				});
+
+				if (scrollToId === '') {
+					scrollToId = 'form_section_item_index_0';
+				}
 			}
+		}
+		if (scrollToId !== '') {
+			scrollTo(scrollToId);
 		}
 		setGoalFormData({
 			...updatedGoalFormData,
@@ -697,7 +723,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 						{/* <Box className='add-goal-form-field-edit'>
                             <Typography variant='h4'>Bench Sales</Typography>
                         </Box> */}
-						<Box className='helperText-bottom add-goal-form-field'>
+						<Box className='helperText-bottom add-goal-form-field' id='goal-form-name'>
 							<TextField
 								className='add-goal-field'
 								placeholder={t('addGoalFormName')}
