@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, FormControlLabel, Switch, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DummyIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { EnumPerformanceGoalCycleStatus } from '../../../../../config/enums';
 
 export const AssignUsersTabPanel: React.FC<any> = (props: any) => {
@@ -69,7 +69,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 				aria-label='Assign user tabs'
 			>
 				<Tab
-					icon={<DummyIcon />}
+					icon={<NameRenameIcon />}
 					label={t('byName')}
 					value={0}
 					{...a11yProps(0)}
@@ -77,7 +77,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 				/>
 				{/* <Tab icon={<DummyIcon />} label={t('byGoalForm')} value={1} {...a11yProps(1)} /> */}
 				<Tab
-					icon={<DummyIcon />}
+					icon={<CalendarIcon />}
 					label={t('byDateOfJoining')}
 					value={2}
 					{...a11yProps(2)}

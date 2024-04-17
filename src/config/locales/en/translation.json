@@ -1740,7 +1740,7 @@
 	"mainNoRecord":"Assign this to either a designation, job level, or user",
 	"goalCycleAssignUserMainNoRecord":"Assign user by name, date of joining, or all employees",
 	"subNoRecord":"Search and select to start assigning ",
-	"numberUser":"Number of users",
+	"numberUser":"# of users",
 	"assignAllEmployees":"Assign to all employees",
 	"designationPlaceholder":"Search and select designation to assign",
 	"jobLevelPlaceholder":"Search and select level to assign",

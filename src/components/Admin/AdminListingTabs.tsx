@@ -46,7 +46,7 @@ import {
 import { useSelector, useDispatch } from 'react-redux';
 import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 import { checkSupportPermissionType } from '../../config/utils';
-import { GoalsIcon } from '../../config/svg/MyGoalSvg';
+import { GoalCycleIcon } from '../../config/svg/MyGoalSvg';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -305,7 +305,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													}}
 												>
 													<ListItemAvatar>
-														<GoalsIcon />
+														<GoalCycleIcon />
 													</ListItemAvatar>
 													<ListItemText primary={t('alignGoalsLabel')} />
 												</ListItem>
