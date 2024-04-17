@@ -248,6 +248,16 @@
 					fill: $color-primary1;
 				}
 			}
+			.MuiButton-root {
+				margin-left: 5px;
+				padding: 0;
+				&:hover {
+					background: transparent;
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+			}
 		}
 	}
 	.assign-users-tab-content {
@@ -424,7 +434,7 @@
 	&.all-users-info-tooltip {
 		&:before {
 			left: auto;
-			right: 45px;
+			right: 37px;
 		}
 		.textarea-expand {
 			height: 92px;
