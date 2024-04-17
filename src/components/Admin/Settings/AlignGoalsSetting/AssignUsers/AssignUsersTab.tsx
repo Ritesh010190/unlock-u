@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Box, FormControlLabel, Switch, Tab, Tabs } from '@material-ui/core';
+import { Box, ClickAwayListener, FormControlLabel, Popper, Switch, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CalendarIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, NameRenameIcon, ReportsTooltipIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { EnumPerformanceGoalCycleStatus } from '../../../../../config/enums';
+import { OKRButton } from '../../../../Common/OKRButton';
+import { HeaderTooltip } from '../../../../Reports/HeaderTooltip';
 
 export const AssignUsersTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -45,7 +47,8 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 		goalCycleData,
 	} = props;
 	const { t } = useTranslation();
-
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
 	const handleIsAllEmployees = async (e: any, isChecked = false) => {
 		try {
 			// e.preventDefault();
@@ -59,6 +62,15 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 			console.error(error);
 			setSelectedUsersOptions([]);
 		}
+	};
+
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
 	};
 	return (
 		<>
@@ -87,7 +99,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 			<Box className='so-setting-switch switch-button'>
 				<FormControlLabel
 					control={<Switch name='isAllEmployees' />}
-					label={t('assignAllEmployees')}
+					label={`${t('assignAllEmployees')} (300)`}
 					labelPlacement='end'
 					className='toggle-label'
 					disabled={disableToggle || goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
@@ -95,6 +107,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 						handleIsAllEmployees(e, e.target.checked);
 					}}
 				/>
+				<HeaderTooltip infoTooltipClass='all-users-info-tooltip' tooltipText={t('assignAllEmployeesInfoText')} />
 			</Box>
 		</>
 	);
