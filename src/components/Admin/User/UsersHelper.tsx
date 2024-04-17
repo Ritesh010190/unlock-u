@@ -220,7 +220,6 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.businessUnitHeadId = 0;
 	}
-
 	if (userData.skipLevelManagerResponse?.skipLevelManagerId) {
 		formDefaultData.skipLevelManagerId = [
 			{
@@ -233,7 +232,6 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.skipLevelManagerId = 0;
 	}
-
 	if (userData.hrBuddyResponse?.hrBuddyId) {
 		formDefaultData.hrBuddyId = [
 			{
@@ -246,7 +244,6 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.hrBuddyId = 0;
 	}
-
 	if (userData.hrbpResponse?.hrbpId) {
 		formDefaultData.hrbpId = [
 			{
