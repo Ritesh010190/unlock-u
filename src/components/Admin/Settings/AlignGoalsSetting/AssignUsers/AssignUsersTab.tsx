@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Box, ClickAwayListener, FormControlLabel, Popper, Switch, Tab, Tabs, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, Switch, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CalendarIcon, NameRenameIcon, ReportsTooltipIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { EnumPerformanceGoalCycleStatus } from '../../../../../config/enums';
-import { OKRButton } from '../../../../Common/OKRButton';
 import { HeaderTooltip } from '../../../../Reports/HeaderTooltip';
 
 export const AssignUsersTabPanel: React.FC<any> = (props: any) => {
