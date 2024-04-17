@@ -216,7 +216,7 @@ export default function TenureNavigation(props) {
 				setStepperDetail(cycleDetails);
 				props.teamCycleDetails(cycleDetails.cycleDetails);
 				if (getLocalStorageItem('redirectUrl')) {
-					//redirectToUrl();
+					redirectToUrl();
 				}
 			}
 		}
