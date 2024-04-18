@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { PerformanceReview } from './PerformanceReview';
@@ -78,6 +78,10 @@ export const Settings: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { currentSettingTab } = useSelector((state: any) => state.commonReducer);
 
+	useEffect(() => {
+		setTabSelected(0);
+	}, [currentSettingTab]);
+	
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 		dispatch(updateCurrenTabSelection(newValue === 1 ? 'recognize' : 'performReview'));
