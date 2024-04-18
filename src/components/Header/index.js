@@ -611,10 +611,10 @@ export default function Header(props) {
 										</Button>
 									</Tooltip>
 								)}
-														<GoalCycleTab {...props} />
+													{/* 	<GoalCycleTab {...props} /> */}
 
 
-								{/* <TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								<TenureNavigation {...props} handleToggle={handleToggle} />
 
 								<OKRButton
 									className='global-task-btn'

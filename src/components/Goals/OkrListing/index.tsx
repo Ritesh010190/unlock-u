@@ -2592,12 +2592,12 @@ export const OkrListing: React.FC<any> = (props) => {
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={6}>
 								<Box className='pad-container'>
-									<PerformanceGoals />
+									<PerformanceGoals {...props} setLoader={setLoader} />
 								</Box>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={7}>
 								<Box className='pad-container'>
-									<PerformanceGoals />
+									<PerformanceGoals {...props} setLoader={setLoader} />
 								</Box>
 							</OkrTabPanel>
 						</>

@@ -54,7 +54,7 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 					<CategoryAttachments {...props} />
 				</CategorySettingsTabPanel>
 				<CategorySettingsTabPanel value={tabSelected} index={1}>
-					<CategoryConversations {...props} />
+					<CategoryConversations {...props} tabSelected={tabSelected}/>
 				</CategorySettingsTabPanel>
 			</Box>
 		</>
