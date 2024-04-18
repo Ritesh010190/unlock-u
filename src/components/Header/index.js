@@ -12,6 +12,9 @@ import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
+import {GoalCycleTab} from './GoalCycleTab';
+
+
 import {
 	AppBar,
 	Toolbar,
@@ -608,7 +611,11 @@ export default function Header(props) {
 										</Button>
 									</Tooltip>
 								)}
-								<TenureNavigation {...props} handleToggle={handleToggle} />
+														<GoalCycleTab {...props} />
+
+
+								{/* <TenureNavigation {...props} handleToggle={handleToggle} /> */}
+
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
