@@ -1740,7 +1740,7 @@
 	"mainNoRecord":"Assign this to either a designation, job level, or user",
 	"goalCycleAssignUserMainNoRecord":"Assign user by name, date of joining, or all employees",
 	"subNoRecord":"Search and select to start assigning ",
-	"numberUser":"# of Users",
+	"numberUser":"# of users",
 	"assignAllEmployees":"Assign to all employees",
 	"designationPlaceholder":"Search and select designation to assign",
 	"jobLevelPlaceholder":"Search and select level to assign",
@@ -1978,7 +1978,7 @@
 	"objectiveAndExpectations":"Objectives & Expectations",
 	"natureOfMeeting":"Nature of meeting",
 	"sendUpdateEmailsTo":"Send update emails to",
-	"sendUpdateEmailsToNote":"Along with the nominee, initiator and reviewer, this will send all Feedback related (and in PIP section PIP related) email updates to selected participants",
+	"sendUpdateEmailsToNote":"Along with the nominee, initiator and reviewer, this will send all {{moduleName}} related email updates to selected participants",
 	"defaultOnlyLabel":"Default only",
 	"meetingsLabel":"Meetings",
 	"meetingsNotesToBeTaken":"Meeting notes to be taken by",
@@ -2073,5 +2073,5 @@
 	"noAttachmentsUploaded":"No attachments uploaded",
 	"editPlanToUploadAttachments":"Attachments are supporting documentation for better evaluation & can be added by the initiator if needed.",
 	"defaultTitleRequiredMsg":"Default title is required.",
-	"noteCompleteGoalCycle":"Note: As the set duration date has expired, any modifications (edits or deletions) to the user list require an adjustment to the setting duration. Please update the duration to make changes."
+	"noteCompleteGoalCycle":"Note: As the setting duration is completed i.e. expired, if any modifications need to be made to the cycle details or users list, you will need to first update the end date to current or future date to make it active."
 }

@@ -112,6 +112,17 @@
 		}
 	}
 	.goal-cycles-list-content {
+		ul {
+			li {
+				&.goal-cycles-col4 {
+					.MuiAvatar-root {
+						&.avatar-default-grey {
+							cursor: default;
+						}
+					}
+				}
+			}
+		}
 		.goal-cycles-chip {
 			&.MuiChip-root {
 				padding: 0 7px;
@@ -174,9 +185,6 @@
 				}
 				&.goal-cycles-col2,
 				&.goal-cycles-col3 {
-					.MuiTypography-h4 {
-						font-weight: $font-weight-regular;
-					}
 					.MuiTypography-body2 {
 						color: $color-secondary1;
 						font-weight: $font-weight-regular;

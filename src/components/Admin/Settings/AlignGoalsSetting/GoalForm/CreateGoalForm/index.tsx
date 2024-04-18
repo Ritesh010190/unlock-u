@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import {
 	Box,
 	Collapse,
@@ -43,6 +43,7 @@ import {
 } from '../../../../../../action/adminSettings';
 import { useSnackbar } from 'notistack';
 import CheckBoxAlertDialog from '../../../../../Common/CheckBoxDialog';
+import { checkUnSavePopUpVisible } from '../../../../../../config/utils';
 
 export const CreateGoalForm: React.FC<any> = (props: any) => {
 	const { setGoalFormOpen, setTabSelected, refObject, goalFormOpen } = props;
@@ -89,6 +90,64 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		//}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		document.addEventListener('click', handleCheckUnSaveData, true);
+		return () => {
+			document.removeEventListener('click', handleCheckUnSaveData, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormEdited]);
+	const ref = useRef<any>(null);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '', isBack: false });
+	const handleCheckUnSaveData = (event: any) => {
+		const id = document.getElementById('goal-form-section');
+		const class1 = document.getElementsByClassName('ck-body-wrapper');
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isFormEdited &&
+			!id?.contains(event.target) &&
+			!(class1.length > 0 && class1[0].contains(event.target))
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({
+					open: true,
+					type: 'unSaveChange',
+					message: t('unSavedItemAlert'),
+					details: null,
+					event: event,
+					isBack: false,
+				});
+			}
+		}
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'unSaveChange') {
+				await setIsFormEdited(false);
+				if (modalProps.isBack) {
+					setGoalFormOpen({ open: false, data: {} });
+					setTabSelected(1);
+				} else {
+					const { target } = modalProps?.event || {};
+					if (target) {
+						const clonedNativeEvent = document.createEvent('HTMLEvents');
+						clonedNativeEvent.initEvent('click', true, false);
+						target.dispatchEvent(clonedNativeEvent);
+					}
+				}
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
 
 	const scrollTo = (scrollId = '') => {
 		if (scrollId) {
@@ -156,9 +215,20 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalFormOpen]);
 
-	const handleBackButtonOnClick = () => {
-		setGoalFormOpen({ open: false, data: {} });
-		setTabSelected(1);
+	const handleBackButtonOnClick = (event: any) => {
+		if (isFormEdited) {
+			setModalProps({
+				open: true,
+				type: 'unSaveChange',
+				message: t('unSavedItemAlert'),
+				details: null,
+				event: event,
+				isBack: true,
+			});
+		} else {
+			setGoalFormOpen({ open: false, data: {} });
+			setTabSelected(1);
+		}
 	};
 
 	const handleAddNewCategory = (event: any, category: any, catIndex: number) => {
@@ -643,442 +713,455 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
-			<Box className='create-goal-form'>
-				<Box className='admin-tabpanel-inner'>
-					<Box className='admin-tabpanel-head' id='top-section'>
-						<Box className='back-to-main' onClick={handleBackButtonOnClick}>
-							<Typography variant='body2'>
-								<Link id='back-btn'>
-									<BackArrow /> {t('back')}
-								</Link>
-							</Typography>
-						</Box>
-						<Typography variant='h2'>{t('goalFormCreation')}</Typography>
-					</Box>
-					{(goalFormData.formMappedWithGoalCycleStatusSubmitted ||
-						goalFormData.formMappedWithGoalCycleStatusOngoing ||
-						(!goalFormData.formMappedWithGoalCycleStatusOngoing &&
-							!goalFormData.formMappedWithGoalCycleStatusSubmitted)) &&
-					goalFormData.status !== 1 &&
-					goalFormData.isFormMappedWithEmployee &&
-					goalFormOpen.type === 'Edit' ? (
-						<Box className='goal-form-ticker' id='scroll-section'>
-							<AlertInfoIcon />
-							<Box>
-								{goalFormData.formMappedWithGoalCycleStatusSubmitted &&
-								goalFormData.formMappedWithGoalCycleStatusOngoing ? (
-									<Box className='goal-form-ticker-content'>
-										<Typography>{t('goalFormTickerCase3Text1')}</Typography>
-										<List>
-											<ListItem>
-												<ListItemText primary={t('goalFormTickerCase3Text2')} />
-											</ListItem>
-											<ListItem>
-												<ListItemText primary={t('goalFormTickerCase3Text3')} />
-											</ListItem>
-										</List>
-									</Box>
-								) : goalFormData.formMappedWithGoalCycleStatusSubmitted ? (
-									<Box className='goal-form-ticker-content'>
-										<Typography>{t('goalFormTickerCase1Text1')}</Typography>
-										<List>
-											<ListItem>
-												<ListItemText primary={t('goalFormTickerCase1Text2')} />
-											</ListItem>
-										</List>
-									</Box>
-								) : goalFormData.formMappedWithGoalCycleStatusOngoing ? (
-									<Box className='goal-form-ticker-content'>
-										<Typography>{t('goalFormTickerCase2Text1')}</Typography>
-										<List>
-											<ListItem>
-												<ListItemText primary={t('goalFormTickerCase2Text2')} />
-											</ListItem>
-										</List>
-									</Box>
-								) : !goalFormData.formMappedWithGoalCycleStatusSubmitted &&
-								  !goalFormData.formMappedWithGoalCycleStatusOngoing ? (
-									<Box className='goal-form-ticker-content'>
-										<Typography>{t('goalFormTickerCase4Text1')}</Typography>
-										<List>
-											<ListItem>
-												<ListItemText primary={t('goalFormTickerCase4Text2')} />
-											</ListItem>
-											<ListItem>
-												<ListItemText primary={t('goalFormTickerCase4Text3')} />
-											</ListItem>
-										</List>
-									</Box>
-								) : (
-									<></>
-								)}
+			<div ref={ref}>
+				<Box className='create-goal-form' id='goal-form-section'>
+					<Box className='admin-tabpanel-inner'>
+						<Box className='admin-tabpanel-head' id='top-section'>
+							<Box className='back-to-main' onClick={handleBackButtonOnClick}>
+								<Typography variant='body2'>
+									<Link id='back-btn'>
+										<BackArrow /> {t('back')}
+									</Link>
+								</Typography>
 							</Box>
+							<Typography variant='h2'>{t('goalFormCreation')}</Typography>
 						</Box>
-					) : (
-						<></>
-					)}
-				</Box>
-				<Box className='full-rectangular-card create-goal-form-card'>
-					<Box className='add-goal-form-wrapper'>
-						{/* <Box className='add-goal-form-field-edit'>
+						{(goalFormData.formMappedWithGoalCycleStatusSubmitted ||
+							goalFormData.formMappedWithGoalCycleStatusOngoing ||
+							(!goalFormData.formMappedWithGoalCycleStatusOngoing &&
+								!goalFormData.formMappedWithGoalCycleStatusSubmitted)) &&
+						goalFormData.status !== 1 &&
+						goalFormData.isFormMappedWithEmployee &&
+						goalFormOpen.type === 'Edit' ? (
+							<Box className='goal-form-ticker' id='scroll-section'>
+								<AlertInfoIcon />
+								<Box>
+									{goalFormData.formMappedWithGoalCycleStatusSubmitted &&
+									goalFormData.formMappedWithGoalCycleStatusOngoing ? (
+										<Box className='goal-form-ticker-content'>
+											<Typography>{t('goalFormTickerCase3Text1')}</Typography>
+											<List>
+												<ListItem>
+													<ListItemText primary={t('goalFormTickerCase3Text2')} />
+												</ListItem>
+												<ListItem>
+													<ListItemText primary={t('goalFormTickerCase3Text3')} />
+												</ListItem>
+											</List>
+										</Box>
+									) : goalFormData.formMappedWithGoalCycleStatusSubmitted ? (
+										<Box className='goal-form-ticker-content'>
+											<Typography>{t('goalFormTickerCase1Text1')}</Typography>
+											<List>
+												<ListItem>
+													<ListItemText primary={t('goalFormTickerCase1Text2')} />
+												</ListItem>
+											</List>
+										</Box>
+									) : goalFormData.formMappedWithGoalCycleStatusOngoing ? (
+										<Box className='goal-form-ticker-content'>
+											<Typography>{t('goalFormTickerCase2Text1')}</Typography>
+											<List>
+												<ListItem>
+													<ListItemText primary={t('goalFormTickerCase2Text2')} />
+												</ListItem>
+											</List>
+										</Box>
+									) : !goalFormData.formMappedWithGoalCycleStatusSubmitted &&
+									  !goalFormData.formMappedWithGoalCycleStatusOngoing ? (
+										<Box className='goal-form-ticker-content'>
+											<Typography>{t('goalFormTickerCase4Text1')}</Typography>
+											<List>
+												<ListItem>
+													<ListItemText primary={t('goalFormTickerCase4Text2')} />
+												</ListItem>
+												<ListItem>
+													<ListItemText primary={t('goalFormTickerCase4Text3')} />
+												</ListItem>
+											</List>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
+					<Box className='full-rectangular-card create-goal-form-card'>
+						<Box className='add-goal-form-wrapper'>
+							{/* <Box className='add-goal-form-field-edit'>
                             <Typography variant='h4'>Bench Sales</Typography>
                         </Box> */}
-						<Box className='helperText-bottom add-goal-form-field' id='goal-form-name'>
-							<TextField
-								className='add-goal-field'
-								placeholder={t('addGoalFormName')}
-								fullWidth
-								value={goalFormData.name}
-								onChange={(e: any) => {
-									setGoalFormData({
-										...goalFormData,
-										name: e?.target?.value,
-										nameErrorMessage: false,
-										isNameError: false,
-									});
-								}}
-								error={goalFormData?.isNameError || false}
-								helperText={
-									goalFormData?.isNameError && goalFormData?.nameErrorMessage ? (
-										<>
-											<ErrorIcon /> {goalFormData?.nameErrorMessage || ''}
-										</>
-									) : null
-								}
-							/>
-							{/*<Box className='add-goal-form-actions'>
+							<Box className='helperText-bottom add-goal-form-field' id='goal-form-name'>
+								<TextField
+									className='add-goal-field'
+									placeholder={t('addGoalFormName')}
+									fullWidth
+									value={goalFormData.name}
+									onChange={(e: any) => {
+										setGoalFormData({
+											...goalFormData,
+											name: e?.target?.value,
+											nameErrorMessage: false,
+											isNameError: false,
+										});
+										setIsFormEdited(true);
+									}}
+									error={goalFormData?.isNameError || false}
+									helperText={
+										goalFormData?.isNameError && goalFormData?.nameErrorMessage ? (
+											<>
+												<ErrorIcon /> {goalFormData?.nameErrorMessage || ''}
+											</>
+										) : null
+									}
+								/>
+								{/*<Box className='add-goal-form-actions'>
                                 <OKRButton className='add-goal-cancel-btn' icon={<CancelIcon />} />
                                 <OKRButton className='add-goal-save-btn' icon={<TickIcon />} />
                             </Box>*/}
+							</Box>
+						</Box>
+						<Box className='weightage-toggle-wrapper'>
+							<Box className='weightage-switch'>
+								<FormControlLabel
+									control={<Switch name='categoryWeightage' checked={goalFormData.isCategoryWeightage} />}
+									label={t('categoryWeightage')}
+									labelPlacement='end'
+									className='toggle-label'
+									checked={goalFormData.isCategoryWeightage}
+									onChange={(e: any) => {
+										if (!e.target.checked) {
+											const updatedGoalFormData = { ...goalFormData };
+											const { performanceGoalFormCategoryRequest } = updatedGoalFormData || {};
+											let copyPerformanceGoalFormCategoryRequest =
+												performanceGoalFormCategoryRequest && performanceGoalFormCategoryRequest?.length
+													? [...performanceGoalFormCategoryRequest]
+													: [];
+											copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map(
+												(item: any) => {
+													item.weightage = 0;
+													return item;
+												}
+											);
+											setGoalFormData({
+												...goalFormData,
+												isCategoryWeightage: e.target.checked,
+												performanceGoalFormCategoryRequest: [...copyPerformanceGoalFormCategoryRequest],
+											});
+										} else {
+											setGoalFormData({
+												...goalFormData,
+												isCategoryWeightage: e.target.checked,
+											});
+										}
+										setIsFormEdited(true);
+									}}
+								/>
+							</Box>
+							<Box className='weightage-switch'>
+								<FormControlLabel
+									control={<Switch name='goalWeightage' checked={goalFormData.isQuestionWeightage} />}
+									label={t('goalWeightage')}
+									labelPlacement='end'
+									className='toggle-label'
+									checked={goalFormData.isQuestionWeightage}
+									onChange={(e: any) => {
+										if (!e.target.checked) {
+											const updatedAssessmentFormDetails = { ...goalFormData };
+											const { performanceGoalFormCategoryRequest } = updatedAssessmentFormDetails || {};
+											let copyPerformanceGoalFormCategoryRequest =
+												performanceGoalFormCategoryRequest && performanceGoalFormCategoryRequest?.length
+													? [...performanceGoalFormCategoryRequest]
+													: [];
+											copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map(
+												(item: any, secIndex: number) => {
+													item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map(
+														(goalItem: any) => {
+															goalItem.weightage = 0;
+															return goalItem;
+														}
+													);
+													return item;
+												}
+											);
+											setGoalFormData({
+												...goalFormData,
+												performanceGoalFormCategoryRequest: [...copyPerformanceGoalFormCategoryRequest],
+												isQuestionWeightage: e.target.checked,
+											});
+										} else {
+											setGoalFormData({
+												...goalFormData,
+												isQuestionWeightage: e.target.checked,
+											});
+										}
+										setIsFormEdited(true);
+									}}
+								/>
+							</Box>
 						</Box>
 					</Box>
-					<Box className='weightage-toggle-wrapper'>
-						<Box className='weightage-switch'>
-							<FormControlLabel
-								control={<Switch name='categoryWeightage' checked={goalFormData.isCategoryWeightage} />}
-								label={t('categoryWeightage')}
-								labelPlacement='end'
-								className='toggle-label'
-								checked={goalFormData.isCategoryWeightage}
-								onChange={(e: any) => {
-									if (!e.target.checked) {
-										const updatedGoalFormData = { ...goalFormData };
-										const { performanceGoalFormCategoryRequest } = updatedGoalFormData || {};
-										let copyPerformanceGoalFormCategoryRequest =
-											performanceGoalFormCategoryRequest && performanceGoalFormCategoryRequest?.length
-												? [...performanceGoalFormCategoryRequest]
-												: [];
-										copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map(
-											(item: any) => {
-												item.weightage = 0;
-												return item;
-											}
-										);
-										setGoalFormData({
-											...goalFormData,
-											isCategoryWeightage: e.target.checked,
-											performanceGoalFormCategoryRequest: [...copyPerformanceGoalFormCategoryRequest],
-										});
-									} else {
-										setGoalFormData({
-											...goalFormData,
-											isCategoryWeightage: e.target.checked,
-										});
-									}
-								}}
-							/>
-						</Box>
-						<Box className='weightage-switch'>
-							<FormControlLabel
-								control={<Switch name='goalWeightage' checked={goalFormData.isQuestionWeightage} />}
-								label={t('goalWeightage')}
-								labelPlacement='end'
-								className='toggle-label'
-								checked={goalFormData.isQuestionWeightage}
-								onChange={(e: any) => {
-									if (!e.target.checked) {
-										const updatedAssessmentFormDetails = { ...goalFormData };
-										const { performanceGoalFormCategoryRequest } = updatedAssessmentFormDetails || {};
-										let copyPerformanceGoalFormCategoryRequest =
-											performanceGoalFormCategoryRequest && performanceGoalFormCategoryRequest?.length
-												? [...performanceGoalFormCategoryRequest]
-												: [];
-										copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest?.map(
-											(item: any, secIndex: number) => {
-												item.performanceGoalFormDetailRequest = item?.performanceGoalFormDetailRequest?.map(
-													(goalItem: any) => {
-														goalItem.weightage = 0;
-														return goalItem;
-													}
-												);
-												return item;
-											}
-										);
-										setGoalFormData({
-											...goalFormData,
-											performanceGoalFormCategoryRequest: [...copyPerformanceGoalFormCategoryRequest],
-											isQuestionWeightage: e.target.checked,
-										});
-									} else {
-										setGoalFormData({
-											...goalFormData,
-											isQuestionWeightage: e.target.checked,
-										});
-									}
-								}}
-							/>
-						</Box>
-					</Box>
-				</Box>
-				{goalFormData &&
-				goalFormData?.performanceGoalFormCategoryRequest &&
-				goalFormData?.performanceGoalFormCategoryRequest?.length ? (
-					<Fragment>
-						{/*<DragDropContext
+					{goalFormData &&
+					goalFormData?.performanceGoalFormCategoryRequest &&
+					goalFormData?.performanceGoalFormCategoryRequest?.length ? (
+						<Fragment>
+							{/*<DragDropContext
                             onDragEnd={(result: any) => onDragEndCategory(result, goalFormData?.performanceGoalFormCategoryRequest)}
                         >
                             <Droppable droppableId='list'>
                                 {(provided: any) => (
                                     <div ref={provided.innerRef} className='' {...provided.droppableProps}>*/}
-						{goalFormData.performanceGoalFormCategoryRequest.map((catItem: any, catIndex: number) => (
-							<>
-								{
-									/*<Draggable
+							{goalFormData.performanceGoalFormCategoryRequest.map((catItem: any, catIndex: number) => (
+								<>
+									{
+										/*<Draggable
                                 key={`draggable_${catItem.sequence}_index_${catIndex}_section_`}
                                 draggableId={`draggable_${catItem.sequence}_questionIndex_`}
                                 index={catIndex}
                                 isDragDisabled={false}
                             >
                                 {(provided: any, snapshot: any) => (*/
-									<Fragment>
-										<Box
-											//ref={provided.innerRef}
-											//{...provided.draggableProps}
-											//{...provided.dragHandleProps}
-											//style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
-											className='assessment-section-list-row'
-											id={`form_section_item_index_${catIndex}`}
-										>
-											{/*<Tooltip arrow title={t('dragDropLabel')}>
+										<Fragment>
+											<Box
+												//ref={provided.innerRef}
+												//{...provided.draggableProps}
+												//{...provided.dragHandleProps}
+												//style={getItemStyle(snapshot.isDragging, provided.draggableProps?.style)}
+												className='assessment-section-list-row'
+												id={`form_section_item_index_${catIndex}`}
+											>
+												{/*<Tooltip arrow title={t('dragDropLabel')}>
                                                 <span className='drag-icon'>
                                                     <DragIndicator />
                                                 </span>
                                 </Tooltip>*/}
-											<Box
-												className={`full-rectangular-card create-cat-goal-list-row ${
-													catItem.isExpand ? 'expand-row' : ''
-												}`}
-											>
-												<Box className='create-category-head'>
-													<Box
-														className={`rotating-arrow`}
-														onClick={(e: any) => handleSectionClick(e, catIndex, `form_section_item_index_${catIndex}`)}
-													>
-														<RightArrowIcon />
-													</Box>
-													<Box className='create-category-title'>
-														<Typography variant='subtitle2' className='section-count input-label-pad'>
-															{`${t('categoryLabel')} ${catItem.sequence} of ${
-																goalFormData.performanceGoalFormCategoryRequest?.length
-															}`}
-														</Typography>
-														{0 && catItem?.isEditable ? (
-															<Box className='section-title-wrap'>
-																<Box
-																	className='title-read-mode'
-																	onClick={(e: any) => handleEditCategoryName(e, catItem, catIndex)}
-																>
-																	<Typography>{catItem?.name || ''}</Typography>
+												<Box
+													className={`full-rectangular-card create-cat-goal-list-row ${
+														catItem.isExpand ? 'expand-row' : ''
+													}`}
+												>
+													<Box className='create-category-head'>
+														<Box
+															className={`rotating-arrow`}
+															onClick={(e: any) =>
+																handleSectionClick(e, catIndex, `form_section_item_index_${catIndex}`)
+															}
+														>
+															<RightArrowIcon />
+														</Box>
+														<Box className='create-category-title'>
+															<Typography variant='subtitle2' className='section-count input-label-pad'>
+																{`${t('categoryLabel')} ${catItem.sequence} of ${
+																	goalFormData.performanceGoalFormCategoryRequest?.length
+																}`}
+															</Typography>
+															{0 && catItem?.isEditable ? (
+																<Box className='section-title-wrap'>
+																	<Box
+																		className='title-read-mode'
+																		onClick={(e: any) => handleEditCategoryName(e, catItem, catIndex)}
+																	>
+																		<Typography>{catItem?.name || ''}</Typography>
+																	</Box>
+																	{/* <OKRButton icon={<DeleteIcon />} className={'editIcon'} title={t('delete')} /> */}
 																</Box>
-																{/* <OKRButton icon={<DeleteIcon />} className={'editIcon'} title={t('delete')} /> */}
-															</Box>
-														) : (
-															<></>
-														)}
-														{1 || catItem?.isEditable ? (
-															<Box className='section-title-wrap'>
-																<Box className='title-edit-mode'>
+															) : (
+																<></>
+															)}
+															{1 || catItem?.isEditable ? (
+																<Box className='section-title-wrap'>
+																	<Box className='title-edit-mode'>
+																		<TextField
+																			id='section-title'
+																			className='helperText-bottom'
+																			placeholder={t('addCategoryName')}
+																			name={t('addCategoryName')}
+																			InputLabelProps={{
+																				shrink: true,
+																			}}
+																			InputProps={{
+																				'aria-label': t('addCategoryName'),
+																				disableUnderline: true,
+																			}}
+																			value={catItem?.name || ''}
+																			error={catItem?.isCategoryNameError || false}
+																			helperText={
+																				catItem?.isCategoryNameError && catItem?.categoryNameErrorMessage ? (
+																					<>
+																						<ErrorIcon /> {catItem?.categoryNameErrorMessage || ''}
+																					</>
+																				) : null
+																			}
+																			onClick={(event: any) => {
+																				event.preventDefault();
+																				event.stopPropagation();
+																			}}
+																			onChange={(e: any) => handleFormCategoryNameChange(e, catItem)}
+																		/>
+																	</Box>
+																</Box>
+															) : (
+																<></>
+															)}
+														</Box>
+														{goalFormData.isCategoryWeightage && (
+															<Box className='weightage-wrapper'>
+																<Box
+																	className={`weightage-field ${
+																		catItem?.isWeightageError && catItem?.isWeightageErrorMessage
+																			? 'custom-error-field'
+																			: ''
+																	}`}
+																>
 																	<TextField
-																		id='section-title'
+																		fullWidth
 																		className='helperText-bottom'
-																		maxRows={3}
-																		multiline
-																		placeholder={t('addCategoryName')}
-																		name={t('addCategoryName')}
+																		placeholder={t('enterWeightage')}
+																		label={
+																			<>
+																				<WeightageIcon /> {t('weightageLabel')}
+																			</>
+																		}
+																		name={t('weightageLabel')}
 																		InputLabelProps={{
 																			shrink: true,
 																		}}
-																		InputProps={{
-																			'aria-label': t('addCategoryName'),
-																			disableUnderline: true,
+																		inputProps={{
+																			maxLength: 5,
+																			inputType: 'numberFieldProgress',
+																			inputComponent: NumberFormatComponent,
 																		}}
-																		value={catItem?.name || ''}
-																		error={catItem?.isCategoryNameError || false}
+																		InputProps={{
+																			'aria-label': t('weightageLabel'),
+																			disableUnderline: true,
+																			inputComponent: NumberFormatComponent,
+																		}}
+																		error={catItem?.isWeightageError || false}
 																		helperText={
-																			catItem?.isCategoryNameError && catItem?.categoryNameErrorMessage ? (
+																			catItem?.isWeightageError && catItem?.isWeightageErrorMessage ? (
 																				<>
-																					<ErrorIcon /> {catItem?.categoryNameErrorMessage || ''}
+																					<ErrorIcon /> {catItem?.isWeightageErrorMessage || ''}
 																				</>
 																			) : null
 																		}
-																		onClick={(event: any) => {
-																			event.preventDefault();
-																			event.stopPropagation();
+																		defaultValue={catItem.weightage}
+																		onChange={(e: any) => {
+																			const regexpNumber = /^[0-9\b]+$/;
+																			let flValue = e?.target?.value;
+																			//if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
+																			updateFormCategory(catItem, 'weightage', flValue || '', 'category');
+																			//}
 																		}}
-																		onChange={(e: any) => handleFormCategoryNameChange(e, catItem)}
-																		inputProps={{ maxLength: 50 }}
 																	/>
 																</Box>
+																{goalFormData?.performanceGoalFormCategoryRequest?.length > 1 && (
+																	<OKRButton
+																		icon={<DeleteIcon />}
+																		className='editIcon'
+																		title={t('delete')}
+																		handleClick={(e: any) => {
+																			e.preventDefault();
+																			e.stopPropagation();
+																			setOpenDeleteDialog({
+																				open: true,
+																				message: t('deleteRatingScale'),
+																				details: { goal: null, goalIndex: 0, category: catItem, catIndex },
+																				type: 'category',
+																			});
+																		}}
+																	/>
+																)}
 															</Box>
-														) : (
-															<></>
 														)}
 													</Box>
-													{goalFormData.isCategoryWeightage && (
-														<Box className='weightage-wrapper'>
-															<Box
-																className={`weightage-field ${
-																	catItem?.isWeightageError && catItem?.isWeightageErrorMessage
-																		? 'custom-error-field'
-																		: ''
-																}`}
-															>
-																<TextField
-																	fullWidth
-																	className='helperText-bottom'
-																	placeholder={t('enterWeightage')}
-																	label={
-																		<>
-																			<WeightageIcon /> {t('weightageLabel')}
-																		</>
-																	}
-																	name={t('weightageLabel')}
-																	InputLabelProps={{
-																		shrink: true,
-																	}}
-																	inputProps={{
-																		maxLength: 5,
-																		inputType: 'numberFieldProgress',
-																		inputComponent: NumberFormatComponent,
-																	}}
-																	InputProps={{
-																		'aria-label': t('weightageLabel'),
-																		disableUnderline: true,
-																		inputComponent: NumberFormatComponent,
-																	}}
-																	error={catItem?.isWeightageError || false}
-																	helperText={
-																		catItem?.isWeightageError && catItem?.isWeightageErrorMessage ? (
-																			<>
-																				<ErrorIcon /> {catItem?.isWeightageErrorMessage || ''}
-																			</>
-																		) : null
-																	}
-																	value={catItem.weightage}
-																	onChange={(e: any) => {
-																		const regexpNumber = /^[0-9\b]+$/;
-																		let flValue = e?.target?.value;
-																		//if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
-																		updateFormCategory(catItem, 'weightage', flValue || '', 'category');
-																		//}
-																	}}
+													<Collapse className='create-goal-content' in={catItem.isExpand} timeout='auto'>
+														<Box className='create-goal-content-inner'>
+															<CreateGoalSettingsWrapper
+																goalFormList={catItem.performanceGoalFormDetailRequest}
+																category={catItem}
+																indexVal={catIndex}
+																onDragEnd={onDragEnd}
+																getItemStyle={getItemStyle}
+																goalFormData={goalFormData}
+																setGoalFormData={setGoalFormData}
+																goalLength={catItem?.performanceGoalFormDetailRequest?.length}
+																handleDeleteGoal={handleDeleteGoal}
+																responseTypeList={responseTypeList}
+															/>
+															<Box className='section-actions'>
+																<OKRButton
+																	className='btn-add-key'
+																	icon={<AddIconSvg />}
+																	text={t('addGoalLabel')}
+																	id={'add-goal-btn'}
+																	handleClick={(e: any) => handleAddNewGoal(e, catItem, catIndex)}
+																/>
+
+																<OKRButton
+																	className='btn-text'
+																	text={t('addCategoryLabel')}
+																	id={'add-category-btn'}
+																	handleClick={(e: any) => handleAddNewCategory(e, catItem, catIndex)}
 																/>
 															</Box>
-															{goalFormData?.performanceGoalFormCategoryRequest?.length > 1 && (
-																<OKRButton
-																	icon={<DeleteIcon />}
-																	className='editIcon'
-																	title={t('delete')}
-																	handleClick={(e: any) => {
-																		e.preventDefault();
-																		e.stopPropagation();
-																		setOpenDeleteDialog({
-																			open: true,
-																			message: t('deleteRatingScale'),
-																			details: { goal: null, goalIndex: 0, category: catItem, catIndex },
-																			type: 'category',
-																		});
-																	}}
-																/>
-															)}
 														</Box>
-													)}
+													</Collapse>
 												</Box>
-												<Collapse className='create-goal-content' in={catItem.isExpand} timeout='auto'>
-													<Box className='create-goal-content-inner'>
-														<CreateGoalSettingsWrapper
-															goalFormList={catItem.performanceGoalFormDetailRequest}
-															category={catItem}
-															indexVal={catIndex}
-															onDragEnd={onDragEnd}
-															getItemStyle={getItemStyle}
-															goalFormData={goalFormData}
-															setGoalFormData={setGoalFormData}
-															goalLength={catItem?.performanceGoalFormDetailRequest?.length}
-															handleDeleteGoal={handleDeleteGoal}
-															responseTypeList={responseTypeList}
-														/>
-														<Box className='section-actions'>
-															<OKRButton
-																className='btn-add-key'
-																icon={<AddIconSvg />}
-																text={t('addGoalLabel')}
-																id={'add-goal-btn'}
-																handleClick={(e: any) => handleAddNewGoal(e, catItem, catIndex)}
-															/>
-
-															<OKRButton
-																className='btn-text'
-																text={t('addCategoryLabel')}
-																id={'add-category-btn'}
-																handleClick={(e: any) => handleAddNewCategory(e, catItem, catIndex)}
-															/>
-														</Box>
-													</Box>
-												</Collapse>
 											</Box>
-										</Box>
-									</Fragment>
-									/*)}
+										</Fragment>
+										/*)}
                                 </Draggable>*/
-								}
-							</>
-						))}
-						{/*</div>
+									}
+								</>
+							))}
+							{/*</div>
                                 </DragDropContext>)}
                             </Droppable>
                         </DragDropContext>*/}
-					</Fragment>
-				) : (
-					<></>
-				)}
-				<Box className='create-goal-form-actions'>
-					{goalFormData.status !== 2 && (
+						</Fragment>
+					) : (
+						<></>
+					)}
+					<Box className='create-goal-form-actions'>
+						{goalFormData.status !== 2 && (
+							<OKRButton
+								className='btn-link'
+								id='save-as-draft'
+								text={t('saveAsDraft')}
+								handleClick={() => handleSave(true)}
+								disabled={isButtonDisabled}
+							/>
+						)}
 						<OKRButton
-							className='btn-link'
-							id='save-as-draft'
-							text={t('saveAsDraft')}
-							handleClick={() => handleSave(true)}
+							className='btn-primary'
+							id='save-btn'
+							text={t('saveBtn')}
+							handleClick={() => handleSave(false)}
 							disabled={isButtonDisabled}
 						/>
+					</Box>
+					{openDeleteDialog && openDeleteDialog?.open && (
+						<AlertDialog
+							module='deleteMyObjective'
+							message={openDeleteDialog?.message || t('deleteRatingScale')}
+							handleCloseModal={handleDialogDeleteClick}
+							modalOpen={openDeleteDialog?.open}
+						/>
 					)}
-					<OKRButton
-						className='btn-primary'
-						id='save-btn'
-						text={t('saveBtn')}
-						handleClick={() => handleSave(false)}
-						disabled={isButtonDisabled}
-					/>
 				</Box>
-				{openDeleteDialog && openDeleteDialog?.open && (
+				{modalProps && modalProps.open && (
 					<AlertDialog
-						module='deleteMyObjective'
-						message={openDeleteDialog?.message || t('deleteRatingScale')}
-						handleCloseModal={handleDialogDeleteClick}
-						modalOpen={openDeleteDialog?.open}
+						module='PerformanceReviewList'
+						isCancel={false}
+						message={modalProps?.message || ''}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalProps.open}
 					/>
 				)}
-			</Box>
+			</div>
 		</>
 	);
 };
