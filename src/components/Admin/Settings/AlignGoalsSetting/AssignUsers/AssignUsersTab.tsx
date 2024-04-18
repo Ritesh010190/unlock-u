@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, FormControlLabel, Switch, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { CalendarIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { EnumPerformanceGoalCycleStatus } from '../../../../../config/enums';
 import { HeaderTooltip } from '../../../../Reports/HeaderTooltip';
+import { getOkrMasterData } from '../../../../../action/myGoal';
+import { useDispatch, useSelector } from 'react-redux';
 
 export const AssignUsersTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -46,8 +48,18 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 		goalCycleData,
 	} = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [totalUserCount, setTotalUserCount] = useState<number>(0);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+
+	useEffect(() => {
+		dispatch(getOkrMasterData());
+		setTotalUserCount(okrMasterData?.totalUserCount || 0);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
 	const handleIsAllEmployees = async (e: any, isChecked = false) => {
 		try {
 			// e.preventDefault();
@@ -98,7 +110,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 			<Box className='so-setting-switch switch-button'>
 				<FormControlLabel
 					control={<Switch name='isAllEmployees' />}
-					label={`${t('assignAllEmployees')} (300)`}
+					label={`${t('assignAllEmployees')} (${totalUserCount})`}
 					labelPlacement='end'
 					className='toggle-label'
 					disabled={disableToggle || goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
@@ -106,7 +118,10 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 						handleIsAllEmployees(e, e.target.checked);
 					}}
 				/>
-				<HeaderTooltip infoTooltipClass='all-users-info-tooltip' tooltipText={t('assignAllEmployeesInfoText')} />
+				<HeaderTooltip
+					infoTooltipClass='all-users-info-tooltip'
+					tooltipText={t('assignAllEmployeesInfoText', { totalEmployeesCount: totalUserCount })}
+				/>
 			</Box>
 		</>
 	);
