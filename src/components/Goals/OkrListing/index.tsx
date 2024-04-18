@@ -2506,12 +2506,11 @@ export const OkrListing: React.FC<any> = (props) => {
 					) : (
 						<>
 							<OkrTabPanel value={tabValue} index={0}>
-								{/* {!dashboardCurrentTabForSO ? (
+								{!dashboardCurrentTabForSO ? (
 									getListing()
 								) : (
 									<StrategicObjectives handleBackButtonOnClick={handleBackButtonOnClick} />
-								)} */}
-								<PerformanceGoals />
+								)}
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={1}>
 								<OkrCard
@@ -2579,7 +2578,6 @@ export const OkrListing: React.FC<any> = (props) => {
 									<OrganisationChart {...props} isOrgDashboard={true} />
 								</Box>
 							</OkrTabPanel>
-
 							<OkrTabPanel value={tabValue} index={5}>
 								<Box className='pad-container'>
 									{/* <AlignmentMap
@@ -2590,6 +2588,16 @@ export const OkrListing: React.FC<any> = (props) => {
 										{...props}
 									/> */}
 									<AlignmentRoot tabMainValue={tabValue} />
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={6}>
+								<Box className='pad-container'>
+									<PerformanceGoals />
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={7}>
+								<Box className='pad-container'>
+									<PerformanceGoals />
 								</Box>
 							</OkrTabPanel>
 						</>
