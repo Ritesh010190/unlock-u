@@ -21,11 +21,12 @@ import { TaskDelegatePopper } from './TaskDelegatePopper';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { TaskKrLinkPopper } from './TaskKrLinkPopper';
 import { BackArrow } from '../../config/svg/GlobalSvg';
-import { getMonthDateYearTime } from '../../config/utils';
+import { getMonthDateYearTime, checkSupportPermission } from '../../config/utils';
 import { globalTaskSourceLabels } from '../../config/constant';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { TaskLinkPopper } from './TaskLinkPopper';
 import { RequestOneOnOneIcon, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
+import { supportModuleAlignOkr } from '../Admin/AdminConstant';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
@@ -200,13 +201,19 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 			{isCreateTask && callingFrom === 'KrTask' ? (
 				<></>
 			) : (
-				<Box className='links-col kr-linking'>
-					<TaskKrLinkPopper
-						{...props}
-						isCreateTask={isCreateTask}
-						setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
-					/>
-				</Box>
+				<>
+					{checkSupportPermission(supportModuleAlignOkr) ? (
+						<Box className='links-col kr-linking'>
+							<TaskKrLinkPopper
+								{...props}
+								isCreateTask={isCreateTask}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+							/>
+						</Box>
+					) : (
+						<></>
+					)}
+				</>
 			)}
 			{/* ) : (
 				<></>

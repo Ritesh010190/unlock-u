@@ -10,6 +10,7 @@ import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	deleteGoalForm,
+	getPerformanceGoalTabCount,
 	goalFormList,
 	ratingFormDelete,
 	setHighlightGoalFormId,
@@ -192,6 +193,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						order: sortingData.order,
 						pageSize: pageSize,
 					});
+					dispatch(getPerformanceGoalTabCount());
 				} else {
 					const { messageList } = response.data;
 					const keys = Object.keys(messageList);

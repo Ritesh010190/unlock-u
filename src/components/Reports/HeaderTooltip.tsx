@@ -4,7 +4,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { ReportsTooltipIcon } from '../../config/svg/CommonSvgIcon';
 
 export const HeaderTooltip: React.FC<any> = (props) => {
-	const { tooltipText, btnId } = props;
+	const { infoTooltipClass, tooltipText, btnId } = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 
@@ -21,7 +21,7 @@ export const HeaderTooltip: React.FC<any> = (props) => {
 		<>
 			<OKRButton id={btnId} icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
 			<Popper
-				className={'role-description-popup report-header-tooltip'}
+				className={`role-description-popup report-header-tooltip ${infoTooltipClass ? infoTooltipClass : ''}`}
 				open={open}
 				anchorEl={anchorEl}
 				transition

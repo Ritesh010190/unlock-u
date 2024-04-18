@@ -17,7 +17,12 @@ import {
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkSupportPermissionType } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
-import { GoalsColoredIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import {
+	GoalFormColoredIcon,
+	GoalsCycleColoredIcon,
+	ImportOkrsIcon,
+	ObjectiveIcon,
+} from '../../../config/svg/MyGoalSvg';
 import { openAdminCopyOkr } from '../../../action/adminDefaultOkr';
 
 export const SubHeader: React.FC<any> = (props) => {
@@ -358,23 +363,22 @@ export const SubHeader: React.FC<any> = (props) => {
 												}}
 											>
 												<ListItemAvatar>
-													<PerformanceColoredIcon />
+													<GoalsCycleColoredIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('goalCycleLabel')} />
 											</ListItem>
-												<ListItem
-													id='add-goal-form-tab'
-													onClick={(e: any) => {
-														handleClose(e);
-														handleGoalFormOpen(e, true, '');
-													}}
-												>
-													<ListItemAvatar>
-														<GoalsColoredIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('goalFormLabel')} />
-												</ListItem>
-											
+											<ListItem
+												id='add-goal-form-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleGoalFormOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<GoalFormColoredIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('goalFormLabel')} />
+											</ListItem>
 										</>
 									}
 									connectorIcon={true}

@@ -23,7 +23,7 @@ import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { formatDate, getTooltipLicense, isTrialVersion } from '../../../../config/utils';
+import { checkSupportPermission, formatDate, getTooltipLicense, isTrialVersion } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
@@ -33,7 +33,8 @@ import { DepartmentIcon, DesignationIcon } from '../../../../config/svg/CommonSv
 import { useDispatch } from 'react-redux';
 import { goalFormList, performanceRoleDetail, userDepartmentList } from '../../../../action/adminSettings';
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
-import { GoalsIcon } from '../../../../config/svg/MyGoalSvg';
+import { GoalFormIcon } from '../../../../config/svg/MyGoalSvg';
+import { supportModuleAlignGoals, supportModulePerformAssessment } from '../../AdminConstant';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -1005,7 +1006,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										/>
 									)}
 								/>
-								{isExcludeFromCurrentPerformanceCycleShow ? (
+								{checkSupportPermission(supportModulePerformAssessment) && isExcludeFromCurrentPerformanceCycleShow ? (
 									<FormControlLabel
 										control={
 											<Checkbox
@@ -1029,42 +1030,46 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</Box>
-					<Box className={`drawer-form-fields-group department-fields-group`}>
-						<Box className='drawer-input-field drawer-input-field-col2'>
-							<Box className='field-col2'>
-								<FormLabel>
-									<GoalsIcon />
-									{t('goalFormLabel')}
-								</FormLabel>
-								{
-									<Box>
-										<MultiSelect
-											key={'performanceGoalFormDropdown'}
-											id='performance-goal-form-dropdown'
-											selectedOptions={getUserFieldData(userDataFields.performanceGoalFormId)}
-											optionsList={goalFormOptions}
-											onSelectOption={(value: any) => {
-												setUserFieldData(userDataFields.performanceGoalFormId, value);
-											}}
-											customFilter={() => {}}
-											placeHolder={t('goalFormPlaceholder')}
-											noOptionsMessage={<NoSearchRecord />}
-											showNoOptions={emptyRecords.performanceGoalFormId === true}
-											fetchAsyncData={true}
-											isSingleSelection={false}
-											performSearch={searchPerformanceGoalForm}
-											closeMenuOnSelect={true}
-											labelTemplate={'onlyLabel'}
-											isMulti={false}
-											selectClassName={`dropdown-default-wrapper`}
-											selectClassNamePrefix={'dropdown-default'}
-											disableSearch={false}
-										/>
-									</Box>
-								}
+					{checkSupportPermission(supportModuleAlignGoals) ? (
+						<Box className={`drawer-form-fields-group department-fields-group`}>
+							<Box className='drawer-input-field drawer-input-field-col2'>
+								<Box className='field-col2'>
+									<FormLabel>
+										<GoalFormIcon />
+										{t('goalFormLabel')}
+									</FormLabel>
+									{
+										<Box>
+											<MultiSelect
+												key={'performanceGoalFormDropdown'}
+												id='performance-goal-form-dropdown'
+												selectedOptions={getUserFieldData(userDataFields.performanceGoalFormId)}
+												optionsList={goalFormOptions}
+												onSelectOption={(value: any) => {
+													setUserFieldData(userDataFields.performanceGoalFormId, value);
+												}}
+												customFilter={() => {}}
+												placeHolder={t('goalFormPlaceholder')}
+												noOptionsMessage={<NoSearchRecord />}
+												showNoOptions={emptyRecords.performanceGoalFormId === true}
+												fetchAsyncData={true}
+												isSingleSelection={false}
+												performSearch={searchPerformanceGoalForm}
+												closeMenuOnSelect={true}
+												labelTemplate={'onlyLabel'}
+												isMulti={false}
+												selectClassName={`dropdown-default-wrapper`}
+												selectClassNamePrefix={'dropdown-default'}
+												disableSearch={false}
+											/>
+										</Box>
+									}
+								</Box>
 							</Box>
 						</Box>
-					</Box>
+					) : (
+						<></>
+					)}
 				</>
 			</form>
 		</Fragment>
