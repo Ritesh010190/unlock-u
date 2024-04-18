@@ -45,6 +45,20 @@
 			border: 1px solid $color-tags;
 			background-color: $color-okr-highlighter;
 		}
+		&.lagging-chip {
+			background: $color-lagging;
+			border: 1px solid $color-lagging;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
+		&.on-track-chip {
+			background: $color-on-track;
+			border: 1px solid $color-on-track;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
 	}
 }
 .user-goals-section-content {
@@ -185,6 +199,10 @@
 			background-color: $color-okr-highlighter !important;
 			border: 2px solid $color-border-info;
 		}
+	}
+	.performance-goals-action {
+		@include flex;
+		@include justify-content(space-between);
 	}
 }
 
