@@ -19,7 +19,16 @@ export const CategorySettings: React.FC<any> = (props) => {
 				headerTitle={t('categoryLevel')}
 				children={
 					<Box className='drawer-inner-content'>
-						<CategorySettingsDrawer {...props} t={t} handleTabChange={handleTabChange} tabSelected={tabSelected} />
+						<CategorySettingsDrawer
+							{...props}
+							kr={{
+								...categorySettingsOpen.data,
+								goalSourceId: categorySettingsOpen.data.performanceGoalLinkedFormCategoryId,
+							}}
+							t={t}
+							handleTabChange={handleTabChange}
+							tabSelected={tabSelected}
+						/>
 					</Box>
 				}
 				moreButton={<></>}

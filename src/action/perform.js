@@ -237,6 +237,7 @@ export const setPerformaceCurrentCycle = (payload) => ({
 	payload,
 });
 
+
 const getFinalRatingMasterDataPending = () => ({
 	type: GET_FINAL_RATING_MASTER_PENDING,
 });

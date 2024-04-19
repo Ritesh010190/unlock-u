@@ -24,8 +24,8 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const handleExpandClick = () => {
 		setExpanded(!expanded);
 	};
-	const handleSettingsDrawerOpen = (event: any) => {
-		setCategorySettingsOpen({ open: true, data: '' });
+	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any) => {
+		setCategorySettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
 	};
 	const userDetail = getUserDetails();
 
@@ -95,13 +95,17 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															className={`attachments-btn`}
 															icon={<AttachmentIcon />}
 															title={t('attachmentsLabel')}
-															handleClick={(event: any) => handleSettingsDrawerOpen(event)}
+															handleClick={(event: any) =>
+																handleSettingsDrawerOpen(event, item)
+															}
 														/>
 														<OKRButton
 															className={`conversation-btn`}
 															icon={<ConversationIcon />}
 															title={t('conversationLabel')}
-															handleClick={(event: any) => handleSettingsDrawerOpen(event)}
+															handleClick={(event: any) =>
+																handleSettingsDrawerOpen(event, item)
+															}
 														/>
 													</Box>
 												</Box>
