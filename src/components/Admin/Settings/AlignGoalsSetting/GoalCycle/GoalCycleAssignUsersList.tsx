@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { DeleteIcon, SearchIcon } from '../../../../../config/svg/CommonSvg';
+import { DeleteIcon, LikeThumbIcon, SearchIcon } from '../../../../../config/svg/CommonSvg';
 import { CrossIcon, SortingIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../../../config/svg/formElementIcons';
 import { EnumPerformanceGoalCycleStatus, Enums } from '../../../../../config/enums';
@@ -237,10 +237,26 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 						{searchTextArray || (selectedUsersOptions && selectedUsersOptions?.length) ? (
 							<Box className='title-head'>
 								<Box>
-									<Typography variant='h6' className='text-upper-case'>
-										{t('addedUsers')} (
-										{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
-									</Typography>
+									<Box className='assigned-user-title'>
+										<Typography variant='h6' className='text-upper-case'>
+											{t('addedUsers')}
+										</Typography>
+										<Tooltip
+											open={true}
+											arrow
+											classes={{ popper: 'assign-user-error-tooltip' }}
+											title={
+												<Box className='tooltip-text'>
+													<LikeThumbIcon />
+													<Typography dangerouslySetInnerHTML={{ __html: t('assignedUsersAddedText') }}></Typography>
+												</Box>
+											}
+										>
+											<Typography variant='h6'>
+												({selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+											</Typography>
+										</Tooltip>
+									</Box>
 									<Typography variant='h6'>{t('addedUsersNotes')}</Typography>
 								</Box>
 								<Box className='user-search'>
