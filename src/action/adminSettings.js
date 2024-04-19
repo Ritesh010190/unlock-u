@@ -43,6 +43,7 @@ import {
 	updatePerformanceGoalFormAPI,
 	deleteGoalFormAPI,
 	getPerformanceGoalListAPI,
+	getGoalCycleSelector,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -62,6 +63,9 @@ import {
 	SET_GOAL_CYCLE_FORM,
 	MANAGE_GOAL_TAB_COUNT_SUCCESS,
 	MANAGE_GOAL_TAB_COUNT_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
+	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_DATA,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -75,6 +79,45 @@ export const getPerformanceGoalList = (data) => {
 		return getPerformanceGoalListAPI(data);
 	};
 };
+export const getGoalCycleSelectorApi = () => {
+	return (dispatch) => {
+		return getGoalCycleSelector()
+			.then((response) => {
+				if (response.status === 200) {
+					response.data.entityList = response.data.entityList.map((data) => {
+						var d1 = new Date();
+						d1.setHours(0, 0, 0, 0);
+						var d2 = new Date(data.reviewDate);
+						d2.setHours(23, 59, 59, 999);
+						if (d2.getTime() < d1.getTime()) {
+							data.isCycleCompleted = true;
+						}
+						return data;
+					});
+					dispatch(getPerfomanceGoalCycleCompleted(response.data?.entityList));
+				} else {
+					dispatch(getPerfomanceGoalCycleFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(getPerfomanceGoalCycleFailed(error));
+			});
+	};
+};
+
+const getPerfomanceGoalCycleCompleted = (payload) => ({
+	type: GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
+	payload,
+});
+const getPerfomanceGoalCycleFailed = (error) => ({
+	type: GET_PERFORMANCE_GOAL_CYCLE_FAILED,
+	payload: error,
+});
+export const setPerformaceGoalCurrentCycle = (payload) => ({
+	type: GET_PERFORMANCE_GOAL_CYCLE_DATA,
+	payload,
+});
+
 export const getPreviewFormData = (data) => {
 	return () => {
 		return performPreviewForm(data);

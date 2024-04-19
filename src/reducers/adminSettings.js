@@ -16,6 +16,9 @@ import {
 	SET_GOAL_CYCLE_FORM,
 	MANAGE_GOAL_TAB_COUNT_SUCCESS,
 	MANAGE_GOAL_TAB_COUNT_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
+	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_DATA
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -34,10 +37,18 @@ const INITIAL_STATE = {
 	highlightGoalCycleId: null,
 	goalCycleFormCount: 0,
 	goalTabCount: {},
+	goalUserCycle:[],
+	performanceGoalCycle:null,
+
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
+		case GET_PERFORMANCE_GOAL_CYCLE_DATA:
+			return {
+				...state,
+				performanceGoalCycle: action.payload,
+			};
 		case PERFORMANCE_REVIEW_ROLE_LIST_SUCCESS:
 			return {
 				...state,
@@ -131,6 +142,16 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				...state,
 				goalTabCount: {},
 			};
+			case GET_PERFORMANCE_GOAL_CYCLE_SUCCESS:
+				return {
+					...state,
+					goalUserCycle: action.payload || [],
+				};
+			case GET_PERFORMANCE_GOAL_CYCLE_FAILED:
+				return {
+					...state,
+					goalUserCycle: [],
+				};
 		default:
 			return state;
 	}
