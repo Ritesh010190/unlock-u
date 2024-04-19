@@ -43,7 +43,7 @@ import {
 	updatePerformanceGoalFormAPI,
 	deleteGoalFormAPI,
 	getPerformanceGoalListAPI,
-	getGoalCycleSelector
+	getGoalCycleSelector,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -65,7 +65,7 @@ import {
 	MANAGE_GOAL_TAB_COUNT_FAILED,
 	GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
 	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
-	GET_PERFORMANCE_GOAL_CYCLE_DATA
+	GET_PERFORMANCE_GOAL_CYCLE_DATA,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -78,7 +78,8 @@ export const getPerformanceGoalList = (data) => {
 	return () => {
 		return getPerformanceGoalListAPI(data);
 	};
-};export const getGoalCycleSelectorApi = () => {
+};
+export const getGoalCycleSelectorApi = () => {
 	return (dispatch) => {
 		return getGoalCycleSelector()
 			.then((response) => {
@@ -93,7 +94,7 @@ export const getPerformanceGoalList = (data) => {
 						}
 						return data;
 					});
-					dispatch(getPerfomanceGoalCycleCompleted(response.data));
+					dispatch(getPerfomanceGoalCycleCompleted(response.data?.entityList));
 				} else {
 					dispatch(getPerfomanceGoalCycleFailed('error'));
 				}
