@@ -123,14 +123,14 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															</Typography>
 														</Tooltip>
 													</Box>
-													{/* <Box className='user-goal-description'>
+													{!item.isEditable ? <Box className='user-goal-description'>
 														<CkEditor
 															placeHolderText={t('descriptionLabel')}
 															showEmoticons={true}
 															value={''}
 															handleEditorChange={(value: string) => {}}
 														/>
-													</Box> */}
+													</Box> :<></> }
 													<Box className='user-goals-actions'>
 														<OKRButton
 															title={t('goalWeightage')}

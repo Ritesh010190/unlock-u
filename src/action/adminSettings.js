@@ -44,6 +44,7 @@ import {
 	deleteGoalFormAPI,
 	getPerformanceGoalListAPI,
 	getGoalCycleSelector,
+	savePerformanceGoalUserAPI
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -443,6 +444,11 @@ export const getPerformanceGoalTabCount = (data) => {
 export const postPerformanceGoalForm = (payload) => {
 	return () => {
 		return savePerformanceGoalFormAPI(payload);
+	};
+};
+export const saveUserGoalApi = (payload) => {
+	return () => {
+		return savePerformanceGoalUserAPI(payload);
 	};
 };
 export const deleteGoalForm = (payload) => {
