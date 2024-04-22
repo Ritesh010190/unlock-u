@@ -14,15 +14,24 @@ import { Enums } from '../../config/enums';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const [expanded, setExpanded] = useState(false);
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
 	const dispatch = useDispatch();
 	const [performanceGoalsList, setPerformanceGoalsList] = useState<any>({});
+	const [expandedGoalList, setExpandedGoalList] = useState<number[]>([]);
+
 	useEffect(() => {
 		getUserPerformanceGoalsList();
 	}, []);
-	const handleExpandClick = () => {
-		setExpanded(!expanded);
+
+	const handleExpandGoals = (e: any, goals: any) => {
+		let list = Object.assign([], expandedGoalList);
+		const elementIndex = list.indexOf(goals.performanceGoalLinkedFormCategoryId);
+		if (elementIndex !== -1) {
+			list.splice(elementIndex, 1);
+		} else {
+			list.push(goals.performanceGoalLinkedFormCategoryId);
+		}
+		setExpandedGoalList(list);
 	};
 	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any) => {
 		setCategorySettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
@@ -53,12 +62,15 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			<Box className='user-goal-section-head pad-container'>
 				<Box className='user-goal-section-head-left'>
 					<Typography variant='h2'>{t('goalsLabel')}</Typography>
-					<Chip className='draft-chip' label={t('draft')} />
-					<Chip className='default-grey-chip' label={t('notSetLabel')} />
-					<Box className='goals-remaining-days'>
-						<AlertInfoIcon />
-						<Typography variant='h6'>{`3 days Remaining`}</Typography>
-					</Box>
+					{performanceGoalsList.status === Enums.ONE && <Chip className='default-grey-chip' label={t('notSetLabel')} />}
+					{performanceGoalsList.status === Enums.TWO && <Chip className='lagging-chip' label={t('Approval pending')} />}
+					{performanceGoalsList.status === Enums.THREE && <Chip className='on-track-chip' label={t('Approved')} />}
+					{performanceGoalsList.alterMessage && (
+						<Box className='goals-remaining-days'>
+							<AlertInfoIcon />
+							<Typography variant='h6'>{performanceGoalsList.alterMessage}</Typography>
+						</Box>
+					)}
 				</Box>
 				<Box className='user-goal-section-head-right'></Box>
 			</Box>
@@ -73,17 +85,21 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										<List disablePadding>
 											<ListItem className='user-goals-col1'>
 												<Box className='user-goal-title'>
-													<Tooltip arrow title={'Company Values'}>
+													<Tooltip arrow title={item.categoryName}>
 														<Typography variant='h4'>{item.categoryName}</Typography>
 													</Tooltip>
 												</Box>
 												<Box className='user-goals-section-actions'>
 													<OKRButton
-														className={`btn-blue-chip ${expanded ? 'expand' : 'collapse'}`}
+														className={`btn-blue-chip ${
+															expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1
+																? t('expendLabel')
+																: t('collapseLabel')
+														}`}
 														icon={<RightArrowIcon />}
 														text={`${item?.performanceGoalSetListingFormDetails?.length} ${t('goalsLabel')}`}
 														id={`goals-toggle-btn`}
-														handleClick={handleExpandClick}
+														handleClick={(e) => handleExpandGoals(e, item)}
 													/>
 													<OKRButton
 														title={t('categoryWeightage')}
@@ -114,7 +130,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 									</Box>
 									{item?.performanceGoalSetListingFormDetails && item?.performanceGoalSetListingFormDetails.length ? (
 										item?.performanceGoalSetListingFormDetails?.map((goalList: any) => (
-											<Collapse in={expanded} className='user-goals-list-panel'>
+											<Collapse
+												in={expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1}
+												className='user-goals-list-panel'
+											>
 												<Box className='user-goals-list-panel-inner'>
 													<Box className='user-goal-name'>
 														<Tooltip arrow title={goalList.name}>
@@ -150,6 +169,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
+				</Box>
+				<Box className='performance-goals-action'>
+					<Box></Box>
+					<Box>
+						<OKRButton className={'btn-link'} id='pip_create_saveAsDraft_form' text={t('saveDraft')} />
+						<OKRButton className={'btn-primary'} id='pip_create_submit_form' text={t('submit')} />
+					</Box>
 				</Box>
 			</Box>
 			{/* </Box> */}

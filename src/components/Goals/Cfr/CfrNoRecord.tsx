@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
-export const NoRecord: React.FC<any> = (props) => {
+export const CfrNoRecord: React.FC<any> = (props) => {
 	const { noRecordHead, noRecordMsg, noRecordImg, noImgWidth } = props;
 
 	return (
