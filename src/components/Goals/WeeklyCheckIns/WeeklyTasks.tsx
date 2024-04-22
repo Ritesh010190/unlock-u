@@ -14,7 +14,7 @@ import { OKRButton } from '../../../components/Common/OKRButton';
 import { DeleteIcon, LinkIcon, UnLinkIcon } from '../../../config/svg/CommonSvg';
 import { CheckedIcon, BorderCheckboxIcon } from '../../../config/svg/formElementIcons';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
-import { NoRecord } from '../Cfr/NoRecord';
+import { CfrNoRecord } from '../Cfr/CfrNoRecord';
 import NotesImg from '../../../images/no-found-notes.svg';
 import AlertDialog from '../../Common/Dialog';
 import {

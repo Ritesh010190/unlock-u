@@ -45,6 +45,20 @@
 			border: 1px solid $color-tags;
 			background-color: $color-okr-highlighter;
 		}
+		&.lagging-chip {
+			background: $color-lagging;
+			border: 1px solid $color-lagging;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
+		&.on-track-chip {
+			background: $color-on-track;
+			border: 1px solid $color-on-track;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
 	}
 }
 .user-goals-section-content {
@@ -186,6 +200,10 @@
 			border: 2px solid $color-border-info;
 		}
 	}
+	.performance-goals-action {
+		@include flex;
+		@include justify-content(space-between);
+	}
 }
 
 /* Category and Goals settings drawer CSS */
@@ -209,10 +227,13 @@
 				}
 			}
 			.drawer-tabs-panel {
-				background: $color-bg-form;
+				padding: 0 !important;
 				.bulk-user-content {
+					padding-top: 30px;
+					padding-bottom: 30px;
+					background: $color-bg-form;
 					.upload-file {
-						margin: 30px 0 10px;
+						margin: 0 0 10px;
 					}
 					.uploading-content {
 						.uploading-attachments-list {
@@ -276,6 +297,12 @@
 							}
 						}
 					}
+				}
+				.cfr-tab-inner-head {
+					margin-top: 40px;
+				}
+				.tab-panel-inner {
+					padding: 28px 60px;
 				}
 			}
 		}

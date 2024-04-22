@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, FormControlLabel, Link, Radio, RadioGroup, Tooltip, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, IconButton, Link, Radio, RadioGroup, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import exportFromJSON from 'export-from-json';
@@ -13,7 +13,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { assignUserSearchByName, validateManualAssignedUser } from '../../../../../action/adminSettings';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
-import { AlertInfoIcon, DownloadIcon } from '../../../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DownloadIcon, HayHandIcon } from '../../../../../config/svg/CommonSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { formatFeedbackDate } from '../../../../../config/utils';
 
@@ -395,8 +395,23 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					{errorLogMessage && errorLogMessage.length > 0 && (
 						<Box className='upload-error-result'>
 							<Box className='upload-error-mssg'>
+								<Tooltip
+									placement='top'
+									open={true}
+									arrow
+									classes={{ popper: 'assign-user-error-tooltip' }}
+									title={
+										<Box className='tooltip-text'>
+											<HayHandIcon />
+											<Typography dangerouslySetInnerHTML={{ __html: t('assignedUsersErrorText') }}></Typography>
+										</Box>
+									}
+								>
+									<span>
+										<AlertInfoIcon />
+									</span>
+								</Tooltip>
 								<Typography variant='h6' className='text-upper-case'>
-									<AlertInfoIcon />
 									{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
 								</Typography>
 								<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
