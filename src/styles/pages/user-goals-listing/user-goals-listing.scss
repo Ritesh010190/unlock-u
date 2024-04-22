@@ -227,10 +227,13 @@
 				}
 			}
 			.drawer-tabs-panel {
-				background: $color-bg-form;
+				padding: 0 !important;
 				.bulk-user-content {
+					padding-top: 30px;
+					padding-bottom: 30px;
+					background: $color-bg-form;
 					.upload-file {
-						margin: 30px 0 10px;
+						margin: 0 0 10px;
 					}
 					.uploading-content {
 						.uploading-attachments-list {
@@ -294,6 +297,12 @@
 							}
 						}
 					}
+				}
+				.cfr-tab-inner-head {
+					margin-top: 40px;
+				}
+				.tab-panel-inner {
+					padding: 28px 60px;
 				}
 			}
 		}

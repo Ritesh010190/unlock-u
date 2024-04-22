@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NoRecord } from '../NoRecord';
+import { CfrNoRecord } from '../CfrNoRecord';
 import ConversationImg from '../../../../images/no-found-conversation.svg';
 import {
 	Avatar,
@@ -239,7 +239,7 @@ export const Conversations: React.FC<any> = (props) => {
 			type: 1,
 			goalSourceId: getSourceId(),
 		};
-		if(type === 3) {
+		if (type === 3) {
 			//payLoad.id = 456;
 		}
 		if (editedConversation.conversationId) {
@@ -887,7 +887,7 @@ export const Conversations: React.FC<any> = (props) => {
 								)}
 							</>
 						) : (
-							<NoRecord
+							<CfrNoRecord
 								{...props}
 								noRecordHead={t('noConversationHead')}
 								noRecordMsg={t('noConversationMsg')}
