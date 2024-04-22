@@ -762,7 +762,6 @@ export const getMetricFullValue = (value, metricId, full = false, currencyId = 0
 	if (metricId === 1) {
 		return abbreviateNumber(value) + '%';
 	} else if (metricId === 2) {
-		console.log(metricId, currencyId);
 		return (
 			<>
 				{getCurrencyIcon(getCurrencyName(metricId, currencyId, okrMasterData))}{' '}

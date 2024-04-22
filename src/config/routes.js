@@ -345,7 +345,6 @@ export default function AppRoutes(props) {
 
 			const urlItem = redirectUrl.split('/');
 			const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
-			console.log(urlType);
 			if (
 				urlType === 'organization' &&
 				Boolean(userDetail) &&

@@ -7,17 +7,21 @@ import '../../styles/pages/user-goals-listing/user-goals-listing.scss';
 import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
-import { getPerformanceGoalList } from '../../action/adminSettings';
+import { getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
 import { getUserDetails } from '../../config/utils';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../config/enums';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
+	const { setImageList, imageList, uploadCase, activeStep, cycleData } = props;
+	const [editorText, setEditorText] = useState<any>('');
+	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
 	const dispatch = useDispatch();
 	const [performanceGoalsList, setPerformanceGoalsList] = useState<any>({});
 	const [expandedGoalList, setExpandedGoalList] = useState<number[]>([]);
+	const [errorText, setErrorText] = useState<any>('');
 
 	useEffect(() => {
 		getUserPerformanceGoalsList();
@@ -49,6 +53,33 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			const response: any = await dispatch(getPerformanceGoalList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
+				setLoader(false);
+			} else {
+				setLoader(false);
+			}
+		} catch (error) {}
+	};
+
+	const saveUserGoalClick = async () => {
+		try {
+			const requestParams = {
+				performanceGoalSetId: 0,
+				employeeId: userDetail.employeeId,
+				reportingTo: userDetail.reportingTo,
+				performanceGoalCycleId: 12,
+				status: 2,
+				performanceGoalSetDetailRequest: [
+					{
+						performanceGoalLinkedFormDetailId: 55,
+						description: editorText,
+						isDescriptionChanged: true,
+					},
+				],
+			};
+			const response: any = await dispatch(saveUserGoalApi(requestParams));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				setPerformanceGoalsList(response?.data.entity);
+				getUserPerformanceGoalsList();
 				//setLoader(false);
 			} else {
 				//setLoader(false);
@@ -111,17 +142,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															className={`attachments-btn`}
 															icon={<AttachmentIcon />}
 															title={t('attachmentsLabel')}
-															handleClick={(event: any) =>
-																handleSettingsDrawerOpen(event, item)
-															}
+															handleClick={(event: any) => handleSettingsDrawerOpen(event, item)}
 														/>
 														<OKRButton
 															className={`conversation-btn`}
 															icon={<ConversationIcon />}
 															title={t('conversationLabel')}
-															handleClick={(event: any) =>
-																handleSettingsDrawerOpen(event, item)
-															}
+															handleClick={(event: any) => handleSettingsDrawerOpen(event, item)}
 														/>
 													</Box>
 												</Box>
@@ -142,14 +169,45 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															</Typography>
 														</Tooltip>
 													</Box>
-													{!item.isEditable ? <Box className='user-goal-description'>
-														<CkEditor
-															placeHolderText={t('descriptionLabel')}
-															showEmoticons={true}
-															value={''}
-															handleEditorChange={(value: string) => {}}
-														/>
-													</Box> :<></> }
+													{!item.isEditable ? (
+														<Box className='user-goal-description'>
+															<CkEditor
+																{...props}
+																enableTagging={false}
+																focusOnLoad={true}
+																placeHolderText={t('descriptionLabel')}
+																handleEditorChange={(value: string) => {
+																	if (
+																		value &&
+																		(value.trim() === '' ||
+																			value.trim() === '<p></p>' ||
+																			value.trim() === '<p><br></p>')
+																	) {
+																		//setIsTaskEdited(false);
+																	} else {
+																		//setIsTaskEdited(true);
+																	}
+																	setEditorText(value);
+																	setErrorText('');
+																}}
+																value={editorText}
+																setImageList={setImageList}
+																uploadType={'1'}
+																imageList={imageList}
+																uploadCase={uploadCase}
+																uploadImage={true}
+																showEmoticons={true}
+															/>
+														</Box>
+													) : (
+														<>
+															<Box
+																dangerouslySetInnerHTML={{
+																	__html: goalList.description || '',
+																}}
+															></Box>
+														</>
+													)}
 													<Box className='user-goals-actions'>
 														<OKRButton
 															title={t('goalWeightage')}
@@ -170,13 +228,20 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				<Box className='performance-goals-action'>
-					<Box></Box>
-					<Box>
-						<OKRButton className={'btn-link'} id='pip_create_saveAsDraft_form' text={t('saveDraft')} />
-						<OKRButton className={'btn-primary'} id='pip_create_submit_form' text={t('submit')} />
+				{!performanceGoalsList.isEditable && (
+					<Box className='performance-goals-action'>
+						<Box></Box>
+						<Box>
+							<OKRButton className={'btn-link'} id='pip_create_saveAsDraft_form' text={t('saveDraft')} />
+							<OKRButton
+								className={'btn-primary'}
+								id='pip_create_submit_form'
+								text={t('submit')}
+								handleClick={saveUserGoalClick}
+							/>
+						</Box>
 					</Box>
-				</Box>
+				)}
 			</Box>
 			{/* </Box> */}
 			{categorySettingsOpen.open && (
