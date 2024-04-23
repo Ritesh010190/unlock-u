@@ -2079,6 +2079,7 @@
 	"assignAllEmployeesInfoText":"Currently, there are a total of {{totalEmployeesCount}} employees in the organization. If the number of employees changes, they will not be automatically added or removed from the list.",
 	"myGoalsLabel":"My Goals",
 	"categoriesLabel":"Categories",
-	"assignedUsersErrorText":"Hey! <br /> X(number) user/s cannot be added. Please fix errors and try again.",
-	"assignedUsersAddedText":"Hey! <br /> Based on your selection, X(number) user/s are ready to be added. Hit save to add."
+	"assignedUsersErrorText":"Hey! <br /> {{userCount}} user/s cannot be added. Please fix errors and try again.",
+	"assignedUsersAddedText":"Hey! <br /> Based on your selection, {{userCount}} user/s are ready to be added. Hit save to add.",
+	"assignedUsersRemovedText":"Hey! <br /> Looks like you toggled off. {{userCount}} user/s which were added earlier, have been removed."
 }
