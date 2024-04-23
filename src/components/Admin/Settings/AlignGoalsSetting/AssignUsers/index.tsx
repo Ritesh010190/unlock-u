@@ -412,7 +412,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							<Box className='upload-error-mssg'>
 								{currentUsersErrorCount > 0 ? (
 									<Tooltip
-										placement='top'
+										placement='top-start'
 										open={true}
 										arrow
 										classes={{ popper: 'assign-user-error-tooltip' }}
@@ -436,10 +436,12 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 										<AlertInfoIcon />
 									</span>
 								)}
-								<Typography variant='h6' className='text-upper-case'>
-									{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
-								</Typography>
-								<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
+								<Box>
+									<Typography variant='h6' className='text-upper-case'>
+										{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
+									</Typography>
+									<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
+								</Box>
 							</Box>
 							<OKRButton
 								id='download-error-btn'

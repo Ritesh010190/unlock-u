@@ -449,9 +449,10 @@
 	}
 }
 .assign-user-error-tooltip {
+	margin-left: -40px;
 	.MuiTooltip-tooltip {
 		margin: 7px 0 !important;
-		max-width: 200px !important;
+		max-width: 250px !important;
 		.tooltip-text {
 			@include flex;
 			svg {

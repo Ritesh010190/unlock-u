@@ -251,34 +251,38 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 							<Box className='title-head'>
 								<Box>
 									<Box className='assigned-user-title'>
-										<Typography variant='h6' className='text-upper-case'>
-											{t('addedUsers')}
-										</Typography>
-										{currentUsersAddedCount && currentUsersAddedCount > 0 ? (
-											<Tooltip
-												open={true}
-												arrow
-												classes={{ popper: 'assign-user-error-tooltip' }}
-												title={
-													<Box className='tooltip-text'>
-														<LikeThumbIcon />
-														<Typography
-															dangerouslySetInnerHTML={{
-																__html: t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
-															}}
-														></Typography>
-													</Box>
-												}
-											>
-												<Typography variant='h6'>
-													({selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+										<Tooltip
+											placement='bottom-start'
+											open={true}
+											arrow
+											classes={{ popper: 'assign-user-error-tooltip' }}
+											title={
+												<Box className='tooltip-text'>
+													<LikeThumbIcon />
+													<Typography
+														dangerouslySetInnerHTML={{
+															__html: t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
+														}}
+													></Typography>
+												</Box>
+											}
+										>
+											<Box>
+												<Typography variant='h6' className='text-upper-case'>
+													{t('addedUsers')}
 												</Typography>
-											</Tooltip>
-										) : (
-											<></>
-										)}
+												{currentUsersAddedCount && currentUsersAddedCount > 0 ? (
+													<Typography variant='h6'>
+														({selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+													</Typography>
+												) : (
+													<></>
+												)}
+											</Box>
+										</Tooltip>
 										{currentUsersRemovedCount && currentUsersRemovedCount > 0 ? (
 											<Tooltip
+												placement='top-start'
 												open={true}
 												arrow
 												classes={{ popper: 'assign-user-error-tooltip' }}
