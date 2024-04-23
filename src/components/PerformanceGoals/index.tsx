@@ -117,7 +117,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				status: isDraft ? 1 : 2,
 				performanceGoalSetDetailRequest: postGoalData,
 			};
-			if (!formError) {
+			if (!formError || isDraft) {
 				const response: any = await dispatch(saveUserGoalApi(requestParams));
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					setPerformanceGoalsList(response?.data.entity);
@@ -290,7 +290,8 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					<></>
 				)}
 			</Box>
-			{performanceGoalsList.isEditable && (
+			{performanceGoalsList.isEditable &&
+			 performanceGoalsList?.performanceGoalSetListingCategories?.length > 0 && (
 				<Box className='performance-goals-action'>
 					<Box></Box>
 					<Box>
