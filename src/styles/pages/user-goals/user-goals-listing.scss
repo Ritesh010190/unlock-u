@@ -127,6 +127,14 @@ body {
 					}
 					.user-goal-description {
 						margin-top: 10px;
+						&.helperText-bottom {
+							.ck.ck-editor__main > .ck-content {
+								border: 1.4px solid $color-text-info;
+							}
+							.error-field {
+								z-index: 1;
+							}
+						}
 					}
 					.user-goal-description-saved {
 						margin-top: 10px;
