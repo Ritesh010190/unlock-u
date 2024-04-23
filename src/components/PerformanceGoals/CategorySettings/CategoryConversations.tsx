@@ -4,7 +4,6 @@ import { Conversations } from '../../Goals/Cfr/Conversations';
 
 export const CategoryConversations: React.FC<any> = (props) => {
 	const { t, setLoader, tabSelected } = props;
-	console.log('props', props.getConversation, props);
 	const [conversationCount, setConversationCount] = React.useState<Number>(0);
 	const [isTaskEdited, setIsTaskEdited] = React.useState<boolean>(false);
 	const [hideBox, setHideBox] = React.useState<boolean>(false);

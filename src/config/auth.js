@@ -386,9 +386,7 @@ const getNextCycleDetails = async () => {
 	const todayDate = moment(new Date(), 'DD-MM-YYYY');
 	const endDate = moment(new Date(cycleEndDate), 'DD-MM-YYYY');
 	const dayCount = todayDate.diff(endDate, 'days');
-	console.log('Cycle ===>', dayCount);
 	if (dayCount >= 0) {
-		console.log('Cycle ===> Working...');
 		const getCycleDetailResp = await orgCurrentCycleAction();
 		if (getCycleDetailResp && getCycleDetailResp?.data?.entity) {
 			const { organisationCycleId, cycleYear } = getCycleDetailResp?.data?.entity || {};

@@ -34,7 +34,8 @@ import {
 	PERFORMACE_RESPONSE_TYPE,
 	GOAL_FORM_DOWNLOAD,
 	PERFORMANCE_GOAL_LIST,
-	GOAL_CYCLE_SELECTOR
+	GOAL_CYCLE_SELECTOR,
+	PERFORMANCE_GOAL_SAVE
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -86,3 +87,4 @@ export const exportGoalFormAPI = (data) => downloadXLSFile(`${GOAL_FORM_DOWNLOAD
 export const deleteGoalFormAPI = (data) => deleteRequest(`${PERFORMACE_GOAL_FORM}?${data}`, data);
 export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOAL_LIST}?${data}`, data);
 export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}`, data);
+export const savePerformanceGoalUserAPI = (data) => postRequest(`${PERFORMANCE_GOAL_SAVE}`, data);
