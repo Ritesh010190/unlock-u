@@ -2077,5 +2077,6 @@
 	"defaultTitleRequiredMsg":"Default title is required.",
 	"noteCompleteGoalCycle":"Note: As the setting duration is completed i.e. expired, if any modifications need to be made to the cycle details or users list, you will need to first update the end date to current or future date to make it active.",
 	"assignAllEmployeesInfoText":"Currently, there are a total of {{totalEmployeesCount}} employees in the organization. If the number of employees changes, they will not be automatically added or removed from the list.",
-	"myGoalsLabel":"My Goals"
+	"myGoalsLabel":"My Goals",
+	"categoriesLabel":"Categories"
 }

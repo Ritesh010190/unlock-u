@@ -1,7 +1,8 @@
 @import '../../sass-utils/variables';
 
 .user-goal-section-head {
-	margin-bottom: 10px;
+	padding-top: 25px;
+	padding-bottom: 25px;
 	@include flex;
 	@include justify-content(space-between);
 	@include align-items(center);

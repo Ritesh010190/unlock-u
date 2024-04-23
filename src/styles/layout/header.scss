@@ -279,6 +279,11 @@ body {
 
 .tenure-navigation {
 	margin: 0 10px;
+	&.goal-cycle-tenure {
+		.tenure-stepper {
+			min-width: 215px;
+		}
+	}
 }
 
 .tenure-stepper {
@@ -1626,9 +1631,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 					}
 				}
 			}
-
 		}
-
 	}
 }
 
