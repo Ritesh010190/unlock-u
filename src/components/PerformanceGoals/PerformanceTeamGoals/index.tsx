@@ -2,10 +2,34 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Avatar, Box, Chip, Grow, Typography } from '@material-ui/core';
 import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
 import { CategoryColoredIcon, GoalsCycleColoredIcon } from '../../../config/svg/MyGoalSvg';
+import { getPerformanceGoalTeamDetails } from '../../../action/adminSettings';
+import { useDispatch } from 'react-redux';
+import { Enums } from '../../../config/enums';
+import { getUserDetails } from '../../../config/utils';
 
 export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const { t } = props;
+	const dispatch = useDispatch();
+	const [performanceGoalTeamDetails, setPerformanceGoalTeamDetails] = useState<any>({});
+	useEffect(() => {
+		getUserPerformanceGoalTeamDetails();
+	}, []);
 
+	const userDetail = getUserDetails();
+
+	const getUserPerformanceGoalTeamDetails = async () => {
+		try {
+			let requestParam: any = `performanceGoalCycleId=12`;
+			const response: any = await dispatch(getPerformanceGoalTeamDetails(requestParam));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				setPerformanceGoalTeamDetails(response?.data.entity);
+				//setLoader(false);
+			} else {
+				//setLoader(false);
+			}
+		} catch (error) {}
+	};
+	console.log(performanceGoalTeamDetails);
 	return (
 		<Box className='performance-team-goals'>
 			<Box className='user-goal-section-head'>
@@ -51,41 +75,16 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 							</Box>
-							<Box className='team-goals-card-bottom'></Box>
+							<Box className='team-goals-card-bottom'>
+								<Chip
+									className='user-team-chip'
+									avatar={<Avatar className='avatar-default'>RS</Avatar>}
+									label={'Ritesh Shrivastava'}
+								/>
+							</Box>
 						</Box>
 					</Grow>
 				</Box>
-			</Box>
-			<Box className='okr-card-main okr-directReport'>
-				<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
-					<Box className={`okr-tabpanel-card`}>
-						<Box className='okr-tabpanel-card-top'>
-							<Box className='user-info v-center'>
-								<Box className='user-img'>
-									<Avatar className='avatar-default'>RS</Avatar>
-								</Box>
-								<Box className='user-info-details'>
-									<Box className='user-info-label'>
-										<Typography variant='h4' className='font-weight-normal'>{`Ritesh Shrivastava`}</Typography>
-									</Box>
-								</Box>
-							</Box>
-							<Box className='okr-tabpanel-card-actions'></Box>
-						</Box>
-						<Box className='okr-tabpanel-card-bottom'>
-							<Box className='user-progress-text'>
-								<Box>
-									<Box className='tabpanel-okr-counts'>
-										<Box className='okr-counts-text'>
-											<Typography variant='h6'>{`2 ${t('categoriesLabel')}`}</Typography>
-											<Typography variant='h6'>{`2 ${t('goalsLabel')}`}</Typography>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-						</Box>
-					</Box>
-				</Grow>
 			</Box>
 		</Box>
 	);

@@ -611,3 +611,5 @@ export const PERFORMANCE_GOAL_LIST = `${UserManagement}/PerformanceGoalSet/GetGo
 export const GOAL_CYCLE_SELECTOR = `${UserManagement}/PerformanceGoalCycle/Cycle`;
 export const PERFORMANCE_GOAL_SAVE = `${UserManagement}/PerformanceGoalSet`;
 
+// Performance Team details API endpoints
+export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;
