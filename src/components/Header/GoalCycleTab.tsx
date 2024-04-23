@@ -13,7 +13,6 @@ export const GoalCycleTab = (props: any) => {
 	const dispatch = useDispatch();
 	const { goalUserCycle } = useSelector((state: any) => state.adminSettingReducer);
 	const [activeStep, setActiveStep] = useState(-1);
-	console.log('goalUserCycle', goalUserCycle, activeStep);
 	const [cycleData, setCycleData] = useState<any[]>([]);
 	const [maxSteps, setMaxSteps] = useState<number>(-1);
 
@@ -31,8 +30,8 @@ export const GoalCycleTab = (props: any) => {
 
 	useEffect(() => {
 		if (goalUserCycle && goalUserCycle.length > 0) {
-			let data: any[] = goalUserCycle.filter((item: any) => item.status === 2 || item.status === 3);
-			let currentCycle: number = data.findIndex((item: any) => item.status === 2 || item.status === 3);
+			let data: any[] = goalUserCycle.filter((item: any) => item.status === 3 || item.status === 4);
+			let currentCycle: number = data.findIndex((item: any) => item.status === 3);
 			if (currentCycle === -1) {
 				currentCycle = data.findIndex((item: any) => item.isLastCompletedCycle);
 			}

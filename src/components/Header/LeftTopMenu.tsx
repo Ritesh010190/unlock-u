@@ -689,37 +689,42 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						isActive={props.currentRoute === REPORTS}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem
-									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 0 ? 'active' : ''}`}
-									onClick={(e) => {
-										handleMenuClick(e, 0, 'REPORTS');
-									}}
-									id='my-report-link'
-								>
-									<ReportsIcon />
-									<Typography variant='h5'>{t('myReportsLabel')}</Typography>
-								</ListItem>
-								<ListItem
-									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
-									onClick={(e) => {
-										handleMenuClick(e, 1, 'REPORTS');
-									}}
-									id='team-report-link'
-								>
-									<TeamReportsIcon />
-									<Typography variant='h5'>{t('teamReportsLabel')}</Typography>
-								</ListItem>
-								<ListItem
-									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 2 ? 'active' : ''}`}
-									onClick={(e) => {
-										props.updateRoute('/reports');
-										handleMenuClick(e, 2, 'REPORTS');
-									}}
-									id='org-report-link'
-								>
-									<OrgReportsIcon />
-									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
-								</ListItem>
+								{checkSupportPermission(supportModuleAlignOkr) && (
+									<>
+										<ListItem
+											className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 0 ? 'active' : ''}`}
+											onClick={(e) => {
+												handleMenuClick(e, 0, 'REPORTS');
+											}}
+											id='my-report-link'
+										>
+											<ReportsIcon />
+											<Typography variant='h5'>{t('myReportsLabel')}</Typography>
+										</ListItem>
+										<ListItem
+											className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
+											onClick={(e) => {
+												handleMenuClick(e, 1, 'REPORTS');
+											}}
+											id='team-report-link'
+										>
+											<TeamReportsIcon />
+											<Typography variant='h5'>{t('teamReportsLabel')}</Typography>
+										</ListItem>
+										<ListItem
+											className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 2 ? 'active' : ''}`}
+											onClick={(e) => {
+												props.updateRoute('/reports');
+												handleMenuClick(e, 2, 'REPORTS');
+											}}
+											id='org-report-link'
+										>
+											<OrgReportsIcon />
+											<Typography variant='h5'>{t('orgReportLabel')}</Typography>
+										</ListItem>
+									</>
+								)}
+
 								{props?.userDetail?.roleId === 1 || props?.userDetail?.roleId === 2 ? (
 									<ListItem
 										className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}

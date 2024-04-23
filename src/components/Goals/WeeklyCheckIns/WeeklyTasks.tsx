@@ -29,6 +29,7 @@ import { Enums } from '../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getKrListing } from '../../../action/myGoal';
 import _ from 'lodash';
+import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 
 export const WeeklyTasks: React.FC<any> = (props) => {
 	const {
