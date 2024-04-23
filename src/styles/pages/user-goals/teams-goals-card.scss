@@ -9,48 +9,36 @@
 		.team-goals-card {
 			cursor: pointer;
 			transition: all 1s ease !important;
+
 			&:hover {
 				@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			}
 		}
 	}
 }
-.okr-card-main {
-	&.okr-direct-report {
-		.okr-tabpanel-card {
-			cursor: pointer;
-			// @include transition(1s);
-			transition: all 1s ease !important;
-			&:hover {
-				@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
-			}
-		}
-	}
-}
-.okr-tabpanel-card {
-	margin-top: 1.375em;
-	@include border-radius(6px);
+.team-goals-card {
+	margin-bottom: 20px;
 	min-height: 157px;
-	background: $color-white;
 	@include flex;
 	@include flex-direction(column);
 	@include justify-content(space-between);
 	@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
+	background: $color-white;
+	@include border-radius(6px);
 	border: 1.4px solid $color-border-tile;
-
-	&.feedbackDrawer {
-		@include box-shadow(0px 0px 0px rgba($color-primary2, 0.1));
-		min-height: auto;
-		margin-top: 0;
-		.okr-tabpanel-card-top {
-			padding: 0;
-		}
-	}
-	.okr-tabpanel-card-top {
+	.team-goals-card-top {
 		@include flex;
 		@include justify-content(space-between);
-		padding: 1.25em;
-
+		padding: 20px;
+		.team-goals-status {
+			@include flex;
+			@include align-items(center);
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+			}
+		}
 		.user-info-details {
 			a {
 				color: $color-primary1;

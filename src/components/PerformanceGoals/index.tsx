@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
 import '../../styles/pages/user-goals/user-goals-listing.scss';
+import '../../styles/pages/user-goals/teams-goals-card.scss';
 import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
@@ -18,6 +19,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
+	const [currentTab, setCurrentTab] = useState<string>('');
 	const dispatch = useDispatch();
 	const [performanceGoalsList, setPerformanceGoalsList] = useState<any>({});
 	const [expandedGoalList, setExpandedGoalList] = useState<number[]>([]);
@@ -41,8 +43,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		}
 		setExpandedGoalList(list);
 	};
-	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any) => {
+	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any, tabToOpen?: string) => {
 		setCategorySettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
+		if (tabToOpen) {
+			setCurrentTab(tabToOpen);
+		}
 	};
 	const userDetail = getUserDetails();
 
@@ -187,13 +192,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 														className={`attachments-btn`}
 														icon={<AttachmentIcon />}
 														title={t('attachmentsLabel')}
-														handleClick={(event: any) => handleSettingsDrawerOpen(event, item)}
+														handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'attachments')}
 													/>
 													<OKRButton
 														className={`conversation-btn`}
 														icon={<ConversationIcon />}
 														title={t('conversationLabel')}
-														handleClick={(event: any) => handleSettingsDrawerOpen(event, item)}
+														handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
 													/>
 												</Box>
 											</Box>
@@ -244,13 +249,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 														/>
 													</Box>
 												) : (
-													<>
+													<Box className={`user-goal-description-saved`}>
 														<Box
 															dangerouslySetInnerHTML={{
 																__html: goalList.description || '',
 															}}
 														></Box>
-													</>
+													</Box>
 												)}
 												<Box className='user-goals-actions'>
 													<OKRButton
@@ -288,7 +293,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							className={'btn-primary'}
 							id='pip_create_submit_form'
 							text={t('submit')}
-							handleClick={saveUserGoalClick}
+							handleClick={() => {
+								saveUserGoalClick(false);
+							}}
 						/>
 					</Box>
 				</Box>
@@ -299,6 +306,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					t={t}
 					categorySettingsOpen={categorySettingsOpen}
 					handleSettingsDrawerClose={handleSettingsDrawerClose}
+					selectTab={currentTab}
 				/>
 			)}
 		</>
