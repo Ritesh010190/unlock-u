@@ -9,7 +9,7 @@ import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
 import { getUserDetails } from '../../config/utils';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
@@ -22,10 +22,14 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [performanceGoalsList, setPerformanceGoalsList] = useState<any>({});
 	const [expandedGoalList, setExpandedGoalList] = useState<number[]>([]);
 	const [errorText, setErrorText] = useState<any>('');
+	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
+	const [descripError, setDescripError] = useState<boolean>(false);
 
 	useEffect(() => {
-		getUserPerformanceGoalsList();
-	}, []);
+		if (performanceGoalCycle !== null) {
+			getUserPerformanceGoalsList();
+		}
+	}, [performanceGoalCycle]);
 
 	const handleExpandGoals = (e: any, goals: any) => {
 		let list = Object.assign([], expandedGoalList);
@@ -49,7 +53,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	};
 	const getUserPerformanceGoalsList = async () => {
 		try {
-			let requestParam: any = `performanceGoalCycleId=12&employeeId=${userDetail.employeeId}&isMangerView=false`;
+			let performanceGoalCycleId =
+				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
+					? performanceGoalCycle.performanceGoalCycleId
+					: 0;
+			let requestParam: any = `performanceGoalCycleId=${performanceGoalCycleId}&employeeId=${userDetail.employeeId}&isMangerView=false`;
 			const response: any = await dispatch(getPerformanceGoalList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
@@ -59,30 +67,56 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			}
 		} catch (error) {}
 	};
+	const handleGoalDetailsChange = (key: string, catIndex: number, goalIndex: number, value: any) => {
+		let goalCopy = { ...performanceGoalsList };
+		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
+		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][
+			'isDescriptionChanged'
+		] = true;
+		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] =
+			false;
 
-	const saveUserGoalClick = async () => {
+		setPerformanceGoalsList(goalCopy);
+	};
+	const saveUserGoalClick = async (isDraft = false) => {
 		try {
+			let postGoalData: any[] = [];
+			let goalCopy = { ...performanceGoalsList };
+			goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
+				catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
+					if (goalData.isMandatory && goalData.description === '') {
+						setDescripError(true);
+						goalData.isError = true;
+					}
+					postGoalData.push({
+						performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
+						description: goalData.description,
+						isDescriptionChanged: goalData.isDescriptionChanged || false,
+					});
+				});
+			});
+			setPerformanceGoalsList(goalCopy);
+
 			const requestParams = {
 				performanceGoalSetId: 0,
 				employeeId: userDetail.employeeId,
-				reportingTo: userDetail.reportingTo,
-				performanceGoalCycleId: 12,
-				status: 2,
-				performanceGoalSetDetailRequest: [
-					{
-						performanceGoalLinkedFormDetailId: 55,
-						description: editorText,
-						isDescriptionChanged: true,
-					},
-				],
+				reportingTo: userDetail.reportingTo || 0,
+				performanceGoalCycleId:
+					performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
+						? performanceGoalCycle.performanceGoalCycleId
+						: 0,
+				status: isDraft ? 1 : 2,
+				performanceGoalSetDetailRequest: postGoalData,
 			};
-			const response: any = await dispatch(saveUserGoalApi(requestParams));
-			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				setPerformanceGoalsList(response?.data.entity);
-				getUserPerformanceGoalsList();
-				//setLoader(false);
-			} else {
-				//setLoader(false);
+			if (!descripError) {
+				const response: any = await dispatch(saveUserGoalApi(requestParams));
+				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+					setPerformanceGoalsList(response?.data.entity);
+					getUserPerformanceGoalsList();
+					//setLoader(false);
+				} else {
+					//setLoader(false);
+				}
 			}
 		} catch (error) {}
 	};
@@ -109,7 +143,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				<Box className='user-goals-section-content'>
 					{performanceGoalsList?.performanceGoalSetListingCategories &&
 					performanceGoalsList?.performanceGoalSetListingCategories?.length ? (
-						performanceGoalsList?.performanceGoalSetListingCategories?.map((item: any) => (
+						performanceGoalsList?.performanceGoalSetListingCategories?.map((item: any, catIndex: number) => (
 							<Box className='user-goals-section-list-panel'>
 								<Box className='user-goals-section-list-panel-inner'>
 									<Box className='user-goals-section-name-panel'>
@@ -156,7 +190,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										</List>
 									</Box>
 									{item?.performanceGoalSetListingFormDetails && item?.performanceGoalSetListingFormDetails.length ? (
-										item?.performanceGoalSetListingFormDetails?.map((goalList: any) => (
+										item?.performanceGoalSetListingFormDetails?.map((goalList: any, goalIndex: number) => (
 											<Collapse
 												in={expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1}
 												className='user-goals-list-panel'
@@ -169,8 +203,8 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															</Typography>
 														</Tooltip>
 													</Box>
-													{!item.isEditable ? (
-														<Box className='user-goal-description'>
+													{performanceGoalsList.isEditable ? (
+														<Box className={`user-goal-description ${goalList.isError ? 'error' : ''}`}>
 															<CkEditor
 																{...props}
 																enableTagging={false}
@@ -187,10 +221,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	} else {
 																		//setIsTaskEdited(true);
 																	}
+																	handleGoalDetailsChange('description', catIndex, goalIndex, value);
 																	setEditorText(value);
-																	setErrorText('');
+																	setDescripError(false);
 																}}
-																value={editorText}
+																value={goalList.description}
 																setImageList={setImageList}
 																uploadType={'1'}
 																imageList={imageList}
@@ -228,11 +263,18 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				{!performanceGoalsList.isEditable && (
+				{performanceGoalsList.isEditable && (
 					<Box className='performance-goals-action'>
 						<Box></Box>
 						<Box>
-							<OKRButton className={'btn-link'} id='pip_create_saveAsDraft_form' text={t('saveDraft')} />
+							<OKRButton
+								className={'btn-link'}
+								id='pip_create_saveAsDraft_form'
+								text={t('saveDraft')}
+								handleClick={() => {
+									saveUserGoalClick(true);
+								}}
+							/>
 							<OKRButton
 								className={'btn-primary'}
 								id='pip_create_submit_form'
