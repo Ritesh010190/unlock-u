@@ -60,6 +60,7 @@ import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
 import '../../../styles/pages/okr-listing/okr-listing.scss';
 import { PerformanceGoals } from '../../PerformanceGoals';
+import { PerformanceTeamGoals } from '../../PerformanceGoals/PerformanceTeamGoals';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2597,7 +2598,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={7}>
 								<Box className='pad-container'>
-									<PerformanceGoals {...props} setLoader={setLoader} />
+									<PerformanceTeamGoals {...props} setLoader={setLoader} />
 								</Box>
 							</OkrTabPanel>
 						</>

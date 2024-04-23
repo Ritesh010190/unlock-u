@@ -860,7 +860,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			)}
 			{props.taskStatus === 'success' && allTasks.length === 0 && (
 				<Box className='tab-panel-inner no-record-available'>
-					<NoRecord
+					<CfrNoRecord
 						{...props}
 						noRecordHead={t('noTaskHead')}
 						noRecordMsg={canCheckInEdit() ? t('noTaskMessage') : ''}

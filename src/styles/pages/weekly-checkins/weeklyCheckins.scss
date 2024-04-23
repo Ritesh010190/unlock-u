@@ -26,16 +26,10 @@
 			}
 			.check-ins-info {
 				@include flex;
-				@include align-items(baseline);
-				position: relative;
-				&.alert-active {
-					padding-left: 22px;
-				}
 				svg {
+					width: 14px;
+					height: 14px;
 					margin-right: 5px;
-					position: absolute;
-					left: 0;
-					bottom: 0;
 				}
 			}
 		}

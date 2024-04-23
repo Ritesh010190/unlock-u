@@ -4,12 +4,20 @@ import { Box, Typography } from '@material-ui/core';
 import { CategorySettingsDrawer } from './CategorySettingsDrawer';
 
 export const CategorySettings: React.FC<any> = (props) => {
-	const { t, categorySettingsOpen, handleSettingsDrawerClose, loader } = props;
+	const { t, categorySettingsOpen, handleSettingsDrawerClose, selectTab, loader } = props;
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
+
+	useEffect(() => {
+		if (selectTab === 'attachments') {
+			setTabSelected(0);
+		} else if (selectTab === 'conversation') {
+			setTabSelected(1);
+		}
+	}, [selectTab]);
 	return (
 		<Fragment>
 			<OKRDrawer

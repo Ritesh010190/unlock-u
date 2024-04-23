@@ -1,33 +1,5 @@
 @import '../../sass-utils/variables';
-
-.user-goal-section-head {
-	margin-bottom: 10px;
-	@include flex;
-	@include justify-content(space-between);
-	@include align-items(center);
-	.user-goal-section-head-left,
-	.user-goal-section-head-right {
-		@include flex;
-		@include align-items(center);
-	}
-	.user-goal-section-head-left {
-		.MuiTypography-h2 {
-			margin-right: 15px;
-		}
-		.goals-remaining-days {
-			margin-left: 10px;
-			@include flex;
-			@include align-items(center);
-			.MuiTypography-h6 {
-				color: $color-tags-new;
-			}
-			svg {
-				margin-right: 5px;
-				width: 14px;
-				height: 14px;
-			}
-		}
-	}
+body {
 	.MuiChip-root {
 		height: auto;
 		padding: 0 7px;
@@ -57,6 +29,36 @@
 			border: 1px solid $color-on-track;
 			.MuiChip-label {
 				color: $color-white;
+			}
+		}
+	}
+}
+.user-goal-section-head {
+	padding-top: 25px;
+	padding-bottom: 25px;
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(center);
+	.user-goal-section-head-left,
+	.user-goal-section-head-right {
+		@include flex;
+		@include align-items(center);
+	}
+	.user-goal-section-head-left {
+		.MuiTypography-h2 {
+			margin-right: 15px;
+		}
+		.goals-remaining-days {
+			margin-left: 10px;
+			@include flex;
+			@include align-items(center);
+			.MuiTypography-h6 {
+				color: $color-tags-new;
+			}
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
 			}
 		}
 	}
@@ -125,6 +127,13 @@
 					}
 					.user-goal-description {
 						margin-top: 10px;
+					}
+					.user-goal-description-saved {
+						margin-top: 10px;
+						padding: 6px 10px;
+						background: $color-white;
+						border: 1.4px solid rgba($color-input-field, 0.5);
+						@include border-radius(6px);
 					}
 					.user-goals-actions {
 						margin-top: 15px;
@@ -200,10 +209,10 @@
 			border: 2px solid $color-border-info;
 		}
 	}
-	.performance-goals-action {
-		@include flex;
-		@include justify-content(space-between);
-	}
+}
+.performance-goals-action {
+	@include flex;
+	@include justify-content(space-between);
 }
 
 /* Category and Goals settings drawer CSS */

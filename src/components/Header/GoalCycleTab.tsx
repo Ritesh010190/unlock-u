@@ -26,7 +26,6 @@ export const GoalCycleTab = (props: any) => {
 		dispatch(setPerformaceGoalCurrentCycle(null));
 		setActiveStep(-1);
 		dispatch(getGoalCycleSelectorApi());
-
 	}, []);
 
 	useEffect(() => {
@@ -56,56 +55,54 @@ export const GoalCycleTab = (props: any) => {
 	return (
 		<>
 			{cycleData && cycleData.length > 0 && (
-				<Box className='page-subheader-right-inner'>
-					<Box className='tenure-navigation dfghj'>
-						<Box className={`tenure-stepper`}>
-							<OKRButton
-								title={`${
-									props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
-										? t('futureCycle')
-										: props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID
-										? t('pastCycle')
-										: ''
-								}`}
-								text={
-									cycleData[activeStep]
-										? getMonthDateYear(cycleData[activeStep].startDate) +
-										  ' - ' +
-										  getMonthDateYear(cycleData[activeStep].endDate)
-										: ''
-								}
-								className='tenure-stepper-text'
-								handleClick={() => {}}
-								id='tenure-btn'
-							/>
+				<Box className='tenure-navigation goal-cycle-tenure'>
+					<Box className={`tenure-stepper`}>
+						<OKRButton
+							title={`${
+								props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+									? t('futureCycle')
+									: props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID
+									? t('pastCycle')
+									: ''
+							}`}
+							text={
+								cycleData[activeStep]
+									? getMonthDateYear(cycleData[activeStep].startDate) +
+									  ' - ' +
+									  getMonthDateYear(cycleData[activeStep].endDate)
+									: ''
+							}
+							className='tenure-stepper-text'
+							handleClick={() => {}}
+							id='tenure-btn'
+						/>
 
-							<MobileStepper
-								steps={maxSteps}
-								position='static'
-								variant='progress'
-								activeStep={activeStep}
-								nextButton={
-									<OKRButton
-										title={`${t('nextCycle')}`}
-										className='tenure-next'
-										id='tenure-btn-next'
-										handleClick={handleNext}
-										disabled={activeStep === maxSteps - 1}
-										icon={<RightArrow />}
-									/>
-								}
-								backButton={
-									<OKRButton
-										title={`${t('previousCycle')}`}
-										className='tenure-previous'
-										id='tenure-btn-previous'
-										handleClick={handleBack}
-										disabled={activeStep === 0}
-										icon={<LeftArrow />}
-									/>
-								}
-							/>
-						</Box>
+						<MobileStepper
+							steps={maxSteps}
+							position='static'
+							variant='progress'
+							activeStep={activeStep}
+							nextButton={
+								<OKRButton
+									title={`${t('nextCycle')}`}
+									className='tenure-next'
+									id='tenure-btn-next'
+									handleClick={handleNext}
+									disabled={activeStep === maxSteps - 1}
+									icon={<RightArrow />}
+								/>
+							}
+							backButton={
+								<OKRButton
+									title={`${t('previousCycle')}`}
+									className='tenure-previous'
+									id='tenure-btn-previous'
+									handleClick={handleBack}
+									disabled={activeStep === 0}
+									icon={<LeftArrow />}
+								/>
+							}
+						/>
 					</Box>
 				</Box>
 			)}

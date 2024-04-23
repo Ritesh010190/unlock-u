@@ -3,7 +3,8 @@ import { Box, Chip, Collapse, List, ListItem, Tooltip, Typography } from '@mater
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
-import '../../styles/pages/user-goals-listing/user-goals-listing.scss';
+import '../../styles/pages/user-goals/user-goals-listing.scss';
+import '../../styles/pages/user-goals/teams-goals-card.scss';
 import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
@@ -18,6 +19,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
+	const [currentTab, setCurrentTab] = useState<string>('');
 	const dispatch = useDispatch();
 	const [performanceGoalsList, setPerformanceGoalsList] = useState<any>({});
 	const [expandedGoalList, setExpandedGoalList] = useState<number[]>([]);
@@ -41,8 +43,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		}
 		setExpandedGoalList(list);
 	};
-	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any) => {
+	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any, tabToOpen?: string) => {
 		setCategorySettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
+		if (tabToOpen) {
+			setCurrentTab(tabToOpen);
+		}
 	};
 	const userDetail = getUserDetails();
 
@@ -81,16 +86,15 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const saveUserGoalClick = async (isDraft = false) => {
 		try {
 			let postGoalData: any[] = [];
-			let formError : boolean = false
+			let formError: boolean = false;
 
 			let goalCopy = { ...performanceGoalsList };
 			goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
 				catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
 					if (goalData.isMandatory && goalData.description === '') {
-
 						setDescripError(true);
 						goalData.isError = true;
-						formError = true
+						formError = true;
 					}
 					postGoalData.push({
 						performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
@@ -127,13 +131,25 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{/* <Box className='okr-tab-panel'> */}
-			<Box className='user-goal-section-head pad-container'>
+			<Box className='user-goal-section-head'>
 				<Box className='user-goal-section-head-left'>
 					<Typography variant='h2'>{t('goalsLabel')}</Typography>
-					{performanceGoalsList.status === Enums.ONE && <Chip className='default-grey-chip' label={t('notSetLabel')} />}
-					{performanceGoalsList.status === Enums.TWO && <Chip className='lagging-chip' label={t('Approval pending')} />}
-					{performanceGoalsList.status === Enums.THREE && <Chip className='on-track-chip' label={t('Approved')} />}
+					<Chip
+						className={
+							performanceGoalsList.status === Enums.ZERO
+								? 'default-grey-chip'
+								: performanceGoalsList.status === Enums.ONE
+								? 'draft-chip'
+								: performanceGoalsList.status === Enums.TWO
+								? 'lagging-chip'
+								: performanceGoalsList.status === Enums.THREE
+								? 'default-grey-chip'
+								: performanceGoalsList.status === Enums.FOUR
+								? 'on-track-chip'
+								: ''
+						}
+						label={performanceGoalsList.statusName}
+					/>
 					{performanceGoalsList.alterMessage && (
 						<Box className='goals-remaining-days'>
 							<AlertInfoIcon />
@@ -143,161 +159,157 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				</Box>
 				<Box className='user-goal-section-head-right'></Box>
 			</Box>
-			<Box className='pad-container'>
-				<Box className='user-goals-section-content'>
-					{performanceGoalsList?.performanceGoalSetListingCategories &&
-					performanceGoalsList?.performanceGoalSetListingCategories?.length ? (
-						performanceGoalsList?.performanceGoalSetListingCategories?.map((item: any, catIndex: number) => (
-							<Box className='user-goals-section-list-panel'>
-								<Box className='user-goals-section-list-panel-inner'>
-									<Box className='user-goals-section-name-panel'>
-										<List disablePadding>
-											<ListItem className='user-goals-col1'>
-												<Box className='user-goal-title'>
-													<Tooltip arrow title={item.categoryName}>
-														<Typography variant='h4'>{item.categoryName}</Typography>
+			<Box className='user-goals-section-content'>
+				{performanceGoalsList?.performanceGoalSetListingCategories &&
+				performanceGoalsList?.performanceGoalSetListingCategories?.length ? (
+					performanceGoalsList?.performanceGoalSetListingCategories?.map((item: any, catIndex: number) => (
+						<Box className='user-goals-section-list-panel'>
+							<Box className='user-goals-section-list-panel-inner'>
+								<Box className='user-goals-section-name-panel'>
+									<List disablePadding>
+										<ListItem className='user-goals-col1'>
+											<Box className='user-goal-title'>
+												<Tooltip arrow title={item.categoryName}>
+													<Typography variant='h4'>{item.categoryName}</Typography>
+												</Tooltip>
+											</Box>
+											<Box className='user-goals-section-actions'>
+												<OKRButton
+													className={`btn-blue-chip ${
+														expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1
+															? t('expendLabel').toLowerCase()
+															: t('collapseLabel').toLowerCase()
+													}`}
+													icon={<RightArrowIcon />}
+													text={`${item?.performanceGoalSetListingFormDetails?.length} ${t('goalsLabel')}`}
+													id={`goals-toggle-btn`}
+													handleClick={(e) => handleExpandGoals(e, item)}
+												/>
+												<OKRButton
+													title={t('categoryWeightage')}
+													className='btn-oval-shape'
+													text={`${item.weightage}%`}
+												/>
+												<Box className='user-goals-sec-hvr-actions'>
+													<OKRButton
+														className={`attachments-btn`}
+														icon={<AttachmentIcon />}
+														title={t('attachmentsLabel')}
+														handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'attachments')}
+													/>
+													<OKRButton
+														className={`conversation-btn`}
+														icon={<ConversationIcon />}
+														title={t('conversationLabel')}
+														handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
+													/>
+												</Box>
+											</Box>
+										</ListItem>
+									</List>
+								</Box>
+								{item?.performanceGoalSetListingFormDetails && item?.performanceGoalSetListingFormDetails.length ? (
+									item?.performanceGoalSetListingFormDetails?.map((goalList: any, goalIndex: number) => (
+										<Collapse
+											in={expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1}
+											className='user-goals-list-panel'
+										>
+											<Box className='user-goals-list-panel-inner'>
+												<Box className='user-goal-name'>
+													<Tooltip arrow title={goalList.name}>
+														<Typography variant='h4' className='font-weight-normal'>
+															{goalList.name}
+														</Typography>
 													</Tooltip>
 												</Box>
-												<Box className='user-goals-section-actions'>
+												{performanceGoalsList.isEditable ? (
+													<Box className={`user-goal-description ${goalList.isError ? 'error' : ''}`}>
+														<CkEditor
+															{...props}
+															enableTagging={false}
+															focusOnLoad={true}
+															placeHolderText={t('descriptionLabel')}
+															handleEditorChange={(value: string) => {
+																if (
+																	value &&
+																	(value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')
+																) {
+																	//setIsTaskEdited(false);
+																} else {
+																	//setIsTaskEdited(true);
+																}
+																handleGoalDetailsChange('description', catIndex, goalIndex, value);
+																setEditorText(value);
+																setDescripError(false);
+															}}
+															value={goalList.description}
+															setImageList={setImageList}
+															uploadType={'1'}
+															imageList={imageList}
+															uploadCase={uploadCase}
+															uploadImage={true}
+															showEmoticons={true}
+														/>
+													</Box>
+												) : (
+													<Box className={`user-goal-description-saved`}>
+														<Box
+															dangerouslySetInnerHTML={{
+																__html: goalList.description || '',
+															}}
+														></Box>
+													</Box>
+												)}
+												<Box className='user-goals-actions'>
 													<OKRButton
-														className={`btn-blue-chip ${
-															expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1
-																? t('expendLabel')
-																: t('collapseLabel')
-														}`}
-														icon={<RightArrowIcon />}
-														text={`${item?.performanceGoalSetListingFormDetails?.length} ${t('goalsLabel')}`}
-														id={`goals-toggle-btn`}
-														handleClick={(e) => handleExpandGoals(e, item)}
-													/>
-													<OKRButton
-														title={t('categoryWeightage')}
+														title={t('goalWeightage')}
 														className='btn-oval-shape'
-														text={`${item.weightage}%`}
+														text={`${goalList.weightage}%`}
 													/>
-													<Box className='user-goals-sec-hvr-actions'>
-														<OKRButton
-															className={`attachments-btn`}
-															icon={<AttachmentIcon />}
-															title={t('attachmentsLabel')}
-															handleClick={(event: any) => handleSettingsDrawerOpen(event, item)}
-														/>
-														<OKRButton
-															className={`conversation-btn`}
-															icon={<ConversationIcon />}
-															title={t('conversationLabel')}
-															handleClick={(event: any) => handleSettingsDrawerOpen(event, item)}
-														/>
-													</Box>
 												</Box>
-											</ListItem>
-										</List>
-									</Box>
-									{item?.performanceGoalSetListingFormDetails && item?.performanceGoalSetListingFormDetails.length ? (
-										item?.performanceGoalSetListingFormDetails?.map((goalList: any, goalIndex: number) => (
-											<Collapse
-												in={expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1}
-												className='user-goals-list-panel'
-											>
-												<Box className='user-goals-list-panel-inner'>
-													<Box className='user-goal-name'>
-														<Tooltip arrow title={goalList.name}>
-															<Typography variant='h4' className='font-weight-normal'>
-																{goalList.name}
-															</Typography>
-														</Tooltip>
-													</Box>
-													{performanceGoalsList.isEditable ? (
-														<Box className={`user-goal-description ${goalList.isError ? 'error' : ''}`}>
-															<CkEditor
-																{...props}
-																enableTagging={false}
-																focusOnLoad={true}
-																placeHolderText={t('descriptionLabel')}
-																handleEditorChange={(value: string) => {
-																	if (
-																		value &&
-																		(value.trim() === '' ||
-																			value.trim() === '<p></p>' ||
-																			value.trim() === '<p><br></p>')
-																	) {
-																		//setIsTaskEdited(false);
-																	} else {
-																		//setIsTaskEdited(true);
-																	}
-																	handleGoalDetailsChange('description', catIndex, goalIndex, value);
-																	setEditorText(value);
-																	setDescripError(false);
-																}}
-																value={goalList.description}
-																setImageList={setImageList}
-																uploadType={'1'}
-																imageList={imageList}
-																uploadCase={uploadCase}
-																uploadImage={true}
-																showEmoticons={true}
-															/>
-														</Box>
-													) : (
-														<>
-															<Box
-																dangerouslySetInnerHTML={{
-																	__html: goalList.description || '',
-																}}
-															></Box>
-														</>
-													)}
-													<Box className='user-goals-actions'>
-														<OKRButton
-															title={t('goalWeightage')}
-															className='btn-oval-shape'
-															text={`${goalList.weightage}%`}
-														/>
-													</Box>
-												</Box>
-											</Collapse>
-										))
-									) : (
-										<></>
-									)}
-								</Box>
+											</Box>
+										</Collapse>
+									))
+								) : (
+									<></>
+								)}
 							</Box>
-						))
-					) : (
-						<></>
-					)}
-				</Box>
-				{performanceGoalsList.isEditable && (
-					<Box className='performance-goals-action'>
-						<Box></Box>
-						<Box>
-							<OKRButton
-								className={'btn-link'}
-								id='pip_create_saveAsDraft_form'
-								text={t('saveDraft')}
-								handleClick={() => {
-									saveUserGoalClick(true);
-								}}
-							/>
-							<OKRButton
-								className={'btn-primary'}
-								id='pip_create_submit_form'
-								text={t('submit')}
-								handleClick={() => {
-									saveUserGoalClick(false);
-								}}
-							/>
 						</Box>
-					</Box>
+					))
+				) : (
+					<></>
 				)}
 			</Box>
-			{/* </Box> */}
+			{performanceGoalsList.isEditable && (
+				<Box className='performance-goals-action'>
+					<Box></Box>
+					<Box>
+						<OKRButton
+							className={'btn-link'}
+							id='pip_create_saveAsDraft_form'
+							text={t('saveDraft')}
+							handleClick={() => {
+								saveUserGoalClick(true);
+							}}
+						/>
+						<OKRButton
+							className={'btn-primary'}
+							id='pip_create_submit_form'
+							text={t('submit')}
+							handleClick={() => {
+								saveUserGoalClick(false);
+							}}
+						/>
+					</Box>
+				</Box>
+			)}
 			{categorySettingsOpen.open && (
 				<CategorySettings
 					{...props}
 					t={t}
 					categorySettingsOpen={categorySettingsOpen}
 					handleSettingsDrawerClose={handleSettingsDrawerClose}
+					selectTab={currentTab}
 				/>
 			)}
 		</>
