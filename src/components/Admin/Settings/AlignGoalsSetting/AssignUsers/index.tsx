@@ -51,6 +51,17 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 	const [radioButtonDefaultValue, setRadioButtonDefaultValue] = useState<any>('1');
 	const [selectedEndDate, setSelectedEndDate] = useState<any>(null);
 	const [disableToggle, setDisableToggle] = useState<boolean>(false);
+	const [currentUsersAddedCount, setCurrentUsersAddedCount] = useState<number>(0);
+	const [currentUsersRemovedCount, setCurrentUsersRemovedCount] = useState<number>(0);
+	const [currentUsersErrorCount, setCurrentUsersErrorCount] = useState<number>(0);
+
+	useEffect(() => {
+		if (currentUsersErrorCount > 0) {
+			setTimeout(() => {
+				setCurrentUsersErrorCount(0);
+			}, 10000);
+		}
+	}, [currentUsersErrorCount]);
 
 	const setTabValue = (newValue: Number) => {
 		setSelectedAssignUsersTab(newValue);
@@ -115,6 +126,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					const errorDetail = response.data.entity.errors;
 					setErrorLogMessage(errorDetail);
 					setErrorRecordCount(response.data.entity.errorRecordCount);
+					setCurrentUsersErrorCount(response.data.entity.errorRecordCount);
 					setUserListOptions([]);
 				}
 
@@ -128,7 +140,9 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							uniqueSelectedUsers.push({ ...item });
 						}
 					});
-					setSelectedUsersOptions([...uniqueSelectedUsers, ...selectedUsersOptions]);
+					const allUsers = [...uniqueSelectedUsers, ...selectedUsersOptions];
+					setCurrentUsersAddedCount(allUsers?.length - selectedUsersOptions?.length > 0 ? allUsers?.length : 0);
+					setSelectedUsersOptions(allUsers);
 					setGoalCycleAssignedUserError({
 						error: '',
 						helperText: '',
@@ -212,6 +226,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 			setSelectedEndDate(null);
 		}
 		if (type === 3) {
+			setCurrentUsersRemovedCount(selectedUsersOptions?.length - goalCycleData?.assignedUsersHistory?.length);
 			setSelectedUsersOptions(goalCycleData?.assignedUsersHistory || []);
 		}
 	};
@@ -395,22 +410,28 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					{errorLogMessage && errorLogMessage.length > 0 && (
 						<Box className='upload-error-result'>
 							<Box className='upload-error-mssg'>
-								<Tooltip
-									placement='top'
-									open={true}
-									arrow
-									classes={{ popper: 'assign-user-error-tooltip' }}
-									title={
-										<Box className='tooltip-text'>
-											<HayHandIcon />
-											<Typography dangerouslySetInnerHTML={{ __html: t('assignedUsersErrorText') }}></Typography>
-										</Box>
-									}
-								>
-									<span>
-										<AlertInfoIcon />
-									</span>
-								</Tooltip>
+								{currentUsersErrorCount && (
+									<Tooltip
+										placement='top'
+										open={true}
+										arrow
+										classes={{ popper: 'assign-user-error-tooltip' }}
+										title={
+											<Box className='tooltip-text'>
+												<HayHandIcon />
+												<Typography
+													dangerouslySetInnerHTML={{
+														__html: t('assignedUsersErrorText', { userCount: currentUsersErrorCount }),
+													}}
+												></Typography>
+											</Box>
+										}
+									>
+										<span>
+											<AlertInfoIcon />
+										</span>
+									</Tooltip>
+								)}
 								<Typography variant='h6' className='text-upper-case'>
 									{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
 								</Typography>
@@ -433,6 +454,10 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 						goalCycleData={goalCycleData}
 						loader={loader}
 						setGoalCycleData={setGoalCycleData}
+						currentUsersAddedCount={currentUsersAddedCount}
+						setCurrentUsersAddedCount={setCurrentUsersAddedCount}
+						currentUsersRemovedCount={currentUsersRemovedCount}
+						setCurrentUsersRemovedCount={setCurrentUsersRemovedCount}
 					/>
 				</Box>
 			</Box>
