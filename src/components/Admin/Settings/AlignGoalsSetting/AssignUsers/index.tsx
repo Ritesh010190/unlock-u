@@ -410,7 +410,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					{errorLogMessage && errorLogMessage.length > 0 && (
 						<Box className='upload-error-result'>
 							<Box className='upload-error-mssg'>
-								{currentUsersErrorCount && (
+								{currentUsersErrorCount > 0 ? (
 									<Tooltip
 										placement='top'
 										open={true}
@@ -431,6 +431,10 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 											<AlertInfoIcon />
 										</span>
 									</Tooltip>
+								) : (
+									<span>
+										<AlertInfoIcon />
+									</span>
 								)}
 								<Typography variant='h6' className='text-upper-case'>
 									{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
