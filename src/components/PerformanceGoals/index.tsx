@@ -81,12 +81,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const saveUserGoalClick = async (isDraft = false) => {
 		try {
 			let postGoalData: any[] = [];
+			let formError : boolean = false
+
 			let goalCopy = { ...performanceGoalsList };
 			goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
 				catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
 					if (goalData.isMandatory && goalData.description === '') {
+
 						setDescripError(true);
 						goalData.isError = true;
+						formError = true
 					}
 					postGoalData.push({
 						performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
@@ -108,7 +112,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				status: isDraft ? 1 : 2,
 				performanceGoalSetDetailRequest: postGoalData,
 			};
-			if (!descripError) {
+			if (!formError) {
 				const response: any = await dispatch(saveUserGoalApi(requestParams));
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					setPerformanceGoalsList(response?.data.entity);
@@ -279,7 +283,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 								className={'btn-primary'}
 								id='pip_create_submit_form'
 								text={t('submit')}
-								handleClick={saveUserGoalClick}
+								handleClick={() => {
+									saveUserGoalClick(false);
+								}}
 							/>
 						</Box>
 					</Box>
