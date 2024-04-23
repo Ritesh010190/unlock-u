@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NoRecord } from '../NoRecord';
+import { CfrNoRecord } from '../CfrNoRecord';
 import ConversationImg from '../../../../images/no-found-conversation.svg';
 import {
 	Avatar,
@@ -186,6 +186,8 @@ export const Conversations: React.FC<any> = (props) => {
 			sourceId = okr.source ? okr.source : okr.goalObjectiveId;
 		} else if (type === 2) {
 			sourceId = kr.source ? kr.source : kr.goalKeyId;
+		} else if (type === 3) {
+			sourceId = kr.source ? kr.source : kr.goalKeyId;
 		}
 		return sourceId;
 	};
@@ -196,6 +198,8 @@ export const Conversations: React.FC<any> = (props) => {
 		if (type === 1) {
 			data = `goalTypeId=1&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		} else if (type === 2) {
+			data = `goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
+		} else if (type === 3) {
 			data = `goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		}
 		props.getConversation(data);
@@ -235,6 +239,9 @@ export const Conversations: React.FC<any> = (props) => {
 			type: 1,
 			goalSourceId: getSourceId(),
 		};
+		if (type === 3) {
+			//payLoad.id = 456;
+		}
 		if (editedConversation.conversationId) {
 			payLoad = {
 				description: content,
@@ -880,7 +887,7 @@ export const Conversations: React.FC<any> = (props) => {
 								)}
 							</>
 						) : (
-							<NoRecord
+							<CfrNoRecord
 								{...props}
 								noRecordHead={t('noConversationHead')}
 								noRecordMsg={t('noConversationMsg')}

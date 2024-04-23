@@ -320,13 +320,13 @@ export const UploadDocuments = (props: any) => {
 											<Box className='attachment-action'>
 												<OKRButton
 													icon={<DownloadIcon />}
-													title={t('Download')}
+													title={t('download')}
 													handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
 													className='btn'
 												/>
 												<OKRButton
 													icon={<DeleteIcon />}
-													title={t('Delete')}
+													title={t('delete')}
 													handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
 													className='btn'
 												/>

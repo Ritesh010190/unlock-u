@@ -98,7 +98,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 						/>
 					)}
 					<Typography className='sort-obj-title' variant='h2'>
-						{t('OkrLevel')}
+						{t('OkrLabel')}
 					</Typography>
 				</Box>
 			</Box>

@@ -332,6 +332,7 @@
 			@include justify-content(space-between);
 			border-bottom: 1.4px solid $color-border-tile;
 			.upload-error-mssg {
+				@include flex;
 				svg {
 					width: 14px;
 					height: 14px;
@@ -387,6 +388,9 @@
 		@include justify-content(space-between);
 		@include align-items(center);
 		margin-bottom: 20px;
+		.assigned-user-title {
+			@include flex;
+		}
 	}
 	.assigned-users-listing {
 		.okr-list-panel-head,
@@ -441,6 +445,21 @@
 			width: 365px;
 			height: 60px;
 			resize: none;
+		}
+	}
+}
+.assign-user-error-tooltip {
+	.MuiTooltip-tooltip {
+		margin: 7px 0 !important;
+		max-width: 200px !important;
+		.tooltip-text {
+			@include flex;
+			svg {
+				margin-right: 5px;
+				min-width: 16px;
+				width: 16px;
+				height: 16px;
+			}
 		}
 	}
 }

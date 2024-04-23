@@ -59,6 +59,8 @@ import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
 import '../../../styles/pages/okr-listing/okr-listing.scss';
+import { PerformanceGoals } from '../../PerformanceGoals';
+import { PerformanceTeamGoals } from '../../PerformanceGoals/PerformanceTeamGoals';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2577,7 +2579,6 @@ export const OkrListing: React.FC<any> = (props) => {
 									<OrganisationChart {...props} isOrgDashboard={true} />
 								</Box>
 							</OkrTabPanel>
-
 							<OkrTabPanel value={tabValue} index={5}>
 								<Box className='pad-container'>
 									{/* <AlignmentMap
@@ -2588,6 +2589,16 @@ export const OkrListing: React.FC<any> = (props) => {
 										{...props}
 									/> */}
 									<AlignmentRoot tabMainValue={tabValue} />
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={6}>
+								<Box className='pad-container'>
+									<PerformanceGoals {...props} setLoader={setLoader} />
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={7}>
+								<Box className='pad-container'>
+									<PerformanceTeamGoals {...props} setLoader={setLoader} />
 								</Box>
 							</OkrTabPanel>
 						</>
