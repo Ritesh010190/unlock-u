@@ -251,38 +251,37 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 							<Box className='title-head'>
 								<Box>
 									<Box className='assigned-user-title'>
-										<Tooltip
-											placement='bottom-start'
-											open={true}
-											arrow
-											classes={{ popper: 'assign-user-error-tooltip' }}
-											title={
-												<Box className='tooltip-text'>
-													<LikeThumbIcon />
-													<Typography
-														dangerouslySetInnerHTML={{
-															__html: t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
-														}}
-													></Typography>
-												</Box>
-											}
-										>
-											<Box>
-												<Typography variant='h6' className='text-upper-case'>
-													{t('addedUsers')}
-												</Typography>
-												{currentUsersAddedCount && currentUsersAddedCount > 0 ? (
-													<Typography variant='h6'>
-														({selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+										{currentUsersAddedCount && currentUsersAddedCount > 0 ? (
+											<Tooltip
+												placement='bottom-start'
+												open={true}
+												arrow
+												classes={{ popper: 'assign-user-error-tooltip' }}
+												title={
+													<Box className='tooltip-text'>
+														<LikeThumbIcon />
+														<Typography
+															dangerouslySetInnerHTML={{
+																__html: t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
+															}}
+														></Typography>
+													</Box>
+												}
+											>
+												<Box>
+													<Typography variant='h6' className='text-upper-case'>
+														{t('addedUsers')} (
+														{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
 													</Typography>
-												) : (
-													<></>
-												)}
-											</Box>
-										</Tooltip>
+												</Box>
+											</Tooltip>
+										) : (
+											<></>
+										)}
+
 										{currentUsersRemovedCount && currentUsersRemovedCount > 0 ? (
 											<Tooltip
-												placement='top-start'
+												placement='bottom-start'
 												open={true}
 												arrow
 												classes={{ popper: 'assign-user-error-tooltip' }}
@@ -297,17 +296,23 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 													</Box>
 												}
 											>
-												<Typography variant='h6'>
-													({selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
-												</Typography>
+												<Box>
+													<Typography variant='h6' className='text-upper-case'>
+														{t('addedUsers')} (
+														{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+													</Typography>
+												</Box>
 											</Tooltip>
 										) : (
 											<></>
 										)}
 										{currentUsersAddedCount === 0 && currentUsersRemovedCount === 0 && (
-											<Typography variant='h6'>
-												({selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
-											</Typography>
+											<Box>
+												<Typography variant='h6' className='text-upper-case'>
+													{t('addedUsers')} (
+													{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+												</Typography>
+											</Box>
 										)}
 									</Box>
 									<Typography variant='h6'>{t('addedUsersNotes')}</Typography>
