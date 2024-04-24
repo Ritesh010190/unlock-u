@@ -10,7 +10,7 @@ import { globalSearchAPIWithTeam, searchEmployee } from '../../../../action/sear
 import { getUserById, updatePage } from '../../../../action/common';
 import AlertDialog from '../../../Common/Dialog';
 import { useSnackbar } from 'notistack';
-import { deleteSoVisibilityUser } from '../../../../action/strategicObjective';
+import { RemoveAdminLGSettings } from "../../../../action/letterGeneration";
 import { Enums } from '../../../../config/enums';
 import { getFullName, getUserName } from '../../../../config/utils';
 
@@ -25,6 +25,7 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 		setLoader,
 		isEdited,
 		setIsEdited,
+		setSelectedUser,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -77,7 +78,7 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 			localArrList.selectedUser &&
 			localArrList.selectedUser.find((item: any) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
-			const allUser = [...localArrList.selectedUser, { ...selected[0], newRecord: true, soUserSettingId: 0 }];
+			const allUser = [...localArrList.selectedUser, { ...selected[0], newRecord: true, employeeId: 0 }];
 			const allUserIds = allUser.map((item) => item.employeeId);
 
 			setLocalArrList({
@@ -87,6 +88,8 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 			});
 			setIsEdited(true);
 		}
+		setSelectedUser(selected);
+		console.log(selected);
 	};
 	const removeUser = async (e: any, record: any) => {
 		e.preventDefault();
@@ -105,6 +108,8 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 	};
 	const removeSelectedUser = (record: any) => {
 		const { employeeId, newRecord } = record || {};
+		console.log(employeeId);
+		console.log(newRecord);
 		if (newRecord) {
 			const user1 = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 			const userIds1 = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
@@ -144,18 +149,22 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps && modalProps?.details) {
-				const { soUserSettingId } = modalProps?.details;
-				if (soUserSettingId) {
+				const { employeeId } = modalProps?.details;
+				console.log(modalProps);
+				if (employeeId) {
 					setModalProps({ open: false, message: '', details: '' });
 					setLoader(true);
-					const requestPayload = [soUserSettingId];
-					const response: any = await dispatch(deleteSoVisibilityUser(requestPayload));
+					const requestPayload = {
+						settingType: 0,
+						employeeIds: [employeeId]               
+					};
+					const response: any = await dispatch(RemoveAdminLGSettings(requestPayload));
 
 					if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 						const { messageList } = response.data;
 						const keys = Object.keys(messageList);
 						const messages = keys.map((item) => messageList[item]);
-						enqueueSnackbar(messages || 'Employee deleted from strategic objective visibility setting', {
+						enqueueSnackbar(messages || 'Employee deleted from Letter Generation.', {
 							variant: 'success',
 							autoHideDuration: 3000,
 						});
@@ -166,7 +175,7 @@ export const SoManageUser: React.FC<any> = (props: any) => {
 						const keys = messageList ? Object.keys(messageList) : [];
 						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 						enqueueSnackbar(
-							messages || 'Error occurred while deleting included employee from strategic objective visibility setting',
+							messages || 'Error occurred while deleting included employee from Letter Generation.',
 							{
 								variant: 'error',
 								autoHideDuration: 3000,

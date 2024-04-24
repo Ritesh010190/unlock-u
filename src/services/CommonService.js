@@ -34,7 +34,8 @@ import {
 	GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS,
 	PREVIEW_LETTER,
 	DELETE_LETTER_INFORMATION,
-	SEND_LETTER_EMAIL
+	SEND_LETTER_EMAIL,
+	VALIDATE_LETTER
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -94,7 +95,7 @@ export const getPreviewLetterAPI = (data) => getRequest(`${PREVIEW_LETTER}?lette
 export const getUploadedLetterInformationByParametersAPI = (data) => getRequest(`${GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS}?templateId=${data.templateId}&year=${data.year}`, data);
 export const deleteLetterInformationAPI = (data) => postRequest(`${DELETE_LETTER_INFORMATION}`, data);
 export const sendLetterEmailAPI = (data) => postRequest(`${SEND_LETTER_EMAIL}`, data);
-
+export const validateLetterAPI = (data) => postRequest(`${VALIDATE_LETTER}`, data);
 
 /**
  * User Performance Snapshot API call

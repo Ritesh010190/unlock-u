@@ -22,6 +22,7 @@ import {
 	versionDetails,
 	UnlockUServer,
 	TemplateController,
+	LGAdmin,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -526,18 +527,24 @@ export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/S
 /*
  * User Letter Gen API Endpoints
  */
+
+export const LG_CREATE_PERMISSION = `${UserManagement}/LG/LgCreatePermission`;
+export const LG_REMOVE_PERMISSION = `${UserManagement}/LG/LgRemovePermission`;
+//setings spelling is wrong in api
+export const LG_PERMISSION_SETTINGS = `${UserManagement}/LG/LgPermissionSetings`;
+
 export const GET_TEMPLATE_LIST = `${TemplateController}/TemplateController/GetTemplateList`;
-//TEMPLATE spelling is wrong in api
-export const GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GetTemplateColumnListByTemplateId`;
 export const ADD_COLUMN_IN_TEMPLATE = `${TemplateController}/TemplateController/AddTemplateColumn`;
-export const ADD_NEW_TEMPLATE = `${TemplateController}/TemplateController/ADD_NEW_TEMPLATE`;
+export const GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GetTemplateColumnListByTemplateId`;
 export const GENERATE_SAMPLE_TEMPLATE_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GenerateSampleTemplateByTemplateId`;
+export const ADD_NEW_TEMPLATE = `${TemplateController}/TemplateController/ADD_NEW_TEMPLATE`;
 export const UPLOAD_TEMPLATE_DATA = `${TemplateController}/TemplateController/UploadTemplateData`;
-export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenerateLetter`;
-export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewLetter`;
 export const GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS = `${TemplateController}/TemplateController/GetUploadedLetterInformationByParameters`;
 export const DELETE_LETTER_INFORMATION = `${TemplateController}/TemplateController/DeleteLetterInformation`;
 export const SEND_LETTER_EMAIL = `${TemplateController}/TemplateController/SendLetterEmail`;
+export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenerateLetter`;
+export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewLetter`;
+export const VALIDATE_LETTER = `${TemplateController}/TemplateController/validateLetter`;
 
 /*
  * User Snapshot API Endpoints

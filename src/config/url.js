@@ -26,6 +26,7 @@ export const UnlockUServer = `${BaseUnlockU}`;
 
 //Template Controller Letter
 export const TemplateController = `${BaseUrl}/letter${apiEndpointSuffix}`;
+export const LGAdmin = `${BaseUrl}/LG${apiEndpointSuffix}`;
 
 /** okr management  */
 export const OkrManagement = `${BaseUrl}/okr${apiEndpointSuffix}/api`;

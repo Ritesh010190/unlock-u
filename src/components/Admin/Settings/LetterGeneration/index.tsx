@@ -1,20 +1,12 @@
 import React, { FC, useState, useEffect } from 'react';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
-import { Box, FormControlLabel, Switch, Typography, Tooltip, Avatar } from '@material-ui/core';
-import { AddIconSvg, AutoRollUp, ManualUpdate, UserCirclePlaceholderIcon } from '../../../../config/svg/CommonSvg';
+import { Box, FormControlLabel, Switch, Typography} from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { NoUnitsIcon, TeamIcon } from '../../../../config/svg/MyGoalSvg';
 import { UserIcon } from '../../../../config/svg/CommonSvgIcon';
-import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../../Common/Loader';
-import { getUserName } from '../../../../config/utils';
-import {
-    CreateUpdateAdminSOSettings,
-    getAdminSOSettings,
-    getAllSoPermission,
-} from '../../../../action/strategicObjective';
+import { CreateUpdateAdminLGSettings, GetAdminLGSettings } from "../../../../action/letterGeneration";
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
@@ -30,12 +22,9 @@ export const LetterGeneration: FC<any> = (props: any) => {
         raisedForId: [],
     };
 
-    const [initialSoSettings, setInitialSoSettings] = useState<any>(null);
-    const [initialDefaultSoSettings, setInitialDefaultSoSettings] = useState<any>(null);
+    const [initialLGSettings, setInitialLGSettings] = useState<any>(null);
+    const [initialDefaultLGSettings, setInitialDefaultLGSettings] = useState<any>(null);
     const [loader, setLoader] = useState<boolean>(false);
-    // const [customStyle, setCustomStyle] = useState<Boolean>(false);
-    // const [addCreatorAnchorEl, setAddCreatorAnchorEl] = useState<HTMLElement | null>(null);
-    // const [addCreatorOpen, setAddCreatorOpen] = useState<boolean>(false);
     const [selectedUser, setSelectedUser] = useState<any>(null);
     const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '', selectedUserDetails: null });
     const [includedUseList, setIncludedUseList] = useState<any>(staticData);
@@ -48,7 +37,6 @@ export const LetterGeneration: FC<any> = (props: any) => {
         selectedUserDetails: null,
     });
     const [includedProgressUseList, setIncludedProgressUseList] = useState<any>(staticData);
-    // const [localArrProgressList, setLocalArrProgressArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
     const [showDialog, setShowDialog] = useState<any>({
         open: false,
         message: '',
@@ -58,50 +46,39 @@ export const LetterGeneration: FC<any> = (props: any) => {
     });
 
     useEffect(() => {
-        getSoBaseSettings();
+        getLGBaseSettings();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {
-        if (initialSoSettings?.soVisibilityTypeId === Enums.THREE) {
+        if (initialLGSettings) {
             setIncludedProgressUseList(includedUseList);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [includedUseList]);
 
-    const getSoBaseSettings = async () => {
+    const getLGBaseSettings = async () => {
         try {
             setLoader(true);
-            const response: any = await dispatch(getAdminSOSettings());
+            const response: any = await dispatch(GetAdminLGSettings());
 
             if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
-                const { entity } = response?.data || {};
+                const { entityList } = response?.data || {};
                 const {
                     firstName,
                     lastName,
                     fullName,
                     emailId,
                     imagePath,
-                    soCreatorEmployeeId,
-                    soVisibilityTypeId,
-                    soVisibilityUsers,
-                    progressVisibilityTypeId,
-                    progressVisibilityUsers,
-                } = entity || {};
-                const selectedUserDetails = soVisibilityTypeId === Enums.THREE ? soVisibilityUsers : [];
+                    employeeId,
+                    lgSettingId,
+                    settingType,
+                    designation,
+                } = entityList || {};
+                const selectedUserDetails: any = [];
                 const selectedProgressVisibilityUsers =
-                    progressVisibilityTypeId === Enums.THREE
-                        ? progressVisibilityUsers && progressVisibilityUsers.length
-                            ? progressVisibilityUsers.map((item: any) => {
-                                if (!item?.designation) {
-                                    item.designation = '';
-                                }
-                                return item;
-                            })
-                            : []
-                        : [];
-                setInitialSoSettings(entity || null);
-                setInitialDefaultSoSettings(entity || null);
+                    setInitialLGSettings(entityList || null);
+                setInitialDefaultLGSettings(entityList || null);
                 setSelectedUser([
                     {
                         firstName: firstName || '',
@@ -109,16 +86,15 @@ export const LetterGeneration: FC<any> = (props: any) => {
                         fullName: fullName || '',
                         emailId: emailId || '',
                         imagePath: imagePath || '',
-                        employeeId: soCreatorEmployeeId || 0,
+                        employeeId: employeeId || 0,
+                        lgSettingId: lgSettingId || 0,
+                        settingType: settingType || 0,
+                        designation: designation || '',
                     },
                 ]);
                 setIncludedUseList({
-                    selectedUser: [...selectedUserDetails],
-                    raisedForId: [...selectedUserDetails.map((item: any) => item.employeeId)],
-                });
-                setIncludedProgressUseList({
-                    selectedUser: [...selectedProgressVisibilityUsers],
-                    raisedForId: [...selectedProgressVisibilityUsers.map((item: any) => item.employeeId)],
+                    selectedUser: [...entityList],
+                    raisedForId: [...entityList.map((item: any) => item.employeeId)],
                 });
             } else {
                 const { messageList } = response?.data || {};
@@ -135,43 +111,10 @@ export const LetterGeneration: FC<any> = (props: any) => {
             setLoader(false);
         }
     };
-    // const handleAddCreatorClick = (event: any) => {
-    // 	setAddCreatorAnchorEl(addCreatorAnchorEl ? null : event.currentTarget);
-    // 	setAddCreatorOpen(true);
-    // };
-
-    // const onSelectedUser = async (selected: any) => {
-    // 	if (Boolean(selected) && selected.length) {
-    // 		const selectedUserDetails = selected[0];
-    // 		const contributors: any = selectedUser && selectedUser.length ? selectedUser : [];
-    // 		const isExist =
-    // 			contributors && contributors.length
-    // 				? contributors.find((item: any) => item.employeeId === selectedUser.employeeId)
-    // 				: null;
-    // 		if (!isExist) {
-    // 			setSelectedUser([{ ...selectedUserDetails }]);
-    // 		}
-    // 		setAddCreatorOpen(false);
-    // 		setAddCreatorAnchorEl(null);
-    // 		setCustomStyle(false);
-    // 	}
-    // };
-    // const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
-    // 	if (input === '') {
-    // 		setCustomStyle(false);
-    // 	} else {
-    // 		setCustomStyle(true);
-    // 	}
-    // };
     const updateInitialSetting = (keyName: string, value: any) => {
-        let updatedInitialSoSettings = { ...initialSoSettings };
-        updatedInitialSoSettings = { ...updatedInitialSoSettings, [keyName]: value };
-        if (keyName === 'soVisibilityTypeId' && value === Enums.THREE) {
-            updatedInitialSoSettings = { ...updatedInitialSoSettings, progressVisibilityTypeId: Enums.THREE };
-        } else if (keyName === 'soVisibilityTypeId' && value === Enums.ONE) {
-            updatedInitialSoSettings = { ...updatedInitialSoSettings, progressVisibilityTypeId: Enums.ONE };
-        }
-        setInitialSoSettings(updatedInitialSoSettings);
+        let updatedInitialLGSettings = { ...initialLGSettings };
+        updatedInitialLGSettings = { ...updatedInitialLGSettings, [keyName]: value };
+        setInitialLGSettings(updatedInitialLGSettings);
     };
     const handleChangeSoVisibility = (event: any, keyName: string, value: any) => {
         updateInitialSetting(keyName, value);
@@ -181,19 +124,9 @@ export const LetterGeneration: FC<any> = (props: any) => {
             updateInitialSetting(keyName, value);
         }
     };
-    // const handleChangeSoProgressForUser = (event: any, keyName: string, value: number) => {
-    // 	if (keyName) {
-    // 		updateInitialSetting(keyName, value);
-    // 	}
-    // };
-    // const handleChangeSoVisibilityProgressForUser = (event: any, keyName: string, value: number) => {
-    // 	if (keyName) {
-    // 		updateInitialSetting(keyName, value);
-    // 	}
-    // };
     const handleResetSoSettingsForUser = (event: any) => {
-        const { firstName, lastName, fullName, emailId, imagePath, soCreatorEmployeeId } = initialDefaultSoSettings || {};
-        setInitialSoSettings({ ...initialDefaultSoSettings });
+        const { firstName, lastName, fullName, emailId, imagePath, employeeId } = initialDefaultLGSettings || {};
+        setInitialLGSettings({ ...initialDefaultLGSettings });
         setSelectedUser([
             {
                 firstName: firstName || '',
@@ -201,55 +134,33 @@ export const LetterGeneration: FC<any> = (props: any) => {
                 fullName: fullName || '',
                 emailId: emailId || '',
                 imagePath: imagePath || '',
-                employeeId: soCreatorEmployeeId || 0,
+                employeeId: employeeId || 0,
             },
         ]);
     };
     const handleSaveSoSettingsForUser = async (event: any) => {
         try {
             setLoader(true);
-            const soVisibilityUsersList =
-                includedUseList && includedUseList?.raisedForId && includedUseList?.raisedForId.length
-                    ? [...includedUseList?.raisedForId]
-                    : [];
-            const soProgressVisibilityUsersList =
-                includedProgressUseList && includedProgressUseList?.raisedForId && includedProgressUseList?.raisedForId.length
-                    ? [...includedProgressUseList?.raisedForId]
-                    : [];
             const requestPayload = {
-                isSofeature: initialSoSettings?.isSofeature || false,
-                soCreatorEmployeeId:
-                    selectedUser && selectedUser.length ? selectedUser[0]?.employeeId : initialSoSettings?.soCreatorEmployeeId,
-                progressVisibilityTypeId: initialSoSettings?.progressVisibilityTypeId || Enums.TWO,
-                progressVisibilityUsers:
-                    initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? soProgressVisibilityUsersList : [],
-                notesVisibilityTypeId: initialSoSettings?.notesVisibilityTypeId || Enums.ONE,
-                notesVisibilityUsers:
-                    initialSoSettings?.notesVisibilityUsers && initialSoSettings?.notesVisibilityUsers?.length
-                        ? [...initialSoSettings?.notesVisibilityUsers.map((item: any) => item.employeeId)]
-                        : [],
-                soVisibilityTypeId: initialSoSettings?.soVisibilityTypeId || Enums.TWO,
-                soVisibilityUsers: initialSoSettings?.soVisibilityTypeId === Enums.THREE ? soVisibilityUsersList : [],
-                calculationTechniqueTypeId: initialSoSettings?.calculationTechniqueTypeId,
+                settingType: 0,
+                employeeIds: selectedUser && selectedUser.length ? selectedUser.map((user: any) => user.employeeId) : [initialLGSettings?.employeeId]                
             };
-            const response: any = await dispatch(CreateUpdateAdminSOSettings(requestPayload));
+            const response: any = await dispatch(CreateUpdateAdminLGSettings(requestPayload));
 
             if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
                 const { messageList } = response?.data || {};
                 const keys = messageList ? Object.keys(messageList) : [];
                 const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-                enqueueSnackbar(messages || `Strategic Objectives permission updated successfully.`, {
+                enqueueSnackbar(messages || `Letter Generation permission updated successfully.`, {
                     variant: 'success',
                     autoHideDuration: 3000,
                 });
-
-                getSoBaseSettings();
-                dispatch(getAllSoPermission());
+                getLGBaseSettings();
             } else {
                 const { messageList } = response?.data || {};
                 const keys = messageList ? Object.keys(messageList) : [];
                 const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-                enqueueSnackbar(messages || `Error occurred while updating strategic objective settings.`, {
+                enqueueSnackbar(messages || `Error occurred while updating Letter Generation.`, {
                     variant: 'error',
                     autoHideDuration: 3000,
                 });
@@ -260,61 +171,11 @@ export const LetterGeneration: FC<any> = (props: any) => {
             setLoader(false);
         }
     };
-    // const handleAddProgressUserClick = () => {
-    // 	const selectedUserDetails =
-    // 		initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
-    // 	setOpenProgressUserDrawer({ open: true, type: 'progressVisibilitySpecificUsers', selectedUserDetails });
-    // };
     const handleAddUserClick = (event: any) => {
         const selectedUserDetails =
-            initialSoSettings?.soVisibilityTypeId === Enums.THREE ? initialSoSettings?.soVisibilityUsers : [];
+            initialLGSettings?.soVisibilityTypeId === Enums.THREE ? initialLGSettings?.soVisibilityUsers : [];
         setOpenUserDrawer({ open: true, type: 'SoVisibilitySpecificUsers', selectedUserDetails });
     };
-    // const handleProgressDrawerClose = (event: any, type: string) => {
-    // 	if (type === 'include') {
-    // 		let updatedData = {
-    // 			raisedForId: [...includedProgressUseList?.raisedForId, ...localArrProgressList?.raisedForId],
-    // 			selectedUser: [...includedProgressUseList?.selectedUser, ...localArrProgressList?.selectedUser],
-    // 		};
-    // 		const uniqueValue =
-    // 			updatedData?.raisedForId && updatedData?.raisedForId.length
-    // 				? Array.from(new Set([...updatedData.raisedForId]))
-    // 				: [];
-    // 		const finalData: any = [];
-    // 		uniqueValue &&
-    // 			uniqueValue.length &&
-    // 			uniqueValue.forEach((item: any) => {
-    // 				const data =
-    // 					updatedData.selectedUser && updatedData.selectedUser.length
-    // 						? updatedData.selectedUser.find((rec: any) => rec?.employeeId === item)
-    // 						: null;
-    // 				if (data) {
-    // 					finalData.push({ ...data });
-    // 				}
-    // 			});
-    // 		updatedData = {
-    // 			raisedForId: [...uniqueValue],
-    // 			selectedUser: [...finalData],
-    // 		};
-    // 		setIncludedProgressUseList(updatedData);
-    // 		setOpenProgressUserDrawer({ open: false, type: '', selectedUserDetails: null });
-    // 		setIsProgressUsersEdited(false);
-    // 	} else if (type === 'cancel') {
-    // 		if (isProgressUsersEdited && openProgressUserDrawer?.type !== 'viewProgressVisibilitySpecificUsers') {
-    // 			setShowDialog({
-    // 				open: true,
-    // 				type: 'ProgressVisibility',
-    // 				message: t('taskUnsavedChanges'),
-    // 				isCancel: false,
-    // 				tagData: null,
-    // 			});
-    // 		} else {
-    // 			setIncludedProgressUseList(includedProgressUseList);
-    // 			setOpenProgressUserDrawer({ open: false, type: '', selectedUserDetails: null });
-    // 			setIsProgressUsersEdited(false);
-    // 		}
-    // 	}
-    // };
     const handleDrawerClose = (event: any, type: string) => {
         if (type === 'include') {
             let updatedData = {
@@ -340,7 +201,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
             updatedData = {
                 raisedForId: [...uniqueValue],
                 selectedUser: [...finalData],
-            };
+            };     
             setIncludedUseList(updatedData);
             setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
             setIsSoUsersEdited(false);
@@ -360,23 +221,11 @@ export const LetterGeneration: FC<any> = (props: any) => {
             }
         }
     };
-    // const handleProgressUserAvatarClick = (event: any) => {
-    // 	const selectedUserDetails =
-    // 		initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? initialSoSettings?.progressVisibilityUsers : [];
-    // 	setOpenProgressUserDrawer({ open: true, type: 'progressVisibilitySpecificUsers', selectedUserDetails });
-    // };
     const handleUserAvatarClick = (event: any) => {
         const selectedUserDetails =
-            initialSoSettings?.soVisibilityTypeId === Enums.THREE ? initialSoSettings?.soVisibilityUsers : [];
+            initialLGSettings?.soVisibilityTypeId === Enums.THREE ? initialLGSettings?.soVisibilityUsers : [];
         setOpenUserDrawer({ open: true, type: 'SoVisibilitySpecificUsers', selectedUserDetails });
     };
-    // const handleSOProgressCheckDisabled = () => {
-    // 	if (!initialSoSettings?.isSofeature) {
-    // 		return true;
-    // 	} else {
-    // 		return initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO;
-    // 	}
-    // };
     const handleCloseModal = (e: any, type: number) => {
         if (type === 1) {
             if (showDialog && showDialog?.type === 'SoVisibility') {
@@ -429,7 +278,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                 control={
                                     <Switch
                                         name='isSofeature'
-                                        checked={initialSoSettings?.isSofeature || false}
+                                        checked={initialLGSettings?.isSofeature || false}
                                         onChange={(event) => handleChangeSoVisibility(event, 'isSofeature', event?.target?.checked)}
                                     />
                                 }
@@ -444,16 +293,16 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                     {t('visibiltyLGSettingLabel')}
                                 </Typography>
                                 <Box className='setting-box-list'>
-                                    
+
                                     <OKRButton
-                                        className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
+                                        className={`setting-box ${initialLGSettings?.soVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
                                         icon={<UserIcon />}
                                         text={'Specific Users'}
-                                        disabled={!initialSoSettings?.isSofeature}
+                                        disabled={!initialLGSettings?.isSofeature}
                                         handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 3)}
                                     />
                                 </Box>
-                                {initialSoSettings?.soVisibilityTypeId === Enums.THREE ? (
+                                {initialLGSettings ? (
                                     <UserAvatarGroup
                                         {...props}
                                         assignedUserDetails={
@@ -470,7 +319,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                         isOnHoverVisible={false}
                                         isUserAvatarClick={true}
                                         handleUserAvatarClick={handleUserAvatarClick}
-                                        isDisabled={!initialSoSettings?.isSofeature}
+                                        isDisabled={!initialLGSettings?.isSofeature}
                                     />
                                 ) : (
                                     <></>
@@ -488,7 +337,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                                 {openUserDrawer?.type === 'SoVisibilitySpecificUsers' ||
                                                     openUserDrawer?.type === 'viewSoVisibilitySpecificUsers' ? (
                                                     <SoAddUserDrawer
-                                                        settingType={'soVisibility'}
+                                                        settingType={1}
                                                         type={openUserDrawer?.type || ''}
                                                         selectedUserDetails={openUserDrawer?.selectedUserDetails}
                                                         includedUseList={includedUseList}
@@ -499,6 +348,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                                         isEdited={isSoUsersEdited}
                                                         setIsEdited={setIsSoUsersEdited}
                                                         isSoVisibilitySpecificUserSelected={true}
+                                                        setSelectedUser={setSelectedUser}
                                                     />
                                                 ) : (
                                                     <></>

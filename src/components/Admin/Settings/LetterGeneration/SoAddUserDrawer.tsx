@@ -29,7 +29,7 @@ export const SoAddUserDrawer: React.FC<any> = (props: any) => {
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{tabSelected === 0 && (
 						<Box className='exclude-mng-user'>
-							{settingType === 'soVisibility' ? <SoManageUser {...props} /> : <></>}
+							{settingType === 1 ? <SoManageUser {...props} /> : <></>}
 							{settingType === 'progressVisibility' ? <SoProgressManageUser {...props} /> : <></>}
 						</Box>
 					)}

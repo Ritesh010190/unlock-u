@@ -37,7 +37,8 @@ import {
 	getUploadedLetterInformationByParametersAPI,
 	getPreviewLetterAPI,
 	deleteLetterInformationAPI,
-	sendLetterEmailAPI
+	sendLetterEmailAPI,
+	validateLetterAPI
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -573,6 +574,14 @@ export const sendLetterEmail = (data) => {
 		return sendLetterEmailAPI(data);
 	};
 };
+
+
+export const validateLetter = (data) => {
+	return () => {
+		return validateLetterAPI(data);
+	};
+};
+
 
 /**
  * User Performance Snapshot Actions
