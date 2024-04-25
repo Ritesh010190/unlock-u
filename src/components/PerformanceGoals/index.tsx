@@ -9,7 +9,7 @@ import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
-import { getUserDetails } from '../../config/utils';
+import { getMonthDateYearTime, getUserDetails } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
@@ -193,6 +193,14 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			<Box className='user-goal-section-head'>
 				<Box className='user-goal-section-head-left'>
 					<Typography variant='h2'>{t('goalsLabel')}</Typography>
+					{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+						<Box className='user-goals-setting-duration'>
+							<Typography variant='h6' className='font-weight-normal'>{`${getMonthDateYearTime(
+								performanceGoalsList?.settingDurationStartDate
+							)} to ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+						</Box>
+					)}
+
 					{performanceGoalsList?.statusName && (
 						<Chip
 							className={
