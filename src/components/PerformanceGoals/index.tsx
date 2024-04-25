@@ -30,7 +30,6 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [errorText, setErrorText] = useState<any>('');
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const [descripError, setDescripError] = useState<boolean>(false);
-	const [performanceGoalsDocument, setPerformanceGoalsDocument] = useState<any>({});
 
 	useEffect(() => {
 		if (performanceGoalCycle !== null) {
@@ -79,18 +78,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			}
 		} catch (error) {}
 	};
-	const getGoalDocumentList = async () => {
-		try {
-			let requestParam: any = `moduleId=5&moduleDetailsId=${drUserData.employeeId}`;
-			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
-			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				setPerformanceGoalsDocument(response?.data.entity);
-				setLoader(false);
-			} else {
-				setLoader(false);
-			}
-		} catch (error) {}
-	};
+
 	const handleGoalDetailsChange = (key: string, catIndex: number, goalIndex: number, value: any) => {
 		let goalCopy = { ...performanceGoalsList };
 		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
@@ -102,11 +90,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 
 		setPerformanceGoalsList(goalCopy);
 	};
-	const saveUserGoalClick = async (isDraft = false) => {
+	const saveUserGoalClick = async (isDraft = false, status: number) => {
 		try {
 			let postGoalData: any[] = [];
 			let formError: boolean = false;
-
+			let expandListCopy = [...expandedGoalList];
 			let goalCopy = { ...performanceGoalsList };
 			goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
 				catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
@@ -114,6 +102,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 						setDescripError(true);
 						goalData.isError = true;
 						formError = true;
+						const elementIndex = expandListCopy.indexOf(catData.performanceGoalLinkedFormCategoryId);
+						if (elementIndex === -1) {
+							expandListCopy.push(catData.performanceGoalLinkedFormCategoryId);
+						}
 					}
 					postGoalData.push({
 						performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
@@ -122,6 +114,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					});
 				});
 			});
+			setExpandedGoalList(expandListCopy);
 			setPerformanceGoalsList(goalCopy);
 
 			const requestParams = {
@@ -132,7 +125,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 						? performanceGoalCycle.performanceGoalCycleId
 						: 0,
-				status: isDraft ? 1 : 2,
+				status: isDraft ? 1 : status,
 				performanceGoalSetDetailRequest: postGoalData,
 			};
 			if (!formError || isDraft) {
@@ -248,7 +241,8 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				</Box>
 				<Box className='user-goal-section-head-right'></Box>
 			</Box>
-			{performanceGoalCycle.length === 0 ? (
+			{!performanceGoalsList?.performanceGoalSetListingCategories ||
+			performanceGoalsList?.performanceGoalSetListingCategories?.length === 0 ? (
 				<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
 					<Box textAlign='center' className='pad-container'>
 						<Typography variant='h2'>{t('performanceGoalsNoCycleData1')}</Typography>
@@ -392,22 +386,45 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				<Box className='performance-goals-action'>
 					<Box></Box>
 					<Box>
-						<OKRButton
-							className={'btn-link'}
-							id='pip_create_saveAsDraft_form'
-							text={t('saveDraft')}
-							handleClick={() => {
-								saveUserGoalClick(true);
-							}}
-						/>
-						<OKRButton
-							className={'btn-primary'}
-							id='pip_create_submit_form'
-							text={t('submit')}
-							handleClick={() => {
-								saveUserGoalClick(false);
-							}}
-						/>
+						{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
+							<OKRButton
+								className={'btn-link'}
+								id='pip_create_saveAsDraft_form'
+								text={t('saveDraft')}
+								handleClick={() => {
+									saveUserGoalClick(true,1);
+								}}
+							/>
+						)}
+						{performanceGoalsList?.status === 2 ? (
+							<>
+								<OKRButton
+									className={'btn-primary'}
+									id='pip_create_submit_form'
+									text={t('Reconsider')}
+									handleClick={() => {
+										saveUserGoalClick(false,3);
+									}}
+								/>
+								<OKRButton
+									className={'btn-primary'}
+									id='pip_create_submit_form'
+									text={t('Approved')}
+									handleClick={() => {
+										saveUserGoalClick(false,4);
+									}}
+								/>
+							</>
+						) : (
+							<OKRButton
+								className={'btn-primary'}
+								id='pip_create_submit_form'
+								text={t('submit')}
+								handleClick={() => {
+									saveUserGoalClick(false,2);
+								}}
+							/>
+						)}
 					</Box>
 				</Box>
 			)}

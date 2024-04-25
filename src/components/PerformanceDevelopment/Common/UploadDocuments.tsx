@@ -26,6 +26,7 @@ export const UploadDocuments = (props: any) => {
 		isFormCleared,
 		setIsFormCleared,
 		pipFormType = '',
+		documentList
 	} = props;
 
 	const { t } = useTranslation();
@@ -60,6 +61,13 @@ export const UploadDocuments = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isFormCleared]);
+	useEffect(() => {
+		if (documentList) {
+			setUploadFileData(documentList);
+		
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [documentList]);
 
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
