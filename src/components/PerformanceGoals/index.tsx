@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Chip, Collapse, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, Collapse, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
@@ -13,6 +13,7 @@ import { getUserDetails } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData } = props;
@@ -134,29 +135,71 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		<>
 			<Box className='user-goal-section-head'>
 				<Box className='user-goal-section-head-left'>
-					<Typography variant='h2'>{t('goalsLabel')}</Typography>
-					{performanceGoalsList.statusName && (
+					<Box className='back-to-main'>
+						<Typography variant='body2' onClick={() => props.backClicked(false)}>
+							<Link id='back-btn'>
+								<BackArrow /> {t('back')}
+							</Link>
+						</Typography>
+					</Box>
+					<Box className='user-info v-center'>
+						<Box className='user-img'>
+							<Avatar className='avatar-default'>RS</Avatar>
+						</Box>
+						<Box className='user-info-details'>
+							<Typography variant='h4'>Ritesh Shrivastava</Typography>
+						</Box>
+					</Box>
+					{performanceGoalsList?.statusName && (
 						<Chip
 							className={
-								performanceGoalsList.status === Enums.ZERO
+								performanceGoalsList?.status === Enums.ZERO
 									? 'default-grey-chip'
-									: performanceGoalsList.status === Enums.ONE
+									: performanceGoalsList?.status === Enums.ONE
 									? 'draft-chip'
-									: performanceGoalsList.status === Enums.TWO
+									: performanceGoalsList?.status === Enums.TWO
 									? 'lagging-chip'
-									: performanceGoalsList.status === Enums.THREE
+									: performanceGoalsList?.status === Enums.THREE
 									? 'default-grey-chip'
-									: performanceGoalsList.status === Enums.FOUR
+									: performanceGoalsList?.status === Enums.FOUR
 									? 'on-track-chip'
 									: ''
 							}
-							label={performanceGoalsList.statusName}
+							label={performanceGoalsList?.statusName}
 						/>
 					)}
-					{performanceGoalsList.alterMessage && (
+					<Box className='goals-remaining-days'>
+						<AlertInfoIcon />
+						<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
+					</Box>
+				</Box>
+				<Box className='user-goal-section-head-right'></Box>
+			</Box>
+			<Box className='user-goal-section-head'>
+				<Box className='user-goal-section-head-left'>
+					<Typography variant='h2'>{t('goalsLabel')}</Typography>
+					{performanceGoalsList?.statusName && (
+						<Chip
+							className={
+								performanceGoalsList?.status === Enums.ZERO
+									? 'default-grey-chip'
+									: performanceGoalsList?.status === Enums.ONE
+									? 'draft-chip'
+									: performanceGoalsList?.status === Enums.TWO
+									? 'lagging-chip'
+									: performanceGoalsList?.status === Enums.THREE
+									? 'default-grey-chip'
+									: performanceGoalsList?.status === Enums.FOUR
+									? 'on-track-chip'
+									: ''
+							}
+							label={performanceGoalsList?.statusName}
+						/>
+					)}
+					{performanceGoalsList?.alterMessage && (
 						<Box className='goals-remaining-days'>
 							<AlertInfoIcon />
-							<Typography variant='h6'>{performanceGoalsList.alterMessage}</Typography>
+							<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
 						</Box>
 					)}
 				</Box>
@@ -225,7 +268,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 														</Typography>
 													</Tooltip>
 												</Box>
-												{performanceGoalsList.isEditable ? (
+												{performanceGoalsList?.isEditable ? (
 													<Box className={`user-goal-description ${goalList.isError && 'helperText-bottom'}`}>
 														<CkEditor
 															{...props}
@@ -290,8 +333,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					<></>
 				)}
 			</Box>
-			{performanceGoalsList.isEditable &&
-			 performanceGoalsList?.performanceGoalSetListingCategories?.length > 0 && (
+			{performanceGoalsList?.isEditable && performanceGoalsList?.performanceGoalSetListingCategories?.length > 0 && (
 				<Box className='performance-goals-action'>
 					<Box></Box>
 					<Box>
@@ -321,6 +363,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					categorySettingsOpen={categorySettingsOpen}
 					handleSettingsDrawerClose={handleSettingsDrawerClose}
 					selectTab={currentTab}
+					performanceGoalsList={performanceGoalsList}
 				/>
 			)}
 		</>

@@ -1,25 +1,44 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Avatar, Box, Chip, Grow, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Chip,
+	ClickAwayListener,
+	Grow,
+	ListItemAvatar,
+	ListItemText,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
 import { CategoryColoredIcon, GoalsCycleColoredIcon } from '../../../config/svg/MyGoalSvg';
 import { getPerformanceGoalTeamDetails } from '../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../config/enums';
-import { getUserDetails } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const PerformanceTeamGoals: React.FC<any> = (props) => {
-	const { t } = props;
+	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const userDetail = getUserDetails();
+
 	const [performanceGoalTeamDetails, setPerformanceGoalTeamDetails] = useState<any>({});
+	const [openOtherTeams, setOpenOtherTeams] = useState<boolean>(false);
+	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
+
 	useEffect(() => {
 		getUserPerformanceGoalTeamDetails();
 	}, []);
 
-	const userDetail = getUserDetails();
-
 	const getUserPerformanceGoalTeamDetails = async () => {
 		try {
-			let requestParam: any = `performanceGoalCycleId=12`;
+			let requestParam: any = `performanceGoalCycleId=17`;
 			const response: any = await dispatch(getPerformanceGoalTeamDetails(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalTeamDetails(response?.data.entity);
@@ -29,61 +48,222 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 			}
 		} catch (error) {}
 	};
-	console.log(performanceGoalTeamDetails);
+
+	const handleOpenOtherTeams = (event: any) => {
+		setAnchorElTeam(event.currentTarget);
+		setOpenOtherTeams(true);
+	};
+	const handleCloseOtherTeams = (event: any) => {
+		setAnchorElTeam(null);
+		setOpenOtherTeams(false);
+	};
+
 	return (
 		<Box className='performance-team-goals'>
 			<Box className='user-goal-section-head'>
 				<Box className='user-goal-section-head-left'>
-					<Box className='goals-remaining-days'>
-						<AlertInfoIcon />
-						<Typography variant='h6'>3 days remaining for goal seting</Typography>
-					</Box>
+					{performanceGoalTeamDetails?.alterMessage && (
+						<Box className='goals-remaining-days'>
+							<AlertInfoIcon />
+							<Typography variant='h6'>{performanceGoalTeamDetails?.alterMessage}</Typography>
+						</Box>
+					)}
 				</Box>
 				<Box className='user-goal-section-head-right'></Box>
 			</Box>
 			<Box className='user-goals-section-content'>
 				<Box className='team-goals-card-area'>
-					<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
-						<Box className='team-goals-card'>
-							<Box className='team-goals-card-top'>
-								<Box className='user-info v-center'>
-									<Box className='user-img'>
-										<Avatar className='avatar-default'>RS</Avatar>
-									</Box>
-									<Box className='user-info-details'>
-										<Box className='user-info-label'>
-											<Typography variant='h4' className='font-weight-normal'>{`Ritesh Shrivastava`}</Typography>
+					{performanceGoalTeamDetails?.directReporteeDetails &&
+					performanceGoalTeamDetails?.directReporteeDetails.length ? (
+						performanceGoalTeamDetails?.directReporteeDetails?.map((directReporteeDetail: any) => (
+							<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
+								<Box className='team-goals-card'>
+									<Box className='team-goals-card-top'>
+										<Box className='user-info v-center'>
+											<Box className='user-img'>
+												{directReporteeDetail?.imagePath ? (
+													<Avatar
+														className='avatar-default'
+														alt={`${directReporteeDetail?.firstName} ${directReporteeDetail?.lastName}`}
+														src={directReporteeDetail?.imagePath}
+													/>
+												) : (
+													<Avatar className='avatar-default'>
+														{getUserName({
+															firstName: directReporteeDetail?.firstName,
+															lastName: directReporteeDetail?.lastName,
+															fullName: directReporteeDetail?.fullname,
+														})}
+													</Avatar>
+												)}
+											</Box>
+											<Box className='user-info-details'>
+												<Box className='user-info-label'>
+													<Typography
+														variant='h4'
+														className='font-weight-normal'
+													>{`${directReporteeDetail?.fullName}`}</Typography>
+												</Box>
+											</Box>
+										</Box>
+
+										<Box className='team-goals-status'>
+											<AlertInfoIcon />
+											{directReporteeDetail?.statusName && (
+												<Chip
+													className={
+														directReporteeDetail?.status === Enums.ZERO
+															? 'default-grey-chip'
+															: directReporteeDetail?.status === Enums.ONE
+															? 'draft-chip'
+															: directReporteeDetail?.status === Enums.TWO
+															? 'lagging-chip'
+															: directReporteeDetail?.status === Enums.THREE
+															? 'default-grey-chip'
+															: directReporteeDetail?.status === Enums.FOUR
+															? 'on-track-chip'
+															: ''
+													}
+													label={directReporteeDetail?.statusName}
+												/>
+											)}
 										</Box>
 									</Box>
+									<Box className='team-goals-card-mid'>
+										{directReporteeDetail?.categorieCount && (
+											<Box className='category-count'>
+												<CategoryColoredIcon />
+												<Typography variant='body2' className='text-upper-case'>
+													{`${directReporteeDetail?.categorieCount} ${t('categoriesLabel')}`}
+												</Typography>
+											</Box>
+										)}
+										{directReporteeDetail?.goalCount && (
+											<Box className='goals-count'>
+												<GoalsCycleColoredIcon />
+												<Typography variant='body2' className='text-upper-case'>
+													{`${directReporteeDetail?.goalCount} ${t('goalsLabel')}`}
+												</Typography>
+											</Box>
+										)}
+									</Box>
+									<Box className='team-goals-card-bottom'>
+										{directReporteeDetail?.teamDetails &&
+											directReporteeDetail?.teamDetails.length &&
+											directReporteeDetail?.teamDetails.slice(0, 3).map((teamDetail: any, index: any) => (
+												<Chip
+													style={{
+														backgroundColor: getRandomBackgroundColor(teamDetail?.backGroundColorCode),
+														color: getRandomBackgroundColor(teamDetail?.colorcode),
+													}}
+													className='user-team-chip'
+													id={`user-team-chip-${index}`}
+													avatar={
+														teamDetail?.logoImagePath ? (
+															<Avatar
+																className='avatar-default'
+																alt={teamDetail?.teamName}
+																src={teamDetail?.logoImagePath}
+															/>
+														) : (
+															<Avatar
+																style={{
+																	backgroundColor: getRandomBackgroundColor(teamDetail?.backGroundColorCode),
+																	color: getRandomBackgroundColor(teamDetail?.colorcode),
+																}}
+															>
+																{getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: teamDetail?.teamName,
+																})}
+															</Avatar>
+														)
+													}
+													label={
+														teamDetail?.teamName?.length > 10 ? (
+															<Tooltip title={teamDetail?.teamName} arrow>
+																<span>{teamDetail?.teamName.substring(0, 10)}...</span>
+															</Tooltip>
+														) : (
+															teamDetail?.teamName
+														)
+													}
+												/>
+											))}
+
+										{directReporteeDetail?.teamDetails.length > 2 && (
+											// <Box className='other-user-team-chip'>
+											// 	<Typography variant='body2'>{directReporteeDetail?.teamDetails.length - 3}</Typography>
+											// </Box>
+											<Box
+												className='other-user-team-chip'
+												aria-owns={openOtherTeams ? 'mouse-over-popover' : undefined}
+												aria-haspopup='true'
+												onMouseOver={handleOpenOtherTeams}
+												onMouseLeave={handleCloseOtherTeams}
+											>
+												<Typography variant='body2'>{directReporteeDetail?.teamDetails.length - 3}</Typography>
+												<Popper
+													className='popper-menu-list team-filter-list-menu'
+													transition
+													open={openOtherTeams}
+													anchorEl={anchorElTeam}
+													placement='bottom-start'
+												>
+													<Paper>
+														<ClickAwayListener onClickAway={handleCloseOtherTeams}>
+															<MenuList id='direct-report-team-list'>
+																{directReporteeDetail?.teamDetails.slice(2).map((item: any, index: number) => (
+																	<>
+																		{index > 0 && (
+																			<MenuItem key={item?.teamId} id={`team-name-${item?.teamId}`}>
+																				<ListItemAvatar>
+																					<Avatar
+																						className='team-avatar-small'
+																						style={{
+																							backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																							color: getRandomBackgroundColor(item?.colorCode),
+																						}}
+																						//src={team?.imagePath}
+																					>
+																						{getUserName({
+																							firstName: '',
+																							lastName: '',
+																							fullName: item?.teamName,
+																						})}
+																					</Avatar>
+																				</ListItemAvatar>
+																				<ListItemText
+																					primary={
+																						<Typography variant='h5' className='team-filter-txt'>
+																							{item?.teamName && item?.teamName.length > 12 ? (
+																								<Tooltip arrow title={item?.teamName} aria-label='Teams'>
+																									<Typography>{item?.teamName.substring(0, 12)}...</Typography>
+																								</Tooltip>
+																							) : (
+																								<Typography>{item?.teamName}</Typography>
+																							)}
+																						</Typography>
+																					}
+																				/>
+																			</MenuItem>
+																		)}
+																	</>
+																))}
+															</MenuList>
+														</ClickAwayListener>
+													</Paper>
+												</Popper>
+											</Box>
+										)}
+									</Box>
 								</Box>
-								<Box className='team-goals-status'>
-									<AlertInfoIcon />
-									<Chip className='default-grey-chip' label='Not Set' />
-								</Box>
-							</Box>
-							<Box className='team-goals-card-mid'>
-								<Box className='category-count'>
-									<CategoryColoredIcon />
-									<Typography variant='body2' className='text-upper-case'>
-										5 Categories
-									</Typography>
-								</Box>
-								<Box className='goals-count'>
-									<GoalsCycleColoredIcon />
-									<Typography variant='body2' className='text-upper-case'>
-										20 Goals
-									</Typography>
-								</Box>
-							</Box>
-							<Box className='team-goals-card-bottom'>
-								<Chip
-									className='user-team-chip'
-									avatar={<Avatar className='avatar-default'>RS</Avatar>}
-									label={'Ritesh Shrivastava'}
-								/>
-							</Box>
-						</Box>
-					</Grow>
+							</Grow>
+						))
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 		</Box>
