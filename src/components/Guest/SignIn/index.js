@@ -8,7 +8,7 @@ import {
 	setLocalStorageItem,
 } from '../../../services/StorageService';
 import '../../../styles/pages/login/login.scss';
-import { ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD, PERFORM, RECOGNIZE } from '../../../config/app-url';
+import { ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD, PERFORM, RECOGNIZE, HOME } from '../../../config/app-url';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { WithoutHttpDefaultOrigin } from '../../../config/constant';
@@ -19,6 +19,7 @@ import {
 	currentDashboardTab,
 	currentDashboardTabForSO,
 	setNomineeDetailsForRedirection,
+	setPerformanceGoalForRedirection,
 	updateRoute,
 } from '../../../action/common';
 
@@ -291,6 +292,25 @@ export default function Login(props) {
 				if (redirectUrl.url.includes('Organization') && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
 					setLocalStorageItem('LoginAs', 'admin');
 					props.history.push(ORGANIZATIONS);
+				} else if (
+					redirectUrl.url.includes('performance-goal') &&
+					empId &&
+					parseInt(empId) === userDetail?.employeeId
+				) {
+					const urlItem = redirectUrl?.url.split('/');
+					const cycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+
+					setTimeout(() => {
+						const payload = {
+							cycleId,
+							employeeId: empId,
+						};
+						dispatch(setPerformanceGoalForRedirection(payload));
+						dispatch(currentDashboardTabForSO(false));
+						dispatch(currentDashboardTab(6));
+						dispatch(updateRoute(HOME));
+					}, 3000);
+					history.push(HOME);
 				} else if (redirectUrl.url.includes('perform') && empId && parseInt(empId) === userDetail?.employeeId) {
 					const urlItem = redirectUrl?.url.split('/');
 					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;

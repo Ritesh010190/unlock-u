@@ -618,3 +618,5 @@ export const GET_CONVERSATION_GOAL = `${okrConversation}/recognition/Comments`;
 
 
 
+// Performance Team details API endpoints
+export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;
