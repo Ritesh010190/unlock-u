@@ -16,6 +16,11 @@ const INITIAL_STATE = {
 	threeSixtyAssessmentListPending: false,
 	threeSixtyAssessmentListError: null,
 	takeAssessmentData: null,
+	conversationList: {
+		entityList: [],
+		pagingInfo: {},
+	},
+	getConversationStatus: '',
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -192,6 +197,40 @@ export default function performReducer(state = INITIAL_STATE, action) {
 				...state,
 				performanceAlert: { ...state.performanceAlert, isSelfAssessmentAlert: action.payload },
 			};
+		case actionTypes.FETCH_CONVERSATION_GOAL_PENDING:
+			return {
+				...state,
+				conversationList: {
+					entityList: [],
+					pagingInfo: {},
+				},
+				getConversationStatus: 'pending',
+			};
+		case actionTypes.FETCH_CONVERSATION_GOAL_SUCCESS:
+			return {
+				...state,
+				conversationList: {
+					entityList: action.payload.entity.commentDetailResponses,
+					pagingInfo: action.payload.pagingInfo,
+				},
+				getConversationStatus: 'success',
+			};
+		case actionTypes.FETCH_CONVERSATION_GOAL_FAILED:
+			return {
+				...state,
+				conversationList: action.error,
+				getConversationStatus: 'failed',
+			};
+		case actionTypes.RESET_CONVERSATION:
+			return {
+				...state,
+				conversationList: {
+					entityList: [],
+					pagingInfo: {},
+				},
+				getConversationStatus: '',
+			};
+
 		default:
 			return state;
 	}

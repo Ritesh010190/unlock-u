@@ -40,7 +40,7 @@ axios.interceptors.response.use(
 	function (error) {
 		const originalRequest = error.config;
 		if (error.response.status === 500) {
-			window.location = '/500';
+			//window.location = '/500';
 		} else if (error.response.status === 403) {
 			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
@@ -386,9 +386,7 @@ const getNextCycleDetails = async () => {
 	const todayDate = moment(new Date(), 'DD-MM-YYYY');
 	const endDate = moment(new Date(cycleEndDate), 'DD-MM-YYYY');
 	const dayCount = todayDate.diff(endDate, 'days');
-	console.log('Cycle ===>', dayCount);
 	if (dayCount >= 0) {
-		console.log('Cycle ===> Working...');
 		const getCycleDetailResp = await orgCurrentCycleAction();
 		if (getCycleDetailResp && getCycleDetailResp?.data?.entity) {
 			const { organisationCycleId, cycleYear } = getCycleDetailResp?.data?.entity || {};

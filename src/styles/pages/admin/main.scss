@@ -21,13 +21,13 @@ body.admin-body-class {
 		min-height: 16px;
 		min-width: 3.0625em;
 		@include border-radius(12px);
-		padding: 2px 7px 2px;
+		padding: 0px 7px;
 		height: auto;
 		color: $color-primary2;
 		.MuiChip-label {
 			font-size: $font-size-subtitle2;
 			font-weight: $font-weight-bold;
-			line-height: $line-height3;
+			line-height: $line-height5;
 			padding: 0px;
 			display: block;
 			text-align: center;

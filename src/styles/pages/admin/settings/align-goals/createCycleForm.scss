@@ -239,6 +239,26 @@
 				text-transform: capitalize !important;
 			}
 		}
+		.switch-button {
+			@include flex;
+			svg {
+				width: 14px;
+				height: 14px;
+				path {
+					fill: $color-primary1;
+				}
+			}
+			.MuiButton-root {
+				margin-left: 7px;
+				padding: 0;
+				&:hover {
+					background: transparent;
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+			}
+		}
 	}
 	.assign-users-tab-content {
 		.select-role-fields {
@@ -312,6 +332,7 @@
 			@include justify-content(space-between);
 			border-bottom: 1.4px solid $color-border-tile;
 			.upload-error-mssg {
+				@include flex;
 				svg {
 					width: 14px;
 					height: 14px;
@@ -367,6 +388,9 @@
 		@include justify-content(space-between);
 		@include align-items(center);
 		margin-bottom: 20px;
+		.assigned-user-title {
+			@include flex;
+		}
 	}
 	.assigned-users-listing {
 		.okr-list-panel-head,
@@ -381,13 +405,13 @@
 					}
 
 					&.assigned-user-col2 {
-						width: 33%;
+						width: 32%;
 					}
 					&.assigned-user-col3 {
 						width: 27%;
 					}
 					&.assigned-user-col4 {
-						width: 13%;
+						width: 14%;
 					}
 				}
 			}
@@ -407,6 +431,36 @@
 	.user-search {
 		.MuiInputBase-root {
 			background: $color-white;
+		}
+	}
+}
+.report-header-tooltip {
+	&.all-users-info-tooltip {
+		&:before {
+			left: auto;
+			right: 37px;
+		}
+		.textarea-expand {
+			min-width: 365px;
+			width: 365px;
+			height: 60px;
+			resize: none;
+		}
+	}
+}
+.assign-user-error-tooltip {
+	margin-left: -40px;
+	.MuiTooltip-tooltip {
+		margin: 7px 0 !important;
+		max-width: 250px !important;
+		.tooltip-text {
+			@include flex;
+			svg {
+				margin-right: 5px;
+				min-width: 16px;
+				width: 16px;
+				height: 16px;
+			}
 		}
 	}
 }

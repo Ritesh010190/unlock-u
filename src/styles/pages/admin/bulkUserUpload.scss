@@ -164,9 +164,14 @@
 				height: 14px;
 				@include border-radius(100%);
 				svg {
+					width: 14px;
+					height: 14px;
 					path {
 						fill: $color-white;
 					}
+				}
+				.MuiTouchRipple-root {
+					display: none;
 				}
 			}
 		}

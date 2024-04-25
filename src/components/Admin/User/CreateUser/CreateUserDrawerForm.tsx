@@ -5,6 +5,8 @@ import { CreateBulkUserForm } from './CreateBulkUserForm';
 import { BulkEmailUpdateForm } from './BulkEmailUpdateForm';
 import { BulkGoalRoleUpdate } from './BulkGoalRoleUpdate';
 import { CreateUserForm } from './CreateUserForm';
+import { checkSupportPermission } from '../../../../config/utils';
+import { supportModuleAlignGoals } from '../../AdminConstant';
 
 export const CreateUserDrawerForm: React.FC<any> = (props) => {
 	const {
@@ -55,7 +57,9 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 					<Tab label={t('addUserTabLabelText')} value={0} {...a11yProps(0)} />
 					<Tab label={t('addBulkUserLabel')} value={1} {...a11yProps(1)} />
 					<Tab label={t('bulkEmailUpdateLabel')} value={2} {...a11yProps(2)} />
-					<Tab label={t('bulkGoalFormUpdateLabel')} value={3} {...a11yProps(3)} />
+					{checkSupportPermission(supportModuleAlignGoals) && (
+						<Tab label={t('bulkGoalFormUpdateLabel')} value={3} {...a11yProps(3)} />
+					)}
 				</Tabs>
 			)}
 			<Box className={`drawer-tabs-panel ${selectedAddNewUserTab === 0 ? 'add-user-tab-panel' : ''}`}>
