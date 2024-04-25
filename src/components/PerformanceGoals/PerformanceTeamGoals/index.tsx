@@ -22,6 +22,8 @@ import { Enums } from '../../../config/enums';
 import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import WelcomeImage from '../../../images/my-goal-bg.svg';
 
 export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -72,10 +74,10 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				<Box className='user-goal-section-head-right'></Box>
 			</Box>
 			<Box className='user-goals-section-content'>
-				<Box className='team-goals-card-area'>
-					{performanceGoalTeamDetails?.directReporteeDetails &&
-					performanceGoalTeamDetails?.directReporteeDetails.length ? (
-						performanceGoalTeamDetails?.directReporteeDetails?.map((directReporteeDetail: any) => (
+				{performanceGoalTeamDetails?.directReporteeDetails &&
+				performanceGoalTeamDetails?.directReporteeDetails.length ? (
+					<Box className='team-goals-card-area'>
+						{performanceGoalTeamDetails?.directReporteeDetails?.map((directReporteeDetail: any) => (
 							<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 								<Box className='team-goals-card'>
 									<Box className='team-goals-card-top'>
@@ -193,9 +195,6 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 											))}
 
 										{directReporteeDetail?.teamDetails.length > 3 && (
-											// <Box className='other-user-team-chip'>
-											// 	<Typography variant='body2'>{directReporteeDetail?.teamDetails.length - 3}</Typography>
-											// </Box>
 											<Box
 												className='other-user-team-chip'
 												aria-owns={openOtherTeams ? 'mouse-over-popover' : undefined}
@@ -260,11 +259,17 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							</Grow>
-						))
-					) : (
-						<></>
-					)}
-				</Box>
+						))}
+					</Box>
+				) : (
+					<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
+						<Box textAlign='center' className='pad-container'>
+							<Typography variant='h2'>{t('teamDirectReportNoData1')}</Typography>
+							<Typography>{t('teamDirectReportNoData2')}</Typography>
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
+						</Box>
+					</Box>
+				)}
 			</Box>
 		</Box>
 	);

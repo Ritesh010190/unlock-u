@@ -2083,5 +2083,7 @@
 	"assignedUsersAddedText":"Hey! <br /> Based on your selection, {{userCount}} user/s are ready to be added. Hit save to add.",
 	"assignedUsersRemovedText":"Hey! <br /> Looks like you toggled off. {{userCount}} user/s which were added earlier, have been removed.",
 	"performanceGoalsNoCycleData1":"Your goals have not yet been assigned for you to set",
-	"performanceGoalsNoCycleData2":"You have not been added to any ongoing goal cycles."
+	"performanceGoalsNoCycleData2":"You have not been added to any ongoing goal cycles.",
+	"teamDirectReportNoData1":"There are no Direct Reports Goals assigned to you, to be reviewed for the cycle selected",
+	"teamDirectReportNoData2":"You can switch cycles to check any prior goals set by Direct Reports or any active pending approvals in other cycles"
 }
