@@ -173,14 +173,15 @@ export default function LetterColumn() {
             <Box>
                 {(['right'] as const).map((anchor) => (
                     <React.Fragment key={anchor}>
-                        <Button
+                        {/* WIP for validation visible. */}
+                        {/* <Button
                             className={open ? 'btn-circle-white active' : 'btn-circle-white'}
                             color='primary'
                             onClick={toggleDrawer(anchor, true)}
                             id={'quick-link-add'}
                         >
                             <DummyIcon />
-                        </Button>
+                        </Button> */}
                         <Drawer
                             anchor={anchor}
                             open={state[anchor]}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { getTemplateList, getSampleTemplateByTemplateId, uploadTemplateData } from '../../action/common';
+import { getTemplateList, getSampleTemplateByTemplateId, uploadTemplateData, validateLetter } from '../../action/common';
 import { DefaultOrigin } from '../../config/constant';
 import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
@@ -14,6 +14,7 @@ import UploadIcon from '../../images/upload-img-new.svg';
 
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../Common/Loader';
+import { Console } from 'console';
 
 type Anchor = 'right';
 
@@ -147,7 +148,11 @@ export default function LetterDrawer() {
         };
         try {
             let response: any = {};
+            //response = await dispatch(validateLetter(data));
+            
+            
             response = await dispatch(uploadTemplateData(data));
+            console.log(response);
             if (response.status === Enums.STATUS_SUCCESS) {
                 setSelectedFile(null);
                 resetFileInput();
