@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Tab, Tabs, Typography } from '@material-ui/core';
 import { Conversations } from '../../Goals/Cfr/Conversations';
+import { ConversationsGoal } from '../Conversations';
 
 export const CategoryConversations: React.FC<any> = (props) => {
 	const { t, setLoader, tabSelected } = props;
@@ -10,7 +11,7 @@ export const CategoryConversations: React.FC<any> = (props) => {
 
 	return (
 		<Box className=''>
-			<Conversations
+			<ConversationsGoal
 				{...props}
 				setLoader={setLoader}
 				tabSelected={tabSelected}

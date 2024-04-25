@@ -8,7 +8,7 @@ import '../../styles/pages/user-goals/teams-goals-card.scss';
 import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
-import { getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
+import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
 import { getUserDetails } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
@@ -27,6 +27,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [errorText, setErrorText] = useState<any>('');
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const [descripError, setDescripError] = useState<boolean>(false);
+	const [performanceGoalsDocument, setPerformanceGoalsDocument] = useState<any>({});
 
 	useEffect(() => {
 		if (performanceGoalCycle !== null) {
@@ -67,6 +68,18 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			const response: any = await dispatch(getPerformanceGoalList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
+				setLoader(false);
+			} else {
+				setLoader(false);
+			}
+		} catch (error) {}
+	};
+	const getGoalDocumentList = async () => {
+		try {
+			let requestParam: any = `moduleId=5&moduleDetailsId=${userDetail.employeeId}`;
+			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				setPerformanceGoalsDocument(response?.data.entity);
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -247,7 +260,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															}}
 															value={goalList.description}
 															setImageList={setImageList}
-															uploadType={'1'}
+															uploadType={'4'}
 															imageList={imageList}
 															uploadCase={uploadCase}
 															uploadImage={true}

@@ -5,9 +5,10 @@ import { OKRButton } from '../../Common/OKRButton';
 import { DeleteIcon, DownloadIcon } from '../../../config/svg/CommonSvgIcon';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import { UploadDocuments } from '../../PerformanceDevelopment/Common/UploadDocuments';
 
 export const CategoryAttachments: React.FC<any> = (props) => {
-	const { t } = props;
+	const { t, feedbackFormDetails, feedbackFormType, updateFeedbackFormDetails } = props;
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const preventDefault = (event: any) => event.preventDefault();
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
@@ -23,7 +24,7 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 	};
 	return (
 		<Box className='bulk-user-content category-attachment'>
-			<Box
+			{/* 	<Box
 				className='upload-file'
 				onClick={(event: any) => {
 					uploadFile(event);
@@ -98,6 +99,17 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 					<ErrorIcon />
 					<Typography variant='h5'>{t('noAttachmentsUploaded')}</Typography>
 				</Box>
+			</Box> */}
+			<Box className='drawer-input-field'>
+				<UploadDocuments
+					{...props}
+					updatePipFormDetails={() => {}}
+					pipFormDetails={feedbackFormDetails}
+					featureListType={6}
+					moduleDetailId={props.kr.performanceGoalLinkedFormCategoryId}
+					pipFormType={feedbackFormType}
+					setLoader={() => {}}
+				/>
 			</Box>
 			{modalProps.open && (
 				<DialogComponent

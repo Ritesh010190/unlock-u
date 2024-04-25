@@ -120,7 +120,10 @@ import {
 	TENANT_DOWNTIME,
 	GET_ASSESSMENT_VISIBILITY,
 	PIP_REPORT,
-	UPDATEDFEEDBACKREPORTS
+	UPDATEDFEEDBACKREPORTS,
+	SAVE_GOAL_COMMENT,
+	LIKE_CONVERSATION_GOAL,
+	GET_CONVERSATION_GOAL
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -279,3 +282,6 @@ export const getRecentSearchAndDirectReporterListAPI = (data) =>
 export const fetchUpdatedFeedbackReportAPI = (data) => downloadXLSFile(`${UPDATEDFEEDBACKREPORTS}?${data}`, data);
 export const fetchPipReportAPI = (data) => downloadXLSFile(`${PIP_REPORT}?${data}`, data);
 
+export const saveLikeGoal = (data) => postRequest(`${LIKE_CONVERSATION_GOAL}`, data);
+export const saveCommentGoal = (data) => postRequest(`${SAVE_GOAL_COMMENT}`, data);
+export const getCommentGoal = (data) => getRequest(`${GET_CONVERSATION_GOAL}?${data}`, data);

@@ -610,4 +610,11 @@ export const GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFo
 export const PERFORMANCE_GOAL_LIST = `${UserManagement}/PerformanceGoalSet/GetGoalSetListing`;
 export const GOAL_CYCLE_SELECTOR = `${UserManagement}/PerformanceGoalCycle/Cycle`;
 export const PERFORMANCE_GOAL_SAVE = `${UserManagement}/PerformanceGoalSet`;
+export const PERFORMANCE_GOAL_DOCUMENT = `${UserManagement}/User/Documents`;
+export const SAVE_GOAL_COMMENT = `${okrConversation}/Recognition/PerformanceGoalComments`;
+export const LIKE_CONVERSATION_GOAL = `${okrConversation}/conversation/PerformanceGoalLike`;
+export const GET_CONVERSATION_GOAL = `${okrConversation}/recognition/Comments`;
+
+
+
 
