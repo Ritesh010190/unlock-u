@@ -44,7 +44,9 @@ import {
 	deleteGoalFormAPI,
 	getPerformanceGoalListAPI,
 	getGoalCycleSelector,
-	savePerformanceGoalUserAPI
+	savePerformanceGoalUserAPI,
+	getPerformanceGoalAttachmentAPI,
+	getPerformanceGoalTeamDetailsAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -80,6 +82,16 @@ export const getPerformanceGoalList = (data) => {
 		return getPerformanceGoalListAPI(data);
 	};
 };
+export const getPerformanceGoalDocument = (data) => {
+	return () => {
+		return getPerformanceGoalAttachmentAPI(data);
+	}
+}
+export const getPerformanceGoalTeamDetails = (data) => {
+	return () => {
+		return getPerformanceGoalTeamDetailsAPI(data);
+	};
+}
 export const getGoalCycleSelectorApi = () => {
 	return (dispatch) => {
 		return getGoalCycleSelector()

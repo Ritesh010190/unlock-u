@@ -8,10 +8,13 @@
 		display: grid;
 		.team-goals-card {
 			cursor: pointer;
-			transition: all 1s ease !important;
-
+			@include border-radius(6px);
+			border: 1.4px solid $color-border-tile;
+			@include transition(0.5s!important);
+			background: $color-white;
 			&:hover {
-				@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
+				border: 1.4px solid $color-primary1;
+				@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
 			}
 		}
 	}
@@ -20,9 +23,6 @@
 	padding: 20px;
 	margin-bottom: 20px;
 	min-height: 168px;
-	background: $color-white;
-	@include border-radius(6px);
-	border: 1.4px solid $color-border-tile;
 	.team-goals-card-top {
 		@include flex;
 		@include justify-content(space-between);
@@ -44,6 +44,10 @@
 		.goals-count {
 			@include flex;
 			@include align-items(center);
+			.MuiTypography-body2 {
+				color: $color-secondary1;
+			}
+
 			svg {
 				margin-right: 5px;
 				width: 20px;
@@ -55,60 +59,53 @@
 		}
 	}
 	.team-goals-card-bottom {
-		padding: 20px 0;
+		padding: 20px 0 0;
 		border-top: 1.4px solid $color-hover;
-		.tabpanel-okr-counts {
-			@include flex;
-			@include justify-content(space-between);
-			padding-top: 0.25em;
-		}
-	}
-	.direct-reports-bottom {
 		@include flex;
-		@include justify-content(space-between);
-		@include align-items(center);
-		padding: 0.75em 1.25em;
-		border-top: 1px solid $color-hover;
-		.direct-report-team-cont {
-			@include flex;
-			@include align-items(center);
-			padding: 2px;
-		}
-		.teams-tags {
-			@include flex;
-			@include align-items(center);
-
-			.team-tag {
-				@include flex;
-				@include border-radius(3px);
-				overflow: hidden;
-				margin-right: 0.5em;
-				.MuiTypography-body2 {
-					padding: 0.2em 0.45em;
-					font-weight: $font-weight-bold;
-				}
-				.team-progress {
-					.MuiTypography-body2 {
-						color: $color-white;
-						min-width: 35px;
-						text-align: center;
-					}
-					&.red {
-						background: $color-text-info;
-					}
-				}
-				.team-tag-text {
-					max-width: 100px;
+		.user-team-chip {
+			margin-right: 5px;
+			position: relative;
+			padding: 0 8px 0 27px;
+			@include border-radius(12px);
+			font-size: $font-size-subtitle2;
+			min-height: 16px;
+			.MuiAvatar-root {
+				position: absolute;
+				left: 0;
+				top: -1.4px;
+				margin-top: 0;
+				margin-right: 7px;
+				width: 20px;
+				height: 18.8px;
+				margin-left: 0;
+				@include border-radius(12px);
+				border: 1.4px solid $color-white;
+				font-size: $font-size-subtitle2;
+				img {
+					@include border-radius(12px);
 				}
 			}
+			.MuiChip-label {
+				font-size: $font-size-subtitle2;
+				line-height: $line-height5;
+			}
 		}
-	}
-	.contribution-text {
-		cursor: pointer;
-		@include flex;
-		@include align-items(center);
-		svg {
-			margin-right: 3px;
+		.other-user-team-chip {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			min-width: 16px;
+			height: 16px;
+			background-color: $color-primary1;
+			border: none;
+			padding: 0 3px;
+			@include border-radius(20px);
+			.MuiTypography-root {
+				color: $color-white;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height5;
+				font-weight: $font-weight-bold;
+			}
 		}
 	}
 }

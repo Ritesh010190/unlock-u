@@ -20,6 +20,9 @@ import {
 	ManagerNomineeApi,
 	validateIsNomineeDeletedAPI,
 	getAssessmentVisibility,
+	saveLikeGoal,
+	saveCommentGoal,
+	getCommentGoal
 } from '../services/OkrService';
 import {
 	GET_ACCESS_TEAM_LIST_FAILED,
@@ -50,7 +53,12 @@ import {
 	IS_DATA_LOADING,
 	RESET_THREE_SIXTY_ASSESSMENT_DETAILS,
 	GET_TEAM_USER_DATA_SUCCESS,
-	UPDATE_ASSESSMENT_ALERT
+	UPDATE_ASSESSMENT_ALERT,
+	FETCH_CONVERSATION_GOAL_FAILED,
+	FETCH_CONVERSATION_GOAL_SUCCESS,
+	FETCH_CONVERSATION_GOAL_PENDING,
+	RESET_CONVERSATION_GOAL
+
 } from './actionTypes';
 import { showLoader } from './common';
 
@@ -311,6 +319,54 @@ export const saveNomineeData = (data) => {
 		return saveNomineeApi(data);
 	};
 };
+
+export const saveCommentGoalData = (data) => {
+	return () => {
+		return saveCommentGoal(data);
+	};
+};
+export const saveLikeGoalData = (data) => {
+	return () => {
+		return saveLikeGoal(data);
+	};
+};
+
+export const getRepliesData = (data) => {
+	return () => {
+		return getCommentGoal(data);
+	};
+};
+export const getGoalDataApi = (data) => {
+	return (dispatch) => {
+		dispatch(fetchConversationGoalPending());
+		return getCommentGoal(data)
+			.then((response) => {
+				if (response.status === 200 || response.status === 204) {
+					dispatch(fetchConversationGoalCompleted(response.data));
+				} else {
+					dispatch(fetchConversationGoalFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchConversationGoalFailed(error));
+			});
+	};
+};
+const fetchConversationGoalPending = () => ({
+	type: FETCH_CONVERSATION_GOAL_PENDING,
+});
+const fetchConversationGoalCompleted = (payload) => ({
+	type: FETCH_CONVERSATION_GOAL_SUCCESS,
+	payload,
+});
+const fetchConversationGoalFailed = (error) => ({
+	type: FETCH_CONVERSATION_GOAL_FAILED,
+	error,
+});
+export const resetConversationCount = (error) => ({
+	type: FETCH_CONVERSATION_GOAL_PENDING,
+	error,
+});
 export const deleteNomineeData = (data) => {
 	return () => {
 		return deleteNomineeApi(data);

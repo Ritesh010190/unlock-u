@@ -22,9 +22,11 @@ export const UploadDocuments = (props: any) => {
 		updatePipFormDetails,
 		pipFormDetails,
 		featureListType = 4,
+		moduleDetailId = 0,
 		isFormCleared,
 		setIsFormCleared,
 		pipFormType = '',
+		documentList
 	} = props;
 
 	const { t } = useTranslation();
@@ -59,6 +61,13 @@ export const UploadDocuments = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isFormCleared]);
+	useEffect(() => {
+		if (documentList) {
+			setUploadFileData(documentList);
+		
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [documentList]);
 
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
@@ -87,9 +96,14 @@ export const UploadDocuments = (props: any) => {
 			});
 
 			setLoader(true);
+			let urlParams = `?type=${featureListType}`;
+			if (moduleDetailId) {
+				urlParams += `&moduleDetailId=${moduleDetailId}`;
+			}
 			// const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
-			const response: any = await dispatch(uploadPIPMultiDocument(formData, featureListType));
+			const response: any = await dispatch(uploadPIPMultiDocument(formData, urlParams));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				console.log(response);
 				const { entityList } = response?.data || {};
 				// const s3Url = response?.data?.entity || '';
 				// const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;

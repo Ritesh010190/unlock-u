@@ -45,7 +45,7 @@ export const CategorySettings: React.FC<any> = (props) => {
 				handleCancelClick={(event) => handleSettingsDrawerClose(event)}
 				hideDefaultButton={false}
 				loader={loader}
-				isFooterVisible={true}
+				isFooterVisible={false}
 				isSaveButtonDisabled={false}
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
