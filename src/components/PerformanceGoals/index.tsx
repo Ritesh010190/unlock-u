@@ -9,14 +9,14 @@ import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
-import { getUserDetails } from '../../config/utils';
+import { getUserDetails, getUserName } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
-	const { setImageList, imageList, uploadCase, activeStep, cycleData } = props;
+	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
 	const [editorText, setEditorText] = useState<any>('');
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -65,7 +65,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
 					: 0;
-			let requestParam: any = `performanceGoalCycleId=${performanceGoalCycleId}&employeeId=${userDetail.employeeId}&isMangerView=false`;
+			let requestParam: any = `performanceGoalCycleId=${performanceGoalCycleId}&employeeId=${
+				drUserData.employeeId
+			}&isMangerView=${fromTeamDetails === true}`;
 			const response: any = await dispatch(getPerformanceGoalList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
@@ -77,7 +79,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	};
 	const getGoalDocumentList = async () => {
 		try {
-			let requestParam: any = `moduleId=5&moduleDetailsId=${userDetail.employeeId}`;
+			let requestParam: any = `moduleId=5&moduleDetailsId=${drUserData.employeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsDocument(response?.data.entity);
@@ -146,52 +148,70 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<Box className='user-goal-section-head'>
-				<Box className='user-goal-section-head-left'>
-					<Box className='back-to-main'>
-						<Typography variant='body2' onClick={() => props.backClicked(false)}>
-							<Link id='back-btn'>
-								<BackArrow /> {t('back')}
-							</Link>
-						</Typography>
-					</Box>
-					<Box className='user-info v-center'>
-						<Box className='user-img'>
-							<Avatar className='avatar-default'>RS</Avatar>
+			{fromTeamDetails && (
+				<Box className='user-goal-section-head' id='user-goal-section-head-id'>
+					<Box className='user-goal-section-head-left'>
+						<Box className='back-to-main'>
+							<Typography variant='body2' onClick={() => props.backClicked(false)}>
+								<Link id='back-btn'>
+									<BackArrow /> {t('back')}
+								</Link>
+							</Typography>
 						</Box>
-						<Box className='user-info-details'>
-							<Typography variant='h4'>Ritesh Shrivastava</Typography>
+						<Box className='user-info v-center'>
+							<Box className='user-img'>
+								{drUserData?.imagePath ? (
+									<Avatar
+										className='avatar-default'
+										alt={`${drUserData?.firstName} ${drUserData?.lastName}`}
+										src={drUserData?.imagePath}
+									/>
+								) : (
+									<Avatar className='avatar-default'>
+										{getUserName({
+											firstName: drUserData?.firstName,
+											lastName: drUserData?.lastName,
+											fullName: drUserData?.fullname,
+										})}
+									</Avatar>
+								)}
+							</Box>
+							<Box className='user-info-details'>
+								<Typography variant='h4'>
+									{drUserData.firstName} {drUserData.lastName}
+								</Typography>
+							</Box>
+						</Box>
+						{performanceGoalsList?.statusName && (
+							<Chip
+								className={
+									performanceGoalsList?.status === Enums.ZERO
+										? 'default-grey-chip'
+										: performanceGoalsList?.status === Enums.ONE
+										? 'draft-chip'
+										: performanceGoalsList?.status === Enums.TWO
+										? 'lagging-chip'
+										: performanceGoalsList?.status === Enums.THREE
+										? 'default-grey-chip'
+										: performanceGoalsList?.status === Enums.FOUR
+										? 'on-track-chip'
+										: ''
+								}
+								label={performanceGoalsList?.statusName}
+							/>
+						)}
+						<Box className='goals-remaining-days'>
+							<AlertInfoIcon />
+							<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
 						</Box>
 					</Box>
-					{performanceGoalsList?.statusName && (
-						<Chip
-							className={
-								performanceGoalsList?.status === Enums.ZERO
-									? 'default-grey-chip'
-									: performanceGoalsList?.status === Enums.ONE
-									? 'draft-chip'
-									: performanceGoalsList?.status === Enums.TWO
-									? 'lagging-chip'
-									: performanceGoalsList?.status === Enums.THREE
-									? 'default-grey-chip'
-									: performanceGoalsList?.status === Enums.FOUR
-									? 'on-track-chip'
-									: ''
-							}
-							label={performanceGoalsList?.statusName}
-						/>
-					)}
-					<Box className='goals-remaining-days'>
-						<AlertInfoIcon />
-						<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
-					</Box>
+					<Box className='user-goal-section-head-right'></Box>
 				</Box>
-				<Box className='user-goal-section-head-right'></Box>
-			</Box>
+			)}
 			<Box className='user-goal-section-head'>
 				<Box className='user-goal-section-head-left'>
 					<Typography variant='h2'>{t('goalsLabel')}</Typography>
-					{performanceGoalsList?.statusName && (
+					{fromTeamDetails && performanceGoalsList?.statusName && (
 						<Chip
 							className={
 								performanceGoalsList?.status === Enums.ZERO
