@@ -192,7 +192,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 												/>
 											))}
 
-										{directReporteeDetail?.teamDetails.length > 2 && (
+										{directReporteeDetail?.teamDetails.length > 3 && (
 											// <Box className='other-user-team-chip'>
 											// 	<Typography variant='body2'>{directReporteeDetail?.teamDetails.length - 3}</Typography>
 											// </Box>
@@ -214,7 +214,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 													<Paper>
 														<ClickAwayListener onClickAway={handleCloseOtherTeams}>
 															<MenuList id='direct-report-team-list'>
-																{directReporteeDetail?.teamDetails.slice(2).map((item: any, index: number) => (
+																{directReporteeDetail?.teamDetails.slice(3).map((item: any, index: number) => (
 																	<>
 																		{index > 0 && (
 																			<MenuItem key={item?.teamId} id={`team-name-${item?.teamId}`}>
