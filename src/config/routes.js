@@ -44,6 +44,7 @@ import {
 	changeCycleId,
 	currentDashboardTab,
 	setNomineeDetailsForRedirection,
+	setPerformanceGoalForRedirection,
 	currentDashboardTabForSO,
 } from '../action/common';
 import store from '../store/configureStore';
@@ -270,6 +271,9 @@ export default function AppRoutes(props) {
 				);
 			}
 			// setLocalStorageItem('empId', empId);
+		} else if (urlType === 'performance-goal') {
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'perform') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
@@ -396,6 +400,19 @@ export default function AppRoutes(props) {
 					history.push(USER_VIEW);
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+				} else if (urlType === 'performance-goal') {
+					const cycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					setTimeout(() => {
+						const payload = {
+							cycleId,
+							employeeId: empId,
+						};
+						store.dispatch(setPerformanceGoalForRedirection(payload));
+						store.dispatch(currentDashboardTabForSO(false));
+						store.dispatch(currentDashboardTab(6));
+						store.dispatch(updateRoute(HOME));
+					}, 3000);
+					history.push(HOME);
 				} else if (urlType === 'perform') {
 					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;
@@ -420,7 +437,7 @@ export default function AppRoutes(props) {
 						reviewerId: urlItem[2] || 0,
 						commentId: urlItem[3] || 0,
 					};
-					
+
 					setTimeout(() => {
 						history.push(PERFORM_DEVELOPMENT);
 					}, 1000);
