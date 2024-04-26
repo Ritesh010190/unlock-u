@@ -334,7 +334,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		hideAddEditor();
 	};
 
-	const likeConversationClicked = async (conversation: any) => {
+	const likeConversationClicked = async (conversation: any, isLike: boolean) => {
 		setLikeAnimation(conversation.commentDetailsId);
 		let payload = {
 			moduleDetailsId: conversation.commentDetailsId,
@@ -349,14 +349,15 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		};
 		let response: any = await dispatch(saveLikeGoalData(payload));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
+			let likeCounter = isLike ? 1 : -1;
 			var index = listData.findIndex((x: any) => x.commentDetailsId === conversation.commentDetailsId);
 			let itemAttributes = listData[index];
 			itemAttributes.conversationReactions = [];
 			if (payload.isActive) {
 				itemAttributes = {
 					...itemAttributes,
-					totalLikes: itemAttributes.totalLikes + 1,
-					isLiked: true,
+					totalLikes: itemAttributes.totalLikes + likeCounter,
+					isLiked: isLike,
 				};
 				itemAttributes.conversationReactions.push({
 					fullName: loggedInUserDetail.firstName + ' ' + loggedInUserDetail.lastName,
@@ -605,7 +606,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																	icon={<LikeIcon />}
 																	//text={item.totalLikes ? item.totalLikes : ' 0'}
 																	handleClick={(e: any) => {
-																		likeConversationClicked(item);
+																		likeConversationClicked(item, true);
 																	}}
 																	tooltipClassName={'tooltip-html'}
 																/>
@@ -631,7 +632,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																		}
 																		//text={<span className='remove-img'></span>}
 																		handleClick={(e: any) => {
-																			likeConversationClicked(item);
+																			likeConversationClicked(item, false);
 																		}}
 																		tooltipClassName={'tooltip-html'}
 																	/>
