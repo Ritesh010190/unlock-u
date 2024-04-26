@@ -347,7 +347,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															{(goalList.isError && (
 																<Typography className='error-field'>
 																	<ErrorIcon />
-																	Please enter description
+																	{t('descriptionRequiredMssg')}
 																</Typography>
 															)) ||
 																''}

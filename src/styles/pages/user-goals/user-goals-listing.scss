@@ -231,6 +231,7 @@ body {
 	}
 }
 .performance-goals-action {
+	margin-top: 10px;
 	@include flex;
 	@include justify-content(space-between);
 }
