@@ -119,7 +119,11 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 											<Box
 												className='team-goals-card'
 												onClick={() => {
-													if (directReporteeDetail.status !== 2) {
+													if (
+														directReporteeDetail.status === 2 ||
+														directReporteeDetail.status === 3 ||
+														directReporteeDetail.status === 4
+													) {
 														navigateToUserForm(directReporteeDetail);
 													}
 												}}

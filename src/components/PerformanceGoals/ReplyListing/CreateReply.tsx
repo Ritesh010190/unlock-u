@@ -79,7 +79,7 @@ export const CreateReply = (props: any) => {
 				documentRequest: [],
 				type: 4,
 			};
-			if (props.replyData.commentDetailsId) {
+			if (data.commentDetailsId) {
 				data.commentDetailsId = props.replyData.commentDetailsId;
 				data.comments = postText;
 			}
