@@ -143,7 +143,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{fromTeamDetails && (
+			{fromTeamDetails ? (
 				<Box className='user-goal-section-head' id='user-goal-section-head-id'>
 					<Box className='user-goal-section-head-left'>
 						<Box className='back-to-main'>
@@ -195,52 +195,53 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 								label={performanceGoalsList?.statusName}
 							/>
 						)}
-						<Box className='goals-remaining-days'>
+						{performanceGoalsList?.alterMessage && <Box className='goals-remaining-days'>
 							<AlertInfoIcon />
 							<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
-						</Box>
+						</Box>}
+					</Box>
+					<Box className='user-goal-section-head-right'></Box>
+				</Box>
+			) : (
+				<Box className='user-goal-section-head'>
+					<Box className='user-goal-section-head-left'>
+						<Typography variant='h2'>{t('goalsLabel')}</Typography>
+						{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+							<Box className='user-goals-setting-duration'>
+								<Typography variant='h6' className='font-weight-normal'>{`${getMonthDateYearTime(
+									performanceGoalsList?.settingDurationStartDate
+								)} to ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+							</Box>
+						)}
+
+						{fromTeamDetails && performanceGoalsList?.statusName && (
+							<Chip
+								className={
+									performanceGoalsList?.status === Enums.ZERO
+										? 'default-grey-chip'
+										: performanceGoalsList?.status === Enums.ONE
+										? 'draft-chip'
+										: performanceGoalsList?.status === Enums.TWO
+										? 'lagging-chip'
+										: performanceGoalsList?.status === Enums.THREE
+										? 'default-grey-chip'
+										: performanceGoalsList?.status === Enums.FOUR
+										? 'on-track-chip'
+										: ''
+								}
+								label={performanceGoalsList?.statusName}
+							/>
+						)}
+						{performanceGoalsList?.alterMessage && (
+							<Box className='goals-remaining-days'>
+								<AlertInfoIcon />
+								<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
+							</Box>
+						)}
 					</Box>
 					<Box className='user-goal-section-head-right'></Box>
 				</Box>
 			)}
-			<Box className='user-goal-section-head'>
-				<Box className='user-goal-section-head-left'>
-					<Typography variant='h2'>{t('goalsLabel')}</Typography>
-					{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
-						<Box className='user-goals-setting-duration'>
-							<Typography variant='h6' className='font-weight-normal'>{`${getMonthDateYearTime(
-								performanceGoalsList?.settingDurationStartDate
-							)} to ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
-						</Box>
-					)}
-
-					{fromTeamDetails && performanceGoalsList?.statusName && (
-						<Chip
-							className={
-								performanceGoalsList?.status === Enums.ZERO
-									? 'default-grey-chip'
-									: performanceGoalsList?.status === Enums.ONE
-									? 'draft-chip'
-									: performanceGoalsList?.status === Enums.TWO
-									? 'lagging-chip'
-									: performanceGoalsList?.status === Enums.THREE
-									? 'default-grey-chip'
-									: performanceGoalsList?.status === Enums.FOUR
-									? 'on-track-chip'
-									: ''
-							}
-							label={performanceGoalsList?.statusName}
-						/>
-					)}
-					{performanceGoalsList?.alterMessage && (
-						<Box className='goals-remaining-days'>
-							<AlertInfoIcon />
-							<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
-						</Box>
-					)}
-				</Box>
-				<Box className='user-goal-section-head-right'></Box>
-			</Box>
 			{!performanceGoalsList?.performanceGoalSetListingCategories ||
 			performanceGoalsList?.performanceGoalSetListingCategories?.length === 0 ? (
 				<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
@@ -392,26 +393,26 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 								id='pip_create_saveAsDraft_form'
 								text={t('saveDraft')}
 								handleClick={() => {
-									saveUserGoalClick(true,1);
+									saveUserGoalClick(true, 1);
 								}}
 							/>
 						)}
 						{performanceGoalsList?.status === 2 ? (
 							<>
 								<OKRButton
-									className={'btn-primary'}
+									className={'btn-link'}
 									id='pip_create_submit_form'
 									text={t('Reconsider')}
 									handleClick={() => {
-										saveUserGoalClick(false,3);
+										saveUserGoalClick(false, 3);
 									}}
 								/>
 								<OKRButton
 									className={'btn-primary'}
 									id='pip_create_submit_form'
-									text={t('Approved')}
+									text={t('Approve')}
 									handleClick={() => {
-										saveUserGoalClick(false,4);
+										saveUserGoalClick(false, 4);
 									}}
 								/>
 							</>
@@ -421,7 +422,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 								id='pip_create_submit_form'
 								text={t('submit')}
 								handleClick={() => {
-									saveUserGoalClick(false,2);
+									saveUserGoalClick(false, 2);
 								}}
 							/>
 						)}

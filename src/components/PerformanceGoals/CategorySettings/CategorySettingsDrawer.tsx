@@ -6,7 +6,7 @@ import { CategoryAttachments } from './CategoryAttachements';
 import { CategoryConversations } from './CategoryConversations';
 
 export const CategorySettingsTabPanel: React.FC<any> = (props: any) => {
-	const { children, value, index, ...other } = props;
+	const { performanceGoalsList,children, value, index, ...other } = props;
 
 	return (
 		<Box
@@ -42,7 +42,7 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 			<Box className='added-category-name'>
 				<Typography variant='h4'>
 					<CategoryColoredIcon />
-					Revenue Growth - Expanding Markets and Diversifying Revenue Streams
+					{props.kr.categoryName}
 				</Typography>
 			</Box>
 			<Tabs className='okr-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
