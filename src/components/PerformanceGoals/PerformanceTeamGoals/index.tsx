@@ -36,6 +36,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const [drUserData, setDrUserData] = useState<any>({});
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
+	const [currentUserTeams, setCurrentUserTeams] = useState<any>(0);
 
 	useEffect(() => {
 		if (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) {
@@ -60,13 +61,15 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		} catch (error) {}
 	};
 
-	const handleOpenOtherTeams = (event: any) => {
+	const handleOpenOtherTeams = (event: any, allUsers: any) => {
 		setAnchorElTeam(event.currentTarget);
 		setOpenOtherTeams(true);
+		setCurrentUserTeams(allUsers);
 	};
-	const handleCloseOtherTeams = (event: any) => {
+	const handleCloseOtherTeams = () => {
 		setAnchorElTeam(null);
 		setOpenOtherTeams(false);
+		setCurrentUserTeams(0);
 	};
 
 	const scrollIntoView = () => {
@@ -151,7 +154,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 													</Box>
 
 													<Box className='team-goals-status'>
-														<AlertInfoIcon />
+														{/* <AlertInfoIcon /> */}
 														{directReporteeDetail?.statusName && (
 															<Chip
 																className={
@@ -234,66 +237,58 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 																}
 															/>
 														))}
-
 													{directReporteeDetail?.teamDetails.length > 3 && (
-														// <Box className='other-user-team-chip'>
-														// 	<Typography variant='body2'>{directReporteeDetail?.teamDetails.length - 3}</Typography>
-														// </Box>
 														<Box
 															className='other-user-team-chip'
 															aria-owns={openOtherTeams ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
-															onMouseOver={handleOpenOtherTeams}
+															onMouseOver={(e: any) => handleOpenOtherTeams(e, directReporteeDetail?.teamDetails)}
 															onMouseLeave={handleCloseOtherTeams}
 														>
 															<Typography variant='body2'>{directReporteeDetail?.teamDetails.length - 3}</Typography>
 															<Popper
 																className='popper-menu-list team-filter-list-menu'
 																transition
-																open={openOtherTeams}
+																open={openOtherTeams && directReporteeDetail?.teamDetails === currentUserTeams}
 																anchorEl={anchorElTeam}
 																placement='bottom-start'
 															>
 																<Paper>
 																	<ClickAwayListener onClickAway={handleCloseOtherTeams}>
 																		<MenuList id='direct-report-team-list'>
-																			{directReporteeDetail?.teamDetails.slice(3).map((item: any, index: number) => (
+																			{directReporteeDetail?.teamDetails.slice(3).map((item: any) => (
 																				<>
-																					{index > 0 && (
-																						<MenuItem key={item?.teamId} id={`team-name-${item?.teamId}`}>
-																							<ListItemAvatar>
-																								<Avatar
-																									className='team-avatar-small'
-																									style={{
-																										backgroundColor: getRandomBackgroundColor(
-																											item?.backGroundColorCode
-																										),
-																										color: getRandomBackgroundColor(item?.colorCode),
-																									}}
-																									//src={team?.imagePath}
-																								>
-																									{getUserName({
-																										firstName: '',
-																										lastName: '',
-																										fullName: item?.teamName,
-																									})}
-																								</Avatar>
-																							</ListItemAvatar>
-																							<ListItemText
-																								primary={
-																									<Typography variant='h5' className='team-filter-txt'>
-																										{item?.teamName && item?.teamName.length > 12 ? (
-																											<Tooltip arrow title={item?.teamName} aria-label='Teams'>
-																												<Typography>{item?.teamName.substring(0, 12)}...</Typography>
-																											</Tooltip>
-																										) : (
-																											<Typography>{item?.teamName}</Typography>
-																										)}
-																									</Typography>
-																								}
-																							/>
-																						</MenuItem>
-																					)}
+																					<MenuItem key={item?.teamId} id={`team-name-${item?.teamId}`}>
+																						<ListItemAvatar>
+																							<Avatar
+																								className='team-avatar-small'
+																								style={{
+																									backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																									color: getRandomBackgroundColor(item?.colorCode),
+																								}}
+																								//src={team?.imagePath}
+																							>
+																								{getUserName({
+																									firstName: '',
+																									lastName: '',
+																									fullName: item?.teamName,
+																								})}
+																							</Avatar>
+																						</ListItemAvatar>
+																						<ListItemText
+																							primary={
+																								<Typography variant='h5' className='team-filter-txt'>
+																									{item?.teamName && item?.teamName.length > 12 ? (
+																										<Tooltip arrow title={item?.teamName} aria-label='Teams'>
+																											<Typography>{item?.teamName.substring(0, 12)}...</Typography>
+																										</Tooltip>
+																									) : (
+																										<Typography>{item?.teamName}</Typography>
+																									)}
+																								</Typography>
+																							}
+																						/>
+																					</MenuItem>
 																				</>
 																			))}
 																		</MenuList>
