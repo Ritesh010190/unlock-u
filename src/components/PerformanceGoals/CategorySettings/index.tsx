@@ -22,7 +22,7 @@ export const CategorySettings: React.FC<any> = (props) => {
 		<Fragment>
 			<OKRDrawer
 				open={categorySettingsOpen.open}
-				drawerClassName='main-drawer-panel main-drawer-panel-space category-settings-drawer'
+				drawerClassName='main-drawer-panel main-drawer-no-footer category-settings-drawer'
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('categoryLevel')}
 				children={
@@ -45,7 +45,7 @@ export const CategorySettings: React.FC<any> = (props) => {
 				handleCancelClick={(event) => handleSettingsDrawerClose(event)}
 				hideDefaultButton={false}
 				loader={loader}
-				isFooterVisible={true}
+				isFooterVisible={false}
 				isSaveButtonDisabled={false}
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}

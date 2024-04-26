@@ -48,6 +48,9 @@ body {
 		.MuiTypography-h2 {
 			margin-right: 15px;
 		}
+		.user-goals-setting-duration {
+			margin-right: 10px;
+		}
 		.goals-remaining-days {
 			margin-left: 10px;
 			@include flex;
@@ -60,6 +63,15 @@ body {
 				width: 14px;
 				height: 14px;
 			}
+		}
+		.back-to-main {
+			padding: 0;
+			a {
+				margin-right: 10px;
+			}
+		}
+		.user-info {
+			margin-right: 15px;
 		}
 	}
 }
@@ -219,6 +231,7 @@ body {
 	}
 }
 .performance-goals-action {
+	margin-top: 10px;
 	@include flex;
 	@include justify-content(space-between);
 }
@@ -323,5 +336,11 @@ body {
 				}
 			}
 		}
+	}
+}
+.performance-goals-welcome {
+	object {
+		margin-top: 30px;
+		margin-bottom: 0;
 	}
 }
