@@ -38,7 +38,9 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 
 	useEffect(() => {
-		getUserPerformanceGoalTeamDetails();
+		if (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) {
+			getUserPerformanceGoalTeamDetails();
+		}
 	}, []);
 
 	const getUserPerformanceGoalTeamDetails = async () => {
@@ -104,7 +106,8 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 						<Box className='user-goal-section-head-right'></Box>
 					</Box>
 					<Box className='user-goals-section-content'>
-						{performanceGoalCycle.length === 0 ? (
+						{performanceGoalTeamDetails?.directReporteeDetails &&
+						performanceGoalTeamDetails?.directReporteeDetails.length ? (
 							<Box className='team-goals-card-area'>
 								{performanceGoalTeamDetails?.directReporteeDetails &&
 								performanceGoalTeamDetails?.directReporteeDetails.length ? (
