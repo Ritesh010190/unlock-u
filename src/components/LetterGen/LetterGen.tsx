@@ -15,6 +15,11 @@ import LinearLoader from '../Common/Loader';
 
 const LetterGen: React.FC = (props: any) => {
 
+	interface Template {
+		id: string;
+		name: string;
+	}
+
 	const [selectedFile, setSelectedFile] = useState<File | null>(null);
 	const [selectTemplate, setSelectTemplate] = useState<string>('Select Template');
 	const { t } = useTranslation();
@@ -23,6 +28,33 @@ const LetterGen: React.FC = (props: any) => {
 	const [page, setPage] = React.useState(2);
 	const [rowsPerPage, setRowsPerPage] = React.useState(10);
 	const [loader, setLoader] = useState<boolean>(false);
+	const [shouldUpdateData, setShouldUpdateData] = useState(false);
+	const [searchTerm, setSearchTerm] = useState('');
+	const [filterType, setFilterType] = useState('');
+	const [sortKey, setSortKey] = useState('name');
+	const [sortDirection, setSortDirection] = useState('asc');
+	const [templates, setTemplates] = useState<Template[]>([]);
+	const [filterTrigger, setFilterTrigger] = useState(0);
+
+	const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
+		setSearchTerm(event.target.value);
+	};
+
+	const handleFilterChange = (event: ChangeEvent<{ value: unknown }>) => {
+		setFilterType(event.target.value as string);
+	};
+
+	const handleSortChange = (key: string) => {
+		setSortKey(key);
+		setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+	};
+
+	const applyFilters = () => {
+		setFilterTrigger(prev => prev + 1); // Increment to trigger an update
+	};
+	const refreshData = () => {
+		setShouldUpdateData(true);
+	};
 
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -127,6 +159,8 @@ const LetterGen: React.FC = (props: any) => {
 								className='search-text-field'
 								id='user-src-field'
 								placeholder='Search'
+								value={searchTerm}
+								onChange={handleSearchChange}
 								fullWidth
 								InputProps={{
 									startAdornment: (
@@ -162,40 +196,27 @@ const LetterGen: React.FC = (props: any) => {
 										<Box className='okr-type-filter'>
 											<Typography variant='body2'>{t('byTypeLabel')}:</Typography>
 											<List>
-												<ListItem>
-													<FormControlLabel
-														control={
-															<Checkbox
-																icon={<BorderCheckboxIcon />}
-																checkedIcon={<CheckedIcon />}
-																color='primary'
-																disabled={props.alignStatus === 'pending'}
-															/>
-														}
-														label='Salary Revision Letter'
-													/>
-													<Typography className='color-circle not-started-circle'></Typography>
-												</ListItem>
-												<ListItem>
-													<FormControlLabel
-														control={
-															<Checkbox
-																icon={<BorderCheckboxIcon />}
-																checkedIcon={<CheckedIcon />}
-																color='primary'
-																disabled={props.alignStatus === 'pending'}
-															/>
-														}
-														label='Pormotion Letter'
-													/>
-													<Typography className='color-circle not-started-circle'></Typography>
-												</ListItem>
+												{templates.map((template) => (
+													<ListItem key={template.id}>
+														<FormControlLabel
+															control={
+																<Checkbox
+																onChange={handleFilterChange}
+																	key={template.id}
+																	value={template.name}
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																	color='primary'
+																	disabled={props.alignStatus === 'pending'}
+																/>} label={template.name} />
+													</ListItem>))}
 											</List>
 										</Box>
 										<Box className='action-btn'>
 											<OKRButton
 												className='btn-secondary'
 												text={t('applyLabel')}
+												handleClick={applyFilters}
 											/>
 										</Box>
 									</Box>
@@ -205,8 +226,7 @@ const LetterGen: React.FC = (props: any) => {
 						</Box>
 
 						<LetterColumn />
-						<LetterDrawer />
-
+						<LetterDrawer onRefreshData={refreshData} templates={templates} setTemplates={setTemplates} />
 
 					</Box>
 				</Box>
@@ -257,12 +277,16 @@ const LetterGen: React.FC = (props: any) => {
 
 				{/* Letter Gen Table */}
 				<Box>
-					<LetterTable />
+					<LetterTable searchTerm={searchTerm}
+						filterType={filterType}
+						sortKey={sortKey}
+						sortDirection={sortDirection}
+						handleSortChange={handleSortChange}
+						shouldUpdateData={shouldUpdateData}
+						onUpdated={() => setShouldUpdateData(false)}
+						filterTrigger={filterTrigger} />
 				</Box>
 			</Box>
-
-
-
 
 		</>
 	);

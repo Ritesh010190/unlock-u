@@ -14,7 +14,8 @@ import { OKRButton } from '../Common/OKRButton';
 import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
 
-const LetterTable = () => {
+const LetterTable = (props: any) => {
+  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated ,filterTrigger} = props;
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
@@ -32,6 +33,66 @@ const LetterTable = () => {
   const [employees, setEmployees] = useState<employee[]>([]);
   const [listUpdated, setListUpdated] = useState<boolean>(false);
   const [loader, setLoader] = useState<boolean>(false);
+  const [displayedEmployees, setDisplayedEmployees] = useState<employee[]>([]);
+
+  useEffect(() => {
+    if (shouldUpdateData) {
+      toggleListData();
+      onUpdated();
+    }
+  }, [shouldUpdateData, onUpdated]);
+
+  React.useEffect(() => {
+    let filteredData = [...employees];
+    if (filterType) {
+        filteredData = filteredData.filter(employee1 => employee1.typeOfLetter === filterType);
+        console.log(filterType);
+    }
+
+    if (searchTerm) {
+        filteredData = filteredData.filter(employee2 => 
+            employee2.name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }
+
+    filteredData.sort((a:any, b:any) => {
+        let valA = a[sortKey];
+        let valB = b[sortKey];
+        if (sortKey === 'uploadedDate') {
+            valA = new Date(a[sortKey]);
+            valB = new Date(b[sortKey]);
+        }
+        return (sortDirection === 'asc' ? valA - valB : valB - valA);
+    });
+
+    setDisplayedEmployees(filteredData);
+}, [searchTerm, sortKey, sortDirection, employees, filterTrigger]);
+
+
+
+  const parseDate = (dateStr: any) => {
+    const [day, month, year] = dateStr.split('-');
+    const monthIndex = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(month);
+    return new Date(year, monthIndex, day);
+  };
+
+  const sortChange = (key: any) => {
+    handleSortChange(key);
+    const sortedEmployees = [...employees].sort((a: any, b: any) => {
+      let valA = a[key];
+      let valB = b[key];
+
+      if (key === 'uploadedDate') {
+        valA = parseDate(a[key]);
+        valB = parseDate(b[key]);
+      }
+
+      if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
+      if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+    setEmployees(sortedEmployees);
+  };
 
   const toggleListData = () => {
     (listUpdated) ? setListUpdated(!listUpdated) : setListUpdated(!listUpdated)
@@ -202,7 +263,7 @@ const LetterTable = () => {
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell>
+              <TableCell onClick={() => sortChange('name')}>
                 <Box className='cell-wrap'>
                   <FormControlLabel value='end' control={
                     <Checkbox
@@ -226,7 +287,7 @@ const LetterTable = () => {
                   </Typography>
                 </Box>
               </TableCell>
-              <TableCell>
+              <TableCell onClick={() => sortChange('id')}>
                 <Box className='cell-wrap'>
                   <Typography
                     variant='body2'
@@ -239,7 +300,7 @@ const LetterTable = () => {
                   </Typography>
                 </Box>
               </TableCell>
-              <TableCell>
+              <TableCell onClick={() => sortChange('uploadedDate')}>
                 <Box className='cell-wrap'>
                   <Typography
                     variant='body2'
@@ -252,7 +313,7 @@ const LetterTable = () => {
                   </Typography>
                 </Box>
               </TableCell>
-              <TableCell>
+              <TableCell onClick={() => sortChange('typeOfLetter')}>
                 <Box className='cell-wrap'>
                   <Typography
                     variant='body2'
@@ -265,7 +326,7 @@ const LetterTable = () => {
                   </Typography>
                 </Box>
               </TableCell>
-              <TableCell>
+              <TableCell onClick={() => sortChange('refId')}>
                 <Box className='cell-wrap'>
                   <Typography
                     variant='body2'
@@ -284,7 +345,7 @@ const LetterTable = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {employees.map((employee, index) => (
+            {displayedEmployees.map((employee, index) => (
               <TableRow key={employee.id} className='team-assessment-row'>
                 <TableCell>
                   <Box className='cell-wrap'>

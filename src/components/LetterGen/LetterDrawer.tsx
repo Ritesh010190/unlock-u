@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { getTemplateList, getSampleTemplateByTemplateId, uploadTemplateData, validateLetter } from '../../action/common';
 import { DefaultOrigin } from '../../config/constant';
@@ -6,19 +6,23 @@ import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
 
-import { Box, Drawer, Button, FormControl, Select, MenuItem, Typography, FormLabel } from '@material-ui/core';
+import { Box, Drawer, Button, FormControl, Select, MenuItem, Typography, FormLabel, Link } from '@material-ui/core';
 
-import { AddIconSvg, DownloadIcon } from '../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon, DownloadIcon } from '../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import UploadIcon from '../../images/upload-img-new.svg';
+import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
 
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../Common/Loader';
-import { Console } from 'console';
+import { useSnackbar } from 'notistack';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
+import exportFromJSON from 'export-from-json';
 
 type Anchor = 'right';
 
-export default function LetterDrawer() {
+export default function LetterDrawer(props: any) {
+    const { onRefreshData, templates, setTemplates } = props;
     const [state, setState] = React.useState({
         top: false,
         left: false,
@@ -26,18 +30,51 @@ export default function LetterDrawer() {
         right: false,
     });
 
-    interface Template {
-        id: string;
-        name: string;
-    }
-
     // const [open, setOpen] = useState<boolean>(false);
     const [selectTemplate, setSelectTemplate] = useState<string>('0');
     const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
     const [loader, setLoader] = useState<boolean>(false);
 
-    const [templates, setTemplates] = useState<Template[]>([]);
     const dispatch = useDispatch();
+    const { enqueueSnackbar } = useSnackbar();
+    const [errorLogMessage, setErrorLogMessage] = useState([]);
+    const [fileIsValidated, setFileIsValidated] = useState<boolean>(false);
+    const [formError, setFormError] = useState<any>({});
+    const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
+
+    const [selectedFile, setSelectedFile] = useState<any>(null);
+    const [inputKey, setInputKey] = useState(Date.now());
+
+    const inputFileRef = useRef<HTMLInputElement>(null);
+
+    const [uploadFileData, setUploadFileData] = useState({
+        filePath: '',
+        fileName: '',
+        fileSize: 0,
+        fileType: '',
+        fileUploaded: false,
+    });
+
+    const showApiMsgs = (msg: string, variant: any) => {
+        enqueueSnackbar(msg, {
+            variant: variant,
+            autoHideDuration: 5000,
+        });
+    };
+
+    const removeFile = () => {
+        setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+    };
+
+    const handleCloseModal = (e: any, type: any) => {
+        e.preventDefault();
+        if (type === 1) {
+            if (modalProps.type === 'deleteFile') {
+                removeFile();
+            }
+        }
+        setModalProps({ open: false, type: '', message: '', module: '' });
+    };
 
     useEffect(() => {
         const addTemplatesInListDownload = async () => {
@@ -80,22 +117,46 @@ export default function LetterDrawer() {
     const open = Boolean(openFilter);
     const id = open ? 'simple-popper' : undefined;
 
-
-    const [selectedFile, setSelectedFile] = useState(null);
-    const [inputKey, setInputKey] = useState(Date.now());
-
     const resetFileInput = () => {
         setInputKey(Date.now());
     };
 
     const handleFileChange = (event: any) => {
+        setErrorLogMessage([]);
+
+        setLoader(true);
         const file = event.target.files[0];
-        setSelectedFile(file);
+        event.target.value = '';
+        const fSize = file.size;
+        const size = Math.round(fSize / 1024);
+        const fileType = file.type;
+        const format = [
+            'application/vnd.ms-excel',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'text/csv',
+        ];
+        if (size >= 1024) {
+            enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
+        } else if (!format.includes(fileType.toLowerCase())) {
+            enqueueSnackbar(t('fileType4BulkUpload'), { variant: 'error', autoHideDuration: 5000 });
+        } else {
+            let fileObj = { filePath: file, fileName: file.name, fileUploaded: true };
+            setFileIsValidated(true);
+            handleFileVerification(fileObj);
+        }
+        setTimeout(() => {
+            const selectedEl = document.getElementById('uploaded-file-details');
+            if (selectedEl) {
+                selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+            }
+        }, 15);
+
+        setErrorLogMessage([]);
     };
 
     const handleTemplateSelection = async () => {
         if (selectTemplate === '0') return;
-        const matchingTemplate = templates.find(template => template.id === selectTemplate);
+        const matchingTemplate = templates.find((template:any) => template.id === selectTemplate);
         setSelectedTemplateId(selectTemplate);
         setOpenFilter(null);
         const templateName = matchingTemplate ? matchingTemplate.name : undefined;
@@ -134,36 +195,100 @@ export default function LetterDrawer() {
         }
     };
 
-
-    const handleFileUpload = async (anchor: Anchor) => {
-        if (!selectedFile) {
+    const handleFileVerification = async (file: any) => {
+        if (!file) {
             alert("Please select a file before uploading.");
             return;
         }
+
+        setLoader(true);
         const formData = new FormData();
-        formData.append('formFile', selectedFile);
+        formData.append('formFile', file.filePath);
         let data = {
             formData: formData,
             templateId: parseInt(selectTemplate)
         };
         try {
             let response: any = {};
-            //response = await dispatch(validateLetter(data));
-            
-            
-            response = await dispatch(uploadTemplateData(data));
-            console.log(response);
-            if (response.status === Enums.STATUS_SUCCESS) {
-                setSelectedFile(null);
+            response = await dispatch(validateLetter(data));
+            if (response.data && response.data.status === 200) {
+
+                setLoader(false);
                 resetFileInput();
-                closeDrawer(anchor, false);
-                console.log("File uploaded successfully");
+                setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
+                setFileIsValidated(true);
+                setSelectedFile(file);
+                showApiMsgs(t('fileVerifySuccess'), 'success');
+                return response.data;
+            } else if (response.data.status === 400) {
+                if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
+                    const errorDetail = response.data.entity.bulkErrors;
+                    setErrorLogMessage(errorDetail);
+                }
+                const responseAPI = response.data.messageList;
+                const keys = Object.keys(responseAPI);
+                const messages = keys.map((item) => responseAPI[item]);
+                showApiMsgs(`${messages} `, 'error');
+                setLoader(false);
             } else {
                 console.error("Failed to upload File.");
             }
         } catch (error) {
             console.error('Failed to upload handle.', error);
         }
+    };
+
+
+    const handleFileUpload = async (anchor: Anchor) => {
+        if (!uploadFileData) {
+            alert("Please select a file before uploading.");
+            return;
+        }
+
+        setLoader(true);
+        const formData = new FormData();
+        formData.append('formFile', uploadFileData.filePath);
+        let data = {
+            formData: formData,
+            templateId: parseInt(selectTemplate)
+        };
+        try {
+            let response: any = {};
+            response = await dispatch(uploadTemplateData(data));
+            if (response.data && response.data.status === 200) {
+                setSelectedFile(null);
+                resetFileInput();
+                closeDrawer(anchor, false);
+                setFileIsValidated(true);
+                onRefreshData();
+                showApiMsgs(t('fileUploadSuccess'), 'success');
+                setLoader(false);
+            } else if (response.data.status === 400) {
+                if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
+                    const errorDetail = response.data.entity.bulkErrors;
+                    setErrorLogMessage(errorDetail);
+                }
+                const responseAPI = response.data.messageList;
+                const keys = Object.keys(responseAPI);
+                const messages = keys.map((item) => responseAPI[item]);
+                showApiMsgs(`${messages} `, 'error');
+                setLoader(false);
+            } else {
+                console.error("Failed to upload File.");
+            }
+        } catch (error) {
+            console.error('Failed to upload handle.', error);
+        }
+    };
+
+    const exportToExcel = () => {
+        const updatedErrorLogMessage = errorLogMessage.map((item: any) => {
+            return {
+                'Record Row & Name': item.key, // Replace 'key' with 'Record Row & Name'
+                'Error Description': item.value, // Replace 'value' with 'Error Description'
+            };
+        });
+        exportFromJSON({ data: updatedErrorLogMessage, fileName: 'error_report', exportType: 'csv' });
     };
 
     const closeDrawer = (anchor: Anchor, open: boolean) => {
@@ -239,29 +364,6 @@ export default function LetterDrawer() {
 
                                             <Box className='bulk-user-content'>
                                                 <Box className='upload-head select-template-box'>
-                                                    {/* <Typography variant='h5'>
-
-                                                    <Link aria-describedby={id} type="button" onClick={handleClick}>
-                                                        Download Template
-                                                    </Link>
-                                                    <Popper
-                                                        id={id}
-                                                        className={`popper-menu-temp`}
-                                                        open={open}
-                                                        anchorEl={openFilter}
-                                                        placement={'bottom-end'}
-                                                    >
-                                                        <Box sx={{ border: 1, p: 1, bgcolor: 'background.paper' }} className='popper-menu-temp-inner'>
-                                                            <List>
-                                                                {templates.map((template) => (
-                                                                    <ListItem button key={template.id} onMouseDown={() => handleTemplateSelection(template.id, template.name)}>
-                                                                        <ListItemText primary={template.name} />
-                                                                    </ListItem>
-                                                                ))}
-                                                            </List>
-                                                        </Box>
-                                                    </Popper>
-                                                </Typography> */}
 
                                                     {/* Updated Code for select letter */}
                                                     <FormControl>
@@ -269,7 +371,7 @@ export default function LetterDrawer() {
                                                             <i style={{ color: 'red' }}>*</i></FormLabel>
                                                         <Select value={selectTemplate} onChange={selectionChangeHandler}>
                                                             <MenuItem disabled value="0">Select Template</MenuItem>
-                                                            {templates.map((template) => (
+                                                            {templates.map((template: any) => (
                                                                 <MenuItem key={template.id} value={template.id} >{template.name}</MenuItem>
                                                             ))}
                                                         </Select>
@@ -289,6 +391,7 @@ export default function LetterDrawer() {
                                                             <label htmlFor='fileInput' className='file-input-label txt-wrap'>
                                                                 {t('UsersBulkUploadBrowseFile')}
                                                                 <input
+                                                                    ref={inputFileRef}
                                                                     key={inputKey}
                                                                     type='file'
                                                                     id='fileInput'
@@ -300,13 +403,56 @@ export default function LetterDrawer() {
                                                         </Typography>
                                                     </Box>
                                                 </Box>
-
                                                 <Box id='uploaded-file-details' className={`note-text ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
                                                     <Typography variant='body1' className='short-des-text'>
                                                         <strong>{t('RoleEditNote')}:</strong> <br />
                                                         {t('bulkUpdateEmailNotify')}
                                                     </Typography>
                                                 </Box>
+
+                                                {uploadFileData.fileName !== '' ? (
+                                                    <Box className='uploading-content'>
+                                                        <Box className='uploading-bar'>
+                                                            <Box className='bar'>
+                                                                <Box className='success'></Box>
+                                                                <Box className='inner-bar'>
+                                                                    <Typography>
+                                                                        {t('UsersBulkUploadFileName')} : {uploadFileData.fileName ? uploadFileData.fileName : ''}
+                                                                    </Typography>
+                                                                    <Button
+                                                                        className='delete-icon'
+                                                                        onClick={() =>
+                                                                            setModalProps({
+                                                                                open: true,
+                                                                                module: 'delete',
+                                                                                type: 'deleteFile',
+                                                                                message: t('UsersBulkUploadDeleteFile'),
+                                                                            })
+                                                                        }
+                                                                    >
+                                                                        <DeleteIcon />
+                                                                    </Button>
+                                                                </Box>
+                                                            </Box>
+                                                        </Box>
+                                                    </Box>
+                                                ) : (
+                                                    <></>
+                                                )}
+                                                {errorLogMessage && errorLogMessage.length > 0 && (
+                                                    <Box className='upload-result'>
+                                                        <Box className='no-error-mssg'>
+                                                            <ErrorIcon />
+                                                            <Typography variant='h5'>
+                                                                {formError && formError.bulkUserError ? formError.bulkUserError : t('noRecordsAdded')}
+                                                            </Typography>
+                                                        </Box>
+                                                        <Box className='download-error-link' onClick={exportToExcel}>
+                                                            <DownloadIcon />
+                                                            <Link>{t('downloadErrorReportsText')}</Link>
+                                                        </Box>
+                                                    </Box>
+                                                )}
                                             </Box>
                                         </Box>
                                     </Box>
@@ -329,7 +475,7 @@ export default function LetterDrawer() {
                                             id='profile-submit-btn'
                                             color='primary'
                                             onClick={(e) => handleFileUpload(anchor)}
-                                            disabled={selectTemplate === '0' || !selectedFile}
+                                            disabled={selectTemplate === '0' || !selectedFile || !fileIsValidated}
                                         >
                                             {t('Add')}
                                         </Button>
@@ -341,6 +487,14 @@ export default function LetterDrawer() {
                 ))
                 }
             </Box >
+            {modalProps.open && (
+                <DialogComponent
+                    module='information'
+                    message={modalProps.message}
+                    handleCloseModal={handleCloseModal}
+                    modalOpen={modalProps.open}
+                />
+            )}
         </>
     );
 }
