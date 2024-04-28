@@ -457,6 +457,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 														setSelectedTimeframeStartDateRange(range);
 													}
 												}}
+												calendarTitle={t('singleDateStartDateTitle')}
 												placeholderText={t('selectStartDateLabel')}
 												isDatePickerDisable={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 											/>
@@ -500,6 +501,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 														setSelectedTimeframeEndDateRange(range);
 													}
 												}}
+												calendarTitle={t('singleDateTitle')}
 												placeholderText={t('selectEndDateLabel')}
 												isDatePickerDisable={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 											/>
@@ -554,6 +556,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 														selectedDurationStartDateRange(range);
 													}
 												}}
+												calendarTitle={t('singleDateStartDateTitle')}
 												placeholderText={t('selectStartDateLabel')}
 												isDatePickerDisable={
 													goalCycleData?.status === EnumPerformanceGoalCycleStatus.Published ||
@@ -602,6 +605,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 														selectedDurationEndDateRange(range);
 													}
 												}}
+												calendarTitle={t('singleDateTitle')}
 												placeholderText={t('selectEndDateLabel')}
 												isDatePickerDisable={false}
 											/>

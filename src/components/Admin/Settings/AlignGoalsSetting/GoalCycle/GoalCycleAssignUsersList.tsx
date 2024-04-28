@@ -33,6 +33,10 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		goalCycleData,
 		setGoalCycleData,
 		loader,
+		currentUsersAddedCount,
+		setCurrentUsersAddedCount,
+		currentUsersRemovedCount,
+		setCurrentUsersRemovedCount,
 	} = props;
 	const { t } = useTranslation();
 
@@ -51,6 +55,15 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		details: '',
 		type: '',
 	});
+
+	useEffect(() => {
+		if (currentUsersAddedCount > 0 || currentUsersRemovedCount > 0) {
+			setTimeout(() => {
+				setCurrentUsersAddedCount(0);
+				setCurrentUsersRemovedCount(0);
+			}, 10000);
+		}
+	}, [currentUsersAddedCount, currentUsersRemovedCount]);
 
 	useEffect(() => {
 		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
@@ -238,24 +251,69 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 							<Box className='title-head'>
 								<Box>
 									<Box className='assigned-user-title'>
-										<Typography variant='h6' className='text-upper-case'>
-											{t('addedUsers')}
-										</Typography>
-										<Tooltip
-											open={true}
-											arrow
-											classes={{ popper: 'assign-user-error-tooltip' }}
-											title={
-												<Box className='tooltip-text'>
-													<LikeThumbIcon />
-													<Typography dangerouslySetInnerHTML={{ __html: t('assignedUsersAddedText') }}></Typography>
+										{currentUsersAddedCount && currentUsersAddedCount > 0 ? (
+											<Tooltip
+												placement='bottom-start'
+												open={true}
+												arrow
+												classes={{ popper: 'assign-user-error-tooltip' }}
+												title={
+													<Box className='tooltip-text'>
+														<LikeThumbIcon />
+														<Typography
+															dangerouslySetInnerHTML={{
+																__html: t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
+															}}
+														></Typography>
+													</Box>
+												}
+											>
+												<Box>
+													<Typography variant='h6' className='text-upper-case'>
+														{t('addedUsers')} (
+														{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+													</Typography>
 												</Box>
-											}
-										>
-											<Typography variant='h6'>
-												({selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
-											</Typography>
-										</Tooltip>
+											</Tooltip>
+										) : (
+											<></>
+										)}
+
+										{currentUsersRemovedCount && currentUsersRemovedCount > 0 ? (
+											<Tooltip
+												placement='bottom-start'
+												open={true}
+												arrow
+												classes={{ popper: 'assign-user-error-tooltip' }}
+												title={
+													<Box className='tooltip-text'>
+														<LikeThumbIcon />
+														<Typography
+															dangerouslySetInnerHTML={{
+																__html: t('assignedUsersRemovedText', { userCount: currentUsersRemovedCount }),
+															}}
+														></Typography>
+													</Box>
+												}
+											>
+												<Box>
+													<Typography variant='h6' className='text-upper-case'>
+														{t('addedUsers')} (
+														{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+													</Typography>
+												</Box>
+											</Tooltip>
+										) : (
+											<></>
+										)}
+										{currentUsersAddedCount === 0 && currentUsersRemovedCount === 0 && (
+											<Box>
+												<Typography variant='h6' className='text-upper-case'>
+													{t('addedUsers')} (
+													{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+												</Typography>
+											</Box>
+										)}
 									</Box>
 									<Typography variant='h6'>{t('addedUsersNotes')}</Typography>
 								</Box>

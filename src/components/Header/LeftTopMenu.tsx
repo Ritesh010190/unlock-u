@@ -24,6 +24,7 @@ import {
 	LearnLinkIconWhite,
 	SkillsIcon,
 	LetterIcon,
+	TasksIcon,
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
@@ -40,6 +41,7 @@ import {
 	RECOGNIZE,
 	PERFORM_DEVELOPMENT,
 	LETTER_GEN,
+	GLOBAL_Task,
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import {
@@ -154,6 +156,12 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.getConfidenceAlertDetails(confidenceData);
 		}
 	}, [props.userImpersonated]);
+
+	const handleGlobalTaskClick = (e: any) => {
+		dispatch(currentDashboardTabForSO(false));
+		props.updateRoute(GLOBAL_Task);
+		props.switchUser(e, 'user', GLOBAL_Task);
+	};
 
 	const handleLeftMenuAlerts = () => {
 		const path = location && location.pathname ? location.pathname : '';
@@ -414,6 +422,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									>
 										<RequestOneOnOneIcon />
 										<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
+									</ListItem>
+									<ListItem
+										id='global-task'
+										className={props.currentRoute === ENGAGE && currentEngageTab === 4 ? 'active' : ''}
+										onClick={(e) => handleGlobalTaskClick(e)}
+									>
+										<TasksIcon />
+										<Typography variant='h5'>{t('tasksLabel')}</Typography>
 									</ListItem>
 								</List>
 							}

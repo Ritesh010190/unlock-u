@@ -20,6 +20,7 @@ import {
 	nextOKRObjectToEdit,
 	GAevent,
 	isTrialVersion,
+	checkSupportPermission,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
@@ -36,7 +37,7 @@ import { DirectReportCard } from '../DirectReportCard';
 import { HOME, USER_VIEW } from '../../../config/app-url';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 import { checkPermission } from '../../../config/rolePermission';
-import { createOkrs } from '../../Admin/AdminConstant';
+import { createOkrs, supportModuleAlignGoals, supportModuleAlignOkr } from '../../Admin/AdminConstant';
 import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
@@ -241,6 +242,9 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		backUrlNavigation();
+		if (!checkSupportPermission(supportModuleAlignOkr) && checkSupportPermission(supportModuleAlignGoals)) {
+			setTabValue(6);
+		}
 	}, []);
 
 	useEffect(() => {
@@ -2593,7 +2597,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={6}>
 								<Box className='pad-container'>
-									<PerformanceGoals {...props} setLoader={setLoader} />
+									<PerformanceGoals {...props} setLoader={setLoader} drUserData={userDetail} />
 								</Box>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={7}>

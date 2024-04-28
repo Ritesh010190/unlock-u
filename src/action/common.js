@@ -453,6 +453,12 @@ export const updateUserForceLogout = (data) => {
 	};
 };
 
+export const setPerformanceGoalForRedirection = (payload) => {
+	return {
+		type: actionTypes.SET_PERFORMANCE_GOAL_FOR_REDIRECTION,
+		payload,
+	};
+};
 export const setNomineeDetailsForRedirection = (payload) => {
 	return {
 		type: actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION,
