@@ -61,8 +61,8 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		hideBox,
 		userTagged,
 		setUserTaggged,
+		performanceGoalsList
 	} = props;
-	console.log(kr);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [showEditor, setShowEditor] = useState(false);
@@ -216,7 +216,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			moduleDetailsId: kr.performanceGoalLinkedFormCategoryId,
 			moduleId: 5,
 			employeeId: loggedInUserDetail.employeeId,
-			status: 0,
+			status: performanceGoalsList.status,
 			performanceGoalCycleId:
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
@@ -341,7 +341,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			moduleId: 5,
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: true,
-			status: 0,
+			status: performanceGoalsList.status	,
 			performanceGoalCycleId:
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
