@@ -4,7 +4,7 @@ import { getTemplateList, getTemplateColumnListByTemplateId, addColumnInTemplate
 import { DefaultOrigin } from '../../config/constant';
 import { Enums } from '../../config/enums';
 
-import { Box, Drawer, Button,  Select, MenuItem,  Typography, TextField, FormLabel,  Table, TableCell,  TableRow, TableBody,  TableContainer, TableHead } from '@material-ui/core';
+import { Box, Drawer, Button, Select, MenuItem, Typography, TextField, FormLabel, Table, TableCell, TableRow, TableBody, TableContainer, TableHead } from '@material-ui/core';
 
 import { AddIconSvg, DummyIcon } from '../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
@@ -13,6 +13,7 @@ import { OKRButton } from '../Common/OKRButton';
 
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../Common/Loader';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 type Anchor = 'right';
 
@@ -57,13 +58,15 @@ export default function LetterColumn() {
         };
 
     const [showTemplate, isShowTemplate] = useState<boolean>(false);
-    const [templates, setTemplates] = useState<{ id: string, name: string ,placeHolder: string}[]>([]);
+    const [templates, setTemplates] = useState<{ id: string, name: string, placeHolder: string }[]>([]);
     const [rows, setRows] = useState<RowData[]>([]);
     const [newTemplate, setNewTemplate] = useState<any>(0);
     const [newColumn, setNewColumn] = useState<any>('');
+    const [isLgAllowed, setIsLgAllowed] = useState<boolean>(false);
 
     useEffect(() => {
         addTemplatesInList();
+        setIsLgAllowed(JSON.parse(getLocalStorageItem('TenantData') || '').isLgAllowed);
     }, [dispatch]);
 
     useEffect(() => {
@@ -75,7 +78,7 @@ export default function LetterColumn() {
         }
     }, [newTemplate, templates, dispatch]);
 
-    const placeTemplateColumnList = async (template: { id: string; name: string; placeHolder: string;}) => {
+    const placeTemplateColumnList = async (template: { id: string; name: string; placeHolder: string; }) => {
         try {
             setLoader(true);
             let responseTemplateColumnList: any = {};
@@ -85,10 +88,10 @@ export default function LetterColumn() {
             };
             responseTemplateColumnList = await dispatch(getTemplateColumnListByTemplateId(data));
             if (responseTemplateColumnList.status === Enums.STATUS_SUCCESS) {
-                const matchedTemplate = responseTemplateColumnList.data.entityList.find((item:any) => item.templateId === template.id);
+                const matchedTemplate = responseTemplateColumnList.data.entityList.find((item: any) => item.templateId === template.id);
                 if (matchedTemplate) {
                     setRows(responseTemplateColumnList.data.entityList);
-                }else{
+                } else {
                     setRows([]);
                 }
                 setLoader(false);
@@ -141,11 +144,11 @@ export default function LetterColumn() {
                 }
             } else if (newTemplate !== '0' && newTemplate !== '' && newColumn.trim() !== '') {
                 let response: any = {};
-                const data = { templateId: newTemplate, templateColumnName: newColumn,placeHolder: newColumn }
+                const data = { templateId: newTemplate, templateColumnName: newColumn, placeHolder: newColumn }
                 response = await dispatch(addColumnInTemplate(data));
                 console.log(data)
                 if (response.status === Enums.STATUS_SUCCESS) {
-                    placeTemplateColumnList({ id: newTemplate, name: templates.find(template => template.id === newTemplate)?.name || '' ,placeHolder:templates.find(template => template.id === newTemplate)?.name || ''});
+                    placeTemplateColumnList({ id: newTemplate, name: templates.find(template => template.id === newTemplate)?.name || '', placeHolder: templates.find(template => template.id === newTemplate)?.name || '' });
                     setLoader(false);
                 }
             }
@@ -173,15 +176,14 @@ export default function LetterColumn() {
             <Box>
                 {(['right'] as const).map((anchor) => (
                     <React.Fragment key={anchor}>
-                        {/* WIP for validation visible. */}
-                        {/* <Button
+                        {isLgAllowed && (<Button
                             className={open ? 'btn-circle-white active' : 'btn-circle-white'}
                             color='primary'
                             onClick={toggleDrawer(anchor, true)}
                             id={'quick-link-add'}
                         >
                             <DummyIcon />
-                        </Button> */}
+                        </Button>)}
                         <Drawer
                             anchor={anchor}
                             open={state[anchor]}
