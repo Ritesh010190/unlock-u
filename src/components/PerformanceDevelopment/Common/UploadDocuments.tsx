@@ -26,7 +26,8 @@ export const UploadDocuments = (props: any) => {
 		isFormCleared,
 		setIsFormCleared,
 		pipFormType = '',
-		documentList
+		documentList,
+		uploadDocumentType = '',
 	} = props;
 
 	const { t } = useTranslation();
@@ -64,7 +65,6 @@ export const UploadDocuments = (props: any) => {
 	useEffect(() => {
 		if (documentList) {
 			setUploadFileData(documentList);
-		
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [documentList]);
@@ -291,10 +291,15 @@ export const UploadDocuments = (props: any) => {
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={true} />
 			<Box className='upload-documents pip-attachments-box'>
 				<Box className='upload-documents-field'>
-					<FormLabel id='upload-document' component='legend' className='form-label'>
-						<DownloadIcon />
-						{t('uploadDocuments')}
-					</FormLabel>
+					{uploadDocumentType === 'goalscategoryattachments' ? (
+						<></>
+					) : (
+						<FormLabel id='upload-document' component='legend' className='form-label'>
+							<DownloadIcon />
+							{t('uploadDocuments')}
+						</FormLabel>
+					)}
+
 					<div onDrop={handleDrop} onDragOver={handleDragOver}>
 						<Box
 							className='upload-file'
