@@ -25,6 +25,7 @@ import {
 	setHighlightGoalCycleId,
 	setGoalFormCount,
 	setGoalCyclePaginationData,
+	getPerformanceGoalTabCount,
 } from '../../../../../../action/adminSettings';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
 import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
@@ -177,6 +178,7 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 						order: sortingData.order,
 						pageSize: pageSize,
 					});
+					dispatch(getPerformanceGoalTabCount());
 				} else {
 					const { messageList } = response.data;
 					const keys = Object.keys(messageList);
