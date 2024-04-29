@@ -10,7 +10,7 @@ import { CreateUpdateAdminLGSettings, GetAdminLGSettings } from "../../../../act
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
-import { SoAddUserDrawer } from './SoAddUserDrawer';
+import { LetterAddUserDrawer } from './LetterAddUserDrawer';
 import AlertDialog from '../../../Common/Dialog';
 
 export const LetterGeneration: FC<any> = (props: any) => {
@@ -292,7 +292,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                 <Typography variant='h5' className='font-weight-normal'>
                                     {t('visibiltyLGSettingLabel')}
                                 </Typography>
-                                <Box className='setting-box-list'>
+                                {/* <Box className='setting-box-list'>
 
                                     <OKRButton
                                         className={`setting-box ${initialLGSettings?.soVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
@@ -301,7 +301,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                         disabled={!initialLGSettings?.isSofeature}
                                         handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 3)}
                                     />
-                                </Box>
+                                </Box> */}
                                 {initialLGSettings ? (
                                     <UserAvatarGroup
                                         {...props}
@@ -336,7 +336,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                             <Box className='drawer-inner-content'>
                                                 {openUserDrawer?.type === 'SoVisibilitySpecificUsers' ||
                                                     openUserDrawer?.type === 'viewSoVisibilitySpecificUsers' ? (
-                                                    <SoAddUserDrawer
+                                                    <LetterAddUserDrawer
                                                         settingType={1}
                                                         type={openUserDrawer?.type || ''}
                                                         selectedUserDetails={openUserDrawer?.selectedUserDetails}
