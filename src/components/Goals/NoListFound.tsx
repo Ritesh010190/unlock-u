@@ -20,7 +20,7 @@ export const NoListFound: React.FC<any> = (props) => {
 						<Box className='okr-listing-head-left'>
 							<Box className='expand-all'>
 								<Typography className='sort-obj-title' variant='h2'>
-									{t('OkrLevel')}
+									{t('OkrLabel')}
 								</Typography>
 							</Box>
 						</Box>

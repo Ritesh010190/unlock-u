@@ -234,7 +234,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									className={`box-content ${
 										takeAssessmentData?.isManagerAssessmentAlert && 'alert-box-content'
 									}`}
-								>{console.log(teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentAlert)}
+								>
 									<Typography variant='h5'>
 									<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
 										{takeAssessmentData?.isManagerAssessmentAlert && <AlertInfoIcon />}</Box></Tooltip>

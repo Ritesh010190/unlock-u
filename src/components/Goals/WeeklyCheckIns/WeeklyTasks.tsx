@@ -14,7 +14,7 @@ import { OKRButton } from '../../../components/Common/OKRButton';
 import { DeleteIcon, LinkIcon, UnLinkIcon } from '../../../config/svg/CommonSvg';
 import { CheckedIcon, BorderCheckboxIcon } from '../../../config/svg/formElementIcons';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
-import { NoRecord } from '../Cfr/NoRecord';
+import { CfrNoRecord } from '../Cfr/CfrNoRecord';
 import NotesImg from '../../../images/no-found-notes.svg';
 import AlertDialog from '../../Common/Dialog';
 import {
@@ -29,6 +29,7 @@ import { Enums } from '../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getKrListing } from '../../../action/myGoal';
 import _ from 'lodash';
+import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 
 export const WeeklyTasks: React.FC<any> = (props) => {
 	const {
@@ -859,7 +860,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			)}
 			{props.taskStatus === 'success' && allTasks.length === 0 && (
 				<Box className='tab-panel-inner no-record-available'>
-					<NoRecord
+					<CfrNoRecord
 						{...props}
 						noRecordHead={t('noTaskHead')}
 						noRecordMsg={canCheckInEdit() ? t('noTaskMessage') : ''}

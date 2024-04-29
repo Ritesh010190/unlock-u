@@ -7,11 +7,12 @@ import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElement
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { checkSupportPermission, getUserDetails, getUserName } from '../../../config/utils';
 import { TaskListItem } from './TaskListItem';
 import { OKRButton } from '../../Common/OKRButton';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
+import { supportModuleAlignOkr } from '../../Admin/AdminConstant';
 
 export const GroupByTaskList: React.FC<any> = (props: any) => {
 	const {
@@ -295,77 +296,86 @@ export const GroupByTaskList: React.FC<any> = (props: any) => {
 			{filterDetails?.taskGroupByType === Enums.THREE ? (
 				<>
 					{taskGroupByList && taskGroupByList?.length ? (
-						taskGroupByList.map((record: any, indexVal: number) => (
-							<Box
-								className='tasks-collapsible full-rectangular-card group-by-source'
-								key={`source_groupby_item_${indexVal}`}
-								id={`source_groupby_item_${indexVal}`}
-							>
+						taskGroupByList
+							.filter((record: any, indexVal: number) => {
+								return !(record?.taskGroupByName === 'OKRs' && !checkSupportPermission(supportModuleAlignOkr));
+							})
+							.map((record: any, indexVal: number) => (
 								<Box
-									className={`tasks-collapsible-body ${
-										openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById
-											? 'expand-row'
-											: ''
-									}`}
+									className='tasks-collapsible full-rectangular-card group-by-source'
+									key={`source_groupby_item_${indexVal}`}
+									id={`source_groupby_item_${indexVal}`}
 								>
-									<Box className='tasks-collapsible-head' onClick={(e) => handleCollapseTask(e, record.taskGroupById)}>
-										<Box className='tasks-collapsible-head-content'>
-											<Box className='expand-collapse-icon'>
-												{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById ? '' : ''}
-											</Box>
-											<Box className='rotating-arrow'>
-												<RightArrowIcon />
-											</Box>
-											<Box className='task-list-panel-head'>
-												<Typography variant='h4'>{record?.taskGroupByName || ''}</Typography>
-												<Typography variant='h6'>Tasks ({record?.taskCount})</Typography>
+									<Box
+										className={`tasks-collapsible-body ${
+											openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById
+												? 'expand-row'
+												: ''
+										}`}
+									>
+										<Box
+											className='tasks-collapsible-head'
+											onClick={(e) => handleCollapseTask(e, record.taskGroupById)}
+										>
+											<Box className='tasks-collapsible-head-content'>
+												<Box className='expand-collapse-icon'>
+													{openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById
+														? ''
+														: ''}
+												</Box>
+												<Box className='rotating-arrow'>
+													<RightArrowIcon />
+												</Box>
+												<Box className='task-list-panel-head'>
+													<Typography variant='h4'>{record?.taskGroupByName || ''}</Typography>
+													<Typography variant='h6'>Tasks ({record?.taskCount})</Typography>
+												</Box>
 											</Box>
 										</Box>
-									</Box>
-									<Collapse
-										className='tasks-collapsible-content'
-										in={openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById}
-										timeout='auto'
-										unmountOnExit
-									>
-										<Box className='task-list-panel-inner'>
-											{allTaskList && allTaskList?.length ? (
-												allTaskList?.map((task: any, index: number) => (
-													<TaskListItem {...props} task={task} index={index} />
-												))
-											) : allTaskList && allTaskList?.length === Enums.ZERO ? (
-												<RenderNoDataMessage />
+										<Collapse
+											className='tasks-collapsible-content'
+											in={openGroupByTask.taskExpand && openGroupByTask.taskGroupById === record.taskGroupById}
+											timeout='auto'
+											unmountOnExit
+										>
+											<Box className='task-list-panel-inner'>
+												{allTaskList && allTaskList?.length ? (
+													allTaskList?.map((task: any, index: number) => (
+														<TaskListItem {...props} task={task} index={index} />
+													))
+												) : allTaskList && allTaskList?.length === Enums.ZERO ? (
+													<RenderNoDataMessage />
+												) : (
+													<></>
+												)}
+											</Box>
+											{showLoadMore ? (
+												<Box className='load-more-area'>
+													<OKRButton
+														className='load-more-btn btn-small-text'
+														handleClick={() => {
+															fetchGlobalTask(pageIndexVal || 0, 0);
+														}}
+														text={
+															loader ? (
+																<Box className='spinner'>
+																	<Box className='bounce1'></Box>
+																	<Box className='bounce2'></Box>
+																	<Box className='bounce3'></Box>
+																</Box>
+															) : (
+																t('viewMoreTasks')
+															)
+														}
+													/>
+												</Box>
 											) : (
 												<></>
 											)}
-										</Box>
-										{showLoadMore ? (
-											<Box className='load-more-area'>
-												<OKRButton
-													className='load-more-btn btn-small-text'
-													handleClick={() => {
-														fetchGlobalTask(pageIndexVal || 0, 0);
-													}}
-													text={
-														loader ? (
-															<Box className='spinner'>
-																<Box className='bounce1'></Box>
-																<Box className='bounce2'></Box>
-																<Box className='bounce3'></Box>
-															</Box>
-														) : (
-															t('viewMoreTasks')
-														)
-													}
-												/>
-											</Box>
-										) : (
-											<></>
-										)}
-									</Collapse>
+										</Collapse>
+									</Box>
 								</Box>
-							</Box>
-						))
+							))
 					) : taskGroupByList && taskGroupByList?.length === Enums.ZERO ? (
 						<RenderNoDataMessage />
 					) : (

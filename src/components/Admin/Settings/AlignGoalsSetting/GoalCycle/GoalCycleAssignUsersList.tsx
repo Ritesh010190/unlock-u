@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { DeleteIcon, SearchIcon } from '../../../../../config/svg/CommonSvg';
+import { DeleteIcon, LikeThumbIcon, SearchIcon } from '../../../../../config/svg/CommonSvg';
 import { CrossIcon, SortingIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../../../config/svg/formElementIcons';
 import { EnumPerformanceGoalCycleStatus, Enums } from '../../../../../config/enums';
@@ -33,6 +33,10 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		goalCycleData,
 		setGoalCycleData,
 		loader,
+		currentUsersAddedCount,
+		setCurrentUsersAddedCount,
+		currentUsersRemovedCount,
+		setCurrentUsersRemovedCount,
 	} = props;
 	const { t } = useTranslation();
 
@@ -51,6 +55,15 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		details: '',
 		type: '',
 	});
+
+	useEffect(() => {
+		if (currentUsersAddedCount > 0 || currentUsersRemovedCount > 0) {
+			setTimeout(() => {
+				setCurrentUsersAddedCount(0);
+				setCurrentUsersRemovedCount(0);
+			}, 10000);
+		}
+	}, [currentUsersAddedCount, currentUsersRemovedCount]);
 
 	useEffect(() => {
 		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
@@ -237,10 +250,71 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 						{searchTextArray || (selectedUsersOptions && selectedUsersOptions?.length) ? (
 							<Box className='title-head'>
 								<Box>
-									<Typography variant='h6' className='text-upper-case'>
-										{t('addedUsers')} (
-										{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
-									</Typography>
+									<Box className='assigned-user-title'>
+										{currentUsersAddedCount && currentUsersAddedCount > 0 ? (
+											<Tooltip
+												placement='bottom-start'
+												open={true}
+												arrow
+												classes={{ popper: 'assign-user-error-tooltip' }}
+												title={
+													<Box className='tooltip-text'>
+														<LikeThumbIcon />
+														<Typography
+															dangerouslySetInnerHTML={{
+																__html: t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
+															}}
+														></Typography>
+													</Box>
+												}
+											>
+												<Box>
+													<Typography variant='h6' className='text-upper-case'>
+														{t('addedUsers')} (
+														{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+													</Typography>
+												</Box>
+											</Tooltip>
+										) : (
+											<></>
+										)}
+
+										{currentUsersRemovedCount && currentUsersRemovedCount > 0 ? (
+											<Tooltip
+												placement='bottom-start'
+												open={true}
+												arrow
+												classes={{ popper: 'assign-user-error-tooltip' }}
+												title={
+													<Box className='tooltip-text'>
+														<LikeThumbIcon />
+														<Typography
+															dangerouslySetInnerHTML={{
+																__html: t('assignedUsersRemovedText', { userCount: currentUsersRemovedCount }),
+															}}
+														></Typography>
+													</Box>
+												}
+											>
+												<Box>
+													<Typography variant='h6' className='text-upper-case'>
+														{t('addedUsers')} (
+														{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+													</Typography>
+												</Box>
+											</Tooltip>
+										) : (
+											<></>
+										)}
+										{currentUsersAddedCount === 0 && currentUsersRemovedCount === 0 && (
+											<Box>
+												<Typography variant='h6' className='text-upper-case'>
+													{t('addedUsers')} (
+													{selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions?.length : 0})
+												</Typography>
+											</Box>
+										)}
+									</Box>
 									<Typography variant='h6'>{t('addedUsersNotes')}</Typography>
 								</Box>
 								<Box className='user-search'>

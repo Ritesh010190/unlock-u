@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NoRecord } from '../NoRecord';
+import { CfrNoRecord } from '../CfrNoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';
 import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -386,7 +386,7 @@ export const Notes: React.FC<any> = (props) => {
 								)}
 							</>
 						) : (
-							<NoRecord
+							<CfrNoRecord
 								{...props}
 								noRecordHead={t('noNotesHead')}
 								noRecordMsg={!canEditOrModify() ? '' : t('noNotesMessage')}

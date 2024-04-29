@@ -6,6 +6,8 @@ import { AddIconSvg, AlertInfoIcon, DashIcon, InfoIcon, OrgChartIcon } from '../
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon, ResetTypeIcon } from '../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../config/enums';
+import { supportModuleAlignGoals, supportModuleAlignOkr } from '../../Admin/AdminConstant';
+import { checkSupportPermission } from '../../../config/utils';
 
 export const OkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -53,84 +55,83 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
-				<Tab
-					className={`my-okr-tab not-filled-icon ${showArchiveList ? 'selected' : ''} `}
-					//icon={showArchiveList ? <ArchiveIcon /> : <ObjectiveIcon />}
-					label={
-						<>
-							{showArchiveList ? (
-								t('archive')
-							) : (
-								<Box className='btn-text-wrap'>
-									{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
-									{props.confidenceAlertData?.isNewOkrAlert ? (
-										<Tooltip
-											placement='top'
-											arrow
-											classes={{ popper: 'tooltip-alert' }}
-											title={
-												// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
-												// 	<List>
-												// 		<ListItem>{t('receivedNewRequest')}</ListItem>
-												// 		{/* <ListItem>{t('updateConfidence')}</ListItem> */}
-												// 	</List>
-												// ) :
-												props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
-											}
-										>
-											<Badge
-												className={'badge-icon okr-badge-icon'}
-												overlap='rectangular'
-												badgeContent={<AlertInfoIcon />}
-											></Badge>
-										</Tooltip>
-									) : (
-										''
-									)}
-									{t('myOkrsLabel')}
-								</Box>
-							)}
-							{props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && (
-								<span className='arrowIcon' onClick={handleClick} id='my-okr-dropdown-icon'>
-									<BottomArrowIcon />
-								</span>
-							)}
-						</>
-					}
-					value={0}
-					{...a11yProps(0)}
-				/>
-
-				<Tab
-					disabled={okrType === 1}
-					//icon={<TeamIcon />}
-					value={1}
-					label={t('TeamOkrsLabel')}
-					{...a11yProps(1)}
-				/>
-
-				{props.isFutureCycle !== true && (
+			{checkSupportPermission(supportModuleAlignOkr) && (
+				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 					<Tab
-						className='org-tab'
-						//icon={<OrgChartIcon />}
-						label={t('orgChartLabel')}
-						value={4}
-						{...a11yProps(4)}
+						className={`my-okr-tab not-filled-icon ${showArchiveList ? 'selected' : ''} `}
+						//icon={showArchiveList ? <ArchiveIcon /> : <ObjectiveIcon />}
+						label={
+							<>
+								{showArchiveList ? (
+									t('archive')
+								) : (
+									<Box className='btn-text-wrap'>
+										{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
+										{props.confidenceAlertData?.isNewOkrAlert ? (
+											<Tooltip
+												placement='top'
+												arrow
+												classes={{ popper: 'tooltip-alert' }}
+												title={
+													// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+													// 	<List>
+													// 		<ListItem>{t('receivedNewRequest')}</ListItem>
+													// 		{/* <ListItem>{t('updateConfidence')}</ListItem> */}
+													// 	</List>
+													// ) :
+													props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
+												}
+											>
+												<Badge
+													className={'badge-icon okr-badge-icon'}
+													overlap='rectangular'
+													badgeContent={<AlertInfoIcon />}
+												></Badge>
+											</Tooltip>
+										) : (
+											''
+										)}
+										{t('myOkrsLabel')}
+									</Box>
+								)}
+								{props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && (
+									<span className='arrowIcon' onClick={handleClick} id='my-okr-dropdown-icon'>
+										<BottomArrowIcon />
+									</span>
+								)}
+							</>
+						}
+						value={0}
+						{...a11yProps(0)}
 					/>
-				)}
-				<Tab label={t('alignmentMaps')} value={5} {...a11yProps(5)} />
-				{userDetail.directReports && (
 					<Tab
 						disabled={okrType === 1}
-						//icon={<DirectReportsIcon />}
-						label={t('DirectReportsLable')}
-						value={2}
-						{...a11yProps(2)}
+						//icon={<TeamIcon />}
+						value={1}
+						label={t('TeamOkrsLabel')}
+						{...a11yProps(1)}
 					/>
-				)}
+					{props.isFutureCycle !== true && (
+						<Tab
+							className='org-tab'
+							//icon={<OrgChartIcon />}
+							label={t('orgChartLabel')}
+							value={4}
+							{...a11yProps(4)}
+						/>
+					)}
+					<Tab label={t('alignmentMaps')} value={5} {...a11yProps(5)} />
+					{userDetail.directReports && (
+						<Tab
+							disabled={okrType === 1}
+							//icon={<DirectReportsIcon />}
+							label={t('DirectReportsLable')}
+							value={2}
+							{...a11yProps(2)}
+						/>
+					)}
 
-				{/* {!props.isFutureCycle && (
+					{/* {!props.isFutureCycle && (
 					<Tab
 						icon={<CheckInsIcon />}
 						label={
@@ -149,7 +150,15 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						{...a11yProps(3)}
 					/>
 				)} */}
-			</Tabs>
+				</Tabs>
+			)}
+			{checkSupportPermission(supportModuleAlignGoals) && (
+				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
+					<Tab value={6} label={t('myGoalsLabel')} {...a11yProps(6)} />
+					<Tab value={7} label={t('teamDetailsLabel')} {...a11yProps(7)} />
+				</Tabs>
+			)}
+
 			<PopperMenu
 				anchorEl={anchorEl}
 				open={open}

@@ -52,6 +52,7 @@ import {
 	currentDashboardTabForSO,
 	currentDashboardTabForSONotificationRedirection,
 	setNomineeDetailsForRedirection,
+	setPerformanceGoalForRedirection,
 	updateRoute,
 	showOnCreatePopup,
 	notificationOkrCycle,
@@ -411,6 +412,26 @@ export default function Notification(props) {
 		dispatch(currentDashboardTab(tabToOpen));
 		dispatch(updateRoute(PERFORM));
 		history.push(PERFORM);
+	};
+
+	const handlePerformanceGoalNotification = (item) => {
+		const { url } = item || {};
+		const urlValues = url && url.includes('/') ? url.split('/') : [];
+		const cycleId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+		const employeeId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+
+		handleReadNotification(item);
+		handleNotificationClose();
+		const payload = {
+			cycleId,
+			employeeId,
+		};
+		dispatch(setPerformanceGoalForRedirection(payload));
+
+		dispatch(currentDashboardTabForSO(false));
+		dispatch(currentDashboardTab(6));
+		dispatch(updateRoute(HOME));
+		history.push(HOME);
 	};
 
 	const handlePipNotification = (item) => {
@@ -1250,11 +1271,26 @@ export default function Notification(props) {
 		}
 		return false;
 	};
+
+	const checkPerformanceGoalNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (itemArray[0] && itemArray[0] === 'performance-goal') {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+
 	const checkPerformNotification = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
 			let flag = false;
-			if (notification.url && notification.url.includes('perform')) {
+			if (itemArray[0] && itemArray[0] === 'perform') {
 				flag = true;
 			} else {
 				flag = false;
@@ -1589,6 +1625,17 @@ export default function Notification(props) {
 									</Button>
 								</Box>
 							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					) : checkPerformanceGoalNotification(item) ? (
+						<ListItemText onClick={(e) => handlePerformanceGoalNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
 							<Typography variant='h6' id={`created-on-${item.id}`}>
 								{getTime(item.updatedOn)}
 							</Typography>
