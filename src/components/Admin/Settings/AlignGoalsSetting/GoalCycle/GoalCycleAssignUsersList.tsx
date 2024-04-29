@@ -253,7 +253,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 									<Box className='assigned-user-title'>
 										{currentUsersAddedCount && currentUsersAddedCount > 0 ? (
 											<Tooltip
-												placement='bottom-start'
+												placement='right'
 												open={true}
 												arrow
 												classes={{ popper: 'assign-user-error-tooltip' }}

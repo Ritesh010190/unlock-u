@@ -30,7 +30,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
-
+	const [loader, setLoader] = useState<boolean>(false);
 	const [performanceGoalTeamDetails, setPerformanceGoalTeamDetails] = useState<any>({});
 	const [openOtherTeams, setOpenOtherTeams] = useState<boolean>(false);
 	const [drUserData, setDrUserData] = useState<any>({});
@@ -46,6 +46,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 
 	const getUserPerformanceGoalTeamDetails = async () => {
 		try {
+			setLoader(true);
 			let performanceGoalCycleId =
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
@@ -54,9 +55,9 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 			const response: any = await dispatch(getPerformanceGoalTeamDetails(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalTeamDetails(response?.data.entity);
-				//setLoader(false);
+				setLoader(false);
 			} else {
-				//setLoader(false);
+				setLoader(false);
 			}
 		} catch (error) {}
 	};
@@ -99,12 +100,14 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				<Box className='performance-team-goals'>
 					<Box className='user-goal-section-head'>
 						<Box className='user-goal-section-head-left'>
-							{performanceGoalTeamDetails?.alterMessage && (
-								<Box className='goals-remaining-days'>
-									<AlertInfoIcon />
-									<Typography variant='h6'>{performanceGoalTeamDetails?.alterMessage}</Typography>
-								</Box>
-							)}
+							{performanceGoalTeamDetails?.directReporteeDetails &&
+								performanceGoalTeamDetails.directReporteeDetails.length > 0 &&
+								performanceGoalTeamDetails.isAlertMessageVisible && (
+									<Box className='goals-remaining-days'>
+										<AlertInfoIcon />
+										<Typography variant='h6'>{performanceGoalTeamDetails.alterMessage}</Typography>
+									</Box>
+								)}
 						</Box>
 						<Box className='user-goal-section-head-right'></Box>
 					</Box>
@@ -308,6 +311,10 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
+							</Box>
+						) : loader ? (
+							<Box className='loading-center-global'>
+								<Typography>Loading...</Typography>
 							</Box>
 						) : (
 							<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
