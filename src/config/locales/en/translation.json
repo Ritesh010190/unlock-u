@@ -1048,7 +1048,7 @@
 	"ownerProgressNotes": "You can still contribute to the overall progress.",
 	"directPersonalFeedbackReport": "Direct Reports' Feedback Report",
 	"orgPersonalFeedbackReport": "Feedback Report",
-	"orgUserListReport": "User List",
+	"orgUserListReport": "User Details report",
 	"assessmentQuickReport": "Performance Assessment Quick Status Report",
 	"assessmentDetailedReport": "Performance Assessment Detailed Status Report",
 	"assessmentReportMessage": "Reports will be enabled once a performance cycle kicks off",
@@ -1481,7 +1481,7 @@
 	"feedbackSubhead":"Report of all the organization users against feedback activities",
 	"performQuickSubhead":"Performance assessment statistically report against each manager",
 	"performDetailSubhead":"Report of all the organization users against performance assessment with score",
-	"userListSubhead":"Report of all the organization users list",
+	"userListSubhead":"Details added under User Management against each user",
 	"requestSubhead":"Report of all the organization users against 1-on-1 activities",
 	"recogSubhead":"Report of all the organization users against recognition activities",
 	"checkSubhead":"Report of all the organization users against check-in activities",
@@ -2089,5 +2089,6 @@
 	"performanceGoalsNoCycleData2":"You have not been added to any ongoing goal cycles.",
 	"teamDirectReportNoData1":"There are no Direct Reports Goals assigned to you, to be reviewed for the cycle selected",
 	"teamDirectReportNoData2":"You can switch cycles to check any prior goals set by Direct Reports or any active pending approvals in other cycles",
-	"descriptionRequiredMssg":"Please enter description"
+	"descriptionRequiredMssg":"Please enter description",
+	"catgoryAttachmentNotes":"Note: Only .doc, .zip, .ppt, .pdf files are allowed Individual file upload size limit 5 MB"
 }

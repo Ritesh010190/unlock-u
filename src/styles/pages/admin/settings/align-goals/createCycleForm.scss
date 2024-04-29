@@ -332,7 +332,9 @@
 			@include justify-content(space-between);
 			border-bottom: 1.4px solid $color-border-tile;
 			.upload-error-mssg {
-				@include flex;
+				.upload-error-mssg-title {
+					@include inline-flex;
+				}
 				svg {
 					width: 14px;
 					height: 14px;
@@ -449,9 +451,8 @@
 	}
 }
 .assign-user-error-tooltip {
-	margin-left: -40px;
 	.MuiTooltip-tooltip {
-		margin: 7px 0 !important;
+		margin: 0 0 0 10px !important;
 		max-width: 250px !important;
 		.tooltip-text {
 			@include flex;
