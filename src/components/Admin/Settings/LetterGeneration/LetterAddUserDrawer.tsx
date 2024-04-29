@@ -2,7 +2,6 @@ import React, { Fragment, useState } from 'react';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { LetterManageUser } from './LetterManageUser';
-import { LetterProgressManageUser } from './LetterProgressManageUser';
 
 export const LetterAddUserDrawer: React.FC<any> = (props: any) => {
 	const { settingType } = props;
@@ -30,7 +29,6 @@ export const LetterAddUserDrawer: React.FC<any> = (props: any) => {
 					{tabSelected === 0 && (
 						<Box className='exclude-mng-user'>
 							{settingType === 1 ? <LetterManageUser {...props} /> : <></>}
-							{settingType === 'progressVisibility' ? <LetterProgressManageUser {...props} /> : <></>}
 						</Box>
 					)}
 				</form>

@@ -108,8 +108,6 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 	};
 	const removeSelectedUser = (record: any) => {
 		const { employeeId, newRecord } = record || {};
-		console.log(employeeId);
-		console.log(newRecord);
 		if (newRecord) {
 			const user1 = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 			const userIds1 = includedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
@@ -260,7 +258,7 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 		<>
 			<Box className='manage-user-drawer'>
 				<Fragment>
-					{type !== 'viewSoVisibilitySpecificUsers' ? (
+					{type !== 'viewLGVisibilitySpecificUsers' ? (
 						<Box className='drawer-input-field drawer-user-search-field'>
 							<AssignContributor
 								{...props}
@@ -392,7 +390,7 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 														) : (
 															<Typography variant='h4'>{record?.emailId || ''}</Typography>
 														)}
-														{type !== 'viewSoVisibilitySpecificUsers' ? (
+														{type !== 'viewLGVisibilitySpecificUsers' ? (
 															<OKRButton
 																icon={<CrossIcon />}
 																handleClick={(e: any) => removeUser(e, record)}
@@ -412,7 +410,7 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 							</Box>
 							{(localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0) ||
 							!localArrList ? (
-								<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('visibiltySoUserMessg')} {...props} />
+								<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('visibiltyLGUserMessg')} {...props} />
 							) : (
 								<></>
 							)}

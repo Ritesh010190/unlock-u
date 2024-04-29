@@ -3,7 +3,6 @@ import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
 import { Box, FormControlLabel, Switch, Typography} from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { UserIcon } from '../../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../../Common/Loader';
 import { CreateUpdateAdminLGSettings, GetAdminLGSettings } from "../../../../action/letterGeneration";
@@ -29,7 +28,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
     const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '', selectedUserDetails: null });
     const [includedUseList, setIncludedUseList] = useState<any>(staticData);
     const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
-    const [isSoUsersEdited, setIsSoUsersEdited] = useState<boolean>(false);
+    const [isLGUsersEdited, setIsLGUsersEdited] = useState<boolean>(false);
     const [isProgressUsersEdited, setIsProgressUsersEdited] = useState<boolean>(false);
     const [openProgressUserDrawer, setOpenProgressUserDrawer] = useState<any>({
         open: false,
@@ -116,15 +115,15 @@ export const LetterGeneration: FC<any> = (props: any) => {
         updatedInitialLGSettings = { ...updatedInitialLGSettings, [keyName]: value };
         setInitialLGSettings(updatedInitialLGSettings);
     };
-    const handleChangeSoVisibility = (event: any, keyName: string, value: any) => {
+    const handleChangeLGVisibility = (event: any, keyName: string, value: any) => {
         updateInitialSetting(keyName, value);
     };
-    const handleChangeSoVisibilityForUser = (event: any, keyName: string, value: number) => {
+    const handleChangeLGVisibilityForUser = (event: any, keyName: string, value: number) => {
         if (keyName) {
             updateInitialSetting(keyName, value);
         }
     };
-    const handleResetSoSettingsForUser = (event: any) => {
+    const handleResetLGSettingsForUser = (event: any) => {
         const { firstName, lastName, fullName, emailId, imagePath, employeeId } = initialDefaultLGSettings || {};
         setInitialLGSettings({ ...initialDefaultLGSettings });
         setSelectedUser([
@@ -138,7 +137,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
             },
         ]);
     };
-    const handleSaveSoSettingsForUser = async (event: any) => {
+    const handleSaveLGSettingsForUser = async (event: any) => {
         try {
             setLoader(true);
             const requestPayload = {
@@ -173,8 +172,8 @@ export const LetterGeneration: FC<any> = (props: any) => {
     };
     const handleAddUserClick = (event: any) => {
         const selectedUserDetails =
-            initialLGSettings?.soVisibilityTypeId === Enums.THREE ? initialLGSettings?.soVisibilityUsers : [];
-        setOpenUserDrawer({ open: true, type: 'SoVisibilitySpecificUsers', selectedUserDetails });
+            initialLGSettings?.LGVisibilityTypeId === Enums.THREE ? initialLGSettings?.LGVisibilityUsers : [];
+        setOpenUserDrawer({ open: true, type: 'LGVisibilitySpecificUsers', selectedUserDetails });
     };
     const handleDrawerClose = (event: any, type: string) => {
         if (type === 'include') {
@@ -204,12 +203,12 @@ export const LetterGeneration: FC<any> = (props: any) => {
             };     
             setIncludedUseList(updatedData);
             setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
-            setIsSoUsersEdited(false);
+            setIsLGUsersEdited(false);
         } else if (type === 'cancel') {
-            if (isSoUsersEdited && openUserDrawer?.type !== 'viewSoVisibilitySpecificUsers') {
+            if (isLGUsersEdited && openUserDrawer?.type !== 'viewLGVisibilitySpecificUsers') {
                 setShowDialog({
                     open: true,
-                    type: 'SoVisibility',
+                    type: 'LGVisibility',
                     message: t('taskUnsavedChanges'),
                     isCancel: false,
                     tagData: null,
@@ -217,21 +216,21 @@ export const LetterGeneration: FC<any> = (props: any) => {
             } else {
                 setIncludedUseList(includedUseList);
                 setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
-                setIsSoUsersEdited(false);
+                setIsLGUsersEdited(false);
             }
         }
     };
     const handleUserAvatarClick = (event: any) => {
         const selectedUserDetails =
-            initialLGSettings?.soVisibilityTypeId === Enums.THREE ? initialLGSettings?.soVisibilityUsers : [];
-        setOpenUserDrawer({ open: true, type: 'SoVisibilitySpecificUsers', selectedUserDetails });
+            initialLGSettings?.LGVisibilityTypeId === Enums.THREE ? initialLGSettings?.LGVisibilityUsers : [];
+        setOpenUserDrawer({ open: true, type: 'LGVisibilitySpecificUsers', selectedUserDetails });
     };
     const handleCloseModal = (e: any, type: number) => {
         if (type === 1) {
-            if (showDialog && showDialog?.type === 'SoVisibility') {
+            if (showDialog && showDialog?.type === 'LGVisibility') {
                 setIncludedUseList(includedUseList);
                 setOpenUserDrawer({ open: false, type: '', selectedUserDetails: null });
-                setIsSoUsersEdited(false);
+                setIsLGUsersEdited(false);
             } else if (showDialog && showDialog?.type === 'ProgressVisibility') {
                 setIncludedProgressUseList(includedProgressUseList);
                 setOpenProgressUserDrawer({ open: false, type: '', selectedUserDetails: null });
@@ -240,7 +239,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
             setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
         } else {
             setShowDialog({ open: false, message: '', isCancel: true, tagData: null, type: '' });
-            setIsSoUsersEdited(false);
+            setIsLGUsersEdited(false);
             setIsProgressUsersEdited(false);
         }
     };
@@ -277,9 +276,9 @@ export const LetterGeneration: FC<any> = (props: any) => {
                             <FormControlLabel
                                 control={
                                     <Switch
-                                        name='isSofeature'
-                                        checked={initialLGSettings?.isSofeature || false}
-                                        onChange={(event) => handleChangeSoVisibility(event, 'isSofeature', event?.target?.checked)}
+                                        name='isLGfeature'
+                                        checked={initialLGSettings?.isLGfeature || false}
+                                        onChange={(event) => handleChangeLGVisibility(event, 'isLGfeature', event?.target?.checked)}
                                     />
                                 }
                                 label={t('setLetterGenLabel')}
@@ -295,11 +294,11 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                 {/* <Box className='setting-box-list'>
 
                                     <OKRButton
-                                        className={`setting-box ${initialLGSettings?.soVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
+                                        className={`setting-box ${initialLGSettings?.LGVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
                                         icon={<UserIcon />}
                                         text={'Specific Users'}
-                                        disabled={!initialLGSettings?.isSofeature}
-                                        handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 3)}
+                                        disabled={!initialLGSettings?.isLGfeature}
+                                        handleClick={(event) => handleChangeLGVisibilityForUser(event, 'LGVisibilityTypeId', 3)}
                                     />
                                 </Box> */}
                                 {initialLGSettings ? (
@@ -319,7 +318,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                         isOnHoverVisible={false}
                                         isUserAvatarClick={true}
                                         handleUserAvatarClick={handleUserAvatarClick}
-                                        isDisabled={!initialLGSettings?.isSofeature}
+                                        isDisabled={!initialLGSettings?.isLGfeature}
                                     />
                                 ) : (
                                     <></>
@@ -330,12 +329,12 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                         loader={loader}
                                         transitionDuration={{ enter: 500, exit: 1000 }}
                                         headerTitle={
-                                            openUserDrawer?.type === 'viewSoVisibilitySpecificUsers' ? 'Selected Users' : t('addUserLabel')
+                                            openUserDrawer?.type === 'viewLGVisibilitySpecificUsers' ? 'Selected Users' : t('addUserLabel')
                                         }
                                         children={
                                             <Box className='drawer-inner-content'>
-                                                {openUserDrawer?.type === 'SoVisibilitySpecificUsers' ||
-                                                    openUserDrawer?.type === 'viewSoVisibilitySpecificUsers' ? (
+                                                {openUserDrawer?.type === 'LGVisibilitySpecificUsers' ||
+                                                    openUserDrawer?.type === 'viewLGVisibilitySpecificUsers' ? (
                                                     <LetterAddUserDrawer
                                                         settingType={1}
                                                         type={openUserDrawer?.type || ''}
@@ -345,9 +344,9 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                                         localArrList={localArrList}
                                                         setLocalArrList={setLocalArrList}
                                                         setLoader={setLoader}
-                                                        isEdited={isSoUsersEdited}
-                                                        setIsEdited={setIsSoUsersEdited}
-                                                        isSoVisibilitySpecificUserSelected={true}
+                                                        isEdited={isLGUsersEdited}
+                                                        setIsEdited={setIsLGUsersEdited}
+                                                        isLGVisibilitySpecificUserSelected={true}
                                                         setSelectedUser={setSelectedUser}
                                                     />
                                                 ) : (
@@ -358,7 +357,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                         saveButtonText={t('saveBtn')}
                                         rightCloseBtn={false}
                                         drawerClassName={'main-drawer-panel '}
-                                        isSaveButtonVisible={openUserDrawer?.type !== 'viewSoVisibilitySpecificUsers' ? true : false}
+                                        isSaveButtonVisible={openUserDrawer?.type !== 'viewLGVisibilitySpecificUsers' ? true : false}
                                         handleDrawerClose={(event: any) => handleDrawerClose(event, 'cancel')}
                                         handleSaveClick={(event: any) => handleDrawerClose(event, 'include')}
                                         handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
@@ -371,8 +370,8 @@ export const LetterGeneration: FC<any> = (props: any) => {
                         <Box className='so-setting-card-actions'>
                             <Box className='so-setting-card-actions-left'></Box>
                             <Box className='so-setting-card-actions-right'>
-                                <OKRButton className='btn-link' text={t('resetLabel')} handleClick={handleResetSoSettingsForUser} />
-                                <OKRButton className='btn-primary' text={t('saveBtn')} handleClick={handleSaveSoSettingsForUser} />
+                                <OKRButton className='btn-link' text={t('resetLabel')} handleClick={handleResetLGSettingsForUser} />
+                                <OKRButton className='btn-primary' text={t('saveBtn')} handleClick={handleSaveLGSettingsForUser} />
                             </Box>
                         </Box>
                     </Box>

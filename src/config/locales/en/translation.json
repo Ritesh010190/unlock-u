@@ -1557,6 +1557,7 @@
 	"missionVissionLabel":"Mission & Vision",
 	"isManagerGaveRatingThreeSixty": "One or more users 360 assessment was previously submitted, the latest responses would be updated for them",
 	"visibiltySoUserMessg":"Add members who should be able to see the Strategic Objectives",
+	"visibiltyLGUserMessg":"Add members who should be able to see the Letter Generation",
 	"generateOKRs":"Generate OKRs",
 	"generateMoreOKRs":"Generate More OKRs",
 	"generateKeyResult": "Generate Key Results",
