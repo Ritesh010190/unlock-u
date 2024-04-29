@@ -7,14 +7,24 @@ import { OKRButton } from '../Common/OKRButton';
 import { DownArrowIcon, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../config/utils';
 import { getGoalCycleSelectorApi, setPerformaceGoalCurrentCycle } from '../../action/adminSettings';
+import { setPerformanceGoalForRedirection } from '../../action/common';
 
 export const GoalCycleTab = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { goalUserCycle } = useSelector((state: any) => state.adminSettingReducer);
+	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
 	const [activeStep, setActiveStep] = useState(-1);
 	const [cycleData, setCycleData] = useState<any[]>([]);
 	const [maxSteps, setMaxSteps] = useState<number>(-1);
+
+	useEffect(() => {
+		if (redirectedPerformanceGoalDetails) {
+			const { cycleId, employeeId } = redirectedPerformanceGoalDetails || {};
+			setActiveStep(cycleId);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [redirectedPerformanceGoalDetails]);
 
 	useEffect(() => {
 		if (cycleData && cycleData[activeStep]) {

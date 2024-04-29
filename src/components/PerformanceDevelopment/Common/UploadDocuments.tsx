@@ -321,10 +321,14 @@ export const UploadDocuments = (props: any) => {
 						</Box>
 					</div>
 					<Box className='file-des'>
-						<Typography variant='h6'>
-							Only .doc, .txt, .xls, .csv, .ppt, .pdf, .msg, .zip, .tar, .rar, .vtt, .mp4, image (jpeg, png, any other)
-							files are allowed. Individual file upload size limit is 30 MB max
-						</Typography>
+						{uploadDocumentType === 'goalscategoryattachments' ? (
+							<Typography variant='h6'>{t('catgoryAttachmentNotes')}</Typography>
+						) : (
+							<Typography variant='h6'>
+								Only .doc, .txt, .xls, .csv, .ppt, .pdf, .msg, .zip, .tar, .rar, .vtt, .mp4, image (jpeg, png, any
+								other) files are allowed. Individual file upload size limit is 30 MB max
+							</Typography>
+						)}
 					</Box>
 				</Box>
 				<Box className='pip-attachments-list'>
