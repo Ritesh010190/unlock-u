@@ -56,14 +56,14 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		type: '',
 	});
 
-	useEffect(() => {
-		if (currentUsersAddedCount > 0 || currentUsersRemovedCount > 0) {
-			setTimeout(() => {
-				setCurrentUsersAddedCount(0);
-				setCurrentUsersRemovedCount(0);
-			}, 10000);
-		}
-	}, [currentUsersAddedCount, currentUsersRemovedCount]);
+	// useEffect(() => {
+	// 	if (currentUsersAddedCount > 0 || currentUsersRemovedCount > 0) {
+	// 		setTimeout(() => {
+	// 			setCurrentUsersAddedCount(0);
+	// 			setCurrentUsersRemovedCount(0);
+	// 		}, 10000);
+	// 	}
+	// }, [currentUsersAddedCount, currentUsersRemovedCount]);
 
 	useEffect(() => {
 		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
@@ -253,7 +253,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 									<Box className='assigned-user-title'>
 										{currentUsersAddedCount && currentUsersAddedCount > 0 ? (
 											<Tooltip
-												placement='bottom-start'
+												placement='right'
 												open={true}
 												arrow
 												classes={{ popper: 'assign-user-error-tooltip' }}

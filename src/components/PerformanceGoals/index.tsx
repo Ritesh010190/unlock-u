@@ -196,7 +196,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 								label={performanceGoalsList?.statusName}
 							/>
 						)}
-						{performanceGoalsList?.alterMessage && (
+						{performanceGoalsList?.isAlertMessageVisible && (
 							<Box className='goals-remaining-days'>
 								<AlertInfoIcon />
 								<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>

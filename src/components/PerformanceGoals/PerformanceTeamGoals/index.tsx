@@ -102,7 +102,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 						<Box className='user-goal-section-head-left'>
 							{performanceGoalTeamDetails?.directReporteeDetails &&
 								performanceGoalTeamDetails.directReporteeDetails.length > 0 &&
-								performanceGoalTeamDetails.alterMessage && (
+								performanceGoalTeamDetails.isAlertMessageVisible && (
 									<Box className='goals-remaining-days'>
 										<AlertInfoIcon />
 										<Typography variant='h6'>{performanceGoalTeamDetails.alterMessage}</Typography>
