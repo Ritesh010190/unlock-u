@@ -2,9 +2,10 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { Box, Typography } from '@material-ui/core';
 import { CategorySettingsDrawer } from './CategorySettingsDrawer';
+import { getMonthDateYearTime } from '../../../config/utils';
 
 export const CategorySettings: React.FC<any> = (props) => {
-	const { t, categorySettingsOpen, handleSettingsDrawerClose, selectTab, loader } = props;
+	const { t, categorySettingsOpen, handleSettingsDrawerClose, selectTab, loader, performanceGoalsList } = props;
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -18,13 +19,25 @@ export const CategorySettings: React.FC<any> = (props) => {
 			setTabSelected(1);
 		}
 	}, [selectTab]);
+	console.log(performanceGoalsList);
 	return (
 		<Fragment>
 			<OKRDrawer
 				open={categorySettingsOpen.open}
 				drawerClassName='main-drawer-panel main-drawer-no-footer category-settings-drawer'
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('categoryLevel')}
+				headerTitle={
+					<>
+						{t('categoryLevel')}{' '}
+						{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+							<span>
+								{`(${getMonthDateYearTime(performanceGoalsList?.settingDurationStartDate)} to ${getMonthDateYearTime(
+									performanceGoalsList?.settingDurationEndDate
+								)})`}
+							</span>
+						)}
+					</>
+				}
 				children={
 					<Box className='drawer-inner-content'>
 						<CategorySettingsDrawer
