@@ -201,6 +201,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION:
 			return { ...state, redirectedNomineeDetails: action.payload };
+		case actionTypes.SET_PERFORMANCE_GOAL_FOR_REDIRECTION:
+			return { ...state, redirectedPerformanceGoalDetails: action.payload };
 		case actionTypes.CURRENT_ORG_TAB:
 			return { ...state, currentOrgTab: action.payload };
 		case actionTypes.CURRENT_SETTING_TAB:
