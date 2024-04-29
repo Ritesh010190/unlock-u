@@ -239,6 +239,18 @@ body {
 /* Category and Goals settings drawer CSS */
 .main-drawer-panel {
 	&.category-settings-drawer {
+		.drawer-head {
+			.drawer-title {
+				.MuiTypography-h3 {
+					span {
+						color: $color-secondary1;
+						font-size: $font-size-h6;
+						line-height: $line-height5;
+						font-weight: $font-weight-bold;
+					}
+				}
+			}
+		}
 		.drawer-inner-content {
 			.added-category-name {
 				padding: 0 60px;
