@@ -39,18 +39,17 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 	};
 	return (
 		<Box className='bulk-user-content category-attachment'>
-		
 			<Box className='drawer-input-field'>
 				<UploadDocuments
 					{...props}
 					updatePipFormDetails={() => {}}
-					pipFormDetails={{...feedbackFormDetails, documents:performanceGoalsDocument}}
+					pipFormDetails={{ ...feedbackFormDetails, documents: performanceGoalsDocument }}
 					featureListType={6}
 					moduleDetailId={props.kr.performanceGoalLinkedFormCategoryId}
 					pipFormType={feedbackFormType}
 					setLoader={() => {}}
-					documentList={	performanceGoalsDocument}
-				
+					documentList={performanceGoalsDocument}
+					uploadDocumentType='goalscategoryattachments'
 				/>
 			</Box>
 			{modalProps.open && (

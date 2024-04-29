@@ -55,13 +55,13 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 	const [currentUsersRemovedCount, setCurrentUsersRemovedCount] = useState<number>(0);
 	const [currentUsersErrorCount, setCurrentUsersErrorCount] = useState<number>(0);
 
-	useEffect(() => {
-		if (currentUsersErrorCount > 0) {
-			setTimeout(() => {
-				setCurrentUsersErrorCount(0);
-			}, 10000);
-		}
-	}, [currentUsersErrorCount]);
+	// useEffect(() => {
+	// 	if (currentUsersErrorCount > 0) {
+	// 		setTimeout(() => {
+	// 			setCurrentUsersErrorCount(0);
+	// 		}, 10000);
+	// 	}
+	// }, [currentUsersErrorCount]);
 
 	const setTabValue = (newValue: Number) => {
 		setSelectedAssignUsersTab(newValue);
@@ -412,7 +412,6 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							<Box className='upload-error-mssg'>
 								{currentUsersErrorCount > 0 ? (
 									<Tooltip
-										placement='top-start'
 										open={true}
 										arrow
 										classes={{ popper: 'assign-user-error-tooltip' }}
