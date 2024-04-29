@@ -273,12 +273,29 @@ body {
 				.bulk-user-content {
 					padding-top: 30px;
 					padding-bottom: 30px;
-					background: $color-bg-form;
-					.upload-file {
-						margin: 0 0 10px;
-					}
-					.uploading-content {
-						.uploading-attachments-list {
+					// background: $color-bg-form;
+					.upload-documents {
+						max-width: 100%;
+						.upload-file {
+							margin: 0 0 10px;
+							background-image: url('../../../images/mask-group-upload.svg'),
+								url('../../../images/base-rectangle-upload-img.svg');
+							background-repeat: no-repeat;
+							.upload-file-inner {
+								display: block;
+								img {
+									max-width: 140px;
+								}
+								.upload-right {
+									padding: 0;
+									h5 {
+										font-weight: $font-weight-bold;
+									}
+								}
+							}
+						}
+
+						.pip-attachments-list {
 							margin-top: 30px;
 							width: 450px;
 							ul {
