@@ -219,25 +219,26 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 								</Box>
 							</Tooltip>
 						)}
-
-						{fromTeamDetails && performanceGoalsList?.statusName && (
-							<Chip
-								className={
-									performanceGoalsList?.status === Enums.ZERO
-										? 'default-grey-chip'
-										: performanceGoalsList?.status === Enums.ONE
-										? 'draft-chip'
-										: performanceGoalsList?.status === Enums.TWO
-										? 'lagging-chip'
-										: performanceGoalsList?.status === Enums.THREE
-										? 'default-grey-chip'
-										: performanceGoalsList?.status === Enums.FOUR
-										? 'on-track-chip'
-										: ''
-								}
-								label={performanceGoalsList?.statusName}
-							/>
-						)}
+						{console.log(fromTeamDetails)}
+						{fromTeamDetails ||
+							(performanceGoalsList?.statusName && (
+								<Chip
+									className={
+										performanceGoalsList?.status === Enums.ZERO
+											? 'default-grey-chip'
+											: performanceGoalsList?.status === Enums.ONE
+											? 'draft-chip'
+											: performanceGoalsList?.status === Enums.TWO
+											? 'lagging-chip'
+											: performanceGoalsList?.status === Enums.THREE
+											? 'default-grey-chip'
+											: performanceGoalsList?.status === Enums.FOUR
+											? 'on-track-chip'
+											: ''
+									}
+									label={performanceGoalsList?.statusName}
+								/>
+							))}
 						{performanceGoalsList?.alterMessage && (
 							<Box className='goals-remaining-days'>
 								<AlertInfoIcon />
@@ -360,7 +361,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																''}
 														</Box>
 													) : (
-														<Box className={`user-goal-description-saved`}>
+														<Box className={`${goalList?.questionType === 2 ? 'user-goal-description-saved' : ''}`}>
 															<Box
 																dangerouslySetInnerHTML={{
 																	__html: goalList.description || '',
