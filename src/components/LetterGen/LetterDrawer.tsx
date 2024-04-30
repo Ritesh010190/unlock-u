@@ -30,7 +30,6 @@ export default function LetterDrawer(props: any) {
         right: false,
     });
 
-    // const [open, setOpen] = useState<boolean>(false);
     const [selectTemplate, setSelectTemplate] = useState<string>('0');
     const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
     const [loader, setLoader] = useState<boolean>(false);
@@ -284,8 +283,8 @@ export default function LetterDrawer(props: any) {
     const exportToExcel = () => {
         const updatedErrorLogMessage = errorLogMessage.map((item: any) => {
             return {
-                'Record Row & Name': item.key, // Replace 'key' with 'Record Row & Name'
-                'Error Description': item.value, // Replace 'value' with 'Error Description'
+                'Record Row & Name': item.key,
+                'Error Description': item.value,
             };
         });
         exportFromJSON({ data: updatedErrorLogMessage, fileName: 'error_report', exportType: 'csv' });
@@ -308,8 +307,6 @@ export default function LetterDrawer(props: any) {
             setState({ ...state, [anchor]: open });
         };
 
-
-    // Add a global click event listener to close the Popper when clicking outside
     useEffect(() => {
         const handleBodyClick = (event: any) => {
             if (openFilter && !openFilter.contains(event.target as Node)) {

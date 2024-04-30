@@ -137,7 +137,7 @@ const LetterTable = (props: any) => {
         const { messageList } = response?.data || {};
         const keys = messageList ? Object.keys(messageList) : [];
         const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-        enqueueSnackbar(messages || `Email Letter has been sent successfully.`, {
+        enqueueSnackbar(messages || t('emailSent'), {
           variant: 'success',
           autoHideDuration: 3000,
         });
@@ -161,7 +161,7 @@ const LetterTable = (props: any) => {
         const { messageList } = response?.data || {};
         const keys = messageList ? Object.keys(messageList) : [];
         const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-        enqueueSnackbar(messages || `Letter has been deleted successfully.`, {
+        enqueueSnackbar(messages || t('letterDelete'), {
           variant: 'success',
           autoHideDuration: 3000,
         });
@@ -178,7 +178,7 @@ const LetterTable = (props: any) => {
       if (filePath) {
         saveAs(filePath, templateName + ".pdf");
         setLoader(false);
-        enqueueSnackbar(`Letter has been downloaded.`, {
+        enqueueSnackbar(t('letterDownload'), {
           variant: 'success',
           autoHideDuration: 3000,
         });
@@ -214,7 +214,7 @@ const LetterTable = (props: any) => {
         const { messageList } = response?.data || {};
         const keys = messageList ? Object.keys(messageList) : [];
         const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-        enqueueSnackbar(messages || `Letter will be emailed successfully.`, {
+        enqueueSnackbar(messages || t('emailSentBulk'), {
           variant: 'success',
           autoHideDuration: 3000,
         });
@@ -251,7 +251,7 @@ const LetterTable = (props: any) => {
         const { messageList } = response?.data || {};
         const keys = messageList ? Object.keys(messageList) : [];
         const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-        enqueueSnackbar(messages || `Letter will be downloaded successfully.`, {
+        enqueueSnackbar(messages || t('letterDownloadBulk'), {
           variant: 'success',
           autoHideDuration: 3000,
         });
