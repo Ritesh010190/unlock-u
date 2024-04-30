@@ -317,6 +317,7 @@ export const ReplyList = (props: any) => {
 																setEditedConversation={setEditedConversation}
 																setShowReplyBox={setShowReplyBox}
 																setIsTaskEdited={setIsTaskEdited}
+																performanceGoalsList={props.performanceGoalsList}
 															/>{' '}
 														</>
 													) : (
@@ -539,6 +540,7 @@ export const ReplyList = (props: any) => {
 									setEditedConversation={setEditedConversation}
 									setShowReplyBox={setShowReplyBox}
 									setIsTaskEdited={setIsTaskEdited}
+									performanceGoalsList={props.performanceGoalsList}
 								/>
 							</Box>
 						</Box>

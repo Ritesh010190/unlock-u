@@ -71,7 +71,7 @@ export const CreateReply = (props: any) => {
 				moduleDetailsId:commentDetailsId,// commentData.performanceGoalLinkedFormCategoryId,
 				moduleId: 6,
 				employeeId: loggedInUserDetail.employeeId,
-				status: 0,
+				status: props.performanceGoalsList.status,
 				performanceGoalCycleId:
 					performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 						? performanceGoalCycle.performanceGoalCycleId

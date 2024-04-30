@@ -119,7 +119,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			setPerformanceGoalsList(goalCopy);
 
 			const requestParams = {
-				performanceGoalSetId: 0,
+				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
 				employeeId: fromTeamDetails ? drUserData.employeeId : userDetail.employeeId,
 				reportingTo: fromTeamDetails ? userDetail.employeeId : userDetail.reportingTo,
 				performanceGoalCycleId:
