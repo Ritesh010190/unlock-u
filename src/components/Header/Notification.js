@@ -417,19 +417,39 @@ export default function Notification(props) {
 	const handlePerformanceGoalNotification = (item) => {
 		const { url } = item || {};
 		const urlValues = url && url.includes('/') ? url.split('/') : [];
-		const cycleId = urlValues[1] ? parseInt(urlValues[1]) : 0;
-		const employeeId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+		const tabId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+		const cycleId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+		const employeeId = urlValues[3] ? parseInt(urlValues[3]) : 0;
+		const categoryId = urlValues[4] ? parseInt(urlValues[4]) : 0;
+		const conversationId = urlValues[5] ? parseInt(urlValues[5]) : 0;
+		const conversationsReplyId = urlValues[6] ? parseInt(urlValues[6]) : 0;
+
+		//handle conversation redirection
+		if (conversationId > 0 || conversationsReplyId > 0) {
+			setLocalStorageItem(
+				'conversationHighlight',
+				JSON.stringify({
+					conversationId: conversationId,
+					employeeId: employeeId,
+					conversationsReplyId: conversationsReplyId,
+				})
+			);
+		}
 
 		handleReadNotification(item);
 		handleNotificationClose();
 		const payload = {
+			tabId, // 1 for my goal, 2 for team goal
 			cycleId,
 			employeeId,
+			categoryId,
+			conversationId,
+			conversationsReplyId,
 		};
 		dispatch(setPerformanceGoalForRedirection(payload));
 
 		dispatch(currentDashboardTabForSO(false));
-		dispatch(currentDashboardTab(6));
+		dispatch(currentDashboardTab(tabId === 1 ? 6 : 7));
 		dispatch(updateRoute(HOME));
 		history.push(HOME);
 	};
