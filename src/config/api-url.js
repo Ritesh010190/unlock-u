@@ -545,6 +545,9 @@ export const SEND_LETTER_EMAIL = `${TemplateController}/TemplateController/SendL
 export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenerateLetter`;
 export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewLetter`;
 export const VALIDATE_LETTER = `${TemplateController}/TemplateController/validateLetter`;
+export const SCHEDULE_LETTER_EMAIL = `${TemplateController}/TemplateController/ScheduleLetterEmail`;
+export const DOWNLOAD_ZIP = `${TemplateController}/TemplateController/DownloadZip`;
+
 
 /*
  * User Snapshot API Endpoints

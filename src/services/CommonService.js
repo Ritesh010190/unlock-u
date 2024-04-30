@@ -35,7 +35,9 @@ import {
 	PREVIEW_LETTER,
 	DELETE_LETTER_INFORMATION,
 	SEND_LETTER_EMAIL,
-	VALIDATE_LETTER
+	VALIDATE_LETTER,
+	SCHEDULE_LETTER_EMAIL,
+	DOWNLOAD_ZIP,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -96,6 +98,8 @@ export const getUploadedLetterInformationByParametersAPI = (data) => getRequest(
 export const deleteLetterInformationAPI = (data) => postRequest(`${DELETE_LETTER_INFORMATION}`, data);
 export const sendLetterEmailAPI = (data) => postRequest(`${SEND_LETTER_EMAIL}`, data);
 export const validateLetterAPI = (data) => postRequest(`${VALIDATE_LETTER}?templateId=${data.templateId}`, data.formData);
+export const scheduleLetterEmailAPI = (data) => postRequest(`${SCHEDULE_LETTER_EMAIL}`, data);
+export const downloadZipAPI = (data) => postRequest(`${DOWNLOAD_ZIP}`, data);
 
 /**
  * User Performance Snapshot API call

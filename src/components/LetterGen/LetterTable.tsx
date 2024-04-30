@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter, deleteLetterInformation, sendLetterEmail } from '../../action/common';
+import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter, deleteLetterInformation, sendLetterEmail, scheduleLetterEmail, downloadZip, } from '../../action/common';
 import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
 import moment from 'moment';
@@ -15,7 +15,7 @@ import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
 
 const LetterTable = (props: any) => {
-  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated ,filterTrigger} = props;
+  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger } = props;
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
@@ -29,7 +29,7 @@ const LetterTable = (props: any) => {
     refId: string;
     action: JSX.Element;
   }
-
+  const [employeesBaseData, setEmployeesBaseData] = useState<employee[]>([]);
   const [employees, setEmployees] = useState<employee[]>([]);
   const [listUpdated, setListUpdated] = useState<boolean>(false);
   const [loader, setLoader] = useState<boolean>(false);
@@ -45,28 +45,28 @@ const LetterTable = (props: any) => {
   React.useEffect(() => {
     let filteredData = [...employees];
     if (filterType) {
-        filteredData = filteredData.filter(employee1 => employee1.typeOfLetter === filterType);
-        console.log(filterType);
+      filteredData = filteredData.filter(employee1 => employee1.typeOfLetter === filterType);
+      console.log(filterType);
     }
 
     if (searchTerm) {
-        filteredData = filteredData.filter(employee2 => 
-            employee2.name.toLowerCase().includes(searchTerm.toLowerCase())
-        );
+      filteredData = filteredData.filter(employee2 =>
+        employee2.name.toLowerCase().includes(searchTerm.toLowerCase())
+      );
     }
 
-    filteredData.sort((a:any, b:any) => {
-        let valA = a[sortKey];
-        let valB = b[sortKey];
-        if (sortKey === 'uploadedDate') {
-            valA = new Date(a[sortKey]);
-            valB = new Date(b[sortKey]);
-        }
-        return (sortDirection === 'asc' ? valA - valB : valB - valA);
+    filteredData.sort((a: any, b: any) => {
+      let valA = a[sortKey];
+      let valB = b[sortKey];
+      if (sortKey === 'uploadedDate') {
+        valA = new Date(a[sortKey]);
+        valB = new Date(b[sortKey]);
+      }
+      return (sortDirection === 'asc' ? valA - valB : valB - valA);
     });
 
     setDisplayedEmployees(filteredData);
-}, [searchTerm, sortKey, sortDirection, employees, filterTrigger]);
+  }, [searchTerm, sortKey, sortDirection, employees, filterTrigger]);
 
 
 
@@ -190,6 +190,88 @@ const LetterTable = (props: any) => {
     }
   };
 
+  const processBulkAction = () => {
+    const selectedEmployees = employees.filter(emp => emp.isChecked);
+    let filteredData = [...employeesBaseData];
+    const newList = filteredData.filter((data: any) =>
+      selectedEmployees.some((sel: any) => sel.id === data.employeeCode)
+    );
+    const transformedEmployees = newList.map((emp: any) => ({
+      columnDataMappingId: emp.columnDataMappingId,
+      templateId: emp.templateId,
+      letterInformationId: emp.letterInformationId,
+      employeeId: emp.employeeId
+    }));
+    return transformedEmployees;
+  };
+
+  const handleBulkSendEmail = async () => {
+    try {
+      setLoader(true);
+      let response: any = {};
+      response = await dispatch(scheduleLetterEmail(processBulkAction()));
+      if (response.status === Enums.STATUS_SUCCESS) {
+        const { messageList } = response?.data || {};
+        const keys = messageList ? Object.keys(messageList) : [];
+        const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+        enqueueSnackbar(messages || `Letter will be emailed successfully.`, {
+          variant: 'success',
+          autoHideDuration: 3000,
+        });
+        setLoader(false);
+      } else {
+        setLoader(false);
+        console.error('Error in Scheduling letter email.');
+      }
+    } catch (error) {
+      setLoader(false);
+      console.error('Error in while Scheduling letter email.', error);
+    }
+  }
+
+  const handleBulkDownload = async () => {
+    try {
+      setLoader(true);
+      let response: any = {};
+      const downloadDataList = {
+        letterInformationId: [] as number[],
+        filePath: [] as string[]
+      };
+      const data = [...employeesBaseData]
+      processBulkAction().forEach((item: any) => {
+        const foundEmployee: any = data.find((emp: any) => emp.employeeId === item.employeeId);
+        if (foundEmployee) {
+          downloadDataList.letterInformationId.push(item.letterInformationId);
+          downloadDataList.filePath.push(foundEmployee.filePath);
+        }
+      });
+      console.log(downloadDataList);
+      response = await dispatch(downloadZip(downloadDataList));
+      if (response.status === Enums.STATUS_SUCCESS) {
+        const { messageList } = response?.data || {};
+        const keys = messageList ? Object.keys(messageList) : [];
+        const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+        enqueueSnackbar(messages || `Letter will be downloaded successfully.`, {
+          variant: 'success',
+          autoHideDuration: 3000,
+        });
+        setLoader(false);
+      } else {
+        setLoader(false);
+        console.error('Error in downloading letter.');
+      }
+    } catch (error) {
+      setLoader(false);
+      console.error('Error in while Scheduling letter email.', error);
+    }
+  }
+
+  const handleBulkDelete = async () => {
+    setLoader(true);
+    const data = processBulkAction().map(item => item.columnDataMappingId);
+    handleDeleteLetterInformation(data);
+  }
+
   const handleUserData = async (templateId: number, year: number) => {
     try {
       setLoader(true);
@@ -197,6 +279,7 @@ const LetterTable = (props: any) => {
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
         console.log(response.data.entityList);
+        setEmployeesBaseData(response.data.entityList);
         const formattedData = response.data.entityList.map((emp: any) => ({
           id: emp.employeeCode,
           name: emp.empName,
@@ -405,6 +488,7 @@ const LetterTable = (props: any) => {
                   icon={<InviteUserIcon />}
                   title={t('sendEmail')}
                   className='action-btn'
+                  handleClick={handleBulkSendEmail}
                 />
               </ListItem>
               <ListItem>
@@ -412,6 +496,7 @@ const LetterTable = (props: any) => {
                   icon={<DownloadIcon />}
                   title={t('download')}
                   className='action-btn'
+                  handleClick={handleBulkDownload}
                 />
               </ListItem>
               <ListItem>
@@ -419,6 +504,7 @@ const LetterTable = (props: any) => {
                   icon={<DeleteIcon />}
                   title={t('delete')}
                   className='action-btn'
+                  handleClick={handleBulkDelete}
                 />
               </ListItem>
             </List>

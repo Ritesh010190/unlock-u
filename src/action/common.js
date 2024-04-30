@@ -38,7 +38,9 @@ import {
 	getPreviewLetterAPI,
 	deleteLetterInformationAPI,
 	sendLetterEmailAPI,
-	validateLetterAPI
+	validateLetterAPI,
+	scheduleLetterEmailAPI,
+	downloadZipAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -585,6 +587,18 @@ export const sendLetterEmail = (data) => {
 export const validateLetter = (data) => {
 	return () => {
 		return validateLetterAPI(data);
+	};
+};
+
+export const scheduleLetterEmail = (data) => {
+	return () => {
+		return scheduleLetterEmailAPI(data);
+	};
+};
+
+export const downloadZip = (data) => {
+	return () => {
+		return downloadZipAPI(data);
 	};
 };
 
