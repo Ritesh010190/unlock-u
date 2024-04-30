@@ -1,24 +1,24 @@
 import {
-	CreateUpdateAdminLGSettingsAPI,
-	GetAdminLGSettingsAPI,
-	RemoveAdminLGSettingsAPI,
+	createUpdateAdminLGSettingsAPI,
+	getAdminLGSettingsAPI,
+	removeAdminLGSettingsAPI,
 
 } from '../services/LetterGeneration';
 
-export const CreateUpdateAdminLGSettings = (payload) => {
+export const createUpdateAdminLGSettings = (payload) => {
 	return () => {
-		return CreateUpdateAdminLGSettingsAPI(payload);
+		return createUpdateAdminLGSettingsAPI(payload);
 	};
 };
 
-export const RemoveAdminLGSettings = (payload) => {
+export const removeAdminLGSettings = (payload) => {
 	return () => {
-		return RemoveAdminLGSettingsAPI(payload);
+		return removeAdminLGSettingsAPI(payload);
 	};
 };
 
-export const GetAdminLGSettings = (payload) => {
+export const getAdminLGSettings = (payload) => {
 	return () => {
-		return GetAdminLGSettingsAPI(payload);
+		return getAdminLGSettingsAPI(payload);
 	};
 };

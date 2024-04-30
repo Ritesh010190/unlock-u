@@ -5,7 +5,7 @@ import { Box, FormControlLabel, Switch, Typography} from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../../Common/Loader';
-import { CreateUpdateAdminLGSettings, GetAdminLGSettings } from "../../../../action/letterGeneration";
+import { createUpdateAdminLGSettings, getAdminLGSettings } from "../../../../action/letterGeneration";
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
@@ -59,7 +59,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
     const getLGBaseSettings = async () => {
         try {
             setLoader(true);
-            const response: any = await dispatch(GetAdminLGSettings());
+            const response: any = await dispatch(getAdminLGSettings());
 
             if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
                 const { entityList } = response?.data || {};
@@ -144,7 +144,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                 settingType: 0,
                 employeeIds: selectedUser && selectedUser.length ? selectedUser.map((user: any) => user.employeeId) : [initialLGSettings?.employeeId]                
             };
-            const response: any = await dispatch(CreateUpdateAdminLGSettings(requestPayload));
+            const response: any = await dispatch(createUpdateAdminLGSettings(requestPayload));
 
             if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
                 const { messageList } = response?.data || {};

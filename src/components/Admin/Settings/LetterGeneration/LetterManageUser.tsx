@@ -10,7 +10,7 @@ import { globalSearchAPIWithTeam, searchEmployee } from '../../../../action/sear
 import { getUserById, updatePage } from '../../../../action/common';
 import AlertDialog from '../../../Common/Dialog';
 import { useSnackbar } from 'notistack';
-import { RemoveAdminLGSettings } from "../../../../action/letterGeneration";
+import { removeAdminLGSettings } from "../../../../action/letterGeneration";
 import { Enums } from '../../../../config/enums';
 import { getFullName, getUserName } from '../../../../config/utils';
 
@@ -156,7 +156,7 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 						settingType: 0,
 						employeeIds: [employeeId]               
 					};
-					const response: any = await dispatch(RemoveAdminLGSettings(requestPayload));
+					const response: any = await dispatch(removeAdminLGSettings(requestPayload));
 
 					if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 						const { messageList } = response.data;
