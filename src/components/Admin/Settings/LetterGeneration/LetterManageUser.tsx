@@ -32,7 +32,6 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
-	// const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
 	const [totalUser, setTotalUser] = useState(0);
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
@@ -50,9 +49,6 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 			});
 		} else {
 			if (localArrList?.selectedUser && localArrList?.selectedUser?.length) {
-				// localArrList.selectedUser.forEach((record: any) => {
-				// 	removeSelectedUser(record);
-				// });
 				setLocalArrList({
 					selectedUser: [],
 					raisedForId: [],
@@ -64,7 +60,6 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 				});
 			}
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [includedUseList]);
 
 	const dataPerPage = (arrayList: any, currPage: any, pageSizeValue: any) => {
@@ -89,7 +84,6 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 			setIsEdited(true);
 		}
 		setSelectedUser(selected);
-		console.log(selected);
 	};
 	const removeUser = async (e: any, record: any) => {
 		e.preventDefault();
@@ -148,7 +142,6 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 		if (type === 1) {
 			if (modalProps && modalProps?.details) {
 				const { employeeId } = modalProps?.details;
-				console.log(modalProps);
 				if (employeeId) {
 					setModalProps({ open: false, message: '', details: '' });
 					setLoader(true);
@@ -166,7 +159,6 @@ export const LetterManageUser: React.FC<any> = (props: any) => {
 							variant: 'success',
 							autoHideDuration: 3000,
 						});
-						// Remove User from local state
 						removeSelectedUser(modalProps.details);
 					} else {
 						const { messageList } = response?.data || {};

@@ -110,7 +110,6 @@ export default function LetterColumn() {
             };
             response = await dispatch(getTemplateList(data));
             if (response.status === Enums.STATUS_SUCCESS) {
-                console.log(response.data.entityList);
                 const loadedTemplates = response.data.entityList.map((element: any) => ({
                     id: element.templateId,
                     name: element.templateName
@@ -135,10 +134,7 @@ export default function LetterColumn() {
             if (showTemplate && newTemplate.trim() !== "") {
                 let response: any = {};
                 const data = { templateName: newTemplate };
-                console.log("API is pending")
-                // response = await dispatch(addNewTemplate(data));
                 if (response.status === Enums.STATUS_SUCCESS) {
-                    console.log("New template added successfully");
                     addTemplatesInList();
                     setLoader(false);
                 }
@@ -146,7 +142,6 @@ export default function LetterColumn() {
                 let response: any = {};
                 const data = { templateId: newTemplate, templateColumnName: newColumn, placeHolder: newColumn }
                 response = await dispatch(addColumnInTemplate(data));
-                console.log(data)
                 if (response.status === Enums.STATUS_SUCCESS) {
                     placeTemplateColumnList({ id: newTemplate, name: templates.find(template => template.id === newTemplate)?.name || '', placeHolder: templates.find(template => template.id === newTemplate)?.name || '' });
                     setLoader(false);
@@ -155,7 +150,6 @@ export default function LetterColumn() {
         } catch (error) {
             console.error('Error in handleAddTemplate:', error);
         } finally {
-            // setShowTemplate(false);
             setNewTemplate('0');
             setNewColumn('');
         }

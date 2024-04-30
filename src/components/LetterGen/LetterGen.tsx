@@ -50,7 +50,7 @@ const LetterGen: React.FC = (props: any) => {
 	};
 
 	const applyFilters = () => {
-		setFilterTrigger(prev => prev + 1); // Increment to trigger an update
+		setFilterTrigger(prev => prev + 1);
 	};
 	const refreshData = () => {
 		setShouldUpdateData(true);
@@ -84,7 +84,6 @@ const LetterGen: React.FC = (props: any) => {
 	};
 
 	const handleDownload = () => {
-		// Implement download logic here
 	};
 
 	const open = Boolean(anchorEl);
@@ -274,8 +273,6 @@ const LetterGen: React.FC = (props: any) => {
 						</Box>
 					</form>
 				</Box>
-
-				{/* Letter Gen Table */}
 				<Box>
 					<LetterTable searchTerm={searchTerm}
 						filterType={filterType}

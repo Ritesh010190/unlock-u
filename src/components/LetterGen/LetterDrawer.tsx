@@ -163,7 +163,6 @@ export default function LetterDrawer(props: any) {
             let response: any = {};
             response = await dispatch(getSampleTemplateByTemplateId({ templateId: selectTemplate }));
             if (response.status === Enums.STATUS_SUCCESS) {
-                console.log(response);
                 const templateHeaders = response.data.entityList.reduce((acc: any, template: any) => {
                     acc[template.templateColumnName] = '';
                     return acc;
@@ -179,7 +178,6 @@ export default function LetterDrawer(props: any) {
                     "Reference Number*": "REF1234567",
                     "Revised Designation*": "New Title"
                 };
-                console.log(templateHeaders);
                 const worksheetData = [templateHeaders, sampleData];
                 const worksheet = XLSX.utils.json_to_sheet(worksheetData);
                 const csvOutput = XLSX.utils.sheet_to_csv(worksheet);
@@ -361,8 +359,6 @@ export default function LetterDrawer(props: any) {
 
                                             <Box className='bulk-user-content'>
                                                 <Box className='upload-head select-template-box'>
-
-                                                    {/* Updated Code for select letter */}
                                                     <FormControl>
                                                         <FormLabel> Select Template
                                                             <i style={{ color: 'red' }}>*</i></FormLabel>
@@ -377,8 +373,6 @@ export default function LetterDrawer(props: any) {
                                                     {selectTemplate !== "0" && (
                                                         <Button onMouseDown={() => handleTemplateSelection()}> <DownloadIcon /> </Button>
                                                     )}
-                                                    {/* Updated Code for select letter */}
-
                                                 </Box>
 
                                                 <Box className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>

@@ -46,14 +46,12 @@ export const LetterGeneration: FC<any> = (props: any) => {
 
     useEffect(() => {
         getLGBaseSettings();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {
         if (initialLGSettings) {
             setIncludedProgressUseList(includedUseList);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [includedUseList]);
 
     const getLGBaseSettings = async () => {
@@ -291,16 +289,6 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                 <Typography variant='h5' className='font-weight-normal'>
                                     {t('visibiltyLGSettingLabel')}
                                 </Typography>
-                                {/* <Box className='setting-box-list'>
-
-                                    <OKRButton
-                                        className={`setting-box ${initialLGSettings?.LGVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
-                                        icon={<UserIcon />}
-                                        text={'Specific Users'}
-                                        disabled={!initialLGSettings?.isLGfeature}
-                                        handleClick={(event) => handleChangeLGVisibilityForUser(event, 'LGVisibilityTypeId', 3)}
-                                    />
-                                </Box> */}
                                 {initialLGSettings ? (
                                     <UserAvatarGroup
                                         {...props}
@@ -314,7 +302,6 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                         helpText={' '}
                                         max={6}
                                         handleAddUserClick={handleAddUserClick}
-                                        // handleAddUserClick={handleExcludeUserClick}
                                         isOnHoverVisible={false}
                                         isUserAvatarClick={true}
                                         handleUserAvatarClick={handleUserAvatarClick}

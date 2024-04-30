@@ -46,7 +46,6 @@ const LetterTable = (props: any) => {
     let filteredData = [...employees];
     if (filterType) {
       filteredData = filteredData.filter(employee1 => employee1.typeOfLetter === filterType);
-      console.log(filterType);
     }
 
     if (searchTerm) {
@@ -107,7 +106,6 @@ const LetterTable = (props: any) => {
       };
       response = await dispatch(getGeneratedLetter(data));
       if (response.status === Enums.STATUS_SUCCESS) {
-        console.log(response);
       }
     } catch (error) {
       console.error('Failed to fetch data for template ID:', error);
@@ -245,7 +243,6 @@ const LetterTable = (props: any) => {
           downloadDataList.filePath.push(foundEmployee.filePath);
         }
       });
-      console.log(downloadDataList);
       response = await dispatch(downloadZip(downloadDataList));
       if (response.status === Enums.STATUS_SUCCESS) {
         const { messageList } = response?.data || {};
@@ -278,7 +275,6 @@ const LetterTable = (props: any) => {
       let response: any = {};
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
-        console.log(response.data.entityList);
         setEmployeesBaseData(response.data.entityList);
         const formattedData = response.data.entityList.map((emp: any) => ({
           id: emp.employeeCode,
@@ -308,7 +304,6 @@ const LetterTable = (props: any) => {
 
 
   useEffect(() => {
-    // Dynamic data required
     handleUserData(2, 2024);
   }, [listUpdated]);
 
