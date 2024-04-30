@@ -1,21 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter, deleteLetterInformation, sendLetterEmail } from '../../action/common';
+import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter, deleteLetterInformation, sendLetterEmail, scheduleLetterEmail, downloadZip, } from '../../action/letterGeneration';
 import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
 import moment from 'moment';
 
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
-import { BorderCheckboxIcon, CheckedIcon, LeaderIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
-import { AssessedIcon, DownloadIcon, SortingIcon, TickIcon, InviteUserIcon } from '../../config/svg/CommonSvgIcon';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
+import { DownloadIcon, SortingIcon, TickIcon, InviteUserIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon, LetterIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
+import LinearLoader from '../Common/Loader';
+import { useSnackbar } from 'notistack';
 
-
-const LetterTable = () => {
+const LetterTable = (props: any) => {
+  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger } = props;
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { enqueueSnackbar } = useSnackbar();
 
   interface employee {
     id: number;
@@ -26,9 +29,69 @@ const LetterTable = () => {
     refId: string;
     action: JSX.Element;
   }
-
+  const [employeesBaseData, setEmployeesBaseData] = useState<employee[]>([]);
   const [employees, setEmployees] = useState<employee[]>([]);
   const [listUpdated, setListUpdated] = useState<boolean>(false);
+  const [loader, setLoader] = useState<boolean>(false);
+  const [displayedEmployees, setDisplayedEmployees] = useState<employee[]>([]);
+
+  useEffect(() => {
+    if (shouldUpdateData) {
+      toggleListData();
+      onUpdated();
+    }
+  }, [shouldUpdateData, onUpdated]);
+
+  React.useEffect(() => {
+    let filteredData = [...employees];
+    if (filterType) {
+      filteredData = filteredData.filter(employee1 => employee1.typeOfLetter === filterType);
+    }
+
+    if (searchTerm) {
+      filteredData = filteredData.filter(employee2 =>
+        employee2.name.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    filteredData.sort((a: any, b: any) => {
+      let valA = a[sortKey];
+      let valB = b[sortKey];
+      if (sortKey === 'uploadedDate') {
+        valA = new Date(a[sortKey]);
+        valB = new Date(b[sortKey]);
+      }
+      return (sortDirection === 'asc' ? valA - valB : valB - valA);
+    });
+
+    setDisplayedEmployees(filteredData);
+  }, [searchTerm, sortKey, sortDirection, employees, filterTrigger]);
+
+
+
+  const parseDate = (dateStr: any) => {
+    const [day, month, year] = dateStr.split('-');
+    const monthIndex = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(month);
+    return new Date(year, monthIndex, day);
+  };
+
+  const sortChange = (key: any) => {
+    handleSortChange(key);
+    const sortedEmployees = [...employees].sort((a: any, b: any) => {
+      let valA = a[key];
+      let valB = b[key];
+
+      if (key === 'uploadedDate') {
+        valA = parseDate(a[key]);
+        valB = parseDate(b[key]);
+      }
+
+      if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
+      if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+    setEmployees(sortedEmployees);
+  };
 
   const toggleListData = () => {
     (listUpdated) ? setListUpdated(!listUpdated) : setListUpdated(!listUpdated)
@@ -43,7 +106,6 @@ const LetterTable = () => {
       };
       response = await dispatch(getGeneratedLetter(data));
       if (response.status === Enums.STATUS_SUCCESS) {
-        console.log(response);
       }
     } catch (error) {
       console.error('Failed to fetch data for template ID:', error);
@@ -51,18 +113,34 @@ const LetterTable = () => {
 
   };
 
-  const handleSendLetterEmail = async (letterInformationId: any, templateId: any, columnDataMappingId: any) => {
+  const handleSendLetterEmail = async (letterInformationId: any, templateId: any, columnDataMappingId: any, employeeId: any) => {
     try {
+      setLoader(true);
       let response: any = {};
+      const numericTemplateId = Number(templateId);
+      if (isNaN(numericTemplateId)) {
+        console.error("Invalid templateId:", templateId);
+        setLoader(false);
+        return;
+      }
       let data = {
         columnDataMappingId: columnDataMappingId,
         letterInformationId: letterInformationId,
-        templateId: templateId
+        templateId: numericTemplateId,
+        employeeId: employeeId
       };
+
       response = await dispatch(sendLetterEmail(data));
       if (response.status === Enums.STATUS_SUCCESS) {
-        console.log(response);
+        const { messageList } = response?.data || {};
+        const keys = messageList ? Object.keys(messageList) : [];
+        const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+        enqueueSnackbar(messages || t('emailSent'), {
+          variant: 'success',
+          autoHideDuration: 3000,
+        });
       }
+      setLoader(false);
     } catch (error) {
       console.error('Error delete :', error);
     }
@@ -70,46 +148,135 @@ const LetterTable = () => {
 
   const handleDeleteLetterInformation = async (columnDataMappingId: any) => {
     try {
+      setLoader(true);
       let response: any = {};
       let data = {
-        columnDataMappingId: columnDataMappingId
+        columnDataMappingId: Array.isArray(columnDataMappingId) ? columnDataMappingId : [columnDataMappingId]
       };
       response = await dispatch(deleteLetterInformation(data));
       if (response.status === Enums.STATUS_SUCCESS) {
         toggleListData();
+        const { messageList } = response?.data || {};
+        const keys = messageList ? Object.keys(messageList) : [];
+        const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+        enqueueSnackbar(messages || t('letterDelete'), {
+          variant: 'success',
+          autoHideDuration: 3000,
+        });
       }
     } catch (error) {
       console.error('Error delete :', error);
     }
+    setLoader(false);
   };
 
-  const handlePreviewLetter = async (letterInformationId: any, templateName: any) => {
+  const handlePreviewLetter = async (filePath: any, templateName: any) => {
     try {
-      let response: any = {};
-      let data = {
-        letterInformationId: letterInformationId
-      };
-      response = await dispatch(getPreviewLetter(data));
-      if (response.status === Enums.STATUS_SUCCESS) {
-        if (response.data.filePath) {
-          saveAs(response.data.filePath, templateName + ".pdf");
-        } else {
-          console.error('File URL not found');
-        }
+      setLoader(true);
+      if (filePath) {
+        saveAs(filePath, templateName + ".pdf");
+        setLoader(false);
+        enqueueSnackbar(t('letterDownload'), {
+          variant: 'success',
+          autoHideDuration: 3000,
+        });
+      } else {
+        console.error('File URL not found');
       }
     } catch (error) {
       console.error('Error downloading file:', error);
     }
-
   };
+
+  const processBulkAction = () => {
+    const selectedEmployees = employees.filter(emp => emp.isChecked);
+    let filteredData = [...employeesBaseData];
+    const newList = filteredData.filter((data: any) =>
+      selectedEmployees.some((sel: any) => sel.id === data.employeeCode)
+    );
+    const transformedEmployees = newList.map((emp: any) => ({
+      columnDataMappingId: emp.columnDataMappingId,
+      templateId: emp.templateId,
+      letterInformationId: emp.letterInformationId,
+      employeeId: emp.employeeId
+    }));
+    return transformedEmployees;
+  };
+
+  const handleBulkSendEmail = async () => {
+    try {
+      setLoader(true);
+      let response: any = {};
+      response = await dispatch(scheduleLetterEmail(processBulkAction()));
+      if (response.status === Enums.STATUS_SUCCESS) {
+        const { messageList } = response?.data || {};
+        const keys = messageList ? Object.keys(messageList) : [];
+        const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+        enqueueSnackbar(messages || t('emailSentBulk'), {
+          variant: 'success',
+          autoHideDuration: 3000,
+        });
+        setLoader(false);
+      } else {
+        setLoader(false);
+        console.error('Error in Scheduling letter email.');
+      }
+    } catch (error) {
+      setLoader(false);
+      console.error('Error in while Scheduling letter email.', error);
+    }
+  }
+
+  const handleBulkDownload = async () => {
+    try {
+      setLoader(true);
+      let response: any = {};
+      const downloadDataList = {
+        letterInformationId: [] as number[],
+        filePath: [] as string[]
+      };
+      const data = [...employeesBaseData]
+      processBulkAction().forEach((item: any) => {
+        const foundEmployee: any = data.find((emp: any) => emp.employeeId === item.employeeId);
+        if (foundEmployee) {
+          downloadDataList.letterInformationId.push(item.letterInformationId);
+          downloadDataList.filePath.push(foundEmployee.filePath);
+        }
+      });
+      response = await dispatch(downloadZip(downloadDataList));
+      if (response.status === Enums.STATUS_SUCCESS) {
+        const { messageList } = response?.data || {};
+        const keys = messageList ? Object.keys(messageList) : [];
+        const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+        enqueueSnackbar(messages || t('letterDownloadBulk'), {
+          variant: 'success',
+          autoHideDuration: 3000,
+        });
+        setLoader(false);
+      } else {
+        setLoader(false);
+        console.error('Error in downloading letter.');
+      }
+    } catch (error) {
+      setLoader(false);
+      console.error('Error in while Scheduling letter email.', error);
+    }
+  }
+
+  const handleBulkDelete = async () => {
+    setLoader(true);
+    const data = processBulkAction().map(item => item.columnDataMappingId);
+    handleDeleteLetterInformation(data);
+  }
 
   const handleUserData = async (templateId: number, year: number) => {
     try {
+      setLoader(true);
       let response: any = {};
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
-        console.log(response.data);
-        const formattedData = response.data.map((emp: any) => ({
+        setEmployeesBaseData(response.data.entityList);
+        const formattedData = response.data.entityList.map((emp: any) => ({
           id: emp.employeeCode,
           name: emp.empName,
           isChecked: false,
@@ -118,16 +285,17 @@ const LetterTable = () => {
           refId: emp.referenceNumber,
           action: (
             <Box className="cell-wrap">
-              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.letterInformationId, emp.templateName)} />
-              <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} />
-              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={emp.isLetterGenerated ? undefined : () => handleSendLetterEmail(emp.letterInformationId, emp.templateName, emp.columnDataMappingId)} />
-              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={emp.isLetterGenerated ? undefined : () => handleDeleteLetterInformation(emp.columnDataMappingId)} />
+              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} />
+              {/* <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} /> */}
+              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={() => handleSendLetterEmail(emp.letterInformationId, emp.templateId, emp.columnDataMappingId, emp.employeeId)} />
+              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={() => handleDeleteLetterInformation([emp.columnDataMappingId])} />
             </Box>
           )
         }));
         const initialCheckedCount = employees.filter((employee) => employee.isChecked).length;
         setCheckedCount(initialCheckedCount);
         setEmployees(formattedData);
+        setLoader(false);
       }
     } catch (error) {
       console.error('Failed to fetch data for template ID:', error);
@@ -136,7 +304,6 @@ const LetterTable = () => {
 
 
   useEffect(() => {
-    // Dynamic data required
     handleUserData(2, 2024);
   }, [listUpdated]);
 
@@ -163,11 +330,18 @@ const LetterTable = () => {
   return (
 
     <>
+
+      {loader && (
+        <Box className='loader-wrap'>
+          <LinearLoader data={true} />
+        </Box>
+      )}
+
       <TableContainer className='team-assessment-listing my-team-assessment-listing'>
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell>
+              <TableCell onClick={() => sortChange('name')}>
                 <Box className='cell-wrap'>
                   <FormControlLabel value='end' control={
                     <Checkbox
@@ -191,7 +365,7 @@ const LetterTable = () => {
                   </Typography>
                 </Box>
               </TableCell>
-              <TableCell>
+              <TableCell onClick={() => sortChange('id')}>
                 <Box className='cell-wrap'>
                   <Typography
                     variant='body2'
@@ -204,7 +378,7 @@ const LetterTable = () => {
                   </Typography>
                 </Box>
               </TableCell>
-              <TableCell>
+              <TableCell onClick={() => sortChange('uploadedDate')}>
                 <Box className='cell-wrap'>
                   <Typography
                     variant='body2'
@@ -217,7 +391,7 @@ const LetterTable = () => {
                   </Typography>
                 </Box>
               </TableCell>
-              <TableCell>
+              <TableCell onClick={() => sortChange('typeOfLetter')}>
                 <Box className='cell-wrap'>
                   <Typography
                     variant='body2'
@@ -230,7 +404,7 @@ const LetterTable = () => {
                   </Typography>
                 </Box>
               </TableCell>
-              <TableCell>
+              <TableCell onClick={() => sortChange('refId')}>
                 <Box className='cell-wrap'>
                   <Typography
                     variant='body2'
@@ -249,7 +423,7 @@ const LetterTable = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {employees.map((employee, index) => (
+            {displayedEmployees.map((employee, index) => (
               <TableRow key={employee.id} className='team-assessment-row'>
                 <TableCell>
                   <Box className='cell-wrap'>
@@ -309,6 +483,7 @@ const LetterTable = () => {
                   icon={<InviteUserIcon />}
                   title={t('sendEmail')}
                   className='action-btn'
+                  handleClick={handleBulkSendEmail}
                 />
               </ListItem>
               <ListItem>
@@ -316,6 +491,7 @@ const LetterTable = () => {
                   icon={<DownloadIcon />}
                   title={t('download')}
                   className='action-btn'
+                  handleClick={handleBulkDownload}
                 />
               </ListItem>
               <ListItem>
@@ -323,6 +499,7 @@ const LetterTable = () => {
                   icon={<DeleteIcon />}
                   title={t('delete')}
                   className='action-btn'
+                  handleClick={handleBulkDelete}
                 />
               </ListItem>
             </List>
