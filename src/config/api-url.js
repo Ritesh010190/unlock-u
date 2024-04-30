@@ -22,7 +22,6 @@ import {
 	versionDetails,
 	UnlockUServer,
 	TemplateController,
-	LGAdmin,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
