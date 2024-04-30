@@ -10,11 +10,11 @@ import { globalSearchAPIWithTeam, searchEmployee } from '../../../../action/sear
 import { getUserById, updatePage } from '../../../../action/common';
 import AlertDialog from '../../../Common/Dialog';
 import { useSnackbar } from 'notistack';
-import { deleteSoProgressVisibilityUser } from '../../../../action/strategicObjective';
+import { removeAdminLGSettings } from "../../../../action/letterGeneration";
 import { Enums } from '../../../../config/enums';
 import { getFullName, getUserName } from '../../../../config/utils';
 
-export const SoProgressManageUser: React.FC<any> = (props: any) => {
+export const LetterManageUser: React.FC<any> = (props: any) => {
 	const {
 		selectedUserDetails,
 		includedUseList,
@@ -25,14 +25,13 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 		setLoader,
 		isEdited,
 		setIsEdited,
-		isSoVisibilitySpecificUserSelected,
+		setSelectedUser,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
-	// const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
 	const [totalUser, setTotalUser] = useState(0);
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
@@ -50,9 +49,6 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 			});
 		} else {
 			if (localArrList?.selectedUser && localArrList?.selectedUser?.length) {
-				// localArrList.selectedUser.forEach((record: any) => {
-				// 	removeSelectedUser(record);
-				// });
 				setLocalArrList({
 					selectedUser: [],
 					raisedForId: [],
@@ -64,7 +60,6 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 				});
 			}
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [includedUseList]);
 
 	const dataPerPage = (arrayList: any, currPage: any, pageSizeValue: any) => {
@@ -78,7 +73,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 			localArrList.selectedUser &&
 			localArrList.selectedUser.find((item: any) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
-			const allUser = [...localArrList.selectedUser, { ...selected[0], newRecord: true, soUserSettingId: 0 }];
+			const allUser = [...localArrList.selectedUser, { ...selected[0], newRecord: true, employeeId: 0 }];
 			const allUserIds = allUser.map((item) => item.employeeId);
 
 			setLocalArrList({
@@ -88,6 +83,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 			});
 			setIsEdited(true);
 		}
+		setSelectedUser(selected);
 	};
 	const removeUser = async (e: any, record: any) => {
 		e.preventDefault();
@@ -145,29 +141,31 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps && modalProps?.details) {
-				const { soUserSettingId } = modalProps?.details;
-				if (soUserSettingId) {
+				const { employeeId } = modalProps?.details;
+				if (employeeId) {
 					setModalProps({ open: false, message: '', details: '' });
 					setLoader(true);
-					const requestPayload = [soUserSettingId];
-					const response: any = await dispatch(deleteSoProgressVisibilityUser(requestPayload));
+					const requestPayload = {
+						settingType: 0,
+						employeeIds: [employeeId]               
+					};
+					const response: any = await dispatch(removeAdminLGSettings(requestPayload));
 
 					if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 						const { messageList } = response.data;
 						const keys = Object.keys(messageList);
 						const messages = keys.map((item) => messageList[item]);
-						enqueueSnackbar(messages || 'Employee deleted from strategic objective visibility setting', {
+						enqueueSnackbar(messages || 'Employee deleted from Letter Generation.', {
 							variant: 'success',
 							autoHideDuration: 3000,
 						});
-						// Remove User from local state
 						removeSelectedUser(modalProps.details);
 					} else {
 						const { messageList } = response?.data || {};
 						const keys = messageList ? Object.keys(messageList) : [];
 						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 						enqueueSnackbar(
-							messages || 'Error occurred while deleting included employee from strategic objective visibility setting',
+							messages || 'Error occurred while deleting included employee from Letter Generation.',
 							{
 								variant: 'error',
 								autoHideDuration: 3000,
@@ -252,7 +250,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 		<>
 			<Box className='manage-user-drawer'>
 				<Fragment>
-					{type !== 'viewProgressVisibilitySpecificUsers' && isSoVisibilitySpecificUserSelected ? (
+					{type !== 'viewLGVisibilitySpecificUsers' ? (
 						<Box className='drawer-input-field drawer-user-search-field'>
 							<AssignContributor
 								{...props}
@@ -273,6 +271,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 								globalSearchAPIWithTeam={globalSearchWithTeam}
 								getUserById={getCustomUserById}
 								isChipsHide={true}
+								isOwnerSearch={true}
 							/>
 						</Box>
 					) : null}
@@ -383,7 +382,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 														) : (
 															<Typography variant='h4'>{record?.emailId || ''}</Typography>
 														)}
-														{type !== 'viewProgressVisibilitySpecificUsers' && isSoVisibilitySpecificUserSelected ? (
+														{type !== 'viewLGVisibilitySpecificUsers' ? (
 															<OKRButton
 																icon={<CrossIcon />}
 																handleClick={(e: any) => removeUser(e, record)}
@@ -403,7 +402,7 @@ export const SoProgressManageUser: React.FC<any> = (props: any) => {
 							</Box>
 							{(localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0) ||
 							!localArrList ? (
-								<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('visibiltySoUserMessg')} {...props} />
+								<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('visibiltyLGUserMessg')} {...props} />
 							) : (
 								<></>
 							)}

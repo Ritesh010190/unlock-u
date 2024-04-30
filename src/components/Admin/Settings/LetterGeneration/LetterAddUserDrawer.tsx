@@ -1,10 +1,9 @@
 import React, { Fragment, useState } from 'react';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { SoManageUser } from './SoManageUser';
-import { SoProgressManageUser } from './SoProgressManageUser';
+import { LetterManageUser } from './LetterManageUser';
 
-export const SoAddUserDrawer: React.FC<any> = (props: any) => {
+export const LetterAddUserDrawer: React.FC<any> = (props: any) => {
 	const { settingType } = props;
 	const { t } = useTranslation();
 
@@ -29,8 +28,7 @@ export const SoAddUserDrawer: React.FC<any> = (props: any) => {
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{tabSelected === 0 && (
 						<Box className='exclude-mng-user'>
-							{settingType === 'soVisibility' ? <SoManageUser {...props} /> : <></>}
-							{settingType === 'progressVisibility' ? <SoProgressManageUser {...props} /> : <></>}
+							{settingType === 1 ? <LetterManageUser {...props} /> : <></>}
 						</Box>
 					)}
 				</form>

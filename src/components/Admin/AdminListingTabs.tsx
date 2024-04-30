@@ -32,6 +32,7 @@ import {
 	supportModulePerformDevelopment,
 	supportModuleAlignOkr,
 	supportModuleAlignGoals,
+	supportModuleLetterGeneration,
 } from './AdminConstant';
 import { PopperMenu } from './CommonComponent/PopperMenu';
 import {
@@ -379,7 +380,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('recognition')} />
 											</ListItem>
-
+											{checkSupportPermissionType(supportModuleLetterGeneration) ? (
 											<ListItem
 												className={currentSettingTab === 'lettergen' ? 'active' : ''}
 												id='lettergen-link'
@@ -393,7 +394,9 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<LetterIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('letterGenTitle')} />
-											</ListItem>
+											</ListItem>) : (
+												<></>
+											)}
 										</List>
 									</Box>
 								</ClickAwayListener>
