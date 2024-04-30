@@ -827,6 +827,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 													setModalProps={setModalProps}
 													setHideBox={setHideBox}
 													hideBox={hideBox}
+													performanceGoalsList={performanceGoalsList}
 												/>
 											) : (
 												<></>

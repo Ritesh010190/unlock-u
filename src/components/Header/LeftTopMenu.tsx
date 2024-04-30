@@ -64,6 +64,7 @@ import {
 	supportModuleEngage,
 	supportModuleLearn,
 	supportModulePerformDevelopment,
+	supportModuleLetterGeneration,
 } from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
 import { getFeedbackAlertData, getPipAlertData } from '../../action/performanceImprovementPlan';
@@ -642,7 +643,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<></>
 				)}
 
-				{checkSupportPermission(supportModulePerformAssessment) ? (
+				{checkSupportPermission(supportModuleLetterGeneration) ? (
 					<ListItem>
 						<OKRButton
 							icon={<LetterIcon />}
