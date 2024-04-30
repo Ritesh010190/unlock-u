@@ -323,7 +323,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 														</Tooltip>
 													</Box>
 													{performanceGoalsList?.isEditable && goalList?.questionType === 2 ? (
-														<Box className={`user-goal-description ${goalList.isError && 'helperText-bottom'}`}>
+														<Box className={`user-goal-description ${goalList.isError ? 'helperText-bottom' : ''}`}>
 															<CkEditor
 																{...props}
 																enableTagging={false}
