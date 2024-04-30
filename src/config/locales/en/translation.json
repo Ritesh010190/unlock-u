@@ -2087,5 +2087,6 @@
 	"teamDirectReportNoData1":"There are no Direct Reports Goals assigned to you, to be reviewed for the cycle selected",
 	"teamDirectReportNoData2":"You can switch cycles to check any prior goals set by Direct Reports or any active pending approvals in other cycles",
 	"descriptionRequiredMssg":"Please enter description",
-	"catgoryAttachmentNotes":"Note: Only .doc, .zip, .ppt, .pdf files are allowed Individual file upload size limit 5 MB"
+	"catgoryAttachmentNotes":"Note: Only .doc, .zip, .ppt, .pdf files are allowed Individual file upload size limit 5 MB",
+	"goalSettingDuration":"Goal setting duration"
 }

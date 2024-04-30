@@ -49,7 +49,17 @@ body {
 			margin-right: 15px;
 		}
 		.user-goals-setting-duration {
+			@include flex;
+			@include align-items(center);
 			margin-right: 10px;
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 5px;
+				path {
+					fill: $color-secondary1;
+				}
+			}
 		}
 		.goals-remaining-days {
 			margin-left: 10px;
@@ -242,11 +252,24 @@ body {
 		.drawer-head {
 			.drawer-title {
 				.MuiTypography-h3 {
+					@include flex;
+					@include align-items(baseline);
 					span {
+						margin-left: 15px;
+						@include flex;
+						@include align-items(center);
 						color: $color-secondary1;
 						font-size: $font-size-h6;
 						line-height: $line-height5;
 						font-weight: $font-weight-bold;
+						svg {
+							margin-right: 5px;
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-secondary1;
+							}
+						}
 					}
 				}
 			}

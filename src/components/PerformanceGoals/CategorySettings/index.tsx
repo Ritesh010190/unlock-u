@@ -1,8 +1,9 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { OKRDrawer } from '../../Common/OKRDrawer';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Tooltip, Typography } from '@material-ui/core';
 import { CategorySettingsDrawer } from './CategorySettingsDrawer';
 import { getMonthDateYearTime } from '../../../config/utils';
+import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const CategorySettings: React.FC<any> = (props) => {
 	const { t, categorySettingsOpen, handleSettingsDrawerClose, selectTab, loader, performanceGoalsList } = props;
@@ -30,11 +31,14 @@ export const CategorySettings: React.FC<any> = (props) => {
 					<>
 						{t('categoryLevel')}{' '}
 						{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
-							<span>
-								{`(${getMonthDateYearTime(performanceGoalsList?.settingDurationStartDate)} to ${getMonthDateYearTime(
-									performanceGoalsList?.settingDurationEndDate
-								)})`}
-							</span>
+							<Tooltip title={t('goalSettingDuration')} arrow>
+								<span>
+									<CalendarIcon />
+									{`${getMonthDateYearTime(performanceGoalsList?.settingDurationStartDate)} - ${getMonthDateYearTime(
+										performanceGoalsList?.settingDurationEndDate
+									)}`}
+								</span>
+							</Tooltip>
 						)}
 					</>
 				}
