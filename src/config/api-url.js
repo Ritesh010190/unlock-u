@@ -530,9 +530,7 @@ export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/S
 
 export const LG_CREATE_PERMISSION = `${UserManagement}/LG/LgCreatePermission`;
 export const LG_REMOVE_PERMISSION = `${UserManagement}/LG/LgRemovePermission`;
-//setings spelling is wrong in api
 export const LG_PERMISSION_SETTINGS = `${UserManagement}/LG/LgPermissionSetings`;
-
 export const GET_TEMPLATE_LIST = `${TemplateController}/TemplateController/GetTemplateList`;
 export const ADD_COLUMN_IN_TEMPLATE = `${TemplateController}/TemplateController/AddTemplateColumn`;
 export const GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GetTemplateColumnListByTemplateId`;

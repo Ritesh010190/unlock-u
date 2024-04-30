@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter, deleteLetterInformation, sendLetterEmail, scheduleLetterEmail, downloadZip, } from '../../action/common';
+import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPreviewLetter, deleteLetterInformation, sendLetterEmail, scheduleLetterEmail, downloadZip, } from '../../action/letterGeneration';
 import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
 import moment from 'moment';

@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { getTemplateList, getSampleTemplateByTemplateId, uploadTemplateData, validateLetter } from '../../action/common';
+import { getTemplateList, getSampleTemplateByTemplateId, uploadTemplateData, validateLetter } from '../../action/letterGeneration';
 import { DefaultOrigin } from '../../config/constant';
 import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
