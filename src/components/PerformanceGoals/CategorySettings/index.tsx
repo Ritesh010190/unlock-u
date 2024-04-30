@@ -19,7 +19,6 @@ export const CategorySettings: React.FC<any> = (props) => {
 			setTabSelected(1);
 		}
 	}, [selectTab]);
-	console.log(performanceGoalsList);
 	return (
 		<Fragment>
 			<OKRDrawer
