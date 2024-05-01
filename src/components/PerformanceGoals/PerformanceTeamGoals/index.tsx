@@ -25,6 +25,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { PerformanceGoals } from '..';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
+import { setPerformanceGoalForRedirection } from '../../../action/common';
 
 export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -37,6 +38,28 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const [currentUserTeams, setCurrentUserTeams] = useState<any>(0);
+	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
+
+	useEffect(() => {
+		//notification redirection for team details
+		if (redirectedPerformanceGoalDetails && performanceGoalTeamDetails) {
+			const { tabId, cycleId, employeeId, categoryId, conversationId, conversationsReplyId } =
+				redirectedPerformanceGoalDetails || {};
+			if (employeeId) {
+				const directReportsDetails = performanceGoalTeamDetails?.directReporteeDetails?.find(
+					(item: any) => item.employeeId === employeeId
+				);
+
+				if (directReportsDetails) {
+					navigateToUserForm(directReportsDetails);
+					if (categoryId === 0) {
+						//dispatch(setPerformanceGoalForRedirection({}));
+					}
+				}
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [redirectedPerformanceGoalDetails, performanceGoalTeamDetails]);
 
 	useEffect(() => {
 		if (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) {

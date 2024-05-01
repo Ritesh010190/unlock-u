@@ -61,7 +61,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		hideBox,
 		userTagged,
 		setUserTaggged,
-		performanceGoalsList
+		performanceGoalsList,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -119,9 +119,11 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 					conversationHighlight = JSON.parse(conversationHighlight);
 					if (conversationHighlight.conversationsReplyId > 0) {
 						setReplyHighlight(true);
-						setConversationReplyId(conversationHighlight.commentDetailsId);
-					} else if (conversationHighlight.commentDetailsId > 0) {
-						setSavedId(conversationHighlight.commentDetailsId);
+						setConversationReplyId(conversationHighlight.conversationsReplyId);
+						scrollTo(`${'recogConversationPost-' + conversationHighlight.conversationId}`);
+					} else if (conversationHighlight.conversationId > 0) {
+						setSavedId(conversationHighlight.conversationId);
+						scrollTo(`${'recogConversationPost-' + conversationHighlight.conversationId}`);
 						setTimeout(() => {
 							setSavedId(0);
 							removeLocalStorageItem('conversationHighlight');
@@ -341,7 +343,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			moduleId: 5,
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: true,
-			status: performanceGoalsList.status	,
+			status: performanceGoalsList.status,
 			performanceGoalCycleId:
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
@@ -827,6 +829,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 													setModalProps={setModalProps}
 													setHideBox={setHideBox}
 													hideBox={hideBox}
+													performanceGoalsList={performanceGoalsList}
 												/>
 											) : (
 												<></>

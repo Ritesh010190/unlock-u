@@ -49,7 +49,17 @@ body {
 			margin-right: 15px;
 		}
 		.user-goals-setting-duration {
+			@include flex;
+			@include align-items(center);
 			margin-right: 10px;
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 5px;
+				path {
+					fill: $color-secondary1;
+				}
+			}
 		}
 		.goals-remaining-days {
 			margin-left: 10px;
@@ -105,6 +115,7 @@ body {
 				.user-goal-title {
 					@include flex;
 					.MuiTypography-h4 {
+						line-height: $line-height4;
 						-webkit-line-clamp: 2;
 						-webkit-box-orient: vertical;
 						display: -webkit-box;
@@ -118,7 +129,7 @@ body {
 				@include transition-default;
 				position: relative;
 				.MuiCollapse-wrapperInner {
-					padding: 0 10px 10px 20px;
+					padding: 0 10px 0 20px;
 				}
 				.user-goals-list-panel-inner {
 					min-height: 88px;
@@ -129,6 +140,7 @@ body {
 					.user-goal-name {
 						@include flex;
 						.MuiTypography-h4 {
+							line-height: $line-height4;
 							-webkit-line-clamp: 2;
 							-webkit-box-orient: vertical;
 							display: -webkit-box;
@@ -141,6 +153,7 @@ body {
 						margin-top: 10px;
 						&.helperText-bottom {
 							.ck.ck-editor__main > .ck-content {
+								max-height: 130px;
 								border: 1.4px solid $color-text-info;
 							}
 							.error-field {
@@ -242,11 +255,24 @@ body {
 		.drawer-head {
 			.drawer-title {
 				.MuiTypography-h3 {
+					@include flex;
+					@include align-items(baseline);
 					span {
+						margin-left: 15px;
+						@include flex;
+						@include align-items(center);
 						color: $color-secondary1;
 						font-size: $font-size-h6;
 						line-height: $line-height5;
 						font-weight: $font-weight-bold;
+						svg {
+							margin-right: 5px;
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-secondary1;
+							}
+						}
 					}
 				}
 			}

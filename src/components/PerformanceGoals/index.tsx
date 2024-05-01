@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Avatar, Box, Chip, Collapse, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
-import { AttachmentIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
+import { AttachmentIcon, CalendarIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
 import '../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../styles/pages/user-goals/teams-goals-card.scss';
 import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
@@ -16,6 +16,7 @@ import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import WelcomeImage from '../../images/my-goal-bg.svg';
+import { setPerformanceGoalForRedirection } from '../../action/common';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -30,6 +31,25 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [errorText, setErrorText] = useState<any>('');
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const [descripError, setDescripError] = useState<boolean>(false);
+	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
+
+	useEffect(() => {
+		//notification redirection for conversation
+		if (redirectedPerformanceGoalDetails && performanceGoalsList) {
+			const { tabId, cycleId, employeeId, categoryId, conversationId, conversationsReplyId } =
+				redirectedPerformanceGoalDetails || {};
+			if (categoryId) {
+				const performanceGoalsCategory = performanceGoalsList?.performanceGoalSetListingCategories?.find(
+					(item: any) => item.performanceGoalLinkedFormCategoryId === categoryId
+				);
+				if (performanceGoalsCategory) {
+					handleSettingsDrawerOpen(null, performanceGoalsCategory, 'conversation');
+					//dispatch(setPerformanceGoalForRedirection({}));
+				}
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [redirectedPerformanceGoalDetails, performanceGoalsList]);
 
 	useEffect(() => {
 		if (performanceGoalCycle !== null) {
@@ -119,7 +139,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			setPerformanceGoalsList(goalCopy);
 
 			const requestParams = {
-				performanceGoalSetId: 0,
+				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
 				employeeId: fromTeamDetails ? drUserData.employeeId : userDetail.employeeId,
 				reportingTo: fromTeamDetails ? userDetail.employeeId : userDetail.reportingTo,
 				performanceGoalCycleId:
@@ -210,31 +230,35 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					<Box className='user-goal-section-head-left'>
 						<Typography variant='h2'>{t('goalsLabel')}</Typography>
 						{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
-							<Box className='user-goals-setting-duration'>
-								<Typography variant='h6' className='font-weight-normal'>{`${getMonthDateYearTime(
-									performanceGoalsList?.settingDurationStartDate
-								)} to ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
-							</Box>
+							<Tooltip title={t('goalSettingDuration')} arrow>
+								<Box className='user-goals-setting-duration'>
+									<CalendarIcon />
+									<Typography variant='h6'>{`${getMonthDateYearTime(
+										performanceGoalsList?.settingDurationStartDate
+									)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+								</Box>
+							</Tooltip>
 						)}
-
-						{fromTeamDetails && performanceGoalsList?.statusName && (
-							<Chip
-								className={
-									performanceGoalsList?.status === Enums.ZERO
-										? 'default-grey-chip'
-										: performanceGoalsList?.status === Enums.ONE
-										? 'draft-chip'
-										: performanceGoalsList?.status === Enums.TWO
-										? 'lagging-chip'
-										: performanceGoalsList?.status === Enums.THREE
-										? 'default-grey-chip'
-										: performanceGoalsList?.status === Enums.FOUR
-										? 'on-track-chip'
-										: ''
-								}
-								label={performanceGoalsList?.statusName}
-							/>
-						)}
+						{console.log(fromTeamDetails)}
+						{fromTeamDetails ||
+							(performanceGoalsList?.statusName && (
+								<Chip
+									className={
+										performanceGoalsList?.status === Enums.ZERO
+											? 'default-grey-chip'
+											: performanceGoalsList?.status === Enums.ONE
+											? 'draft-chip'
+											: performanceGoalsList?.status === Enums.TWO
+											? 'lagging-chip'
+											: performanceGoalsList?.status === Enums.THREE
+											? 'default-grey-chip'
+											: performanceGoalsList?.status === Enums.FOUR
+											? 'on-track-chip'
+											: ''
+									}
+									label={performanceGoalsList?.statusName}
+								/>
+							))}
 						{performanceGoalsList?.alterMessage && (
 							<Box className='goals-remaining-days'>
 								<AlertInfoIcon />
@@ -318,8 +342,8 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															</Typography>
 														</Tooltip>
 													</Box>
-													{performanceGoalsList?.isEditable ? (
-														<Box className={`user-goal-description ${goalList.isError && 'helperText-bottom'}`}>
+													{performanceGoalsList?.isEditable && goalList?.questionType === 2 ? (
+														<Box className={`user-goal-description ${goalList.isError ? 'helperText-bottom' : ''}`}>
 															<CkEditor
 																{...props}
 																enableTagging={false}
@@ -357,7 +381,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																''}
 														</Box>
 													) : (
-														<Box className={`user-goal-description-saved`}>
+														<Box className={`${goalList?.questionType === 2 ? 'user-goal-description-saved' : ''}`}>
 															<Box
 																dangerouslySetInnerHTML={{
 																	__html: goalList.description || '',

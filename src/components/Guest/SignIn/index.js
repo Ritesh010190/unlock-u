@@ -293,25 +293,48 @@ export default function Login(props) {
 					setLocalStorageItem('LoginAs', 'admin');
 					props.history.push(ORGANIZATIONS);
 				} else if (
-					redirectUrl.url.includes('performance-goal') &&
+					redirectUrl?.url.split('/')[0] === 'performance-goal' &&
 					empId &&
 					parseInt(empId) === userDetail?.employeeId
 				) {
 					const urlItem = redirectUrl?.url.split('/');
-					const cycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
-
+					const tabId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					const cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					const employeeId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					const categoryId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+					const conversationId = urlItem[5] ? parseInt(urlItem[5]) : 0;
+					const conversationsReplyId = urlItem[6] ? parseInt(urlItem[6]) : 0;
+					//handle conversation redirection
+					if (conversationId > 0 || conversationsReplyId > 0) {
+						setLocalStorageItem(
+							'conversationHighlight',
+							JSON.stringify({
+								conversationId: conversationId,
+								employeeId: employeeId,
+								conversationsReplyId: conversationsReplyId,
+							})
+						);
+					}
 					setTimeout(() => {
 						const payload = {
+							tabId, // 1 for my goal, 2 for team goal
 							cycleId,
-							employeeId: empId,
+							employeeId,
+							categoryId,
+							conversationId,
+							conversationsReplyId,
 						};
 						dispatch(setPerformanceGoalForRedirection(payload));
 						dispatch(currentDashboardTabForSO(false));
-						dispatch(currentDashboardTab(6));
+						dispatch(currentDashboardTab(tabId === 1 ? 6 : 7));
 						dispatch(updateRoute(HOME));
 					}, 3000);
 					history.push(HOME);
-				} else if (redirectUrl.url.includes('perform') && empId && parseInt(empId) === userDetail?.employeeId) {
+				} else if (
+					redirectUrl?.url.split('/')[0] === 'perform' &&
+					empId &&
+					parseInt(empId) === userDetail?.employeeId
+				) {
 					const urlItem = redirectUrl?.url.split('/');
 					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;

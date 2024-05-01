@@ -19,9 +19,16 @@ export const GoalCycleTab = (props: any) => {
 	const [maxSteps, setMaxSteps] = useState<number>(-1);
 
 	useEffect(() => {
+		//notification redirection for My Goal
 		if (redirectedPerformanceGoalDetails) {
-			const { cycleId, employeeId } = redirectedPerformanceGoalDetails || {};
-			setActiveStep(cycleId);
+			const { tabId, cycleId, employeeId, categoryId, conversationId, conversationsReplyId } =
+				redirectedPerformanceGoalDetails || {};
+			if (cycleId) {
+				setCurrentCycle(cycleId);
+				if (tabId === 1 && categoryId === 0) {
+					//dispatch(setPerformanceGoalForRedirection({}));
+				}
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [redirectedPerformanceGoalDetails]);
@@ -40,20 +47,27 @@ export const GoalCycleTab = (props: any) => {
 
 	useEffect(() => {
 		if (goalUserCycle && goalUserCycle.length > 0) {
-			let data: any[] = goalUserCycle.filter((item: any) => item.status === 3 || item.status === 4);
-			let currentCycle: number = data.findIndex((item: any) => item.status === 3);
-			if (currentCycle === -1) {
-				currentCycle = data.findIndex((item: any) => item.isLastCompletedCycle);
-			}
-			setActiveStep(currentCycle);
-			setCycleData(data);
-			setMaxSteps(data.length);
+			setCurrentCycle();
 		} else {
 			dispatch(setPerformaceGoalCurrentCycle(null));
 			setActiveStep(-1);
 		}
 	}, [goalUserCycle]);
 
+	const setCurrentCycle = (cycleId = 0) => {
+		let data: any[] = goalUserCycle.filter((item: any) => item.status === 3 || item.status === 4);
+		let currentCycle: number = data.findIndex((item: any) => item.status === 3);
+		if (currentCycle === -1) {
+			currentCycle = data.findIndex((item: any) =>
+				cycleId ? cycleId === item.performanceGoalCycleId : item.isLastCompletedCycle
+			);
+		} else if (cycleId) {
+			currentCycle = data.findIndex((item: any) => cycleId === item.performanceGoalCycleId);
+		}
+		setActiveStep(currentCycle);
+		setCycleData(data);
+		setMaxSteps(data.length);
+	};
 	const handleNext = () => {
 		setActiveStep((prevActiveStep: number) => prevActiveStep + 1);
 	};
