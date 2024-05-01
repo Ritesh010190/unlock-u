@@ -107,7 +107,10 @@ export const ReplyList = (props: any) => {
 			} else {
 				if (response.data.entity.commentDetailResponses && response.data.pagingInfo?.pageIndex > 1) {
 					setReplyListData([...replyListData, ...response.data.entity.commentDetailResponses]);
-				} else if (response.data.entity.commentDetailResponses === null || response.data.entity.commentDetailResponses.length === 0) {
+				} else if (
+					response.data.entity.commentDetailResponses === null ||
+					response.data.entity.commentDetailResponses.length === 0
+				) {
 					setReplyListData([]);
 				}
 
@@ -131,7 +134,11 @@ export const ReplyList = (props: any) => {
 
 			if (scrollToEnd) {
 				let responseIndex = response.data.entity.commentDetailResponses.length - 1;
-				if (responseIndex >= 0 && response.data.entity.commentDetailResponses && response.data.entity.commentDetailResponses[responseIndex]) {
+				if (
+					responseIndex >= 0 &&
+					response.data.entity.commentDetailResponses &&
+					response.data.entity.commentDetailResponses[responseIndex]
+				) {
 					setTimeout(() => {
 						const selectedEl = document.getElementById(
 							`${'commentPost-' + response.data.entity.commentDetailResponses[responseIndex].commentDetailsId}`
@@ -398,9 +405,7 @@ export const ReplyList = (props: any) => {
 														>
 															<ListItemText
 																className={item.totalLikes > 0 ? 'like-popup' : ''}
-																primary={`${item.totalLikes} ${
-																	item.totalLikes > 1 ? t('likedLevel') : t('likeLevel')
-																}`}
+																primary={`${item.totalLikes} ${item.totalLikes > 1 ? t('likedLevel') : t('likeLevel')}`}
 															/>
 
 															{openLike && item.commentDetailsId === likedId && (
