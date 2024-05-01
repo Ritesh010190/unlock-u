@@ -16,6 +16,7 @@ import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import WelcomeImage from '../../images/my-goal-bg.svg';
+import AlertDialog from '../Common/Dialog';
 import { setPerformanceGoalForRedirection } from '../../action/common';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
@@ -31,7 +32,17 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [errorText, setErrorText] = useState<any>('');
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const [descripError, setDescripError] = useState<boolean>(false);
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, isDraft: false, status: 0 });
 	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
+
+	useEffect(() => {
+		if (redirectedPerformanceGoalDetails) {
+			setTimeout(() => {
+				dispatch(setPerformanceGoalForRedirection(null));
+				setCategorySettingsOpen({ open: false, data: '' });
+			}, 7000);
+		}
+	}, []);
 
 	useEffect(() => {
 		//notification redirection for conversation
@@ -44,7 +55,6 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				);
 				if (performanceGoalsCategory) {
 					handleSettingsDrawerOpen(null, performanceGoalsCategory, 'conversation');
-					//dispatch(setPerformanceGoalForRedirection({}));
 				}
 			}
 		}
@@ -494,7 +504,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			{openDeleteDialog.open && (
 				<AlertDialog
 					module='information'
-					message={openDeleteDialog.status === 3 ? t('reconsiderGoal') : t('approveGoal') }
+					message={openDeleteDialog.status === 3 ? t('reconsiderGoal') : t('approveGoal')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
 				/>
