@@ -17,6 +17,7 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import WelcomeImage from '../../images/my-goal-bg.svg';
 import AlertDialog from '../Common/Dialog';
+import { setPerformanceGoalForRedirection } from '../../action/common';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -32,6 +33,25 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const [descripError, setDescripError] = useState<boolean>(false);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, isDraft: false, status: 0 });
+	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
+
+	useEffect(() => {
+		//notification redirection for conversation
+		if (redirectedPerformanceGoalDetails && performanceGoalsList) {
+			const { tabId, cycleId, employeeId, categoryId, conversationId, conversationsReplyId } =
+				redirectedPerformanceGoalDetails || {};
+			if (categoryId) {
+				const performanceGoalsCategory = performanceGoalsList?.performanceGoalSetListingCategories?.find(
+					(item: any) => item.performanceGoalLinkedFormCategoryId === categoryId
+				);
+				if (performanceGoalsCategory) {
+					handleSettingsDrawerOpen(null, performanceGoalsCategory, 'conversation');
+					//dispatch(setPerformanceGoalForRedirection({}));
+				}
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [redirectedPerformanceGoalDetails, performanceGoalsList]);
 
 	useEffect(() => {
 		if (performanceGoalCycle !== null) {
@@ -237,7 +257,6 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										</Box>
 									</Tooltip>
 								)}
-								{console.log(fromTeamDetails)}
 								{fromTeamDetails ||
 									(performanceGoalsList?.statusName && (
 										<Chip

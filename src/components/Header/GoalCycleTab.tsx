@@ -19,11 +19,15 @@ export const GoalCycleTab = (props: any) => {
 	const [maxSteps, setMaxSteps] = useState<number>(-1);
 
 	useEffect(() => {
+		//notification redirection for My Goal
 		if (redirectedPerformanceGoalDetails) {
-			const { cycleId, employeeId } = redirectedPerformanceGoalDetails || {};
+			const { tabId, cycleId, employeeId, categoryId, conversationId, conversationsReplyId } =
+				redirectedPerformanceGoalDetails || {};
 			if (cycleId) {
 				setCurrentCycle(cycleId);
-				dispatch(setPerformanceGoalForRedirection({}));
+				if (tabId === 1 && categoryId === 0) {
+					//dispatch(setPerformanceGoalForRedirection({}));
+				}
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps

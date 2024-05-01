@@ -401,15 +401,36 @@ export default function AppRoutes(props) {
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				} else if (urlType === 'performance-goal') {
-					const cycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					const tabId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					const cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					const employeeId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					const categoryId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+					const conversationId = urlItem[5] ? parseInt(urlItem[5]) : 0;
+					const conversationsReplyId = urlItem[6] ? parseInt(urlItem[6]) : 0;
+
+					//handle conversation redirection
+					if (conversationId > 0 || conversationsReplyId > 0) {
+						setLocalStorageItem(
+							'conversationHighlight',
+							JSON.stringify({
+								conversationId: conversationId,
+								employeeId: employeeId,
+								conversationsReplyId: conversationsReplyId,
+							})
+						);
+					}
 					setTimeout(() => {
 						const payload = {
+							tabId, // 1 for my goal, 2 for team goal
 							cycleId,
-							employeeId: empId,
+							employeeId,
+							categoryId,
+							conversationId,
+							conversationsReplyId,
 						};
 						store.dispatch(setPerformanceGoalForRedirection(payload));
 						store.dispatch(currentDashboardTabForSO(false));
-						store.dispatch(currentDashboardTab(6));
+						store.dispatch(currentDashboardTab(tabId === 1 ? 6 : 7));
 						store.dispatch(updateRoute(HOME));
 					}, 3000);
 					history.push(HOME);
