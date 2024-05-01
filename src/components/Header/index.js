@@ -502,6 +502,9 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								{window?.location?.pathname === HOME && checkSupportPermission(supportModuleAlignGoals) && (
+									<GoalCycleTab {...props} />
+								)}
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
