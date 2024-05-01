@@ -178,8 +178,8 @@ export default function LetterDrawer(props: any) {
                 //     "Reference Number*": "REF1234567",
                 //     "Revised Designation*": "New Title"
                 // };
-                // const worksheetData = [templateHeaders, sampleData];
-                const worksheet = XLSX.utils.json_to_sheet(templateHeaders);
+                const worksheetData = [templateHeaders];
+                const worksheet = XLSX.utils.json_to_sheet(worksheetData);
                 const csvOutput = XLSX.utils.sheet_to_csv(worksheet);
 
                 const data = new Blob([csvOutput], { type: 'text/csv' });
