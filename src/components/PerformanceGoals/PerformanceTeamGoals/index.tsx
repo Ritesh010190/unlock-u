@@ -41,6 +41,14 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
 
 	useEffect(() => {
+		if (redirectedPerformanceGoalDetails) {
+			setTimeout(() => {
+				dispatch(setPerformanceGoalForRedirection(null));
+			}, 7000);
+		}
+	}, []);
+
+	useEffect(() => {
 		//notification redirection for team details
 		if (redirectedPerformanceGoalDetails && performanceGoalTeamDetails) {
 			const { tabId, cycleId, employeeId, categoryId, conversationId, conversationsReplyId } =
@@ -52,9 +60,6 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 
 				if (directReportsDetails) {
 					navigateToUserForm(directReportsDetails);
-					if (categoryId === 0) {
-						//dispatch(setPerformanceGoalForRedirection({}));
-					}
 				}
 			}
 		}
