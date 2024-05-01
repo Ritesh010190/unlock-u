@@ -62,11 +62,11 @@ export default function LetterColumn() {
     const [rows, setRows] = useState<RowData[]>([]);
     const [newTemplate, setNewTemplate] = useState<any>(0);
     const [newColumn, setNewColumn] = useState<any>('');
-    const [isLgAllowed, setIsLgAllowed] = useState<boolean>(false);
+    const [isSystemUser, setIsSystemUser] = useState<boolean>(false);
 
     useEffect(() => {
         addTemplatesInList();
-        setIsLgAllowed(JSON.parse(getLocalStorageItem('TenantData') || '').isLgAllowed);
+        setIsSystemUser(JSON.parse(getLocalStorageItem('userDetail') || '').isSystemUser);
     }, [dispatch]);
 
     useEffect(() => {
@@ -170,7 +170,7 @@ export default function LetterColumn() {
             <Box>
                 {(['right'] as const).map((anchor) => (
                     <React.Fragment key={anchor}>
-                        {isLgAllowed && (<Button
+                        {isSystemUser && (<Button
                             className={open ? 'btn-circle-white active' : 'btn-circle-white'}
                             color='primary'
                             onClick={toggleDrawer(anchor, true)}

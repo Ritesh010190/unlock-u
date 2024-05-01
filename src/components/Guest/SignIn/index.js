@@ -95,7 +95,6 @@ export default function Login(props) {
 					if (resp.data.isSuccess) {
 						setLocalStorageItem('idpId', resp.data.entity.idpId);
 						setLocalStorageItem('isSSO', resp.data.entity.isSSO);
-						setLocalStorageItem('isLGAllowed', resp.data.entity.isLGAllowed);
 						setLocalStorageItem('subDomain', resp.data.entity.subDomain);
 						setLocalStorageItem('TenantId', resp.data.entity.tenant);
 						setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
