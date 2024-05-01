@@ -65,7 +65,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		if (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) {
 			getUserPerformanceGoalTeamDetails();
 		}
-	}, []);
+	}, [performanceGoalCycle]);
 
 	const getUserPerformanceGoalTeamDetails = async () => {
 		try {

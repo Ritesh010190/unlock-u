@@ -174,8 +174,13 @@ export const ReplyList = (props: any) => {
 	};
 	const handleConfirmClick = async () => {
 		let data = `commentDetailsId=${editedConversation.commentDetailsId}`;
-		const deleteTaskResponse: any = await dispatch(deleteConversation(data));
+		const deleteTaskResponse: any = await dispatch(deleteCommentsPost(data));
+
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
+			enqueueSnackbar(deleteTaskResponse?.data?.messageList?.messageSuccess, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
 			getReplies(1, pagingInfo.pageIndex * 5, false, false);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -313,6 +318,7 @@ export const ReplyList = (props: any) => {
 														<>
 															{' '}
 															<CreateReply
+																{...props}
 																getReplies={getReplies}
 																commentData={commentData}
 																commentDetailsId={props.commentDetailsId}
@@ -535,6 +541,7 @@ export const ReplyList = (props: any) => {
 
 							<Box className='comment-section'>
 								<CreateReply
+									{...props}
 									getReplies={getReplies}
 									commentData={commentData}
 									commentDetailsId={props.commentDetailsId}
