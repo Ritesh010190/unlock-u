@@ -42,6 +42,7 @@ import { ReplyList } from '../ReplyListing/ReplyList';
 import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { getGoalDataApi, saveCommentGoalData, saveLikeGoalData } from '../../../action/perform';
+import { deleteCommentsPost } from '../../../action/recognize';
 
 export const ConversationsGoal: React.FC<any> = (props) => {
 	const {
@@ -61,7 +62,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		hideBox,
 		userTagged,
 		setUserTaggged,
-		performanceGoalsList
+		performanceGoalsList,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -215,7 +216,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			comments: conversationContent,
 			moduleDetailsId: kr.performanceGoalLinkedFormCategoryId,
 			moduleId: 5,
-			employeeId: loggedInUserDetail.employeeId,
+			employeeId: props.drUserData.employeeId || loggedInUserDetail.employeeId,
 			status: performanceGoalsList.status,
 			performanceGoalCycleId:
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
@@ -341,7 +342,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			moduleId: 5,
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: true,
-			status: performanceGoalsList.status	,
+			status: performanceGoalsList.status,
 			performanceGoalCycleId:
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
@@ -401,13 +402,13 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 
 	const handleConfirmClick = async () => {
 		let data = `commentDetailsId=${editedConversation.commentDetailsId}`;
-		const deleteTaskResponse = await props.deleteConversation(data);
+		const deleteTaskResponse: any = await dispatch(deleteCommentsPost(data));
+
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
-			//setIsCfrUpdated(true);
-			// enqueueSnackbar(t('conversationDeleted'), {
-			// 	variant: 'success',
-			// 	autoHideDuration: 5000,
-			// });
+			enqueueSnackbar(deleteTaskResponse?.data?.messageList?.messageSuccess, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
 			getConversation();
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -807,6 +808,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 											</Box>
 											{conversationReplyId === item.commentDetailsId ? (
 												<ReplyList
+													{...props}
 													commentData={item}
 													setReplyCommentId={setConversationReplyId}
 													commentDetailsId={item.commentDetailsId}
