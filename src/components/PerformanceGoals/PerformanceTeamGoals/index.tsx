@@ -44,7 +44,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
 				dispatch(setPerformanceGoalForRedirection(null));
-			}, 7000);
+			}, 10000);
 		}
 	}, []);
 

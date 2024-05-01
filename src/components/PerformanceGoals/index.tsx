@@ -39,8 +39,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
 				dispatch(setPerformanceGoalForRedirection(null));
-				setCategorySettingsOpen({ open: false, data: '' });
-			}, 7000);
+			}, 10000);
 		}
 	}, []);
 

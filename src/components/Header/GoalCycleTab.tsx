@@ -22,7 +22,7 @@ export const GoalCycleTab = (props: any) => {
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
 				dispatch(setPerformanceGoalForRedirection(null));
-			}, 7000);
+			}, 10000);
 		}
 	}, []);
 
