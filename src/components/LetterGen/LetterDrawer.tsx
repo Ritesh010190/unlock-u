@@ -168,18 +168,18 @@ export default function LetterDrawer(props: any) {
                     return acc;
                 }, {});
 
-                const sampleData = {
-                    "Effective From(DD-MM-YYYY)*": "15-04-2020",
-                    "EmailId*": "sample.email@domain.com",
-                    "Employee ID*": "12345",
-                    "First Name*": "John",
-                    "Last Name*": "Doe",
-                    "Letter Date(DD-MM-YYYY)*": "15-04-2020",
-                    "Reference Number*": "REF1234567",
-                    "Revised Designation*": "New Title"
-                };
-                const worksheetData = [templateHeaders, sampleData];
-                const worksheet = XLSX.utils.json_to_sheet(worksheetData);
+                // const sampleData = {
+                //     "Effective From(DD-MM-YYYY)*": "15-04-2020",
+                //     "EmailId*": "sample.email@domain.com",
+                //     "Employee ID*": "12345",
+                //     "First Name*": "John",
+                //     "Last Name*": "Doe",
+                //     "Letter Date(DD-MM-YYYY)*": "15-04-2020",
+                //     "Reference Number*": "REF1234567",
+                //     "Revised Designation*": "New Title"
+                // };
+                // const worksheetData = [templateHeaders, sampleData];
+                const worksheet = XLSX.utils.json_to_sheet(templateHeaders);
                 const csvOutput = XLSX.utils.sheet_to_csv(worksheet);
 
                 const data = new Blob([csvOutput], { type: 'text/csv' });
