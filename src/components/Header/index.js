@@ -147,6 +147,7 @@ export default function Header(props) {
 		}
 
 		document.body.classList.add('user-body-class');
+		document.body.classList.remove('admin-body-class');
 		return () => {
 			document.body.classList.remove('user-body-class');
 		};
@@ -617,8 +618,10 @@ export default function Header(props) {
 								)}
 								{checkSupportPermission(supportModuleAlignGoals) || performanceGoalCycle !== null ? (
 									<GoalCycleTab {...props} />
-								) : checkSupportPermission(supportModuleAlignGoals)(
-									<TenureNavigation {...props} handleToggle={handleToggle} />
+								) : (
+									checkSupportPermission(supportModuleAlignGoals)(
+										<TenureNavigation {...props} handleToggle={handleToggle} />
+									)
 								)}
 
 								<OKRButton

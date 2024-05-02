@@ -324,7 +324,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 												<List disablePadding>
 													<ListItem className='user-goals-col1'>
 														<Box className='user-goal-title'>
-															<Tooltip arrow title={item.categoryName}>
+															<Tooltip arrow title={item.categoryName} classes={{ popper: 'tooltip-layout-auto' }}>
 																<Typography variant='h4'>{item.categoryName}</Typography>
 															</Tooltip>
 														</Box>
@@ -372,7 +372,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 													>
 														<Box className='user-goals-list-panel-inner'>
 															<Box className='user-goal-name'>
-																<Tooltip arrow title={goalList.name}>
+																<Tooltip arrow title={goalList.name} classes={{ popper: 'tooltip-layout-auto' }}>
 																	<Typography variant='h4' className='font-weight-normal'>
 																		{goalList.name}
 																	</Typography>
