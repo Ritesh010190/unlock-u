@@ -618,7 +618,7 @@ export const FeedbackEditTimeFrame = [
 export const FeedbackEditEndDateType = [
 	{ id: 1, name: 'Allow manual edit to any value' },
 	{ id: 2, name: 'Allow manual extension only' },
-	{ id: 3, name: 'Auto extend based on duration' },
+	{ id: 3, name: 'Auto extend based on days set' },
 ];
 export const NatureMeetingOptions = [
 	{ id: 1, label: 'Online' },
