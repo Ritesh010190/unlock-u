@@ -23,7 +23,7 @@ import {
 	PerformanceDevelopmentIcon,
 	PerformanceAssessmentIcon,
 } from '../../config/svg/CommonSvgIcon';
-import { adminTabPermission, checkPermission } from '../../config/rolePermission';
+import { checkPermission } from '../../config/rolePermission';
 import {
 	supportModulePerformAssessment,
 	viewOrganizationManagementPage,
