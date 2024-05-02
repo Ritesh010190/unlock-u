@@ -1047,7 +1047,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																				</>
 																			) : null
 																		}
-																		defaultValue={catItem.weightage}
+																		value={catItem.weightage}
 																		onChange={(e: any) => {
 																			const regexpNumber = /^[0-9\b]+$/;
 																			let flValue = e?.target?.value;
