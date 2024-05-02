@@ -18,6 +18,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import WelcomeImage from '../../images/my-goal-bg.svg';
 import AlertDialog from '../Common/Dialog';
 import { setPerformanceGoalForRedirection } from '../../action/common';
+import { useSnackbar } from 'notistack';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -34,6 +35,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [descripError, setDescripError] = useState<boolean>(false);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, isDraft: false, status: 0 });
 	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
+	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
@@ -173,7 +175,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					setPerformanceGoalsList(response?.data.entity);
 					getUserPerformanceGoalsList();
-					//setLoader(false);
+					enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
 				} else {
 					//setLoader(false);
 				}
