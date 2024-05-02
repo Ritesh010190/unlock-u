@@ -153,7 +153,6 @@ body {
 						margin-top: 10px;
 						&.helperText-bottom {
 							.ck.ck-editor__main > .ck-content {
-								max-height: 130px;
 								border: 1.4px solid $color-text-info;
 							}
 							.error-field {
@@ -166,7 +165,6 @@ body {
 						}
 					}
 					.user-goal-description-saved {
-						max-height: 130px;
 						margin-top: 10px;
 						padding: 6px 10px;
 						background: $color-white;
