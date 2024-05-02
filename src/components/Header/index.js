@@ -100,6 +100,7 @@ export default function Header(props) {
 	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
 	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 	const [loader, setLoader] = useState(false);
+	const { performanceGoalCycle } = useSelector((state) => state?.adminSettingReducer);
 
 	//SignalR implement
 	useEffect(() => {
@@ -614,9 +615,9 @@ export default function Header(props) {
 										</Button>
 									</Tooltip>
 								)}
-								{checkSupportPermission(supportModuleAlignGoals) ? (
+								{checkSupportPermission(supportModuleAlignGoals) || performanceGoalCycle !== null ? (
 									<GoalCycleTab {...props} />
-								) : (
+								) : checkSupportPermission(supportModuleAlignGoals)(
 									<TenureNavigation {...props} handleToggle={handleToggle} />
 								)}
 
