@@ -95,6 +95,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<any>({ show: false, type: null });
 	const dispatch = useDispatch();
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '');
 	const [isLgAllowed, setIsLgAllowed] = useState<boolean>(false);
 
 	useEffect(() => {
@@ -387,7 +388,9 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('recognition')} />
 											</ListItem>
-											{(checkSupportPermissionType(supportModuleLetterGeneration) && isLgAllowed) ? (
+											{checkSupportPermissionType(supportModuleLetterGeneration) &&
+											userDetail.loggedInAs &&
+											userDetail.loggedInAs === 'Admin' ? (
 												<ListItem
 													className={currentSettingTab === 'lettergen' ? 'active' : ''}
 													id='lettergen-link'
@@ -401,7 +404,8 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 														<LetterIcon />
 													</ListItemAvatar>
 													<ListItemText primary={t('letterGenTitle')} />
-												</ListItem>) : (
+												</ListItem>
+											) : (
 												<></>
 											)}
 										</List>
