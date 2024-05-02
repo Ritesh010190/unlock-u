@@ -19,6 +19,7 @@ export const GoalCycleTab = (props: any) => {
 	const [maxSteps, setMaxSteps] = useState<number>(-1);
 
 	useEffect(() => {
+		//notification redirection for My Goal
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
 				dispatch(setPerformanceGoalForRedirection(null));
