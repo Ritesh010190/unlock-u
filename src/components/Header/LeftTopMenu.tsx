@@ -86,6 +86,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const userDetail = getUserDetails();
 	const [menuOpen, setMenuOpen] = React.useState('');
 	const [isHovered, setIsHovered] = useState<boolean>(false);
+	const [isLgAllowed, setIsLgAllowed] = useState<boolean>(false);
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string, typeForSO?: any) => {
 		if (okrCreationInProgress) {
@@ -141,6 +142,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		handleLeftMenuAlerts();
+		setIsLgAllowed(JSON.parse(getLocalStorageItem('userDetail') || '').isLGAllowed);
 	}, []);
 
 	useEffect(() => {
@@ -439,7 +441,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				)}
 
 				{checkSupportPermission(supportModulePerformAssessment) ||
-				checkSupportPermission(supportModulePerformDevelopment) ? (
+					checkSupportPermission(supportModulePerformDevelopment) ? (
 					<ListItem>
 						<LeftMenuItem
 							btnIcon={<PerformanceIcon />}
@@ -478,11 +480,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<List className='left-sub-menu' disablePadding>
 												<ListItem
 													id='feedback-link'
-													className={`${
-														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0
+													className={`${props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0
 															? 'active'
 															: ''
-													}`}
+														}`}
 													onClick={(e) => handleMenuClick(e, 0, PERFORM_DEVELOPMENT)}
 												>
 													<GiveFeedbackIcon />
@@ -514,11 +515,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												</ListItem>
 												<ListItem
 													id='prs-improvement-plan'
-													className={`${
-														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 1
+													className={`${props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 1
 															? 'active'
 															: ''
-													}`}
+														}`}
 													onClick={(e) => handleMenuClick(e, 1, PERFORM_DEVELOPMENT)}
 												>
 													<PipIcon />
@@ -554,9 +554,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<Typography variant='h6'>{t('performanceAssessment')}</Typography>
 											<List className='left-sub-menu' disablePadding>
 												<ListItem
-													className={`${
-														props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''
-													}`}
+													className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''
+														}`}
 													id='my-assessment-link'
 													onClick={(e) => handleMenuClick(e, 0, PERFORM)}
 												>
@@ -565,39 +564,37 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<Typography variant='h5'>{t('myAssessment')}</Typography>
 													{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 0) ||
 														props.currentRoute !== PERFORM) && (
-														<Badge
-															invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-															variant='dot'
-															className='dot-bubble'
-															overlap='circular'
-														></Badge>
-													)}
+															<Badge
+																invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+																variant='dot'
+																className='dot-bubble'
+																overlap='circular'
+															></Badge>
+														)}
 												</ListItem>
 												{props?.userDetail?.directReports && (
 													<ListItem
 														id='my-team-assessment-link'
-														className={`${
-															props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''
-														}`}
+														className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''
+															}`}
 														onClick={(e) => handleMenuClick(e, 1, PERFORM)}
 													>
 														<TeamUserIcon />
 														<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
 														{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 1) ||
 															props.currentRoute !== PERFORM) && (
-															<Badge
-																invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
-																variant='dot'
-																className='dot-bubble'
-																overlap='circular'
-															></Badge>
-														)}
+																<Badge
+																	invisible={performanceAlert && !performanceAlert?.isManagerAssessmentAlert}
+																	variant='dot'
+																	className='dot-bubble'
+																	overlap='circular'
+																></Badge>
+															)}
 													</ListItem>
 												)}
 												<ListItem
-													className={`${
-														props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''
-													}`}
+													className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''
+														}`}
 													id='assessment-three-sixty-link'
 													onClick={(e) => handleMenuClick(e, 2, PERFORM)}
 												>
@@ -608,13 +605,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													></Typography>
 													{((props.currentRoute === PERFORM && props.dashboardCurrentTab !== 2) ||
 														props.currentRoute !== PERFORM) && (
-														<Badge
-															invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
-															variant='dot'
-															className='dot-bubble'
-															overlap='circular'
-														></Badge>
-													)}
+															<Badge
+																invisible={performanceAlert && !performanceAlert?.isThreeSixtyAssessmentAlert}
+																variant='dot'
+																className='dot-bubble'
+																overlap='circular'
+															></Badge>
+														)}
 												</ListItem>
 											</List>
 										</Box>
@@ -643,7 +640,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<></>
 				)}
 
-				{checkSupportPermission(supportModuleLetterGeneration) ? (
+				{(checkSupportPermission(supportModuleLetterGeneration) && isLgAllowed) ? (
 					<ListItem>
 						<OKRButton
 							icon={<LetterIcon />}
