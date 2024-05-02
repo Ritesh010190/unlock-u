@@ -184,7 +184,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 
 	const getConversation = (page = 1) => {
-		let data = `moduleId=5&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=1`;
+		let data = `moduleId=5&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=1&ConversationLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
 		dispatch(getGoalDataApi(data));
 	};
 
@@ -215,6 +215,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	const createConversation = (content = '', editedImageList = []) => {
 		let payLoad: any = {
 			commentDetailsId: 0,
+			ConversationLinkId:performanceGoalsList.performanceGoalCycleEmployeeId,
 			comments: conversationContent,
 			moduleDetailsId: kr.performanceGoalLinkedFormCategoryId,
 			moduleId: 5,
@@ -226,7 +227,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 					: 0,
 			documentRequest: [],
 			type,
-		};
+		}; 
 		if (editedConversation.commentDetailsId) {
 			payLoad.commentDetailsId = editedConversation.commentDetailsId;
 			payLoad.comments = content;
@@ -462,7 +463,6 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{/* {!isPastCycle ? ( */}
 				<AddText
 					{...props}
 					tabSelected={tabSelected}
