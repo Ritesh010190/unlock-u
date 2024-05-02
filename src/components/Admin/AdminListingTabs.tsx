@@ -96,6 +96,11 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 	const [open, setOpen] = useState<any>({ show: false, type: null });
 	const dispatch = useDispatch();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '');
+	const [isLgAllowed, setIsLgAllowed] = useState<boolean>(false);
+
+	useEffect(() => {
+		setIsLgAllowed(JSON.parse(getLocalStorageItem('userDetail') || '').isLGAllowed);
+	}, []);
 
 	const handleClick = (event: any, tabId: any) => {
 		event.stopPropagation();
@@ -397,7 +402,8 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 														<LetterIcon />
 													</ListItemAvatar>
 													<ListItemText primary={t('letterGenTitle')} />
-												</ListItem>) : (
+												</ListItem>
+											) : (
 												<></>
 											)}
 										</List>

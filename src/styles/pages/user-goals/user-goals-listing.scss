@@ -153,12 +153,15 @@ body {
 						margin-top: 10px;
 						&.helperText-bottom {
 							.ck.ck-editor__main > .ck-content {
-								max-height: 130px;
 								border: 1.4px solid $color-text-info;
 							}
 							.error-field {
 								z-index: 1;
 							}
+						}
+						.ck.ck-editor__main > .ck-content {
+							min-height: 68px;
+							max-height: 130px;
 						}
 					}
 					.user-goal-description-saved {

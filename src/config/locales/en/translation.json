@@ -2056,7 +2056,7 @@
 	"goalFormDailogCheckbox1":"Update form in Ongoing Goal setting cycle - Existing Goals for the users with this form in the ongoing Goal setting cycle will be reset to the updated form and new goals will need to be set and approved again.",
 	"goalFormDailogCheckbox2":"Update form in Submitted (Not started) Goal setting cycle - The new changes would reflect to the users mapped with this form in the submitted goal setting cycle, once their goal setting period begins.",
 	"goalFormDailogCheckbox3":"Update form only but do not impact users who are mapped this form Ongoing or Submitted Goal setting cycles.",
-	"goalDeleteForm":"Some users are mapped to this Goal form. Here is a list of users DOWNLOAD LINK. You can either update their mapping first from user management page or if you choose delete this form first then, the role mapping of these users will be reset to blank.",
+	"goalDeleteForm":"Some users are mapped to this Goal form. Here is a list of users DOWNLOAD LINK. You can either update their mapping first from user management page or if you choose delete this form first then, the Goal form mapping of these users will be reset to blank.",
 	"goalDraftDelete":"Are you sure you want to delete this goal form ?",
 	"deletePerformanceCycleHeadingText":"Deleting Goal setting cycle?",
 	"deleteDraftGoalCycleText":"You will not be able to retrieve the data added in this cycle.",
@@ -2095,6 +2095,9 @@
 	"teamDirectReportNoData1":"There are no Direct Reports Goals assigned to you, to be reviewed for the cycle selected",
 	"teamDirectReportNoData2":"You can switch cycles to check any prior goals set by Direct Reports or any active pending approvals in other cycles",
 	"descriptionRequiredMssg":"Please enter description",
-	"catgoryAttachmentNotes":"Note: Only .doc, .zip, .ppt, .pdf files are allowed Individual file upload size limit 5 MB",
-	"goalSettingDuration":"Goal setting duration"
+	"attachmentNotes":"Only .doc, .txt, .xls, .csv, .ppt, .pdf, .msg, .zip, .tar, .rar, .vtt, .mp4, image (jpeg, png, any other) files are allowed. Individual file upload size limit is 30 MB max",
+	"goalSettingDuration":"Goal setting duration",
+	"reconsiderGoal":"Are you sure you want to send goal to  Direct Reportee for reconsideration?",
+	"approveGoal":"Are you sure you want to Approve goals for Direct Reportee?"
+
 }

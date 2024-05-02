@@ -100,6 +100,7 @@ export default function Header(props) {
 	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
 	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 	const [loader, setLoader] = useState(false);
+	const { performanceGoalCycle } = useSelector((state) => state?.adminSettingReducer);
 
 	//SignalR implement
 	useEffect(() => {
@@ -146,6 +147,7 @@ export default function Header(props) {
 		}
 
 		document.body.classList.add('user-body-class');
+		document.body.classList.remove('admin-body-class');
 		return () => {
 			document.body.classList.remove('user-body-class');
 		};
@@ -502,6 +504,9 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								{window?.location?.pathname === HOME && checkSupportPermission(supportModuleAlignGoals) && (
+									<GoalCycleTab {...props} />
+								)}
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
@@ -611,10 +616,12 @@ export default function Header(props) {
 										</Button>
 									</Tooltip>
 								)}
-								{checkSupportPermission(supportModuleAlignGoals) ? (
+								{checkSupportPermission(supportModuleAlignGoals) || performanceGoalCycle !== null ? (
 									<GoalCycleTab {...props} />
 								) : (
-									<TenureNavigation {...props} handleToggle={handleToggle} />
+									checkSupportPermission(supportModuleAlignGoals)(
+										<TenureNavigation {...props} handleToggle={handleToggle} />
+									)
 								)}
 
 								<OKRButton
