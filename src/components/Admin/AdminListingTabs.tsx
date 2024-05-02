@@ -388,9 +388,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('recognition')} />
 											</ListItem>
-											{checkSupportPermissionType(supportModuleLetterGeneration) &&
-											userDetail.loggedInAs &&
-											userDetail.loggedInAs === 'Admin' ? (
+											{(checkSupportPermissionType(supportModuleLetterGeneration) && userDetail.roleId && userDetail.roleId === 1) ? (
 												<ListItem
 													className={currentSettingTab === 'lettergen' ? 'active' : ''}
 													id='lettergen-link'
