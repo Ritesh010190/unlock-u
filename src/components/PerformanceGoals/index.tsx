@@ -487,7 +487,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										id='pip_create_submit_form'
 										text={t('submit')}
 										handleClick={() => {
-											showSavePopup(false, 2);
+											saveUserGoalClick(false, 2);
 										}}
 									/>
 								)}
