@@ -6,7 +6,7 @@ import { CategoryAttachments } from './CategoryAttachements';
 import { CategoryConversations } from './CategoryConversations';
 
 export const CategorySettingsTabPanel: React.FC<any> = (props: any) => {
-	const { performanceGoalsList,children, value, index, ...other } = props;
+	const { performanceGoalsList, children, value, index, ...other } = props;
 
 	return (
 		<Box
@@ -46,7 +46,12 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 				</Typography>
 			</Box>
 			<Tabs className='okr-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
-				<Tab className='arrow-tab' label={t('attachmentsLabel')} value={0} {...a11yProps(0)} />
+				<Tab
+					className='arrow-tab'
+					label={`${t('attachmentsLabel')} ${props.kr.documentCount ? '(' + props.kr.documentCount + ')' : ''}`}
+					value={0}
+					{...a11yProps(0)}
+				/>
 				<Tab className='arrow-tab' label={t('conversationLabel')} value={1} {...a11yProps(1)} />
 			</Tabs>
 			<Box className={`drawer-tabs-panel`}>
@@ -54,7 +59,7 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 					<CategoryAttachments {...props} />
 				</CategorySettingsTabPanel>
 				<CategorySettingsTabPanel value={tabSelected} index={1}>
-					<CategoryConversations {...props} tabSelected={tabSelected}/>
+					<CategoryConversations {...props} tabSelected={tabSelected} />
 				</CategorySettingsTabPanel>
 			</Box>
 		</>
