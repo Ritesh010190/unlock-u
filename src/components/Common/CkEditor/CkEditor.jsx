@@ -122,6 +122,21 @@ export default class CkEditor extends React.Component {
 	constructor(props) {
 		super(props);
 		let toolbarOptions = props.toolbar ? props.toolbar : defaultToolbar;
+		let mentionSettings = props.enableTagging
+			? {
+					mention: {
+						feeds: [
+							{
+								marker: '@',
+								feed: this.getFeedItems,
+								itemRenderer: customItemRenderer,
+								dropdownLimit: 10,
+								minimumCharacters: 3,
+							},
+						],
+					},
+			  }
+			: {};
 		if (props.noToolbar) {
 			toolbarOptions = [];
 		} else {
@@ -136,6 +151,7 @@ export default class CkEditor extends React.Component {
 			editorValue: props.value,
 			extraConfig: props.extraConfig ? props.extraConfig : {},
 			toolbar: toolbarOptions,
+			mentionSettings: mentionSettings,
 		};
 	}
 
@@ -189,21 +205,14 @@ export default class CkEditor extends React.Component {
 								'SpecialCharactersMathematical',
 								'SpecialCharactersText',
 							],
-							extraPlugins: this.props.uploadImage
-								? [MentionCustomization, SpecialCharactersEmoji, MyCustomUploadAdapterPlugin]
-								: [MentionCustomization, SpecialCharactersEmoji],
+							extraPlugins:
+								this.props.uploadImage && this.props.enableTagging
+									? [MentionCustomization, SpecialCharactersEmoji, MyCustomUploadAdapterPlugin]
+									: this.props.enableTagging
+									? [MentionCustomization, SpecialCharactersEmoji]
+									: [SpecialCharactersEmoji],
 							uploadUrl: this.props.uploadCase === 'CONVERSATION' ? UPLOAD_CONVERSATION_FILES : UPLOAD_NOTES_FILES,
-							mention: {
-								feeds: [
-									{
-										marker: '@',
-										feed: this.getFeedItems,
-										itemRenderer: customItemRenderer,
-										dropdownLimit: 10,
-										minimumCharacters: 3,
-									},
-								],
-							},
+							...this.state.mentionSettings,
 							ImageUploadSuccess: {
 								onUpload: this.imageUploadSuccess,
 								uploadType: this.props.uploadType,

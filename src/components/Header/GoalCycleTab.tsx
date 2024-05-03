@@ -57,6 +57,7 @@ export const GoalCycleTab = (props: any) => {
 		} else {
 			dispatch(setPerformaceGoalCurrentCycle(null));
 			setActiveStep(-1);
+			setCycleData([]);
 		}
 	}, [goalUserCycle]);
 

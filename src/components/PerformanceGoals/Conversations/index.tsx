@@ -184,7 +184,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 
 	const getConversation = (page = 1) => {
-		let data = `moduleId=5&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=1&ConversationLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
+		let data = `moduleId=5&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&ConversationLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
 		dispatch(getGoalDataApi(data));
 	};
 
@@ -344,7 +344,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			moduleDetailsId: conversation.commentDetailsId,
 			moduleId: 5,
 			employeeId: loggedInUserDetail.employeeId,
-			isActive: true,
+			isActive: isLike,
 			status: performanceGoalsList.status,
 			performanceGoalCycleId:
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
@@ -356,7 +356,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			let likeCounter = isLike ? 1 : -1;
 			var index = listData.findIndex((x: any) => x.commentDetailsId === conversation.commentDetailsId);
 			let itemAttributes = listData[index];
-			itemAttributes.conversationReactions = [];
+			//itemAttributes.conversationReactions = [];
 			if (payload.isActive) {
 				itemAttributes = {
 					...itemAttributes,
@@ -473,7 +473,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 					showAvatar={true}
 					avatarUserDetails={loggedInUserDetail}
 					placeholderText={
-						canEditOrModify() ? t('conversationPlaceholdarText') : t('conversationPeoplePlaceholdarText')
+						canEditOrModify() ? t('conversationGoal') : t('conversationGoal')
 					}
 					setEditorText={setConversationContent}
 					editorText={conversationContent}

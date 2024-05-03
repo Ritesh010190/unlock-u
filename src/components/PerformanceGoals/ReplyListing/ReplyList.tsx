@@ -195,7 +195,7 @@ export const ReplyList = (props: any) => {
 		let payload = {
 			commentDetailsId: conversation.commentDetailsId,
 			employeeId: loggedInUserDetail.employeeId,
-			isActive: !conversation.isLiked,
+			isActive: like,
 			moduleDetailsId: conversation.commentDetailsId,
 			moduleId: 6,
 		};
@@ -207,7 +207,6 @@ export const ReplyList = (props: any) => {
 				(listData: any) => conversation.commentDetailsId === listData.commentDetailsId
 			);
 			if (index > -1) {
-				replyListDataCopy[index].conversationReactions = [];
 				replyListDataCopy[index].isLiked = like;
 				replyListDataCopy[index].totalLikes += counter;
 				if (like) {
