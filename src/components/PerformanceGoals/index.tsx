@@ -508,7 +508,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			{openDeleteDialog.open && (
 				<AlertDialog
 					module='information'
-					message={openDeleteDialog.status === 3 ? t('reconsiderGoal') : openDeleteDialog.status === 2 ? t('userApproval') :t('approveGoal')}
+					message={
+						openDeleteDialog.status === 3
+							? t('reconsiderGoal')
+							: openDeleteDialog.status === 2
+							? t('userApproval')
+							: t('approveGoal')
+					}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
 				/>
