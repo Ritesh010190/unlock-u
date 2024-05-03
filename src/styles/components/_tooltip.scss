@@ -246,7 +246,7 @@ body {
 		&.tooltip-layout-auto {
 			.MuiTooltip-tooltip {
 				min-width: auto;
-				max-width: max-content !important;
+				max-width: 500px;
 			}
 		}
 	}
