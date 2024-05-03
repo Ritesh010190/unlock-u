@@ -139,7 +139,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
         try {
             setLoader(true);
             const requestPayload = {
-                settingType: 0,
+                settingType: 1,
                 employeeIds: selectedUser && selectedUser.length ? selectedUser.map((user: any) => user.employeeId) : [initialLGSettings?.employeeId]                
             };
             const response: any = await dispatch(createUpdateAdminLGSettings(requestPayload));
