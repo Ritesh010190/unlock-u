@@ -100,10 +100,12 @@ export const UploadDocuments = (props: any) => {
 			if (moduleDetailId) {
 				urlParams += `&moduleDetailId=${moduleDetailId}`;
 			}
+			if (pipFormDetails?.performanceGoalsList?.performanceGoalCycleEmployeeId) {
+				urlParams += `&documentLinkId=${pipFormDetails?.performanceGoalsList?.performanceGoalCycleEmployeeId}`;
+			}
 			// const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
 			const response: any = await dispatch(uploadPIPMultiDocument(formData, urlParams));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-				console.log(response);
 				const { entityList } = response?.data || {};
 				// const s3Url = response?.data?.entity || '';
 				// const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;

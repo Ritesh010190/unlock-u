@@ -616,7 +616,7 @@ export default function Header(props) {
 										</Button>
 									</Tooltip>
 								)}
-								{checkSupportPermission(supportModuleAlignGoals) || performanceGoalCycle !== null ? (
+								{checkSupportPermission(supportModuleAlignGoals) ? (
 									<GoalCycleTab {...props} />
 								) : (
 									checkSupportPermission(supportModuleAlignGoals)(
