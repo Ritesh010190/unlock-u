@@ -2098,6 +2098,6 @@
 	"attachmentNotes":"Only .doc, .txt, .xls, .csv, .ppt, .pdf, .msg, .zip, .tar, .rar, .vtt, .mp4, image (jpeg, png, any other) files are allowed. Individual file upload size limit is 30 MB max",
 	"goalSettingDuration":"Goal setting duration",
 	"reconsiderGoal":"Are you sure you want to send goal to  Direct Reportee for reconsideration?",
-	"approveGoal":"Are you sure you want to Approve goals for Direct Reportee?"
-
+	"approveGoal":"Are you sure you want to Approve goals for Direct Reportee?",
+	"allDetails":"Add details"
 }
