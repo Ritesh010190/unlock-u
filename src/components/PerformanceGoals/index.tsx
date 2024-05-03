@@ -386,7 +386,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																		{...props}
 																		enableTagging={false}
 																		focusOnLoad={true}
-																		placeHolderText={t('descriptionLabel')}
+																		placeHolderText={`${t('allDetails')} ${' '} ${
+																			goalList.isMandatory === true ? '(mandatory)' : ''
+																		}`}
 																		handleEditorChange={(value: string) => {
 																			if (
 																				value &&
@@ -419,7 +421,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																		''}
 																</Box>
 															) : (
-																<Box className={`${goalList?.questionType === 2 ? 'user-goal-description-saved' : ''}`}>
+																<Box
+																	className={`${
+																		goalList?.description && goalList?.questionType === 2
+																			? 'user-goal-description-saved'
+																			: ''
+																	}`}
+																>
 																	<Box
 																		dangerouslySetInnerHTML={{
 																			__html: goalList.description || '',
