@@ -2099,7 +2099,8 @@
 	"goalSettingDuration":"Goal setting duration",
 	"reconsiderGoal":"Are you sure you want to send goal to  Direct Reportee for reconsideration?",
 	"approveGoal":"Are you sure you want to Approve goals for Direct Reportee?",
-	"conversationGoal": "What's on your mind? "
+	"conversationGoal": "What's on your mind? ",
+	"userApproval":"Are you sure you want to submit goals for manager approval?"
 
 
 }
