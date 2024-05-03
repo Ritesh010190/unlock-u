@@ -142,11 +142,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
 					if (goalData.isMandatory && goalData.description === '') {
 						setDescripError(true);
-						goalData.isError = true;
-						formError = true;
-						const elementIndex = expandListCopy.indexOf(catData.performanceGoalLinkedFormCategoryId);
-						if (elementIndex === -1) {
-							expandListCopy.push(catData.performanceGoalLinkedFormCategoryId);
+						if (!isDraft) {
+							goalData.isError = true;
+							formError = true;
+							const elementIndex = expandListCopy.indexOf(catData.performanceGoalLinkedFormCategoryId);
+							if (elementIndex === -1) {
+								expandListCopy.push(catData.performanceGoalLinkedFormCategoryId);
+							}
 						}
 					}
 					postGoalData.push({
@@ -162,7 +164,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			const requestParams = {
 				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
 				employeeId: fromTeamDetails ? drUserData.employeeId : userDetail.employeeId,
-				reportingTo: fromTeamDetails ? userDetail.employeeId :  userDetail.reportingTo ? userDetail.reportingTo : 0,
+				reportingTo: fromTeamDetails ? userDetail.employeeId : userDetail.reportingTo ? userDetail.reportingTo : 0,
 				performanceGoalCycleId:
 					performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 						? performanceGoalCycle.performanceGoalCycleId
