@@ -16,6 +16,9 @@
 				border: 1.4px solid $color-primary1;
 				@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
 			}
+			&.cursor-default {
+				cursor: default;
+			}
 		}
 	}
 }
