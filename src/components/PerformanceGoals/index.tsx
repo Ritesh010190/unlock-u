@@ -123,7 +123,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		setPerformanceGoalsList(goalCopy);
 	};
 	const showSavePopup = (isDraft = false, status: number) => {
-		setOpenDeleteDialog({ open: true, isDraft: isDraft, status: status });
+		let formData: any = validateForm(isDraft);
+		if (!formData.formError) {
+			setOpenDeleteDialog({ open: true, isDraft: isDraft, status: status });
+		}
 	};
 
 	const handleDialogCancelClick = (e: any, type: any) => {
@@ -132,35 +135,58 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		}
 		setOpenDeleteDialog({ open: false, isDraft: false, status: 0 });
 	};
-	const saveUserGoalClick = async (isDraft = false, status: number) => {
-		try {
-			let postGoalData: any[] = [];
-			let formError: boolean = false;
-			let expandListCopy = [...expandedGoalList];
-			let goalCopy = { ...performanceGoalsList };
-			goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
-				catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
-					if (goalData.isMandatory && goalData.description === '') {
-						setDescripError(true);
-						if (!isDraft) {
-							goalData.isError = true;
-							formError = true;
-							const elementIndex = expandListCopy.indexOf(catData.performanceGoalLinkedFormCategoryId);
-							if (elementIndex === -1) {
-								expandListCopy.push(catData.performanceGoalLinkedFormCategoryId);
-							}
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 50 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 300);
+	};
+	const validateForm = (isDraft = false) => {
+		let postGoalData: any[] = [];
+		let formError: boolean = false;
+		let expandListCopy = [...expandedGoalList];
+		let goalCopy = { ...performanceGoalsList };
+		let scrollToId = '';
+		goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
+			catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
+				if (goalData.isMandatory && goalData.description === '') {
+					setDescripError(true);
+					if (!isDraft) {
+						goalData.isError = true;
+						formError = true;
+						const elementIndex = expandListCopy.indexOf(catData.performanceGoalLinkedFormCategoryId);
+						if (elementIndex === -1) {
+							expandListCopy.push(catData.performanceGoalLinkedFormCategoryId);
+						}
+						if (scrollToId === '') {
+							scrollToId = 'performanceGoalLinkedFormDetailId' + goalData.performanceGoalLinkedFormDetailId;
 						}
 					}
-					postGoalData.push({
-						performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
-						description: goalData.description,
-						isDescriptionChanged: goalData.isDescriptionChanged || false,
-					});
+				}
+				postGoalData.push({
+					performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
+					description: goalData.description,
+					isDescriptionChanged: goalData.isDescriptionChanged || false,
 				});
 			});
-			setExpandedGoalList(expandListCopy);
-			setPerformanceGoalsList(goalCopy);
-
+		});
+		if (scrollToId !== '') {
+			scrollTo(scrollToId);
+		}
+		setExpandedGoalList(expandListCopy);
+		setPerformanceGoalsList(goalCopy);
+		return { formError, postGoalData };
+	};
+	const saveUserGoalClick = async (isDraft = false, status: number) => {
+		try {
+			let formData: any = validateForm(isDraft);
+			let postGoalData: any[] = formData.postGoalData;
+			let formError: boolean = formData.formError;
 			const requestParams = {
 				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
 				employeeId: fromTeamDetails ? drUserData.employeeId : userDetail.employeeId,
@@ -372,7 +398,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 														in={expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1}
 														className='user-goals-list-panel'
 													>
-														<Box className='user-goals-list-panel-inner'>
+														<Box
+															className='user-goals-list-panel-inner'
+															id={`${'performanceGoalLinkedFormDetailId' + goalList.performanceGoalLinkedFormDetailId}`}
+														>
 															<Box className='user-goal-name'>
 																<Tooltip arrow title={goalList.name} classes={{ popper: 'tooltip-layout-auto' }}>
 																	<Typography variant='h4' className='font-weight-normal'>
@@ -495,7 +524,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										id='pip_create_submit_form'
 										text={t('submit')}
 										handleClick={() => {
-											saveUserGoalClick(false, 2);
+											showSavePopup(false, 2);
 										}}
 									/>
 								)}
