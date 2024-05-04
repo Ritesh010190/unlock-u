@@ -16,6 +16,9 @@
 				border: 1.4px solid $color-primary1;
 				@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
 			}
+			&.cursor-default {
+				cursor: default;
+			}
 		}
 	}
 }
@@ -106,6 +109,28 @@
 				line-height: $line-height5;
 				font-weight: $font-weight-bold;
 			}
+		}
+	}
+	&.team-goals-card-skeleton {
+		cursor: default;
+		border: 1.4px solid rgba($color-border-tile, 0.3);
+		background: rgba($color-white, 0.3);
+		.MuiSkeleton-root {
+			background: $color-secondary2;
+			&.MuiSkeleton-text {
+				transform: scale(1);
+				@include border-radius(10px);
+			}
+			&.MuiAvatarGroup-avatar {
+				border-color: $color-secondary2;
+			}
+		}
+		.pip-card-content {
+			border-color: rgba($color-border-tile, 0.5);
+		}
+		&:hover {
+			border: 1.4px solid rgba($color-border-tile, 0.3);
+			@include box-shadow(none);
 		}
 	}
 }

@@ -377,7 +377,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																<OKRButton
 																	className={`attachments-btn`}
 																	icon={<AttachmentIcon />}
-																	title={t('attachmentsLabel')}
+																	title={`${t('attachmentsLabel')} ${
+																		item?.documentCount ? '(' + item?.documentCount + ')' : ''
+																	}`}
 																	handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'attachments')}
 																/>
 																<OKRButton
