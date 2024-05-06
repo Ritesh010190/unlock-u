@@ -472,7 +472,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 					imageList={imageList}
 					showAvatar={true}
 					avatarUserDetails={loggedInUserDetail}
-					placeholderText={canEditOrModify() ? t('noConversationGoalTitle') : t('noConversationGoalTitle')}
+					placeholderText={canEditOrModify() ? t('conversationGoal') : t('conversationGoal')}
 					setEditorText={setConversationContent}
 					editorText={conversationContent}
 					handleSave={createConversation}
