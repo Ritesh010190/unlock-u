@@ -867,6 +867,7 @@
 	"commentsLabel": "Comment(s)",
 	"noConversationHead": "No conversation yet. Be the first one to initiate.",
 	"noConversationMsg": "Be the first to add a comment and to mention someone, or to share your strategy with your team members.",
+	"noConversationGoalSubtitle": "Be the first to add a comment, or to share your strategy with your team members.",
 	"noNotesHead": "No note(s) have been created yet",
 	"noNotesMessage": "Add all your notes required to accomplish the OKR.",
 	"noTaskHead": "No task(s) have been created yet",

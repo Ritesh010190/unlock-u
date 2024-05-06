@@ -472,7 +472,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 					imageList={imageList}
 					showAvatar={true}
 					avatarUserDetails={loggedInUserDetail}
-					placeholderText={canEditOrModify() ? t('conversationGoal') : t('conversationGoal')}
+					placeholderText={canEditOrModify() ? t('noConversationGoalTitle') : t('noConversationGoalTitle')}
 					setEditorText={setConversationContent}
 					editorText={conversationContent}
 					handleSave={createConversation}
@@ -855,7 +855,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 							<CfrNoRecord
 								{...props}
 								noRecordHead={t('noConversationHead')}
-								noRecordMsg={t('noConversationMsg')}
+								noRecordMsg={t('noConversationGoalSubtitle')}
 								noRecordImg={ConversationImg}
 							/>
 						)}
