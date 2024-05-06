@@ -156,7 +156,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 			topPos = topPos ? topPos - 100 : 0;
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth' });
-				window.scroll({ top: topPos, behavior: 'smooth' });
+				if (scrollId === 'top-section') {
+					window.scroll({ top: topPos, behavior: 'smooth' });
+				}
 			}
 		}
 	};
@@ -607,7 +609,8 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 								goalItem.isExpand = true;
 								goalItem.sectionQuestionNameErrorMessage = 'Please enter Goal name';
 								if (scrollToId === '') {
-									scrollToId = `form_section_item_index_${catIndex}_question_index_${goalIndex}`;
+									scrollToId = 'form_section_item_index_' + catIndex;
+									//scrollToId = 'form_section_item_index_' + catIndex + '_question_index_' + goalIndex;
 								}
 							}
 							return goalItem;
@@ -623,7 +626,8 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 							return goalItem;
 						});
 						if (scrollToId === '') {
-							scrollToId = `form_section_item_index_${catIndex}_question_index_0`;
+							scrollToId = 'form_section_item_index_' + catIndex;
+							//scrollToId = 'form_section_item_index_' + catIndex + '_question_index_0';
 						}
 					}
 					return item;

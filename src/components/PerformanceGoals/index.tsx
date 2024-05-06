@@ -206,11 +206,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const scrollTo = (elementId: string) => {
 		setTimeout(function () {
 			let element = document.getElementById(elementId);
-			let topPos = element?.offsetTop;
+			let topPos = element?.scrollHeight;
 			topPos = topPos ? topPos - 50 : 0;
 			if (element) {
-				element.scrollIntoView({ behavior: 'smooth' });
-				window.scroll({ top: topPos, behavior: 'smooth' });
+				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+				//window.scroll({ top: topPos, behavior: 'smooth' });
 			}
 		}, 300);
 	};
