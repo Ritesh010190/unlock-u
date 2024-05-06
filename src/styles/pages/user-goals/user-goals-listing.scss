@@ -162,6 +162,12 @@ body {
 						.ck.ck-editor__main > .ck-content {
 							min-height: 68px;
 							max-height: 130px;
+							ul {
+								display: block;
+								li {
+									display: list-item;
+								}
+							}
 						}
 					}
 					.user-goal-description-saved {
@@ -170,6 +176,17 @@ body {
 						background: $color-white;
 						border: 1.4px solid rgba($color-input-field, 0.5);
 						@include border-radius(6px);
+						max-height: 112px;
+						overflow-y: auto;
+						@include custom-scrollbar;
+						ul {
+							display: block;
+							list-style-type: disc;
+							margin-left: 20px;
+							li {
+								display: list-item;
+							}
+						}
 					}
 					.user-goals-actions {
 						margin-top: 15px;
@@ -324,7 +341,7 @@ body {
 							}
 						}
 
-						.pip-attachments-list {
+						.upload-attachments-list {
 							margin-top: 30px;
 							width: 450px;
 							ul {
@@ -356,7 +373,7 @@ body {
 										.MuiTypography-body1 {
 											color: $color-primary1;
 											cursor: pointer;
-											max-width: calc(100% - 60px);
+											max-width: calc(100% - 65px);
 											overflow: hidden;
 											text-overflow: ellipsis;
 											white-space: nowrap;
@@ -365,7 +382,7 @@ body {
 									.attachment-action {
 										.btn {
 											padding: 0;
-											margin-left: 15px;
+											margin-left: 10px;
 											svg {
 												width: 14px;
 												height: 14px;

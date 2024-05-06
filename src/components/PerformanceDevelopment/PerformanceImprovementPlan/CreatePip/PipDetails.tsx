@@ -606,6 +606,7 @@ export const PipDetails = (props: any) => {
 							isFormCleared={isFormCleared}
 							setIsFormCleared={setIsFormCleared}
 							pipFormType={pipFormType}
+							uploadDocumentType='pipFeedbackAttachments'
 						/>
 					</Box>
 				</Box>

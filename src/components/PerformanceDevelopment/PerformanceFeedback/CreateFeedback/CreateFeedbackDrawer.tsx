@@ -578,9 +578,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																					<ListItem
 																						component='div'
 																						className={
-																							getSelectedReasonLabelName() === item?.feedbackReasonId
-																								? 'active'
-																								: ''
+																							getSelectedReasonLabelName() === item?.feedbackReasonId ? 'active' : ''
 																						}
 																						onClick={() => {
 																							handleReasonSelect(item);
@@ -711,6 +709,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 							featureListType={5}
 							pipFormType={feedbackFormType}
 							setLoader={() => {}}
+							uploadDocumentType='pipFeedbackAttachments'
 						/>
 					</Box>
 				</Box>

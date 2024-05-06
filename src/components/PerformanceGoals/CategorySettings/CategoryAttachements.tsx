@@ -11,7 +11,15 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
 
 export const CategoryAttachments: React.FC<any> = (props) => {
-	const { t, feedbackFormDetails, feedbackFormType, updateFeedbackFormDetails } = props;
+	const {
+		t,
+		feedbackFormDetails,
+		feedbackFormType,
+		updateFeedbackFormDetails,
+		performanceGoalsList,
+		goalDocumentCount,
+		setGoalDocumentCount,
+	} = props;
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const preventDefault = (event: any) => event.preventDefault();
 	const dispatch = useDispatch();
@@ -23,10 +31,11 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 	}, []);
 	const getUserPerformanceGoalsList = async () => {
 		try {
-			let requestParam: any = `moduleId=3&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}`;
+			let requestParam: any = `moduleId=3&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}&documentLinkId=${performanceGoalsList?.performanceGoalCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsDocument(response?.data.entityList);
+				setGoalDocumentCount(response?.data.entityList.length);
 				//setLoader(false);
 			} else {
 				//setLoader(false);
@@ -43,7 +52,14 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 				<UploadDocuments
 					{...props}
 					updatePipFormDetails={() => {}}
-					pipFormDetails={{ ...feedbackFormDetails, documents: performanceGoalsDocument }}
+					handleDelete={() => {
+						getUserPerformanceGoalsList();
+					}}
+					pipFormDetails={{
+						...feedbackFormDetails,
+						documents: performanceGoalsDocument,
+						performanceGoalsList: performanceGoalsList,
+					}}
 					featureListType={6}
 					moduleDetailId={props.kr.performanceGoalLinkedFormCategoryId}
 					pipFormType={feedbackFormType}

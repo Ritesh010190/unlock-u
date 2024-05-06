@@ -28,6 +28,7 @@ export const UploadDocuments = (props: any) => {
 		pipFormType = '',
 		documentList,
 		uploadDocumentType = '',
+		handleDelete,
 	} = props;
 
 	const { t } = useTranslation();
@@ -100,10 +101,12 @@ export const UploadDocuments = (props: any) => {
 			if (moduleDetailId) {
 				urlParams += `&moduleDetailId=${moduleDetailId}`;
 			}
+			if (pipFormDetails?.performanceGoalsList?.performanceGoalCycleEmployeeId) {
+				urlParams += `&documentLinkId=${pipFormDetails?.performanceGoalsList?.performanceGoalCycleEmployeeId}`;
+			}
 			// const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
 			const response: any = await dispatch(uploadPIPMultiDocument(formData, urlParams));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
-				console.log(response);
 				const { entityList } = response?.data || {};
 				// const s3Url = response?.data?.entity || '';
 				// const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
@@ -122,6 +125,9 @@ export const UploadDocuments = (props: any) => {
 				setLoader(false);
 				setUploadFileData(uploadedFiles);
 				updatePipFormDetails('documents', uploadedFiles);
+				if (handleDelete) {
+					handleDelete();
+				}
 				// const responseAPI = response.data.messageList;
 				// const keys = Object.keys(responseAPI);
 				// const messages = keys.map((item) => responseAPI[item]);
@@ -207,6 +213,9 @@ export const UploadDocuments = (props: any) => {
 					);
 					setUploadFileData(updatedUploadFileData);
 					updatePipFormDetails('documents', updatedUploadFileData);
+					if (handleDelete) {
+						handleDelete();
+					}
 					setLoader(false);
 				} else {
 					const responseAPI = response?.data?.messageList || response?.data?.errors?.UploadFiles || {};
@@ -289,7 +298,11 @@ export const UploadDocuments = (props: any) => {
 	return (
 		<>
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={true} />
-			<Box className='upload-documents pip-attachments-box'>
+			<Box
+				className={`upload-documents ${uploadDocumentType === 'pipFeedbackAttachments' ? 'pip-attachments-box' : ''} ${
+					uploadDocumentType === 'goalscategoryattachments' ? 'goals-attachments-box' : ''
+				}`}
+			>
 				<Box className='upload-documents-field'>
 					{uploadDocumentType === 'goalscategoryattachments' ? (
 						<></>
@@ -324,7 +337,7 @@ export const UploadDocuments = (props: any) => {
 						<Typography variant='h6'>{t('attachmentNotes')}</Typography>
 					</Box>
 				</Box>
-				<Box className='pip-attachments-list'>
+				<Box className='upload-attachments-list'>
 					<List>
 						{uploadFileData && uploadFileData?.length ? (
 							uploadFileData?.map((file: any, index: number) => {
@@ -333,6 +346,7 @@ export const UploadDocuments = (props: any) => {
 										<span className='count'>{index + 1}</span>
 										<Box className='file-name'>
 											<Typography>{file?.uploadFileName}</Typography>
+											{/* <Box className='uploded-by'>Ritesh Shrivastava</Box> */}
 											<Box className='attachment-action'>
 												<OKRButton
 													icon={<DownloadIcon />}

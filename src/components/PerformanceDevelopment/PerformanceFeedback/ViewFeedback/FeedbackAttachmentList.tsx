@@ -83,7 +83,7 @@ export const FeedbackAttachmentList = (props: any) => {
 					) : (
 						<></>
 					)}
-					<Box className='pip-attachments-list'>
+					<Box className='upload-attachments-list'>
 						<List>
 							{uploadFileData && uploadFileData?.length ? (
 								uploadFileData?.map((file: any, index: number) => {
