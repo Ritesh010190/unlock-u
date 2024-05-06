@@ -28,6 +28,7 @@ export const UploadDocuments = (props: any) => {
 		pipFormType = '',
 		documentList,
 		uploadDocumentType = '',
+		handleDelete,
 	} = props;
 
 	const { t } = useTranslation();
@@ -124,6 +125,9 @@ export const UploadDocuments = (props: any) => {
 				setLoader(false);
 				setUploadFileData(uploadedFiles);
 				updatePipFormDetails('documents', uploadedFiles);
+				if (handleDelete) {
+					handleDelete();
+				}
 				// const responseAPI = response.data.messageList;
 				// const keys = Object.keys(responseAPI);
 				// const messages = keys.map((item) => responseAPI[item]);
@@ -209,6 +213,9 @@ export const UploadDocuments = (props: any) => {
 					);
 					setUploadFileData(updatedUploadFileData);
 					updatePipFormDetails('documents', updatedUploadFileData);
+					if (handleDelete) {
+						handleDelete();
+					}
 					setLoader(false);
 				} else {
 					const responseAPI = response?.data?.messageList || response?.data?.errors?.UploadFiles || {};

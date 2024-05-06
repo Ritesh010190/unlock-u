@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Chip, Collapse, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
@@ -9,7 +9,7 @@ import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
-import { getMonthDateYearTime, getUserDetails, getUserName } from '../../config/utils';
+import { checkUnSavePopUpVisible, getMonthDateYearTime, getUserDetails, getUserName } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
@@ -23,6 +23,8 @@ import { useSnackbar } from 'notistack';
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
 	const [editorText, setEditorText] = useState<any>('');
+	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
+	console.log(isDataChanged);
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
@@ -36,6 +38,8 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, isDraft: false, status: 0 });
 	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
 	const { enqueueSnackbar } = useSnackbar();
+	const ref = useRef<any>(null);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
@@ -44,7 +48,60 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			}, 10000);
 		}
 	}, []);
+	useEffect(() => {
+		/*document.addEventListener('click', handleCheckUnSaveData, true);
+		return () => {
+			document.removeEventListener('click', handleCheckUnSaveData, true);
+		};*/
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isDataChanged]);
+	const handleCheckUnSaveData = (event: any) => {
+		// if (ref3?.current?.contains(event?.target)) {
+		// 	//
+		// } else {
+		const id = document.getElementById('createLinkPopupDetail');
+		//const id2 = document.getElementById('taskLinkTextPopup');
+		const class1 = document.getElementsByClassName('ck-body-wrapper');
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isDataChanged &&
+			!id?.contains(event.target) &&
+			//!id2?.contains(event.target) &&
+			!(class1.length > 0 && class1[0].contains(event.target))
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({
+					open: true,
+					type: 'unSaveChange',
+					message: t('unSavedItemAlert'),
+					details: null,
+					event: event,
+				});
+			}
+		} else {
+		}
+		// }
+	};
 
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'unSaveChange') {
+				const { target } = modalProps?.event || {};
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
 	useEffect(() => {
 		//notification redirection for conversation
 		if (redirectedPerformanceGoalDetails && performanceGoalsList) {
@@ -90,6 +147,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setCategorySettingsOpen({ open: false, data: '' });
+		//getUserPerformanceGoalsList();
 	};
 	const getUserPerformanceGoalsList = async () => {
 		try {
@@ -221,7 +279,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					<Typography>Loading...</Typography>
 				</Box>
 			) : (
-				<>
+				<div id='createLinkPopupDetail' ref={ref}>
 					{fromTeamDetails ? (
 						<Box className='user-goal-section-head' id='user-goal-section-head-id'>
 							<Box className='user-goal-section-head-left'>
@@ -431,9 +489,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			} else {
 																				//setIsTaskEdited(true);
 																			}
+																			console.log('changed');
 																			handleGoalDetailsChange('description', catIndex, goalIndex, value);
 																			setEditorText(value);
 																			setDescripError(false);
+																			setIsDataChanged(true);
 																		}}
 																		value={goalList.description}
 																		setImageList={setImageList}
@@ -543,7 +603,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							performanceGoalsList={performanceGoalsList}
 						/>
 					)}
-				</>
+				</div>
 			)}
 
 			{openDeleteDialog.open && (
@@ -558,6 +618,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
+				/>
+			)}
+
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</>
