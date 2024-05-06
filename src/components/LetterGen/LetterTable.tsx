@@ -276,6 +276,7 @@ const LetterTable = (props: any) => {
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
         setEmployeesBaseData(response.data.entityList);
+        console.log(response.data.entityList)
         const formattedData = response.data.entityList.map((emp: any) => ({
           id: emp.employeeCode,
           name: emp.empName,
