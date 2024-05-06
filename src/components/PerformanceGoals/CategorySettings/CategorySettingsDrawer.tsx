@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs, Typography } from '@material-ui/core';
 import { CategoryColoredIcon } from '../../../config/svg/MyGoalSvg';
@@ -36,7 +36,10 @@ function a11yProps(index: number) {
 
 export const CategorySettingsDrawer: React.FC<any> = (props) => {
 	const { t, handleTabChange = {}, tabSelected = 0 } = props;
-
+	const [goalDocumentCount, setGoalDocumentCount] = useState<number>(0);
+	useEffect(() => {
+		//setGoalDocumentCount(props.kr.documentCount);
+	}, []);
 	return (
 		<>
 			<Box className='added-category-name'>
@@ -48,7 +51,7 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 			<Tabs className='okr-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
 				<Tab
 					className='arrow-tab'
-					label={`${t('attachmentsLabel')} ${props.kr.documentCount ? '(' + props.kr.documentCount + ')' : ''}`}
+					label={`${t('attachmentsLabel')} ${goalDocumentCount ? '(' + goalDocumentCount + ')' : ''}`}
 					value={0}
 					{...a11yProps(0)}
 				/>
@@ -56,7 +59,11 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 			</Tabs>
 			<Box className={`drawer-tabs-panel`}>
 				<CategorySettingsTabPanel value={tabSelected} index={0}>
-					<CategoryAttachments {...props} />
+					<CategoryAttachments
+						{...props}
+						goalDocumentCount={goalDocumentCount}
+						setGoalDocumentCount={setGoalDocumentCount}
+					/>
 				</CategorySettingsTabPanel>
 				<CategorySettingsTabPanel value={tabSelected} index={1}>
 					<CategoryConversations {...props} tabSelected={tabSelected} />
