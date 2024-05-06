@@ -24,7 +24,6 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
 	const [editorText, setEditorText] = useState<any>('');
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
-	console.log(isDataChanged);
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
@@ -47,12 +46,14 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				dispatch(setPerformanceGoalForRedirection(null));
 			}, 10000);
 		}
+		setPerformanceGoalsList({});
+		setIsDataChanged(false);
 	}, []);
 	useEffect(() => {
-		/*document.addEventListener('click', handleCheckUnSaveData, true);
+		document.addEventListener('click', handleCheckUnSaveData, true);
 		return () => {
 			document.removeEventListener('click', handleCheckUnSaveData, true);
-		};*/
+		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isDataChanged]);
 	const handleCheckUnSaveData = (event: any) => {
@@ -60,16 +61,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		// 	//
 		// } else {
 		const id = document.getElementById('createLinkPopupDetail');
-		//const id2 = document.getElementById('taskLinkTextPopup');
+		const id2 = document.getElementById('back-to-main');
 		const class1 = document.getElementsByClassName('ck-body-wrapper');
 		if (
 			ref.current &&
-			!ref.current?.contains(event.target) &&
 			checkUnSavePopUpVisible(event) &&
 			isDataChanged &&
-			!id?.contains(event.target) &&
-			//!id2?.contains(event.target) &&
-			!(class1.length > 0 && class1[0].contains(event.target))
+			((!ref.current?.contains(event.target) &&
+				!id?.contains(event.target) &&
+				!(class1.length > 0 && class1[0].contains(event.target))) ||
+				id2?.contains(event.target))
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
@@ -92,10 +93,14 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps?.type === 'unSaveChange') {
+				await setIsDataChanged(false);
 				const { target } = modalProps?.event || {};
-				const clonedNativeEvent = document.createEvent('HTMLEvents');
-				clonedNativeEvent.initEvent('click', true, false);
-				target.dispatchEvent(clonedNativeEvent);
+				if (target) {
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
+				// resetTabDetails(false);
 				setModalProps({ open: false, type: '', message: '', details: '' });
 			}
 		} else {
@@ -171,6 +176,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 
 	const handleGoalDetailsChange = (key: string, catIndex: number, goalIndex: number, value: any) => {
 		let goalCopy = { ...performanceGoalsList };
+		let oldValue: any =
+			goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key];
+		if (key === 'description' && oldValue !== value) {
+			setIsDataChanged(true);
+		}
 		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
 		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][
 			'isDescriptionChanged'
@@ -268,6 +278,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				} else {
 					//setLoader(false);
 				}
+				setIsDataChanged(false);
 			}
 		} catch (error) {}
 	};
@@ -283,7 +294,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					{fromTeamDetails ? (
 						<Box className='user-goal-section-head' id='user-goal-section-head-id'>
 							<Box className='user-goal-section-head-left'>
-								<Box className='back-to-main'>
+								<Box className='back-to-main' id='back-to-main'>
 									<Typography variant='body2' onClick={() => props.backClicked(false)}>
 										<Link id='back-btn'>
 											<BackArrow /> {t('back')}
@@ -491,11 +502,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			} else {
 																				//setIsTaskEdited(true);
 																			}
-																			console.log('changed');
 																			handleGoalDetailsChange('description', catIndex, goalIndex, value);
 																			setEditorText(value);
 																			setDescripError(false);
-																			setIsDataChanged(true);
 																		}}
 																		value={goalList.description}
 																		setImageList={setImageList}
