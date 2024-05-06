@@ -52,7 +52,7 @@ const LetterGen: React.FC = (props: any) => {
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const startDateValue = new Date();
-	startDateValue.setMonth(startDateValue.getMonth() - 6);
+	startDateValue.setMonth(startDateValue.getMonth());
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<any>(null);
 
 

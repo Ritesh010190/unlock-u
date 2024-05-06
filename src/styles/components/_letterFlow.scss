@@ -301,3 +301,20 @@ $color_1: #416390;
 	}
 }
 }	
+
+.lg-listing table {
+	.cell-wrap {
+		.user-info {
+			.user-info-details {
+				.MuiTypography-root {
+					max-width: 180px;
+				}
+			}
+		}
+	}
+}  
+
+.lg-listing table .MuiTableCell-root:first-child {
+	width: 180px;
+	min-width: 180px;
+}
