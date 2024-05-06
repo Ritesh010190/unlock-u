@@ -298,7 +298,11 @@ export const UploadDocuments = (props: any) => {
 	return (
 		<>
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={true} />
-			<Box className='upload-documents pip-attachments-box'>
+			<Box
+				className={`upload-documents ${uploadDocumentType === 'pipFeedbackAttachments' ? 'pip-attachments-box' : ''} ${
+					uploadDocumentType === 'goalscategoryattachments' ? 'goals-attachments-box' : ''
+				}`}
+			>
 				<Box className='upload-documents-field'>
 					{uploadDocumentType === 'goalscategoryattachments' ? (
 						<></>
@@ -333,7 +337,7 @@ export const UploadDocuments = (props: any) => {
 						<Typography variant='h6'>{t('attachmentNotes')}</Typography>
 					</Box>
 				</Box>
-				<Box className='pip-attachments-list'>
+				<Box className='upload-attachments-list'>
 					<List>
 						{uploadFileData && uploadFileData?.length ? (
 							uploadFileData?.map((file: any, index: number) => {
@@ -342,6 +346,7 @@ export const UploadDocuments = (props: any) => {
 										<span className='count'>{index + 1}</span>
 										<Box className='file-name'>
 											<Typography>{file?.uploadFileName}</Typography>
+											{/* <Box className='uploded-by'>Ritesh Shrivastava</Box> */}
 											<Box className='attachment-action'>
 												<OKRButton
 													icon={<DownloadIcon />}
