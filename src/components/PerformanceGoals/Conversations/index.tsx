@@ -121,7 +121,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 					conversationHighlight = JSON.parse(conversationHighlight);
 					if (conversationHighlight.conversationsReplyId > 0) {
 						setReplyHighlight(true);
-						setConversationReplyId(conversationHighlight.conversationsReplyId);
+						setConversationReplyId(conversationHighlight.conversationId);
 						scrollTo(`${'recogConversationPost-' + conversationHighlight.conversationId}`);
 					} else if (conversationHighlight.conversationId > 0) {
 						setSavedId(conversationHighlight.conversationId);

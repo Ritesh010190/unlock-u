@@ -22,9 +22,8 @@ import LikeImg from '../../../images/Like.svg';
 import { ReadMore } from '../ReadMore';
 import { KebabIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
-import { deleteConversation, likeConversation } from '../../../action/cfr';
 import { ReplyArrow } from '../../../config/svg/ArrowSvg';
-import { getGoalDataApi, getRepliesData } from '../../../action/perform';
+import { getGoalDataApi, getRepliesData, saveLikeGoalData } from '../../../action/perform';
 
 export const ReplyList = (props: any) => {
 	const {
@@ -199,7 +198,7 @@ export const ReplyList = (props: any) => {
 			moduleDetailsId: conversation.commentDetailsId,
 			moduleId: 6,
 		};
-		let response: any = await dispatch(likeConversation(payload));
+		let response: any = await dispatch(saveLikeGoalData(payload));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			let counter = like ? 1 : -1;
 			let replyListDataCopy = replyListData.map((listData: any) => listData);
