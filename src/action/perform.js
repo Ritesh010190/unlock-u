@@ -355,7 +355,7 @@ export const getGoalDataApi = (data) => {
 const fetchConversationGoalPending = () => ({
 	type: FETCH_CONVERSATION_GOAL_PENDING,
 });
-const fetchConversationGoalCompleted = (payload) => ({
+export const fetchConversationGoalCompleted = (payload) => ({
 	type: FETCH_CONVERSATION_GOAL_SUCCESS,
 	payload,
 });
