@@ -4,6 +4,7 @@ import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPrevie
 import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
 import moment from 'moment';
+import { v4 as uuidv4 } from 'uuid';
 
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
@@ -23,6 +24,7 @@ const LetterTable = (props: any) => {
   interface employee {
     id: number;
     name: string;
+    empId: number;
     isChecked: boolean;
     uploadedDate: string;
     typeOfLetter: string;
@@ -278,7 +280,8 @@ const LetterTable = (props: any) => {
         setEmployeesBaseData(response.data.entityList);
         console.log(response.data.entityList)
         const formattedData = response.data.entityList.map((emp: any) => ({
-          id: emp.employeeCode,
+          id: `${uuidv4()}`,
+          empId:emp.employeeCode,
           name: emp.empName,
           isChecked: false,
           uploadedDate: moment(emp.createdOn).format('DD-MMM-YYYY'),
@@ -457,7 +460,7 @@ const LetterTable = (props: any) => {
                     </Box>
                   </Box>
                 </TableCell>
-                <TableCell><Box className='cell-wrap'>{employee.id}</Box></TableCell>
+                <TableCell><Box className='cell-wrap'>{employee.empId}</Box></TableCell>
                 <TableCell><Box className='cell-wrap'>{employee.uploadedDate}</Box></TableCell>
                 <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
                 <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
