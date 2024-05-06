@@ -346,7 +346,11 @@ export const UploadDocuments = (props: any) => {
 										<span className='count'>{index + 1}</span>
 										<Box className='file-name'>
 											<Typography>{file?.uploadFileName}</Typography>
-											{/* <Box className='uploded-by'>Ritesh Shrivastava</Box> */}
+											{file?.createdBy && (
+												<Box className='uploded-by'>
+													<Typography>{`By: ${file?.createdBy}`}</Typography>
+												</Box>
+											)}
 											<Box className='attachment-action'>
 												<OKRButton
 													icon={<DownloadIcon />}
