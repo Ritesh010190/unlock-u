@@ -43,21 +43,33 @@ export const BulkGoalRoleUpdate: React.FC<any> = (props) => {
 			const formData = new FormData();
 			formData.append('formFile', file.filePath);
 			const response = await props.validateBulkGoalRoleUpload(formData);
-			if (Boolean(response) && response.data && response.data && response.data.status === 200) {
-				setValidationInProgress(false);
-				setLoader(false);
-				setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
-				showApiMsgs(t('bulkEmailsSuccess'), 'success');
-				return response.data;
-			} else if (response.data.status === 400) {
-				if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
-					const errorDetail = response.data.entity.bulkErrors;
-					setErrorLogMessage(errorDetail);
+			if (Boolean(response) && response.data && response.data) {
+				if (response.data.status === 200) {
+					setValidationInProgress(false);
+					setLoader(false);
+					setUploadFileData({
+						...uploadFileData,
+						filePath: file.filePath,
+						fileName: file.fileName,
+						fileUploaded: true,
+					});
+					showApiMsgs(t('bulkEmailsSuccess'), 'success');
+					return response.data;
+				} else if (response.data.status === 400) {
+					if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
+						const errorDetail = response.data.entity.bulkErrors;
+						setErrorLogMessage(errorDetail);
+					}
+					const responseAPI = response.data.messageList;
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					showApiMsgs(`${messages} `, 'error');
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : [];
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					showApiMsgs('error', messages || `Some error occurred`);
 				}
-				const responseAPI = response.data.messageList;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				showApiMsgs(`${messages} `, 'error');
 			}
 		}
 	};
