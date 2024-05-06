@@ -270,7 +270,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                 </Typography>
                             </Box>
                         </Box>
-                        <Box className='so-setting-switch'>
+                        {/* <Box className='so-setting-switch'>
                             <FormControlLabel
                                 control={
                                     <Switch
@@ -283,8 +283,8 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                 labelPlacement='end'
                                 className='toggle-label'
                             />
-                        </Box>
-                        <Box className='so-setting-card-row'>
+                        </Box> */}
+                        <Box className='so-setting-card-row' mt={2}>
                             <Box className='so-setting-card-col'>
                                 <Typography variant='h5' className='font-weight-normal'>
                                     {t('visibiltyLGSettingLabel')}

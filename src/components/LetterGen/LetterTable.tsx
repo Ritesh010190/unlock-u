@@ -14,6 +14,9 @@ import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+//import {NotesImg} from '../../images/no-found-notes.svg';
+const NotesImg = require("../../images/no-found.svg") as string;
 
 const LetterTable = (props: any) => {
   const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger } = props;
@@ -335,11 +338,11 @@ const LetterTable = (props: any) => {
 
     <>
 
-      {loader && (
+      { loader ? (
         <Box className='loader-wrap'>
           <LinearLoader data={true} />
         </Box>
-      )}
+      ) : displayedEmployees.length > 0 ? (
 
       <TableContainer className='team-assessment-listing my-team-assessment-listing'>
         <Table>
@@ -470,6 +473,22 @@ const LetterTable = (props: any) => {
           </TableBody>
         </Table>
       </TableContainer>
+      ) : (
+        <>
+            <Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{'No records found'}</Typography>
+							<AnimatedIcon
+								className='no-task-image'
+								width='323px'
+								type='image/svg+xml'
+								alt={t('noTaskHead')}
+								imagePath={NotesImg}
+							/>
+						</Box>
+					</Box>
+          </>
+      )}
 
 
       {checkedCount > 0 && (

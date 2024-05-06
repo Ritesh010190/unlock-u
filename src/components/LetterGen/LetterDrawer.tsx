@@ -387,7 +387,7 @@ export default function LetterDrawer(props: any) {
                                                     )}
                                                 </Box>
 
-                                                <Box className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
+                                                {/* <Box className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
                                                     <Box className='upload-file-inner'>
                                                         <img src={UploadIcon} alt='Upload File' className='upload-img' />
                                                         <Typography variant='h4'>
@@ -405,7 +405,29 @@ export default function LetterDrawer(props: any) {
                                                             </label>
                                                         </Typography>
                                                     </Box>
-                                                </Box>
+                                                </Box> */}
+
+
+<label htmlFor='fileInput' className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
+    <Box className='upload-file-inner'>
+        <img src={UploadIcon} alt='Upload File' className='upload-img' />
+        <Typography variant='h4' component='span'>
+            {t('UsersBulkUploadBrowseFile')}
+        </Typography>
+        <input
+            ref={inputFileRef}
+            key={inputKey}
+            type='file'
+            id='fileInput'
+            accept='.csv, .xlsx, .xls'
+            onChange={handleFileChange}
+            style={{ display: 'none' }}
+        />
+    </Box>
+</label>
+
+
+
                                                 <Box id='uploaded-file-details' className={`note-text ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
                                                     <Typography variant='body1' className='short-des-text'>
                                                         <strong>{t('RoleEditNote')}:</strong> <br />
