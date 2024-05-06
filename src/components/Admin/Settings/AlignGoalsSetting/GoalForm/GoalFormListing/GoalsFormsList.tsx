@@ -29,7 +29,6 @@ import noRecordFound from '../../../../../../images/my-goal-bg.svg';
 export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const {
 		setLoader,
-
 		sortAssessmentListOrder,
 		setSortAssessmentListOrder,
 		handleGoalFormAction,
@@ -156,10 +155,12 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		if (type === 1) {
 			let formData = { ...goalSubmitPopup.data.record };
 			if (data[1] === true) {
-				formData.formMappedWithGoalCycleStatusSubmitted = true;
+				formData.formMappedWithGoalCycleStatusSubmitted = false;
+				formData.formMappedWithGoalCycleStatusOngoing = true;
 			}
 			if (data[2] === true) {
-				formData.formMappedWithGoalCycleStatusOngoing = true;
+				formData.formMappedWithGoalCycleStatusSubmitted = true;
+				formData.formMappedWithGoalCycleStatusOngoing = false;
 			}
 			if (data[3] === true) {
 				formData.formMappedWithGoalCycleStatusSubmitted = false;

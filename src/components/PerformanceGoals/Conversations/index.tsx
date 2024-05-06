@@ -97,6 +97,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 
 	React.useEffect(() => {
 		setListPending(true);
+		setListData([]);
 		getConversation();
 	}, []);
 
