@@ -38,6 +38,7 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 				setGoalDocumentCount(response?.data.entityList.length);
 				//setLoader(false);
 			} else {
+				setGoalDocumentCount(0);
 				//setLoader(false);
 			}
 		} catch (error) {}

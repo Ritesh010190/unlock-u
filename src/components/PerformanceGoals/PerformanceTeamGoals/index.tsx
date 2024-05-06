@@ -122,6 +122,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const backClicked = () => {
 		setDrUserData({});
 		scrollIntoView();
+		getUserPerformanceGoalTeamDetails();
 	};
 	return (
 		<>
