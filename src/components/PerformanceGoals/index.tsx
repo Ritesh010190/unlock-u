@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Chip, Collapse, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
@@ -9,7 +9,7 @@ import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
-import { getMonthDateYearTime, getUserDetails, getUserName } from '../../config/utils';
+import { checkUnSavePopUpVisible, getMonthDateYearTime, getUserDetails, getUserName } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
@@ -23,6 +23,8 @@ import { useSnackbar } from 'notistack';
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
 	const [editorText, setEditorText] = useState<any>('');
+	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
+	console.log(isDataChanged);
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
@@ -36,6 +38,8 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, isDraft: false, status: 0 });
 	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
 	const { enqueueSnackbar } = useSnackbar();
+	const ref = useRef<any>(null);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
@@ -44,7 +48,60 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 			}, 10000);
 		}
 	}, []);
+	useEffect(() => {
+		/*document.addEventListener('click', handleCheckUnSaveData, true);
+		return () => {
+			document.removeEventListener('click', handleCheckUnSaveData, true);
+		};*/
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isDataChanged]);
+	const handleCheckUnSaveData = (event: any) => {
+		// if (ref3?.current?.contains(event?.target)) {
+		// 	//
+		// } else {
+		const id = document.getElementById('createLinkPopupDetail');
+		//const id2 = document.getElementById('taskLinkTextPopup');
+		const class1 = document.getElementsByClassName('ck-body-wrapper');
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isDataChanged &&
+			!id?.contains(event.target) &&
+			//!id2?.contains(event.target) &&
+			!(class1.length > 0 && class1[0].contains(event.target))
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({
+					open: true,
+					type: 'unSaveChange',
+					message: t('unSavedItemAlert'),
+					details: null,
+					event: event,
+				});
+			}
+		} else {
+		}
+		// }
+	};
 
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'unSaveChange') {
+				const { target } = modalProps?.event || {};
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
 	useEffect(() => {
 		//notification redirection for conversation
 		if (redirectedPerformanceGoalDetails && performanceGoalsList) {
@@ -90,6 +147,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setCategorySettingsOpen({ open: false, data: '' });
+		//getUserPerformanceGoalsList();
 	};
 	const getUserPerformanceGoalsList = async () => {
 		try {
@@ -123,7 +181,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		setPerformanceGoalsList(goalCopy);
 	};
 	const showSavePopup = (isDraft = false, status: number) => {
-		setOpenDeleteDialog({ open: true, isDraft: isDraft, status: status });
+		let formData: any = validateForm(isDraft);
+		if (!formData.formError) {
+			setOpenDeleteDialog({ open: true, isDraft: isDraft, status: status });
+		}
 	};
 
 	const handleDialogCancelClick = (e: any, type: any) => {
@@ -132,35 +193,58 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		}
 		setOpenDeleteDialog({ open: false, isDraft: false, status: 0 });
 	};
-	const saveUserGoalClick = async (isDraft = false, status: number) => {
-		try {
-			let postGoalData: any[] = [];
-			let formError: boolean = false;
-			let expandListCopy = [...expandedGoalList];
-			let goalCopy = { ...performanceGoalsList };
-			goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
-				catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
-					if (goalData.isMandatory && goalData.description === '') {
-						setDescripError(true);
-						if (!isDraft) {
-							goalData.isError = true;
-							formError = true;
-							const elementIndex = expandListCopy.indexOf(catData.performanceGoalLinkedFormCategoryId);
-							if (elementIndex === -1) {
-								expandListCopy.push(catData.performanceGoalLinkedFormCategoryId);
-							}
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 50 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
+			}
+		}, 300);
+	};
+	const validateForm = (isDraft = false) => {
+		let postGoalData: any[] = [];
+		let formError: boolean = false;
+		let expandListCopy = [...expandedGoalList];
+		let goalCopy = { ...performanceGoalsList };
+		let scrollToId = '';
+		goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
+			catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
+				if (goalData.isMandatory && goalData.description === '') {
+					setDescripError(true);
+					if (!isDraft) {
+						goalData.isError = true;
+						formError = true;
+						const elementIndex = expandListCopy.indexOf(catData.performanceGoalLinkedFormCategoryId);
+						if (elementIndex === -1) {
+							expandListCopy.push(catData.performanceGoalLinkedFormCategoryId);
+						}
+						if (scrollToId === '') {
+							scrollToId = 'performanceGoalLinkedFormDetailId' + goalData.performanceGoalLinkedFormDetailId;
 						}
 					}
-					postGoalData.push({
-						performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
-						description: goalData.description,
-						isDescriptionChanged: goalData.isDescriptionChanged || false,
-					});
+				}
+				postGoalData.push({
+					performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
+					description: goalData.description,
+					isDescriptionChanged: goalData.isDescriptionChanged || false,
 				});
 			});
-			setExpandedGoalList(expandListCopy);
-			setPerformanceGoalsList(goalCopy);
-
+		});
+		if (scrollToId !== '') {
+			scrollTo(scrollToId);
+		}
+		setExpandedGoalList(expandListCopy);
+		setPerformanceGoalsList(goalCopy);
+		return { formError, postGoalData };
+	};
+	const saveUserGoalClick = async (isDraft = false, status: number) => {
+		try {
+			let formData: any = validateForm(isDraft);
+			let postGoalData: any[] = formData.postGoalData;
+			let formError: boolean = formData.formError;
 			const requestParams = {
 				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
 				employeeId: fromTeamDetails ? drUserData.employeeId : userDetail.employeeId,
@@ -195,7 +279,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					<Typography>Loading...</Typography>
 				</Box>
 			) : (
-				<>
+				<div id='createLinkPopupDetail' ref={ref}>
 					{fromTeamDetails ? (
 						<Box className='user-goal-section-head' id='user-goal-section-head-id'>
 							<Box className='user-goal-section-head-left'>
@@ -351,7 +435,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																<OKRButton
 																	className={`attachments-btn`}
 																	icon={<AttachmentIcon />}
-																	title={t('attachmentsLabel')}
+																	title={`${t('attachmentsLabel')} ${
+																		item?.documentCount ? '(' + item?.documentCount + ')' : ''
+																	}`}
 																	handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'attachments')}
 																/>
 																<OKRButton
@@ -372,7 +458,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 														in={expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1}
 														className='user-goals-list-panel'
 													>
-														<Box className='user-goals-list-panel-inner'>
+														<Box
+															className='user-goals-list-panel-inner'
+															id={`${'performanceGoalLinkedFormDetailId' + goalList.performanceGoalLinkedFormDetailId}`}
+														>
 															<Box className='user-goal-name'>
 																<Tooltip arrow title={goalList.name} classes={{ popper: 'tooltip-layout-auto' }}>
 																	<Typography variant='h4' className='font-weight-normal'>
@@ -400,9 +489,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			} else {
 																				//setIsTaskEdited(true);
 																			}
+																			console.log('changed');
 																			handleGoalDetailsChange('description', catIndex, goalIndex, value);
 																			setEditorText(value);
 																			setDescripError(false);
+																			setIsDataChanged(true);
 																		}}
 																		value={goalList.description}
 																		setImageList={setImageList}
@@ -495,7 +586,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										id='pip_create_submit_form'
 										text={t('submit')}
 										handleClick={() => {
-											saveUserGoalClick(false, 2);
+											showSavePopup(false, 2);
 										}}
 									/>
 								)}
@@ -512,7 +603,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							performanceGoalsList={performanceGoalsList}
 						/>
 					)}
-				</>
+				</div>
 			)}
 
 			{openDeleteDialog.open && (
@@ -527,6 +618,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
+				/>
+			)}
+
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</>

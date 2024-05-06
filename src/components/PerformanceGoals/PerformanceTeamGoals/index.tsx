@@ -150,12 +150,14 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 										<>
 											<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 												<Box
-													className='team-goals-card'
+													className={`team-goals-card ${
+														directReporteeDetail?.status === Enums.ZERO ? 'cursor-default' : ''
+													}`}
 													onClick={() => {
 														if (
-															directReporteeDetail.status === 2 ||
-															directReporteeDetail.status === 3 ||
-															directReporteeDetail.status === 4
+															directReporteeDetail.status === Enums.TWO ||
+															directReporteeDetail.status === Enums.THREE ||
+															directReporteeDetail.status === Enums.FOUR
 														) {
 															navigateToUserForm(directReporteeDetail);
 														}
