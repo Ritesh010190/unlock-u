@@ -4,6 +4,8 @@ import { Box, Tooltip, Typography } from '@material-ui/core';
 import { CategorySettingsDrawer } from './CategorySettingsDrawer';
 import { getMonthDateYearTime } from '../../../config/utils';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { useDispatch } from 'react-redux';
+import { fetchConversationGoalCompleted } from '../../../action/perform';
 
 export const CategorySettings: React.FC<any> = (props) => {
 	const { t, categorySettingsOpen, handleSettingsDrawerClose, selectTab, loader, performanceGoalsList } = props;
@@ -12,11 +14,20 @@ export const CategorySettings: React.FC<any> = (props) => {
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
+	const dispatch = useDispatch();
 
 	useEffect(() => {
 		if (selectTab === 'attachments') {
 			setTabSelected(0);
 		} else if (selectTab === 'conversation') {
+			dispatch(
+				fetchConversationGoalCompleted({
+					entity: {
+						commentDetailResponses: [],
+					},
+					pagingInfo: {},
+				})
+			);
 			setTabSelected(1);
 		}
 	}, [selectTab]);
