@@ -374,11 +374,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 											label={performanceGoalsList?.statusName}
 										/>
 									))}
-								{performanceGoalsList.isAlertMessageVisible(
+								{performanceGoalsList?.isAlertMessageVisible ? (
 									<Box className='goals-remaining-days'>
 										<AlertInfoIcon />
 										<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
 									</Box>
+								) : (
+									<></>
 								)}
 							</Box>
 							<Box className='user-goal-section-head-right'></Box>
