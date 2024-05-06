@@ -855,7 +855,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 							<CfrNoRecord
 								{...props}
 								noRecordHead={t('noConversationHead')}
-								noRecordMsg={t('noConversationMsg')}
+								noRecordMsg={t('noConversationGoalSubtitle')}
 								noRecordImg={ConversationImg}
 							/>
 						)}
