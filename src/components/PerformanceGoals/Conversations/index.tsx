@@ -215,7 +215,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	const createConversation = (content = '', editedImageList = []) => {
 		let payLoad: any = {
 			commentDetailsId: 0,
-			ConversationLinkId:performanceGoalsList.performanceGoalCycleEmployeeId,
+			ConversationLinkId: performanceGoalsList.performanceGoalCycleEmployeeId,
 			comments: conversationContent,
 			moduleDetailsId: kr.performanceGoalLinkedFormCategoryId,
 			moduleId: 5,
@@ -227,7 +227,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 					: 0,
 			documentRequest: [],
 			type,
-		}; 
+		};
 		if (editedConversation.commentDetailsId) {
 			payLoad.commentDetailsId = editedConversation.commentDetailsId;
 			payLoad.comments = content;
@@ -472,9 +472,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 					imageList={imageList}
 					showAvatar={true}
 					avatarUserDetails={loggedInUserDetail}
-					placeholderText={
-						canEditOrModify() ? t('conversationGoal') : t('conversationGoal')
-					}
+					placeholderText={canEditOrModify() ? t('conversationGoal') : t('conversationGoal')}
 					setEditorText={setConversationContent}
 					editorText={conversationContent}
 					handleSave={createConversation}
@@ -880,7 +878,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 									<EditIcon />
 								</ListItemAvatar>
 
-								<ListItemText primary={t('editCommentLabel')} />
+								<ListItemText primary={t('editLabel')} />
 							</ListItem>
 							<ListItem
 								onClick={() => {

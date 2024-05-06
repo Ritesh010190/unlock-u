@@ -913,7 +913,7 @@ export const Conversations: React.FC<any> = (props) => {
 									<EditIcon />
 								</ListItemAvatar>
 
-								<ListItemText primary={t('editCommentLabel')} />
+								<ListItemText primary={t('editLabel')} />
 							</ListItem>
 							<ListItem
 								onClick={() => {
