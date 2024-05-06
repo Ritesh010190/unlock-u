@@ -36,7 +36,6 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
 	const maxDateValue = new Date();
-	maxDateValue.setFullYear(maxDateValue.getFullYear() + 1);
 
 	const [selectedAssignUsersTab, setSelectedAssignUsersTab] = useState<any>(0);
 	const [selectedUser, setSelectedUser] = useState([]);
