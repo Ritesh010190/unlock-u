@@ -343,7 +343,7 @@ body {
 
 						.upload-attachments-list {
 							margin-top: 30px;
-							width: 450px;
+							width: 100%;
 							ul {
 								li {
 									margin-bottom: 1.4px;
@@ -370,15 +370,24 @@ body {
 										@include flex;
 										@include align-items(center);
 										@include justify-content(space-between);
-										.MuiTypography-body1 {
+										> .MuiTypography-body1 {
 											color: $color-primary1;
 											cursor: pointer;
-											max-width: calc(100% - 65px);
+											width: 50%;
+											max-width: 50%;
 											overflow: hidden;
 											text-overflow: ellipsis;
 											white-space: nowrap;
+											padding-right: 15px;
+										}
+										.uploded-by {
+											width: calc(50% - 65px);
+											.MuiTypography-body1 {
+												max-width: 100%;
+											}
 										}
 									}
+
 									.attachment-action {
 										.btn {
 											padding: 0;

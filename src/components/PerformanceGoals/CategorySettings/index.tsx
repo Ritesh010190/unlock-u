@@ -29,7 +29,7 @@ export const CategorySettings: React.FC<any> = (props) => {
 				headerTitle={
 					<>
 						{t('categoryLevel')}{' '}
-						{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+						{/* {performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
 							<Tooltip title={t('goalSettingDuration')} arrow>
 								<span>
 									<CalendarIcon />
@@ -38,7 +38,7 @@ export const CategorySettings: React.FC<any> = (props) => {
 									)}`}
 								</span>
 							</Tooltip>
-						)}
+						)} */}
 					</>
 				}
 				children={
