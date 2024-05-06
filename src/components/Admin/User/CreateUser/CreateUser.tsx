@@ -27,8 +27,16 @@ import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 
 export const CreateUser: React.FC<any> = (props) => {
-	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
-		props;
+	const {
+		openCreateUserDrawer,
+		handleMenuClick,
+		addUsers,
+		updateStatus,
+		isEditForm,
+		editUserDetails,
+		editUsers,
+		setUserBulkGoalFormUpdated,
+	} = props;
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
@@ -439,6 +447,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			const response = await props.uploadGoalRole(formData);
 			if (Boolean(response) && response.data) {
 				setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+				setUserBulkGoalFormUpdated(true);
 				return response.data;
 			}
 		}

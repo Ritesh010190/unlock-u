@@ -91,6 +91,7 @@ export const User: React.FC<any> = (props) => {
 	const [openManageUserPermDrawer, setOpenManageUserPermDrawer] = useState<boolean>(false);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [userRoleUpdated, setUserRoleUpdated] = useState<boolean>(false);
+	const [userBulkGoalFormUpdated, setUserBulkGoalFormUpdated] = useState<boolean>(false);
 	const [showLoading, setShowLoading] = useState<boolean>(false);
 
 	const [editUserDetails, setEditUserDetail] = useState<any>({});
@@ -157,7 +158,7 @@ export const User: React.FC<any> = (props) => {
 	}, [props.listUsersResult, props.location]);
 
 	useEffect(() => {
-		if (userRoleUpdated) {
+		if (userRoleUpdated || userBulkGoalFormUpdated) {
 			fetchUsers({
 				listingPageIndex: pageIndex,
 				lisingPageSize: pageSize,
@@ -167,8 +168,9 @@ export const User: React.FC<any> = (props) => {
 				finder: searchTextArray,
 			});
 			setUserRoleUpdated(false);
+			setUserBulkGoalFormUpdated(false);
 		}
-	}, [userRoleUpdated]);
+	}, [userRoleUpdated, userBulkGoalFormUpdated]);
 
 	const resetListing = () => {
 		// setUserList([]);
@@ -1165,6 +1167,7 @@ export const User: React.FC<any> = (props) => {
 					handleMenuClick={addUserClick}
 					editUserDetails={editUserDetails}
 					isEditForm={isUserEdited}
+					setUserBulkGoalFormUpdated={setUserBulkGoalFormUpdated}
 				/>
 			)}
 			{props.openAddTeamDrawer && (
