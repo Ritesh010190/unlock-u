@@ -344,7 +344,7 @@ const LetterTable = (props: any) => {
         </Box>
       ) : displayedEmployees.length > 0 ? (
 
-      <TableContainer className='team-assessment-listing my-team-assessment-listing'>
+      <TableContainer className='team-assessment-listing my-team-assessment-listing lg-listing'>
         <Table>
           <TableHead>
             <TableRow>
