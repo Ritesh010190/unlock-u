@@ -153,8 +153,8 @@ export const FeedbackBlock = (props: any) => {
 																						<>
 																							<ListItem>
 																								<span>
-																									{extendedDate?.createdOn
-																										? getDateMonthTime(extendedDate?.createdOn)
+																									{extendedDate?.extendTimeframeChangeDate
+																										? getDateMonthTime(extendedDate?.extendTimeframeChangeDate)
 																										: ''}
 																								</span>
 																								<span>
@@ -171,11 +171,6 @@ export const FeedbackBlock = (props: any) => {
 																							</ListItem>
 																						</>
 																					))}
-																					{/* <ListItem>
-																		<span>30 May</span>
-																		<span>May 30, 2024 - May 30, 2024</span>
-																		<span>Extended</span>
-																	</ListItem> */}
 																				</List>
 																			</>
 																		}
