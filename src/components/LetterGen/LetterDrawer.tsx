@@ -45,6 +45,7 @@ export default function LetterDrawer(props: any) {
     const [inputKey, setInputKey] = useState(Date.now());
 
     const inputFileRef = useRef<HTMLInputElement>(null);
+    const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
 
     const [uploadFileData, setUploadFileData] = useState({
         filePath: '',
@@ -54,10 +55,10 @@ export default function LetterDrawer(props: any) {
         fileUploaded: false,
     });
 
-    const showApiMsgs = (msg: string, variant: any) => {
+    const showApiMsgs = (msg: string, variant: any, duration: any) => {
         enqueueSnackbar(msg, {
             variant: variant,
-            autoHideDuration: 5000,
+            autoHideDuration: duration,
         });
     };
 
@@ -155,7 +156,7 @@ export default function LetterDrawer(props: any) {
 
     const handleTemplateSelection = async () => {
         if (selectTemplate === '0') return;
-        const matchingTemplate = templates.find((template:any) => template.id === selectTemplate);
+        const matchingTemplate = templates.find((template: any) => template.id === selectTemplate);
         setSelectedTemplateId(selectTemplate);
         setOpenFilter(null);
         const templateName = matchingTemplate ? matchingTemplate.name : undefined;
@@ -215,7 +216,7 @@ export default function LetterDrawer(props: any) {
                 setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
                 setFileIsValidated(true);
                 setSelectedFile(file);
-                showApiMsgs(t('fileVerifySuccess'), 'success');
+                showApiMsgs(t('fileVerifySuccess'), 'success', 3000);
                 return response.data;
             } else if (response.data.status === 400) {
                 if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
@@ -225,7 +226,7 @@ export default function LetterDrawer(props: any) {
                 const responseAPI = response.data.messageList;
                 const keys = Object.keys(responseAPI);
                 const messages = keys.map((item) => responseAPI[item]);
-                showApiMsgs(`${messages} `, 'error');
+                showApiMsgs(`${messages} `, 'error', 4000);
                 setLoader(false);
             } else {
                 console.error("Failed to upload File.");
@@ -241,7 +242,7 @@ export default function LetterDrawer(props: any) {
             alert("Please select a file before uploading.");
             return;
         }
-
+        setFileIsValidated(false);
         setLoader(true);
         const formData = new FormData();
         formData.append('formFile', uploadFileData.filePath);
@@ -256,10 +257,11 @@ export default function LetterDrawer(props: any) {
                 setSelectedFile(null);
                 resetFileInput();
                 closeDrawer(anchor, false);
-                setFileIsValidated(true);
                 onRefreshData();
-                showApiMsgs(t('fileUploadSuccess'), 'success');
+                removeFile();
+                setIsDrawerOpen(false);
                 setLoader(false);
+                showApiMsgs(t('fileUploadSuccess'), 'success', 4000);
             } else if (response.data.status === 400) {
                 if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
                     const errorDetail = response.data.entity.bulkErrors;
@@ -268,7 +270,7 @@ export default function LetterDrawer(props: any) {
                 const responseAPI = response.data.messageList;
                 const keys = Object.keys(responseAPI);
                 const messages = keys.map((item) => responseAPI[item]);
-                showApiMsgs(`${messages} `, 'error');
+                showApiMsgs(`${messages} `, 'error', 4000);
                 setLoader(false);
             } else {
                 console.error("Failed to upload File.");
@@ -301,9 +303,19 @@ export default function LetterDrawer(props: any) {
             ) {
                 return;
             }
-
+            setIsDrawerOpen(open);
             setState({ ...state, [anchor]: open });
         };
+
+    useEffect(() => {
+        if (isDrawerOpen) {
+            setSelectedTemplateId(null);
+            setSelectTemplate('0');
+            setSelectedFile(null);
+            removeFile();
+        }
+    }, [isDrawerOpen]);
+
 
     useEffect(() => {
         const handleBodyClick = (event: any) => {
@@ -375,7 +387,7 @@ export default function LetterDrawer(props: any) {
                                                     )}
                                                 </Box>
 
-                                                <Box className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
+                                                {/* <Box className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
                                                     <Box className='upload-file-inner'>
                                                         <img src={UploadIcon} alt='Upload File' className='upload-img' />
                                                         <Typography variant='h4'>
@@ -393,7 +405,29 @@ export default function LetterDrawer(props: any) {
                                                             </label>
                                                         </Typography>
                                                     </Box>
-                                                </Box>
+                                                </Box> */}
+
+
+<label htmlFor='fileInput' className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
+    <Box className='upload-file-inner'>
+        <img src={UploadIcon} alt='Upload File' className='upload-img' />
+        <Typography variant='h4' component='span'>
+            {t('UsersBulkUploadBrowseFile')}
+        </Typography>
+        <input
+            ref={inputFileRef}
+            key={inputKey}
+            type='file'
+            id='fileInput'
+            accept='.csv, .xlsx, .xls'
+            onChange={handleFileChange}
+            style={{ display: 'none' }}
+        />
+    </Box>
+</label>
+
+
+
                                                 <Box id='uploaded-file-details' className={`note-text ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
                                                     <Typography variant='body1' className='short-des-text'>
                                                         <strong>{t('RoleEditNote')}:</strong> <br />
