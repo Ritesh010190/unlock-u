@@ -242,10 +242,10 @@ const LetterGen: React.FC = (props: any) => {
 							isOnlyDueDateVisible={false}
 							allCycleDetails={[]}
 							isCycleVisible={false}
-							isEndOfMonthVisible={false}
+							isEndOfMonthVisible={true}
 							numberOfCalendars={Enums.TWO}
 							selectionType={'range'}
-							selectedDateRange={selectedFilterDateRange}
+							selectedDateRange={() => {}}
 							setSelectedDateRange={() => {}}
 							placeholderText={t('dateRangeText')}
 						/>
@@ -264,7 +264,7 @@ const LetterGen: React.FC = (props: any) => {
 
 
 
-					<Box className='goal-okr-filter alignment-map-filter lg-okr-filter'>
+					<Box className='goal-okr-filter alignment-map-filter lg-okr-filter' style={{'display':'none'}}>
 						<Box className={`filter-chip `}>
 
 						<List>
@@ -286,7 +286,7 @@ const LetterGen: React.FC = (props: any) => {
 
 						</List>
 						</Box>
-						</Box>
+					</Box>
 
 
 
