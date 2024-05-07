@@ -741,6 +741,8 @@
 	"selectedLabel": "Selected",
 	"deleteUser": "Deleting Users?",
 	"deleteUserSubHead": "Users will not be able to login into Unlock:U platform.",
+	"deleteLetter": "Deleting Letter?",
+	"deleteLetterSubHead": "Letter will be deleted from Unlock:U platform.",
 	"selectOrg": "Please select atleast one organization",
 	"sortAtoZLabel": "Sort A to Z",
 	"sortZtoALabel": "Sort Z to A",
