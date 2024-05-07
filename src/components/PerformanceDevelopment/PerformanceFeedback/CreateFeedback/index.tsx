@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../../Admin/CommonComponent/MainDrawer';
 import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
 import { Enums } from '../../../../config/enums';
-import { formatFeedbackDate } from '../../../../config/utils';
+import { formatFeedbackDate, getDifferenceBetweenDates } from '../../../../config/utils';
 import {
 	getFeedbackReason,
 	getPlanReason,
@@ -127,7 +127,14 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			setSelectedEndDate(endDateValue);
 			formData.timeframeEndDate = moment(endDateValue);
 			setFeedbackFormDetails(formData);
-			setIsDatesDisabled({ start: true, end: formData?.feedbackCategoryResponse?.editEndDateType === 3 });
+			setIsDatesDisabled({
+				start: formData?.feedbackCategoryResponse?.editTimeFrameType !== 1,
+				end: !(
+					formData?.feedbackCategoryResponse?.editTimeFrameType === 1 ||
+					(formData?.feedbackCategoryResponse?.editTimeFrameType === 3 &&
+						formData?.feedbackCategoryResponse?.editEndDateType === 1)
+				),
+			});
 			if (formData?.feedbackCategoryResponse?.editEndDateType !== 3) {
 				let minEndDateValue: any = new Date();
 				if (formData?.feedbackCategoryResponse?.editEndDateType === 1) {
@@ -183,9 +190,9 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 					scrollToId = 'feedback_timeframe';
 				}
 			} else if (!skipDateCheck && !isCreateTimeframe && feedbackFormDetails.timeframeEndDate?._d) {
-				let todaysDate = new Date();
-				let startDate = new Date(feedbackFormDetails.timeframeStartDate?._d);
-				let endDate = new Date(feedbackFormDetails.timeframeEndDate?._d);
+				let todaysDate = formatFeedbackDate(new Date());
+				let startDate = formatFeedbackDate(new Date(feedbackFormDetails.timeframeStartDate?._d));
+				let endDate = formatFeedbackDate(new Date(feedbackFormDetails.timeframeEndDate?._d));
 				if (startDate < todaysDate) {
 					setModalProps({ open: true, type: 2, event: null, message: t('pastFeedbackDate') });
 					return false;
