@@ -156,7 +156,12 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			let list = entityList && entityList?.length ? [...entityList] : [];
+			let list:any[] = [];
+			if(entityList &&  entityList.length> 0){
+				list = entityList.filter((item:any) =>{
+					return item.isEnabled
+				})
+			}
 			if (list && list.length > 0) {
 				setFeedbackTypesOptions(list);
 				if (feedbackFormDetails?.feedbackType?.feedbackTypeId) {
@@ -172,8 +177,12 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackCategoryData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			let list = entityList && entityList?.length ? [...entityList] : [];
-			if (list && list.length > 0) {
+			let list:any[] = [];
+			if(entityList &&  entityList.length> 0){
+				list = entityList.filter((item:any) =>{
+					return item.isEnabled
+				})
+			}			if (list && list.length > 0) {
 				setCategoriesOptions(list);
 			} else {
 				setCategoriesOptions([]);
