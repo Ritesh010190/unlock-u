@@ -305,7 +305,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                         isOnHoverVisible={false}
                                         isUserAvatarClick={true}
                                         handleUserAvatarClick={handleUserAvatarClick}
-                                        isDisabled={!initialLGSettings?.isLGfeature}
+                                        //isDisabled={!initialLGSettings?.isLGfeature}
                                     />
                                 ) : (
                                     <></>
@@ -357,7 +357,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                         <Box className='so-setting-card-actions'>
                             <Box className='so-setting-card-actions-left'></Box>
                             <Box className='so-setting-card-actions-right'>
-                                <OKRButton className='btn-link' text={t('resetLabel')} handleClick={handleResetLGSettingsForUser} />
+                                {/* <OKRButton className='btn-link' text={t('resetLabel')} handleClick={handleResetLGSettingsForUser} /> */}
                                 <OKRButton className='btn-primary' text={t('saveBtn')} handleClick={handleSaveLGSettingsForUser} />
                             </Box>
                         </Box>
