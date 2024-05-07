@@ -1910,7 +1910,7 @@
 	"writeFinalComment":"Write a final comment",
 	"role&PermissionLabel": "Roles & Permissions",
 	"letterGenTitle": "Letter Generation",
-	"empId": "Emp ID",
+	"empId": "Employee Number",
 	"uploadedDate": "Uploaded Date",
 	"typeOfLetter": "Type of Letter",
 	"refId": "Ref ID",

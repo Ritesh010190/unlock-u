@@ -4,6 +4,7 @@ import { getGeneratedLetter, getUploadedLetterInformationByParameters, getPrevie
 import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
 import moment from 'moment';
+import { v4 as uuidv4 } from 'uuid';
 
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
@@ -13,6 +14,9 @@ import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+//import {NotesImg} from '../../images/no-found-notes.svg';
+const NotesImg = require("../../images/no-found.svg") as string;
 
 const LetterTable = (props: any) => {
   const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger } = props;
@@ -23,6 +27,7 @@ const LetterTable = (props: any) => {
   interface employee {
     id: number;
     name: string;
+    empId: number;
     isChecked: boolean;
     uploadedDate: string;
     typeOfLetter: string;
@@ -276,8 +281,10 @@ const LetterTable = (props: any) => {
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
         setEmployeesBaseData(response.data.entityList);
+        console.log(response.data.entityList)
         const formattedData = response.data.entityList.map((emp: any) => ({
-          id: emp.employeeCode,
+          id: `${uuidv4()}`,
+          empId:emp.employeeCode,
           name: emp.empName,
           isChecked: false,
           uploadedDate: moment(emp.createdOn).format('DD-MMM-YYYY'),
@@ -331,11 +338,11 @@ const LetterTable = (props: any) => {
 
     <>
 
-      {loader && (
+      { loader ? (
         <Box className='loader-wrap'>
           <LinearLoader data={true} />
         </Box>
-      )}
+      ) : displayedEmployees.length > 0 ? (
 
       <TableContainer className='team-assessment-listing my-team-assessment-listing'>
         <Table>
@@ -456,7 +463,7 @@ const LetterTable = (props: any) => {
                     </Box>
                   </Box>
                 </TableCell>
-                <TableCell><Box className='cell-wrap'>{employee.id}</Box></TableCell>
+                <TableCell><Box className='cell-wrap'>{employee.empId}</Box></TableCell>
                 <TableCell><Box className='cell-wrap'>{employee.uploadedDate}</Box></TableCell>
                 <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
                 <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
@@ -466,6 +473,22 @@ const LetterTable = (props: any) => {
           </TableBody>
         </Table>
       </TableContainer>
+      ) : (
+        <>
+            <Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{'No records found'}</Typography>
+							<AnimatedIcon
+								className='no-task-image'
+								width='323px'
+								type='image/svg+xml'
+								alt={t('noTaskHead')}
+								imagePath={NotesImg}
+							/>
+						</Box>
+					</Box>
+          </>
+      )}
 
 
       {checkedCount > 0 && (

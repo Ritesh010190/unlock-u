@@ -404,7 +404,7 @@
 	"progress": "Progress",
 	"percentScore": "% Score",
 	"enterObjective": "Please enter Goal",
-	"empID": "Emp ID",
+	"empID": "Employee Number",
 	"privateGoalLabel": "Please select this only if you want to enable, \"Private Goals\" feature.",
 
 	"usersGoalNoDataMsg1": "No data could be fetched for this request.",
