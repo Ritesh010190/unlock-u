@@ -123,6 +123,7 @@ const Home: React.FC<any> = (props: any) => {
 				const startDate = new Date(new Date(entity.downTimeStart) + 'UTC');
 				const endDate = new Date(new Date(entity.downTimeEnd) + 'UTC');
 				const displayDate = new Date(startDate);
+				const timezone = (displayDate && displayDate.toString().match(/\(([^)]+)\)/)![1]) || null;
 				const msgDisplayDate = new Date(displayDate.setDate(displayDate.getDate() - entity.messageDisplayDays));
 
 				if (new Date() >= msgDisplayDate && new Date() <= endDate) {
@@ -134,7 +135,7 @@ const Home: React.FC<any> = (props: any) => {
 					const startTime = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 					const endTime = endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-					const downTimeData = `${formattedDate} from ${startTime} to ${endTime}`;
+					const downTimeData = `${formattedDate} from ${startTime} to ${endTime} (${timezone})`;
 					setDownTimeData(entity.downTimeMessage.replace('{0}', downTimeData));
 				}
 			}
@@ -341,7 +342,7 @@ const Home: React.FC<any> = (props: any) => {
 					<ReportsTooltipIcon />
 					<Typography
 						dangerouslySetInnerHTML={{
-							__html: downTimeData,
+							__html: `<b>Planned maintenance: </b>` + downTimeData,
 						}}
 					></Typography>
 				</Box>
