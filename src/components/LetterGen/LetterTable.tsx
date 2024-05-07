@@ -5,6 +5,7 @@ import { Enums } from '../../config/enums';
 import { saveAs } from 'file-saver';
 import moment from 'moment';
 import { v4 as uuidv4 } from 'uuid';
+import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
 
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
@@ -39,6 +40,8 @@ const LetterTable = (props: any) => {
   const [listUpdated, setListUpdated] = useState<boolean>(false);
   const [loader, setLoader] = useState<boolean>(false);
   const [displayedEmployees, setDisplayedEmployees] = useState<employee[]>([]);
+  const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
+  const [selectedLetter, setSelectedLetter] = useState<any>({});
 
   useEffect(() => {
     if (shouldUpdateData) {
@@ -197,7 +200,7 @@ const LetterTable = (props: any) => {
     const selectedEmployees = employees.filter(emp => emp.isChecked);
     let filteredData = [...employeesBaseData];
     const newList = filteredData.filter((data: any) =>
-      selectedEmployees.some((sel: any) => sel.id === data.employeeCode)
+      selectedEmployees.some((sel: any) => sel.empId === data.employeeCode)
     );
     const transformedEmployees = newList.map((emp: any) => ({
       columnDataMappingId: emp.columnDataMappingId,
@@ -248,9 +251,20 @@ const LetterTable = (props: any) => {
           downloadDataList.filePath.push(foundEmployee.filePath);
         }
       });
+      console.log(processBulkAction());
       response = await dispatch(downloadZip(downloadDataList));
       if (response.status === Enums.STATUS_SUCCESS) {
+        const blob = new Blob([response.data], { type: 'application/zip' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "Letters.zip";
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
         const { messageList } = response?.data || {};
+        console.log(response);
         const keys = messageList ? Object.keys(messageList) : [];
         const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
         enqueueSnackbar(messages || t('letterDownloadBulk'), {
@@ -280,11 +294,15 @@ const LetterTable = (props: any) => {
       let response: any = {};
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
-        setEmployeesBaseData(response.data.entityList);
-        console.log(response.data.entityList)
-        const formattedData = response.data.entityList.map((emp: any) => ({
+        const letterList = response.data.entityList.sort((a: any, b: any) => {
+          const dateA: any = new Date(a.createdOn);
+          const dateB: any = new Date(b.createdOn);
+          return dateB - dateA;
+        });
+        setEmployeesBaseData(letterList);
+        const formattedData = letterList.map((emp: any) => ({
           id: `${uuidv4()}`,
-          empId:emp.employeeCode,
+          empId: emp.employeeCode,
           name: emp.empName,
           isChecked: false,
           uploadedDate: moment(emp.createdOn).format('DD-MMM-YYYY'),
@@ -295,7 +313,7 @@ const LetterTable = (props: any) => {
               <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} />
               {/* <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} /> */}
               <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={() => handleSendLetterEmail(emp.letterInformationId, emp.templateId, emp.columnDataMappingId, emp.employeeId)} />
-              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={() => handleDeleteLetterInformation([emp.columnDataMappingId])} />
+              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={() => handleDeleteLetter([emp.columnDataMappingId])} />
             </Box>
           )
         }));
@@ -309,6 +327,10 @@ const LetterTable = (props: any) => {
     }
   };
 
+  const handleDeleteLetter = (letter: any) => {
+    setSelectedLetter(letter);
+    setOpenDeleteDialog(true);
+  };
 
   useEffect(() => {
     handleUserData(2, 2024);
@@ -333,161 +355,164 @@ const LetterTable = (props: any) => {
     }
   };
 
+  const handleDialogCancelClick = () => {
+    setOpenDeleteDialog(false);
+  };
 
   return (
 
     <>
 
-      { loader ? (
+      {loader ? (
         <Box className='loader-wrap'>
           <LinearLoader data={true} />
         </Box>
       ) : displayedEmployees.length > 0 ? (
 
-      <TableContainer className='team-assessment-listing my-team-assessment-listing'>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell onClick={() => sortChange('name')}>
-                <Box className='cell-wrap'>
-                  <FormControlLabel value='end' control={
-                    <Checkbox
-                      color='primary'
-                      name="allSelect"
-                      checked={!employees.some((employee) => employee?.isChecked !== true)}
-                      onChange={handleChange}
-                      icon={<BorderCheckboxIcon />}
-                      checkedIcon={<CheckedIcon />}
-                      indeterminateIcon={<UnCheckedIcon />}
-                    />}
-                    label='' labelPlacement='end' />
-                  <Typography
-                    variant='body2'
-                    id={'sort-name'}
-                    className='sort-title'
-                  >
-                    <span className='sortable-label'>
-                      <span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
-                    </span>
-                  </Typography>
-                </Box>
-              </TableCell>
-              <TableCell onClick={() => sortChange('id')}>
-                <Box className='cell-wrap'>
-                  <Typography
-                    variant='body2'
-                    id={'sort-name'}
-                    className='sort-title'
-                  >
-                    <span className='sortable-label'>
-                      <span className='txt-wrap'>{t('empId')}</span> <SortingIcon />
-                    </span>
-                  </Typography>
-                </Box>
-              </TableCell>
-              <TableCell onClick={() => sortChange('uploadedDate')}>
-                <Box className='cell-wrap'>
-                  <Typography
-                    variant='body2'
-                    id={'sort-name'}
-                    className='sort-title'
-                  >
-                    <span className='sortable-label'>
-                      <span className='txt-wrap'>{t('uploadedDate')}</span> <SortingIcon />
-                    </span>
-                  </Typography>
-                </Box>
-              </TableCell>
-              <TableCell onClick={() => sortChange('typeOfLetter')}>
-                <Box className='cell-wrap'>
-                  <Typography
-                    variant='body2'
-                    id={'sort-name'}
-                    className='sort-title'
-                  >
-                    <span className='sortable-label'>
-                      <span className='txt-wrap'>{t('typeOfLetter')}</span> <SortingIcon />
-                    </span>
-                  </Typography>
-                </Box>
-              </TableCell>
-              <TableCell onClick={() => sortChange('refId')}>
-                <Box className='cell-wrap'>
-                  <Typography
-                    variant='body2'
-                    id={'sort-name'}
-                    className='sort-title'
-                  >
-                    <span className='sortable-label'>
-                      <span className='txt-wrap'>{t('refId')}</span> <SortingIcon />
-                    </span>
-                  </Typography>
-                </Box>
-              </TableCell>
-              <TableCell align="right">
-                <Box className='cell-wrap'><span className='txt-wrap'>Action</span></Box>
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {displayedEmployees.map((employee, index) => (
-              <TableRow key={employee.id} className='team-assessment-row'>
-                <TableCell>
+        <TableContainer className='team-assessment-listing my-team-assessment-listing lg-listing'>
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell onClick={() => sortChange('name')}>
                   <Box className='cell-wrap'>
                     <FormControlLabel value='end' control={
                       <Checkbox
                         color='primary'
-                        name={employee.name}
-                        checked={employee?.isChecked || false}
+                        name="allSelect"
+                        checked={!employees.some((employee) => employee?.isChecked !== true)}
                         onChange={handleChange}
                         icon={<BorderCheckboxIcon />}
                         checkedIcon={<CheckedIcon />}
                         indeterminateIcon={<UnCheckedIcon />}
-                      />
-                    }
-                      label=''
-                      labelPlacement='end'
-                    />
-                    <Box className='user-info'>
-                      <Box className='user-img'>
-                        <Avatar />
-                      </Box>
-                      <Box className='user-info-details'>
-
-                        <Tooltip title={employee.name} arrow>
-                          <Typography variant='h4' className='font-weight-normal'>
-                            {(employee.name)}
-                          </Typography>
-                        </Tooltip>
-                      </Box>
-                    </Box>
+                      />}
+                      label='' labelPlacement='end' />
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
                   </Box>
                 </TableCell>
-                <TableCell><Box className='cell-wrap'>{employee.empId}</Box></TableCell>
-                <TableCell><Box className='cell-wrap'>{employee.uploadedDate}</Box></TableCell>
-                <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
-                <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
-                <TableCell align="right"><Box className='cell-wrap'>{employee.action}</Box></TableCell>
+                <TableCell onClick={() => sortChange('id')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('empId')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
+                </TableCell>
+                <TableCell onClick={() => sortChange('uploadedDate')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('uploadedDate')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
+                </TableCell>
+                <TableCell onClick={() => sortChange('typeOfLetter')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('typeOfLetter')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
+                </TableCell>
+                <TableCell onClick={() => sortChange('refId')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('refId')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
+                </TableCell>
+                <TableCell align="right">
+                  <Box className='cell-wrap'><span className='txt-wrap'>Action</span></Box>
+                </TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+            </TableHead>
+            <TableBody>
+              {displayedEmployees.map((employee, index) => (
+                <TableRow key={employee.id} className='team-assessment-row'>
+                  <TableCell>
+                    <Box className='cell-wrap'>
+                      <FormControlLabel value='end' control={
+                        <Checkbox
+                          color='primary'
+                          name={employee.name}
+                          checked={employee?.isChecked || false}
+                          onChange={handleChange}
+                          icon={<BorderCheckboxIcon />}
+                          checkedIcon={<CheckedIcon />}
+                          indeterminateIcon={<UnCheckedIcon />}
+                        />
+                      }
+                        label=''
+                        labelPlacement='end'
+                      />
+                      <Box className='user-info'>
+                        <Box className='user-img'>
+                          <Avatar />
+                        </Box>
+                        <Box className='user-info-details'>
+
+                          <Tooltip title={employee.name} arrow>
+                            <Typography variant='h4' className='font-weight-normal'>
+                              {(employee.name)}
+                            </Typography>
+                          </Tooltip>
+                        </Box>
+                      </Box>
+                    </Box>
+                  </TableCell>
+                  <TableCell><Box className='cell-wrap'>{employee.empId}</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>{employee.uploadedDate}</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
+                  <TableCell align="right"><Box className='cell-wrap'>{employee.action}</Box></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
       ) : (
         <>
-            <Box className='welcome-content'>
-						<Box textAlign='center'>
-							<Typography variant='h2'>{'No records found'}</Typography>
-							<AnimatedIcon
-								className='no-task-image'
-								width='323px'
-								type='image/svg+xml'
-								alt={t('noTaskHead')}
-								imagePath={NotesImg}
-							/>
-						</Box>
-					</Box>
-          </>
+          <Box className='welcome-content'>
+            <Box textAlign='center'>
+              <Typography variant='h2'>{'No records found'}</Typography>
+              <AnimatedIcon
+                className='no-task-image'
+                width='323px'
+                type='image/svg+xml'
+                alt={t('noTaskHead')}
+                imagePath={NotesImg}
+              />
+            </Box>
+          </Box>
+        </>
       )}
 
 
@@ -530,6 +555,15 @@ const LetterTable = (props: any) => {
         </Box>
       )}
 
+      <DialogComponent
+        module='confirmation'
+        modalOpen={openDeleteDialog}
+        handleCloseModal={handleDialogCancelClick}
+        matchString={Enums.DELETE_TEXT}
+        handleConfirmClick={() => { setOpenDeleteDialog(false); handleDeleteLetterInformation(selectedLetter); }}
+        headingText={t('deleteLetter')}
+        subHeading={t('deleteLetterSubHead')}
+      />
     </>
   )
 }

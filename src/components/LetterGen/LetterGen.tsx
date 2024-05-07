@@ -196,15 +196,15 @@ const LetterGen: React.FC = (props: any) => {
 				<Box className='letter-head-top okr-listing-head'>
 					<Box className='letter-head-left okr-listing-head-left'></Box>
 					<Box className='letter-head-right okr-listing-head-right'>
-						<TablePagination
+						{/* <TablePagination
 							component='div'
-							className='user-list-pagination'
+							className='user-list-pagination lg-pagination'
 							count={100}
 							page={page}
 							onPageChange={handleChangePage}
 							rowsPerPage={rowsPerPage}
 							onRowsPerPageChange={handleChangeRowsPerPage}
-						/>
+						/> */}
 						<Box className='user-search'>
 							<TextField
 								className='search-text-field'
