@@ -155,13 +155,11 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						record.status === 1 || !record.isFormMappedWithEmployee ? (
 							t('goalDraftDelete')
 						) : (
-							<Typography>
-								<>
-									{t('goalDeleteFormFirstPart')}
-									<span onClick={() => handleDeleteDownloadLink(record.performanceGoalFormId)}>{t('DOWNLOAD LINK.')}</span>
-									{t('goalDeleteFormLastPart')}
-								</>
-							</Typography>
+							<>
+								{t('goalDeleteFormFirstPart')}
+								<span onClick={() => handleDeleteDownloadLink(record.performanceGoalFormId)}>{t('downloadLink')}</span>
+								{t('goalDeleteFormLastPart')}
+							</>
 						),
 					details: record,
 				});

@@ -2106,5 +2106,8 @@
 	"approveGoal":"Are you sure you want to Approve goals for Direct Reportee?",
 	"allDetails":"Add details",
 	"conversationGoal": "What's on your mind? ",
-	"userApproval":"Are you sure you want to submit goals for manager approval?"
+	"userApproval":"Are you sure you want to submit goals for manager approval?",
+	"downloadLink":"Download Link",
+	"extendEndDate":"Extend End Date",
+	"extendEndDateInfoText":"End date will be auto extended"
 }
