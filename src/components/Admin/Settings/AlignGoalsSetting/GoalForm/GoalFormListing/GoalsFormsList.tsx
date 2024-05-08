@@ -12,6 +12,7 @@ import {
 	deleteGoalForm,
 	getPerformanceGoalTabCount,
 	goalFormList,
+	performanceGoalFormDeleteReport,
 	ratingFormDelete,
 	setHighlightGoalFormId,
 	setPaginationData,
@@ -29,7 +30,6 @@ import noRecordFound from '../../../../../../images/my-goal-bg.svg';
 export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const {
 		setLoader,
-
 		sortAssessmentListOrder,
 		setSortAssessmentListOrder,
 		handleGoalFormAction,
@@ -123,6 +123,27 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, message: '', details: '' });
 		}
 	};
+	const handleDeleteDownloadLink = async (performanceGoalFormId: any) => {
+		try {
+			const response: any = await dispatch(performanceGoalFormDeleteReport(`formId=${performanceGoalFormId}`));
+			if (response) {
+				const defaultName = 'linkedUserList.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	const handleDeleteRecordClick = (e: any, record: any, type: string) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -130,7 +151,18 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 			if (type === 'Delete') {
 				setModalProps({
 					open: true,
-					message: record.status === 1 || !record.isFormMappedWithEmployee ? t('goalDraftDelete') : t('goalDeleteForm'),
+					message:
+						record.status === 1 || !record.isFormMappedWithEmployee ? (
+							t('goalDraftDelete')
+						) : (
+							<Typography>
+								<>
+									{t('goalDeleteFormFirstPart')}
+									<span onClick={() => handleDeleteDownloadLink(record.performanceGoalFormId)}>{t('DOWNLOAD LINK.')}</span>
+									{t('goalDeleteFormLastPart')}
+								</>
+							</Typography>
+						),
 					details: record,
 				});
 			} else if (type === 'Clone') {
@@ -156,10 +188,12 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		if (type === 1) {
 			let formData = { ...goalSubmitPopup.data.record };
 			if (data[1] === true) {
-				formData.formMappedWithGoalCycleStatusSubmitted = true;
+				formData.formMappedWithGoalCycleStatusSubmitted = false;
+				formData.formMappedWithGoalCycleStatusOngoing = true;
 			}
 			if (data[2] === true) {
-				formData.formMappedWithGoalCycleStatusOngoing = true;
+				formData.formMappedWithGoalCycleStatusSubmitted = true;
+				formData.formMappedWithGoalCycleStatusOngoing = false;
 			}
 			if (data[3] === true) {
 				formData.formMappedWithGoalCycleStatusSubmitted = false;
@@ -402,12 +436,12 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 				/>
 			) : (
 				<NoRecord
-								noRecordMessage={t('noRecordPip')}
-								subHead={t('noRecordPipText')}
-								noDataImgWidth={'516'}
-								noImg={NoDataImg}
-								{...props}
-							/>
+					noRecordMessage={t('noRecordPip')}
+					subHead={t('noRecordPipText')}
+					noDataImgWidth={'516'}
+					noImg={NoDataImg}
+					{...props}
+				/>
 			)}
 
 			{modalProps && modalProps.open && (

@@ -42,6 +42,12 @@ import {
 	exportGoalFormAPI,
 	updatePerformanceGoalFormAPI,
 	deleteGoalFormAPI,
+	getPerformanceGoalListAPI,
+	getGoalCycleSelector,
+	savePerformanceGoalUserAPI,
+	getPerformanceGoalAttachmentAPI,
+	getPerformanceGoalTeamDetailsAPI,
+	performanceGoalFormDeleteReportAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -61,6 +67,9 @@ import {
 	SET_GOAL_CYCLE_FORM,
 	MANAGE_GOAL_TAB_COUNT_SUCCESS,
 	MANAGE_GOAL_TAB_COUNT_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
+	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_DATA,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -68,6 +77,61 @@ export const getPerformanceCycleList = (data) => {
 		return performanceCycleListAPI(data);
 	};
 };
+
+export const getPerformanceGoalList = (data) => {
+	return () => {
+		return getPerformanceGoalListAPI(data);
+	};
+};
+export const getPerformanceGoalDocument = (data) => {
+	return () => {
+		return getPerformanceGoalAttachmentAPI(data);
+	}
+}
+export const getPerformanceGoalTeamDetails = (data) => {
+	return () => {
+		return getPerformanceGoalTeamDetailsAPI(data);
+	};
+}
+export const getGoalCycleSelectorApi = () => {
+	return (dispatch) => {
+		return getGoalCycleSelector()
+			.then((response) => {
+				if (response.status === 200) {
+					response.data.entityList = response.data.entityList.map((data) => {
+						var d1 = new Date();
+						d1.setHours(0, 0, 0, 0);
+						var d2 = new Date(data.reviewDate);
+						d2.setHours(23, 59, 59, 999);
+						if (d2.getTime() < d1.getTime()) {
+							data.isCycleCompleted = true;
+						}
+						return data;
+					});
+					dispatch(getPerfomanceGoalCycleCompleted(response.data?.entityList));
+				} else {
+					dispatch(getPerfomanceGoalCycleFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(getPerfomanceGoalCycleFailed(error));
+			});
+	};
+};
+
+const getPerfomanceGoalCycleCompleted = (payload) => ({
+	type: GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
+	payload,
+});
+const getPerfomanceGoalCycleFailed = (error) => ({
+	type: GET_PERFORMANCE_GOAL_CYCLE_FAILED,
+	payload: error,
+});
+export const setPerformaceGoalCurrentCycle = (payload) => ({
+	type: GET_PERFORMANCE_GOAL_CYCLE_DATA,
+	payload,
+});
+
 export const getPreviewFormData = (data) => {
 	return () => {
 		return performPreviewForm(data);
@@ -395,6 +459,11 @@ export const postPerformanceGoalForm = (payload) => {
 		return savePerformanceGoalFormAPI(payload);
 	};
 };
+export const saveUserGoalApi = (payload) => {
+	return () => {
+		return savePerformanceGoalUserAPI(payload);
+	};
+};
 export const deleteGoalForm = (payload) => {
 	return () => {
 		return deleteGoalFormAPI(payload);
@@ -416,6 +485,12 @@ export const getPerformanceGoalResponseType = (payload) => {
 export const exportGoalFormListReport = (data) => {
 	return () => {
 		return exportGoalFormAPI(data);
+	};
+};
+
+export const performanceGoalFormDeleteReport = (data) => {
+	return () => {
+		return performanceGoalFormDeleteReportAPI(data);
 	};
 };
 

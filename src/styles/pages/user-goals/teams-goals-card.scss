@@ -1,0 +1,136 @@
+@import '../../sass-utils/variables';
+
+.performance-team-goals {
+	.team-goals-card-area {
+		width: 100%;
+		grid-template-columns: repeat(3, 1fr);
+		grid-column-gap: 20px;
+		display: grid;
+		.team-goals-card {
+			cursor: pointer;
+			@include border-radius(6px);
+			border: 1.4px solid $color-border-tile;
+			@include transition(0.5s!important);
+			background: $color-white;
+			&:hover {
+				border: 1.4px solid $color-primary1;
+				@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
+			}
+			&.cursor-default {
+				cursor: default;
+			}
+		}
+	}
+}
+.team-goals-card {
+	padding: 20px;
+	margin-bottom: 20px;
+	min-height: 168px;
+	.team-goals-card-top {
+		@include flex;
+		@include justify-content(space-between);
+		.team-goals-status {
+			@include flex;
+			@include align-items(center);
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+			}
+		}
+	}
+	.team-goals-card-mid {
+		padding: 20px 0;
+		@include flex;
+		@include align-items(center);
+		.category-count,
+		.goals-count {
+			@include flex;
+			@include align-items(center);
+			.MuiTypography-body2 {
+				color: $color-secondary1;
+			}
+
+			svg {
+				margin-right: 5px;
+				width: 20px;
+				height: 20px;
+			}
+		}
+		.category-count {
+			margin-right: 15px;
+		}
+	}
+	.team-goals-card-bottom {
+		padding: 20px 0 0;
+		border-top: 1.4px solid $color-hover;
+		@include flex;
+		.user-team-chip {
+			margin-right: 5px;
+			position: relative;
+			padding: 0 8px 0 27px;
+			@include border-radius(12px);
+			font-size: $font-size-subtitle2;
+			min-height: 16px;
+			.MuiAvatar-root {
+				position: absolute;
+				left: 0;
+				top: -1.4px;
+				margin-top: 0;
+				margin-right: 7px;
+				width: 20px;
+				height: 18.8px;
+				margin-left: 0;
+				@include border-radius(12px);
+				border: 1.4px solid $color-white;
+				font-size: $font-size-subtitle2;
+				img {
+					@include border-radius(12px);
+				}
+			}
+			.MuiChip-label {
+				font-size: $font-size-subtitle2;
+				line-height: $line-height5;
+			}
+		}
+		.other-user-team-chip {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			min-width: 16px;
+			height: 16px;
+			background-color: $color-primary1;
+			border: none;
+			padding: 0 3px;
+			@include border-radius(20px);
+			.MuiTypography-root {
+				color: $color-white;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height5;
+				font-weight: $font-weight-bold;
+			}
+		}
+	}
+	&.team-goals-card-skeleton {
+		cursor: default;
+		border: 1.4px solid rgba($color-border-tile, 0.3);
+		background: rgba($color-white, 0.3);
+		.MuiSkeleton-root {
+			background: $color-secondary2;
+			&.MuiSkeleton-text {
+				transform: scale(1);
+				@include border-radius(10px);
+			}
+			&.MuiAvatarGroup-avatar {
+				border-color: $color-secondary2;
+			}
+		}
+		.pip-card-content {
+			border-color: rgba($color-border-tile, 0.5);
+		}
+		&:hover {
+			border: 1.4px solid rgba($color-border-tile, 0.3);
+			@include box-shadow(none);
+		}
+	}
+}

@@ -52,6 +52,7 @@ import {
 	currentDashboardTabForSO,
 	currentDashboardTabForSONotificationRedirection,
 	setNomineeDetailsForRedirection,
+	setPerformanceGoalForRedirection,
 	updateRoute,
 	showOnCreatePopup,
 	notificationOkrCycle,
@@ -411,6 +412,46 @@ export default function Notification(props) {
 		dispatch(currentDashboardTab(tabToOpen));
 		dispatch(updateRoute(PERFORM));
 		history.push(PERFORM);
+	};
+
+	const handlePerformanceGoalNotification = (item) => {
+		const { url } = item || {};
+		const urlValues = url && url.includes('/') ? url.split('/') : [];
+		const tabId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+		const cycleId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+		const employeeId = urlValues[3] ? parseInt(urlValues[3]) : 0;
+		const categoryId = urlValues[4] ? parseInt(urlValues[4]) : 0;
+		const conversationId = urlValues[5] ? parseInt(urlValues[5]) : 0;
+		const conversationsReplyId = urlValues[6] ? parseInt(urlValues[6]) : 0;
+
+		//handle conversation redirection
+		if (conversationId > 0 || conversationsReplyId > 0) {
+			setLocalStorageItem(
+				'conversationHighlight',
+				JSON.stringify({
+					conversationId: conversationId,
+					employeeId: employeeId,
+					conversationsReplyId: conversationsReplyId,
+				})
+			);
+		}
+
+		handleReadNotification(item);
+		handleNotificationClose();
+		const payload = {
+			tabId, // 1 for my goal, 2 for team goal
+			cycleId,
+			employeeId,
+			categoryId,
+			conversationId,
+			conversationsReplyId,
+		};
+		dispatch(setPerformanceGoalForRedirection(payload));
+
+		dispatch(currentDashboardTabForSO(false));
+		dispatch(currentDashboardTab(tabId === 1 ? 6 : 7));
+		dispatch(updateRoute(HOME));
+		history.push(HOME);
 	};
 
 	const handlePipNotification = (item) => {
@@ -1250,11 +1291,26 @@ export default function Notification(props) {
 		}
 		return false;
 	};
+
+	const checkPerformanceGoalNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (itemArray[0] && itemArray[0] === 'performance-goal') {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+
 	const checkPerformNotification = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
 			let flag = false;
-			if (notification.url && notification.url.includes('perform')) {
+			if (itemArray[0] && itemArray[0] === 'perform') {
 				flag = true;
 			} else {
 				flag = false;
@@ -1589,6 +1645,17 @@ export default function Notification(props) {
 									</Button>
 								</Box>
 							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					) : checkPerformanceGoalNotification(item) ? (
+						<ListItemText onClick={(e) => handlePerformanceGoalNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
 							<Typography variant='h6' id={`created-on-${item.id}`}>
 								{getTime(item.updatedOn)}
 							</Typography>

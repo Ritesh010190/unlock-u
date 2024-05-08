@@ -36,7 +36,7 @@ export const createPIPPlanAPI = (data) => postRequest(`${PIP_CREATE_PIP_PLAN}`, 
 export const updatePIPPlanAPI = (data) => putRequest(`${PIP_CREATE_PIP_PLAN}`, data);
 export const uploadPIPDocumentAPI = (data, type) => postRequest(`${UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
 export const uploadPIPMultiDocumentAPI = (data, type) =>
-	postRequest(`${MULTI_UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
+	postRequest(`${MULTI_UPLOAD_CONVERSATION_FILES}${type}`, data);
 // export const uploadPIPMultiDocumentAPI = (data, type) =>
 // uploadFile(`${MULTI_UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
 export const getPIPListing = (data) => postRequest(`${PIP_MY_LISTING}`, data);

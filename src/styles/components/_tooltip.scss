@@ -243,6 +243,12 @@ body {
 				margin-left: -6px;
 			}
 		}
+		&.tooltip-layout-auto {
+			.MuiTooltip-tooltip {
+				min-width: auto;
+				max-width: 500px;
+			}
+		}
 	}
 
 	/**tooltip html css start here**/

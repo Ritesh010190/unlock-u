@@ -22,9 +22,13 @@ export const UploadDocuments = (props: any) => {
 		updatePipFormDetails,
 		pipFormDetails,
 		featureListType = 4,
+		moduleDetailId = 0,
 		isFormCleared,
 		setIsFormCleared,
 		pipFormType = '',
+		documentList,
+		uploadDocumentType = '',
+		handleDelete,
 	} = props;
 
 	const { t } = useTranslation();
@@ -59,6 +63,12 @@ export const UploadDocuments = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isFormCleared]);
+	useEffect(() => {
+		if (documentList) {
+			setUploadFileData(documentList);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [documentList]);
 
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
@@ -87,8 +97,15 @@ export const UploadDocuments = (props: any) => {
 			});
 
 			setLoader(true);
+			let urlParams = `?type=${featureListType}`;
+			if (moduleDetailId) {
+				urlParams += `&moduleDetailId=${moduleDetailId}`;
+			}
+			if (pipFormDetails?.performanceGoalsList?.performanceGoalCycleEmployeeId) {
+				urlParams += `&documentLinkId=${pipFormDetails?.performanceGoalsList?.performanceGoalCycleEmployeeId}`;
+			}
 			// const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
-			const response: any = await dispatch(uploadPIPMultiDocument(formData, featureListType));
+			const response: any = await dispatch(uploadPIPMultiDocument(formData, urlParams));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = response?.data || {};
 				// const s3Url = response?.data?.entity || '';
@@ -108,6 +125,9 @@ export const UploadDocuments = (props: any) => {
 				setLoader(false);
 				setUploadFileData(uploadedFiles);
 				updatePipFormDetails('documents', uploadedFiles);
+				if (handleDelete) {
+					handleDelete();
+				}
 				// const responseAPI = response.data.messageList;
 				// const keys = Object.keys(responseAPI);
 				// const messages = keys.map((item) => responseAPI[item]);
@@ -193,6 +213,9 @@ export const UploadDocuments = (props: any) => {
 					);
 					setUploadFileData(updatedUploadFileData);
 					updatePipFormDetails('documents', updatedUploadFileData);
+					if (handleDelete) {
+						handleDelete();
+					}
 					setLoader(false);
 				} else {
 					const responseAPI = response?.data?.messageList || response?.data?.errors?.UploadFiles || {};
@@ -275,12 +298,21 @@ export const UploadDocuments = (props: any) => {
 	return (
 		<>
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={true} />
-			<Box className='upload-documents pip-attachments-box'>
+			<Box
+				className={`upload-documents ${uploadDocumentType === 'pipFeedbackAttachments' ? 'pip-attachments-box' : ''} ${
+					uploadDocumentType === 'goalscategoryattachments' ? 'goals-attachments-box' : ''
+				}`}
+			>
 				<Box className='upload-documents-field'>
-					<FormLabel id='upload-document' component='legend' className='form-label'>
-						<DownloadIcon />
-						{t('uploadDocuments')}
-					</FormLabel>
+					{uploadDocumentType === 'goalscategoryattachments' ? (
+						<></>
+					) : (
+						<FormLabel id='upload-document' component='legend' className='form-label'>
+							<DownloadIcon />
+							{t('uploadDocuments')}
+						</FormLabel>
+					)}
+
 					<div onDrop={handleDrop} onDragOver={handleDragOver}>
 						<Box
 							className='upload-file'
@@ -302,13 +334,10 @@ export const UploadDocuments = (props: any) => {
 						</Box>
 					</div>
 					<Box className='file-des'>
-						<Typography variant='h6'>
-							Only .doc, .txt, .xls, .csv, .ppt, .pdf, .msg, .zip, .tar, .rar, .vtt, .mp4, image (jpeg, png, any other)
-							files are allowed. Individual file upload size limit is 30 MB max
-						</Typography>
+						<Typography variant='h6'>{t('attachmentNotes')}</Typography>
 					</Box>
 				</Box>
-				<Box className='pip-attachments-list'>
+				<Box className='upload-attachments-list'>
 					<List>
 						{uploadFileData && uploadFileData?.length ? (
 							uploadFileData?.map((file: any, index: number) => {
@@ -317,16 +346,21 @@ export const UploadDocuments = (props: any) => {
 										<span className='count'>{index + 1}</span>
 										<Box className='file-name'>
 											<Typography>{file?.uploadFileName}</Typography>
+											{file?.createdBy && (
+												<Box className='uploded-by'>
+													<Typography>{`By: ${file?.createdBy}`}</Typography>
+												</Box>
+											)}
 											<Box className='attachment-action'>
 												<OKRButton
 													icon={<DownloadIcon />}
-													title={t('Download')}
+													title={t('download')}
 													handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
 													className='btn'
 												/>
 												<OKRButton
 													icon={<DeleteIcon />}
-													title={t('Delete')}
+													title={t('delete')}
 													handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
 													className='btn'
 												/>

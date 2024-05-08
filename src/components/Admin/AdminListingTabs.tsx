@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import {
 	Box,
@@ -32,6 +32,7 @@ import {
 	supportModulePerformDevelopment,
 	supportModuleAlignOkr,
 	supportModuleAlignGoals,
+	supportModuleLetterGeneration,
 } from './AdminConstant';
 import { PopperMenu } from './CommonComponent/PopperMenu';
 import {
@@ -47,6 +48,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 import { checkSupportPermissionType } from '../../config/utils';
 import { GoalCycleIcon } from '../../config/svg/MyGoalSvg';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -93,6 +95,13 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<any>({ show: false, type: null });
 	const dispatch = useDispatch();
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '');
+	const [isLgAllowed, setIsLgAllowed] = useState<boolean>(false);
+
+	useEffect(() => {
+		setIsLgAllowed(JSON.parse(getLocalStorageItem('userDetail') || '').isLGAllowed);
+	}, []);
+
 	const handleClick = (event: any, tabId: any) => {
 		event.stopPropagation();
 		setOpen({ show: true, type: tabId });
@@ -379,21 +388,24 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('recognition')} />
 											</ListItem>
-
-											{/* <ListItem
-												className={currentSettingTab === 'lettergen' ? 'active' : ''}
-												id='lettergen-link'
-												onClick={(e) => {
-													dispatch(currentSettingTabs('lettergen'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<LetterIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('letterGenTitle')} />
-											</ListItem> */}
+											{(checkSupportPermissionType(supportModuleLetterGeneration) && userDetail.roleId && userDetail.roleId === 1) ? (
+												<ListItem
+													className={currentSettingTab === 'lettergen' ? 'active' : ''}
+													id='lettergen-link'
+													onClick={(e) => {
+														dispatch(currentSettingTabs('lettergen'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<LetterIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('letterGenTitle')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
 										</List>
 									</Box>
 								</ClickAwayListener>

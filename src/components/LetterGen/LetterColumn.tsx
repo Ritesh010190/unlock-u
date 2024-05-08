@@ -1,17 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { getTemplateList, getTemplateColumnListByTemplateId, addColumnInTemplate, addNewTemplate } from '../../action/common';
+import { getTemplateList, getTemplateColumnListByTemplateId, addColumnInTemplate, addNewTemplate } from '../../action/letterGeneration';
 import { DefaultOrigin } from '../../config/constant';
 import { Enums } from '../../config/enums';
 
-import { Box, Drawer, Button, FormControl, Select, MenuItem, Grid, Typography, List, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Divider, TextField, FormLabel, Chip, Link, Popper, Table, TableCell, FormControlLabel, TableRow, TableBody, Checkbox, TableContainer, TableHead } from '@material-ui/core';
+import { Box, Drawer, Button, Select, MenuItem, Typography, TextField, FormLabel, Table, TableCell, TableRow, TableBody, TableContainer, TableHead } from '@material-ui/core';
 
 import { AddIconSvg, DummyIcon } from '../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { AssessedIcon, DownloadIcon, SortingIcon } from '../../config/svg/CommonSvgIcon';
+import { SortingIcon } from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../Common/OKRButton';
 
 import { useTranslation } from 'react-i18next';
+import LinearLoader from '../Common/Loader';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 type Anchor = 'right';
 
@@ -26,6 +28,7 @@ export default function LetterColumn() {
     interface RowData {
         templateId: string;
         templateColumnName: string;
+        placeHolder: string;
     }
 
     const { t } = useTranslation();
@@ -33,6 +36,7 @@ export default function LetterColumn() {
     const dispatch = useDispatch();
 
     const [openFilter, setOpenFilter] = React.useState(null);
+    const [loader, setLoader] = useState<boolean>(false);
 
     const open = Boolean(openFilter);
     const id = open ? 'simple-popper' : undefined;
@@ -54,13 +58,15 @@ export default function LetterColumn() {
         };
 
     const [showTemplate, isShowTemplate] = useState<boolean>(false);
-    const [templates, setTemplates] = useState<{ id: string, name: string }[]>([]);
+    const [templates, setTemplates] = useState<{ id: string, name: string, placeHolder: string }[]>([]);
     const [rows, setRows] = useState<RowData[]>([]);
     const [newTemplate, setNewTemplate] = useState<any>(0);
     const [newColumn, setNewColumn] = useState<any>('');
+    const [isSystemUser, setIsSystemUser] = useState<boolean>(false);
 
     useEffect(() => {
         addTemplatesInList();
+        setIsSystemUser(JSON.parse(getLocalStorageItem('userDetail') || '').isSystemUser);
     }, [dispatch]);
 
     useEffect(() => {
@@ -72,8 +78,9 @@ export default function LetterColumn() {
         }
     }, [newTemplate, templates, dispatch]);
 
-    const placeTemplateColumnList = async (template: { id: string; name: string; }) => {
+    const placeTemplateColumnList = async (template: { id: string; name: string; placeHolder: string; }) => {
         try {
+            setLoader(true);
             let responseTemplateColumnList: any = {};
             let data = {
                 templateId: template.id,
@@ -81,7 +88,13 @@ export default function LetterColumn() {
             };
             responseTemplateColumnList = await dispatch(getTemplateColumnListByTemplateId(data));
             if (responseTemplateColumnList.status === Enums.STATUS_SUCCESS) {
-                setRows(responseTemplateColumnList.data);
+                const matchedTemplate = responseTemplateColumnList.data.entityList.find((item: any) => item.templateId === template.id);
+                if (matchedTemplate) {
+                    setRows(responseTemplateColumnList.data.entityList);
+                } else {
+                    setRows([]);
+                }
+                setLoader(false);
             }
         } catch (error) {
             console.error('Failed to fetch data for template ID:', error);
@@ -89,6 +102,7 @@ export default function LetterColumn() {
     };
 
     const addTemplatesInList = async () => {
+        setLoader(true);
         let response: any = {};
         try {
             let data = {
@@ -96,11 +110,12 @@ export default function LetterColumn() {
             };
             response = await dispatch(getTemplateList(data));
             if (response.status === Enums.STATUS_SUCCESS) {
-                const loadedTemplates = response.data.map((element: any) => ({
+                const loadedTemplates = response.data.entityList.map((element: any) => ({
                     id: element.templateId,
                     name: element.templateName
                 }));
                 setTemplates(prevTemplates => [...prevTemplates, ...loadedTemplates]);
+                setLoader(false);
             }
         } catch (error) {
             console.error('An error occurred:', error);
@@ -115,27 +130,26 @@ export default function LetterColumn() {
 
     const handleAddTemplateOrColumn = async () => {
         try {
+            setLoader(true);
             if (showTemplate && newTemplate.trim() !== "") {
                 let response: any = {};
                 const data = { templateName: newTemplate };
-                console.log("API is pending")
-                // response = await dispatch(addNewTemplate(data));
                 if (response.status === Enums.STATUS_SUCCESS) {
-                    console.log("New template added successfully");
                     addTemplatesInList();
+                    setLoader(false);
                 }
             } else if (newTemplate !== '0' && newTemplate !== '' && newColumn.trim() !== '') {
                 let response: any = {};
-                const data = { templateId: newTemplate, templateColumnName: newColumn }
+                const data = { templateId: newTemplate, templateColumnName: newColumn, placeHolder: newColumn }
                 response = await dispatch(addColumnInTemplate(data));
                 if (response.status === Enums.STATUS_SUCCESS) {
-                    placeTemplateColumnList({ id: newTemplate, name: templates.find(template => template.id === newTemplate)?.name || '' });
+                    placeTemplateColumnList({ id: newTemplate, name: templates.find(template => template.id === newTemplate)?.name || '', placeHolder: templates.find(template => template.id === newTemplate)?.name || '' });
+                    setLoader(false);
                 }
             }
         } catch (error) {
             console.error('Error in handleAddTemplate:', error);
         } finally {
-            // setShowTemplate(false);
             setNewTemplate('0');
             setNewColumn('');
         }
@@ -146,164 +160,172 @@ export default function LetterColumn() {
     };
 
     return (
-        <Box>
-            {(['right'] as const).map((anchor) => (
-                <React.Fragment key={anchor}>
-                    <Button
-                        className={open ? 'btn-circle-white active' : 'btn-circle-white'}
-                        color='primary'
-                        onClick={toggleDrawer(anchor, true)}
-                        id={'quick-link-add'}
-                    >
-                        <DummyIcon />
-                    </Button>
-                    <Drawer
-                        anchor={anchor}
-                        open={state[anchor]}
-                        onClose={toggleDrawer(anchor, false)}
-                        className='main-drawer-panel main-drawer-titlepanel letter-drawer'
-                    >
-                        <Button className='drawer-close-btn' id='drawer-close-btn' onClick={toggleDrawer(anchor, false)}>
-                            <RightArrowIcon />
-                        </Button>
-                        <Box className='drawer-area'>
-                            <Box className='drawer-head'>
-                                <Box className='drawer-head-left'>
-                                    <Typography variant='h3'>{t('addTemplate')}</Typography>
-                                </Box>
-                            </Box>
-                            <Box className='drawer-content'>
-                                <Box className='drawer-inner-content'>
-                                    <Box className='okr-drawer-form-area drawer-content-panel letter-column-content'>
+        <>
 
-                                        <form className='drawer-form-fields' noValidate autoComplete='off'>
-                                            <Box className='drawer-input-field select-template-content'>
-
-                                                {!showTemplate &&
-                                                    <Box className='select-template-field'>
-                                                        <Box className='helperText-bottom'>
-                                                            <FormLabel>
-                                                                Select Template <sup> *</sup>
-                                                            </FormLabel>
-
-                                                            <Select
-                                                                className='select_field'
-                                                                style={{ width: '100%' }}
-                                                                value={newTemplate}
-                                                                onChange={(e) => setNewTemplate(e.target.value)}
-                                                            >
-                                                                <MenuItem disabled value="0">
-                                                                    Select Template
-                                                                </MenuItem>
-                                                                {templates.map((template) => (
-                                                                    <MenuItem key={template.id} value={template.id}>
-                                                                        {template.name}
-                                                                    </MenuItem>
-                                                                ))}
-                                                            </Select>
-                                                        </Box>
-                                                    </Box>
-                                                }
-
-                                                {showTemplate &&
-                                                    <Box className='new-template-field'>
-                                                        <Box className='helperText-bottom'>
-                                                            <FormLabel>
-                                                                New Template <sup> *</sup>
-                                                            </FormLabel>
-                                                            <TextField
-                                                                style={{ width: '100%' }}
-                                                                className='feedback-message helperText-bottom'
-                                                                value={newTemplate}
-                                                                onChange={handleNewTemplateChange}
-                                                            />
-                                                        </Box>
-                                                    </Box>
-                                                }
-
-                                                <OKRButton
-                                                    icon={<AddIconSvg />}
-                                                    title={t('addTemplate')}
-                                                    className='add-btn2'
-                                                    handleClick={() => showAddTemplate()}
-                                                />
-                                            </Box>
-
-                                            <Box className='drawer-input-field'>
-                                                <Box className='helperText-bottom'>
-                                                    <FormLabel>
-                                                        New Column <sup> *</sup>
-                                                    </FormLabel>
-                                                    <TextField
-                                                        value={newColumn}
-                                                        onChange={(e) => setNewColumn(e.target.value)}
-                                                        style={{ width: '100%' }}
-                                                        className='feedback-message helperText-bottom' />
-                                                </Box>
-                                            </Box>
-                                        </form>
-
-                                        {rows && <Box className='drawer-blue-bg-full'>
-                                            <TableContainer className='team-assessment-listing my-team-assessment-listing letter-column-listing'>
-                                                <Table>
-                                                    <TableHead>
-                                                        <TableRow>
-                                                            <TableCell>
-                                                                <Box className='cell-wrap'>
-                                                                    <Typography
-                                                                        variant='body2'
-                                                                        id={'sort-name'}
-                                                                        className='sort-title'
-                                                                    >
-                                                                        <span className='sortable-label'>
-                                                                            <span className='txt-wrap'>{t('existColumn')}</span> <SortingIcon />
-                                                                        </span>
-                                                                    </Typography>
-                                                                </Box>
-                                                            </TableCell>
-                                                        </TableRow>
-                                                    </TableHead>
-                                                    <TableBody>
-                                                        {rows.map((row, index) => (
-                                                            <TableRow key={index} className='team-assessment-row'>
-                                                                <TableCell><Box className='cell-wrap'>{row.templateColumnName}</Box></TableCell>
-                                                            </TableRow>
-                                                        ))}
-                                                    </TableBody>
-                                                </Table>
-                                            </TableContainer>
-                                        </Box>}
-
+            {loader && (
+                <Box className='loader-wrap'>
+                    <LinearLoader data={true} />
+                </Box>
+            )}
+            <Box>
+                {(['right'] as const).map((anchor) => (
+                    <React.Fragment key={anchor}>
+                        {isSystemUser && (<Button
+                            className={open ? 'btn-circle-white active' : 'btn-circle-white'}
+                            color='primary'
+                            onClick={toggleDrawer(anchor, true)}
+                            id={'quick-link-add'}
+                        >
+                            <DummyIcon />
+                        </Button>)}
+                        <Drawer
+                            anchor={anchor}
+                            open={state[anchor]}
+                            onClose={toggleDrawer(anchor, false)}
+                            className='main-drawer-panel main-drawer-titlepanel letter-drawer'
+                        >
+                            <Button className='drawer-close-btn' id='drawer-close-btn' onClick={toggleDrawer(anchor, false)}>
+                                <RightArrowIcon />
+                            </Button>
+                            <Box className='drawer-area'>
+                                <Box className='drawer-head'>
+                                    <Box className='drawer-head-left'>
+                                        <Typography variant='h3'>{t('addTemplate')}</Typography>
                                     </Box>
                                 </Box>
-                            </Box>
+                                <Box className='drawer-content'>
+                                    <Box className='drawer-inner-content'>
+                                        <Box className='okr-drawer-form-area drawer-content-panel letter-column-content'>
 
-                            <Box className='drawer-footer-actions'>
-                                <Box>
-                                    <Button
-                                        className='cancel-btn btn-link'
-                                        id='profile-cancel-btn'
-                                        color='primary'
-                                        onClick={toggleDrawer(anchor, false)}
-                                    >
-                                        {t('cancelBtn')}
-                                    </Button>
+                                            <form className='drawer-form-fields' noValidate autoComplete='off'>
+                                                <Box className='drawer-input-field select-template-content'>
+
+                                                    {!showTemplate &&
+                                                        <Box className='select-template-field'>
+                                                            <Box className='helperText-bottom'>
+                                                                <FormLabel>
+                                                                    Select Template <sup> *</sup>
+                                                                </FormLabel>
+
+                                                                <Select
+                                                                    className='select_field'
+                                                                    style={{ width: '100%' }}
+                                                                    value={newTemplate}
+                                                                    onChange={(e) => setNewTemplate(e.target.value)}
+                                                                >
+                                                                    <MenuItem disabled value="0">
+                                                                        Select Template
+                                                                    </MenuItem>
+                                                                    {templates.map((template) => (
+                                                                        <MenuItem key={template.id} value={template.id}>
+                                                                            {template.name}
+                                                                        </MenuItem>
+                                                                    ))}
+                                                                </Select>
+                                                            </Box>
+                                                        </Box>
+                                                    }
+
+                                                    {showTemplate &&
+                                                        <Box className='new-template-field'>
+                                                            <Box className='helperText-bottom'>
+                                                                <FormLabel>
+                                                                    New Template <sup> *</sup>
+                                                                </FormLabel>
+                                                                <TextField
+                                                                    style={{ width: '100%' }}
+                                                                    className='feedback-message helperText-bottom'
+                                                                    value={newTemplate}
+                                                                    onChange={handleNewTemplateChange}
+                                                                />
+                                                            </Box>
+                                                        </Box>
+                                                    }
+
+                                                    <OKRButton
+                                                        icon={<AddIconSvg />}
+                                                        title={t('addTemplate')}
+                                                        className='add-btn2'
+                                                        handleClick={() => showAddTemplate()}
+                                                    />
+                                                </Box>
+
+                                                <Box className='drawer-input-field'>
+                                                    <Box className='helperText-bottom'>
+                                                        <FormLabel>
+                                                            New Column <sup> *</sup>
+                                                        </FormLabel>
+                                                        <TextField
+                                                            value={newColumn}
+                                                            onChange={(e) => setNewColumn(e.target.value)}
+                                                            style={{ width: '100%' }}
+                                                            className='feedback-message helperText-bottom' />
+                                                    </Box>
+                                                </Box>
+                                            </form>
+
+                                            {rows && <Box className='drawer-blue-bg-full'>
+                                                <TableContainer className='team-assessment-listing my-team-assessment-listing letter-column-listing'>
+                                                    <Table>
+                                                        <TableHead>
+                                                            <TableRow>
+                                                                <TableCell>
+                                                                    <Box className='cell-wrap'>
+                                                                        <Typography
+                                                                            variant='body2'
+                                                                            id={'sort-name'}
+                                                                            className='sort-title'
+                                                                        >
+                                                                            <span className='sortable-label'>
+                                                                                <span className='txt-wrap'>{t('existColumn')}</span> <SortingIcon />
+                                                                            </span>
+                                                                        </Typography>
+                                                                    </Box>
+                                                                </TableCell>
+                                                            </TableRow>
+                                                        </TableHead>
+                                                        <TableBody>
+                                                            {rows.map((row, index) => (
+                                                                <TableRow key={index} className='team-assessment-row'>
+                                                                    <TableCell><Box className='cell-wrap'>{row.templateColumnName}</Box></TableCell>
+                                                                </TableRow>
+                                                            ))}
+                                                        </TableBody>
+                                                    </Table>
+                                                </TableContainer>
+                                            </Box>}
+
+                                        </Box>
+                                    </Box>
                                 </Box>
-                                {((newTemplate !== '0' && newTemplate !== '' && newColumn !== '') || (showTemplate && newTemplate.trim() !== '')) && (<Box>
-                                    <Button
-                                        className='submitBtn btn-primary'
-                                        id='profile-submit-btn'
-                                        color='primary'
-                                        onClick={handleAddTemplateOrColumn}
-                                    >
-                                        {t('Add')}
-                                    </Button>
-                                </Box>)}
+
+                                <Box className='drawer-footer-actions'>
+                                    <Box>
+                                        <Button
+                                            className='cancel-btn btn-link'
+                                            id='profile-cancel-btn'
+                                            color='primary'
+                                            onClick={toggleDrawer(anchor, false)}
+                                        >
+                                            {t('cancelBtn')}
+                                        </Button>
+                                    </Box>
+                                    {((newTemplate !== '0' && newTemplate !== '' && newColumn !== '') || (showTemplate && newTemplate.trim() !== '')) && (<Box>
+                                        <Button
+                                            className='submitBtn btn-primary'
+                                            id='profile-submit-btn'
+                                            color='primary'
+                                            onClick={handleAddTemplateOrColumn}
+                                        >
+                                            {t('Add')}
+                                        </Button>
+                                    </Box>)}
+                                </Box>
                             </Box>
-                        </Box>
-                    </Drawer>
-                </React.Fragment>
-            ))}
-        </Box>
+                        </Drawer>
+                    </React.Fragment>
+                ))}
+            </Box>
+        </>
     );
 }

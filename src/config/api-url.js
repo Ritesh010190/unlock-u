@@ -514,7 +514,6 @@ export const DOWNLOAD_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrRepor
 export const REPUBLISH_LIST = `${OkrManagement}/DefaultOkr/RePublishOkr`;
 export const VALIDATE_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkValidate`;
 export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkUpload`;
-
 /**
  * User Assessment Form API endpoints
  */
@@ -526,18 +525,24 @@ export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/S
 /*
  * User Letter Gen API Endpoints
  */
+
+export const LG_CREATE_PERMISSION = `${UserManagement}/LG/LgCreatePermission`;
+export const LG_REMOVE_PERMISSION = `${UserManagement}/LG/LgRemovePermission`;
+export const LG_PERMISSION_SETTINGS = `${UserManagement}/LG/LgPermissionSettings`;
 export const GET_TEMPLATE_LIST = `${TemplateController}/TemplateController/GetTemplateList`;
-//TEMPLATE spelling is wrong in api
-export const GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GetTemplateColumnListByTemplateId`;
 export const ADD_COLUMN_IN_TEMPLATE = `${TemplateController}/TemplateController/AddTemplateColumn`;
-export const ADD_NEW_TEMPLATE = `${TemplateController}/TemplateController/ADD_NEW_TEMPLATE`;
+export const GET_TEMPLATE_COLUMN_LIST_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GetTemplateColumnListByTemplateId`;
 export const GENERATE_SAMPLE_TEMPLATE_BY_TEMPLATE_ID = `${TemplateController}/TemplateController/GenerateSampleTemplateByTemplateId`;
+export const ADD_NEW_TEMPLATE = `${TemplateController}/TemplateController/ADD_NEW_TEMPLATE`;
 export const UPLOAD_TEMPLATE_DATA = `${TemplateController}/TemplateController/UploadTemplateData`;
-export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenerateLetter`;
-export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewLetter`;
 export const GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS = `${TemplateController}/TemplateController/GetUploadedLetterInformationByParameters`;
 export const DELETE_LETTER_INFORMATION = `${TemplateController}/TemplateController/DeleteLetterInformation`;
 export const SEND_LETTER_EMAIL = `${TemplateController}/TemplateController/SendLetterEmail`;
+export const GENERATE_LETTER = `${TemplateController}/TemplateController/GenerateLetter`;
+export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewLetter`;
+export const VALIDATE_LETTER = `${TemplateController}/TemplateController/validateLetter`;
+export const SCHEDULE_LETTER_EMAIL = `${TemplateController}/TemplateController/ScheduleLetterEmail`;
+export const DOWNLOAD_ZIP = `${TemplateController}/TemplateController/DownloadZip`;
 
 /*
  * User Snapshot API Endpoints
@@ -605,4 +610,16 @@ export const FEEDBACK_ONETOONE_SETTINGS = `${FEEDBACK_BASE_URL}/OneToOneSetting`
 export const PERFORMACE_GOAL_FORM = `${UserManagement}/PerformanceGoalForm`;
 export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/ResponseType`;
 export const GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormReport `;
+export const PERFORMANCE_GOAL_FORM_DELETE_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormDeleteReport`;
 
+// Performance category and goals list API endpoints
+export const PERFORMANCE_GOAL_LIST = `${UserManagement}/PerformanceGoalSet/GetGoalSetListing`;
+export const GOAL_CYCLE_SELECTOR = `${UserManagement}/PerformanceGoalCycle/Cycle`;
+export const PERFORMANCE_GOAL_SAVE = `${UserManagement}/PerformanceGoalSet`;
+export const PERFORMANCE_GOAL_DOCUMENT = `${UserManagement}/User/Documents`;
+export const SAVE_GOAL_COMMENT = `${okrConversation}/Recognition/PerformanceGoalComments`;
+export const LIKE_CONVERSATION_GOAL = `${okrConversation}/conversation/PerformanceGoalLike`;
+export const GET_CONVERSATION_GOAL = `${okrConversation}/recognition/Comments`;
+
+// Performance Team details API endpoints
+export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;

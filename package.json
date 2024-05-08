@@ -1,6 +1,6 @@
 {
 	"name": "okr-portal",
-	"version": "3.27.0",
+	"version": "3.27.1",
 	"private": true,
 	"devDependencies": {
 		"@azure/msal-browser": "^2.14.2",
@@ -13,6 +13,7 @@
 		"@types/react-avatar-editor": "^10.3.6",
 		"@types/react-router-dom": "^5.1.7",
 		"@types/react-slick": "^0.23.5",
+		"@types/uuid": "^9.0.8",
 		"enzyme": "^3.11.0",
 		"enzyme-adapter-react-16": "^1.15.2",
 		"eslint": "^6.8.0",
@@ -189,5 +190,5 @@
 		"not dead",
 		"not ie <= 11",
 		"not op_mini all"
-	] 
+	]
 }
