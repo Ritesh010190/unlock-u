@@ -78,6 +78,20 @@
 								margin-top: 28px;
 								.MuiFormControlLabel-root {
 									margin-left: 0;
+									margin-right: 5px;
+								}
+								.info-icon-btn {
+									padding: 0;
+									svg {
+										width: 14px;
+										height: 14px;
+										path {
+											fill: $color-primary1;
+										}
+									}
+									.MuiTouchRipple-root {
+										display: none;
+									}
 								}
 							}
 						}
@@ -85,5 +99,33 @@
 				}
 			}
 		}
+	}
+}
+.extend-feedback-info-tooltip {
+	margin: 0;
+	&:before {
+		left: 50%;
+		right: auto;
+		top: -6px;
+		margin-left: -6px;
+		border-left: 7px solid transparent;
+		border-right: 7px solid transparent;
+		border-bottom: 7px solid $color-white;
+	}
+	&[x-placement~='top'] {
+		margin-top: 0px;
+		margin-bottom: 10px;
+		&::before {
+			bottom: -6px;
+			top: auto;
+			@include transform(rotate(180deg));
+		}
+	}
+	.textarea-expand {
+		padding-right: 0;
+		min-width: 140px;
+		width: 140px;
+		height: 40px;
+		resize: none;
 	}
 }
