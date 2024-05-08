@@ -167,7 +167,7 @@ export const FeedbackBlock = (props: any) => {
 																										<></>
 																									)}
 																								</span>
-																								<span>{extendedDate?.performanceImprovementPlanReasonName}</span>
+																								<span>{extendedDate?.feedbackReasonName}</span>
 																							</ListItem>
 																						</>
 																					))}

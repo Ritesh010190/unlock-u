@@ -414,6 +414,7 @@ export const ViewFeedback = (props: any) => {
 																		<></>
 																	)}
 																</span>
+																<span>{item.feedbackReasonName}</span>
 															</ListItem>
 														</>
 													);
