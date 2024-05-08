@@ -273,3 +273,49 @@ $color_1: #416390;
 	opacity: 0.5;
 	pointer-events: none;
 }
+
+
+.lg-okr-filter {
+	margin-right: 10px;
+}
+.lg-area-cal {
+	display: none;
+	margin-right: 10px;
+	.range-selector-calender {
+		.form-control {
+		width: 207px;
+    cursor: pointer;
+    height: 32px;
+    padding: 0 7px 0 30px;
+    font-size: 14px;
+    transition: 0.25s;
+    -webkit-transition: 0.25s;
+    -moz-transition: 0.25s;
+    -o-transition: 0.25s;
+    border: 1.4px solid #cee3ff;
+    border-radius: 30px;
+    background-color: #deecfe;
+    background-image: url(/static/media/calendar-small-black.5249058a.svg);
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 13px;
+	}
+}
+}	
+
+.lg-listing table {
+	.cell-wrap {
+		.user-info {
+			.user-info-details {
+				.MuiTypography-root {
+					max-width: 180px;
+				}
+			}
+		}
+	}
+}  
+
+.lg-listing table .MuiTableCell-root:first-child {
+	width: 180px;
+	min-width: 180px;
+}

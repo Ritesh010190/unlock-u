@@ -514,7 +514,6 @@ export const DOWNLOAD_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrRepor
 export const REPUBLISH_LIST = `${OkrManagement}/DefaultOkr/RePublishOkr`;
 export const VALIDATE_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkValidate`;
 export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkUpload`;
-
 /**
  * User Assessment Form API endpoints
  */
@@ -544,7 +543,6 @@ export const PREVIEW_LETTER = `${TemplateController}/TemplateController/PreviewL
 export const VALIDATE_LETTER = `${TemplateController}/TemplateController/validateLetter`;
 export const SCHEDULE_LETTER_EMAIL = `${TemplateController}/TemplateController/ScheduleLetterEmail`;
 export const DOWNLOAD_ZIP = `${TemplateController}/TemplateController/DownloadZip`;
-
 
 /*
  * User Snapshot API Endpoints
@@ -612,6 +610,7 @@ export const FEEDBACK_ONETOONE_SETTINGS = `${FEEDBACK_BASE_URL}/OneToOneSetting`
 export const PERFORMACE_GOAL_FORM = `${UserManagement}/PerformanceGoalForm`;
 export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/ResponseType`;
 export const GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormReport `;
+export const PERFORMANCE_GOAL_FORM_DELETE_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormDeleteReport`;
 
 // Performance category and goals list API endpoints
 export const PERFORMANCE_GOAL_LIST = `${UserManagement}/PerformanceGoalSet/GetGoalSetListing`;
@@ -621,9 +620,6 @@ export const PERFORMANCE_GOAL_DOCUMENT = `${UserManagement}/User/Documents`;
 export const SAVE_GOAL_COMMENT = `${okrConversation}/Recognition/PerformanceGoalComments`;
 export const LIKE_CONVERSATION_GOAL = `${okrConversation}/conversation/PerformanceGoalLike`;
 export const GET_CONVERSATION_GOAL = `${okrConversation}/recognition/Comments`;
-
-
-
 
 // Performance Team details API endpoints
 export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;

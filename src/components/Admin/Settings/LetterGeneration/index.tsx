@@ -139,7 +139,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
         try {
             setLoader(true);
             const requestPayload = {
-                settingType: 0,
+                settingType: 1,
                 employeeIds: selectedUser && selectedUser.length ? selectedUser.map((user: any) => user.employeeId) : [initialLGSettings?.employeeId]                
             };
             const response: any = await dispatch(createUpdateAdminLGSettings(requestPayload));
@@ -270,7 +270,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                 </Typography>
                             </Box>
                         </Box>
-                        <Box className='so-setting-switch'>
+                        {/* <Box className='so-setting-switch'>
                             <FormControlLabel
                                 control={
                                     <Switch
@@ -283,8 +283,8 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                 labelPlacement='end'
                                 className='toggle-label'
                             />
-                        </Box>
-                        <Box className='so-setting-card-row'>
+                        </Box> */}
+                        <Box className='so-setting-card-row' mt={2}>
                             <Box className='so-setting-card-col'>
                                 <Typography variant='h5' className='font-weight-normal'>
                                     {t('visibiltyLGSettingLabel')}
@@ -305,7 +305,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                                         isOnHoverVisible={false}
                                         isUserAvatarClick={true}
                                         handleUserAvatarClick={handleUserAvatarClick}
-                                        isDisabled={!initialLGSettings?.isLGfeature}
+                                        //isDisabled={!initialLGSettings?.isLGfeature}
                                     />
                                 ) : (
                                     <></>
@@ -357,7 +357,7 @@ export const LetterGeneration: FC<any> = (props: any) => {
                         <Box className='so-setting-card-actions'>
                             <Box className='so-setting-card-actions-left'></Box>
                             <Box className='so-setting-card-actions-right'>
-                                <OKRButton className='btn-link' text={t('resetLabel')} handleClick={handleResetLGSettingsForUser} />
+                                {/* <OKRButton className='btn-link' text={t('resetLabel')} handleClick={handleResetLGSettingsForUser} /> */}
                                 <OKRButton className='btn-primary' text={t('saveBtn')} handleClick={handleSaveLGSettingsForUser} />
                             </Box>
                         </Box>
