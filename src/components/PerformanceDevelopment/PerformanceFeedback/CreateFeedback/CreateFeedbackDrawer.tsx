@@ -41,6 +41,7 @@ import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { globalSearchAPIWithTeam } from '../../../../action/search';
 import { OKRButton } from '../../../Common/OKRButton';
+import { HeaderTooltip } from '../../../Reports/HeaderTooltip';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -520,7 +521,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 													<Box className='extend-edit-date'>
 														<FormControlLabel
 															control={<Switch name='feedbackTypeStatus' checked={extendDateToggle} />}
-															label={'Extend End Date'}
+															label={t('extendEndDate')}
 															checked={extendDateToggle}
 															onChange={(e: any) => {
 																setExtendDateToggle(e.target.checked);
@@ -543,6 +544,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																});
 																setSelectedEndDate(endDateValue);
 															}}
+														/>
+														<HeaderTooltip
+															infoTooltipClass='extend-feedback-info-tooltip'
+															tooltipText={t('extendEndDateInfoText')}
+															tooltipPlacement='top'
 														/>
 													</Box>
 												)}
