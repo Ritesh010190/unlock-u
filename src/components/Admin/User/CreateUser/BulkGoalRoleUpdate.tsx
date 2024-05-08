@@ -53,7 +53,7 @@ export const BulkGoalRoleUpdate: React.FC<any> = (props) => {
 						fileName: file.fileName,
 						fileUploaded: true,
 					});
-					showApiMsgs(t('bulkEmailsSuccess'), 'success');
+					showApiMsgs(t('bulkGoalFormUploadSuccess'), 'success');
 					return response.data;
 				} else if (response.data.status === 400) {
 					if (response.data.entity && response.data.entity.bulkErrors.length > 0) {

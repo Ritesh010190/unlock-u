@@ -47,6 +47,7 @@ import {
 	savePerformanceGoalUserAPI,
 	getPerformanceGoalAttachmentAPI,
 	getPerformanceGoalTeamDetailsAPI,
+	performanceGoalFormDeleteReportAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -484,6 +485,12 @@ export const getPerformanceGoalResponseType = (payload) => {
 export const exportGoalFormListReport = (data) => {
 	return () => {
 		return exportGoalFormAPI(data);
+	};
+};
+
+export const performanceGoalFormDeleteReport = (data) => {
+	return () => {
+		return performanceGoalFormDeleteReportAPI(data);
 	};
 };
 
