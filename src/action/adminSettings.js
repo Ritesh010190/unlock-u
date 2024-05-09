@@ -27,7 +27,27 @@ import {
 	getPerformanceTabCountAPI,
 	updateManageScaleStatusAPI,
 	deleteManageScaleAPI,
-	performPreviewForm
+	performPreviewForm,
+	goalFormListAPI,
+	goalCycleListAPI,
+	goalCycleDetailsAPI,
+	addGoalCycleAPI,
+	updateGoalCycleAPI,
+	deleteGoalCycleAPI,
+	assignUserSearchByNameAPI,
+	validateManualAssignedUserAPI,
+	getPerformanceGoalTabCountAPI,
+	savePerformanceGoalFormAPI,
+	getPerformanceGoalResponseTypeAPI,
+	exportGoalFormAPI,
+	updatePerformanceGoalFormAPI,
+	deleteGoalFormAPI,
+	getPerformanceGoalListAPI,
+	getGoalCycleSelector,
+	savePerformanceGoalUserAPI,
+	getPerformanceGoalAttachmentAPI,
+	getPerformanceGoalTeamDetailsAPI,
+	performanceGoalFormDeleteReportAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -40,6 +60,16 @@ import {
 	QUESTION_TYPE_MASTER_FAILED,
 	MANAGE_SCALE_LIST_SUCCESS,
 	MANAGE_SCALE_LIST_FAILED,
+	HIGHLIGHT_GOAL_FORM_ID,
+	ALIGN_GOAL_PAGINATION_DATA,
+	HIGHLIGHT_GOAL_CYCLE_ID,
+	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	SET_GOAL_CYCLE_FORM,
+	MANAGE_GOAL_TAB_COUNT_SUCCESS,
+	MANAGE_GOAL_TAB_COUNT_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
+	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_DATA,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -47,6 +77,61 @@ export const getPerformanceCycleList = (data) => {
 		return performanceCycleListAPI(data);
 	};
 };
+
+export const getPerformanceGoalList = (data) => {
+	return () => {
+		return getPerformanceGoalListAPI(data);
+	};
+};
+export const getPerformanceGoalDocument = (data) => {
+	return () => {
+		return getPerformanceGoalAttachmentAPI(data);
+	}
+}
+export const getPerformanceGoalTeamDetails = (data) => {
+	return () => {
+		return getPerformanceGoalTeamDetailsAPI(data);
+	};
+}
+export const getGoalCycleSelectorApi = () => {
+	return (dispatch) => {
+		return getGoalCycleSelector()
+			.then((response) => {
+				if (response.status === 200) {
+					response.data.entityList = response.data.entityList.map((data) => {
+						var d1 = new Date();
+						d1.setHours(0, 0, 0, 0);
+						var d2 = new Date(data.reviewDate);
+						d2.setHours(23, 59, 59, 999);
+						if (d2.getTime() < d1.getTime()) {
+							data.isCycleCompleted = true;
+						}
+						return data;
+					});
+					dispatch(getPerfomanceGoalCycleCompleted(response.data?.entityList));
+				} else {
+					dispatch(getPerfomanceGoalCycleFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(getPerfomanceGoalCycleFailed(error));
+			});
+	};
+};
+
+const getPerfomanceGoalCycleCompleted = (payload) => ({
+	type: GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
+	payload,
+});
+const getPerfomanceGoalCycleFailed = (error) => ({
+	type: GET_PERFORMANCE_GOAL_CYCLE_FAILED,
+	payload: error,
+});
+export const setPerformaceGoalCurrentCycle = (payload) => ({
+	type: GET_PERFORMANCE_GOAL_CYCLE_DATA,
+	payload,
+});
+
 export const getPreviewFormData = (data) => {
 	return () => {
 		return performPreviewForm(data);
@@ -174,6 +259,11 @@ export const userDepartmentList = (data) => {
 export const ratingFormList = (data) => {
 	return () => {
 		return ratingFormListAPI(data);
+	};
+};
+export const goalFormList = (data) => {
+	return () => {
+		return goalFormListAPI(data);
 	};
 };
 
@@ -304,3 +394,127 @@ export const deleteManageScale = (payload) => {
 		return deleteManageScaleAPI(payload);
 	};
 };
+export const goalCycleList = (data) => {
+	return () => {
+		return goalCycleListAPI(data);
+	};
+};
+export const goalCycleDetails = (data) => {
+	return () => {
+		return goalCycleDetailsAPI(data);
+	};
+};
+export const addGoalCycle = (data) => {
+	return () => {
+		return addGoalCycleAPI(data);
+	};
+};
+export const updateGoalCycle = (data) => {
+	return () => {
+		return updateGoalCycleAPI(data);
+	};
+};
+export const deleteGoalCycle = (data) => {
+	return () => {
+		return deleteGoalCycleAPI(data);
+	};
+};
+export const assignUserSearchByName = (data) => {
+	return () => {
+		return assignUserSearchByNameAPI(data);
+	};
+};
+export const validateManualAssignedUser = (data) => {
+	return () => {
+		return validateManualAssignedUserAPI(data);
+	};
+};
+
+const getPerformanceGoalTabCountSuccess = (payload) => ({
+	type: MANAGE_GOAL_TAB_COUNT_SUCCESS,
+	payload,
+});
+const getPerformanceGoalTabCountFailed = (error) => ({
+	type: MANAGE_GOAL_TAB_COUNT_FAILED,
+	payload: error,
+});
+export const getPerformanceGoalTabCount = (data) => {
+	return (dispatch) => {
+		return getPerformanceGoalTabCountAPI(data)
+			.then((response) => {
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data;
+					dispatch(getPerformanceGoalTabCountSuccess(entity));
+				} else {
+					dispatch(getPerformanceGoalTabCountFailed({}));
+				}
+			})
+			.catch((error) => {
+				dispatch(getPerformanceGoalTabCountFailed({}));
+			});
+	};
+};
+export const postPerformanceGoalForm = (payload) => {
+	return () => {
+		return savePerformanceGoalFormAPI(payload);
+	};
+};
+export const saveUserGoalApi = (payload) => {
+	return () => {
+		return savePerformanceGoalUserAPI(payload);
+	};
+};
+export const deleteGoalForm = (payload) => {
+	return () => {
+		return deleteGoalFormAPI(payload);
+	};
+};
+
+export const putPerformanceGoalForm = (payload) => {
+	return () => {
+		return updatePerformanceGoalFormAPI(payload);
+	};
+};
+
+export const getPerformanceGoalResponseType = (payload) => {
+	return () => {
+		return getPerformanceGoalResponseTypeAPI(payload);
+	};
+};
+
+export const exportGoalFormListReport = (data) => {
+	return () => {
+		return exportGoalFormAPI(data);
+	};
+};
+
+export const performanceGoalFormDeleteReport = (data) => {
+	return () => {
+		return performanceGoalFormDeleteReportAPI(data);
+	};
+};
+
+export const setHighlightGoalFormId = (payload) => ({
+	type: HIGHLIGHT_GOAL_FORM_ID,
+	payload,
+});
+
+export const setPaginationData = (payload) => ({
+	type: ALIGN_GOAL_PAGINATION_DATA,
+	payload,
+});
+
+export const setHighlightGoalCycleId = (payload) => ({
+	type: HIGHLIGHT_GOAL_CYCLE_ID,
+	payload,
+});
+
+export const setGoalCyclePaginationData = (payload) => ({
+	type: ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	payload,
+});
+
+export const setGoalFormCount = (payload) => ({
+	type: SET_GOAL_CYCLE_FORM,
+	payload,
+});

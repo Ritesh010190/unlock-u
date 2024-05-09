@@ -5,6 +5,7 @@ import {
 	Box,
 	Chip,
 	Link,
+	List,
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
@@ -22,6 +23,7 @@ import {
 	DeleteIcon,
 	EditIcon,
 	ResolveIcon,
+	ExtendTimeframeIcon,
 } from '../../../../config/svg/CommonSvg';
 import { CalendarIcon, PipIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../../../Goals/Cfr/ReadMore';
@@ -32,7 +34,7 @@ import { FeedbackViewTabs } from './FeedbackViewTabs';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../../config/enums';
 import { getFeedbackDetailsForView, reloadDetailsPage } from '../../../../action/performanceImprovementPlan';
-import { getMonthDateYearTime, getUserName } from '../../../../config/utils';
+import { getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
 
@@ -172,15 +174,13 @@ export const ViewFeedback = (props: any) => {
 								handleOneOnOneClick(event, 'ViewPip', feedbackDetails?.nomineeDetails?.employeeId)
 							}
 						/>
-						{!feedbackDetails?.resolvedBy &&
-						feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
+						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.TWO ||
 							feedbackDetails?.feedbackStatusId === Enums.FOUR ||
 							feedbackDetails?.feedbackStatusId === Enums.FIVE) &&
 						feedbackDetails?.timeframeStartDate &&
-						feedbackDetails?.timeframeEndDate &&
-						feedbackDetails?.isFeedbackEditRights ? (
+						feedbackDetails?.timeframeEndDate ? (
 							<>
 								{/* Changed this for Unsave popup */}
 								<Typography variant='body2' onClick={(e: any) => handleResolveClick(e)}>
@@ -198,7 +198,20 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() && feedbackDetails?.isFeedbackEditRights ? (
+						{feedbackDetails?.feedbackStatusId === 2 && (
+							<OKRButton
+								className='btn-link-type1 font-weight-bold'
+								icon={<ExtendTimeframeIcon />}
+								text={
+									feedbackDetails?.feedbackCategoryResponse?.editEndDateType === 1 ? 'Edit End Date' : 'Extend End Date'
+								}
+								handleClick={(event: any) => {
+									handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
+								}}
+								disabled={!feedbackDetails?.isExtensionsAllowed}
+							/>
+						)}
+						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
 							<>
 								{/* Changed this for Unsave popup */}
 								<Typography variant='body2' onClick={(e: any) => handleCreatePIPClick(e, feedbackDetails)}>
@@ -221,7 +234,7 @@ export const ViewFeedback = (props: any) => {
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.THREE ||
 							feedbackDetails?.feedbackStatusId === Enums.ONE ||
-							feedbackDetails?.feedbackStatusId === Enums.TWO) && feedbackDetails?.isFeedbackEditRights ? (
+							feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
 							<PopperMenu
 								className={'user-menu-btn'}
 								popperClassName={'alignment-popper-menu popper-menu-list performance-dev-popper-menu'}
@@ -367,7 +380,7 @@ export const ViewFeedback = (props: any) => {
 								</Typography>
 							</Tooltip>
 							{feedbackDetails?.resolvedOn ? (
-								<Tooltip title={t('resolvedOn')} arrow>
+								<Tooltip title={t('Resolved On')} arrow>
 									<Typography variant='h6'>
 										<CompletedDateIcon />
 										{feedbackDetails?.resolvedOn ? getMonthDateYearTime(feedbackDetails?.resolvedOn) : ''}
@@ -376,11 +389,55 @@ export const ViewFeedback = (props: any) => {
 							) : (
 								<></>
 							)}
-							{/* <Tooltip title={t('timeFrameText')} arrow classes={{ popper: 'tooltip-alert' }}>
-								<Typography variant='h6'>
-									<CalendarIcon /> Aug 15, 2023 - Sept 25, 2023
-								</Typography>
-							</Tooltip> */}
+							{feedbackDetails?.timeFrameChangedCount && feedbackDetails?.timeFrameChangedCount > 0 ? (
+								<Tooltip
+									classes={{ popper: 'timeframe-tooltip' }}
+									title={
+										<>
+											{t('timeFrameChangedOn')}
+											<List>
+												{feedbackDetails?.feedbackTimeframeResponse?.map((item: any, index: number) => {
+													return (
+														<>
+															<ListItem>
+																<span>
+																	{item?.extendTimeframeChangeDate
+																		? getDateMonthTime(item?.extendTimeframeChangeDate)
+																		: ''}
+																</span>
+																<span>
+																	{item?.extendTimeframeStartDate && item?.extendTimeframeEndDate ? (
+																		`${getMonthDateYearTime(item?.extendTimeframeStartDate)} - ${getMonthDateYearTime(
+																			item?.extendTimeframeEndDate
+																		)}`
+																	) : (
+																		<></>
+																	)}
+																</span>
+																<span>{item.feedbackReasonName}</span>
+															</ListItem>
+														</>
+													);
+												})}
+											</List>
+										</>
+									}
+									arrow
+								>
+									<Box className='timeframe-animation'>
+										<AnimatedIcon
+											className=''
+											width='480'
+											type='image/svg+xml'
+											alt={t('globalSearchNoRecord')}
+											imagePath={animatedTag}
+										/>
+										<Chip className='grey-chip' label={t('timeframeChanged')} />
+									</Box>
+								</Tooltip>
+							) : (
+								<></>
+							)}
 						</Box>
 						<ReadMore {...props} text={feedbackDetails?.summary || ''} isHtmlContent={true} />
 					</Box>

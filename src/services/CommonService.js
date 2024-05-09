@@ -1,4 +1,4 @@
-import { downloadXLSFile, getRequest, postRequest, putRequest } from '../config/auth';
+import { downloadXLSFile, getRequest, postRequest, putRequest, uploadFile } from '../config/auth';
 import {
 	CYCLE_DETAILS,
 	IMPORT_CYCLE_DETAILS,

@@ -179,7 +179,7 @@ export const TeamView: React.FC<any> = (props) => {
 			{!listLoading && (
 				<Box className={`wrapper-container`} id='wrap-container'>
 					{
-						<Box className='my-goals-area' id='myObjective'>{console.log(props.okrMasterData)}
+						<Box className='my-goals-area' id='myObjective'>
 							<OkrListing
 								{...props}
 								showAddGoal={false}

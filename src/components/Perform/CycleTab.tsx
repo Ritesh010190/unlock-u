@@ -7,6 +7,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { getPerfomanceCycleList, setPerformaceCurrentCycle } from '../../action/perform';
 import { DownArrowIcon, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../config/utils';
+import { getGoalCycleSelectorApi } from '../../action/adminSettings';
 
 export const CycleTab = (props: any) => {
 	const { t } = useTranslation();
@@ -30,6 +31,8 @@ export const CycleTab = (props: any) => {
 		dispatch(setPerformaceCurrentCycle(null));
 		setActiveStep(null);
 		dispatch(getPerfomanceCycleList());
+		dispatch(getGoalCycleSelectorApi());
+
 	}, []);
 
 	useEffect(() => {
@@ -60,7 +63,7 @@ export const CycleTab = (props: any) => {
 		<>
 			{cycleData && cycleData.length > 0 && (
 				<Box className='page-subheader-right-inner'>
-					<Box className='tenure-navigation'>
+					<Box className='tenure-navigation dfghj'>
 						<Box className={`tenure-stepper`}>
 							<OKRButton
 								title={`${

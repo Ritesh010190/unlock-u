@@ -20,6 +20,7 @@ import {
 	nextOKRObjectToEdit,
 	GAevent,
 	isTrialVersion,
+	checkSupportPermission,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
@@ -36,7 +37,7 @@ import { DirectReportCard } from '../DirectReportCard';
 import { HOME, USER_VIEW } from '../../../config/app-url';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
 import { checkPermission } from '../../../config/rolePermission';
-import { createOkrs } from '../../Admin/AdminConstant';
+import { createOkrs, supportModuleAlignGoals, supportModuleAlignOkr } from '../../Admin/AdminConstant';
 import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
@@ -59,6 +60,8 @@ import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
 import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
 import '../../../styles/pages/okr-listing/okr-listing.scss';
+import { PerformanceGoals } from '../../PerformanceGoals';
+import { PerformanceTeamGoals } from '../../PerformanceGoals/PerformanceTeamGoals';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -239,6 +242,9 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		backUrlNavigation();
+		if (!checkSupportPermission(supportModuleAlignOkr) && checkSupportPermission(supportModuleAlignGoals)) {
+			setTabValue(6);
+		}
 	}, []);
 
 	useEffect(() => {
@@ -2577,7 +2583,6 @@ export const OkrListing: React.FC<any> = (props) => {
 									<OrganisationChart {...props} isOrgDashboard={true} />
 								</Box>
 							</OkrTabPanel>
-
 							<OkrTabPanel value={tabValue} index={5}>
 								<Box className='pad-container'>
 									{/* <AlignmentMap
@@ -2588,6 +2593,16 @@ export const OkrListing: React.FC<any> = (props) => {
 										{...props}
 									/> */}
 									<AlignmentRoot tabMainValue={tabValue} />
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={6}>
+								<Box className='pad-container'>
+									<PerformanceGoals {...props} setLoader={setLoader} drUserData={userDetail} />
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={7}>
+								<Box className='pad-container'>
+									<PerformanceTeamGoals {...props} setLoader={setLoader} />
 								</Box>
 							</OkrTabPanel>
 						</>

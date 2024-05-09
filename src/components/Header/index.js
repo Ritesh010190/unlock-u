@@ -12,6 +12,9 @@ import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
+import { GoalCycleTab } from './GoalCycleTab';
+import { checkSupportPermissionType } from '../../config/utils';
+
 import {
 	AppBar,
 	Toolbar,
@@ -41,6 +44,7 @@ import {
 	PERFORM,
 	GLOBAL_Task,
 	PERFORM_DEVELOPMENT,
+	LETTER_GEN,
 } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
@@ -66,7 +70,7 @@ import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
 import { LEARNING, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 import { GlobalTask } from './GlobalTask';
-
+import { supportModuleAlignGoals } from '../Admin/AdminConstant';
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
@@ -96,6 +100,7 @@ export default function Header(props) {
 	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
 	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 	const [loader, setLoader] = useState(false);
+	const { performanceGoalCycle } = useSelector((state) => state?.adminSettingReducer);
 
 	//SignalR implement
 	useEffect(() => {
@@ -142,6 +147,7 @@ export default function Header(props) {
 		}
 
 		document.body.classList.add('user-body-class');
+		document.body.classList.remove('admin-body-class');
 		return () => {
 			document.body.classList.remove('user-body-class');
 		};
@@ -363,7 +369,7 @@ export default function Header(props) {
 	const handleNavigateToUnlockU = (event, target) => {
 		let navigate = checkEditOkr(event);
 		if (navigate) {
-			setLoader(true)
+			setLoader(true);
 			let username = unlockEncryptString(tenantData.userEmail);
 			if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
 				username = unlockEncryptString(userDetail?.emailId);
@@ -401,10 +407,10 @@ export default function Header(props) {
 			{userDetail && (
 				<Fragment>
 					{loader && (
-				<Box className='loader-wrap'>
-					<LinearLoader data={true} />
-				</Box>
-			)}
+						<Box className='loader-wrap'>
+							<LinearLoader data={true} />
+						</Box>
+					)}
 					{!props.fromTab && (
 						<>
 							<header className='app-header'>
@@ -498,6 +504,9 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								{window?.location?.pathname === HOME && checkSupportPermission(supportModuleAlignGoals) && (
+									<GoalCycleTab {...props} />
+								)}
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
@@ -508,6 +517,18 @@ export default function Header(props) {
 							</Box>
 						</Box>
 					) : props.isEngage && props.currentRoute === ENGAGE ? (
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isLetter && props.currentRoute === LETTER_GEN ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<OKRButton
@@ -570,7 +591,7 @@ export default function Header(props) {
 					) : (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
-								<PrimarySearch {...props} />
+								{!checkSupportPermission(supportModuleAlignGoals) && <PrimarySearch {...props} />}
 								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 									<Tooltip
 										title={`${
@@ -595,7 +616,14 @@ export default function Header(props) {
 										</Button>
 									</Tooltip>
 								)}
-								<TenureNavigation {...props} handleToggle={handleToggle} />
+								{checkSupportPermission(supportModuleAlignGoals) ? (
+									<GoalCycleTab {...props} />
+								) : (
+									checkSupportPermission(supportModuleAlignGoals)(
+										<TenureNavigation {...props} handleToggle={handleToggle} />
+									)
+								)}
+
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}

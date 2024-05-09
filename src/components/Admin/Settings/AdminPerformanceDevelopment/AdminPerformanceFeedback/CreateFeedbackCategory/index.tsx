@@ -28,6 +28,10 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 		timeframeType: 1,
 		timeframeDuration: 0,
 		reminderDuration: 0,
+		editTimeFrameType: 0,
+		editEndDateType: 0,
+		noOfExtensionsAllows: 0,
+		autoExtensionsDays: 0,
 		isDefault: true,
 		isEnabled: true,
 	};
@@ -42,7 +46,7 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addFeedbackCategoryDrawer]);
-	const updateFieldData = (name: string, value: any) => {
+	const updateFieldData = (name: string, value: any, extraData: any = {}) => {
 		if (name === 'timeframe' && value === 3) {
 			setCreateEditData({
 				...createEditData,
@@ -50,9 +54,17 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 				timeframeType: 2,
 				timeframeDuration: 0,
 				reminderDuration: 0,
+				editTimeFrameType: 0,
+				editEndDateType: 0,
+				noOfExtensionsAllows: 0,
+				autoExtensionsDays: 0,
 			});
 		} else {
-			setCreateEditData({ ...createEditData, [name]: value });
+			if (Object.keys(extraData).length > 0) {
+				setCreateEditData({ ...createEditData, ...extraData, [name]: value });
+			} else {
+				setCreateEditData({ ...createEditData, [name]: value });
+			}
 		}
 		setFormEdited(true);
 	};
@@ -80,6 +92,30 @@ export const CreateFeedbackcategory: React.FC<any> = (props: any) => {
 		) {
 			errorObjectDataCopy.reminderDuration = true;
 			isError = true;
+		}
+		if (createEditData?.timeframe !== 3 && createEditData?.timeframeType === 1) {
+			if (createEditData?.editTimeFrameType === 0) {
+				errorObjectDataCopy.editTimeFrameType = true;
+				isError = true;
+			} else {
+				if (createEditData?.editTimeFrameType === 3) {
+					if (createEditData?.editEndDateType === 0) {
+						errorObjectDataCopy.editEndDateType = true;
+						isError = true;
+					} else {
+						if (createEditData?.editEndDateType === 3) {
+							if (createEditData?.noOfExtensionsAllows === 0) {
+								errorObjectDataCopy.noOfExtensionsAllows = true;
+								isError = true;
+							}
+							if (createEditData?.autoExtensionsDays === 0) {
+								errorObjectDataCopy.autoExtensionsDays = true;
+								isError = true;
+							}
+						}
+					}
+				}
+			}
 		}
 		setErrorObjectData(errorObjectDataCopy);
 		return isError;

@@ -5,7 +5,7 @@ import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { CalendarIcon, CommittedIcon, FinalRatingIcon, Perform360Icon } from '../../../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../../../config/enums';
 import { NumberFormatComponent } from '../../../../Common/NumberFormat';
-import { supportModuleAlign } from '../../../AdminConstant';
+import { supportModuleAlignOkr } from '../../../AdminConstant';
 import { checkSupportPermissionType, formatDate } from '../../../../../config/utils';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { SelfReviewIcon, TeamReviewIcon, WeightIcon } from '../../../../../config/svg/CommonSvg';
@@ -43,6 +43,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		finalRatingTotalError,
 		handleFinalPublishDateTo,
 		scoreVisibilityDuration,
+		performanceVisibility,
+		setPerformanceVisibility,
 	} = props;
 	const { t } = useTranslation();
 	const [modalDateChanged, setModalDateChanged] = useState<any>({
@@ -92,6 +94,30 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 				}
 			}
 			setFinalRatingDuration(range);
+			let currentIndex = -1;
+			let performanceVisibilityCopy = performanceVisibility.map((item: any, index: number) => {
+				if (item.assessmentType === 1) {
+					currentIndex = index;
+				}
+				return item;
+			});
+			if (
+				performanceVisibilityCopy &&
+				performanceVisibilityCopy[currentIndex] &&
+				performanceVisibilityCopy[currentIndex]['finalScoreVisibleFrom']
+			) {
+				const diff = moment(
+					new Date(formatDate(performanceVisibilityCopy[currentIndex]['finalScoreVisibleFrom']))
+				).diff(new Date(formatDate(range.end)));
+				if (diff < 0) {
+					if (currentIndex === -1) {
+					} else {
+						performanceVisibilityCopy[currentIndex]['finalScoreVisibleFrom'] = null;
+					}
+					setPerformanceVisibility(performanceVisibilityCopy);
+				}
+			}
+
 			setIsPerformanceFormEdited(true);
 		}
 	};
@@ -107,7 +133,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='col-full '>
-			{checkSupportPermissionType(supportModuleAlign) ? (
+			{checkSupportPermissionType(supportModuleAlignOkr) ? (
 				<Box className='setting-blue-box committed-okr-box'>
 					<Box className='setting-blue-box-head'>
 						<Box className='head-left'>
@@ -137,7 +163,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								placeholder={t('percentScore')}
 								label={
 									<>
-										<WeightIcon /> {t('Weightage')}
+										<WeightIcon /> {t('weightageLabel')}
 									</>
 								}
 								disabled={
@@ -205,7 +231,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Weightage')}
+									<WeightIcon /> {t('weightageLabel')}
 								</>
 							}
 							disabled={
@@ -318,7 +344,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Weightage')}
+									<WeightIcon /> {t('weightageLabel')}
 								</>
 							}
 							disabled={
@@ -431,7 +457,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Weightage')}
+									<WeightIcon /> {t('weightageLabel')}
 								</>
 							}
 							disabled={
@@ -531,7 +557,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						control={<></>}
 						label={
 							<>
-								<WeightIcon /> {t('Weightage')}
+								<WeightIcon /> {t('weightageLabel')}
 							</>
 						}
 					/> */}
@@ -543,7 +569,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							label={
 								<>
-									<WeightIcon /> {t('Total Weightage')}
+									<WeightIcon /> {t('totalWeightage')}
 								</>
 							}
 							disabled={true}

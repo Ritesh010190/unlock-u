@@ -28,6 +28,7 @@ import {
 	FEEDBACK_ALERT,
 	MULTI_UPLOAD_CONVERSATION_FILES,
 	DELETE_UPLOADED_CONVERSATION,
+	FEEDBACK_PLAN_REASON
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
@@ -35,7 +36,7 @@ export const createPIPPlanAPI = (data) => postRequest(`${PIP_CREATE_PIP_PLAN}`, 
 export const updatePIPPlanAPI = (data) => putRequest(`${PIP_CREATE_PIP_PLAN}`, data);
 export const uploadPIPDocumentAPI = (data, type) => postRequest(`${UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
 export const uploadPIPMultiDocumentAPI = (data, type) =>
-	postRequest(`${MULTI_UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
+	postRequest(`${MULTI_UPLOAD_CONVERSATION_FILES}${type}`, data);
 // export const uploadPIPMultiDocumentAPI = (data, type) =>
 // uploadFile(`${MULTI_UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
 export const getPIPListing = (data) => postRequest(`${PIP_MY_LISTING}`, data);
@@ -50,6 +51,7 @@ export const getReviewerDatesAPI = (data) => getRequest(`${PIP_GET_REVIEWER_DATE
 export const pipResolveStatusAPI = (data) => putRequest(`${PIP_RESOLVE_STATUS}`, data);
 export const getResolveStatusAPI = (data) => getRequest(`${PIP_RESOLVE_PLAN_STATUS}`, data);
 export const getPlanReasonAPI = (data) => getRequest(`${PIP_PLAN_REASON}`, data);
+export const getFeedbackReasonAPI = (data) => getRequest(`${FEEDBACK_PLAN_REASON}`, data);
 export const checkPipNomineeExistAPI = (data) => getRequest(`${PIP_CHECK_NOMINEE_EXISTS}/${data}`, data);
 export const getPipAlertApi = (data) => getRequest(`${PIP_ALERT}`, data);
 

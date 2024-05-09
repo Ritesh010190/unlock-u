@@ -26,7 +26,7 @@ import {
 	getEngagementAPI,
 	getFeedbackDetailsAPI,
 	getOkrProgressStatusAndPerformanceAPI,
-	getDashboardAssessmentDataApi
+	getDashboardAssessmentDataApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -441,6 +441,12 @@ export const updateUserForceLogout = (data) => {
 	};
 };
 
+export const setPerformanceGoalForRedirection = (payload) => {
+	return {
+		type: actionTypes.SET_PERFORMANCE_GOAL_FOR_REDIRECTION,
+		payload,
+	};
+};
 export const setNomineeDetailsForRedirection = (payload) => {
 	return {
 		type: actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION,
@@ -491,7 +497,9 @@ export const getChatBot = (data) => {
 export const getHistoryChatBot = (data) => {
 	return () => {
 		return getChatHistoryApi(data);
-	}}
+	}
+}
+
 /**
  * User Performance Snapshot Actions
  */

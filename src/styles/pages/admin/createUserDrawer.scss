@@ -144,8 +144,8 @@
 /**search select dropdown css start here**/
 .select-search-dropdown {
 	.react-select__control {
-		min-height: 40px;
-		max-height: 40px;
+		min-height: 32px;
+		max-height: 32px;
 		overflow-y: auto;
 		@include custom-scrollbar;
 		@include border-radius(6px);
@@ -163,7 +163,7 @@
 		}
 
 		.react-select__value-container {
-			padding: 5px 16px;
+			padding: 0 10px;
 			margin: 0px;
 			.react-select__input-container {
 				margin: 0px;
@@ -542,7 +542,6 @@
 							.drawer-date-field {
 								.form-control {
 									width: 100%;
-									padding: 10px 16px;
 								}
 							}
 						}

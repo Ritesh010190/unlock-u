@@ -35,6 +35,7 @@ import {
 	DASHBOARD,
 	PERFORM,
 	RECOGNIZE,
+	LETTER_GEN,
 	GLOBAL_Task,
 	PERFORM_DEVELOPMENT,
 } from './app-url';
@@ -43,6 +44,7 @@ import {
 	changeCycleId,
 	currentDashboardTab,
 	setNomineeDetailsForRedirection,
+	setPerformanceGoalForRedirection,
 	currentDashboardTabForSO,
 } from '../action/common';
 import store from '../store/configureStore';
@@ -68,6 +70,7 @@ import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
 import { Perform } from '../components/Perform';
 import { Recognize } from '../components/Recognize';
+import LetterGen from '../components/LetterGen/LetterGen';
 import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
@@ -268,6 +271,43 @@ export default function AppRoutes(props) {
 				);
 			}
 			// setLocalStorageItem('empId', empId);
+		} else if (urlType === 'performance-goal') {
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			setLocalStorageItem('empId', empId);
+			if (urlItem.length > 0) {
+				const urlValues = url && url.includes('/') ? url.split('/') : [];
+				const tabId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+				const cycleId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+				const employeeId = urlValues[3] ? parseInt(urlValues[3]) : 0;
+				const categoryId = urlValues[4] ? parseInt(urlValues[4]) : 0;
+				const conversationId = urlValues[5] ? parseInt(urlValues[5]) : 0;
+				const conversationsReplyId = urlValues[6] ? parseInt(urlValues[6]) : 0;
+				//handle conversation redirection
+				if (conversationId > 0 || conversationsReplyId > 0) {
+					setLocalStorageItem(
+						'conversationHighlight',
+						JSON.stringify({
+							conversationId: conversationId,
+							employeeId: employeeId,
+							conversationsReplyId: conversationsReplyId,
+						})
+					);
+				}
+
+				const payload = {
+					tabId, // 1 for my goal, 2 for team goal
+					cycleId,
+					employeeId,
+					categoryId,
+					conversationId,
+					conversationsReplyId,
+				};
+				store.dispatch(setPerformanceGoalForRedirection(payload));
+				store.dispatch(currentDashboardTabForSO(false));
+				store.dispatch(currentDashboardTab(tabId === 1 ? 6 : 7));
+				store.dispatch(updateRoute(HOME));
+				history.push(HOME);
+			}
 		} else if (urlType === 'perform') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
@@ -343,7 +383,6 @@ export default function AppRoutes(props) {
 
 			const urlItem = redirectUrl.split('/');
 			const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
-			console.log(urlType);
 			if (
 				urlType === 'organization' &&
 				Boolean(userDetail) &&
@@ -395,6 +434,40 @@ export default function AppRoutes(props) {
 					history.push(USER_VIEW);
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+				} else if (urlType === 'performance-goal') {
+					const tabId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					const cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					const employeeId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					const categoryId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+					const conversationId = urlItem[5] ? parseInt(urlItem[5]) : 0;
+					const conversationsReplyId = urlItem[6] ? parseInt(urlItem[6]) : 0;
+
+					//handle conversation redirection
+					if (conversationId > 0 || conversationsReplyId > 0) {
+						setLocalStorageItem(
+							'conversationHighlight',
+							JSON.stringify({
+								conversationId: conversationId,
+								employeeId: employeeId,
+								conversationsReplyId: conversationsReplyId,
+							})
+						);
+					}
+					setTimeout(() => {
+						const payload = {
+							tabId, // 1 for my goal, 2 for team goal
+							cycleId,
+							employeeId,
+							categoryId,
+							conversationId,
+							conversationsReplyId,
+						};
+						store.dispatch(setPerformanceGoalForRedirection(payload));
+						store.dispatch(currentDashboardTabForSO(false));
+						store.dispatch(currentDashboardTab(tabId === 1 ? 6 : 7));
+						store.dispatch(updateRoute(HOME));
+					}, 3000);
+					history.push(HOME);
 				} else if (urlType === 'perform') {
 					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;
@@ -419,7 +492,7 @@ export default function AppRoutes(props) {
 						reviewerId: urlItem[2] || 0,
 						commentId: urlItem[3] || 0,
 					};
-					
+
 					setTimeout(() => {
 						history.push(PERFORM_DEVELOPMENT);
 					}, 1000);
@@ -575,6 +648,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={ENGAGE} exact component={Engagement} />
 				<PrivateRoute path={PERFORM} exact component={UserPerformance} />
 				<PrivateRoute path={RECOGNIZE} exact component={Recognize} />
+				<PrivateRoute path={LETTER_GEN} exact component={LetterGen} />
 				<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
 				<PrivateRoute path={PERFORM_DEVELOPMENT} exact component={PerformanceDevelopment} />
 			</RenderRoute>

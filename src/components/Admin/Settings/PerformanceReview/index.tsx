@@ -56,7 +56,7 @@ import { AssessmentPreviewDialog } from './AssessmentManageForm';
 import { Visibility } from '../../../../config/svg/ProfileSvg';
 import AlertDialog from '../../../Common/Dialog';
 import LinearLoader from '../../../Common/Loader';
-import { supportModulePerform } from '../../AdminConstant';
+import { supportModulePerformAssessment } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { getOkrMasterData } from '../../../../action/myGoal';
 import { setLocalStorageItem } from '../../../../services/StorageService';
@@ -320,7 +320,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	}, [assessmentTabSelected]);
 
 	useEffect(() => {
-		if (tabSelected === 0 && checkSupportPermissionType(supportModulePerform)) {
+		if (tabSelected === 0 && checkSupportPermissionType(supportModulePerformAssessment)) {
 			handleClickPerformReview();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1748,7 +1748,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handleDrawerAssessmentClose = (event: any, type: string) => {
 		setOpenAssessmentSettingForm({ open: false });
 	};
-	return checkSupportPermissionType(supportModulePerform) ? (
+	return checkSupportPermissionType(supportModulePerformAssessment) ? (
 		<>
 			{loader && (
 				<Box className='loader-wrap'>
@@ -1766,7 +1766,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									onChange={resetTabDetailsAndChange}
 									aria-label='Admin Tabs'
 								>
-									{checkSupportPermissionType(supportModulePerform) ? (
+									{checkSupportPermissionType(supportModulePerformAssessment) ? (
 										<Tab
 											icon={<PerformanceIcon />}
 											label={`${t('performanceCyclesLevel')} (${tabsCount?.performanceCycleCount || 0})`}
@@ -1785,7 +1785,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								</Tabs>
 								{tabSelected === 1 ? (
 									<Box className='setting-header-actions'>
-										{/* {checkSupportPermissionType(supportModulePerform) ? (
+										{/* {checkSupportPermissionType(supportModulePerformAssessment) ? (
 										<>
 											<OKRButton
 												handleClick={handleManageReviewForm}

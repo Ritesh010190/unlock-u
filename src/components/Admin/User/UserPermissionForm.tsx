@@ -39,7 +39,7 @@ const UserPermissionForm: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Tabs className='okr-tabs drawer-tabs' value={1} aria-label='Admin Tabs'>
-				<Tab label={t('PermissionsText')} value={0} />
+				<Tab label={t('permissionsText')} value={0} />
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>

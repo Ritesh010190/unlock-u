@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import {
 	Box,
@@ -25,16 +25,20 @@ import {
 } from '../../config/svg/CommonSvgIcon';
 import { checkPermission } from '../../config/rolePermission';
 import {
-	supportModulePerform,
+	supportModulePerformAssessment,
 	viewOrganizationManagementPage,
 	viewRoleManagement,
 	viewUserManagementPage,
 	supportModulePerformDevelopment,
+	supportModuleAlignOkr,
+	supportModuleAlignGoals,
+	supportModuleLetterGeneration,
 } from './AdminConstant';
 import { PopperMenu } from './CommonComponent/PopperMenu';
 import {
 	AlignIcon,
 	EngageIcon,
+	LetterIcon,
 	OrgChartIcon,
 	PerformanceIcon,
 	RewardsIcon,
@@ -43,6 +47,8 @@ import {
 import { useSelector, useDispatch } from 'react-redux';
 import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 import { checkSupportPermissionType } from '../../config/utils';
+import { GoalCycleIcon } from '../../config/svg/MyGoalSvg';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -82,12 +88,20 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		orgDropdownSelected,
 		handleTabMenuChange,
 		setDefaultOkrOpen,
+		setGoalFormOpen,
 	} = props;
 	const { t } = useTranslation();
 	const divRef = React.useRef<any>();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<any>({ show: false, type: null });
 	const dispatch = useDispatch();
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '');
+	const [isLgAllowed, setIsLgAllowed] = useState<boolean>(false);
+
+	useEffect(() => {
+		setIsLgAllowed(JSON.parse(getLocalStorageItem('userDetail') || '').isLGAllowed);
+	}, []);
+
 	const handleClick = (event: any, tabId: any) => {
 		event.stopPropagation();
 		setOpen({ show: true, type: tabId });
@@ -251,35 +265,62 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 								>
 									<Box className='popper-menu-inner'>
 										<List>
-											<ListItem
-												className={currentSettingTab === 'strategicObj' ? 'active' : ''}
-												id='strategic-obj-link'
-												onClick={(e) => {
-													dispatch(currentSettingTabs('strategicObj'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<StrategicObjIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('strategicObjLabel')} />
-											</ListItem>
-											<ListItem
-												className={currentSettingTab === 'align' ? 'active' : ''}
-												id='align-link'
-												onClick={(e) => {
-													setDefaultOkrOpen(false);
-													dispatch(currentSettingTabs('align'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<AlignIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('alignLabel')} />
-											</ListItem>
+											{checkSupportPermissionType(supportModuleAlignOkr) ? (
+												<ListItem
+													className={currentSettingTab === 'strategicObj' ? 'active' : ''}
+													id='strategic-obj-link'
+													onClick={(e) => {
+														dispatch(currentSettingTabs('strategicObj'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<StrategicObjIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('strategicObjLabel')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
+											{checkSupportPermissionType(supportModuleAlignOkr) ? (
+												<ListItem
+													className={currentSettingTab === 'align' ? 'active' : ''}
+													id='align-link'
+													onClick={(e) => {
+														setDefaultOkrOpen(false);
+														dispatch(currentSettingTabs('align'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<AlignIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('alignOkrsLabel')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
+											{checkSupportPermissionType(supportModuleAlignGoals) ? (
+												<ListItem
+													className={currentSettingTab === 'alignGoals' ? 'active' : ''}
+													id='align-goals-link'
+													onClick={(e) => {
+														setGoalFormOpen({ open: false, data: {} });
+														dispatch(currentSettingTabs('alignGoals'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<GoalCycleIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('alignGoalsLabel')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
 											<ListItem
 												className={currentSettingTab === 'engage' ? 'active' : ''}
 												id='engage-link'
@@ -295,7 +336,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<ListItemText primary={t('engageLabel')} />
 											</ListItem>
 
-											{checkSupportPermissionType(supportModulePerform) ? (
+											{checkSupportPermissionType(supportModulePerformAssessment) ? (
 												<ListItem
 													className={currentSettingTab === 'performReview' ? 'active' : ''}
 													id='perform-assessment-link'
@@ -314,20 +355,24 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<></>
 											)}
 
-{checkSupportPermissionType(supportModulePerformDevelopment) ? ( 								<ListItem
-												className={currentSettingTab === 'adminPerformanceDevlopment' ? 'active' : ''}
-												id='performance-development-link'
-												onClick={(e) => {
-													dispatch(currentSettingTabs('adminPerformanceDevlopment'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<PerformanceDevelopmentIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('prsDevelopment')} />
-												</ListItem>) :(<></>)}
+											{checkSupportPermissionType(supportModulePerformDevelopment) ? (
+												<ListItem
+													className={currentSettingTab === 'adminPerformanceDevlopment' ? 'active' : ''}
+													id='performance-development-link'
+													onClick={(e) => {
+														dispatch(currentSettingTabs('adminPerformanceDevlopment'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<PerformanceDevelopmentIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('prsDevelopment')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
 
 											<ListItem
 												className={currentSettingTab === 'recognition' ? 'active' : ''}
@@ -343,6 +388,24 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('recognition')} />
 											</ListItem>
+											{(checkSupportPermissionType(supportModuleLetterGeneration) && userDetail.roleId && userDetail.roleId === 1) ? (
+												<ListItem
+													className={currentSettingTab === 'lettergen' ? 'active' : ''}
+													id='lettergen-link'
+													onClick={(e) => {
+														dispatch(currentSettingTabs('lettergen'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<LetterIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('letterGenTitle')} />
+												</ListItem>
+											) : (
+												<></>
+											)}
 										</List>
 									</Box>
 								</ClickAwayListener>

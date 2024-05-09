@@ -1197,9 +1197,9 @@
 	max-width: 238px;
 	.dropdown-button {
 		width: 238px;
-		padding: 10px;
+		padding: 4px 10px;
 		font-size: $font-size-h5;
-		line-height: $line-height4;
+		line-height: $line-height2;
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		@include justify-content(flex-start);
@@ -1656,6 +1656,13 @@ body {
 						.delete-confirm-text {
 							padding-bottom: 2.5em;
 							padding-right: 0.625em;
+							.MuiTypography-body1 {
+								span {
+									cursor: pointer;
+									text-transform: uppercase;
+									color: $color-primary1;
+								}
+							}
 						}
 						.delete-confirm-text-field {
 							.MuiTextField-root {

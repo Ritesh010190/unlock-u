@@ -8,7 +8,7 @@ import {
 	setLocalStorageItem,
 } from '../../../services/StorageService';
 import '../../../styles/pages/login/login.scss';
-import { ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD, PERFORM, RECOGNIZE } from '../../../config/app-url';
+import { ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD, PERFORM, RECOGNIZE, HOME } from '../../../config/app-url';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { WithoutHttpDefaultOrigin } from '../../../config/constant';
@@ -19,6 +19,7 @@ import {
 	currentDashboardTab,
 	currentDashboardTabForSO,
 	setNomineeDetailsForRedirection,
+	setPerformanceGoalForRedirection,
 	updateRoute,
 } from '../../../action/common';
 
@@ -94,6 +95,7 @@ export default function Login(props) {
 					if (resp.data.isSuccess) {
 						setLocalStorageItem('idpId', resp.data.entity.idpId);
 						setLocalStorageItem('isSSO', resp.data.entity.isSSO);
+						setLocalStorageItem('isLGAllowed', resp.data.entity.isLGAllowed);
 						setLocalStorageItem('subDomain', resp.data.entity.subDomain);
 						setLocalStorageItem('TenantId', resp.data.entity.tenant);
 						setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
@@ -291,7 +293,49 @@ export default function Login(props) {
 				if (redirectUrl.url.includes('Organization') && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
 					setLocalStorageItem('LoginAs', 'admin');
 					props.history.push(ORGANIZATIONS);
-				} else if (redirectUrl.url.includes('perform') && empId && parseInt(empId) === userDetail?.employeeId) {
+				} else if (
+					redirectUrl?.url.split('/')[0] === 'performance-goal' &&
+					empId &&
+					parseInt(empId) === userDetail?.employeeId
+				) {
+					const urlItem = redirectUrl?.url.split('/');
+					const tabId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					const cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					const employeeId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					const categoryId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+					const conversationId = urlItem[5] ? parseInt(urlItem[5]) : 0;
+					const conversationsReplyId = urlItem[6] ? parseInt(urlItem[6]) : 0;
+					//handle conversation redirection
+					if (conversationId > 0 || conversationsReplyId > 0) {
+						setLocalStorageItem(
+							'conversationHighlight',
+							JSON.stringify({
+								conversationId: conversationId,
+								employeeId: employeeId,
+								conversationsReplyId: conversationsReplyId,
+							})
+						);
+					}
+					setTimeout(() => {
+						const payload = {
+							tabId, // 1 for my goal, 2 for team goal
+							cycleId,
+							employeeId,
+							categoryId,
+							conversationId,
+							conversationsReplyId,
+						};
+						dispatch(setPerformanceGoalForRedirection(payload));
+						dispatch(currentDashboardTabForSO(false));
+						dispatch(currentDashboardTab(tabId === 1 ? 6 : 7));
+						dispatch(updateRoute(HOME));
+					}, 3000);
+					history.push(HOME);
+				} else if (
+					redirectUrl?.url.split('/')[0] === 'perform' &&
+					empId &&
+					parseInt(empId) === userDetail?.employeeId
+				) {
 					const urlItem = redirectUrl?.url.split('/');
 					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;

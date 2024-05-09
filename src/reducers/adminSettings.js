@@ -9,6 +9,16 @@ import {
 	QUESTION_TYPE_MASTER_SUCCESS,
 	MANAGE_SCALE_LIST_FAILED,
 	MANAGE_SCALE_LIST_SUCCESS,
+	HIGHLIGHT_GOAL_FORM_ID,
+	ALIGN_GOAL_PAGINATION_DATA,
+	HIGHLIGHT_GOAL_CYCLE_ID,
+	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	SET_GOAL_CYCLE_FORM,
+	MANAGE_GOAL_TAB_COUNT_SUCCESS,
+	MANAGE_GOAL_TAB_COUNT_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
+	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
+	GET_PERFORMANCE_GOAL_CYCLE_DATA
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -22,10 +32,23 @@ const INITIAL_STATE = {
 	questionTypeMasterError: null,
 	manageScaleListResponse: null,
 	manageScaleListError: null,
+	highlightGoalFormId: null,
+	paginationData: null,
+	highlightGoalCycleId: null,
+	goalCycleFormCount: 0,
+	goalTabCount: {},
+	goalUserCycle:[],
+	performanceGoalCycle:null,
+
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
+		case GET_PERFORMANCE_GOAL_CYCLE_DATA:
+			return {
+				...state,
+				performanceGoalCycle: action.payload,
+			};
 		case PERFORMANCE_REVIEW_ROLE_LIST_SUCCESS:
 			return {
 				...state,
@@ -84,7 +107,51 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				manageScaleListResponse: [],
 				manageScaleListError: action.payload,
 			};
-
+		case HIGHLIGHT_GOAL_FORM_ID:
+			return {
+				...state,
+				highlightGoalFormId: action.payload || null,
+			};
+		case ALIGN_GOAL_PAGINATION_DATA:
+			return {
+				...state,
+				paginationData: action.payload || {},
+			};
+		case HIGHLIGHT_GOAL_CYCLE_ID:
+			return {
+				...state,
+				highlightGoalCycleId: action.payload || null,
+			};
+		case ALIGN_GOAL_CYCLE_PAGINATION_DATA:
+			return {
+				...state,
+				paginationData: action.payload || {},
+			};
+		case SET_GOAL_CYCLE_FORM:
+			return {
+				...state,
+				goalCycleFormCount: action.payload || 0,
+			};
+		case MANAGE_GOAL_TAB_COUNT_SUCCESS:
+			return {
+				...state,
+				goalTabCount: action.payload || {},
+			};
+		case MANAGE_GOAL_TAB_COUNT_FAILED:
+			return {
+				...state,
+				goalTabCount: {},
+			};
+			case GET_PERFORMANCE_GOAL_CYCLE_SUCCESS:
+				return {
+					...state,
+					goalUserCycle: action.payload || [],
+				};
+			case GET_PERFORMANCE_GOAL_CYCLE_FAILED:
+				return {
+					...state,
+					goalUserCycle: [],
+				};
 		default:
 			return state;
 	}

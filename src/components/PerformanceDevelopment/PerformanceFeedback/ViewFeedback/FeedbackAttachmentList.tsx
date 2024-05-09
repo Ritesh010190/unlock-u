@@ -83,7 +83,7 @@ export const FeedbackAttachmentList = (props: any) => {
 					) : (
 						<></>
 					)}
-					<Box className='pip-attachments-list'>
+					<Box className='upload-attachments-list'>
 						<List>
 							{uploadFileData && uploadFileData?.length ? (
 								uploadFileData?.map((file: any, index: number) => {
@@ -119,7 +119,7 @@ export const FeedbackAttachmentList = (props: any) => {
 				{/* No Record content */}
 				{uploadFileData && uploadFileData?.length === 0 ? (
 					<Box className='user-no-record'>
-						<Typography variant='h4'>{t('noAttachmentsUploaded')}</Typography>
+						<Typography variant='h2'>{t('noAttachmentsUploaded')}</Typography>
 						<Typography className='font-weight-normal'>{t('editPlanToUploadAttachments')}</Typography>
 						<AnimatedIcon
 							className=''

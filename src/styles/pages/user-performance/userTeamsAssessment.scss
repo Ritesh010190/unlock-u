@@ -261,14 +261,6 @@
 				border-left: 1.4px solid transparent;
 				z-index: 99;
 			}
-
-			.MuiCheckbox-indeterminate {
-				svg {
-					path {
-						fill: $color-white;
-					}
-				}
-			}
 		}
 
 		/**table body row css start here**/
@@ -698,6 +690,10 @@
 			@include align-items(center);
 			.alert-text {
 				@include align-items(flex-start);
+				svg {
+					width: 14px;
+					height: 14px;
+				}
 			}
 			.days-remaining {
 				margin-right: 40px;

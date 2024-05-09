@@ -181,7 +181,7 @@
 					}
 				}
 				&.pip-attachments-box {
-					.pip-attachments-list {
+					.upload-attachments-list {
 						ul {
 							width: calc(100% + 20px);
 							margin-left: -10px;
@@ -198,8 +198,9 @@
 			}
 			.user-no-record {
 				padding: 0px;
-				.MuiTypography-h4 {
+				.MuiTypography-h2 {
 					margin-bottom: 0px;
+					text-transform: capitalize;
 				}
 			}
 		}

@@ -21,7 +21,7 @@ export const TeamOkrListing: React.FC<any> = (props) => {
 								<ListItem className='okr-col1 okr-drag-wrap'>
 									<Box className='okr-col1-left'>
 										<Box className='okr-nature-type-tag'>
-											<Typography className='aspirational'>{t('operationalLevel')}</Typography>
+											<Typography className='aspirational'>{t('operationalLabel')}</Typography>
 										</Box>
 
 										<Box className='okr-objective'>

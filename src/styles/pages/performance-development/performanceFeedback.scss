@@ -5,7 +5,11 @@
 }
 .okr-team-dropdown {
 	&.feedback-type-dropdown {
+		width: 100%;
+		min-width: 100%;
+		max-width: 100%;
 		.dropdown-button {
+			width: 100%;
 			background: $color-white;
 			&:hover {
 				background: $color-white;
@@ -33,10 +37,10 @@
 									}
 								}
 								#date-range-inputfield {
-									width: 365px;
-									padding: 10px 15px;
+									width: 100%;
+									padding: 4px 10px;
 									font-size: $font-size-h5;
-									line-height: $line-height4;
+									line-height: $line-height2;
 									border: 1.4px solid rgba($color-input-field, 0.5);
 									@include border-radius(6px);
 									font-family: $font-family-lato;
@@ -48,7 +52,7 @@
 									.upload-documents-field {
 										width: 310px;
 									}
-									.pip-attachments-list {
+									.upload-attachments-list {
 										width: 340px;
 										margin-top: 27px;
 										ul {
@@ -60,15 +64,68 @@
 										}
 									}
 								}
+								.feedback-start-end-date {
+									padding-bottom: 0;
+									@include flex;
+									@include justify-content(space-between);
+								}
 							}
 							.drawer-form-fields-group {
 								padding-top: 30px;
 								padding-bottom: 15px;
+							}
+							.extend-edit-date {
+								margin-top: 28px;
+								.MuiFormControlLabel-root {
+									margin-left: 0;
+									margin-right: 5px;
+								}
+								.info-icon-btn {
+									padding: 0;
+									svg {
+										width: 14px;
+										height: 14px;
+										path {
+											fill: $color-primary1;
+										}
+									}
+									.MuiTouchRipple-root {
+										display: none;
+									}
+								}
 							}
 						}
 					}
 				}
 			}
 		}
+	}
+}
+.extend-feedback-info-tooltip {
+	margin: 0;
+	&:before {
+		left: 50%;
+		right: auto;
+		top: -6px;
+		margin-left: -6px;
+		border-left: 7px solid transparent;
+		border-right: 7px solid transparent;
+		border-bottom: 7px solid $color-white;
+	}
+	&[x-placement~='top'] {
+		margin-top: 0px;
+		margin-bottom: 10px;
+		&::before {
+			bottom: -6px;
+			top: auto;
+			@include transform(rotate(180deg));
+		}
+	}
+	.textarea-expand {
+		padding-right: 0;
+		min-width: 140px;
+		width: 140px;
+		height: 40px;
+		resize: none;
 	}
 }

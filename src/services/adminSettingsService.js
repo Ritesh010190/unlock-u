@@ -1,4 +1,4 @@
-import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
+import { deleteRequest, getRequest, postRequest, putRequest, downloadXLSFile } from '../config/auth';
 import {
 	ADD_PERFORMANCE_CYCLE,
 	PERFORMANCE_CYCLE_EMPLOYEE,
@@ -23,6 +23,22 @@ import {
 	DELETE_MANAGE_SCALE,
 	UPDATE_MANAGE_SCALE_STATUS,
 	ADMIN_PREVIEW_FORM,
+	GET_GOALS_FORM,
+	GET_GOALS_CYCLE_LIST,
+	GET_GOALS_CYCLE_DETAILS,
+	PERFORMANCE_GOALS_CYCLE,
+	ASSIGN_USER_SEARCH_BY_NAME,
+	VALIDATE_MANUAL_ASSIGNED_USER,
+	PERFORMANCE_GOAL_TAB_COUNT,
+	PERFORMACE_GOAL_FORM,
+	PERFORMACE_RESPONSE_TYPE,
+	GOAL_FORM_DOWNLOAD,
+	PERFORMANCE_GOAL_LIST,
+	GOAL_CYCLE_SELECTOR,
+	PERFORMANCE_GOAL_SAVE,
+	PERFORMANCE_GOAL_DOCUMENT,
+	PERFORMANCE_GOAL_FORM_DELETE_REPORT,
+	PERFORMANCE_GOAL_TEAM_DETAILS,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -42,7 +58,6 @@ export const performanceCycleActiveCycleAPI = (data) => getRequest(`${PERFORMANC
 export const isNewPerformanceRoleAPI = (data) => getRequest(`${IS_NEW_PERFORMANCE_ROLE}?${data}`, data);
 export const performPreviewForm = (data) => getRequest(`${ADMIN_PREVIEW_FORM}?${data}`, data);
 
-
 export const ratingFormListAPI = (data) => postRequest(`${RATING_FORM_LIST}`, data);
 export const cycleDateOverlapAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_OVERLAP}?${data}`, data);
 export const ratingFormCreateAPI = (data) => postRequest(`${RATING_FORM}`, data);
@@ -59,3 +74,24 @@ export const getPerformanceTabCountAPI = (data) => getRequest(PERFORMANCE_TAB_CO
 export const updateManageScaleStatusAPI = (data, queryParams) =>
 	putRequest(`${UPDATE_MANAGE_SCALE_STATUS}?${queryParams}`, data);
 export const deleteManageScaleAPI = (data) => deleteRequest(`${DELETE_MANAGE_SCALE}?${data}`, data);
+export const goalFormListAPI = (data) => postRequest(`${GET_GOALS_FORM}`, data);
+export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`, data);
+export const goalCycleDetailsAPI = (data) => getRequest(`${GET_GOALS_CYCLE_DETAILS}?${data}`, data);
+export const addGoalCycleAPI = (data) => postRequest(`${PERFORMANCE_GOALS_CYCLE}`, data);
+export const updateGoalCycleAPI = (data) => putRequest(`${PERFORMANCE_GOALS_CYCLE}`, data);
+export const deleteGoalCycleAPI = (data) => deleteRequest(`${PERFORMANCE_GOALS_CYCLE}?${data}`, data);
+export const assignUserSearchByNameAPI = (data) => postRequest(`${ASSIGN_USER_SEARCH_BY_NAME}`, data);
+export const validateManualAssignedUserAPI = (data) => postRequest(`${VALIDATE_MANUAL_ASSIGNED_USER}`, data);
+export const getPerformanceGoalTabCountAPI = (data) => getRequest(PERFORMANCE_GOAL_TAB_COUNT, data);
+export const savePerformanceGoalFormAPI = (data) => postRequest(`${PERFORMACE_GOAL_FORM}`, data);
+export const updatePerformanceGoalFormAPI = (data) => putRequest(`${PERFORMACE_GOAL_FORM}`, data);
+export const getPerformanceGoalResponseTypeAPI = (data) => getRequest(PERFORMACE_RESPONSE_TYPE, data);
+export const exportGoalFormAPI = (data) => downloadXLSFile(`${GOAL_FORM_DOWNLOAD}${data}`, data);
+export const performanceGoalFormDeleteReportAPI = (data) =>
+	downloadXLSFile(`${PERFORMANCE_GOAL_FORM_DELETE_REPORT}?${data}`, data);
+export const deleteGoalFormAPI = (data) => deleteRequest(`${PERFORMACE_GOAL_FORM}?${data}`, data);
+export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOAL_LIST}?${data}`, data);
+export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}`, data);
+export const savePerformanceGoalUserAPI = (data) => postRequest(`${PERFORMANCE_GOAL_SAVE}`, data);
+export const getPerformanceGoalAttachmentAPI = (data) => getRequest(`${PERFORMANCE_GOAL_DOCUMENT}?${data}`, data);
+export const getPerformanceGoalTeamDetailsAPI = (data) => getRequest(`${PERFORMANCE_GOAL_TEAM_DETAILS}?${data}`, data);

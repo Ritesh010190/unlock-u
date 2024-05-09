@@ -179,7 +179,7 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 							<Box className='src-okr-head'>
 								<SearchField
 									{...props}
-									checkSelection={() => { }}
+									checkSelection={() => {}}
 									clearSelection={(e: any, currentCycleSelection: any) => {
 										performSearch('', currentCycleSelection, true);
 									}}
@@ -200,9 +200,9 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 									isCurrentCycle={isCurrentCycle}
 									isCycleDisable={false}
 									editModee={false}
-									callingFrom={"DefaultOkr"}
-									setEditModee={() => { }}
-									resToUseInCalendar={() => { }}
+									callingFrom={'DefaultOkr'}
+									setEditModee={() => {}}
+									resToUseInCalendar={() => {}}
 								/>
 							</Box>
 						</Box>
@@ -214,8 +214,9 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 							) : objectiveData.length > 0 ? (
 								objectiveData?.map((item: any) => (
 									<Box
-										className={`import-okr-list import-myokr-list ${expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1 ? 'expanded-okr' : ''
-											}`}
+										className={`import-okr-list import-myokr-list ${
+											expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1 ? 'expanded-okr' : ''
+										}`}
 									>
 										<Box className='import-obj-row'>
 											<Box className='import-obj-col'>
@@ -232,9 +233,9 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 															checked={krToggle[item.defaultGoalObjectiveId] !== undefined ? true : false}
 															indeterminate={
 																krToggle &&
-																	krToggle[item.defaultGoalObjectiveId] &&
-																	krToggle[item.defaultGoalObjectiveId].krList?.length !== 0 &&
-																	Object.keys(krToggle[item.defaultGoalObjectiveId].krList).length !==
+																krToggle[item.defaultGoalObjectiveId] &&
+																krToggle[item.defaultGoalObjectiveId].krList?.length !== 0 &&
+																Object.keys(krToggle[item.defaultGoalObjectiveId].krList).length !==
 																	item.defaultCopyGoalKeyResponses.length
 																	? true
 																	: false
@@ -244,8 +245,9 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 													</Box>
 													<Box className='import-okr-actions'>
 														<OKRButton
-															className={`btn-blue-chip ${expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
-																}`}
+															className={`btn-blue-chip ${
+																expandedKr.indexOf(item.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
+															}`}
 															icon={<RightArrowIcon />}
 															text={`${item.defaultCopyGoalKeyResponses.length} ${t('keyResultTab')}`}
 															handleClick={(e) => handleExpandKr(e, item)}
@@ -255,7 +257,19 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 											</Box>
 											<Box className='import-obj-progress-col'>
 												<Box className='user-count'>
-													<Typography variant='h6'># of {item.assignType === Enums.ONE ? 'Designations' : item.assignType === Enums.TWO ? 'Job Level' : item.assignType === Enums.THREE ? 'Users' : item.assignType === Enums.FOUR ? 'All Employees' : ''}: {item.assignCount}</Typography>
+													<Typography variant='h6'>
+														# of{' '}
+														{item.assignType === Enums.ONE
+															? t('designations')
+															: item.assignType === Enums.TWO
+															? t('jobLevel')
+															: item.assignType === Enums.THREE
+															? t('RoleListUsers')
+															: item.assignType === Enums.FOUR
+															? t('allEmployees')
+															: ''}
+														: {item.assignCount}
+													</Typography>
 												</Box>
 												{/* <Box className='link-toggle'></Box> */}
 											</Box>
@@ -278,8 +292,8 @@ export const CopyAdminOkr: React.FC<any> = (props) => {
 														}}
 														checked={
 															krToggle[item.defaultGoalObjectiveId] &&
-																krToggle[item.defaultGoalObjectiveId].krList &&
-																krToggle[item.defaultGoalObjectiveId].krList[kr.defaultGoalKeyId] !== undefined
+															krToggle[item.defaultGoalObjectiveId].krList &&
+															krToggle[item.defaultGoalObjectiveId].krList[kr.defaultGoalKeyId] !== undefined
 																? true
 																: false
 														}

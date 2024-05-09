@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	Popper,
 	Grow,
@@ -26,8 +26,9 @@ import {
 	globalTaskPriorityLabels,
 	globalTaskSourceLabels,
 } from '../../../config/constant';
-import { getPriorityClass, getPriorityIcon } from '../../../config/utils';
+import { checkSupportPermission, getPriorityClass, getPriorityIcon } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { supportModuleAlignOkr } from '../../Admin/AdminConstant';
 
 export const TaskFilter: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -168,25 +169,29 @@ export const TaskFilter: React.FC<any> = (props) => {
 											<Box className='task-source-filter'>
 												<Typography variant='body2'>{t('byCategory')}:</Typography>
 												<List>
-													{Object.values(globalTaskSourceLabels).map((value, index) => {
-														return (
-															<ListItem key={`type-filter-source-list-${index}`}>
-																<FormControlLabel
-																	control={
-																		<Checkbox
-																			icon={<BorderCheckboxIcon />}
-																			checkedIcon={<CheckedIcon />}
-																			checked={filterCondition.source.includes(index + 1)}
-																			value={index}
-																			onChange={(e) => handleFilterChanged(e, index + 1, 'source')}
-																			color='primary'
-																		/>
-																	}
-																	label={value}
-																/>
-															</ListItem>
-														);
-													})}
+													{Object.values(globalTaskSourceLabels)
+														.filter((key, value) => {
+															return !(key === 'OKRs' && !checkSupportPermission(supportModuleAlignOkr));
+														})
+														.map((value, index) => {
+															return (
+																<ListItem key={`type-filter-source-list-${index}`}>
+																	<FormControlLabel
+																		control={
+																			<Checkbox
+																				icon={<BorderCheckboxIcon />}
+																				checkedIcon={<CheckedIcon />}
+																				checked={filterCondition.source.includes(index + 1)}
+																				value={index}
+																				onChange={(e) => handleFilterChanged(e, index + 1, 'source')}
+																				color='primary'
+																			/>
+																		}
+																		label={value}
+																	/>
+																</ListItem>
+															);
+														})}
 												</List>
 											</Box>
 										) : (

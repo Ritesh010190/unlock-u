@@ -487,28 +487,28 @@
 				li {
 					padding: 0 15px;
 					&.feedback-category-col1 {
-						width: 24%;
+						width: 39.5%;
 						@include flex;
 						@include justify-content(space-between);
 					}
 					&.feedback-category-col2 {
-						width: 12%;
+						width: 26%;
 					}
 					&.feedback-category-col3 {
-						width: 8%;
+						width: 34.5%;
 					}
-					&.feedback-category-col4 {
-						width: 14%;
-					}
-					&.feedback-category-col5 {
-						width: 14%;
-					}
-					&.feedback-category-col6 {
-						width: 10%;
-					}
-					&.feedback-category-col7 {
-						width: 18%;
-					}
+					// &.feedback-category-col4 {
+					// 	width: 14%;
+					// }
+					// &.feedback-category-col5 {
+					// 	width: 14%;
+					// }
+					// &.feedback-category-col6 {
+					// 	width: 10%;
+					// }
+					// &.feedback-category-col7 {
+					// 	width: 18%;
+					// }
 				}
 			}
 		}
