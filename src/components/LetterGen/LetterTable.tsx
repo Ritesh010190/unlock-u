@@ -26,7 +26,7 @@ const LetterTable = (props: any) => {
   const { enqueueSnackbar } = useSnackbar();
 
   interface employee {
-    id: number;
+    id: any;
     name: string;
     empId: number;
     isChecked: boolean;
@@ -52,8 +52,8 @@ const LetterTable = (props: any) => {
 
   React.useEffect(() => {
     let filteredData = [...employees];
-    if (filterType) {
-      filteredData = filteredData.filter(employee1 => employee1.typeOfLetter === filterType);
+    if (filterType.length > 0) {
+      filteredData = filteredData.filter(employee => filterType.includes(employee.typeOfLetter));
     }
 
     if (searchTerm) {
@@ -251,20 +251,12 @@ const LetterTable = (props: any) => {
           downloadDataList.filePath.push(foundEmployee.filePath);
         }
       });
-      console.log(processBulkAction());
       response = await dispatch(downloadZip(downloadDataList));
+
       if (response.status === Enums.STATUS_SUCCESS) {
-        const blob = new Blob([response.data], { type: 'application/zip' });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = "Letters.zip";
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-        document.body.removeChild(a);
+        let blob = new Blob([response.data], { type: "application/zip" });
+        saveAs(blob, "letters.zip");
         const { messageList } = response?.data || {};
-        console.log(response);
         const keys = messageList ? Object.keys(messageList) : [];
         const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
         enqueueSnackbar(messages || t('letterDownloadBulk'), {
@@ -339,7 +331,7 @@ const LetterTable = (props: any) => {
   const [checkedCount, setCheckedCount] = useState(0);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, checked } = e.target;
+    const { id, name, checked } = e.target;
     if (name === "allSelect") {
       let tempemployee = employees.map((employee) => {
         return { ...employee, isChecked: checked };
@@ -348,7 +340,7 @@ const LetterTable = (props: any) => {
       setCheckedCount(tempemployee.filter((employee) => employee.isChecked).length);
     } else {
       let tempemployee = employees.map((employee) =>
-        employee.name === name ? { ...employee, isChecked: checked } : employee
+        employee.id === id ? { ...employee, isChecked: checked } : employee
       );
       setEmployees(tempemployee);
       setCheckedCount(tempemployee.filter((employee) => employee.isChecked).length);
@@ -462,6 +454,7 @@ const LetterTable = (props: any) => {
                       <FormControlLabel value='end' control={
                         <Checkbox
                           color='primary'
+                          id={employee.id}
                           name={employee.name}
                           checked={employee?.isChecked || false}
                           onChange={handleChange}
