@@ -202,7 +202,7 @@ body {
 			@include inline-flex;
 			@include align-items(center);
 			button {
-				margin-left: 10px;
+				margin-left: 15px;
 				@include transition-default;
 				svg {
 					width: 14px;
