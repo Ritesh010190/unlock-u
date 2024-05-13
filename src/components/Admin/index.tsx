@@ -106,7 +106,6 @@ export const Admin: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (props.currentRoute === '/admin') {
 			document.body.classList.add('admin-body-class');
-
 			document.body.classList.remove('user-body-class');
 		}
 	}, [props.currentRoute]);
