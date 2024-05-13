@@ -19,6 +19,7 @@ import WelcomeImage from '../../images/my-goal-bg.svg';
 import AlertDialog from '../Common/Dialog';
 import { setPerformanceGoalForRedirection } from '../../action/common';
 import { useSnackbar } from 'notistack';
+import { defaultToolbar, roleRemovePlugin } from '../Common/CkEditor/CkEditorEnums';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -507,12 +508,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			setDescripError(false);
 																		}}
 																		value={goalList.description}
-																		setImageList={setImageList}
 																		uploadType={'4'}
-																		imageList={imageList}
-																		uploadCase={uploadCase}
-																		uploadImage={true}
-																		showEmoticons={true}
+																		uploadImage={false}
+																		showEmoticons={false}
+																		removedPlugins={roleRemovePlugin}
+																		removedPluginsList={[...roleRemovePlugin, 'insertTable']}
 																	/>
 																	{(goalList.isError && (
 																		<Typography className='error-field'>
