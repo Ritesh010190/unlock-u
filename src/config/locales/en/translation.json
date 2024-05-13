@@ -2061,7 +2061,7 @@
 	"goalFormDailogCheckbox2":"Update form in Submitted (Not started) Goal setting cycle - The new changes would reflect to the users mapped with this form in the submitted goal setting cycle, once their goal setting period begins.",
 	"goalFormDailogCheckbox3":"Update form only but do not impact users who are mapped this form Ongoing or Submitted Goal setting cycles.",
 	"goalDeleteFormFirstPart":"Some users are mapped to this Goal form. Here is a list of users ",
-	"goalDeleteFormLastPart":" You can either update their mapping first from user management page or if you choose delete this form first then, the Goal form mapping of these users will be reset to blank.",
+	"goalDeleteFormLastPart":" If you choose delete this form then, the Goal form mapping of these users will be reset to blank in User management & these users will be automatically removed from any ongoing or submitted cycles.",
 	"goalDraftDelete":"Are you sure you want to delete this goal form ?",
 	"deletePerformanceCycleHeadingText":"Deleting Goal setting cycle?",
 	"deleteDraftGoalCycleText":"You will not be able to retrieve the data added in this cycle.",
