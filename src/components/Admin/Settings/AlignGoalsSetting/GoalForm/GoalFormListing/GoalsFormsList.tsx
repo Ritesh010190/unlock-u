@@ -157,7 +157,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 						) : (
 							<>
 								{t('goalDeleteFormFirstPart')}
-								<span onClick={() => handleDeleteDownloadLink(record.performanceGoalFormId)}>{t('downloadLink')}</span>
+								<span onClick={() => handleDeleteDownloadLink(record.performanceGoalFormId)}>{t('downloadLink')}.</span>
 								{t('goalDeleteFormLastPart')}
 							</>
 						),

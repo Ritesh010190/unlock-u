@@ -166,6 +166,28 @@ export const downloadXLSFile = async (path, data, method, axiosConfig) => {
 	return initiateAxiosCall(method, path, headers, data, axiosConfig);
 };
 
+export const downloadZIPile = async (path, data, method, axiosConfig) => {
+	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
+	const tenantId = getLocalStorageItem('TenantId');
+
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	const token = jwtDecode(myToken || tokenId);
+	let tokenExpTime = token && token?.exp ? toDate(token.exp) : 0;
+	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0);
+	axiosConfig = { ...axiosConfig, responseType: 'arraybuffer' };
+	const headers = {
+		'Content-Type': 'application/json',
+		OriginHost: originHost,
+		TenantId: tenantId,
+		UserIdentity: userIdentity(),
+		CurrentCycle: currentCycle(),
+		'Access-Control-Allow-Origin': '*',
+		'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+	};
+
+	return initiateAxiosCall(method, path, headers, data, axiosConfig);
+};
+
 export const request = async (path, data, method, axiosConfig) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
@@ -342,6 +364,7 @@ export const postRequestOKR = (path, data) => requestOKR(path, data, 'POST');
 export const patchRequest = (path, data) => request(path, data, 'PATCH');
 export const deleteRequest = (path, data) => request(path, data, 'DELETE');
 export const putRequest = (path, data) => request(path, data, 'PUT');
+export const postRequestZip = (path, data) => downloadZIPile(path, data, 'POST');
 
 export const getHeaders = () => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));

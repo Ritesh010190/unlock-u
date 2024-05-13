@@ -29,7 +29,7 @@ export const CommonEditorBox: React.FC<any> = (props) => {
 					</Box>
 				) : (
 					<Box className={'user-goal-description-saved'} onClick={toggleEditor}>
-						<Typography>{placeholderText}</Typography>
+						<Typography className='placeholder-text'>{placeholderText}</Typography>
 					</Box>
 				))}
 

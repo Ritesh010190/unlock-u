@@ -168,8 +168,10 @@ body {
 							}
 						}
 						.add-editor-box {
-							color: $color-primary2;
-							opacity: 0.5;
+							.placeholder-text {
+								color: $color-primary2;
+								opacity: 0.5;
+							}
 						}
 					}
 					.user-goal-description-saved {
