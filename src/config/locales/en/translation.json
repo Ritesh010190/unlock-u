@@ -2099,7 +2099,7 @@
 	"performanceGoalsNoCycleData2":"You have not been added to any ongoing goal cycles.",
 	"teamDirectReportNoData1":"There are no Direct Reports Goals assigned to you, to be reviewed for the cycle selected",
 	"teamDirectReportNoData2":"You can switch cycles to check any prior goals set by Direct Reports or any active pending approvals in other cycles",
-	"descriptionRequiredMssg":"Please enter description",
+	"detailsRequiredMssg":"Please add details",
 	"attachmentNotes":"Only .doc, .txt, .xls, .csv, .ppt, .pdf, .msg, .zip, .tar, .rar, .vtt, .mp4, image (jpeg, png, any other) files are allowed. Individual file upload size limit is 30 MB max",
 	"goalSettingDuration":"Goal setting duration",
 	"reconsiderGoal":"Are you sure you want to send goal to  Direct Reportee for reconsideration?",
