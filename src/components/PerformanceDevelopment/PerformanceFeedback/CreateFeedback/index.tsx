@@ -175,6 +175,18 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 					scrollToId = 'feedback_category';
 				}
 			}
+			if (feedbackFormDetails?.fromExtension && feedbackFormDetails?.isTimeFrameChanged) {
+				const selectedItem =
+					feedbackFormDetails?.feedbackTimeframeResponse && feedbackFormDetails?.feedbackTimeframeResponse?.length
+						? feedbackFormDetails?.feedbackTimeframeResponse.find(
+								(item: any) => item?.feedbackTimeframeId === Enums.ZERO
+						  )
+						: null;
+				if (!selectedItem) {
+					errorList.reason = 'Reason is required';
+					scrollToId = 'feedback_extend_reason';
+				}
+			}
 			if (
 				(!feedbackFormDetails.timeframeStartDate?._d || !feedbackFormDetails.timeframeEndDate?._d) &&
 				isCategoryVisible &&
@@ -189,7 +201,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				if (!scrollToId) {
 					scrollToId = 'feedback_timeframe';
 				}
-			} else if (!skipDateCheck && !isCreateTimeframe && feedbackFormDetails.timeframeEndDate?._d) {
+			} else if (!scrollToId && !skipDateCheck && !isCreateTimeframe && feedbackFormDetails.timeframeEndDate?._d) {
 				let todaysDate = formatFeedbackDate(new Date());
 				let startDate = formatFeedbackDate(new Date(feedbackFormDetails.timeframeStartDate?._d));
 				let endDate = formatFeedbackDate(new Date(feedbackFormDetails.timeframeEndDate?._d));
@@ -200,19 +212,6 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 					errorList.timeframeEndDate = 'End date should be greater than start date';
 				}
 			}
-
-			if (feedbackFormDetails?.fromExtension && feedbackFormDetails?.isTimeFrameChanged) {
-				const selectedItem =
-					feedbackFormDetails?.feedbackTimeframeResponse && feedbackFormDetails?.feedbackTimeframeResponse?.length
-						? feedbackFormDetails?.feedbackTimeframeResponse.find(
-								(item: any) => item?.feedbackTimeframeId === Enums.ZERO
-						  )
-						: null;
-				if (!selectedItem) {
-					errorList.reason = 'Reason is required';
-				}
-			}
-
 			if (scrollToId) {
 				scrollTo(scrollToId);
 			}

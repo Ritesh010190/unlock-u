@@ -1,4 +1,4 @@
-import { deleteRequest, getRequest, postRequest, putRequest } from '../config/auth';
+import { deleteRequest, getRequest, postRequest, putRequest ,postRequestZip} from '../config/auth';
 import {
 	LG_CREATE_PERMISSION,
 	LG_PERMISSION_SETTINGS,
@@ -36,5 +36,5 @@ export const deleteLetterInformationAPI = (data) => postRequest(`${DELETE_LETTER
 export const sendLetterEmailAPI = (data) => postRequest(`${SEND_LETTER_EMAIL}`, data);
 export const validateLetterAPI = (data) => postRequest(`${VALIDATE_LETTER}?templateId=${data.templateId}`, data.formData);
 export const scheduleLetterEmailAPI = (data) => postRequest(`${SCHEDULE_LETTER_EMAIL}`, data);
-export const downloadZipAPI = (data) => postRequest(`${DOWNLOAD_ZIP}`, data);
+export const downloadZipAPI = (data) => postRequestZip(`${DOWNLOAD_ZIP}`, data);
 

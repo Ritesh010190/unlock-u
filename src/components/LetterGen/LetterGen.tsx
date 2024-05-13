@@ -23,7 +23,7 @@ const LetterGen: React.FC = (props: any) => {
 		minDateValue,
 		maxDateValue,
 		selectedFilterDateRange,
-		setSelectedFilterDateRange = () => {},
+		setSelectedFilterDateRange = () => { },
 		type = 'lg',
 	} = props;
 
@@ -42,7 +42,7 @@ const LetterGen: React.FC = (props: any) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [shouldUpdateData, setShouldUpdateData] = useState(false);
 	const [searchTerm, setSearchTerm] = useState('');
-	const [filterType, setFilterType] = useState('');
+	const [filterType, setFilterType] = useState<string[]>([]);
 	const [sortKey, setSortKey] = useState('name');
 	const [sortDirection, setSortDirection] = useState('asc');
 	const [templates, setTemplates] = useState<Template[]>([]);
@@ -71,11 +71,18 @@ const LetterGen: React.FC = (props: any) => {
 	};
 
 	const handleFilterChange = (event: ChangeEvent<HTMLInputElement>) => {
-		setFilterType(event.target.value as string);
 
 		const templateName = event.target.value;
 		const isChecked = event.target.checked;
-
+		setFilterType((prevFilterTypes) => {
+			if (isChecked) {
+				// Add to filter types if checked
+				return [...prevFilterTypes, templateName];
+			} else {
+				// Remove from filter types if unchecked
+				return prevFilterTypes.filter((type) => type !== templateName);
+			}
+		});
 		setSelectedTemplates((prevSelected) =>
 			isChecked ? [...prevSelected, templateName] : prevSelected.filter((name) => name !== templateName)
 		);
@@ -88,7 +95,7 @@ const LetterGen: React.FC = (props: any) => {
 
 	const applyFilters = () => {
 		setFilterTrigger(prev => prev + 1);
-				
+
 
 	};
 	const refreshData = () => {
@@ -224,73 +231,73 @@ const LetterGen: React.FC = (props: any) => {
 						</Box>
 
 
-					<Box className='lg-area-cal'>			
-					<Box className='range-selector-calender'>
-						<ReactDateRangePicker
-							type={'PipDateRange'}
-							tooltipText={type !== 'feedback' ? t('PipListDateRangeText') : t('FeedbackListDateRangeText')}
-							hideTooltip={type !== 'feedback'}
-							selectedCycleDetails={curCycleData || {}}
-							startDateValue={null}
-							endDateValue={null}
-							minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								dateChanged(range);
-							}}
-							isDateRangeTextFieldVisible={true}
-							isOnlyDueDateVisible={false}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={true}
-							numberOfCalendars={Enums.TWO}
-							selectionType={'range'}
-							selectedDateRange={() => {}}
-							setSelectedDateRange={() => {}}
-							placeholderText={t('dateRangeText')}
-						/>
-						{selectedFilterDateRange ? (
-							<OKRButton
-								className='btn-circle-blue reset-btn'
-								icon={<ResetIcon />}
-								title={t('resetDates')}
-								handleClick={(e: any) => resetCalendarDate()}
-							/>
-						) : (
-							<></>
-						)}
-					</Box>
-					</Box>
+						<Box className='lg-area-cal'>
+							<Box className='range-selector-calender'>
+								<ReactDateRangePicker
+									type={'PipDateRange'}
+									tooltipText={type !== 'feedback' ? t('PipListDateRangeText') : t('FeedbackListDateRangeText')}
+									hideTooltip={type !== 'feedback'}
+									selectedCycleDetails={curCycleData || {}}
+									startDateValue={null}
+									endDateValue={null}
+									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+										dateChanged(range);
+									}}
+									isDateRangeTextFieldVisible={true}
+									isOnlyDueDateVisible={false}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={true}
+									numberOfCalendars={Enums.TWO}
+									selectionType={'range'}
+									selectedDateRange={() => { }}
+									setSelectedDateRange={() => { }}
+									placeholderText={t('dateRangeText')}
+								/>
+								{selectedFilterDateRange ? (
+									<OKRButton
+										className='btn-circle-blue reset-btn'
+										icon={<ResetIcon />}
+										title={t('resetDates')}
+										handleClick={(e: any) => resetCalendarDate()}
+									/>
+								) : (
+									<></>
+								)}
+							</Box>
+						</Box>
 
 
 
-					<Box className='goal-okr-filter alignment-map-filter lg-okr-filter' style={{'display':'none'}}>
-						<Box className={`filter-chip `}>
+						<Box className='goal-okr-filter alignment-map-filter lg-okr-filter' style={{ 'display': 'none' }}>
+							<Box className={`filter-chip `}>
 
-						<List>
-						{selectedTemplates.map((templateName) => (
-							<ListItem>
-								<Tooltip arrow title={templateName}>
-									<Typography variant='body2'>{templateName}</Typography>
-								</Tooltip>
-								<Button className='cancel-btn' onClick={() => handleCloseChip()}>
-									<CancelIcon />
-								</Button>
-							</ListItem>
-							
-										
-						))}
-						            <ListItem className='clear-all'>
+								<List>
+									{selectedTemplates.map((templateName) => (
+										<ListItem>
+											<Tooltip arrow title={templateName}>
+												<Typography variant='body2'>{templateName}</Typography>
+											</Tooltip>
+											<Button className='cancel-btn' onClick={() => handleCloseChip()}>
+												<CancelIcon />
+											</Button>
+										</ListItem>
+
+
+									))}
+									<ListItem className='clear-all'>
 										<Link onClick={clearFilter}>{t('clearAll')}</Link>
 									</ListItem>
 
-						</List>
+								</List>
+							</Box>
 						</Box>
-					</Box>
 
 
 
-						
+
 
 						<Box>
 							<OKRButton
@@ -321,9 +328,10 @@ const LetterGen: React.FC = (props: any) => {
 														<FormControlLabel
 															control={
 																<Checkbox
-																    onChange={handleFilterChange}
+																	onChange={handleFilterChange}
 																	key={template.id}
 																	value={template.name}
+																	checked={filterType.includes(template.name)}
 																	icon={<BorderCheckboxIcon />}
 																	checkedIcon={<CheckedIcon />}
 																	color='primary'
@@ -337,10 +345,10 @@ const LetterGen: React.FC = (props: any) => {
 												className='btn-secondary'
 												text={t('applyLabel')}
 												handleClick={applyFilters}
-												// handleClick={(e: any) => {
-												// 	handleClose(e);
-												// 	applyFilters;
-												// }}
+											// handleClick={(e: any) => {
+											// 	handleClose(e);
+											// 	applyFilters;
+											// }}
 											/>
 										</Box>
 									</Box>
@@ -400,23 +408,23 @@ const LetterGen: React.FC = (props: any) => {
 				</Box>
 				<Box>
 
-				{recordsAvailable ? (
-					<LetterTable searchTerm={searchTerm}
-						filterType={filterType}
-						sortKey={sortKey}
-						sortDirection={sortDirection}
-						handleSortChange={handleSortChange}
-						shouldUpdateData={shouldUpdateData}
-						onUpdated={() => setShouldUpdateData(false)}
-						filterTrigger={filterTrigger} 
-					/>
-				): (
-					<Box>No match found</Box>
-				)}
+					{recordsAvailable ? (
+						<LetterTable searchTerm={searchTerm}
+							filterType={filterType}
+							sortKey={sortKey}
+							sortDirection={sortDirection}
+							handleSortChange={handleSortChange}
+							shouldUpdateData={shouldUpdateData}
+							onUpdated={() => setShouldUpdateData(false)}
+							filterTrigger={filterTrigger}
+						/>
+					) : (
+						<Box>No match found</Box>
+					)}
 
 				</Box>
 
-				
+
 			</Box>
 
 		</>

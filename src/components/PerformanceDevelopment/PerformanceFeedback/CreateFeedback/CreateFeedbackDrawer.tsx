@@ -92,6 +92,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		reportingTo: false,
 	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
+	const [selectedReason, setSelectedReason] = useState<any>({});
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	useEffect(() => {
@@ -157,11 +158,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			let list:any[] = [];
-			if(entityList &&  entityList.length> 0){
-				list = entityList.filter((item:any) =>{
-					return item.isEnabled
-				})
+			let list: any[] = [];
+			if (entityList && entityList.length > 0) {
+				list = entityList.filter((item: any) => {
+					return item.isEnabled;
+				});
 			}
 			if (list && list.length > 0) {
 				setFeedbackTypesOptions(list);
@@ -178,12 +179,13 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackCategoryData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			let list:any[] = [];
-			if(entityList &&  entityList.length> 0){
-				list = entityList.filter((item:any) =>{
-					return item.isEnabled
-				})
-			}			if (list && list.length > 0) {
+			let list: any[] = [];
+			if (entityList && entityList.length > 0) {
+				list = entityList.filter((item: any) => {
+					return item.isEnabled;
+				});
+			}
+			if (list && list.length > 0) {
 				setCategoriesOptions(list);
 			} else {
 				setCategoriesOptions([]);
@@ -241,6 +243,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setOpenReasonDropdown(false);
 	};
 	const handleReasonSelect = (reasonType: any) => {
+		setSelectedReason(reasonType);
 		let hasAlreadySelectedValue = feedbackFormDetails?.feedbackTimeframeResponse.find(
 			(item: any) => item?.feedbackTimeframeId === Enums.ZERO
 		);
@@ -283,8 +286,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	};
 	const getSelectedReasonLabelName = () => {
 		const selectedItem =
-			feedbackFormDetails?.feedbackTimeframeResponse && feedbackFormDetails?.feedbackTimeframeResponse?.length
-				? feedbackFormDetails?.feedbackTimeframeResponse.find((item: any) => item?.feedbackTimeframeId === Enums.ZERO)
+			timeFrameChangeReasonTypes && timeFrameChangeReasonTypes?.length
+				? timeFrameChangeReasonTypes.find((item: any) => item?.feedbackReasonId === Enums.ZERO)
 				: null;
 		// check here
 		return selectedItem?.feedbackReasonId || Enums.ONE;
@@ -571,8 +574,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 														<OKRButton
 															className={'dropdown-button button-placeholder'}
 															text={
-																feedbackFormDetails?.feedbackTimeframeResponse?.length
-																	? getSelectedReasonLabelName() === Enums.ONE
+																selectedReason && selectedReason.name
+																	? selectedReason.name
+																	: feedbackFormDetails?.feedbackTimeframeResponse?.length
+																	? getSelectedReasonLabelName() ===
+																	  feedbackFormDetails?.feedbackTimeframeResponse.feedbackReasonId
 																		? t('timeframeExtension')
 																		: getSelectedReasonLabelName() === Enums.TWO
 																		? t('changeOfPlan')

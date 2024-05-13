@@ -623,9 +623,9 @@ export default function Header(props) {
 								{checkSupportPermission(supportModuleAlignGoals) ? (
 									<GoalCycleTab {...props} />
 								) : (
-									checkSupportPermission(supportModuleAlignGoals)(
+									
 										<TenureNavigation {...props} handleToggle={handleToggle} />
-									)
+									
 								)}
 
 								<OKRButton
