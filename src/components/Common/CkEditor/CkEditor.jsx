@@ -147,6 +147,11 @@ export default class CkEditor extends React.Component {
 				toolbarOptions = [...toolbarOptions, ...EmoticonsToolbar];
 			}
 		}
+		if (props.removedPluginsList && props.removedPluginsList.length > 0) {
+			toolbarOptions = toolbarOptions.filter((item) => {
+				return !props.removedPluginsList.includes(item);
+			});
+		}
 		this.state = {
 			editorValue: props.value,
 			extraConfig: props.extraConfig ? props.extraConfig : {},

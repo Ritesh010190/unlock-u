@@ -19,6 +19,7 @@ import WelcomeImage from '../../images/my-goal-bg.svg';
 import AlertDialog from '../Common/Dialog';
 import { setPerformanceGoalForRedirection } from '../../action/common';
 import { useSnackbar } from 'notistack';
+import { CommonEditorBox } from '../Common/CommonEditorBox';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -448,9 +449,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																<OKRButton
 																	className={`attachments-btn`}
 																	icon={<AttachmentIcon />}
-																	title={`${t('attachmentsLabel')} ${
-																		item?.documentCount ? '(' + item?.documentCount + ')' : ''
-																	}`}
+																	title={`${t('attachmentsLabel')}`}
 																	handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'attachments')}
 																/>
 																<OKRButton
@@ -483,41 +482,22 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																</Tooltip>
 															</Box>
 															{performanceGoalsList?.isEditable && goalList?.questionType === 2 ? (
-																<Box className={`user-goal-description ${goalList.isError && 'helperText-bottom'}`}>
-																	<CkEditor
-																		{...props}
-																		enableTagging={false}
-																		focusOnLoad={true}
-																		placeHolderText={`${t('allDetails')} ${' '} ${
+																<Box className={`user-goal-description ${goalList.isError ? 'helperText-bottom' : ''}`}>
+																	<CommonEditorBox
+																		placeholderText={`${t('allDetails')} ${
 																			goalList.isMandatory === true ? '(mandatory)' : ''
 																		}`}
 																		handleEditorChange={(value: string) => {
-																			if (
-																				value &&
-																				(value.trim() === '' ||
-																					value.trim() === '<p></p>' ||
-																					value.trim() === '<p><br></p>')
-																			) {
-																				//setIsTaskEdited(false);
-																			} else {
-																				//setIsTaskEdited(true);
-																			}
 																			handleGoalDetailsChange('description', catIndex, goalIndex, value);
 																			setEditorText(value);
 																			setDescripError(false);
 																		}}
-																		value={goalList.description}
-																		setImageList={setImageList}
-																		uploadType={'4'}
-																		imageList={imageList}
-																		uploadCase={uploadCase}
-																		uploadImage={true}
-																		showEmoticons={true}
+																		editorText={goalList.description}
 																	/>
 																	{(goalList.isError && (
 																		<Typography className='error-field'>
 																			<ErrorIcon />
-																			{t('descriptionRequiredMssg')}
+																			{t('detailsRequiredMssg')}
 																		</Typography>
 																	)) ||
 																		''}

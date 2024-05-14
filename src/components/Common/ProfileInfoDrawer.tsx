@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OrgChartIcon, SwitchUserIcon, UserMgtIcon, UserProfileIcon } from '../../config/svg/CommonSvg';
 import { LogoutIcon } from '../../config/svg/ProfileSvg';
-import { getUserName, getUserDetails } from '../../config/utils';
+import { getUserName, getUserDetails, checkSupportPermission } from '../../config/utils';
 import GlobalSearch from './GlobalSearch';
 import LinearLoader from './Loader';
 import { useSelector } from 'react-redux';
@@ -20,6 +20,7 @@ import {
 import { adminTabPermission, checkPermission } from '../../config/rolePermission';
 import {
 	impersonateUser,
+	supportModuleAlignOkr,
 	viewOrganizationManagementPage,
 	viewRoleManagement,
 	viewUserManagementPage,
@@ -188,8 +189,6 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 		}
 	};
 
-
-
 	const checkEditOkr = (event: any) => {
 		if (okrCreationInProgress) {
 			event.preventDefault();
@@ -222,10 +221,10 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 							{userDetail.imagePath
 								? ''
 								: getUserName({
-									firstName: userDetail?.firstName,
-									lastName: userDetail?.lastName,
-									fullName: null,
-								})}
+										firstName: userDetail?.firstName,
+										lastName: userDetail?.lastName,
+										fullName: null,
+								  })}
 						</Avatar>
 					</Box>
 					<Box className='user-info-details'>
@@ -246,7 +245,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						</Typography>
 						<List>
 							{checkPermission(getPermissionResult?.employeePermissions, impersonateUser) &&
-								!userDetail?.isImpersonatedUser ? (
+							!userDetail?.isImpersonatedUser ? (
 								<>
 									<ClickAwayListener onClickAway={handleClickAway}>
 										<ListItem
@@ -363,7 +362,11 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 									className={handleActiveAdminClass(3)}
 									onClick={(e) => {
 										handleAdminMenu(e, 3);
-										dispatch(currentSettingTabs('strategicObj'));
+										if (checkSupportPermission(supportModuleAlignOkr)) {
+											dispatch(currentSettingTabs('strategicObj'));
+										} else {
+											dispatch(currentSettingTabs('alignGoals'));
+										}
 									}}
 								>
 									<Box className='link-txt'>
@@ -373,7 +376,6 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 								</ListItem>
 							</List>
 						</Box>
-
 					) : (
 						<></>
 					)}
@@ -426,16 +428,13 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 									{/* </a> */}
 								</Box>
 							</ListItem>
-
-
 						</List>
-
 					</Box>
 
 					{/* End of Help & Support Column */}
 				</Box>
 				<Box className='okr-links about-link-inner'>
-					<Box className="about-links">
+					<Box className='about-links'>
 						<List>
 							<ListItem>
 								{/* <Box className='link-txt'>

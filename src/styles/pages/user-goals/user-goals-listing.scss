@@ -5,7 +5,6 @@ body {
 		padding: 0 7px;
 		color: $color-primary2;
 		line-height: 1;
-		border: 1px solid $color-bg-tag;
 		.MuiChip-label {
 			padding: 0;
 			font-size: $font-size-subtitle2;
@@ -107,7 +106,6 @@ body {
 			@include transition-default;
 			background-color: $color-white;
 			@include border-radius(6px);
-			@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
 			border: 1.4px solid $color-border-tile;
 			.user-goals-section-name-panel {
 				padding: 20px;
@@ -169,6 +167,12 @@ body {
 								}
 							}
 						}
+						.add-editor-box {
+							.placeholder-text {
+								color: $color-primary2;
+								opacity: 0.5;
+							}
+						}
 					}
 					.user-goal-description-saved {
 						margin-top: 10px;
@@ -203,7 +207,7 @@ body {
 			@include inline-flex;
 			@include align-items(center);
 			button {
-				margin-left: 10px;
+				margin-left: 15px;
 				@include transition-default;
 				svg {
 					width: 14px;
@@ -264,7 +268,7 @@ body {
 	}
 }
 .performance-goals-action {
-	margin-top: 10px;
+	margin-top: 15px;
 	@include flex;
 	@include justify-content(space-between);
 }
