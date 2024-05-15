@@ -3,7 +3,7 @@ import { Box, ClickAwayListener, InputAdornment, TextField, Typography } from '@
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../config/svg/CommonSvgIcon';
 import CkEditor from './CkEditor/CkEditor';
-import { roleRemovePlugin } from './CkEditor/CkEditorEnums';
+import { goalRemovePlugin } from './CkEditor/CkEditorEnums';
 
 export const CommonEditorBox: React.FC<any> = (props) => {
 	const { placeholderText, editorText, setEditorText, maxLength, handleEditorChange } = props;
@@ -46,8 +46,8 @@ export const CommonEditorBox: React.FC<any> = (props) => {
 								uploadType={'4'}
 								uploadImage={false}
 								showEmoticons={false}
-								removedPlugins={roleRemovePlugin}
-								removedPluginsList={[...roleRemovePlugin, 'insertTable']}
+								removedPlugins={goalRemovePlugin}
+								removedPluginsList={[...goalRemovePlugin, 'insertTable']}
 								handleEditorChange={handleEditorChange}
 							/>
 						</Box>
