@@ -10,12 +10,18 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../../../config/svg/Action';
 import { EnumPerformanceGoalCycleStatus, Enums } from '../../../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
-import { assignUserSearchByName, validateManualAssignedUser } from '../../../../../action/adminSettings';
+import {
+	assignUserSearchByName,
+	validateBulkAssignedUser,
+	validateManualAssignedUser,
+} from '../../../../../action/adminSettings';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { AlertInfoIcon, DownloadIcon, HayHandIcon } from '../../../../../config/svg/CommonSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { formatFeedbackDate } from '../../../../../config/utils';
+import { UploadDocuments } from '../../../../PerformanceDevelopment/Common/UploadDocuments';
+import { BulkAssignUsers } from './BulkAssignUsers';
 
 export const AssignUsers: React.FC<any> = (props: any) => {
 	const {
@@ -54,6 +60,11 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 	const [currentUsersRemovedCount, setCurrentUsersRemovedCount] = useState<number>(0);
 	const [currentUsersErrorCount, setCurrentUsersErrorCount] = useState<number>(0);
 
+	const [uploadFileData, setUploadFileData] = useState({
+		filePath: '',
+		fileName: '',
+		fileUploaded: false,
+	});
 	useEffect(() => {
 		if (currentUsersErrorCount > 0) {
 			setTimeout(() => {
@@ -115,9 +126,12 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const validateManualAssignedUserList = async (requestPayload: any) => {
+	const validateManualAssignedUserList = async (requestPayload: any, type: any = 0) => {
 		setLoader(true);
-		const response: any = await dispatch(validateManualAssignedUser(requestPayload));
+		const response: any =
+			type === 4 //4 for bulk
+				? await dispatch(validateBulkAssignedUser(requestPayload))
+				: await dispatch(validateManualAssignedUser(requestPayload));
 		if (response) {
 			setLoader(false);
 			if (Boolean(response) && response.data && response.data && response.data.status === 200) {
@@ -170,50 +184,70 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 	const handleUsersSave = async (type: any) => {
 		if (type === 1 && selectedUser && selectedUser?.length) {
 			const employeeIds = selectedUser.map((emp: any) => emp.employeeId);
-			await validateManualAssignedUserList({
-				employeeIds: employeeIds,
-				joiningDateSelectionType: Enums.ZERO,
-				isAssignToAllEmployee: false,
-				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId || Enums.ZERO,
-				startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
-				endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
-				joiningDateStart: null,
-				joiningDateEnd: null,
-			});
+			await validateManualAssignedUserList(
+				{
+					employeeIds: employeeIds,
+					joiningDateSelectionType: Enums.ZERO,
+					isAssignToAllEmployee: false,
+					performanceGoalCycleId: goalCycleData?.performanceGoalCycleId || Enums.ZERO,
+					startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
+					endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
+					joiningDateStart: null,
+					joiningDateEnd: null,
+				},
+				type
+			);
 			setSelectedUser([]);
 		}
 		if (type === 2 && selectedEndDate) {
-			await validateManualAssignedUserList({
-				employeeIds: [],
-				joiningDateSelectionType: parseInt(radioButtonDefaultValue),
-				isAssignToAllEmployee: false,
-				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId || Enums.ZERO,
-				startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
-				endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
-				joiningDateStart: isSingleDateRangePicker
-					? selectedEndDate
-						? formatFeedbackDate(selectedEndDate)
-						: null
-					: selectedEndDate.start
-					? formatFeedbackDate(selectedEndDate.start)
-					: null,
-				joiningDateEnd: selectedEndDate.end ? formatFeedbackDate(selectedEndDate.end) : null,
-			});
+			await validateManualAssignedUserList(
+				{
+					employeeIds: [],
+					joiningDateSelectionType: parseInt(radioButtonDefaultValue),
+					isAssignToAllEmployee: false,
+					performanceGoalCycleId: goalCycleData?.performanceGoalCycleId || Enums.ZERO,
+					startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
+					endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
+					joiningDateStart: isSingleDateRangePicker
+						? selectedEndDate
+							? formatFeedbackDate(selectedEndDate)
+							: null
+						: selectedEndDate.start
+						? formatFeedbackDate(selectedEndDate.start)
+						: null,
+					joiningDateEnd: selectedEndDate.end ? formatFeedbackDate(selectedEndDate.end) : null,
+				},
+				type
+			);
 			setSelectedEndDate(null);
 		}
 		if (type === 3) {
 			setDisableToggle(true);
-			await validateManualAssignedUserList({
-				employeeIds: [],
-				joiningDateSelectionType: Enums.ZERO,
-				isAssignToAllEmployee: true,
-				performanceGoalCycleId: goalCycleData?.performanceGoalCycleId || Enums.ZERO,
-				startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
-				endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
-				joiningDateStart: null,
-				joiningDateEnd: null,
-			});
+			await validateManualAssignedUserList(
+				{
+					employeeIds: [],
+					joiningDateSelectionType: Enums.ZERO,
+					isAssignToAllEmployee: true,
+					performanceGoalCycleId: goalCycleData?.performanceGoalCycleId || Enums.ZERO,
+					startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
+					endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
+					joiningDateStart: null,
+					joiningDateEnd: null,
+				},
+				type
+			);
 			setDisableToggle(false);
+		}
+		if (type === 4) {
+			if (uploadFileData.fileName !== '') {
+				const formData = new FormData();
+				formData.append('formFile', uploadFileData.filePath);
+				formData.append('performanceGoalCycleId', goalCycleData?.performanceGoalCycleId || Enums.ZERO);
+				formData.append('startDate', goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : '');
+				formData.append('endDate', goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : '');
+				await validateManualAssignedUserList(formData, type);
+			}
+			setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
 		}
 	};
 
@@ -227,6 +261,9 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		if (type === 3) {
 			setCurrentUsersRemovedCount(selectedUsersOptions?.length - goalCycleData?.assignedUsersHistory?.length);
 			setSelectedUsersOptions(goalCycleData?.assignedUsersHistory || []);
+		}
+		if (type === 4) {
+			setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
 		}
 	};
 
@@ -402,6 +439,42 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 							) : (
 								<></>
 							)}
+						</Box>
+					</Box>
+				</AssignUsersTabPanel>
+				<AssignUsersTabPanel value={selectedAssignUsersTab} index={3}>
+					<Box className='select-doj-fields'>
+						<Box className='bulk-user-content category-attachment'>
+							<Box className='drawer-input-field'>
+								<BulkAssignUsers
+									{...props}
+									uploadFileData={uploadFileData}
+									setUploadFileData={setUploadFileData}
+								></BulkAssignUsers>
+
+								{uploadFileData.fileName !== '' ? (
+									<Box className='textfield-action-btn'>
+										<OKRButton
+											className='cancel-btn'
+											id={'cancel-btn-bulk-assign-users'}
+											icon={<CancelIcon />}
+											handleClick={() => {
+												handleUsersCancel(4);
+											}}
+										/>
+										<OKRButton
+											className='save-btn'
+											id={'save-btn-bulk-assign-users'}
+											icon={<TickIcon />}
+											handleClick={() => {
+												handleUsersSave(4);
+											}}
+										/>
+									</Box>
+								) : (
+									<></>
+								)}
+							</Box>
 						</Box>
 					</Box>
 				</AssignUsersTabPanel>
