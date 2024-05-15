@@ -29,6 +29,7 @@ import {
 	recognitionReport,
 	checkInReport,
 } from '../../../action/common';
+import { performanceGoalFormDownloadStatusReport } from '../../../action/adminSettings';
 import { fetchDownloadFeedbackReport, getOkrMasterData, fetchDownloadPipReport } from '../../../action/myGoal';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 import { OKRButton } from '../../Common/OKRButton';
@@ -50,7 +51,7 @@ export default function DownloadReports(props) {
 	const currentCycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { directReports, roleId, isTeamLeader } = userDetail || {};
-	let userCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	let userCycleDetails = {}; //JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const progressRef = useRef();
 	const quarterRef = useRef();
 	const statusRef = useRef();
@@ -64,11 +65,14 @@ export default function DownloadReports(props) {
 	const [oneOnOneReportStartDate, setOneOnOneReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [recognitionReportStartDate, setRecognitionReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [checkInReportStartDate, setCheckInReportStartDate] = useState(new Date().setMonth(new Date().getMonth() - 1));
+	const [goalCycleReportCycle, setGoalCycleReportCycle] = useState({});
+	const [goalCycleReportCycleList, setGoalCycleReportCycleList] = useState([]);
+	const { performanceGoalCycle, goalUserCycle } = useSelector((state) => state?.adminSettingReducer);
 	const [progressLoader, setProgressLoader] = useState(false);
 	const [feedbackLoader, setFeedbackLoader] = useState(0);
 	const [quarterLoader, setQuarterLoader] = useState(false);
 	const [statusLoader, setStatusLoader] = useState(false);
-	const [statusReportData, setStatusReportData] = useState([]);
+	const [goalStatusLoader, setGoalStatusLoader] = useState(false);
 	const [quarterReportData, setQuarterReportData] = useState([]);
 	const [progressReportData, setProgressReportData] = useState([]);
 	const [assessmentLoader, setAssessmentLoader] = useState(0);
@@ -134,6 +138,15 @@ export default function DownloadReports(props) {
 		performanceCycleId: 0,
 		name: '',
 	});
+	useEffect(() => {
+		if (goalUserCycle && goalUserCycle.length > 0) {
+			setGoalCycleReportCycle(performanceGoalCycle);
+			let goalUserCycleCopy = goalUserCycle.map((item) => {
+				return { ...item, performanceCycleId: item.performanceGoalCycleId };
+			});
+			setGoalCycleReportCycleList(goalUserCycleCopy);
+		}
+	}, [performanceGoalCycle]);
 
 	useEffect(() => {
 		if (performanceCycleReportList && performanceCycleReportList.length > 0) {
@@ -487,6 +500,42 @@ export default function DownloadReports(props) {
 			console.error(error);
 		}
 	};
+
+	/* userList report start*/
+	const handleGoalCycleStatusReportClick = async (performanceCycleId, name) => {
+		let data = goalCycleReportCycleList.filter((item) => item.performanceCycleId === performanceCycleId);
+		if (data.length > 0) {
+			setGoalCycleReportCycle({
+				...data[0],
+				name: name,
+			});
+		}
+	};
+
+	const goalCycleStatusReportClick = async () => {
+		try {
+			console.log('goalCycleReportCycle', goalCycleReportCycle);
+			setGoalStatusLoader(true);
+			const response = await dispatch(
+				performanceGoalFormDownloadStatusReport(`performanceCycleId=` + goalCycleReportCycle.performanceGoalCycleId)
+			);
+			if (response) {
+				const defaultName = 'GoalCycleStatus.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setGoalStatusLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	/* userList report end*/
 
 	/* oneOnOne report start*/
@@ -693,6 +742,51 @@ export default function DownloadReports(props) {
 				</Box> */}
 				<Box className='downloadable-report-content col-full'>
 					<MenuList className='download-report-menu'>
+						{roleId === 1 ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('Goal Cycle Status Report')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('Goal Cycle Status Report')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									{
+										<Box className='helperText-bottom drawer-date-field'>
+											<CycleDropdownDownloadReport
+												{...props}
+												className={'cycle-dropdown-dl-report'}
+												handleCycleClick={handleGoalCycleStatusReportClick}
+												performanceCycleReportList={goalCycleReportCycleList}
+												dropdownType={'performReport'}
+												setPerformList={setGoalCycleReportCycle}
+												performList={goalCycleReportCycle}
+											/>
+										</Box>
+									}
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											goalCycleStatusReportClick();
+										}}
+									/>
+									{goalStatusLoader ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
 						{checkSupportPermission(supportModuleAlignOkr) && (
 							<>
 								{roleId === 1 || directReports || isTeamLeader ? (
