@@ -39,6 +39,7 @@ import {
 	PERFORMANCE_GOAL_SAVE,
 	PERFORMANCE_GOAL_DOCUMENT,
 	PERFORMANCE_GOAL_FORM_DELETE_REPORT,
+	EMPLOYEE_STATUS_REPORT,
 	PERFORMANCE_GOAL_TEAM_DETAILS,
 } from '../config/api-url';
 
@@ -89,8 +90,8 @@ export const savePerformanceGoalFormAPI = (data) => postRequest(`${PERFORMACE_GO
 export const updatePerformanceGoalFormAPI = (data) => putRequest(`${PERFORMACE_GOAL_FORM}`, data);
 export const getPerformanceGoalResponseTypeAPI = (data) => getRequest(PERFORMACE_RESPONSE_TYPE, data);
 export const exportGoalFormAPI = (data) => downloadXLSFile(`${GOAL_FORM_DOWNLOAD}${data}`, data);
-export const performanceGoalFormDeleteReportAPI = (data) =>
-	downloadXLSFile(`${PERFORMANCE_GOAL_FORM_DELETE_REPORT}?${data}`, data);
+export const performanceGoalFormDeleteReportAPI = (data) => downloadXLSFile(`${PERFORMANCE_GOAL_FORM_DELETE_REPORT}?${data}`, data);
+export const performanceGoalFormDownloadStatusReportAPI = (data) => downloadXLSFile(`${EMPLOYEE_STATUS_REPORT}?${data}`, data);
 export const deleteGoalFormAPI = (data) => deleteRequest(`${PERFORMACE_GOAL_FORM}?${data}`, data);
 export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOAL_LIST}?${data}`, data);
 export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}`, data);
