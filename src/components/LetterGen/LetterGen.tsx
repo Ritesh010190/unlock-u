@@ -33,7 +33,6 @@ const LetterGen: React.FC = (props: any) => {
 		id: string;
 		name: string;
 	}
-
 	const [selectedFile, setSelectedFile] = useState<File | null>(null);
 	const [selectTemplate, setSelectTemplate] = useState<string>('Select Template');
 	const { t } = useTranslation();
@@ -53,8 +52,10 @@ const LetterGen: React.FC = (props: any) => {
 	const [selectedTemplates, setSelectedTemplates] = useState<string[]>([]);
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
-	const startDateValue = new Date();
+	const startDateValue = new Date('01-01-2012');
 	startDateValue.setMonth(startDateValue.getMonth());
+	const endDateValue = new Date();
+	endDateValue.setMonth(endDateValue.getMonth());
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<any>(null);
 	const [chipVisible, setChipVisible] = useState(true);
 	const [filterApplied, setFilterApplied] = useState(false);
@@ -285,9 +286,9 @@ const LetterGen: React.FC = (props: any) => {
 									hideTooltip={type !== 'feedback'}
 									selectedCycleDetails={curCycleData || {}}
 									startDateValue={startDateValue}
-									endDateValue={null}
-									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+									endDateValue={endDateValue}
+									minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+									maximumDate={endDateValue ? new Date(endDateValue) : new Date()}
 									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 										dateChanged(range);
 									}}
