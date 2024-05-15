@@ -44,7 +44,7 @@ const LetterGen: React.FC = (props: any) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [shouldUpdateData, setShouldUpdateData] = useState(false);
 	const [searchTerm, setSearchTerm] = useState('');
-	const [filterType, setFilterType] = useState('');
+	const [filterType, setFilterType] = useState<string[]>([]);
 	const [sortKey, setSortKey] = useState('name');
 	const [sortDirection, setSortDirection] = useState('asc');
 	const [templates, setTemplates] = useState<Template[]>([]);
@@ -75,16 +75,19 @@ const LetterGen: React.FC = (props: any) => {
 	};
 
 	const handleFilterChange = (event: ChangeEvent<HTMLInputElement>) => {
-		//setFilterType(event.target.value as string);
 
 		const templateName = event.target.value;
 		const isChecked = event.target.checked;
-
+		setFilterType((prevFilterTypes) => {
+			if (isChecked) {
+				return [...prevFilterTypes, templateName];
+			} else {
+				return prevFilterTypes.filter((type) => type !== templateName);
+			}
+		});
 		setSelectedTemplates((prevSelected) =>
 			isChecked ? [...prevSelected, templateName] : prevSelected.filter((name) => name !== templateName)
 		);
-
-		// Ensure chip remains visible when filters are applied
 		setChipVisible(true);
 	};
 
@@ -116,7 +119,7 @@ const LetterGen: React.FC = (props: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
 		if (filterApplied) {
-			setFilterApplied(true); // Reset filter applied state
+			setFilterApplied(true);
 		}
 	};
 
@@ -194,13 +197,26 @@ const LetterGen: React.FC = (props: any) => {
 		setPage(0);
 	};
 
-	const handleCloseChip = (index:number) => {
-		//setChipVisible(false);
-	}
+	const handleCloseChip = (templateName: string) => {
+		console.log(templateName);
+		setSelectedTemplates((prevSelectedTemplates) => {
+			const newSelectedTemplates = prevSelectedTemplates.filter(template => template !== templateName);
+			if (newSelectedTemplates.length === 0) {
+				setChipVisible(false);
+			}
+			setFilterType(newSelectedTemplates);
+			return newSelectedTemplates;
+		});
+		applyFilters();
+	};
+
+
 
 	const clearFilter = () => {
-		setSelectedTemplates([]); // clear all selected templates
-		setChipVisible(false); //hide the chip
+		setSelectedTemplates([]);
+		setFilterTrigger(0);
+		setFilterType([]);
+		setChipVisible(false);
 	}
 
 	const handleClose = (event: any) => {
@@ -268,10 +284,10 @@ const LetterGen: React.FC = (props: any) => {
 									tooltipText={type !== 'feedback' ? t('PipListDateRangeText') : t('FeedbackListDateRangeText')}
 									hideTooltip={type !== 'feedback'}
 									selectedCycleDetails={curCycleData || {}}
-									startDateValue={null}
+									startDateValue={startDateValue}
 									endDateValue={null}
-									minimumDate={minDateValue ? new Date() : new Date()}
-									maximumDate={maxDateValue ? new Date() : new Date()}
+									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 										dateChanged(range);
 									}}
@@ -311,7 +327,7 @@ const LetterGen: React.FC = (props: any) => {
 												<Tooltip arrow title={templateName}>
 													<Typography variant='body2'>{templateName}</Typography>
 												</Tooltip>
-												<Button className='cancel-btn' onClick={() => handleCloseChip(index)}>
+												<Button className='cancel-btn' onClick={() => handleCloseChip(templateName)}>
 													<CancelIcon />
 												</Button>
 											</ListItem>
@@ -363,11 +379,10 @@ const LetterGen: React.FC = (props: any) => {
 														<FormControlLabel
 															control={
 																<Checkbox
-																	className='filter-checkbox'
-																	checked={selectedTemplates.includes(template.name)}
 																	onChange={handleFilterChange}
 																	key={template.id}
 																	value={template.name}
+																	checked={filterType.includes(template.name)}
 																	icon={<BorderCheckboxIcon />}
 																	checkedIcon={<CheckedIcon />}
 																	color='primary'
