@@ -59,7 +59,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 18);
 	const maxDateValue = new Date();
-	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+	maxDateValue.setFullYear(maxDateValue.getFullYear() + 10);
 
 	const [goalCycleData, setGoalCycleData] = useState(goalCycleObj);
 	const [isGoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
