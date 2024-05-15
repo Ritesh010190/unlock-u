@@ -356,43 +356,47 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					) : (
 						<Box className='user-goal-section-head'>
 							<Box className='user-goal-section-head-left'>
-								<Typography variant='h2'>{t('goalsLabel')}</Typography>
-								{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
-									<Tooltip title={t('goalSettingDuration')} arrow>
-										<Box className='user-goals-setting-duration'>
-											<CalendarIcon />
-											<Typography variant='h6'>{`${getMonthDateYearTime(
-												performanceGoalsList?.settingDurationStartDate
-											)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
-										</Box>
-									</Tooltip>
-								)}
-								{fromTeamDetails ||
-									(performanceGoalsList?.statusName && (
-										<Chip
-											className={
-												performanceGoalsList?.status === Enums.ZERO
-													? 'default-grey-chip'
-													: performanceGoalsList?.status === Enums.ONE
-													? 'draft-chip'
-													: performanceGoalsList?.status === Enums.TWO
-													? 'lagging-chip'
-													: performanceGoalsList?.status === Enums.THREE
-													? 'default-grey-chip'
-													: performanceGoalsList?.status === Enums.FOUR
-													? 'on-track-chip'
-													: ''
-											}
-											label={performanceGoalsList?.statusName}
-										/>
-									))}
-								{performanceGoalsList?.isAlertMessageVisible ? (
-									<Box className='goals-remaining-days'>
-										<AlertInfoIcon />
-										<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
-									</Box>
-								) : (
-									<></>
+								{performanceGoalsList?.performanceGoalSetListingCategories?.length > 0 && (
+									<>
+										<Typography variant='h2'>{t('goalsLabel')}</Typography>
+										{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+											<Tooltip title={t('goalSettingDuration')} arrow>
+												<Box className='user-goals-setting-duration'>
+													<CalendarIcon />
+													<Typography variant='h6'>{`${getMonthDateYearTime(
+														performanceGoalsList?.settingDurationStartDate
+													)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+												</Box>
+											</Tooltip>
+										)}
+										{fromTeamDetails ||
+											(performanceGoalsList?.statusName && (
+												<Chip
+													className={
+														performanceGoalsList?.status === Enums.ZERO
+															? 'default-grey-chip'
+															: performanceGoalsList?.status === Enums.ONE
+															? 'draft-chip'
+															: performanceGoalsList?.status === Enums.TWO
+															? 'lagging-chip'
+															: performanceGoalsList?.status === Enums.THREE
+															? 'default-grey-chip'
+															: performanceGoalsList?.status === Enums.FOUR
+															? 'on-track-chip'
+															: ''
+													}
+													label={performanceGoalsList?.statusName}
+												/>
+											))}
+										{performanceGoalsList?.isAlertMessageVisible ? (
+											<Box className='goals-remaining-days'>
+												<AlertInfoIcon />
+												<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
+											</Box>
+										) : (
+											<></>
+										)}
+									</>
 								)}
 							</Box>
 							<Box className='user-goal-section-head-right'></Box>

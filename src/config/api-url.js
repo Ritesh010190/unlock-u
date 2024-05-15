@@ -611,6 +611,7 @@ export const PERFORMACE_GOAL_FORM = `${UserManagement}/PerformanceGoalForm`;
 export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/ResponseType`;
 export const GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormReport `;
 export const PERFORMANCE_GOAL_FORM_DELETE_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormDeleteReport`;
+export const EMPLOYEE_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/EmployeeStatusReport`;
 
 // Performance category and goals list API endpoints
 export const PERFORMANCE_GOAL_LIST = `${UserManagement}/PerformanceGoalSet/GetGoalSetListing`;
