@@ -48,7 +48,7 @@ export default function LetterDrawer(props: any) {
     const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
     const [unsavedChanges, setUnsavedChanges] = useState<boolean>(false);
     const [showConfirmationDialog, setShowConfirmationDialog] = useState<boolean>(false);
-    const [confirmationResult, setConfirmationResult] = useState<boolean>(false);
+    const [confirmationResult, setConfirmationResult] = useState<any>(false);
 
     const [uploadFileData, setUploadFileData] = useState({
         filePath: '',
@@ -312,15 +312,16 @@ export default function LetterDrawer(props: any) {
         setState({ ...state, [anchor]: open });
     };
 
-    const handleConfirmation = (confirmed: boolean) => {
-        setShowConfirmationDialog(false);
-        setUnsavedChanges(false);
-        setConfirmationResult(confirmed);
-        if (confirmed) {
+    const handleConfirmation = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+        e.preventDefault();
+        if (type === 1) {
             const anchor = 'right';
             setIsDrawerOpen(false);
             setState({ ...state, [anchor]: false });
+            setUnsavedChanges(false);
         }
+        setShowConfirmationDialog(false);
+        setConfirmationResult(type);
     };
 
     useEffect(() => {
@@ -514,7 +515,7 @@ export default function LetterDrawer(props: any) {
             <DialogComponent
                 module='information'
                 message={t('unSavedItemAlert')}
-                handleCloseModal={(confirmed:any) => handleConfirmation(confirmed)}
+                handleCloseModal={handleConfirmation}
                 modalOpen={showConfirmationDialog}
             />
         </>
