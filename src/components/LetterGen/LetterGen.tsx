@@ -17,8 +17,6 @@ import { CancelIcon } from '../../config/svg/Action';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
-import * as Moment from 'moment';
-import { extendMoment } from 'moment-range';
 
 const LetterGen: React.FC = (props: any) => {
 	const {
@@ -53,17 +51,16 @@ const LetterGen: React.FC = (props: any) => {
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const startDateValue = new Date('01-01-2012');
-	startDateValue.setMonth(startDateValue.getMonth());
 	const endDateValue = new Date();
-	endDateValue.setMonth(endDateValue.getMonth());
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<any>(null);
 	const [chipVisible, setChipVisible] = useState(true);
 	const [filterApplied, setFilterApplied] = useState(false);
-
+	const [dateRange, setDateRange] = useState<any>(new Date());
 
 	const dateChanged = (range: any) => {
 		range && setIsDateRangeChanged(true);
 		range && setSelectedFilterDateRange(range);
+		console.log(range);
 	};
 	const resetCalendarDate = () => {
 		setIsDateRangeChanged(false);
@@ -284,23 +281,27 @@ const LetterGen: React.FC = (props: any) => {
 									type={'PipDateRange'}
 									tooltipText={type !== 'feedback' ? t('PipListDateRangeText') : t('FeedbackListDateRangeText')}
 									hideTooltip={type !== 'feedback'}
-									selectedCycleDetails={curCycleData || {}}
-									startDateValue={startDateValue}
-									endDateValue={endDateValue}
-									minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-									maximumDate={endDateValue ? new Date(endDateValue) : new Date()}
+									selectedCycleDetails={{}}
+									minimumDate={startDateValue}
+									maximumDate={endDateValue}
 									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-										dateChanged(range);
+										if (range) {
+											setDateRange(range);
+										}
 									}}
 									isDateRangeTextFieldVisible={true}
 									isOnlyDueDateVisible={false}
 									allCycleDetails={[]}
 									isCycleVisible={false}
 									isEndOfMonthVisible={true}
-									numberOfCalendars={Enums.TWO}
-									selectionType={'range'}
-									selectedDateRange={() => { }}
-									setSelectedDateRange={() => { }}
+									numberOfCalendars={Enums.ONE}
+									selectionType={'single'}
+									selectedDateRange={dateRange || null}
+									setSelectedDateRange={(range: any) => {
+										if (range) {
+											setDateRange(range);
+										}
+									}}
 									placeholderText={t('dateRangeText')}
 								/>
 								{selectedFilterDateRange ? (
@@ -467,6 +468,7 @@ const LetterGen: React.FC = (props: any) => {
 							shouldUpdateData={shouldUpdateData}
 							onUpdated={() => setShouldUpdateData(false)}
 							filterTrigger={filterTrigger}
+							dateRange={dateRange}
 						/>
 					) : (
 						<Box>No match found</Box>
