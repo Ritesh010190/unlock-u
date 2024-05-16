@@ -772,6 +772,7 @@ export default function DownloadReports(props) {
 										handleClick={() => {
 											goalCycleStatusReportClick();
 										}}
+										disabled={goalCycleReportCycleList.length === 0 || null}
 									/>
 									{goalStatusLoader ? (
 										<Box className='spinner'>
