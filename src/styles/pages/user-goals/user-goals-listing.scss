@@ -196,6 +196,15 @@ body {
 						margin-top: 15px;
 					}
 				}
+				&:hover {
+					.user-goals-actions {
+						.user-goals-hvr-actions {
+							button {
+								opacity: 1;
+							}
+						}
+					}
+				}
 			}
 			&:hover,
 			&.active-okr-list {
@@ -240,6 +249,55 @@ body {
 				}
 			}
 			.user-goals-sec-hvr-actions {
+				button {
+					padding: 0;
+					opacity: 0;
+				}
+				&.hover-active {
+					button {
+						opacity: 1;
+					}
+				}
+			}
+		}
+		.user-goals-actions {
+			margin-top: 10px;
+			@include inline-flex;
+			@include align-items(center);
+			button {
+				margin-left: 15px;
+				@include transition-default;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+				&.btn-blue-chip {
+					margin: 0;
+					color: $color-primary1;
+					background: $color-border-tile;
+					@include border-radius(30px);
+					svg {
+						@include transition-rotate;
+						margin-right: 4px;
+						width: 10px;
+						height: 10px;
+						path {
+							fill: $color-primary1;
+							stroke: $color-primary1;
+						}
+					}
+					&:hover {
+						@include box-shadow(6px 9px 26px $color-border-tile);
+					}
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+			}
+			.user-goals-hvr-actions {
 				button {
 					padding: 0;
 					opacity: 0;

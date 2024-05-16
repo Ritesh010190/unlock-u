@@ -5,7 +5,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, CalendarIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
 import '../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../styles/pages/user-goals/teams-goals-card.scss';
-import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
@@ -20,6 +20,7 @@ import AlertDialog from '../Common/Dialog';
 import { setPerformanceGoalForRedirection } from '../../action/common';
 import { useSnackbar } from 'notistack';
 import { CommonEditorBox } from '../Common/CommonEditorBox';
+import { GoalSettings } from './GoalSettings';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -40,6 +41,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const ref = useRef<any>(null);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
@@ -153,6 +155,19 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setCategorySettingsOpen({ open: false, data: '' });
+		//getUserPerformanceGoalsList();
+	};
+
+	const handleGoalSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any, tabToOpen?: string) => {
+		setGoalSettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
+		if (tabToOpen) {
+			setCurrentTab(tabToOpen);
+		}
+	};
+	const handleGoalSettingsDrawerClose = (event: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setGoalSettingsOpen({ open: false, data: '' });
 		//getUserPerformanceGoalsList();
 	};
 	const getUserPerformanceGoalsList = async () => {
@@ -449,7 +464,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																className='btn-oval-shape'
 																text={`${item.weightage}%`}
 															/>
-															<Box className='user-goals-sec-hvr-actions'>
+															<Box
+																className={`user-goals-sec-hvr-actions ${
+																	expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1
+																		? 'hover-active'
+																		: ''
+																}`}
+															>
 																<OKRButton
 																	className={`attachments-btn`}
 																	icon={<AttachmentIcon />}
@@ -527,6 +548,24 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	className='btn-oval-shape'
 																	text={`${goalList.weightage}%`}
 																/>
+																<Box className='user-goals-hvr-actions'>
+																	<OKRButton
+																		className={`attachments-btn`}
+																		icon={<AttachmentIcon />}
+																		title={`${t('attachmentsLabel')}`}
+																		handleClick={(event: any) =>
+																			handleGoalSettingsDrawerOpen(event, item, 'attachments')
+																		}
+																	/>
+																	<OKRButton
+																		className={`conversation-btn`}
+																		icon={<ResponseLogIcon />}
+																		title={t('responseLog')}
+																		handleClick={(event: any) =>
+																			handleGoalSettingsDrawerOpen(event, item, 'conversation')
+																		}
+																	/>
+																</Box>
 															</Box>
 														</Box>
 													</Collapse>
@@ -594,6 +633,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							t={t}
 							categorySettingsOpen={categorySettingsOpen}
 							handleSettingsDrawerClose={handleSettingsDrawerClose}
+							selectTab={currentTab}
+							performanceGoalsList={performanceGoalsList}
+						/>
+					)}
+					{goalSettingsOpen.open && (
+						<GoalSettings
+							{...props}
+							t={t}
+							goalSettingsOpen={goalSettingsOpen}
+							handleGoalSettingsDrawerClose={handleGoalSettingsDrawerClose}
 							selectTab={currentTab}
 							performanceGoalsList={performanceGoalsList}
 						/>
