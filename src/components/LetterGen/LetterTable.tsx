@@ -20,7 +20,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 const NotesImg = require("../../images/no-found.svg") as string;
 
 const LetterTable = (props: any) => {
-  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger, dateRange } = props;
+  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger } = props;
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
@@ -325,15 +325,8 @@ const LetterTable = (props: any) => {
   };
 
   useEffect(() => {
-    if (dateRange instanceof Date) {
-      handleUserData(2, dateRange.getFullYear());
-    } else if (moment.isMoment(dateRange)) {
-      handleUserData(2, dateRange.year());
-    } else {
-      console.error('dateRange is neither a Date object nor a Moment object:', dateRange);
-      return;
-    }
-  }, [listUpdated, dateRange]);
+    handleUserData(2, 2024);
+  }, [listUpdated]);
 
   const [checkedCount, setCheckedCount] = useState(0);
 
