@@ -11,6 +11,12 @@ export const checkPermission = (employeePermissions: any, permissionId: any) => 
 	return permission && permission.length;
 };
 
+export const checkAnyPermission = (employeePermissions: any, permissionIds: any[]) => {
+	const permission =
+		employeePermissions && employeePermissions.some((item: any) => permissionIds.includes(item.permissionId));
+	return permission;
+};
+
 export const adminTabPermission = (employeePermissions: any) => {
 	const permission =
 		employeePermissions &&
