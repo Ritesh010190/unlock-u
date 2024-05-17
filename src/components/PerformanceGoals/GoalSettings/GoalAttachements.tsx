@@ -1,9 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Box, Link, List, ListItem, Tab, Tabs, Typography } from '@material-ui/core';
-import UploadIcon from '../../../images/upload-img-new.svg';
-import { OKRButton } from '../../Common/OKRButton';
-import { DeleteIcon, DownloadIcon } from '../../../config/svg/CommonSvgIcon';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { UploadDocuments } from '../../PerformanceDevelopment/Common/UploadDocuments';
 import { getPerformanceGoalDocument } from '../../../action/adminSettings';
