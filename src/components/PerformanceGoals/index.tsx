@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Chip, Collapse, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, Collapse, Link, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, CalendarIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
 import '../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../styles/pages/user-goals/teams-goals-card.scss';
-import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
@@ -20,6 +20,8 @@ import AlertDialog from '../Common/Dialog';
 import { setPerformanceGoalForRedirection } from '../../action/common';
 import { useSnackbar } from 'notistack';
 import { CommonEditorBox } from '../Common/CommonEditorBox';
+import { GoalSettings } from './GoalSettings';
+import { NumberFormatComponent } from '../Common/NumberFormat';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -40,6 +42,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const ref = useRef<any>(null);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
@@ -153,6 +156,24 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setCategorySettingsOpen({ open: false, data: '' });
+		//getUserPerformanceGoalsList();
+	};
+
+	const handleGoalSettingsDrawerOpen = (
+		event: any,
+		performanceGoalSetListingFormDetails: any,
+		tabToOpen?: string,
+		goalList?: any
+	) => {
+		setGoalSettingsOpen({ open: true, data: { ...performanceGoalSetListingFormDetails, goalList: goalList } });
+		if (tabToOpen) {
+			setCurrentTab(tabToOpen);
+		}
+	};
+	const handleGoalSettingsDrawerClose = (event: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setGoalSettingsOpen({ open: false, data: '' });
 		//getUserPerformanceGoalsList();
 	};
 	const getUserPerformanceGoalsList = async () => {
@@ -449,7 +470,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																className='btn-oval-shape'
 																text={`${item.weightage}%`}
 															/>
-															<Box className='user-goals-sec-hvr-actions'>
+															<Box
+																className={`user-goals-sec-hvr-actions ${
+																	expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1
+																		? 'hover-active'
+																		: ''
+																}`}
+															>
 																<OKRButton
 																	className={`attachments-btn`}
 																	icon={<AttachmentIcon />}
@@ -506,6 +533,66 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	)) ||
 																		''}
 																</Box>
+															) : performanceGoalsList?.isEditable && goalList?.questionType === 3 ? (
+																<Box className={`user-goal-number ${goalList.isError ? 'helperText-bottom' : ''}`}>
+																	<TextField
+																		fullWidth
+																		className='helperText-bottom'
+																		placeholder={t('enterWeightage')}
+																		name={t('weightageLabel')}
+																		InputLabelProps={{
+																			shrink: true,
+																		}}
+																		inputProps={{
+																			maxLength: 5,
+																			inputType: 'numberFieldProgress',
+																			inputComponent: NumberFormatComponent,
+																		}}
+																		InputProps={{
+																			'aria-label': t('weightageLabel'),
+																			disableUnderline: true,
+																			inputComponent: NumberFormatComponent,
+																		}}
+																		error={goalList.isError || false}
+																		helperText={
+																			goalList.isError ? (
+																				<>
+																					<ErrorIcon /> {t('detailsRequiredMssg')}
+																				</>
+																			) : null
+																		}
+																		//value={goalList.number}
+																	/>
+																	{(goalList.isError && (
+																		<Typography className='error-field'>
+																			<ErrorIcon />
+																			{t('detailsRequiredMssg')}
+																		</Typography>
+																	)) ||
+																		''}
+																</Box>
+															) : performanceGoalsList?.isEditable && goalList?.questionType === 4 ? (
+																<Box className={`user-goal-date ${goalList.isError ? 'helperText-bottom' : ''}`}>
+																	Date
+																	{(goalList.isError && (
+																		<Typography className='error-field'>
+																			<ErrorIcon />
+																			{t('detailsRequiredMssg')}
+																		</Typography>
+																	)) ||
+																		''}
+																</Box>
+															) : performanceGoalsList?.isEditable && goalList?.questionType === 5 ? (
+																<Box className={`user-goal-number-date ${goalList.isError ? 'helperText-bottom' : ''}`}>
+																	Number and date
+																	{(goalList.isError && (
+																		<Typography className='error-field'>
+																			<ErrorIcon />
+																			{t('detailsRequiredMssg')}
+																		</Typography>
+																	)) ||
+																		''}
+																</Box>
 															) : (
 																<Box
 																	className={`${
@@ -527,6 +614,24 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	className='btn-oval-shape'
 																	text={`${goalList.weightage}%`}
 																/>
+																<Box className='user-goals-hvr-actions'>
+																	<OKRButton
+																		className={`attachments-btn`}
+																		icon={<AttachmentIcon />}
+																		title={`${t('attachmentsLabel')}`}
+																		handleClick={(event: any) =>
+																			handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
+																		}
+																	/>
+																	<OKRButton
+																		className={`conversation-btn`}
+																		icon={<ResponseLogIcon />}
+																		title={t('responseLog')}
+																		handleClick={(event: any) =>
+																			handleGoalSettingsDrawerOpen(event, item, 'conversation', goalList)
+																		}
+																	/>
+																</Box>
 															</Box>
 														</Box>
 													</Collapse>
@@ -561,7 +666,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										<OKRButton
 											className={'btn-link'}
 											id='pip_create_submit_form'
-											text={t('Reconsider')}
+											text={t('reconsiderLabel')}
 											handleClick={() => {
 												showSavePopup(false, 3);
 											}}
@@ -569,7 +674,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										<OKRButton
 											className={'btn-primary'}
 											id='pip_create_submit_form'
-											text={t('Approve')}
+											text={t('approveLabel')}
 											handleClick={() => {
 												showSavePopup(false, 4);
 											}}
@@ -594,6 +699,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							t={t}
 							categorySettingsOpen={categorySettingsOpen}
 							handleSettingsDrawerClose={handleSettingsDrawerClose}
+							selectTab={currentTab}
+							performanceGoalsList={performanceGoalsList}
+						/>
+					)}
+					{goalSettingsOpen.open && (
+						<GoalSettings
+							{...props}
+							t={t}
+							goalSettingsOpen={goalSettingsOpen}
+							handleGoalSettingsDrawerClose={handleGoalSettingsDrawerClose}
 							selectTab={currentTab}
 							performanceGoalsList={performanceGoalsList}
 						/>

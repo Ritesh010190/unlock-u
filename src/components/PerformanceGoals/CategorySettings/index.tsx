@@ -39,8 +39,8 @@ export const CategorySettings: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={
 					<>
-						{t('categoryLevel')}{' '}
-						{/* {performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+						{t('categoryLevel')}
+						{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
 							<Tooltip title={t('goalSettingDuration')} arrow>
 								<span>
 									<CalendarIcon />
@@ -49,7 +49,7 @@ export const CategorySettings: React.FC<any> = (props) => {
 									)}`}
 								</span>
 							</Tooltip>
-						)} */}
+						)}
 					</>
 				}
 				children={

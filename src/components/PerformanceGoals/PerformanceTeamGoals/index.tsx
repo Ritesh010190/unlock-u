@@ -26,7 +26,7 @@ import { PerformanceGoals } from '..';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { setPerformanceGoalForRedirection } from '../../../action/common';
-import { TeamGoalsSkeleton } from './TeamGoalsSkeleton';
+import { CalendarColoredIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -194,7 +194,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 														</Box>
 
 														<Box className='team-goals-status'>
-															{/* <AlertInfoIcon /> */}
+															<AlertInfoIcon />
 															{directReporteeDetail?.statusName && (
 																<Chip
 																	className={
@@ -216,10 +216,14 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 														</Box>
 													</Box>
 													<Box className='team-goals-card-mid'>
+														<Box className='category-duration'>
+															<CalendarColoredIcon />
+															<Typography variant='h6'>Jan 1, 2024 - Mar 31, 2024</Typography>
+														</Box>
 														{directReporteeDetail?.categorieCount && (
 															<Box className='category-count'>
 																<CategoryColoredIcon />
-																<Typography variant='body2' className='text-upper-case'>
+																<Typography variant='h6'>
 																	{`${directReporteeDetail?.categorieCount} ${t('categoriesLabel')}`}
 																</Typography>
 															</Box>
@@ -227,13 +231,13 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 														{directReporteeDetail?.goalCount && (
 															<Box className='goals-count'>
 																<GoalsCycleColoredIcon />
-																<Typography variant='body2' className='text-upper-case'>
+																<Typography variant='h6'>
 																	{`${directReporteeDetail?.goalCount} ${t('goalsLabel')}`}
 																</Typography>
 															</Box>
 														)}
 													</Box>
-													<Box className='team-goals-card-bottom'>
+													{/* <Box className='team-goals-card-bottom'>
 														{directReporteeDetail?.teamDetails &&
 															directReporteeDetail?.teamDetails.length &&
 															directReporteeDetail?.teamDetails.slice(0, 3).map((teamDetail: any, index: any) => (
@@ -339,10 +343,9 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 																</Popper>
 															</Box>
 														)}
-													</Box>
+													</Box> */}
 												</Box>
 											</Grow>
-											{/* <TeamGoalsSkeleton /> */}
 										</>
 									))
 								) : (

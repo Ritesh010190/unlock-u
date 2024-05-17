@@ -201,10 +201,10 @@
 					margin-right: 5px;
 				}
 			}
-			&.custom-error-field{
-				.MuiFormHelperText-root{
+			&.custom-error-field {
+				.MuiFormHelperText-root {
 					bottom: auto;
-					top:55px;
+					top: 55px;
 				}
 			}
 		}
@@ -415,7 +415,7 @@
 		border-top: 1.4px solid $color-hover;
 		.MuiListItem-root {
 			border-bottom: 1px solid rgba($color-input-field, 0.2);
-			padding: 10px 7px;
+			padding: 8px 7px;
 			max-height: 215px;
 			svg {
 				width: 14px;
