@@ -29,6 +29,7 @@ import {
 	PERFORMANCE_GOALS_CYCLE,
 	ASSIGN_USER_SEARCH_BY_NAME,
 	VALIDATE_MANUAL_ASSIGNED_USER,
+	VALIDATE_BULK_ASSIGNED_USER,
 	PERFORMANCE_GOAL_TAB_COUNT,
 	PERFORMACE_GOAL_FORM,
 	PERFORMACE_RESPONSE_TYPE,
@@ -84,6 +85,7 @@ export const updateGoalCycleAPI = (data) => putRequest(`${PERFORMANCE_GOALS_CYCL
 export const deleteGoalCycleAPI = (data) => deleteRequest(`${PERFORMANCE_GOALS_CYCLE}?${data}`, data);
 export const assignUserSearchByNameAPI = (data) => postRequest(`${ASSIGN_USER_SEARCH_BY_NAME}`, data);
 export const validateManualAssignedUserAPI = (data) => postRequest(`${VALIDATE_MANUAL_ASSIGNED_USER}`, data);
+export const validateBulkAssignedUserAPI = (data) => postRequest(`${VALIDATE_BULK_ASSIGNED_USER}`, data);
 export const getPerformanceGoalTabCountAPI = (data) => getRequest(PERFORMANCE_GOAL_TAB_COUNT, data);
 export const savePerformanceGoalFormAPI = (data) => postRequest(`${PERFORMACE_GOAL_FORM}`, data);
 export const updatePerformanceGoalFormAPI = (data) => putRequest(`${PERFORMACE_GOAL_FORM}`, data);

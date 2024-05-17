@@ -2113,5 +2113,8 @@
 	"responseLog":"Response log",
 	"reconsiderLabel":"Reconsider",
 	"approveLabel":"Approve",
-	"addTarget":"Add target"
+	"addTarget":"Add target",
+	"assignBulkUserLabel":"Assign Bulk Users",
+	"bulkAssignUsersHeading": "to assign users in bulk.",
+	"downloadGoalFormsDetails":"Download Goal forms details"
 }
