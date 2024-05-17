@@ -61,6 +61,9 @@ export const BulkEmailCsvTemplateUrl = `${BaseBlobUrl}/common/BulkEmailUpdateTem
 /**Bulk Goal Role CSV Template url */
 export const BulkGoalRoleCsvTemplateUrl = `${BaseBlobUrl}/common/BulkGoalRoleUploadTemplate.csv`;
 
+/**Bulk Assign Users CSV Template url */
+export const BulkAssignUsersCsvTemplateUrl = `${BaseBlobUrl}/common/AssignBulkUsersTemplate.csv`;
+
 /**Bulk Team CSV Template url */
 export const BulkTeamCsvTemplateUrl = `${BaseBlobUrl}/common/TeamBulkUploadTemplate.csv`;
 
