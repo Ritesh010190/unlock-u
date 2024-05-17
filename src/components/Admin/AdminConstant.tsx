@@ -25,6 +25,17 @@ export const editExistingRole = 18;
 export const deleteRole = 19;
 export const allowCreateOkrsOnBehalfOfAnotherPerson = 20;
 export const impersonateUser = 21;
+export const userWiseActivityReport = 26;
+export const userWiseOkrProgressReport = 27;
+export const directReportsFeedbackReport = 28;
+export const performanceImprovementPlanReport = 30;
+export const performanceAssessmentQuickStatusReports = 31;
+export const performanceAssessmentDetailedStatusReports = 32;
+export const userDetailsReport = 33;
+export const oneOnOneReports = 34;
+export const recognitionReports = 35;
+export const checkInReports = 36;
+export const goalCycleStatusReport = 37;
 
 export const supportModuleAlignOkr = 1;
 export const supportModuleLearn = 2;

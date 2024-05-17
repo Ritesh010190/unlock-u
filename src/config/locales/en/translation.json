@@ -2110,5 +2110,8 @@
 	"downloadLink":"Download Link",
 	"extendEndDate":"Extend End Date",
 	"extendEndDateInfoText":"End date will be auto extended",
-	"responseLog":"Response log"
+	"responseLog":"Response log",
+	"reconsiderLabel":"Reconsider",
+	"approveLabel":"Approve",
+	"addTarget":"Add target"
 }
