@@ -180,7 +180,7 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 					)}
-					{goalItem?.questionType === 2 && (
+					{goalItem?.questionType !== 1 && (
 						<Box className='response-action'>
 							<Box className='col'>
 								<Grid component='label' container>
@@ -194,12 +194,6 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 											updateGoalDetails('isMandatory', e?.target?.checked || false, 'goal', goalIndex);
 										}}
 									/>
-									{/*<Grid item>
-									<Box>
-										<Switch inputProps={{ 'aria-label': 'controlled' }} />
-									</Box>
-								</Grid>
-								<Grid item>{t('isQuesMandatory')}</Grid>*/}
 								</Grid>
 							</Box>
 						</Box>
