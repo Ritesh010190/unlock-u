@@ -29,7 +29,7 @@ import {
 	recognitionReport,
 	checkInReport,
 } from '../../../action/common';
-import { performanceGoalFormDownloadStatusReport } from '../../../action/adminSettings';
+import { performanceGoalFormDownloadStatusReport, goalCycleList } from '../../../action/adminSettings';
 import { fetchDownloadFeedbackReport, getOkrMasterData, fetchDownloadPipReport } from '../../../action/myGoal';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 import { OKRButton } from '../../Common/OKRButton';
@@ -40,7 +40,6 @@ import { CycleDropdownDownloadReport } from '../../Common/CycleDropdownDownloadR
 import { downloadReportsDropdownText } from '../../../config/constant';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
-
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const { t } = useTranslation();
@@ -139,14 +138,50 @@ export default function DownloadReports(props) {
 		name: '',
 	});
 	useEffect(() => {
-		if (goalUserCycle && goalUserCycle.length > 0) {
-			setGoalCycleReportCycle(performanceGoalCycle);
-			let goalUserCycleCopy = goalUserCycle.map((item) => {
-				return { ...item, performanceCycleId: item.performanceGoalCycleId };
-			});
-			setGoalCycleReportCycleList(goalUserCycleCopy);
+		getGoalCycleList();
+	}, []);
+	const getGoalCycleList = async () => {
+		let requestPayload = {
+			finder: '',
+			pageIndex: 1,
+			sortingText: 'createdOn',
+			order: 'desc',
+			pageSize: 100,
+		};
+		try {
+			const response = await dispatch(goalCycleList(requestPayload));
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entity } = response.data;
+					if (entity) {
+						let records = entity.records;
+						if (records && records.length) {
+							records = records.filter((item) => item.status !== 1);
+							let recordsCpy = records.map((item) => {
+								return {
+									...item,
+									performanceCycleId: item.performanceGoalCycleId,
+								};
+							});
+							setGoalCycleReportCycleList(recordsCpy);
+							let activeCycle = recordsCpy.filter((item) => item.status === 3);
+							if (activeCycle.length > 0) {
+								setGoalCycleReportCycle(activeCycle[0]);
+							}
+						} else {
+							setGoalCycleReportCycleList([]);
+						}
+					} else {
+						setGoalCycleReportCycleList([]);
+					}
+				} else {
+					setGoalCycleReportCycleList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
 		}
-	}, [performanceGoalCycle]);
+	};
 
 	useEffect(() => {
 		if (performanceCycleReportList && performanceCycleReportList.length > 0) {

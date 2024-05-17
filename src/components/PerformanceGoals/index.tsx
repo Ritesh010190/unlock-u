@@ -158,8 +158,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		//getUserPerformanceGoalsList();
 	};
 
-	const handleGoalSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any, tabToOpen?: string) => {
-		setGoalSettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
+	const handleGoalSettingsDrawerOpen = (
+		event: any,
+		performanceGoalSetListingFormDetails: any,
+		tabToOpen?: string,
+		goalList?: any
+	) => {
+		setGoalSettingsOpen({ open: true, data: { ...performanceGoalSetListingFormDetails, goalList: goalList } });
 		if (tabToOpen) {
 			setCurrentTab(tabToOpen);
 		}
@@ -554,7 +559,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																		icon={<AttachmentIcon />}
 																		title={`${t('attachmentsLabel')}`}
 																		handleClick={(event: any) =>
-																			handleGoalSettingsDrawerOpen(event, item, 'attachments')
+																			handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
 																		}
 																	/>
 																	<OKRButton
@@ -562,7 +567,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																		icon={<ResponseLogIcon />}
 																		title={t('responseLog')}
 																		handleClick={(event: any) =>
-																			handleGoalSettingsDrawerOpen(event, item, 'conversation')
+																			handleGoalSettingsDrawerOpen(event, item, 'conversation', goalList)
 																		}
 																	/>
 																</Box>

@@ -8,7 +8,6 @@ import { GoalSettingsDrawer } from './GoalSettingsDrawer';
 export const GoalSettings: React.FC<any> = (props) => {
 	const { t, goalSettingsOpen, handleGoalSettingsDrawerClose, selectTab, loader, performanceGoalsList } = props;
 	const [tabSelected, setTabSelected] = useState<Number>(0);
-
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
