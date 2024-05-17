@@ -2111,5 +2111,6 @@
 	"extendEndDate":"Extend End Date",
 	"extendEndDateInfoText":"End date will be auto extended",
 	"assignBulkUserLabel":"Assign Bulk Users",
-	"bulkAssignUsersHeading": "to assign users in bulk."
+	"bulkAssignUsersHeading": "to assign users in bulk.",
+	"downloadGoalFormsDetails":"Download Goal forms details"
 }

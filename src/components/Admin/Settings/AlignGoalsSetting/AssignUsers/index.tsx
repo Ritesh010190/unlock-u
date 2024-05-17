@@ -443,39 +443,14 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					</Box>
 				</AssignUsersTabPanel>
 				<AssignUsersTabPanel value={selectedAssignUsersTab} index={3}>
-					<Box className='select-doj-fields'>
-						<Box className='bulk-user-content category-attachment'>
-							<Box className='drawer-input-field'>
-								<BulkAssignUsers
-									{...props}
-									uploadFileData={uploadFileData}
-									setUploadFileData={setUploadFileData}
-								></BulkAssignUsers>
-
-								{uploadFileData.fileName !== '' ? (
-									<Box className='textfield-action-btn'>
-										<OKRButton
-											className='cancel-btn'
-											id={'cancel-btn-bulk-assign-users'}
-											icon={<CancelIcon />}
-											handleClick={() => {
-												handleUsersCancel(4);
-											}}
-										/>
-										<OKRButton
-											className='save-btn'
-											id={'save-btn-bulk-assign-users'}
-											icon={<TickIcon />}
-											handleClick={() => {
-												handleUsersSave(4);
-											}}
-										/>
-									</Box>
-								) : (
-									<></>
-								)}
-							</Box>
-						</Box>
+					<Box className='assign-users-bulk-field'>
+						<BulkAssignUsers
+							{...props}
+							uploadFileData={uploadFileData}
+							setUploadFileData={setUploadFileData}
+							handleUsersCancel={handleUsersCancel}
+							handleUsersSave={handleUsersSave}
+						></BulkAssignUsers>
 					</Box>
 				</AssignUsersTabPanel>
 				<Box className='assigned-users-list-area-outer'>

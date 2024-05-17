@@ -9,9 +9,12 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import exportFromJSON from 'export-from-json';
 import { BulkAssignUsersCsvTemplateUrl } from '../../../../../config/url';
+import { OKRButton } from '../../../../Common/OKRButton';
+import { CancelIcon, TickIcon } from '../../../../../config/svg/Action';
 
 export const BulkAssignUsers: React.FC<any> = (props) => {
-	const { uploadFileData, setUploadFileData, setValidationInProgress, setLoader } = props;
+	const { uploadFileData, setUploadFileData, setValidationInProgress, setLoader, handleUsersCancel, handleUsersSave } =
+		props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -167,6 +170,28 @@ export const BulkAssignUsers: React.FC<any> = (props) => {
 									</Button>
 								</Box>
 							</Box>
+							{uploadFileData.fileName !== '' ? (
+								<Box className='textfield-action-btn'>
+									<OKRButton
+										className='cancel-btn'
+										id={'cancel-btn-bulk-assign-users'}
+										icon={<CancelIcon />}
+										handleClick={() => {
+											handleUsersCancel(4);
+										}}
+									/>
+									<OKRButton
+										className='save-btn'
+										id={'save-btn-bulk-assign-users'}
+										icon={<TickIcon />}
+										handleClick={() => {
+											handleUsersSave(4);
+										}}
+									/>
+								</Box>
+							) : (
+								<></>
+							)}
 						</Box>
 					</Box>
 				) : (
