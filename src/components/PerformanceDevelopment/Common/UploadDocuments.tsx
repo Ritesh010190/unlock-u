@@ -29,6 +29,8 @@ export const UploadDocuments = (props: any) => {
 		documentList,
 		uploadDocumentType = '',
 		handleDelete,
+		deletedDocumentList,
+		showDeletedList = false,
 	} = props;
 
 	const { t } = useTranslation();
@@ -52,6 +54,7 @@ export const UploadDocuments = (props: any) => {
 	const fileExtension = ['msg', 'zip', 'tar', 'rar', 'vtt', 'mp4'];
 
 	const [uploadFileData, setUploadFileData] = useState<any>(pipFormDetails?.documents || []);
+	const [deletedList, setDeletedList] = useState<any>(deletedDocumentList || []);
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: null });
 	const preventDefault = (event: any) => event.preventDefault();
@@ -108,7 +111,7 @@ export const UploadDocuments = (props: any) => {
 			const response: any = await dispatch(uploadPIPMultiDocument(formData, urlParams));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = response?.data || {};
-				
+
 				// const s3Url = response?.data?.entity || '';
 				// const storageFileName = s3Url ? s3Url.split('/').at(-1) : file.uploadFileName;
 				const newFilesList: any[] = [];
@@ -374,6 +377,27 @@ export const UploadDocuments = (props: any) => {
 							<></>
 						)}
 					</List>
+					{showDeletedList && deletedDocumentList.length > 0 ? (
+						<>
+							Deleted Files ({deletedDocumentList.length})
+							<List>
+								{deletedDocumentList?.map((file: any, index: number) => {
+									return (
+										<ListItem>
+											<span className='count'>{index + 1}</span>
+											<Box className='file-name'>
+												<Typography>{file?.uploadFileName}</Typography>
+												{file?.createdBy && <span>{`Uploaded By: ${file?.createdBy}`}</span>}
+												{file?.deletedBy && <span>{`Deleted By: ${file?.deletedBy}`}</span>}
+											</Box>
+										</ListItem>
+									);
+								})}
+							</List>
+						</>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 

@@ -74,6 +74,7 @@ import {
 	GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
 	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
 	GET_PERFORMANCE_GOAL_CYCLE_DATA,
+	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -537,5 +538,11 @@ export const setGoalCyclePaginationData = (payload) => ({
 
 export const setGoalFormCount = (payload) => ({
 	type: SET_GOAL_CYCLE_FORM,
+	payload,
+});
+
+
+export const setPerfomanceGoalAttachmentCount = (payload) => ({
+	type: SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
 	payload,
 });
