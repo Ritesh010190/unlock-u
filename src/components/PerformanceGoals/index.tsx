@@ -10,7 +10,13 @@ import CkEditor from '../Common/CkEditor/CkEditor';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
-import { checkUnSavePopUpVisible, formatFeedbackDate, getMonthDateYearTime, getUserDetails, getUserName } from '../../config/utils';
+import {
+	checkUnSavePopUpVisible,
+	formatFeedbackDate,
+	getMonthDateYearTime,
+	getUserDetails,
+	getUserName,
+} from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
@@ -623,7 +629,6 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															) : performanceGoalsList?.isEditable && goalList?.questionType === 5 ? (
 																<Box className={`user-goal-number-date ${goalList.isError ? 'helperText-bottom' : ''}`}>
 																	<TextField
-																		fullWidth
 																		className='helperText-bottom'
 																		placeholder={t('enterWeightage')}
 																		name={t('weightageLabel')}

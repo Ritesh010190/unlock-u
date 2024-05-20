@@ -378,8 +378,8 @@ export const UploadDocuments = (props: any) => {
 						)}
 					</List>
 					{showDeletedList && deletedDocumentList.length > 0 ? (
-						<>
-							Deleted Files ({deletedDocumentList.length})
+						<Box className='deleted-attachments-list'>
+							<Typography variant='h6'>Deleted Files ({deletedDocumentList.length})</Typography>
 							<List>
 								{deletedDocumentList?.map((file: any, index: number) => {
 									return (
@@ -387,14 +387,14 @@ export const UploadDocuments = (props: any) => {
 											<span className='count'>{index + 1}</span>
 											<Box className='file-name'>
 												<Typography>{file?.uploadFileName}</Typography>
-												{file?.createdBy && <span>{`Uploaded By: ${file?.createdBy}`}</span>}
-												{file?.deletedBy && <span>{`Deleted By: ${file?.deletedBy}`}</span>}
+												<Typography>{file?.createdBy && <span>{`Uploaded By: ${file?.createdBy}`}</span>}</Typography>
+												<Typography>{file?.deletedBy && <span>{`Deleted By: ${file?.deletedBy}`}</span>}</Typography>
 											</Box>
 										</ListItem>
 									);
 								})}
 							</List>
-						</>
+						</Box>
 					) : (
 						<></>
 					)}
