@@ -162,7 +162,7 @@ export default function DownloadReports(props) {
 					if (entity) {
 						let records = entity.records;
 						if (records && records.length) {
-							records = records.filter((item) => item.status !== 1);
+							records = records.filter((item) => item.status !== 1 && item.status !== 2);
 							let recordsCpy = records.map((item) => {
 								return {
 									...item,
