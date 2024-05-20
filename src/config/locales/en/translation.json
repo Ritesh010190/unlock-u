@@ -2124,5 +2124,7 @@
 	"dateLabel":"Date",
 	"dateHelpText":"Assesse can select the date",
 	"numberAndDateLabel":"Number & Date",
-	"numberAndDateHelpText":"Assesse can enter numeric value and select the date"
+	"numberAndDateHelpText":"Assesse can enter numeric value and select the date",
+	"goalsTargetRequiredMssg":"Please add target",
+	"goalsDateReuiredMssg":"Please select the date"
 }

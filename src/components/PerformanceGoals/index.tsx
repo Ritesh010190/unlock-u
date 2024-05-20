@@ -550,8 +550,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	<TextField
 																		fullWidth
 																		className='helperText-bottom'
-																		placeholder={t('enterWeightage')}
-																		name={t('weightageLabel')}
+																		placeholder={`${t('addTarget')} ${
+																			goalList.isMandatory === true ? '(mandatory)' : ''
+																		}`}
+																		name={t('addTarget')}
 																		InputLabelProps={{
 																			shrink: true,
 																		}}
@@ -561,7 +563,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			inputComponent: NumberFormatComponent,
 																		}}
 																		InputProps={{
-																			'aria-label': t('weightageLabel'),
+																			'aria-label': t('addTarget'),
 																			disableUnderline: true,
 																			inputComponent: NumberFormatComponent,
 																		}}
@@ -569,7 +571,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																		helperText={
 																			goalList.isError ? (
 																				<>
-																					<ErrorIcon /> {t('detailsRequiredMssg')}
+																					<ErrorIcon /> {t('goalsTargetRequiredMssg')}
 																				</>
 																			) : null
 																		}
@@ -579,13 +581,6 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																		defaultValue={goalList.description}
 																		//value={goalList.number}
 																	/>
-																	{(goalList.isError && (
-																		<Typography className='error-field'>
-																			<ErrorIcon />
-																			{t('detailsRequiredMssg')}
-																		</Typography>
-																	)) ||
-																		''}
 																</Box>
 															) : performanceGoalsList?.isEditable && goalList?.questionType === 4 ? (
 																<Box className={`user-goal-date ${goalList.isError ? 'helperText-bottom' : ''}`}>
@@ -621,79 +616,82 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	{(goalList.isError && (
 																		<Typography className='error-field'>
 																			<ErrorIcon />
-																			{t('detailsRequiredMssg')}
+																			{t('goalsDateReuiredMssg')}
 																		</Typography>
 																	)) ||
 																		''}
 																</Box>
 															) : performanceGoalsList?.isEditable && goalList?.questionType === 5 ? (
-																<Box className={`user-goal-number-date ${goalList.isError ? 'helperText-bottom' : ''}`}>
-																	<TextField
-																		className='helperText-bottom'
-																		placeholder={t('enterWeightage')}
-																		name={t('weightageLabel')}
-																		InputLabelProps={{
-																			shrink: true,
-																		}}
-																		inputProps={{
-																			maxLength: 5,
-																			inputType: 'numberFieldProgress',
-																			inputComponent: NumberFormatComponent,
-																		}}
-																		InputProps={{
-																			'aria-label': t('weightageLabel'),
-																			disableUnderline: true,
-																			inputComponent: NumberFormatComponent,
-																		}}
-																		error={goalList.isError || false}
-																		helperText={
-																			goalList.isError ? (
-																				<>
-																					<ErrorIcon /> {t('detailsRequiredMssg')}
-																				</>
-																			) : null
-																		}
-																		onChange={(e: any) => {
-																			handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
-																		}}
-																		defaultValue={goalList.description}
-																	/>
-																	<ReactDateRangePicker
-																		type={'ContributorList'}
-																		name='timeframeStartDate'
-																		selectedCycleDetails={{}}
-																		startDateValue={goalList.descriptionDate ? goalList.descriptionDate : null}
-																		minimumDate={minDateValue}
-																		maximumDate={maxDateValue}
-																		handleDateSelection={(range: any, start: any, end: any) => {
-																			if (range) {
-																				handleGoalDetailsChange('descriptionDate', catIndex, goalIndex, range);
+																<Box className={`user-goal-number-date`}>
+																	<Box className='helperText-bottom'>
+																		<TextField
+																			placeholder={t('enterWeightage')}
+																			name={t('weightageLabel')}
+																			InputLabelProps={{
+																				shrink: true,
+																			}}
+																			inputProps={{
+																				maxLength: 5,
+																				inputType: 'numberFieldProgress',
+																				inputComponent: NumberFormatComponent,
+																			}}
+																			InputProps={{
+																				'aria-label': t('weightageLabel'),
+																				disableUnderline: true,
+																				inputComponent: NumberFormatComponent,
+																			}}
+																			error={goalList.isError || false}
+																			helperText={
+																				goalList.isError ? (
+																					<>
+																						<ErrorIcon /> {t('goalsTargetRequiredMssg')}
+																					</>
+																				) : null
 																			}
-																		}}
-																		isDateRangeTextFieldVisible={true}
-																		isOnlyDueDateVisible={false}
-																		allCycleDetails={[]}
-																		isCycleVisible={false}
-																		isEndOfMonthVisible={false}
-																		numberOfCalendars={Enums.ONE}
-																		selectionType={'single'}
-																		selectedDateRange={goalList.descriptionDate || null}
-																		setSelectedDateRange={(range: any) => {
-																			if (range) {
-																				//setSelectedTimeframeStartDateRange(range);
-																			}
-																		}}
-																		calendarTitle={t('singleDateStartDateTitle')}
-																		placeholderText={t('selectStartDateLabel')}
-																		isDatePickerDisable={!performanceGoalsList?.isEditable}
-																	/>
-																	{(goalList.isError && (
-																		<Typography className='error-field'>
-																			<ErrorIcon />
-																			{t('detailsRequiredMssg')}
-																		</Typography>
-																	)) ||
-																		''}
+																			onChange={(e: any) => {
+																				handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
+																			}}
+																			defaultValue={goalList.description}
+																		/>
+																	</Box>
+																	<Box className='helperText-bottom'>
+																		<ReactDateRangePicker
+																			type={'ContributorList'}
+																			name='timeframeStartDate'
+																			selectedCycleDetails={{}}
+																			startDateValue={goalList.descriptionDate ? goalList.descriptionDate : null}
+																			minimumDate={minDateValue}
+																			maximumDate={maxDateValue}
+																			handleDateSelection={(range: any, start: any, end: any) => {
+																				if (range) {
+																					handleGoalDetailsChange('descriptionDate', catIndex, goalIndex, range);
+																				}
+																			}}
+																			isDateRangeTextFieldVisible={true}
+																			isOnlyDueDateVisible={false}
+																			allCycleDetails={[]}
+																			isCycleVisible={false}
+																			isEndOfMonthVisible={false}
+																			numberOfCalendars={Enums.ONE}
+																			selectionType={'single'}
+																			selectedDateRange={goalList.descriptionDate || null}
+																			setSelectedDateRange={(range: any) => {
+																				if (range) {
+																					//setSelectedTimeframeStartDateRange(range);
+																				}
+																			}}
+																			calendarTitle={t('singleDateStartDateTitle')}
+																			placeholderText={t('selectStartDateLabel')}
+																			isDatePickerDisable={!performanceGoalsList?.isEditable}
+																		/>
+																		{(goalList.isError && (
+																			<Typography className='error-field'>
+																				<ErrorIcon />
+																				{t('goalsDateReuiredMssg')}
+																			</Typography>
+																		)) ||
+																			''}
+																	</Box>
 																</Box>
 															) : (
 																<Box
