@@ -102,6 +102,7 @@ export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOA
 export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}`, data);
 export const savePerformanceGoalUserAPI = (data) => postRequest(`${PERFORMANCE_GOAL_SAVE}`, data);
 export const getPerformanceGoalAttachmentAPI = (data) => getRequest(`${PERFORMANCE_GOAL_DOCUMENT}?${data}`, data);
-export const getPerformanceGoalTeamDetailsAPI = (data) => getRequest(`${PERFORMANCE_GOAL_TEAM_DETAILS}?${data}`, data);
+export const getPerformanceGoalTeamDetailsAPI = (data) => postRequest(`${PERFORMANCE_GOAL_TEAM_DETAILS}`, data);
+
 export const getPerformanceGoalResponseListAPI = (data) =>
 	getRequest(`${PERFORMANCE_GOAL_RESPONSE_LIST}?${data}`, data);

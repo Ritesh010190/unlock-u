@@ -7,9 +7,10 @@ import '../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../styles/pages/user-goals/teams-goals-card.scss';
 import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
+import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
-import { checkUnSavePopUpVisible, getMonthDateYearTime, getUserDetails, getUserName } from '../../config/utils';
+import { checkUnSavePopUpVisible, formatFeedbackDate, getMonthDateYearTime, getUserDetails, getUserName } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
@@ -44,6 +45,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 
+	const minDateValue = new Date();
+	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
+	const maxDateValue = new Date();
+	maxDateValue.setFullYear(maxDateValue.getFullYear() + 50);
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
@@ -200,7 +205,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		let goalCopy = { ...performanceGoalsList };
 		let oldValue: any =
 			goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key];
-		if (key === 'description' && oldValue !== value) {
+		if ((key === 'description' || key === 'descriptionDate') && oldValue !== value) {
 			setIsDataChanged(true);
 		}
 		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
@@ -260,8 +265,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				}
 				postGoalData.push({
 					performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
-					description: goalData.description,
+					description: String(goalData.description),
 					isDescriptionChanged: goalData.isDescriptionChanged || false,
+					descriptionDate: formatFeedbackDate(new Date(goalData.descriptionDate)),
 				});
 			});
 		});
@@ -561,6 +567,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																				</>
 																			) : null
 																		}
+																		onChange={(e: any) => {
+																			handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
+																		}}
+																		defaultValue={goalList.description}
 																		//value={goalList.number}
 																	/>
 																	{(goalList.isError && (
@@ -573,7 +583,35 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																</Box>
 															) : performanceGoalsList?.isEditable && goalList?.questionType === 4 ? (
 																<Box className={`user-goal-date ${goalList.isError ? 'helperText-bottom' : ''}`}>
-																	Date
+																	<ReactDateRangePicker
+																		type={'ContributorList'}
+																		name='timeframeStartDate'
+																		selectedCycleDetails={{}}
+																		startDateValue={goalList.descriptionDate ? goalList.descriptionDate : null}
+																		minimumDate={minDateValue}
+																		maximumDate={maxDateValue}
+																		handleDateSelection={(range: any, start: any, end: any) => {
+																			if (range) {
+																				handleGoalDetailsChange('descriptionDate', catIndex, goalIndex, range);
+																			}
+																		}}
+																		isDateRangeTextFieldVisible={true}
+																		isOnlyDueDateVisible={false}
+																		allCycleDetails={[]}
+																		isCycleVisible={false}
+																		isEndOfMonthVisible={false}
+																		numberOfCalendars={Enums.ONE}
+																		selectionType={'single'}
+																		selectedDateRange={goalList.descriptionDate || null}
+																		setSelectedDateRange={(range: any) => {
+																			if (range) {
+																				//setSelectedTimeframeStartDateRange(range);
+																			}
+																		}}
+																		calendarTitle={t('singleDateStartDateTitle')}
+																		placeholderText={t('selectStartDateLabel')}
+																		isDatePickerDisable={!performanceGoalsList?.isEditable}
+																	/>
 																	{(goalList.isError && (
 																		<Typography className='error-field'>
 																			<ErrorIcon />
@@ -584,7 +622,66 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																</Box>
 															) : performanceGoalsList?.isEditable && goalList?.questionType === 5 ? (
 																<Box className={`user-goal-number-date ${goalList.isError ? 'helperText-bottom' : ''}`}>
-																	Number and date
+																	<TextField
+																		fullWidth
+																		className='helperText-bottom'
+																		placeholder={t('enterWeightage')}
+																		name={t('weightageLabel')}
+																		InputLabelProps={{
+																			shrink: true,
+																		}}
+																		inputProps={{
+																			maxLength: 5,
+																			inputType: 'numberFieldProgress',
+																			inputComponent: NumberFormatComponent,
+																		}}
+																		InputProps={{
+																			'aria-label': t('weightageLabel'),
+																			disableUnderline: true,
+																			inputComponent: NumberFormatComponent,
+																		}}
+																		error={goalList.isError || false}
+																		helperText={
+																			goalList.isError ? (
+																				<>
+																					<ErrorIcon /> {t('detailsRequiredMssg')}
+																				</>
+																			) : null
+																		}
+																		onChange={(e: any) => {
+																			handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
+																		}}
+																		defaultValue={goalList.description}
+																	/>
+																	<ReactDateRangePicker
+																		type={'ContributorList'}
+																		name='timeframeStartDate'
+																		selectedCycleDetails={{}}
+																		startDateValue={goalList.descriptionDate ? goalList.descriptionDate : null}
+																		minimumDate={minDateValue}
+																		maximumDate={maxDateValue}
+																		handleDateSelection={(range: any, start: any, end: any) => {
+																			if (range) {
+																				handleGoalDetailsChange('descriptionDate', catIndex, goalIndex, range);
+																			}
+																		}}
+																		isDateRangeTextFieldVisible={true}
+																		isOnlyDueDateVisible={false}
+																		allCycleDetails={[]}
+																		isCycleVisible={false}
+																		isEndOfMonthVisible={false}
+																		numberOfCalendars={Enums.ONE}
+																		selectionType={'single'}
+																		selectedDateRange={goalList.descriptionDate || null}
+																		setSelectedDateRange={(range: any) => {
+																			if (range) {
+																				//setSelectedTimeframeStartDateRange(range);
+																			}
+																		}}
+																		calendarTitle={t('singleDateStartDateTitle')}
+																		placeholderText={t('selectStartDateLabel')}
+																		isDatePickerDisable={!performanceGoalsList?.isEditable}
+																	/>
 																	{(goalList.isError && (
 																		<Typography className='error-field'>
 																			<ErrorIcon />

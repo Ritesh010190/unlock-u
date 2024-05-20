@@ -64,7 +64,9 @@ export const GoalResponseLog: React.FC<any> = (props) => {
 										{item.firstName} {item.lastName}
 									</Typography>
 								</Box>
-								<Box><Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}</Box>
+								<Box>
+									<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+								</Box>
 							</Box>
 							<Box
 								dangerouslySetInnerHTML={{

@@ -14,7 +14,7 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, AlertInfoIcon } from '../../../config/svg/CommonSvg';
 import { CategoryColoredIcon, GoalsCycleColoredIcon } from '../../../config/svg/MyGoalSvg';
 import { getPerformanceGoalTeamDetails } from '../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
@@ -27,6 +27,8 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { setPerformanceGoalForRedirection } from '../../../action/common';
 import { CalendarColoredIcon } from '../../../config/svg/CommonSvgIcon';
+import { CommonFilters } from '../../PerformanceDevelopment/Common/CommonFilters';
+import { GoalDrFilters } from '../CommonGoal/GoalDrFilters';
 
 export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -40,7 +42,27 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const [currentUserTeams, setCurrentUserTeams] = useState<any>(0);
 	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
-
+	const [searchValue, setSearchValue] = useState('');
+	let defaultFinalSettings = {
+		...{
+			resolvedStatus: [],
+			status: [],
+			start: [],
+			filterData: [],
+			timeframe: [],
+		},
+	};
+	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
+	const [noRecords, setNoRecords] = useState<boolean>(false);
+	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
+	const [feedbackFiltersList, setFeedbackFiltersList] = useState<any>({
+		NotSet : 0,
+        Draft : 1,    
+        ApprovalPending : 2,
+        Reconsider : 3,      
+        Approved : 4
+	});
+	const [feedbackFilters, setFeedbackFilters] = useState<any>({});
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
@@ -76,11 +98,10 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const getUserPerformanceGoalTeamDetails = async () => {
 		try {
 			setLoader(true);
-			let performanceGoalCycleId =
-				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
-					? performanceGoalCycle.performanceGoalCycleId
-					: 0;
-			let requestParam: any = `performanceGoalCycleId=${performanceGoalCycleId}`;
+			let requestParam: any = {
+				search: [],
+				statusId: [],
+			};
 			const response: any = await dispatch(getPerformanceGoalTeamDetails(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalTeamDetails(response?.data.entity);
@@ -124,8 +145,46 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		scrollIntoView();
 		getUserPerformanceGoalTeamDetails();
 	};
+	const handleSearchText = (searchText: any) => {
+		//perform search
+		//dispatch(reloadFeedbackList(true));
+	};
+	const applyFilter = (filterData: any) => {
+		setFinalFilterCondition(filterData);
+		//dispatch(reloadFeedbackList(true));
+	};
+
+	const applyDateFilter = (range: any) => {
+		setSelectedFilterDateRange(range);
+		//dispatch(reloadFeedbackList(true));
+	};
 	return (
 		<>
+			<Box className='pip-area'>
+				<Box className='pip-header-area'>
+					{' '}
+					<Box className='pip-header-left'></Box>
+						<Box className='pip-header-right'>
+							<GoalDrFilters
+								{...props}
+								searchValue={searchValue}
+								setSearchValue={setSearchValue}
+								defaultFinalSettings={defaultFinalSettings}
+								finalFilterCondition={finalFilterCondition}
+								setFinalFilterCondition={applyFilter}
+								handleSearchText={handleSearchText}
+								setSelectedFilterDateRange={applyDateFilter}
+								selectedFilterDateRange={selectedFilterDateRange}
+								minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+								maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+								defaultLocalSettings={defaultFinalSettings}
+								pipFiltersList={feedbackFiltersList}
+								type={'feedback'}
+							/>
+						
+					</Box>
+				</Box>
+			</Box>
 			{!drUserData.employeeId ? (
 				<Box className='performance-team-goals'>
 					<Box className='user-goal-section-head'>

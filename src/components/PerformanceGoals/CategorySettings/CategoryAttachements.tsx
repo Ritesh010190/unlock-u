@@ -6,7 +6,7 @@ import { DeleteIcon, DownloadIcon } from '../../../config/svg/CommonSvgIcon';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { UploadDocuments } from '../../PerformanceDevelopment/Common/UploadDocuments';
-import { getPerformanceGoalDocument } from '../../../action/adminSettings';
+import { getPerformanceGoalDocument, setPerfomanceGoalAttachmentCount } from '../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
 
@@ -24,6 +24,7 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 	const preventDefault = (event: any) => event.preventDefault();
 	const dispatch = useDispatch();
 	const [performanceGoalsDocument, setPerformanceGoalsDocument] = useState<any[]>([]);
+	const [performanceGoalsDeletedDocument, setPerformanceGoalsDeletedDocument] = useState<any[]>([]);
 
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	useEffect(() => {
@@ -34,11 +35,21 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 			let requestParam: any = `moduleId=3&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}&documentLinkId=${performanceGoalsList?.performanceGoalCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				setPerformanceGoalsDocument(response?.data.entityList);
-				setGoalDocumentCount(response?.data.entityList.length);
+				let docList: any[] = [],
+					deletedDocList: any[] = [];
+				response?.data.entityList.forEach((fileData: any) => {
+					if (fileData.isActive) {
+						docList.push(fileData);
+					} else {
+						deletedDocList.push(fileData);
+					}
+				});
+				setPerformanceGoalsDocument(docList);
+				setPerformanceGoalsDeletedDocument(deletedDocList);
+				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
 				//setLoader(false);
 			} else {
-				setGoalDocumentCount(0);
+				dispatch(setPerfomanceGoalAttachmentCount(0));
 				//setLoader(false);
 			}
 		} catch (error) {}
@@ -67,6 +78,8 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 					setLoader={() => {}}
 					documentList={performanceGoalsDocument}
 					uploadDocumentType='goalscategoryattachments'
+					showDeletedList={true}
+					deletedDocumentList={performanceGoalsDeletedDocument}
 				/>
 			</Box>
 			{modalProps.open && (
