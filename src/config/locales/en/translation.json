@@ -2117,5 +2117,12 @@
 	"assignBulkUserLabel":"Assign Bulk Users",
 	"bulkAssignUsersHeading": "to assign users in bulk.",
 	"downloadGoalFormsDetails":"Download Goal form report",
-	"downloadGoalCycleDetails":"Download Goal cycle report"
+	"downloadGoalCycleDetails":"Download Goal cycle report",
+	"descriptionHelpText":"Assessee can enter the answer, add links etc",
+	"numberLabel":"Number",
+	"numberHelpText":"Assesse can enter numeric value only",
+	"dateLabel":"Date",
+	"dateHelpText":"Assesse can select the date",
+	"numberAndDateLabel":"Number & Date",
+	"numberAndDateHelpText":"Assesse can enter numeric value and select the date"
 }
