@@ -11,7 +11,11 @@ import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate } from '../../../../config/utils';
 import { useSnackbar } from 'notistack';
-import { setPaginationData, exportGoalFormListReport } from '../../../../action/adminSettings';
+import {
+	setPaginationData,
+	exportGoalFormListReport,
+	exportGoalCycleListReport,
+} from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
 import LinearLoader from '../../../Common/Loader';
@@ -103,6 +107,26 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			const response: any = await dispatch(exportGoalFormListReport(''));
 			if (response) {
 				const defaultName = 'goalFormList.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleExportGoalCycleReport = async () => {
+		try {
+			const response: any = await dispatch(exportGoalCycleListReport(''));
+			if (response) {
+				const defaultName = 'goalCycleList.xlsx';
 				const url = window.URL.createObjectURL(new Blob([response.data]));
 				const link = document.createElement('a');
 				link.href = url;
@@ -227,13 +251,13 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									)}
-									{tabSelected === 1 && paginationData?.totalRecords > 0 && (
+									{paginationData?.totalRecords > 0 && (
 										<Box className='align-goals-download'>
 											<OKRButton
 												className='btn-circle-white download-btn'
 												icon={<DownloadIcon />}
-												title={t('Download Goal forms details')}
-												handleClick={handleExportGoalFormReport}
+												title={tabSelected === 1 ? t('downloadGoalFormsDetails') : t('downloadGoalCycleDetails')}
+												handleClick={tabSelected === 1 ? handleExportGoalFormReport : handleExportGoalCycleReport}
 											></OKRButton>
 										</Box>
 									)}

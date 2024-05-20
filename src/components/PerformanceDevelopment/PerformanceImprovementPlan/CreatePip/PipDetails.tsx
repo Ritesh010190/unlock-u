@@ -69,7 +69,7 @@ export const PipDetails = (props: any) => {
 	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
-	const minDateValue = new Date(); //set minDateValue based on admin condition
+	const minDateValue = pipFormDetails?.timeframeStartDate ? new Date(pipFormDetails?.timeframeStartDate) : new Date(); //set minDateValue based on admin condition
 	minDateValue.setMonth(
 		minDateValue.getMonth() -
 			(okrMasterData && okrMasterData?.performanceImprovementPlanPermission?.isPastDateAllowedForPIP ? 120 : 0)

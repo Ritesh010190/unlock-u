@@ -610,7 +610,8 @@ export const UPDATEDFEEDBACKREPORTS = `${FEEDBACK_BASE_URL}/Export/FeedBackRepor
 export const FEEDBACK_ONETOONE_SETTINGS = `${FEEDBACK_BASE_URL}/OneToOneSetting`;
 export const PERFORMACE_GOAL_FORM = `${UserManagement}/PerformanceGoalForm`;
 export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/ResponseType`;
-export const GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormReport `;
+export const GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormAdminReport`;
+export const GOAL_CYCLE_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalCycleReport`;
 export const PERFORMANCE_GOAL_FORM_DELETE_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormDeleteReport`;
 export const EMPLOYEE_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/EmployeeStatusReport`;
 
@@ -623,7 +624,6 @@ export const SAVE_GOAL_COMMENT = `${okrConversation}/Recognition/PerformanceGoal
 export const LIKE_CONVERSATION_GOAL = `${okrConversation}/conversation/PerformanceGoalLike`;
 export const GET_CONVERSATION_GOAL = `${okrConversation}/recognition/Comments`;
 export const PERFORMANCE_GOAL_RESPONSE_LIST = `${UserManagement}/PerformanceGoalSet/ResponseLog`;
-
 
 // Performance Team details API endpoints
 export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;

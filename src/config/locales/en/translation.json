@@ -2116,5 +2116,6 @@
 	"addTarget":"Add target",
 	"assignBulkUserLabel":"Assign Bulk Users",
 	"bulkAssignUsersHeading": "to assign users in bulk.",
-	"downloadGoalFormsDetails":"Download Goal forms details"
+	"downloadGoalFormsDetails":"Download Goal form report",
+	"downloadGoalCycleDetails":"Download Goal cycle report"
 }
