@@ -19,7 +19,13 @@ import { CategoryColoredIcon, GoalsCycleColoredIcon } from '../../../config/svg/
 import { getPerformanceGoalTeamDetails } from '../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
-import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	getMonthDateYearTime,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { PerformanceGoals } from '..';
@@ -45,7 +51,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [searchStringValue, setSearchStringValue] = useState('');
 
-	let defaultFinalSettings:any[] = [];
+	let defaultFinalSettings: any[] = [];
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
 	const [noRecords, setNoRecords] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
@@ -79,17 +85,17 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) {
-			let appliesFilter:any[] = []
-			if(finalFilterCondition.length > 0){
-				finalFilterCondition.forEach((item:any) => {
-					appliesFilter.push(item.id)
+			let appliesFilter: any[] = [];
+			if (finalFilterCondition.length > 0) {
+				finalFilterCondition.forEach((item: any) => {
+					appliesFilter.push(item.id);
 				});
 			}
 			getUserPerformanceGoalTeamDetails(appliesFilter, searchStringValue);
 		}
 	}, [performanceGoalCycle, finalFilterCondition, searchStringValue]);
 
-	const getUserPerformanceGoalTeamDetails = async (appliesFilter:any = [], searchString:any = '') => {
+	const getUserPerformanceGoalTeamDetails = async (appliesFilter: any = [], searchString: any = '') => {
 		try {
 			setLoader(true);
 			let requestParam: any = {
@@ -143,7 +149,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		getUserPerformanceGoalTeamDetails();
 	};
 	const handleSearchText = (searchText: any) => {
-		console.log(searchText)
+		console.log(searchText);
 		setSearchStringValue(searchText);
 		//dispatch(reloadFeedbackList(true));
 	};
@@ -155,143 +161,140 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		setSelectedFilterDateRange(range);
 	};
 	return (
-		<>
-			<Box className='pip-area'>
-				<Box className='pip-header-area'>
-					{' '}
-					<Box className='pip-header-left'></Box>
-						<Box className='pip-header-right'>
-							<GoalDrFilters
-								{...props}
-								searchValue={searchValue}
-								setSearchValue={setSearchValue}
-								defaultFinalSettings={defaultFinalSettings}
-								finalFilterCondition={finalFilterCondition}
-								setFinalFilterCondition={applyFilter}
-								handleSearchText={handleSearchText}
-								setSelectedFilterDateRange={applyDateFilter}
-								selectedFilterDateRange={selectedFilterDateRange}
-								minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
-								maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
-								defaultLocalSettings={defaultFinalSettings}
-								type={'feedback'}
-							/>
-						
-					</Box>
+		<Box className='performance-team-goals'>
+			<Box className='user-goal-section-head'>
+				<Box className='user-goal-section-head-left'></Box>
+				<Box className='user-goal-section-head-right'>
+					<GoalDrFilters
+						{...props}
+						searchValue={searchValue}
+						setSearchValue={setSearchValue}
+						defaultFinalSettings={defaultFinalSettings}
+						finalFilterCondition={finalFilterCondition}
+						setFinalFilterCondition={applyFilter}
+						handleSearchText={handleSearchText}
+						setSelectedFilterDateRange={applyDateFilter}
+						selectedFilterDateRange={selectedFilterDateRange}
+						minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+						maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+						defaultLocalSettings={defaultFinalSettings}
+						type={'feedback'}
+					/>
 				</Box>
 			</Box>
 			{!drUserData.employeeId ? (
-				<Box className='performance-team-goals'>
-					<Box className='user-goal-section-head'>
-						<Box className='user-goal-section-head-left'>
+				<Box className='user-goals-section-content'>
+					{performanceGoalTeamDetails?.directReporteeDetails &&
+					performanceGoalTeamDetails?.directReporteeDetails.length ? (
+						<Box className='team-goals-card-area'>
 							{performanceGoalTeamDetails?.directReporteeDetails &&
-								performanceGoalTeamDetails.directReporteeDetails.length > 0 &&
-								performanceGoalTeamDetails.isAlertMessageVisible && (
-									<Box className='goals-remaining-days'>
-										<AlertInfoIcon />
-										<Typography variant='h6'>{performanceGoalTeamDetails.alterMessage}</Typography>
-									</Box>
-								)}
-						</Box>
-						<Box className='user-goal-section-head-right'></Box>
-					</Box>
-					<Box className='user-goals-section-content'>
-						{performanceGoalTeamDetails?.directReporteeDetails &&
-						performanceGoalTeamDetails?.directReporteeDetails.length ? (
-							<Box className='team-goals-card-area'>
-								{performanceGoalTeamDetails?.directReporteeDetails &&
-								performanceGoalTeamDetails?.directReporteeDetails.length ? (
-									performanceGoalTeamDetails?.directReporteeDetails?.map((directReporteeDetail: any) => (
-										<>
-											<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
-												<Box
-													className={`team-goals-card ${
-														directReporteeDetail?.status === Enums.ZERO ? 'cursor-default' : ''
-													}`}
-													onClick={() => {
-														if (
-															directReporteeDetail.status === Enums.TWO ||
-															directReporteeDetail.status === Enums.THREE ||
-															directReporteeDetail.status === Enums.FOUR
-														) {
-															navigateToUserForm(directReporteeDetail);
-														}
-													}}
-												>
-													<Box className='team-goals-card-top'>
-														<Box className='user-info v-center'>
-															<Box className='user-img'>
-																{directReporteeDetail?.imagePath ? (
-																	<Avatar
-																		className='avatar-default'
-																		alt={`${directReporteeDetail?.firstName} ${directReporteeDetail?.lastName}`}
-																		src={directReporteeDetail?.imagePath}
-																	/>
-																) : (
-																	<Avatar className='avatar-default'>
-																		{getUserName({
-																			firstName: directReporteeDetail?.firstName,
-																			lastName: directReporteeDetail?.lastName,
-																			fullName: directReporteeDetail?.fullname,
-																		})}
-																	</Avatar>
-																)}
-															</Box>
-															<Box className='user-info-details'>
-																<Box className='user-info-label'>
-																	<Typography
-																		variant='h4'
-																		className='font-weight-normal'
-																	>{`${directReporteeDetail?.fullName}`}</Typography>
-																</Box>
-															</Box>
-														</Box>
-
-														<Box className='team-goals-status'>
-															<AlertInfoIcon />
-															{directReporteeDetail?.statusName && (
-																<Chip
-																	className={
-																		directReporteeDetail?.status === Enums.ZERO
-																			? 'default-grey-chip'
-																			: directReporteeDetail?.status === Enums.ONE
-																			? 'draft-chip'
-																			: directReporteeDetail?.status === Enums.TWO
-																			? 'lagging-chip'
-																			: directReporteeDetail?.status === Enums.THREE
-																			? 'default-grey-chip'
-																			: directReporteeDetail?.status === Enums.FOUR
-																			? 'on-track-chip'
-																			: ''
-																	}
-																	label={directReporteeDetail?.statusName}
+							performanceGoalTeamDetails?.directReporteeDetails.length ? (
+								performanceGoalTeamDetails?.directReporteeDetails?.map((directReporteeDetail: any) => (
+									<>
+										<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
+											<Box
+												className={`team-goals-card ${
+													directReporteeDetail?.status === Enums.ZERO ? 'cursor-default' : ''
+												}`}
+												onClick={() => {
+													if (
+														directReporteeDetail.status === Enums.TWO ||
+														directReporteeDetail.status === Enums.THREE ||
+														directReporteeDetail.status === Enums.FOUR
+													) {
+														navigateToUserForm(directReporteeDetail);
+													}
+												}}
+											>
+												<Box className='team-goals-card-top'>
+													<Box className='user-info v-center'>
+														<Box className='user-img'>
+															{directReporteeDetail?.imagePath ? (
+																<Avatar
+																	className='avatar-default'
+																	alt={`${directReporteeDetail?.firstName} ${directReporteeDetail?.lastName}`}
+																	src={directReporteeDetail?.imagePath}
 																/>
+															) : (
+																<Avatar className='avatar-default'>
+																	{getUserName({
+																		firstName: directReporteeDetail?.firstName,
+																		lastName: directReporteeDetail?.lastName,
+																		fullName: directReporteeDetail?.fullname,
+																	})}
+																</Avatar>
 															)}
 														</Box>
-													</Box>
-													<Box className='team-goals-card-mid'>
-														<Box className='category-duration'>
-															<CalendarColoredIcon />
-															<Typography variant='h6'>Jan 1, 2024 - Mar 31, 2024</Typography>
+														<Box className='user-info-details'>
+															<Box className='user-info-label'>
+																<Typography
+																	variant='h4'
+																	className='font-weight-normal'
+																>{`${directReporteeDetail?.fullName}`}</Typography>
+															</Box>
 														</Box>
-														{directReporteeDetail?.categorieCount && (
-															<Box className='category-count'>
-																<CategoryColoredIcon />
-																<Typography variant='h6'>
-																	{`${directReporteeDetail?.categorieCount} ${t('categoriesLabel')}`}
-																</Typography>
-															</Box>
+													</Box>
+
+													<Box className='team-goals-status'>
+														{directReporteeDetail.isAlertMessageVisible ? (
+															<Tooltip
+																placement='top'
+																arrow
+																classes={{ popper: 'tooltip-alert' }}
+																title={directReporteeDetail.alterMessage}
+															>
+																<span>
+																	<AlertInfoIcon />
+																</span>
+															</Tooltip>
+														) : (
+															<></>
 														)}
-														{directReporteeDetail?.goalCount && (
-															<Box className='goals-count'>
-																<GoalsCycleColoredIcon />
-																<Typography variant='h6'>
-																	{`${directReporteeDetail?.goalCount} ${t('goalsLabel')}`}
-																</Typography>
-															</Box>
+														{directReporteeDetail?.statusName && (
+															<Chip
+																className={
+																	directReporteeDetail?.status === Enums.ZERO
+																		? 'default-grey-chip'
+																		: directReporteeDetail?.status === Enums.ONE
+																		? 'draft-chip'
+																		: directReporteeDetail?.status === Enums.TWO
+																		? 'lagging-chip'
+																		: directReporteeDetail?.status === Enums.THREE
+																		? 'default-grey-chip'
+																		: directReporteeDetail?.status === Enums.FOUR
+																		? 'on-track-chip'
+																		: ''
+																}
+																label={directReporteeDetail?.statusName}
+															/>
 														)}
 													</Box>
-													{/* <Box className='team-goals-card-bottom'>
+												</Box>
+												<Box className='team-goals-card-mid'>
+													<Box className='category-duration'>
+														<CalendarColoredIcon />
+														<Typography variant='h6'>{`${getMonthDateYearTime(
+															directReporteeDetail?.startDate
+														)} - ${getMonthDateYearTime(directReporteeDetail?.endDate)}`}</Typography>
+													</Box>
+													{directReporteeDetail?.categorieCount && (
+														<Box className='category-count'>
+															<CategoryColoredIcon />
+															<Typography variant='h6'>
+																{`${directReporteeDetail?.categorieCount} ${t('categoriesLabel')}`}
+															</Typography>
+														</Box>
+													)}
+													{directReporteeDetail?.goalCount && (
+														<Box className='goals-count'>
+															<GoalsCycleColoredIcon />
+															<Typography variant='h6'>
+																{`${directReporteeDetail?.goalCount} ${t('goalsLabel')}`}
+															</Typography>
+														</Box>
+													)}
+												</Box>
+												{/* <Box className='team-goals-card-bottom'>
 														{directReporteeDetail?.teamDetails &&
 															directReporteeDetail?.teamDetails.length &&
 															directReporteeDetail?.teamDetails.slice(0, 3).map((teamDetail: any, index: any) => (
@@ -398,34 +401,41 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 															</Box>
 														)}
 													</Box> */}
-												</Box>
-											</Grow>
-										</>
-									))
-								) : (
-									<></>
-								)}
+											</Box>
+										</Grow>
+									</>
+								))
+							) : (
+								<></>
+							)}
+						</Box>
+					) : loader ? (
+						<Box className='loading-center-global'>
+							<Typography>Loading...</Typography>
+						</Box>
+					) : (
+						<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
+							<Box textAlign='center' className='pad-container'>
+								<Typography variant='h2'>
+									{searchStringValue !== '' || finalFilterCondition.length > 0
+										? t('noRecordPip')
+										: t('teamDirectReportNoData1')}
+								</Typography>
+								<Typography>
+									{searchStringValue !== '' || finalFilterCondition.length > 0
+										? t('noRecordPipText')
+										: t('teamDirectReportNoData2')}
+								</Typography>
+								<AnimatedIcon
+									className=''
+									width='516'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={WelcomeImage}
+								/>
 							</Box>
-						) : loader ? (
-							<Box className='loading-center-global'>
-								<Typography>Loading...</Typography>
-							</Box>
-						) : (
-							<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
-								<Box textAlign='center' className='pad-container'>
-									<Typography variant='h2'>{searchStringValue !== '' || finalFilterCondition.length > 0 ? 'criteria' : t('teamDirectReportNoData1')}</Typography>
-									<Typography>{searchStringValue !== '' || finalFilterCondition.length > 0 ? 'criteria' : t('teamDirectReportNoData2')}</Typography>
-									<AnimatedIcon
-										className=''
-										width='516'
-										type='image/svg+xml'
-										alt='WelcomeImage'
-										imagePath={WelcomeImage}
-									/>
-								</Box>
-							</Box>
-						)}
-					</Box>
+						</Box>
+					)}
 				</Box>
 			) : (
 				<Box className='pad-container' id='pad-container-id'>
@@ -433,6 +443,6 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 					{drUserData.status === 4 && <></>}
 				</Box>
 			)}
-		</>
+		</Box>
 	);
 };

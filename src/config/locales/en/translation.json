@@ -2114,6 +2114,7 @@
 	"reconsiderLabel":"Reconsider",
 	"approveLabel":"Approve",
 	"addTarget":"Add target",
+	"addDate":"Add date",
 	"assignBulkUserLabel":"Assign Bulk Users",
 	"bulkAssignUsersHeading": "to assign users in bulk.",
 	"downloadGoalFormsDetails":"Download Goal form report",

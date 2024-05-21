@@ -21,8 +21,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
 import { CrossIcon, NewFilterIcon, ResetIcon } from '../../../config/svg/CommonSvgIcon';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
@@ -109,7 +107,7 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 		setOpenFilter(false);
 	};
 	const handleCloseChip = (value: any) => {
-		let filterData: any = [ ...localFilterCondition ];
+		let filterData: any = [...localFilterCondition];
 		let indexParent = filterData.indexOf(value.id);
 		if (indexParent !== -1) {
 			filterData.splice(indexParent, 1);
@@ -118,13 +116,13 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 		handleApplyFilterClick(filterData);
 	};
 	const handleFilterChanged = (value: number) => {
-		let filterData: any = [ ...localFilterCondition ];
+		let filterData: any = [...localFilterCondition];
 		let indexParent = filterData.indexOf(value);
-			if (indexParent === -1) {
-				filterData.push(value);
-			} else {
-				filterData.splice(indexParent, 1);
-			}
+		if (indexParent === -1) {
+			filterData.push(value);
+		} else {
+			filterData.splice(indexParent, 1);
+		}
 		setLocalFilterCondition(filterData);
 	};
 	const clearFilter = () => {
@@ -133,30 +131,19 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 	};
 
 	const handleApplyFilterClick = (filtersData: any) => {
-		let filters: any = [
-			...defaultLocalSettings,
-			];
+		let filters: any = [...defaultLocalSettings];
 		TeamsFilterOptions.map((value: any, index: number) => {
-			if (
-				filtersData &&
-				filtersData.indexOf(value.id) !== -1
-			) {
-				
+			if (filtersData && filtersData.indexOf(value.id) !== -1) {
 				filters.push({
 					...value,
 				});
-			} 
+			}
 		});
 		setAppliedFilter(true);
-		setFinalFilterCondition([
-			...filters,
-		]);
+		setFinalFilterCondition([...filters]);
 	};
 	return (
-		<Box className='pip-header-right-actions'>
-			<Box className='range-selector-calender'>
-				
-			</Box>
+		<>
 			<Box className='goal-okr-filter alignment-map-filter'>
 				<OKRButton
 					className={`list-filter-btn ${openFilter ? 'active' : ''}`}
@@ -202,7 +189,7 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 				<Popper
-					className={`okr-filter alignmentmap-filter-list task-filter-popup`}
+					className={`okr-filter alignmentmap-filter-list task-filter-popup teams-goals-filter-popup`}
 					open={openFilter}
 					anchorEl={anchorEl}
 					id='filtersPopper'
@@ -219,41 +206,32 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 								<Paper>
 									<Box className='task-filter-wrap'>
 										<Box className='task-filter-wrap-inner'>
-										{TeamsFilterOptions && TeamsFilterOptions.length > 0 && (
-														<Box className='task-priority-filter'>
-															<Typography variant='body2'>{'test'}</Typography>
-															<List>
-																{TeamsFilterOptions.map((value: any, index: number) => {
-																	return (
-																		<ListItem key={`type-filter-date-list-${value.id}`}>
-																			<FormControlLabel
-																				control={
-																					<Checkbox
-																						icon={<BorderCheckboxIcon />}
-																						checkedIcon={<CheckedIcon />}
-																						checked={
-																							localFilterCondition &&
-																							localFilterCondition.includes(
-																								value.id
-																							)
-																						}
-																						value={value.id}
-																						onChange={(e) =>
-																							handleFilterChanged(
-																								value.id
-																							)
-																						}
-																						color='primary'
-																					/>
-																				}
-																				label={value.label}
+											{TeamsFilterOptions && TeamsFilterOptions.length > 0 && (
+												<Box className='task-priority-filter'>
+													{/* <Typography variant='body2'>{'test'}</Typography> */}
+													<List>
+														{TeamsFilterOptions.map((value: any, index: number) => {
+															return (
+																<ListItem key={`type-filter-date-list-${value.id}`}>
+																	<FormControlLabel
+																		control={
+																			<Checkbox
+																				icon={<BorderCheckboxIcon />}
+																				checkedIcon={<CheckedIcon />}
+																				checked={localFilterCondition && localFilterCondition.includes(value.id)}
+																				value={value.id}
+																				onChange={(e) => handleFilterChanged(value.id)}
+																				color='primary'
 																			/>
-																		</ListItem>
-																	);
-																})}
-															</List>
-														</Box>
-													)}
+																		}
+																		label={value.label}
+																	/>
+																</ListItem>
+															);
+														})}
+													</List>
+												</Box>
+											)}
 										</Box>
 										<Box className='task-filter-actions'>
 											<OKRButton
@@ -342,6 +320,6 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 					</Box>
 				)}
 			</Box>
-		</Box>
+		</>
 	);
 };
