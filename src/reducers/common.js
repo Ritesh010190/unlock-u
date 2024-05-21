@@ -51,6 +51,7 @@ const INITIAL_STATE = {
 	okrCreationPopup: { open: false, type: '', data: {}, event: null },
 	defaultOkrTagName: '',
 	notificationOKRCycle: 0,
+	hidePerformaceCycle: false
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -227,6 +228,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, defaultOkrTagName: action.payload };
 		case actionTypes.NOTIFICATION_OKR_CYCLE:
 			return { ...state, notificationOKRCycle: action.cycleId };
+		case actionTypes.HIDE_PERFORMANCE_CYCLE:
+			return { ...state, hidePerformaceCycle: action.payload };
 		default:
 			return { ...state };
 	}

@@ -51,6 +51,7 @@ import { StrategicObjectives } from '../../StrategicObjectives';
 import {
 	currentDashboardTabForSO,
 	getChatBot,
+	hidePerformanceCycle,
 	setOkrCreationInProgress,
 	showOnCreatePopup,
 } from '../../../action/common';
@@ -245,6 +246,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (!checkSupportPermission(supportModuleAlignOkr) && checkSupportPermission(supportModuleAlignGoals)) {
 			setTabValue(6);
 		}
+		dispatch(hidePerformanceCycle(false));
 	}, []);
 
 	useEffect(() => {
@@ -1968,6 +1970,11 @@ export const OkrListing: React.FC<any> = (props) => {
 			setTabButtonFilter('teamView');
 		} else {
 			setTabButtonFilter('directReport');
+		}
+		if (tabValue === 7) {
+			dispatch(hidePerformanceCycle(true));
+		} else {
+			dispatch(hidePerformanceCycle(false));
 		}
 		setShowProgressCard(false);
 	}, [tabValue]);

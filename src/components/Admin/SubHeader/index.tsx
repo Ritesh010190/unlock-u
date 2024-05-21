@@ -47,6 +47,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setGoalFormOpen,
 		handleGoalFormOpen,
 		handleGoalCycleOpen,
+		handleBulkGoalFormOpen,
 		openImportOkr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -378,6 +379,18 @@ export const SubHeader: React.FC<any> = (props) => {
 													<GoalFormColoredIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('goalFormLabel')} />
+											</ListItem>
+											<ListItem
+												id='add-goal-form-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleBulkGoalFormOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<GoalFormColoredIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('Add Bulk Form')} />
 											</ListItem>
 										</>
 									}
