@@ -252,8 +252,12 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 			timeFrameResponse.push({
 				feedbackTimeframeId: Enums.ZERO,
 				feedbackId: 0,
-				extendTimeframeStartDate: feedbackFormDetails?.timeframeStartDate,
-				extendTimeframeEndDate: feedbackFormDetails?.timeframeEndDate,
+				extendTimeframeStartDate: feedbackFormDetails.timeframeStartDate?._d
+				? formatFeedbackDate(feedbackFormDetails.timeframeStartDate?._d)
+				: '',
+				extendTimeframeEndDate: feedbackFormDetails.timeframeEndDate?._d
+				? formatFeedbackDate(feedbackFormDetails.timeframeEndDate?._d)
+				: '',
 				feedbackReasonId: reasonType?.feedbackReasonId,
 				createdBy: userDetail.employeeId,
 			});
