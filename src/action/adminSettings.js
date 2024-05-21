@@ -32,6 +32,7 @@ import {
 	goalCycleListAPI,
 	goalCycleDetailsAPI,
 	addGoalCycleAPI,
+	isTimeframeOverlapAPI,
 	updateGoalCycleAPI,
 	deleteGoalCycleAPI,
 	assignUserSearchByNameAPI,
@@ -419,6 +420,11 @@ export const goalCycleDetails = (data) => {
 export const addGoalCycle = (data) => {
 	return () => {
 		return addGoalCycleAPI(data);
+	};
+};
+export const isTimeframeOverlap = (data) => {
+	return () => {
+		return isTimeframeOverlapAPI(data);
 	};
 };
 export const updateGoalCycle = (data) => {

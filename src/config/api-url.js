@@ -88,6 +88,7 @@ export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/G
 export const PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/ValidateBulkUploadGoalForm`;
 export const PERFORMANCE_FORM_BULK_UPLOAD = `${UserManagement}/PerformanceGoalCycle/BulkUploadGoalForm`;
 export const PERFORMANCE_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
+export const IS_TIMEFRAME_OVERLAP = `${UserManagement}/PerformanceGoalCycle/TimeframeOverlap`;
 export const ASSIGN_USER_SEARCH_BY_NAME = `${UserManagement}/PerformanceGoalCycleEmployee/SearchAssignUserByName`;
 export const VALIDATE_MANUAL_ASSIGNED_USER = `${UserManagement}/PerformanceGoalCycleEmployee/ValidateManualAssignedUser`;
 export const VALIDATE_BULK_ASSIGNED_USER = `${UserManagement}/PerformanceGoalCycleEmployee/ValidateBulkAssignedUser`;

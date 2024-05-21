@@ -2126,5 +2126,6 @@
 	"numberAndDateLabel":"Number & Date",
 	"numberAndDateHelpText":"Assesse can enter numeric value and select the date",
 	"goalsTargetRequiredMssg":"Please add target",
-	"goalsDateReuiredMssg":"Please select the date"
+	"goalsDateReuiredMssg":"Please select the date",
+	"timeframeOverlapMessage":"Another cycle with same or overlapping Timeframe dates exists."
 }
