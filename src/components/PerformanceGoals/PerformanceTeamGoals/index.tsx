@@ -413,8 +413,8 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 						) : (
 							<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
 								<Box textAlign='center' className='pad-container'>
-									<Typography variant='h2'>{searchStringValue !== '' || finalFilterCondition.length > 0 ? 'criteria' : t('teamDirectReportNoData1')}</Typography>
-									<Typography>{searchStringValue !== '' || finalFilterCondition.length > 0 ? 'criteria' : t('teamDirectReportNoData2')}</Typography>
+									<Typography variant='h2'>{searchStringValue !== '' || finalFilterCondition.length > 0 ? t('noRecordPip') : t('teamDirectReportNoData1')}</Typography>
+									<Typography>{searchStringValue !== '' || finalFilterCondition.length > 0 ? t('noRecordPipText') : t('teamDirectReportNoData2')}</Typography>
 									<AnimatedIcon
 										className=''
 										width='516'

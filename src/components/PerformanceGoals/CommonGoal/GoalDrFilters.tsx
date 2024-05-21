@@ -221,7 +221,7 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 										<Box className='task-filter-wrap-inner'>
 										{TeamsFilterOptions && TeamsFilterOptions.length > 0 && (
 														<Box className='task-priority-filter'>
-															<Typography variant='body2'>{'test'}</Typography>
+															{/* <Typography variant='body2'>{'test'}</Typography> */}
 															<List>
 																{TeamsFilterOptions.map((value: any, index: number) => {
 																	return (
