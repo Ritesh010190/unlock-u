@@ -610,7 +610,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			}
 																		}}
 																		calendarTitle={t('singleDateStartDateTitle')}
-																		placeholderText={t('selectStartDateLabel')}
+																		placeholderText={`${t('addDate')} ${
+																			goalList.isMandatory === true ? '(mandatory)' : ''
+																		}`}
 																		isDatePickerDisable={!performanceGoalsList?.isEditable}
 																	/>
 																	{(goalList.isError && (
@@ -625,8 +627,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																<Box className={`user-goal-number-date`}>
 																	<Box className='helperText-bottom'>
 																		<TextField
-																			placeholder={t('enterWeightage')}
-																			name={t('weightageLabel')}
+																			placeholder={`${t('addTarget')} ${
+																				goalList.isMandatory === true ? '(mandatory)' : ''
+																			}`}
+																			name={t('addTarget')}
 																			InputLabelProps={{
 																				shrink: true,
 																			}}
@@ -636,7 +640,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																				inputComponent: NumberFormatComponent,
 																			}}
 																			InputProps={{
-																				'aria-label': t('weightageLabel'),
+																				'aria-label': t('addTarget'),
 																				disableUnderline: true,
 																				inputComponent: NumberFormatComponent,
 																			}}
@@ -681,7 +685,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																				}
 																			}}
 																			calendarTitle={t('singleDateStartDateTitle')}
-																			placeholderText={t('selectStartDateLabel')}
+																			placeholderText={`${t('addDate')} ${
+																				goalList.isMandatory === true ? '(mandatory)' : ''
+																			}`}
 																			isDatePickerDisable={!performanceGoalsList?.isEditable}
 																		/>
 																		{(goalList.isError && (
