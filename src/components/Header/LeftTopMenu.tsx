@@ -87,7 +87,7 @@ import { getPerfomanceAlert } from '../../action/perform';
 import { getFeedbackAlertData, getPipAlertData } from '../../action/performanceImprovementPlan';
 import { checkAnyPermission } from '../../config/rolePermission';
 import { getEmployeePermission } from '../../action/roles';
-
+import { getOkrMasterData } from '../../action/myGoal';
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
 	const { t } = useTranslation();
@@ -107,6 +107,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const [isHovered, setIsHovered] = useState<boolean>(false);
 	const [isLgAllowed, setIsLgAllowed] = useState<boolean>(false);
 	const { getPermissionResult } = useSelector((state: any) => state.rolesReducer);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	useEffect(() => {
 		if (
@@ -171,6 +172,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	};
 
 	useEffect(() => {
+		dispatch(getOkrMasterData());
 		handleLeftMenuAlerts();
 		setIsLgAllowed(JSON.parse(getLocalStorageItem('userDetail') || '').isLGAllowed);
 	}, []);
@@ -380,14 +382,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												<GoalCycleIcon />
 												<Typography variant='h5'>{t('myGoalsLabel')}</Typography>
 											</ListItem>
-											<ListItem
+											{okrMasterData?.isGoalCycleDrAvailable &&<ListItem
 												className={getActiveClassDashboard(7)}
 												onClick={(e) => handleMenuClick(e, 7, HOME)}
 												id='team-goals-link'
 											>
 												<TeamIcon />
 												<Typography variant='h5'>{t('teamDetailsLabel')}</Typography>
-											</ListItem>
+											</ListItem>}
 										</List>
 									)}
 								</>
