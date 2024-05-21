@@ -25,7 +25,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { PerformanceGoals } from '..';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
-import { setPerformanceGoalForRedirection } from '../../../action/common';
+import { hidePerformanceCycle, setPerformanceGoalForRedirection } from '../../../action/common';
 import { CalendarColoredIcon } from '../../../config/svg/CommonSvgIcon';
 import { CommonFilters } from '../../PerformanceDevelopment/Common/CommonFilters';
 import { GoalDrFilters } from '../CommonGoal/GoalDrFilters';
@@ -43,25 +43,13 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const [currentUserTeams, setCurrentUserTeams] = useState<any>(0);
 	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
 	const [searchValue, setSearchValue] = useState('');
-	let defaultFinalSettings = {
-		...{
-			resolvedStatus: [],
-			status: [],
-			start: [],
-			filterData: [],
-			timeframe: [],
-		},
-	};
+	const [searchStringValue, setSearchStringValue] = useState('');
+
+	let defaultFinalSettings:any[] = [];
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
 	const [noRecords, setNoRecords] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
-	const [feedbackFiltersList, setFeedbackFiltersList] = useState<any>({
-		NotSet : 0,
-        Draft : 1,    
-        ApprovalPending : 2,
-        Reconsider : 3,      
-        Approved : 4
-	});
+
 	const [feedbackFilters, setFeedbackFilters] = useState<any>({});
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
@@ -91,16 +79,22 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) {
-			getUserPerformanceGoalTeamDetails();
+			let appliesFilter:any[] = []
+			if(finalFilterCondition.length > 0){
+				finalFilterCondition.forEach((item:any) => {
+					appliesFilter.push(item.id)
+				});
+			}
+			getUserPerformanceGoalTeamDetails(appliesFilter, searchStringValue);
 		}
-	}, [performanceGoalCycle]);
+	}, [performanceGoalCycle, finalFilterCondition, searchStringValue]);
 
-	const getUserPerformanceGoalTeamDetails = async () => {
+	const getUserPerformanceGoalTeamDetails = async (appliesFilter:any = [], searchString:any = '') => {
 		try {
 			setLoader(true);
 			let requestParam: any = {
-				search: [],
-				statusId: [],
+				search: [searchString],
+				statusId: appliesFilter,
 			};
 			const response: any = await dispatch(getPerformanceGoalTeamDetails(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -137,26 +131,28 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	};
 	const navigateToUserForm = (userData: any) => {
 		setDrUserData(userData);
+		dispatch(hidePerformanceCycle(false));
 		scrollIntoView();
 	};
 
 	const backClicked = () => {
 		setDrUserData({});
+		dispatch(hidePerformanceCycle(true));
+		dispatch(hidePerformanceCycle(false));
 		scrollIntoView();
 		getUserPerformanceGoalTeamDetails();
 	};
 	const handleSearchText = (searchText: any) => {
-		//perform search
+		console.log(searchText)
+		setSearchStringValue(searchText);
 		//dispatch(reloadFeedbackList(true));
 	};
 	const applyFilter = (filterData: any) => {
 		setFinalFilterCondition(filterData);
-		//dispatch(reloadFeedbackList(true));
 	};
 
 	const applyDateFilter = (range: any) => {
 		setSelectedFilterDateRange(range);
-		//dispatch(reloadFeedbackList(true));
 	};
 	return (
 		<>
@@ -178,7 +174,6 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 								minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
 								maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
 								defaultLocalSettings={defaultFinalSettings}
-								pipFiltersList={feedbackFiltersList}
 								type={'feedback'}
 							/>
 						
@@ -418,8 +413,8 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 						) : (
 							<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
 								<Box textAlign='center' className='pad-container'>
-									<Typography variant='h2'>{t('teamDirectReportNoData1')}</Typography>
-									<Typography>{t('teamDirectReportNoData2')}</Typography>
+									<Typography variant='h2'>{searchStringValue !== '' || finalFilterCondition.length > 0 ? 'criteria' : t('teamDirectReportNoData1')}</Typography>
+									<Typography>{searchStringValue !== '' || finalFilterCondition.length > 0 ? 'criteria' : t('teamDirectReportNoData2')}</Typography>
 									<AnimatedIcon
 										className=''
 										width='516'

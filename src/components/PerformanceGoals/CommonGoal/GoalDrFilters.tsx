@@ -30,6 +30,7 @@ import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import _ from 'lodash';
+import { TeamsFilterOptions } from '../../../config/constant';
 
 export const GoalDrFilters: React.FC<any> = (props: any) => {
 	const {
@@ -108,27 +109,22 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 		setOpenFilter(false);
 	};
 	const handleCloseChip = (value: any) => {
-		let filterData: any = { ...localFilterCondition };
-		let indexParent = filterData[value.type].indexOf(value.performanceImprovementPlanStatusId);
+		let filterData: any = [ ...localFilterCondition ];
+		let indexParent = filterData.indexOf(value.id);
 		if (indexParent !== -1) {
-			filterData[value.type].splice(indexParent, 1);
+			filterData.splice(indexParent, 1);
 		}
 		setLocalFilterCondition(filterData);
 		handleApplyFilterClick(filterData);
 	};
-	const handleFilterChanged = (key: any, value: number) => {
-		let filterData: any = { ...localFilterCondition };
-		if (filterData[key]) {
-			let indexParent = filterData[key].indexOf(value);
+	const handleFilterChanged = (value: number) => {
+		let filterData: any = [ ...localFilterCondition ];
+		let indexParent = filterData.indexOf(value);
 			if (indexParent === -1) {
-				filterData[key].push(value);
+				filterData.push(value);
 			} else {
-				filterData[key].splice(indexParent, 1);
+				filterData.splice(indexParent, 1);
 			}
-		} else {
-			filterData[key] = [];
-			filterData[key].push(value);
-		}
 		setLocalFilterCondition(filterData);
 	};
 	const clearFilter = () => {
@@ -137,37 +133,24 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 	};
 
 	const handleApplyFilterClick = (filtersData: any) => {
-		let filters: any = {
+		let filters: any = [
 			...defaultLocalSettings,
-		};
-		pipFiltersList.forEach((item: any) => {
-			item.values.map((value: any, index: number) => {
-				if (
-					filtersData[item.performanceImprovementPlanStatusId] &&
-					filtersData[item.performanceImprovementPlanStatusId].indexOf(value.performanceImprovementPlanStatusId) !== -1
-				) {
-					if (filters[item.performanceImprovementPlanStatusId]) {
-						filters[item.performanceImprovementPlanStatusId].push({
-							...value,
-							type: item.performanceImprovementPlanStatusId,
-						});
-					} else {
-						filters[item.performanceImprovementPlanStatusId] = [];
-						filters[item.performanceImprovementPlanStatusId].push({
-							...value,
-							type: item.performanceImprovementPlanStatusId,
-						});
-					}
-					filters.filterData.push({ ...value, type: item.performanceImprovementPlanStatusId });
-				} else if (!filtersData[item.performanceImprovementPlanStatusId]) {
-					//filtersData[item.performanceImprovementPlanStatusId] = '';
-				}
-			});
+			];
+		TeamsFilterOptions.map((value: any, index: number) => {
+			if (
+				filtersData &&
+				filtersData.indexOf(value.id) !== -1
+			) {
+				
+				filters.push({
+					...value,
+				});
+			} 
 		});
 		setAppliedFilter(true);
-		setFinalFilterCondition({
+		setFinalFilterCondition([
 			...filters,
-		});
+		]);
 	};
 	return (
 		<Box className='pip-header-right-actions'>
@@ -190,21 +173,21 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 				<Box className={`filter-chip `}>
 					{appliedFilter && (
 						<List>
-							{finalFilterCondition && finalFilterCondition.filterData.length > 0 ? (
+							{finalFilterCondition && finalFilterCondition.length > 0 ? (
 								<>
-									{finalFilterCondition.filterData.slice(0, 1).map((item: any, index: any) => (
+									{finalFilterCondition.slice(0, 1).map((item: any, index: any) => (
 										<ListItem key={index}>
-											<Tooltip arrow title={item.name}>
-												<Typography variant='body2'>{item.name}</Typography>
+											<Tooltip arrow title={item.label}>
+												<Typography variant='body2'>{item.label}</Typography>
 											</Tooltip>
 											<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
 												<CancelIcon />
 											</Button>
 										</ListItem>
 									))}
-									{finalFilterCondition.filterData.length > 1 && (
+									{finalFilterCondition.length > 1 && (
 										<ListItem className='more-filter-count'>
-											<Typography variant='body2'>+{finalFilterCondition.filterData.length - 1}</Typography>
+											<Typography variant='body2'>+{finalFilterCondition.length - 1}</Typography>
 										</ListItem>
 									)}
 
@@ -236,15 +219,13 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 								<Paper>
 									<Box className='task-filter-wrap'>
 										<Box className='task-filter-wrap-inner'>
-											{pipFiltersList?.map((item: any) => (
-												<>
-													{item.values && item.values.length > 0 && (
+										{TeamsFilterOptions && TeamsFilterOptions.length > 0 && (
 														<Box className='task-priority-filter'>
-															<Typography variant='body2'>{item.label}</Typography>
+															<Typography variant='body2'>{'test'}</Typography>
 															<List>
-																{item.values.map((value: any, index: number) => {
+																{TeamsFilterOptions.map((value: any, index: number) => {
 																	return (
-																		<ListItem key={`type-filter-date-list-${value.performanceImprovementPlanStatusId}`}>
+																		<ListItem key={`type-filter-date-list-${value.id}`}>
 																			<FormControlLabel
 																				control={
 																					<Checkbox
@@ -252,22 +233,20 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 																						checkedIcon={<CheckedIcon />}
 																						checked={
 																							localFilterCondition &&
-																							localFilterCondition[item.performanceImprovementPlanStatusId] &&
-																							localFilterCondition[item.performanceImprovementPlanStatusId].includes(
-																								value.performanceImprovementPlanStatusId
+																							localFilterCondition.includes(
+																								value.id
 																							)
 																						}
-																						value={value.performanceImprovementPlanStatusId}
+																						value={value.id}
 																						onChange={(e) =>
 																							handleFilterChanged(
-																								item.performanceImprovementPlanStatusId,
-																								value.performanceImprovementPlanStatusId
+																								value.id
 																							)
 																						}
 																						color='primary'
 																					/>
 																				}
-																				label={value.name}
+																				label={value.label}
 																			/>
 																		</ListItem>
 																	);
@@ -275,8 +254,6 @@ export const GoalDrFilters: React.FC<any> = (props: any) => {
 															</List>
 														</Box>
 													)}
-												</>
-											))}
 										</Box>
 										<Box className='task-filter-actions'>
 											<OKRButton
