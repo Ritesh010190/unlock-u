@@ -43,7 +43,7 @@ export const GoalSettingsDrawer: React.FC<any> = (props) => {
 			<Box className='added-category-name'>
 				<Typography variant='h4'>
 					<CategoryColoredIcon />
-					{props.kr.categoryName}
+					{props.kr.goalList.name}
 				</Typography>
 			</Box>
 			<Tabs className='okr-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
