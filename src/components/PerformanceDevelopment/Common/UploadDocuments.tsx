@@ -14,6 +14,7 @@ import {
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DownloadIcon, UploadIcon } from '../../../config/svg/CommonSvgIcon';
+import { getTime  } from '../../../config/utils';
 
 export const UploadDocuments = (props: any) => {
 	const {
@@ -387,7 +388,7 @@ export const UploadDocuments = (props: any) => {
 											<span className='count'>{index + 1}</span>
 											<Box className='file-name'>
 												<Typography>{file?.uploadFileName}</Typography>
-												<Typography>{file?.createdBy && <span>{`Uploaded By: ${file?.createdBy}`}</span>}</Typography>
+												<Typography>{file?.deletedOn && <span>{`Deleted Date: ${getTime(file?.deletedOn)}`}</span>}</Typography>
 												<Typography>{file?.deletedBy && <span>{`Deleted By: ${file?.deletedBy}`}</span>}</Typography>
 											</Box>
 										</ListItem>

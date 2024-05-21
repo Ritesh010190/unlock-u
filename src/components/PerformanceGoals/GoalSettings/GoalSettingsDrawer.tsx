@@ -4,6 +4,7 @@ import { Box, Tab, Tabs, Typography } from '@material-ui/core';
 import { CategoryColoredIcon } from '../../../config/svg/MyGoalSvg';
 import { GoalResponseLog } from './GoalResponseLog';
 import { GoalAttachments } from './GoalAttachements';
+import { useSelector } from 'react-redux';
 
 export const GoalSettingsTabPanel: React.FC<any> = (props: any) => {
 	const { performanceGoalsList, children, value, index, ...other } = props;
@@ -37,6 +38,7 @@ function a11yProps(index: number) {
 export const GoalSettingsDrawer: React.FC<any> = (props) => {
 	const { t, handleTabChange = {}, tabSelected = 0 } = props;
 	const [goalDocumentCount, setGoalDocumentCount] = useState<number>(0);
+	const { goalAttachmentCont } = useSelector((state: any) => state?.adminSettingReducer);
 
 	return (
 		<>
@@ -49,7 +51,7 @@ export const GoalSettingsDrawer: React.FC<any> = (props) => {
 			<Tabs className='okr-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
 				<Tab
 					className='arrow-tab'
-					label={`${t('attachmentsLabel')} ${goalDocumentCount ? '(' + goalDocumentCount + ')' : ''}`}
+					label={`${t('attachmentsLabel')} ${goalAttachmentCont ? '(' + goalAttachmentCont + ')' : ''}`}
 					value={0}
 					{...a11yProps(0)}
 				/>
