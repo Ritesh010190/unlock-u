@@ -134,7 +134,7 @@ export const CreateBulkGoalForm: React.FC<any> = (props) => {
 	return (
 		<>
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} />
-			<Box className='bulk-user-content'>
+			<Box className='bulk-user-content bulk-goal-form-content'>
 				{/*<Box className='upload-head'>
 					<Typography variant='h5'>
 						<Link id={'download-temp'} target='_blank' rel='noopener noreferrer' href={BulkCsvTemplateUrl}>

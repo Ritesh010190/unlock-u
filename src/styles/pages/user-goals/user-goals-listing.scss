@@ -576,6 +576,7 @@ body {
 	}
 }
 .response-log-area {
+	min-height: 100%;
 	padding: 0 60px 30px;
 	background: $color-bg-form;
 	ul {
@@ -609,6 +610,12 @@ body {
 			&:last-child {
 				border-bottom: none;
 			}
+		}
+	}
+	.welcome-content {
+		padding-top: 60px;
+		object {
+			margin-top: 20px;
 		}
 	}
 }

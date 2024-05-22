@@ -378,13 +378,13 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 												title={t('delete')}
 											/>
 
-											<OKRButton
+											{/* <OKRButton
 												id='team-menu-btn'
 												title={t('moreOptions')}
 												className='kebab-icon'
 												icon={<KebabIcon />}
 												handleClick={(e) => handleMenuClick(e)}
-											/>
+											/> */}
 										</Box>
 									}
 								</ListItem>
