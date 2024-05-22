@@ -2128,5 +2128,8 @@
 	"numberAndDateHelpText":"Assesse can enter numeric value and select the date",
 	"goalsTargetRequiredMssg":"Please add target",
 	"goalsDateReuiredMssg":"Please select the date",
-	"timeframeOverlapMessage":"Another cycle with same or overlapping Timeframe dates exists."
+	"timeframeOverlapMessage":"Another cycle with same or overlapping Timeframe dates exists.",
+	"noResponseHead":"No response added yet or is in draft",
+	"noResponseSubHead":"No response log will be seen until submission",
+	"isResponseMandatory":"Is response mandatory?"
 }

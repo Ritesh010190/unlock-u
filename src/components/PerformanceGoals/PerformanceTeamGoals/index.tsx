@@ -163,7 +163,9 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	return (
 		<Box className='performance-team-goals'>
 			<Box className='user-goal-section-head'>
-				<Box className='user-goal-section-head-left'></Box>
+				<Box className='user-goal-section-head-left'>
+					<Typography variant='h2'>{t('teamDetailsLabel')}</Typography>
+				</Box>
 				<Box className='user-goal-section-head-right'>
 					<GoalDrFilters
 						{...props}

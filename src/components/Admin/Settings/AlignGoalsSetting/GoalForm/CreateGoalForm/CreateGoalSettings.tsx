@@ -246,7 +246,7 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 								<Grid component='label' container>
 									<FormControlLabel
 										control={<Switch name='categoryWeightage' checked={goalItem.isMandatory} />}
-										label={t('isQuesMandatory')}
+										label={t('isResponseMandatory')}
 										labelPlacement='end'
 										className='toggle-label'
 										checked={goalItem.isMandatory}
