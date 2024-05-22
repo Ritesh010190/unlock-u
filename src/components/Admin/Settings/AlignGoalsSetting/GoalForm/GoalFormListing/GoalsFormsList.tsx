@@ -1,12 +1,11 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Box, Chip, List, ListItem, Typography, Tooltip } from '@material-ui/core';
+import { Box, Chip, List, ListItem, Typography, Tooltip, ListItemAvatar, ListItemText } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { CloneIcon, EditIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../../Common/OKRButton';
 // import { NoRecord } from '../../CommonComponent/NoRecord';
 import { Visibility } from '../../../../../../config/svg/ProfileSvg';
-import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
-// import { PopperMenu } from '../../CommonComponent/PopperMenu';
+import { DeleteIcon, KebabIcon } from '../../../../../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	deleteGoalForm,
@@ -24,8 +23,7 @@ import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
 import CheckBoxAlertDialog from '../../../../../Common/CheckBoxDialog';
-import { AnimatedIcon } from '../../../../CommonComponent/AnimatedIcon';
-import noRecordFound from '../../../../../../images/my-goal-bg.svg';
+import { PopperMenu } from '../../../../CommonComponent/PopperMenu';
 
 export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const {
@@ -241,6 +239,8 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const handleMenuClick = (e: any) => {};
+
 	return (
 		<Box className='goal-forms-listing'>
 			{goalFormListData && goalFormListData?.records && goalFormListData?.records.length > 0 ? (
@@ -376,6 +376,14 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 												handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Delete')}
 												icon={<DeleteIcon />}
 												title={t('delete')}
+											/>
+
+											<OKRButton
+												id='team-menu-btn'
+												title={t('moreOptions')}
+												className='kebab-icon'
+												icon={<KebabIcon />}
+												handleClick={(e) => handleMenuClick(e)}
 											/>
 										</Box>
 									}

@@ -392,16 +392,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 								{performanceGoalsList?.performanceGoalSetListingCategories?.length > 0 && (
 									<>
 										<Typography variant='h2'>{t('goalsLabel')}</Typography>
-										{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
-											<Tooltip title={t('goalSettingDuration')} arrow>
-												<Box className='user-goals-setting-duration'>
-													<CalendarIcon />
-													<Typography variant='h6'>{`${getMonthDateYearTime(
-														performanceGoalsList?.settingDurationStartDate
-													)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
-												</Box>
-											</Tooltip>
-										)}
+
 										{fromTeamDetails ||
 											(performanceGoalsList?.statusName && (
 												<Chip
@@ -432,7 +423,18 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 									</>
 								)}
 							</Box>
-							<Box className='user-goal-section-head-right'></Box>
+							<Box className='user-goal-section-head-right'>
+								{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+									<Tooltip title={t('goalSettingDuration')} arrow>
+										<Box className='user-goals-setting-duration'>
+											<CalendarIcon />
+											<Typography variant='h6'>{`${getMonthDateYearTime(
+												performanceGoalsList?.settingDurationStartDate
+											)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+										</Box>
+									</Tooltip>
+								)}
+							</Box>
 						</Box>
 					)}
 					{!performanceGoalsList?.performanceGoalSetListingCategories ||

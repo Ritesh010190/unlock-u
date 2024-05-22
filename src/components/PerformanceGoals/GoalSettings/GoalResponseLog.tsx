@@ -36,49 +36,148 @@ export const GoalResponseLog: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className=''>
-			{performanceGoalsResponse && performanceGoalsResponse?.length ? (
-				performanceGoalsResponse?.map((item: any) => {
-					return (
-						<ListItem>
-							<Box className='user-info v-center'>
-								<Box className='user-img'>
-									{item?.imagePath ? (
-										<Avatar
-											className='avatar-default'
-											alt={`${item?.firstName} ${item?.lastName}`}
-											src={item?.imagePath}
-										/>
-									) : (
-										<Avatar className='avatar-default'>
-											{getUserName({
-												firstName: item?.firstName,
-												lastName: item?.lastName,
-												fullName: item?.fullname,
-											})}
-										</Avatar>
-									)}
+		<Box className='response-log-area'>
+			<List disablePadding>
+				{performanceGoalsResponse && performanceGoalsResponse?.length ? (
+					performanceGoalsResponse?.map((item: any) => {
+						return (
+							<ListItem>
+								<Box className='user-info v-center'>
+									<Box className='user-img'>
+										{item?.imagePath ? (
+											<Avatar
+												className='avatar-default'
+												alt={`${item?.firstName} ${item?.lastName}`}
+												src={item?.imagePath}
+											/>
+										) : (
+											<Avatar className='avatar-default'>
+												{getUserName({
+													firstName: item?.firstName,
+													lastName: item?.lastName,
+													fullName: item?.fullname,
+												})}
+											</Avatar>
+										)}
+									</Box>
+									<Box className='user-info-details'>
+										<Typography variant='h4' className='font-weight-normal'>
+											{item.firstName} {item.lastName}
+										</Typography>
+									</Box>
 								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='h4'>
-										{item.firstName} {item.lastName}
-									</Typography>
+								<Box className='response-details'>
+									<Box className='response-created-on'>
+										<Typography variant='subtitle1' className='font-weight-normal'>
+											{getTime(item.createdOn)}
+										</Typography>
+									</Box>
+									<Box className='response-type-box'>
+										<Typography variant='subtitle1' className='font-weight-normal'>
+											Details:
+										</Typography>
+										<Box
+											className='response-type-content'
+											dangerouslySetInnerHTML={{
+												__html: item.description || '',
+											}}
+										>
+											Lorem ipsum dolor sit amet
+										</Box>
+									</Box>
 								</Box>
-								<Box>
-									<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
-								</Box>
+							</ListItem>
+						);
+					})
+				) : (
+					<></>
+				)}
+			</List>
+			<List disablePadding>
+				<ListItem>
+					<Box className='user-info v-center'>
+						<Box className='user-img'>
+							<Avatar className='avatar-default'>RS</Avatar>
+						</Box>
+						<Box className='user-info-details'>
+							<Typography variant='h4' className='font-weight-normal'>
+								Ritesh Shrivastava
+							</Typography>
+						</Box>
+					</Box>
+					<Box className='response-details'>
+						<Box className='response-created-on'>
+							<Typography variant='subtitle1' className='font-weight-normal'>
+								Updated few seconds ago
+							</Typography>
+						</Box>
+						<Box className='response-type-box'>
+							<Typography variant='subtitle1' className='font-weight-normal'>
+								Target:
+							</Typography>
+							<Box className='response-type-content'>50</Box>
+						</Box>
+					</Box>
+				</ListItem>
+				<ListItem>
+					<Box className='user-info v-center'>
+						<Box className='user-img'>
+							<Avatar className='avatar-default'>RS</Avatar>
+						</Box>
+						<Box className='user-info-details'>
+							<Typography variant='h4' className='font-weight-normal'>
+								Ritesh Shrivastava
+							</Typography>
+						</Box>
+					</Box>
+					<Box className='response-details'>
+						<Box className='response-created-on'>
+							<Typography variant='subtitle1' className='font-weight-normal'>
+								Updated few seconds ago
+							</Typography>
+						</Box>
+						<Box className='response-type-box'>
+							<Typography variant='subtitle1' className='font-weight-normal'>
+								Date:
+							</Typography>
+							<Box className='response-type-content'>May 1, 2025</Box>
+						</Box>
+					</Box>
+				</ListItem>
+				<ListItem>
+					<Box className='user-info v-center'>
+						<Box className='user-img'>
+							<Avatar className='avatar-default'>RS</Avatar>
+						</Box>
+						<Box className='user-info-details'>
+							<Typography variant='h4' className='font-weight-normal'>
+								Ritesh Shrivastava
+							</Typography>
+						</Box>
+					</Box>
+					<Box className='response-details'>
+						<Box className='response-created-on'>
+							<Typography variant='subtitle1' className='font-weight-normal'>
+								Updated few seconds ago
+							</Typography>
+						</Box>
+						<Box className='response-type-box'>
+							<Box className='response-type-box-col'>
+								<Typography variant='subtitle1' className='font-weight-normal'>
+									Target:
+								</Typography>
+								<Box className='response-type-content'>50</Box>
 							</Box>
-							<Box
-								dangerouslySetInnerHTML={{
-									__html: item.description || '',
-								}}
-							></Box>
-						</ListItem>
-					);
-				})
-			) : (
-				<></>
-			)}
+							<Box className='response-type-box-col'>
+								<Typography variant='subtitle1' className='font-weight-normal'>
+									Date:
+								</Typography>
+								<Box className='response-type-content'>May 1, 2025</Box>
+							</Box>
+						</Box>
+					</Box>
+				</ListItem>
+			</List>
 		</Box>
 	);
 };
