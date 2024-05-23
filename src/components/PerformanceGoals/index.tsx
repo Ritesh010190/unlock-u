@@ -12,6 +12,7 @@ import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
 import {
 	checkUnSavePopUpVisible,
+	formatDate,
 	formatFeedbackDate,
 	getMonthDateYearTime,
 	getUserDetails,
@@ -255,7 +256,12 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		let scrollToId = '';
 		goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
 			catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
-				if (goalData.isMandatory && goalData.description === '') {
+				if (
+					goalData.isMandatory &&
+					((goalData?.questionType !== 5 && goalData?.questionType !== 4 && goalData.description === '') ||
+						(goalData?.questionType == 4 && !goalData.descriptionDate) ||
+						(goalData?.questionType == 5 && (!goalData.descriptionDate || !goalData.description)))
+				) {
 					setDescripError(true);
 					if (!isDraft) {
 						goalData.isError = true;
@@ -714,6 +720,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			__html: goalList.description || '',
 																		}}
 																	></Box>
+																	{goalList?.questionType === 4 || goalList?.questionType === 5
+																		? getMonthDateYearTime(new Date(goalList.descriptionDate))
+																		: ''}
 																</Box>
 															)}
 															<Box className='user-goals-actions'>
