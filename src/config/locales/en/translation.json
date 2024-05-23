@@ -2133,5 +2133,6 @@
 	"noResponseSubHead":"No response log will be seen until submission",
 	"isResponseMandatory":"Is response mandatory?",
 	"bulkGoalFormUploadHeading": " to add or edit “up to 20” forms at once.",
-	"addBulkForm":"Add bulk form"
+	"addBulkGoalFormUpload":"Bulk Goal Form Upload",
+	"addBulkGoalForms":"Add Bulk Goal Forms"
 }
