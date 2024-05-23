@@ -142,7 +142,7 @@ export const FeedbackBlock = (props: any) => {
 															)} */}
 
 															{item.timeFrameChangedCount === 1 ||
-																(item.timeFrameChangedCount > 1 && (
+																(item.timeFrameChangedCount > 0 && (
 																	<Tooltip
 																		classes={{ popper: 'timeframe-tooltip' }}
 																		title={
@@ -181,7 +181,7 @@ export const FeedbackBlock = (props: any) => {
 																			label={
 																				item.timeFrameChangedCount === 1
 																					? t('timeframeChanged')
-																					: item.timeFrameChangedCount > 1
+																					: item.timeFrameChangedCount > 0
 																					? t('Changed: ') + getMonthDateYearTime(item.extendTimeframeEndDate)
 																					: ''
 																			}

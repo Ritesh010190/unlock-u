@@ -165,7 +165,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				<Box className='user-goal-section-head-left'>
 					<Typography variant='h2'>{t('teamDetailsLabel')}</Typography>
 				</Box>
-				{hidePerformaceCycle && <Box className='user-goal-section-head-right'>
+				{hidePerformaceCycle && (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) &&  <Box className='user-goal-section-head-right'>
 					<GoalDrFilters
 						{...props}
 						searchValue={searchValue}
