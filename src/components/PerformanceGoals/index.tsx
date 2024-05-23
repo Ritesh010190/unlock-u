@@ -708,23 +708,34 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	</Box>
 																</Box>
 															) : (
-																<Box
-																	className={`${
-																		goalList?.description && goalList?.questionType === 2
-																			? 'user-goal-description-saved'
-																			: ''
-																	}`}
-																>
+																<></>
+															)}
+
+															{goalList?.description && goalList?.questionType === 2 ? (
+																<Box className='user-goal-description-saved'>
 																	<Box
 																		dangerouslySetInnerHTML={{
 																			__html: goalList.description || '',
 																		}}
 																	></Box>
-																	{goalList?.questionType === 4 || goalList?.questionType === 5
-																		? getMonthDateYearTime(new Date(goalList.descriptionDate))
-																		: ''}
 																</Box>
+															) : goalList?.description && goalList?.questionType === 3 ? (
+																<Box className='user-goal-num-date-saved'>
+																	<Typography>{goalList?.description}</Typography>
+																</Box>
+															) : goalList?.description && goalList?.questionType === 4 ? (
+																<Box className='user-goal-num-date-saved'>
+																	<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																</Box>
+															) : goalList?.description && goalList?.questionType === 5 ? (
+																<Box className='user-goal-num-date-saved'>
+																	<Typography>{goalList?.description}</Typography>
+																	<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																</Box>
+															) : (
+																<></>
 															)}
+
 															<Box className='user-goals-actions'>
 																<OKRButton
 																	title={t('goalWeightage')}

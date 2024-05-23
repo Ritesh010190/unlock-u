@@ -390,7 +390,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItemAvatar>
 													<GoalFormColoredIcon />
 												</ListItemAvatar>
-												<ListItemText primary={t('Add Bulk Form')} />
+												<ListItemText primary={t('addBulkForm')} />
 											</ListItem>
 										</>
 									}
