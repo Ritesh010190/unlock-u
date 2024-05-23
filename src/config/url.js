@@ -92,3 +92,5 @@ export const OkrTrialEnv = `${BaseUrl}/okrtrial${apiEndpointSuffix}`;
 export const versionDetails = `${UserManagement}/Master`;
 //bulk user default okr
 export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefaultOKRTemplate.xlsx`;
+/**Bilk CSV Template url */
+export const BulkCsvGoalFormUrl = `${BaseBlobUrl}/common/BulkGoalFormUpload.csv`;
