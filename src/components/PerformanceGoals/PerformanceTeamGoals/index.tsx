@@ -55,6 +55,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
 	const [noRecords, setNoRecords] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
+	const { hidePerformaceCycle } = useSelector((state: any) => state.commonReducer);
 
 	const [feedbackFilters, setFeedbackFilters] = useState<any>({});
 	useEffect(() => {
@@ -149,9 +150,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		getUserPerformanceGoalTeamDetails();
 	};
 	const handleSearchText = (searchText: any) => {
-		console.log(searchText);
 		setSearchStringValue(searchText);
-		//dispatch(reloadFeedbackList(true));
 	};
 	const applyFilter = (filterData: any) => {
 		setFinalFilterCondition(filterData);
@@ -166,23 +165,25 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				<Box className='user-goal-section-head-left'>
 					<Typography variant='h2'>{t('teamDetailsLabel')}</Typography>
 				</Box>
-				<Box className='user-goal-section-head-right'>
-					<GoalDrFilters
-						{...props}
-						searchValue={searchValue}
-						setSearchValue={setSearchValue}
-						defaultFinalSettings={defaultFinalSettings}
-						finalFilterCondition={finalFilterCondition}
-						setFinalFilterCondition={applyFilter}
-						handleSearchText={handleSearchText}
-						setSelectedFilterDateRange={applyDateFilter}
-						selectedFilterDateRange={selectedFilterDateRange}
-						minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
-						maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
-						defaultLocalSettings={defaultFinalSettings}
-						type={'feedback'}
-					/>
-				</Box>
+				{hidePerformaceCycle && (
+					<Box className='user-goal-section-head-right'>
+						<GoalDrFilters
+							{...props}
+							searchValue={searchValue}
+							setSearchValue={setSearchValue}
+							defaultFinalSettings={defaultFinalSettings}
+							finalFilterCondition={finalFilterCondition}
+							setFinalFilterCondition={applyFilter}
+							handleSearchText={handleSearchText}
+							setSelectedFilterDateRange={applyDateFilter}
+							selectedFilterDateRange={selectedFilterDateRange}
+							minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+							maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+							defaultLocalSettings={defaultFinalSettings}
+							type={'feedback'}
+						/>
+					</Box>
+				)}
 			</Box>
 			{!drUserData.employeeId ? (
 				<Box className='user-goals-section-content'>
@@ -296,113 +297,6 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 														</Box>
 													)}
 												</Box>
-												{/* <Box className='team-goals-card-bottom'>
-														{directReporteeDetail?.teamDetails &&
-															directReporteeDetail?.teamDetails.length &&
-															directReporteeDetail?.teamDetails.slice(0, 3).map((teamDetail: any, index: any) => (
-																<Chip
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(teamDetail?.backGroundColorCode),
-																		color: getRandomBackgroundColor(teamDetail?.colorcode),
-																	}}
-																	className='user-team-chip'
-																	id={`user-team-chip-${index}`}
-																	avatar={
-																		teamDetail?.logoImagePath ? (
-																			<Avatar
-																				className='avatar-default'
-																				alt={teamDetail?.teamName}
-																				src={teamDetail?.logoImagePath}
-																			/>
-																		) : (
-																			<Avatar
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(teamDetail?.backGroundColorCode),
-																					color: getRandomBackgroundColor(teamDetail?.colorcode),
-																				}}
-																			>
-																				{getUserName({
-																					firstName: '',
-																					lastName: '',
-																					fullName: teamDetail?.teamName,
-																				})}
-																			</Avatar>
-																		)
-																	}
-																	label={
-																		teamDetail?.teamName?.length > 10 ? (
-																			<Tooltip title={teamDetail?.teamName} arrow>
-																				<span>{teamDetail?.teamName.substring(0, 10)}...</span>
-																			</Tooltip>
-																		) : (
-																			teamDetail?.teamName
-																		)
-																	}
-																/>
-															))}
-														{directReporteeDetail?.teamDetails.length > 3 && (
-															<Box
-																className='other-user-team-chip'
-																aria-owns={openOtherTeams ? 'mouse-over-popover' : undefined}
-																aria-haspopup='true'
-																onMouseOver={(e: any) => handleOpenOtherTeams(e, directReporteeDetail?.teamDetails)}
-																onMouseLeave={handleCloseOtherTeams}
-															>
-																<Typography variant='body2'>{directReporteeDetail?.teamDetails.length - 3}</Typography>
-																<Popper
-																	className='popper-menu-list team-filter-list-menu'
-																	transition
-																	open={openOtherTeams && directReporteeDetail?.teamDetails === currentUserTeams}
-																	anchorEl={anchorElTeam}
-																	placement='bottom-start'
-																>
-																	<Paper>
-																		<ClickAwayListener onClickAway={handleCloseOtherTeams}>
-																			<MenuList id='direct-report-team-list'>
-																				{directReporteeDetail?.teamDetails.slice(3).map((item: any) => (
-																					<>
-																						<MenuItem key={item?.teamId} id={`team-name-${item?.teamId}`}>
-																							<ListItemAvatar>
-																								<Avatar
-																									className='team-avatar-small'
-																									style={{
-																										backgroundColor: getRandomBackgroundColor(
-																											item?.backGroundColorCode
-																										),
-																										color: getRandomBackgroundColor(item?.colorCode),
-																									}}
-																									//src={team?.imagePath}
-																								>
-																									{getUserName({
-																										firstName: '',
-																										lastName: '',
-																										fullName: item?.teamName,
-																									})}
-																								</Avatar>
-																							</ListItemAvatar>
-																							<ListItemText
-																								primary={
-																									<Typography variant='h5' className='team-filter-txt'>
-																										{item?.teamName && item?.teamName.length > 12 ? (
-																											<Tooltip arrow title={item?.teamName} aria-label='Teams'>
-																												<Typography>{item?.teamName.substring(0, 12)}...</Typography>
-																											</Tooltip>
-																										) : (
-																											<Typography>{item?.teamName}</Typography>
-																										)}
-																									</Typography>
-																								}
-																							/>
-																						</MenuItem>
-																					</>
-																				))}
-																			</MenuList>
-																		</ClickAwayListener>
-																	</Paper>
-																</Popper>
-															</Box>
-														)}
-													</Box> */}
 											</Box>
 										</Grow>
 									</>
