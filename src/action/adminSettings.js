@@ -55,6 +55,7 @@ import {
 	exportGoalCycleAPI,
 	validateBulkUploadGoalFormApi,
 	bulkUploadGoalFormApi,
+	exportEachGoalFormAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -518,6 +519,12 @@ export const exportGoalCycleListReport = (data) => {
 	};
 };
 
+export const exportEachGoalFormReport = (data) => {
+	return () => {
+		return exportEachGoalFormAPI(data);
+	};
+};
+
 export const performanceGoalFormDeleteReport = (data) => {
 	return () => {
 		return performanceGoalFormDeleteReportAPI(data);
@@ -554,7 +561,6 @@ export const setGoalFormCount = (payload) => ({
 	type: SET_GOAL_CYCLE_FORM,
 	payload,
 });
-
 
 export const setPerfomanceGoalAttachmentCount = (payload) => ({
 	type: SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,

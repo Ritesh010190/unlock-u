@@ -96,7 +96,7 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 				<MainDrawer
 					open={goalBulkFormOpen.open}
 					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('addBulkForm')}
+					headerTitle={t('addBulkGoalFormUpload')}
 					loader={loader}
 					children={
 						<Box className='drawer-inner-content'>
@@ -106,7 +106,7 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 								onChange={handleTabChange}
 								aria-label='Admin Tabs'
 							>
-								<Tab label={t('addBulkForm')} value={0} {...a11yProps(1)} />
+								<Tab label={t('addBulkGoalForms')} value={0} {...a11yProps(1)} />
 							</Tabs>
 							{selectedTab === 0 && (
 								<CreateBulkGoalForm

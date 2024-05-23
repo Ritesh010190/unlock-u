@@ -46,6 +46,7 @@ import {
 	GOAL_CYCLE_DOWNLOAD,
 	PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD,
 	PERFORMANCE_FORM_BULK_UPLOAD,
+	EACH_GOAL_FORM_DOWNLOAD,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -97,6 +98,7 @@ export const updatePerformanceGoalFormAPI = (data) => putRequest(`${PERFORMACE_G
 export const getPerformanceGoalResponseTypeAPI = (data) => getRequest(PERFORMACE_RESPONSE_TYPE, data);
 export const exportGoalFormAPI = (data) => downloadXLSFile(`${GOAL_FORM_DOWNLOAD}${data}`, data);
 export const exportGoalCycleAPI = (data) => downloadXLSFile(`${GOAL_CYCLE_DOWNLOAD}${data}`, data);
+export const exportEachGoalFormAPI = (data) => downloadXLSFile(`${EACH_GOAL_FORM_DOWNLOAD}?${data}`, data);
 export const performanceGoalFormDeleteReportAPI = (data) =>
 	downloadXLSFile(`${PERFORMANCE_GOAL_FORM_DELETE_REPORT}?${data}`, data);
 export const performanceGoalFormDownloadStatusReportAPI = (data) =>
