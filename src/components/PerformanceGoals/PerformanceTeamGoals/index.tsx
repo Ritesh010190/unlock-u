@@ -55,6 +55,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
 	const [noRecords, setNoRecords] = useState<boolean>(false);
 	const [selectedFilterDateRange, setSelectedFilterDateRange] = useState<any>(null);
+	const { hidePerformaceCycle } = useSelector((state: any) => state.commonReducer);
 
 	const [feedbackFilters, setFeedbackFilters] = useState<any>({});
 	useEffect(() => {
@@ -164,7 +165,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				<Box className='user-goal-section-head-left'>
 					<Typography variant='h2'>{t('teamDetailsLabel')}</Typography>
 				</Box>
-				<Box className='user-goal-section-head-right'>
+				{hidePerformaceCycle && <Box className='user-goal-section-head-right'>
 					<GoalDrFilters
 						{...props}
 						searchValue={searchValue}
@@ -180,7 +181,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 						defaultLocalSettings={defaultFinalSettings}
 						type={'feedback'}
 					/>
-				</Box>
+				</Box>}
 			</Box>
 			{!drUserData.employeeId ? (
 				<Box className='user-goals-section-content'>
