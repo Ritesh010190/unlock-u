@@ -165,23 +165,25 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				<Box className='user-goal-section-head-left'>
 					<Typography variant='h2'>{t('teamDetailsLabel')}</Typography>
 				</Box>
-				{hidePerformaceCycle && (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) &&  <Box className='user-goal-section-head-right'>
-					<GoalDrFilters
-						{...props}
-						searchValue={searchValue}
-						setSearchValue={setSearchValue}
-						defaultFinalSettings={defaultFinalSettings}
-						finalFilterCondition={finalFilterCondition}
-						setFinalFilterCondition={applyFilter}
-						handleSearchText={handleSearchText}
-						setSelectedFilterDateRange={applyDateFilter}
-						selectedFilterDateRange={selectedFilterDateRange}
-						minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
-						maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
-						defaultLocalSettings={defaultFinalSettings}
-						type={'feedback'}
-					/>
-				</Box>}
+				{hidePerformaceCycle && performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId && (
+					<Box className='user-goal-section-head-right'>
+						<GoalDrFilters
+							{...props}
+							searchValue={searchValue}
+							setSearchValue={setSearchValue}
+							defaultFinalSettings={defaultFinalSettings}
+							finalFilterCondition={finalFilterCondition}
+							setFinalFilterCondition={applyFilter}
+							handleSearchText={handleSearchText}
+							setSelectedFilterDateRange={applyDateFilter}
+							selectedFilterDateRange={selectedFilterDateRange}
+							minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
+							maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
+							defaultLocalSettings={defaultFinalSettings}
+							type={'feedback'}
+						/>
+					</Box>
+				)}
 			</Box>
 			{!drUserData.employeeId ? (
 				<Box className='user-goals-section-content'>
