@@ -558,10 +558,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	<TextField
 																		fullWidth
 																		className='helperText-bottom'
-																		placeholder={`${t('addTarget')} ${
+																		placeholder={`${t('addNumber')} ${
 																			goalList.isMandatory === true ? '(mandatory)' : ''
 																		}`}
-																		name={t('addTarget')}
+																		name={t('addNumber')}
 																		InputLabelProps={{
 																			shrink: true,
 																		}}
@@ -571,7 +571,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			inputComponent: NumberFormatComponent,
 																		}}
 																		InputProps={{
-																			'aria-label': t('addTarget'),
+																			'aria-label': t('addNumber'),
 																			disableUnderline: true,
 																			inputComponent: NumberFormatComponent,
 																		}}
@@ -635,10 +635,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																<Box className={`user-goal-number-date`}>
 																	<Box className='helperText-bottom'>
 																		<TextField
-																			placeholder={`${t('addTarget')} ${
+																			placeholder={`${t('addNumber')} ${
 																				goalList.isMandatory === true ? '(mandatory)' : ''
 																			}`}
-																			name={t('addTarget')}
+																			name={t('addNumber')}
 																			InputLabelProps={{
 																				shrink: true,
 																			}}
@@ -648,7 +648,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																				inputComponent: NumberFormatComponent,
 																			}}
 																			InputProps={{
-																				'aria-label': t('addTarget'),
+																				'aria-label': t('addNumber'),
 																				disableUnderline: true,
 																				inputComponent: NumberFormatComponent,
 																			}}
@@ -707,11 +707,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			''}
 																	</Box>
 																</Box>
-															) : (
-																<></>
-															)}
-
-															{goalList?.description && goalList?.questionType === 2 ? (
+															) : goalList?.description && goalList?.questionType === 2 ? (
 																<Box className='user-goal-description-saved'>
 																	<Box
 																		dangerouslySetInnerHTML={{
