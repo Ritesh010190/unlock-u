@@ -2113,7 +2113,7 @@
 	"responseLog":"Response log",
 	"reconsiderLabel":"Reconsider",
 	"approveLabel":"Approve",
-	"addTarget":"Add target",
+	"addNumber":"Add number",
 	"addDate":"Add date",
 	"assignBulkUserLabel":"Assign Bulk Users",
 	"bulkAssignUsersHeading": "to assign users in bulk.",
