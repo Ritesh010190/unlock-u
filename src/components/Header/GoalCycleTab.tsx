@@ -13,7 +13,7 @@ export const GoalCycleTab = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { goalUserCycle } = useSelector((state: any) => state.adminSettingReducer);
-	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
+	const { redirectedPerformanceGoalDetails, hidePerformaceCycle } = useSelector((state: any) => state.commonReducer);
 	const [activeStep, setActiveStep] = useState(-1);
 	const [cycleData, setCycleData] = useState<any[]>([]);
 	const [maxSteps, setMaxSteps] = useState<number>(-1);
@@ -85,7 +85,7 @@ export const GoalCycleTab = (props: any) => {
 
 	return (
 		<>
-			{cycleData && cycleData.length > 0 && (
+			{!hidePerformaceCycle && cycleData && cycleData.length > 0 && (
 				<Box className='tenure-navigation goal-cycle-tenure'>
 					<Box className={`tenure-stepper`}>
 						<OKRButton

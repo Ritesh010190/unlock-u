@@ -42,23 +42,53 @@ body {
 	.user-goal-section-head-right {
 		@include flex;
 		@include align-items(center);
+		.goal-okr-filter {
+			.filter-chip {
+				ul {
+					li {
+						&:first-child {
+							margin-left: 0;
+						}
+						&.clear-all {
+							margin-right: 5px;
+						}
+					}
+				}
+			}
+		}
+		.list-filter-btn {
+			padding: 6px 8px 6px 16px;
+			font-size: $font-size-h5;
+			background: $color-bg-form;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(43px);
+			order: 2;
+			margin-right: 15px;
+			svg {
+				width: 12px;
+				height: 12px;
+				margin-right: 10px;
+			}
+			&:hover,
+			&.active {
+				background: $color-white;
+				@include default-shadow;
+			}
+			.filter-txt {
+				@include flex;
+				@include align-items(center);
+				svg {
+					margin-left: 10px;
+				}
+			}
+		}
+		.task-filter-wrap {
+			padding-top: 10px;
+		}
 	}
 	.user-goal-section-head-left {
 		.MuiTypography-h2 {
 			margin-right: 15px;
-		}
-		.user-goals-setting-duration {
-			@include flex;
-			@include align-items(center);
-			margin-right: 10px;
-			svg {
-				width: 14px;
-				height: 14px;
-				margin-right: 5px;
-				path {
-					fill: $color-secondary1;
-				}
-			}
 		}
 		.goals-remaining-days {
 			margin-left: 10px;
@@ -81,6 +111,19 @@ body {
 		}
 		.user-info {
 			margin-right: 15px;
+		}
+	}
+	.user-goals-setting-duration {
+		@include flex;
+		@include align-items(center);
+		margin-right: 10px;
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+			path {
+				fill: $color-secondary1;
+			}
 		}
 	}
 }
@@ -153,9 +196,6 @@ body {
 							.ck.ck-editor__main > .ck-content {
 								border: 1.4px solid $color-text-info;
 							}
-							.error-field {
-								z-index: 1;
-							}
 						}
 						.ck.ck-editor__main > .ck-content {
 							min-height: 68px;
@@ -172,6 +212,54 @@ body {
 								color: $color-primary2;
 								opacity: 0.5;
 							}
+						}
+					}
+					.user-goal-num-date-saved {
+						@include flex;
+						.MuiTypography-body1 {
+							margin-right: 15px;
+							width: 220px;
+							margin-top: 10px;
+							padding: 6px 10px;
+							background: $color-white;
+							border: 1.4px solid rgba($color-input-field, 0.5);
+							@include border-radius(6px);
+							&.Mui-focused {
+								border: 1.4px solid $color-primary1;
+							}
+						}
+					}
+					.user-goal-number,
+					.user-goal-number-date {
+						.MuiInputBase-root {
+							width: 220px;
+							margin-top: 10px;
+							padding: 4px 10px;
+							background: $color-white;
+							border: 1.4px solid rgba($color-input-field, 0.5);
+							@include border-radius(6px);
+							&.Mui-focused {
+								border: 1.4px solid $color-primary1;
+							}
+						}
+					}
+					.user-goal-date,
+					.user-goal-number-date {
+						#date-range-inputfield {
+							margin-top: 10px;
+							width: 220px;
+							padding: 4px 10px;
+							font-size: $font-size-h5;
+							line-height: $line-height2;
+							border: 1.4px solid rgba($color-input-field, 0.5);
+							@include border-radius(6px);
+							font-family: $font-family-lato;
+						}
+					}
+					.user-goal-number-date {
+						@include flex;
+						.MuiInputBase-root {
+							margin-right: 15px;
 						}
 					}
 					.user-goal-description-saved {
@@ -194,6 +282,21 @@ body {
 					}
 					.user-goals-actions {
 						margin-top: 15px;
+					}
+					.helperText-bottom {
+						.error-field,
+						.Mui-error {
+							z-index: 1;
+						}
+					}
+				}
+				&:hover {
+					.user-goals-actions {
+						.user-goals-hvr-actions {
+							button {
+								opacity: 1;
+							}
+						}
 					}
 				}
 			}
@@ -240,6 +343,39 @@ body {
 				}
 			}
 			.user-goals-sec-hvr-actions {
+				button {
+					padding: 0;
+					opacity: 0;
+				}
+				&.hover-active {
+					button {
+						opacity: 1;
+					}
+				}
+			}
+		}
+		.user-goals-actions {
+			margin-top: 10px;
+			@include inline-flex;
+			@include align-items(center);
+			button {
+				margin-left: 15px;
+				@include transition-default;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+				&.btn-oval-shape {
+					margin-left: 0;
+				}
+			}
+			.user-goals-hvr-actions {
 				button {
 					padding: 0;
 					opacity: 0;
@@ -413,6 +549,23 @@ body {
 									}
 								}
 							}
+							.deleted-attachments-list {
+								margin: 30px 0;
+								.MuiTypography-h6 {
+									margin-bottom: 10px;
+								}
+								ul {
+									li {
+										.file-name {
+											.MuiTypography-body1 {
+												width: auto;
+												max-width: auto;
+												flex: 1;
+											}
+										}
+									}
+								}
+							}
 						}
 					}
 				}
@@ -430,5 +583,54 @@ body {
 	object {
 		margin-top: 30px;
 		margin-bottom: 0;
+	}
+}
+.teams-goals-filter-popup {
+	.task-filter-wrap {
+		padding-top: 10px;
+	}
+}
+.response-log-area {
+	min-height: 100%;
+	padding: 0 60px 30px;
+	background: $color-bg-form;
+	ul {
+		li {
+			padding: 30px 0;
+			@include align-items(flex-start);
+			@include flex-direction(column);
+			border-bottom: 1.4px solid $color-border-tile;
+			.response-details {
+				padding-left: 40px;
+				.response-type-box {
+					margin-top: 5px;
+					@include flex;
+					.response-type-box-col {
+						width: 200px;
+						@include flex;
+					}
+					.response-type-content {
+						padding-left: 5px;
+						ul {
+							display: block;
+							list-style-type: disc;
+							margin-left: 20px;
+							li {
+								display: list-item;
+							}
+						}
+					}
+				}
+			}
+			&:last-child {
+				border-bottom: none;
+			}
+		}
+	}
+	.welcome-content {
+		padding-top: 60px;
+		object {
+			margin-top: 20px;
+		}
 	}
 }

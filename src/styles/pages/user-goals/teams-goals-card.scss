@@ -25,7 +25,7 @@
 .team-goals-card {
 	padding: 20px;
 	margin-bottom: 20px;
-	min-height: 168px;
+	min-height: 128px;
 	.team-goals-card-top {
 		@include flex;
 		@include justify-content(space-between);
@@ -40,25 +40,23 @@
 		}
 	}
 	.team-goals-card-mid {
-		padding: 20px 0;
+		padding: 20px 0 0;
 		@include flex;
 		@include align-items(center);
-		.category-count,
-		.goals-count {
-			@include flex;
-			@include align-items(center);
-			.MuiTypography-body2 {
-				color: $color-secondary1;
-			}
-
-			svg {
-				margin-right: 5px;
-				width: 20px;
-				height: 20px;
-			}
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+		.category-duration {
+			padding-right: 15px;
 		}
 		.category-count {
-			margin-right: 15px;
+			padding: 0 15px;
+			border-left: 1.4px solid $color-hover;
+			border-right: 1.4px solid $color-hover;
+		}
+		.goals-count {
+			padding-left: 15px;
 		}
 	}
 	.team-goals-card-bottom {

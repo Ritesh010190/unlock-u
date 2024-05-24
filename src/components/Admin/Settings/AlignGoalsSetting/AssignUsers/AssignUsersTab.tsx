@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, FormControlLabel, Switch, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CalendarIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, DummyIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { EnumPerformanceGoalCycleStatus } from '../../../../../config/enums';
 import { HeaderTooltip } from '../../../../Reports/HeaderTooltip';
 import { getOkrMasterData } from '../../../../../action/myGoal';
@@ -104,6 +104,13 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 					label={t('byDateOfJoining')}
 					value={2}
 					{...a11yProps(2)}
+					disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+				/>
+				<Tab
+					icon={<DummyIcon />}
+					label={t('assignBulkUserLabel')}
+					value={3}
+					{...a11yProps(3)}
 					disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
 				/>
 			</Tabs>

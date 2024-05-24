@@ -43,6 +43,7 @@ import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { getGoalDataApi, saveCommentGoalData, saveLikeGoalData } from '../../../action/perform';
 import { deleteCommentsPost } from '../../../action/recognize';
+import { getPerformanceGoalDocument, setPerfomanceGoalAttachmentCount } from '../../../action/adminSettings';
 
 export const ConversationsGoal: React.FC<any> = (props) => {
 	const {
@@ -99,6 +100,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		setListPending(true);
 		setListData([]);
 		getConversation();
+		getUserPerformanceGoalsList();
 	}, []);
 
 	React.useEffect(() => {
@@ -172,6 +174,17 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		}
 	}, [hideBox]);
 
+	const getUserPerformanceGoalsList = async () => {
+		try {
+			let requestParam: any = `moduleId=3&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}&documentLinkId=${performanceGoalsList?.performanceGoalCycleEmployeeId}`;
+			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
+			} else {
+				dispatch(setPerfomanceGoalAttachmentCount(0));
+			}
+		} catch (error) {}
+	};
 	const getSourceId = () => {
 		let sourceId = 0;
 		if (type === 1) {

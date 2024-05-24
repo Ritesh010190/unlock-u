@@ -155,12 +155,12 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 							optionsList={responseTypeList}
 						/>
 					</Box>
-					{goalItem?.questionType === 2 && (
-						<Box className='goal-reponse-description'>
+					<Box className='goal-reponse-description'>
+						{goalItem?.questionType === 2 ? (
 							<TextField
 								fullWidth
 								className='helperText-bottom'
-								placeholder={t('Assessee can enter the answer, upload images, add links etc')}
+								placeholder={t('descriptionHelpText')}
 								label={
 									<>
 										<DocumentIcon /> {t('descriptionLabel')}
@@ -175,18 +175,78 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 									disableUnderline: true,
 								}}
 								disabled={true}
-								//value={goalItem?.description || ''}
-								//onChange={(e: any) => updateGoalDetails('description', e?.target?.value || '', 'goal', goalIndex)}
 							/>
-						</Box>
-					)}
-					{goalItem?.questionType === 2 && (
+						) : goalItem?.questionType === 3 ? (
+							<TextField
+								fullWidth
+								className='helperText-bottom'
+								placeholder={t('numberHelpText')}
+								label={
+									<>
+										<DocumentIcon /> {t('numberLabel')}
+									</>
+								}
+								name={t('numberLabel')}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{
+									'aria-label': t('numberLabel'),
+									disableUnderline: true,
+								}}
+								disabled={true}
+							/>
+						) : goalItem?.questionType === 4 ? (
+							<TextField
+								fullWidth
+								className='helperText-bottom'
+								placeholder={t('dateHelpText')}
+								label={
+									<>
+										<DocumentIcon /> {t('dateLabel')}
+									</>
+								}
+								name={t('dateLabel')}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{
+									'aria-label': t('dateLabel'),
+									disableUnderline: true,
+								}}
+								disabled={true}
+							/>
+						) : goalItem?.questionType === 5 ? (
+							<TextField
+								fullWidth
+								className='helperText-bottom'
+								placeholder={t('numberAndDateHelpText')}
+								label={
+									<>
+										<DocumentIcon /> {t('numberAndDateLabel')}
+									</>
+								}
+								name={t('numberAndDateLabel')}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{
+									'aria-label': t('numberAndDateLabel'),
+									disableUnderline: true,
+								}}
+								disabled={true}
+							/>
+						) : (
+							<></>
+						)}
+					</Box>
+					{goalItem?.questionType !== 1 && (
 						<Box className='response-action'>
 							<Box className='col'>
 								<Grid component='label' container>
 									<FormControlLabel
 										control={<Switch name='categoryWeightage' checked={goalItem.isMandatory} />}
-										label={t('isQuesMandatory')}
+										label={t('isResponseMandatory')}
 										labelPlacement='end'
 										className='toggle-label'
 										checked={goalItem.isMandatory}
@@ -194,12 +254,6 @@ export const CreateGoalSettings: React.FC<any> = (props: any) => {
 											updateGoalDetails('isMandatory', e?.target?.checked || false, 'goal', goalIndex);
 										}}
 									/>
-									{/*<Grid item>
-									<Box>
-										<Switch inputProps={{ 'aria-label': 'controlled' }} />
-									</Box>
-								</Grid>
-								<Grid item>{t('isQuesMandatory')}</Grid>*/}
 								</Grid>
 							</Box>
 						</Box>

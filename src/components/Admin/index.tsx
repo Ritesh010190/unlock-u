@@ -14,6 +14,7 @@ import { Settings } from './Settings';
 import { updateCurrenTabSelection } from '../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentOrgTabs, currentSettingTabs } from '../../action/common';
+import { AddBulkFormDrawer } from './Settings/AlignGoalsSetting/AddBulkForm';
 
 interface SettingDropdownSelected {
 	open: boolean;
@@ -54,6 +55,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [goalFormOpen, setGoalFormOpen] = useState<any>({ open: false, data: {} });
 	const [goalCycleOpen, setGoalCycleOpen] = useState<any>({ open: false, data: {} });
 	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
+	const [goalBulkFormOpen, setGoalBulkFormOpen] = useState<any>({ open: false, data: {} });
 
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
@@ -153,6 +155,9 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleGoalCycleOpen = (event: any) => {
 		setGoalCycleOpen({ open: true, data: {} });
 	};
+	const handleBulkGoalFormOpen = (event: any) => {
+		setGoalBulkFormOpen({ open: true, data: {} });
+	};
 	return (
 		<Fragment>
 			<SubHeader
@@ -180,6 +185,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				goalCycleOpen={goalCycleOpen}
 				setGoalCycleOpen={setGoalCycleOpen}
 				handleGoalCycleOpen={handleGoalCycleOpen}
+				handleBulkGoalFormOpen={handleBulkGoalFormOpen}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -275,6 +281,16 @@ export const Admin: React.FC<any> = (props: any) => {
 						tabSelected={tabSelected}
 						addUserClick={handleMenuClick}
 						openCreateUserDrawer={openCreateUserDrawer}
+					/>
+				)}
+				
+				{goalBulkFormOpen.open && (
+					<AddBulkFormDrawer
+						{...props}
+						tabSelected={tabSelected}
+						addUserClick={handleMenuClick}
+						goalBulkFormOpen={goalBulkFormOpen}
+						setGoalBulkFormOpen={setGoalBulkFormOpen}
 					/>
 				)}
 				{/* {openAddTeamDrawer && (

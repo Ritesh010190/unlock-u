@@ -1,15 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Chip, Collapse, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, Collapse, Link, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, CalendarIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
 import '../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../styles/pages/user-goals/teams-goals-card.scss';
-import { AlertInfoIcon, ConversationIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
+import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { CategorySettings } from './CategorySettings';
 import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
-import { checkUnSavePopUpVisible, getMonthDateYearTime, getUserDetails, getUserName } from '../../config/utils';
+import {
+	checkUnSavePopUpVisible,
+	formatDate,
+	formatFeedbackDate,
+	getMonthDateYearTime,
+	getUserDetails,
+	getUserName,
+} from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../config/enums';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
@@ -20,6 +28,8 @@ import AlertDialog from '../Common/Dialog';
 import { setPerformanceGoalForRedirection } from '../../action/common';
 import { useSnackbar } from 'notistack';
 import { CommonEditorBox } from '../Common/CommonEditorBox';
+import { GoalSettings } from './GoalSettings';
+import { NumberFormatComponent } from '../Common/NumberFormat';
 
 export const PerformanceGoals: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -40,7 +50,12 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const ref = useRef<any>(null);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 
+	const minDateValue = new Date();
+	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
+	const maxDateValue = new Date();
+	maxDateValue.setFullYear(maxDateValue.getFullYear() + 50);
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
@@ -155,6 +170,24 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		setCategorySettingsOpen({ open: false, data: '' });
 		//getUserPerformanceGoalsList();
 	};
+
+	const handleGoalSettingsDrawerOpen = (
+		event: any,
+		performanceGoalSetListingFormDetails: any,
+		tabToOpen?: string,
+		goalList?: any
+	) => {
+		setGoalSettingsOpen({ open: true, data: { ...performanceGoalSetListingFormDetails, goalList: goalList } });
+		if (tabToOpen) {
+			setCurrentTab(tabToOpen);
+		}
+	};
+	const handleGoalSettingsDrawerClose = (event: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setGoalSettingsOpen({ open: false, data: '' });
+		//getUserPerformanceGoalsList();
+	};
 	const getUserPerformanceGoalsList = async () => {
 		try {
 			setLoader(true);
@@ -179,7 +212,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		let goalCopy = { ...performanceGoalsList };
 		let oldValue: any =
 			goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key];
-		if (key === 'description' && oldValue !== value) {
+		if ((key === 'description' || key === 'descriptionDate') && oldValue !== value) {
 			setIsDataChanged(true);
 		}
 		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
@@ -223,7 +256,12 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		let scrollToId = '';
 		goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
 			catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
-				if (goalData.isMandatory && goalData.description === '') {
+				if (
+					goalData.isMandatory &&
+					((goalData?.questionType !== 5 && goalData?.questionType !== 4 && goalData.description === '') ||
+						(goalData?.questionType == 4 && !goalData.descriptionDate) ||
+						(goalData?.questionType == 5 && (!goalData.descriptionDate || !goalData.description)))
+				) {
 					setDescripError(true);
 					if (!isDraft) {
 						goalData.isError = true;
@@ -239,8 +277,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 				}
 				postGoalData.push({
 					performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
-					description: goalData.description,
+					description: String(goalData.description),
 					isDescriptionChanged: goalData.isDescriptionChanged || false,
+					descriptionDate: formatFeedbackDate(new Date(goalData.descriptionDate)),
 				});
 			});
 		});
@@ -359,16 +398,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 								{performanceGoalsList?.performanceGoalSetListingCategories?.length > 0 && (
 									<>
 										<Typography variant='h2'>{t('goalsLabel')}</Typography>
-										{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
-											<Tooltip title={t('goalSettingDuration')} arrow>
-												<Box className='user-goals-setting-duration'>
-													<CalendarIcon />
-													<Typography variant='h6'>{`${getMonthDateYearTime(
-														performanceGoalsList?.settingDurationStartDate
-													)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
-												</Box>
-											</Tooltip>
-										)}
+
 										{fromTeamDetails ||
 											(performanceGoalsList?.statusName && (
 												<Chip
@@ -399,7 +429,18 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 									</>
 								)}
 							</Box>
-							<Box className='user-goal-section-head-right'></Box>
+							<Box className='user-goal-section-head-right'>
+								{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+									<Tooltip title={t('goalSettingDuration')} arrow>
+										<Box className='user-goals-setting-duration'>
+											<CalendarIcon />
+											<Typography variant='h6'>{`${getMonthDateYearTime(
+												performanceGoalsList?.settingDurationStartDate
+											)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+										</Box>
+									</Tooltip>
+								)}
+							</Box>
 						</Box>
 					)}
 					{!performanceGoalsList?.performanceGoalSetListingCategories ||
@@ -449,7 +490,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																className='btn-oval-shape'
 																text={`${item.weightage}%`}
 															/>
-															<Box className='user-goals-sec-hvr-actions'>
+															<Box
+																className={`user-goals-sec-hvr-actions ${
+																	expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1
+																		? 'hover-active'
+																		: ''
+																}`}
+															>
 																<OKRButton
 																	className={`attachments-btn`}
 																	icon={<AttachmentIcon />}
@@ -506,27 +553,213 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	)) ||
 																		''}
 																</Box>
+															) : performanceGoalsList?.isEditable && goalList?.questionType === 3 ? (
+																<Box className={`user-goal-number ${goalList.isError ? 'helperText-bottom' : ''}`}>
+																	<TextField
+																		fullWidth
+																		className='helperText-bottom'
+																		placeholder={`${t('addTarget')} ${
+																			goalList.isMandatory === true ? '(mandatory)' : ''
+																		}`}
+																		name={t('addTarget')}
+																		InputLabelProps={{
+																			shrink: true,
+																		}}
+																		inputProps={{
+																			maxLength: 5,
+																			inputType: 'numberFieldProgress',
+																			inputComponent: NumberFormatComponent,
+																		}}
+																		InputProps={{
+																			'aria-label': t('addTarget'),
+																			disableUnderline: true,
+																			inputComponent: NumberFormatComponent,
+																		}}
+																		error={goalList.isError || false}
+																		helperText={
+																			goalList.isError ? (
+																				<>
+																					<ErrorIcon /> {t('goalsTargetRequiredMssg')}
+																				</>
+																			) : null
+																		}
+																		onChange={(e: any) => {
+																			handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
+																		}}
+																		defaultValue={goalList.description}
+																		//value={goalList.number}
+																	/>
+																</Box>
+															) : performanceGoalsList?.isEditable && goalList?.questionType === 4 ? (
+																<Box className={`user-goal-date ${goalList.isError ? 'helperText-bottom' : ''}`}>
+																	<ReactDateRangePicker
+																		type={'ContributorList'}
+																		name='timeframeStartDate'
+																		selectedCycleDetails={{}}
+																		startDateValue={goalList.descriptionDate ? goalList.descriptionDate : null}
+																		minimumDate={minDateValue}
+																		maximumDate={maxDateValue}
+																		handleDateSelection={(range: any, start: any, end: any) => {
+																			if (range) {
+																				handleGoalDetailsChange('descriptionDate', catIndex, goalIndex, range);
+																			}
+																		}}
+																		isDateRangeTextFieldVisible={true}
+																		isOnlyDueDateVisible={false}
+																		allCycleDetails={[]}
+																		isCycleVisible={false}
+																		isEndOfMonthVisible={false}
+																		numberOfCalendars={Enums.ONE}
+																		selectionType={'single'}
+																		selectedDateRange={goalList.descriptionDate || null}
+																		setSelectedDateRange={(range: any) => {
+																			if (range) {
+																				//setSelectedTimeframeStartDateRange(range);
+																			}
+																		}}
+																		calendarTitle={t('singleDateStartDateTitle')}
+																		placeholderText={`${t('addDate')} ${
+																			goalList.isMandatory === true ? '(mandatory)' : ''
+																		}`}
+																		isDatePickerDisable={!performanceGoalsList?.isEditable}
+																	/>
+																	{(goalList.isError && (
+																		<Typography className='error-field'>
+																			<ErrorIcon />
+																			{t('goalsDateReuiredMssg')}
+																		</Typography>
+																	)) ||
+																		''}
+																</Box>
+															) : performanceGoalsList?.isEditable && goalList?.questionType === 5 ? (
+																<Box className={`user-goal-number-date`}>
+																	<Box className='helperText-bottom'>
+																		<TextField
+																			placeholder={`${t('addTarget')} ${
+																				goalList.isMandatory === true ? '(mandatory)' : ''
+																			}`}
+																			name={t('addTarget')}
+																			InputLabelProps={{
+																				shrink: true,
+																			}}
+																			inputProps={{
+																				maxLength: 5,
+																				inputType: 'numberFieldProgress',
+																				inputComponent: NumberFormatComponent,
+																			}}
+																			InputProps={{
+																				'aria-label': t('addTarget'),
+																				disableUnderline: true,
+																				inputComponent: NumberFormatComponent,
+																			}}
+																			error={goalList.isError || false}
+																			helperText={
+																				goalList.isError ? (
+																					<>
+																						<ErrorIcon /> {t('goalsTargetRequiredMssg')}
+																					</>
+																				) : null
+																			}
+																			onChange={(e: any) => {
+																				handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
+																			}}
+																			defaultValue={goalList.description}
+																		/>
+																	</Box>
+																	<Box className='helperText-bottom'>
+																		<ReactDateRangePicker
+																			type={'ContributorList'}
+																			name='timeframeStartDate'
+																			selectedCycleDetails={{}}
+																			startDateValue={goalList.descriptionDate ? goalList.descriptionDate : null}
+																			minimumDate={minDateValue}
+																			maximumDate={maxDateValue}
+																			handleDateSelection={(range: any, start: any, end: any) => {
+																				if (range) {
+																					handleGoalDetailsChange('descriptionDate', catIndex, goalIndex, range);
+																				}
+																			}}
+																			isDateRangeTextFieldVisible={true}
+																			isOnlyDueDateVisible={false}
+																			allCycleDetails={[]}
+																			isCycleVisible={false}
+																			isEndOfMonthVisible={false}
+																			numberOfCalendars={Enums.ONE}
+																			selectionType={'single'}
+																			selectedDateRange={goalList.descriptionDate || null}
+																			setSelectedDateRange={(range: any) => {
+																				if (range) {
+																					//setSelectedTimeframeStartDateRange(range);
+																				}
+																			}}
+																			calendarTitle={t('singleDateStartDateTitle')}
+																			placeholderText={`${t('addDate')} ${
+																				goalList.isMandatory === true ? '(mandatory)' : ''
+																			}`}
+																			isDatePickerDisable={!performanceGoalsList?.isEditable}
+																		/>
+																		{(goalList.isError && (
+																			<Typography className='error-field'>
+																				<ErrorIcon />
+																				{t('goalsDateReuiredMssg')}
+																			</Typography>
+																		)) ||
+																			''}
+																	</Box>
+																</Box>
 															) : (
-																<Box
-																	className={`${
-																		goalList?.description && goalList?.questionType === 2
-																			? 'user-goal-description-saved'
-																			: ''
-																	}`}
-																>
+																<></>
+															)}
+
+															{goalList?.description && goalList?.questionType === 2 ? (
+																<Box className='user-goal-description-saved'>
 																	<Box
 																		dangerouslySetInnerHTML={{
 																			__html: goalList.description || '',
 																		}}
 																	></Box>
 																</Box>
+															) : goalList?.description && goalList?.questionType === 3 ? (
+																<Box className='user-goal-num-date-saved'>
+																	<Typography>{goalList?.description}</Typography>
+																</Box>
+															) : goalList?.description && goalList?.questionType === 4 ? (
+																<Box className='user-goal-num-date-saved'>
+																	<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																</Box>
+															) : goalList?.description && goalList?.questionType === 5 ? (
+																<Box className='user-goal-num-date-saved'>
+																	<Typography>{goalList?.description}</Typography>
+																	<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																</Box>
+															) : (
+																<></>
 															)}
+
 															<Box className='user-goals-actions'>
 																<OKRButton
 																	title={t('goalWeightage')}
 																	className='btn-oval-shape'
 																	text={`${goalList.weightage}%`}
 																/>
+																<Box className='user-goals-hvr-actions'>
+																	<OKRButton
+																		className={`attachments-btn`}
+																		icon={<AttachmentIcon />}
+																		title={`${t('attachmentsLabel')}`}
+																		handleClick={(event: any) =>
+																			handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
+																		}
+																	/>
+																	<OKRButton
+																		className={`conversation-btn`}
+																		icon={<ResponseLogIcon />}
+																		title={t('responseLog')}
+																		handleClick={(event: any) =>
+																			handleGoalSettingsDrawerOpen(event, item, 'conversation', goalList)
+																		}
+																	/>
+																</Box>
 															</Box>
 														</Box>
 													</Collapse>
@@ -561,7 +794,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										<OKRButton
 											className={'btn-link'}
 											id='pip_create_submit_form'
-											text={t('Reconsider')}
+											text={t('reconsiderLabel')}
 											handleClick={() => {
 												showSavePopup(false, 3);
 											}}
@@ -569,7 +802,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										<OKRButton
 											className={'btn-primary'}
 											id='pip_create_submit_form'
-											text={t('Approve')}
+											text={t('approveLabel')}
 											handleClick={() => {
 												showSavePopup(false, 4);
 											}}
@@ -594,6 +827,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							t={t}
 							categorySettingsOpen={categorySettingsOpen}
 							handleSettingsDrawerClose={handleSettingsDrawerClose}
+							selectTab={currentTab}
+							performanceGoalsList={performanceGoalsList}
+						/>
+					)}
+					{goalSettingsOpen.open && (
+						<GoalSettings
+							{...props}
+							t={t}
+							goalSettingsOpen={goalSettingsOpen}
+							handleGoalSettingsDrawerClose={handleGoalSettingsDrawerClose}
 							selectTab={currentTab}
 							performanceGoalsList={performanceGoalsList}
 						/>

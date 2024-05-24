@@ -246,7 +246,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 				</Box>
 			) : (
 				<>
-					<Box className='assigned-users-list-area'>
+					<Box className='assigned-users-list-area' id='container-assigned-users-list-area'>
 						{searchTextArray || (selectedUsersOptions && selectedUsersOptions?.length) ? (
 							<Box className='title-head'>
 								<Box>

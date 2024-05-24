@@ -2,9 +2,20 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import {
+	checkInReports,
+	directReportsFeedbackReport,
+	goalCycleStatusReport,
+	oneOnOneReports,
+	performanceAssessmentDetailedStatusReports,
+	performanceAssessmentQuickStatusReports,
+	performanceImprovementPlanReport,
+	recognitionReports,
 	supportModuleAlignGoals,
 	supportModulePerformAssessment,
 	supportModuleRecognize,
+	userDetailsReport,
+	userWiseActivityReport,
+	userWiseOkrProgressReport,
 } from '../Admin/AdminConstant';
 import {
 	AlignIcon,
@@ -74,7 +85,9 @@ import {
 } from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
 import { getFeedbackAlertData, getPipAlertData } from '../../action/performanceImprovementPlan';
-
+import { checkAnyPermission } from '../../config/rolePermission';
+import { getEmployeePermission } from '../../action/roles';
+import { getOkrMasterData } from '../../action/myGoal';
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
 	const { t } = useTranslation();
@@ -93,6 +106,18 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const [menuOpen, setMenuOpen] = React.useState('');
 	const [isHovered, setIsHovered] = useState<boolean>(false);
 	const [isLgAllowed, setIsLgAllowed] = useState<boolean>(false);
+	const { getPermissionResult } = useSelector((state: any) => state.rolesReducer);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+
+	useEffect(() => {
+		if (
+			getPermissionResult &&
+			getPermissionResult.employeePermissions &&
+			!getPermissionResult.employeePermissions.length
+		) {
+			getEmployeePermission(undefined, history);
+		}
+	}, [history.location]);
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string, typeForSO?: any) => {
 		if (okrCreationInProgress) {
@@ -147,6 +172,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	};
 
 	useEffect(() => {
+		dispatch(getOkrMasterData());
 		handleLeftMenuAlerts();
 		setIsLgAllowed(JSON.parse(getLocalStorageItem('userDetail') || '').isLGAllowed);
 	}, []);
@@ -356,14 +382,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												<GoalCycleIcon />
 												<Typography variant='h5'>{t('myGoalsLabel')}</Typography>
 											</ListItem>
-											<ListItem
+											{okrMasterData?.isGoalCycleDrAvailable &&<ListItem
 												className={getActiveClassDashboard(7)}
 												onClick={(e) => handleMenuClick(e, 7, HOME)}
 												id='team-goals-link'
 											>
 												<TeamIcon />
 												<Typography variant='h5'>{t('teamDetailsLabel')}</Typography>
-											</ListItem>
+											</ListItem>}
 										</List>
 									)}
 								</>
@@ -666,7 +692,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					</ListItem>
 				) : (
 					<></>
-				)} 
+				)}
 				{/* 	{checkSupportPermission(supportModuleLearn) ? (
 					<ListItem>
 						<OKRButton
@@ -706,69 +732,104 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						)}
 					</>
 				)} */}
-				<ListItem>
-					<LeftMenuItem
-						btnIcon={<ReportsLinkIcon />}
-						btnId={'report-link'}
-						btnTooltip={t('reports')}
-						isActive={props.currentRoute === REPORTS}
-						children={
-							<List className='left-sub-menu' disablePadding>
-								{checkSupportPermission(supportModuleAlignOkr) && (
-									<>
+				{checkSupportPermission(supportModuleAlignOkr) ||
+				checkAnyPermission(getPermissionResult?.employeePermissions, [
+					userWiseActivityReport,
+					userWiseOkrProgressReport,
+					directReportsFeedbackReport,
+					performanceImprovementPlanReport,
+					performanceAssessmentQuickStatusReports,
+					performanceAssessmentDetailedStatusReports,
+					userDetailsReport,
+					oneOnOneReports,
+					recognitionReports,
+					checkInReports,
+					goalCycleStatusReport,
+				]) ? (
+					<ListItem>
+						<LeftMenuItem
+							btnIcon={<ReportsLinkIcon />}
+							btnId={'report-link'}
+							btnTooltip={t('reports')}
+							isActive={props.currentRoute === REPORTS}
+							children={
+								<List className='left-sub-menu' disablePadding>
+									{checkSupportPermission(supportModuleAlignOkr) && (
+										<>
+											<ListItem
+												className={`${
+													props.currentRoute === REPORTS && props.dashboardCurrentTab === 0 ? 'active' : ''
+												}`}
+												onClick={(e) => {
+													handleMenuClick(e, 0, 'REPORTS');
+												}}
+												id='my-report-link'
+											>
+												<ReportsIcon />
+												<Typography variant='h5'>{t('myReportsLabel')}</Typography>
+											</ListItem>
+											<ListItem
+												className={`${
+													props.currentRoute === REPORTS && props.dashboardCurrentTab === 1 ? 'active' : ''
+												}`}
+												onClick={(e) => {
+													handleMenuClick(e, 1, 'REPORTS');
+												}}
+												id='team-report-link'
+											>
+												<TeamReportsIcon />
+												<Typography variant='h5'>{t('teamReportsLabel')}</Typography>
+											</ListItem>
+											<ListItem
+												className={`${
+													props.currentRoute === REPORTS && props.dashboardCurrentTab === 2 ? 'active' : ''
+												}`}
+												onClick={(e) => {
+													props.updateRoute('/reports');
+													handleMenuClick(e, 2, 'REPORTS');
+												}}
+												id='org-report-link'
+											>
+												<OrgReportsIcon />
+												<Typography variant='h5'>{t('orgReportLabel')}</Typography>
+											</ListItem>
+										</>
+									)}
+
+									{checkAnyPermission(getPermissionResult?.employeePermissions, [
+										userWiseActivityReport,
+										userWiseOkrProgressReport,
+										directReportsFeedbackReport,
+										performanceImprovementPlanReport,
+										performanceAssessmentQuickStatusReports,
+										performanceAssessmentDetailedStatusReports,
+										userDetailsReport,
+										oneOnOneReports,
+										recognitionReports,
+										checkInReports,
+										goalCycleStatusReport,
+									]) ? (
 										<ListItem
-											className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 0 ? 'active' : ''}`}
-											onClick={(e) => {
-												handleMenuClick(e, 0, 'REPORTS');
-											}}
-											id='my-report-link'
-										>
-											<ReportsIcon />
-											<Typography variant='h5'>{t('myReportsLabel')}</Typography>
-										</ListItem>
-										<ListItem
-											className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
-											onClick={(e) => {
-												handleMenuClick(e, 1, 'REPORTS');
-											}}
-											id='team-report-link'
-										>
-											<TeamReportsIcon />
-											<Typography variant='h5'>{t('teamReportsLabel')}</Typography>
-										</ListItem>
-										<ListItem
-											className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 2 ? 'active' : ''}`}
+											className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
 											onClick={(e) => {
 												props.updateRoute('/reports');
-												handleMenuClick(e, 2, 'REPORTS');
+												handleMenuClick(e, 3, 'REPORTS');
 											}}
-											id='org-report-link'
+											id='download-link'
 										>
-											<OrgReportsIcon />
-											<Typography variant='h5'>{t('orgReportLabel')}</Typography>
+											<DownloadIcon />
+											<Typography variant='h5'>{t('downloadableReports')}</Typography>
 										</ListItem>
-									</>
-								)}
-
-								{props?.userDetail?.roleId === 1 || props?.userDetail?.roleId === 2 ? (
-									<ListItem
-										className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
-										onClick={(e) => {
-											props.updateRoute('/reports');
-											handleMenuClick(e, 3, 'REPORTS');
-										}}
-										id='download-link'
-									>
-										<DownloadIcon />
-										<Typography variant='h5'>{t('downloadableReports')}</Typography>
-									</ListItem>
-								) : (
-									<></>
-								)}
-							</List>
-						}
-					/>
-				</ListItem>
+									) : (
+										<></>
+									)}
+								</List>
+							}
+						/>
+					</ListItem>
+				) : (
+					<></>
+				)}
 
 				<hr className='menu_divider' />
 
