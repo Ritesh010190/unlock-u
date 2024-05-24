@@ -1140,10 +1140,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										) : (
 											<></>
 										)}
-										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										{okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 											<Chip className='draft-chip' label={t('draft')} />
 										) : // </Tooltip>
-										!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
+										okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
 											<Chip className='draft-chip' label={t('draft')} />
 										) : (
 											// </Tooltip>
