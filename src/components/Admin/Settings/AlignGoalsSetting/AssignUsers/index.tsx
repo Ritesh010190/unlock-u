@@ -181,7 +181,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const handleUsersSave = async (type: any) => {
+	const handleUsersSave = async (type: any, fileObj: any = null) => {
 		if (type === 1 && selectedUser && selectedUser?.length) {
 			const employeeIds = selectedUser.map((emp: any) => emp.employeeId);
 			await validateManualAssignedUserList(
@@ -239,18 +239,29 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 			setDisableToggle(false);
 		}
 		if (type === 4) {
-			if (uploadFileData.fileName !== '') {
+			if (fileObj.fileName !== '') {
 				const formData = new FormData();
-				formData.append('formFile', uploadFileData.filePath);
+				formData.append('formFile', fileObj.filePath);
 				formData.append('performanceGoalCycleId', goalCycleData?.performanceGoalCycleId || Enums.ZERO);
 				formData.append('startDate', goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : '');
 				formData.append('endDate', goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : '');
 				await validateManualAssignedUserList(formData, type);
 			}
 			setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+			scrollTo('container-assigned-users-list-area');
 		}
 	};
 
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 50 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 300);
+	};
 	const handleUsersCancel = (type: any) => {
 		if (type === 1) {
 			setSelectedUser([]);

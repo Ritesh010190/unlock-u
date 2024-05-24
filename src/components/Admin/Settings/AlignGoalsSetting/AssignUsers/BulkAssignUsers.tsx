@@ -93,6 +93,7 @@ export const BulkAssignUsers: React.FC<any> = (props) => {
 				fileName: fileObj.fileName,
 				fileUploaded: true,
 			});
+			handleUsersSave(4, fileObj);
 		}
 		setTimeout(() => {
 			const selectedEl = document.getElementById('uploaded-file-details');
@@ -146,7 +147,7 @@ export const BulkAssignUsers: React.FC<any> = (props) => {
 						</Typography>
 					</Box>
 				</Box>
-				{uploadFileData.fileName !== '' ? (
+				{/* {uploadFileData.fileName !== '' ? (
 					<Box className='uploading-content'>
 						<Box className='uploading-bar'>
 							<Box className='bar'>
@@ -196,7 +197,7 @@ export const BulkAssignUsers: React.FC<any> = (props) => {
 					</Box>
 				) : (
 					<></>
-				)}
+				)} */}
 			</Box>
 			{modalProps.open && (
 				<DialogComponent
