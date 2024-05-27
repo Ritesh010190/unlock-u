@@ -19,6 +19,8 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 		performanceGoalsList,
 		goalDocumentCount,
 		setGoalDocumentCount,
+		setLoader,
+		loader,
 	} = props;
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const preventDefault = (event: any) => event.preventDefault();
@@ -26,12 +28,14 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 	const [performanceGoalsDocument, setPerformanceGoalsDocument] = useState<any[]>([]);
 	const [performanceGoalsDeletedDocument, setPerformanceGoalsDeletedDocument] = useState<any[]>([]);
 
+	console.log(props.loader, props.setLoader)
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	useEffect(() => {
 		getUserPerformanceGoalsList();
 	}, []);
 	const getUserPerformanceGoalsList = async () => {
 		try {
+			setLoader(true);
 			let requestParam: any = `moduleId=3&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}&documentLinkId=${performanceGoalsList?.performanceGoalCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -47,10 +51,10 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 				setPerformanceGoalsDocument(docList);
 				setPerformanceGoalsDeletedDocument(deletedDocList);
 				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
-				//setLoader(false);
+				setLoader(false);
 			} else {
 				dispatch(setPerfomanceGoalAttachmentCount(0));
-				//setLoader(false);
+				setLoader(false);
 			}
 		} catch (error) {}
 	};

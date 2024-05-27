@@ -53,9 +53,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 
 	const minDateValue = new Date();
-	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
+	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
 	const maxDateValue = new Date();
-	maxDateValue.setFullYear(maxDateValue.getFullYear() + 50);
+	maxDateValue.setFullYear(maxDateValue.getFullYear() + 20);
 	useEffect(() => {
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
@@ -654,7 +654,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			}}
 																			error={goalList.isError || false}
 																			helperText={
-																				goalList.isError ? (
+																				goalList.isError && !goalList.description ? (
 																					<>
 																						<ErrorIcon /> {t('goalsTargetRequiredMssg')}
 																					</>
@@ -698,7 +698,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			}`}
 																			isDatePickerDisable={!performanceGoalsList?.isEditable}
 																		/>
-																		{(goalList.isError && (
+																		{(goalList.isError && !goalList.descriptionDate && (
 																			<Typography className='error-field'>
 																				<ErrorIcon />
 																				{t('goalsDateReuiredMssg')}

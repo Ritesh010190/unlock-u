@@ -5,6 +5,7 @@ import { CategoryColoredIcon } from '../../../config/svg/MyGoalSvg';
 import { CategoryAttachments } from './CategoryAttachements';
 import { CategoryConversations } from './CategoryConversations';
 import { useSelector } from 'react-redux';
+import LinearLoader from '../../Common/Loader';
 
 export const CategorySettingsTabPanel: React.FC<any> = (props: any) => {
 	const { performanceGoalsList, children, value, index, ...other } = props;
@@ -36,7 +37,7 @@ function a11yProps(index: number) {
 }
 
 export const CategorySettingsDrawer: React.FC<any> = (props) => {
-	const { t, handleTabChange = {}, tabSelected = 0 } = props;
+	const { t, handleTabChange = {}, tabSelected = 0, loader, setLoader } = props;
 	const [goalDocumentCount, setGoalDocumentCount] = useState<number>(0);
 	const { goalAttachmentCont } = useSelector((state: any) => state?.adminSettingReducer);
 	useEffect(() => {
@@ -59,12 +60,15 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 				/>
 				<Tab className='arrow-tab' label={t('conversationLabel')} value={1} {...a11yProps(1)} />
 			</Tabs>
+			{loader && <LinearLoader />}
 			<Box className={`drawer-tabs-panel`}>
 				<CategorySettingsTabPanel value={tabSelected} index={0}>
 					<CategoryAttachments
 						{...props}
 						goalDocumentCount={goalDocumentCount}
 						setGoalDocumentCount={setGoalDocumentCount}
+						loader={loader}
+						setLoader={setLoader}
 					/>
 				</CategorySettingsTabPanel>
 				<CategorySettingsTabPanel value={tabSelected} index={1}>
