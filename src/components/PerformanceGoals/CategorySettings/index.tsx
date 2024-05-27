@@ -8,8 +8,9 @@ import { useDispatch } from 'react-redux';
 import { fetchConversationGoalCompleted } from '../../../action/perform';
 
 export const CategorySettings: React.FC<any> = (props) => {
-	const { t, categorySettingsOpen, handleSettingsDrawerClose, selectTab, loader, performanceGoalsList } = props;
+	const { t, categorySettingsOpen, handleSettingsDrawerClose, selectTab, performanceGoalsList } = props;
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [loader, setLoader] = useState<boolean>(false);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -55,7 +56,6 @@ export const CategorySettings: React.FC<any> = (props) => {
 				children={
 					<Box className='drawer-inner-content'>
 						<CategorySettingsDrawer
-							{...props}
 							kr={{
 								...categorySettingsOpen.data,
 								goalSourceId: categorySettingsOpen.data.performanceGoalLinkedFormCategoryId,
@@ -63,6 +63,9 @@ export const CategorySettings: React.FC<any> = (props) => {
 							t={t}
 							handleTabChange={handleTabChange}
 							tabSelected={tabSelected}
+							{...props}
+							loader={loader}
+							setLoader={setLoader}
 						/>
 					</Box>
 				}

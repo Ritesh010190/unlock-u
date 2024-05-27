@@ -6,8 +6,9 @@ import { fetchConversationGoalCompleted } from '../../../action/perform';
 import { GoalSettingsDrawer } from './GoalSettingsDrawer';
 
 export const GoalSettings: React.FC<any> = (props) => {
-	const { t, goalSettingsOpen, handleGoalSettingsDrawerClose, selectTab, loader, performanceGoalsList } = props;
+	const { t, goalSettingsOpen, handleGoalSettingsDrawerClose, selectTab, performanceGoalsList } = props;
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [loader, setLoader] = useState<boolean>(false);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
@@ -46,6 +47,8 @@ export const GoalSettings: React.FC<any> = (props) => {
 							t={t}
 							handleTabChange={handleTabChange}
 							tabSelected={tabSelected}
+							loader={loader}
+							setLoader={setLoader}
 						/>
 					</Box>
 				}

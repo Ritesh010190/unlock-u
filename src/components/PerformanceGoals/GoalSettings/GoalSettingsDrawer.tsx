@@ -36,7 +36,7 @@ function a11yProps(index: number) {
 }
 
 export const GoalSettingsDrawer: React.FC<any> = (props) => {
-	const { t, handleTabChange = {}, tabSelected = 0 } = props;
+	const { t, handleTabChange = {}, tabSelected = 0,setLoader, loader } = props;
 	const [goalDocumentCount, setGoalDocumentCount] = useState<number>(0);
 	const { goalAttachmentCont } = useSelector((state: any) => state?.adminSettingReducer);
 
@@ -63,6 +63,8 @@ export const GoalSettingsDrawer: React.FC<any> = (props) => {
 						{...props}
 						goalDocumentCount={goalDocumentCount}
 						setGoalDocumentCount={setGoalDocumentCount}
+						setLoader={setLoader}
+						loader={loader}
 					/>
 				</GoalSettingsTabPanel>
 				<GoalSettingsTabPanel value={tabSelected} index={1}>
