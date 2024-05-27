@@ -55,8 +55,8 @@ export const CreateBulkGoalForm: React.FC<any> = (props) => {
 				showApiMsgs(t('bulkUploadSuccess'), 'success');
 				return response.data;
 			} else if (response.data.status === 400) {
-				if (response.data.entity && response.data.entity.bulkErrors.length > 0) {
-					const errorDetail = response.data.entity.bulkErrors;
+				if (response.data.entity && response.data.entity.errors.length > 0) {
+					const errorDetail = response.data.entity.errors;
 					setErrorLogMessage(errorDetail);
 				}
 				const responseAPI = response.data.messageList;
