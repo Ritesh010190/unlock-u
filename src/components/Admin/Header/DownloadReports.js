@@ -783,7 +783,43 @@ export default function DownloadReports(props) {
 				</Box> */}
 				<Box className='downloadable-report-content col-full'>
 					<MenuList className='download-report-menu'>
-						{checkPermission(getPermissionResult?.employeePermissions, goalCycleStatusReport) ? (
+					
+						{checkPermission(getPermissionResult?.employeePermissions, userWiseActivityReport) ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('statusReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('engSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											futureCyclesList={futureCycles}
+											pastCyclesList={pastCycles}
+											className={'cycle-dropdown-dl-report'}
+											isCycleDisable={false}
+											handleCycleClick={handleStatusReportCycleClick}
+											currentCycleSelectionData={statusReportCycleSelectionData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton text={'Download'} className='btn-primary' handleClick={statusReport} />
+									{statusLoader && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+							{checkPermission(getPermissionResult?.employeePermissions, goalCycleStatusReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('Goal Cycle Status Report')}</Typography>
@@ -830,41 +866,6 @@ export default function DownloadReports(props) {
 							<></>
 						)}
 
-						{checkPermission(getPermissionResult?.employeePermissions, userWiseActivityReport) ? (
-							<MenuItem className='reports-download'>
-								<Box className='col col-1'>
-									<Typography variant='body1'>{t('statusReport')}</Typography>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('engSubhead')}
-									</Typography>
-								</Box>
-								<Box className='col col-2'>
-									<Box className='helperText-bottom drawer-date-field'>
-										<CycleDropdownDownloadReport
-											{...props}
-											futureCyclesList={futureCycles}
-											pastCyclesList={pastCycles}
-											className={'cycle-dropdown-dl-report'}
-											isCycleDisable={false}
-											handleCycleClick={handleStatusReportCycleClick}
-											currentCycleSelectionData={statusReportCycleSelectionData}
-										/>
-									</Box>
-								</Box>
-								<Box className='col col-3'>
-									<OKRButton text={'Download'} className='btn-primary' handleClick={statusReport} />
-									{statusLoader && (
-										<Box className='spinner'>
-											<Box className='bounce1'></Box>
-											<Box className='bounce2'></Box>
-											<Box className='bounce3'></Box>
-										</Box>
-									)}
-								</Box>
-							</MenuItem>
-						) : (
-							<></>
-						)}
 						{checkPermission(getPermissionResult?.employeePermissions, userWiseOkrProgressReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
