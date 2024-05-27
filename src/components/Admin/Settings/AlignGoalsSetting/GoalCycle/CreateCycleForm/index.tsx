@@ -23,6 +23,7 @@ import { useSnackbar } from 'notistack';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import LinearLoader from '../../../../../Common/Loader';
+import { checkSupportPermissionType, formatDate } from '../../../../../../config/utils';
 
 export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const { loader, setLoader, setTabSelected, resetSearchAndPagination, setGoalCycleOpen, goalCycleOpen } = props;
@@ -321,7 +322,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 		//check for timeframeOverlap
 		const response: any = await dispatch(
 			isTimeframeOverlap(
-				`startDate=${updatedRequestPayload.startDate}&endDate=${updatedRequestPayload.endDate}&performanceGoalCycleId=${updatedRequestPayload.performanceGoalCycleId}`
+				`startDate=${formatDate(updatedRequestPayload.startDate)}&endDate=${formatDate(updatedRequestPayload.endDate)}&performanceGoalCycleId=${updatedRequestPayload.performanceGoalCycleId}`
 			)
 		);
 		if (response) {
