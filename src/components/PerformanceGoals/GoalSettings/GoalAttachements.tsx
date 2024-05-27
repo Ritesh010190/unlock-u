@@ -13,6 +13,8 @@ export const GoalAttachments: React.FC<any> = (props) => {
 		feedbackFormType,
 		performanceGoalsList,
 		setGoalDocumentCount,
+		loader,
+		setLoader,
 	} = props;
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const preventDefault = (event: any) => event.preventDefault();
@@ -26,6 +28,7 @@ export const GoalAttachments: React.FC<any> = (props) => {
 	}, []);
 	const getUserPerformanceGoalsList = async () => {
 		try {
+			setLoader(true);
 			let requestParam: any = `moduleId=4&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${performanceGoalsList?.performanceGoalCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -42,9 +45,10 @@ export const GoalAttachments: React.FC<any> = (props) => {
 				setPerformanceGoalsDeletedDocument(deletedDocList);
 				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
 
-				//setLoader(false);
+			setLoader(false);
 			} else {
-				dispatch(setPerfomanceGoalAttachmentCount(0));				//setLoader(false);
+				dispatch(setPerfomanceGoalAttachmentCount(0));				
+				setLoader(false);
 			}
 		} catch (error) {}
 	};
