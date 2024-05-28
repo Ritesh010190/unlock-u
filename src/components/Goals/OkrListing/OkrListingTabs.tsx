@@ -57,7 +57,6 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 	};
 	const dispatch = useDispatch();
 
-
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	return (
@@ -162,7 +161,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 			{checkSupportPermission(supportModuleAlignGoals) && (
 				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 					<Tab value={6} label={t('myGoalsLabel')} {...a11yProps(6)} />
-					{okrMasterData?.isGoalCycleDrAvailable && <Tab value={7} label={t('teamDetailsLabel')} {...a11yProps(7)} />}
+					{okrMasterData?.isGoalCycleDrAvailable && <Tab value={7} label={t('directReportsGoals')} {...a11yProps(7)} />}
 				</Tabs>
 			)}
 

@@ -164,7 +164,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		<Box className='performance-team-goals'>
 			<Box className='user-goal-section-head'>
 				<Box className='user-goal-section-head-left'>
-					<Typography variant='h2'>{t('teamDetailsLabel')}</Typography>
+					<Typography variant='h2'>{t('directReportsGoals')}</Typography>
 				</Box>
 				{hidePerformaceCycle && performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId && (
 					<Box className='user-goal-section-head-right'>
@@ -327,10 +327,10 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 					)}
 				</Box>
 			) : (
-				<Box className='pad-container' id='pad-container-id'>
+				<>
 					<PerformanceGoals {...props} fromTeamDetails={true} drUserData={drUserData} backClicked={backClicked} />
 					{drUserData.status === 4 && <></>}
-				</Box>
+				</>
 			)}
 		</Box>
 	);
