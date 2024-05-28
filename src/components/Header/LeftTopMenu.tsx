@@ -172,7 +172,6 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	};
 
 	useEffect(() => {
-		dispatch(getOkrMasterData());
 		handleLeftMenuAlerts();
 		setIsLgAllowed(JSON.parse(getLocalStorageItem('userDetail') || '').isLGAllowed);
 	}, []);
@@ -381,7 +380,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											>
 												<GoalCycleIcon />
 												<Typography variant='h5'>{t('myGoalsLabel')}</Typography>
-											</ListItem>
+											</ListItem>{console.log(okrMasterData?.isGoalCycleDrAvailable)}
 											{okrMasterData?.isGoalCycleDrAvailable &&<ListItem
 												className={getActiveClassDashboard(7)}
 												onClick={(e) => handleMenuClick(e, 7, HOME)}

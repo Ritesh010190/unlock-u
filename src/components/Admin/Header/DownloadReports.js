@@ -783,7 +783,49 @@ export default function DownloadReports(props) {
 				</Box> */}
 				<Box className='downloadable-report-content col-full'>
 					<MenuList className='download-report-menu'>
-					
+					{checkPermission(getPermissionResult?.employeePermissions, userDetailsReport) ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('orgUserListReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('userListSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									{/* <Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleOrgUserListReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setOrgUserListReportData}
+											performList={orgUserListReportData}
+										/>
+									</Box> */}
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											userListReportDownload();
+										}}
+									/>
+									{userListLoader ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
 						{checkPermission(getPermissionResult?.employeePermissions, userWiseActivityReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
@@ -1227,50 +1269,6 @@ export default function DownloadReports(props) {
 										disabled={true}
 										buttonType={'disableButtonTooltip'}
 									/>
-								</Box>
-							</MenuItem>
-						) : (
-							<></>
-						)}
-
-						{checkPermission(getPermissionResult?.employeePermissions, userDetailsReport) ? (
-							<MenuItem className='reports-download'>
-								<Box className='col col-1'>
-									<Typography variant='body1'>{t('orgUserListReport')}</Typography>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('userListSubhead')}
-									</Typography>
-								</Box>
-								<Box className='col col-2'>
-									{/* <Box className='helperText-bottom drawer-date-field'>
-										<CycleDropdownDownloadReport
-											{...props}
-											className={'cycle-dropdown-dl-report'}
-											handleCycleClick={handleOrgUserListReportClick}
-											performanceCycleReportList={daysSelectionList}
-											dropdownType={'performReport'}
-											setPerformList={setOrgUserListReportData}
-											performList={orgUserListReportData}
-										/>
-									</Box> */}
-								</Box>
-								<Box className='col col-3'>
-									<OKRButton
-										text={'Download'}
-										className='btn-primary'
-										handleClick={() => {
-											userListReportDownload();
-										}}
-									/>
-									{userListLoader ? (
-										<Box className='spinner'>
-											<Box className='bounce1'></Box>
-											<Box className='bounce2'></Box>
-											<Box className='bounce3'></Box>
-										</Box>
-									) : (
-										<></>
-									)}
 								</Box>
 							</MenuItem>
 						) : (
