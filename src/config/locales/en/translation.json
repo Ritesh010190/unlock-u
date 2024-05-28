@@ -2128,11 +2128,12 @@
 	"numberAndDateHelpText":"Assesse can enter numeric value and select the date",
 	"goalsTargetRequiredMssg":"Please add target",
 	"goalsDateReuiredMssg":"Please select the date",
-	"timeframeOverlapMessage":"Another cycle with same or overlapping Timeframe dates exists.",
+	"timeframeOverlapMessage":"Another cycle with same or overlapping timeframe dates exists.<br />Do you want to continue?",
 	"noResponseHead":"No response added yet or is in draft",
 	"noResponseSubHead":"No response log will be seen until submission",
 	"isResponseMandatory":"Is response mandatory?",
 	"bulkGoalFormUploadHeading": " to add or edit “up to 20” forms at once.",
 	"addBulkGoalFormUpload":"Bulk Goal Form Upload",
-	"addBulkGoalForms":"Add Bulk Goal Forms"
+	"addBulkGoalForms":"Add Bulk Goal Forms",
+	"directReportsGoals":"Direct reports goals"
 }
