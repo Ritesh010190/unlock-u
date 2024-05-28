@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Chip, Collapse, Link, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
-import { AttachmentIcon, CalendarIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
+import { AttachmentIcon, CalendarIcon, KpiIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
 import '../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../styles/pages/user-goals/teams-goals-card.scss';
 import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../config/svg/CommonSvg';
@@ -279,7 +279,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
 					description: String(goalData.description),
 					isDescriptionChanged: goalData.isDescriptionChanged || false,
-					descriptionDate:goalData.descriptionDate ? formatFeedbackDate(new Date(goalData.descriptionDate)) : null,
+					descriptionDate: goalData.descriptionDate ? formatFeedbackDate(new Date(goalData.descriptionDate)) : null,
 				});
 			});
 		});
@@ -390,7 +390,24 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 									</Box>
 								)}
 							</Box>
-							<Box className='user-goal-section-head-right'></Box>
+							<Box className='user-goal-section-head-right'>
+								{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+									<Tooltip title={t('goalSettingDuration')} arrow>
+										<Box className='user-goals-setting-duration'>
+											<CalendarIcon />
+											<Typography variant='h6'>{`${getMonthDateYearTime(
+												performanceGoalsList?.settingDurationStartDate
+											)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+										</Box>
+									</Tooltip>
+								)}
+								{performanceGoalsList?.goalFormName && (
+									<Box className='user-goal-form-name'>
+										<KpiIcon />
+										<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
+									</Box>
+								)}
+							</Box>
 						</Box>
 					) : (
 						<Box className='user-goal-section-head'>
@@ -439,6 +456,12 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 											)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
 										</Box>
 									</Tooltip>
+								)}
+								{performanceGoalsList?.goalFormName && (
+									<Box className='user-goal-form-name'>
+										<KpiIcon />
+										<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
+									</Box>
 								)}
 							</Box>
 						</Box>

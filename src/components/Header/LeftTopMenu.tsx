@@ -380,15 +380,17 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											>
 												<GoalCycleIcon />
 												<Typography variant='h5'>{t('myGoalsLabel')}</Typography>
-											</ListItem>{console.log(okrMasterData?.isGoalCycleDrAvailable)}
-											{okrMasterData?.isGoalCycleDrAvailable &&<ListItem
-												className={getActiveClassDashboard(7)}
-												onClick={(e) => handleMenuClick(e, 7, HOME)}
-												id='team-goals-link'
-											>
-												<TeamIcon />
-												<Typography variant='h5'>{t('teamDetailsLabel')}</Typography>
-											</ListItem>}
+											</ListItem>
+											{okrMasterData?.isGoalCycleDrAvailable && (
+												<ListItem
+													className={getActiveClassDashboard(7)}
+													onClick={(e) => handleMenuClick(e, 7, HOME)}
+													id='team-goals-link'
+												>
+													<TeamIcon />
+													<Typography variant='h5'>{t('directReportsGoals')}</Typography>
+												</ListItem>
+											)}
 										</List>
 									)}
 								</>
