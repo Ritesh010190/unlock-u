@@ -589,7 +589,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			shrink: true,
 																		}}
 																		inputProps={{
-																			maxLength: 5,
+																			//maxLength: 5,
 																			inputType: 'numberFieldProgress',
 																			inputComponent: NumberFormatComponent,
 																		}}
@@ -666,7 +666,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																				shrink: true,
 																			}}
 																			inputProps={{
-																				maxLength: 5,
+																				maxLength: 20,
 																				inputType: 'numberFieldProgress',
 																				inputComponent: NumberFormatComponent,
 																			}}
