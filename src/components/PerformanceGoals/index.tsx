@@ -279,7 +279,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 					performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
 					description: String(goalData.description),
 					isDescriptionChanged: goalData.isDescriptionChanged || false,
-					descriptionDate: formatFeedbackDate(new Date(goalData.descriptionDate)),
+					descriptionDate:goalData.descriptionDate ? formatFeedbackDate(new Date(goalData.descriptionDate)) : null,
 				});
 			});
 		});
