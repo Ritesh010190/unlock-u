@@ -132,7 +132,8 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				end: !(
 					formData?.feedbackCategoryResponse?.editTimeFrameType === 1 ||
 					(formData?.feedbackCategoryResponse?.editTimeFrameType === 3 &&
-						formData?.feedbackCategoryResponse?.editEndDateType === 1)
+						(formData?.feedbackCategoryResponse?.editEndDateType === 1 ||
+							formData?.feedbackCategoryResponse?.editEndDateType === 2))
 				),
 			});
 			if (formData?.feedbackCategoryResponse?.editEndDateType !== 3) {
