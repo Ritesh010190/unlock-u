@@ -552,6 +552,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 														setSelectedTimeframeEndDateRange(range);
 													}
 												}}
+											
 												calendarTitle={t('singleDateTitle')}
 												placeholderText={t('selectEndDateLabel')}
 												isDatePickerDisable={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}

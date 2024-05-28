@@ -57,9 +57,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 	};
 	const dispatch = useDispatch();
 
-	useEffect(() => {
-		dispatch(getOkrMasterData());
-	}, []);
+
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	return (

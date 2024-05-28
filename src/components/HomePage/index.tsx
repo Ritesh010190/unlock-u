@@ -22,7 +22,7 @@ import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
 import { DashboardRecommendedCourses } from './DashboardRecommendedCourses';
 import { useDispatch, useSelector } from 'react-redux';
-import { checkDetailsDashboard } from '../../action/myGoal';
+import { checkDetailsDashboard, getOkrMasterData } from '../../action/myGoal';
 import {
 	currentDashboardTab,
 	currentDashboardTabForSO,
@@ -76,6 +76,7 @@ const Home: React.FC<any> = (props: any) => {
 	const startDateValue = new Date(endDateValue);
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	//Global Task Reducer
 	const { globalDashboardTaskListResponse, globalTaskListStatus } = useSelector(
@@ -88,6 +89,7 @@ const Home: React.FC<any> = (props: any) => {
 		getCheckinDetails();
 		getDashboardTilesData();
 		getGlobalTaskList();
+		dispatch(getOkrMasterData());
 	}, [userImpersonated]);
 
 	useEffect(() => {

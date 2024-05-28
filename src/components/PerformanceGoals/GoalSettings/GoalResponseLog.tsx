@@ -3,7 +3,7 @@ import { Box, List, ListItem, Typography, Avatar } from '@material-ui/core';
 import { getPerformanceGoalResponseLog } from '../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../config/enums';
-import { getTime, getUserName } from '../../../config/utils';
+import { getMonthDateYearTime, getTime, getUserName } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 
@@ -94,7 +94,7 @@ export const GoalResponseLog: React.FC<any> = (props) => {
 											<Typography variant='subtitle1' className='font-weight-normal'>
 												Date:
 											</Typography>
-											<Box className='response-type-content'>{item.descriptionDate}</Box>
+											<Box className='response-type-content'>{getMonthDateYearTime(item.descriptionDate)}</Box>
 										</Box>
 									) : item.responseType === Enums.FIVE ? (
 										<Box className='response-type-box'>
@@ -108,7 +108,7 @@ export const GoalResponseLog: React.FC<any> = (props) => {
 												<Typography variant='subtitle1' className='font-weight-normal'>
 													Date:
 												</Typography>
-												<Box className='response-type-content'>{item.descriptionDate}</Box>
+												<Box className='response-type-content'>{getMonthDateYearTime(item.descriptionDate)}</Box>
 											</Box>
 										</Box>
 									) : (
