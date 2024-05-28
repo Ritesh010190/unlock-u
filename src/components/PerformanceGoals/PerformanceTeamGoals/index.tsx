@@ -144,6 +144,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 
 	const backClicked = () => {
 		setDrUserData({});
+		dispatch(setPerformanceGoalForRedirection(null));
 		dispatch(hidePerformanceCycle(true));
 		dispatch(hidePerformanceCycle(false));
 		scrollIntoView();
