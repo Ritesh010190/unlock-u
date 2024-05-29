@@ -1,15 +1,15 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Box, Chip, List, ListItem, Typography, Tooltip } from '@material-ui/core';
+import { Box, Chip, List, ListItem, Typography, Tooltip, ListItemAvatar, ListItemText } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CloneIcon, EditIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { CloneIcon, DownloadIcon, EditIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../../Common/OKRButton';
 // import { NoRecord } from '../../CommonComponent/NoRecord';
 import { Visibility } from '../../../../../../config/svg/ProfileSvg';
-import { DeleteIcon } from '../../../../../../config/svg/CommonSvg';
-// import { PopperMenu } from '../../CommonComponent/PopperMenu';
+import { DeleteIcon, KebabIcon } from '../../../../../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	deleteGoalForm,
+	exportEachGoalFormReport,
 	getPerformanceGoalTabCount,
 	goalFormList,
 	performanceGoalFormDeleteReport,
@@ -24,8 +24,7 @@ import { DialogComponent } from '../../../../CommonComponent/DialogComponent';
 import { NoRecord } from '../../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../../images/my-goal-bg.svg';
 import CheckBoxAlertDialog from '../../../../../Common/CheckBoxDialog';
-import { AnimatedIcon } from '../../../../CommonComponent/AnimatedIcon';
-import noRecordFound from '../../../../../../images/my-goal-bg.svg';
+import { PopperMenu } from '../../../../CommonComponent/PopperMenu';
 
 export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const {
@@ -51,6 +50,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		{ id: 2, name: t('goalFormDailogCheckbox2') },
 		{ id: 3, name: t('goalFormDailogCheckbox3'), onlyAllowed: true },
 	]);
+	const [anchorEl, setAnchorEl] = useState(null);
 
 	const [goalSubmitPopup, setGoalSubmitPopup] = useState<any>({
 		open: false,
@@ -241,6 +241,31 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const handleGoalFormMenuClose = () => {
+		setAnchorEl(null);
+	};
+
+	const handleExportGoalFormReport = async (performanceGoalFormId: any) => {
+		try {
+			const response: any = await dispatch(exportEachGoalFormReport(`formId=${performanceGoalFormId}`));
+			if (response) {
+				const defaultName = 'goalForm.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<Box className='goal-forms-listing'>
 			{goalFormListData && goalFormListData?.records && goalFormListData?.records.length > 0 ? (
@@ -372,10 +397,37 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 													title={t('editLabel')}
 												/>
 											)}
-											<OKRButton
-												handleClick={(event: any) => handleDeleteRecordClick(event, record, 'Delete')}
-												icon={<DeleteIcon />}
-												title={t('delete')}
+
+											<PopperMenu
+												popperClassName={'popper-menu feedback-type-menu'}
+												className={`type-more-menu`}
+												anchorEl={anchorEl}
+												handleClose={handleGoalFormMenuClose}
+												includeKebabMenu={true}
+												btnId={`type-more-btn`}
+												{...props}
+												children={
+													<>
+														<ListItem
+															className='goal-form-download'
+															onClick={() => handleExportGoalFormReport(record.performanceGoalFormId)}
+														>
+															<ListItemAvatar>
+																<DownloadIcon />
+															</ListItemAvatar>
+															<ListItemText primary={t('download')} />
+														</ListItem>
+														<ListItem
+															className='goal-form-delete'
+															onClick={(event: any) => handleDeleteRecordClick(event, record, 'Delete')}
+														>
+															<ListItemAvatar>
+																<DeleteIcon />
+															</ListItemAvatar>
+															<ListItemText primary={t('delete')} />
+														</ListItem>
+													</>
+												}
 											/>
 										</Box>
 									}

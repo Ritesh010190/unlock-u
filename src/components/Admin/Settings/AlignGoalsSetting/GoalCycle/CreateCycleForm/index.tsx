@@ -17,6 +17,7 @@ import {
 	updateGoalCycle,
 	goalCycleDetails,
 	setHighlightGoalCycleId,
+	isTimeframeOverlap,
 } from '../../../../../../action/adminSettings';
 import { useSnackbar } from 'notistack';
 import * as Moment from 'moment';
@@ -166,22 +167,40 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 
 	const handleCloseGoalCycleModal = async (e: any, type: any) => {
 		e.preventDefault();
-		if (type === 1) {
-			if (goalCycleModalProps?.event) {
-				setGoalCycleData(goalCycleObj);
-				setIsGoalCycleFormEdited(false);
-				const { target } = goalCycleModalProps.event;
-				const clonedNativeEvent = document.createEvent('HTMLEvents');
-				clonedNativeEvent.initEvent('click', true, false);
-				target.dispatchEvent(clonedNativeEvent);
+		if (goalCycleModalProps?.type === 'TimeFrame') {
+			if (type === 1) {
+				if (goalCycleModalProps?.event) {
+					setGoalCycleData(goalCycleObj);
+					setIsGoalCycleFormEdited(false);
+					const { target } = goalCycleModalProps.event;
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				} else {
+					handleGoalCycleForm(goalCycleModalProps?.details, goalCycleOpen.type);
+				}
 			} else {
-				goalCycleBackButtonClick();
+				//type=== 2 cancel
 			}
 		} else {
-			if (goalCycleModalProps.type === 'goalCycleCreate') {
-				setIsGoalCycleFormEdited(true);
+			if (type === 1) {
+				if (goalCycleModalProps?.event) {
+					setGoalCycleData(goalCycleObj);
+					setIsGoalCycleFormEdited(false);
+					const { target } = goalCycleModalProps.event;
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				} else {
+					goalCycleBackButtonClick();
+				}
+			} else {
+				if (goalCycleModalProps.type === 'goalCycleCreate') {
+					setIsGoalCycleFormEdited(true);
+				}
 			}
 		}
+
 		setGoalCycleModalProps({ open: false, event: null, message: '', details: '', type: '' });
 	};
 
@@ -287,9 +306,41 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				status: statusType,
 				assignedUsers: selectedUsersOptions,
 			};
-			handleGoalCycleForm(requestPayload, goalCycleOpen.type);
+			if (statusType === 1) {
+				//timeframe overlap not check for draft
+				handleGoalCycleForm(requestPayload, goalCycleOpen.type);
+			} else {
+				handleTimeframeOverlap(requestPayload, goalCycleOpen.type);
+			}
 		} else {
 			window.scrollTo(0, 0);
+		}
+	};
+	const handleTimeframeOverlap = async (requestPayload: any, type: string) => {
+		const updatedRequestPayload = { ...requestPayload };
+		//check for timeframeOverlap
+		const response: any = await dispatch(
+			isTimeframeOverlap(
+				`startDate=${updatedRequestPayload.startDate}&endDate=${updatedRequestPayload.endDate}&performanceGoalCycleId=${updatedRequestPayload.performanceGoalCycleId}`
+			)
+		);
+		if (response) {
+			if (response?.data && response?.data?.status === 200) {
+				const { entity } = response.data;
+				if (entity) {
+					setGoalCycleModalProps({
+						open: true,
+						event: null,
+						message: t('timeframeOverlapMessage'),
+						details: requestPayload,
+						type: 'TimeFrame',
+					});
+				} else {
+					handleGoalCycleForm(requestPayload, goalCycleOpen.type);
+				}
+			} else {
+				handleGoalCycleForm(requestPayload, goalCycleOpen.type);
+			}
 		}
 	};
 
@@ -501,6 +552,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 														setSelectedTimeframeEndDateRange(range);
 													}
 												}}
+											
 												calendarTitle={t('singleDateTitle')}
 												placeholderText={t('selectEndDateLabel')}
 												isDatePickerDisable={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { Badge, Box, List, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Tooltip } from '@material-ui/core';
 import { ObjectiveIcon, TeamIcon, DirectReportsIcon, CheckInsIcon, ArchiveIcon } from '../../../config/svg/MyGoalSvg';
@@ -8,6 +8,8 @@ import { BottomArrowIcon, ResetTypeIcon } from '../../../config/svg/CommonSvgIco
 import { Enums } from '../../../config/enums';
 import { supportModuleAlignGoals, supportModuleAlignOkr } from '../../Admin/AdminConstant';
 import { checkSupportPermission } from '../../../config/utils';
+import { getOkrMasterData } from '../../../action/myGoal';
+import { useDispatch, useSelector } from 'react-redux';
 
 export const OkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -53,6 +55,10 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+	const dispatch = useDispatch();
+
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+
 	return (
 		<>
 			{checkSupportPermission(supportModuleAlignOkr) && (
@@ -155,7 +161,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 			{checkSupportPermission(supportModuleAlignGoals) && (
 				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 					<Tab value={6} label={t('myGoalsLabel')} {...a11yProps(6)} />
-					<Tab value={7} label={t('teamDetailsLabel')} {...a11yProps(7)} />
+					{okrMasterData?.isGoalCycleDrAvailable && <Tab value={7} label={t('directReportsGoals')} {...a11yProps(7)} />}
 				</Tabs>
 			)}
 

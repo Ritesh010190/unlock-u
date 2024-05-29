@@ -375,6 +375,34 @@
 				}
 			}
 		}
+		.assign-users-bulk-field {
+			.bulk-user-content {
+				padding: 0;
+				.uploading-bar {
+					.bar {
+						margin: 0;
+						background: transparent;
+						.success {
+							background-color: rgba($color-secondary2, 0.5);
+						}
+						.inner-bar {
+							border-color: transparent;
+							.MuiTypography-root {
+								color: $color-primary1;
+							}
+							svg {
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+					}
+					.textfield-action-btn {
+						@include justify-content(flex-end);
+					}
+				}
+			}
+		}
 	}
 }
 /*Assigned users list*/

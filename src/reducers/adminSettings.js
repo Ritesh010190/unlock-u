@@ -18,7 +18,8 @@ import {
 	MANAGE_GOAL_TAB_COUNT_FAILED,
 	GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
 	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
-	GET_PERFORMANCE_GOAL_CYCLE_DATA
+	GET_PERFORMANCE_GOAL_CYCLE_DATA,
+	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -37,9 +38,9 @@ const INITIAL_STATE = {
 	highlightGoalCycleId: null,
 	goalCycleFormCount: 0,
 	goalTabCount: {},
-	goalUserCycle:[],
-	performanceGoalCycle:null,
-
+	goalUserCycle: [],
+	performanceGoalCycle: null,
+	goalAttachmentCont: 0,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -142,16 +143,22 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				...state,
 				goalTabCount: {},
 			};
-			case GET_PERFORMANCE_GOAL_CYCLE_SUCCESS:
-				return {
-					...state,
-					goalUserCycle: action.payload || [],
-				};
-			case GET_PERFORMANCE_GOAL_CYCLE_FAILED:
-				return {
-					...state,
-					goalUserCycle: [],
-				};
+		case GET_PERFORMANCE_GOAL_CYCLE_SUCCESS:
+			return {
+				...state,
+				goalUserCycle: action.payload || [],
+			};
+		case GET_PERFORMANCE_GOAL_CYCLE_FAILED:
+			return {
+				...state,
+				goalUserCycle: [],
+			};
+
+		case SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT:
+			return {
+				...state,
+				goalAttachmentCont: action.payload || 0,
+			};
 		default:
 			return state;
 	}

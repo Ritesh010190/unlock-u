@@ -27,8 +27,10 @@ import {
 	GET_GOALS_CYCLE_LIST,
 	GET_GOALS_CYCLE_DETAILS,
 	PERFORMANCE_GOALS_CYCLE,
+	IS_TIMEFRAME_OVERLAP,
 	ASSIGN_USER_SEARCH_BY_NAME,
 	VALIDATE_MANUAL_ASSIGNED_USER,
+	VALIDATE_BULK_ASSIGNED_USER,
 	PERFORMANCE_GOAL_TAB_COUNT,
 	PERFORMACE_GOAL_FORM,
 	PERFORMACE_RESPONSE_TYPE,
@@ -38,7 +40,13 @@ import {
 	PERFORMANCE_GOAL_SAVE,
 	PERFORMANCE_GOAL_DOCUMENT,
 	PERFORMANCE_GOAL_FORM_DELETE_REPORT,
+	EMPLOYEE_STATUS_REPORT,
 	PERFORMANCE_GOAL_TEAM_DETAILS,
+	PERFORMANCE_GOAL_RESPONSE_LIST,
+	GOAL_CYCLE_DOWNLOAD,
+	PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD,
+	PERFORMANCE_FORM_BULK_UPLOAD,
+	EACH_GOAL_FORM_DOWNLOAD,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -78,20 +86,32 @@ export const goalFormListAPI = (data) => postRequest(`${GET_GOALS_FORM}`, data);
 export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`, data);
 export const goalCycleDetailsAPI = (data) => getRequest(`${GET_GOALS_CYCLE_DETAILS}?${data}`, data);
 export const addGoalCycleAPI = (data) => postRequest(`${PERFORMANCE_GOALS_CYCLE}`, data);
+export const isTimeframeOverlapAPI = (data) => getRequest(`${IS_TIMEFRAME_OVERLAP}?${data}`, data);
 export const updateGoalCycleAPI = (data) => putRequest(`${PERFORMANCE_GOALS_CYCLE}`, data);
 export const deleteGoalCycleAPI = (data) => deleteRequest(`${PERFORMANCE_GOALS_CYCLE}?${data}`, data);
 export const assignUserSearchByNameAPI = (data) => postRequest(`${ASSIGN_USER_SEARCH_BY_NAME}`, data);
 export const validateManualAssignedUserAPI = (data) => postRequest(`${VALIDATE_MANUAL_ASSIGNED_USER}`, data);
+export const validateBulkAssignedUserAPI = (data) => postRequest(`${VALIDATE_BULK_ASSIGNED_USER}`, data);
 export const getPerformanceGoalTabCountAPI = (data) => getRequest(PERFORMANCE_GOAL_TAB_COUNT, data);
 export const savePerformanceGoalFormAPI = (data) => postRequest(`${PERFORMACE_GOAL_FORM}`, data);
 export const updatePerformanceGoalFormAPI = (data) => putRequest(`${PERFORMACE_GOAL_FORM}`, data);
 export const getPerformanceGoalResponseTypeAPI = (data) => getRequest(PERFORMACE_RESPONSE_TYPE, data);
 export const exportGoalFormAPI = (data) => downloadXLSFile(`${GOAL_FORM_DOWNLOAD}${data}`, data);
+export const exportGoalCycleAPI = (data) => downloadXLSFile(`${GOAL_CYCLE_DOWNLOAD}${data}`, data);
+export const exportEachGoalFormAPI = (data) => downloadXLSFile(`${EACH_GOAL_FORM_DOWNLOAD}?${data}`, data);
 export const performanceGoalFormDeleteReportAPI = (data) =>
 	downloadXLSFile(`${PERFORMANCE_GOAL_FORM_DELETE_REPORT}?${data}`, data);
+export const performanceGoalFormDownloadStatusReportAPI = (data) =>
+	downloadXLSFile(`${EMPLOYEE_STATUS_REPORT}?${data}`, data);
 export const deleteGoalFormAPI = (data) => deleteRequest(`${PERFORMACE_GOAL_FORM}?${data}`, data);
 export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOAL_LIST}?${data}`, data);
 export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}`, data);
 export const savePerformanceGoalUserAPI = (data) => postRequest(`${PERFORMANCE_GOAL_SAVE}`, data);
 export const getPerformanceGoalAttachmentAPI = (data) => getRequest(`${PERFORMANCE_GOAL_DOCUMENT}?${data}`, data);
-export const getPerformanceGoalTeamDetailsAPI = (data) => getRequest(`${PERFORMANCE_GOAL_TEAM_DETAILS}?${data}`, data);
+export const getPerformanceGoalTeamDetailsAPI = (data) => postRequest(`${PERFORMANCE_GOAL_TEAM_DETAILS}`, data);
+
+export const getPerformanceGoalResponseListAPI = (data) =>
+	getRequest(`${PERFORMANCE_GOAL_RESPONSE_LIST}?${data}`, data);
+
+export const validateBulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD}`, data);
+export const bulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_BULK_UPLOAD}`, data);

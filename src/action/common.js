@@ -521,3 +521,8 @@ export const getEngagement = (data) => {
 		return getEngagementAPI(data);
 	};
 };
+
+export const hidePerformanceCycle = (payload) => ({
+	type: actionTypes.HIDE_PERFORMANCE_CYCLE,
+	payload,
+});

@@ -1,20 +1,21 @@
 /* eslint-disable no-unused-expressions */
 import React, { useRef, useState, useEffect } from 'react';
+import { useHistory } from 'react-router-dom';
 import { Box, MenuItem, Typography, MenuList, Tooltip, FormLabel, FormControl, Select } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { getQuarterStartEnd, formatDate, getDownloadableReportStartDate } from '../../../config/utils';
 import {
-	getQuarterStartEnd,
-	formatDate,
-	getDownloadableReportStartDate,
-	checkSupportPermission,
-} from '../../../config/utils';
-import {
-	supportModuleAlignGoals,
-	supportModulePerformAssessment,
-	supportModuleRecognize,
-	supportModuleAlignOkr,
-	supportModuleEngage,
-	supportModulePerformDevelopment,
+	goalCycleStatusReport,
+	userWiseActivityReport,
+	performanceAssessmentQuickStatusReports,
+	checkInReports,
+	recognitionReports,
+	oneOnOneReports,
+	userDetailsReport,
+	performanceAssessmentDetailedStatusReports,
+	performanceImprovementPlanReport,
+	directReportsFeedbackReport,
+	userWiseOkrProgressReport,
 } from '../../Admin/AdminConstant';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { DownloadReportIcon } from '../../../config/svg/CommonSvg';
@@ -29,6 +30,7 @@ import {
 	recognitionReport,
 	checkInReport,
 } from '../../../action/common';
+import { performanceGoalFormDownloadStatusReport, goalCycleList } from '../../../action/adminSettings';
 import { fetchDownloadFeedbackReport, getOkrMasterData, fetchDownloadPipReport } from '../../../action/myGoal';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 import { OKRButton } from '../../Common/OKRButton';
@@ -39,22 +41,26 @@ import { CycleDropdownDownloadReport } from '../../Common/CycleDropdownDownloadR
 import { downloadReportsDropdownText } from '../../../config/constant';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
+import { getEmployeePermission } from '../../../action/roles';
+import { checkPermission } from '../../../config/rolePermission';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
+	const history = useHistory();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const currentCycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { directReports, roleId, isTeamLeader } = userDetail || {};
-	let userCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	let userCycleDetails = {}; //JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const progressRef = useRef();
 	const quarterRef = useRef();
 	const statusRef = useRef();
 	const { okrMasterData } = useSelector((state) => state.okrReducer);
+	const { getPermissionResult } = useSelector((state) => state.rolesReducer);
 	const reportEndDate = new Date();
 	const [feedBackReportStartDate, setFeedBackReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [directPipReportStartDate, setDirectPipReportStartDate] = useState(getDownloadableReportStartDate(0));
@@ -64,11 +70,14 @@ export default function DownloadReports(props) {
 	const [oneOnOneReportStartDate, setOneOnOneReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [recognitionReportStartDate, setRecognitionReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [checkInReportStartDate, setCheckInReportStartDate] = useState(new Date().setMonth(new Date().getMonth() - 1));
+	const [goalCycleReportCycle, setGoalCycleReportCycle] = useState({});
+	const [goalCycleReportCycleList, setGoalCycleReportCycleList] = useState([]);
+	const { performanceGoalCycle, goalUserCycle } = useSelector((state) => state?.adminSettingReducer);
 	const [progressLoader, setProgressLoader] = useState(false);
 	const [feedbackLoader, setFeedbackLoader] = useState(0);
 	const [quarterLoader, setQuarterLoader] = useState(false);
 	const [statusLoader, setStatusLoader] = useState(false);
-	const [statusReportData, setStatusReportData] = useState([]);
+	const [goalStatusLoader, setGoalStatusLoader] = useState(false);
 	const [quarterReportData, setQuarterReportData] = useState([]);
 	const [progressReportData, setProgressReportData] = useState([]);
 	const [assessmentLoader, setAssessmentLoader] = useState(0);
@@ -134,6 +143,51 @@ export default function DownloadReports(props) {
 		performanceCycleId: 0,
 		name: '',
 	});
+	useEffect(() => {
+		getGoalCycleList();
+	}, []);
+	const getGoalCycleList = async () => {
+		let requestPayload = {
+			finder: '',
+			pageIndex: 1,
+			sortingText: 'createdOn',
+			order: 'desc',
+			pageSize: 100,
+		};
+		try {
+			const response = await dispatch(goalCycleList(requestPayload));
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entity } = response.data;
+					if (entity) {
+						let records = entity.records;
+						if (records && records.length) {
+							records = records.filter((item) => item.status !== 1 && item.status !== 2);
+							let recordsCpy = records.map((item) => {
+								return {
+									...item,
+									performanceCycleId: item.performanceGoalCycleId,
+								};
+							});
+							setGoalCycleReportCycleList(recordsCpy);
+							let activeCycle = recordsCpy.filter((item) => item.status === 3);
+							if (activeCycle.length > 0) {
+								setGoalCycleReportCycle(activeCycle[0]);
+							}
+						} else {
+							setGoalCycleReportCycleList([]);
+						}
+					} else {
+						setGoalCycleReportCycleList([]);
+					}
+				} else {
+					setGoalCycleReportCycleList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
 
 	useEffect(() => {
 		if (performanceCycleReportList && performanceCycleReportList.length > 0) {
@@ -487,6 +541,42 @@ export default function DownloadReports(props) {
 			console.error(error);
 		}
 	};
+
+	/* userList report start*/
+	const handleGoalCycleStatusReportClick = async (performanceCycleId, name) => {
+		let data = goalCycleReportCycleList.filter((item) => item.performanceCycleId === performanceCycleId);
+		if (data.length > 0) {
+			setGoalCycleReportCycle({
+				...data[0],
+				name: name,
+			});
+		}
+	};
+
+	const goalCycleStatusReportClick = async () => {
+		try {
+			console.log('goalCycleReportCycle', goalCycleReportCycle);
+			setGoalStatusLoader(true);
+			const response = await dispatch(
+				performanceGoalFormDownloadStatusReport(`performanceCycleId=` + goalCycleReportCycle.performanceGoalCycleId)
+			);
+			if (response) {
+				const defaultName = 'GoalCycleStatus.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setGoalStatusLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	/* userList report end*/
 
 	/* oneOnOne report start*/
@@ -693,415 +783,7 @@ export default function DownloadReports(props) {
 				</Box> */}
 				<Box className='downloadable-report-content col-full'>
 					<MenuList className='download-report-menu'>
-						{checkSupportPermission(supportModuleAlignOkr) && (
-							<>
-								{roleId === 1 || directReports || isTeamLeader ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Typography variant='body1'>{t('statusReport')}</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('engSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<CycleDropdownDownloadReport
-													{...props}
-													futureCyclesList={futureCycles}
-													pastCyclesList={pastCycles}
-													className={'cycle-dropdown-dl-report'}
-													isCycleDisable={false}
-													handleCycleClick={handleStatusReportCycleClick}
-													currentCycleSelectionData={statusReportCycleSelectionData}
-												/>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton text={'Download'} className='btn-primary' handleClick={statusReport} />
-											{statusLoader && (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											)}
-										</Box>
-									</MenuItem>
-								) : (
-									<></>
-								)}
-								{userDetail.roleId === 2 || userDetail.roleId === 1 ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Typography variant='body1'>{t('quarterReport')}</Typography>
-											<CSVLink
-												data={quarterReportData}
-												headers={[
-													{ key: 'employeeId', label: 'Employee ID' },
-													{ key: 'firstName', label: 'Employee First Name' },
-													{ key: 'lastName', label: 'Employee Last Name' },
-													{ key: 'emailId', label: 'Email ID' },
-													{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
-													{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
-													{ key: 'objectiveName', label: 'Objective Name' },
-													{ key: 'objectiveScore', label: 'Objective Score' },
-													{ key: 'keyDescription', label: 'Key Description' },
-													{ key: 'keyStartDate', label: 'Key Start Date' },
-													{ key: 'keyDueDate', label: 'Key Due Date' },
-													{ key: 'keyScore', label: 'Key Score' },
-												]}
-												filename='Org_Progress_Report.csv'
-												style={{ display: 'none' }}
-												ref={quarterRef}
-												target='_blank'
-											/>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('orgSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<CycleDropdownDownloadReport
-													{...props}
-													futureCyclesList={futureCycles}
-													pastCyclesList={pastCycles}
-													className={'cycle-dropdown-dl-report'}
-													isCycleDisable={false}
-													handleCycleClick={handleQuarterReportCycleClick}
-													currentCycleSelectionData={quarterReportCycleSelectionData}
-												/>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton text={'Download'} className='btn-primary' handleClick={quarterReport} />
-											{quarterLoader && (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											)}
-										</Box>
-									</MenuItem>
-								) : (
-									<></>
-								)}
-							</>
-						)}
-						{checkSupportPermission(supportModulePerformDevelopment) && (
-							<>
-								{directReports && okrMasterData?.employeeFeedbackPermission?.isFeedbackVisibleToRM ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Typography variant='body1'>{t('directPersonalFeedbackReport')}</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('drSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<CycleDropdownDownloadReport
-													{...props}
-													className={'cycle-dropdown-dl-report'}
-													handleCycleClick={handleDirectPersonalFeedbackReportClick}
-													performanceCycleReportList={daysSelectionList}
-													dropdownType={'performReport'}
-													setPerformList={setDirectPersonalFeedbackReportData}
-													performList={directPersonalFeedbackReportData}
-												/>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton
-												text={'Download'}
-												className='btn-primary'
-												handleClick={() => {
-													feedbackReport(1);
-												}}
-											/>
-											{feedbackLoader === 1 && (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											)}
-										</Box>
-									</MenuItem>
-								) : (
-									<></>
-								)}
-								{roleId === 1 ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Typography variant='body1'>{t('orgPersonalFeedbackReport')}</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('feedbackSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<CycleDropdownDownloadReport
-													{...props}
-													className={'cycle-dropdown-dl-report'}
-													handleCycleClick={handleOrgPersonalFeedbackReportClick}
-													performanceCycleReportList={daysSelectionList}
-													dropdownType={'performReport'}
-													setPerformList={setOrgPersonalFeedbackReportData}
-													performList={orgPersonalFeedbackReportData}
-												/>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton
-												text={'Download'}
-												className='btn-primary'
-												handleClick={() => {
-													feedbackReport(2);
-												}}
-											/>
-											{feedbackLoader === 2 && (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											)}
-										</Box>
-									</MenuItem>
-								) : (
-									<></>
-								)}
-								{directReports && okrMasterData?.performanceImprovementPlanPermission?.isPIPVisibleToRM ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Typography variant='body1'>{t('directPipReport')}</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('pipSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<CycleDropdownDownloadReport
-													{...props}
-													className={'cycle-dropdown-dl-report'}
-													handleCycleClick={handleDirectPipReportClick}
-													performanceCycleReportList={daysSelectionList}
-													dropdownType={'performReport'}
-													setPerformList={setPipReportData}
-													performList={pipReportData}
-												/>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton
-												text={'Download'}
-												className='btn-primary'
-												handleClick={() => {
-													pipReport(3);
-												}}
-											/>
-											{feedbackLoader === 3 && (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											)}
-										</Box>
-									</MenuItem>
-								) : (
-									<></>
-								)}
-								{roleId === 1 ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Typography variant='body1'>{t('orgPipReport')}</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('pipReportSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<CycleDropdownDownloadReport
-													{...props}
-													className={'cycle-dropdown-dl-report'}
-													handleCycleClick={handleOrgPipReportClick}
-													performanceCycleReportList={daysSelectionList}
-													dropdownType={'performReport'}
-													setPerformList={setOrgPipReportData}
-													performList={OrgPipReportData}
-												/>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton
-												text={'Download'}
-												className='btn-primary'
-												handleClick={() => {
-													pipReport(4);
-												}}
-											/>
-											{feedbackLoader === 4 && (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											)}
-										</Box>
-									</MenuItem>
-								) : (
-									<></>
-								)}
-							</>
-						)}
-
-						{checkSupportPermission(supportModulePerformAssessment) && (
-							<>
-								{(directReports || roleId === 1 || roleId === 2) && isAssessmentReportsShow ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Typography variant='body1'>{t('assessmentQuickReport')}</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('performQuickSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<CycleDropdownDownloadReport
-													{...props}
-													className={'cycle-dropdown-dl-report'}
-													handleCycleClick={handlePerformReportQuickClick}
-													performanceCycleReportList={performanceCycleQuickReportList}
-													dropdownType={'performReport'}
-													setPerformList={setPerformList}
-													performList={performList}
-												/>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton
-												text={'Download'}
-												className='btn-primary'
-												handleClick={() => {
-													performanceAssessmentReport(1);
-												}}
-											/>
-											{assessmentLoader === 1 && (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											)}
-										</Box>
-									</MenuItem>
-								) : (directReports || roleId === 1 || roleId === 2) && !isAssessmentReportsShow ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Tooltip title={t('assessmentReportMessage')} arrow>
-												<span className='disabled-reports'>
-													<Typography variant='body1' className='disabled-text'>
-														{t('assessmentQuickReport')}
-													</Typography>
-												</span>
-											</Tooltip>
-											<Typography variant='h6' className='font-weight-normal disabled-text'>
-												{t('performQuickSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<FormControl></FormControl>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton
-												text={'Download'}
-												title={t('assessmentReportMessage')}
-												className='btn-primary'
-												disabled={true}
-												buttonType={'disableButtonTooltip'}
-											/>
-										</Box>
-									</MenuItem>
-								) : (
-									<></>
-								)}
-
-								{(directReports || roleId === 1 || roleId === 2) && isAssessmentReportsShow ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Typography variant='body1'>{t('assessmentDetailedReport')}</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('performDetailSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<CycleDropdownDownloadReport
-													{...props}
-													className={'cycle-dropdown-dl-report'}
-													handleCycleClick={handlePerformReportDetailClick}
-													performanceCycleReportList={performanceCycleReportList}
-													dropdownType={'performReport'}
-													setPerformList={setPerformDetailList}
-													performList={performDetailList}
-												/>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton
-												text={'Download'}
-												className='btn-primary'
-												handleClick={() => {
-													performanceAssessmentReport(2);
-												}}
-											/>
-											{assessmentLoader === 2 && (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											)}
-										</Box>
-									</MenuItem>
-								) : (directReports || roleId === 1 || roleId === 2) && !isAssessmentReportsShow ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Tooltip title={t('assessmentReportMessage')} arrow>
-												<span className='disabled-reports'>
-													<Typography variant='body1' className='disabled-text'>
-														{t('assessmentDetailedReport')}
-													</Typography>
-												</span>
-											</Tooltip>
-											<Typography variant='h6' className='font-weight-normal disabled-text'>
-												{t('performDetailSubhead')}
-											</Typography>
-										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'></Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton
-												text={'Download'}
-												title={t('assessmentReportMessage')}
-												className='btn-primary'
-												disabled={true}
-												buttonType={'disableButtonTooltip'}
-											/>
-										</Box>
-									</MenuItem>
-								) : (
-									<></>
-								)}
-							</>
-						)}
-
-						{roleId === 1 ? (
+					{checkPermission(getPermissionResult?.employeePermissions, userDetailsReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('orgUserListReport')}</Typography>
@@ -1144,7 +826,455 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-						{checkSupportPermission(supportModuleEngage) && (directReports || roleId === 1 || roleId === 2) ? (
+						{checkPermission(getPermissionResult?.employeePermissions, userWiseActivityReport) ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('statusReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('engSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											futureCyclesList={futureCycles}
+											pastCyclesList={pastCycles}
+											className={'cycle-dropdown-dl-report'}
+											isCycleDisable={false}
+											handleCycleClick={handleStatusReportCycleClick}
+											currentCycleSelectionData={statusReportCycleSelectionData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton text={'Download'} className='btn-primary' handleClick={statusReport} />
+									{statusLoader && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+							{checkPermission(getPermissionResult?.employeePermissions, goalCycleStatusReport) ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('Goal Cycle Status Report')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('Goal Cycle Status Report')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									{
+										<Box className='helperText-bottom drawer-date-field'>
+											<CycleDropdownDownloadReport
+												{...props}
+												className={'cycle-dropdown-dl-report'}
+												handleCycleClick={handleGoalCycleStatusReportClick}
+												performanceCycleReportList={goalCycleReportCycleList}
+												dropdownType={'performReport'}
+												setPerformList={setGoalCycleReportCycle}
+												performList={goalCycleReportCycle}
+											/>
+										</Box>
+									}
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											goalCycleStatusReportClick();
+										}}
+										disabled={goalCycleReportCycleList.length === 0 || null}
+									/>
+									{goalStatusLoader ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+
+						{checkPermission(getPermissionResult?.employeePermissions, userWiseOkrProgressReport) ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('quarterReport')}</Typography>
+									<CSVLink
+										data={quarterReportData}
+										headers={[
+											{ key: 'employeeId', label: 'Employee ID' },
+											{ key: 'firstName', label: 'Employee First Name' },
+											{ key: 'lastName', label: 'Employee Last Name' },
+											{ key: 'emailId', label: 'Email ID' },
+											{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
+											{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
+											{ key: 'objectiveName', label: 'Objective Name' },
+											{ key: 'objectiveScore', label: 'Objective Score' },
+											{ key: 'keyDescription', label: 'Key Description' },
+											{ key: 'keyStartDate', label: 'Key Start Date' },
+											{ key: 'keyDueDate', label: 'Key Due Date' },
+											{ key: 'keyScore', label: 'Key Score' },
+										]}
+										filename='Org_Progress_Report.csv'
+										style={{ display: 'none' }}
+										ref={quarterRef}
+										target='_blank'
+									/>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('orgSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											futureCyclesList={futureCycles}
+											pastCyclesList={pastCycles}
+											className={'cycle-dropdown-dl-report'}
+											isCycleDisable={false}
+											handleCycleClick={handleQuarterReportCycleClick}
+											currentCycleSelectionData={quarterReportCycleSelectionData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton text={'Download'} className='btn-primary' handleClick={quarterReport} />
+									{quarterLoader && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+
+						{checkPermission(getPermissionResult?.employeePermissions, directReportsFeedbackReport) &&
+						okrMasterData?.employeeFeedbackPermission?.isFeedbackVisibleToRM ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('directPersonalFeedbackReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('drSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleDirectPersonalFeedbackReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setDirectPersonalFeedbackReportData}
+											performList={directPersonalFeedbackReportData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											feedbackReport(1);
+										}}
+									/>
+									{feedbackLoader === 1 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{/* {roleId === 1 ? (
+									<MenuItem className='reports-download'>
+										<Box className='col col-1'>
+											<Typography variant='body1'>{t('orgPersonalFeedbackReport')}</Typography>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('feedbackSubhead')}
+											</Typography>
+										</Box>
+										<Box className='col col-2'>
+											<Box className='helperText-bottom drawer-date-field'>
+												<CycleDropdownDownloadReport
+													{...props}
+													className={'cycle-dropdown-dl-report'}
+													handleCycleClick={handleOrgPersonalFeedbackReportClick}
+													performanceCycleReportList={daysSelectionList}
+													dropdownType={'performReport'}
+													setPerformList={setOrgPersonalFeedbackReportData}
+													performList={orgPersonalFeedbackReportData}
+												/>
+											</Box>
+										</Box>
+										<Box className='col col-3'>
+											<OKRButton
+												text={'Download'}
+												className='btn-primary'
+												handleClick={() => {
+													feedbackReport(2);
+												}}
+											/>
+											{feedbackLoader === 2 && (
+												<Box className='spinner'>
+													<Box className='bounce1'></Box>
+													<Box className='bounce2'></Box>
+													<Box className='bounce3'></Box>
+												</Box>
+											)}
+										</Box>
+									</MenuItem>
+								) : (
+									<></>
+								)} */}
+						{/* {directReports && okrMasterData?.performanceImprovementPlanPermission?.isPIPVisibleToRM ? (
+									<MenuItem className='reports-download'>
+										<Box className='col col-1'>
+											<Typography variant='body1'>{t('directPipReport')}</Typography>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('pipSubhead')}
+											</Typography>
+										</Box>
+										<Box className='col col-2'>
+											<Box className='helperText-bottom drawer-date-field'>
+												<CycleDropdownDownloadReport
+													{...props}
+													className={'cycle-dropdown-dl-report'}
+													handleCycleClick={handleDirectPipReportClick}
+													performanceCycleReportList={daysSelectionList}
+													dropdownType={'performReport'}
+													setPerformList={setPipReportData}
+													performList={pipReportData}
+												/>
+											</Box>
+										</Box>
+										<Box className='col col-3'>
+											<OKRButton
+												text={'Download'}
+												className='btn-primary'
+												handleClick={() => {
+													pipReport(3);
+												}}
+											/>
+											{feedbackLoader === 3 && (
+												<Box className='spinner'>
+													<Box className='bounce1'></Box>
+													<Box className='bounce2'></Box>
+													<Box className='bounce3'></Box>
+												</Box>
+											)}
+										</Box>
+									</MenuItem>
+								) : (
+									<></>
+								)} */}
+						{checkPermission(getPermissionResult?.employeePermissions, performanceImprovementPlanReport) ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('orgPipReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('pipReportSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleOrgPipReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setOrgPipReportData}
+											performList={OrgPipReportData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											pipReport(4);
+										}}
+									/>
+									{feedbackLoader === 4 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+
+						{checkPermission(getPermissionResult?.employeePermissions, performanceAssessmentQuickStatusReports) &&
+						isAssessmentReportsShow ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('assessmentQuickReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performQuickSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handlePerformReportQuickClick}
+											performanceCycleReportList={performanceCycleQuickReportList}
+											dropdownType={'performReport'}
+											setPerformList={setPerformList}
+											performList={performList}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											performanceAssessmentReport(1);
+										}}
+									/>
+									{assessmentLoader === 1 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : checkPermission(getPermissionResult?.employeePermissions, performanceAssessmentQuickStatusReports) &&
+						  !isAssessmentReportsShow ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Tooltip title={t('assessmentReportMessage')} arrow>
+										<span className='disabled-reports'>
+											<Typography variant='body1' className='disabled-text'>
+												{t('assessmentQuickReport')}
+											</Typography>
+										</span>
+									</Tooltip>
+									<Typography variant='h6' className='font-weight-normal disabled-text'>
+										{t('performQuickSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<FormControl></FormControl>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										title={t('assessmentReportMessage')}
+										className='btn-primary'
+										disabled={true}
+										buttonType={'disableButtonTooltip'}
+									/>
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+
+						{checkPermission(getPermissionResult?.employeePermissions, performanceAssessmentDetailedStatusReports) &&
+						isAssessmentReportsShow ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('assessmentDetailedReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('performDetailSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handlePerformReportDetailClick}
+											performanceCycleReportList={performanceCycleReportList}
+											dropdownType={'performReport'}
+											setPerformList={setPerformDetailList}
+											performList={performDetailList}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											performanceAssessmentReport(2);
+										}}
+									/>
+									{assessmentLoader === 2 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : checkPermission(getPermissionResult?.employeePermissions, performanceAssessmentDetailedStatusReports) &&
+						  !isAssessmentReportsShow ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Tooltip title={t('assessmentReportMessage')} arrow>
+										<span className='disabled-reports'>
+											<Typography variant='body1' className='disabled-text'>
+												{t('assessmentDetailedReport')}
+											</Typography>
+										</span>
+									</Tooltip>
+									<Typography variant='h6' className='font-weight-normal disabled-text'>
+										{t('performDetailSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'></Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										title={t('assessmentReportMessage')}
+										className='btn-primary'
+										disabled={true}
+										buttonType={'disableButtonTooltip'}
+									/>
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{checkPermission(getPermissionResult?.employeePermissions, oneOnOneReports) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('oneOnOneReport')}</Typography>
@@ -1185,7 +1315,7 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-						{checkSupportPermission(supportModuleRecognize) && (directReports || roleId === 1 || roleId === 2) ? (
+						{checkPermission(getPermissionResult?.employeePermissions, recognitionReports) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('recognitionReport')}</Typography>
@@ -1226,7 +1356,7 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-						{checkSupportPermission(supportModuleEngage) && (directReports || roleId === 1 || roleId === 2) ? (
+						{checkPermission(getPermissionResult?.employeePermissions, checkInReports) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('checkInReport')}</Typography>
