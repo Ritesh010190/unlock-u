@@ -70,7 +70,7 @@ export const GoalResponseLog: React.FC<any> = (props) => {
 									</Box>
 									{item.responseType === Enums.ONE ? (
 										<></>
-									) : item.responseType === Enums.TWO ? (
+									) : item.description && item.responseType === Enums.TWO ? (
 										<Box className='response-type-box'>
 											<Typography variant='subtitle1' className='font-weight-normal'>
 												Details:
@@ -82,14 +82,14 @@ export const GoalResponseLog: React.FC<any> = (props) => {
 												}}
 											></Box>
 										</Box>
-									) : item.responseType === Enums.THREE ? (
+									) : item.description && item.responseType === Enums.THREE ? (
 										<Box className='response-type-box'>
 											<Typography variant='subtitle1' className='font-weight-normal'>
 												Target:
 											</Typography>
 											<Box className='response-type-content'>{item.description}</Box>
 										</Box>
-									) : item.responseType === Enums.FOUR ? (
+									) : item.descriptionDate && item.responseType === Enums.FOUR ? (
 										<Box className='response-type-box'>
 											<Typography variant='subtitle1' className='font-weight-normal'>
 												Date:
@@ -98,18 +98,26 @@ export const GoalResponseLog: React.FC<any> = (props) => {
 										</Box>
 									) : item.responseType === Enums.FIVE ? (
 										<Box className='response-type-box'>
-											<Box className='response-type-box-col'>
-												<Typography variant='subtitle1' className='font-weight-normal'>
-													Target:
-												</Typography>
-												<Box className='response-type-content'>{item.description}</Box>
-											</Box>
-											<Box className='response-type-box-col'>
-												<Typography variant='subtitle1' className='font-weight-normal'>
-													Date:
-												</Typography>
-												<Box className='response-type-content'>{getMonthDateYearTime(item.descriptionDate)}</Box>
-											</Box>
+											{item.description ? (
+												<Box className='response-type-box-col'>
+													<Typography variant='subtitle1' className='font-weight-normal'>
+														Target:
+													</Typography>
+													<Box className='response-type-content'>{item.description}</Box>
+												</Box>
+											) : (
+												<></>
+											)}
+											{item.descriptionDate ? (
+												<Box className='response-type-box-col'>
+													<Typography variant='subtitle1' className='font-weight-normal'>
+														Date:
+													</Typography>
+													<Box className='response-type-content'>{getMonthDateYearTime(item.descriptionDate)}</Box>
+												</Box>
+											) : (
+												<></>
+											)}
 										</Box>
 									) : (
 										<></>
