@@ -390,6 +390,13 @@ const Home: React.FC<any> = (props: any) => {
 						</Box> */}
 					</Box>
 				</Box>
+				<Box className='goals-dashboard-area'>
+					<Box className='goal-dashboard-top'>
+						<Box className='box-rectangle-info'>
+							<Box className='box-head'></Box>
+						</Box>
+					</Box>
+				</Box>
 				<Box className='landing-page-col-layout'>
 					<Box className='landing-page-col-left'>
 						{checkSupportPermission(supportModuleAlignOkr) && (
