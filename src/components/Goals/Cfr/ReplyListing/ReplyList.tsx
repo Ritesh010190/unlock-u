@@ -50,6 +50,7 @@ export const ReplyList = (props: any) => {
 		setModalProps,
 		setHideBox,
 		hideBox,
+		replyType,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -92,11 +93,11 @@ export const ReplyList = (props: any) => {
 	}, []);
 
 	React.useEffect(() => {
-		if(hideBox) {
+		if (hideBox) {
 			setHideBox(false);
 			setShowReplyBox(false);
 			setEditedConversation({});
-			setClickedData({})
+			setClickedData({});
 		}
 	}, [hideBox]);
 	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false, isCounterAdd = true) => {
@@ -321,6 +322,7 @@ export const ReplyList = (props: any) => {
 																setEditedConversation={setEditedConversation}
 																setShowReplyBox={setShowReplyBox}
 																setIsTaskEdited={setIsTaskEdited}
+																replyType={replyType}
 															/>{' '}
 														</>
 													) : (
@@ -542,6 +544,7 @@ export const ReplyList = (props: any) => {
 									setEditedConversation={setEditedConversation}
 									setShowReplyBox={setShowReplyBox}
 									setIsTaskEdited={setIsTaskEdited}
+									replyType={replyType}
 								/>
 							</Box>
 						</Box>

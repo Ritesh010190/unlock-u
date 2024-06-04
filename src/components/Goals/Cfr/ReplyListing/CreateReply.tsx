@@ -11,7 +11,12 @@ import { enableTaggingWithImage } from '../../../Common/CkEditor/CkEditorEnums';
 import { globalSearchAPIWithTeam, recognitionSearch } from '../../../../action/search';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent';
-import { addConversation, UpdateConversation } from '../../../../action/cfr';
+import {
+	addConversation,
+	addConversationTaskReply,
+	UpdateConversation,
+	updateConversationTaskReply,
+} from '../../../../action/cfr';
 
 export const CreateReply = (props: any) => {
 	const {
@@ -22,6 +27,7 @@ export const CreateReply = (props: any) => {
 		getSourceId,
 		setEditedConversation,
 		setShowReplyBox,
+		replyType,
 	} = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
@@ -61,12 +67,12 @@ export const CreateReply = (props: any) => {
 			setSaveClicked(true);
 			let data: any = {
 				description: postText,
-				goalTypeId: 3,
+				goalTypeId: replyType,
 				conversationId: props.replyData?.conversationId ? props.replyData?.conversationId : 0,
 				goalId: props.conversationId,
 				assignedFiles: [],
 				employeeTags: [],
-				type: 3,
+				type: replyType,
 				goalSourceId: getSourceId(),
 			};
 			const elem = document.createElement('span');
@@ -97,17 +103,31 @@ export const CreateReply = (props: any) => {
 				}
 			});
 			let response: any = {};
-			if (props.replyData?.conversationId) {
-				data.isActive = true;
-				response = await dispatch(UpdateConversation(data));
+			if (replyType === 5) {
+				if (props.replyData?.conversationId) {
+					data.isActive = true;
+					response = await dispatch(updateConversationTaskReply(data));
+				} else {
+					response = await dispatch(addConversationTaskReply(data));
+				}
 			} else {
-				response = await dispatch(addConversation(data));
+				if (props.replyData?.conversationId) {
+					data.isActive = true;
+					response = await dispatch(UpdateConversation(data));
+				} else {
+					response = await dispatch(addConversation(data));
+				}
 			}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
 				setEditedConversation({});
 				setShowReplyBox(false);
-				props.getReplies(1, 9999, props.replyData?.conversationId ? false : true, props.replyData?.conversationId ? false : true);
+				props.getReplies(
+					1,
+					9999,
+					props.replyData?.conversationId ? false : true,
+					props.replyData?.conversationId ? false : true
+				);
 				setPostText('');
 				/* enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',
@@ -163,7 +183,7 @@ export const CreateReply = (props: any) => {
 								setImageList={setImageList}
 								imageList={imageList}
 								uploadCase={'CONVERSATION'}
-								uploadType={'3'}
+								uploadType={replyType === 5 ? '7' : '3'}
 								removedPlugins={enableTaggingWithImage}
 								uploadImage={true}
 								globalSearchAPIWithTeam={searchCustomEmployee}
