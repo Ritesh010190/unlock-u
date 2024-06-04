@@ -218,6 +218,7 @@ export const TaskListItem: FC<any> = (props) => {
 										? { isError: true }
 										: { isError: false }
 								}
+								taskData={task}
 							/>
 							{!callForOther && task?.isEditEnable && task?.isEditMode ? (
 								<Box className='textfield-action-btn'>

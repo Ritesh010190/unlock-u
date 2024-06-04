@@ -56,7 +56,10 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 	const uploadBulkUser = async (e: any) => {
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
 			try {
-				const fileUploadDetails: any = await dispatch(bulkUploadGoalForm());
+				const formData = new FormData();
+				formData.append('formFile', uploadFileData.filePath);
+				let fileUploadDetails: any = await dispatch(bulkUploadGoalForm(formData));
+				fileUploadDetails = fileUploadDetails.data;
 
 				const responseAPI = fileUploadDetails?.messageList;
 				const keys = Object.keys(responseAPI);
