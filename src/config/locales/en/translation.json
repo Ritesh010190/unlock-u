@@ -2135,5 +2135,6 @@
 	"bulkGoalFormUploadHeading": " to add or edit “up to 20” forms at once.",
 	"addBulkGoalFormUpload":"Bulk Goal Form Upload",
 	"addBulkGoalForms":"Add Bulk Goal Forms",
-	"directReportsGoals":"Direct Reports Goals"
+	"directReportsGoals":"Direct Reports Goals",
+	"myDirectReportsGoalsDetails":"My Direct Reports Goals Details"
 }
