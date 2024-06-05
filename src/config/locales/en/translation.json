@@ -1548,7 +1548,7 @@
 	"ownerTargetLabel":"Parent target",
 	"downloadOKRs":"Download OKRs",
 	"alignSettingsLabel":"Align Settings",
-	"gracePeriodNotes":"Users can trigger next cycle planning emails in the current cycle itself",
+	"gracePeriodNotes":"Mention number of days from end of the cycle until which the OKR progress for that cycles OKRs can be added.",
 	"engageSettingsLabel":"Engage Settings",
 	"checkinsVisibilitySwitch":"Allow individual to make their check-in visible to all",
 	"triggerForEmail":"Triggers for Emails & Notification",
@@ -2109,7 +2109,7 @@
 	"userApproval":"Are you sure you want to submit goals for manager approval?",
 	"downloadLink":"Download Link",
 	"extendEndDate":"Extend End Date",
-	"extendEndDateInfoText":"End date will be auto extended",
+	"extendEndDateInfoText":"End date will be auto extended by {{extendDays}} days",
 	"responseLog":"Response log",
 	"reconsiderLabel":"Reconsider",
 	"approveLabel":"Approve",
@@ -2136,5 +2136,14 @@
 	"addBulkGoalFormUpload":"Bulk Goal Form Upload",
 	"addBulkGoalForms":"Add Bulk Goal Forms",
 	"directReportsGoals":"Direct Reports Goals",
-	"myDirectReportsGoalsDetails":"My Direct Reports Goals Details"
+	"myDirectReportsGoalsDetails":"My Direct Reports Goals Details",
+	"downloadOverlappingUsersMessage":"This Goal cycle cannot be saved as one or more user/s who are a part of this cycle, are added in another cycle with same or overlapping timeframe. A user cannot be part of 2 cycles with same or overlapping timeframe. To resolve this, you must remove the user from one of the cycles and save.",
+	"downloadUsersList":"Download users list.",
+	"planningPeriodEmailNotificationNote":"Mention number of days from start of the cycle as to when you want the Default email notifying users to Plan OKRs to be sent.",
+	"executionPeriodEmailNotificationNote":"Mention number of days from start of the cycle as to when you want the Default email notifying users to Execute OKRs to be sent.",
+	"cycleCompletionEmailNotificationNote":"Mention all the days from end of the cycle when you want users to be notified about nearing cycle closure.",
+	"planningPeriodLockDate":"Planning Period lock date",
+	"planningPeriodNotes":"Mention number of days from start of the cycle until which the OKRs can be created or edited before cycle is locked.",
+	"planningPeriodPlaceholdar": "Planning Period"
+
 }

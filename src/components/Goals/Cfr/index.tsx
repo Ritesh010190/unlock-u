@@ -69,9 +69,9 @@ export const Cfr: React.FC<any> = (props) => {
 	};
 
 	React.useEffect(() => {
-		props.resetCount();
+		props.resetCount && props.resetCount();
 		return () => {
-			props.resetTasks();
+			props.resetTasks && props.resetTasks();
 			removeLocalStorageItem('conversationHighlight');
 			removeLocalStorageItem('notesHighlight');
 			removeLocalStorageItem('isConversationRedirection');
@@ -145,7 +145,9 @@ export const Cfr: React.FC<any> = (props) => {
 				<Box className='drawer-content-panel'>
 					<Box className='cfr-head'>
 						<Box className='okr-name'>
-							<Typography variant='h2'>{type === 2 ? t('keyResult') : t('objectiveName')}</Typography>
+							<Typography variant='h2'>
+								{type === 2 ? t('keyResult') : type === 4 ? 'Task Conversation' : t('objectiveName')}
+							</Typography>
 							<Typography className='title-name'>
 								{type === 2 ? (
 									<>
@@ -153,7 +155,7 @@ export const Cfr: React.FC<any> = (props) => {
 									</>
 								) : (
 									<>
-										<ObjectiveIcon /> {okr?.objectiveName}
+										<ObjectiveIcon /> {type === 4 ? kr.taskName : okr?.objectiveName}
 									</>
 								)}
 							</Typography>

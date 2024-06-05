@@ -299,6 +299,7 @@ export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/Upload
 export const MULTI_UPLOAD_CONVERSATION_FILES = `${UserManagement}/User/upload`;
 export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
 export const WALL_OF_FAME_DASHBOARD = `${okrConversation}/recognition/mywalloffamedashboard`;
+export const GET_CONVERSATION_TASK_REPLY = `${okrConversation}/conversation/ConversationTaskReply`;
 
 //Checkins
 export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;
