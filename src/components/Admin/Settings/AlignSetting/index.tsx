@@ -343,6 +343,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			teamId: organisationDetails.teamId,
 			cycleId: organisationDetails.cycleId,
 			gracePeriod: organisationDetails.gracePeriod,
+			planningPeriod: organisationDetails.planningPeriod,
 			cycleStartDate: organisationDetails.cycleStartDate,
 			emailPlanningPeriod: organisationDetails.emailPlanningPeriod,
 			emailExecutionPeriod: organisationDetails.emailExecutionPeriod,

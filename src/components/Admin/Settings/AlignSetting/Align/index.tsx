@@ -154,8 +154,73 @@ export const Align: React.FC<any> = (props: any) => {
 										<TextField /> */}
 								<DatePickerField {...props} selectedDate={selectedDate} label={t('okrStartFrom')} disabled={true} />
 							</Box>
+							<Box className='settings-fields-col'>
+								<TextField
+									id='industryType'
+									className=''
+									fullWidth
+									label={
+										<Fragment>
+											<TeamsIcon />
+											{t('industryLabel')}
+										</Fragment>
+									}
+									placeholder={t('industryLabelPlaceholdar')}
+									value={organisationDetails.industryType}
+									name='industryType'
+									InputLabelProps={{
+										shrink: true,
+									}}
+									type='string'
+									onChange={(e) => {
+										handleOrganisationIndustryChange(e);
+									}}
+								/>
+							</Box>
 						</Box>
 						<Box className='settings-fields'>
+							<Box className='settings-fields-col'>
+								<TextField
+									id='planningPeriod'
+									className=''
+									fullWidth
+									label={
+										<Fragment>
+											<TimerIcon />
+											{t('planningPeriodLockDate')}
+										</Fragment>
+									}
+									placeholder={t('planningPeriodPlaceholdar')}
+									value={organisationDetails.planningPeriod}
+									name='planningPeriod'
+									InputLabelProps={{
+										shrink: true,
+									}}
+									type='number'
+									InputProps={{
+										endAdornment: (
+											<InputAdornment position='end'>
+												{
+													<>
+														{t('daysLabel')}
+														{/* <span className='days-short-text'>{t('max90Days')}</span> */}
+													</>
+												}
+											</InputAdornment>
+										),
+									}}
+									onChange={(e) => {
+										let value = parseInt(e.target.value) || 0;
+										value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e); //
+									}}
+									onBlur={(e) => {
+										handleOrganisationFieldsBlur(e);
+									}}
+								/>
+								<Typography variant='h6' className='grace-period-notes'>
+									{t('planningPeriodNotes')}
+								</Typography>
+							</Box>
 							<Box className='settings-fields-col'>
 								<TextField
 									id='gracePeriod'
@@ -180,7 +245,7 @@ export const Align: React.FC<any> = (props: any) => {
 												{
 													<>
 														{t('daysLabel')}
-														<span className='days-short-text'>{t('max90Days')}</span>
+														{/* <span className='days-short-text'>{t('max90Days')}</span> */}
 													</>
 												}
 											</InputAdornment>
@@ -197,29 +262,6 @@ export const Align: React.FC<any> = (props: any) => {
 								<Typography variant='h6' className='grace-period-notes'>
 									{t('gracePeriodNotes')}
 								</Typography>
-							</Box>
-							<Box className='settings-fields-col'>
-								<TextField
-									id='industryType'
-									className=''
-									fullWidth
-									label={
-										<Fragment>
-											<TeamsIcon />
-											{t('industryLabel')}
-										</Fragment>
-									}
-									placeholder={t('industryLabelPlaceholdar')}
-									value={organisationDetails.industryType}
-									name='industryType'
-									InputLabelProps={{
-										shrink: true,
-									}}
-									type='string'
-									onChange={(e) => {
-										handleOrganisationIndustryChange(e);
-									}}
-								/>
 							</Box>
 						</Box>
 					</Box>
@@ -314,7 +356,7 @@ export const Align: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='committed-okr-des-box'>
-								<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+								<Typography variant='h6'>{t('planningPeriodEmailNotificationNote')}</Typography>
 							</Box>
 						</Box>
 						<Box className='setting-blue-box committed-okr-box'>
@@ -396,7 +438,7 @@ export const Align: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='committed-okr-des-box'>
-								<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+								<Typography variant='h6'>{t('executionPeriodEmailNotificationNote')}</Typography>
 							</Box>
 						</Box>
 						<Box className='setting-blue-box committed-okr-box'>
@@ -495,6 +537,9 @@ export const Align: React.FC<any> = (props: any) => {
 									}
 									label={t('Send daily emails before cycle ends')}
 								/>
+							</Box>
+							<Box className='committed-okr-des-box'>
+								<Typography variant='h6'>{t('cycleCompletionEmailNotificationNote')}</Typography>
 							</Box>
 						</Box>
 					</Box>
