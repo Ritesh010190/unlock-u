@@ -22,6 +22,7 @@ export const UpdateConversationAPI = (data) => putRequest(`${GET_CONVERSATION}`,
 export const addConversationAPI = (data) => postRequest(`${GET_CONVERSATION}`, data);
 export const updateConversationTaskReplyAPI = (data) => putRequest(`${GET_CONVERSATION_TASK_REPLY}`, data);
 export const addConversationTaskReplyAPI = (data) => postRequest(`${GET_CONVERSATION_TASK_REPLY}`, data);
+export const getConversationTaskReplyAPI = (data) => getRequest(`${GET_CONVERSATION_TASK_REPLY}?${data}`, data);
 export const likeConversationAPI = (data) => postRequest(`${LIKE_CONVERSATION}`, data);
 export const getMywalloffamedashboardAPI = (data) => getRequest(`${WALL_OF_FAME_DASHBOARD}`);
 export const getConversationReplyAPI = (data) => getRequest(`${GET_CONVERSATION_REPLY}?${data}`, data);

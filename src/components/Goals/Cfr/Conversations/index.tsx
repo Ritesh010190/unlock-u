@@ -390,7 +390,7 @@ export const Conversations: React.FC<any> = (props) => {
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: !conversation.isLiked,
 			ModuleDetailsId: conversation.conversationId,
-			ModuleId: 1,
+			ModuleId: type === 4 ? 5 : 1,
 		};
 		let response = await props.likeConversation(payload);
 		if (response.data.status === Enums.STATUS_SUCCESS) {

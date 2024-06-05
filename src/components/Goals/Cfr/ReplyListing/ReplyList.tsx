@@ -28,7 +28,7 @@ import LikeImg from '../../../../images/Like.svg';
 import { ReadMore } from '../ReadMore';
 import { KebabIcon } from '../../../../config/svg/CommonSvg';
 import { Enums } from '../../../../config/enums';
-import { deleteConversation, likeConversation } from '../../../../action/cfr';
+import { deleteConversation, getConversationTaskReply, likeConversation } from '../../../../action/cfr';
 import { ReplyArrow } from '../../../../config/svg/ArrowSvg';
 
 export const ReplyList = (props: any) => {
@@ -103,9 +103,17 @@ export const ReplyList = (props: any) => {
 	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false, isCounterAdd = true) => {
 		setEditEditId(0);
 		setApiLoading(true);
-		const response: any = await dispatch(
-			getConversationReplyList(`conversationId=${conversationId}&pageIndex=${pageIndex}&pageSize=${pageSize}`)
-		);
+
+		let response: any = {};
+		if (replyType === 5) {
+			response = await dispatch(
+				getConversationTaskReply(`conversationId=${conversationId}&pageIndex=${pageIndex}&pageSize=${pageSize}`)
+			);
+		} else {
+			response = await dispatch(
+				getConversationReplyList(`conversationId=${conversationId}&pageIndex=${pageIndex}&pageSize=${pageSize}`)
+			);
+		}
 		if (Boolean(response) && response.data.status === 200) {
 			setPagingInfo(response.data.pagingInfo ? response.data.pagingInfo : pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
@@ -192,7 +200,7 @@ export const ReplyList = (props: any) => {
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: !conversation.isLiked,
 			ModuleDetailsId: conversation.conversationId,
-			ModuleId: 1,
+			ModuleId: replyType === 5 ? 7 : 1,
 		};
 		let response: any = await dispatch(likeConversation(payload));
 		if (response.data.status === Enums.STATUS_SUCCESS) {

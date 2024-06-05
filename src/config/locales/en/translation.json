@@ -2109,7 +2109,7 @@
 	"userApproval":"Are you sure you want to submit goals for manager approval?",
 	"downloadLink":"Download Link",
 	"extendEndDate":"Extend End Date",
-	"extendEndDateInfoText":"End date will be auto extended",
+	"extendEndDateInfoText":"End date will be auto extended by {{extendDays}} days",
 	"responseLog":"Response log",
 	"reconsiderLabel":"Reconsider",
 	"approveLabel":"Approve",

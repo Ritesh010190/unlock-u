@@ -253,11 +253,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 				feedbackTimeframeId: Enums.ZERO,
 				feedbackId: 0,
 				extendTimeframeStartDate: feedbackFormDetails.timeframeStartDate?._d
-				? formatFeedbackDate(feedbackFormDetails.timeframeStartDate?._d)
-				: '',
+					? formatFeedbackDate(feedbackFormDetails.timeframeStartDate?._d)
+					: '',
 				extendTimeframeEndDate: feedbackFormDetails.timeframeEndDate?._d
-				? formatFeedbackDate(feedbackFormDetails.timeframeEndDate?._d)
-				: '',
+					? formatFeedbackDate(feedbackFormDetails.timeframeEndDate?._d)
+					: '',
 				feedbackReasonId: reasonType?.feedbackReasonId,
 				createdBy: userDetail.employeeId,
 			});
@@ -539,8 +539,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																	endDateValue = moment(
 																		endDateValue.setDate(
 																			endDateValue.getDate() +
-																				openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
-																					.autoExtensionsDays
+																				(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
+																					.autoExtensionsDays - 1)
 																		)
 																	);
 																}
@@ -554,7 +554,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 														/>
 														<HeaderTooltip
 															infoTooltipClass='extend-feedback-info-tooltip'
-															tooltipText={t('extendEndDateInfoText')}
+															tooltipText={t('extendEndDateInfoText', {
+																extendDays:
+																	openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
+																		.autoExtensionsDays || 0,
+															})}
 															tooltipPlacement='top'
 														/>
 													</Box>
