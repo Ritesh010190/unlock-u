@@ -297,7 +297,7 @@
 }
 .align-setting-card {
 	.so-setting-head {
-		padding-bottom: 30px;
+		padding-bottom: 20px;
 	}
 	.grace-period-notes {
 		padding-top: 5px;
@@ -337,6 +337,14 @@
 			width: calc(75% - 5px);
 			.setting-blue-box {
 				width: 33.33%;
+				&.cycle-completion-box {
+					.committed-okr-des-box {
+						margin-top: 0;
+						&.align-cycle-completion {
+							margin-top: 20px;
+						}
+					}
+				}
 			}
 		}
 		.other-settings-area {
@@ -403,6 +411,13 @@
 								}
 							}
 						}
+					}
+				}
+				&.settings-fields-col3 {
+					width: 100%;
+					.settings-fields-col {
+						width: calc(33.333% - 10px);
+						max-width: calc(33.333% - 10px);
 					}
 				}
 			}
