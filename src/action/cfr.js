@@ -12,6 +12,7 @@ import {
 	getMywalloffamedashboardAPI,
 	addConversationTaskReplyAPI,
 	updateConversationTaskReplyAPI,
+	getConversationTaskReplyAPI,
 } from '../services/cfrService';
 
 const fetchNotesPending = () => ({
@@ -122,6 +123,11 @@ export const UpdateConversation = (data) => {
 export const updateConversationTaskReply = (data) => {
 	return () => {
 		return updateConversationTaskReplyAPI(data);
+	};
+};
+export const getConversationTaskReply = (data) => {
+	return () => {
+		return getConversationTaskReplyAPI(data);
 	};
 };
 export const resetConversation = (error) => ({
