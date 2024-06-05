@@ -27,6 +27,7 @@ import {
 	getFeedbackDetailsAPI,
 	getOkrProgressStatusAndPerformanceAPI,
 	getDashboardAssessmentDataApi,
+	getPerformanceGoalDashboardWidgetAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -497,8 +498,8 @@ export const getChatBot = (data) => {
 export const getHistoryChatBot = (data) => {
 	return () => {
 		return getChatHistoryApi(data);
-	}
-}
+	};
+};
 
 /**
  * User Performance Snapshot Actions
@@ -526,3 +527,9 @@ export const hidePerformanceCycle = (payload) => ({
 	type: actionTypes.HIDE_PERFORMANCE_CYCLE,
 	payload,
 });
+
+export const getPerformanceGoalDashboardWidget = (data) => {
+	return () => {
+		return getPerformanceGoalDashboardWidgetAPI(data);
+	};
+};

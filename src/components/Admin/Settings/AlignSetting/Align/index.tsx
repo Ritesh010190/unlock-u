@@ -113,7 +113,7 @@ export const Align: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='so-setting-card-row'>
 					<Box className='so-setting-card-col'>
-						<Box className='settings-fields'>
+						<Box className='settings-fields settings-fields-col3'>
 							<Box className='settings-fields-col'>
 								<FormLabel id='set-a-duration' component='legend' className='disable-label'>
 									<CalendarIcon />
@@ -441,7 +441,7 @@ export const Align: React.FC<any> = (props: any) => {
 								<Typography variant='h6'>{t('executionPeriodEmailNotificationNote')}</Typography>
 							</Box>
 						</Box>
-						<Box className='setting-blue-box committed-okr-box'>
+						<Box className='setting-blue-box committed-okr-box cycle-completion-box'>
 							<Box className='setting-blue-box-head'>
 								<Box className='head-left'>
 									{/* <EmailTriggerIcon /> */}
