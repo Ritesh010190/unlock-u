@@ -236,6 +236,18 @@ const Home: React.FC<any> = (props: any) => {
 			}
 			dispatch(updateRoute(RECOGNIZE));
 			props.switchUser(e, 'user', RECOGNIZE);
+		} else if (route === 'myGoals') {
+			removeLocalStorageItem('backUrl');
+			dispatch(currentDashboardTabForSO(false));
+			dispatch(currentDashboardTab(6));
+			dispatch(updateRoute(HOME));
+			props.switchUser(e, 'user', HOME);
+		} else if (route === 'directReportsGoals') {
+			removeLocalStorageItem('backUrl');
+			dispatch(currentDashboardTabForSO(false));
+			dispatch(currentDashboardTab(7));
+			dispatch(updateRoute(HOME));
+			props.switchUser(e, 'user', HOME);
 		}
 	};
 
@@ -409,7 +421,7 @@ const Home: React.FC<any> = (props: any) => {
 					<>
 						<Box className='goals-dashboard-area'>
 							<Box className='goal-dashboard-top'>
-								<DashboardMyGoals performanceGoalsData={performanceGoalsData} />
+								<DashboardMyGoals performanceGoalsData={performanceGoalsData} handleCardClick={handleCardClick} />
 								<DashboardPillerBox
 									icon={<FeedbackColorIcon />}
 									mainHead={feebackData?.totalFeedbackReceive > 1 ? t('Feedbacks Received') : t('Feedbacks Received')}

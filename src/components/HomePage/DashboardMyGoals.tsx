@@ -7,12 +7,17 @@ import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 import { Enums } from '../../config/enums';
 
 export const DashboardMyGoals: React.FC<any> = (props: any) => {
-	const { performanceGoalsData } = props;
+	const { performanceGoalsData, handleCardClick } = props;
 	const { t } = useTranslation();
 	return (
 		<>
 			{performanceGoalsData?.myGoalsView?.isMyGoalViewVisible && (
-				<Box className='goals-widget-box box-rectangle-info'>
+				<Box
+					className='goals-widget-box box-rectangle-info'
+					onClick={(e) => {
+						handleCardClick(e, 'myGoals');
+					}}
+				>
 					<Box className='box-head'>
 						{performanceGoalsData?.myGoalsView?.totalCategoryCount && (
 							<Box className='box-head-title cat-title'>
@@ -74,7 +79,12 @@ export const DashboardMyGoals: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{performanceGoalsData?.reportingManagerView?.isReportingManagerView && (
-				<Box className='goals-widget-box box-rectangle-info'>
+				<Box
+					className='goals-widget-box box-rectangle-info'
+					onClick={(e) => {
+						handleCardClick(e, 'directReportsGoals');
+					}}
+				>
 					<Box className='box-head'>
 						<Box className='box-head-title cat-title'>
 							<DirectReportColorIcon />
