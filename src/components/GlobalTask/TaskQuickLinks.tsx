@@ -344,7 +344,7 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					setFormDetails={setFormDetails}
 				/>
 			</Box>
-			<Box className='okr-field-actions'>
+			<Box className='links-col task-conversation-action'>
 				<Conversation
 					selectTab={'conversation'}
 					handleCfrOpen={handleCfrOpen}
