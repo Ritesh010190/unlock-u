@@ -420,7 +420,17 @@ const Home: React.FC<any> = (props: any) => {
 				{!checkSupportPermission(supportModuleAlignOkr) ? (
 					<>
 						<Box className='goals-dashboard-area'>
-							<Box className='goal-dashboard-top'>
+							<Box
+								className={`goal-dashboard-top ${
+									performanceGoalsData?.myGoalsView?.isMyGoalViewVisible &&
+									performanceGoalsData?.reportingManagerView?.isReportingManagerView
+										? 'goal-dashboard-top-col5'
+										: performanceGoalsData?.myGoalsView?.isMyGoalViewVisible ||
+										  performanceGoalsData?.reportingManagerView?.isReportingManagerView
+										? 'goal-dashboard-top-col4'
+										: 'goal-dashboard-top-col3'
+								}`}
+							>
 								<DashboardMyGoals performanceGoalsData={performanceGoalsData} handleCardClick={handleCardClick} />
 								<DashboardPillerBox
 									icon={<FeedbackColorIcon />}

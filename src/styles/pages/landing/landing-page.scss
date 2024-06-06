@@ -1242,9 +1242,19 @@
 	.goal-dashboard-top {
 		display: -ms-grid;
 		display: grid;
-		-ms-grid-columns: repeat(auto-fill, minmax(200, 1fr));
-		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 		grid-gap: 10px;
+		&.goal-dashboard-top-col3 {
+			-ms-grid-columns: repeat(3, 1fr);
+			grid-template-columns: repeat(3, 1fr);
+		}
+		&.goal-dashboard-top-col4 {
+			-ms-grid-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(4, 1fr);
+		}
+		&.goal-dashboard-top-col5 {
+			-ms-grid-columns: repeat(5, 1fr);
+			grid-template-columns: repeat(5, 1fr);
+		}
 	}
 	.box-rectangle-info {
 		padding: 15px;
