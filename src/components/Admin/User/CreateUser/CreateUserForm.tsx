@@ -977,6 +977,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 												<Fragment>
 													<JobLevelIcon />
 													{t('performReviewRole')}
+													<i style={{ color: 'red' }}> *</i>
 												</Fragment>
 											}
 											onChange={(e) => {

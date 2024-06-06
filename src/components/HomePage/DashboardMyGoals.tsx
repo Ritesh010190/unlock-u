@@ -41,7 +41,7 @@ export const DashboardMyGoals: React.FC<any> = (props: any) => {
 										placement='top'
 										arrow
 										classes={{ popper: 'tooltip-alert' }}
-										title={performanceGoalsData?.myGoalsView?.alterMessage}
+										title={performanceGoalsData?.myGoalsView?.alertMessage}
 									>
 										<span>
 											<AlertInfoIcon />

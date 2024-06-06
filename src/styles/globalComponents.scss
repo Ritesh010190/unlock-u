@@ -1963,6 +1963,27 @@ body {
 				}
 			}
 		}
+		&.task-conversation-action {
+			.conversation-btn-wrap {
+				@include flex;
+			}
+			button {
+				padding: 0;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+				&:hover {
+					background: transparent;
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+			}
+		}
 	}
 	.selected-item {
 		position: relative;
