@@ -156,9 +156,9 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 			topPos = topPos ? topPos - 100 : 0;
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth' });
-				if (scrollId === 'top-section') {
+				//if (scrollId === 'top-section') {
 					window.scroll({ top: topPos, behavior: 'smooth' });
-				}
+				//}
 			}
 		}
 	};

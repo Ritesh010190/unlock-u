@@ -200,6 +200,7 @@ export const ViewFeedback = (props: any) => {
 						)}
 						{feedbackDetails?.feedbackStatusId === 2 && (
 							<OKRButton
+							wrapClassName='extend-btn-disabled'
 								className='btn-link-type1 font-weight-bold'
 								icon={<ExtendTimeframeIcon />}
 								text={
@@ -209,6 +210,8 @@ export const ViewFeedback = (props: any) => {
 									handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
 								}}
 								disabled={!feedbackDetails?.isExtensionsAllowed}
+                                title={!feedbackDetails?.isExtensionsAllowed ? t('maxExtention') : ''}
+								buttonType={!feedbackDetails?.isExtensionsAllowed ? 'disableButtonTooltip' : ''}
 							/>
 						)}
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (

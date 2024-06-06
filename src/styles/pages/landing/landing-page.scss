@@ -1237,3 +1237,66 @@
 		line-height: $line-height3;
 	}
 }
+/* User goals dashboard */
+.goals-dashboard-area {
+	.goal-dashboard-top {
+		display: -ms-grid;
+		display: grid;
+		-ms-grid-columns: repeat(auto-fill, minmax(200, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		grid-gap: 10px;
+	}
+	.box-rectangle-info {
+		padding: 15px;
+		margin: 0 0 10px 0;
+		.box-head {
+			h2 {
+				font-size: $font-size-tile-head;
+				line-height: $line-height1;
+			}
+		}
+		&.checkin-widget,
+		&.goals-widget-box {
+			background: $color-white;
+		}
+		&.goals-widget-box {
+			.box-head {
+				@include flex;
+				@include flex-direction(unset);
+				.cat-title {
+					margin-right: 30px;
+				}
+			}
+		}
+		&.checkin-widget {
+			.box-content {
+				ul {
+					li {
+						width: 100%;
+					}
+				}
+			}
+		}
+		.performance-goals-details {
+			margin-bottom: 4px;
+			@include flex;
+			@include justify-content(space-between);
+			@include align-items(center);
+			.performance-goals-status {
+				@include flex;
+				@include align-items(center);
+				svg {
+					margin-right: 5px;
+					width: 14px;
+					height: 14px;
+				}
+			}
+		}
+	}
+	.dashboard-task-widget {
+		.task-widget-list {
+			max-height: 420px;
+			min-height: 200px;
+		}
+	}
+}

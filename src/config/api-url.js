@@ -299,6 +299,7 @@ export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/Upload
 export const MULTI_UPLOAD_CONVERSATION_FILES = `${UserManagement}/User/upload`;
 export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
 export const WALL_OF_FAME_DASHBOARD = `${okrConversation}/recognition/mywalloffamedashboard`;
+export const GET_CONVERSATION_TASK_REPLY = `${okrConversation}/conversation/ConversationTaskReply`;
 
 //Checkins
 export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;
@@ -413,6 +414,7 @@ export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
 export const DASHBOARD_ASSESSMENT_DATA = `${UserManagement}/PerformanceCycle/PerformanceDashboardWidget`;
 export const DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/LandingFeedbackRequest1On1Count`;
+export const PERFORMANCE_GOAL_DASHBOARD_WIDGET = `${UserManagement}/PerformanceGoalCycle/PerformanceGoalDashboardWidget`;
 
 //Recognize
 export const GET_ALL_RECOGNIZATION = `${okrConversation}/recognition/OrgRecognition`;

@@ -135,11 +135,11 @@ body.admin-body-class {
 				text-align: center;
 				@include animation(fade-in 1.8s);
 				svg {
-					margin-bottom: 1em;
-					margin-left: 1em;
+					margin-bottom: 15px;
+					margin-left: 15px;
 				}
 				p {
-					padding-bottom: 2em;
+					padding-bottom: 30px;
 					margin: 0;
 				}
 			}
@@ -183,6 +183,21 @@ body.admin-body-class {
 		// 		}
 		// 	}
 		// }
+		&.goal-cycle-dialog{
+			.MuiDialog-paper {
+				.MuiDialogContent-root {
+					p {
+						padding-bottom: 0;
+						margin: 0;
+					}
+					span{
+						color: $color-primary1;
+						cursor: pointer;
+						padding-bottom: 30px;
+					}
+				}
+			}
+		}
 	}
 }
 
