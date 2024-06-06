@@ -2144,6 +2144,7 @@
 	"cycleCompletionEmailNotificationNote":"Mention all the days from end of the cycle when you want users to be notified about nearing cycle closure.",
 	"planningPeriodLockDate":"Planning Period lock date",
 	"planningPeriodNotes":"Mention number of days from start of the cycle until which the OKRs can be created or edited before cycle is locked.",
-	"planningPeriodPlaceholdar": "Planning Period"
+	"planningPeriodPlaceholdar": "Planning Period",
+	"maxExtention":"Max extensions allowed reached."
 
 }
