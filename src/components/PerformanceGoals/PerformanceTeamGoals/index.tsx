@@ -85,7 +85,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	}, [redirectedPerformanceGoalDetails, performanceGoalTeamDetails]);
 
 	useEffect(() => {
-		if (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) {
+		
 			let appliesFilter: any[] = [];
 			if (finalFilterCondition.length > 0) {
 				finalFilterCondition.forEach((item: any) => {
@@ -93,8 +93,8 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				});
 			}
 			getUserPerformanceGoalTeamDetails(appliesFilter, searchStringValue);
-		}
-	}, [performanceGoalCycle, finalFilterCondition, searchStringValue]);
+		
+	}, [finalFilterCondition, searchStringValue]);
 
 	const getUserPerformanceGoalTeamDetails = async (appliesFilter: any = [], searchString: any = '') => {
 		try {
