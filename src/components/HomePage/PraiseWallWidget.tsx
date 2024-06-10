@@ -40,6 +40,7 @@ import { TickIcon } from '../../config/svg/CommonSvgIcon';
 import { Enums } from '../../config/enums';
 import { showLoader } from '../../action/common';
 import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
+import noRecognitionPost from '../../images/no-recognition-post.svg';
 
 export const PraiseWallWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -210,381 +211,400 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='dashboard-praise-wall-widget white-box'>
-			<Box className='dashboard-widget-head'>
-				<Typography variant='h6'>{t('praiseWallLevel')}</Typography>
-				<OKRButton
-					className='btn-link-type1 '
-					text={`${t('allPostsLabel')} `}
-					handleClick={(e: any) => {
-						handleCardClick(e, 'recognize');
-					}}
-				/>
-			</Box>
-			<Box className='praise-wall-widget-content'>
-				{recognizeListData?.length > 0 &&
-					recognizeListData?.map((recognizeData: any) => {
-						return (
-							<Box className='recog-posts-list-area'>
-								<Box className='recog-post-list'>
-									<Box className='recog-user-info'>
-										<Box className='user-img'>
-											{recognizeData?.receiverDetails?.length === 1 ? (
-												recognizeData?.receiverDetails[0].receiverImagePath ? (
-													<Avatar src={recognizeData?.receiverDetails[0].receiverImagePath} />
-												) : (
-													<Avatar>
-														{getUserName({
-															fullName: recognizeData?.receiverDetails[0].receiverName,
-															firstName: null,
-															lastName: null,
-														})}
-													</Avatar>
-												)
-											) : (
-												<Avatar className='common-avatar' src={teamFilledIcon} />
-											)}
-										</Box>
-									</Box>
-									<Box className='recog-post-box'>
-										<Box className='recog-post-box-inner'>
-											<Box className='recog-post-head'>
-												<Box className='recog-post-head-left'>
-													<Box className='recog-post-head-left-top'>
-														<List className='recog-post-users' disablePadding>
-															{recognizeData.receiverDetails.map((recieverData: any, index: number) => (
-																<>
-																	{index < 1 && (
-																		<ListItem>
-																			{recieverData?.receiverName?.length > 20 ? (
-																				<Tooltip arrow title={recieverData?.receiverName} aria-label='Reciever Name'>
-																					<span>{recieverData?.receiverName.substring(0, 20)}...</span>
-																				</Tooltip>
-																			) : (
-																				recieverData?.receiverName
+			{recognizeListData?.length > 0 ? (
+				<>
+					<Box className='dashboard-widget-head'>
+						<Typography variant='h6'>{t('praiseWallLevel')}</Typography>
+						<OKRButton
+							className='btn-link-type1 '
+							text={`${t('allPostsLabel')} `}
+							handleClick={(e: any) => {
+								handleCardClick(e, 'recognize');
+							}}
+						/>
+					</Box>
+					<Box className='praise-wall-widget-content'>
+						{recognizeListData?.length > 0 &&
+							recognizeListData?.slice(0, 4)?.map((recognizeData: any) => {
+								return (
+									<Box className='recog-posts-list-area'>
+										<Box className='recog-post-list'>
+											<Box className='recog-user-info'>
+												<Box className='user-img'>
+													{recognizeData?.receiverDetails?.length === 1 ? (
+														recognizeData?.receiverDetails[0].receiverImagePath ? (
+															<Avatar src={recognizeData?.receiverDetails[0].receiverImagePath} />
+														) : (
+															<Avatar>
+																{getUserName({
+																	fullName: recognizeData?.receiverDetails[0].receiverName,
+																	firstName: null,
+																	lastName: null,
+																})}
+															</Avatar>
+														)
+													) : (
+														<Avatar className='common-avatar' src={teamFilledIcon} />
+													)}
+												</Box>
+											</Box>
+											<Box className='recog-post-box'>
+												<Box className='recog-post-box-inner'>
+													<Box className='recog-post-head'>
+														<Box className='recog-post-head-left'>
+															<Box className='recog-post-head-left-top'>
+																<List className='recog-post-users' disablePadding>
+																	{recognizeData.receiverDetails.map((recieverData: any, index: number) => (
+																		<>
+																			{index < 1 && (
+																				<ListItem>
+																					{recieverData?.receiverName?.length > 20 ? (
+																						<Tooltip
+																							arrow
+																							title={recieverData?.receiverName}
+																							aria-label='Reciever Name'
+																						>
+																							<span>{recieverData?.receiverName.substring(0, 20)}...</span>
+																						</Tooltip>
+																					) : (
+																						recieverData?.receiverName
+																					)}
+																				</ListItem>
 																			)}
-																		</ListItem>
-																	)}
-																	{recognizeData.receiverDetails.length > 1 && ''}
-																</>
-															))}
-														</List>
-														{recognizeData.receiverDetails.length > 1 && (
-															<Box
-																className='others-lists'
-																aria-owns={openOthersList ? 'mouse-over-popover' : undefined}
-																aria-haspopup='true'
-																onMouseOver={(e: any) => {
-																	handleOthersListOpen(e, recognizeData);
-																}}
-																onMouseLeave={handleOthersListClose}
-															>
-																<Typography>
-																	{'+ '}
-																	{recognizeData.receiverDetails.length - 1} others
-																</Typography>
-																{openOthersList && recognizeData.recognitionId === headLineListId && (
-																	<Box>
-																		<PopperMenu
-																			{...props}
-																			children={
-																				<>
-																					<Typography variant='h6' className='font-weight-normal'>
-																						{t('recognizedTo')}:
-																					</Typography>
-																					{recognizeData.receiverDetails.map((headList: any, index: number) => {
-																						return (
-																							index >= 1 && (
-																								<ListItem>
-																									<Chip
-																										className={`${
-																											headList.searchType === 2 ? 'user-team-chip' : 'user-chip'
-																										}`}
-																										style={{
-																											backgroundColor: getRandomBackgroundColor(
-																												headList?.backGroundColorCode
-																											),
-																											color: getRandomColor(headList?.colorCode),
-																										}}
-																										avatar={
-																											headList?.receiverImagePath ? (
-																												<Avatar
-																													className='avatar-default'
-																													alt={headList?.receiverName}
-																													src={headList?.receiverImagePath}
-																												/>
-																											) : (
-																												<Avatar
-																													style={{
-																														backgroundColor: getRandomBackgroundColor(
-																															headList?.backGroundColorCode
-																														),
-																														color: getRandomColor(headList?.colorCode),
-																													}}
-																													src={headList?.receiverImagePath}
-																												>
-																													{getUserName({
-																														firstName: '',
-																														lastName: '',
-																														fullName: headList?.receiverName,
-																													})}
-																												</Avatar>
-																											)
-																										}
-																										label={headList?.receiverName}
-																									/>
-																								</ListItem>
-																							)
-																						);
-																					})}
-																				</>
-																			}
-																			popperClassName={'others-lists-popup'}
-																			anchorEl={anchorEl}
-																			handleClose={handleOthersListClose}
-																			open={openOthersList}
-																			popperPlacement={'bottom-start'}
-																		/>
+																			{recognizeData.receiverDetails.length > 1 && ''}
+																		</>
+																	))}
+																</List>
+																{recognizeData.receiverDetails.length > 1 && (
+																	<Box
+																		className='others-lists'
+																		aria-owns={openOthersList ? 'mouse-over-popover' : undefined}
+																		aria-haspopup='true'
+																		onMouseOver={(e: any) => {
+																			handleOthersListOpen(e, recognizeData);
+																		}}
+																		onMouseLeave={handleOthersListClose}
+																	>
+																		<Typography>
+																			{'+ '}
+																			{recognizeData.receiverDetails.length - 1} others
+																		</Typography>
+																		{openOthersList && recognizeData.recognitionId === headLineListId && (
+																			<Box>
+																				<PopperMenu
+																					{...props}
+																					children={
+																						<>
+																							<Typography variant='h6' className='font-weight-normal'>
+																								{t('recognizedTo')}:
+																							</Typography>
+																							{recognizeData.receiverDetails.map((headList: any, index: number) => {
+																								return (
+																									index >= 1 && (
+																										<ListItem>
+																											<Chip
+																												className={`${
+																													headList.searchType === 2 ? 'user-team-chip' : 'user-chip'
+																												}`}
+																												style={{
+																													backgroundColor: getRandomBackgroundColor(
+																														headList?.backGroundColorCode
+																													),
+																													color: getRandomColor(headList?.colorCode),
+																												}}
+																												avatar={
+																													headList?.receiverImagePath ? (
+																														<Avatar
+																															className='avatar-default'
+																															alt={headList?.receiverName}
+																															src={headList?.receiverImagePath}
+																														/>
+																													) : (
+																														<Avatar
+																															style={{
+																																backgroundColor: getRandomBackgroundColor(
+																																	headList?.backGroundColorCode
+																																),
+																																color: getRandomColor(headList?.colorCode),
+																															}}
+																															src={headList?.receiverImagePath}
+																														>
+																															{getUserName({
+																																firstName: '',
+																																lastName: '',
+																																fullName: headList?.receiverName,
+																															})}
+																														</Avatar>
+																													)
+																												}
+																												label={headList?.receiverName}
+																											/>
+																										</ListItem>
+																									)
+																								);
+																							})}
+																						</>
+																					}
+																					popperClassName={'others-lists-popup'}
+																					anchorEl={anchorEl}
+																					handleClose={handleOthersListClose}
+																					open={openOthersList}
+																					popperPlacement={'bottom-start'}
+																				/>
+																			</Box>
+																		)}
 																	</Box>
 																)}
+															</Box>
+															<Box className='recog-post-head-left-bottom'>
+																<Typography variant='h6' className='font-weight-normal'>
+																	{t('recognizedBy')}: &nbsp; {recognizeData.senderFullName}
+																</Typography>
+																<Typography variant='h6' className='font-weight-normal'>
+																	{recognizeData.updatedOn
+																		? getTime(recognizeData.updatedOn)
+																		: getTime(recognizeData.createdOn)}{' '}
+																</Typography>
+															</Box>
+														</Box>
+													</Box>
+													<Box className='recog-post-content long-text'>
+														{recognizeData.attachmentImagePath && (
+															<Box className='recognize-badge-box'>
+																<Box className='recognize-badge-icon'>
+																	<Badge
+																		anchorOrigin={{
+																			vertical: 'bottom',
+																			horizontal: 'right',
+																		}}
+																		className={'badge-anchor-bottom'}
+																	>
+																		<img src={recognizeData.attachmentImagePath} alt={recognizeData.AttachmentName} />
+																	</Badge>
+																</Box>
+																<Typography variant='h6'>{recognizeData.attachmentName}</Typography>{' '}
 															</Box>
 														)}
-													</Box>
-													<Box className='recog-post-head-left-bottom'>
-														<Typography variant='h6' className='font-weight-normal'>
-															{t('recognizedBy')}: &nbsp; {recognizeData.senderFullName}
-														</Typography>
-														<Typography variant='h6' className='font-weight-normal'>
-															{recognizeData.updatedOn
-																? getTime(recognizeData.updatedOn)
-																: getTime(recognizeData.createdOn)}{' '}
-														</Typography>
-													</Box>
-												</Box>
-											</Box>
-											<Box className='recog-post-content long-text'>
-												{recognizeData.attachmentImagePath && (
-													<Box className='recognize-badge-box'>
-														<Box className='recognize-badge-icon'>
-															<Badge
-																anchorOrigin={{
-																	vertical: 'bottom',
-																	horizontal: 'right',
-																}}
-																className={'badge-anchor-bottom'}
-															>
-																<img src={recognizeData.attachmentImagePath} alt={recognizeData.AttachmentName} />
-															</Badge>
+														<Box className='praised-content'>
+															<Typography
+																variant='h5'
+																className='font-weight-normal'
+																dangerouslySetInnerHTML={{ __html: recognizeData.message }}
+															></Typography>
 														</Box>
-														<Typography variant='h6'>{recognizeData.attachmentName}</Typography>{' '}
 													</Box>
-												)}
-												<Box className='praised-content'>
-													<Typography
-														variant='h5'
-														className='font-weight-normal'
-														dangerouslySetInnerHTML={{ __html: recognizeData.message }}
-													></Typography>
+													<Box className='recog-post-footer'>
+														<Box className='recog-post-actions-left'>
+															{!recognizeData.isLiked ? (
+																<OKRButton
+																	className='like-btn'
+																	icon={<LikeIcon />}
+																	handleClick={() => {
+																		likeRecognizationList(recognizeData, true);
+																	}}
+																/>
+															) : (
+																<Box className='like-filled-btn'>
+																	<OKRButton
+																		className={`like-btn ${
+																			likeAnimation === recognizeData.recognitionId ? 'btn-anim' : ''
+																		}`}
+																		icon={
+																			<>
+																				{likeAnimation === recognizeData.recognitionId && (
+																					<AnimatedIcon
+																						className='like-animation-img'
+																						width='60'
+																						type='image/svg+xml'
+																						alt='No user'
+																						imagePath={LikeImg}
+																					/>
+																				)}
+																				<LikeFilledIcon />
+																			</>
+																		}
+																		handleClick={() => {
+																			likeRecognizationList(recognizeData, false);
+																			setLikeAnimation(0);
+																		}}
+																	/>
+																</Box>
+															)}
+
+															<OKRButton
+																className='comment-btn'
+																icon={<CommentIcon />}
+																text={t('commentLabel')}
+																handleClick={(e: any) => {
+																	getComments(recognizeData);
+																}}
+															/>
+														</Box>
+														<Box className='recog-post-actions-right'>
+															<List disablePadding>
+																<ListItem>
+																	<Box
+																		aria-owns={open ? 'mouse-over-popover' : undefined}
+																		aria-haspopup='true'
+																		onMouseEnter={(e: any) => {
+																			recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
+																		}}
+																		onMouseLeave={handleClose}
+																	>
+																		<ListItemText
+																			primary={`${recognizeData.totalLikeCount} ${
+																				recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
+																			}`}
+																		/>
+																		{open && recognizeData.recognitionId === likedId && (
+																			<Box>
+																				<PopperMenu
+																					{...props}
+																					children={
+																						<>
+																							{likeData.length > 0 &&
+																								likeData.map((likeList: any) => {
+																									return (
+																										<ListItem>
+																											<Box className='user-info'>
+																												<Box className='user-img'>
+																													{likeList?.imagePath ? (
+																														<Avatar src={likeList?.imagePath} />
+																													) : (
+																														<Avatar>
+																															{getUserName({
+																																fullName: '',
+																																firstName: likeList?.firstName,
+																																lastName: likeList?.lastName,
+																															})}
+																														</Avatar>
+																													)}
+																												</Box>
+																												<Box className='user-info-details'>
+																													{likeList.fullName.length > 30 ? (
+																														<Tooltip title={likeList.fullName} arrow>
+																															<Typography variant='subtitle2'>
+																																{likeList.fullName.substring(0, 30)}
+																																...
+																															</Typography>
+																														</Tooltip>
+																													) : (
+																														<Typography>{likeList.fullName}</Typography>
+																													)}
+
+																													{likeList.emailId.length > 28 ? (
+																														<Tooltip title={likeList.emailId} arrow>
+																															<Typography variant='subtitle2'>
+																																{likeList.emailId.substring(0, 28)}
+																																...
+																															</Typography>
+																														</Tooltip>
+																													) : (
+																														<Typography variant='subtitle2'>
+																															{likeList.emailId}
+																														</Typography>
+																													)}
+																												</Box>
+																											</Box>
+																										</ListItem>
+																									);
+																								})}
+																						</>
+																					}
+																					popperClassName={'recog-liked-by-dropdown'}
+																					anchorEl={anchorEl}
+																					handleClose={handleClose}
+																					popperPlacement={'bottom'}
+																					open={open}
+																				/>
+																			</Box>
+																		)}
+																	</Box>
+																</ListItem>
+
+																<ListItem>
+																	<OKRButton
+																		text={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`}
+																		handleClick={(e: any) => {
+																			handleCardClick(e, 'recognize', { recognitionId: recognizeData.recognitionId });
+																		}}
+																	/>
+																</ListItem>
+															</List>
+														</Box>
+													</Box>
 												</Box>
 											</Box>
-											<Box className='recog-post-footer'>
-												<Box className='recog-post-actions-left'>
-													{!recognizeData.isLiked ? (
-														<OKRButton
-															className='like-btn'
-															icon={<LikeIcon />}
-															handleClick={() => {
-																likeRecognizationList(recognizeData, true);
-															}}
+										</Box>
+										{commentRecognizationId === recognizeData.recognitionId && (
+											<Box className='recog-dashboard-comment'>
+												<Box className='recog-loggedin-user'>
+													{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+														<Avatar
+															className='avatar-default'
+															alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+															src={loggedInUserDetail.imagePath}
 														/>
 													) : (
-														<Box className='like-filled-btn'>
-															<OKRButton
-																className={`like-btn ${
-																	likeAnimation === recognizeData.recognitionId ? 'btn-anim' : ''
-																}`}
-																icon={
-																	<>
-																		{likeAnimation === recognizeData.recognitionId && (
-																			<AnimatedIcon
-																				className='like-animation-img'
-																				width='60'
-																				type='image/svg+xml'
-																				alt='No user'
-																				imagePath={LikeImg}
-																			/>
-																		)}
-																		<LikeFilledIcon />
-																	</>
-																}
-																handleClick={() => {
-																	likeRecognizationList(recognizeData, false);
-																	setLikeAnimation(0);
-																}}
-															/>
-														</Box>
+														<Avatar className='avatar-default'>
+															{getUserName({
+																firstName: loggedInUserDetail.firstName,
+																lastName: loggedInUserDetail.lastName,
+																fullName: loggedInUserDetail.fullname,
+															})}
+														</Avatar>
 													)}
-
-													<OKRButton
-														className='comment-btn'
-														icon={<CommentIcon />}
-														text={t('commentLabel')}
-														handleClick={(e: any) => {
-															getComments(recognizeData);
+												</Box>
+												<Box className='recog-comment-box'>
+													<TextField
+														className='recog-comment'
+														id='recog-comment'
+														placeholder='Write a Comment...'
+														fullWidth
+														InputLabelProps={{
+															shrink: true,
+														}}
+														value={postText}
+														onChange={(e: any) => {
+															setPostText(e.target.value);
 														}}
 													/>
-												</Box>
-												<Box className='recog-post-actions-right'>
-													<List disablePadding>
-														<ListItem>
-															<Box
-																aria-owns={open ? 'mouse-over-popover' : undefined}
-																aria-haspopup='true'
-																onMouseEnter={(e: any) => {
-																	recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
-																}}
-																onMouseLeave={handleClose}
-															>
-																<ListItemText
-																	primary={`${recognizeData.totalLikeCount} ${
-																		recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
-																	}`}
-																/>
-																{open && recognizeData.recognitionId === likedId && (
-																	<Box>
-																		<PopperMenu
-																			{...props}
-																			children={
-																				<>
-																					{likeData.length > 0 &&
-																						likeData.map((likeList: any) => {
-																							return (
-																								<ListItem>
-																									<Box className='user-info'>
-																										<Box className='user-img'>
-																											{likeList?.imagePath ? (
-																												<Avatar src={likeList?.imagePath} />
-																											) : (
-																												<Avatar>
-																													{getUserName({
-																														fullName: '',
-																														firstName: likeList?.firstName,
-																														lastName: likeList?.lastName,
-																													})}
-																												</Avatar>
-																											)}
-																										</Box>
-																										<Box className='user-info-details'>
-																											{likeList.fullName.length > 30 ? (
-																												<Tooltip title={likeList.fullName} arrow>
-																													<Typography variant='subtitle2'>
-																														{likeList.fullName.substring(0, 30)}
-																														...
-																													</Typography>
-																												</Tooltip>
-																											) : (
-																												<Typography>{likeList.fullName}</Typography>
-																											)}
-
-																											{likeList.emailId.length > 28 ? (
-																												<Tooltip title={likeList.emailId} arrow>
-																													<Typography variant='subtitle2'>
-																														{likeList.emailId.substring(0, 28)}
-																														...
-																													</Typography>
-																												</Tooltip>
-																											) : (
-																												<Typography variant='subtitle2'>{likeList.emailId}</Typography>
-																											)}
-																										</Box>
-																									</Box>
-																								</ListItem>
-																							);
-																						})}
-																				</>
-																			}
-																			popperClassName={'recog-liked-by-dropdown'}
-																			anchorEl={anchorEl}
-																			handleClose={handleClose}
-																			popperPlacement={'bottom'}
-																			open={open}
-																		/>
-																	</Box>
-																)}
-															</Box>
-														</ListItem>
-
-														<ListItem>
-															<OKRButton
-																text={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`}
-																handleClick={(e: any) => {
-																	handleCardClick(e, 'recognize', { recognitionId: recognizeData.recognitionId });
-																}}
-															/>
-														</ListItem>
-													</List>
+													<Box className='recog-comment-actions'>
+														<OKRButton
+															className='comment-cancel-btn'
+															icon={<CancelIcon />}
+															handleClick={(e: any) => {
+																setPostText('');
+																setCommentRecognizationId(0);
+															}}
+														/>
+														<OKRButton
+															className='comment-save-btn'
+															icon={<TickIcon />}
+															handleClick={(e: any) => {
+																saveComment(recognizeData);
+															}}
+															disabled={!postText || saveClicked ? true : false}
+														/>
+													</Box>
 												</Box>
 											</Box>
-										</Box>
+										)}
 									</Box>
-								</Box>
-								{commentRecognizationId === recognizeData.recognitionId && (
-									<Box className='recog-dashboard-comment'>
-										<Box className='recog-loggedin-user'>
-											{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-												<Avatar
-													className='avatar-default'
-													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-													src={loggedInUserDetail.imagePath}
-												/>
-											) : (
-												<Avatar className='avatar-default'>
-													{getUserName({
-														firstName: loggedInUserDetail.firstName,
-														lastName: loggedInUserDetail.lastName,
-														fullName: loggedInUserDetail.fullname,
-													})}
-												</Avatar>
-											)}
-										</Box>
-										<Box className='recog-comment-box'>
-											<TextField
-												className='recog-comment'
-												id='recog-comment'
-												placeholder='Write a Comment...'
-												fullWidth
-												InputLabelProps={{
-													shrink: true,
-												}}
-												value={postText}
-												onChange={(e: any) => {
-													setPostText(e.target.value);
-												}}
-											/>
-											<Box className='recog-comment-actions'>
-												<OKRButton
-													className='comment-cancel-btn'
-													icon={<CancelIcon />}
-													handleClick={(e: any) => {
-														setPostText('');
-														setCommentRecognizationId(0);
-													}}
-												/>
-												<OKRButton
-													className='comment-save-btn'
-													icon={<TickIcon />}
-													handleClick={(e: any) => {
-														saveComment(recognizeData);
-													}}
-													disabled={!postText || saveClicked ? true : false}
-												/>
-											</Box>
-										</Box>
-									</Box>
-								)}
-							</Box>
-						);
-					})}
-			</Box>
+								);
+							})}
+					</Box>
+				</>
+			) : (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<Typography variant='h2'>{t('noRecognizationYet')}</Typography>
+						<Typography>{t('noDataForSelfViewSubText')}</Typography>
+						<img width='331' alt={t('noRecognizationYet')} src={noRecognitionPost} />
+					</Box>
+				</Box>
+			)}
+
 			{modalOpen.open && (
 				<DialogComponent
 					module='information'

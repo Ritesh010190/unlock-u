@@ -672,7 +672,7 @@
 	@include flex;
 	@include align-items(center);
 	@include justify-content(space-between);
-	margin-bottom: 12px;
+	margin-bottom: 10px;
 	.btn-link-type1 {
 		svg {
 			width: 10px;
@@ -780,9 +780,9 @@
 		}
 	}
 	.task-widget-list {
-		max-height: 217px;
-		overflow-y: auto;
-		@include custom-scrollbar-small-width;
+		// max-height: 217px;
+		// overflow-y: auto;
+		// @include custom-scrollbar-small-width;
 		&.no-task {
 			@include flex;
 			@include align-items(center);
@@ -796,9 +796,9 @@
 		padding: 10px 0;
 		.no-task-img {
 			margin-top: 15px;
+			margin-bottom: 15px;
 		}
 		.MuiTypography-h4 {
-			margin-bottom: 5px;
 			text-transform: capitalize;
 		}
 	}
@@ -840,12 +840,19 @@
 		padding-left: 7px;
 		padding-right: 7px;
 	}
+	.welcome-content {
+		padding-top: 15px;
+		img {
+			margin-top: 20px;
+			margin-bottom: 30px;
+		}
+	}
 }
 .praise-wall-widget-content {
-	max-height: 420px;
-	overflow-y: auto;
-	@include custom-scrollbar-small-width;
-	min-height: 200px;
+	// max-height: 420px;
+	// overflow-y: auto;
+	// @include custom-scrollbar-small-width;
+	// min-height: 200px;
 	padding-left: 7px;
 	padding-right: 7px;
 	.recog-posts-list-area {
@@ -1303,10 +1310,10 @@
 			}
 		}
 	}
-	.dashboard-task-widget {
-		.task-widget-list {
-			max-height: 420px;
-			min-height: 200px;
-		}
-	}
+	// .dashboard-task-widget {
+	// 	.task-widget-list {
+	// 		max-height: 420px;
+	// 		min-height: 200px;
+	// 	}
+	// }
 }
