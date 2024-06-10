@@ -198,22 +198,26 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						{feedbackDetails?.feedbackStatusId === 2 && (
-							<OKRButton
-							wrapClassName='extend-btn-disabled'
-								className='btn-link-type1 font-weight-bold'
-								icon={<ExtendTimeframeIcon />}
-								text={
-									feedbackDetails?.feedbackCategoryResponse?.editEndDateType === 1 ? 'Edit End Date' : 'Extend End Date'
-								}
-								handleClick={(event: any) => {
-									handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
-								}}
-								disabled={!feedbackDetails?.isExtensionsAllowed}
-                                title={!feedbackDetails?.isExtensionsAllowed ? t('maxExtention') : ''}
-								buttonType={!feedbackDetails?.isExtensionsAllowed ? 'disableButtonTooltip' : ''}
-							/>
-						)}
+						{(feedbackDetails?.feedbackStatusId === 2 &&
+							(feedbackDetails?.feedbackCategoryResponse?.editEndDateType !== 1 &&
+								feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 1)) && (
+								<OKRButton
+									wrapClassName='extend-btn-disabled'
+									className='btn-link-type1 font-weight-bold'
+									icon={<ExtendTimeframeIcon />}
+									text={
+										feedbackDetails?.feedbackCategoryResponse?.editEndDateType === 1
+											? 'Edit End Date'
+											: 'Extend End Date'
+									}
+									handleClick={(event: any) => {
+										handleEditFeedback(event, { ...feedbackDetails, fromExtension: true }, feedbackFormType);
+									}}
+									disabled={!feedbackDetails?.isExtensionsAllowed}
+									title={!feedbackDetails?.isExtensionsAllowed ? t('maxExtention') : ''}
+									buttonType={!feedbackDetails?.isExtensionsAllowed ? 'disableButtonTooltip' : ''}
+								/>
+							)}
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
 							<>
 								{/* Changed this for Unsave popup */}
