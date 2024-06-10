@@ -58,6 +58,11 @@
 		.goals-count {
 			padding-left: 15px;
 		}
+		&.team-goal-card-mid-eql {
+			> .MuiBox-root {
+				flex: 1;
+			}
+		}
 	}
 	.team-goals-card-bottom {
 		padding: 20px 0 0;
