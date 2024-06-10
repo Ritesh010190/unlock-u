@@ -40,6 +40,13 @@ export const AlignGoalsSettingsTab: React.FC<any> = (props) => {
 					value={1}
 					{...a11yProps(1)}
 				/>
+				<Tab
+					icon={<GoalFormIcon />}
+					label={`${t('goalWorkflow')}`}
+					onClick={(e) => handleTabClick(e, 2)}
+					value={2}
+					{...a11yProps(2)}
+				/>
 			</Tabs>
 		</>
 	);

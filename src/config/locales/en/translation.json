@@ -1993,6 +1993,7 @@
 	"sendUpdateEmailsToNote":"Along with the nominee, initiator and reviewer, this will send all {{moduleName}} related email updates to selected participants",
 	"defaultOnlyLabel":"Default only",
 	"meetingsLabel":"Meetings",
+	"agendaMandatory":"Agenda Mandatory",
 	"meetingsNotesToBeTaken":"Meeting notes to be taken by",
 	"editEndDateType":"Edit end date type",
 	"autoExtendByDays":"Auto-Extend by days",
@@ -2145,6 +2146,6 @@
 	"planningPeriodLockDate":"Planning Period lock date",
 	"planningPeriodNotes":"Mention number of days from start of the cycle until which the OKRs can be created or edited before cycle is locked.",
 	"planningPeriodPlaceholdar": "Planning Period",
-	"maxExtention":"Max extensions allowed reached."
-
+	"maxExtention":"Max extensions allowed reached.",
+	"goalWorkflow":"Goal Workflow"
 }
