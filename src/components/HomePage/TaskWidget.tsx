@@ -20,7 +20,7 @@ import { GLOBAL_Task } from '../../config/app-url';
 import { Enums } from '../../config/enums';
 
 export const TaskWidget: React.FC<any> = (props: any) => {
-	const { globalTaskData, globalTaskLoading, toDoTaskCount, handleCompleteTask } = props;
+	const { globalTaskData = null, globalTaskLoading, toDoTaskCount, handleCompleteTask } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -56,13 +56,15 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 	return (
 		<Box className='dashboard-task-widget white-box'>
 			<Box className='dashboard-widget-head'>
-				<Typography variant='h6'>{t('toDoText')}</Typography>
 				{globalTaskData && globalTaskData.length > 0 ? (
-					<OKRButton
-						className='btn-link-type1'
-						text={`${t('allTasksLabel')} (${toDoTaskCount})`}
-						handleClick={handleClick}
-					/>
+					<>
+						<Typography variant='h6'>{t('toDoText')}</Typography>
+						<OKRButton
+							className='btn-link-type1'
+							text={`${t('allTasksLabel')} (${toDoTaskCount})`}
+							handleClick={handleClick}
+						/>
+					</>
 				) : (
 					<>
 						{globalTaskLoading ? (
@@ -84,7 +86,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 					<List className='task-list'>
 						{globalTaskData &&
 							globalTaskData.length > 0 &&
-							globalTaskData.map((item: any, index: any) => (
+							globalTaskData?.slice(0, 6)?.map((item: any, index: any) => (
 								<ListItem key={`task-list-${index}`}>
 									<Box className='task-box'>
 										<Checkbox
@@ -165,13 +167,11 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 						) : (
 							<Box className='no-todo-task'>
 								<Typography variant='h4'>{t('noHomeTaskHead')}</Typography>
-								<Typography variant='h5' className='font-weight-normal'>
-									{t('noHomeTaskDes')}
-								</Typography>
+								<Typography>{t('noHomeTaskDes')}</Typography>
 								<Box className='no-task-img'>
 									<AnimatedIcon
 										className='no-record-img'
-										width={'130'}
+										width={'260'}
 										type='image/svg+xml'
 										alt={'No Task'}
 										imagePath={noRecordImg}
