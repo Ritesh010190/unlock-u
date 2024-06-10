@@ -16,7 +16,7 @@ import {
 } from '@material-ui/core';
 import { AddIconSvg, AlertInfoIcon } from '../../../config/svg/CommonSvg';
 import { CategoryColoredIcon, GoalsCycleColoredIcon } from '../../../config/svg/MyGoalSvg';
-import { getPerformanceGoalTeamDetails } from '../../../action/adminSettings';
+import { getGoalCycleSelectorApi, getPerformanceGoalTeamDetails } from '../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
 import {
@@ -64,6 +64,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				dispatch(setPerformanceGoalForRedirection(null));
 			}, 10000);
 		}
+		getUserPerformanceGoalTeamDetails()
 	}, []);
 
 	useEffect(() => {
@@ -85,7 +86,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 	}, [redirectedPerformanceGoalDetails, performanceGoalTeamDetails]);
 
 	useEffect(() => {
-		
+		if (performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId) {
 			let appliesFilter: any[] = [];
 			if (finalFilterCondition.length > 0) {
 				finalFilterCondition.forEach((item: any) => {
@@ -93,8 +94,8 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				});
 			}
 			getUserPerformanceGoalTeamDetails(appliesFilter, searchStringValue);
-		
-	}, [finalFilterCondition, searchStringValue]);
+		}
+	}, [performanceGoalCycle, finalFilterCondition, searchStringValue]);
 
 	const getUserPerformanceGoalTeamDetails = async (appliesFilter: any = [], searchString: any = '') => {
 		try {
@@ -140,6 +141,8 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		setDrUserData(userData);
 		dispatch(hidePerformanceCycle(false));
 		scrollIntoView();
+		let employeeData = `empId=${userData.employeeId ? userData.employeeId : 0}`
+		dispatch(getGoalCycleSelectorApi(employeeData));
 	};
 
 	const backClicked = () => {

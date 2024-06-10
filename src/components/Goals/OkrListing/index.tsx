@@ -63,6 +63,7 @@ import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
 import '../../../styles/pages/okr-listing/okr-listing.scss';
 import { PerformanceGoals } from '../../PerformanceGoals';
 import { PerformanceTeamGoals } from '../../PerformanceGoals/PerformanceTeamGoals';
+import { getGoalCycleSelectorApi } from '../../../action/adminSettings';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2155,6 +2156,8 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.updateGoalType('organisation');
 		} else if (newValue === 5) {
 			props.updateGoalType('alignmentMaps');
+		} else {
+			dispatch(getGoalCycleSelectorApi());
 		}
 		const tabToOpen =
 			newValue === 2
