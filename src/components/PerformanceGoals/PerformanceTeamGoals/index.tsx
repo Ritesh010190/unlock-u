@@ -64,7 +64,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 				dispatch(setPerformanceGoalForRedirection(null));
 			}, 10000);
 		}
-		getUserPerformanceGoalTeamDetails()
+		getUserPerformanceGoalTeamDetails();
 	}, []);
 
 	useEffect(() => {
@@ -141,7 +141,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 		setDrUserData(userData);
 		dispatch(hidePerformanceCycle(false));
 		scrollIntoView();
-		let employeeData = `empId=${userData.employeeId ? userData.employeeId : 0}`
+		let employeeData = `empId=${userData.employeeId ? userData.employeeId : 0}`;
 		dispatch(getGoalCycleSelectorApi(employeeData));
 	};
 
@@ -269,28 +269,51 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 														)}
 													</Box>
 												</Box>
-												<Box className='team-goals-card-mid'>
-													<Box className='category-duration'>
-														<CalendarColoredIcon />
-														<Typography variant='h6'>{`${getMonthDateYearTime(
-															directReporteeDetail?.startDate
-														)} - ${getMonthDateYearTime(directReporteeDetail?.endDate)}`}</Typography>
-													</Box>
-													{directReporteeDetail?.categorieCount && (
-														<Box className='category-count'>
-															<CategoryColoredIcon />
-															<Typography variant='h6'>
-																{`${directReporteeDetail?.categorieCount} ${t('categoriesLabel')}`}
-															</Typography>
-														</Box>
-													)}
-													{directReporteeDetail?.goalCount && (
-														<Box className='goals-count'>
-															<GoalsCycleColoredIcon />
-															<Typography variant='h6'>
-																{`${directReporteeDetail?.goalCount} ${t('goalsLabel')}`}
-															</Typography>
-														</Box>
+												<Box
+													className={`team-goals-card-mid ${
+														directReporteeDetail?.status === -1 ? 'team-goal-card-mid-eql' : ''
+													}`}
+												>
+													{directReporteeDetail?.status === -1 ? (
+														<>
+															<Box className='category-duration'>
+																<CalendarColoredIcon />
+																<Typography variant='h6'>--</Typography>
+															</Box>
+															<Box className='category-count'>
+																<CategoryColoredIcon />
+																<Typography variant='h6'>--</Typography>
+															</Box>
+															<Box className='goals-count'>
+																<GoalsCycleColoredIcon />
+																<Typography variant='h6'>--</Typography>
+															</Box>
+														</>
+													) : (
+														<>
+															<Box className='category-duration'>
+																<CalendarColoredIcon />
+																<Typography variant='h6'>{`${getMonthDateYearTime(
+																	directReporteeDetail?.startDate
+																)} - ${getMonthDateYearTime(directReporteeDetail?.endDate)}`}</Typography>
+															</Box>
+															{directReporteeDetail?.categorieCount && (
+																<Box className='category-count'>
+																	<CategoryColoredIcon />
+																	<Typography variant='h6'>
+																		{`${directReporteeDetail?.categorieCount} ${t('categoriesLabel')}`}
+																	</Typography>
+																</Box>
+															)}
+															{directReporteeDetail?.goalCount && (
+																<Box className='goals-count'>
+																	<GoalsCycleColoredIcon />
+																	<Typography variant='h6'>
+																		{`${directReporteeDetail?.goalCount} ${t('goalsLabel')}`}
+																	</Typography>
+																</Box>
+															)}
+														</>
 													)}
 												</Box>
 											</Box>
