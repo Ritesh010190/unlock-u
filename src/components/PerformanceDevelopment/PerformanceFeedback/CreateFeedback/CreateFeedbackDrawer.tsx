@@ -226,6 +226,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setSelectedStartDate(null);
 		setSelectedEndDate(null);
 		setExtendDateToggle(true);
+		if (!feedbackFormDetails?.fromExtension) {
+			setIsDatesDisabled({ start: false, end: false });
+		}
 	};
 
 	const handleInputThrottled = (value: any, key: string) => {
