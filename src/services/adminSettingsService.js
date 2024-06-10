@@ -25,6 +25,7 @@ import {
 	ADMIN_PREVIEW_FORM,
 	GET_GOALS_FORM,
 	GET_GOALS_CYCLE_LIST,
+	GET_GOALS_CYCLE_RECORD_LIST,
 	GET_GOALS_CYCLE_DETAILS,
 	PERFORMANCE_GOALS_CYCLE,
 	IS_TIMEFRAME_OVERLAP,
@@ -84,6 +85,7 @@ export const updateManageScaleStatusAPI = (data, queryParams) =>
 export const deleteManageScaleAPI = (data) => deleteRequest(`${DELETE_MANAGE_SCALE}?${data}`, data);
 export const goalFormListAPI = (data) => postRequest(`${GET_GOALS_FORM}`, data);
 export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`, data);
+export const goalCycleRecordListAPI = (data) => getRequest(`${GET_GOALS_CYCLE_RECORD_LIST}`, data);
 export const goalCycleDetailsAPI = (data) => getRequest(`${GET_GOALS_CYCLE_DETAILS}?${data}`, data);
 export const addGoalCycleAPI = (data) => postRequest(`${PERFORMANCE_GOALS_CYCLE}`, data);
 export const isTimeframeOverlapAPI = (data) => getRequest(`${IS_TIMEFRAME_OVERLAP}?${data}`, data);
@@ -105,7 +107,7 @@ export const performanceGoalFormDownloadStatusReportAPI = (data) =>
 	downloadXLSFile(`${EMPLOYEE_STATUS_REPORT}?${data}`, data);
 export const deleteGoalFormAPI = (data) => deleteRequest(`${PERFORMACE_GOAL_FORM}?${data}`, data);
 export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOAL_LIST}?${data}`, data);
-export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}`, data);
+export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}?${data}`, data);
 export const savePerformanceGoalUserAPI = (data) => postRequest(`${PERFORMANCE_GOAL_SAVE}`, data);
 export const getPerformanceGoalAttachmentAPI = (data) => getRequest(`${PERFORMANCE_GOAL_DOCUMENT}?${data}`, data);
 export const getPerformanceGoalTeamDetailsAPI = (data) => postRequest(`${PERFORMANCE_GOAL_TEAM_DETAILS}`, data);
