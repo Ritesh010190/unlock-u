@@ -220,6 +220,11 @@ export default function DownloadReports(props) {
 							let activeCycle = recordsCpy.filter((item) => item.status === 3);
 							if (activeCycle.length > 0) {
 								setGoalCycleReportCycle(activeCycle[0]);
+							} else{
+								let activeCycle = recordsCpy.filter((item) => item.isLastCompletedCycle);
+								if (activeCycle.length > 0) {
+									setGoalCycleReportCycle(activeCycle[0]);
+								}
 							}
 						} else {
 							setGoalCycleReportCycleList([]);
