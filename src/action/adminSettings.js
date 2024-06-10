@@ -30,6 +30,7 @@ import {
 	performPreviewForm,
 	goalFormListAPI,
 	goalCycleListAPI,
+	goalCycleRecordListAPI,
 	goalCycleDetailsAPI,
 	addGoalCycleAPI,
 	isTimeframeOverlapAPI,
@@ -107,9 +108,9 @@ export const getPerformanceGoalTeamDetails = (data) => {
 		return getPerformanceGoalTeamDetailsAPI(data);
 	};
 };
-export const getGoalCycleSelectorApi = () => {
+export const getGoalCycleSelectorApi = (data) => {
 	return (dispatch) => {
-		return getGoalCycleSelector()
+		return getGoalCycleSelector(data ? data : '')
 			.then((response) => {
 				if (response.status === 200) {
 					response.data.entityList = response.data.entityList.map((data) => {
@@ -411,6 +412,11 @@ export const deleteManageScale = (payload) => {
 export const goalCycleList = (data) => {
 	return () => {
 		return goalCycleListAPI(data);
+	};
+};
+export const goalCycleRecordList = (data) => {
+	return () => {
+		return goalCycleRecordListAPI(data);
 	};
 };
 export const goalCycleDetails = (data) => {
