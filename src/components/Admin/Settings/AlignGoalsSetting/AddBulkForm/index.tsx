@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { CreateBulkGoalForm } from './CreateBulkGoalForm';
 import { MainDrawer } from '../../../CommonComponent/MainDrawer';
 import { useDispatch } from 'react-redux';
-import { bulkUploadGoalForm } from '../../../../../action/adminSettings';
+import { bulkUploadGoalForm, reloadGoalFormList } from '../../../../../action/adminSettings';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 
 export const AddBulkFormDrawer: React.FC<any> = (props) => {
@@ -71,6 +71,7 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 					//refresh list here
 					setFormError({});
 					setLoader(false);
+					dispatch(reloadGoalFormList(true))
 				} else {
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 					setFormError({ bulkUserError: messages });
