@@ -868,7 +868,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 								/>
 							</Box>
-							<Box
+							{/* <Box
 								className={`field-col2 ${
 									formError[userDataFields.hrBuddyId] && formError[userDataFields.hrBuddyId]
 										? 'select-error helperText-bottom '
@@ -904,7 +904,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									//error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 									//helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
 								/>
-							</Box>
+							</Box> */}
 						</Box>
 					</Box>
 					<Box className='drawer-form-fields-group assign-role-fields-group'>

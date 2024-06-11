@@ -70,6 +70,7 @@ import {
 	MANAGE_SCALE_LIST_SUCCESS,
 	MANAGE_SCALE_LIST_FAILED,
 	HIGHLIGHT_GOAL_FORM_ID,
+	RELOAD_GOAL_FORM_LIST,
 	ALIGN_GOAL_PAGINATION_DATA,
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
@@ -545,6 +546,11 @@ export const performanceGoalFormDownloadStatusReport = (data) => {
 
 export const setHighlightGoalFormId = (payload) => ({
 	type: HIGHLIGHT_GOAL_FORM_ID,
+	payload,
+});
+
+export const reloadGoalFormList = (payload) => ({
+	type: RELOAD_GOAL_FORM_LIST,
 	payload,
 });
 
