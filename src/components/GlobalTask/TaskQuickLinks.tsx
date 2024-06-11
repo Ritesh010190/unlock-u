@@ -344,16 +344,20 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					setFormDetails={setFormDetails}
 				/>
 			</Box>
-			<Box className='links-col task-conversation-action'>
-				<Conversation
-					selectTab={'conversation'}
-					handleCfrOpen={handleCfrOpen}
-					modalCfrData={modalCfrData}
-					okr={formDetails}
-					type={4}
-					{...props}
-				/>
-			</Box>
+			{!isCreateTask ? (
+				<Box className='links-col task-conversation-action'>
+					<Conversation
+						selectTab={'conversation'}
+						handleCfrOpen={handleCfrOpen}
+						modalCfrData={modalCfrData}
+						okr={formDetails}
+						type={4}
+						{...props}
+					/>
+				</Box>
+			) : (
+				<></>
+			)}
 			{openCFR && (
 				<OKRDrawer
 					open={openCFR}
