@@ -2137,7 +2137,8 @@
 	"addBulkGoalFormUpload":"Bulk Goal Form Upload",
 	"addBulkGoalForms":"Add Bulk Goal Forms",
 	"directReportsGoals":"Direct Reports Goals",
-	"myDirectReportsGoalsDetails":"My Direct Reports Goals Details",
+	"myDirectReportsGoals":"My Direct Reports Goals",
+	"countOfPendingApprovals":"Count of pending approvals",
 	"downloadOverlappingUsersMessage":"This Goal cycle cannot be saved as one or more user/s who are a part of this cycle, are added in another cycle with same or overlapping timeframe. A user cannot be part of 2 cycles with same or overlapping timeframe. To resolve this, you must remove the user from one of the cycles and save.",
 	"downloadUsersList":"Download users list.",
 	"planningPeriodEmailNotificationNote":"Mention number of days from start of the cycle as to when you want the Default email notifying users to Plan OKRs to be sent.",
@@ -2147,5 +2148,6 @@
 	"planningPeriodNotes":"Mention number of days from start of the cycle until which the OKRs can be created or edited before cycle is locked.",
 	"planningPeriodPlaceholdar": "Planning Period",
 	"maxExtention":"Max extensions allowed reached.",
-	"goalWorkflow":"Goal Workflow"
+	"goalWorkflow":"Goal Workflow",
+	"noRecognizationYet":"No recognization yet"
 }

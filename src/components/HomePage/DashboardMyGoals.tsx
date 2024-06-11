@@ -92,7 +92,10 @@ export const DashboardMyGoals: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='box-content'>
-						<Typography variant='h5'>{t('myDirectReportsGoalsDetails')}</Typography>
+						<Typography variant='h5'>{t('myDirectReportsGoals')}</Typography>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('countOfPendingApprovals')}
+						</Typography>
 					</Box>
 				</Box>
 			)}
