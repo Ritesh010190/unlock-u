@@ -7,6 +7,7 @@ import { CreateBulkGoalForm } from './CreateBulkGoalForm';
 import { MainDrawer } from '../../../CommonComponent/MainDrawer';
 import { useDispatch } from 'react-redux';
 import { bulkUploadGoalForm } from '../../../../../action/adminSettings';
+import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 
 export const AddBulkFormDrawer: React.FC<any> = (props) => {
 	const { goalBulkFormOpen, setGoalBulkFormOpen } = props;
@@ -93,6 +94,13 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 1) {
+			setGoalBulkFormOpen({ open: false, data: {} });
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' });
+	};
 	return (
 		<>
 			<Fragment>
@@ -137,6 +145,14 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 					isFooterVisible={true}
 				/>
 			</Fragment>
+			{modalProps.open && (
+				<DialogComponent
+					module='information'
+					message={modalProps.message}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</>
 	);
 };
