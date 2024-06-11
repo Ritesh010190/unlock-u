@@ -294,7 +294,7 @@ const Home: React.FC<any> = (props: any) => {
 		let data = {
 			isMyTask: true,
 			isCompleted: false,
-			pageSize: Enums.FIVE,
+			pageSize: Enums.SIX,
 			pageIndex: Enums.ONE,
 			order: '',
 			sortingText: '',

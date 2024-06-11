@@ -200,9 +200,9 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 									<>
 										<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
 											<Box
-												className='team-goals-card'
+												className={`team-goals-card ${directReporteeDetail?.status === -1 ? 'cursor-default' : ''}`}
 												onClick={() => {
-													navigateToUserForm(directReporteeDetail);
+													directReporteeDetail?.status !== -1 && navigateToUserForm(directReporteeDetail);
 												}}
 											>
 												<Box className='team-goals-card-top'>
