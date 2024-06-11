@@ -8,6 +8,7 @@ export enum Enums {
 	THREE = 3,
 	FOUR = 4,
 	FIVE = 5,
+	SIX = 6,
 	TEN = 10,
 	TWENTY_FIVE = 25,
 	TWENTY_EIGHT = 28,
