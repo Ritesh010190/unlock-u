@@ -17,11 +17,13 @@ import {
 	updateGoalCycle,
 	goalCycleDetails,
 	setHighlightGoalCycleId,
+	isTimeframeOverlap,
 } from '../../../../../../action/adminSettings';
 import { useSnackbar } from 'notistack';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import LinearLoader from '../../../../../Common/Loader';
+import exportFromJSON from 'export-from-json';
 
 export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const { loader, setLoader, setTabSelected, resetSearchAndPagination, setGoalCycleOpen, goalCycleOpen } = props;
@@ -59,7 +61,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 18);
 	const maxDateValue = new Date();
-	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+	maxDateValue.setFullYear(maxDateValue.getFullYear() + 10);
 
 	const [goalCycleData, setGoalCycleData] = useState(goalCycleObj);
 	const [isGoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
@@ -72,6 +74,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 	const [selectedTimeframeEndDateRange, setSelectedTimeframeEndDateRange] = useState<any>(null);
 	const [selectedDurationStartDateRange, setSelectedDurationStartDateRange] = useState<any>(null);
 	const [selectedDurationEndDateRange, setSelectedDurationEndDateRange] = useState<any>(null);
+	const [downloadErrorUsers, setDownloadErrorUsers] = useState([]);
 
 	useEffect(() => {
 		if (goalCycleOpen && goalCycleOpen.data && Object.keys(goalCycleOpen.data).length > 0) {
@@ -166,22 +169,42 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 
 	const handleCloseGoalCycleModal = async (e: any, type: any) => {
 		e.preventDefault();
-		if (type === 1) {
-			if (goalCycleModalProps?.event) {
-				setGoalCycleData(goalCycleObj);
-				setIsGoalCycleFormEdited(false);
-				const { target } = goalCycleModalProps.event;
-				const clonedNativeEvent = document.createEvent('HTMLEvents');
-				clonedNativeEvent.initEvent('click', true, false);
-				target.dispatchEvent(clonedNativeEvent);
+		if (goalCycleModalProps?.type === 'TimeFrame') {
+			if (type === 1) {
+				if (goalCycleModalProps?.event) {
+					setGoalCycleData(goalCycleObj);
+					setIsGoalCycleFormEdited(false);
+					const { target } = goalCycleModalProps.event;
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				} else {
+					handleGoalCycleForm(goalCycleModalProps?.details, goalCycleOpen.type);
+				}
 			} else {
-				goalCycleBackButtonClick();
+				//type=== 2 cancel
 			}
+		} else if (goalCycleModalProps?.type === 'OverlapCycleUsers') {
+			//
 		} else {
-			if (goalCycleModalProps.type === 'goalCycleCreate') {
-				setIsGoalCycleFormEdited(true);
+			if (type === 1) {
+				if (goalCycleModalProps?.event) {
+					setGoalCycleData(goalCycleObj);
+					setIsGoalCycleFormEdited(false);
+					const { target } = goalCycleModalProps.event;
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				} else {
+					goalCycleBackButtonClick();
+				}
+			} else {
+				if (goalCycleModalProps.type === 'goalCycleCreate') {
+					setIsGoalCycleFormEdited(true);
+				}
 			}
 		}
+
 		setGoalCycleModalProps({ open: false, event: null, message: '', details: '', type: '' });
 	};
 
@@ -287,10 +310,51 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				status: statusType,
 				assignedUsers: selectedUsersOptions,
 			};
-			handleGoalCycleForm(requestPayload, goalCycleOpen.type);
+			if (statusType === 1) {
+				//timeframe overlap not check for draft
+				handleGoalCycleForm(requestPayload, goalCycleOpen.type);
+			} else {
+				handleTimeframeOverlap(requestPayload, goalCycleOpen.type);
+			}
 		} else {
 			window.scrollTo(0, 0);
 		}
+	};
+	const handleTimeframeOverlap = async (requestPayload: any, type: string) => {
+		const updatedRequestPayload = { ...requestPayload };
+		//check for timeframeOverlap
+		const response: any = await dispatch(
+			isTimeframeOverlap(
+				`startDate=${updatedRequestPayload.startDate}&endDate=${updatedRequestPayload.endDate}&performanceGoalCycleId=${updatedRequestPayload.performanceGoalCycleId}`
+			)
+		);
+		if (response) {
+			if (response?.data && response?.data?.status === 200) {
+				const { entity } = response.data;
+				if (entity) {
+					setGoalCycleModalProps({
+						open: true,
+						event: null,
+						message: t('timeframeOverlapMessage'),
+						details: requestPayload,
+						type: 'TimeFrame',
+					});
+				} else {
+					handleGoalCycleForm(requestPayload, goalCycleOpen.type);
+				}
+			} else {
+				handleGoalCycleForm(requestPayload, goalCycleOpen.type);
+			}
+		}
+	};
+	const handleDownloadUserList = async () => {
+		const updatedErrorLogMessage = downloadErrorUsers.map((item: any) => {
+			return {
+				'Record Row & Name': item.key, // Replace 'key' with 'Record Row & Name'
+				'Error Description': item.value, // Replace 'value' with 'Error Description'
+			};
+		});
+		exportFromJSON({ data: updatedErrorLogMessage, fileName: 'error_report', exportType: 'csv' });
 	};
 
 	const handleGoalCycleForm = async (requestPayload: any, type: string) => {
@@ -337,14 +401,39 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 					window.scrollTo(0, 0);
 				}
 			} else {
-				const { messageList } = response.data;
-				const keys = Object.keys(messageList);
-				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
-				enqueueSnackbar(messages || 'Error occurred while adding performance review', {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
-				window.scrollTo(0, 0);
+				if (response?.data && response?.data?.status === 400) {
+					const { messageList, isSuccess, entity } = response.data;
+					if (entity !== null) {
+						const { errors } = entity;
+						setDownloadErrorUsers(errors);
+						setGoalCycleModalProps({
+							open: true,
+							event: null,
+							message: t('downloadOverlappingUsersMessage'),
+							details: requestPayload,
+							type: 'OverlapCycleUsers',
+							showDownload: true,
+						});
+					} else {
+						const { messageList } = response.data;
+						const keys = Object.keys(messageList);
+						const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+						enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+						window.scrollTo(0, 0);
+					}
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+					enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					window.scrollTo(0, 0);
+				}
 			}
 		}
 	};
@@ -473,7 +562,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 												type={'ContributorList'}
 												name='timeframeEndDate'
 												selectedCycleDetails={{}}
-												startDateValue={goalCycleData?.startDate ? new Date(goalCycleData?.startDate) : null}
+												startDateValue={goalCycleData?.endDate ? new Date(goalCycleData?.endDate) : null}
 												minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
 												maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 												handleDateSelection={(range: any, start: any, end: any) => {
@@ -658,11 +747,13 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 
 			{goalCycleModalProps && goalCycleModalProps.open && (
 				<AlertDialog
-					module='goalCycleCreate'
-					isCancel={false}
+					module={goalCycleModalProps.showDownload ? 'goalCycleCreateDownloadUser' : 'goalCycleCreate'}
+					isCancel={goalCycleModalProps?.type === 'OverlapCycleUsers' ? true : false}
 					message={goalCycleModalProps?.message || ''}
 					handleCloseModal={handleCloseGoalCycleModal}
 					modalOpen={goalCycleModalProps.open}
+					showDownload={goalCycleModalProps.showDownload}
+					handleDownloadUserList={handleDownloadUserList}
 				/>
 			)}
 		</>

@@ -145,12 +145,16 @@ export default function Header(props) {
 			//==== Get Employee profile related permission
 			props.getEmployeePermission(undefined, history);
 		}
-
-		document.body.classList.add('user-body-class');
-		document.body.classList.remove('admin-body-class');
-		return () => {
+		if (props.currentRoute === '/admin') {
+			document.body.classList.add('admin-body-class');
 			document.body.classList.remove('user-body-class');
-		};
+		} else {
+			document.body.classList.add('user-body-class');
+			document.body.classList.remove('admin-body-class');
+		}
+		// return () => {
+		// 	document.body.classList.remove('user-body-class');
+		// };
 	}, [history.location]);
 
 	useEffect(() => {
@@ -619,9 +623,9 @@ export default function Header(props) {
 								{checkSupportPermission(supportModuleAlignGoals) ? (
 									<GoalCycleTab {...props} />
 								) : (
-									checkSupportPermission(supportModuleAlignGoals)(
+									
 										<TenureNavigation {...props} handleToggle={handleToggle} />
-									)
+									
 								)}
 
 								<OKRButton

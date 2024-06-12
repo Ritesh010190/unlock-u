@@ -378,7 +378,7 @@ export const FeedbackReviewersComment = (props: any) => {
 													<Typography>{getFullName(comment)}</Typography>
 													{comment?.createdOn ? (
 														<Typography variant='h6' className='font-weight-normal'>
-															{`${getGlobalTaskListDueDate(comment?.createdOn)}`}
+															{`${getTime(comment?.createdOn)}`}
 														</Typography>
 													) : (
 														<></>

@@ -51,6 +51,7 @@ import { StrategicObjectives } from '../../StrategicObjectives';
 import {
 	currentDashboardTabForSO,
 	getChatBot,
+	hidePerformanceCycle,
 	setOkrCreationInProgress,
 	showOnCreatePopup,
 } from '../../../action/common';
@@ -62,6 +63,7 @@ import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
 import '../../../styles/pages/okr-listing/okr-listing.scss';
 import { PerformanceGoals } from '../../PerformanceGoals';
 import { PerformanceTeamGoals } from '../../PerformanceGoals/PerformanceTeamGoals';
+import { getGoalCycleSelectorApi } from '../../../action/adminSettings';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -245,6 +247,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (!checkSupportPermission(supportModuleAlignOkr) && checkSupportPermission(supportModuleAlignGoals)) {
 			setTabValue(6);
 		}
+		dispatch(hidePerformanceCycle(false));
 	}, []);
 
 	useEffect(() => {
@@ -1969,6 +1972,11 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setTabButtonFilter('directReport');
 		}
+		if (tabValue === 7) {
+			dispatch(hidePerformanceCycle(true));
+		} else {
+			dispatch(hidePerformanceCycle(false));
+		}
 		setShowProgressCard(false);
 	}, [tabValue]);
 
@@ -2148,6 +2156,8 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.updateGoalType('organisation');
 		} else if (newValue === 5) {
 			props.updateGoalType('alignmentMaps');
+		} else {
+			dispatch(getGoalCycleSelectorApi());
 		}
 		const tabToOpen =
 			newValue === 2

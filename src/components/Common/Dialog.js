@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { DrawerTransitionSetting } from '../../config/utils';
 
 export default function AlertDialog(props) {
-	const { message, handleCloseModal, modalOpen, module, isCancel } = props;
+	const { message, handleCloseModal, modalOpen, module, isCancel, showDownload, handleDownloadUserList } = props;
 	const { t } = useTranslation();
 	const getButtonText = (type) => {
 		if (module === 'createMyGoal') {
@@ -37,7 +37,9 @@ export default function AlertDialog(props) {
 
 	return (
 		<Dialog
-			className={`default-dialog ${module === 'relogin' ? 'relogin-dialog' : ''}`}
+			className={`default-dialog ${
+				module === 'relogin' ? 'relogin-dialog' : module === 'goalCycleCreateDownloadUser' ? 'goal-cycle-dialog' : ''
+			}`}
 			open={modalOpen}
 			keepMounted
 			transitionDuration={DrawerTransitionSetting}
@@ -60,7 +62,9 @@ export default function AlertDialog(props) {
 					id='alert-dialog-slide-description'
 					dangerouslySetInnerHTML={{ __html: message }}
 				></DialogContentText>
+				{showDownload && <span onClick={() => handleDownloadUserList()}>{t('downloadUsersList')}</span>}
 			</DialogContent>
+
 			<DialogActions>
 				{!isCancel ? (
 					<Fragment>

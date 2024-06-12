@@ -2,10 +2,11 @@ import React, { useEffect } from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { getUserDetails } from '../../config/utils';
+import { checkSupportPermission, getUserDetails } from '../../config/utils';
 import { checkDetailsDashboard } from '../../action/myGoal';
 import { Enums } from '../../config/enums';
 import { CheckinsColorIcon } from '../../config/svg/AssessmentSvg';
+import { supportModuleAlignOkr } from '../Admin/AdminConstant';
 
 export const CheckinWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -51,33 +52,60 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 					<Box className='box-content'>
 						{/* <Typography variant='h6'>{t('statusCheckins')}</Typography> */}
 						<List disablePadding>
-							{checkInData && checkInData.checkInStatus && checkInData.checkInStatus.length > 0 && (
-								<>
-									{checkInData.checkInStatus.map((item: any, index: number) => (
-										<ListItem>
-											<Typography variant='body2'>
-												{item.checkInStatusId === Enums.STATUS_CHECKED_ID ? (
-													<>
-														<span className='week-status checked-in'></span> {t('checkedInLabel')}
-													</>
-												) : item.checkInStatusId === Enums.NOT_YET_CHECKED_IN ? (
-													<>
-														<span className='week-status not-yet-checked'></span> {t('notYetCheckedInLabel')}
-													</>
-												) : item.checkInStatusId === Enums.CHECKED_IN_MISSED ? (
-													<>
-														<span className='week-status checked-in-missed'></span> {t('checkedInMissedLabel')}
-													</>
-												) : (
-													<></>
-												)}
-											</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{item.displayDate}
-											</Typography>
-										</ListItem>
-									))}
-								</>
+							{checkSupportPermission(supportModuleAlignOkr) ? (
+								checkInData &&
+								checkInData.checkInStatus &&
+								checkInData.checkInStatus.length > 0 && (
+									<>
+										{checkInData.checkInStatus.map((item: any, index: number) => (
+											<ListItem>
+												<Typography variant='body2'>
+													{item.checkInStatusId === Enums.STATUS_CHECKED_ID ? (
+														<>
+															<span className='week-status checked-in'></span> {t('checkedInLabel')}
+														</>
+													) : item.checkInStatusId === Enums.NOT_YET_CHECKED_IN ? (
+														<>
+															<span className='week-status not-yet-checked'></span> {t('notYetCheckedInLabel')}
+														</>
+													) : item.checkInStatusId === Enums.CHECKED_IN_MISSED ? (
+														<>
+															<span className='week-status checked-in-missed'></span> {t('checkedInMissedLabel')}
+														</>
+													) : (
+														<></>
+													)}
+												</Typography>
+												<Typography variant='h6' className='font-weight-normal'>
+													{item.displayDate}
+												</Typography>
+											</ListItem>
+										))}
+									</>
+								)
+							) : (
+								<ListItem>
+									<Typography variant='body2'>
+										{checkInData.checkInStatus[0].checkInStatusId === Enums.STATUS_CHECKED_ID ? (
+											<>
+												<span className='week-status checked-in'></span> {t('checkedInLabel')}
+											</>
+										) : checkInData.checkInStatus[0].checkInStatusId === Enums.NOT_YET_CHECKED_IN ? (
+											<>
+												<span className='week-status not-yet-checked'></span> {t('notYetCheckedInLabel')}
+											</>
+										) : checkInData.checkInStatus[0].checkInStatusId === Enums.CHECKED_IN_MISSED ? (
+											<>
+												<span className='week-status checked-in-missed'></span> {t('checkedInMissedLabel')}
+											</>
+										) : (
+											<></>
+										)}
+									</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{checkInData.checkInStatus[0].displayDate}
+									</Typography>
+								</ListItem>
 							)}
 						</List>
 					</Box>

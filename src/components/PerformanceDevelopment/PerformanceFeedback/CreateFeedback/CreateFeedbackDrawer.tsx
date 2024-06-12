@@ -92,6 +92,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		reportingTo: false,
 	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
+	const [selectedReason, setSelectedReason] = useState<any>({});
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	useEffect(() => {
@@ -157,11 +158,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			let list:any[] = [];
-			if(entityList &&  entityList.length> 0){
-				list = entityList.filter((item:any) =>{
-					return item.isEnabled
-				})
+			let list: any[] = [];
+			if (entityList && entityList.length > 0) {
+				list = entityList.filter((item: any) => {
+					return item.isEnabled;
+				});
 			}
 			if (list && list.length > 0) {
 				setFeedbackTypesOptions(list);
@@ -178,12 +179,13 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		const resp: any = await dispatch(getFeedbackCategoryData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
-			let list:any[] = [];
-			if(entityList &&  entityList.length> 0){
-				list = entityList.filter((item:any) =>{
-					return item.isEnabled
-				})
-			}			if (list && list.length > 0) {
+			let list: any[] = [];
+			if (entityList && entityList.length > 0) {
+				list = entityList.filter((item: any) => {
+					return item.isEnabled;
+				});
+			}
+			if (list && list.length > 0) {
 				setCategoriesOptions(list);
 			} else {
 				setCategoriesOptions([]);
@@ -224,6 +226,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setSelectedStartDate(null);
 		setSelectedEndDate(null);
 		setExtendDateToggle(true);
+		if (!feedbackFormDetails?.fromExtension) {
+			setIsDatesDisabled({ start: false, end: false });
+		}
 	};
 
 	const handleInputThrottled = (value: any, key: string) => {
@@ -241,6 +246,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setOpenReasonDropdown(false);
 	};
 	const handleReasonSelect = (reasonType: any) => {
+		setSelectedReason(reasonType);
 		let hasAlreadySelectedValue = feedbackFormDetails?.feedbackTimeframeResponse.find(
 			(item: any) => item?.feedbackTimeframeId === Enums.ZERO
 		);
@@ -249,8 +255,12 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 			timeFrameResponse.push({
 				feedbackTimeframeId: Enums.ZERO,
 				feedbackId: 0,
-				extendTimeframeStartDate: feedbackFormDetails?.timeframeStartDate,
-				extendTimeframeEndDate: feedbackFormDetails?.timeframeEndDate,
+				extendTimeframeStartDate: feedbackFormDetails.timeframeStartDate?._d
+					? formatFeedbackDate(feedbackFormDetails.timeframeStartDate?._d)
+					: '',
+				extendTimeframeEndDate: feedbackFormDetails.timeframeEndDate?._d
+					? formatFeedbackDate(feedbackFormDetails.timeframeEndDate?._d)
+					: '',
 				feedbackReasonId: reasonType?.feedbackReasonId,
 				createdBy: userDetail.employeeId,
 			});
@@ -283,8 +293,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	};
 	const getSelectedReasonLabelName = () => {
 		const selectedItem =
-			feedbackFormDetails?.feedbackTimeframeResponse && feedbackFormDetails?.feedbackTimeframeResponse?.length
-				? feedbackFormDetails?.feedbackTimeframeResponse.find((item: any) => item?.feedbackTimeframeId === Enums.ZERO)
+			timeFrameChangeReasonTypes && timeFrameChangeReasonTypes?.length
+				? timeFrameChangeReasonTypes.find((item: any) => item?.feedbackReasonId === Enums.ZERO)
 				: null;
 		// check here
 		return selectedItem?.feedbackReasonId || Enums.ONE;
@@ -412,7 +422,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																		if (isCreateTimeframe) {
 																			const someDate = new Date(range._d);
 																			const numberOfDaysToAdd =
-																				feedbackFormDetails.feedbackCategory?.timeframeDuration || 10;
+																				feedbackFormDetails.feedbackCategory?.timeframeDuration -1 || 10;
 																			const result = moment(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
 																			setFeedbackFormDetails({
 																				...feedbackFormDetails,
@@ -532,8 +542,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																	endDateValue = moment(
 																		endDateValue.setDate(
 																			endDateValue.getDate() +
-																				openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
-																					.autoExtensionsDays
+																				(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
+																					.autoExtensionsDays - 1)
 																		)
 																	);
 																}
@@ -547,7 +557,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 														/>
 														<HeaderTooltip
 															infoTooltipClass='extend-feedback-info-tooltip'
-															tooltipText={t('extendEndDateInfoText')}
+															tooltipText={t('extendEndDateInfoText', {
+																extendDays:
+																	openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
+																		.autoExtensionsDays || 0,
+															})}
 															tooltipPlacement='top'
 														/>
 													</Box>
@@ -571,8 +585,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 														<OKRButton
 															className={'dropdown-button button-placeholder'}
 															text={
-																feedbackFormDetails?.feedbackTimeframeResponse?.length
-																	? getSelectedReasonLabelName() === Enums.ONE
+																selectedReason && selectedReason.name
+																	? selectedReason.name
+																	: feedbackFormDetails?.feedbackTimeframeResponse?.length
+																	? getSelectedReasonLabelName() ===
+																	  feedbackFormDetails?.feedbackTimeframeResponse.feedbackReasonId
 																		? t('timeframeExtension')
 																		: getSelectedReasonLabelName() === Enums.TWO
 																		? t('changeOfPlan')

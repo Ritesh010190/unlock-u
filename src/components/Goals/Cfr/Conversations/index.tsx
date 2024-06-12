@@ -188,6 +188,8 @@ export const Conversations: React.FC<any> = (props) => {
 			sourceId = kr.source ? kr.source : kr.goalKeyId;
 		} else if (type === 3) {
 			sourceId = kr.source ? kr.source : kr.goalKeyId;
+		} else if (type === 4) {
+			sourceId = kr.source ? kr.source : kr.taskId;
 		}
 		return sourceId;
 	};
@@ -201,6 +203,8 @@ export const Conversations: React.FC<any> = (props) => {
 			data = `goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		} else if (type === 3) {
 			data = `goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
+		} else if (type === 4) {
+			data = `goalTypeId=4&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		}
 		props.getConversation(data);
 	};
@@ -232,11 +236,11 @@ export const Conversations: React.FC<any> = (props) => {
 	const createConversation = (content = '', editedImageList = []) => {
 		let payLoad: any = {
 			description: conversationContent,
-			goalTypeId: type === 1 ? 1 : 2,
-			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
+			goalTypeId: type !== 4 ? (type === 1 ? 1 : 2) : type,
+			goalId: type === 1 ? okr.goalObjectiveId : type === 4 ? getSourceId() : kr.goalKeyId,
 			assignedFiles: [],
 			employeeTags: [],
-			type: 1,
+			type: type !== 4 ? 1 : type,
 			goalSourceId: getSourceId(),
 		};
 		if (type === 3) {
@@ -386,7 +390,7 @@ export const Conversations: React.FC<any> = (props) => {
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: !conversation.isLiked,
 			ModuleDetailsId: conversation.conversationId,
-			ModuleId: 1,
+			ModuleId: type === 4 ? 7 : 1,
 		};
 		let response = await props.likeConversation(payload);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
@@ -865,6 +869,7 @@ export const Conversations: React.FC<any> = (props) => {
 													setModalProps={setModalProps}
 													setHideBox={setHideBox}
 													hideBox={hideBox}
+													replyType={type === 4 ? 5 : 3}
 												/>
 											) : (
 												<></>

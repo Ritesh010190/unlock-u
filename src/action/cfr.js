@@ -10,6 +10,9 @@ import {
 	UpdateConversationAPI,
 	likeConversationAPI,
 	getMywalloffamedashboardAPI,
+	addConversationTaskReplyAPI,
+	updateConversationTaskReplyAPI,
+	getConversationTaskReplyAPI,
 } from '../services/cfrService';
 
 const fetchNotesPending = () => ({
@@ -95,6 +98,12 @@ export const addConversation = (data) => {
 		return addConversationAPI(data);
 	};
 };
+
+export const addConversationTaskReply = (data) => {
+	return () => {
+		return addConversationTaskReplyAPI(data);
+	};
+};
 export const deleteConversation = (data) => {
 	return () => {
 		return deleteConversationAPI(data);
@@ -111,6 +120,16 @@ export const UpdateConversation = (data) => {
 	};
 };
 
+export const updateConversationTaskReply = (data) => {
+	return () => {
+		return updateConversationTaskReplyAPI(data);
+	};
+};
+export const getConversationTaskReply = (data) => {
+	return () => {
+		return getConversationTaskReplyAPI(data);
+	};
+};
 export const resetConversation = (error) => ({
 	type: actionTypes.RESET_CONVERSATION,
 	error,

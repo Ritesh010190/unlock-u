@@ -10,6 +10,7 @@ import {
 	MANAGE_SCALE_LIST_FAILED,
 	MANAGE_SCALE_LIST_SUCCESS,
 	HIGHLIGHT_GOAL_FORM_ID,
+	RELOAD_GOAL_FORM_LIST,
 	ALIGN_GOAL_PAGINATION_DATA,
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
@@ -18,7 +19,8 @@ import {
 	MANAGE_GOAL_TAB_COUNT_FAILED,
 	GET_PERFORMANCE_GOAL_CYCLE_SUCCESS,
 	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
-	GET_PERFORMANCE_GOAL_CYCLE_DATA
+	GET_PERFORMANCE_GOAL_CYCLE_DATA,
+	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -33,13 +35,14 @@ const INITIAL_STATE = {
 	manageScaleListResponse: null,
 	manageScaleListError: null,
 	highlightGoalFormId: null,
+	reloadGoalFormListData: false,
 	paginationData: null,
 	highlightGoalCycleId: null,
 	goalCycleFormCount: 0,
 	goalTabCount: {},
-	goalUserCycle:[],
-	performanceGoalCycle:null,
-
+	goalUserCycle: [],
+	performanceGoalCycle: null,
+	goalAttachmentCont: 0,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -112,6 +115,11 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				...state,
 				highlightGoalFormId: action.payload || null,
 			};
+		case RELOAD_GOAL_FORM_LIST:
+			return {
+				...state,
+				reloadGoalFormListData: action.payload || false,
+			};
 		case ALIGN_GOAL_PAGINATION_DATA:
 			return {
 				...state,
@@ -142,16 +150,22 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				...state,
 				goalTabCount: {},
 			};
-			case GET_PERFORMANCE_GOAL_CYCLE_SUCCESS:
-				return {
-					...state,
-					goalUserCycle: action.payload || [],
-				};
-			case GET_PERFORMANCE_GOAL_CYCLE_FAILED:
-				return {
-					...state,
-					goalUserCycle: [],
-				};
+		case GET_PERFORMANCE_GOAL_CYCLE_SUCCESS:
+			return {
+				...state,
+				goalUserCycle: action.payload || [],
+			};
+		case GET_PERFORMANCE_GOAL_CYCLE_FAILED:
+			return {
+				...state,
+				goalUserCycle: [],
+			};
+
+		case SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT:
+			return {
+				...state,
+				goalAttachmentCont: action.payload || 0,
+			};
 		default:
 			return state;
 	}

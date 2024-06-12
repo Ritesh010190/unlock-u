@@ -456,20 +456,6 @@
 	.permission-collapsible {
 		padding: 1.5em 0;
 		.permission-collapsible-body {
-			.MuiCheckbox-root {
-				svg {
-					path {
-						fill: $color-white;
-					}
-				}
-				&.Mui-checked {
-					svg {
-						path {
-							fill: $color-primary1;
-						}
-					}
-				}
-			}
 			.permission-collapsible-head {
 				padding: 1.125em 0 1.125em 1.5em;
 				position: relative;

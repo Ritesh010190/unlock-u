@@ -624,3 +624,11 @@ export const NatureMeetingOptions = [
 	{ id: 1, label: 'Online' },
 	{ id: 2, label: 'In-person' },
 ];
+
+export const TeamsFilterOptions = [
+	{ id: 0, label: 'Not Set' },
+	{ id: 1, label: 'Draft' },
+	{ id: 2, label: 'Approval Pending' },
+	{ id: 3, label: 'Reconsider' },
+	{ id: 4, label: 'Approved' }
+];

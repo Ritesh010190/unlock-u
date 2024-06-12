@@ -3,7 +3,13 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { AddIconSvg, CopyOkrsIconColored, DashIcon, PerformanceColoredIcon } from '../../../config/svg/CommonSvg';
-import { addNewRole, addNewUsers, createTeams, supportModulePerformAssessment } from '../AdminConstant';
+import {
+	addNewRole,
+	addNewUsers,
+	createTeams,
+	supportModulePerformAssessment,
+	supportModuleRecognize,
+} from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import {
@@ -47,6 +53,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setGoalFormOpen,
 		handleGoalFormOpen,
 		handleGoalCycleOpen,
+		handleBulkGoalFormOpen,
 		openImportOkr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -198,13 +205,20 @@ export const SubHeader: React.FC<any> = (props) => {
 								)}
 							</>
 						)}
-						{props.tabSelected === 3 && checkSupportPermissionType(supportModulePerformAssessment) && (
+						{props.tabSelected === 3 && checkSupportPermissionType(supportModuleRecognize) && (
 							<>
 								{currentSettingTab === 'recognition' ? (
 									<Button className={'add-btn'} color='primary' onClick={handleClickRecognize} id={'add-badge-link'}>
 										<AddIconSvg />
 									</Button>
-								) : currentSettingTab === 'performReview' ? (
+								) : (
+									<></>
+								)}
+							</>
+						)}
+						{props.tabSelected === 3 && checkSupportPermissionType(supportModulePerformAssessment) && (
+							<>
+								{currentSettingTab === 'performReview' ? (
 									<Button
 										className={open ? 'add-btn active' : 'add-btn'}
 										color='primary'
@@ -378,6 +392,18 @@ export const SubHeader: React.FC<any> = (props) => {
 													<GoalFormColoredIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('goalFormLabel')} />
+											</ListItem>
+											<ListItem
+												id='add-goal-form-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleBulkGoalFormOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<GoalFormColoredIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('addBulkGoalFormUpload')} />
 											</ListItem>
 										</>
 									}
