@@ -20,7 +20,7 @@ import { GLOBAL_Task } from '../../config/app-url';
 import { Enums } from '../../config/enums';
 
 export const TaskWidget: React.FC<any> = (props: any) => {
-	const { globalTaskData = null, globalTaskLoading, toDoTaskCount, handleCompleteTask } = props;
+	const { globalTaskData, globalTaskLoading, toDoTaskCount, handleCompleteTask } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 

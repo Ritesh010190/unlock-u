@@ -280,9 +280,8 @@ export const AddTeam: React.FC<any> = (props) => {
 			if (teamFormData.teamLeaderId && teamFormData.teamLeaderId.employeeId) {
 				createPayload.teamLeaderId = teamFormData.teamLeaderId.employeeId;
 			}
-			if (!isEditForm && teamFormData.parentId && teamFormData.parentId.length > 0) {
-				createPayload.parentId = teamFormData.parentId[0].value;
-			}
+			createPayload.parentId =
+				teamFormData.parentId && teamFormData.parentId.length > 0 ? teamFormData.parentId[0].value : 0;
 			createPayload.assignedUsers = [];
 			if (assignedUsersCopy && assignedUsersCopy.length > 0) {
 				createPayload.assignedUsers = assignedUsersCopy.map((user: any) => {
