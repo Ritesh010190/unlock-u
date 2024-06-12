@@ -30,7 +30,11 @@ import {
 	recognitionReport,
 	checkInReport,
 } from '../../../action/common';
-import { performanceGoalFormDownloadStatusReport, goalCycleList, goalCycleRecordList } from '../../../action/adminSettings';
+import {
+	performanceGoalFormDownloadStatusReport,
+	goalCycleList,
+	goalCycleRecordList,
+} from '../../../action/adminSettings';
 import { fetchDownloadFeedbackReport, getOkrMasterData, fetchDownloadPipReport } from '../../../action/myGoal';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 import { OKRButton } from '../../Common/OKRButton';
@@ -192,7 +196,6 @@ export default function DownloadReports(props) {
 		}
 	};
 
-	
 	const getGoalCycleRecordList = async () => {
 		let requestPayload = {
 			finder: '',
@@ -220,7 +223,7 @@ export default function DownloadReports(props) {
 							let activeCycle = recordsCpy.filter((item) => item.status === 3);
 							if (activeCycle.length > 0) {
 								setGoalCycleReportCycle(activeCycle[0]);
-							} else{
+							} else {
 								let activeCycle = recordsCpy.filter((item) => item.isLastCompletedCycle);
 								if (activeCycle.length > 0) {
 									setGoalCycleReportCycle(activeCycle[0]);
@@ -834,7 +837,7 @@ export default function DownloadReports(props) {
 				</Box> */}
 				<Box className='downloadable-report-content col-full'>
 					<MenuList className='download-report-menu'>
-					{checkPermission(getPermissionResult?.employeePermissions, userDetailsReport) ? (
+						{checkPermission(getPermissionResult?.employeePermissions, userDetailsReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('orgUserListReport')}</Typography>
@@ -912,17 +915,12 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-							{checkPermission(getPermissionResult?.employeePermissions, goalCycleStatusReport) ? (
+						{checkPermission(getPermissionResult?.employeePermissions, goalCycleStatusReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('Goal Cycle Status Report')}</Typography>
 									<Typography variant='h6' className='font-weight-normal'>
 										{t('Goal Cycle Status Report')}
-										{
-											/**
-											 * sdgsgsggsg
-											 */
-										}
 									</Typography>
 								</Box>
 								<Box className='col col-2'>

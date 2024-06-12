@@ -46,9 +46,6 @@ export default function LetterDrawer(props: any) {
 
     const inputFileRef = useRef<HTMLInputElement>(null);
     const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
-    const [unsavedChanges, setUnsavedChanges] = useState<boolean>(false);
-    const [showConfirmationDialog, setShowConfirmationDialog] = useState<boolean>(false);
-    const [confirmationResult, setConfirmationResult] = useState<any>(false);
 
     const [uploadFileData, setUploadFileData] = useState({
         filePath: '',
@@ -111,7 +108,6 @@ export default function LetterDrawer(props: any) {
 
     const selectionChangeHandler = (event: any) => {
         setSelectTemplate(event.target.value);
-        setUnsavedChanges(true);
     };
 
     const handlePopperClose = () => {
@@ -156,8 +152,6 @@ export default function LetterDrawer(props: any) {
         }, 15);
 
         setErrorLogMessage([]);
-
-        setUnsavedChanges(true);
     };
 
     const handleTemplateSelection = async () => {
@@ -175,6 +169,16 @@ export default function LetterDrawer(props: any) {
                     return acc;
                 }, {});
 
+                // const sampleData = {
+                //     "Effective From(DD-MM-YYYY)*": "15-04-2020",
+                //     "EmailId*": "sample.email@domain.com",
+                //     "Employee ID*": "12345",
+                //     "First Name*": "John",
+                //     "Last Name*": "Doe",
+                //     "Letter Date(DD-MM-YYYY)*": "15-04-2020",
+                //     "Reference Number*": "REF1234567",
+                //     "Revised Designation*": "New Title"
+                // };
                 const worksheetData = [templateHeaders];
                 const worksheet = XLSX.utils.json_to_sheet(worksheetData);
                 const csvOutput = XLSX.utils.sheet_to_csv(worksheet);
@@ -288,41 +292,20 @@ export default function LetterDrawer(props: any) {
 
     const closeDrawer = (anchor: Anchor, open: boolean) => {
         setState({ ...state, [anchor]: open });
-        if (!open && unsavedChanges) {
-            setShowConfirmationDialog(true);
-        } else {
+    };
+
+    const toggleDrawer = (anchor: Anchor, open: boolean) =>
+        (event: React.KeyboardEvent | React.MouseEvent) => {
+            if (
+                event.type === 'keydown' &&
+                ((event as React.KeyboardEvent).key === 'Tab' ||
+                    (event as React.KeyboardEvent).key === 'Shift')
+            ) {
+                return;
+            }
             setIsDrawerOpen(open);
-        }
-    };
-
-    const toggleDrawer = (anchor: Anchor, open: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
-        if (
-            event.type === 'keydown' &&
-            ((event as React.KeyboardEvent).key === 'Tab' || (event as React.KeyboardEvent).key === 'Shift')
-        ) {
-            return;
-        }
-
-        if (!open && unsavedChanges) {
-            setShowConfirmationDialog(true);
-            return;
-        }
-
-        setIsDrawerOpen(open);
-        setState({ ...state, [anchor]: open });
-    };
-
-    const handleConfirmation = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
-        e.preventDefault();
-        if (type === 1) {
-            const anchor = 'right';
-            setIsDrawerOpen(false);
-            setState({ ...state, [anchor]: false });
-            setUnsavedChanges(false);
-        }
-        setShowConfirmationDialog(false);
-        setConfirmationResult(type);
-    };
+            setState({ ...state, [anchor]: open });
+        };
 
     useEffect(() => {
         if (isDrawerOpen) {
@@ -332,6 +315,7 @@ export default function LetterDrawer(props: any) {
             removeFile();
         }
     }, [isDrawerOpen]);
+
 
     useEffect(() => {
         const handleBodyClick = (event: any) => {
@@ -346,6 +330,7 @@ export default function LetterDrawer(props: any) {
             document.body.removeEventListener('click', handleBodyClick);
         };
     }, [openFilter]);
+
 
     return (
         <>
@@ -402,23 +387,46 @@ export default function LetterDrawer(props: any) {
                                                     )}
                                                 </Box>
 
-                                                <label htmlFor='fileInput' className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
+                                                {/* <Box className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
                                                     <Box className='upload-file-inner'>
                                                         <img src={UploadIcon} alt='Upload File' className='upload-img' />
-                                                        <Typography variant='h4' component='span'>
-                                                            {t('UsersBulkUploadBrowseFile')}
+                                                        <Typography variant='h4'>
+                                                            <label htmlFor='fileInput' className='file-input-label txt-wrap'>
+                                                                {t('UsersBulkUploadBrowseFile')}
+                                                                <input
+                                                                    ref={inputFileRef}
+                                                                    key={inputKey}
+                                                                    type='file'
+                                                                    id='fileInput'
+                                                                    accept='.csv, .xlsx, .xls'
+                                                                    onChange={handleFileChange}
+                                                                    style={{ display: 'none' }}
+                                                                />
+                                                            </label>
                                                         </Typography>
-                                                        <input
-                                                            ref={inputFileRef}
-                                                            key={inputKey}
-                                                            type='file'
-                                                            id='fileInput'
-                                                            accept='.csv, .xlsx, .xls'
-                                                            onChange={handleFileChange}
-                                                            style={{ display: 'none' }}
-                                                        />
                                                     </Box>
-                                                </label>
+                                                </Box> */}
+
+
+<label htmlFor='fileInput' className={`upload-file ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
+    <Box className='upload-file-inner'>
+        <img src={UploadIcon} alt='Upload File' className='upload-img' />
+        <Typography variant='h4' component='span'>
+            {t('UsersBulkUploadBrowseFile')}
+        </Typography>
+        <input
+            ref={inputFileRef}
+            key={inputKey}
+            type='file'
+            id='fileInput'
+            accept='.csv, .xlsx, .xls'
+            onChange={handleFileChange}
+            style={{ display: 'none' }}
+        />
+    </Box>
+</label>
+
+
 
                                                 <Box id='uploaded-file-details' className={`note-text ${selectTemplate !== '0' ? '' : 'disabled-upload-file'}`}>
                                                     <Typography variant='body1' className='short-des-text'>
@@ -512,12 +520,6 @@ export default function LetterDrawer(props: any) {
                     modalOpen={modalProps.open}
                 />
             )}
-            <DialogComponent
-                module='information'
-                message={t('unSavedItemAlert')}
-                handleCloseModal={handleConfirmation}
-                modalOpen={showConfirmationDialog}
-            />
         </>
     );
 }
