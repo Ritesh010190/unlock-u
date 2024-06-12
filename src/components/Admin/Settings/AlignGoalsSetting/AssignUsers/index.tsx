@@ -50,7 +50,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		user: false,
 	});
 	const [focussed, setFocussed] = React.useState<boolean>(false);
-	const [errorLogMessage, setErrorLogMessage] = useState([]);
+	const [errorLogMessage, setErrorLogMessage] = useState([]);	
 	const [errorRecordCount, setErrorRecordCount] = useState<any>({});
 	const [isSingleDateRangePicker, setIsSingleDateRangePicker] = useState<boolean>(false);
 	const [radioButtonDefaultValue, setRadioButtonDefaultValue] = useState<any>('1');

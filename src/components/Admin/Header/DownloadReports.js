@@ -30,7 +30,11 @@ import {
 	recognitionReport,
 	checkInReport,
 } from '../../../action/common';
-import { performanceGoalFormDownloadStatusReport, goalCycleList } from '../../../action/adminSettings';
+import {
+	performanceGoalFormDownloadStatusReport,
+	goalCycleList,
+	goalCycleRecordList,
+} from '../../../action/adminSettings';
 import { fetchDownloadFeedbackReport, getOkrMasterData, fetchDownloadPipReport } from '../../../action/myGoal';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 import { OKRButton } from '../../Common/OKRButton';
@@ -72,6 +76,8 @@ export default function DownloadReports(props) {
 	const [checkInReportStartDate, setCheckInReportStartDate] = useState(new Date().setMonth(new Date().getMonth() - 1));
 	const [goalCycleReportCycle, setGoalCycleReportCycle] = useState({});
 	const [goalCycleReportCycleList, setGoalCycleReportCycleList] = useState([]);
+	const [goalCycleReportList, setGoalCycleReportList] = useState([]);
+	const [goalCycleReport, setGoalCycleReport] = useState({});
 	const { performanceGoalCycle, goalUserCycle } = useSelector((state) => state?.adminSettingReducer);
 	const [progressLoader, setProgressLoader] = useState(false);
 	const [feedbackLoader, setFeedbackLoader] = useState(0);
@@ -144,7 +150,8 @@ export default function DownloadReports(props) {
 		name: '',
 	});
 	useEffect(() => {
-		getGoalCycleList();
+		//getGoalCycleList();
+		getGoalCycleRecordList();
 	}, []);
 	const getGoalCycleList = async () => {
 		let requestPayload = {
@@ -189,6 +196,53 @@ export default function DownloadReports(props) {
 		}
 	};
 
+	const getGoalCycleRecordList = async () => {
+		let requestPayload = {
+			finder: '',
+			pageIndex: 1,
+			sortingText: 'createdOn',
+			order: 'desc',
+			pageSize: 100,
+		};
+		try {
+			const response = await dispatch(goalCycleRecordList(requestPayload));
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entityList } = response.data;
+					if (entityList) {
+						let records = entityList;
+						if (records && records.length) {
+							records = records.filter((item) => item.status !== 1 && item.status !== 2);
+							let recordsCpy = records.map((item) => {
+								return {
+									...item,
+									performanceCycleId: item.performanceGoalCycleId,
+								};
+							});
+							setGoalCycleReportCycleList(recordsCpy);
+							let activeCycle = recordsCpy.filter((item) => item.status === 3);
+							if (activeCycle.length > 0) {
+								setGoalCycleReportCycle(activeCycle[0]);
+							} else {
+								let activeCycle = recordsCpy.filter((item) => item.isLastCompletedCycle);
+								if (activeCycle.length > 0) {
+									setGoalCycleReportCycle(activeCycle[0]);
+								}
+							}
+						} else {
+							setGoalCycleReportCycleList([]);
+						}
+					} else {
+						setGoalCycleReportCycleList([]);
+					}
+				} else {
+					setGoalCycleReportCycleList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
 	useEffect(() => {
 		if (performanceCycleReportList && performanceCycleReportList.length > 0) {
 			setPerformList(performanceCycleReportList[0]);
@@ -783,7 +837,7 @@ export default function DownloadReports(props) {
 				</Box> */}
 				<Box className='downloadable-report-content col-full'>
 					<MenuList className='download-report-menu'>
-					{checkPermission(getPermissionResult?.employeePermissions, userDetailsReport) ? (
+						{checkPermission(getPermissionResult?.employeePermissions, userDetailsReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('orgUserListReport')}</Typography>
@@ -861,7 +915,7 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-							{checkPermission(getPermissionResult?.employeePermissions, goalCycleStatusReport) ? (
+						{checkPermission(getPermissionResult?.employeePermissions, goalCycleStatusReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
 									<Typography variant='body1'>{t('Goal Cycle Status Report')}</Typography>

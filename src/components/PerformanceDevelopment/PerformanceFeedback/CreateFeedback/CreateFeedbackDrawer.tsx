@@ -226,6 +226,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		setSelectedStartDate(null);
 		setSelectedEndDate(null);
 		setExtendDateToggle(true);
+		if (!feedbackFormDetails?.fromExtension) {
+			setIsDatesDisabled({ start: false, end: false });
+		}
 	};
 
 	const handleInputThrottled = (value: any, key: string) => {
@@ -253,11 +256,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 				feedbackTimeframeId: Enums.ZERO,
 				feedbackId: 0,
 				extendTimeframeStartDate: feedbackFormDetails.timeframeStartDate?._d
-				? formatFeedbackDate(feedbackFormDetails.timeframeStartDate?._d)
-				: '',
+					? formatFeedbackDate(feedbackFormDetails.timeframeStartDate?._d)
+					: '',
 				extendTimeframeEndDate: feedbackFormDetails.timeframeEndDate?._d
-				? formatFeedbackDate(feedbackFormDetails.timeframeEndDate?._d)
-				: '',
+					? formatFeedbackDate(feedbackFormDetails.timeframeEndDate?._d)
+					: '',
 				feedbackReasonId: reasonType?.feedbackReasonId,
 				createdBy: userDetail.employeeId,
 			});
@@ -419,7 +422,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																		if (isCreateTimeframe) {
 																			const someDate = new Date(range._d);
 																			const numberOfDaysToAdd =
-																				feedbackFormDetails.feedbackCategory?.timeframeDuration || 10;
+																				feedbackFormDetails.feedbackCategory?.timeframeDuration - 1 || 10;
 																			const result = moment(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
 																			setFeedbackFormDetails({
 																				...feedbackFormDetails,
@@ -539,8 +542,9 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																	endDateValue = moment(
 																		endDateValue.setDate(
 																			endDateValue.getDate() +
-																				openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
-																					.autoExtensionsDays
+																				(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
+																					.autoExtensionsDays -
+																					1)
 																		)
 																	);
 																}
@@ -554,7 +558,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 														/>
 														<HeaderTooltip
 															infoTooltipClass='extend-feedback-info-tooltip'
-															tooltipText={t('extendEndDateInfoText')}
+															tooltipText={t('extendEndDateInfoText', {
+																extendDays:
+																	openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
+																		.autoExtensionsDays || 0,
+															})}
 															tooltipPlacement='top'
 														/>
 													</Box>

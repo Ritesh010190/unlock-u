@@ -14,6 +14,7 @@ import {
 	goalFormList,
 	performanceGoalFormDeleteReport,
 	ratingFormDelete,
+	reloadGoalFormList,
 	setHighlightGoalFormId,
 	setPaginationData,
 } from '../../../../../../action/adminSettings';
@@ -44,7 +45,7 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 	const [goalFormListData, setGoalFormListData] = useState<any>(null);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [sortingData, setSortingData] = useState<any>({ column: '', order: '' });
-	const { highlightGoalFormId } = useSelector((state: any) => state?.adminSettingReducer);
+	const { highlightGoalFormId, reloadGoalFormListData } = useSelector((state: any) => state?.adminSettingReducer);
 	const [checkBoxListData, setCheckBoxListData] = useState<any[]>([
 		{ id: 1, name: t('goalFormDailogCheckbox1') },
 		{ id: 2, name: t('goalFormDailogCheckbox2') },
@@ -67,6 +68,22 @@ export const GoalsFormsList: React.FC<any> = (props: any) => {
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalCycleSearchTextArray, pageIndex, pageSize]);
+
+	useEffect(() => {
+		if (reloadGoalFormListData === true) {
+			getGoalFormListDetails({
+				finder: '',
+				pageIndex: 1,
+				sortingText: '',
+				order: '',
+				pageSize: pageSize,
+			});
+			dispatch(getPerformanceGoalTabCount());
+			dispatch(reloadGoalFormList(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [reloadGoalFormListData]);
+
 	useEffect(() => {
 		if (goalFormListData && goalFormListData?.records && goalFormListData?.records?.length) {
 			setTimeout(() => {

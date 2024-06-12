@@ -30,6 +30,7 @@ import {
 	performPreviewForm,
 	goalFormListAPI,
 	goalCycleListAPI,
+	goalCycleRecordListAPI,
 	goalCycleDetailsAPI,
 	addGoalCycleAPI,
 	isTimeframeOverlapAPI,
@@ -69,6 +70,7 @@ import {
 	MANAGE_SCALE_LIST_SUCCESS,
 	MANAGE_SCALE_LIST_FAILED,
 	HIGHLIGHT_GOAL_FORM_ID,
+	RELOAD_GOAL_FORM_LIST,
 	ALIGN_GOAL_PAGINATION_DATA,
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
@@ -107,9 +109,9 @@ export const getPerformanceGoalTeamDetails = (data) => {
 		return getPerformanceGoalTeamDetailsAPI(data);
 	};
 };
-export const getGoalCycleSelectorApi = () => {
+export const getGoalCycleSelectorApi = (data) => {
 	return (dispatch) => {
-		return getGoalCycleSelector()
+		return getGoalCycleSelector(data ? data : '')
 			.then((response) => {
 				if (response.status === 200) {
 					response.data.entityList = response.data.entityList.map((data) => {
@@ -413,6 +415,11 @@ export const goalCycleList = (data) => {
 		return goalCycleListAPI(data);
 	};
 };
+export const goalCycleRecordList = (data) => {
+	return () => {
+		return goalCycleRecordListAPI(data);
+	};
+};
 export const goalCycleDetails = (data) => {
 	return () => {
 		return goalCycleDetailsAPI(data);
@@ -539,6 +546,11 @@ export const performanceGoalFormDownloadStatusReport = (data) => {
 
 export const setHighlightGoalFormId = (payload) => ({
 	type: HIGHLIGHT_GOAL_FORM_ID,
+	payload,
+});
+
+export const reloadGoalFormList = (payload) => ({
+	type: RELOAD_GOAL_FORM_LIST,
 	payload,
 });
 

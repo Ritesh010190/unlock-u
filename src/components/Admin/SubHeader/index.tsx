@@ -3,7 +3,13 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { AddIconSvg, CopyOkrsIconColored, DashIcon, PerformanceColoredIcon } from '../../../config/svg/CommonSvg';
-import { addNewRole, addNewUsers, createTeams, supportModulePerformAssessment, supportModuleRecognize } from '../AdminConstant';
+import {
+	addNewRole,
+	addNewUsers,
+	createTeams,
+	supportModulePerformAssessment,
+	supportModuleRecognize,
+} from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import {

@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { CreateBulkGoalForm } from './CreateBulkGoalForm';
 import { MainDrawer } from '../../../CommonComponent/MainDrawer';
 import { useDispatch } from 'react-redux';
-import { bulkUploadGoalForm } from '../../../../../action/adminSettings';
+import { bulkUploadGoalForm, reloadGoalFormList } from '../../../../../action/adminSettings';
+import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 
 export const AddBulkFormDrawer: React.FC<any> = (props) => {
 	const { goalBulkFormOpen, setGoalBulkFormOpen } = props;
@@ -56,7 +57,10 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 	const uploadBulkUser = async (e: any) => {
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
 			try {
-				const fileUploadDetails: any = await dispatch(bulkUploadGoalForm());
+				const formData = new FormData();
+				formData.append('formFile', uploadFileData.filePath);
+				let fileUploadDetails: any = await dispatch(bulkUploadGoalForm(formData));
+				fileUploadDetails = fileUploadDetails.data;
 
 				const responseAPI = fileUploadDetails?.messageList;
 				const keys = Object.keys(responseAPI);
@@ -67,6 +71,7 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 					//refresh list here
 					setFormError({});
 					setLoader(false);
+					dispatch(reloadGoalFormList(true));
 				} else {
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 					setFormError({ bulkUserError: messages });
@@ -89,6 +94,13 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 		} else {
 			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
 		}
+	};
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 1) {
+			setGoalBulkFormOpen({ open: false, data: {} });
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 	return (
 		<>
@@ -134,6 +146,14 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 					isFooterVisible={true}
 				/>
 			</Fragment>
+			{modalProps.open && (
+				<DialogComponent
+					module='information'
+					message={modalProps.message}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</>
 	);
 };

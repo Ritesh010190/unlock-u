@@ -336,7 +336,12 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 						: {};
 
 				if (keyName === 'feedbackCategory' && !(value && value.isTimeframeVisible)) {
-					setFeedbackFormDetails({ ...feedbackFormDetails, timeFrame: null, [keyName]: value });
+					setFeedbackFormDetails({
+						...feedbackFormDetails,
+						timeframeEndDate: null,
+						timeframeStartDate: null,
+						[keyName]: value,
+					});
 				} else if (keyName === 'feedbackType') {
 					setFeedbackFormDetails({ ...feedbackFormDetails, [keyName]: value, feedbackCategory: null });
 				} else {

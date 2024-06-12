@@ -27,12 +27,24 @@ import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { TaskLinkPopper } from './TaskLinkPopper';
 import { RequestOneOnOneIcon, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 import { supportModuleAlignOkr } from '../Admin/AdminConstant';
+import { Conversation } from '../Goals/Cfr/Conversations/Conversation';
+import { OKRDrawer } from '../Common/OKRDrawer';
+import { Cfr } from '../Goals/Cfr';
+import {
+	UpdateConversation,
+	addConversation,
+	deleteConversation,
+	getConversation,
+	likeConversation,
+} from '../../action/cfr';
+import { useDispatch, useSelector } from 'react-redux';
 
 export const TaskQuickLinks: React.FC<any> = (props: any) => {
 	const {
 		isLaunchFormEdited,
 		setIsLaunchFormEdited,
 		formDetails,
+		taskData,
 		setFormDetails,
 		handleAddTaskDueDateChange,
 		curCycleData,
@@ -77,6 +89,64 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 		return disabled;
 	};
 
+	const [openCFR, setOpenCFR] = useState<boolean>(false);
+	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
+	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {}, taggedUser: {} });
+	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
+	const [unsavedCfrProps, setUnsavedCfrProps] = React.useState<any>({ open: false, event: null, source: '' });
+	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string, taggedUser = {}) => {
+		if (Boolean(okr) || Boolean(kr)) {
+			setOpenCFR(true);
+			setModalCfrData({
+				type: type,
+				okr: okr,
+				kr: kr,
+				taskData: taskData,
+				taggedUser: taggedUser,
+			});
+		}
+	};
+
+	const handleCfrDrawerClose = (event: any, type: string) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'save') {
+			event.preventDefault();
+			setOpenCFR(false);
+			if (modalCfrData.type === 1 && modalCfrData?.okr?.isUnreadConversation === true) {
+				modalCfrData.okr.isUnreadConversation = false;
+			} else if (modalCfrData.type === 2 && modalCfrData?.kr?.isUnreadConversation === true) {
+				modalCfrData.kr.isUnreadConversation = false;
+			}
+			//props.resetConversation();
+			//props.resetNotes();
+		} else if (type === 'cancel') {
+			if (isTaskModified) {
+				setUnsavedCfrProps({ open: true, event: null, source: 'close' });
+			} else {
+				setOpenCFR(false);
+				setUnsavedCfrProps({ open: false, event: null, source: '' });
+			}
+		}
+	};
+
+	const dispatch = useDispatch();
+	const getConversationData = (data: any) => {
+		dispatch(getConversation(data));
+	};
+	const addConversationData = (data: any) => {
+		return dispatch(addConversation(data));
+	};
+	const updateConversationData = (data: any) => {
+		return dispatch(UpdateConversation(data));
+	};
+	const likeConversationData = (data: any) => {
+		return dispatch(likeConversation(data));
+	};
+	const deleteConversationData = (data: any) => {
+		return dispatch(deleteConversation(data));
+	};
+	const { conversationList, getConversationStatus } = useSelector((state: any) => state?.cfrReducer);
 	return (
 		<Box className='quick-links-btn'>
 			<Box className='links-col priority-links'>
@@ -274,7 +344,60 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 					setFormDetails={setFormDetails}
 				/>
 			</Box>
-
+			{!isCreateTask ? (
+				<Box className='links-col task-conversation-action'>
+					<Conversation
+						selectTab={'conversation'}
+						handleCfrOpen={handleCfrOpen}
+						modalCfrData={modalCfrData}
+						okr={formDetails}
+						type={4}
+						{...props}
+					/>
+				</Box>
+			) : (
+				<></>
+			)}
+			{openCFR && (
+				<OKRDrawer
+					open={openCFR}
+					drawerClassName={'main-drawer-panel main-drawer-titlepanel ok-cfr-panel'}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={''}
+					drawerHead={false}
+					children={
+						<Cfr
+							isCfrUpdated={isCfrUpdated}
+							setIsCfrUpdated={setIsCfrUpdated}
+							{...props}
+							kr={modalCfrData.taskData}
+							okr={modalCfrData.okr}
+							type={modalCfrData.type}
+							taggedUser={modalCfrData.taggedUser}
+							setIsTaskModified={setIsTaskModified}
+							openCFR={openCFR}
+							setOpenCFR={setOpenCFR}
+							setUnsavedCfrProps={setUnsavedCfrProps}
+							unsavedCfrProps={unsavedCfrProps}
+							getConversation={getConversationData}
+							addConversation={addConversationData}
+							UpdateConversation={updateConversationData}
+							likeConversation={likeConversationData}
+							deleteConversation={deleteConversationData}
+							conversationList={conversationList}
+							getConversationStatus={getConversationStatus}
+							selectTab={'conversation'}
+						/>
+					}
+					moreButton={false}
+					handleDrawerClose={(event: any) => handleCfrDrawerClose(event, 'cancel')}
+					handleSaveClick={(event: any) => handleCfrDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleCfrDrawerClose(event, 'cancel')}
+					hideDefaultButton={true}
+					isAnyDrawerOpened={props.isAnyDrawerOpened}
+					appDrawerInfo={props.appDrawerInfo}
+				/>
+			)}
 			{!isCreateTask && (
 				<>
 					{/* {formDetails?.requestLinkDetails && formDetails?.requestLinkDetails?.reciverName ? (
