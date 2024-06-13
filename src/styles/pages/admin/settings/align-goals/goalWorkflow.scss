@@ -1,9 +1,75 @@
 @import '../../../../sass-utils/variables';
 
 .goal-workflow-settings-area {
-	.goal-workflow-switch {
+	.goal-workflow-type {
+		padding-bottom: 15px;
+	}
+	.goal-workflow-radio-box {
+		padding-bottom: 15px;
 		.MuiFormControlLabel-root {
-			margin-left: 0;
+			margin-left: -8px;
+		}
+		.MuiRadio-root {
+			padding: 6px;
+			color: $color-new-common4;
+			svg {
+				width: 16px;
+				height: 16px;
+				path {
+					fill: rgba($color-new-common3, 0.5);
+				}
+			}
+			&:hover {
+				background: transparent;
+				svg {
+					path {
+						fill: $color-new-common4;
+					}
+				}
+			}
+			&.Mui-checked {
+				svg {
+					path {
+						fill: $color-new-common4;
+					}
+				}
+			}
+		}
+	}
+	.goal-workflow-search {
+		padding-bottom: 20px;
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+		}
+		.search-text-field {
+			width: calc(33.333% - 15px);
+		}
+	}
+	.settings-fields {
+		width: 100%;
+		@include flex;
+		@include justify-content(space-between);
+		margin-bottom: 20px;
+		.settings-fields-col {
+			width: calc(33.333% - 15px);
+			max-width: calc(33.333% - 15px);
+			.MuiFormLabel-root {
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+				}
+				&.disable-label {
+					color: rgba($color-primary2, 0.5);
+					svg {
+						path {
+							fill: rgba($color-primary2, 0.5);
+						}
+					}
+				}
+			}
 		}
 	}
 }

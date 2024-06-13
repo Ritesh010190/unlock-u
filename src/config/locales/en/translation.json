@@ -2150,5 +2150,8 @@
 	"maxExtention":"Max extensions allowed reached.",
 	"goalWorkflow":"Goal Workflow",
 	"noRecognizationYet":"No recognization yet",
-	"selectCycle":"Select cycle"
+	"selectCycle":"Select cycle",
+	"employeeLabel":"Employee",
+	"searchEmployee":"Search Employee",
+	"revertToStage":"Revert to stage"
 }

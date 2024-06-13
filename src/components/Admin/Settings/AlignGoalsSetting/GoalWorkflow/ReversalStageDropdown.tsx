@@ -5,11 +5,16 @@ import ClickAwayListener from '@material-ui/core/ClickAwayListener';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 
-export const WorkflowCycleDropdown: React.FC<any> = (props: any) => {
-	const { selectedVal, optionsList, handleChange } = props;
+export const ReversalStageDropdown: React.FC<any> = (props: any) => {
+	const { selectedVal, handleChange } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 	const [selectedValue, setSelectedValue] = useState<any>({});
+	const optionsList = [
+		{ responseTypeId: 1, responseTypeName: 'Not Set (blank)' },
+		{ responseTypeId: 1, responseTypeName: 'Draft' },
+		{ responseTypeId: 1, responseTypeName: 'Sent for Approval' },
+	];
 
 	/**
 	 * auto status true if any user assigned
