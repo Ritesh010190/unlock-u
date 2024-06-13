@@ -50,7 +50,7 @@ import { praiseRecognizeId } from '../../action/recognize';
 import { ReportsTooltipIcon } from '../../config/svg/CommonSvgIcon';
 import { ChatBot } from '../ChatBot';
 import { OKRButton } from '../Common/OKRButton';
-import { supportModuleAlignOkr, supportModulePerformAssessment } from '../Admin/AdminConstant';
+import { supportModuleAlignGoals, supportModuleAlignOkr, supportModulePerformAssessment } from '../Admin/AdminConstant';
 import { DashboardMyGoals } from './DashboardMyGoals';
 
 const Home: React.FC<any> = (props: any) => {
@@ -417,7 +417,7 @@ const Home: React.FC<any> = (props: any) => {
 						</Box> */}
 					</Box>
 				</Box>
-				{!checkSupportPermission(supportModuleAlignOkr) ? (
+				{checkSupportPermission(supportModuleAlignGoals) ? (
 					<>
 						<Box className='goals-dashboard-area'>
 							<Box
