@@ -70,6 +70,41 @@
 					}
 				}
 			}
+			&.current-stage-col {
+				@include flex;
+				@include align-items(center);
+				.MuiFormLabel-root {
+					padding-bottom: 0;
+				}
+			}
 		}
+	}
+	.goal-stage-status {
+		margin-left: 10px;
+		.MuiChip-root {
+			&.draft-chip {
+				color: $color-tags;
+				border: 1px solid $color-tags;
+				background-color: $color-okr-highlighter;
+			}
+			&.lagging-chip {
+				background: $color-lagging;
+				border: 1px solid $color-lagging;
+				.MuiChip-label {
+					color: $color-white;
+				}
+			}
+			&.on-track-chip {
+				background: $color-on-track;
+				border: 1px solid $color-on-track;
+				.MuiChip-label {
+					color: $color-white;
+				}
+			}
+		}
+	}
+	.goal-settings-actions {
+		@include flex;
+		@include justify-content(flex-end);
 	}
 }

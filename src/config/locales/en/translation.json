@@ -2153,5 +2153,6 @@
 	"selectCycle":"Select cycle",
 	"employeeLabel":"Employee",
 	"searchEmployee":"Search Employee",
+	"currentStage":"Current stage",
 	"revertToStage":"Revert to stage"
 }

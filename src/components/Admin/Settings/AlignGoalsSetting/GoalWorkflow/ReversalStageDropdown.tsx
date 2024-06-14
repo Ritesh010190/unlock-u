@@ -6,7 +6,7 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const ReversalStageDropdown: React.FC<any> = (props: any) => {
-	const { selectedVal, handleChange } = props;
+	const { handleChange } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 	const [selectedValue, setSelectedValue] = useState<any>({});
@@ -15,19 +15,6 @@ export const ReversalStageDropdown: React.FC<any> = (props: any) => {
 		{ responseTypeId: 1, responseTypeName: 'Draft' },
 		{ responseTypeId: 1, responseTypeName: 'Sent for Approval' },
 	];
-
-	/**
-	 * auto status true if any user assigned
-	 */
-	useEffect(() => {
-		if (selectedVal) {
-			let selectedItem = optionsList.filter((item: any) => item.responseTypeId === selectedVal);
-			setSelectedValue(selectedItem.length > 0 ? selectedItem[0] : optionsList[0]);
-		} else {
-			setSelectedValue(optionsList[0]);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedVal, optionsList]);
 
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
