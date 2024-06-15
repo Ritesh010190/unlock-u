@@ -15,6 +15,7 @@ import { EmailIcon, NameIcon, ReportingToIcon } from '../../../../../config/svg/
 import { SearchIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { ReversalStageDropdown } from './ReversalStageDropdown';
 import { OKRButton } from '../../../../Common/OKRButton';
+import { GoalFormIcon } from '../../../../../config/svg/MyGoalSvg';
 
 export const GoalWorkflow: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -45,26 +46,30 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 					</RadioGroup>
 				</Box>
 				{allEmpChecked === true ? (
-					<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
-						<>
-							<Box className='settings-fields'>
-								<Box className='settings-fields-col current-stage-col'>
-									<FormLabel component='legend'>{t('currentStage')}</FormLabel>
-									<Box className='goal-stage-status'>
-										<Chip className='lagging-chip' label={'Approved'} />
-									</Box>
+					<>
+						<Box className='settings-fields'>
+							<Box className='settings-fields-col current-stage-col'>
+								<FormLabel component='legend'>
+									<GoalFormIcon />
+									{t('currentGoalStatus')}
+								</FormLabel>
+								<Box className='goal-stage-status'>
+									<Chip className='lagging-chip' label={'Approved'} />
 								</Box>
 							</Box>
-							<Box className='settings-fields'>
-								<Box className='settings-fields-col'>
-									<FormLabel component='legend'>{t('revertToStage')}</FormLabel>
-									<ReversalStageDropdown />
-								</Box>
+						</Box>
+						<Box className='settings-fields'>
+							<Box className='settings-fields-col'>
+								<FormLabel component='legend'>
+									<GoalFormIcon />
+									{t('revertGoalStatus')}
+								</FormLabel>
+								<ReversalStageDropdown />
 							</Box>
-						</>
-					</Grow>
+						</Box>
+					</>
 				) : (
-					<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
+					<>
 						<Box>
 							<Box className='goal-workflow-search'>
 								<TextField
@@ -147,7 +152,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						</Box>
-					</Grow>
+					</>
 				)}
 			</Box>
 			<Box className='goal-settings-actions'>
