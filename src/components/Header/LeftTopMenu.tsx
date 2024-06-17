@@ -187,7 +187,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			dispatch(getFeedbackAlertData());
 			dispatch(getPipAlertData());
 			props.isCheckinSubmitted();
-			props.getConfidenceAlertDetails(confidenceData);
+			//props.getConfidenceAlertDetails(confidenceData);
 		}
 	}, [props.userImpersonated]);
 
@@ -219,7 +219,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		}
 		if (!props.confidenceAlertData?.isNewOkrAlert) {
 			const confidenceData = `cycle=${cycleId}`;
-			props.getConfidenceAlertDetails(confidenceData);
+			//props.getConfidenceAlertDetails(confidenceData);
 		}
 	};
 
