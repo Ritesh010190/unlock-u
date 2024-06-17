@@ -57,6 +57,7 @@ import {
 	validateBulkUploadGoalFormApi,
 	bulkUploadGoalFormApi,
 	exportEachGoalFormAPI,
+	saveGoalWorkflowAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -588,5 +589,11 @@ export const validateBulkUploadGoalForm = (data) => {
 export const bulkUploadGoalForm = (data) => {
 	return () => {
 		return bulkUploadGoalFormApi(data);
+	};
+};
+
+export const saveGoalWorkflow = (data) => {
+	return () => {
+		return saveGoalWorkflowAPI(data);
 	};
 };

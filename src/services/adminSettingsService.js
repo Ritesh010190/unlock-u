@@ -48,6 +48,7 @@ import {
 	PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD,
 	PERFORMANCE_FORM_BULK_UPLOAD,
 	EACH_GOAL_FORM_DOWNLOAD,
+	PERFORMANCE_GOAL_WORKFLOW,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -117,3 +118,5 @@ export const getPerformanceGoalResponseListAPI = (data) =>
 
 export const validateBulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD}`, data);
 export const bulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_BULK_UPLOAD}`, data);
+
+export const saveGoalWorkflowAPI = (data) => putRequest(`${PERFORMANCE_GOAL_WORKFLOW}`, data);

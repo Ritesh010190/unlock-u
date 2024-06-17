@@ -45,6 +45,9 @@
 		}
 		.search-text-field {
 			width: calc(33.333% - 15px);
+			.MuiInputAdornment-positionStart {
+				margin-right: 4px;
+			}
 		}
 	}
 	.settings-fields {
