@@ -45,6 +45,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 		openScreen,
 		setOpenScreen,
 		isDeleteInProgress,
+		isLocked,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -283,6 +284,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							saveButtonText={'Assign'}
 							onDeleteContributor={onDeleteContributor}
 							isDeleteInProgress={isDeleteInProgress}
+							isLocked={isLocked}
 						/>
 					) : (
 						<IndividualKrMembersList
@@ -307,6 +309,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							defaultIsGroupTargetValue={defaultIsGroupTargetValue}
 							targetValue={targetValue}
 							krStartValue={krStartValue}
+							isLocked={isLocked}
 						/>
 					)}
 				</Box>

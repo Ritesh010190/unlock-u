@@ -55,6 +55,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		resetTeamListData,
 		isBecomeContributor,
 		checkTargetValue,
+		isLocked,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -1075,7 +1076,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	return (
 		<Box
 			className={
-				hideDefaultButton || addContributorOpen
+				hideDefaultButton || addContributorOpen || isLocked
 					? 'kr-assign-contributor assignee-data add-contributor-open'
 					: 'kr-assign-contributor assignee-data'
 			}
@@ -1113,7 +1114,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 							className={`btn-link-type1 disabled ${
 								addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 							}`}
-							disabled={hideDefaultButton || keyAttribute.isDefaultGoalKey || !Boolean(checkTargetValue())}
+							disabled={isLocked || hideDefaultButton || keyAttribute.isDefaultGoalKey || !Boolean(checkTargetValue())}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
 							id={'mng-contributor-btn'}
@@ -1135,7 +1136,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								addButtonClassName='add-btn'
 								avatarClassName=''
 								isButtonVisible={false}
-								isButtonDisable={hideDefaultButton || isButtonDisable || keyAttribute.isDefaultGoalKey}
+								isButtonDisable={isLocked || hideDefaultButton || isButtonDisable || keyAttribute.isDefaultGoalKey}
 								isOnHoverVisible={true}
 								contributorDetailsType={true}
 								showEditHeader={!keyAttribute.isDefaultGoalKey}
@@ -1158,7 +1159,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 									!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('AddMoreContributors') : ''
 								}
 								handleClick={onHandleAddUserClick}
-								disabled={!Boolean(checkTargetValue()) || keyAttribute.isDefaultGoalKey || false}
+								disabled={!Boolean(checkTargetValue()) || isLocked || keyAttribute.isDefaultGoalKey || false}
 								id={'add-contributor-btn'}
 							/>
 						) : (
@@ -1231,6 +1232,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					selectedTeamIds={selectedTeamIds}
 					setSelectedTeamIds={setSelectedTeamIds}
 					isDeleteInProgress={isDeleteInProgress}
+					isLocked={isLocked}
 				/>
 			)}
 
@@ -1282,6 +1284,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					selectedUsersData={selectedUsersData}
 					setSelectedUsersData={setSelectedUsersData}
 					isDeleteInProgress={isDeleteInProgress}
+					isLocked={isLocked}
 				/>
 			) : (
 				<></>
@@ -1340,6 +1343,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					calloutsData={calloutsData}
 					onSaveContributorDetails={onSaveContributorDetails}
 					selectedMetricDetail={selectedMetricDetail}
+					isLocked={isLocked}
 				/>
 			)}
 

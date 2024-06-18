@@ -54,6 +54,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		openScreen,
 		setOpenScreen,
 		isDeleteInProgress,
+		isLocked,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -375,6 +376,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							calloutsData={calloutsData}
 							saveButtonText={'Save'}
 							isDeleteInProgress={isDeleteInProgress}
+							isLocked={isLocked}
 						/>
 					) : (
 						<TeamMembersList

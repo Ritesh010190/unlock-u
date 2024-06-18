@@ -55,6 +55,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		setEditModee,
 		updateGoalDateRangeCycleChangeUpdate,
 		currentCycleId,
+		isLocked,
 	} = props;
 
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
@@ -586,6 +587,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const onHandleLinkObjectiveClick = async (event: any) => {
 		if (
+			isLocked ||
 			goalsAttribute.isDefaultGoalObjective ||
 			(goalsAttribute.goalObjectiveId &&
 				goalsAttribute?.goalObjectiveId !== 0 &&
@@ -829,7 +831,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									'aria-label': t('objective'),
 									disableUnderline: true,
 									autoFocus: true,
-									disabled: goalsAttribute.isDefaultGoalObjective,
+									disabled: isLocked || goalsAttribute.isDefaultGoalObjective,
 								}}
 								fullWidth
 								multiline
@@ -874,7 +876,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												className={`${item.okrNatureId === nature ? 'active' : ''}`}
 												id={item.okrNatureId === 1 ? 'aspirational-btn' : 'committed-btn'}
 												tooltipClassName='tooltip-layout4'
-												disabled={goalsAttribute.isDefaultGoalObjective}
+												disabled={isLocked || goalsAttribute.isDefaultGoalObjective}
 											/>
 										))}
 									</ButtonGroup>
@@ -888,7 +890,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</Box>
 						)}
 						{loggedInUserDetail.isTeamLeader ? (
-							<Box className={`drawer-input-field ${goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''}`}>
+							<Box className={`drawer-input-field ${isLocked || goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''}`}>
 								<Box>
 									<FormLabel component='legend' id='team-selection'>
 										{t('okrTeamLabel')}
@@ -899,7 +901,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										goalsAttribute={goalsAttribute}
 										handleSelectionChange={handleSelectionChange}
 										disabledBtn={
-											goalsAttribute.isDefaultGoalObjective /*!(
+											isLocked || goalsAttribute.isDefaultGoalObjective /*!(
 											!goalsAttribute?.goalObjectiveId ||
 											(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
 												!goalsAttribute.importedId)
@@ -979,7 +981,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						</Box>
 						<Box
 							className={`drawer-input-field drawer-date-field helperText-bottom ${
-								goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''
+								isLocked || goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''
 							}`}
 						>
 							<FormLabel id='obj-set-timeframe' component='legend'>
@@ -1015,7 +1017,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setSelectedDateRange={setSelectedDateRange}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
-								isDatePickerDisable={goalsAttribute.isDefaultGoalObjective}
+								isDatePickerDisable={isLocked || goalsAttribute.isDefaultGoalObjective}
 								isCycleDisable={goalsAttribute?.importedId > 0 ? true : false}
 								resToUseInCalendar={resToUseInCalendar}
 								editModee={editModee}
@@ -1026,7 +1028,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						{!goalsAttribute.isPrivate && (
 							<Box
 								className={`drawer-input-field link-objective pos-rel ${
-									goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''
+									isLocked || goalsAttribute.isDefaultGoalObjective ? 'disabled-virtual' : ''
 								}`}
 							>
 								<Box
