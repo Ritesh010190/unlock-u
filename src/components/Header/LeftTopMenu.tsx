@@ -347,7 +347,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													id='direct-report-link'
 												>
 													<DirectReportsIcon />
-													<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
+													<Typography variant='h5'>{t('peoplesProgress')}</Typography>
 												</ListItem>
 											)}
 											{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (

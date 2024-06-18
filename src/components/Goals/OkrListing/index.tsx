@@ -64,6 +64,7 @@ import '../../../styles/pages/okr-listing/okr-listing.scss';
 import { PerformanceGoals } from '../../PerformanceGoals';
 import { PerformanceTeamGoals } from '../../PerformanceGoals/PerformanceTeamGoals';
 import { getGoalCycleSelectorApi } from '../../../action/adminSettings';
+import { PeopleProgress } from '../PeopleProgress';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2567,7 +2568,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={2}>
 								<Box className='pad-container'>
-									<DirectReportCard
+									<PeopleProgress
 										directReportFilter={directReportFilter}
 										userDetail={userDetail}
 										year={year}
@@ -2575,6 +2576,14 @@ export const OkrListing: React.FC<any> = (props) => {
 										directReportStateChange={directReportStateChange}
 										{...props}
 									/>
+									{/* <DirectReportCard
+										directReportFilter={directReportFilter}
+										userDetail={userDetail}
+										year={year}
+										cycleId={cycleId}
+										directReportStateChange={directReportStateChange}
+										{...props}
+									/> */}
 								</Box>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={3}>

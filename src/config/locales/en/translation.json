@@ -2154,5 +2154,8 @@
 	"employeeLabel":"Employee",
 	"searchEmployee":"Search Employee",
 	"currentGoalStatus":"Current goal status",
-	"revertGoalStatus":"Revert goal status"
+	"revertGoalStatus":"Revert goal status",
+	"peoplesProgress":"People's Progress",
+	"myDirectReports":"My direct reports",
+	"otherTeams":"Other teams"
 }

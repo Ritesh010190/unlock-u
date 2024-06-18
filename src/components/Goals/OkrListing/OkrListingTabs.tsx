@@ -131,7 +131,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						<Tab
 							disabled={okrType === 1}
 							//icon={<DirectReportsIcon />}
-							label={t('DirectReportsLable')}
+							label={t('peoplesProgress')}
 							value={2}
 							{...a11yProps(2)}
 						/>
