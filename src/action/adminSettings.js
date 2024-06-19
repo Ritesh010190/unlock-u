@@ -57,12 +57,8 @@ import {
 	validateBulkUploadGoalFormApi,
 	bulkUploadGoalFormApi,
 	exportEachGoalFormAPI,
-<<<<<<< HEAD
-	saveGoalWorkflowAPI,
-=======
 	savePerformanceWorkflowAPI,
 	savePerformanceWorkflowCurrentStageAPI,
->>>>>>> 48d5058e0109b16613bf3b47a466b79e029049aa
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
