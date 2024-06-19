@@ -21,12 +21,13 @@ import { useDispatch } from 'react-redux';
 import { useSnackbar } from 'notistack';
 import { DeleteIcon, EditIcon, SearchIcon } from '../../../../config/svg/CommonSvg';
 import LinearLoader from '../../../Common/Loader';
-import { Enums } from '../../../../config/enums';
+import { EnumEmailModule, Enums } from '../../../../config/enums';
 import { CrossIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import { UserSearchListPopover } from '../../CommonComponent/UserSearchListPopover';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { AnimatedIcon } from '../../CommonComponent/AnimatedIcon';
 import noRecordFound from '../../../../images/search-placeholder.svg';
+import { EmailRecipientSetting } from '../AdminPerformanceDevelopment/Common/EmailRecipientSetting';
 
 export const RecognizeSettings: React.FC<any> = (props: any) => {
 	const { setOpenRecognizeDrawer, openRecognizeDrawer } = props;
@@ -321,6 +322,20 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 					<Box className='admin-tabpanel-head-left'>
 						<Typography variant='h2'>{t('recognition')}</Typography>
 					</Box>
+
+					<Box className='admin-tabpanel-head-right'></Box>
+				</Box>
+				<Box className='recognize-send-email-panel'>
+					<EmailRecipientSetting
+						t={t}
+						loader={loader}
+						messageNote={t('sendUpdateEmailsToNoteRecognition')}
+						emailModuleId={EnumEmailModule.RECOGNITION}
+						setLoader={setLoader}
+					/>
+				</Box>
+				<Box className='admin-tabpanel-head'>
+					<Box className='admin-tabpanel-head-left'></Box>
 					<Box className='admin-tabpanel-head-right'>
 						<Box>
 							{totalUser ? (

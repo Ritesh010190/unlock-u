@@ -732,7 +732,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			if (confidenceValue) {
 				const confidenceData = `cycle=${cycleId}`;
-				props.getConfidenceAlertDetails(confidenceData);
+				//props.getConfidenceAlertDetails(confidenceData);
 			}
 			const respData = resp?.data?.entity;
 			const {
@@ -2266,7 +2266,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(updatedKrList);
 		if (cycleId) {
 			const data = `cycle=${cycleId}`;
-			props.getConfidenceAlertDetails(data);
+			// props.getConfidenceAlertDetails(data);
 		}
 	};
 	const handleBackButtonOnClick = () => {

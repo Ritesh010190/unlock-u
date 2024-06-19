@@ -128,7 +128,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		currentCycleEndDate,
 		dateCycle,
 		setEditModee,
-		handleOpenGenerateKrDrawer
+		handleOpenGenerateKrDrawer,
+		isLocked,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -830,6 +831,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
 							apiCallComplete={apiCallComplete}
+							isLocked={isLocked}
 							setApiCallComplete={setApiCallComplete}
 							{...props}
 						/>

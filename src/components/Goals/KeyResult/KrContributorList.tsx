@@ -59,6 +59,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		targetValue,
 		krStartValue,
 		updateGroupTargetValue,
+		isLocked,
 	} = props;
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const [filteredConList, setFilteredConList] = useState<any[]>([]);
@@ -254,6 +255,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 											name='isGroupTarget'
 											inputProps={{ 'aria-label': 'controlled' }}
 											onClick={handleGroupTargetClick}
+											disabled={isLocked}
 										/>
 									}
 									label={t('groupTargetLabel')}
@@ -510,7 +512,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																							</>
 																						)
 																					}
-																					disabled={item.isActive === false ? true : false}
+																					disabled={isLocked || item.isActive === false ? true : false}
 																				/>
 																				<Box className='matrics-field-seprator' component='span'>
 																					{'/'}
@@ -540,7 +542,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																							</>
 																						)
 																					}
-																					disabled={item.isActive === false ? true : false}
+																					disabled={isLocked || item.isActive === false ? true : false}
 																				/>
 																			</Box>
 																		</Box>
@@ -570,7 +572,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		: props.userSelectedCycle?.symbol + ', ' + props.userSelectedCycle?.year}
 																</Typography>
 															</Box>
-															{!item.isKrOwner && (
+															{!isLocked && !item.isKrOwner && (
 																<OKRButton
 																	className='delete-btn'
 																	id={`kr-contributor-delete-${item.employeeId}`}

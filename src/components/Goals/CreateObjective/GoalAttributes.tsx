@@ -41,6 +41,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		resToUseInCalendar,
 		editModee,
 		setEditModee,
+		isLocked,
 	} = props;
 	const [goalAttributeModalProps, setGoalAttributeModalProps] = useState<GoalAttributeModalProps>({
 		open: false,
@@ -314,6 +315,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						editModee={editModee}
 						setEditModee={setEditModee}
 						updateGoalDateRangeCycleChangeUpdate={updateGoalDateRangeCycleChangeUpdate}
+						isLocked={isLocked}
 					/>
 				}
 				moreButton={<></>}
@@ -336,7 +338,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				hideDefaultButton={false}
-				isSaveButtonDisabled={isGoalAttributeUpdated() || goalsAttribute.isDefaultGoalObjective ? true : false}
+				isSaveButtonDisabled={isGoalAttributeUpdated() || isLocked || goalsAttribute.isDefaultGoalObjective ? true : false}
 				showSubmitCallouts={showSubmitCallouts}
 				setShowSubmitCallouts={setShowSubmitCallouts}
 				handlePrevForSubmit={handlePrevForSubmit}
