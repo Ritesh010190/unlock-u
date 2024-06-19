@@ -81,7 +81,7 @@ export const Settings: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		setTabSelected(0);
 	}, [currentSettingTab]);
-	
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 		dispatch(updateCurrenTabSelection(newValue === 1 ? 'recognize' : 'performReview'));
