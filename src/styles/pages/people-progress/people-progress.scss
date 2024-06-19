@@ -152,10 +152,11 @@
 		}
 	}
 	.people-progress-mid {
+		padding: 20px 0;
 		.people-progress-slider {
 			.kr-progress-slider {
 				@include flex;
-				@include align-items(baseline);
+				@include align-items(center);
 				@include justify-content(space-between);
 				.MuiSlider-thumb {
 					display: none;
@@ -164,7 +165,7 @@
 					width: 40px;
 					@include flex;
 					@include justify-content(flex-start);
-					margin: 3px 0 0 5px;
+					margin: 0 0 0 5px;
 					order: 2;
 					h5 {
 						color: $color-threshold;
@@ -205,52 +206,77 @@
 					}
 				}
 			}
-		}
-	}
-	.people-progress-bottom {
-		@include flex;
-		@include justify-content(space-between);
-		@include align-items(center);
-		.direct-report-team-cont {
-			@include flex;
-			@include align-items(center);
-			padding: 2px;
-		}
-		.teams-tags {
-			@include flex;
-			@include align-items(center);
-
-			.team-tag {
-				@include flex;
-				@include border-radius(3px);
-				overflow: hidden;
-				margin-right: 0.5em;
-				.MuiTypography-body2 {
-					padding: 0.2em 0.45em;
-					font-weight: $font-weight-bold;
-				}
-				.team-progress {
-					.MuiTypography-body2 {
-						color: $color-white;
-						min-width: 35px;
-						text-align: center;
-					}
-					&.red {
-						background: $color-text-info;
-					}
-				}
-				.team-tag-text {
-					max-width: 100px;
-				}
+			.progress-update-txt {
+				margin-top: -4px;
 			}
 		}
 	}
-	.contribution-text {
-		cursor: pointer;
+	.people-progress-bottom {
+		padding: 20px 0 0;
+		border-top: 1.4px solid $color-hover;
 		@include flex;
-		@include align-items(center);
-		svg {
-			margin-right: 3px;
+		@include justify-content(space-between);
+		.people-okr-count {
+			@include flex;
+			@include align-items(center);
+			.people-obj-count {
+				margin-right: 15px;
+			}
+			.people-obj-count,
+			.people-kr-count {
+				@include flex;
+				svg {
+					margin-right: 5px;
+					width: 14px;
+					height: 14px;
+				}
+			}
+		}
+		.user-team-chip {
+			@include flex;
+			margin-right: 5px;
+			position: relative;
+			padding: 0 8px 0 27px;
+			@include border-radius(12px);
+			font-size: $font-size-subtitle2;
+			min-height: 16px;
+			.MuiAvatar-root {
+				position: absolute;
+				left: 0;
+				top: -1.4px;
+				margin-top: 0;
+				margin-right: 7px;
+				width: 20px;
+				height: 18.8px;
+				margin-left: 0;
+				@include border-radius(12px);
+				border: 1.4px solid $color-white;
+				font-size: $font-size-subtitle2;
+				img {
+					@include border-radius(12px);
+				}
+			}
+			.MuiChip-label {
+				font-size: $font-size-subtitle2;
+				line-height: $line-height5;
+			}
+		}
+		.other-user-team-chip {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			min-width: 16px;
+			height: 16px;
+			background-color: $color-primary1;
+			border: none;
+			padding: 0 3px;
+			@include border-radius(20px);
+			.MuiTypography-root {
+				color: $color-white;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height5;
+				font-weight: $font-weight-bold;
+			}
 		}
 	}
 }

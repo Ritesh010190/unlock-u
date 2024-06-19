@@ -14,6 +14,7 @@ import {
 	MenuList,
 	CircularProgress,
 	Slider,
+	Chip,
 } from '@material-ui/core';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { ALIGNMENTMAPS, HOME, PEOPLEMAPS, USER_VIEW } from '../../../config/app-url';
@@ -25,6 +26,12 @@ import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
 import { OKRButton } from '../../Common/OKRButton';
 import ProgressLabel from '../../Common/ProgressLabel';
 import { ProgressBar } from '../../Common/ProgressBar';
+import {
+	CategoryColoredIcon,
+	GoalsCycleColoredIcon,
+	KeyResultIcon,
+	ObjectiveIcon,
+} from '../../../config/svg/MyGoalSvg';
 // import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 // import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 // import CircularProgress from '../OkrAction/CircularProgress';
@@ -179,131 +186,129 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 					<Box className='people-progress-mid'>
 						<Box className='people-progress-slider'>
 							<ProgressBar score={50} t={t} />
+							<Box className='progress-update-txt'>
+								<Typography variant='h6'>Last progressed on: Apr 29, 2024</Typography>
+							</Box>
 						</Box>
 					</Box>
 					<Box className='people-progress-bottom'>
-						<Box className='teams-tags'>
-							<Box className='team-tag recruitment-tag'>
-								{directData?.directReportsTeamResponse.length > 0 &&
-									directData?.directReportsTeamResponse.map((item: any, index: number) => (
-										<Fragment>
-											{index === 0 && (
-												<Fragment>
-													<Box
-														className='team-tag-text chandu'
-														style={{
-															backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-															color: getRandomColor(item?.colorCode),
-														}}
-													>
-														{item.teamName.length > 10 ? (
-															<Tooltip title={item.teamName} aria-label='Organization Name' arrow>
-																<Typography
-																	variant='body2'
-																	style={{
-																		color: getRandomColor(item?.colorCode),
-																	}}
-																>
-																	{item.teamName.substring(0, 10)}...
-																</Typography>
-															</Tooltip>
-														) : (
-															<Typography
-																variant='body2'
-																style={{
-																	color: getRandomColor(item?.colorCode),
-																}}
-															>
-																{item?.teamName}
-															</Typography>
-														)}
-													</Box>
-													<Box
-														className='team-progress'
-														style={{
-															background: item?.teamColorCode ? `#${item?.teamColorCode}` : '#bdbdbd',
-														}}
-													>
-														<Typography variant='body2'>{item?.teamScore}%</Typography>
-													</Box>
-												</Fragment>
-											)}
-										</Fragment>
-									))}
+						<Box className='people-okr-count'>
+							<Box className='people-obj-count'>
+								<ObjectiveIcon />
+								<Typography variant='h6'>{`3 ${t('objectives')}`}</Typography>
 							</Box>
-							{directData?.directReportsTeamResponse.length > 1 && (
-								<Box
-									className='direct-report-team-cont'
-									aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
-									aria-haspopup='true'
-									onMouseOver={handleOpenTeam}
-									onMouseLeave={handleCloseTeam}
+							<Box className='people-kr-count'>
+								<KeyResultIcon />
+								<Typography variant='h6'>{`10 ${t('keyResults')}`}</Typography>
+							</Box>
+						</Box>
+						<Box className='user-team-lists'>
+							{directData?.directReportsTeamResponse.length > 0 &&
+								directData?.directReportsTeamResponse.map(
+									(item: any, index: number) =>
+										index === 0 && (
+											<Chip
+												style={{
+													backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+													color: getRandomBackgroundColor(item?.colorcode),
+												}}
+												className='user-team-chip'
+												id={`user-team-chip-${index}`}
+												avatar={
+													item?.logoImagePath ? (
+														<Avatar className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
+													) : (
+														<Avatar
+															style={{
+																backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																color: getRandomBackgroundColor(item?.colorcode),
+															}}
+														>
+															{getUserName({
+																firstName: '',
+																lastName: '',
+																fullName: item?.teamName,
+															})}
+														</Avatar>
+													)
+												}
+												label={
+													item?.teamName?.length > 10 ? (
+														<Tooltip title={item?.teamName} arrow>
+															<span>{item?.teamName.substring(0, 10)}...</span>
+														</Tooltip>
+													) : (
+														item?.teamName
+													)
+												}
+											/>
+										)
+								)}
+						</Box>
+						{directData?.directReportsTeamResponse.length > 1 && (
+							<Box
+								className='other-user-team-chip'
+								aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
+								aria-haspopup='true'
+								onMouseOver={handleOpenTeam}
+								onMouseLeave={handleCloseTeam}
+							>
+								<Typography variant='body2'>{`+${directData?.directReportsTeamResponse.length - 1}`}</Typography>
+								<Popper
+									className='popper-menu-list team-filter-list-menu'
+									transition
+									open={openTeamMenu}
+									anchorEl={anchorElTeam}
+									placement='bottom-start'
 								>
-									<OKRButton className={'btn-count'} text={`+${directData?.directReportsTeamResponse.length - 1}`} />
-									<Popper
-										className='popper-menu-list team-filter-list-menu'
-										transition
-										open={openTeamMenu}
-										anchorEl={anchorElTeam}
-										placement='bottom-start'
-									>
-										<Paper>
-											<ClickAwayListener onClickAway={handleCloseTeam}>
-												<MenuList id='direct-report-team-list'>
-													{directData?.directReportsTeamResponse.length > 0 &&
-														directData?.directReportsTeamResponse.map((item: any, index: number) => (
-															<>
-																{index > 0 && (
-																	<MenuItem key={item?.teamId} id={`team-name-${directData?.organizationName}`}>
-																		<ListItemAvatar>
-																			<Avatar
-																				className='team-avatar-small'
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																					color: getRandomColor(item?.colorCode),
-																				}}
-																				//src={team?.imagePath}
-																			>
-																				{getUserName({
-																					firstName: '',
-																					lastName: '',
-																					fullName: item?.teamName,
-																				})}
-																			</Avatar>
-																		</ListItemAvatar>
-																		<ListItemText
-																			primary={
-																				<Typography variant='h5' className='team-filter-txt'>
-																					{item?.teamName && item?.teamName.length > 12 ? (
-																						<Tooltip arrow title={item?.teamName} aria-label='Teams'>
-																							<Typography>{item?.teamName.substring(0, 12)}...</Typography>
-																						</Tooltip>
-																					) : (
-																						<Typography>{item?.teamName}</Typography>
-																					)}
-																				</Typography>
-																			}
-																		/>
-																		<ProgressLabel percentage={item} />
-																	</MenuItem>
-																)}
-															</>
-														))}
-												</MenuList>
-											</ClickAwayListener>
-										</Paper>
-									</Popper>
-								</Box>
-							)}
-						</Box>
-						<Box className='user-count-txt'>
-							<Tooltip title={t('contributorsLabel')} arrow>
-								<span>
-									<ProfileIcon />
-									<Typography variant='h6'>{directData?.contributorsCount}</Typography>
-								</span>
-							</Tooltip>
-						</Box>
+									<Paper>
+										<ClickAwayListener onClickAway={handleCloseTeam}>
+											<MenuList id='direct-report-team-list'>
+												{directData?.directReportsTeamResponse.length > 0 &&
+													directData?.directReportsTeamResponse.map((item: any, index: number) => (
+														<>
+															{index > 0 && (
+																<MenuItem key={item?.teamId} id={`team-name-${directData?.organizationName}`}>
+																	<ListItemAvatar>
+																		<Avatar
+																			className='team-avatar-small'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																				color: getRandomColor(item?.colorCode),
+																			}}
+																			//src={team?.imagePath}
+																		>
+																			{getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: item?.teamName,
+																			})}
+																		</Avatar>
+																	</ListItemAvatar>
+																	<ListItemText
+																		primary={
+																			<Typography variant='h5' className='team-filter-txt'>
+																				{item?.teamName && item?.teamName.length > 12 ? (
+																					<Tooltip arrow title={item?.teamName} aria-label='Teams'>
+																						<Typography>{item?.teamName.substring(0, 12)}...</Typography>
+																					</Tooltip>
+																				) : (
+																					<Typography>{item?.teamName}</Typography>
+																				)}
+																			</Typography>
+																		}
+																	/>
+																	<ProgressLabel percentage={item} />
+																</MenuItem>
+															)}
+														</>
+													))}
+											</MenuList>
+										</ClickAwayListener>
+									</Paper>
+								</Popper>
+							</Box>
+						)}
 					</Box>
 				</Box>
 			</Grow>
