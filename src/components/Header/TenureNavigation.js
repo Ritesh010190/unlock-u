@@ -85,7 +85,7 @@ const TenureStepper = (props) => {
 	return (
 		<Box
 			className={`tenure-stepper ${
-				stepper[activeStep].organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
+				stepper[activeStep]?.organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
 			}`}
 		>
 			<OKRButton
