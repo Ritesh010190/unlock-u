@@ -4,6 +4,9 @@ import { GLOBAL_SEARCH, GLOBAL_SEARCH_WITH_TEAM, SEARCH_IN_ROLE, SEARCH_IN_TEAM,
 export const globalSearchAPI = (data, page, pageSize) =>
 	getRequest(`${GLOBAL_SEARCH}?finder=${data}&page=${page}&pagesize=${pageSize}`, data);
 
+export const globalSearchStringAPI = (data) =>
+	getRequest(`${GLOBAL_SEARCH}?${data}`, data);
+
 export const globalSearchAPIWithTeamAPI = (data, page, pageSize, type = 1) =>
 	getRequest(`${GLOBAL_SEARCH_WITH_TEAM}?finder=${data}&page=${page}&pagesize=${pageSize}&searchType=${type}`, data);
 
