@@ -34,6 +34,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		onSaveContributorDetails,
 		selectedMetricDetail,
 		updateGroupTargetValue,
+		isLocked,
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -198,6 +199,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 							selectedMetricDetail={selectedMetricDetail}
 							targetValue={targetValue}
 							krStartValue={krStartValue}
+							isLocked={isLocked}
 						/>
 					</Box>
 				}
@@ -210,7 +212,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 				}}
 				handleCancelClick={checkContributorsUpdated}
 				hideDefaultButton={false}
-				isSaveButtonDisabled={false}
+				isSaveButtonDisabled={isLocked}
 				saveButtonText={'Save'}
 				showBackButton={currentScreen === 1}
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}

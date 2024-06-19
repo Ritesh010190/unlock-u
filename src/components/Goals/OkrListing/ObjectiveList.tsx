@@ -1166,6 +1166,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													className='okr-after-edit'
 													onClick={(e: any) => {
 														if (
+															!isLocked &&
 															!currentUser &&
 															!props.isPastCycle &&
 															!props.isTeamView &&
@@ -1334,7 +1335,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										</Box>
-										{isPastCycle && !props.isTeamView && (
+										{(isPastCycle || isLocked) && !props.isTeamView && (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1592,6 +1593,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	className='okr-after-edit'
 																	onClick={(e: any) => {
 																		if (
+																			!isLocked &&
 																			!currentUser &&
 																			!props.isPastCycle &&
 																			!props.isTeamView &&
@@ -1813,7 +1815,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
 														)}
-														{isPastCycle && !props.isTeamView && (
+														{(isPastCycle || isLocked) && !props.isTeamView && (
 															<OkrFieldActions
 																openCFR={openCFR}
 																setOpenCFR={setOpenCFR}

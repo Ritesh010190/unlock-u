@@ -209,3 +209,23 @@
 		margin-top: 5px;
 	}
 }
+
+.recognize-send-email-panel {
+	margin-bottom: 20px;
+	.full-rectangular-card {
+		.pd-card-header {
+			margin-bottom: 20px;
+		}
+		.pd-setting-card-actions {
+			margin-top: 20px;
+			@include flex;
+			@include justify-content(space-between);
+		}
+		.btn-link {
+			margin-right: 0px;
+			height: auto;
+			font-size: $font-size-h5;
+			line-height: $line-height4;
+		}
+	}
+}
