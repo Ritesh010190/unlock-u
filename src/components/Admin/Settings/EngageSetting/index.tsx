@@ -8,7 +8,7 @@ import { ErrorIcon, TimerIcon } from '../../../../config/svg/formElementIcons';
 import { OKRButton } from '../../../Common/OKRButton';
 import { CheckInsIcon } from '../../../../config/svg/MyGoalSvg';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { Enums } from '../../../../config/enums';
+import { EnumEmailModule, Enums } from '../../../../config/enums';
 import LinearLoader from '../../../Common/Loader';
 import { getUserDetails } from '../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
@@ -16,6 +16,7 @@ import {
 	getFeedbackOneToOneSetting,
 	saveFeedbackOneToOneSetting,
 } from '../../../../action/adminPerformanceDevelopment';
+import { EmailRecipientSetting } from '../AdminPerformanceDevelopment/Common/EmailRecipientSetting';
 
 export const EngageSetting: React.FC<any> = (props: any) => {
 	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation, getCheckinMasterData } =
@@ -417,12 +418,22 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
-					</Box>
-					<Box className='so-setting-card-actions'>
-						<Box className='so-setting-card-actions-left'></Box>
-						<Box className='so-setting-card-actions-right'>
-							<OKRButton className='btn-link' handleClick={handleOneToOneSettingReset} text={t('cancelBtn')} />
-							<OKRButton className='btn-primary' handleClick={handleOneOnOneSettingsSave} text={t('saveBtn')} />
+						<Box className='so-setting-card-actions'>
+							<Box className='so-setting-card-actions-left'></Box>
+							<Box className='so-setting-card-actions-right'>
+								<OKRButton className='btn-link' handleClick={handleOneToOneSettingReset} text={t('cancelBtn')} />
+								<OKRButton className='btn-primary' handleClick={handleOneOnOneSettingsSave} text={t('saveBtn')} />
+							</Box>
+						</Box>
+						<Box className='so-setting-card-separator'></Box>
+						<Box className='engage-send-email-panel'>
+							<EmailRecipientSetting
+								t={t}
+								loader={showLoader}
+								messageNote={t('sendUpdateEmailsToNote1on1')}
+								emailModuleId={EnumEmailModule.ONEonONE}
+								setLoader={setShowLoader}
+							/>
 						</Box>
 					</Box>
 				</Box>
