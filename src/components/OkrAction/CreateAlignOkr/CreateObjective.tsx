@@ -53,6 +53,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setEditModee,
 		handleOpenGenerateKrDrawer,
 		setShowAddGoal,
+		isLocked,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -212,6 +213,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		});
 		setObjectiveDetail({
 			...objectiveDetail,
+			isLocked: isLocked,
 			startDate:
 				props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
 					? props.userSelectedCycle.startDate
@@ -1281,6 +1283,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						resToUseInCalendar={resToUseInCalendar}
 						editModee={editModee}
 						setEditModee={setEditModee}
+						isLocked={isLocked}
 					/>
 				)}
 				{showKr && (
@@ -1310,6 +1313,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						setCallOut={() => {}}
 						setAnchorElCallouts={() => {}}
 						krFocus={krFocus}
+						isLocked={isLocked}
 						{...props}
 					/>
 				)}
