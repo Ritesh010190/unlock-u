@@ -144,30 +144,32 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 		<Box className='goal-workflow-settings-area'>
 			<Box className='full-rectangular-card'>
 				<Box className='goal-workflow-type'>
-					<FormLabel component='legend'>{t('selectCycle')}</FormLabel>
-					<Box>
-						<MultiSelect
-							key={'performanceGoalFormDropdown'}
-							id='performance-goal-form-dropdown'
-							selectedOptions={selectedCycle}
-							optionsList={cycleList}
-							onSelectOption={(value: any) => {
-								setSelectedCycle(value);
-								setFormData({ ...formData, selectedCycle: value });
-							}}
-							customFilter={() => {}}
-							placeHolder={t('goalFormPlaceholder')}
-							noOptionsMessage={<NoSearchRecord />}
-							showNoOptions={!cycleList || cycleList.length === 0}
-							fetchAsyncData={true}
-							isSingleSelection={false}
-							performSearch={() => {}}
-							closeMenuOnSelect={true}
-							labelTemplate={'onlyLabel'}
-							selectClassName={`dropdown-default-wrapper`}
-							selectClassNamePrefix={'dropdown-default'}
-							disableSearch={true}
-						/>
+					<Box className='settings-fields settings-fields-col3'>
+						<Box className='settings-fields-col'>
+							<FormLabel component='legend'>{t('selectCycle')}</FormLabel>
+							<MultiSelect
+								key={'performanceGoalFormDropdown'}
+								id='performance-goal-form-dropdown'
+								selectedOptions={selectedCycle}
+								optionsList={cycleList}
+								onSelectOption={(value: any) => {
+									setSelectedCycle(value);
+									setFormData({ ...formData, selectedCycle: value });
+								}}
+								customFilter={() => {}}
+								placeHolder={t('goalFormPlaceholder')}
+								noOptionsMessage={<NoSearchRecord />}
+								showNoOptions={!cycleList || cycleList.length === 0}
+								fetchAsyncData={true}
+								isSingleSelection={false}
+								performSearch={() => {}}
+								closeMenuOnSelect={true}
+								labelTemplate={'onlyLabel'}
+								selectClassName={`dropdown-default-wrapper`}
+								selectClassNamePrefix={'dropdown-default'}
+								disableSearch={true}
+							/>
+						</Box>
 					</Box>
 				</Box>
 				<Box className='goal-workflow-radio-box'>
@@ -213,9 +215,10 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 				)}
 				{
 					<>
-						<Box>
-							<Box className='goal-workflow-search'>
-								{/*<TextField
+						<Box className='settings-fields settings-fields-col3'>
+							<Box className='settings-fields-col'>
+								<Box className='goal-workflow-search'>
+									{/*<TextField
 									className='search-text-field'
 									id='user-src-field'
 									placeholder={t('searchText')}
@@ -228,84 +231,85 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 										),
 									}}
 								/>*/}
-								<EmployeeSearch
-									{...props}
-									searchCustomEmployee={searchCustomEmployee}
-									selectedUser={formData.userData}
-									setSelectedUser={onSelectUser}
-									formErrors={formErrors}
-									setFormErrors={setFormErrors}
-									//onInputFocus={onInputFocus}
-									onInputFocus={() => {}}
-									focussed={false}
-									isMulti={false}
-									//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
+									<EmployeeSearch
+										{...props}
+										searchCustomEmployee={searchCustomEmployee}
+										selectedUser={formData.userData}
+										setSelectedUser={onSelectUser}
+										formErrors={formErrors}
+										setFormErrors={setFormErrors}
+										//onInputFocus={onInputFocus}
+										onInputFocus={() => {}}
+										focussed={false}
+										isMulti={false}
+										//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
+									/>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='settings-fields settings-fields-col3'>
+							<Box className='settings-fields-col'>
+								<TextField
+									fullWidth
+									id='firstName'
+									className='field-col2'
+									label={
+										<Fragment>
+											<NameIcon />
+											{t('nameLabel')}
+										</Fragment>
+									}
+									disabled={true}
+									value={formData.userData.length > 0 ? formData.userData[0].label : ''}
+									name={t('nameLabel')}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{ 'aria-label': t('nameLabel'), disableUnderline: true }}
 								/>
 							</Box>
-							<Box className='settings-fields settings-fields-col3'>
-								<Box className='settings-fields-col'>
-									<TextField
-										fullWidth
-										id='firstName'
-										className='field-col2'
-										label={
-											<Fragment>
-												<NameIcon />
-												{t('nameLabel')}
-											</Fragment>
-										}
-										disabled={true}
-										value={formData.userData.length > 0 ? formData.userData[0].label : ''}
-										name={t('nameLabel')}
-										InputLabelProps={{
-											shrink: true,
-										}}
-										InputProps={{ 'aria-label': t('nameLabel'), disableUnderline: true }}
-									/>
-								</Box>
-								<Box className='settings-fields-col'>
-									<TextField
-										fullWidth
-										id='emailAddress'
-										className='field-col2'
-										label={
-											<Fragment>
-												<EmailIcon />
-												{t('emailAddressLabel')}
-											</Fragment>
-										}
-										disabled={true}
-										value={formData.userData.length > 0 ? formData.userData[0].emailId : ''}
-										name={t('emailAddressLabel')}
-										InputLabelProps={{
-											shrink: true,
-										}}
-										InputProps={{
-											'aria-label': t('emailAddressPlaceholder'),
-											disableUnderline: true,
-										}}
-									/>
-								</Box>
-								<Box className='settings-fields-col'>
-									<TextField
-										fullWidth
-										id='reportingManager'
-										className='field-col2'
-										label={
-											<Fragment>
-												<ReportingToIcon />
-												{t('reportingManager')}
-											</Fragment>
-										}
-										disabled={true}
-										value={formData.userData.length > 0 ? formData.userData[0].emailId : ''}
-										name={t('reportingManager')}
-										InputLabelProps={{
-											shrink: true,
-										}}
-										InputProps={{ 'aria-label': t('reportingManager'), disableUnderline: true }}
-									/>
-								</Box>
+							<Box className='settings-fields-col'>
+								<TextField
+									fullWidth
+									id='emailAddress'
+									className='field-col2'
+									label={
+										<Fragment>
+											<EmailIcon />
+											{t('emailAddressLabel')}
+										</Fragment>
+									}
+									disabled={true}
+									value={formData.userData.length > 0 ? formData.userData[0].emailId : ''}
+									name={t('emailAddressLabel')}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{
+										'aria-label': t('emailAddressPlaceholder'),
+										disableUnderline: true,
+									}}
+								/>
+							</Box>
+							<Box className='settings-fields-col'>
+								<TextField
+									fullWidth
+									id='reportingManager'
+									className='field-col2'
+									label={
+										<Fragment>
+											<ReportingToIcon />
+											{t('reportingManager')}
+										</Fragment>
+									}
+									disabled={true}
+									value={formData.userData.length > 0 ? formData.userData[0].emailId : ''}
+									name={t('reportingManager')}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{ 'aria-label': t('reportingManager'), disableUnderline: true }}
+								/>
 							</Box>
 						</Box>
 					</>

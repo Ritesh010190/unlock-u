@@ -302,7 +302,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{checkSupportPermissionType(supportModuleAlignGoals) ? (
+											{checkSupportPermissionType(supportModuleAlignOkr) ? (
 												<ListItem
 													className={currentSettingTab === 'alignGoals' ? 'active' : ''}
 													id='align-goals-link'

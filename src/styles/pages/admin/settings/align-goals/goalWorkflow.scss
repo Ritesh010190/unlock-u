@@ -3,6 +3,15 @@
 .goal-workflow-settings-area {
 	.goal-workflow-type {
 		padding-bottom: 15px;
+		.settings-fields {
+			.settings-fields-col {
+				.dropdown-default-wrapper {
+					.dropdown-default__menu {
+						width: 100%;
+					}
+				}
+			}
+		}
 	}
 	.goal-workflow-radio-box {
 		padding-bottom: 15px;
@@ -37,7 +46,6 @@
 		}
 	}
 	.goal-workflow-search {
-		padding-bottom: 20px;
 		svg {
 			width: 14px;
 			height: 14px;
@@ -45,6 +53,9 @@
 		}
 		.search-text-field {
 			width: calc(33.333% - 15px);
+			.MuiInputAdornment-positionStart {
+				margin-right: 4px;
+			}
 		}
 	}
 	.settings-fields {
@@ -75,6 +86,15 @@
 				@include align-items(center);
 				.MuiFormLabel-root {
 					padding-bottom: 0;
+				}
+			}
+			.okr-team-dropdown {
+				&.response-type-dropdown {
+					min-width: 100%;
+					max-width: 100%;
+					.dropdown-button {
+						width: 100%;
+					}
 				}
 			}
 		}
