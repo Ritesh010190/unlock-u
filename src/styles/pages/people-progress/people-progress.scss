@@ -102,3 +102,155 @@
 		}
 	}
 }
+
+.people-progress-card {
+	padding: 20px;
+	margin-top: 20px;
+	@include border-radius(6px);
+	min-height: 157px;
+	background: $color-white;
+	@include flex;
+	@include flex-direction(column);
+	@include justify-content(space-between);
+	border: 1.4px solid $color-border-tile;
+	.people-progress-card-top {
+		@include flex;
+		@include justify-content(space-between);
+		.user-info-details {
+			a {
+				color: $color-primary1;
+				text-decoration: underline;
+			}
+			.contribution-text {
+				padding: 0.25em 0 1em;
+				font-weight: $font-weight-bold;
+			}
+		}
+		.people-progress-card-actions {
+			@include flex;
+			.kebab-icon {
+				color: $color-primary1;
+				margin-top: -12px;
+				margin-right: -12px;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+			.progressChart {
+				.CircularProgressbar {
+					.CircularProgressbar-text {
+						font-size: 20px !important;
+						font-weight: bold;
+						font-weight: $font-weight-regular;
+					}
+				}
+			}
+		}
+	}
+	.people-progress-mid {
+		.people-progress-slider {
+			.kr-progress-slider {
+				@include flex;
+				@include align-items(baseline);
+				@include justify-content(space-between);
+				.MuiSlider-thumb {
+					display: none;
+				}
+				.progress-timestamp-info {
+					width: 40px;
+					@include flex;
+					@include justify-content(flex-start);
+					margin: 3px 0 0 5px;
+					order: 2;
+					h5 {
+						color: $color-threshold;
+						font-weight: $font-weight-black;
+						sup {
+							font-size: 10px;
+							line-height: 10px;
+							vertical-align: middle;
+							display: inline-block;
+							margin-top: -6px;
+							margin-left: 1px;
+						}
+					}
+				}
+
+				.MuiSlider-root {
+					padding: 0;
+					width: calc(100% - 40px);
+					min-width: calc(100% - 40px);
+					height: 7px;
+					display: block;
+					margin: 3px 0;
+					@include border-radius(7px);
+					overflow: hidden;
+					order: 2;
+					.MuiSlider-rail {
+						height: 7px;
+						opacity: 1;
+						background: $color-not-started;
+						@include border-radius(7px);
+					}
+					.MuiSlider-track {
+						height: 7px;
+						@include border-radius(7px);
+					}
+					.Mui-disabled {
+						display: none;
+					}
+				}
+			}
+		}
+	}
+	.people-progress-bottom {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.direct-report-team-cont {
+			@include flex;
+			@include align-items(center);
+			padding: 2px;
+		}
+		.teams-tags {
+			@include flex;
+			@include align-items(center);
+
+			.team-tag {
+				@include flex;
+				@include border-radius(3px);
+				overflow: hidden;
+				margin-right: 0.5em;
+				.MuiTypography-body2 {
+					padding: 0.2em 0.45em;
+					font-weight: $font-weight-bold;
+				}
+				.team-progress {
+					.MuiTypography-body2 {
+						color: $color-white;
+						min-width: 35px;
+						text-align: center;
+					}
+					&.red {
+						background: $color-text-info;
+					}
+				}
+				.team-tag-text {
+					max-width: 100px;
+				}
+			}
+		}
+	}
+	.contribution-text {
+		cursor: pointer;
+		@include flex;
+		@include align-items(center);
+		svg {
+			margin-right: 3px;
+		}
+	}
+}

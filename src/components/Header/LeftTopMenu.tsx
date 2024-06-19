@@ -275,7 +275,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							isActive={props.currentRoute === HOME}
 							children={
 								<>
-									{checkSupportPermission(supportModuleAlignOkr) && (
+									{checkSupportPermission(supportModuleAlignGoals) && (
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
 												className={getActiveClassDashboard(0)}
