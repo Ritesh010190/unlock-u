@@ -129,7 +129,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		dateCycle,
 		setEditModee,
 		handleOpenGenerateKrDrawer,
-		isLocked,
+		//isLocked,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -706,7 +706,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												isEditable={false}
 												classNames={'create-progress-bar'}
 												setErrorOpen={setErrorOpen}
-
 											/>
 										</Box>
 										<Box className='okr-col3'>
@@ -831,7 +830,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
 							apiCallComplete={apiCallComplete}
-							isLocked={isLocked}
+							//isLocked={isLocked}
 							setApiCallComplete={setApiCallComplete}
 							{...props}
 						/>
