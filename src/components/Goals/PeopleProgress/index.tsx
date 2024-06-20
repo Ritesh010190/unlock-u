@@ -51,7 +51,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [directReportResultStatus, setDirectReportResultStatus] = React.useState<Boolean>(false);
 	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<boolean>(false);
-	
+
 	const staticFilterObj = {
 		sortingText: '',
 		order: '',
@@ -146,7 +146,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{/* Filters */}
-			<Box className='okr-tabpanel-actions'>
+			<Box className='okr-tabpanel-actions people-progress-actions'>
 				<>
 					<Box className={`people-progress-type ${open ? 'active' : ''} `}>
 						{/* <TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} /> */}
@@ -198,17 +198,13 @@ export const PeopleProgress: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</>
-				<Box className='task-list-head'>
-					<Box className='task-list-head-left'></Box>
-					<Box className='task-list-head-right'>
-						{' '}
-						<ProgressSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
-						<TaskSearch
-							searchTextArray={searchTextArray}
-							setSearchTextArray={setSearchTextArray}
-							handleSearchText={handleSearchText}
-						/>
-					</Box>
+				<Box className='pp-sort-search-area'>
+					<ProgressSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
+					<TaskSearch
+						searchTextArray={searchTextArray}
+						setSearchTextArray={setSearchTextArray}
+						handleSearchText={handleSearchText}
+					/>
 				</Box>
 			</Box>
 

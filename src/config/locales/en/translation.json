@@ -2163,5 +2163,6 @@
 	"otherTeams":"Other teams",
 	"aggregatedProgress":"Aggregated progress",
 	"totalTeams":"Total teams",
-	"teamsProgress":"Team's progress"
+	"teamsProgress":"Team's progress",
+	"lastProgressDate":"Last progress date"
 }
