@@ -2358,11 +2358,11 @@ export const OkrListing: React.FC<any> = (props) => {
 								handleOkrTypeChange={handleOkrTypeChange}
 								{...props}
 							/>
-							{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
+							{/* {!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
 								<Box className='goal-okr-filter alignment-map-filter header-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
-							)}
+							)} */}
 						</Box>
 						<Box className='page-subheader-right'>
 							<Header {...props} fromTab={true} />

@@ -53,7 +53,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				employeeId: userDetail.employeeId,
 				pageIndex: pageIndex,
 				pageSize: filterData.pageSize,
-				sortingType: 0,
+				sortingType: 3,
 				finder: searchText ? [searchText] : [],
 				teamToFilter: [],
 			};
