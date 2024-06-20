@@ -1,48 +1,28 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, ClickAwayListener, List, ListItem, ListItemText, Typography } from '@material-ui/core';
-import { removeLocalStorageItem } from '../../../services/StorageService';
 import { Enums } from '../../../config/enums';
-import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
-import { OKRTabPanelCard } from '../../Common/OKRTabPanelCard';
 import { HOME } from '../../../config/app-url';
 import { UserSnapshot } from '../../Common/UserSnapshot';
 import { OKRButton } from '../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
-import noRecordFound from '../../../images/search-placeholder.svg';
+import WelcomeImage from '../../../images/my-goal-bg.svg';
 import '../../../styles/pages/people-progress/people-progress.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { getDrApiDetails } from '../../../action/myGoal';
-import { TaskSorting } from '../../GlobalTask/TaskList/TaskSorting';
 import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
 import { ProgressSorting } from './ProgressSorting';
 import { TeamProgressDrawer } from './TeamProgressDrawer';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const PeopleProgress: React.FC<any> = (props) => {
-	const {
-		directReportResult,
-		fetchDirectsReportsMap,
-		userDetail,
-		cycleId,
-		year,
-		t,
-		alignmentFilterData,
-		directReportFilter,
-		directReportStateChange,
-	} = props;
-	const [filters, setfilters] = useState<any>([]);
+	const { userDetail, cycleId, t } = props;
 	const [drUserData, setDrUserData] = useState<any>([]);
 	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 5, totalPages: 1 });
 	const [pageIndex, setPageIndex] = useState(1);
 	const [searchText, setSearchText] = useState<string>('');
 
-	const [organizations, setOrganizations] = useState<any>([]);
-	const [allSelected, setAllSelected] = useState<boolean>(true);
 	const [showDrawer, setShowDrawer] = useState<boolean>(false);
-	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
-	const [attentionCount, setAttentionCount] = useState<number>(0);
-	const [isFilterApplied, setIsFilterApplied] = useState<boolean>(false);
-	const [currentFilter, setCurrentFilter] = useState<any>({});
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState<any>(null);
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -51,7 +31,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const peopleProgressType: any = { 0: t('myDirectReports'), 1: t('otherTeams') };
 	const dispatch = useDispatch();
 	const [directReportResultStatus, setDirectReportResultStatus] = React.useState<Boolean>(false);
-	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<boolean>(false);
 
 	const staticFilterObj = {
@@ -104,13 +83,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 
 	const handleGiveFeedBack = () => {
 		setShowDrawer(!showDrawer);
-	};
-
-	/**
-	 * set attention number to user when user click on close button
-	 */
-	const handleAttentionMsg = () => {
-		setAttentionCount(0);
 	};
 
 	const handleOnClickPerformanceSnapshot = (e: any, data: any) => {
@@ -209,54 +181,48 @@ export const PeopleProgress: React.FC<any> = (props) => {
 					/>
 				</Box>
 			</Box>
-
-			{/* Cards listing */}
-			{directReportResultStatus &&
-				(drUserData && drUserData.length > 0 ? (
-					<Box className='okr-card-main okr-directReport'>
-						{drUserData.map((item: any, index: any) => (
-							<>
-								<PeopleProgressCard
-									handleGiveFeedBack={handleGiveFeedBack}
-									panelUsed={HOME}
-									{...props}
-									data={item}
-									userDetail={userDetail}
-									t={t}
-									cardId={`card-${index}`}
-									handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
-								/>
-								{/* <OKRTabPanelCard
-							 	handleGiveFeedBack={handleGiveFeedBack}
-							 	panelUsed={HOME}
-							 	{...props}
-							 	data={item}
-							 	userDetail={userDetail}
-							 	t={t}
-							 	cardId={`card-${index}`}
-							 	handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
-							 /> */}
-							</>
-						))}
-					</Box>
-				) : (
-					<Box display='flex' justifyContent='center'>
-						<Box className='no-record-message' textAlign='center'>
-							<Typography variant='h2' component='h2'>
-								{t('NoRecord')}
-							</Typography>
-							{/* <Typography variant='h3'>{t('allDone')}</Typography> */}
-							{/* <Typography>{t('noOkr')}</Typography> */}
-							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+			<Box className='people-progress-panel-area'>
+				{/* Cards listing */}
+				{directReportResultStatus &&
+					(drUserData && drUserData.length > 0 ? (
+						<Box className='people-progress-listing-area'>
+							{drUserData.map((item: any, index: any) => (
+								<>
+									<PeopleProgressCard
+										handleGiveFeedBack={handleGiveFeedBack}
+										panelUsed={HOME}
+										{...props}
+										data={item}
+										userDetail={userDetail}
+										t={t}
+										cardId={`card-${index}`}
+										handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
+									/>
+								</>
+							))}
 						</Box>
-					</Box>
-				))}
+					) : (
+						<Box className='welcome-content'>
+							<Box textAlign='center'>
+								<Typography variant='h2'>{t('noDirectReportTitle')}</Typography>
+								<Typography>{t('noDirectReportSubTitle')}</Typography>
+								<AnimatedIcon
+									className=''
+									width='516'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={WelcomeImage}
+								/>
+							</Box>
+						</Box>
+					))}
 
-			{filterData?.totalPages !== filterData.pageIndex && (
-				<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
-					<OKRButton id='load-more' className='btn-link' handleClick={loadMore} text={'Load More...'}></OKRButton>
-				</Box>
-			)}
+				{filterData?.totalPages !== filterData.pageIndex && (
+					<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
+						<OKRButton id='load-more' className='btn-link' handleClick={loadMore} text={'Load More...'}></OKRButton>
+					</Box>
+				)}
+			</Box>
 			{openSnapshot ? (
 				<UserSnapshot openSnapshot={openSnapshot} selectedUser={selectedUser} handleDrawerClose={handleDrawerClose} />
 			) : (

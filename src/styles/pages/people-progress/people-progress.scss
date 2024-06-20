@@ -1,4 +1,19 @@
 @import '../../sass-utils/variables';
+
+.people-progress-panel-area {
+	.welcome-content {
+		padding-top: 50px;
+		object {
+			margin-top: 30px;
+		}
+	}
+}
+.people-progress-listing-area {
+	width: 100%;
+	grid-template-columns: repeat(3, 1fr);
+	grid-column-gap: 1.25em;
+	display: grid;
+}
 .people-progress-actions {
 	@include flex;
 	@include justify-content(space-between);
@@ -417,7 +432,6 @@
 		}
 	}
 }
-
 .users-progress-listing {
 	.users-progress-listing-top {
 		padding: 0 60px;

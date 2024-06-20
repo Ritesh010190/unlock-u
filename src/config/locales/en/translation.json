@@ -2164,5 +2164,7 @@
 	"aggregatedProgress":"Aggregated progress",
 	"totalTeams":"Total teams",
 	"teamsProgress":"Team's progress",
-	"lastProgressDate":"Last progress date"
+	"lastProgressDate":"Last progress date",
+	"noDirectReportTitle":"You do not have any direct reports at the moment",
+	"noDirectReportSubTitle":"You can select the team option to view progress of people from other teams"
 }

@@ -12,37 +12,15 @@ import {
 	ListItemText,
 	ListItemAvatar,
 	MenuList,
-	CircularProgress,
-	Slider,
 	Chip,
 } from '@material-ui/core';
 import { setLocalStorageItem } from '../../../services/StorageService';
-import { ALIGNMENTMAPS, HOME, PEOPLEMAPS, USER_VIEW } from '../../../config/app-url';
+import { HOME, PEOPLEMAPS, USER_VIEW } from '../../../config/app-url';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
-import { LinkIcon, ProfileIcon } from '../../../config/svg/CommonSvg';
-import { AlignmentOkrListPopover } from '../../Common/AlignmentOkrListPopover';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
-import { OKRButton } from '../../Common/OKRButton';
 import ProgressLabel from '../../Common/ProgressLabel';
 import { ProgressBar } from '../../Common/ProgressBar';
-import {
-	CategoryColoredIcon,
-	GoalsCycleColoredIcon,
-	KeyResultIcon,
-	ObjectiveIcon,
-} from '../../../config/svg/MyGoalSvg';
-// import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
-// import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
-// import CircularProgress from '../OkrAction/CircularProgress';
-// import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
-// import { OkrPopperMenu } from '../../components/OkrAction/OkrPopperMenu';
-// import { HOME, USER_VIEW, PEOPLEMAPS, ALIGNMENTMAPS } from '../../config/app-url';
-// import { setLocalStorageItem } from '../../services/StorageService';
-// import { ContributorsListPopover } from './ContributorsListPopover';
-// import { AlignmentOkrListPopover } from './AlignmentOkrListPopover';
-// import { OKRButton } from './OKRButton';
-// import ProgressLabel from './ProgressLabel';
+import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const PeopleProgressCard: React.FC<any> = (props) => {
 	const { data, t, panelUsed, alignmentmapTab, cardId, handleOnClickPerformanceSnapshot = () => {} } = props;
