@@ -382,7 +382,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 														inputProps={{ 'aria-label': 'controlled' }}
 													/>
 												}
-												label={t('Agenda Mandatory')}
+												label={t('agendaMandatory')}
 												labelPlacement='end'
 											/>
 										</Box>

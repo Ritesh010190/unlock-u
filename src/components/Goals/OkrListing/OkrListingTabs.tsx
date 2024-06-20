@@ -18,8 +18,8 @@ export const OkrTabPanel: React.FC<any> = (props: any) => {
 		<Box
 			role='tabpanel'
 			hidden={value !== index}
-			id={`notification-tabpanel-${index}`}
-			aria-labelledby={`notification-tab-${index}`}
+			id={`align-tabpanel-${index}`}
+			aria-labelledby={`align-tab-${index}`}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
@@ -131,7 +131,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						<Tab
 							disabled={okrType === 1}
 							//icon={<DirectReportsIcon />}
-							label={t('DirectReportsLable')}
+							label={t('peoplesProgress')}
 							value={2}
 							{...a11yProps(2)}
 						/>
