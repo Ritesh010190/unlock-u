@@ -18,7 +18,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 export const PeopleProgress: React.FC<any> = (props) => {
 	const { userDetail, cycleId, t } = props;
 	const [drUserData, setDrUserData] = useState<any>([]);
-	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 5, totalPages: 1 });
+	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 9, totalPages: 1 });
 	const [pageIndex, setPageIndex] = useState(1);
 	const [searchText, setSearchText] = useState<string>('');
 
@@ -28,11 +28,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [selectedOption, setSelectedOption] = useState(0);
 	const [openPeopleProgress, setOpenPeopleProgress] = useState<Boolean>(false);
+	const [teamToFilter, setTeamToFilter] = useState<any[]>([]);
 	const peopleProgressType: any = { 0: t('myDirectReports'), 1: t('otherTeams') };
 	const dispatch = useDispatch();
 	const [directReportResultStatus, setDirectReportResultStatus] = React.useState<Boolean>(false);
 	const [searchTextArray, setSearchTextArray] = useState<boolean>(false);
-
 	const staticFilterObj = {
 		sortingText: '',
 		order: '',
@@ -43,7 +43,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	}, []);
 	useEffect(() => {
 		getDrDetails();
-	}, [searchText, pageIndex, filterDetails]);
+	}, [searchText, pageIndex, filterDetails, teamToFilter]);
 
 	const getDrDetails = async () => {
 		try {
@@ -53,9 +53,9 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				employeeId: userDetail.employeeId,
 				pageIndex: pageIndex,
 				pageSize: filterData.pageSize,
-				sortingType: 3,
+				sortingType: filterDetails.id || 3,
 				finder: searchText ? [searchText] : [],
-				teamToFilter: [],
+				teamToFilter: teamToFilter,
 			};
 			const response: any = await dispatch(getDrApiDetails(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -101,6 +101,9 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	const handleOptionClick = (option: any) => {
 		setSelectedOption(option);
+		if (option === 0) {
+			setTeamToFilter([]);
+		}
 		setOpen(false);
 	};
 	const handleSearchText = (searchString = '') => {
@@ -110,10 +113,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const loadMore = () => {
 		setPageIndex(pageIndex + 1);
 	};
-	const handleSortingFilterClick = (sortingText: string, order: string) => {
+	const handleSortingFilterClick = (sortingText: string, order: string, id: any) => {
 		setFilterDetails({
 			sortingText: sortingText,
 			order: order,
+			id: id,
 		});
 	};
 	const handlePeopleProgressClose = () => {
@@ -167,9 +171,12 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				</>
 				{selectedOption === 1 && (
 					<TeamProgressDrawer
+						{...props}
+						userDetail={userDetail}
 						openPeopleProgress={openPeopleProgress}
 						handlePeopleProgressClose={handlePeopleProgressClose}
-					></TeamProgressDrawer>
+						setTeamToFilter={setTeamToFilter}
+					/>
 				)}
 				<Box className='pp-sort-search-area'>
 					{' '}

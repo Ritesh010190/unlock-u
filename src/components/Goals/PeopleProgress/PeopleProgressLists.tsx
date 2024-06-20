@@ -14,11 +14,49 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { SearchIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const PeopleProgressLists = (props: any) => {
+	const {
+		drOtherData,
+		selectedUsers,
+		setSelectedUsers,
+		showLoadMore,
+		loadMore,
+		pageIndex,
+		checkAll,
+		setCheckAll,
+		totalPages,
+		handleInputThrottled,
+		searchValue
+	} = props;
+
 	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
-
+	const onUserSelect = (e: any, item: any, index: any) => {
+		let selectedUsersCpy: any = { ...selectedUsers };
+		if (selectedUsersCpy[item.teamId] === undefined) {
+			selectedUsersCpy[item.teamId] = item;
+		} else {
+			delete selectedUsersCpy[item.teamId];
+		}
+		setSelectedUsers(selectedUsersCpy);
+	};
+	const handleAllChecked = (e: any) => {
+		if (e.target.checked) {
+			setCheckAll(true);
+			let selectedUsersCpy: any = { ...selectedUsers };
+			drOtherData.forEach((item: any, index: any) => {
+				if (selectedUsersCpy[item.teamId] === undefined) {
+					selectedUsersCpy[item.teamId] = item;
+				}
+			});
+			setSelectedUsers(selectedUsersCpy);
+		} else {
+			setCheckAll(false);
+			setSelectedUsers({});
+		}
+	};
 	return (
 		<>
 			<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Other Teams Tabs'>
@@ -28,7 +66,7 @@ export const PeopleProgressLists = (props: any) => {
 				<Box className='users-progress-listing'>
 					<Box className='users-progress-listing-top'>
 						<Box className='team-count'>
-							<Typography variant='subtitle2'>{t('totalTeams')}(50)</Typography>
+							<Typography variant='subtitle2'>{t('totalTeams')}({totalPages})</Typography>
 						</Box>
 						<Box className='user-search'>
 							<TextField
@@ -36,7 +74,7 @@ export const PeopleProgressLists = (props: any) => {
 								id='user-src-field'
 								placeholder={t('searchText')}
 								fullWidth
-								//value={searchValue}
+								value={searchValue}
 								InputProps={{
 									startAdornment: (
 										<InputAdornment position='start'>
@@ -44,8 +82,7 @@ export const PeopleProgressLists = (props: any) => {
 										</InputAdornment>
 									),
 								}}
-								//onChange={(e) => handleSearchClicked(e)}
-								//onKeyDown={(e) => searchClicked(e)}
+								onChange={(e: any) => handleInputThrottled(e.target.value)}
 							/>
 
 							{/* {searchTextArray && (
@@ -87,8 +124,8 @@ export const PeopleProgressLists = (props: any) => {
 								<FormControlLabel
 									control={
 										<Checkbox
-											// checked={checkedAll}
-											// onChange={(e) => handleAllChecked(e)}
+											checked={checkAll}
+											onChange={(e) => handleAllChecked(e)}
 											icon={<BorderCheckboxIcon />}
 											checkedIcon={<CheckedIcon />}
 											indeterminateIcon={<UnCheckedIcon />}
@@ -145,106 +182,54 @@ export const PeopleProgressLists = (props: any) => {
 						</List>
 					</Box>
 					<Box className='users-progress-list-content'>
-						<Box
-							className='users-list-row'
-							key={`selected_user_progress_index_1`}
-							id={`selected_user_progress_index_1`}
-						>
-							<List component='ul' disablePadding>
-								<ListItem className='users-progress-col1'>
-									<FormControlLabel
-										control={
-											<Checkbox
-												// checked={
-												// 	typeof checkedUser.find((user: any) => item.employeeId === user?.employeeId) !==
-												// 	'undefined'
-												// }
-												//onChange={(e) => onUserSelect(e, item, indexVal)}
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												indeterminateIcon={<UnCheckedIcon />}
-												//disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+						{drOtherData.map((item: any, index: any) => (
+							<>
+								<Box
+									className='users-list-row'
+									key={`selected_user_progress_index_1`}
+									id={`selected_user_progress_index_1`}
+								>
+									<List component='ul' disablePadding>
+										<ListItem className='users-progress-col1'>
+											<FormControlLabel
+												control={
+													<Checkbox
+														checked={selectedUsers[item.teamId] !== undefined}
+														onChange={(e) => onUserSelect(e, item, index)}
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														indeterminateIcon={<UnCheckedIcon />}
+														//disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+													/>
+												}
+												label=''
 											/>
-										}
-										label=''
-									/>
-									<Typography>Compliance</Typography>
-								</ListItem>
-								<ListItem className='users-progress-col2'>
-									<Typography variant='body1'>6</Typography>
-								</ListItem>
-								<ListItem className='users-progress-col3'>
-									<Typography variant='subtitle1'>12%</Typography>
-								</ListItem>
-							</List>
-						</Box>
-						<Box
-							className='users-list-row'
-							key={`selected_user_progress_index_1`}
-							id={`selected_user_progress_index_1`}
-						>
-							<List component='ul' disablePadding>
-								<ListItem className='users-progress-col1'>
-									<FormControlLabel
-										control={
-											<Checkbox
-												// checked={
-												// 	typeof checkedUser.find((user: any) => item.employeeId === user?.employeeId) !==
-												// 	'undefined'
-												// }
-												//onChange={(e) => onUserSelect(e, item, indexVal)}
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												indeterminateIcon={<UnCheckedIcon />}
-												//disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
-											/>
-										}
-										label=''
-									/>
-									<Typography>Customer Success</Typography>
-								</ListItem>
-								<ListItem className='users-progress-col2'>
-									<Typography variant='body1'>2</Typography>
-								</ListItem>
-								<ListItem className='users-progress-col3'>
-									<Typography variant='subtitle1'>23%</Typography>
-								</ListItem>
-							</List>
-						</Box>
-						<Box
-							className='users-list-row'
-							key={`selected_user_progress_index_1`}
-							id={`selected_user_progress_index_1`}
-						>
-							<List component='ul' disablePadding>
-								<ListItem className='users-progress-col1'>
-									<FormControlLabel
-										control={
-											<Checkbox
-												// checked={
-												// 	typeof checkedUser.find((user: any) => item.employeeId === user?.employeeId) !==
-												// 	'undefined'
-												// }
-												//onChange={(e) => onUserSelect(e, item, indexVal)}
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												indeterminateIcon={<UnCheckedIcon />}
-												//disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
-											/>
-										}
-										label=''
-									/>
-									<Typography>Automation</Typography>
-								</ListItem>
-								<ListItem className='users-progress-col2'>
-									<Typography variant='body1'>3</Typography>
-								</ListItem>
-								<ListItem className='users-progress-col3'>
-									<Typography variant='subtitle1'>24%</Typography>
-								</ListItem>
-							</List>
-						</Box>
+											<Typography>{item.teamName}</Typography>
+										</ListItem>
+										<ListItem className='users-progress-col2'>
+											<Typography variant='body1'>{item.employeeCount}</Typography>
+										</ListItem>
+										<ListItem className='users-progress-col3'>
+											<Typography variant='subtitle1'>{item.score}</Typography>
+										</ListItem>
+									</List>
+								</Box>
+							</>
+						))}
 					</Box>
+					{showLoadMore && (
+						<List className='load-more-ul' disablePadding>
+							<ListItem className='load-more'>
+								<OKRButton
+									handleClick={(e) => {
+										loadMore(pageIndex + 1 || 1);
+									}}
+									className={`load-more-btn`}
+									text={t('loadMore')}
+								/>
+							</ListItem>
+						</List>
+					)}
 				</Box>
 			</Box>
 		</>
