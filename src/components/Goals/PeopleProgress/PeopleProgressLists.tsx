@@ -1,5 +1,4 @@
 import {
-	Avatar,
 	Box,
 	Checkbox,
 	FormControlLabel,
@@ -15,7 +14,6 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { SearchIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
-import { getUserName } from '../../../config/utils';
 
 export const PeopleProgressLists = (props: any) => {
 	const { t } = useTranslation();
