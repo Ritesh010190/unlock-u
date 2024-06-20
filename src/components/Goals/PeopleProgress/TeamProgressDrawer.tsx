@@ -13,7 +13,7 @@ export const TeamProgressDrawer = (props: any) => {
 		<MainDrawer
 			open={openPeopleProgress}
 			transitionDuration={{ enter: 500, exit: 1000 }}
-			headerTitle={t('otherTeams')}
+			headerTitle={t('teamsProgress')}
 			loader={loader}
 			children={
 				<Box className='drawer-inner-content'>

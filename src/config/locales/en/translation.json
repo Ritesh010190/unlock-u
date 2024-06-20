@@ -2162,5 +2162,6 @@
 	"myDirectReports":"My direct reports",
 	"otherTeams":"Other teams",
 	"aggregatedProgress":"Aggregated progress",
-	"totalTeams":"Total teams"
+	"totalTeams":"Total teams",
+	"teamsProgress":"Team's progress"
 }

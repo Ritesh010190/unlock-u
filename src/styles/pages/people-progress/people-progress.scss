@@ -286,7 +286,6 @@
 				.drawer-inner-content {
 					.drawer-tabs-panel {
 						background: $color-bg-form;
-						padding: 30px 60px;
 					}
 				}
 			}
@@ -296,6 +295,7 @@
 
 .users-progress-listing {
 	.users-progress-listing-top {
+		padding: 0 60px;
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
@@ -307,6 +307,7 @@
 	}
 	.okr-list-panel-head,
 	.users-progress-list-content {
+		padding: 0 50px;
 		ul {
 			li {
 				height: 30px;
@@ -314,6 +315,9 @@
 				&.users-progress-col1 {
 					width: 50%;
 					padding-left: 5px;
+					.MuiFormControlLabel-root {
+						margin-left: -14px;
+					}
 				}
 
 				&.users-progress-col2 {
@@ -327,6 +331,7 @@
 	}
 	.okr-list-panel-head {
 		ul {
+			padding: 0 10px;
 			li {
 				.txt-wrap {
 					svg {
@@ -342,6 +347,13 @@
 			@include flex;
 			@include align-items(center);
 			li {
+			}
+		}
+		.users-list-row {
+			padding: 0 10px;
+			@include border-radius(6px);
+			&:hover {
+				background: $color-secondary2;
 			}
 		}
 	}
