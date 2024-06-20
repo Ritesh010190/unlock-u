@@ -10,13 +10,15 @@
 						width: 100%;
 						padding-top: 34px;
 					}
-					.dropdown-default__control {
-						border: 1.4px solid $color-text-info;
-					}
+					
+				}&.select-error{.dropdown-default__control {
+					border: 1.4px solid $color-text-info;
 				}
+			}
 			}
 		}
 	}
+
 	.goal-workflow-radio-box {
 		padding-bottom: 15px;
 		.MuiFormControlLabel-root {
@@ -63,9 +65,15 @@
 		}
 		.select-search-dropdown {
 			.react-select__control {
-				border: 1.4px solid $color-text-info;
 				.react-select__dropdown-indicator {
 					display: none;
+				}
+			}
+		}
+		&.helperText-bottom {
+			.select-search-dropdown{
+				.react-select__control {
+			border: 1.4px solid $color-text-info;
 				}
 			}
 		}
@@ -107,7 +115,11 @@
 					.dropdown-button {
 						width: 100%;
 					}
-				}
+				}&.helperText-bottom {
+                    .dropdown-button {
+                        border: 1.4px solid $color-text-info;
+                    }
+                }
 			}
 		}
 	}

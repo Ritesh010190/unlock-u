@@ -21,8 +21,10 @@ import { Enums } from '../../../../../config/enums';
 import {
 	getGoalCycleSelectorApi,
 	getPerformanceGoalList,
+	goalCycleRecordList,
 	savePerformanceWorkflow,
 	savePerformanceWorkflowCurrentStage,
+	searchOngoingEmployee,
 } from '../../../../../action/adminSettings';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
@@ -48,16 +50,51 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (!cycleFetched && (!goalUserCycle || goalUserCycle.length === 0)) {
-			dispatch(getGoalCycleSelectorApi());
+			loadCycles();
 			setCycleFetched(true);
-		} else {
-			let cycles = goalUserCycle.map((item: any) => {
-				return { ...item, label: item.name, id: item.performanceGoalCycleId };
-			});
-			setCycleList(cycles);
 		}
 	}, [goalUserCycle]);
 
+	const loadCycles = async () => {
+		let requestPayload = {
+			finder: '',
+			pageIndex: 1,
+			sortingText: 'createdOn',
+			order: 'desc',
+			pageSize: 100,
+		};
+		try {
+			const response: any = await dispatch(goalCycleRecordList(requestPayload));
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entityList } = response.data;
+					if (entityList) {
+						let records = entityList;
+						if (records && records.length) {
+							records = records.filter((item: any) => item.status !== 1 && item.status !== 2 && item.status !== 4);
+							let recordsCpy = records.map((item: any) => {
+								return {
+									...item,
+									performanceCycleId: item.performanceGoalCycleId,
+									label: item.name,
+									id: item.performanceGoalCycleId,
+								};
+							});
+							setCycleList(recordsCpy);
+						} else {
+							setCycleList([]);
+						}
+					} else {
+						setCycleList([]);
+					}
+				} else {
+					setCycleList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
 	const handleRadioButtonChange = (e: any) => {
 		const { target } = e;
 		setRadioButtonDefaultValue(target.value);
@@ -65,7 +102,6 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 		setAllEmployeeChecked(target.checked && target.value === '1' ? false : true);
 	};
 	const onSelectUser = (data: any) => {
-		console.log('data', data);
 		if (data && data.length < 2) {
 			if (data.length > 0) {
 				fetchUserStatus(data);
@@ -106,7 +142,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 		}
 	};
 	const searchCustomEmployee = (searchStr: string) => {
-		return dispatch(searchEmployeeOnString(searchStr));
+		return dispatch(searchOngoingEmployee(searchStr));
 	};
 
 	const saveForm = async () => {
@@ -137,8 +173,9 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 				if (isSuccess) {
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
-					setFormData({ selectedCycle: [], userData: [], type: 1 });
+					setFormData({ selectedCycle: [], userData: [], type: 1, status: 0 });
 					setSelectedCycle([]);
+					setRadioButtonDefaultValue('1');
 					enqueueSnackbar(messages && messages.length > 0 ? messages : `Form Saved Successfully`, {
 						variant: 'success',
 						autoHideDuration: 3000,
@@ -162,6 +199,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 			}
 		}
 	};
+	const [optionsList, setOptionsList] = useState<any>([]);
 	return (
 		<Box className='goal-workflow-settings-area'>
 			<Box className='full-rectangular-card'>
@@ -213,34 +251,70 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 						value={`${radioButtonDefaultValue}`}
 						onChange={(e) => handleRadioButtonChange(e)}
 					>
-						<FormControlLabel value={'1'} control={<Radio />} label={t('AllTabLabel')} />
-						<FormControlLabel value={'2'} control={<Radio />} label={t('employeeLabel')} />
+						<FormControlLabel
+							disabled={!formData?.selectedCycle?.id}
+							value={'1'}
+							control={<Radio />}
+							title={!formData?.selectedCycle?.id ? 'Please select cycle to proceed' : ''}
+							label={t('AllTabLabel')}
+						/>
+						<FormControlLabel
+							disabled={!formData?.selectedCycle?.id}
+							value={'2'}
+							title={!formData?.selectedCycle?.id ? 'Please select cycle to proceed' : ''}
+							control={<Radio />}
+							label={t('employeeLabel')}
+						/>
 					</RadioGroup>
 				</Box>
 				{formData.type === 2 && (
 					<Box className='settings-fields settings-fields-col3'>
 						<Box className='settings-fields-col'>
-							<Box className='goal-workflow-search helperText-bottom'>
-								<EmployeeSearch
-									{...props}
-									customSearch={true}
-									searchCustomEmployee={searchCustomEmployee}
-									selectedUser={formData.userData}
-									setSelectedUser={onSelectUser}
-									formErrors={formErrors}
-									setFormErrors={setFormErrors}
-									//onInputFocus={onInputFocus}
+							<Box className={`goal-workflow-search ${formErrors.receiver ? 'select-error helperText-bottom' : ''}`}>
+								<MultiSelect
+									key={'reportingTo'}
+									id='recognize-to-dropdown'
+									selectedOptions={props.selectedUser}
+									onSelectOption={onSelectUser}
+									blurCalled={(value: any) => {}}
+									setOptionsList={setOptionsList}
+									optionsList={optionsList}
+									blurInputOnSelect={true}
+									isMulti={true}
+									customFilter={() => {}}
+									isLoadMore={true}
+									placeHolder={'Search Employee'}
+									noOptionsMessage={<NoSearchRecord />}
+									//showNoOptions={emptyRecords.reportingTo === true}
+									fetchAsyncData={true}
+									isSingleSelection={false}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={`select-search-dropdown select-search-icon ${
+										props.selectedUser?.length === 0 && props.focussed ? 'error' : ''
+									}`}
+									selectClassNamePrefix={'react-select'}
+									error={(formErrors['receiver'] && formErrors['receiver']) || ''}
+									helperText={
+										formErrors['receiver'] &&
+										formErrors['receiver'] && (
+											<>
+												<ErrorIcon />
+												{(formErrors['receiver'] && formErrors['receiver']) || ''}
+											</>
+										)
+									}
 									onInputFocus={() => {}}
-									focussed={false}
-									isMulti={false}
-									//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
+									disabled={props.disabled}
+									performSearch={searchCustomEmployee}
+									customQueryString={'&performanceGoalCycleId=' + selectedCycle?.id}
 								/>
 							</Box>
 						</Box>
 					</Box>
 				)}
 				<>
-					{formData.type === 2 && (
+					{formData.type === 2 && formData.userData && formData.userData.length > 0 ? (
 						<Box className='settings-fields settings-fields-col3'>
 							<Box className='settings-fields-col'>
 								<TextField
@@ -306,9 +380,11 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 								/>
 							</Box>
 						</Box>
+					) : (
+						''
 					)}
 				</>
-				{formData.type === 2 && formData.status && formData.status.statusName && (
+				{formData.type === 2 && formData.status && formData.status.statusName ? (
 					<Box className='settings-fields'>
 						<Box className='settings-fields-col current-stage-col'>
 							<FormLabel component='legend'>
@@ -320,8 +396,10 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</Box>
+				) : (
+					''
 				)}
-				{(formData.type === 1 || (formData.type === 2 && formData.status && formData.status.statusName)) && (
+				{formData.type === 1 || (formData.type === 2 && formData.status && formData.status.statusName) ? (
 					<Box className='settings-fields'>
 						<Box className='settings-fields-col'>
 							<FormLabel component='legend'>
@@ -334,14 +412,27 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 								statusValue={formData.status}
 								handleChange={(item: any) => {
 									setFormData({ ...formData, selectedSatus: item });
+									setFormErrors({ ...formErrors, status: '' });
 								}}
+								errorMessage={formErrors.status}
 							/>
 						</Box>
 					</Box>
+				) : (
+					''
 				)}
 			</Box>
 			<Box className='goal-settings-actions'>
-				<OKRButton className='btn-link' id='cancel-btn' text={t('cancelBtn')} />
+				<OKRButton
+					className='btn-link'
+					id='cancel-btn'
+					text={t('cancelBtn')}
+					handleClick={() => {
+						setFormData({ selectedCycle: [], userData: [], type: 1, status: 0 });
+						setSelectedCycle([]);
+						setRadioButtonDefaultValue('1');
+					}}
+				/>
 				<OKRButton className='btn-primary' id='save-btn' text={t('saveBtn')} handleClick={saveForm} />
 			</Box>
 		</Box>

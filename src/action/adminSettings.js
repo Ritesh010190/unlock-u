@@ -58,6 +58,7 @@ import {
 	bulkUploadGoalFormApi,
 	exportEachGoalFormAPI,
 	savePerformanceWorkflowAPI,
+	searchOngoingApi,
 	savePerformanceWorkflowCurrentStageAPI,
 } from '../services/adminSettingsService';
 import {
@@ -599,6 +600,11 @@ export const savePerformanceWorkflow = (data) => {
 	};
 };
 
+export const searchOngoingEmployee = (data) => {
+	return () => {
+		return searchOngoingApi(data);
+	};
+};
 export const savePerformanceWorkflowCurrentStage = (data) => {
 	return () => {
 		return savePerformanceWorkflowCurrentStageAPI(data);

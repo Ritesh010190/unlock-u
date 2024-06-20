@@ -188,7 +188,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									}}
 								/>
 							</Box>
-							<Box className='admin-tabpanel-head-right align-goals-head-right'>
+							{tabSelected !== 2 && <Box className='admin-tabpanel-head-right align-goals-head-right'>
 								<>
 									{paginationData && paginationData?.totalRecords && (
 										<Box>
@@ -274,7 +274,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 										</Box>
 									)}
 								</>
-							</Box>
+							</Box>}
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<GoalCyclesList

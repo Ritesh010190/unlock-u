@@ -6,14 +6,12 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const ReversalStageDropdown: React.FC<any> = (props: any) => {
-	const { handleChange, statusValue, type, reversalStatus } = props;
+	const { handleChange, statusValue, type, reversalStatus, errorMessage } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 	const [selectedValue, setSelectedValue] = useState<any>({});
 	const [optionsList, setOptionsList] = useState<any>([]);
-	const optionsListTypeOne = [
-		{ status: 0, statusName: 'Not Set (blank)' },
-	];
+	const optionsListTypeOne = [{ status: 0, statusName: 'Not Set (blank)' }];
 	const optionsListTypeTwo = [
 		{ status: 0, statusName: 'Not Set (blank)' },
 		{ status: 1, statusName: 'Draft' },
@@ -26,6 +24,8 @@ export const ReversalStageDropdown: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (statusValue && statusValue?.status) {
 			setSelectedValue(statusValue);
+		} else {
+			setSelectedValue({});
 		}
 	}, [statusValue]);
 	const handleClick = () => {
@@ -41,14 +41,19 @@ export const ReversalStageDropdown: React.FC<any> = (props: any) => {
 		handleChange(selectedValue);
 	};
 	return (
-		<Box className={`okr-team-dropdown response-type-dropdown  ${open ? 'active' : ''} `}>
+		<Box
+			className={`okr-team-dropdown response-type-dropdown  ${open ? 'active' : ''} ${
+				errorMessage ? 'select-error helperText-bottom' : ''
+			}`}
+		>
 			<OKRButton
 				className={'dropdown-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
 				disabled={false}
-				text={selectedValue && selectedValue?.statusName ? selectedValue?.statusName : t('noneLable')}
+				text={selectedValue && selectedValue?.statusName ? selectedValue?.statusName : t('Select Status')}
 			/>
+			{errorMessage && errorMessage !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorMessage}</p> : <></>}
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box className='team-dropdown'>
