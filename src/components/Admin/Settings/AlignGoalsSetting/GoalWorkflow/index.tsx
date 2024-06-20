@@ -11,7 +11,7 @@ import {
 	RadioGroup,
 	TextField,
 } from '@material-ui/core';
-import { EmailIcon, NameIcon, ReportingToIcon } from '../../../../../config/svg/formElementIcons';
+import { EmailIcon, ErrorIcon, NameIcon, ReportingToIcon } from '../../../../../config/svg/formElementIcons';
 import { SearchIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { ReversalStageDropdown } from './ReversalStageDropdown';
 import { OKRButton } from '../../../../Common/OKRButton';
@@ -167,7 +167,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 			<Box className='full-rectangular-card'>
 				<Box className='goal-workflow-type'>
 					<Box className='settings-fields settings-fields-col3'>
-						<Box className='settings-fields-col'>
+						<Box className={`settings-fields-col ${formErrors.selectedCycle ? 'select-error helperText-bottom' : ''}`}>
 							<FormLabel component='legend'>{t('selectCycle')}</FormLabel>
 							<MultiSelect
 								key={'performanceGoalFormDropdown'}
@@ -180,7 +180,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 									setFormErrors({ ...formErrors, selectedCycle: '' });
 								}}
 								customFilter={() => {}}
-								placeHolder={t('goalFormPlaceholder')}
+								placeHolder={t('selectCycle')}
 								noOptionsMessage={<NoSearchRecord />}
 								showNoOptions={!cycleList || cycleList.length === 0}
 								fetchAsyncData={true}
@@ -191,7 +191,16 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 								selectClassName={`dropdown-default-wrapper`}
 								selectClassNamePrefix={'dropdown-default'}
 								disableSearch={true}
-								helperText={formErrors.selectedCycle ? formErrors.selectedCycle : ''}
+								helperText={
+									formErrors.selectedCycle ? (
+										<>
+											<ErrorIcon />
+											{formErrors.selectedCycle}
+										</>
+									) : (
+										''
+									)
+								}
 							/>
 						</Box>
 					</Box>
@@ -211,7 +220,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 				{formData.type === 2 && (
 					<Box className='settings-fields settings-fields-col3'>
 						<Box className='settings-fields-col'>
-							<Box className='goal-workflow-search'>
+							<Box className='goal-workflow-search helperText-bottom'>
 								<EmployeeSearch
 									{...props}
 									customSearch={true}

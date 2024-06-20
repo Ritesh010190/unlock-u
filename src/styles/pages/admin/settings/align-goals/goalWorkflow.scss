@@ -8,6 +8,10 @@
 				.dropdown-default-wrapper {
 					.dropdown-default__menu {
 						width: 100%;
+						padding-top: 34px;
+					}
+					.dropdown-default__control {
+						border: 1.4px solid $color-text-info;
 					}
 				}
 			}
@@ -55,6 +59,14 @@
 			width: calc(33.333% - 15px);
 			.MuiInputAdornment-positionStart {
 				margin-right: 4px;
+			}
+		}
+		.select-search-dropdown {
+			.react-select__control {
+				border: 1.4px solid $color-text-info;
+				.react-select__dropdown-indicator {
+					display: none;
+				}
 			}
 		}
 	}
@@ -127,7 +139,9 @@
 		@include flex;
 		@include justify-content(flex-end);
 	}
-	.Mui-error{
-		position: static;
+	.helperText-bottom {
+		.MuiFormHelperText-root {
+			z-index: 1;
+		}
 	}
 }
