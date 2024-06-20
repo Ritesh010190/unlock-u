@@ -16,6 +16,7 @@ import { getDrApiDetails } from '../../../action/myGoal';
 import { TaskSorting } from '../../GlobalTask/TaskList/TaskSorting';
 import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
 import { ProgressSorting } from './ProgressSorting';
+import { TeamProgressDrawer } from './TeamProgressDrawer';
 
 export const PeopleProgress: React.FC<any> = (props) => {
 	const {
@@ -46,6 +47,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [selectedUser, setSelectedUser] = useState<any>(null);
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [selectedOption, setSelectedOption] = useState(0);
+	const [openPeopleProgress, setOpenPeopleProgress] = useState<Boolean>(false);
 	const peopleProgressType: any = { 0: t('myDirectReports'), 1: t('otherTeams') };
 	const dispatch = useDispatch();
 	const [directReportResultStatus, setDirectReportResultStatus] = React.useState<Boolean>(false);
@@ -72,8 +74,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				employeeId: userDetail.employeeId,
 				pageIndex: pageIndex,
 				pageSize: filterData.pageSize,
-				sortingText: filterDetails.sortingText,
-				order: filterDetails.order,
+				sortingType: 0,
 				finder: searchText ? [searchText] : [],
 				teamToFilter: [],
 			};
@@ -143,6 +144,9 @@ export const PeopleProgress: React.FC<any> = (props) => {
 			order: order,
 		});
 	};
+	const handlePeopleProgressClose = () => {
+		setOpenPeopleProgress(false);
+	};
 	return (
 		<Fragment>
 			{/* Filters */}
@@ -176,6 +180,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 												onClick={(e) => {
 													handleClickAway();
 													handleOptionClick(1);
+													setOpenPeopleProgress(true);
 												}}
 												className={`${selectedOption === 1 ? 'active' : ''} `}
 											>
@@ -187,18 +192,15 @@ export const PeopleProgress: React.FC<any> = (props) => {
 							</ClickAwayListener>
 						)}
 					</Box>
-
-					{attentionCount > 0 && (
-						<Box className='nudge-message-box'>
-							<Box className='nudge-bar'>
-								<AlertInfoIcon />
-								<Typography variant='body2'>{`${attentionCount} ${t('NudgeOrTalk')}`}</Typography>
-								{/* <OKRButton handleClick={handleAttentionMsg} className='cancel-btn' icon={<CancelIcon />} /> */}
-							</Box>
-						</Box>
-					)}
 				</>
+				{selectedOption === 1 && (
+					<TeamProgressDrawer
+						openPeopleProgress={openPeopleProgress}
+						handlePeopleProgressClose={handlePeopleProgressClose}
+					></TeamProgressDrawer>
+				)}
 				<Box className='pp-sort-search-area'>
+					{' '}
 					<ProgressSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
 					<TaskSearch
 						searchTextArray={searchTextArray}
