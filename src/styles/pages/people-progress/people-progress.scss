@@ -102,7 +102,6 @@
 		}
 	}
 }
-
 .people-progress-card {
 	padding: 20px;
 	margin-top: 20px;
@@ -276,6 +275,73 @@
 				font-size: $font-size-subtitle2;
 				line-height: $line-height5;
 				font-weight: $font-weight-bold;
+			}
+		}
+	}
+}
+.main-drawer-panel {
+	&.other-teams-drawer-panel {
+		.drawer-area {
+			.drawer-content {
+				.drawer-inner-content {
+					.drawer-tabs-panel {
+						background: $color-bg-form;
+						padding: 30px 60px;
+					}
+				}
+			}
+		}
+	}
+}
+
+.users-progress-listing {
+	.users-progress-listing-top {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.user-search {
+			.MuiInputBase-root {
+				background: $color-white;
+			}
+		}
+	}
+	.okr-list-panel-head,
+	.users-progress-list-content {
+		ul {
+			li {
+				height: 30px;
+				margin: 10px 0;
+				&.users-progress-col1 {
+					width: 50%;
+					padding-left: 5px;
+				}
+
+				&.users-progress-col2 {
+					width: 24%;
+				}
+				&.users-progress-col3 {
+					width: 26%;
+				}
+			}
+		}
+	}
+	.okr-list-panel-head {
+		ul {
+			li {
+				.txt-wrap {
+					svg {
+						width: 10px;
+						height: 10px;
+					}
+				}
+			}
+		}
+	}
+	.users-progress-list-content {
+		ul {
+			@include flex;
+			@include align-items(center);
+			li {
 			}
 		}
 	}
