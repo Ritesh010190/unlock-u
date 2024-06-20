@@ -2160,5 +2160,7 @@
 	"revertGoalStatus":"Revert goal status",
 	"peoplesProgress":"People's Progress",
 	"myDirectReports":"My direct reports",
-	"otherTeams":"Other teams"
+	"otherTeams":"Other teams",
+	"aggregatedProgress":"Aggregated progress",
+	"totalTeams":"Total teams"
 }
