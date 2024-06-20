@@ -151,6 +151,8 @@ export const RECENT_CONTRIBUTION_LIST = `${OkrManagement}/Dashboard/RecentContri
 export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard`;
 export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
 export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
+export const DR_VIEW = `${OkrManagement}/Dashboard/TeamAndDrEmployee`;
+export const DR_TEAM_VIEW = `${OkrManagement}/Dashboard/EmployeeTeam`;
 
 /** Import api */
 export const OKR_IMPORT = `${OkrManagement}/Import`;

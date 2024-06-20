@@ -11,13 +11,15 @@ import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import '../../../styles/pages/people-progress/people-progress.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
+import { useDispatch, useSelector } from 'react-redux';
+import { getDrApiDetails } from '../../../action/myGoal';
+import { TaskSorting } from '../../GlobalTask/TaskList/TaskSorting';
 import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
-import { TeamProgressDrawer } from './TeamProgressDrawer';
+import { ProgressSorting } from './ProgressSorting';
 
 export const PeopleProgress: React.FC<any> = (props) => {
 	const {
 		directReportResult,
-		directReportResultStatus,
 		fetchDirectsReportsMap,
 		userDetail,
 		cycleId,
@@ -28,6 +30,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 		directReportStateChange,
 	} = props;
 	const [filters, setfilters] = useState<any>([]);
+	const [drUserData, setDrUserData] = useState<any>([]);
+	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 5, totalPages: 1 });
+	const [pageIndex, setPageIndex] = useState(1);
+	const [searchText, setSearchText] = useState<string>('');
+
 	const [organizations, setOrganizations] = useState<any>([]);
 	const [allSelected, setAllSelected] = useState<boolean>(true);
 	const [showDrawer, setShowDrawer] = useState<boolean>(false);
@@ -40,170 +47,58 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [selectedOption, setSelectedOption] = useState(0);
 	const peopleProgressType: any = { 0: t('myDirectReports'), 1: t('otherTeams') };
-	const [openPeopleProgress, setOpenPeopleProgress] = useState(false);
-
+	const dispatch = useDispatch();
+	const [directReportResultStatus, setDirectReportResultStatus] = React.useState<Boolean>(false);
+	const [searchValue, setSearchValue] = useState('');
+	const [searchTextArray, setSearchTextArray] = useState<boolean>(false);
+	
+	const staticFilterObj = {
+		sortingText: '',
+		order: '',
+	};
+	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	useEffect(() => {
-		if (directReportResult && directReportResult.length > 0) {
-			let cloneReports = JSON.parse(JSON.stringify(directReportResult));
-			// removed loggedIn user from the list
-			let filterItem = cloneReports.filter((item: any) => item.employeeId !== userDetail.employeeId);
-			let sortData = filterItem;
-			let setFilters = filterItem;
-			if (!isFilterApplied) {
-				sortData = filterItem.sort(
-					(a: any, b: any) => a.progress - b.progress || a.firstName.localeCompare(b.firstName)
-				);
-				setFilters = createFilters(sortData);
-				setCopyOriginalData(sortData);
-				setOrganizations(sortData);
-				setfilters(setFilters);
-				let getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
-				setAttentionCount(getAttentionData.length);
+		getDrDetails();
+	}, []);
+	useEffect(() => {
+		getDrDetails();
+	}, [searchText, pageIndex, filterDetails]);
+
+	const getDrDetails = async () => {
+		try {
+			//setLoader(true);
+			let requestParam: any = {
+				cycleId: cycleId,
+				employeeId: userDetail.employeeId,
+				pageIndex: pageIndex,
+				pageSize: filterData.pageSize,
+				sortingText: filterDetails.sortingText,
+				order: filterDetails.order,
+				finder: searchText ? [searchText] : [],
+				teamToFilter: [],
+			};
+			const response: any = await dispatch(getDrApiDetails(requestParam));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				setDirectReportResultStatus(true);
+				if (pageIndex !== 1) {
+					let currentRecords = [...drUserData, ...response?.data.entity.teamAndDrEmployees];
+					console.log(currentRecords);
+					setDrUserData(currentRecords);
+				} else {
+					setDrUserData(response?.data.entity.teamAndDrEmployees);
+				}
+				setFilterData({
+					pageIndex: response?.data.entity.pageIndex,
+					pageSize: response?.data.entity.pageSize,
+					totalPages: response?.data.entity.totalPages,
+					totalRecords: response?.data.entity.totalRecords,
+				});
+				//setLoader(false);
 			} else {
-				let filterSelected = createFilters(sortData);
-				let activeSelectedFilter = currentFilter?.organizationName
-					? filterSelected.map((item: any) => {
-							if (item.organizationName === currentFilter.organizationName) {
-								return {
-									...item,
-									isActive: true,
-								};
-							}
-							return {
-								...item,
-								isActive: false,
-							};
-					  })
-					: filterSelected;
-
-				setFilters = activeSelectedFilter.sort((a: any, b: any) => b.isActive - a.isActive);
-				setfilters(setFilters);
-
-				setCopyOriginalData(sortData);
-				//filter
-				let getAttentionData;
-				if (currentFilter?.organizationName) {
-					let filteredCardsData = sortData.filter((list: any) => list.organisationId === setFilters[0].organisationId);
-					getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
-					setOrganizations(filteredCardsData);
-					setAttentionCount(getAttentionData.length);
-				} else {
-					getAttentionData = sortData.filter((item: any) => item.progress === 1 || item.progress === 2);
-					setAttentionCount(getAttentionData.length);
-					setOrganizations(sortData);
-				}
+				setDirectReportResultStatus(false);
+				//setLoader(false);
 			}
-		}
-	}, [directReportResult]);
-
-	/**
-	 *
-	 * @param data Array list of reports data
-	 * @returns Array
-	 */
-	const createFilters = (data: any) => {
-		let flags: any = {};
-		let allTeams: any = [];
-		let newFilters = data.map((item: any) => {
-			item?.directReportsTeamResponse.filter((team: any) => {
-				if (flags[team?.teamName]) {
-					return false;
-				} else {
-					allTeams.push(team);
-					flags[team?.teamName] = true;
-					return true;
-				}
-			});
-		});
-		return allTeams;
-	};
-
-	/**
-	 * fetch Directs Reports one time
-	 */
-	useEffect(() => {
-		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}`;
-		if (fetchDirectsReportsMap && !alignmentFilterData.length && !directReportFilter) {
-			fetchDirectsReportsMap(data);
-			setCurrentFilter({});
-			setIsFilterApplied(false);
-			removeLocalStorageItem('backUrl');
-		}
-	}, [alignmentFilterData, cycleId, directReportStateChange]);
-
-	/**
-	 * return request data based on filters selected
-	 * @returns String
-	 */
-	const makeFilter = () => {
-		let filters = alignmentFilterData.length
-			? alignmentFilterData
-					.filter((item: any) => item.isChecked)
-					.map((item: any) => `searchTexts=${item.code}`)
-					.join('&')
-			: '';
-		return (filters = filters ? `&${filters}` : '');
-	};
-
-	/**
-	 * get filter sort by filter value
-	 */
-	useEffect(() => {
-		if (alignmentFilterData.length || directReportFilter) {
-			const filters = makeFilter();
-			const sortBy = directReportFilter ? `&sortBy=${directReportFilter}` : '';
-			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&year=${year}${filters}${sortBy}`;
-			fetchDirectsReportsMap(data);
-			setIsFilterApplied(true);
-		}
-	}, [directReportFilter, alignmentFilterData]);
-
-	/**
-	 * Method for handling filters click
-	 * @param item Object
-	 * @param orgId Number
-	 * @param type String
-	 * @returns
-	 */
-	const handleFilterClick = (item: any, orgId?: string, type?: string) => {
-		if (type === 'all') {
-			let filterdata = [...filters];
-			filterdata.map((item: any) => (item.isActive = false));
-			let getAttentionData = copyOriginalData.filter((item: any) => item.progress === 1 || item.progress === 2);
-			setAttentionCount(getAttentionData.length);
-			setAllSelected(true);
-			setOrganizations(copyOriginalData);
-			setfilters(filterdata);
-			setCurrentFilter({});
-			return;
-		}
-		let filterdata = [...filters];
-		// let filteredCardsData = copyOriginalData.filter((list: any) => list.organisationId === item.organisationId);
-		let filteredCardsData = copyOriginalData.filter((list: any) => {
-			if (list.directReportsTeamResponse.filter((team: any) => team.teamId === item.teamId).length) {
-				return list;
-			}
-		});
-
-		filterdata.map((item: any) => (item.isActive = false));
-		filterdata.map((orgs: any) => {
-			if (orgs.teamId === orgId) {
-				orgs.isActive = true;
-				setCurrentFilter(orgs);
-			}
-		});
-
-		let getAttentionData = filteredCardsData.filter((item: any) => item.progress === 1 || item.progress === 2);
-		setAttentionCount(getAttentionData.length);
-		// setfilters(filterdata);
-		setAllSelected(false);
-		setOrganizations(filteredCardsData);
-		const copy = [...filters];
-		const index = filters.indexOf(item);
-		const selected = filters[index];
-		copy.splice(index, 1);
-		copy.unshift(selected);
-		setfilters(copy);
+		} catch (error) {}
 	};
 
 	const handleGiveFeedBack = () => {
@@ -235,94 +130,93 @@ export const PeopleProgress: React.FC<any> = (props) => {
 		setSelectedOption(option);
 		setOpen(false);
 	};
-	const handlePeopleProgressOpen = (e: any) => {
-		setOpenPeopleProgress(true);
+	const handleSearchText = (searchString = '') => {
+		setPageIndex(1);
+		setSearchText(searchString);
 	};
-	const handlePeopleProgressClose = (e: any) => {
-		setOpenPeopleProgress(false);
+	const loadMore = () => {
+		setPageIndex(pageIndex + 1);
 	};
-
-	const [searchTextArray, setSearchTextArray] = useState<string>('');
-	const handleSearchText = (searchText = '') => {
-		const data = {
-			pageIndex: 1,
-			finder: searchText && searchText?.trim() !== '' ? [searchText] : [],
-		};
-		//dispatch(getAllGlobalTask(data, false));
+	const handleSortingFilterClick = (sortingText: string, order: string) => {
+		setFilterDetails({
+			sortingText: sortingText,
+			order: order,
+		});
 	};
 	return (
 		<Fragment>
 			{/* Filters */}
 			<Box className='okr-tabpanel-actions'>
-				{directReportResultStatus === 'success' && filters && filters.length > 0 && (
-					<>
-						<Box className={`people-progress-type ${open ? 'active' : ''} `}>
-							{/* <TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} /> */}
-							<OKRButton
-								className={'dropdown-button placeholder-button'}
-								icon={<BottomArrowIcon />}
-								handleClick={handleClick}
-								text={<span className='dropdown-btn-txt'>{peopleProgressType[selectedOption]}</span>}
-							/>
-							{open && (
-								<ClickAwayListener onClickAway={handleClickAway}>
-									<Box className='people-progress-dropdown-list'>
-										<Box className='people-progress-dropdown-list-inner'>
-											<List component='div' disablePadding>
-												<ListItem
-													component='div'
-													onClick={(e) => {
-														handleClickAway();
-														handleOptionClick(0);
-													}}
-													className={`${selectedOption === 0 ? 'active' : ''} `}
-												>
-													<ListItemText>{peopleProgressType[Enums.ZERO]}</ListItemText>
-												</ListItem>
-												<ListItem
-													component='div'
-													onClick={(e) => {
-														handleClickAway();
-														handleOptionClick(1);
-														handlePeopleProgressOpen(e);
-													}}
-													className={`${selectedOption === 1 ? 'active' : ''} `}
-												>
-													<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
-												</ListItem>
-											</List>
-										</Box>
+				<>
+					<Box className={`people-progress-type ${open ? 'active' : ''} `}>
+						{/* <TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} /> */}
+						<OKRButton
+							className={'dropdown-button placeholder-button'}
+							icon={<BottomArrowIcon />}
+							handleClick={handleClick}
+							text={<span className='dropdown-btn-txt'>{peopleProgressType[selectedOption]}</span>}
+						/>
+						{open && (
+							<ClickAwayListener onClickAway={handleClickAway}>
+								<Box className='people-progress-dropdown-list'>
+									<Box className='people-progress-dropdown-list-inner'>
+										<List component='div' disablePadding>
+											<ListItem
+												component='div'
+												onClick={(e) => {
+													handleClickAway();
+													handleOptionClick(0);
+												}}
+												className={`${selectedOption === 0 ? 'active' : ''} `}
+											>
+												<ListItemText>{peopleProgressType[Enums.ZERO]}</ListItemText>
+											</ListItem>
+											<ListItem
+												component='div'
+												onClick={(e) => {
+													handleClickAway();
+													handleOptionClick(1);
+												}}
+												className={`${selectedOption === 1 ? 'active' : ''} `}
+											>
+												<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
+											</ListItem>
+										</List>
 									</Box>
-								</ClickAwayListener>
-							)}
-						</Box>
-
-						{attentionCount > 0 && (
-							<Box className='nudge-message-box'>
-								<Box className='nudge-bar'>
-									<AlertInfoIcon />
-									<Typography variant='body2'>{`${attentionCount} ${t('NudgeOrTalk')}`}</Typography>
-									{/* <OKRButton handleClick={handleAttentionMsg} className='cancel-btn' icon={<CancelIcon />} /> */}
 								</Box>
-							</Box>
+							</ClickAwayListener>
 						)}
-						<>
+					</Box>
+
+					{attentionCount > 0 && (
+						<Box className='nudge-message-box'>
+							<Box className='nudge-bar'>
+								<AlertInfoIcon />
+								<Typography variant='body2'>{`${attentionCount} ${t('NudgeOrTalk')}`}</Typography>
+								{/* <OKRButton handleClick={handleAttentionMsg} className='cancel-btn' icon={<CancelIcon />} /> */}
+							</Box>
+						</Box>
+					)}
+				</>
+				<Box className='task-list-head'>
+					<Box className='task-list-head-left'></Box>
+					<Box className='task-list-head-right'>
+						{' '}
+						<ProgressSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
 						<TaskSearch
 							searchTextArray={searchTextArray}
 							setSearchTextArray={setSearchTextArray}
 							handleSearchText={handleSearchText}
 						/>
-						</>
-					</>
-				)}
+					</Box>
+				</Box>
 			</Box>
 
 			{/* Cards listing */}
 			{directReportResultStatus &&
-				directReportResultStatus === 'success' &&
-				(organizations && organizations.length > 0 ? (
+				(drUserData && drUserData.length > 0 ? (
 					<Box className='okr-card-main okr-directReport'>
-						{organizations.map((item: any, index: any) => (
+						{drUserData.map((item: any, index: any) => (
 							<>
 								<PeopleProgressCard
 									handleGiveFeedBack={handleGiveFeedBack}
@@ -334,6 +228,16 @@ export const PeopleProgress: React.FC<any> = (props) => {
 									cardId={`card-${index}`}
 									handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
 								/>
+								{/* <OKRTabPanelCard
+							 	handleGiveFeedBack={handleGiveFeedBack}
+							 	panelUsed={HOME}
+							 	{...props}
+							 	data={item}
+							 	userDetail={userDetail}
+							 	t={t}
+							 	cardId={`card-${index}`}
+							 	handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
+							 /> */}
 							</>
 						))}
 					</Box>
@@ -350,16 +254,13 @@ export const PeopleProgress: React.FC<any> = (props) => {
 					</Box>
 				))}
 
+			{filterData?.totalPages !== filterData.pageIndex && (
+				<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
+					<OKRButton id='load-more' className='btn-link' handleClick={loadMore} text={'Load More...'}></OKRButton>
+				</Box>
+			)}
 			{openSnapshot ? (
 				<UserSnapshot openSnapshot={openSnapshot} selectedUser={selectedUser} handleDrawerClose={handleDrawerClose} />
-			) : (
-				<></>
-			)}
-			{openPeopleProgress ? (
-				<TeamProgressDrawer
-					openPeopleProgress={openPeopleProgress}
-					handlePeopleProgressClose={handlePeopleProgressClose}
-				/>
 			) : (
 				<></>
 			)}

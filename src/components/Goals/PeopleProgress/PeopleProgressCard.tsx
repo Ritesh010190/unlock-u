@@ -185,9 +185,9 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 					</Box>
 					<Box className='people-progress-mid'>
 						<Box className='people-progress-slider'>
-							<ProgressBar score={50} t={t} />
+							<ProgressBar score={directData.score} t={t} />
 							<Box className='progress-update-txt'>
-								<Typography variant='h6'>Last progressed on: Apr 29, 2024</Typography>
+								<Typography variant='h6'>{directData.lastProgressDate}</Typography>
 							</Box>
 						</Box>
 					</Box>
@@ -195,16 +195,16 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 						<Box className='people-okr-count'>
 							<Box className='people-obj-count'>
 								<ObjectiveIcon />
-								<Typography variant='h6'>{`3 ${t('objectives')}`}</Typography>
+								<Typography variant='h6'>{`${directData.okrCount} ${t('objectives')}`}</Typography>
 							</Box>
 							<Box className='people-kr-count'>
 								<KeyResultIcon />
-								<Typography variant='h6'>{`10 ${t('keyResults')}`}</Typography>
+								<Typography variant='h6'>{`${directData.krCount} ${t('keyResults')}`}</Typography>
 							</Box>
 						</Box>
 						<Box className='user-team-lists'>
-							{directData?.directReportsTeamResponse.length > 0 &&
-								directData?.directReportsTeamResponse.map(
+							{directData?.employeeTeams.length > 0 &&
+								directData?.employeeTeams.map(
 									(item: any, index: number) =>
 										index === 0 && (
 											<Chip
@@ -245,7 +245,7 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 										)
 								)}
 						</Box>
-						{directData?.directReportsTeamResponse.length > 1 && (
+						{directData?.employeeTeams.length > 1 && (
 							<Box
 								className='other-user-team-chip'
 								aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
@@ -253,7 +253,7 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 								onMouseOver={handleOpenTeam}
 								onMouseLeave={handleCloseTeam}
 							>
-								<Typography variant='body2'>{`+${directData?.directReportsTeamResponse.length - 1}`}</Typography>
+								<Typography variant='body2'>{`+${directData?.employeeTeams.length - 1}`}</Typography>
 								<Popper
 									className='popper-menu-list team-filter-list-menu'
 									transition
@@ -264,8 +264,8 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 									<Paper>
 										<ClickAwayListener onClickAway={handleCloseTeam}>
 											<MenuList id='direct-report-team-list'>
-												{directData?.directReportsTeamResponse.length > 0 &&
-													directData?.directReportsTeamResponse.map((item: any, index: number) => (
+												{directData?.employeeTeams.length > 0 &&
+													directData?.employeeTeams.map((item: any, index: number) => (
 														<>
 															{index > 0 && (
 																<MenuItem key={item?.teamId} id={`team-name-${directData?.organizationName}`}>
