@@ -6,16 +6,28 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const ReversalStageDropdown: React.FC<any> = (props: any) => {
-	const { handleChange } = props;
+	const { handleChange, statusValue, type, reversalStatus, errorMessage } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 	const [selectedValue, setSelectedValue] = useState<any>({});
-	const optionsList = [
-		{ responseTypeId: 1, responseTypeName: 'Not Set (blank)' },
-		{ responseTypeId: 1, responseTypeName: 'Draft' },
-		{ responseTypeId: 1, responseTypeName: 'Sent for Approval' },
+	const [optionsList, setOptionsList] = useState<any>([]);
+	const optionsListTypeOne = [{ status: 0, statusName: 'Not Set (blank)' }];
+	const optionsListTypeTwo = [
+		{ status: 0, statusName: 'Not Set (blank)' },
+		{ status: 1, statusName: 'Draft' },
+		{ status: 2, statusName: 'Sent for Approval' },
 	];
 
+	useEffect(() => {
+		setOptionsList(type === 1 ? optionsListTypeOne : reversalStatus);
+	}, [type, reversalStatus]);
+	useEffect(() => {
+		if (statusValue && statusValue?.status) {
+			setSelectedValue(statusValue);
+		} else {
+			setSelectedValue({});
+		}
+	}, [statusValue]);
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
 	};
@@ -29,14 +41,19 @@ export const ReversalStageDropdown: React.FC<any> = (props: any) => {
 		handleChange(selectedValue);
 	};
 	return (
-		<Box className={`okr-team-dropdown response-type-dropdown  ${open ? 'active' : ''} `}>
+		<Box
+			className={`okr-team-dropdown response-type-dropdown  ${open ? 'active' : ''} ${
+				errorMessage ? 'select-error helperText-bottom' : ''
+			}`}
+		>
 			<OKRButton
 				className={'dropdown-button'}
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
 				disabled={false}
-				text={selectedValue && selectedValue?.responseTypeName ? selectedValue?.responseTypeName : t('noneLable')}
+				text={selectedValue && selectedValue?.statusName ? selectedValue?.statusName : t('Select Status')}
 			/>
+			{errorMessage && errorMessage !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorMessage}</p> : <></>}
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box className='team-dropdown'>
@@ -47,12 +64,12 @@ export const ReversalStageDropdown: React.FC<any> = (props: any) => {
 										{optionsList?.map((item: any) => (
 											<ListItem
 												component='div'
-												className={selectedValue?.responseTypeId === item?.responseTypeId ? 'active' : ''}
+												className={selectedValue?.status === item?.status ? 'active' : ''}
 												onClick={() => {
 													handleSelection(item);
 												}}
 											>
-												<ListItemText>{item.responseTypeName}</ListItemText>
+												<ListItemText>{item.statusName}</ListItemText>
 											</ListItem>
 										))}
 									</List>

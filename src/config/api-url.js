@@ -636,3 +636,7 @@ export const PERFORMANCE_GOAL_RESPONSE_LIST = `${UserManagement}/PerformanceGoal
 // Performance Team details API endpoints
 export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;
 export const GET_GOALS_CYCLE_RECORD_LIST = `${UserManagement}/PerformanceGoalCycle/PerformanceCycleList`;
+
+export const SAVE_PERFORMANCE_WORKFLOW = `${UserManagement}/PerformanceGoalWorkflow`;
+export const SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE = `${UserManagement}/PerformanceGoalWorkflow/WorkflowCurrentStage`;
+export const SEARCH_ONGOING_EMPLOYEE = `${UserManagement}/PerformanceGoalWorkflow/SearchEmployeeOngoing`;

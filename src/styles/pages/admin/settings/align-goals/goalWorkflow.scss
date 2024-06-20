@@ -3,7 +3,22 @@
 .goal-workflow-settings-area {
 	.goal-workflow-type {
 		padding-bottom: 15px;
+		.settings-fields {
+			.settings-fields-col {
+				.dropdown-default-wrapper {
+					.dropdown-default__menu {
+						width: 100%;
+						padding-top: 34px;
+					}
+					
+				}&.select-error{.dropdown-default__control {
+					border: 1.4px solid $color-text-info;
+				}
+			}
+			}
+		}
 	}
+
 	.goal-workflow-radio-box {
 		padding-bottom: 15px;
 		.MuiFormControlLabel-root {
@@ -37,7 +52,6 @@
 		}
 	}
 	.goal-workflow-search {
-		padding-bottom: 20px;
 		svg {
 			width: 14px;
 			height: 14px;
@@ -45,6 +59,23 @@
 		}
 		.search-text-field {
 			width: calc(33.333% - 15px);
+			.MuiInputAdornment-positionStart {
+				margin-right: 4px;
+			}
+		}
+		.select-search-dropdown {
+			.react-select__control {
+				.react-select__dropdown-indicator {
+					display: none;
+				}
+			}
+		}
+		&.helperText-bottom {
+			.select-search-dropdown{
+				.react-select__control {
+			border: 1.4px solid $color-text-info;
+				}
+			}
 		}
 	}
 	.settings-fields {
@@ -77,6 +108,19 @@
 					padding-bottom: 0;
 				}
 			}
+			.okr-team-dropdown {
+				&.response-type-dropdown {
+					min-width: 100%;
+					max-width: 100%;
+					.dropdown-button {
+						width: 100%;
+					}
+				}&.helperText-bottom {
+                    .dropdown-button {
+                        border: 1.4px solid $color-text-info;
+                    }
+                }
+			}
 		}
 	}
 	.goal-stage-status {
@@ -106,5 +150,10 @@
 	.goal-settings-actions {
 		@include flex;
 		@include justify-content(flex-end);
+	}
+	.helperText-bottom {
+		.MuiFormHelperText-root {
+			z-index: 1;
+		}
 	}
 }

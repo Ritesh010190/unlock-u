@@ -57,6 +57,9 @@ import {
 	validateBulkUploadGoalFormApi,
 	bulkUploadGoalFormApi,
 	exportEachGoalFormAPI,
+	savePerformanceWorkflowAPI,
+	searchOngoingApi,
+	savePerformanceWorkflowCurrentStageAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -588,5 +591,22 @@ export const validateBulkUploadGoalForm = (data) => {
 export const bulkUploadGoalForm = (data) => {
 	return () => {
 		return bulkUploadGoalFormApi(data);
+	};
+};
+
+export const savePerformanceWorkflow = (data) => {
+	return () => {
+		return savePerformanceWorkflowAPI(data);
+	};
+};
+
+export const searchOngoingEmployee = (data) => {
+	return () => {
+		return searchOngoingApi(data);
+	};
+};
+export const savePerformanceWorkflowCurrentStage = (data) => {
+	return () => {
+		return savePerformanceWorkflowCurrentStageAPI(data);
 	};
 };
