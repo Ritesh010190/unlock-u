@@ -11,6 +11,7 @@ import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import '../../../styles/pages/people-progress/people-progress.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
+import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
 
 export const PeopleProgress: React.FC<any> = (props) => {
 	const {
@@ -233,6 +234,14 @@ export const PeopleProgress: React.FC<any> = (props) => {
 		setOpen(false);
 	};
 
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const handleSearchText = (searchText = '') => {
+		const data = {
+			pageIndex: 1,
+			finder: searchText && searchText?.trim() !== '' ? [searchText] : [],
+		};
+		//dispatch(getAllGlobalTask(data, false));
+	};
 	return (
 		<Fragment>
 			{/* Filters */}
@@ -288,6 +297,13 @@ export const PeopleProgress: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						)}
+						<>
+						<TaskSearch
+							searchTextArray={searchTextArray}
+							setSearchTextArray={setSearchTextArray}
+							handleSearchText={handleSearchText}
+						/>
+						</>
 					</>
 				)}
 			</Box>
