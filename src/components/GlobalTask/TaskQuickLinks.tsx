@@ -229,6 +229,8 @@ export const TaskQuickLinks: React.FC<any> = (props: any) => {
 							isOverDue: formDetails?.isOverDue || false,
 							overDueText: formDetails?.overDueText || '',
 							isKRandDueDateRemove: isKRandDueDateRemove || false,
+							isDueDateUpdated: formDetails?.isDueDateUpdated || false,
+							dueDateHistoryList: formDetails?.dueDateHistoryList || [],
 						}}
 					/>
 					{dueDateErrorMessage && dueDateErrorMessage?.isError ? (
