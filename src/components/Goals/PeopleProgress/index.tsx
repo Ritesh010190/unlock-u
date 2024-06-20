@@ -11,6 +11,7 @@ import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import '../../../styles/pages/people-progress/people-progress.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
+import { TeamProgressDrawer } from './TeamProgressDrawer';
 
 export const PeopleProgress: React.FC<any> = (props) => {
 	const {
@@ -38,6 +39,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [selectedOption, setSelectedOption] = useState(0);
 	const peopleProgressType: any = { 0: t('myDirectReports'), 1: t('otherTeams') };
+	const [openPeopleProgress, setOpenPeopleProgress] = useState(false);
 
 	useEffect(() => {
 		if (directReportResult && directReportResult.length > 0) {
@@ -232,6 +234,12 @@ export const PeopleProgress: React.FC<any> = (props) => {
 		setSelectedOption(option);
 		setOpen(false);
 	};
+	const handlePeopleProgressOpen = (e: any) => {
+		setOpenPeopleProgress(true);
+	};
+	const handlePeopleProgressClose = (e: any) => {
+		setOpenPeopleProgress(false);
+	};
 
 	return (
 		<Fragment>
@@ -267,6 +275,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 													onClick={(e) => {
 														handleClickAway();
 														handleOptionClick(1);
+														handlePeopleProgressOpen(e);
 													}}
 													className={`${selectedOption === 1 ? 'active' : ''} `}
 												>
@@ -309,16 +318,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 									cardId={`card-${index}`}
 									handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
 								/>
-								{/* <OKRTabPanelCard
-							 	handleGiveFeedBack={handleGiveFeedBack}
-							 	panelUsed={HOME}
-							 	{...props}
-							 	data={item}
-							 	userDetail={userDetail}
-							 	t={t}
-							 	cardId={`card-${index}`}
-							 	handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
-							 /> */}
 							</>
 						))}
 					</Box>
@@ -337,6 +336,14 @@ export const PeopleProgress: React.FC<any> = (props) => {
 
 			{openSnapshot ? (
 				<UserSnapshot openSnapshot={openSnapshot} selectedUser={selectedUser} handleDrawerClose={handleDrawerClose} />
+			) : (
+				<></>
+			)}
+			{openPeopleProgress ? (
+				<TeamProgressDrawer
+					openPeopleProgress={openPeopleProgress}
+					handlePeopleProgressClose={handlePeopleProgressClose}
+				/>
 			) : (
 				<></>
 			)}
