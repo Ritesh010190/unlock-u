@@ -129,8 +129,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	return (
 		<React.Fragment>
 			{!isLocked &&
-				!currentUser &&
-				(isCurrentCycle() || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID) && (
+				(
 					<Tooltip title={`${t('createandAlign')}`} arrow>
 						<Button
 							className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}

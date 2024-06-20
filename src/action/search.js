@@ -1,6 +1,7 @@
 import * as actionTypes from './actionTypes';
 import {
 	globalSearchAPI,
+	globalSearchStringAPI,
 	globalSearchAPIWithTeamAPI,
 	searchEmployeeRoleAPI,
 	searchTeamEmployeeAPI,
@@ -26,6 +27,12 @@ export const searchEmployee = (searchStr, page, pageSize) => {
 	};
 };
 
+export const searchEmployeeOnString = (searchStr, page, pageSize) => {
+	return (dispatch) => {
+		dispatch(searchPending());
+		return globalSearchStringAPI(searchStr, page, pageSize);
+	};
+};
 export const globalSearchAPIWithTeam = (searchStr, page, pageSize, type) => {
 	return (dispatch) => {
 		dispatch(searchPending());

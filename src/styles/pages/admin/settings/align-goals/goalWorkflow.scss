@@ -1,0 +1,159 @@
+@import '../../../../sass-utils/variables';
+
+.goal-workflow-settings-area {
+	.goal-workflow-type {
+		padding-bottom: 15px;
+		.settings-fields {
+			.settings-fields-col {
+				.dropdown-default-wrapper {
+					.dropdown-default__menu {
+						width: 100%;
+						padding-top: 34px;
+					}
+					
+				}&.select-error{.dropdown-default__control {
+					border: 1.4px solid $color-text-info;
+				}
+			}
+			}
+		}
+	}
+
+	.goal-workflow-radio-box {
+		padding-bottom: 15px;
+		.MuiFormControlLabel-root {
+			margin-left: -8px;
+		}
+		.MuiRadio-root {
+			padding: 6px;
+			color: $color-new-common4;
+			svg {
+				width: 16px;
+				height: 16px;
+				path {
+					fill: rgba($color-new-common3, 0.5);
+				}
+			}
+			&:hover {
+				background: transparent;
+				svg {
+					path {
+						fill: $color-new-common4;
+					}
+				}
+			}
+			&.Mui-checked {
+				svg {
+					path {
+						fill: $color-new-common4;
+					}
+				}
+			}
+		}
+	}
+	.goal-workflow-search {
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+		}
+		.search-text-field {
+			width: calc(33.333% - 15px);
+			.MuiInputAdornment-positionStart {
+				margin-right: 4px;
+			}
+		}
+		.select-search-dropdown {
+			.react-select__control {
+				.react-select__dropdown-indicator {
+					display: none;
+				}
+			}
+		}
+		&.helperText-bottom {
+			.select-search-dropdown{
+				.react-select__control {
+			border: 1.4px solid $color-text-info;
+				}
+			}
+		}
+	}
+	.settings-fields {
+		width: 100%;
+		@include flex;
+		@include justify-content(space-between);
+		margin-bottom: 20px;
+		.settings-fields-col {
+			width: calc(33.333% - 15px);
+			max-width: calc(33.333% - 15px);
+			.MuiFormLabel-root {
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+				}
+				&.disable-label {
+					color: rgba($color-primary2, 0.5);
+					svg {
+						path {
+							fill: rgba($color-primary2, 0.5);
+						}
+					}
+				}
+			}
+			&.current-stage-col {
+				@include flex;
+				@include align-items(center);
+				.MuiFormLabel-root {
+					padding-bottom: 0;
+				}
+			}
+			.okr-team-dropdown {
+				&.response-type-dropdown {
+					min-width: 100%;
+					max-width: 100%;
+					.dropdown-button {
+						width: 100%;
+					}
+				}&.helperText-bottom {
+                    .dropdown-button {
+                        border: 1.4px solid $color-text-info;
+                    }
+                }
+			}
+		}
+	}
+	.goal-stage-status {
+		margin-left: 10px;
+		.MuiChip-root {
+			&.draft-chip {
+				color: $color-tags;
+				border: 1px solid $color-tags;
+				background-color: $color-okr-highlighter;
+			}
+			&.lagging-chip {
+				background: $color-lagging;
+				border: 1px solid $color-lagging;
+				.MuiChip-label {
+					color: $color-white;
+				}
+			}
+			&.on-track-chip {
+				background: $color-on-track;
+				border: 1px solid $color-on-track;
+				.MuiChip-label {
+					color: $color-white;
+				}
+			}
+		}
+	}
+	.goal-settings-actions {
+		@include flex;
+		@include justify-content(flex-end);
+	}
+	.helperText-bottom {
+		.MuiFormHelperText-root {
+			z-index: 1;
+		}
+	}
+}

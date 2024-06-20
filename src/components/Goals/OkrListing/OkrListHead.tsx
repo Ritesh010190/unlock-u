@@ -44,6 +44,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		getPermissionResult,
 		tabValue,
 		currentRoute,
+		isLocked
 	} = props;
 	const dispatch = useDispatch();
 	const userDetail: any = getUserDetails();
@@ -118,8 +119,9 @@ export const OkrListingHead: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-
-				{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
+{/* getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs)				{!isLocked ? (
+ */}
+				{!isLocked ? (
 					currentRoute !== '/team-view' && (
 						<CreateAlignOkr
 							{...props}
