@@ -32,7 +32,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	} = props;
 	const [filters, setfilters] = useState<any>([]);
 	const [drUserData, setDrUserData] = useState<any>([]);
-	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 5, totalPages: 1 });
+	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 9, totalPages: 1 });
 	const [pageIndex, setPageIndex] = useState(1);
 	const [searchText, setSearchText] = useState<string>('');
 
@@ -74,7 +74,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				employeeId: userDetail.employeeId,
 				pageIndex: pageIndex,
 				pageSize: filterData.pageSize,
-				sortingType: 0,
+				sortingType: 3,
 				finder: searchText ? [searchText] : [],
 				teamToFilter: [],
 			};
