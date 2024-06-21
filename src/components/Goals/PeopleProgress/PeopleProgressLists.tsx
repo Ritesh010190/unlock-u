@@ -29,7 +29,7 @@ export const PeopleProgressLists = (props: any) => {
 		totalPages,
 		handleInputThrottled,
 		searchValue,
-		totalRecords
+		totalRecords,
 	} = props;
 
 	const { t } = useTranslation();
@@ -67,7 +67,9 @@ export const PeopleProgressLists = (props: any) => {
 				<Box className='users-progress-listing'>
 					<Box className='users-progress-listing-top'>
 						<Box className='team-count'>
-							<Typography variant='subtitle2'>{t('totalTeams')}({totalRecords})</Typography>
+							<Typography variant='subtitle2'>
+								{t('totalTeams')}({totalRecords})
+							</Typography>
 						</Box>
 						<Box className='user-search'>
 							<TextField
@@ -187,8 +189,8 @@ export const PeopleProgressLists = (props: any) => {
 							<>
 								<Box
 									className='users-list-row'
-									key={`selected_user_progress_index_1`}
-									id={`selected_user_progress_index_1`}
+									key={`selected_user_progress_index_${index}`}
+									id={`selected_user_progress_index_${index}`}
 								>
 									<List component='ul' disablePadding>
 										<ListItem className='users-progress-col1'>
