@@ -16,7 +16,14 @@ import {
 } from '@material-ui/core';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { HOME, PEOPLEMAPS, USER_VIEW } from '../../../config/app-url';
-import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import {
+	formatDate,
+	formatFeedbackDate,
+	getMonthDateYearTime,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserName,
+} from '../../../config/utils';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import ProgressLabel from '../../Common/ProgressLabel';
 import { ProgressBar } from '../../Common/ProgressBar';
@@ -165,7 +172,17 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 						<Box className='people-progress-slider'>
 							<ProgressBar score={directData.score} t={t} />
 							<Box className='progress-update-txt'>
-								<Typography variant='h6'>{directData.lastProgressDate}</Typography>
+								{directData.isLastProgressDateType ? (
+									<Typography variant='h6'>
+										{t('lastpProgressOn')}
+										{getMonthDateYearTime(directData.lastProgressDate)}
+									</Typography>
+								) : (
+									<Typography variant='h6'>
+										{t('lastpProgressOn')}
+										{directData.lastProgressDate}
+									</Typography>
+								)}
 							</Box>
 						</Box>
 					</Box>
@@ -222,71 +239,71 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 											/>
 										)
 								)}
-						</Box>
-						{directData?.employeeTeams.length > 1 && (
-							<Box
-								className='other-user-team-chip'
-								aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
-								aria-haspopup='true'
-								onMouseOver={handleOpenTeam}
-								onMouseLeave={handleCloseTeam}
-							>
-								<Typography variant='body2'>{`+${directData?.employeeTeams.length - 1}`}</Typography>
-								<Popper
-									className='popper-menu-list team-filter-list-menu'
-									transition
-									open={openTeamMenu}
-									anchorEl={anchorElTeam}
-									placement='bottom-start'
+							{directData?.employeeTeams.length > 1 && (
+								<Box
+									className='other-user-team-chip'
+									aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
+									aria-haspopup='true'
+									onMouseOver={handleOpenTeam}
+									onMouseLeave={handleCloseTeam}
 								>
-									<Paper>
-										<ClickAwayListener onClickAway={handleCloseTeam}>
-											<MenuList id='direct-report-team-list'>
-												{directData?.employeeTeams.length > 0 &&
-													directData?.employeeTeams.map((item: any, index: number) => (
-														<>
-															{index > 0 && (
-																<MenuItem key={item?.teamId} id={`team-name-${directData?.organizationName}`}>
-																	<ListItemAvatar>
-																		<Avatar
-																			className='team-avatar-small'
-																			style={{
-																				backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																				color: getRandomColor(item?.colorCode),
-																			}}
-																			//src={team?.imagePath}
-																		>
-																			{getUserName({
-																				firstName: '',
-																				lastName: '',
-																				fullName: item?.teamName,
-																			})}
-																		</Avatar>
-																	</ListItemAvatar>
-																	<ListItemText
-																		primary={
-																			<Typography variant='h5' className='team-filter-txt'>
-																				{item?.teamName && item?.teamName.length > 12 ? (
-																					<Tooltip arrow title={item?.teamName} aria-label='Teams'>
-																						<Typography>{item?.teamName.substring(0, 12)}...</Typography>
-																					</Tooltip>
-																				) : (
-																					<Typography>{item?.teamName}</Typography>
-																				)}
-																			</Typography>
-																		}
-																	/>
-																	<ProgressLabel percentage={item} />
-																</MenuItem>
-															)}
-														</>
-													))}
-											</MenuList>
-										</ClickAwayListener>
-									</Paper>
-								</Popper>
-							</Box>
-						)}
+									<Typography variant='body2'>{`${directData?.employeeTeams.length - 1}`}</Typography>
+									<Popper
+										className='popper-menu-list team-filter-list-menu'
+										transition
+										open={openTeamMenu}
+										anchorEl={anchorElTeam}
+										placement='bottom-start'
+									>
+										<Paper>
+											<ClickAwayListener onClickAway={handleCloseTeam}>
+												<MenuList id='direct-report-team-list'>
+													{directData?.employeeTeams.length > 0 &&
+														directData?.employeeTeams.map((item: any, index: number) => (
+															<>
+																{index > 0 && (
+																	<MenuItem key={item?.teamId} id={`team-name-${directData?.organizationName}`}>
+																		<ListItemAvatar>
+																			<Avatar
+																				className='team-avatar-small'
+																				style={{
+																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																					color: getRandomColor(item?.colorCode),
+																				}}
+																				//src={team?.imagePath}
+																			>
+																				{getUserName({
+																					firstName: '',
+																					lastName: '',
+																					fullName: item?.teamName,
+																				})}
+																			</Avatar>
+																		</ListItemAvatar>
+																		<ListItemText
+																			primary={
+																				<Typography variant='h5' className='team-filter-txt'>
+																					{item?.teamName && item?.teamName.length > 12 ? (
+																						<Tooltip arrow title={item?.teamName} aria-label='Teams'>
+																							<Typography>{item?.teamName.substring(0, 12)}...</Typography>
+																						</Tooltip>
+																					) : (
+																						<Typography>{item?.teamName}</Typography>
+																					)}
+																				</Typography>
+																			}
+																		/>
+																		<ProgressLabel percentage={item} />
+																	</MenuItem>
+																)}
+															</>
+														))}
+												</MenuList>
+											</ClickAwayListener>
+										</Paper>
+									</Popper>
+								</Box>
+							)}
+						</Box>
 					</Box>
 				</Box>
 			</Grow>
