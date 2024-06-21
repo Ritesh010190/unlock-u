@@ -7,11 +7,11 @@ import moment from 'moment';
 import { v4 as uuidv4 } from 'uuid';
 import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
 
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar, Modal, Fade } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
 import { DownloadIcon, SortingIcon, TickIcon, InviteUserIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, LetterIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
@@ -42,6 +42,20 @@ const LetterTable = (props: any) => {
   const [displayedEmployees, setDisplayedEmployees] = useState<employee[]>([]);
   const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
   const [selectedLetter, setSelectedLetter] = useState<any>({});
+  const [openModal, setOpenModal] = useState<boolean>(false);
+
+  const handleOpenModal = () => {
+    setOpenModal(true);
+  };
+
+  // Function to close the modal
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
+
+  const handleModalClick = (e: any) => {
+    e.stopPropagation();
+  }
 
   useEffect(() => {
     if (shouldUpdateData) {
@@ -302,7 +316,8 @@ const LetterTable = (props: any) => {
           refId: emp.referenceNumber,
           action: (
             <Box className="cell-wrap">
-              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} />
+              <OKRButton className="icon-btn" icon={<LetterIcon />} title={t('preview')} handleClick={handleOpenModal} />
+              {/* <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} /> */}
               {/* <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} /> */}
               <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={() => handleSendLetterEmail(emp.letterInformationId, emp.templateId, emp.columnDataMappingId, emp.employeeId)} />
               <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={() => handleDeleteLetter([emp.columnDataMappingId])} />
@@ -389,7 +404,7 @@ const LetterTable = (props: any) => {
                     </Typography>
                   </Box>
                 </TableCell>
-                <TableCell onClick={() => sortChange('id')}>
+                {/* <TableCell onClick={() => sortChange('id')}>
                   <Box className='cell-wrap'>
                     <Typography
                       variant='body2'
@@ -401,7 +416,7 @@ const LetterTable = (props: any) => {
                       </span>
                     </Typography>
                   </Box>
-                </TableCell>
+                </TableCell> */}
                 <TableCell onClick={() => sortChange('uploadedDate')}>
                   <Box className='cell-wrap'>
                     <Typography
@@ -441,6 +456,45 @@ const LetterTable = (props: any) => {
                     </Typography>
                   </Box>
                 </TableCell>
+                <TableCell onClick={() => sortChange('refId')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('revisedSalary')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
+                </TableCell>
+                <TableCell onClick={() => sortChange('refId')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('revisedPromotion')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
+                </TableCell>
+                <TableCell onClick={() => sortChange('refId')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('bonusCTC')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
+                </TableCell>
                 <TableCell align="right">
                   <Box className='cell-wrap'><span className='txt-wrap'>Action</span></Box>
                 </TableCell>
@@ -473,18 +527,25 @@ const LetterTable = (props: any) => {
                         <Box className='user-info-details'>
 
                           <Tooltip title={employee.name} arrow>
+                            <>
                             <Typography variant='h4' className='font-weight-normal'>
                               {(employee.name)}
                             </Typography>
+                            <Typography variant='subtitle2' className='email-text-wrap'>customer@unlocku.com</Typography>
+                            <Typography className='subtitle3'>{employee.empId}</Typography>
+                            </>
                           </Tooltip>
                         </Box>
                       </Box>
                     </Box>
                   </TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.empId}</Box></TableCell>
+                  {/* <TableCell><Box className='cell-wrap'>{employee.empId}</Box></TableCell> */}
                   <TableCell><Box className='cell-wrap'>{employee.uploadedDate}</Box></TableCell>
                   <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
                   <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>__</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>__</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>__</Box></TableCell>
                   <TableCell align="right"><Box className='cell-wrap'>{employee.action}</Box></TableCell>
                 </TableRow>
               ))}
@@ -557,6 +618,27 @@ const LetterTable = (props: any) => {
         headingText={t('deleteLetter')}
         subHeading={t('deleteLetterSubHead')}
       />
+
+      <Modal
+        open={openModal}
+        onClose={handleCloseModal}
+        onClick={handleModalClick}
+      >
+        <Fade in={openModal}>
+          <Box className="modal-content lg-feedback-wrapper" >
+            <Box>
+              <h2 className="lg-feedback-heading">Share Your Feedback</h2>
+              <Box className="feedback-inner-wrapper">
+
+                <Typography className="note-text">Note: Your chat history of this session along with your feedback entered will be shared to your coach.</Typography>
+                <Box className='modal-footer'>
+
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+        </Fade>
+      </Modal>
     </>
   )
 }

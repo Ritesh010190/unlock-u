@@ -2147,5 +2147,8 @@
 	"planningPeriodNotes":"Mention number of days from start of the cycle until which the OKRs can be created or edited before cycle is locked.",
 	"planningPeriodPlaceholdar": "Planning Period",
 	"maxExtention":"Max extensions allowed reached.",
-	"noRecognizationYet":"No recognization yet"
+	"noRecognizationYet":"No recognization yet",
+	"revisedSalary": "Revised Salary",
+	"revisedPromotion": "Revised Promotion",
+	"bonusCTC": "Bonus CTC"
 }
