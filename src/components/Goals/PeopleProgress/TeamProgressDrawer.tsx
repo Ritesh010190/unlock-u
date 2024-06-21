@@ -30,11 +30,8 @@ export const TeamProgressDrawer = (props: any) => {
 	}, []);
 	useEffect(() => {
 		getDrOtherDetails();
-		console.log('pageIndex', pageIndex)
 	}, [pageIndex, searchText]);
-	console.log('drOtherData', drOtherData);
 	const getDrOtherDetails = async () => {
-		console.log('dsfsdfsdf');
 		//setLoader(true);
 		let requestParam: any = {
 			cycleId: cycleId,
@@ -49,12 +46,10 @@ export const TeamProgressDrawer = (props: any) => {
 		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 			if (pageIndex !== 1) {
 				let currentRecords = [...drOtherData, ...response?.data.entity.teamDetails];
-				console.log(currentRecords);
 				setDrOtherData(currentRecords);
 			} else {
 				setDrOtherData(response?.data.entity.teamDetails);
 			}
-			console.log('drOtherData', response?.data?.entity);
 			setPaggingInfo({
 				pageIndex: response?.data?.entity.pageIndex,
 				pageSize: response?.data?.entity.pageSize,
@@ -73,7 +68,6 @@ export const TeamProgressDrawer = (props: any) => {
 	};
 
 	const loadMore = (pageIndex: any) => {
-		console.log(pageIndex);
 		setPageIndex(pageIndex);
 		setCheckAll(false);
 	};
@@ -121,6 +115,8 @@ export const TeamProgressDrawer = (props: any) => {
 						totalPages={paggingInfo.totalPages}
 						handleInputThrottled={handleInputThrottled}
 						searchValue={searchValue}
+						totalRecords={paggingInfo.totalRecords}
+
 					/>
 				</Box>
 			}
