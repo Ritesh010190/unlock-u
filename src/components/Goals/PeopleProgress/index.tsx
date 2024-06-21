@@ -16,7 +16,7 @@ import { TeamProgressDrawer } from './TeamProgressDrawer';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const PeopleProgress: React.FC<any> = (props) => {
-	const { userDetail, cycleId, t,pastCycles } = props;
+	const { userDetail, cycleId, t, pastCycles } = props;
 	const [drUserData, setDrUserData] = useState<any>([]);
 	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 9, totalPages: 1 });
 	const [pageIndex, setPageIndex] = useState(1);
@@ -37,7 +37,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 		sortingText: '',
 		order: '',
 	};
-	const { okrMasterData } = useSelector((state) => state.okrReducer);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	useEffect(() => {
@@ -124,7 +124,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-
 			<Box className='okr-tabpanel-actions people-progress-actions'>
 				<>
 					<Box className={`people-progress-type ${open ? 'active' : ''} `}>
@@ -136,8 +135,9 @@ export const PeopleProgress: React.FC<any> = (props) => {
 							text={
 								<span className='dropdown-btn-txt'>
 									{peopleProgressType[selectedOption]}
-									{selectedOption === 0 && okrMasterData?.totalDirectReportees ? `(${okrMasterData?.totalDirectReportees})` : ''}
-
+									{selectedOption === 0 && okrMasterData?.totalDirectReportees
+										? `(${okrMasterData?.totalDirectReportees})`
+										: ''}
 								</span>
 							}
 						/>
@@ -159,17 +159,19 @@ export const PeopleProgress: React.FC<any> = (props) => {
 													{selectedOption === 0 ? `(${filterData?.totalRecords})` : ''}
 												</ListItemText>
 											</ListItem>
-											{props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && <ListItem
-												component='div'
-												onClick={(e) => {
-													handleClickAway();
-													handleOptionClick(1);
-													setOpenPeopleProgress(true);
-												}}
-												className={`${selectedOption === 1 ? 'active' : ''} `}
-											>
-												<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
-											</ListItem>}
+											{props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && (
+												<ListItem
+													component='div'
+													onClick={(e) => {
+														handleClickAway();
+														handleOptionClick(1);
+														setOpenPeopleProgress(true);
+													}}
+													className={`${selectedOption === 1 ? 'active' : ''} `}
+												>
+													<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
+												</ListItem>
+											)}
 										</List>
 									</Box>
 								</Box>
