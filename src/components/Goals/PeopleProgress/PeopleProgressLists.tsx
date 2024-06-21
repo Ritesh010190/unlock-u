@@ -30,6 +30,8 @@ export const PeopleProgressLists = (props: any) => {
 		handleInputThrottled,
 		searchValue,
 		totalRecords,
+		sortList,
+		sorting
 	} = props;
 
 	const { t } = useTranslation();
@@ -144,9 +146,9 @@ export const PeopleProgressLists = (props: any) => {
 									label=''
 								/>
 								<Typography
-									//onClick={(e) => sortUserList(e, 'firstName')}
 									variant='body2'
-									//className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									onClick={(e) => sortList(e, 'teamName', sorting.order === 'asc' ? 'desc' : 'asc')}
+									className={`sort-title ${sorting.sortingText === 'teamName' && sorting.order === 'asc' ? 'desc' : ''}`}
 									id='sort-name'
 								>
 									<span className='sortable-label'>
@@ -158,8 +160,8 @@ export const PeopleProgressLists = (props: any) => {
 							</ListItem>
 							<ListItem className='users-progress-col2'>
 								<Typography
-									//onClick={(e) => sortUserList(e, 'emailId')}
-									//className={sortingColumn === 'emailId' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									onClick={(e) => sortList(e, 'noOfMembersLabel', sorting.order === 'asc' ? 'desc' : 'asc')}
+									className={`sort-title ${sorting.sortingText === 'noOfMembersLabel' && sorting.order === 'asc' ? 'desc' : ''}`}
 									variant='body2'
 								>
 									<span className={`sortable-label `}>
@@ -171,8 +173,8 @@ export const PeopleProgressLists = (props: any) => {
 							</ListItem>
 							<ListItem className='users-progress-col3'>
 								<Typography
-									//onClick={(e) => sortUserList(e, 'performanceGoalForm')}
-									//className={sortingColumn === 'performanceGoalForm' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									onClick={(e) => sortList(e, 'aggregatedProgress', sorting.order === 'asc' ? 'desc' : 'asc')}
+									className={`sort-title ${sorting.sortingText === 'aggregatedProgress' && sorting.order === 'asc' ? 'desc' : ''}`}
 									variant='body2'
 								>
 									<span className={`sortable-label `}>
