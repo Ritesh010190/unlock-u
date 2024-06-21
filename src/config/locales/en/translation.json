@@ -1913,7 +1913,7 @@
 	"role&PermissionLabel": "Roles & Permissions",
 	"letterGenTitle": "Letter Generation",
 	"empId": "Employee Number",
-	"uploadedDate": "Uploaded Date",
+	"UpdatedDate": "Updated Date",
 	"typeOfLetter": "Type of Letter",
 	"refId": "Ref ID",
 	"existColumn": "Existing Column",

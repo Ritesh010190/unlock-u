@@ -30,10 +30,14 @@ const LetterTable = (props: any) => {
     name: string;
     empId: number;
     isChecked: boolean;
-    uploadedDate: string;
+    UpdatedDate: string;
     typeOfLetter: string;
     refId: string;
     action: JSX.Element;
+    emailId: string,
+    annualBasicSalary: String,
+    revisedDesignation: String,
+    revisedCTC: String,
   }
   const [employeesBaseData, setEmployeesBaseData] = useState<employee[]>([]);
   const [employees, setEmployees] = useState<employee[]>([]);
@@ -79,7 +83,7 @@ const LetterTable = (props: any) => {
     filteredData.sort((a: any, b: any) => {
       let valA = a[sortKey];
       let valB = b[sortKey];
-      if (sortKey === 'uploadedDate') {
+      if (sortKey === 'UpdatedDate') {
         valA = new Date(a[sortKey]);
         valB = new Date(b[sortKey]);
       }
@@ -103,7 +107,7 @@ const LetterTable = (props: any) => {
       let valA = a[key];
       let valB = b[key];
 
-      if (key === 'uploadedDate') {
+      if (key === 'UpdatedDate') {
         valA = parseDate(a[key]);
         valB = parseDate(b[key]);
       }
@@ -300,30 +304,61 @@ const LetterTable = (props: any) => {
       let response: any = {};
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
+        console.log(response.data.entityList);
         const letterList = response.data.entityList.sort((a: any, b: any) => {
           const dateA: any = new Date(a.createdOn);
           const dateB: any = new Date(b.createdOn);
           return dateB - dateA;
         });
         setEmployeesBaseData(letterList);
-        const formattedData = letterList.map((emp: any) => ({
-          id: `${uuidv4()}`,
-          empId: emp.employeeCode,
-          name: emp.empName,
-          isChecked: false,
-          uploadedDate: moment(emp.createdOn).format('DD-MMM-YYYY'),
-          typeOfLetter: emp.templateName,
-          refId: emp.referenceNumber,
-          action: (
-            <Box className="cell-wrap">
-              <OKRButton className="icon-btn" icon={<LetterIcon />} title={t('preview')} handleClick={handleOpenModal} />
-              {/* <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} /> */}
-              {/* <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} /> */}
-              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={() => handleSendLetterEmail(emp.letterInformationId, emp.templateId, emp.columnDataMappingId, emp.employeeId)} />
-              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={() => handleDeleteLetter([emp.columnDataMappingId])} />
-            </Box>
-          )
-        }));
+        const formattedData = letterList.map((emp: any) => {
+          const additionalInfo: any = {};
+          switch (emp.templateName) {
+            case "Salary Revision":
+              additionalInfo["annualBasicSalary"] = emp.letterColumnResponses.find((response: any) => response.columnPlaceHolder === "Annual Basic Salary")?.columnValue;
+              break;
+            case "Promotion Letter":
+              additionalInfo["revisedDesignation"] = emp.letterColumnResponses.find(
+                (response: any) => response.columnPlaceHolder === "Revised Designation"
+              )?.columnValue;
+              break;
+            case "Promotion & Salary Revision":
+              additionalInfo["annualBasicSalary"] = emp.letterColumnResponses.find(
+                (response: any) => response.columnPlaceHolder === "Annual Basic Salary"
+              )?.columnValue;
+              additionalInfo["revisedDesignation"] = emp.letterColumnResponses.find(
+                (response: any) => response.columnPlaceHolder === "Revised Designation"
+              )?.columnValue;
+              break;
+            case "Performance Bonus":
+              additionalInfo["revisedCTC"] = emp.letterColumnResponses.find(
+                (response: any) => response.columnPlaceHolder === "Revised CTC"
+              )?.columnValue;
+              break;
+          }
+          return {
+            id: `${uuidv4()}`,
+            empId: emp.employeeCode,
+            name: emp.empName,
+            isChecked: false,
+            UpdatedDate: moment(emp.createdOn).format('DD-MMM-YYYY'),
+            typeOfLetter: emp.templateName,
+            refId: emp.referenceNumber,
+            emailId: emp.emailId,
+            ...additionalInfo,
+            action: (
+              <Box className="cell-wrap">
+                <OKRButton className="icon-btn" icon={<LetterIcon />} title={t('preview')} handleClick={handleOpenModal} />
+                {/* <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} /> */}
+                {/* <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} /> */}
+                <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={() => handleSendLetterEmail(emp.letterInformationId, emp.templateId, emp.columnDataMappingId, emp.employeeId)} />
+                <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={() => handleDeleteLetter([emp.columnDataMappingId])} />
+              </Box>
+            )
+          };
+        })
+
+        console.log(formattedData);
         const initialCheckedCount = employees.filter((employee) => employee.isChecked).length;
         setCheckedCount(initialCheckedCount);
         setEmployees(formattedData);
@@ -417,7 +452,7 @@ const LetterTable = (props: any) => {
                     </Typography>
                   </Box>
                 </TableCell> */}
-                <TableCell onClick={() => sortChange('uploadedDate')}>
+                <TableCell onClick={() => sortChange('UpdatedDate')}>
                   <Box className='cell-wrap'>
                     <Typography
                       variant='body2'
@@ -425,7 +460,7 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('uploadedDate')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('UpdatedDate')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
@@ -528,11 +563,11 @@ const LetterTable = (props: any) => {
 
                           <Tooltip title={employee.name} arrow>
                             <>
-                            <Typography variant='h4' className='font-weight-normal'>
-                              {(employee.name)}
-                            </Typography>
-                            <Typography variant='subtitle2' className='email-text-wrap'>customer@unlocku.com</Typography>
-                            <Typography className='subtitle3'>{employee.empId}</Typography>
+                              <Typography variant='h4' className='font-weight-normal'>
+                                {(employee.name)}
+                              </Typography>
+                              <Typography variant='subtitle2' className='email-text-wrap'>{employee.emailId}</Typography>
+                              <Typography className='subtitle3'>{employee.empId}</Typography>
                             </>
                           </Tooltip>
                         </Box>
@@ -540,12 +575,12 @@ const LetterTable = (props: any) => {
                     </Box>
                   </TableCell>
                   {/* <TableCell><Box className='cell-wrap'>{employee.empId}</Box></TableCell> */}
-                  <TableCell><Box className='cell-wrap'>{employee.uploadedDate}</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>{employee.UpdatedDate}</Box></TableCell>
                   <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
                   <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>__</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>__</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>__</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>{employee.annualBasicSalary ? employee.annualBasicSalary : 'NA'}</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>{employee.revisedDesignation ? employee.revisedDesignation : 'NA'}</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>{employee.revisedCTC ? employee.revisedCTC : 'NA'}</Box></TableCell>
                   <TableCell align="right"><Box className='cell-wrap'>{employee.action}</Box></TableCell>
                 </TableRow>
               ))}
