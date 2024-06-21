@@ -93,6 +93,11 @@
 				font-weight: $font-weight-bold;
 				line-height: $line-height5;
 			}
+			.drawer-head-left {
+				.MuiTypography-h3 {
+					text-transform: capitalize;
+				}
+			}
 		}
 		.drawer-content {
 			position: relative;

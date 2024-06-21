@@ -268,7 +268,7 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 																				className='team-avatar-small'
 																				style={{
 																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																					color: getRandomColor(item?.colorCode),
+																					color: getRandomBackgroundColor(item?.colorCode),
 																				}}
 																				//src={team?.imagePath}
 																			>
