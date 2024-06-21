@@ -8,15 +8,15 @@ import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
 import '../../../styles/pages/people-progress/people-progress.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
-import { useDispatch } from 'react-redux';
-import { getDrApiDetails } from '../../../action/myGoal';
+import { useDispatch, useSelector } from 'react-redux';
+import { getDrApiDetails, getOkrMasterData } from '../../../action/myGoal';
 import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
 import { ProgressSorting } from './ProgressSorting';
 import { TeamProgressDrawer } from './TeamProgressDrawer';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const PeopleProgress: React.FC<any> = (props) => {
-	const { userDetail, cycleId, t } = props;
+	const { userDetail, cycleId, t,pastCycles } = props;
 	const [drUserData, setDrUserData] = useState<any>([]);
 	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 9, totalPages: 1 });
 	const [pageIndex, setPageIndex] = useState(1);
@@ -37,8 +37,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 		sortingText: '',
 		order: '',
 	};
+	const { okrMasterData } = useSelector((state) => state.okrReducer);
+
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	useEffect(() => {
+		dispatch(getOkrMasterData());
 		getDrDetails();
 	}, [searchText, pageIndex, filterDetails, teamToFilter]);
 
@@ -59,7 +62,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				setDirectReportResultStatus(true);
 				if (pageIndex !== 1) {
 					let currentRecords = [...drUserData, ...response?.data.entity.teamAndDrEmployees];
-					console.log(currentRecords);
 					setDrUserData(currentRecords);
 				} else {
 					setDrUserData(response?.data.entity.teamAndDrEmployees);
@@ -122,7 +124,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			{/* Filters */}
+
 			<Box className='okr-tabpanel-actions people-progress-actions'>
 				<>
 					<Box className={`people-progress-type ${open ? 'active' : ''} `}>
@@ -134,7 +136,8 @@ export const PeopleProgress: React.FC<any> = (props) => {
 							text={
 								<span className='dropdown-btn-txt'>
 									{peopleProgressType[selectedOption]}
-									{selectedOption === 0 ? `(${filterData?.totalRecords})` : ''}
+									{selectedOption === 0 && okrMasterData?.totalDirectReportees ? `(${okrMasterData?.totalDirectReportees})` : ''}
+
 								</span>
 							}
 						/>
@@ -156,7 +159,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 													{selectedOption === 0 ? `(${filterData?.totalRecords})` : ''}
 												</ListItemText>
 											</ListItem>
-											<ListItem
+											{props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && <ListItem
 												component='div'
 												onClick={(e) => {
 													handleClickAway();
@@ -166,7 +169,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 												className={`${selectedOption === 1 ? 'active' : ''} `}
 											>
 												<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
-											</ListItem>
+											</ListItem>}
 										</List>
 									</Box>
 								</Box>
