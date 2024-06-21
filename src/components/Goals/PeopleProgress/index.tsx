@@ -40,9 +40,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	useEffect(() => {
 		getDrDetails();
-	}, []);
-	useEffect(() => {
-		getDrDetails();
 	}, [searchText, pageIndex, filterDetails, teamToFilter]);
 
 	const getDrDetails = async () => {
@@ -134,7 +131,12 @@ export const PeopleProgress: React.FC<any> = (props) => {
 							className={'dropdown-button placeholder-button'}
 							icon={<BottomArrowIcon />}
 							handleClick={handleClick}
-							text={<span className='dropdown-btn-txt'>{peopleProgressType[selectedOption]}</span>}
+							text={
+								<span className='dropdown-btn-txt'>
+									{peopleProgressType[selectedOption]}
+									{selectedOption === 0 ? `(${filterData?.totalRecords})` : ''}
+								</span>
+							}
 						/>
 						{open && (
 							<ClickAwayListener onClickAway={handleClickAway}>
@@ -149,7 +151,10 @@ export const PeopleProgress: React.FC<any> = (props) => {
 												}}
 												className={`${selectedOption === 0 ? 'active' : ''} `}
 											>
-												<ListItemText>{peopleProgressType[Enums.ZERO]}</ListItemText>
+												<ListItemText>
+													{peopleProgressType[Enums.ZERO]}
+													{selectedOption === 0 ? `(${filterData?.totalRecords})` : ''}
+												</ListItemText>
 											</ListItem>
 											<ListItem
 												component='div'
@@ -224,7 +229,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 						</Box>
 					))}
 
-				{filterData?.totalPages !== filterData.pageIndex && (
+				{filterData?.totalPages !== filterData.pageIndex && filterData?.totalPages.length > 1 && (
 					<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
 						<OKRButton id='load-more' className='btn-link' handleClick={loadMore} text={'Load More...'}></OKRButton>
 					</Box>
