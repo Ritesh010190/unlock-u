@@ -359,7 +359,7 @@
 			@include flex;
 			@include align-items(center);
 			.people-obj-count {
-				margin-right: 15px;
+				margin-right: 10px;
 			}
 			.people-obj-count,
 			.people-kr-count {
@@ -371,50 +371,54 @@
 				}
 			}
 		}
-		.user-team-chip {
-			@include flex;
-			margin-right: 5px;
-			position: relative;
-			padding: 0 8px 0 27px;
-			@include border-radius(12px);
-			font-size: $font-size-subtitle2;
-			min-height: 16px;
-			.MuiAvatar-root {
-				position: absolute;
-				left: 0;
-				top: -1.4px;
-				margin-top: 0;
-				margin-right: 7px;
-				width: 24px;
-				height: 18.8px;
-				margin-left: 0;
-				@include border-radius(12px);
-				border: 1.4px solid $color-white;
-				font-size: $font-size-subtitle2;
-				img {
-					@include border-radius(12px);
-				}
-			}
-			.MuiChip-label {
-				font-size: $font-size-subtitle2;
-				line-height: $line-height5;
-			}
-		}
-		.other-user-team-chip {
+		.user-team-lists {
 			@include flex;
 			@include align-items(center);
-			@include justify-content(center);
-			min-width: 16px;
-			height: 16px;
-			background-color: $color-primary1;
-			border: none;
-			padding: 0 3px;
-			@include border-radius(20px);
-			.MuiTypography-root {
-				color: $color-white;
+			.user-team-chip {
+				@include flex;
+				margin-right: 5px;
+				position: relative;
+				padding: 0 8px 0 27px;
+				@include border-radius(12px);
 				font-size: $font-size-subtitle2;
-				line-height: $line-height5;
-				font-weight: $font-weight-bold;
+				min-height: 16px;
+				.MuiAvatar-root {
+					position: absolute;
+					left: 0;
+					top: -1.4px;
+					margin-top: 0;
+					margin-right: 7px;
+					width: 24px;
+					height: 18.8px;
+					margin-left: 0;
+					@include border-radius(12px);
+					border: 1.4px solid $color-white;
+					font-size: $font-size-subtitle2;
+					img {
+						@include border-radius(12px);
+					}
+				}
+				.MuiChip-label {
+					font-size: $font-size-subtitle2;
+					line-height: $line-height5;
+				}
+			}
+			.other-user-team-chip {
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				min-width: 16px;
+				height: 16px;
+				background-color: $color-primary1;
+				border: none;
+				padding: 0 3px;
+				@include border-radius(20px);
+				.MuiTypography-root {
+					color: $color-white;
+					font-size: $font-size-subtitle2;
+					line-height: $line-height5;
+					font-weight: $font-weight-bold;
+				}
 			}
 		}
 	}
