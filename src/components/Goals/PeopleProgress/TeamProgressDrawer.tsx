@@ -15,6 +15,10 @@ export const TeamProgressDrawer = (props: any) => {
 	const [pageIndex, setPageIndex] = useState<any>(1);
 	const [searchValue, setSearchValue] = useState<string>('');
 	const [searchText, setSearchText] = useState<string>('');
+	const [sorting, setSorting] = useState<any>({
+		sortingText: '',
+		order: '',
+	});
 	const dispatch = useDispatch();
 	const [drOtherData, setDrOtherData] = useState<any>([]);
 	const [paggingInfo, setPaggingInfo] = useState<any>({});
@@ -30,7 +34,7 @@ export const TeamProgressDrawer = (props: any) => {
 	}, []);
 	useEffect(() => {
 		getDrOtherDetails();
-	}, [pageIndex, searchText]);
+	}, [pageIndex, searchText, sorting]);
 	const getDrOtherDetails = async () => {
 		//setLoader(true);
 		let requestParam: any = {
@@ -38,7 +42,8 @@ export const TeamProgressDrawer = (props: any) => {
 			employeeId: userDetail.employeeId,
 			pageIndex: pageIndex,
 			pageSize: 10,
-			sortingType: 0,
+			sortingText: sorting.sortingText,
+			order: sorting.order,
 			finder: searchText ? [searchText] : [],
 			teamToFilter: [],
 		};
@@ -93,6 +98,13 @@ export const TeamProgressDrawer = (props: any) => {
 		setSearchText(value);
 		setPageIndex(1);
 	};
+	const sortList = (e: any, type: string, order: string) => {
+		setSorting({
+			sortingText: type,
+			order: order,
+		});
+		setPageIndex(1);
+	};
 	return (
 		<MainDrawer
 			open={openPeopleProgress}
@@ -116,6 +128,8 @@ export const TeamProgressDrawer = (props: any) => {
 						handleInputThrottled={handleInputThrottled}
 						searchValue={searchValue}
 						totalRecords={paggingInfo.totalRecords}
+						sortList={sortList}
+						sorting={sorting}
 					/>
 				</Box>
 			}
