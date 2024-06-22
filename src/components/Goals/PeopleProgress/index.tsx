@@ -5,7 +5,7 @@ import { HOME } from '../../../config/app-url';
 import { UserSnapshot } from '../../Common/UserSnapshot';
 import { OKRButton } from '../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
-import WelcomeImage from '../../../images/my-goal-bg.svg';
+import WelcomeImage from '../../../images/decline.svg';
 import '../../../styles/pages/people-progress/people-progress.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
 import { useDispatch, useSelector } from 'react-redux';
