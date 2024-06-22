@@ -64,13 +64,12 @@
 				}
 				&::after {
 					z-index: -1;
-					border: 8px solid $color-white;
+					border: 6px solid $color-white;
 					border-color: transparent transparent $color-white $color-white;
-					@include box-shadow(0px 3px 10px 0 rgba($color-primary2, 0.12));
 				}
 				&:before {
 					z-index: 10;
-					border: 8px solid rgba($color-primary2, 0.12);
+					border: 6px solid rgba($color-primary2, 0.12);
 					border-color: transparent transparent $color-white $color-white;
 				}
 				.group-by-dropdown-list-inner {
@@ -376,7 +375,6 @@
 			@include align-items(center);
 			.user-team-chip {
 				@include flex;
-				margin-right: 5px;
 				position: relative;
 				padding: 0 8px 0 27px;
 				@include border-radius(12px);
@@ -409,6 +407,7 @@
 				@include justify-content(center);
 				min-width: 16px;
 				height: 16px;
+				margin-left: 5px;
 				background-color: $color-primary1;
 				border: none;
 				padding: 0 3px;

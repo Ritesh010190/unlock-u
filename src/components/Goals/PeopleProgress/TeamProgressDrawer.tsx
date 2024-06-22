@@ -116,11 +116,11 @@ export const TeamProgressDrawer = (props: any) => {
 						handleInputThrottled={handleInputThrottled}
 						searchValue={searchValue}
 						totalRecords={paggingInfo.totalRecords}
-
 					/>
 				</Box>
 			}
 			saveButtonText={t('applyLabel')}
+			//isSaveButtonDisabled={selectedUsers && selectedUsers.length === 0 ? true : false}
 			isFooterVisible={true}
 			rightCloseBtn={true}
 			drawerClassName={'main-drawer-panel other-teams-drawer-panel'}
