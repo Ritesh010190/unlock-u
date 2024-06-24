@@ -45,6 +45,7 @@ import {
 	DirectReportsIcon,
 	GoalCycleIcon,
 	ObjectiveIcon,
+	PeopleProgressIcon,
 } from '../../config/svg/MyGoalSvg';
 import {
 	HOME,
@@ -346,7 +347,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													onClick={(e) => handleMenuClick(e, 2, HOME)}
 													id='direct-report-link'
 												>
-													<DirectReportsIcon />
+													<PeopleProgressIcon />
 													<Typography variant='h5'>{t('peoplesProgress')}</Typography>
 												</ListItem>
 											)}
