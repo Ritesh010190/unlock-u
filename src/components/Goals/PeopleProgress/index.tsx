@@ -189,61 +189,58 @@ export const PeopleProgress: React.FC<any> = (props) => {
 						setTeamToFilter={setTeamToFilter}
 					/>
 				)}
-				<Box className='pp-sort-search-area'>
-					{' '}
-					<ProgressSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
-					<TaskSearch
-						searchTextArray={searchTextArray}
-						setSearchTextArray={setSearchTextArray}
-						handleSearchText={handleSearchText}
-					/>
-				</Box>
+				{directReportResultStatus && drUserData && drUserData.length > 0 ? (
+					<Box className='pp-sort-search-area'>
+						{' '}
+						<ProgressSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
+						<TaskSearch
+							searchTextArray={searchTextArray}
+							setSearchTextArray={setSearchTextArray}
+							handleSearchText={handleSearchText}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 			<Box className='people-progress-panel-area'>
 				{/* Cards listing */}
-				{directReportResultStatus &&
-					(drUserData && drUserData.length > 0 ? (
-						<Box className='people-progress-listing-area'>
-							{drUserData.map((item: any, index: any) => (
-								<>
-									<PeopleProgressCard
-										handleGiveFeedBack={handleGiveFeedBack}
-										panelUsed={HOME}
-										{...props}
-										data={item}
-										userDetail={userDetail}
-										t={t}
-										cardId={`card-${index}`}
-										handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
-									/>
-								</>
-							))}
-						</Box>
-					) : (
-						<Box className='welcome-content'>
-							<Box textAlign='center'>
-								{props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID ? (
-									<>
-										<Typography variant='h2'>{t('noDirectReportTitle')}</Typography>
-										<Typography>{t('noDirectReportSubTitle')}</Typography>
-									</>
-								) : (
-									<>
-										<Typography variant='h2'>{t('pastNoDirectReportTitle')}</Typography>
-										<Typography>{t('pastNoDirectReportSubTitle')}</Typography>
-									</>
-								)}
-
-								<AnimatedIcon
-									className=''
-									width='516'
-									type='image/svg+xml'
-									alt='WelcomeImage'
-									imagePath={WelcomeImage}
+				{directReportResultStatus && drUserData && drUserData.length > 0 ? (
+					<Box className='people-progress-listing-area'>
+						{drUserData.map((item: any, index: any) => (
+							<>
+								<PeopleProgressCard
+									handleGiveFeedBack={handleGiveFeedBack}
+									panelUsed={HOME}
+									{...props}
+									data={item}
+									userDetail={userDetail}
+									t={t}
+									cardId={`card-${index}`}
+									handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
 								/>
-							</Box>
+							</>
+						))}
+					</Box>
+				) : (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							{props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID ? (
+								<>
+									<Typography variant='h2'>{t('noDirectReportTitle')}</Typography>
+									<Typography>{t('noDirectReportSubTitle')}</Typography>
+								</>
+							) : (
+								<>
+									<Typography variant='h2'>{t('pastNoDirectReportTitle')}</Typography>
+									<Typography>{t('pastNoDirectReportSubTitle')}</Typography>
+								</>
+							)}
+
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 						</Box>
-					))}
+					</Box>
+				)}
 
 				{filterData?.totalPages !== filterData.pageIndex && filterData?.totalPages.length > 1 && (
 					<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
