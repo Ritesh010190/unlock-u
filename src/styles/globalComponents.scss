@@ -2037,7 +2037,11 @@ body {
 		}
 		&.selected-due-on {
 			.cancel-btn {
-				top: -7px;
+				top: -9px;
+				right: -9px;
+			}
+			.due-date-history {
+				position: relative;
 			}
 		}
 	}
