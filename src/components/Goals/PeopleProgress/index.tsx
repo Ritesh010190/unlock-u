@@ -222,8 +222,18 @@ export const PeopleProgress: React.FC<any> = (props) => {
 					) : (
 						<Box className='welcome-content'>
 							<Box textAlign='center'>
-								<Typography variant='h2'>{t('noDirectReportTitle')}</Typography>
-								<Typography>{t('noDirectReportSubTitle')}</Typography>
+								{props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID ? (
+									<>
+										<Typography variant='h2'>{t('noDirectReportTitle')}</Typography>
+										<Typography>{t('noDirectReportSubTitle')}</Typography>
+									</>
+								) : (
+									<>
+										<Typography variant='h2'>{t('pastNoDirectReportTitle')}</Typography>
+										<Typography>{t('pastNoDirectReportSubTitle')}</Typography>
+									</>
+								)}
+
 								<AnimatedIcon
 									className=''
 									width='516'
