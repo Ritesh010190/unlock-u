@@ -98,7 +98,7 @@ export const TeamProgressDrawer = (props: any) => {
 		setSearchText(value);
 		setPageIndex(1);
 	};
-	const sortList = (e: any, type: string, order : string) => {
+	const sortList = (e: any, type: string, order: string) => {
 		setSorting({
 			sortingText: type,
 			order: order,
@@ -134,6 +134,7 @@ export const TeamProgressDrawer = (props: any) => {
 				</Box>
 			}
 			saveButtonText={t('applyLabel')}
+			//isSaveButtonDisabled={selectedUsers && selectedUsers.length === 0 ? true : false}
 			isFooterVisible={true}
 			rightCloseBtn={true}
 			drawerClassName={'main-drawer-panel other-teams-drawer-panel'}

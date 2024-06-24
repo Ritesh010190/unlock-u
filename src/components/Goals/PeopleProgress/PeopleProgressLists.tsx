@@ -13,7 +13,7 @@ import {
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-import { SearchIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
+import { SearchIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 
 export const PeopleProgressLists = (props: any) => {
@@ -31,7 +31,7 @@ export const PeopleProgressLists = (props: any) => {
 		searchValue,
 		totalRecords,
 		sortList,
-		sorting
+		sorting,
 	} = props;
 
 	const { t } = useTranslation();
@@ -148,7 +148,9 @@ export const PeopleProgressLists = (props: any) => {
 								<Typography
 									variant='body2'
 									onClick={(e) => sortList(e, 'teamName', sorting.order === 'asc' ? 'desc' : 'asc')}
-									className={`sort-title ${sorting.sortingText === 'teamName' && sorting.order === 'asc' ? 'desc' : ''}`}
+									className={`sort-title ${
+										sorting.sortingText === 'teamName' && sorting.order === 'asc' ? 'desc' : ''
+									}`}
 									id='sort-name'
 								>
 									<span className='sortable-label'>
@@ -161,7 +163,9 @@ export const PeopleProgressLists = (props: any) => {
 							<ListItem className='users-progress-col2'>
 								<Typography
 									onClick={(e) => sortList(e, 'noOfMembersLabel', sorting.order === 'asc' ? 'desc' : 'asc')}
-									className={`sort-title ${sorting.sortingText === 'noOfMembersLabel' && sorting.order === 'asc' ? 'desc' : ''}`}
+									className={`sort-title ${
+										sorting.sortingText === 'noOfMembersLabel' && sorting.order === 'asc' ? 'desc' : ''
+									}`}
 									variant='body2'
 								>
 									<span className={`sortable-label `}>
@@ -174,7 +178,9 @@ export const PeopleProgressLists = (props: any) => {
 							<ListItem className='users-progress-col3'>
 								<Typography
 									onClick={(e) => sortList(e, 'aggregatedProgress', sorting.order === 'asc' ? 'desc' : 'asc')}
-									className={`sort-title ${sorting.sortingText === 'aggregatedProgress' && sorting.order === 'asc' ? 'desc' : ''}`}
+									className={`sort-title ${
+										sorting.sortingText === 'aggregatedProgress' && sorting.order === 'asc' ? 'desc' : ''
+									}`}
 									variant='body2'
 								>
 									<span className={`sortable-label `}>
@@ -221,21 +227,31 @@ export const PeopleProgressLists = (props: any) => {
 								</Box>
 							</>
 						))}
-					</Box>
-					{showLoadMore && (
-						<List className='load-more-ul' disablePadding>
-							<ListItem className='load-more'>
+						{showLoadMore && (
+							<Box className='view-more-teams'>
 								<OKRButton
 									handleClick={(e) => {
 										loadMore(pageIndex + 1 || 1);
 									}}
-									className={`load-more-btn`}
-									text={t('loadMore')}
+									className={`load-more-btn btn-link-type1`}
+									text={t('viewMoreTeams')}
 								/>
-							</ListItem>
-						</List>
-					)}
+							</Box>
+						)}
+					</Box>
 				</Box>
+				{selectedUsers && selectedUsers?.length > 1 ? (
+					<Box className='bulk-user-edit-bar'>
+						<Box className='bulk-user-selected'>
+							<Typography variant='body1'>
+								<TickIcon />
+								{selectedUsers?.length} {t('selectedLabel')}
+							</Typography>
+						</Box>
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 		</>
 	);
