@@ -498,5 +498,12 @@
 				background: $color-secondary2;
 			}
 		}
+		.view-more-teams {
+			margin: 10px 0 0;
+			padding: 0 10px;
+			.load-more-btn {
+				padding: 0;
+			}
+		}
 	}
 }

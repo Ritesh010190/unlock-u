@@ -7,6 +7,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import WelcomeImage from '../../../images/decline.svg';
 import '../../../styles/pages/people-progress/people-progress.scss';
+import '../../../styles/pages/admin/bulkUserEdit.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { getDrApiDetails, getOkrMasterData } from '../../../action/myGoal';
