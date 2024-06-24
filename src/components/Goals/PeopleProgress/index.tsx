@@ -19,6 +19,8 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 export const PeopleProgress: React.FC<any> = (props) => {
 	const { userDetail, cycleId, t, pastCycles } = props;
 	const [drUserData, setDrUserData] = useState<any>([]);
+	const [loadData, setLoadData] = useState<any>([]);
+
 	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 9, totalPages: 1 });
 	const [pageIndex, setPageIndex] = useState(1);
 	const [searchText, setSearchText] = useState<string>('');
@@ -39,8 +41,13 @@ export const PeopleProgress: React.FC<any> = (props) => {
 		order: '',
 	};
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
-
+	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
+	useEffect(() => {
+		
+		setShowLoadMore(false);
+		
+	}, []);
 	useEffect(() => {
 		dispatch(getOkrMasterData());
 		getDrDetails();
@@ -66,6 +73,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 					setDrUserData(currentRecords);
 				} else {
 					setDrUserData(response?.data.entity.teamAndDrEmployees);
+
 				}
 				setFilterData({
 					pageIndex: response?.data.entity.pageIndex,
@@ -73,6 +81,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 					totalPages: response?.data.entity.totalPages,
 					totalRecords: response?.data.entity.totalRecords,
 				});
+				if (pageIndex < response?.data?.entity.totalPages) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
+				}
 				//setLoader(false);
 			} else {
 				setDirectReportResultStatus(false);
@@ -241,8 +254,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-
-				{filterData?.totalPages !== filterData.pageIndex && filterData?.totalPages.length > 1 && (
+					{showLoadMore && (
 					<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
 						<OKRButton id='load-more' className='btn-link' handleClick={loadMore} text={'Load More...'}></OKRButton>
 					</Box>
