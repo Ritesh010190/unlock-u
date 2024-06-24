@@ -49,7 +49,7 @@
 	"filterLabel": "Filters",
 	"moreTeams": "More Teams",
 	"moreOptions": "More Options",
-	"nameLabel": "Name",
+	"nameLabel": "Employee Details",
 	"namePlaceholder": "Type Name...",
 	"firstNameLabel": "First Name",
 	"lastNameLabel": "Last Name",
@@ -2149,7 +2149,8 @@
 	"maxExtention":"Max extensions allowed reached.",
 	"noRecognizationYet":"No recognization yet",
 	"revisedSalary": "Revised Salary",
-	"revisedPromotion": "Revised Promotion",
+	"promotedDesignation": "Promoted Designation",
 	"bonusCTC": "Bonus CTC",
-	"detail": "Detail"
+	"detail": "Letter Details",
+	"action":"Action"
 }

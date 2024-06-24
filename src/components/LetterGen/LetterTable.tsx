@@ -544,7 +544,7 @@ const LetterTable = (props: any) => {
                   </Box>
                 </TableCell>
                 <TableCell align="right">
-                  <Box className='cell-wrap'><span className='txt-wrap'>Action</span></Box>
+                  <Box className='cell-wrap'><span className='txt-wrap'>{t('action')}</span></Box>
                 </TableCell>
               </TableRow>
             </TableHead>
@@ -597,13 +597,13 @@ const LetterTable = (props: any) => {
                   <TableCell>
                     <Box className='cell-wrap'>
                       <Box className='salary-info-detail'>
-                        <Typography variant='h4' className='font-weight-normal'>
-                          {employee.revisedDesignation ? employee.revisedDesignation : 'NA'}
+                        <Typography variant='body2'>
+                          {employee.revisedDesignation ? t('promotedDesignation') + `: ` + employee.revisedDesignation : ''}
                         </Typography>
-                        <Typography variant='subtitle2' className='email-text-wrap'>
-                          {employee.annualBasicSalary ? employee.annualBasicSalary : 'NA'}
+                        <Typography variant='body2'>
+                          {employee.annualBasicSalary ? t('revisedSalary') + `: `+ employee.annualBasicSalary : ''}
                         </Typography>
-                        <Typography className='subtitle3'>{employee.revisedCTC ? employee.revisedCTC : 'NA'}</Typography>
+                        <Typography variant='body2'>{employee.revisedCTC ? t('bonusCTC') + `: `+ employee.revisedCTC : ''}</Typography>
                       </Box>
                     </Box>
                   </TableCell>

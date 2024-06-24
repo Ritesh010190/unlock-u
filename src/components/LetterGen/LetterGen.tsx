@@ -20,12 +20,13 @@ import { Enums } from '../../config/enums';
 
 const LetterGen: React.FC = (props: any) => {
 	const {
-		minDateValue,
-		maxDateValue,
 		selectedFilterDateRange,
 		setSelectedFilterDateRange = () => { },
 		type = 'lg',
 	} = props;
+	const minDateValue = new Date();
+	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
+	const maxDateValue = new Date();
 
 	interface Template {
 		id: string;
@@ -49,20 +50,19 @@ const LetterGen: React.FC = (props: any) => {
 	const [filterTrigger, setFilterTrigger] = useState(0);
 	const [recordsAvailable, setRecordsAvailable] = useState<boolean>(true);
 	const [selectedTemplates, setSelectedTemplates] = useState<string[]>([]);
-	const currentCycleDetails = getLocalStorageItem('currentCycle');
-	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
-	const startDateValue = new Date();
-	startDateValue.setMonth(startDateValue.getMonth());
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<any>(null);
+	const [selectedEndDate, setSelectedEndDate] = useState<any>(null);
 
 
 	const dateChanged = (range: any) => {
 		range && setIsDateRangeChanged(true);
 		range && setSelectedFilterDateRange(range);
+		range && setSelectedEndDate(range);
 	};
 	const resetCalendarDate = () => {
 		setIsDateRangeChanged(false);
 		setSelectedFilterDateRange(null);
+		setSelectedEndDate(null);
 	};
 
 
@@ -237,11 +237,9 @@ const LetterGen: React.FC = (props: any) => {
 									type={'PipDateRange'}
 									tooltipText={type !== 'feedback' ? t('PipListDateRangeText') : t('FeedbackListDateRangeText')}
 									hideTooltip={type !== 'feedback'}
-									selectedCycleDetails={curCycleData || {}}
-									startDateValue={null}
-									endDateValue={null}
-									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+									selectedCycleDetails={{}}
+									minimumDate={minDateValue}
+									maximumDate={maxDateValue}
 									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 										dateChanged(range);
 									}}
@@ -249,11 +247,13 @@ const LetterGen: React.FC = (props: any) => {
 									isOnlyDueDateVisible={false}
 									allCycleDetails={[]}
 									isCycleVisible={false}
-									isEndOfMonthVisible={true}
+									isEndOfMonthVisible={false}
 									numberOfCalendars={Enums.TWO}
 									selectionType={'range'}
-									selectedDateRange={() => { }}
-									setSelectedDateRange={() => { }}
+									selectedDateRange={selectedEndDate || null}
+									setSelectedDateRange={(range: any) => {
+										dateChanged(range);
+									}}
 									placeholderText={t('dateRangeText')}
 								/>
 								{selectedFilterDateRange ? (
