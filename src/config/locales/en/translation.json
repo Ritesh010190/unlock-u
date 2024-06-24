@@ -2167,6 +2167,8 @@
 	"lastProgressDate":"Last progress date",
 	"noDirectReportTitle":"You do not have any direct reports at the moment",
 	"noDirectReportSubTitle":"You can select the team option to view progress of people from other teams",
+	"pastNoDirectReportTitle":"You do not have any Direct Reports",
+	"pastNoDirectReportSubTitle":"You may search users & view their data using the global search option",
 	"lastpProgressOn":"Last progress on: ",
 	"aToZLevel":"A - Z",
 	"zToALevel":"Z - A",
