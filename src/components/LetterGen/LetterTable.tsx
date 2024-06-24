@@ -68,6 +68,13 @@ const LetterTable = (props: any) => {
     }
   }, [shouldUpdateData, onUpdated]);
 
+  useEffect(() => {
+    const iframe = document.getElementById('pdfViewer') as HTMLIFrameElement | null;
+    if (iframe) {
+      iframe.style.border = 'none';
+    }
+  }, []);
+
   React.useEffect(() => {
     let filteredData = [...employees];
     if (filterType.length > 0) {
@@ -689,15 +696,16 @@ const LetterTable = (props: any) => {
         aria-describedby="simple-modal-description"
       >
         <Fade in={openModal}>
-          <Box className="modal-content lg-feedback-wrapper" >
+          <Box className="modal-content lg-feedback-wrapper" style={{ backgroundColor: 'white', padding: '0' }}>
             <h2 className="lg-feedback-heading">Performance Improvement Letter
               <Box className='close-modal' onClick={handleCloseModal}><ModalCloseIcon /></Box>
             </h2>
             <Box className="lg-feedback-inner-wrapper" style={{ backgroundColor: 'white', padding: '0' }}>
-              <Box className="iframe-wrapper">
+              <Box className="iframe-wrapper" style={{ width: '100%', maxWidth: '800px', margin: '0 auto' }}>
                 <iframe
                   src="https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/LetterGeneration/20840b57-2216-400a-b075-05823135bd53.pdf#toolbar=0"
                   style={{ border: 'none', backgroundColor: 'white' }}
+                  id='custom-iframe'
                 >
                 </iframe>
               </Box>
