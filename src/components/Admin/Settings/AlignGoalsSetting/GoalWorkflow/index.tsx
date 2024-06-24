@@ -49,10 +49,10 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 	const [cycleFetched, setCycleFetched] = useState<boolean>(false);
 
 	useEffect(() => {
-		if (!cycleFetched && (!goalUserCycle || goalUserCycle.length === 0)) {
+		console.log('cycleFetched:', cycleFetched, 'goalUserCycle::', goalUserCycle);
 			loadCycles();
 			setCycleFetched(true);
-		}
+		
 	}, [goalUserCycle]);
 
 	const loadCycles = async () => {
