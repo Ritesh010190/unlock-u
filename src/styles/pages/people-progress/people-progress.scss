@@ -475,10 +475,19 @@
 		ul {
 			padding: 0 10px;
 			li {
-				.txt-wrap {
-					svg {
-						width: 10px;
-						height: 10px;
+				.sort-title {
+					.sortable-label {
+						svg {
+							width: 10px;
+							height: 10px;
+						}
+					}
+					&.desc {
+						.sortable-label {
+							svg {
+								@include transform(rotate(-180deg));
+							}
+						}
 					}
 				}
 			}
