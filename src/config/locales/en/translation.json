@@ -2150,5 +2150,6 @@
 	"noRecognizationYet":"No recognization yet",
 	"revisedSalary": "Revised Salary",
 	"revisedPromotion": "Revised Promotion",
-	"bonusCTC": "Bonus CTC"
+	"bonusCTC": "Bonus CTC",
+	"detail": "Detail"
 }

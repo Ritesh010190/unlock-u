@@ -9,7 +9,7 @@ import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
 
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar, Modal, Fade } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
-import { DownloadIcon, SortingIcon, TickIcon, InviteUserIcon } from '../../config/svg/CommonSvgIcon';
+import { DownloadIcon, SortingIcon, TickIcon, InviteUserIcon, ModalCloseIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { DeleteIcon, LetterIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
@@ -491,7 +491,7 @@ const LetterTable = (props: any) => {
                     </Typography>
                   </Box>
                 </TableCell>
-                <TableCell onClick={() => sortChange('refId')}>
+                {/* <TableCell onClick={() => sortChange('refId')}>
                   <Box className='cell-wrap'>
                     <Typography
                       variant='body2'
@@ -526,6 +526,19 @@ const LetterTable = (props: any) => {
                     >
                       <span className='sortable-label'>
                         <span className='txt-wrap'>{t('bonusCTC')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
+                </TableCell> */}
+                <TableCell onClick={() => sortChange('refId')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('detail')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
@@ -578,9 +591,22 @@ const LetterTable = (props: any) => {
                   <TableCell><Box className='cell-wrap'>{employee.UpdatedDate}</Box></TableCell>
                   <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
                   <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.annualBasicSalary ? employee.annualBasicSalary : 'NA'}</Box></TableCell>
+                  {/* <TableCell><Box className='cell-wrap'>{employee.annualBasicSalary ? employee.annualBasicSalary : 'NA'}</Box></TableCell>
                   <TableCell><Box className='cell-wrap'>{employee.revisedDesignation ? employee.revisedDesignation : 'NA'}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.revisedCTC ? employee.revisedCTC : 'NA'}</Box></TableCell>
+                  <TableCell><Box className='cell-wrap'>{employee.revisedCTC ? employee.revisedCTC : 'NA'}</Box></TableCell> */}
+                  <TableCell>
+                    <Box className='cell-wrap'>
+                      <Box className='salary-info-detail'>
+                        <Typography variant='h4' className='font-weight-normal'>
+                          {employee.revisedDesignation ? employee.revisedDesignation : 'NA'}
+                        </Typography>
+                        <Typography variant='subtitle2' className='email-text-wrap'>
+                          {employee.annualBasicSalary ? employee.annualBasicSalary : 'NA'}
+                        </Typography>
+                        <Typography className='subtitle3'>{employee.revisedCTC ? employee.revisedCTC : 'NA'}</Typography>
+                      </Box>
+                    </Box>
+                  </TableCell>
                   <TableCell align="right"><Box className='cell-wrap'>{employee.action}</Box></TableCell>
                 </TableRow>
               ))}
@@ -658,17 +684,22 @@ const LetterTable = (props: any) => {
         open={openModal}
         onClose={handleCloseModal}
         onClick={handleModalClick}
+        closeAfterTransition
+        aria-labelledby="simple-modal-title"
+        aria-describedby="simple-modal-description"
       >
         <Fade in={openModal}>
           <Box className="modal-content lg-feedback-wrapper" >
-            <Box>
-              <h2 className="lg-feedback-heading">Share Your Feedback</h2>
-              <Box className="feedback-inner-wrapper">
-
-                <Typography className="note-text">Note: Your chat history of this session along with your feedback entered will be shared to your coach.</Typography>
-                <Box className='modal-footer'>
-
-                </Box>
+            <h2 className="lg-feedback-heading">Performance Improvement Letter
+              <Box className='close-modal' onClick={handleCloseModal}><ModalCloseIcon /></Box>
+            </h2>
+            <Box className="lg-feedback-inner-wrapper" style={{ backgroundColor: 'white', padding: '0' }}>
+              <Box className="iframe-wrapper">
+                <iframe
+                  src="https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/LetterGeneration/20840b57-2216-400a-b075-05823135bd53.pdf#toolbar=0"
+                  style={{ border: 'none', backgroundColor: 'white' }}
+                >
+                </iframe>
               </Box>
             </Box>
           </Box>
