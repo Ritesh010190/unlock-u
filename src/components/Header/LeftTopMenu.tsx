@@ -341,16 +341,16 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<Typography variant='h5'>{t('orgChartLabel')}</Typography>
 												</ListItem>
 											)}
-											{props?.userDetail?.directReports && (
-												<ListItem
-													className={getActiveClassDashboard(2)}
-													onClick={(e) => handleMenuClick(e, 2, HOME)}
-													id='direct-report-link'
-												>
-													<PeopleProgressIcon />
-													<Typography variant='h5'>{t('peoplesProgress')}</Typography>
-												</ListItem>
-											)}
+											{/* {props?.userDetail?.directReports && ( */}
+											<ListItem
+												className={getActiveClassDashboard(2)}
+												onClick={(e) => handleMenuClick(e, 2, HOME)}
+												id='direct-report-link'
+											>
+												<PeopleProgressIcon />
+												<Typography variant='h5'>{t('peoplesProgress')}</Typography>
+											</ListItem>
+											{/* )} */}
 											{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
 												<ListItem
 													className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
