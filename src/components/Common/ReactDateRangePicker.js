@@ -1,10 +1,17 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, Typography, Tooltip, Popper, ClickAwayListener, Paper } from '@material-ui/core';
+import { Box, Button, Typography, Tooltip, Popper, ClickAwayListener, Paper, List, ListItem } from '@material-ui/core';
 import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
 import moment from 'moment';
-import { formatDate, getDueDaysText, getMonthDate, getMonthDateYear } from '../../config/utils';
+import {
+	formatDate,
+	getDueDaysText,
+	getMonthDate,
+	getMonthDateYear,
+	getDateMonthTime,
+	getMonthDateYearTime,
+} from '../../config/utils';
 import { OKRPopover } from './OKRPopover';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
@@ -438,14 +445,25 @@ export default function ReactDateRangePicker(props) {
 						{selectedDateRange ? (
 							<Box className={`selected-item selected-due-on ${openCalender ? 'active-popup' : ''}`}>
 								<OKRButton
-									className='btn-link-type1'
+									className={'btn-link-type1'}
 									disabled={isDatePickerDisable || false}
 									text={
 										selectedDateRange ? (
 											<>
 												{isCreateTaskDetails?.dueDateText || getMonthDateYear(selectedDateRange)}
 												{!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue && (
-													<Typography className={`alert-due-on`}>
+													<Typography
+														className={`alert-due-on`}
+														title={
+															!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? (
+																<>
+																	Overdue <br /> ({isCreateTaskDetails?.overDueText})
+																</>
+															) : (
+																<></>
+															)
+														}
+													>
 														<AlertInfoIcon />
 													</Typography>
 												)}
@@ -456,17 +474,44 @@ export default function ReactDateRangePicker(props) {
 									}
 									icon={<DueDateIcon />}
 									title={
-										!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? (
+										// !isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? (
+										// 	<>
+										// 		Overdue <br /> ({isCreateTaskDetails?.overDueText})
+										// 	</>
+										// ) : (
+										// 	t('dueOnNew')
+										// )
+
+										isCreateTaskDetails?.isDueDateUpdated && isCreateTaskDetails?.dueDateHistoryList.length > 0 ? (
 											<>
-												Overdue <br /> ({isCreateTaskDetails?.overDueText})
+												{t('dueDateChangeHistory')}
+												<List disablePadding>
+													{isCreateTaskDetails?.dueDateHistoryList?.map((item, index) => {
+														return (
+															<>
+																<ListItem>
+																	<span>{item?.createdOn ? getMonthDateYearTime(item?.createdOn) : ''}</span>
+																	<span>
+																		{item?.dueDate && item?.dueDate ? `${getMonthDateYearTime(item?.dueDate)}` : <></>}
+																	</span>
+																</ListItem>
+															</>
+														);
+													})}
+												</List>
 											</>
 										) : (
-											t('dueOnNew')
+											<Typography dangerouslySetInnerHTML={{ __html: t('dueOnNew') }}></Typography>
 										)
 									}
-									tooltipClassName={
+									tooltipClassName={`${
 										!isCreateTaskDetails?.isCreateTask && isCreateTaskDetails?.isOverDue ? 'tooltip-alert' : ''
-									}
+									}${
+										isCreateTaskDetails?.isDueDateUpdated && isCreateTaskDetails?.dueDateHistoryList.length > 0
+											? ' timeframe-tooltip due-date-history-tooltip'
+											: ''
+									}`}
+									openTooltip={true}
 									handleClick={(e) => {
 										handleCalenderToggle(e);
 										handlePopperScroll(e, 'taskCalenderPopup');
@@ -486,9 +531,27 @@ export default function ReactDateRangePicker(props) {
 								className='blue-btn' // error-btn
 								icon={<DueDateIcon />}
 								title={
-									<>
+									isCreateTaskDetails?.isDueDateUpdated && isCreateTaskDetails?.dueDateHistoryList.length > 0 ? (
+										<>
+											{t('dueDateChangeHistory')}
+											<List>
+												{isCreateTaskDetails?.dueDateHistoryList?.map((item, index) => {
+													return (
+														<>
+															<ListItem>
+																<span>{item?.createdOn ? getMonthDateYearTime(item?.createdOn) : ''}</span>
+																<span>
+																	{item?.dueDate && item?.dueDate ? `${getMonthDateYearTime(item?.dueDate)}` : <></>}
+																</span>
+															</ListItem>
+														</>
+													);
+												})}
+											</List>
+										</>
+									) : (
 										<Typography dangerouslySetInnerHTML={{ __html: t('dueOnNew') }}></Typography>
-									</>
+									)
 								} //t('checkInValidation')
 								disabled={isDatePickerDisable || false}
 								handleClick={(e) => {

@@ -1519,6 +1519,8 @@ export const convertTaskDetailsForQuickLinks = (task, userFlag) => {
 		link: task?.link || [],
 		isCheckedInLinked: task?.isCheckedInLinked || false,
 		isCompleted: task?.isCompleted,
+		isDueDateUpdated: task?.isDueDateUpdated || false,
+		dueDateHistoryList: task?.dueDateHistoryList || [],
 	};
 
 	return defaultFormDetails;
