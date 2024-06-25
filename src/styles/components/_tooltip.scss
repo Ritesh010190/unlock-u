@@ -203,11 +203,15 @@ body {
 			}
 		}
 		&.due-date-history-tooltip {
+			.due-date-title {
+				padding-bottom: 5px;
+			}
 			ul {
 				li {
 					span {
+						min-width: 80px;
 						&:nth-child(2) {
-							min-width: auto;
+							min-width: 80px;
 						}
 					}
 				}
