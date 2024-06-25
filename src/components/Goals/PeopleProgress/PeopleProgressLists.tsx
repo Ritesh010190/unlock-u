@@ -162,9 +162,9 @@ export const PeopleProgressLists = (props: any) => {
 							</ListItem>
 							<ListItem className='users-progress-col2'>
 								<Typography
-									onClick={(e) => sortList(e, 'noOfMembersLabel', sorting.order === 'asc' ? 'desc' : 'asc')}
+									onClick={(e) => sortList(e, 'employeeCount', sorting.order === 'asc' ? 'desc' : 'asc')}
 									className={`sort-title ${
-										sorting.sortingText === 'noOfMembersLabel' && sorting.order === 'asc' ? 'desc' : ''
+										sorting.sortingText === 'employeeCount' && sorting.order === 'asc' ? 'desc' : ''
 									}`}
 									variant='body2'
 								>
@@ -177,9 +177,9 @@ export const PeopleProgressLists = (props: any) => {
 							</ListItem>
 							<ListItem className='users-progress-col3'>
 								<Typography
-									onClick={(e) => sortList(e, 'aggregatedProgress', sorting.order === 'asc' ? 'desc' : 'asc')}
+									onClick={(e) => sortList(e, 'score', sorting.order === 'asc' ? 'desc' : 'asc')}
 									className={`sort-title ${
-										sorting.sortingText === 'aggregatedProgress' && sorting.order === 'asc' ? 'desc' : ''
+										sorting.sortingText === 'score' && sorting.order === 'asc' ? 'desc' : ''
 									}`}
 									variant='body2'
 								>

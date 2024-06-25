@@ -54,6 +54,7 @@ export const ReversalStageDropdown: React.FC<any> = (props: any) => {
 				text={selectedValue && selectedValue?.statusName ? selectedValue?.statusName : t('Select Status')}
 			/>
 			{errorMessage && errorMessage !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorMessage}</p> : <></>}
+			{reversalStatus.status === 0  ? <p className='MuiFormHelperText-root Mui-error'>{errorMessage}</p> : <></>}
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box className='team-dropdown'>

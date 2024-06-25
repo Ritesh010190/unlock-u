@@ -42,6 +42,7 @@ function a11yProps(index: number) {
 
 export const OkrListingTabs: React.FC<any> = (props) => {
 	const { t, tabValue, handleTabChange, userDetail, okrType, showHideArchiveList, showArchiveList } = props;
+	const { goalConversationAlert } = useSelector((state: any) => state.adminSettingReducer);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const handleClick = (event: any) => {
@@ -73,30 +74,32 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 								) : (
 									<Box className='btn-text-wrap'>
 										{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
-										{props.confidenceAlertData?.isNewOkrAlert ? (
-											<Tooltip
-												placement='top'
-												arrow
-												classes={{ popper: 'tooltip-alert' }}
-												title={
-													// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
-													// 	<List>
-													// 		<ListItem>{t('receivedNewRequest')}</ListItem>
-													// 		{/* <ListItem>{t('updateConfidence')}</ListItem> */}
-													// 	</List>
-													// ) :
-													props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
-												}
-											>
+										{/* {props.confidenceAlertData?.isNewOkrAlert ? ( */}
+										<Tooltip
+											placement='top'
+											arrow
+											classes={{ popper: 'tooltip-alert' }}
+											title={
+												// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+												// 	<List>
+												// 		<ListItem>{t('receivedNewRequest')}</ListItem>
+												// 		{/* <ListItem>{t('updateConfidence')}</ListItem> */}
+												// 	</List>
+												// ) :
+												props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
+											}
+										>
+											{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 ? (
 												<Badge
 													className={'badge-icon okr-badge-icon'}
 													overlap='rectangular'
 													badgeContent={<AlertInfoIcon />}
 												></Badge>
-											</Tooltip>
-										) : (
+											) : <></>}
+										</Tooltip>
+										{/* ) : (
 											''
-										)}
+										)} */}
 										{t('myOkrsLabel')}
 									</Box>
 								)}
@@ -160,7 +163,24 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 			)}
 			{checkSupportPermission(supportModuleAlignGoals) && (
 				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
-					<Tab value={6} label={t('myGoalsLabel')} {...a11yProps(6)} />
+					<Tab
+						value={6}
+						label={
+							<Box className='btn-text-wrap'>
+								{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 && (
+									<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={'5 Goals'}>
+										<Badge
+											className={'badge-icon okr-badge-icon'}
+											overlap='rectangular'
+											badgeContent={<AlertInfoIcon />}
+										></Badge>
+									</Tooltip>
+								)}
+								{t('myGoalsLabel')}
+							</Box>
+						}
+						{...a11yProps(6)}
+					/>
 					{okrMasterData?.isGoalCycleDrAvailable && <Tab value={7} label={t('directReportsGoals')} {...a11yProps(7)} />}
 				</Tabs>
 			)}

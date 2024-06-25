@@ -21,6 +21,8 @@ import {
 	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
 	GET_PERFORMANCE_GOAL_CYCLE_DATA,
 	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
+	GOAL_CONVERSATION_ALERT_SUCCESS,
+	GOAL_CONVERSATION_ALERT_FAILED,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -43,6 +45,7 @@ const INITIAL_STATE = {
 	goalUserCycle: [],
 	performanceGoalCycle: null,
 	goalAttachmentCont: 0,
+	goalConversationAlert: false,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -149,6 +152,16 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				goalTabCount: {},
+			};
+		case GOAL_CONVERSATION_ALERT_SUCCESS:
+			return {
+				...state,
+				goalConversationAlert: action.payload || {},
+			};
+		case GOAL_CONVERSATION_ALERT_FAILED:
+			return {
+				...state,
+				goalConversationAlert: {},
 			};
 		case GET_PERFORMANCE_GOAL_CYCLE_SUCCESS:
 			return {
