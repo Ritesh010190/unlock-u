@@ -42,6 +42,7 @@ function a11yProps(index: number) {
 
 export const OkrListingTabs: React.FC<any> = (props) => {
 	const { t, tabValue, handleTabChange, userDetail, okrType, showHideArchiveList, showArchiveList } = props;
+	const { goalConversationAlert } = useSelector((state: any) => state.adminSettingReducer);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const handleClick = (event: any) => {
@@ -88,11 +89,13 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 												props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
 											}
 										>
-											<Badge
-												className={'badge-icon okr-badge-icon'}
-												overlap='rectangular'
-												badgeContent={<AlertInfoIcon />}
-											></Badge>
+											{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 ? (
+												<Badge
+													className={'badge-icon okr-badge-icon'}
+													overlap='rectangular'
+													badgeContent={<AlertInfoIcon />}
+												></Badge>
+											) : <></>}
 										</Tooltip>
 										{/* ) : (
 											''
@@ -164,13 +167,15 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						value={6}
 						label={
 							<Box className='btn-text-wrap'>
-								<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={'5 Goals'}>
-									<Badge
-										className={'badge-icon okr-badge-icon'}
-										overlap='rectangular'
-										badgeContent={<AlertInfoIcon />}
-									></Badge>
-								</Tooltip>
+								{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 && (
+									<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={'5 Goals'}>
+										<Badge
+											className={'badge-icon okr-badge-icon'}
+											overlap='rectangular'
+											badgeContent={<AlertInfoIcon />}
+										></Badge>
+									</Tooltip>
+								)}
 								{t('myGoalsLabel')}
 							</Box>
 						}

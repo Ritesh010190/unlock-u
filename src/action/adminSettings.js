@@ -60,6 +60,7 @@ import {
 	savePerformanceWorkflowAPI,
 	searchOngoingApi,
 	savePerformanceWorkflowCurrentStageAPI,
+	getGoalConversationAlert
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -84,6 +85,8 @@ import {
 	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
 	GET_PERFORMANCE_GOAL_CYCLE_DATA,
 	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
+	GOAL_CONVERSATION_ALERT_SUCCESS,
+	GOAL_CONVERSATION_ALERT_FAILED,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -421,6 +424,30 @@ export const goalCycleList = (data) => {
 export const goalCycleRecordList = (data) => {
 	return () => {
 		return goalCycleRecordListAPI(data);
+	};
+};
+const getGoalConversationAlertSuccess = (payload) => ({
+	type: GOAL_CONVERSATION_ALERT_SUCCESS,
+	payload,
+});
+const getGoalConversationAlertFailed = (error) => ({
+	type: GOAL_CONVERSATION_ALERT_FAILED,
+	payload: error,
+});
+export const getGoalAlertConversation = (data) => {
+	return (dispatch) => {
+		return getGoalConversationAlert(data)
+			.then((response) => {
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data;
+					dispatch(getGoalConversationAlertSuccess(entity));
+				} else {
+					dispatch(getGoalConversationAlertFailed({}));
+				}
+			})
+			.catch((error) => {
+				dispatch(getPerformanceGoalTabCountFailed({}));
+			});
 	};
 };
 export const goalCycleDetails = (data) => {
