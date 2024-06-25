@@ -10,11 +10,12 @@
 						width: 100%;
 						padding-top: 34px;
 					}
-					
-				}&.select-error{.dropdown-default__control {
-					border: 1.4px solid $color-text-info;
 				}
-			}
+				&.select-error {
+					.dropdown-default__control {
+						border: 1.4px solid $color-text-info;
+					}
+				}
 			}
 		}
 	}
@@ -71,9 +72,15 @@
 			}
 		}
 		&.helperText-bottom {
-			.select-search-dropdown{
+			.select-search-dropdown {
 				.react-select__control {
-			border: 1.4px solid $color-text-info;
+					border: 1.4px solid $color-text-info;
+				}
+			}
+			&.select-error {
+				.select-search-icon + .MuiFormHelperText-root {
+					bottom: auto !important;
+					top: 100%;
 				}
 			}
 		}
@@ -115,11 +122,12 @@
 					.dropdown-button {
 						width: 100%;
 					}
-				}&.helperText-bottom {
-                    .dropdown-button {
-                        border: 1.4px solid $color-text-info;
-                    }
-                }
+				}
+				&.helperText-bottom {
+					.dropdown-button {
+						border: 1.4px solid $color-text-info;
+					}
+				}
 			}
 		}
 	}
