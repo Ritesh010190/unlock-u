@@ -50,9 +50,8 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		console.log('cycleFetched:', cycleFetched, 'goalUserCycle::', goalUserCycle);
-			loadCycles();
-			setCycleFetched(true);
-		
+		loadCycles();
+		setCycleFetched(true);
 	}, [goalUserCycle]);
 
 	const loadCycles = async () => {
@@ -391,8 +390,24 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 								<GoalFormIcon />
 								{t('currentGoalStatus')}
 							</FormLabel>
+
 							<Box className='goal-stage-status'>
-								<Chip className='lagging-chip' label={formData?.status?.statusName} />
+								<Chip
+									className={
+										formData?.status?.status === Enums.ZERO
+											? 'default-grey-chip'
+											: formData?.status?.status === Enums.ONE
+											? 'draft-chip'
+											: formData?.status?.status === Enums.TWO
+											? 'lagging-chip'
+											: formData?.status?.status === Enums.THREE
+											? 'default-grey-chip'
+											: formData?.status?.status === Enums.FOUR
+											? 'on-track-chip'
+											: ''
+									}
+									label={formData?.status?.statusName}
+								/>
 							</Box>
 						</Box>
 					</Box>
