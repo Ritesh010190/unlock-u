@@ -528,7 +528,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																/>
 																<OKRButton
 																	className={`conversation-btn`}
-																	icon={<ConversationIcon />}
+																	icon={!item.conversationRedDotAlert ? <><ConversationIcon /> BAdge</> : <ConversationIcon />}
 																	title={t('conversationLabel')}
 																	handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
 																/>

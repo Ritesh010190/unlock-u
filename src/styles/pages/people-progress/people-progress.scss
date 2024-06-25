@@ -251,6 +251,7 @@
 	@include flex-direction(column);
 	@include justify-content(space-between);
 	border: 1.4px solid $color-border-tile;
+	cursor:pointer;
 	.people-progress-card-top {
 		@include flex;
 		@include justify-content(space-between);
