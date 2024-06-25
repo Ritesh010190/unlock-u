@@ -528,7 +528,15 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																/>
 																<OKRButton
 																	className={`conversation-btn`}
-																	icon={!item.conversationRedDotAlert ? <><ConversationIcon /> BAdge</> : <ConversationIcon />}
+																	icon={
+																		!item.conversationRedDotAlert ? (
+																			<>
+																				<ConversationIcon /> BAdge
+																			</>
+																		) : (
+																			<ConversationIcon />
+																		)
+																	}
 																	title={t('conversationLabel')}
 																	handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
 																/>
@@ -744,16 +752,20 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																</Box>
 															) : goalList?.questionType === 4 ? (
 																<Box className='user-goal-num-date-saved'>
-																	<Typography>{goalList.descriptionDate
-                                                                            ? getMonthDateYearTime(new Date(goalList.descriptionDate))
-                                                                            : ''}</Typography>
+																	{goalList.descriptionDate ? (
+																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																	) : (
+																		<></>
+																	)}
 																</Box>
 															) : goalList?.questionType === 5 ? (
 																<Box className='user-goal-num-date-saved'>
 																	<Typography>{goalList?.description}</Typography>
-																	<Typography>{goalList.descriptionDate
-                                                                            ? getMonthDateYearTime(new Date(goalList.descriptionDate))
-                                                                            : ''}</Typography>
+																	{goalList.descriptionDate ? (
+																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																	) : (
+																		<></>
+																	)}
 																</Box>
 															) : (
 																<></>

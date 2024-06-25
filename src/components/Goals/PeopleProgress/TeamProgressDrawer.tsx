@@ -105,6 +105,7 @@ export const TeamProgressDrawer = (props: any) => {
 		});
 		setPageIndex(1);
 	};
+	{console.log(selectedUsers)}
 	return (
 		<MainDrawer
 			open={openPeopleProgress}
@@ -134,7 +135,7 @@ export const TeamProgressDrawer = (props: any) => {
 				</Box>
 			}
 			saveButtonText={t('applyLabel')}
-			//isSaveButtonDisabled={selectedUsers && selectedUsers.length === 0 ? true : false}
+			isSaveButtonDisabled={selectedUsers && Object.keys(selectedUsers).length === 0 ? true : false}
 			isFooterVisible={true}
 			rightCloseBtn={true}
 			drawerClassName={'main-drawer-panel other-teams-drawer-panel'}
