@@ -2173,5 +2173,7 @@
 	"zToALevel":"Z - A",
 	"viewMoreTeams":"View more teams",
 	"noRecognizationYet":"No recognization yet",
-	"dueDateChangeHistory":"Due date change history"
+	"dueDateChangeHistory":"Due date change history",
+	"changedOnDate":"Changed on:",
+	"changedToDate":"Changed to:"
 }

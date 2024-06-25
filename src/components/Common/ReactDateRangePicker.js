@@ -470,8 +470,12 @@ export default function ReactDateRangePicker(props) {
 										title={
 											isCreateTaskDetails?.isDueDateUpdated && isCreateTaskDetails?.dueDateHistoryList.length > 0 ? (
 												<>
-													{t('dueDateChangeHistory')}
+													<Typography className="due-date-title"> {t('dueDateChangeHistory')}</Typography>
 													<List disablePadding>
+														<ListItem>
+															<span>{t('changedOnDate')}</span>
+															<span>{t('changedToDate')}</span>
+														</ListItem>
 														{isCreateTaskDetails?.dueDateHistoryList?.map((item, index) => {
 															return (
 																<>
