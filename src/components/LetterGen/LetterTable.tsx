@@ -602,15 +602,17 @@ const LetterTable = (props: any) => {
                   <TableCell><Box className='cell-wrap'>{employee.revisedDesignation ? employee.revisedDesignation : 'NA'}</Box></TableCell>
                   <TableCell><Box className='cell-wrap'>{employee.revisedCTC ? employee.revisedCTC : 'NA'}</Box></TableCell> */}
                   <TableCell>
-                    <Box className='cell-wrap'>
+                    <Box className='cell-wrap width-detail'>
                       <Box className='salary-info-detail'>
-                        <Typography variant='body2'>
+                        <Box>
+                          {employee.annualBasicSalary ? t('revisedSalary') + `: ` + employee.annualBasicSalary : ''}
+                        </Box>
+                        <Box>
                           {employee.revisedDesignation ? t('promotedDesignation') + `: ` + employee.revisedDesignation : ''}
-                        </Typography>
-                        <Typography variant='body2'>
-                          {employee.annualBasicSalary ? t('revisedSalary') + `: `+ employee.annualBasicSalary : ''}
-                        </Typography>
-                        <Typography variant='body2'>{employee.revisedCTC ? t('bonusCTC') + `: `+ employee.revisedCTC : ''}</Typography>
+                        </Box>
+                        <Box>
+                          {employee.revisedCTC ? t('bonusCTC') + `: ` + employee.revisedCTC : ''}
+                        </Box>
                       </Box>
                     </Box>
                   </TableCell>
