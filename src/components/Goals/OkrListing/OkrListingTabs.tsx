@@ -168,7 +168,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						label={
 							<Box className='btn-text-wrap'>
 								{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 && (
-									<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={'5 Goals'}>
+									<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={goalConversationAlert.conversationRedDotAlert + ' new goal message(s)' }>
 										<Badge
 											className={'badge-icon okr-badge-icon'}
 											overlap='rectangular'
