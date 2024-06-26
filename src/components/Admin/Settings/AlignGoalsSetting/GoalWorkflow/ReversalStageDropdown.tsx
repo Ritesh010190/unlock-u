@@ -43,7 +43,7 @@ export const ReversalStageDropdown: React.FC<any> = (props: any) => {
 	return (
 		<Box
 			className={`okr-team-dropdown response-type-dropdown  ${open ? 'active' : ''} ${
-				errorMessage ? 'select-error helperText-bottom' : ''
+				errorMessage || statusValue?.status === 0 ? 'helperText-bottom' : ''
 			}`}
 		>
 			<OKRButton
@@ -51,20 +51,9 @@ export const ReversalStageDropdown: React.FC<any> = (props: any) => {
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
 				disabled={false}
-				text={
-					selectedValue && selectedValue?.statusName
-						? selectedValue?.statusName
-						: statusValue?.status === 0
-						? ' No option - Cannot be reverted'
-						: t('Select Status')
-				}
+				text={selectedValue && selectedValue?.statusName ? selectedValue?.statusName : t('Select Status')}
 			/>
 			{errorMessage && errorMessage !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorMessage}</p> : <></>}
-			{statusValue?.status === 0 ? (
-				<p className='MuiFormHelperText-root Mui-error'>{'This is the first stage, no reversal possible'}</p>
-			) : (
-				<></>
-			)}
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box className='team-dropdown'>
