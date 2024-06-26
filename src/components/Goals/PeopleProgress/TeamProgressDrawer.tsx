@@ -81,14 +81,14 @@ export const TeamProgressDrawer = (props: any) => {
 	};
 
 	const handleDrawerClose = (event: any, type: string) => {
-		if (type === 'save') {
+		if (type === 'save' &&  Object.keys(selectedUsers).length !== 0) {
 			setTeamToFilter(Object.keys(selectedUsers));
 			handlePeopleProgressClose(event, type);
 		} else {
 			if (Object.keys(selectedUsers).length > 0) {
 				setModalOpen({ open: true, item: null });
 			} else {
-				handlePeopleProgressClose(event, type);
+				handlePeopleProgressClose(event, 'close');
 			}
 		}
 	};
@@ -149,7 +149,7 @@ export const TeamProgressDrawer = (props: any) => {
 					</Box>
 				}
 				saveButtonText={t('applyLabel')}
-				isSaveButtonDisabled={selectedUsers && Object.keys(selectedUsers).length === 0 ? true : false}
+				//isSaveButtonDisabled={selectedUsers && Object.keys(selectedUsers).length === 0 ? true : false}
 				isFooterVisible={true}
 				rightCloseBtn={true}
 				drawerClassName={'main-drawer-panel other-teams-drawer-panel'}
