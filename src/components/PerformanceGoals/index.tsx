@@ -1,5 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Chip, Collapse, Link, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Badge,
+	Box,
+	Chip,
+	Collapse,
+	Link,
+	List,
+	ListItem,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, CalendarIcon, KpiIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
@@ -528,14 +540,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																/>
 																<OKRButton
 																	className={`conversation-btn`}
+																	wrapClassName={'conversation-btn-wrap'}
 																	icon={
-																		!item.conversationRedDotAlert ? (
-																			<>
-																				<ConversationIcon /> BAdge
-																			</>
-																		) : (
+																		<Badge
+																			variant='dot'
+																			className='dot-bubble'
+																			overlap='circular'
+																			invisible={!item.conversationRedDotAlert ? true : false}
+																		>
 																			<ConversationIcon />
-																		)
+																		</Badge>
 																	}
 																	title={t('conversationLabel')}
 																	handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
