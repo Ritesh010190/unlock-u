@@ -133,7 +133,10 @@ export const PeopleProgress: React.FC<any> = (props) => {
 			id: id,
 		});
 	};
-	const handlePeopleProgressClose = () => {
+	const handlePeopleProgressClose = (event: any, type: any) => {
+		if (type !== 'save') {
+			handleOptionClick(0);
+		}
 		setOpenPeopleProgress(false);
 	};
 	return (

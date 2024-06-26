@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getOtherTeamDetails } from '../../../action/myGoal';
 import { Enums } from '../../../config/enums';
 import _ from 'lodash';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const TeamProgressDrawer = (props: any) => {
 	const { openPeopleProgress, handlePeopleProgressClose, cycleId, userDetail, setTeamToFilter } = props;
@@ -25,6 +26,8 @@ export const TeamProgressDrawer = (props: any) => {
 	const [selectedUsers, setSelectedUsers] = useState<any>({});
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [checkAll, setCheckAll] = useState(false);
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, item: null });
+
 	useEffect(() => {
 		setDrOtherData([]);
 		setSelectedUsers([]);
@@ -82,7 +85,11 @@ export const TeamProgressDrawer = (props: any) => {
 			setTeamToFilter(Object.keys(selectedUsers));
 			handlePeopleProgressClose(event, type);
 		} else {
-			handlePeopleProgressClose(event, type);
+			if (Object.keys(selectedUsers).length > 0) {
+				setModalOpen({ open: true, item: null });
+			} else {
+				handlePeopleProgressClose(event, type);
+			}
 		}
 	};
 
@@ -105,42 +112,61 @@ export const TeamProgressDrawer = (props: any) => {
 		});
 		setPageIndex(1);
 	};
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		if (type === 1) {
+			handlePeopleProgressClose(e, 'close');
+		}
+		setModalOpen({ open: false, item: null });
+	};
 	return (
-		<MainDrawer
-			open={openPeopleProgress}
-			transitionDuration={{ enter: 500, exit: 1000 }}
-			headerTitle={t('teamsProgress')}
-			loader={loader}
-			children={
-				<Box className='drawer-inner-content'>
-					<PeopleProgressLists
-						{...props}
-						drOtherData={drOtherData}
-						setDrOtherData={setDrOtherData}
-						selectedUsers={selectedUsers}
-						setSelectedUsers={setSelectedUsers}
-						showLoadMore={showLoadMore}
-						loadMore={loadMore}
-						pageIndex={paggingInfo.pageIndex || 1}
-						checkAll={checkAll}
-						setCheckAll={setCheckAll}
-						totalPages={paggingInfo.totalPages}
-						handleInputThrottled={handleInputThrottled}
-						searchValue={searchValue}
-						totalRecords={paggingInfo.totalRecords}
-						sortList={sortList}
-						sorting={sorting}
-					/>
-				</Box>
-			}
-			saveButtonText={t('applyLabel')}
-			//isSaveButtonDisabled={selectedUsers && selectedUsers.length === 0 ? true : false}
-			isFooterVisible={true}
-			rightCloseBtn={true}
-			drawerClassName={'main-drawer-panel other-teams-drawer-panel'}
-			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-			handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-		/>
+		<>
+			<MainDrawer
+				open={openPeopleProgress}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('teamsProgress')}
+				loader={loader}
+				children={
+					<Box className='drawer-inner-content'>
+						<PeopleProgressLists
+							{...props}
+							drOtherData={drOtherData}
+							setDrOtherData={setDrOtherData}
+							selectedUsers={selectedUsers}
+							setSelectedUsers={setSelectedUsers}
+							showLoadMore={showLoadMore}
+							loadMore={loadMore}
+							pageIndex={paggingInfo.pageIndex || 1}
+							checkAll={checkAll}
+							setCheckAll={setCheckAll}
+							totalPages={paggingInfo.totalPages}
+							handleInputThrottled={handleInputThrottled}
+							searchValue={searchValue}
+							totalRecords={paggingInfo.totalRecords}
+							sortList={sortList}
+							sorting={sorting}
+						/>
+					</Box>
+				}
+				saveButtonText={t('applyLabel')}
+				isSaveButtonDisabled={selectedUsers && Object.keys(selectedUsers).length === 0 ? true : false}
+				isFooterVisible={true}
+				rightCloseBtn={true}
+				drawerClassName={'main-drawer-panel other-teams-drawer-panel'}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			/>
+			{modalOpen.open && (
+				<DialogComponent
+					module='information'
+					message={
+						t('unSavedItemAlert')
+					}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen.open}
+				/>
+			)}
+		</>
 	);
 };

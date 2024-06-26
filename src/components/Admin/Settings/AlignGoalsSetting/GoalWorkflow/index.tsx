@@ -448,7 +448,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 						setRadioButtonDefaultValue('1');
 					}}
 				/>
-				<OKRButton className='btn-primary' id='save-btn' text={t('saveBtn')} handleClick={saveForm} />
+				<OKRButton className='btn-primary' id='save-btn' text={t('saveBtn')} handleClick={saveForm} disabled={formData?.status?.status === Enums.ZERO}/>
 			</Box>
 		</Box>
 	);
