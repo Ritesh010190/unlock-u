@@ -2149,8 +2149,9 @@
 	"maxExtention":"Max extensions allowed reached.",
 	"noRecognizationYet":"No recognization yet",
 	"revisedSalary": "Revised Salary",
-	"promotedDesignation": "Promoted Designation",
+	"promotedDesignation": "Promoted As",
 	"bonusCTC": "Bonus CTC",
 	"detail": "Letter Details",
-	"action":"Action"
+	"action":"Action",
+	"effectiveFrom":"Effective From"
 }

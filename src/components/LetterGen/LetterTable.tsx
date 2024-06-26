@@ -20,7 +20,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 const NotesImg = require("../../images/no-found.svg") as string;
 
 const LetterTable = (props: any) => {
-  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger } = props;
+  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger, selectedDateRange } = props;
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
@@ -38,6 +38,7 @@ const LetterTable = (props: any) => {
     annualBasicSalary: String,
     revisedDesignation: String,
     revisedCTC: String,
+    effectiveFrom: String,
   }
   const [employeesBaseData, setEmployeesBaseData] = useState<employee[]>([]);
   const [employees, setEmployees] = useState<employee[]>([]);
@@ -86,6 +87,14 @@ const LetterTable = (props: any) => {
         employee2.name.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
+    
+    if (selectedDateRange && selectedDateRange.start && selectedDateRange.end) {
+      const { start: startDate, end: endDate } = selectedDateRange;
+      filteredData = filteredData.filter(employee => {
+        const effectiveFromDate = moment(String(employee.effectiveFrom), 'DD-MMM-YYYY');
+        return effectiveFromDate.isBetween(startDate, endDate, 'day', '[]');
+      });
+    }
 
     filteredData.sort((a: any, b: any) => {
       let valA = a[sortKey];
@@ -98,7 +107,7 @@ const LetterTable = (props: any) => {
     });
 
     setDisplayedEmployees(filteredData);
-  }, [searchTerm, sortKey, sortDirection, employees, filterTrigger]);
+  }, [searchTerm, sortKey, sortDirection, employees, filterTrigger, selectedDateRange]);
 
 
 
@@ -320,29 +329,22 @@ const LetterTable = (props: any) => {
         setEmployeesBaseData(letterList);
         const formattedData = letterList.map((emp: any) => {
           const additionalInfo: any = {};
-          switch (emp.templateName) {
-            case "Salary Revision":
-              additionalInfo["annualBasicSalary"] = emp.letterColumnResponses.find((response: any) => response.columnPlaceHolder === "Annual Basic Salary")?.columnValue;
-              break;
-            case "Promotion Letter":
-              additionalInfo["revisedDesignation"] = emp.letterColumnResponses.find(
-                (response: any) => response.columnPlaceHolder === "Revised Designation"
-              )?.columnValue;
-              break;
-            case "Promotion & Salary Revision":
-              additionalInfo["annualBasicSalary"] = emp.letterColumnResponses.find(
-                (response: any) => response.columnPlaceHolder === "Annual Basic Salary"
-              )?.columnValue;
-              additionalInfo["revisedDesignation"] = emp.letterColumnResponses.find(
-                (response: any) => response.columnPlaceHolder === "Revised Designation"
-              )?.columnValue;
-              break;
-            case "Performance Bonus":
-              additionalInfo["revisedCTC"] = emp.letterColumnResponses.find(
-                (response: any) => response.columnPlaceHolder === "Revised CTC"
-              )?.columnValue;
-              break;
-          }
+
+          additionalInfo["annualBasicSalary"] = emp.letterColumnResponses.find(
+            (response: any) => response.columnPlaceHolder === "Annual Basic Salary"
+          )?.columnValue;
+          additionalInfo["revisedDesignation"] = emp.letterColumnResponses.find(
+            (response: any) => response.columnPlaceHolder === "Revised Designation"
+          )?.columnValue;
+          additionalInfo["revisedCTC"] = emp.letterColumnResponses.find(
+            (response: any) => response.columnPlaceHolder === "Revised CTC"
+          )?.columnValue;
+          const effectiveFromStr = emp.letterColumnResponses.find(
+            (response: any) => response.columnPlaceHolder === "Effective From"
+          )?.columnValue;
+          const parsedDate = moment(effectiveFromStr, ['DD-MM-YYYY', 'DD-MMM-YYYY', 'YYYY-MM-DD', moment.ISO_8601], true);
+          additionalInfo["effectiveFrom"] = parsedDate ? parsedDate.isValid() ? moment(parsedDate).format('DD-MMM-YYYY') : '' : '';
+
           return {
             id: `${uuidv4()}`,
             empId: emp.employeeCode,
@@ -550,6 +552,19 @@ const LetterTable = (props: any) => {
                     </Typography>
                   </Box>
                 </TableCell>
+                <TableCell onClick={() => sortChange('refId')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('effectiveFrom')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
+                </TableCell>
                 <TableCell align="right">
                   <Box className='cell-wrap'><span className='txt-wrap'>{t('action')}</span></Box>
                 </TableCell>
@@ -614,6 +629,11 @@ const LetterTable = (props: any) => {
                           {employee.revisedCTC ? t('bonusCTC') + `: ` + employee.revisedCTC : ''}
                         </Box>
                       </Box>
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box className='cell-wrap'>
+                      {employee.effectiveFrom ? employee.effectiveFrom : 'NA'}
                     </Box>
                   </TableCell>
                   <TableCell align="right"><Box className='cell-wrap'>{employee.action}</Box></TableCell>

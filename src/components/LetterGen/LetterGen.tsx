@@ -27,6 +27,7 @@ const LetterGen: React.FC = (props: any) => {
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
 	const maxDateValue = new Date();
+	maxDateValue.setFullYear(maxDateValue.getFullYear() + 5);
 
 	interface Template {
 		id: string;
@@ -58,6 +59,7 @@ const LetterGen: React.FC = (props: any) => {
 		range && setIsDateRangeChanged(true);
 		range && setSelectedFilterDateRange(range);
 		range && setSelectedEndDate(range);
+		applyFilters();
 	};
 	const resetCalendarDate = () => {
 		setIsDateRangeChanged(false);
@@ -294,11 +296,6 @@ const LetterGen: React.FC = (props: any) => {
 								</List>
 							</Box>
 						</Box>
-
-
-
-
-
 						<Box>
 							<OKRButton
 								className={`list-filter-btn ${openFilter ? 'active' : ''}`}
@@ -417,6 +414,7 @@ const LetterGen: React.FC = (props: any) => {
 							shouldUpdateData={shouldUpdateData}
 							onUpdated={() => setShouldUpdateData(false)}
 							filterTrigger={filterTrigger}
+							selectedDateRange={selectedEndDate}
 						/>
 					) : (
 						<Box>No match found</Box>
