@@ -39,7 +39,7 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 							<List component='div' disablePadding>
 								<ListItem
 									component='div'
-									className={`sorting-due-on`}
+									className={`sorting-due-on ${filterDetails?.sortingText === 'progress' ? 'active' : ''}`}
 									onClick={(e) => {
 										handleClickAway();
 										handleSortingFilterClick(
@@ -51,16 +51,22 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 								>
 									<ListItemText primary={t('Progress')} />
 									<ListItemIcon>
-										{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
-											<SortingUpArrow />
+										{filterDetails?.sortingText === '' || filterDetails?.sortingText === 'progress' ? (
+											<>
+												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
+													<SortingUpArrow />
+												) : (
+													<SortingDownArrow />
+												)}
+											</>
 										) : (
-											<SortingDownArrow />
+											<SortingUpArrow />
 										)}
 									</ListItemIcon>
 								</ListItem>
 								<ListItem
 									component='div'
-									className={`sorting-created-on`}
+									className={`sorting-created-on ${filterDetails?.sortingText === 'lastProgressDate' ? 'active' : ''}`}
 									onClick={(e) => {
 										handleClickAway();
 										handleSortingFilterClick(
@@ -72,37 +78,51 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 								>
 									<ListItemText primary={t('lastProgressDate')} />
 									<ListItemIcon>
-										{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
-											<SortingUpArrow />
+										{filterDetails?.sortingText === '' || filterDetails?.sortingText === 'lastProgressDate' ? (
+											<>
+												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
+													<SortingUpArrow />
+												) : (
+													<SortingDownArrow />
+												)}
+											</>
 										) : (
-											<SortingDownArrow />
+											<SortingUpArrow />
 										)}
 									</ListItemIcon>
 								</ListItem>
 								<ListItem
 									component='div'
-									className={`sorting-created-on`}
+									className={`sorting-created-on ${filterDetails?.sortingText === 'lastProgressDate2' ? 'active' : ''}`}
 									onClick={(e) => {
 										handleClickAway();
 										handleSortingFilterClick(
 											'lastProgressDate2',
 											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc',
-											3
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 3 : 4,
 										);
 									}}
 								>
 									<ListItemText primary={t('aToZLevel')} />
 									<ListItemIcon>
-										{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
-											<SortingUpArrow />
+										{filterDetails?.sortingText === '' || filterDetails?.sortingText === 'lastProgressDate2' ? (
+											<>
+												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
+													<SortingUpArrow />
+												) : (
+													<SortingDownArrow />
+												)}
+											</>
 										) : (
-											<SortingDownArrow />
+											<SortingUpArrow />
 										)}
 									</ListItemIcon>
 								</ListItem>
-								<ListItem
+								{/*<ListItem
 									component='div'
-									className={`sorting-created-on`}
+									className={`sorting-created-on ${
+										filterDetails?.sortingText === 'lastProgressDate2' ? 'active' : ''
+									}`}
 									onClick={(e) => {
 										handleClickAway();
 										handleSortingFilterClick(
@@ -114,13 +134,13 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 								>
 									<ListItemText primary={t('zToALevel')} />
 									<ListItemIcon>
-										{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
+										{filterDetails?.sortingText === 'lastProgressDate2' && (filterDetails?.order === 'asc' || filterDetails?.order === '') ? (
 											<SortingUpArrow />
 										) : (
 											<SortingDownArrow />
 										)}
 									</ListItemIcon>
-								</ListItem>
+								</ListItem>*/}
 							</List>
 						</Box>
 					</Box>

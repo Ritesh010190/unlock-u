@@ -97,7 +97,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 	const handleRadioButtonChange = (e: any) => {
 		const { target } = e;
 		setRadioButtonDefaultValue(target.value);
-		setFormData({ ...formData, type: parseInt(target.value) });
+		setFormData({ ...formData, type: parseInt(target.value), status:{}, userData:{} });
 		setAllEmployeeChecked(target.checked && target.value === '1' ? false : true);
 	};
 	const onSelectUser = (data: any) => {
