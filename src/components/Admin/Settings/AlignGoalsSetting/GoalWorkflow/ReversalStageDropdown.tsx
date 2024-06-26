@@ -59,7 +59,7 @@ export const ReversalStageDropdown: React.FC<any> = (props: any) => {
 						: t('Select Status')
 				}/>
 			{errorMessage && errorMessage !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorMessage}</p> : <></>}
-			{statusValue?.status === 0 ? (
+			{type !== 1 && statusValue?.status === 0 ? (
 				<p className='MuiFormHelperText-root Mui-error'>{'This is the first stage, no reversal possible'}</p>
 			) : (
 				<></>
