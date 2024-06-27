@@ -14,7 +14,7 @@ import RequestPersonalFeedbackDirect from '../RequestPersonalFeedbackDirect';
 import AlertDialog from '../../Common/Dialog';
 import GivePersonalFeedbackDirect from '../GivePersonalFeedbackDirect';
 import { FeedbackDrawer } from '../FeedbackDrawer';
-import { getAllFeedbackCount } from '../../../action/personalFeedback';
+import { getAllFeedbackCount } from '../../../action/UserPerformance';
 import { PendingPersonalFeedBackDirect } from '../PendingPersonalFeedBackDirect';
 import '../../../styles/pages/engagement/feedback.scss';
 
