@@ -49,6 +49,11 @@ export const giveDetailsPersonalFeedback = (data) => {
 		return giveDetailsPersonalFeedbackAPI(data);
 	};
 };
+export const getAllFeedbackCount = (data) => {
+	return () => {
+		return getAllFeedbackCountAPI(data);
+	};
+};
 
 export const pendingPersonalFeedback = (data) => {
 	return () => {

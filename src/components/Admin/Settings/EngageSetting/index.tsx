@@ -49,9 +49,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 	const [selectedMeetingNotesTakenByOption, setSelectedMeetingNotesTakenByOption] = useState<any>([
 		{ ...meetingsNotesTakenBy[0] },
 	]);
-	const [selectedWhomTakenByOption, setSelectedWhomTakenByOption] = useState<any>([
-		{ ...whoCanInitiate[0] },
-	]);
+	const [selectedWhomTakenByOption, setSelectedWhomTakenByOption] = useState<any>([{ ...whoCanInitiate[0] }]);
 	const [selectedMeetingInitiateTakenByOption, setSelectedMeetingInitiateTakenByOption] = useState<any>([
 		{ ...meetingIntiated[0] },
 	]);
@@ -202,8 +200,8 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 			meetingNotesTakenBy: selectedMeetingNotesTakenByOption.length > 0 ? selectedMeetingNotesTakenByOption[0]?.id : 1,
 			whomMeetingCanBeInitiated: selectedWhomTakenByOption.length > 0 ? selectedWhomTakenByOption[0]?.id : 1,
 
-			initiateMeetingPermission: selectedMeetingNotesTakenByOption.length > 0 ? selectedMeetingNotesTakenByOption[0]?.id : 1,
-
+			initiateMeetingPermission:
+				selectedMeetingNotesTakenByOption.length > 0 ? selectedMeetingNotesTakenByOption[0]?.id : 1,
 		};
 
 		const response: any = await dispatch(saveFeedbackOneToOneSetting(orgData));
@@ -412,6 +410,12 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 											/>
 										</Box>
 									</Box>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='so-setting-card-row'>
+							<Box className='so-setting-card-col engage-setting-card-col-3'>
+								<Box className='settings-fields'>
 									<Box className='settings-fields-col'>
 										<FormLabel>{t('whoCanInitiate')}</FormLabel>
 										<MultiSelect
