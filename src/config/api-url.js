@@ -646,5 +646,6 @@ export const SEARCH_ONGOING_EMPLOYEE = `${UserManagement}/PerformanceGoalWorkflo
 export const GOAL_CONVERSATION_ALERT = `${UserManagement}/PerformanceGoalSet/RedDotMenu`;
 export const DEFAULT_CC_USER = `${UserManagement}/User/DefaultReviewers`;
 export const FEEDBACK_AVAILABLE_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/IsInitiateMeetingPermissionAvailable`;
+export const FEEDBACK_SEARCH_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneEmployeeSearch`;
 
 

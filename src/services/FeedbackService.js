@@ -20,7 +20,8 @@ import {
 	PENDING_PERSONAL_FEEDBACK,
 	ALL_FEEDBACK_COUNT,
 	DEFAULT_CC_USER,
-	FEEDBACK_AVAILABLE_FOR_ONETOONE
+	FEEDBACK_AVAILABLE_FOR_ONETOONE,
+	FEEDBACK_SEARCH_FOR_ONETOONE,
 } from '../config/api-url';
 
 export const fetchFeedbackAPI = (data) => getRequest(`${FETCH_FEEDBACK}/${data}`, data);
@@ -52,4 +53,5 @@ export const pendingPersonalFeedbackAPI = (data) => postRequest(`${PENDING_PERSO
 export const getAllFeedbackCountAPI = (data) => postRequest(`${ALL_FEEDBACK_COUNT}`, data);
 export const searchDefaultCc = (data) => getRequest(`${DEFAULT_CC_USER}?${data}`, data);
 export const getPermissionForFeedback = (data) => getRequest(`${FEEDBACK_AVAILABLE_FOR_ONETOONE}`, data);
+export const getSearchForFeedbackOneToOneApi = (data) => getRequest(`${FEEDBACK_SEARCH_FOR_ONETOONE}?${data}`, data);
 /** Personal Feedback API End Here */

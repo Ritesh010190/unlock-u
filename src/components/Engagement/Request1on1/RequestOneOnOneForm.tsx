@@ -29,6 +29,7 @@ import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { AddLinkIcon } from '../../../config/svg/CommonSvg';
 import { NatureMeetingOptions } from '../../../config/constant';
+import { getSearchForFeedbackOneToOne } from '../../../action/personalFeedback';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const {
@@ -187,7 +188,8 @@ export const RequestOneOnOneForm = (props: any) => {
 				type: '',
 			});
 			// const resp: any = await dispatch(searchEmployee(value, 1, 6));
-			const resp: any = await dispatch(globalSearchAPIWithTeam(value, 1, 999999, 1));
+			let queryString = `finder=${value}&pageIndex=${1}&pageSize=${10}`;
+			const resp: any = await dispatch(getSearchForFeedbackOneToOne(queryString));
 			let list = resp.data.entityList;
 			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (list && list.length > 0) {
