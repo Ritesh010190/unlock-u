@@ -251,7 +251,7 @@
 	@include flex-direction(column);
 	@include justify-content(space-between);
 	border: 1.4px solid $color-border-tile;
-	cursor:pointer;
+	cursor: pointer;
 	.people-progress-card-top {
 		@include flex;
 		@include justify-content(space-between);
@@ -310,8 +310,8 @@
 						color: $color-threshold;
 						font-weight: $font-weight-black;
 						sup {
-							font-size: 10px;
-							line-height: 10px;
+							font-size: $font-size-subtitle2;
+							line-height: $font-size-subtitle2;
 							vertical-align: middle;
 							display: inline-block;
 							margin-top: -6px;
@@ -422,6 +422,10 @@
 			}
 		}
 	}
+	&:hover {
+		border: 1.4px solid $color-primary1;
+		@include box-shadow(2px 0px 10px 0px rgba($color-primary2, 0.12));
+	}
 }
 .main-drawer-panel {
 	&.other-teams-drawer-panel {
@@ -499,6 +503,18 @@
 			@include flex;
 			@include align-items(center);
 			li {
+				&.users-progress-col3 {
+					h6 {
+						sup {
+							font-size: $font-size-subtitle2;
+							line-height: $font-size-subtitle2;
+							vertical-align: middle;
+							display: inline-block;
+							margin-top: -6px;
+							margin-left: 1px;
+						}
+					}
+				}
 			}
 		}
 		.users-list-row {
