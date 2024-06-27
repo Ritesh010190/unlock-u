@@ -141,52 +141,52 @@ export const FeedbackBlock = (props: any) => {
 																<></>
 															)} */}
 
-															{item.timeFrameChangedCount > 0 && 
-																	<Tooltip
-																		classes={{ popper: 'timeframe-tooltip' }}
-																		title={
-																			<>
-																				{t('timeFrameChangedOn')}
-																				<List>
-																					{item?.feedbackTimeframeResponse.map((extendedDate: any) => (
-																						<>
-																							<ListItem>
-																								<span>
-																									{extendedDate?.extendTimeframeChangeDate
-																										? getDateMonthTime(extendedDate?.extendTimeframeChangeDate)
-																										: ''}
-																								</span>
-																								<span>
-																									{extendedDate?.extendTimeframeStartDate &&
-																									extendedDate?.extendTimeframeEndDate ? (
-																										`${getMonthDateYearTime(
-																											extendedDate?.extendTimeframeStartDate
-																										)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
-																									) : (
-																										<></>
-																									)}
-																								</span>
-																								<span>{extendedDate?.feedbackReasonName}</span>
-																							</ListItem>
-																						</>
-																					))}
-																				</List>
-																			</>
+															{item.timeFrameChangedCount > 0 && (
+																<Tooltip
+																	classes={{ popper: 'timeframe-tooltip' }}
+																	title={
+																		<>
+																			{t('timeFrameChangedOn')}
+																			<List>
+																				{item?.feedbackTimeframeResponse.map((extendedDate: any) => (
+																					<>
+																						<ListItem>
+																							<span>
+																								{extendedDate?.extendTimeframeChangeDate
+																									? getDateMonthTime(extendedDate?.extendTimeframeChangeDate)
+																									: ''}
+																							</span>
+																							<span>
+																								{extendedDate?.extendTimeframeStartDate &&
+																								extendedDate?.extendTimeframeEndDate ? (
+																									`${getMonthDateYearTime(
+																										extendedDate?.extendTimeframeStartDate
+																									)} - ${getMonthDateYearTime(extendedDate?.extendTimeframeEndDate)}`
+																								) : (
+																									<></>
+																								)}
+																							</span>
+																							<span>{extendedDate?.feedbackReasonName}</span>
+																						</ListItem>
+																					</>
+																				))}
+																			</List>
+																		</>
+																	}
+																	arrow
+																>
+																	<Chip
+																		className='grey-chip'
+																		label={
+																			item.timeFrameChangedCount === 1
+																				? t('timeframeChanged')
+																				: item.timeFrameChangedCount > 1
+																				? t('Changed: ') + getMonthDateYearTime(item.extendTimeframeEndDate)
+																				: ''
 																		}
-																		arrow
-																	>
-																		<Chip
-																			className='grey-chip'
-																			label={
-																				item.timeFrameChangedCount === 1
-																					? t('timeframeChanged')
-																					: item.timeFrameChangedCount > 1
-																					? t('Changed: ') + getMonthDateYearTime(item.extendTimeframeEndDate)
-																					: ''
-																			}
-																		/>
-																	</Tooltip>
-																}
+																	/>
+																</Tooltip>
+															)}
 														</Box>
 													) : item?.createdOn ? (
 														<Box className='feedback-date-range'>

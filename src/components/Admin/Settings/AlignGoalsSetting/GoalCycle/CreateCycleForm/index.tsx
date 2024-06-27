@@ -127,13 +127,13 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 						const { entity } = response.data;
 						if (entity) {
 							setSelectedUsersOptions(entity.assignedUsers || []);
-							setSelectedTimeframeStartDateRange(entity.startDate ? new Date(entity.startDate) : null);
-							setSelectedTimeframeEndDateRange(entity.endDate ? new Date(entity.endDate) : null);
+							setSelectedTimeframeStartDateRange(entity.startDate ? moment(new Date(entity.startDate)) : null);
+							setSelectedTimeframeEndDateRange(entity.endDate ? moment(new Date(entity.endDate)) : null);
 							setSelectedDurationStartDateRange(
-								entity.settingDurationStartDate ? new Date(entity.settingDurationStartDate) : null
+								entity.settingDurationStartDate ? moment(new Date(entity.settingDurationStartDate)) : null
 							);
 							setSelectedDurationEndDateRange(
-								entity.settingDurationEndDate ? new Date(entity.settingDurationEndDate) : null
+								entity.settingDurationEndDate ? moment(new Date(entity.settingDurationEndDate)) : null
 							);
 							setGoalCycleData({
 								...goalCycleData,

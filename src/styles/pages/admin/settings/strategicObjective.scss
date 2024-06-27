@@ -357,13 +357,13 @@
 }
 .engage-setting-card {
 	.so-setting-head {
-		padding-bottom: 30px;
+		padding-bottom: 20px;
 	}
 	.cadencs-notes-txt {
 		padding-top: 5px;
 	}
 	.engage-setting-switch {
-		padding: 15px 15px 30px;
+		padding: 15px 15px 20px;
 		.MuiFormControlLabel-label {
 			margin-left: 10px;
 		}
@@ -384,6 +384,27 @@
 	&.meeting-setting-card {
 		margin-top: 30px;
 	}
+	.engage-send-email-panel {
+		margin-bottom: 20px;
+		.full-rectangular-card {
+			padding: 0;
+			border: none;
+			.pd-card-header {
+				margin-bottom: 20px;
+			}
+			.pd-setting-card-actions {
+				margin-top: 20px;
+				@include flex;
+				@include justify-content(space-between);
+			}
+			.btn-link {
+				margin-right: 0px;
+				height: auto;
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+			}
+		}
+	}
 }
 .align-setting-card,
 .engage-setting-card {
@@ -393,7 +414,7 @@
 			.settings-fields {
 				@include flex;
 				@include justify-content(space-between);
-				margin-bottom: 30px;
+				margin-bottom: 20px;
 				.settings-fields-col {
 					width: calc(50% - 10px);
 					max-width: calc(50% - 10px);

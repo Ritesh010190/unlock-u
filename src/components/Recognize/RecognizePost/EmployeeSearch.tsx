@@ -8,7 +8,7 @@ import { useDispatch } from 'react-redux';
 import { recognitionSearchWithTeam } from '../../../action/search';
 
 export const EmployeeSearch = (props: any) => {
-	const { formErrors, onInputFocus } = props;
+	const { formErrors, onInputFocus, customSearch = false, searchCustomEmployee } = props;
 	const { t } = useTranslation();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const dispatch = useDispatch();
@@ -92,7 +92,7 @@ export const EmployeeSearch = (props: any) => {
 				}
 				onInputFocus={onInputFocus}
 				disabled={props.disabled}
-				performSearch={getTeamData}
+				performSearch={customSearch ? searchCustomEmployee : getTeamData}
 				hideLoggedIn={true}
 				loggedInUserIds={[userDetail.employeeId]}
 			/>

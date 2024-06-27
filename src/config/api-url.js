@@ -151,6 +151,8 @@ export const RECENT_CONTRIBUTION_LIST = `${OkrManagement}/Dashboard/RecentContri
 export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard`;
 export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
 export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
+export const DR_VIEW = `${OkrManagement}/Dashboard/TeamAndDrEmployee`;
+export const DR_TEAM_VIEW = `${OkrManagement}/Dashboard/EmployeeTeam`;
 
 /** Import api */
 export const OKR_IMPORT = `${OkrManagement}/Import`;
@@ -634,3 +636,10 @@ export const PERFORMANCE_GOAL_RESPONSE_LIST = `${UserManagement}/PerformanceGoal
 // Performance Team details API endpoints
 export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;
 export const GET_GOALS_CYCLE_RECORD_LIST = `${UserManagement}/PerformanceGoalCycle/PerformanceCycleList`;
+
+export const SAVE_PERFORMANCE_WORKFLOW = `${UserManagement}/PerformanceGoalWorkflow`;
+export const SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE = `${UserManagement}/PerformanceGoalWorkflow/WorkflowCurrentStage`;
+export const SEARCH_ONGOING_EMPLOYEE = `${UserManagement}/PerformanceGoalWorkflow/SearchEmployeeOngoing`;
+
+
+export const GOAL_CONVERSATION_ALERT = `${UserManagement}/PerformanceGoalSet/RedDotMenu`;
