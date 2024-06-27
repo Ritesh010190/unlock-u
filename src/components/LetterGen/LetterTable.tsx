@@ -11,7 +11,7 @@ import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormC
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
 import { DownloadIcon, SortingIcon, TickIcon, InviteUserIcon, ModalCloseIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon, LetterIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, PreviewIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
@@ -357,7 +357,7 @@ const LetterTable = (props: any) => {
             ...additionalInfo,
             action: (
               <Box className="cell-wrap">
-                <OKRButton className="icon-btn" icon={<LetterIcon />} title={t('preview')} handleClick={handleOpenModal} />
+                <OKRButton className="icon-btn" icon={<PreviewIcon />} title={t('preview')} handleClick={handleOpenModal} />
                 {/* <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} /> */}
                 {/* <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} /> */}
                 <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={() => handleSendLetterEmail(emp.letterInformationId, emp.templateId, emp.columnDataMappingId, emp.employeeId)} />
@@ -448,7 +448,7 @@ const LetterTable = (props: any) => {
                     </Typography>
                   </Box>
                 </TableCell>
-                {/* <TableCell onClick={() => sortChange('id')}>
+                <TableCell onClick={() => sortChange('id')}>
                   <Box className='cell-wrap'>
                     <Typography
                       variant='body2'
@@ -456,11 +456,11 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('empId')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('empIdLabel')}/ {t('emailIdLabel')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
-                </TableCell> */}
+                </TableCell>
                 <TableCell onClick={() => sortChange('UpdatedDate')}>
                   <Box className='cell-wrap'>
                     <Typography
@@ -469,7 +469,7 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('UpdatedDate')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('updatedLabel')} / {t('refId')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
@@ -482,7 +482,7 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('typeOfLetter')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('competences')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
@@ -495,59 +495,7 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('refId')}</span> <SortingIcon />
-                      </span>
-                    </Typography>
-                  </Box>
-                </TableCell>
-                {/* <TableCell onClick={() => sortChange('refId')}>
-                  <Box className='cell-wrap'>
-                    <Typography
-                      variant='body2'
-                      id={'sort-name'}
-                      className='sort-title'
-                    >
-                      <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('revisedSalary')}</span> <SortingIcon />
-                      </span>
-                    </Typography>
-                  </Box>
-                </TableCell>
-                <TableCell onClick={() => sortChange('refId')}>
-                  <Box className='cell-wrap'>
-                    <Typography
-                      variant='body2'
-                      id={'sort-name'}
-                      className='sort-title'
-                    >
-                      <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('revisedPromotion')}</span> <SortingIcon />
-                      </span>
-                    </Typography>
-                  </Box>
-                </TableCell>
-                <TableCell onClick={() => sortChange('refId')}>
-                  <Box className='cell-wrap'>
-                    <Typography
-                      variant='body2'
-                      id={'sort-name'}
-                      className='sort-title'
-                    >
-                      <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('bonusCTC')}</span> <SortingIcon />
-                      </span>
-                    </Typography>
-                  </Box>
-                </TableCell> */}
-                <TableCell onClick={() => sortChange('refId')}>
-                  <Box className='cell-wrap'>
-                    <Typography
-                      variant='body2'
-                      id={'sort-name'}
-                      className='sort-title'
-                    >
-                      <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('detail')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('detailLabel')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
@@ -565,14 +513,11 @@ const LetterTable = (props: any) => {
                     </Typography>
                   </Box>
                 </TableCell>
-                <TableCell align="right">
-                  <Box className='cell-wrap'><span className='txt-wrap'>{t('action')}</span></Box>
-                </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {displayedEmployees.map((employee, index) => (
-                <TableRow key={employee.id} className='team-assessment-row'>
+                <TableRow key={employee.id} className='team-assessment-row letter-gen-row'>
                   <TableCell>
                     <Box className='cell-wrap'>
                       <FormControlLabel value='end' control={
@@ -591,42 +536,51 @@ const LetterTable = (props: any) => {
                         labelPlacement='end'
                       />
                       <Box className='user-info'>
-                        <Box className='user-img'>
-                          <Avatar />
-                        </Box>
-                        <Box className='user-info-details'>
+                        <Box className='user-info-inner'>
+                          <Box className='user-img'>
+                            <Avatar />
+                          </Box>
 
-                          <Tooltip title={employee.name} arrow>
-                            <>
-                              <Typography variant='h4' className='font-weight-normal'>
-                                {(employee.name)}
-                              </Typography>
-                              <Typography variant='subtitle2' className='email-text-wrap'>{employee.emailId}</Typography>
-                              <Typography className='subtitle3'>{employee.empId}</Typography>
-                            </>
-                          </Tooltip>
+                          <Box className='user-info-details'>
+                            <Typography className='font-weight-normal'>
+                              {(employee.name)}
+                            </Typography>
+                          </Box>
+                        </Box>
+                        <Box className='letter-action'>
+                          {employee.action}
                         </Box>
                       </Box>
                     </Box>
                   </TableCell>
-                  {/* <TableCell><Box className='cell-wrap'>{employee.empId}</Box></TableCell> */}
-                  <TableCell><Box className='cell-wrap'>{employee.UpdatedDate}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
-                  {/* <TableCell><Box className='cell-wrap'>{employee.annualBasicSalary ? employee.annualBasicSalary : 'NA'}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.revisedDesignation ? employee.revisedDesignation : 'NA'}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.revisedCTC ? employee.revisedCTC : 'NA'}</Box></TableCell> */}
                   <TableCell>
-                    <Box className='cell-wrap width-detail'>
+                    <Box className='cell-wrap letter-cell'>
+                      <Typography>{employee.empId}</Typography>
+                      <Tooltip title={employee.emailId}><Typography className='email-cell'>{employee.emailId}</Typography></Tooltip>
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box className='cell-wrap letter-cell'>
+                      <Typography>{employee.UpdatedDate}</Typography>
+                      <Typography>{employee.refId}</Typography>
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box className='cell-wrap'>
+                      <Typography className='letter-tag'>{employee.typeOfLetter}</Typography>
+                     </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box className='cell-wrap'>
                       <Box className='salary-info-detail'>
                         <Box>
-                          {employee.annualBasicSalary ? t('revisedSalary') + `: ` + employee.annualBasicSalary : ''}
+                          {employee.annualBasicSalary ?  employee.annualBasicSalary : ''}
                         </Box>
                         <Box>
-                          {employee.revisedDesignation ? t('promotedDesignation') + `: ` + employee.revisedDesignation : ''}
+                          {employee.revisedDesignation ?  employee.revisedDesignation : ''}
                         </Box>
                         <Box>
-                          {employee.revisedCTC ? t('bonusCTC') + `: ` + employee.revisedCTC : ''}
+                          {employee.revisedCTC ?  employee.revisedCTC : ''}
                         </Box>
                       </Box>
                     </Box>
@@ -636,7 +590,6 @@ const LetterTable = (props: any) => {
                       {employee.effectiveFrom ? employee.effectiveFrom : 'NA'}
                     </Box>
                   </TableCell>
-                  <TableCell align="right"><Box className='cell-wrap'>{employee.action}</Box></TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -2153,5 +2153,10 @@
 	"bonusCTC": "Bonus CTC",
 	"detail": "Letter Details",
 	"action":"Action",
-	"effectiveFrom":"Effective From"
+	"effectiveFrom":"Effective From",
+	"detailLabel": "Promotion / Salary / Bonus",
+	"competences": "Competences",
+	"empIdLabel": "Emp Id",
+	"emailIdLabel": "Email",
+	"updatedLabel": "Updated"
 }

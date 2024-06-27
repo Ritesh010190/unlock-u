@@ -214,24 +214,7 @@ const LetterGen: React.FC = (props: any) => {
 							rowsPerPage={rowsPerPage}
 							onRowsPerPageChange={handleChangeRowsPerPage}
 						/> */}
-						<Box className='user-search'>
-							<TextField
-								className='search-text-field'
-								id='user-src-field'
-								placeholder='Search'
-								value={searchTerm}
-								onChange={handleSearchChange}
-								fullWidth
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											<SearchIcon />
-										</InputAdornment>
-									),
-								}}
-							/>
-						</Box>
-
+						
 
 						<Box className='lg-area-cal'>
 							<Box className='range-selector-calender'>
@@ -270,8 +253,6 @@ const LetterGen: React.FC = (props: any) => {
 								)}
 							</Box>
 						</Box>
-
-
 
 						<Box className='goal-okr-filter alignment-map-filter lg-okr-filter' style={{ 'display': 'none' }}>
 							<Box className={`filter-chip `}>
@@ -352,6 +333,24 @@ const LetterGen: React.FC = (props: any) => {
 								</Paper>
 							</Popper>
 
+						</Box>
+
+						<Box className='user-search'>
+							<TextField
+								className='search-text-field'
+								id='user-src-field'
+								placeholder='Search'
+								value={searchTerm}
+								onChange={handleSearchChange}
+								fullWidth
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											<SearchIcon />
+										</InputAdornment>
+									),
+								}}
+							/>
 						</Box>
 
 						<LetterColumn />
