@@ -178,9 +178,7 @@ export const PeopleProgressLists = (props: any) => {
 							<ListItem className='users-progress-col3'>
 								<Typography
 									onClick={(e) => sortList(e, 'score', sorting.order === 'asc' ? 'desc' : 'asc')}
-									className={`sort-title ${
-										sorting.sortingText === 'score' && sorting.order === 'asc' ? 'desc' : ''
-									}`}
+									className={`sort-title ${sorting.sortingText === 'score' && sorting.order === 'asc' ? 'desc' : ''}`}
 									variant='body2'
 								>
 									<span className={`sortable-label `}>
@@ -221,7 +219,10 @@ export const PeopleProgressLists = (props: any) => {
 											<Typography variant='body1'>{item.employeeCount}</Typography>
 										</ListItem>
 										<ListItem className='users-progress-col3'>
-											<Typography variant='subtitle1'>{item.score}</Typography>
+											<Typography variant='subtitle1'>
+												{item.score}
+												<sup>%</sup>
+											</Typography>
 										</ListItem>
 									</List>
 								</Box>
