@@ -45,7 +45,7 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 										handleSortingFilterClick(
 											'progress',
 											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc',
-											1
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 1 : 2,
 										);
 									}}
 								>
@@ -72,7 +72,7 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 										handleSortingFilterClick(
 											'lastProgressDate',
 											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc',
-											2
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 3 : 4,
 										);
 									}}
 								>
@@ -99,7 +99,7 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 										handleSortingFilterClick(
 											'lastProgressDate2',
 											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc',
-											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 3 : 4,
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 5 : 6,
 										);
 									}}
 								>
