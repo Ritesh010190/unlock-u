@@ -123,7 +123,9 @@ import {
 	UPDATEDFEEDBACKREPORTS,
 	SAVE_GOAL_COMMENT,
 	LIKE_CONVERSATION_GOAL,
-	GET_CONVERSATION_GOAL
+	GET_CONVERSATION_GOAL,
+	DR_VIEW,
+	DR_TEAM_VIEW
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -212,6 +214,8 @@ export const getNoteByIdAPI = (data) => getRequest(`${GET_NOTEBY_ID}?${data}`, d
 export const getConversationByIdAPI = (data) => getRequest(`${GET_CONVERSATION_BY_ID}?${data}`, data);
 
 export const myTeamGoalAPI = (data) => getRequest(`${TEAM_VIEW_LIST}?${data}`, data);
+export const myDrAPI = (data) => postRequest(`${DR_VIEW}`, data);
+export const otherTeamDrAPI = (data) => postRequest(`${DR_TEAM_VIEW}`, data);
 
 //Checkin
 export const checkInStatus = (data) => getRequest(`${CHECKINSTATUS}`, data);

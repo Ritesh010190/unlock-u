@@ -88,7 +88,9 @@ import {
 	checkinAlreadyAdded,
 	downloadFileApi,
 	fetchUpdatedFeedbackReportAPI,
-	fetchPipReportAPI
+	fetchPipReportAPI,
+	myDrAPI,
+	otherTeamDrAPI
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -914,6 +916,17 @@ export const getConversationById = (conversationId) => {
 export const getMyTeamGoalDetails = (data) => {
 	return () => {
 		return myTeamGoalAPI(data);
+	};
+};
+export const getDrApiDetails = (data) => {
+	return () => {
+		return myDrAPI(data);
+	};
+};
+
+export const getOtherTeamDetails = (data) => {
+	return () => {
+		return otherTeamDrAPI(data);
 	};
 };
 

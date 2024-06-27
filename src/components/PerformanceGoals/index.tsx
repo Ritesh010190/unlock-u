@@ -1,5 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Chip, Collapse, Link, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Badge,
+	Box,
+	Chip,
+	Collapse,
+	Link,
+	List,
+	ListItem,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { AttachmentIcon, CalendarIcon, KpiIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
@@ -528,7 +540,17 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																/>
 																<OKRButton
 																	className={`conversation-btn`}
-																	icon={<ConversationIcon />}
+																	wrapClassName={'conversation-btn-wrap'}
+																	icon={
+																		<Badge
+																			variant='dot'
+																			className='dot-bubble'
+																			overlap='circular'
+																			invisible={!item.conversationRedDotAlert ? true : false}
+																		>
+																			<ConversationIcon />
+																		</Badge>
+																	}
 																	title={t('conversationLabel')}
 																	handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
 																/>
@@ -744,12 +766,20 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																</Box>
 															) : goalList?.questionType === 4 ? (
 																<Box className='user-goal-num-date-saved'>
-																	<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																	{goalList.descriptionDate ? (
+																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																	) : (
+																		<></>
+																	)}
 																</Box>
-															) : goalList?.description && goalList?.questionType === 5 ? (
+															) : goalList?.questionType === 5 ? (
 																<Box className='user-goal-num-date-saved'>
 																	<Typography>{goalList?.description}</Typography>
-																	<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																	{goalList.descriptionDate ? (
+																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																	) : (
+																		<></>
+																	)}
 																</Box>
 															) : (
 																<></>

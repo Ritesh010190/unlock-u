@@ -80,6 +80,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		activeOnboardingPanel,
 		getPermissionResult,
 		apiCallComplete,
+		isLocked,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -880,7 +881,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}}
 				hideDefaultButton={false}
 				//isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
-				isSaveButtonDisabled={apiCallComplete}
+				isSaveButtonDisabled={apiCallComplete || isLocked}
 				loader={loader}
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
@@ -929,7 +930,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									InputProps={{
 										'aria-label': t('keyResult'),
 										disableUnderline: true,
-										disabled: keyAttribute.isDefaultGoalKey,
+										disabled: keyAttribute.isDefaultGoalKey || isLocked,
 									}}
 									inputRef={inputRefKrTitle}
 									//onBlur={callOutOwnerType}
@@ -939,19 +940,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{keyAttribute.weightId && (
 								<Box
 									className={`drawer-input-field drawer-date-field helperText-bottom ${
-										keyAttribute.isDefaultGoalKey ? 'disabled-weight' : ''
+										keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-weight' : ''
 									}`}
 								>
 									<KrWeight
 										{...props}
 										handleWeightChange={handleWeightChange}
-										viewOnly={goalDetail?.kr?.importedId > 0 || keyAttribute.isDefaultGoalKey}
+										viewOnly={goalDetail?.kr?.importedId > 0 || keyAttribute.isDefaultGoalKey || isLocked}
 									/>
 								</Box>
 							)}
 							<Box
 								className={`drawer-input-field drawer-date-field helperText-bottom ${
-									keyAttribute.isDefaultGoalKey ? 'disabled-virtual' : ''
+									keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''
 								}`}
 							>
 								<FormLabel id='kr-set-timeframe' component='legend'>
@@ -1001,7 +1002,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									setSelectedDateRange={setSelectedDateRange}
 									selectedCycleDetails={okrCycleDetail}
 									showBottomText={true}
-									isDatePickerDisable={keyAttribute.isDefaultGoalKey}
+									isDatePickerDisable={keyAttribute.isDefaultGoalKey || isLocked}
 								/>
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
@@ -1012,9 +1013,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										handleOpenWeeklyTrend(event, keyAttribute, props?.type || 2, keyAttribute.confidenceId, goalDetail)
 									}
 									handleConfidenceClick={(confidenceValue: number) => {
-										updateKeyAttrDetail('confidenceId', confidenceValue);
+										if (!isLocked) {
+											updateKeyAttrDetail('confidenceId', confidenceValue);
+										}
 									}}
 									confidenceValue={keyAttribute.confidenceId}
+									isLocked={isLocked}
 									showWeekelyTrend={
 										goalDetail.actionType === 'editKR' &&
 										goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
@@ -1024,7 +1028,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							</Box>
 							<Box
 								className={`drawer-input-field  kr-measure-unit choose-metric-field ${
-									keyAttribute.isDefaultGoalKey ? 'disabled-virtual' : ''
+									keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''
 								}`}
 							>
 								<FormLabel id='metric-label' className='label-des' component='legend' ref={porgressMeasureRef}>
@@ -1062,7 +1066,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												disabled={
 													// goalDetail?.actionType === 'editKR' &&
 													// goalDetail?.okr?.owner !== loggedInUserDetail.employeeId &&
-													goalDetail?.kr?.importedId > 0 || keyAttribute.isDefaultGoalKey
+													goalDetail?.kr?.importedId > 0 || keyAttribute.isDefaultGoalKey || isLocked
 												}
 												// disabled={
 												// 	goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
@@ -1139,7 +1143,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													(keyAttribute?.importedId > Enums.ZERO &&
 														keyAttribute?.goalKeyId &&
 														keyAttribute?.isGroupTarget) ||
-													keyAttribute.isDefaultGoalKey
+													keyAttribute.isDefaultGoalKey || isLocked
 														? true
 														: false
 												}
@@ -1226,7 +1230,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													(keyAttribute?.importedId > Enums.ZERO &&
 														keyAttribute?.goalKeyId &&
 														keyAttribute?.isGroupTarget) ||
-													keyAttribute.isDefaultGoalKey
+													keyAttribute.isDefaultGoalKey || isLocked
 														? true
 														: false
 												}
@@ -1311,7 +1315,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
 									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
-										<Box className={`drawer-input-field ${keyAttribute.isDefaultGoalKey ? 'disabled-virtual' : ''}`}>
+										<Box className={`drawer-input-field ${keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''}`}>
 											<Box className='kr-assign-contributor assignee-data'>
 												<Box className='assign-contributor-label'>
 													<Box display='flex' alignItems='center'>
@@ -1320,7 +1324,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																className={`add-btn2 no-pointer grey-out-section`}
 																icon={<AddIconSvg />}
 																color='primary'
-																disabled={keyAttribute.isDefaultGoalKey}
+																disabled={keyAttribute.isDefaultGoalKey || isLocked}
 																id={'add-contributor-btn'}
 															/>
 															<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
@@ -1407,6 +1411,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													updateGroupTargetValue={updateGroupTargetValue}
 													isAddContributor={props.isAddContributor}
 													setIsAddContributor={props.setIsAddContributor}
+													isLocked={isLocked}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>
@@ -1426,7 +1431,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														<Box>
 															<OKRButton
 																className={`btn-link-type1 disabled no-pointer`}
-																disabled={true}
+																disabled={isLocked}
 																icon={<EditIcon />}
 																text={t('manageContributor')}
 																id={'mng-contributor-btn'}

@@ -64,6 +64,7 @@ import '../../../styles/pages/okr-listing/okr-listing.scss';
 import { PerformanceGoals } from '../../PerformanceGoals';
 import { PerformanceTeamGoals } from '../../PerformanceGoals/PerformanceTeamGoals';
 import { getGoalCycleSelectorApi } from '../../../action/adminSettings';
+import { PeopleProgress } from '../PeopleProgress';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -731,7 +732,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			if (confidenceValue) {
 				const confidenceData = `cycle=${cycleId}`;
-				props.getConfidenceAlertDetails(confidenceData);
+				//props.getConfidenceAlertDetails(confidenceData);
 			}
 			const respData = resp?.data?.entity;
 			const {
@@ -2265,7 +2266,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(updatedKrList);
 		if (cycleId) {
 			const data = `cycle=${cycleId}`;
-			props.getConfidenceAlertDetails(data);
+			// props.getConfidenceAlertDetails(data);
 		}
 	};
 	const handleBackButtonOnClick = () => {
@@ -2357,11 +2358,11 @@ export const OkrListing: React.FC<any> = (props) => {
 								handleOkrTypeChange={handleOkrTypeChange}
 								{...props}
 							/>
-							{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
+							{/* {!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
 								<Box className='goal-okr-filter alignment-map-filter header-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
-							)}
+							)} */}
 						</Box>
 						<Box className='page-subheader-right'>
 							<Header {...props} fromTab={true} />
@@ -2567,7 +2568,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={2}>
 								<Box className='pad-container'>
-									<DirectReportCard
+									<PeopleProgress
 										directReportFilter={directReportFilter}
 										userDetail={userDetail}
 										year={year}
@@ -2575,6 +2576,14 @@ export const OkrListing: React.FC<any> = (props) => {
 										directReportStateChange={directReportStateChange}
 										{...props}
 									/>
+									{/* <DirectReportCard
+										directReportFilter={directReportFilter}
+										userDetail={userDetail}
+										year={year}
+										cycleId={cycleId}
+										directReportStateChange={directReportStateChange}
+										{...props}
+									/> */}
 								</Box>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={3}>

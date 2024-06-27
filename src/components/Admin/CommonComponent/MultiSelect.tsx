@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Select, { components, StylesConfig } from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
@@ -41,6 +41,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		setEmptyRecords = () => {},
 		emptyRecords = {},
 		allReviewersList = [],
+		customQueryString,
 	} = props;
 	const { t } = useTranslation();
 
@@ -195,18 +196,19 @@ export const MultiSelect: React.FC<any> = (props) => {
 		pageIndex = 1,
 		pageSize = 6,
 		append = false,
-		allReviewersListVal = []
+		allReviewersListVal = [],
+		customQString = ''
 	) => {
 		if (!isLoadMore) {
 			performSearch(finder, allReviewersListVal);
 		} else {
-			performLoadMoreSearch(finder, pageIndex, pageSize, append);
+			performLoadMoreSearch(finder, pageIndex, pageSize, append, customQString);
 		}
 	};
-	const performLoadMoreSearch = async (finder = '', pageIndex = 1, pageSize = 6, append = false) => {
+	const performLoadMoreSearch = async (finder = '', pageIndex = 1, pageSize = 6, append = false, customQString='') => {
 		setApiLoading(true);
 		const response = await performSearch(
-			'finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize,
+			'finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize + customQString,
 			finder,
 			pageIndex,
 			pageSize,
@@ -215,12 +217,13 @@ export const MultiSelect: React.FC<any> = (props) => {
 		if (response.data.status === 200) {
 			let options = Object.assign([], optionsList);
 			let optionId = 0;
+			let responseList = response.data.entityList ? response.data.entityList : []
 			if (hideLoggedIn) {
-				response.data.entityList = response.data.entityList.filter(
+				responseList = responseList.filter(
 					(item: any) => !loggedInUserIds.includes(item.employeeId)
 				);
 			}
-			let finalOptions = response.data.entityList.map((userData: any) => {
+			let finalOptions = responseList.map((userData: any) => {
 				if (optionId === 0) {
 					optionId = userData.teamId ? userData.teamId : userData.employeeId;
 				}
@@ -259,16 +262,16 @@ export const MultiSelect: React.FC<any> = (props) => {
 		performInternalSearch(searchText, paggingInfo.page + 1, paggingInfo.pageSize, true, allReviewersList);
 	};
 
-	const handleSearchThrottled = (value: any, allReviewersListVal: any) => {
-		delayedQuery(value, allReviewersListVal);
+	const handleSearchThrottled = (value: any, allReviewersListVal: any, customQString: any) => {
+		delayedQuery(value, allReviewersListVal, customQString);
 	};
 	const delayedQuery = useCallback(
-		_.debounce((q, allReviewersListVal) => _handleSearch(q, allReviewersListVal), 500),
+		_.debounce((q, allReviewersListVal, customQString) => _handleSearch(q, allReviewersListVal, customQString), 500),
 		[]
 	);
-	const _handleSearch = async (value: string, allReviewersListVal: any) => {
+	const _handleSearch = async (value: string, allReviewersListVal: any, customQString = '') => {
 		setSearchText(value);
-		performInternalSearch(value, 1, paggingInfo.pageSize, false, allReviewersListVal);
+		performInternalSearch(value, 1, paggingInfo.pageSize, false, allReviewersListVal, customQString);
 	};
 
 	const updateSelection = (selectedVal: any, actionMeta: any) => {
@@ -355,7 +358,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				onChange={updateSelection}
 				onInputChange={(value) => {
 					setEmptyRecords({ ...emptyRecords, reportingTo: false });
-					handleSearchThrottled(value, allReviewersList);
+					handleSearchThrottled(value, allReviewersList, customQueryString);
 				}}
 				filterOption={(option: any, searchText: any) => {
 					if (fetchAsyncData === true) {

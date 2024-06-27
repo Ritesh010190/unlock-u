@@ -203,6 +203,9 @@ export const AddTeamForm: React.FC<any> = (props) => {
 														selectedOptions={teamFormData.parentId}
 														onSelectOption={(value: any) => {
 															setTeamFieldData('parentId', value);
+															if (value) {
+																setFormError({ ...formError, ParentId: '' });
+															}
 														}}
 														fieldMap={{
 															label: 'teamName',
