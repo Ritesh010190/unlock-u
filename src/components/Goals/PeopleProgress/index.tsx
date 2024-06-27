@@ -44,9 +44,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	useEffect(() => {
-		
 		setShowLoadMore(false);
-		
 	}, []);
 	useEffect(() => {
 		dispatch(getOkrMasterData());
@@ -61,7 +59,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				employeeId: userDetail.employeeId,
 				pageIndex: pageIndex,
 				pageSize: filterData.pageSize,
-				sortingType: filterDetails.id || 3,
+				sortingType: filterDetails.id || 5,
 				finder: searchText ? [searchText] : [],
 				teamToFilter: teamToFilter,
 			};
@@ -73,7 +71,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 					setDrUserData(currentRecords);
 				} else {
 					setDrUserData(response?.data.entity.teamAndDrEmployees);
-
 				}
 				setFilterData({
 					pageIndex: response?.data.entity.pageIndex,
@@ -257,7 +254,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-					{showLoadMore && (
+				{showLoadMore && (
 					<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
 						<OKRButton id='load-more' className='btn-link' handleClick={loadMore} text={'Load More...'}></OKRButton>
 					</Box>
