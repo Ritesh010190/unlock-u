@@ -249,6 +249,21 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 														) : (
 															<></>
 														)}
+														{directReporteeDetail.isExclamationMarkVisible ? (
+															<Tooltip
+																placement='top'
+																arrow
+																classes={{ popper: 'tooltip-alert' }}
+																title={'Cycle Completed'}
+															>
+																<span>
+																	<AlertInfoIcon />
+																</span>
+															</Tooltip>
+														) : (
+															<></>
+														)}
+
 														{directReporteeDetail?.statusName && (
 															<Chip
 																className={
