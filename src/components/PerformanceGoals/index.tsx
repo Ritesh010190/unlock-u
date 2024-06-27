@@ -767,16 +767,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															) : goalList?.questionType === 4 ? (
 																<Box className='user-goal-num-date-saved'>
 																	{goalList.descriptionDate ? (
-																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																		<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
 																	) : (
 																		<></>
 																	)}
 																</Box>
 															) : goalList?.questionType === 5 ? (
 																<Box className='user-goal-num-date-saved'>
-																	<Typography>{goalList?.description}</Typography>
+																	{goalList?.description ? <Typography>{goalList?.description}</Typography> : <></>}
 																	{goalList.descriptionDate ? (
-																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																		<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
 																	) : (
 																		<></>
 																	)}

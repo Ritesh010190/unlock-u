@@ -226,7 +226,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		}
 		if (!props.confidenceAlertData?.isNewOkrAlert) {
 			const confidenceData = `cycle=${cycleId}`;
-			// props.getConfidenceAlertDetails(confidenceData);
+			//props.getConfidenceAlertDetails(confidenceData);
 		}
 	};
 
@@ -271,8 +271,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnText={
 								<Badge
 									invisible={
-										(!props.confidenceAlertData?.isNewOkrAlert &&
-										!goalConversationAlert?.isConversationRedDotAlert) ||
+										(!props.confidenceAlertData?.isNewOkrAlert && !goalConversationAlert?.isConversationRedDotAlert) ||
 										props.currentRoute === HOME
 									}
 									//invisible={!props.confidenceAlertData?.isNewOkrAlert}
