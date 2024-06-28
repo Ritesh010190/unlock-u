@@ -422,7 +422,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																		if (isCreateTimeframe) {
 																			const someDate = new Date(range._d);
 																			const numberOfDaysToAdd =
-																				feedbackFormDetails.feedbackCategory?.timeframeDuration -1 || 10;
+																				feedbackFormDetails.feedbackCategory?.timeframeDuration - 1 || 10;
 																			const result = moment(someDate.setDate(someDate.getDate() + numberOfDaysToAdd));
 																			setFeedbackFormDetails({
 																				...feedbackFormDetails,
@@ -490,11 +490,39 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																) => {
 																	if (range) {
 																		setSelectedEndDate(range);
-																		setFeedbackFormDetails({
-																			...feedbackFormDetails,
-																			timeframeEndDate: range,
-																			isTimeFrameChanged: true,
-																		});
+																		if (!feedbackFormDetails?.fromExtension && feedbackFormDetails.feedbackId) {
+																			let hasAlreadySelectedValue = feedbackFormDetails?.feedbackTimeframeResponse.find(
+																				(item: any) => item?.feedbackTimeframeId === Enums.ZERO
+																			);
+																			if (!hasAlreadySelectedValue || hasAlreadySelectedValue.length === 0) {
+																				let timeFrameResponse = feedbackFormDetails?.feedbackTimeframeResponse;
+																				console.log(range);
+																				timeFrameResponse.push({
+																					feedbackTimeframeId: Enums.ZERO,
+																					feedbackId: feedbackFormDetails.feedbackId,
+																					extendTimeframeStartDate: feedbackFormDetails.timeframeStartDate?._d
+																						? formatFeedbackDate(feedbackFormDetails.timeframeStartDate?._d)
+																						: '',
+																					extendTimeframeEndDate: range?._d
+																						? formatFeedbackDate(range?._d)
+																						: '',
+																					feedbackReasonId: 0,
+																					createdBy: userDetail.employeeId,
+																				});
+																				setFeedbackFormDetails({
+																					...feedbackFormDetails,
+																					timeframeEndDate: range,
+																					isTimeFrameChanged: true,
+																					timeFrameResponse: timeFrameResponse,
+																				});
+																			}
+																		} else {
+																			setFeedbackFormDetails({
+																				...feedbackFormDetails,
+																				timeframeEndDate: range,
+																				isTimeFrameChanged: true,
+																			});
+																		}
 																	}
 																}}
 																isDateRangeTextFieldVisible={true}
@@ -543,7 +571,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																		endDateValue.setDate(
 																			endDateValue.getDate() +
 																				(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse
-																					.autoExtensionsDays - 1)
+																					.autoExtensionsDays -
+																					1)
 																		)
 																	);
 																}
