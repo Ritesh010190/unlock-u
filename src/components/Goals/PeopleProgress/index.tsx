@@ -129,10 +129,17 @@ export const PeopleProgress: React.FC<any> = (props) => {
 			order: order,
 			id: id,
 		});
+		setFilterData({ pageIndex: 1, pageSize: 9, totalPages: 1 });
+		setPageIndex(1);
 	};
-	const handlePeopleProgressClose = (event: any, type: any) => {
+	const handlePeopleProgressClose = (event: any, type: any, ids: any = []) => {
 		if (type !== 'save') {
 			handleOptionClick(0);
+		} else{
+			setTeamToFilter(ids);
+			setFilterData({ pageIndex: 1, pageSize: 9, totalPages: 1 });
+			setPageIndex(1);
+			setSearchText('');
 		}
 		setOpenPeopleProgress(false);
 	};

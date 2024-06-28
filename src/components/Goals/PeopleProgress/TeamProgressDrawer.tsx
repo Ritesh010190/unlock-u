@@ -82,8 +82,7 @@ export const TeamProgressDrawer = (props: any) => {
 
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'save' &&  Object.keys(selectedUsers).length !== 0) {
-			setTeamToFilter(Object.keys(selectedUsers));
-			handlePeopleProgressClose(event, type);
+			handlePeopleProgressClose(event, type, Object.keys(selectedUsers));
 		} else {
 			if (Object.keys(selectedUsers).length > 0) {
 				setModalOpen({ open: true, item: null });
