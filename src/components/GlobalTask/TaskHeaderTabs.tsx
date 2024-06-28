@@ -38,6 +38,7 @@ export const TaskHeaderTabs: React.FC<any> = (props) => {
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='task Tabs'>
 			<Tab value={1} label={t('myTasks')} {...a11yProps(1)} />
 			<Tab label={t('delegatedByMe')} value={2} {...a11yProps(2)} />
+			<Tab label={t('tagged')} value={3} {...a11yProps(3)} />
 		</Tabs>
 	);
 };

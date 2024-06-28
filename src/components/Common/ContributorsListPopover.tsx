@@ -75,6 +75,7 @@ interface ContributorDetailsProps {
 	ownStartValue?: string;
 	ownTargetValue?: string;
 	isActive?: boolean;
+	isDeleteDisabled?: boolean;
 	handleRemoveReviewer?: (event: any, user: any) => void;
 }
 
@@ -811,6 +812,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												{/* {console.log(userDetail, item, props.viewType, props?.isDisabled)} */}
 												{props.viewType === 'pipReviewers' &&
 												!props?.isDisabled &&
+												!item.isDeleteDisabled &&
 												userDetail.employeeId !== item.employeeId ? (
 													<Box className='contributordetails-right'>
 														<OKRButton

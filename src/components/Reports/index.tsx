@@ -11,11 +11,12 @@ import TeamReports from './TeamReports';
 import MyEngagementReport from './MyEngagementReport';
 import NoReports from './NoReports';
 import TeamLoadDistribution from './TeamLoadDistribution';
-import { GAevent, isTrialVersion } from '../../config/utils';
+import { GAevent, checkSupportPermission, isTrialVersion } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import DownloadReports from '../Admin/Header/DownloadReports';
 import { currentDashboardTabForSO } from '../../action/common';
 import { useDispatch } from 'react-redux';
+import { supportModuleAlignGoals } from '../Admin/AdminConstant';
 // import { ReportsPart2 } from './ReportsPart2';
 
 const Reports = (props: any) => {
@@ -42,7 +43,11 @@ const Reports = (props: any) => {
 	}, []);
 
 	useEffect(() => {
-		setTabSelected(props.dashboardCurrentTab);
+		if (checkSupportPermission(supportModuleAlignGoals)) {
+			setTabSelected(3); // if supportModuleAlignGoals then downloadable reports will be selected
+		} else {
+			setTabSelected(props.dashboardCurrentTab);
+		}
 	}, [props.dashboardCurrentTab]);
 
 	return (

@@ -254,7 +254,7 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 																placement='top'
 																arrow
 																classes={{ popper: 'tooltip-alert' }}
-																title={'Cycle Completed'}
+																title={t('deadlineMissedTitle')}
 															>
 																<span>
 																	<AlertInfoIcon />
@@ -263,7 +263,6 @@ export const PerformanceTeamGoals: React.FC<any> = (props) => {
 														) : (
 															<></>
 														)}
-
 														{directReporteeDetail?.statusName && (
 															<Chip
 																className={

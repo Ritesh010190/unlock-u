@@ -2176,11 +2176,15 @@
 	"dueDateChangeHistory":"Due date change history",
 	"changedOnDate":"Changed on:",
 	"changedToDate":"Changed to:",
-	"whoCanInitiate":"Who can initiate a meeting",
-	"meetingIntiated":"With whom can meeting be initiated",
 	"oldStatus":"Old status",
 	"newStatus":"New status",
 	"reversalDoneOn":"Reversal done on",
 	"noWorkflowReversalYet":"No workflow reversal yet",
-	"clickPlusIconToWorkflowReverse":"Click on the + icon to reverse the workflow"
+	"clickPlusIconToWorkflowReverse":"Click on the + icon to reverse the workflow",
+	"goalCycleStatusReportTitle":"Goal Cycle Status Report",
+	"goalSettingReversalReportTitle":"Goal Setting Reversal Report",
+	"whoCanInitiate":"Who can initiate a meeting",
+	"meetingIntiated":"With whom can meeting be initiated",
+	"tagged":"Tagged",
+	"deadlineMissedTitle":"Deadline missed: Goal setting period closed"
 }
