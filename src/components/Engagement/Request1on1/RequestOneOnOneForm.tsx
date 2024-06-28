@@ -303,14 +303,7 @@ export const RequestOneOnOneForm = (props: any) => {
 										customFilter={() => {}}
 										placeHolder={'Search'}
 										noOptionsMessage={
-											<NoSearchRecord
-												noRecordsMessage={
-													oneToOneSettings.whomMeetingCanBeInitiated === 1 ||
-													oneToOneSettings.whomMeetingCanBeInitiated === 2
-														? 'You can initiate meetings with only your Direct reports.'
-														: ''
-												}
-											/>
+											<NoSearchRecord/>
 										}
 										showNoOptions={emptyRecords.reportingTo === true}
 										fetchAsyncData={true}
