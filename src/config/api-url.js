@@ -199,6 +199,7 @@ export const COMMENT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Comment`;
 export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/MyGoalFeedbackResponse`;
 
 /** common */
+
 export const CYCLE_DETAILS = `${TeamManagement}/cycles/TeamCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
@@ -643,3 +644,8 @@ export const SEARCH_ONGOING_EMPLOYEE = `${UserManagement}/PerformanceGoalWorkflo
 
 
 export const GOAL_CONVERSATION_ALERT = `${UserManagement}/PerformanceGoalSet/RedDotMenu`;
+export const DEFAULT_CC_USER = `${UserManagement}/User/DefaultReviewers`;
+export const FEEDBACK_AVAILABLE_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/IsInitiateMeetingPermissionAvailable`;
+export const FEEDBACK_SEARCH_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneEmployeeSearch`;
+
+
