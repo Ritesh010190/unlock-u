@@ -30,6 +30,7 @@ import {
 	performPreviewForm,
 	goalFormListAPI,
 	goalCycleListAPI,
+	workflowReversalListAPI,
 	goalCycleRecordListAPI,
 	goalCycleDetailsAPI,
 	addGoalCycleAPI,
@@ -60,7 +61,7 @@ import {
 	savePerformanceWorkflowAPI,
 	searchOngoingApi,
 	savePerformanceWorkflowCurrentStageAPI,
-	getGoalConversationAlert
+	getGoalConversationAlert,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -286,6 +287,12 @@ export const ratingFormList = (data) => {
 export const goalFormList = (data) => {
 	return () => {
 		return goalFormListAPI(data);
+	};
+};
+
+export const workflowReversalList = (data) => {
+	return () => {
+		return workflowReversalListAPI(data);
 	};
 };
 

@@ -2151,7 +2151,7 @@
 	"planningPeriodNotes":"Mention number of days from start of the cycle until which the OKRs can be created or edited before cycle is locked.",
 	"planningPeriodPlaceholdar": "Planning Period",
 	"maxExtention":"Max extensions allowed reached.",
-	"goalWorkflow":"Goal Workflow",
+	"workflowReversal":"Workflow Reversal",
 	"selectCycle":"Select cycle",
 	"employeeLabel":"Employee",
 	"searchEmployee":"Search Employee",
@@ -2175,5 +2175,12 @@
 	"noRecognizationYet":"No recognization yet",
 	"dueDateChangeHistory":"Due date change history",
 	"changedOnDate":"Changed on:",
-	"changedToDate":"Changed to:"
+	"changedToDate":"Changed to:",
+	"whoCanInitiate":"Who can initiate a meeting",
+	"meetingIntiated":"With whom can meeting be initiated",
+	"oldStatus":"Old status",
+	"newStatus":"New status",
+	"reversalDoneOn":"Reversal done on",
+	"noWorkflowReversalYet":"No workflow reversal yet",
+	"clickPlusIconToWorkflowReverse":"Click on the + icon to reverse the workflow"
 }

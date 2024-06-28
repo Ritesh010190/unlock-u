@@ -1,6 +1,21 @@
 @import '../../../../sass-utils/variables';
 
 .goal-workflow-settings-area {
+	.admin-tabpanel-inner {
+		.admin-tabpanel-head {
+			padding-bottom: 20px;
+			padding-top: 10px;
+			min-height: auto;
+			@include justify-content(flex-start);
+			.back-to-main {
+				margin-right: 15px;
+				padding-bottom: 0;
+			}
+			.MuiTypography-h2 {
+				text-transform: capitalize;
+			}
+		}
+	}
 	.goal-workflow-type {
 		padding-bottom: 15px;
 		.settings-fields {

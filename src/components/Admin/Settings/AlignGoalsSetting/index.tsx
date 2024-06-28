@@ -35,6 +35,7 @@ import { CrossIcon } from '../../../../config/svg/CommonSvgIcon';
 import AlertDialog from '../../../Common/Dialog';
 import { OKRButton } from '../../../Common/OKRButton';
 import { GoalWorkflow } from './GoalWorkflow';
+import { WorkflowReversalList } from './GoalWorkflow/WorkflowReversalList';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -47,6 +48,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		setGoalFormOpen,
 		goalCycleOpen,
 		setGoalCycleOpen,
+		workflowReversalOpen,
+		setWorkflowReversalOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -174,6 +177,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					goalCycleOpen={goalCycleOpen}
 					setGoalCycleOpen={setGoalCycleOpen}
 				/>
+			) : workflowReversalOpen && workflowReversalOpen.open ? (
+				<GoalWorkflow setTabSelected={setTabSelected} setWorkflowReversalOpen={setWorkflowReversalOpen} />
 			) : (
 				<Box className='align-settings'>
 					<Box className='admin-tabpanel-inner'>
@@ -188,56 +193,68 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									}}
 								/>
 							</Box>
-							{tabSelected !== 2 && <Box className='admin-tabpanel-head-right align-goals-head-right'>
-								<>
-									{paginationData && paginationData?.totalRecords && (
-										<Box>
-											<TablePagination
-												component='div'
-												className='user-list-pagination'
-												count={paginationData?.totalRecords}
-												page={pageIndex > 1 ? pageIndex - 1 : 0}
-												onPageChange={handleGoalCycleChangePage}
-												rowsPerPage={pageSize}
-												onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
-												SelectProps={{
-													MenuProps: {
-														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-													},
-												}}
-											/>
-										</Box>
-									)}
-									{!(paginationData && paginationData?.totalRecords) &&
-									goalCycleSearchValue === '' &&
-									goalCycleSearchTextArray.length === 0 ? (
-										<></>
-									) : (
-										<Box className='user-search'>
-											<TextField
-												className='search-text-field'
-												id='user-src-field'
-												placeholder={t('cycleSearchPlaceHolder')}
-												fullWidth
-												value={goalCycleSearchValue}
-												onChange={(e) => handleGoalCycleChange(e)}
-												onKeyDown={(e) => goalCycleSearchClicked(e)}
-												InputProps={{
-													startAdornment: (
-														<InputAdornment position='start'>
-															<SearchIcon />
-														</InputAdornment>
-													),
-												}}
-											/>
-											{goalCycleSearchTextArray && (
-												<Box className='user-search-chip'>
-													<List>
-														<ListItem>
-															{goalCycleSearchTextArray.length > 20 ? (
-																<Tooltip title={goalCycleSearchTextArray} arrow>
+							{tabSelected !== 2 && (
+								<Box className='admin-tabpanel-head-right align-goals-head-right'>
+									<>
+										{paginationData && paginationData?.totalRecords && (
+											<Box>
+												<TablePagination
+													component='div'
+													className='user-list-pagination'
+													count={paginationData?.totalRecords}
+													page={pageIndex > 1 ? pageIndex - 1 : 0}
+													onPageChange={handleGoalCycleChangePage}
+													rowsPerPage={pageSize}
+													onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
+													SelectProps={{
+														MenuProps: {
+															PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+														},
+													}}
+												/>
+											</Box>
+										)}
+										{!(paginationData && paginationData?.totalRecords) &&
+										goalCycleSearchValue === '' &&
+										goalCycleSearchTextArray.length === 0 ? (
+											<></>
+										) : (
+											<Box className='user-search'>
+												<TextField
+													className='search-text-field'
+													id='user-src-field'
+													placeholder={t('cycleSearchPlaceHolder')}
+													fullWidth
+													value={goalCycleSearchValue}
+													onChange={(e) => handleGoalCycleChange(e)}
+													onKeyDown={(e) => goalCycleSearchClicked(e)}
+													InputProps={{
+														startAdornment: (
+															<InputAdornment position='start'>
+																<SearchIcon />
+															</InputAdornment>
+														),
+													}}
+												/>
+												{goalCycleSearchTextArray && (
+													<Box className='user-search-chip'>
+														<List>
+															<ListItem>
+																{goalCycleSearchTextArray.length > 20 ? (
+																	<Tooltip title={goalCycleSearchTextArray} arrow>
+																		<Chip
+																			label={goalCycleSearchTextArray.substring(0, 20) + '...'}
+																			onDelete={clearGoalCycleSearch}
+																			deleteIcon={
+																				<span>
+																					<CrossIcon />
+																				</span>
+																			}
+																		/>
+																	</Tooltip>
+																) : (
 																	<Chip
-																		label={goalCycleSearchTextArray.substring(0, 20) + '...'}
+																		label={goalCycleSearchTextArray}
 																		onDelete={clearGoalCycleSearch}
 																		deleteIcon={
 																			<span>
@@ -245,36 +262,26 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 																			</span>
 																		}
 																	/>
-																</Tooltip>
-															) : (
-																<Chip
-																	label={goalCycleSearchTextArray}
-																	onDelete={clearGoalCycleSearch}
-																	deleteIcon={
-																		<span>
-																			<CrossIcon />
-																		</span>
-																	}
-																/>
-															)}
-														</ListItem>
-													</List>
-												</Box>
-											)}
-										</Box>
-									)}
-									{paginationData?.totalRecords > 0 && (
-										<Box className='align-goals-download'>
-											<OKRButton
-												className='btn-circle-white download-btn'
-												icon={<DownloadIcon />}
-												title={tabSelected === 1 ? t('downloadGoalFormsDetails') : t('downloadGoalCycleDetails')}
-												handleClick={tabSelected === 1 ? handleExportGoalFormReport : handleExportGoalCycleReport}
-											></OKRButton>
-										</Box>
-									)}
-								</>
-							</Box>}
+																)}
+															</ListItem>
+														</List>
+													</Box>
+												)}
+											</Box>
+										)}
+										{paginationData?.totalRecords > 0 && (
+											<Box className='align-goals-download'>
+												<OKRButton
+													className='btn-circle-white download-btn'
+													icon={<DownloadIcon />}
+													title={tabSelected === 1 ? t('downloadGoalFormsDetails') : t('downloadGoalCycleDetails')}
+													handleClick={tabSelected === 1 ? handleExportGoalFormReport : handleExportGoalCycleReport}
+												></OKRButton>
+											</Box>
+										)}
+									</>
+								</Box>
+							)}
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<GoalCyclesList
@@ -300,7 +307,12 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={2}>
-							<GoalWorkflow />
+							<WorkflowReversalList
+								goalCycleSearchTextArray={goalCycleSearchTextArray}
+								pageIndex={pageIndex}
+								pageSize={pageSize}
+								setLoader={setLoader}
+							/>
 						</SettingsTabPanel>
 					</Box>
 				</Box>
