@@ -198,7 +198,7 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						{(feedbackDetails?.feedbackStatusId === 2 &&
+						{(feedbackDetails?.feedbackStatusId === 2 && feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 2 && feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 1 &&
 							(feedbackDetails?.feedbackCategoryResponse?.editEndDateType !== 1 &&
 								feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 1)) && (
 								<OKRButton

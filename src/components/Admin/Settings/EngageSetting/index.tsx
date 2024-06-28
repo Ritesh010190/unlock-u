@@ -29,12 +29,12 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 	];
 	const whoCanInitiate: any[] = [
 		{ id: 1, label: 'Anyone' },
-		{ id: 2, label: 'DR only' },
-		{ id: 3, label: 'DR and downwards' },
+		{ id: 2, label: 'RM Only' },
 	];
 	const meetingIntiated: any[] = [
 		{ id: 1, label: 'Anyone' },
-		{ id: 2, label: 'RM Only' },
+		{ id: 2, label: 'DR only' },
+		{ id: 3, label: 'DR and downwards' },
 	];
 	const loggedInUserDetail = getUserDetails();
 	const [showLoader, setShowLoader] = useState(false);
