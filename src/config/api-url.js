@@ -623,6 +623,7 @@ export const GOAL_CYCLE_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalC
 export const EACH_GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormByIdReport`;
 export const PERFORMANCE_GOAL_FORM_DELETE_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormDeleteReport`;
 export const EMPLOYEE_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/EmployeeStatusReport`;
+export const PERFORMANCE_GOAL_SETTING_REVERSAL_REPORT = `${FEEDBACK_BASE_URL}/Export/GoalSettingReversalReport`;
 
 // Performance category and goals list API endpoints
 export const PERFORMANCE_GOAL_LIST = `${UserManagement}/PerformanceGoalSet/GetGoalSetListing`;
@@ -641,6 +642,7 @@ export const GET_GOALS_CYCLE_RECORD_LIST = `${UserManagement}/PerformanceGoalCyc
 export const SAVE_PERFORMANCE_WORKFLOW = `${UserManagement}/PerformanceGoalWorkflow`;
 export const SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE = `${UserManagement}/PerformanceGoalWorkflow/WorkflowCurrentStage`;
 export const SEARCH_ONGOING_EMPLOYEE = `${UserManagement}/PerformanceGoalWorkflow/SearchEmployeeOngoing`;
+export const GOAL_SETTING_WORKFLOW_REVERSAL_CYCLE_LIST = `${UserManagement}/PerformanceGoalWorkflow/WorkflowCycleList`;
 
 
 export const GOAL_CONVERSATION_ALERT = `${UserManagement}/PerformanceGoalSet/RedDotMenu`;

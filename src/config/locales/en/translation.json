@@ -2176,6 +2176,8 @@
 	"dueDateChangeHistory":"Due date change history",
 	"changedOnDate":"Changed on:",
 	"changedToDate":"Changed to:",
+	"goalCycleStatusReportTitle":"Goal Cycle Status Report",
+	"goalSettingReversalReportTitle":"Goal Setting Reversal Report",
 	"whoCanInitiate":"Who can initiate a meeting",
 	"meetingIntiated":"With whom can meeting be initiated",
 	"tagged":"Tagged",
