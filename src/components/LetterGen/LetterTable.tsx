@@ -7,11 +7,11 @@ import moment from 'moment';
 import { v4 as uuidv4 } from 'uuid';
 import { DialogComponent } from '../Admin/CommonComponent/DialogComponent';
 
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar } from '@material-ui/core';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControlLabel, Checkbox, Box, Typography, List, ListItem, Tooltip, Avatar, Modal, Fade } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
-import { DownloadIcon, SortingIcon, TickIcon, InviteUserIcon } from '../../config/svg/CommonSvgIcon';
+import { DownloadIcon, SortingIcon, TickIcon, InviteUserIcon, ModalCloseIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, PreviewIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
@@ -20,7 +20,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 const NotesImg = require("../../images/no-found.svg") as string;
 
 const LetterTable = (props: any) => {
-  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger } = props;
+  const { searchTerm, filterType, sortKey, sortDirection, handleSortChange, shouldUpdateData, onUpdated, filterTrigger, selectedDateRange } = props;
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
@@ -30,10 +30,15 @@ const LetterTable = (props: any) => {
     name: string;
     empId: number;
     isChecked: boolean;
-    uploadedDate: string;
+    UpdatedDate: string;
     typeOfLetter: string;
     refId: string;
     action: JSX.Element;
+    emailId: string,
+    annualBasicSalary: String,
+    revisedDesignation: String,
+    revisedCTC: String,
+    effectiveFrom: String,
   }
   const [employeesBaseData, setEmployeesBaseData] = useState<employee[]>([]);
   const [employees, setEmployees] = useState<employee[]>([]);
@@ -42,6 +47,20 @@ const LetterTable = (props: any) => {
   const [displayedEmployees, setDisplayedEmployees] = useState<employee[]>([]);
   const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
   const [selectedLetter, setSelectedLetter] = useState<any>({});
+  const [openModal, setOpenModal] = useState<boolean>(false);
+
+  const handleOpenModal = () => {
+    setOpenModal(true);
+  };
+
+  // Function to close the modal
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
+
+  const handleModalClick = (e: any) => {
+    e.stopPropagation();
+  }
 
   useEffect(() => {
     if (shouldUpdateData) {
@@ -49,6 +68,13 @@ const LetterTable = (props: any) => {
       onUpdated();
     }
   }, [shouldUpdateData, onUpdated]);
+
+  useEffect(() => {
+    const iframe = document.getElementById('pdfViewer') as HTMLIFrameElement | null;
+    if (iframe) {
+      iframe.style.border = 'none';
+    }
+  }, []);
 
   React.useEffect(() => {
     let filteredData = [...employees];
@@ -61,11 +87,19 @@ const LetterTable = (props: any) => {
         employee2.name.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
+    
+    if (selectedDateRange && selectedDateRange.start && selectedDateRange.end) {
+      const { start: startDate, end: endDate } = selectedDateRange;
+      filteredData = filteredData.filter(employee => {
+        const effectiveFromDate = moment(String(employee.effectiveFrom), 'DD-MMM-YYYY');
+        return effectiveFromDate.isBetween(startDate, endDate, 'day', '[]');
+      });
+    }
 
     filteredData.sort((a: any, b: any) => {
       let valA = a[sortKey];
       let valB = b[sortKey];
-      if (sortKey === 'uploadedDate') {
+      if (sortKey === 'UpdatedDate') {
         valA = new Date(a[sortKey]);
         valB = new Date(b[sortKey]);
       }
@@ -73,7 +107,7 @@ const LetterTable = (props: any) => {
     });
 
     setDisplayedEmployees(filteredData);
-  }, [searchTerm, sortKey, sortDirection, employees, filterTrigger]);
+  }, [searchTerm, sortKey, sortDirection, employees, filterTrigger, selectedDateRange]);
 
 
 
@@ -89,7 +123,7 @@ const LetterTable = (props: any) => {
       let valA = a[key];
       let valB = b[key];
 
-      if (key === 'uploadedDate') {
+      if (key === 'UpdatedDate') {
         valA = parseDate(a[key]);
         valB = parseDate(b[key]);
       }
@@ -286,29 +320,54 @@ const LetterTable = (props: any) => {
       let response: any = {};
       response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
       if (response.status === Enums.STATUS_SUCCESS) {
+        console.log(response.data.entityList);
         const letterList = response.data.entityList.sort((a: any, b: any) => {
           const dateA: any = new Date(a.createdOn);
           const dateB: any = new Date(b.createdOn);
           return dateB - dateA;
         });
         setEmployeesBaseData(letterList);
-        const formattedData = letterList.map((emp: any) => ({
-          id: `${uuidv4()}`,
-          empId: emp.employeeCode,
-          name: emp.empName,
-          isChecked: false,
-          uploadedDate: moment(emp.createdOn).format('DD-MMM-YYYY'),
-          typeOfLetter: emp.templateName,
-          refId: emp.referenceNumber,
-          action: (
-            <Box className="cell-wrap">
-              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} />
-              {/* <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} /> */}
-              <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={() => handleSendLetterEmail(emp.letterInformationId, emp.templateId, emp.columnDataMappingId, emp.employeeId)} />
-              <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={() => handleDeleteLetter([emp.columnDataMappingId])} />
-            </Box>
-          )
-        }));
+        const formattedData = letterList.map((emp: any) => {
+          const additionalInfo: any = {};
+
+          additionalInfo["annualBasicSalary"] = emp.letterColumnResponses.find(
+            (response: any) => response.columnPlaceHolder === "Annual Basic Salary"
+          )?.columnValue;
+          additionalInfo["revisedDesignation"] = emp.letterColumnResponses.find(
+            (response: any) => response.columnPlaceHolder === "Revised Designation"
+          )?.columnValue;
+          additionalInfo["revisedCTC"] = emp.letterColumnResponses.find(
+            (response: any) => response.columnPlaceHolder === "Revised CTC"
+          )?.columnValue;
+          const effectiveFromStr = emp.letterColumnResponses.find(
+            (response: any) => response.columnPlaceHolder === "Effective From"
+          )?.columnValue;
+          const parsedDate = moment(effectiveFromStr, ['DD-MM-YYYY', 'DD-MMM-YYYY', 'YYYY-MM-DD', moment.ISO_8601], true);
+          additionalInfo["effectiveFrom"] = parsedDate ? parsedDate.isValid() ? moment(parsedDate).format('DD-MMM-YYYY') : '' : '';
+
+          return {
+            id: `${uuidv4()}`,
+            empId: emp.employeeCode,
+            name: emp.empName,
+            isChecked: false,
+            UpdatedDate: moment(emp.createdOn).format('DD-MMM-YYYY'),
+            typeOfLetter: emp.templateName,
+            refId: emp.referenceNumber,
+            emailId: emp.emailId,
+            ...additionalInfo,
+            action: (
+              <Box className="cell-wrap">
+                <OKRButton className="icon-btn" icon={<PreviewIcon />} title={t('preview')} handleClick={handleOpenModal} />
+                {/* <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} /> */}
+                {/* <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} /> */}
+                <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<InviteUserIcon />} title={t('sendEmail')} handleClick={() => handleSendLetterEmail(emp.letterInformationId, emp.templateId, emp.columnDataMappingId, emp.employeeId)} />
+                <OKRButton className="icon-btn" icon={<DeleteIcon />} title={t('delete')} handleClick={() => handleDeleteLetter([emp.columnDataMappingId])} />
+              </Box>
+            )
+          };
+        })
+
+        console.log(formattedData);
         const initialCheckedCount = employees.filter((employee) => employee.isChecked).length;
         setCheckedCount(initialCheckedCount);
         setEmployees(formattedData);
@@ -384,7 +443,7 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('nameLabelLG')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
@@ -397,12 +456,12 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('empId')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('empIdLabel')}/ {t('emailIdLabel')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
                 </TableCell>
-                <TableCell onClick={() => sortChange('uploadedDate')}>
+                <TableCell onClick={() => sortChange('UpdatedDate')}>
                   <Box className='cell-wrap'>
                     <Typography
                       variant='body2'
@@ -410,7 +469,7 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('uploadedDate')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('updatedLabel')} / {t('refId')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
@@ -423,7 +482,7 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('typeOfLetter')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('competences')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
@@ -436,19 +495,29 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('refId')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('detailLabel')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>
                 </TableCell>
-                <TableCell align="right">
-                  <Box className='cell-wrap'><span className='txt-wrap'>Action</span></Box>
+                <TableCell onClick={() => sortChange('refId')}>
+                  <Box className='cell-wrap'>
+                    <Typography
+                      variant='body2'
+                      id={'sort-name'}
+                      className='sort-title'
+                    >
+                      <span className='sortable-label'>
+                        <span className='txt-wrap'>{t('effectiveFrom')}</span> <SortingIcon />
+                      </span>
+                    </Typography>
+                  </Box>
                 </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {displayedEmployees.map((employee, index) => (
-                <TableRow key={employee.id} className='team-assessment-row'>
+                <TableRow key={employee.id} className='team-assessment-row letter-gen-row'>
                   <TableCell>
                     <Box className='cell-wrap'>
                       <FormControlLabel value='end' control={
@@ -467,25 +536,60 @@ const LetterTable = (props: any) => {
                         labelPlacement='end'
                       />
                       <Box className='user-info'>
-                        <Box className='user-img'>
-                          <Avatar />
-                        </Box>
-                        <Box className='user-info-details'>
+                        <Box className='user-info-inner'>
+                          <Box className='user-img'>
+                            <Avatar />
+                          </Box>
 
-                          <Tooltip title={employee.name} arrow>
-                            <Typography variant='h4' className='font-weight-normal'>
+                          <Box className='user-info-details'>
+                            <Typography className='font-weight-normal'>
                               {(employee.name)}
                             </Typography>
-                          </Tooltip>
+                          </Box>
+                        </Box>
+                        <Box className='letter-action'>
+                          {employee.action}
                         </Box>
                       </Box>
                     </Box>
                   </TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.empId}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.uploadedDate}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.typeOfLetter}</Box></TableCell>
-                  <TableCell><Box className='cell-wrap'>{employee.refId}</Box></TableCell>
-                  <TableCell align="right"><Box className='cell-wrap'>{employee.action}</Box></TableCell>
+                  <TableCell>
+                    <Box className='cell-wrap letter-cell'>
+                      <Typography>{employee.empId}</Typography>
+                      <Tooltip title={employee.emailId}><Typography className='email-cell'>{employee.emailId}</Typography></Tooltip>
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box className='cell-wrap letter-cell'>
+                      <Typography>{employee.UpdatedDate}</Typography>
+                      <Typography>{employee.refId}</Typography>
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box className='cell-wrap'>
+                      <Typography className='letter-tag'>{employee.typeOfLetter}</Typography>
+                     </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box className='cell-wrap'>
+                      <Box className='salary-info-detail'>
+                        <Box>
+                          {employee.annualBasicSalary ?  employee.annualBasicSalary : ''}
+                        </Box>
+                        <Box>
+                          {employee.revisedDesignation ?  employee.revisedDesignation : ''}
+                        </Box>
+                        <Box>
+                          {employee.revisedCTC ?  employee.revisedCTC : ''}
+                        </Box>
+                      </Box>
+                    </Box>
+                  </TableCell>
+                  <TableCell>
+                    <Box className='cell-wrap'>
+                      {employee.effectiveFrom ? employee.effectiveFrom : 'NA'}
+                    </Box>
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -557,6 +661,33 @@ const LetterTable = (props: any) => {
         headingText={t('deleteLetter')}
         subHeading={t('deleteLetterSubHead')}
       />
+
+      <Modal
+        open={openModal}
+        onClose={handleCloseModal}
+        onClick={handleModalClick}
+        closeAfterTransition
+        aria-labelledby="simple-modal-title"
+        aria-describedby="simple-modal-description"
+      >
+        <Fade in={openModal}>
+          <Box className="modal-content lg-feedback-wrapper" style={{ backgroundColor: 'white', padding: '0' }}>
+            <h2 className="lg-feedback-heading">Performance Improvement Letter
+              <Box className='close-modal' onClick={handleCloseModal}><ModalCloseIcon /></Box>
+            </h2>
+            <Box className="lg-feedback-inner-wrapper" style={{ backgroundColor: 'white', padding: '0' }}>
+              <Box className="iframe-wrapper" style={{ width: '100%', maxWidth: '800px', margin: '0 auto' }}>
+                <iframe
+                  src="https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/LetterGeneration/20840b57-2216-400a-b075-05823135bd53.pdf#toolbar=0"
+                  style={{ border: 'none', backgroundColor: 'white' }}
+                  id='custom-iframe'
+                >
+                </iframe>
+              </Box>
+            </Box>
+          </Box>
+        </Fade>
+      </Modal>
     </>
   )
 }
