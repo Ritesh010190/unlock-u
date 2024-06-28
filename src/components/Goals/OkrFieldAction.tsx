@@ -103,7 +103,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					) : isPastCycle ? (
 						<></>
 					) : null} */}
-					{!peopleViewActions && !isOnlyEdit && !isPastCycle ? (
+					{!peopleViewActions && !isOnlyEdit ? (
 						<OKRButton
 							className={` ${settingBtnclassName ? settingBtnclassName : 'settings-btn'} ${
 								showTooltip ? 'settings-btn-error' : ''

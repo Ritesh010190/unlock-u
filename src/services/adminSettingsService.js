@@ -47,7 +47,12 @@ import {
 	GOAL_CYCLE_DOWNLOAD,
 	PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD,
 	PERFORMANCE_FORM_BULK_UPLOAD,
+	SAVE_PERFORMANCE_WORKFLOW,
+	SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE,
 	EACH_GOAL_FORM_DOWNLOAD,
+	PERFORMANCE_GOAL_WORKFLOW,
+	SEARCH_ONGOING_EMPLOYEE,
+	GOAL_CONVERSATION_ALERT
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -117,3 +122,8 @@ export const getPerformanceGoalResponseListAPI = (data) =>
 
 export const validateBulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD}`, data);
 export const bulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_BULK_UPLOAD}`, data);
+export const savePerformanceWorkflowAPI = (data) => putRequest(`${SAVE_PERFORMANCE_WORKFLOW}`, data);
+export const savePerformanceWorkflowCurrentStageAPI = (data) =>
+	getRequest(`${SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE}?${data}`, data);
+export const searchOngoingApi = (data) => getRequest(`${SEARCH_ONGOING_EMPLOYEE}?${data}`, data);
+export const getGoalConversationAlert = (data) => getRequest(`${GOAL_CONVERSATION_ALERT}`, data);

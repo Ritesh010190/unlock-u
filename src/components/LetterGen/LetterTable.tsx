@@ -443,7 +443,7 @@ const LetterTable = (props: any) => {
                       className='sort-title'
                     >
                       <span className='sortable-label'>
-                        <span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
+                        <span className='txt-wrap'>{t('nameLabelLG')}</span> <SortingIcon />
                       </span>
                     </Typography>
                   </Box>

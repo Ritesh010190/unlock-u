@@ -147,6 +147,8 @@ export enum EnumEmailRecipients {
 export enum EnumEmailModule {
 	PIP = 1,
 	Feedback = 2,
+	RECOGNITION = 3,
+	ONEonONE = 4,
 }
 
 export enum EnumPerformanceGoalCycleStatus {

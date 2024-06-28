@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Tab, Tabs } from '@material-ui/core';
-import { GoalCycleIcon, GoalFormIcon } from '../../../../config/svg/MyGoalSvg';
+import { GoalCycleIcon, GoalFormIcon, GoalWorkflowIcon } from '../../../../config/svg/MyGoalSvg';
 import { getPerformanceGoalTabCount } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
@@ -39,6 +39,13 @@ export const AlignGoalsSettingsTab: React.FC<any> = (props) => {
 					onClick={(e) => handleTabClick(e, 1)}
 					value={1}
 					{...a11yProps(1)}
+				/>
+				<Tab
+					icon={<GoalWorkflowIcon />}
+					label={`${t('goalWorkflow')}`}
+					onClick={(e) => handleTabClick(e, 2)}
+					value={2}
+					{...a11yProps(2)}
 				/>
 			</Tabs>
 		</>

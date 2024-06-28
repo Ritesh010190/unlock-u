@@ -194,6 +194,29 @@ body {
 				}
 			}
 		}
+		&.timeframe-tooltip {
+			ul {
+				margin-left: 0;
+				li {
+					@include flex;
+				}
+			}
+		}
+		&.due-date-history-tooltip {
+			.due-date-title {
+				padding-bottom: 5px;
+			}
+			ul {
+				li {
+					span {
+						min-width: 80px;
+						&:nth-child(2) {
+							min-width: 80px;
+						}
+					}
+				}
+			}
+		}
 		&.add-button-tooltip {
 			&.MuiTooltip-popperArrow[x-placement*='top'] {
 				.MuiTooltip-arrow {

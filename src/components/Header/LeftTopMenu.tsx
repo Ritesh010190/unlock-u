@@ -45,6 +45,7 @@ import {
 	DirectReportsIcon,
 	GoalCycleIcon,
 	ObjectiveIcon,
+	PeopleProgressIcon,
 } from '../../config/svg/MyGoalSvg';
 import {
 	HOME,
@@ -88,6 +89,7 @@ import { getFeedbackAlertData, getPipAlertData } from '../../action/performanceI
 import { checkAnyPermission } from '../../config/rolePermission';
 import { getEmployeePermission } from '../../action/roles';
 import { getOkrMasterData } from '../../action/myGoal';
+import { getGoalAlertConversation } from '../../action/adminSettings';
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
 	const { t } = useTranslation();
@@ -102,6 +104,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 	const { pipAlert, feedbackAlert } = useSelector((state: any) => state.performanceImprovementPlanReducer);
+	const { goalConversationAlert } = useSelector((state: any) => state.adminSettingReducer);
 	const userDetail = getUserDetails();
 	const [menuOpen, setMenuOpen] = React.useState('');
 	const [isHovered, setIsHovered] = useState<boolean>(false);
@@ -183,6 +186,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			Object.keys(props.userImpersonated.userDetails).length
 		) {
 			const confidenceData = `cycle=${cycleId}`;
+			dispatch(getGoalAlertConversation());
 			dispatch(getPerfomanceAlert());
 			dispatch(getFeedbackAlertData());
 			dispatch(getPipAlertData());
@@ -206,6 +210,9 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			dispatch(getPerfomanceAlert());
 		}
 
+		if (!goalConversationAlert) {
+			dispatch(getGoalAlertConversation());
+		}
 		if (!feedbackAlert) {
 			dispatch(getFeedbackAlertData());
 		}
@@ -263,8 +270,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnIcon={<AlignIcon />}
 							btnText={
 								<Badge
-									//invisible={!props.confidenceAlertData?.isNewOkrAlert && !props.confidenceAlertData?.isConfidenceAlert}
-									invisible={!props.confidenceAlertData?.isNewOkrAlert}
+									invisible={
+										(!props.confidenceAlertData?.isNewOkrAlert && !goalConversationAlert?.isConversationRedDotAlert) ||
+										props.currentRoute === HOME
+									}
+									//invisible={!props.confidenceAlertData?.isNewOkrAlert}
 									variant='dot'
 									className='dot-bubble'
 									overlap='circular'
@@ -340,16 +350,16 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<Typography variant='h5'>{t('orgChartLabel')}</Typography>
 												</ListItem>
 											)}
-											{props?.userDetail?.directReports && (
-												<ListItem
-													className={getActiveClassDashboard(2)}
-													onClick={(e) => handleMenuClick(e, 2, HOME)}
-													id='direct-report-link'
-												>
-													<DirectReportsIcon />
-													<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
-												</ListItem>
-											)}
+											{/* {props?.userDetail?.directReports && ( */}
+											<ListItem
+												className={getActiveClassDashboard(2)}
+												onClick={(e) => handleMenuClick(e, 2, HOME)}
+												id='direct-report-link'
+											>
+												<PeopleProgressIcon />
+												<Typography variant='h5'>{t('peoplesProgress')}</Typography>
+											</ListItem>
+											{/* )} */}
 											{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
 												<ListItem
 													className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
@@ -379,7 +389,12 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												id='my-goals-link'
 											>
 												<GoalCycleIcon />
-												<Typography variant='h5'>{t('myGoalsLabel')}</Typography>
+												<Typography variant='h5'>
+													{goalConversationAlert?.isConversationRedDotAlert && (
+														<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+													)}
+													{t('myGoalsLabel')}
+												</Typography>
 											</ListItem>
 											{okrMasterData?.isGoalCycleDrAvailable && (
 												<ListItem

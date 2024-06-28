@@ -1,10 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Chip, InputAdornment, List, ListItem, TablePagination, TextField, Tooltip } from '@material-ui/core';
+import {
+	Box,
+	Chip,
+	InputAdornment,
+	List,
+	ListItem,
+	TablePagination,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { SettingsTabPanel } from '..';
 import { AlignGoalsSettingsTab } from './AlignGoalsSettingsTab';
 import '../../../../styles/pages/admin/settings/align-goals/createGoalForm.scss';
 import '../../../../styles/pages/admin/settings/align-goals/createCycleForm.scss';
+import '../../../../styles/pages/admin/settings/align-goals/goalWorkflow.scss';
 import { CreateGoalForm } from './GoalForm/CreateGoalForm';
 import { GoalsFormsList } from './GoalForm/GoalFormListing/GoalsFormsList';
 import { CreateCycleForm } from './GoalCycle/CreateCycleForm';
@@ -23,6 +34,7 @@ import { DownloadIcon, SearchIcon } from '../../../../config/svg/CommonSvg';
 import { CrossIcon } from '../../../../config/svg/CommonSvgIcon';
 import AlertDialog from '../../../Common/Dialog';
 import { OKRButton } from '../../../Common/OKRButton';
+import { GoalWorkflow } from './GoalWorkflow';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -176,7 +188,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									}}
 								/>
 							</Box>
-							<Box className='admin-tabpanel-head-right align-goals-head-right'>
+							{tabSelected !== 2 && <Box className='admin-tabpanel-head-right align-goals-head-right'>
 								<>
 									{paginationData && paginationData?.totalRecords && (
 										<Box>
@@ -262,7 +274,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 										</Box>
 									)}
 								</>
-							</Box>
+							</Box>}
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<GoalCyclesList
@@ -286,6 +298,9 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								handleGoalFormAction={handleGoalFormAction}
 								setLoader={setLoader}
 							/>
+						</SettingsTabPanel>
+						<SettingsTabPanel value={tabSelected} index={2}>
+							<GoalWorkflow />
 						</SettingsTabPanel>
 					</Box>
 				</Box>

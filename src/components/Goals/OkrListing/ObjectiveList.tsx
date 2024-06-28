@@ -1166,6 +1166,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													className='okr-after-edit'
 													onClick={(e: any) => {
 														if (
+															!isLocked &&
 															!currentUser &&
 															!props.isPastCycle &&
 															!props.isTeamView &&
@@ -1334,7 +1335,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										</Box>
-										{isPastCycle && !props.isTeamView && (
+										{(isPastCycle || isLocked) && !props.isTeamView ? (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1352,9 +1353,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												showTooltip={isValidOkrKr(okr, 'okr')}
 												{...props}
 											/>
-										)}
-
-										{!props.isTeamView &&
+										) : !props.isTeamView &&
 										checkIfOkrList() &&
 										findKrStatusPending(okr) &&
 										(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) ? (
@@ -1592,6 +1591,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	className='okr-after-edit'
 																	onClick={(e: any) => {
 																		if (
+																			!isLocked &&
 																			!currentUser &&
 																			!props.isPastCycle &&
 																			!props.isTeamView &&
@@ -1772,7 +1772,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															checkIfOkrList() &&
 															(kr?.owner === userDetail?.employeeId ||
 																checkTeamIdAndCreatedBy(okr) ||
-																checkCanAddKr(okr, kr)) && (
+																checkCanAddKr(okr, kr)) ? (
 																<OkrFieldActions
 																	openCFR={openCFR}
 																	setOpenCFR={setOpenCFR}
@@ -1791,8 +1791,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	}
 																	showTooltip={isValidOkrKr(kr, 'kr')}
 																/>
-															)}
-														{(currentUser || props.isTeamView) && !isPastCycle && (
+															) : (currentUser || props.isTeamView) && !isPastCycle ? (
 															<OkrFieldActions
 																peopleViewActions={true}
 																openCFR={openCFR}
@@ -1812,8 +1811,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}
 																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
-														)}
-														{isPastCycle && !props.isTeamView && (
+														) : (isPastCycle || isLocked) && !props.isTeamView && (
 															<OkrFieldActions
 																openCFR={openCFR}
 																setOpenCFR={setOpenCFR}

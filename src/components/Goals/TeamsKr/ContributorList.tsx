@@ -73,6 +73,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		onDeleteContributor,
 		updateGroupTargetValue,
 		isDeleteInProgress,
+		isLocked,
 	} = props;
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
@@ -485,6 +486,7 @@ export const ContributorList: React.FC<any> = (props) => {
 															checked={isGroupTarget || false}
 															name='isGroupTarget'
 															inputProps={{ 'aria-label': 'controlled' }}
+															disabled={isLocked}
 															onClick={handleGroupTargetClick}
 														/>
 													}
@@ -731,6 +733,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																								valueChanged={valueChanged}
 																								getCurrencyIcon={getCurrencyIcon}
 																								isGroupTarget={isGroupTarget}
+																								isLocked={isLocked}
 																							/>
 																							<Box className='matrics-field-seprator' component='span'>
 																								{'/'}
@@ -742,6 +745,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																								valueChanged={valueChanged}
 																								getCurrencyIcon={getCurrencyIcon}
 																								isGroupTarget={isGroupTarget}
+																								isLocked={isLocked}
 																							/>
 																						</Box>
 																					</Box>
@@ -766,10 +770,11 @@ export const ContributorList: React.FC<any> = (props) => {
 																					durationCycleDetail={props.durationCycleDetail}
 																					valueChanged={valueChanged}
 																					isGroupTarget={isGroupTarget}
+																					isLocked={isLocked}
 																				/>
 																			</Box>
 																		</Box>
-																		{!isDeleteInProgress && !selectedUser.isKrOwner && (
+																		{!isLocked && !isDeleteInProgress && !selectedUser.isKrOwner && (
 																			<OKRButton
 																				className='assign-target-delete'
 																				icon={<DeleteIcon />}
@@ -806,9 +811,9 @@ export const ContributorList: React.FC<any> = (props) => {
 						hideDefaultButton={false}
 						saveButtonText={'Save'}
 						showBackButton={true}
-						isSaveButtonDisabled={isDeleteInProgress}
+						isSaveButtonDisabled={isLocked || isDeleteInProgress}
 						backButton={
-							<Button
+							!isLocked ? <Button
 								className='btn-link'
 								onClick={() => {
 									handleBack(0);
@@ -818,7 +823,7 @@ export const ContributorList: React.FC<any> = (props) => {
 							>
 								{<KeyboardBackspaceIcon />}
 								{t('backContributor')}
-							</Button>
+							</Button> : <></>
 						}
 						isAnyDrawerOpened={props.isAnyDrawerOpened}
 						appDrawerInfo={props.appDrawerInfo}
@@ -892,7 +897,7 @@ export const CurrentInputValue = (props: any) => {
 					''
 				)
 			}
-			disabled={props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
+			disabled={props.isLocked || props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
 		/>
 	);
 };
@@ -940,7 +945,7 @@ export const TargetInputValue = (props: any) => {
 					''
 				)
 			}
-			disabled={props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
+			disabled={props.isLocked || props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
 		/>
 	);
 };
@@ -974,7 +979,7 @@ export const DueDateInput = (props: any) => {
 			selectionType={'single'}
 			selectedDateRange={selectedDateRange}
 			setSelectedDateRange={setSelectedDateRange}
-			isDatePickerDisable={props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
+			isDatePickerDisable={props.isLocked || props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
 		/>
 	);
 };
