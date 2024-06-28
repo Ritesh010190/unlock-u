@@ -2177,5 +2177,7 @@
 	"changedOnDate":"Changed on:",
 	"changedToDate":"Changed to:",
 	"whoCanInitiate":"Who can initiate a meeting",
-	"meetingIntiated":"With whom can meeting be initiated"
+	"meetingIntiated":"With whom can meeting be initiated",
+	"tagged":"Tagged",
+	"deadlineMissedTitle":"Deadline missed: Goal setting period closed"
 }

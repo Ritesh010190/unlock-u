@@ -56,6 +56,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	maxDateValue.setMonth(maxDateValue.getMonth() + 120);
 	const defaultTaskListRequest = {
 		isMyTask: true,
+		isTagged: false,
 		isCompleted: false,
 		pageSize: Enums.TEN, // THIS FOR TESTING, THIS will be 10 Enums.TEN
 		pageIndex: Enums.ONE,
@@ -364,19 +365,22 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleTabChange = (event: any, newValue: any, type = '', isCompleted = false) => {
-		if (newValue === Enums.ONE || newValue === Enums.TWO) {
+		if (newValue === Enums.ONE || newValue === Enums.TWO || newValue === Enums.THREE) {
 			window.scrollTo(0, 0);
 			setAllTaskList(null);
 			setTaskPagingInfo({});
 			setLoader(true);
 			setPageIndex(1);
-			let data: any = { ...defaultTaskListRequest, isMyTask: newValue === Enums.ONE ? true : false, isCompleted };
+			let data: any = {
+				...defaultTaskListRequest,
+				isMyTask: newValue === Enums.ONE ? true : false,
+				isTagged: newValue === Enums.THREE ? true : false,
+				isCompleted,
+			};
 			if (type) {
 				data = {
 					...defaultTaskListRequest,
-					isMyTask: newValue === Enums.ONE ? true : false,
 					finder: type && type?.trim() !== '' ? [type] : [],
-					isCompleted,
 				};
 			} else {
 				setSearchTextArray('');
@@ -1056,6 +1060,87 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 								setDueDateError={setDueDateError}
 							/>
 						</div>
+						{allTaskList &&
+						allTaskList.length === Enums.ZERO &&
+						!completedTaskCount &&
+						!toDoTaskCount &&
+						checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
+							<Box className='welcome-content'>
+								<Box textAlign='center'>
+									<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
+									<Typography>{t('noTaskFoundSubTitle')}</Typography>
+									<AnimatedIcon
+										className=''
+										width='230'
+										type='image/svg+xml'
+										alt={t('noTaskHead')}
+										imagePath={NotesImg}
+									/>
+								</Box>
+							</Box>
+						) : (
+							<TaskList
+								loader={loader}
+								setLoader={setLoader}
+								tabSelected={tabSelected}
+								globalTaskRequest={globalTaskRequest}
+								setGlobalTaskRequest={setGlobalTaskRequest}
+								setPageIndex={setPageIndex}
+								setTabSelected={setTabSelected}
+								filterDetails={filterDetails}
+								allTaskList={allTaskList}
+								taskPagingInfo={taskPagingInfo}
+								completedTaskCount={completedTaskCount}
+								toDoTaskCount={toDoTaskCount}
+								handleFilterCompletedOnly={handleFilterCompletedOnly}
+								handleGroupByFilterClick={handleGroupByFilterClick}
+								handleSortingFilterClick={handleSortingFilterClick}
+								showLoadMore={showLoadMore}
+								pageIndexVal={pageIndexVal}
+								fetchGlobalTask={fetchGlobalTask}
+								handleTaskNameClick={handleTaskNameClick}
+								handleTaskChange={handleTaskChange}
+								handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+								handleEditTaskClose={handleEditTaskClose}
+								handleTaskUpdate={handleTaskUpdate}
+								setIsLaunchFormEdited={setIsLaunchFormEdited}
+								handlePriorityChangeOnEdit={handlePriorityChangeOnEdit}
+								handleAddTaskDueDateChangeOnEdit={handleAddTaskDueDateChangeOnEdit}
+								handleTaskLinkChange={handleTaskLinkChange}
+								handleResetButtonClickOnEdit={handleResetButtonClickOnEdit}
+								onSelectedUserOnEdit={onSelectedUserOnEdit}
+								handleRemoveAssigneeOnEdit={handleRemoveAssigneeOnEdit}
+								handleKRLinkOnEdit={handleKRLinkOnEdit}
+								handleRemoveKROnEdit={handleRemoveKROnEdit}
+								handleCompleteTaskOnEdit={handleCompleteTaskOnEdit}
+								handleDeleteTaskOnEdit={handleDeleteTaskOnEdit}
+								taskGroupByList={taskGroupByList}
+								handleCollapseTask={handleCollapseTask}
+								openGroupByTask={openGroupByTask}
+								setOpenGroupByTask={setOpenGroupByTask}
+								defaultRecentUserList={defaultRecentUserList}
+								searchTextArray={searchTextArray}
+								setSearchTextArray={setSearchTextArray}
+								handleSearchText={handleSearchText}
+								minDateValue={minDateValue}
+								maxDateValue={maxDateValue}
+								setIsDateRangeChanged={setIsDateRangeChanged}
+								selectedFilterDateRange={selectedFilterDateRange}
+								setSelectedFilterDateRange={setSelectedFilterDateRange}
+								resetCalendarDate={resetCalendarDate}
+								setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
+								callingFrom={'GlobalTask'}
+								highlightRedirectedTask={highlightRedirectedTask}
+								dueDateError={dueDateError}
+								setDueDateError={setDueDateError}
+								handleCheckInSelectionOnEdit={handleCheckInSelectionOnEdit}
+								handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
+							/>
+						)}
+					</>
+				</TaskTabPanel>
+				<TaskTabPanel value={tabSelected} index={3}>
+					<>
 						{allTaskList &&
 						allTaskList.length === Enums.ZERO &&
 						!completedTaskCount &&

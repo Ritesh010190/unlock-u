@@ -4,7 +4,9 @@ import { Box, Tab, Tabs, Typography } from '@material-ui/core';
 import { CategoryColoredIcon } from '../../../config/svg/MyGoalSvg';
 import { GoalResponseLog } from './GoalResponseLog';
 import { GoalAttachments } from './GoalAttachements';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { getPerformanceGoalDocument, setPerfomanceGoalAttachmentCount } from '../../../action/adminSettings';
+import { Enums } from '../../../config/enums';
 
 export const GoalSettingsTabPanel: React.FC<any> = (props: any) => {
 	const { performanceGoalsList, children, value, index, ...other } = props;
@@ -36,10 +38,28 @@ function a11yProps(index: number) {
 }
 
 export const GoalSettingsDrawer: React.FC<any> = (props) => {
-	const { t, handleTabChange = {}, tabSelected = 0,setLoader, loader } = props;
+	const { t, handleTabChange = {}, tabSelected = 0, setLoader, loader } = props;
 	const [goalDocumentCount, setGoalDocumentCount] = useState<number>(0);
 	const { goalAttachmentCont } = useSelector((state: any) => state?.adminSettingReducer);
+	const dispatch = useDispatch();
+	useEffect(() => {
+		getUserPerformanceGoalsList();
+	}, []);
+	const getUserPerformanceGoalsList = async () => {
+		try {
+			setLoader(true);
+			let requestParam: any = `moduleId=4&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${props.performanceGoalsList?.performanceGoalCycleEmployeeId}`;
+			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
 
+				setLoader(false);
+			} else {
+				dispatch(setPerfomanceGoalAttachmentCount(0));
+				setLoader(false);
+			}
+		} catch (error) {}
+	};
 	return (
 		<>
 			<Box className='added-category-name'>
