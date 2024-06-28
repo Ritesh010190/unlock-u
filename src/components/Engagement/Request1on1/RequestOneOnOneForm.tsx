@@ -16,7 +16,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import GlobalSearch from '../../Common/GlobalSearch';
 // import { getLocalStorageItem } from '../../../services/StorageService';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { getUserById, updatePage } from '../../../action/common';
 import { getUserName, urlPatternValidation } from '../../../config/utils';
@@ -30,6 +30,7 @@ import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { AddLinkIcon } from '../../../config/svg/CommonSvg';
 import { NatureMeetingOptions } from '../../../config/constant';
 import { getSearchForFeedbackOneToOne } from '../../../action/personalFeedback';
+import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const {
@@ -61,6 +62,12 @@ export const RequestOneOnOneForm = (props: any) => {
 		team: false,
 		roleId: false,
 	});
+	useEffect(() => {
+		if (!oneToOneSettings) {
+			dispatch(getFeedbackOneToOneSetting());
+		}
+	}, []);
+
 	useEffect(() => {
 		if (isEdit && formData && formData.natureOfMeeting !== null && formData.natureOfMeeting !== undefined) {
 			setNatureOfMeetingSelected(NatureMeetingOptions.filter((item: any) => item.id === formData.natureOfMeeting));
@@ -295,7 +302,16 @@ export const RequestOneOnOneForm = (props: any) => {
 										isMulti={true}
 										customFilter={() => {}}
 										placeHolder={'Search'}
-										noOptionsMessage={<NoSearchRecord />}
+										noOptionsMessage={
+											<NoSearchRecord
+												noRecordsMessage={
+													oneToOneSettings.whomMeetingCanBeInitiated === 1 ||
+													oneToOneSettings.whomMeetingCanBeInitiated === 2
+														? 'You can initiate meetings with only your Direct reports.'
+														: ''
+												}
+											/>
+										}
 										showNoOptions={emptyRecords.reportingTo === true}
 										fetchAsyncData={true}
 										isSingleSelection={true}

@@ -53,7 +53,7 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
 				setLoader(false);
 			} else {
-				dispatch(setPerfomanceGoalAttachmentCount(0));
+				dispatch(setPerfomanceGoalAttachmentCount(0)); //sd
 				setLoader(false);
 			}
 		} catch (error) {}

@@ -144,7 +144,7 @@ export const Request1on1 = (props: any) => {
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
 	const [OtherAllTaskList, setOtherAllTaskList] = useState<any>(null);
-	const [addPermission, setAddPermission] = useState<boolean>([]);
+	const [addPermission, setAddPermission] = useState<boolean>(false);
 
 
 	const ref = useRef<any>(null);
