@@ -31,6 +31,7 @@ import {
 	goalFormListAPI,
 	goalCycleListAPI,
 	goalCycleRecordListAPI,
+	getWorkflowReversalCycleListAPI,
 	goalCycleDetailsAPI,
 	addGoalCycleAPI,
 	isTimeframeOverlapAPI,
@@ -52,6 +53,7 @@ import {
 	getPerformanceGoalTeamDetailsAPI,
 	performanceGoalFormDeleteReportAPI,
 	performanceGoalFormDownloadStatusReportAPI,
+	performanceGoalSettingReversalDownloadReportAPI,
 	getPerformanceGoalResponseListAPI,
 	exportGoalCycleAPI,
 	validateBulkUploadGoalFormApi,
@@ -426,6 +428,11 @@ export const goalCycleRecordList = (data) => {
 		return goalCycleRecordListAPI(data);
 	};
 };
+export const getWorkflowReversalCycleList = (data) => {
+	return () => {
+		return getWorkflowReversalCycleListAPI(data);
+	};
+};
 const getGoalConversationAlertSuccess = (payload) => ({
 	type: GOAL_CONVERSATION_ALERT_SUCCESS,
 	payload,
@@ -571,6 +578,12 @@ export const performanceGoalFormDeleteReport = (data) => {
 export const performanceGoalFormDownloadStatusReport = (data) => {
 	return () => {
 		return performanceGoalFormDownloadStatusReportAPI(data);
+	};
+};
+
+export const performanceGoalSettingReversalDownloadReport = (data) => {
+	return () => {
+		return performanceGoalSettingReversalDownloadReportAPI(data);
 	};
 };
 
