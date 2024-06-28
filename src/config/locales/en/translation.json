@@ -2175,5 +2175,7 @@
 	"noRecognizationYet":"No recognization yet",
 	"dueDateChangeHistory":"Due date change history",
 	"changedOnDate":"Changed on:",
-	"changedToDate":"Changed to:"
+	"changedToDate":"Changed to:",
+	"whoCanInitiate":"Who can initiate a meeting",
+	"meetingIntiated":"With whom can meeting be initiated"
 }

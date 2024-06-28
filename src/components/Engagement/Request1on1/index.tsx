@@ -72,6 +72,7 @@ import { getMonthDateYear } from '../../../config/utils';
 import { getAllGlobalTask } from '../../../action/globalTask';
 import MeetingNotesDownload from './MeetingNotesDownload';
 import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
+import { addFeedbackPermission } from '../../../action/personalFeedback';
 
 export const Request1on1 = (props: any) => {
 	const { tabSelected } = props;
@@ -143,6 +144,8 @@ export const Request1on1 = (props: any) => {
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 	const [allTaskList, setAllTaskList] = useState<any>(null);
 	const [OtherAllTaskList, setOtherAllTaskList] = useState<any>(null);
+	const [addPermission, setAddPermission] = useState<boolean>(false);
+
 
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
@@ -161,7 +164,7 @@ export const Request1on1 = (props: any) => {
 		if (!oneToOneSettings) {
 			dispatch(getFeedbackOneToOneSetting());
 		}
-
+		getPermissionToAddFeedback();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -212,7 +215,22 @@ export const Request1on1 = (props: any) => {
 		}
 		getTeamDetails();
 	};
-
+	const getPermissionToAddFeedback = async () => {
+		try {
+			const response: any = await dispatch(addFeedbackPermission());
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entity } = response.data;
+					setAddPermission(entity)
+				} else {
+					
+				}
+			}
+		} catch (e) {
+			
+			console.error(e);
+		}
+	};
 	const handleClickOutside = (event: any) => {
 		if (ref3?.current?.contains(event?.target) || ref4?.current?.contains(event?.target)) {
 			//
@@ -1497,7 +1515,7 @@ export const Request1on1 = (props: any) => {
 							)}
 						</div>
 						<div ref={ref1}>
-							{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+							{addPermission && (oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
 								<OKRButton
 									handleClick={handleClickRequestOneOnOneCreate}
 									icon={<AddIconSvg />}

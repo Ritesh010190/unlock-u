@@ -363,7 +363,7 @@
 		padding-top: 5px;
 	}
 	.engage-setting-switch {
-		padding: 15px 15px 20px;
+		padding: 0 0 0 11px;
 		.MuiFormControlLabel-label {
 			margin-left: 10px;
 		}
@@ -436,6 +436,15 @@
 				}
 				&.settings-fields-col3 {
 					width: 100%;
+					.settings-fields-col {
+						width: calc(33.333% - 10px);
+						max-width: calc(33.333% - 10px);
+					}
+				}
+			}
+			&.engage-setting-card-col-3 {
+				width: 100%;
+				.settings-fields {
 					.settings-fields-col {
 						width: calc(33.333% - 10px);
 						max-width: calc(33.333% - 10px);

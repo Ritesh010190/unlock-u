@@ -21,7 +21,13 @@ import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../config/s
 import CkEditor from '../Common/CkEditor/CkEditor';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { CategorySettings } from './CategorySettings';
-import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
+import {
+	getGoalAlertConversation,
+	getPerformanceGoalDocument,
+	getPerformanceGoalList,
+	saveUserGoalApi,
+	setPerfomanceGoalAttachmentCount,
+} from '../../action/adminSettings';
 import {
 	checkUnSavePopUpVisible,
 	formatDate,
@@ -170,6 +176,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	};
 	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any, tabToOpen?: string) => {
 		setCategorySettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
+		dispatch(setPerfomanceGoalAttachmentCount(0));
 		if (tabToOpen) {
 			setCurrentTab(tabToOpen);
 		}
@@ -180,7 +187,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setCategorySettingsOpen({ open: false, data: '' });
-		//getUserPerformanceGoalsList();
+		if (currentTab === 'conversation') {
+			getUserPerformanceGoalsList();
+			dispatch(getGoalAlertConversation());
+		}
 	};
 
 	const handleGoalSettingsDrawerOpen = (

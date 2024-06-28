@@ -14,9 +14,9 @@ import RequestPersonalFeedbackDirect from '../RequestPersonalFeedbackDirect';
 import AlertDialog from '../../Common/Dialog';
 import GivePersonalFeedbackDirect from '../GivePersonalFeedbackDirect';
 import { FeedbackDrawer } from '../FeedbackDrawer';
-import { getAllFeedbackCount } from '../../../action/personalFeedback';
 import { PendingPersonalFeedBackDirect } from '../PendingPersonalFeedBackDirect';
 import '../../../styles/pages/engagement/feedback.scss';
+import { getAllFeedbackCount } from '../../../action/personalFeedback';
 
 export default function Feedback(props: any) {
 	const { t } = useTranslation();
