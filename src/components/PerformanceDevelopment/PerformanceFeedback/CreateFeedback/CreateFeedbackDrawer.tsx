@@ -170,18 +170,17 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			let entity: any = resp.data.entity;
 			let reviewers: any = [];
-			console.log(entity);
-			if (entity.isBusinessUnitHead) {
+			if (entity.isBusinessUnitHead && entity.businessUnitHeadResponse) {
 				reviewers.push({
 					...entity.businessUnitHeadResponse,
 					isDeleteDisabled: true,
 					id: entity.businessUnitHeadResponse.businessUnitHeadId,
 				});
 			}
-			if (entity.isHRBP) {
+			if (entity.isHRBP && entity.hrbpResponse) {
 				reviewers.push({ ...entity.hrbpResponse, isDeleteDisabled: true, id: entity.hrbpResponse.hrbpId });
 			}
-			if (entity.isSkipLevelManager) {
+			if (entity.isSkipLevelManager && entity.skipLevelManagerResponse) {
 				reviewers.push({
 					...entity.skipLevelManagerResponse,
 					isDeleteDisabled: true,
@@ -198,7 +197,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 			setFeedbackReviewersList(reviewers);
 		}
 	};
-	console.log(feedbackFormDetails.nominee);
 	const getFeedbackTypes = async (feedbackTypeId = 0) => {
 		const requestParam = ``;
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
