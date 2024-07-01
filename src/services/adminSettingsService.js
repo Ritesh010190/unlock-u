@@ -117,7 +117,7 @@ export const performanceGoalFormDeleteReportAPI = (data) =>
 export const performanceGoalFormDownloadStatusReportAPI = (data) =>
 	downloadXLSFile(`${EMPLOYEE_STATUS_REPORT}?${data}`, data);
 export const performanceGoalSettingReversalDownloadReportAPI = (data) =>
-	downloadXLSFile(`${PERFORMANCE_GOAL_SETTING_REVERSAL_REPORT}`, data, 'POST');
+	downloadXLSFile(`${PERFORMANCE_GOAL_SETTING_REVERSAL_REPORT}?${data}`, data);
 export const deleteGoalFormAPI = (data) => deleteRequest(`${PERFORMACE_GOAL_FORM}?${data}`, data);
 export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOAL_LIST}?${data}`, data);
 export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}?${data}`, data);
