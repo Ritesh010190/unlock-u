@@ -762,7 +762,11 @@ export const TeamsAssessment = (props: any) => {
 															</Box>
 														</TableCell>
 														{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
-															<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2 col-small'>
+															<TableCell
+																align='center'
+																id={`team-assessment-cell-2`}
+																className='user-col2 col-small self-assessment-col'
+															>
 																<Box className='cell-wrap'>
 																	<Typography
 																		variant='body2'
@@ -781,7 +785,11 @@ export const TeamsAssessment = (props: any) => {
 																</Box>
 															</TableCell>
 														)}
-														<TableCell align='center' id={`team-assessment-cell-3`} className='user-col3'>
+														<TableCell
+															align='center'
+															id={`team-assessment-cell-3`}
+															className='user-col3 manage-assessment-col'
+														>
 															<Box className='cell-wrap'>
 																<Typography
 																	variant='body2'
@@ -891,7 +899,7 @@ export const TeamsAssessment = (props: any) => {
 																				label=''
 																			/>
 																			<Box className='user-info'>
-																				<Box className='user-img'>
+																				{/* <Box className='user-img'>
 																					{user.imagePath ? (
 																						<Avatar src={user.imagePath} />
 																					) : (
@@ -903,7 +911,7 @@ export const TeamsAssessment = (props: any) => {
 																							})}
 																						</Avatar>
 																					)}
-																				</Box>
+																				</Box> */}
 																				<Box className='user-info-details'>
 																					<Tooltip title={user.firstName + ' ' + user.lastName} arrow>
 																						<Typography
@@ -916,7 +924,7 @@ export const TeamsAssessment = (props: any) => {
 																		</Box>
 																	</TableCell>
 																	{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
-																		<TableCell className='user-col2 col-small'>
+																		<TableCell className='user-col2 col-small self-assessment-col'>
 																			<Box className='cell-wrap'>
 																				{!user.isSelfFormVisble && user.isSelfScoreVisible ? (
 																					<Typography>{user.selfAssessmentScore}</Typography>
