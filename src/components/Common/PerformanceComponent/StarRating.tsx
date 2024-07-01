@@ -94,9 +94,9 @@ export const StarRating = (props: any) => {
 							) : (
 								<></>
 							)}
-							<Typography variant='h4' className='font-weight-normal'>
-								{getQuestionNumber(section, question, sectionIndex, questionIndex)}
-								{question?.questionsName || ''}{' '}
+							<Typography variant='h4' className='ques-title font-weight-normal'>
+								<span>{getQuestionNumber(section, question, sectionIndex, questionIndex)}</span>
+								{question?.questionsName || ''}
 								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 							</Typography>
 						</Box>
