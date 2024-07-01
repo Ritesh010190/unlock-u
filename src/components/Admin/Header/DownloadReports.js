@@ -645,14 +645,9 @@ export default function DownloadReports(props) {
 		try {
 			setGoalSettingReversalLoader(true);
 			const response = await dispatch(
-				performanceGoalSettingReversalDownloadReport({
-					finder: '',
-					performanceGoalCycleId: goalSettingReversalReportCycle.performanceGoalCycleId,
-					startDate: null,
-					endDate: null,
-					sortingText: '',
-					order: '',
-				})
+				performanceGoalSettingReversalDownloadReport(
+					`performanceGoalCycleId=` + goalSettingReversalReportCycle.performanceGoalCycleId
+				)
 			);
 			if (response) {
 				const defaultName = 'GoalSettingReversalReport.xlsx';
