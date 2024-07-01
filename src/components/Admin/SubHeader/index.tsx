@@ -25,6 +25,7 @@ import { checkSupportPermissionType } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	GoalFormColoredIcon,
+	GoalWorkflowColoredIcon,
 	GoalsCycleColoredIcon,
 	ImportOkrsIcon,
 	ObjectiveIcon,
@@ -402,7 +403,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												}}
 											>
 												<ListItemAvatar>
-													<GoalFormColoredIcon />
+													<GoalWorkflowColoredIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('workflowReversal')} />
 											</ListItem>
