@@ -193,7 +193,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									}}
 								/>
 							</Box>
-							{(
+							{tabSelected !== 2 && (
 								<Box className='admin-tabpanel-head-right align-goals-head-right'>
 									<>
 										{paginationData && paginationData?.totalRecords && (

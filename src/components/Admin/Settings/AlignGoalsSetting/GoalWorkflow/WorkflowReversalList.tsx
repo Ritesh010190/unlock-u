@@ -35,7 +35,7 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 	const getWorkflowReversalList = async (requestPayload: any) => {
 		let requestParam = {
 			...requestPayload,
-			performanceGoalCycleId: 49,
+			performanceGoalCycleId: 0,
 			startDate: null,
 			endDate: null,
 		};
@@ -52,7 +52,7 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 		setLoader(false);
 	};
 
-	const sortUserList = (e: any, column: any) => {
+	const sortWorkflowReversalList = (e: any, column: any) => {
 		let newSortOrder = 'desc';
 		if (column === sortingData.column) {
 			newSortOrder = sortingData.order === 'asc' ? 'desc' : 'asc';
@@ -75,7 +75,7 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 						<ListItem className='workflow-reversal-col1'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'type')}
+								onClick={(e) => sortWorkflowReversalList(e, 'type')}
 								className={sortingData.column === 'type' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
 							>
 								<span className='sortable-label'>
@@ -88,7 +88,7 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 						<ListItem className='workflow-reversal-col2'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'name')}
+								onClick={(e) => sortWorkflowReversalList(e, 'name')}
 								className={sortingData.column === 'name' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
 							>
 								<span className={`sortable-label `}>
@@ -101,10 +101,12 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 						<ListItem className='workflow-reversal-col3'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'performanceGoalCycleName')}
-								 className={
-								 	sortingData.column === 'performanceGoalCycleName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
-								 }
+								onClick={(e) => sortWorkflowReversalList(e, 'performanceGoalCycleName')}
+								className={
+									sortingData.column === 'performanceGoalCycleName'
+										? `sort-title ${sortingData.order}`
+										: 'sort-title asc'
+								}
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
@@ -116,9 +118,9 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 						<ListItem className='workflow-reversal-col4'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'newStatusName')}
+								onClick={(e) => sortWorkflowReversalList(e, 'newStatusName')}
 								className={
-								 	sortingData.column === 'newStatusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+									sortingData.column === 'newStatusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>
@@ -131,8 +133,10 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 						<ListItem className='workflow-reversal-col5'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'oldStatusName')}
-								className={sortingData.column === 'oldStatusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
+								onClick={(e) => sortWorkflowReversalList(e, 'oldStatusName')}
+								className={
+									sortingData.column === 'oldStatusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+								}
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
@@ -144,8 +148,10 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 						<ListItem className='workflow-reversal-col6'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortUserList(e, 'reversalDateOn')}
-								className={sortingData.column === 'reversalDateOn' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
+								onClick={(e) => sortWorkflowReversalList(e, 'reversalDateOn')}
+								className={
+									sortingData.column === 'reversalDateOn' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+								}
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
