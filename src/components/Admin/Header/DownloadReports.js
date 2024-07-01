@@ -62,7 +62,7 @@ export default function DownloadReports(props) {
 	const currentCycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { directReports, roleId, isTeamLeader } = userDetail || {};
-	let userCycleDetails = {}; //JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	let userCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const progressRef = useRef();
 	const quarterRef = useRef();
 	const statusRef = useRef();
