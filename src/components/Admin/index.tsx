@@ -56,6 +56,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [goalCycleOpen, setGoalCycleOpen] = useState<any>({ open: false, data: {} });
 	const [openImportOkr, setOpenImportOkr] = useState<boolean>(false);
 	const [goalBulkFormOpen, setGoalBulkFormOpen] = useState<any>({ open: false, data: {} });
+	const [workflowReversalOpen, setWorkflowReversalOpen] = useState<any>({ open: false, data: {} });
 
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
@@ -158,6 +159,9 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleBulkGoalFormOpen = (event: any) => {
 		setGoalBulkFormOpen({ open: true, data: {} });
 	};
+	const handleWorkflowReversalOpen = (event: any) => {
+		setWorkflowReversalOpen({ open: true, data: {} });
+	};
 	return (
 		<Fragment>
 			<SubHeader
@@ -186,6 +190,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				setGoalCycleOpen={setGoalCycleOpen}
 				handleGoalCycleOpen={handleGoalCycleOpen}
 				handleBulkGoalFormOpen={handleBulkGoalFormOpen}
+				handleWorkflowReversalOpen={handleWorkflowReversalOpen}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -263,6 +268,9 @@ export const Admin: React.FC<any> = (props: any) => {
 						goalCycleOpen={goalCycleOpen}
 						setGoalCycleOpen={setGoalCycleOpen}
 						handleGoalCycleOpen={handleGoalCycleOpen}
+						workflowReversalOpen={workflowReversalOpen}
+						setWorkflowReversalOpen={setWorkflowReversalOpen}
+						handleWorkflowReversalOpen={handleWorkflowReversalOpen}
 					/>
 				</AdminTabPanel>
 
@@ -283,7 +291,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						openCreateUserDrawer={openCreateUserDrawer}
 					/>
 				)}
-				
+
 				{goalBulkFormOpen.open && (
 					<AddBulkFormDrawer
 						{...props}

@@ -7,20 +7,19 @@ import {
 	FormLabel,
 	Grow,
 	InputAdornment,
+	Link,
 	Radio,
 	RadioGroup,
 	TextField,
+	Typography,
 } from '@material-ui/core';
 import { EmailIcon, ErrorIcon, NameIcon, ReportingToIcon } from '../../../../../config/svg/formElementIcons';
-import { SearchIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { ReversalStageDropdown } from './ReversalStageDropdown';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { GoalFormIcon } from '../../../../../config/svg/MyGoalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../../../config/enums';
 import {
-	getGoalCycleSelectorApi,
-	getPerformanceGoalList,
 	goalCycleRecordList,
 	savePerformanceWorkflow,
 	savePerformanceWorkflowCurrentStage,
@@ -28,17 +27,15 @@ import {
 } from '../../../../../action/adminSettings';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
-import { EmployeeSearch } from '../../../../Recognize/RecognizePost/EmployeeSearch';
-import { searchEmployee, searchEmployeeOnString } from '../../../../../action/search';
-import { globalSearchAPI } from '../../../../../services/GlobalSearchService';
 import { useSnackbar } from 'notistack';
+import { BackArrow } from '../../../../../config/svg/GlobalSvg';
 
 export const GoalWorkflow: React.FC<any> = (props) => {
+	const { workflowReversalOpen, setWorkflowReversalOpen, setTabSelected } = props;
 	const { t } = useTranslation();
 	const [radioButtonDefaultValue, setRadioButtonDefaultValue] = useState<any>('1');
 	const [allEmpChecked, setAllEmployeeChecked] = useState<any>(false);
 	const { goalUserCycle } = useSelector((state: any) => state?.adminSettingReducer);
-	const [performanceGoalsList, setPerformanceGoalsList] = useState<any>({});
 	const [selectedCycle, setSelectedCycle] = useState<any>([]);
 	const [reversalStatus, setReversalStatus] = useState<any>([]);
 	const [cycleList, setCycleList] = useState<any>([]);
@@ -47,6 +44,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 	const [formErrors, setFormErrors] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
 	const [cycleFetched, setCycleFetched] = useState<boolean>(false);
+	const [optionsList, setOptionsList] = useState<any>([]);
 
 	useEffect(() => {
 		console.log('cycleFetched:', cycleFetched, 'goalUserCycle::', goalUserCycle);
@@ -97,7 +95,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 	const handleRadioButtonChange = (e: any) => {
 		const { target } = e;
 		setRadioButtonDefaultValue(target.value);
-		setFormData({ ...formData, type: parseInt(target.value), status:{}, userData:{} });
+		setFormData({ ...formData, type: parseInt(target.value), status: {}, userData: {} });
 		setAllEmployeeChecked(target.checked && target.value === '1' ? false : true);
 	};
 	const onSelectUser = (data: any) => {
@@ -198,9 +196,26 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const [optionsList, setOptionsList] = useState<any>([]);
+
+	const handleBackButtonOnClick = (event: any) => {
+		setWorkflowReversalOpen({ open: false, data: {} });
+		setTabSelected(2);
+	};
+
 	return (
 		<Box className='goal-workflow-settings-area'>
+			<Box className='admin-tabpanel-inner'>
+				<Box className='admin-tabpanel-head' id='top-section'>
+					<Box className='back-to-main' onClick={handleBackButtonOnClick}>
+						<Typography variant='body2'>
+							<Link id='back-btn'>
+								<BackArrow /> {t('back')}
+							</Link>
+						</Typography>
+					</Box>
+					<Typography variant='h2'>{t('workflowReversal')}</Typography>
+				</Box>
+			</Box>
 			<Box className='full-rectangular-card'>
 				<Box className='goal-workflow-type'>
 					<Box className='settings-fields settings-fields-col3'>
@@ -448,7 +463,13 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 						setRadioButtonDefaultValue('1');
 					}}
 				/>
-				<OKRButton className='btn-primary' id='save-btn' text={t('saveBtn')} handleClick={saveForm} disabled={formData?.status?.status === Enums.ZERO}/>
+				<OKRButton
+					className='btn-primary'
+					id='save-btn'
+					text={t('saveBtn')}
+					handleClick={saveForm}
+					disabled={formData?.status?.status === Enums.ZERO}
+				/>
 			</Box>
 		</Box>
 	);
