@@ -81,6 +81,7 @@ import {
 	ALIGN_GOAL_PAGINATION_DATA,
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	ALIGN_GOAL_CYCLE_WORKFLOW_PAGINATION_DATA,
 	SET_GOAL_CYCLE_FORM,
 	MANAGE_GOAL_TAB_COUNT_SUCCESS,
 	MANAGE_GOAL_TAB_COUNT_FAILED,
@@ -616,6 +617,11 @@ export const setHighlightGoalCycleId = (payload) => ({
 
 export const setGoalCyclePaginationData = (payload) => ({
 	type: ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	payload,
+});
+
+export const setGoalCycleWorkflowPaginationData = (payload) => ({
+	type: ALIGN_GOAL_CYCLE_WORKFLOW_PAGINATION_DATA,
 	payload,
 });
 
