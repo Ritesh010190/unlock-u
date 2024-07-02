@@ -201,7 +201,7 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 			whomMeetingCanBeInitiated: selectedWhomTakenByOption.length > 0 ? selectedWhomTakenByOption[0]?.id : 1,
 
 			initiateMeetingPermission:
-				selectedMeetingNotesTakenByOption.length > 0 ? selectedMeetingNotesTakenByOption[0]?.id : 1,
+				selectedMeetingInitiateTakenByOption.length > 0 ? selectedMeetingInitiateTakenByOption[0]?.id : 1,
 		};
 
 		const response: any = await dispatch(saveFeedbackOneToOneSetting(orgData));
