@@ -68,31 +68,33 @@ export const WorkflowReversalCycleFilter: React.FC<any> = (props) => {
 					<Grow {...TransitionProps}>
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
-								<Box className='task-filter-wrap'>
-									<Box className='task-filter-wrap-inner'>
-										<Box className='task-due-date-filter'>
-											<Typography variant='body2'>{t('byDueDate')}:</Typography>
-											<List>
-												{workflowReversalList &&
-													workflowReversalList.length &&
-													workflowReversalList.map((item: any, index: any) => {
-														return (
-															<>
-																<ListItem
-																	key={item.performanceCycleId}
-																	// onClick={(e: any) => {
-																	// 	handleClickAway();
-																	// 	setPerformList(item);
-																	// 	handleCycleClick(item.performanceCycleId, item.name);
-																	// }}
-																>
-																	<ListItemText primary={item.name} />
-																</ListItem>
-															</>
-														);
-													})}
-											</List>
-										</Box>
+								<Box className='list-filter-wrap'>
+									<Box className='list-filter-wrap-inner'>
+										<List>
+											{workflowReversalList &&
+												workflowReversalList.length &&
+												workflowReversalList.map((item: any, index: any) => {
+													return (
+														<>
+															<ListItem key={item.performanceCycleId}>
+																<FormControlLabel
+																	control={
+																		<Checkbox
+																			icon={<BorderCheckboxIcon />}
+																			checkedIcon={<CheckedIcon />}
+																			//checked={filterCondition.days.includes(index + 1)}
+																			value={index}
+																			//onChange={(e) => handleFilterChanged(e, index + 1, 'days')}
+																			color='primary'
+																		/>
+																	}
+																	label={item.name}
+																/>
+															</ListItem>
+														</>
+													);
+												})}
+										</List>
 									</Box>
 									{/* <Box className='task-filter-actions'>
 										<OKRButton
