@@ -49,13 +49,13 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	useEffect(() => {
 		dispatch(getOkrMasterData());
 		getDrDetails();
-	}, [searchText, pageIndex, filterDetails, teamToFilter]);
+	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);
 
 	const getDrDetails = async () => {
 		try {
 			//setLoader(true);
 			let requestParam: any = {
-				cycleId: cycleId,
+				cycleId: props.userSelectedCycle?.organisationCycleId || cycleId,
 				employeeId: userDetail.employeeId,
 				pageIndex: pageIndex,
 				pageSize: filterData.pageSize,
