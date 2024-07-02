@@ -265,6 +265,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 										<WorkflowReversalCycleFilter
 											workflowReversalCycleList={workflowReversalCycleList}
 											handleWorkflowFilterChanged={handleWorkflowFilterChanged}
+											selectedWorkflowFilterCycleId={selectedWorkflowFilterCycleId}
 										/>
 									)}
 									{!(paginationData && paginationData?.totalRecords) &&
