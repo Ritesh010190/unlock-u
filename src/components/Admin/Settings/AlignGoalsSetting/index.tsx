@@ -26,6 +26,7 @@ import {
 	setPaginationData,
 	exportGoalFormListReport,
 	exportGoalCycleListReport,
+	getWorkflowReversalCycleList,
 } from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
@@ -36,6 +37,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { OKRButton } from '../../../Common/OKRButton';
 import { GoalWorkflow } from './GoalWorkflow';
 import { WorkflowReversalList } from './GoalWorkflow/WorkflowReversalList';
+import { WorkflowReversalCycleFilter } from './GoalWorkflow/WorkflowReversalCycleFilter';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -60,6 +62,11 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const [goalCycleSearchValue, setGoalCycleSearchValue] = useState<string>('');
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const { paginationData } = useSelector((state: any) => state?.adminSettingReducer);
+	const [workflowReversalList, setWorkflowReversalList] = useState([]);
+
+	useEffect(() => {
+		getWorkflowReversalList();
+	}, []);
 
 	// ==============================================================================
 	//                Goal Cycle List Start
@@ -137,6 +144,40 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+
+	const getWorkflowReversalList = async () => {
+		try {
+			const response: any = await dispatch(getWorkflowReversalCycleList());
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entityList } = response.data;
+					if (entityList) {
+						let records = entityList;
+						if (records && records.length) {
+							let recordsCpy = records.map((item: any) => {
+								return {
+									...item,
+									performanceCycleId: item.performanceGoalCycleId,
+									name: item.performanceGoalCycleName,
+								};
+							});
+							setWorkflowReversalList(recordsCpy);
+							//setGoalSettingReversalReportCycle(recordsCpy[0]);
+						} else {
+							setWorkflowReversalList([]);
+						}
+					} else {
+						setWorkflowReversalList([]);
+					}
+				} else {
+					setWorkflowReversalList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
 	const handleExportGoalCycleReport = async () => {
 		try {
 			const response: any = await dispatch(exportGoalCycleListReport(''));
@@ -157,6 +198,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+
 	return (
 		<>
 			{loader && (
@@ -282,6 +324,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									</>
 								</Box>
 							)}
+							{tabSelected === 2 && <WorkflowReversalCycleFilter workflowReversalList={workflowReversalList} />}
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<GoalCyclesList
