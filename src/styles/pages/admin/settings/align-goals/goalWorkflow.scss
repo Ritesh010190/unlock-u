@@ -210,7 +210,7 @@
 	}
 }
 .filter-list-popup {
-	width: 180px;
+	width: 208px;
 	z-index: 9999;
 	.MuiPaper-elevation1 {
 		margin-top: 10px;
@@ -226,7 +226,7 @@
 			margin-left: 0;
 			bottom: 0;
 			top: 0px;
-			right: 5px;
+			left: 60px;
 			box-sizing: border-box;
 			transform-origin: 0 0;
 			@include transform(rotate(133deg));
@@ -245,16 +245,18 @@
 	}
 	ul {
 		li {
-			padding: 3px 0px;
+			padding: 10px;
 			border-bottom: 1px solid rgba($color-input-field, 0.2);
-			.MuiFormControlLabel-root {
-				width: 100%;
-				margin: 0;
-				padding: 0 10px;
-			}
+			cursor: pointer;
 			&:last-child {
 				border-bottom: none;
 			}
+			&:hover {
+				background: $color-hover;
+			}
+			// &.active {
+			// 	background: $color-secondary2;
+			// }
 		}
 	}
 }
