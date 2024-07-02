@@ -21,7 +21,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [drUserData, setDrUserData] = useState<any>([]);
 	const [loadData, setLoadData] = useState<any>([]);
 
-	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 9, totalPages: 1 });
+	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 99999, totalPages: 1 });
 	const [pageIndex, setPageIndex] = useState(1);
 	const [searchText, setSearchText] = useState<string>('');
 
@@ -129,7 +129,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 			order: order,
 			id: id,
 		});
-		setFilterData({ pageIndex: 1, pageSize: 9, totalPages: 1 });
+		setFilterData({ pageIndex: 1, pageSize: 99999, totalPages: 1 });
 		setPageIndex(1);
 	};
 	const handlePeopleProgressClose = (event: any, type: any, ids: any = []) => {
@@ -137,7 +137,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 			handleOptionClick(0);
 		} else{
 			setTeamToFilter(ids);
-			setFilterData({ pageIndex: 1, pageSize: 9, totalPages: 1 });
+			setFilterData({ pageIndex: 1, pageSize: 99999, totalPages: 1 });
 			setPageIndex(1);
 			setSearchText('');
 		}
@@ -180,7 +180,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 													{selectedOption === 0 ? `(${filterData?.totalRecords})` : ''}
 												</ListItemText>
 											</ListItem>
-											{props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && (
+											{/* {props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && ( */}
 												<ListItem
 													component='div'
 													onClick={(e) => {
@@ -192,7 +192,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 												>
 													<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
 												</ListItem>
-											)}
+											{/* )} */}
 										</List>
 									</Box>
 								</Box>
