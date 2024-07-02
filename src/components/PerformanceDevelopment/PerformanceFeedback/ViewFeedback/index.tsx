@@ -198,9 +198,12 @@ export const ViewFeedback = (props: any) => {
 						) : (
 							<></>
 						)}
-						{(feedbackDetails?.feedbackStatusId === 2 && feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 2 && feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 1 &&
-							(feedbackDetails?.feedbackCategoryResponse?.editEndDateType !== 1 &&
-								feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 1)) && (
+						{feedbackDetails?.feedbackStatusId === 2 &&
+							feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 2 &&
+							feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 1 &&
+							feedbackDetails?.feedbackCategoryResponse?.editEndDateType !== 1 &&
+							feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 1 &&
+							feedbackDetails?.feedbackCategoryResponse?.editTimeFrameType !== 0 && (
 								<OKRButton
 									wrapClassName='extend-btn-disabled'
 									className='btn-link-type1 font-weight-bold'
