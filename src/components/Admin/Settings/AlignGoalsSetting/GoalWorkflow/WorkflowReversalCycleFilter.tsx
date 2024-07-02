@@ -23,7 +23,7 @@ import { BorderCheckboxIcon, CheckedIcon } from '../../../../../config/svg/formE
 
 export const WorkflowReversalCycleFilter: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { workflowReversalList } = props;
+	const { workflowReversalCycleList, handleWorkflowFilterChanged } = props;
 
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -71,41 +71,21 @@ export const WorkflowReversalCycleFilter: React.FC<any> = (props) => {
 								<Box className='list-filter-wrap'>
 									<Box className='list-filter-wrap-inner'>
 										<List>
-											{workflowReversalList &&
-												workflowReversalList.length &&
-												workflowReversalList.map((item: any, index: any) => {
+											{workflowReversalCycleList &&
+												workflowReversalCycleList.length &&
+												workflowReversalCycleList.map((item: any, index: any) => {
 													return (
 														<>
 															<ListItem key={item.performanceCycleId}>
-																<FormControlLabel
-																	control={
-																		<Checkbox
-																			icon={<BorderCheckboxIcon />}
-																			checkedIcon={<CheckedIcon />}
-																			//checked={filterCondition.days.includes(index + 1)}
-																			value={index}
-																			//onChange={(e) => handleFilterChanged(e, index + 1, 'days')}
-																			color='primary'
-																		/>
-																	}
-																	label={item.name}
-																/>
+																<ListItem onClick={(e) => handleWorkflowFilterChanged(item.performanceCycleId)}>
+																	{item.name}
+																</ListItem>
 															</ListItem>
 														</>
 													);
 												})}
 										</List>
 									</Box>
-									{/* <Box className='task-filter-actions'>
-										<OKRButton
-											className='apply-btn btn-primary'
-											text={t('applyLabel')}
-											handleClick={(e: any) => {
-												handleClose(e);
-												handleApplyFilterClick(e);
-											}}
-										/>
-									</Box> */}
 								</Box>
 							</Paper>
 						</ClickAwayListener>

@@ -226,7 +226,7 @@
 			margin-left: 0;
 			bottom: 0;
 			top: 0px;
-			left: 50px;
+			right: 5px;
 			box-sizing: border-box;
 			transform-origin: 0 0;
 			@include transform(rotate(133deg));
@@ -245,7 +245,7 @@
 	}
 	ul {
 		li {
-			padding: 0px;
+			padding: 3px 0px;
 			border-bottom: 1px solid rgba($color-input-field, 0.2);
 			.MuiFormControlLabel-root {
 				width: 100%;

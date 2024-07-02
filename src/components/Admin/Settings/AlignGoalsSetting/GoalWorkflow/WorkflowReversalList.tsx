@@ -11,7 +11,7 @@ import { getFullName, getMonthDateYear } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 
 export const WorkflowReversalList: React.FC<any> = (props: any) => {
-	const { setLoader, goalCycleSearchTextArray, pageIndex, pageSize } = props;
+	const { setLoader, goalCycleSearchTextArray, pageIndex, pageSize, selectedWorkflowFilterCycleId } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [workflowReversalListData, setWorkflowReversalListData] = useState<any>(null);
@@ -26,16 +26,17 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 			finder: goalCycleSearchTextArray,
 			pageIndex: pageIndex,
 			sortingText: sortingData.column,
+			performanceGoalCycleId: selectedWorkflowFilterCycleId,
 			order: sortingData.order,
 			pageSize: pageSize,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [goalCycleSearchTextArray, pageIndex, pageSize]);
+	}, [goalCycleSearchTextArray, pageIndex, pageSize, selectedWorkflowFilterCycleId]);
 
 	const getWorkflowReversalList = async (requestPayload: any) => {
 		let requestParam = {
 			...requestPayload,
-			performanceGoalCycleId: 0,
+			//performanceGoalCycleId: 0,
 			startDate: null,
 			endDate: null,
 		};
@@ -101,7 +102,9 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 								variant='body2'
 								onClick={(e) => sortWorkflowReversalList(e, 'employeeDetails.firstName')}
 								className={
-									sortingData.column === 'employeeDetails.firstName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+									sortingData.column === 'employeeDetails.firstName'
+										? `sort-title ${sortingData.order}`
+										: 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>
