@@ -6,12 +6,12 @@ import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
 import '../../../../../styles/pages/admin/settings/align-goals/goalWorkflowList.scss';
 import { useDispatch } from 'react-redux';
-import { workflowReversalList } from '../../../../../action/adminSettings';
+import { workflowReversalList, setGoalCycleWorkflowPaginationData } from '../../../../../action/adminSettings';
 import { getFullName, getMonthDateYear } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 
 export const WorkflowReversalList: React.FC<any> = (props: any) => {
-	const { setLoader, goalCycleSearchTextArray, pageIndex, pageSize } = props;
+	const { setLoader, goalCycleSearchTextArray, pageIndex, pageSize, selectedWorkflowFilterCycleId } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [workflowReversalListData, setWorkflowReversalListData] = useState<any>(null);
@@ -26,16 +26,17 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 			finder: goalCycleSearchTextArray,
 			pageIndex: pageIndex,
 			sortingText: sortingData.column,
+			performanceGoalCycleId: selectedWorkflowFilterCycleId,
 			order: sortingData.order,
 			pageSize: pageSize,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [goalCycleSearchTextArray, pageIndex, pageSize]);
+	}, [goalCycleSearchTextArray, pageIndex, pageSize, selectedWorkflowFilterCycleId]);
 
 	const getWorkflowReversalList = async (requestPayload: any) => {
 		let requestParam = {
 			...requestPayload,
-			performanceGoalCycleId: 0,
+			//performanceGoalCycleId: 0,
 			startDate: null,
 			endDate: null,
 		};
@@ -43,7 +44,18 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 		const response: any = await dispatch(workflowReversalList(requestParam));
 		if (response) {
 			if (response && response.data && response.data.status === 200) {
-				setWorkflowReversalListData(response.data.entityList);
+				const { entity } = response.data;
+				dispatch(setGoalCycleWorkflowPaginationData(entity));
+				if (entity) {
+					const { records } = entity || {};
+					if (records && records.length) {
+						setWorkflowReversalListData(records);
+					} else {
+						setWorkflowReversalListData([]);
+					}
+				} else {
+					setWorkflowReversalListData([]);
+				}
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -88,8 +100,12 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 						<ListItem className='workflow-reversal-col2'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortWorkflowReversalList(e, 'name')}
-								className={sortingData.column === 'name' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
+								onClick={(e) => sortWorkflowReversalList(e, 'employeeDetails.firstName')}
+								className={
+									sortingData.column === 'employeeDetails.firstName'
+										? `sort-title ${sortingData.order}`
+										: 'sort-title asc'
+								}
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
