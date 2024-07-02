@@ -14,6 +14,7 @@ import {
 	ALIGN_GOAL_PAGINATION_DATA,
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	ALIGN_GOAL_CYCLE_WORKFLOW_PAGINATION_DATA,
 	SET_GOAL_CYCLE_FORM,
 	MANAGE_GOAL_TAB_COUNT_SUCCESS,
 	MANAGE_GOAL_TAB_COUNT_FAILED,
@@ -134,6 +135,11 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				highlightGoalCycleId: action.payload || null,
 			};
 		case ALIGN_GOAL_CYCLE_PAGINATION_DATA:
+			return {
+				...state,
+				paginationData: action.payload || {},
+			};
+		case ALIGN_GOAL_CYCLE_WORKFLOW_PAGINATION_DATA:
 			return {
 				...state,
 				paginationData: action.payload || {},
