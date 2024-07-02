@@ -26,6 +26,7 @@ import {
 	setPaginationData,
 	exportGoalFormListReport,
 	exportGoalCycleListReport,
+	getWorkflowReversalCycleList,
 } from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
@@ -36,6 +37,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { OKRButton } from '../../../Common/OKRButton';
 import { GoalWorkflow } from './GoalWorkflow';
 import { WorkflowReversalList } from './GoalWorkflow/WorkflowReversalList';
+import { WorkflowReversalCycleFilter } from './GoalWorkflow/WorkflowReversalCycleFilter';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -60,6 +62,12 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const [goalCycleSearchValue, setGoalCycleSearchValue] = useState<string>('');
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const { paginationData } = useSelector((state: any) => state?.adminSettingReducer);
+	const [workflowReversalCycleList, setWorkflowReversalCycleList] = useState([]);
+	const [selectedWorkflowFilterCycleId, setSelectedWorkflowFilterCycleId] = useState<any>(0);
+
+	useEffect(() => {
+		getWorkflowReversalCycle();
+	}, []);
 
 	// ==============================================================================
 	//                Goal Cycle List Start
@@ -137,6 +145,40 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+
+	const getWorkflowReversalCycle = async () => {
+		try {
+			const response: any = await dispatch(getWorkflowReversalCycleList());
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entityList } = response.data;
+					if (entityList) {
+						let records = entityList;
+						if (records && records.length) {
+							let recordsCpy = records.map((item: any) => {
+								return {
+									...item,
+									performanceCycleId: item.performanceGoalCycleId,
+									name: item.performanceGoalCycleName,
+								};
+							});
+							setWorkflowReversalCycleList(recordsCpy);
+							//setGoalSettingReversalReportCycle(recordsCpy[0]);
+						} else {
+							setWorkflowReversalCycleList([]);
+						}
+					} else {
+						setWorkflowReversalCycleList([]);
+					}
+				} else {
+					setWorkflowReversalCycleList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
 	const handleExportGoalCycleReport = async () => {
 		try {
 			const response: any = await dispatch(exportGoalCycleListReport(''));
@@ -157,6 +199,11 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+
+	const handleWorkflowFilterChanged = (value: number) => {
+		setSelectedWorkflowFilterCycleId(value);
+	};
+
 	return (
 		<>
 			{loader && (
@@ -193,68 +240,63 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									}}
 								/>
 							</Box>
-							{tabSelected !== 2 && (
-								<Box className='admin-tabpanel-head-right align-goals-head-right'>
-									<>
-										{paginationData && paginationData?.totalRecords && (
-											<Box>
-												<TablePagination
-													component='div'
-													className='user-list-pagination'
-													count={paginationData?.totalRecords}
-													page={pageIndex > 1 ? pageIndex - 1 : 0}
-													onPageChange={handleGoalCycleChangePage}
-													rowsPerPage={pageSize}
-													onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
-													SelectProps={{
-														MenuProps: {
-															PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-														},
-													}}
-												/>
-											</Box>
-										)}
-										{!(paginationData && paginationData?.totalRecords) &&
-										goalCycleSearchValue === '' &&
-										goalCycleSearchTextArray.length === 0 ? (
-											<></>
-										) : (
-											<Box className='user-search'>
-												<TextField
-													className='search-text-field'
-													id='user-src-field'
-													placeholder={t('cycleSearchPlaceHolder')}
-													fullWidth
-													value={goalCycleSearchValue}
-													onChange={(e) => handleGoalCycleChange(e)}
-													onKeyDown={(e) => goalCycleSearchClicked(e)}
-													InputProps={{
-														startAdornment: (
-															<InputAdornment position='start'>
-																<SearchIcon />
-															</InputAdornment>
-														),
-													}}
-												/>
-												{goalCycleSearchTextArray && (
-													<Box className='user-search-chip'>
-														<List>
-															<ListItem>
-																{goalCycleSearchTextArray.length > 20 ? (
-																	<Tooltip title={goalCycleSearchTextArray} arrow>
-																		<Chip
-																			label={goalCycleSearchTextArray.substring(0, 20) + '...'}
-																			onDelete={clearGoalCycleSearch}
-																			deleteIcon={
-																				<span>
-																					<CrossIcon />
-																				</span>
-																			}
-																		/>
-																	</Tooltip>
-																) : (
+							{/* {tabSelected !== 2 && ( */}
+							<Box className='admin-tabpanel-head-right align-goals-head-right'>
+								<>
+									{paginationData && paginationData?.totalRecords && (
+										<Box>
+											<TablePagination
+												component='div'
+												className='user-list-pagination'
+												count={paginationData?.totalRecords}
+												page={pageIndex > 1 ? pageIndex - 1 : 0}
+												onPageChange={handleGoalCycleChangePage}
+												rowsPerPage={pageSize}
+												onRowsPerPageChange={handleGoalCycleChangeRowsPerPage}
+												SelectProps={{
+													MenuProps: {
+														PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+													},
+												}}
+											/>
+										</Box>
+									)}
+									{paginationData && paginationData?.totalRecords && tabSelected === 2 && (
+										<WorkflowReversalCycleFilter
+											workflowReversalCycleList={workflowReversalCycleList}
+											handleWorkflowFilterChanged={handleWorkflowFilterChanged}
+										/>
+									)}
+									{!(paginationData && paginationData?.totalRecords) &&
+									goalCycleSearchValue === '' &&
+									goalCycleSearchTextArray.length === 0 ? (
+										<></>
+									) : (
+										<Box className='user-search'>
+											<TextField
+												className='search-text-field'
+												id='user-src-field'
+												placeholder={t('cycleSearchPlaceHolder')}
+												fullWidth
+												value={goalCycleSearchValue}
+												onChange={(e) => handleGoalCycleChange(e)}
+												onKeyDown={(e) => goalCycleSearchClicked(e)}
+												InputProps={{
+													startAdornment: (
+														<InputAdornment position='start'>
+															<SearchIcon />
+														</InputAdornment>
+													),
+												}}
+											/>
+											{goalCycleSearchTextArray && (
+												<Box className='user-search-chip'>
+													<List>
+														<ListItem>
+															{goalCycleSearchTextArray.length > 20 ? (
+																<Tooltip title={goalCycleSearchTextArray} arrow>
 																	<Chip
-																		label={goalCycleSearchTextArray}
+																		label={goalCycleSearchTextArray.substring(0, 20) + '...'}
 																		onDelete={clearGoalCycleSearch}
 																		deleteIcon={
 																			<span>
@@ -262,26 +304,37 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 																			</span>
 																		}
 																	/>
-																)}
-															</ListItem>
-														</List>
-													</Box>
-												)}
-											</Box>
-										)}
-										{paginationData?.totalRecords > 0 && (
-											<Box className='align-goals-download'>
-												<OKRButton
-													className='btn-circle-white download-btn'
-													icon={<DownloadIcon />}
-													title={tabSelected === 1 ? t('downloadGoalFormsDetails') : t('downloadGoalCycleDetails')}
-													handleClick={tabSelected === 1 ? handleExportGoalFormReport : handleExportGoalCycleReport}
-												></OKRButton>
-											</Box>
-										)}
-									</>
-								</Box>
-							)}
+																</Tooltip>
+															) : (
+																<Chip
+																	label={goalCycleSearchTextArray}
+																	onDelete={clearGoalCycleSearch}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															)}
+														</ListItem>
+													</List>
+												</Box>
+											)}
+										</Box>
+									)}
+									{tabSelected !== 2 && paginationData?.totalRecords > 0 && (
+										<Box className='align-goals-download'>
+											<OKRButton
+												className='btn-circle-white download-btn'
+												icon={<DownloadIcon />}
+												title={tabSelected === 1 ? t('downloadGoalFormsDetails') : t('downloadGoalCycleDetails')}
+												handleClick={tabSelected === 1 ? handleExportGoalFormReport : handleExportGoalCycleReport}
+											></OKRButton>
+										</Box>
+									)}
+								</>
+							</Box>
+							{/* //)} */}
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<GoalCyclesList
@@ -312,6 +365,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								pageIndex={pageIndex}
 								pageSize={pageSize}
 								setLoader={setLoader}
+								selectedWorkflowFilterCycleId={selectedWorkflowFilterCycleId}
 							/>
 						</SettingsTabPanel>
 					</Box>
