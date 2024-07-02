@@ -44,7 +44,7 @@ export const TeamProgressDrawer = (props: any) => {
 			cycleId: cycleId,
 			employeeId: userDetail.employeeId,
 			pageIndex: pageIndex,
-			pageSize: 10,
+			pageSize: 99999,
 			sortingText: sorting.sortingText,
 			order: sorting.order,
 			finder: searchText ? [searchText] : [],

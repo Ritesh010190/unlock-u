@@ -21,7 +21,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [drUserData, setDrUserData] = useState<any>([]);
 	const [loadData, setLoadData] = useState<any>([]);
 
-	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 9, totalPages: 1 });
+	const [filterData, setFilterData] = useState<any>({ pageIndex: 1, pageSize: 99999, totalPages: 1 });
 	const [pageIndex, setPageIndex] = useState(1);
 	const [searchText, setSearchText] = useState<string>('');
 
@@ -173,19 +173,19 @@ export const PeopleProgress: React.FC<any> = (props) => {
 													{selectedOption === 0 ? `(${filterData?.totalRecords})` : ''}
 												</ListItemText>
 											</ListItem>
-											{props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && (
-												<ListItem
-													component='div'
-													onClick={(e) => {
-														handleClickAway();
-														handleOptionClick(1);
-														setOpenPeopleProgress(true);
-													}}
-													className={`${selectedOption === 1 ? 'active' : ''} `}
-												>
-													<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
-												</ListItem>
-											)}
+											{/* {props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && ( */}
+											<ListItem
+												component='div'
+												onClick={(e) => {
+													handleClickAway();
+													handleOptionClick(1);
+													setOpenPeopleProgress(true);
+												}}
+												className={`${selectedOption === 1 ? 'active' : ''} `}
+											>
+												<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
+											</ListItem>
+											{/* )} */}
 										</List>
 									</Box>
 								</Box>
