@@ -69,7 +69,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 		>
 			{/* {keyData?.isConfidenceAlert && (
 				<Tooltip
-					arrow={true}
+					arrow
 					title={`${type === 1 ? t('updateConfidence') : t('confidenceAlert')}`}
 					classes={{ popper: `tooltip-alert  ${type === 1 ? '' : 'tooltip-layout2'}` }}
 				>
@@ -86,7 +86,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 					onMouseLeave={handleClose}
 				>
 					{/* Not Set not-set class  {`${t('notSetTooltip')}`}*/}
-					<Tooltip arrow={true} title={''} classes={{ popper: 'tooltip-layout6' }}>
+					<Tooltip arrow title={''} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className='confi-label'>
 							{confidenceIcon(confidenceValue)}
 							<Typography
@@ -138,7 +138,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 
 			{type === 3 && (
 				<Box>
-					<Tooltip arrow={true} title={`${t('notSetTooltip')}`} classes={{ popper: 'tooltip-layout6' }}>
+					<Tooltip arrow title={`${t('notSetTooltip')}`} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className='confi-label'>
 							{confidenceIcon(0)}
 							<Typography component='span' variant='h6' className={`confi-text disabled-text`}>
