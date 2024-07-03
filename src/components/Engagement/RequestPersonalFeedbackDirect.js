@@ -386,7 +386,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 													</Box>
 												</Box>
 												<Box className='personal-feed-col2'>
-													<Tooltip title={`${t('pfRequestedOn')}`}>
+													<Tooltip title={`${t('pfRequestedOn')}`} arrow>
 														<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
 													</Tooltip>
 												</Box>
