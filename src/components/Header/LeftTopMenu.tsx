@@ -271,8 +271,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnText={
 								<Badge
 									invisible={
-										(!props.confidenceAlertData?.isNewOkrAlert &&
-										!goalConversationAlert?.isConversationRedDotAlert) ||
+										(!props.confidenceAlertData?.isNewOkrAlert && !goalConversationAlert?.isConversationRedDotAlert) ||
 										props.currentRoute === HOME
 									}
 									//invisible={!props.confidenceAlertData?.isNewOkrAlert}
@@ -552,6 +551,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 																<></>
 															)
 														}
+														arrow
 													>
 														<Badge
 															invisible={
@@ -588,6 +588,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 																<></>
 															)
 														}
+														arrow
 													>
 														<Badge
 															invisible={pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert}
