@@ -353,9 +353,6 @@
 			width: 30px;
 			height: 30px;
 			@include border-radius(30px);
-			svg {
-				max-width: 1.07em;
-			}
 		}
 	}
 	&.team-filter-no-percentage {
