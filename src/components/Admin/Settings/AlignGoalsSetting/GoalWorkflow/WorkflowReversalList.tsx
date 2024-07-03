@@ -191,39 +191,28 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 									<Typography>{item.type === true ? 'All Employees' : 'Sinlgle Employee'}</Typography>
 								</ListItem>
 								<ListItem className='workflow-reversal-col2'>
-									{userFullName && userFullName.length > 35 ? (
-										<Tooltip arrow title={userFullName || ''}>
-											<Typography>{userFullName.substring(0, 35)}...</Typography>
-										</Tooltip>
+									{item.type === true ? (
+										<Typography>
+											<strong>--</strong>
+										</Typography>
 									) : (
-										<Typography>{userFullName || ''}</Typography>
+										<>
+											{userFullName && userFullName.length > 35 ? (
+												<Tooltip arrow title={userFullName || ''}>
+													<Typography>{userFullName.substring(0, 35)}...</Typography>
+												</Tooltip>
+											) : (
+												<Typography>{userFullName || ''}</Typography>
+											)}
+										</>
 									)}
+
 									<Typography className='subtitle3'>{item?.employeeDetails.emailId}</Typography>
 								</ListItem>
 								<ListItem className='workflow-reversal-col3'>
 									<Typography>{item.performanceGoalCycleName}</Typography>
 								</ListItem>
 								<ListItem className='workflow-reversal-col4'>
-									<Box className='workflow-reversal-status'>
-										<Chip
-											className={
-												item?.newStatusId === Enums.ZERO
-													? 'default-grey-chip'
-													: item?.newStatusId === Enums.ONE
-													? 'draft-chip'
-													: item?.newStatusId === Enums.TWO
-													? 'lagging-chip'
-													: item?.newStatusId === Enums.THREE
-													? 'default-grey-chip'
-													: item?.newStatusId === Enums.FOUR
-													? 'on-track-chip'
-													: ''
-											}
-											label={item.newStatusName}
-										/>
-									</Box>
-								</ListItem>
-								<ListItem className='workflow-reversal-col5'>
 									<Box className='workflow-reversal-status'>
 										<Chip
 											className={
@@ -240,6 +229,26 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 													: ''
 											}
 											label={item.oldStatusName}
+										/>
+									</Box>
+								</ListItem>
+								<ListItem className='workflow-reversal-col5'>
+									<Box className='workflow-reversal-status'>
+										<Chip
+											className={
+												item?.newStatusId === Enums.ZERO
+													? 'default-grey-chip'
+													: item?.newStatusId === Enums.ONE
+													? 'draft-chip'
+													: item?.newStatusId === Enums.TWO
+													? 'lagging-chip'
+													: item?.newStatusId === Enums.THREE
+													? 'default-grey-chip'
+													: item?.newStatusId === Enums.FOUR
+													? 'on-track-chip'
+													: ''
+											}
+											label={item.newStatusName}
 										/>
 									</Box>
 								</ListItem>
