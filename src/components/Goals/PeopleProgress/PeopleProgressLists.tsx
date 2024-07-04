@@ -69,9 +69,7 @@ export const PeopleProgressLists = (props: any) => {
 				<Box className='users-progress-listing'>
 					<Box className='users-progress-listing-top'>
 						<Box className='team-count'>
-							<Typography variant='subtitle2'>
-								{t('totalTeams')}({totalRecords})
-							</Typography>
+							<Typography variant='subtitle2'>{`${t('totalTeams')} (${totalRecords})`}</Typography>
 						</Box>
 						<Box className='user-search'>
 							<TextField

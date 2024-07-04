@@ -45,7 +45,7 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 										handleSortingFilterClick(
 											'progress',
 											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc',
-											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 1 : 2,
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 1 : 2
 										);
 									}}
 								>
@@ -54,13 +54,13 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 										{filterDetails?.sortingText === '' || filterDetails?.sortingText === 'progress' ? (
 											<>
 												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
-													<SortingUpArrow />
-												) : (
 													<SortingDownArrow />
+												) : (
+													<SortingUpArrow />
 												)}
 											</>
 										) : (
-											<SortingUpArrow />
+											<SortingDownArrow />
 										)}
 									</ListItemIcon>
 								</ListItem>
@@ -72,7 +72,7 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 										handleSortingFilterClick(
 											'lastProgressDate',
 											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc',
-											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 3 : 4,
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 3 : 4
 										);
 									}}
 								>
@@ -81,40 +81,40 @@ export const ProgressSorting: React.FC<any> = (props: any) => {
 										{filterDetails?.sortingText === '' || filterDetails?.sortingText === 'lastProgressDate' ? (
 											<>
 												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
-													<SortingUpArrow />
-												) : (
 													<SortingDownArrow />
+												) : (
+													<SortingUpArrow />
 												)}
 											</>
 										) : (
-											<SortingUpArrow />
+											<SortingDownArrow />
 										)}
 									</ListItemIcon>
 								</ListItem>
 								<ListItem
 									component='div'
-									className={`sorting-created-on ${filterDetails?.sortingText === 'lastProgressDate2' ? 'active' : ''}`}
+									className={`sorting-created-on ${filterDetails?.sortingText === 'aToZ' ? 'active' : ''}`}
 									onClick={(e) => {
 										handleClickAway();
 										handleSortingFilterClick(
-											'lastProgressDate2',
+											'aToZ',
 											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 'desc' : 'asc',
-											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 5 : 6,
+											filterDetails?.order === 'asc' || filterDetails?.order === '' ? 5 : 6
 										);
 									}}
 								>
 									<ListItemText primary={t('aToZLevel')} />
 									<ListItemIcon>
-										{filterDetails?.sortingText === '' || filterDetails?.sortingText === 'lastProgressDate2' ? (
+										{filterDetails?.sortingText === '' || filterDetails?.sortingText === 'aToZ' ? (
 											<>
 												{filterDetails?.order === 'asc' || filterDetails?.order === '' ? (
-													<SortingUpArrow />
-												) : (
 													<SortingDownArrow />
+												) : (
+													<SortingUpArrow />
 												)}
 											</>
 										) : (
-											<SortingUpArrow />
+											<SortingDownArrow />
 										)}
 									</ListItemIcon>
 								</ListItem>
