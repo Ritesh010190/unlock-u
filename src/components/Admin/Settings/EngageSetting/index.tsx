@@ -27,11 +27,11 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		{ id: 1, label: 'Initiator only' },
 		{ id: 2, label: 'Both participants' },
 	];
-	const whoCanInitiate: any[] = [
+	const whoCanInitiateMeeting: any[] = [
 		{ id: 1, label: 'Anyone' },
 		{ id: 2, label: 'RM Only' },
 	];
-	const meetingIntiated: any[] = [
+	const withWhomCanMeetingInitiated: any[] = [
 		{ id: 1, label: 'Anyone' },
 		{ id: 2, label: 'DR only' },
 		{ id: 3, label: 'DR and downwards' },
@@ -49,9 +49,11 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 	const [selectedMeetingNotesTakenByOption, setSelectedMeetingNotesTakenByOption] = useState<any>([
 		{ ...meetingsNotesTakenBy[0] },
 	]);
-	const [selectedWhomTakenByOption, setSelectedWhomTakenByOption] = useState<any>([{ ...whoCanInitiate[0] }]);
-	const [selectedMeetingInitiateTakenByOption, setSelectedMeetingInitiateTakenByOption] = useState<any>([
-		{ ...meetingIntiated[0] },
+	const [selectedWhoCanInitiateMeetingOption, setSelectedWhoCanInitiateMeetingOption] = useState<any>([
+		{ ...whoCanInitiateMeeting[0] },
+	]);
+	const [selectedWithWhomCanMeetingInitiatedOption, setSelectedWithWhomCanMeetingInitiatedOption] = useState<any>([
+		{ ...withWhomCanMeetingInitiated[0] },
 	]);
 	const [meetingDefaultSettings, setMeetingDefaultSettings] = useState<any>({});
 	const dispatch = useDispatch();
@@ -198,10 +200,10 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		let orgData = {
 			isOneToOneAgendaRequired: isOneToOneAgendaRequired,
 			meetingNotesTakenBy: selectedMeetingNotesTakenByOption.length > 0 ? selectedMeetingNotesTakenByOption[0]?.id : 1,
-			whomMeetingCanBeInitiated: selectedWhomTakenByOption.length > 0 ? selectedWhomTakenByOption[0]?.id : 1,
-
 			initiateMeetingPermission:
-				selectedMeetingInitiateTakenByOption.length > 0 ? selectedMeetingInitiateTakenByOption[0]?.id : 1,
+				selectedWhoCanInitiateMeetingOption.length > 0 ? selectedWhoCanInitiateMeetingOption[0]?.id : 1,
+			whomMeetingCanBeInitiated:
+				selectedWithWhomCanMeetingInitiatedOption.length > 0 ? selectedWithWhomCanMeetingInitiatedOption[0]?.id : 1,
 		};
 
 		const response: any = await dispatch(saveFeedbackOneToOneSetting(orgData));
@@ -224,11 +226,11 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		setSelectedMeetingNotesTakenByOption(
 			data?.meetingNotesTakenBy ? [{ ...meetingsNotesTakenBy[data?.meetingNotesTakenBy - 1] }] : []
 		);
-		setSelectedWhomTakenByOption(
-			data?.whomMeetingCanBeInitiated ? [{ ...whoCanInitiate[data?.whomMeetingCanBeInitiated - 1] }] : []
+		setSelectedWhoCanInitiateMeetingOption(
+			data?.initiateMeetingPermission ? [{ ...whoCanInitiateMeeting[data?.initiateMeetingPermission - 1] }] : []
 		);
-		setSelectedMeetingInitiateTakenByOption(
-			data?.initiateMeetingPermission ? [{ ...meetingIntiated[data?.initiateMeetingPermission - 1] }] : []
+		setSelectedWithWhomCanMeetingInitiatedOption(
+			data?.whomMeetingCanBeInitiated ? [{ ...withWhomCanMeetingInitiated[data?.whomMeetingCanBeInitiated - 1] }] : []
 		);
 	};
 	const handleOneToOneSettingReset = async () => {
@@ -421,10 +423,10 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 										<MultiSelect
 											key={'checkInVisibility'}
 											id='checkInVisibility'
-											selectedOptions={selectedWhomTakenByOption}
-											optionsList={whoCanInitiate}
+											selectedOptions={selectedWhoCanInitiateMeetingOption}
+											optionsList={whoCanInitiateMeeting}
 											onSelectOption={(value: any) => {
-												setSelectedWhomTakenByOption(value);
+												setSelectedWhoCanInitiateMeetingOption(value);
 											}}
 											customFilter={(option: any, searchText: any) => {
 												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
@@ -449,10 +451,10 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 										<MultiSelect
 											key={'checkInVisibility'}
 											id='checkInVisibility'
-											selectedOptions={selectedMeetingInitiateTakenByOption}
-											optionsList={meetingIntiated}
+											selectedOptions={selectedWithWhomCanMeetingInitiatedOption}
+											optionsList={withWhomCanMeetingInitiated}
 											onSelectOption={(value: any) => {
-												setSelectedMeetingInitiateTakenByOption(value);
+												setSelectedWithWhomCanMeetingInitiatedOption(value);
 											}}
 											customFilter={(option: any, searchText: any) => {
 												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
