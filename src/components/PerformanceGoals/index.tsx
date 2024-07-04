@@ -556,12 +556,14 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			variant='dot'
 																			className='dot-bubble'
 																			overlap='circular'
-																			invisible={!item.conversationRedDotAlert ? true : false}
+																			invisible={!item.isConversationRedDotAlert ? true : false}
 																		>
 																			<ConversationIcon />
 																		</Badge>
 																	}
-																	title={t('conversationLabel')}
+																	title={`${t('conversationLabel')} ${
+																		item.isConversationRedDotAlert ? `(${item.conversationRedDotAlert})` : ''
+																	}`}
 																	handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
 																/>
 															</Box>
@@ -775,7 +777,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	<Typography>{goalList?.description}</Typography>
 																</Box>
 															) : goalList?.questionType === 4 ? (
-																<Box className='user-goal-num-date-saved'>
+																<Box className={`${goalList.descriptionDate ? 'user-goal-num-date-saved' : ''}`}>
 																	{goalList.descriptionDate ? (
 																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
 																	) : (
@@ -783,7 +785,11 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	)}
 																</Box>
 															) : goalList?.questionType === 5 ? (
-																<Box className='user-goal-num-date-saved'>
+																<Box
+																	className={`${
+																		goalList?.description || goalList.descriptionDate ? 'user-goal-num-date-saved' : ''
+																	}`}
+																>
 																	<Typography>{goalList?.description}</Typography>
 																	{goalList.descriptionDate ? (
 																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
