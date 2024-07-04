@@ -630,5 +630,6 @@ export const TeamsFilterOptions = [
 	{ id: 1, label: 'Draft' },
 	{ id: 2, label: 'Approval Pending' },
 	{ id: 3, label: 'Reconsider' },
-	{ id: 4, label: 'Approved' }
+	{ id: 4, label: 'Approved' },
 ];
+export const InfoprolearningDomainName = 'infoprolearning.unlocku.com';
