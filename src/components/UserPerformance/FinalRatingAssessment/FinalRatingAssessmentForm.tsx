@@ -9,6 +9,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { saveEmployeesFinalRating, setTeamUserDataCompleted } from '../../../action/perform';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { InfoprolearningDomainName } from '../../../config/constant';
 
 export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { setIsFormEdited, selectedUserAssessment, setSelectedUserAssessment, isFinalSubmitted, setIsFinalSubmitted } =
@@ -27,6 +29,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		if (employeeFinalRatingData && employeeFinalRatingData.length) {
@@ -216,7 +219,10 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						<Box className='final-rating-label'>
 							<CommentIcon />
 							<Typography variant='h4' className='font-weight-normal'>
-								{t('reflectionOrRemarksLabel')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
+								{tenantData && tenantData.domainName === InfoprolearningDomainName
+									? t('reflectionOrRemarksLabelInfoPro')
+									: t('reflectionOrRemarksLabel')}{' '}
+								{isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
 							</Typography>
 						</Box>
 						<Box
@@ -268,7 +274,9 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='final-rating-comment-mssg'>
 				<Typography variant='h6' className='font-weight-normal'>
-					{t('reflectionOrRemarksEditMessage')}
+					{tenantData && tenantData.domainName === InfoprolearningDomainName
+						? t('reflectionOrRemarksEditMessageInfoPro')
+						: t('reflectionOrRemarksEditMessage')}
 				</Typography>
 			</Box>
 		</>

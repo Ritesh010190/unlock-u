@@ -2186,5 +2186,7 @@
 	"whoCanInitiate":"Who can initiate a meeting",
 	"meetingIntiated":"With whom can meeting be initiated",
 	"tagged":"Tagged",
-	"deadlineMissedTitle":"Deadline missed: Goal setting period closed"
+	"deadlineMissedTitle":"Deadline missed: Goal setting period closed",
+	"reflectionOrRemarksLabelInfoPro":"The readiness of the individual to move to another role (High, Medium, Well Placed)",
+	"reflectionOrRemarksEditMessageInfoPro":"Note: Data cannot be edited, once submitted."
 }
