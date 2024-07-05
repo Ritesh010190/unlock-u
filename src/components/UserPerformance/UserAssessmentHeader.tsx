@@ -183,13 +183,13 @@ export const UserAssessmentHeader = (props: any) => {
 											selfAssessmentVisibilityData?.selfAssessment?.isAlert && 'alert-box-content'
 										}`}
 									>
-										
-											{' '}
-											<Typography variant='h5'>
-											<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>	{selfAssessmentVisibilityData?.selfAssessment?.isAlert && <AlertInfoIcon />}</Box></Tooltip>
-												{t('selfAssessment')}
-											</Typography>
-										
+										{' '}
+										<Typography variant='h5'>
+											<Tooltip title={'Today is the last day to complete assessment'} arrow>
+												<Box> {selfAssessmentVisibilityData?.selfAssessment?.isAlert && <AlertInfoIcon />}</Box>
+											</Tooltip>
+											{t('selfAssessment')}
+										</Typography>
 										<Typography variant='h6'>
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingStartDate)} to{' '}
 											{getMonthDateYearTime(selfAssessmentVisibilityData?.selfAssessment?.selfRatingEndDate)}
@@ -261,9 +261,9 @@ export const UserAssessmentHeader = (props: any) => {
 										}`}
 									>
 										<Typography variant='h5'>
-										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
-												{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}
-											</Box></Tooltip>
+											<Tooltip title={'Today is the last day to complete assessment'} arrow>
+												<Box>{selfAssessmentVisibilityData?.managerAssessment?.isAlert && <AlertInfoIcon />}</Box>
+											</Tooltip>
 											{t('managerAssessment')}
 										</Typography>
 										<Typography variant='h6'>
@@ -327,8 +327,8 @@ export const UserAssessmentHeader = (props: any) => {
 										}`}
 									>
 										<Typography variant='h5'>
-										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
-												{selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && <AlertInfoIcon />}</Box>
+											<Tooltip title={'Today is the last day to complete assessment'} arrow>
+												<Box>{selfAssessmentVisibilityData?.threeSixtyAssessment?.isAlert && <AlertInfoIcon />}</Box>
 											</Tooltip>
 											<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 										</Typography>
@@ -381,7 +381,11 @@ export const UserAssessmentHeader = (props: any) => {
 											<Box className='box-head-right'>
 												{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible ? (
 													<Typography variant='h2'>
-														{selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingScore}
+														{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalScoreVisible ? (
+															selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingScore
+														) : (
+															<Typography variant='h2'>Done</Typography>
+														)}
 													</Typography>
 												) : (
 													<Typography variant='h2' className='blank-text'>
@@ -390,7 +394,8 @@ export const UserAssessmentHeader = (props: any) => {
 												)}
 												<Typography variant='h6' className='overall-txt'>
 													{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalRatingScoreVisible &&
-													selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId
+													selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingId &&
+													selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalScoreVisible
 														? selfAssessmentVisibilityData?.finalRatingAssessment.finalRatingLabel
 														: ''}
 												</Typography>
@@ -405,9 +410,9 @@ export const UserAssessmentHeader = (props: any) => {
 										}`}
 									>
 										<Typography variant='h5'>
-										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
-												{selfAssessmentVisibilityData?.finalRatingAssessment?.isAlert && <AlertInfoIcon />}
-											</Box></Tooltip>
+											<Tooltip title={'Today is the last day to complete assessment'} arrow>
+												<Box>{selfAssessmentVisibilityData?.finalRatingAssessment?.isAlert && <AlertInfoIcon />}</Box>
+											</Tooltip>
 											{t('finalRating')}
 										</Typography>
 										<Typography variant='h6'>

@@ -172,14 +172,11 @@ export const TeamAssessmentHeader = (props: any) => {
 											})}
 										</Typography>
 									</Box>
-									<Box
-										className={`box-content ${
-											takeAssessmentData?.isSelfAssessmentAlert && 'alert-box-content'
-										}`}
-									>
+									<Box className={`box-content ${takeAssessmentData?.isSelfAssessmentAlert && 'alert-box-content'}`}>
 										<Typography variant='h5'>
-										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
-											{takeAssessmentData.isSelfAssessmentAlert && <AlertInfoIcon />}</Box></Tooltip>
+											<Tooltip title={'Today is the last day to complete assessment'} arrow>
+												<Box>{takeAssessmentData.isSelfAssessmentAlert && <AlertInfoIcon />}</Box>
+											</Tooltip>
 											{t('selfAssessment')}
 										</Typography>
 										<Typography variant='h6'>
@@ -230,14 +227,11 @@ export const TeamAssessmentHeader = (props: any) => {
 										})}
 									</Typography>
 								</Box>
-								<Box
-									className={`box-content ${
-										takeAssessmentData?.isManagerAssessmentAlert && 'alert-box-content'
-									}`}
-								>
+								<Box className={`box-content ${takeAssessmentData?.isManagerAssessmentAlert && 'alert-box-content'}`}>
 									<Typography variant='h5'>
-									<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
-										{takeAssessmentData?.isManagerAssessmentAlert && <AlertInfoIcon />}</Box></Tooltip>
+										<Tooltip title={'Today is the last day to complete assessment'} arrow>
+											<Box>{takeAssessmentData?.isManagerAssessmentAlert && <AlertInfoIcon />}</Box>
+										</Tooltip>
 										{t('managerAssessment')}
 									</Typography>
 									<Typography variant='h6'>
@@ -287,13 +281,12 @@ export const TeamAssessmentHeader = (props: any) => {
 										</Typography>
 									</Box>
 									<Box
-										className={`box-content ${
-											takeAssessmentData?.isThreeSixtyAssessmentALert && 'alert-box-content'
-										}`}
+										className={`box-content ${takeAssessmentData?.isThreeSixtyAssessmentALert && 'alert-box-content'}`}
 									>
 										<Typography variant='h5'>
-										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
-											{takeAssessmentData?.isThreeSixtyAssessmentALert && <AlertInfoIcon />}</Box></Tooltip>
+											<Tooltip title={'Today is the last day to complete assessment'} arrow>
+												<Box>{takeAssessmentData?.isThreeSixtyAssessmentALert && <AlertInfoIcon />}</Box>
+											</Tooltip>
 											<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 										</Typography>
 										<Typography variant='h6'>
@@ -353,13 +346,25 @@ export const TeamAssessmentHeader = (props: any) => {
 											<Box className='box-head-right'>
 												<Typography variant='h2'>
 													{takeAssessmentData.finalScore && assessmentType === 'FinalAssessment' ? (
-														finalRatingScore
+														takeAssessmentData.isFinalScoreVisible ? (
+															finalRatingScore
+														) : (
+															<Typography variant='h2'>Done</Typography>
+														)
 													) : selectedUserAssessment?.isManagerAssessmentCompleted &&
 													  selectedUserAssessment?.isSelfAssessmentCompleted &&
 													  takeAssessmentData.finalScore ? (
-														finalRatingScore
+														takeAssessmentData.isFinalScoreVisible ? (
+															finalRatingScore
+														) : (
+															<Typography variant='h2'>Done</Typography>
+														)
 													) : takeAssessmentData.isFinalRatingScoreVisible && takeAssessmentData.finalScore > 0 ? (
-														takeAssessmentData.finalScore
+														takeAssessmentData.isFinalScoreVisible ? (
+															takeAssessmentData.finalScore
+														) : (
+															<Typography variant='h2'>Done</Typography>
+														)
 													) : (
 														<Typography variant='h2' className='blank-text'>
 															--
@@ -367,16 +372,18 @@ export const TeamAssessmentHeader = (props: any) => {
 													)}
 												</Typography>
 												{assessmentType === 'FinalAssessment' ? (
-													finalRating ? (
+													finalRating && takeAssessmentData.isFinalScoreVisible ? (
 														finalRating
 													) : (
 														<Typography variant='h6' className='overall-txt'>
-															{takeAssessmentData.finalRating ? takeAssessmentData.finalRating : ''}
+															{takeAssessmentData.finalRating && takeAssessmentData.isFinalScoreVisible
+																? takeAssessmentData.finalRating
+																: ''}
 														</Typography>
 													)
 												) : takeAssessmentData.isFinalRatingScoreVisible ? (
 													<Typography variant='h6' className='overall-txt'>
-														{takeAssessmentData.finalRating}
+														{takeAssessmentData.isFinalScoreVisible ? takeAssessmentData.finalRating : ''}
 													</Typography>
 												) : (
 													<Typography variant='h6' className='overall-txt'></Typography>
@@ -386,14 +393,11 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 									<Box className='box-setting-des'></Box>
 
-									<Box
-										className={`box-content ${
-											takeAssessmentData?.isFinalRatingAlert && 'alert-box-content'
-										}`}
-									>
+									<Box className={`box-content ${takeAssessmentData?.isFinalRatingAlert && 'alert-box-content'}`}>
 										<Typography variant='h5'>
-										<Tooltip title={'Today is the last day to complete assessment'} arrow><Box>
-											{takeAssessmentData?.isFinalRatingAlert && <AlertInfoIcon />}</Box></Tooltip>
+											<Tooltip title={'Today is the last day to complete assessment'} arrow>
+												<Box>{takeAssessmentData?.isFinalRatingAlert && <AlertInfoIcon />}</Box>
+											</Tooltip>
 											{t('finalRating')}
 										</Typography>
 										<Typography variant='h6'>
