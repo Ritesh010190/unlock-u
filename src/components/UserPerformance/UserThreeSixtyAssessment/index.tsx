@@ -482,7 +482,8 @@ export const UserThreeSixtyList = (props: any) => {
 						<>
 							<Box className='my-teams-assessment-head'>
 								<Box className='my-teams-assessment-head-left'>
-									{/* {dueDateDetails && dueDateDetails?.dueDate && !dueDateDetails?.daysRemaining ? (
+									<Box className='my-teams-assessment-head-left-inner'>
+										{/* {dueDateDetails && dueDateDetails?.dueDate && !dueDateDetails?.daysRemaining ? (
 										<Box className='days-remaining'>
 											<Typography className='due-date' variant='h6'>
 												{`Due Date: ${dueDateDetails?.dueDate}`}
@@ -491,54 +492,55 @@ export const UserThreeSixtyList = (props: any) => {
 									) : (
 										<></>
 									)} */}
-									{dueDateDetails && dueDateDetails?.daysRemaining && dueDateDetails?.dueDate ? (
-										<Box className='days-remaining alert-with-due-text'>
-											<Typography className='alert-text' variant='h6'>
-												{dueDateDetails?.daysRemaining !== 1 ? (
-													<>
-														<AlertInfoIcon /> {`${dueDateDetails?.daysRemaining} days Remaining`}
-													</>
-												) : null}
-											</Typography>
-											{/* <Typography className='due-date' variant='h6'>
+										{dueDateDetails && dueDateDetails?.daysRemaining && dueDateDetails?.dueDate ? (
+											<Box className='days-remaining alert-with-due-text'>
+												<Typography className='alert-text' variant='h6'>
+													{dueDateDetails?.daysRemaining !== 1 ? (
+														<>
+															<AlertInfoIcon /> {`${dueDateDetails?.daysRemaining} days Remaining`}
+														</>
+													) : null}
+												</Typography>
+												{/* <Typography className='due-date' variant='h6'>
 												{`Due Date: ${dueDateDetails?.dueDate}`}
 											</Typography> */}
-											<Typography className='alert-text' variant='h6'>
-												{dueDateDetails?.daysRemaining === 1 ? (
-													<>
-														<AlertInfoIcon /> {'Last day to submit 360 assessment'}
-													</>
-												) : null}
-											</Typography>
-										</Box>
-									) : (
-										<></>
-									)}
-									<List disablePadding>
-										{threeSixtyRoleList && threeSixtyRoleList.length ? (
-											threeSixtyRoleList?.map((role: any) => (
-												<ListItem key={'index'}>
-													<OKRButton
-														disabled={performanceRoleId === role.performanceRoleId}
-														className={
-															performanceRoleId === role.performanceRoleId
-																? 'filter-grey-btn active'
-																: 'filter-grey-btn'
-														}
-														handleClick={(e) => handleTeamFilter(e, role)}
-														text={
-															<>
-																{role?.performanceRoleName}
-																<span className='count'> {role?.employeeCount}</span>
-															</>
-														}
-													/>
-												</ListItem>
-											))
+												<Typography className='alert-text' variant='h6'>
+													{dueDateDetails?.daysRemaining === 1 ? (
+														<>
+															<AlertInfoIcon /> {'Last day to submit 360 assessment'}
+														</>
+													) : null}
+												</Typography>
+											</Box>
 										) : (
 											<></>
 										)}
-									</List>
+										<List disablePadding>
+											{threeSixtyRoleList && threeSixtyRoleList.length ? (
+												threeSixtyRoleList?.map((role: any) => (
+													<ListItem key={'index'}>
+														<OKRButton
+															disabled={performanceRoleId === role.performanceRoleId}
+															className={
+																performanceRoleId === role.performanceRoleId
+																	? 'filter-grey-btn active'
+																	: 'filter-grey-btn'
+															}
+															handleClick={(e) => handleTeamFilter(e, role)}
+															text={
+																<>
+																	{role?.performanceRoleName}
+																	<span className='count'> {role?.employeeCount}</span>
+																</>
+															}
+														/>
+													</ListItem>
+												))
+											) : (
+												<></>
+											)}
+										</List>
+									</Box>
 								</Box>
 							</Box>
 							<TableContainer className='team-assessment-listing'>

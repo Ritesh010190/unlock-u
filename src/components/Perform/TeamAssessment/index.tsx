@@ -529,39 +529,41 @@ export const TeamsAssessment = (props: any) => {
 								<>
 									<Box className='my-teams-assessment-head'>
 										<Box className='my-teams-assessment-head-left'>
-											{performanceAlert?.isManagerAssessmentAlert ? (
-												<Typography className='alert-text' variant='h6'>
-													{performanceAlert.managerRemainingDaysMessage && (
-														<>
-															<AlertInfoIcon /> {performanceAlert.managerRemainingDaysMessage}
-														</>
-													)}
-												</Typography>
-											) : (
-												<></>
-											)}
-											<List disablePadding>
-												{listFilter.length > 0 &&
-													listFilter.map((item: any, index: any) => (
-														<ListItem key={index}>
-															<OKRButton
-																disabled={performanceRoleId === item.performanceRoleId}
-																className={
-																	performanceRoleId === item.performanceRoleId
-																		? 'filter-grey-btn active'
-																		: 'filter-grey-btn'
-																}
-																handleClick={(e) => handleTeamFilter(e, item)}
-																text={
-																	<>
-																		{item.performanceRoleName}
-																		<span className='count'> {item.employeeCount}</span>
-																	</>
-																}
-															/>
-														</ListItem>
-													))}
-											</List>
+											<Box className='my-teams-assessment-head-left-inner'>
+												{performanceAlert?.isManagerAssessmentAlert ? (
+													<Typography className='alert-text' variant='h6'>
+														{performanceAlert.managerRemainingDaysMessage && (
+															<>
+																<AlertInfoIcon /> {performanceAlert.managerRemainingDaysMessage}
+															</>
+														)}
+													</Typography>
+												) : (
+													<></>
+												)}
+												<List disablePadding>
+													{listFilter.length > 0 &&
+														listFilter.map((item: any, index: any) => (
+															<ListItem key={index}>
+																<OKRButton
+																	disabled={performanceRoleId === item.performanceRoleId}
+																	className={
+																		performanceRoleId === item.performanceRoleId
+																			? 'filter-grey-btn active'
+																			: 'filter-grey-btn'
+																	}
+																	handleClick={(e) => handleTeamFilter(e, item)}
+																	text={
+																		<>
+																			{item.performanceRoleName}
+																			<span className='count'> {item.employeeCount}</span>
+																		</>
+																	}
+																/>
+															</ListItem>
+														))}
+												</List>
+											</Box>
 										</Box>
 										{performanceCycle?.performanceCycleId ? (
 											<Box className='my-teams-assessment-head-right'>

@@ -12,7 +12,7 @@ import AlertDialog from '../../Common/Dialog';
 import { useEffect } from 'react';
 import { removeLocalStorageItem } from '../../../services/StorageService';
 import { OkrIcon } from '../../../config/svg/CommonSvg';
-import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { KeyResultIcon, ObjectiveIcon, TaskColoredIcon } from '../../../config/svg/MyGoalSvg';
 
 export const Cfr: React.FC<any> = (props) => {
 	const {
@@ -146,16 +146,20 @@ export const Cfr: React.FC<any> = (props) => {
 					<Box className='cfr-head'>
 						<Box className='okr-name'>
 							<Typography variant='h2'>
-								{type === 2 ? t('keyResult') : type === 4 ? 'Task' : t('objectiveName')}
+								{type === 2 ? t('keyResult') : type === 4 ? t('taskLabel') : t('objectiveName')}
 							</Typography>
 							<Typography className='title-name'>
 								{type === 2 ? (
 									<>
 										<KeyResultIcon /> {kr?.keyDescription}
 									</>
+								) : type === 4 ? (
+									<>
+										<TaskColoredIcon /> {kr.taskName}
+									</>
 								) : (
 									<>
-										<ObjectiveIcon /> {type === 4 ? kr.taskName : okr?.objectiveName}
+										<ObjectiveIcon /> {okr?.objectiveName}
 									</>
 								)}
 							</Typography>

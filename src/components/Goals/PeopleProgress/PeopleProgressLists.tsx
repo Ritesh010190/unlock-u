@@ -67,6 +67,11 @@ export const PeopleProgressLists = (props: any) => {
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				<Box className='users-progress-listing'>
+					<Box className='users-progress-list-notes'>
+						<Typography variant='h6' className='font-weight-normal'>
+							<sup>*</sup> {t('asOnTodayMssg')}
+						</Typography>
+					</Box>
 					<Box className='users-progress-listing-top'>
 						<Box className='team-count'>
 							<Typography variant='subtitle2'>{`${t('totalTeams')} (${totalRecords})`}</Typography>
@@ -168,7 +173,8 @@ export const PeopleProgressLists = (props: any) => {
 								>
 									<span className={`sortable-label `}>
 										<span className='txt-wrap'>
-											{t('noOfMembersLabel')} <SortingIcon />
+											{t('noOfMembersLabel')} <sup>*</sup>
+											<SortingIcon />
 										</span>
 									</span>
 								</Typography>
