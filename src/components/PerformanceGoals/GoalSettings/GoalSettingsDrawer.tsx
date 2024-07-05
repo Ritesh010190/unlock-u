@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs, Typography } from '@material-ui/core';
-import { CategoryColoredIcon } from '../../../config/svg/MyGoalSvg';
+import { GoalsCycleColoredIcon } from '../../../config/svg/MyGoalSvg';
 import { GoalResponseLog } from './GoalResponseLog';
 import { GoalAttachments } from './GoalAttachements';
 import { useDispatch, useSelector } from 'react-redux';
@@ -64,7 +64,7 @@ export const GoalSettingsDrawer: React.FC<any> = (props) => {
 		<>
 			<Box className='added-category-name'>
 				<Typography variant='h4'>
-					<CategoryColoredIcon />
+					<GoalsCycleColoredIcon />
 					{props.kr.goalList.name}
 				</Typography>
 			</Box>

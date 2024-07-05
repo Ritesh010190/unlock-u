@@ -437,6 +437,9 @@
 	}
 }
 .users-progress-listing {
+	.users-progress-list-notes {
+		padding: 0 60px;
+	}
 	.users-progress-listing-top {
 		padding: 0 60px;
 		@include flex;

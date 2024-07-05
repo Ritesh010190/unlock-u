@@ -6,7 +6,9 @@
 	@include align-items(center);
 	@include justify-content(space-between);
 	.my-teams-assessment-head-left {
-		@include flex;
+		.my-teams-assessment-head-left-inner {
+			@include flex;
+		}
 	}
 	.MuiTypography-root.alert-text {
 		margin-right: 40px;
@@ -696,7 +698,9 @@
 	}
 	.my-teams-assessment-head {
 		.my-teams-assessment-head-left {
-			@include align-items(center);
+			.my-teams-assessment-head-left-inner {
+				@include align-items(center);
+			}
 			.alert-text {
 				@include align-items(flex-start);
 				svg {
