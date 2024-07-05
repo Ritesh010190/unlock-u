@@ -63,6 +63,7 @@ import { MultipleUserAssessmentForm } from './MultipleUserAssessmentForm';
 import { NoRecordPerformance } from '../NoRecordPerformance';
 import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
 import { ThreeSixtyAssessmentDetail } from '../UserThreeSixtyAssessment/ThreeSixtyAssessmentDetail';
+import { InfoprolearningDomainName } from '../../../config/constant';
 
 export const TeamsAssessment = (props: any) => {
 	const {
@@ -674,39 +675,49 @@ export const TeamsAssessment = (props: any) => {
 								<>
 									<Box className='my-teams-assessment-head'>
 										<Box className='my-teams-assessment-head-left'>
-											{performanceAlert?.isManagerAssessmentAlert ? (
-												<Typography className='alert-text' variant='h6'>
-													{performanceAlert.managerRemainingDaysMessage && (
-														<>
-															<AlertInfoIcon /> {performanceAlert.managerRemainingDaysMessage}
-														</>
-													)}
+											<Box className='my-teams-assessment-head-left-inner'>
+												{performanceAlert?.isManagerAssessmentAlert ? (
+													<Typography className='alert-text' variant='h6'>
+														{performanceAlert.managerRemainingDaysMessage && (
+															<>
+																<AlertInfoIcon /> {performanceAlert.managerRemainingDaysMessage}
+															</>
+														)}
+													</Typography>
+												) : (
+													<></>
+												)}
+												<List disablePadding>
+													{listFilter.length > 0 &&
+														listFilter.map((item: any, index: any) => (
+															<ListItem key={index}>
+																<OKRButton
+																	disabled={performanceRoleId === item.performanceRoleId}
+																	className={
+																		performanceRoleId === item.performanceRoleId
+																			? 'filter-grey-btn active'
+																			: 'filter-grey-btn'
+																	}
+																	handleClick={(e) => handleTeamFilter(e, item)}
+																	text={
+																		<>
+																			{item.performanceRoleName}
+																			<span className='count'> {item.employeeCount}</span>
+																		</>
+																	}
+																/>
+															</ListItem>
+														))}
+												</List>
+											</Box>
+											{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
+												<Typography variant='h6' className='font-weight-normal'>
+													{t('myTeamAssessmentInfoMssg')}
 												</Typography>
 											) : (
 												<></>
 											)}
-											<List disablePadding>
-												{listFilter.length > 0 &&
-													listFilter.map((item: any, index: any) => (
-														<ListItem key={index}>
-															<OKRButton
-																disabled={performanceRoleId === item.performanceRoleId}
-																className={
-																	performanceRoleId === item.performanceRoleId
-																		? 'filter-grey-btn active'
-																		: 'filter-grey-btn'
-																}
-																handleClick={(e) => handleTeamFilter(e, item)}
-																text={
-																	<>
-																		{item.performanceRoleName}
-																		<span className='count'> {item.employeeCount}</span>
-																	</>
-																}
-															/>
-														</ListItem>
-													))}
-											</List>
+											<Box className='team-assessment-note'></Box>
 										</Box>
 										{performanceCycle?.performanceCycleId ? (
 											<Box className='my-teams-assessment-head-right'>
@@ -722,6 +733,7 @@ export const TeamsAssessment = (props: any) => {
 											<></>
 										)}
 									</Box>
+
 									<TableContainer className='team-assessment-listing my-team-assessment-listing'>
 										{userList && userList.length > 0 ? (
 											<Table>
