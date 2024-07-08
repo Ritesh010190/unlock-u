@@ -27,6 +27,15 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		{ id: 1, label: 'Initiator only' },
 		{ id: 2, label: 'Both participants' },
 	];
+	const whoCanInitiateMeeting: any[] = [
+		{ id: 1, label: 'Anyone' },
+		{ id: 2, label: 'RM Only' },
+	];
+	const withWhomCanMeetingInitiated: any[] = [
+		{ id: 1, label: 'Anyone' },
+		{ id: 2, label: 'DR only' },
+		{ id: 3, label: 'DR and downwards' },
+	];
 	const loggedInUserDetail = getUserDetails();
 	const [showLoader, setShowLoader] = useState(false);
 	const [checkinVisiblityList, setCheckinVisiblityList] = useState([]);
@@ -39,6 +48,12 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 	const [isOneToOneAgendaRequired, setIsOneToOneAgendaRequired] = useState<boolean>(true);
 	const [selectedMeetingNotesTakenByOption, setSelectedMeetingNotesTakenByOption] = useState<any>([
 		{ ...meetingsNotesTakenBy[0] },
+	]);
+	const [selectedWhoCanInitiateMeetingOption, setSelectedWhoCanInitiateMeetingOption] = useState<any>([
+		{ ...whoCanInitiateMeeting[0] },
+	]);
+	const [selectedWithWhomCanMeetingInitiatedOption, setSelectedWithWhomCanMeetingInitiatedOption] = useState<any>([
+		{ ...withWhomCanMeetingInitiated[0] },
 	]);
 	const [meetingDefaultSettings, setMeetingDefaultSettings] = useState<any>({});
 	const dispatch = useDispatch();
@@ -185,6 +200,10 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		let orgData = {
 			isOneToOneAgendaRequired: isOneToOneAgendaRequired,
 			meetingNotesTakenBy: selectedMeetingNotesTakenByOption.length > 0 ? selectedMeetingNotesTakenByOption[0]?.id : 1,
+			initiateMeetingPermission:
+				selectedWhoCanInitiateMeetingOption.length > 0 ? selectedWhoCanInitiateMeetingOption[0]?.id : 1,
+			whomMeetingCanBeInitiated:
+				selectedWithWhomCanMeetingInitiatedOption.length > 0 ? selectedWithWhomCanMeetingInitiatedOption[0]?.id : 1,
 		};
 
 		const response: any = await dispatch(saveFeedbackOneToOneSetting(orgData));
@@ -206,6 +225,12 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 		setIsOneToOneAgendaRequired(data?.isOneToOneAgendaRequired);
 		setSelectedMeetingNotesTakenByOption(
 			data?.meetingNotesTakenBy ? [{ ...meetingsNotesTakenBy[data?.meetingNotesTakenBy - 1] }] : []
+		);
+		setSelectedWhoCanInitiateMeetingOption(
+			data?.initiateMeetingPermission ? [{ ...whoCanInitiateMeeting[data?.initiateMeetingPermission - 1] }] : []
+		);
+		setSelectedWithWhomCanMeetingInitiatedOption(
+			data?.whomMeetingCanBeInitiated ? [{ ...withWhomCanMeetingInitiated[data?.whomMeetingCanBeInitiated - 1] }] : []
 		);
 	};
 	const handleOneToOneSettingReset = async () => {
@@ -386,6 +411,68 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 												labelPlacement='end'
 											/>
 										</Box>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='so-setting-card-row'>
+							<Box className='so-setting-card-col engage-setting-card-col-3'>
+								<Box className='settings-fields'>
+									<Box className='settings-fields-col'>
+										<FormLabel>{t('whoCanInitiate')}</FormLabel>
+										<MultiSelect
+											key={'checkInVisibility'}
+											id='checkInVisibility'
+											selectedOptions={selectedWhoCanInitiateMeetingOption}
+											optionsList={whoCanInitiateMeeting}
+											onSelectOption={(value: any) => {
+												setSelectedWhoCanInitiateMeetingOption(value);
+											}}
+											customFilter={(option: any, searchText: any) => {
+												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+													return true;
+												}
+											}}
+											placeHolder={t('timeFramePlaceholdar')}
+											noOptionsMessage={<NoSearchRecord />}
+											fetchAsyncData={false}
+											isSingleSelection={false}
+											performSearch={() => {}}
+											closeMenuOnSelect={true}
+											labelTemplate={'onlyLabel'}
+											isMulti={false}
+											selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
+											selectClassNamePrefix={'dropdown-default'}
+											disableSearch={true}
+										/>
+									</Box>
+									<Box className='settings-fields-col'>
+										<FormLabel>{t('meetingIntiated')}</FormLabel>
+										<MultiSelect
+											key={'checkInVisibility'}
+											id='checkInVisibility'
+											selectedOptions={selectedWithWhomCanMeetingInitiatedOption}
+											optionsList={withWhomCanMeetingInitiated}
+											onSelectOption={(value: any) => {
+												setSelectedWithWhomCanMeetingInitiatedOption(value);
+											}}
+											customFilter={(option: any, searchText: any) => {
+												if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+													return true;
+												}
+											}}
+											placeHolder={t('timeFramePlaceholdar')}
+											noOptionsMessage={<NoSearchRecord />}
+											fetchAsyncData={false}
+											isSingleSelection={false}
+											performSearch={() => {}}
+											closeMenuOnSelect={true}
+											labelTemplate={'onlyLabel'}
+											isMulti={false}
+											selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
+											selectClassNamePrefix={'dropdown-default'}
+											disableSearch={true}
+										/>
 									</Box>
 									<Box className='settings-fields-col'>
 										<FormLabel>{t('meetingsNotesToBeTaken')}</FormLabel>

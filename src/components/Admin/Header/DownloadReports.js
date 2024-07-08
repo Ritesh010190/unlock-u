@@ -16,6 +16,7 @@ import {
 	performanceImprovementPlanReport,
 	directReportsFeedbackReport,
 	userWiseOkrProgressReport,
+	goalSettingReversalReport,
 } from '../../Admin/AdminConstant';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { DownloadReportIcon } from '../../../config/svg/CommonSvg';
@@ -34,6 +35,8 @@ import {
 	performanceGoalFormDownloadStatusReport,
 	goalCycleList,
 	goalCycleRecordList,
+	performanceGoalSettingReversalDownloadReport,
+	getWorkflowReversalCycleList,
 } from '../../../action/adminSettings';
 import { fetchDownloadFeedbackReport, getOkrMasterData, fetchDownloadPipReport } from '../../../action/myGoal';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
@@ -75,7 +78,9 @@ export default function DownloadReports(props) {
 	const [recognitionReportStartDate, setRecognitionReportStartDate] = useState(getDownloadableReportStartDate(0));
 	const [checkInReportStartDate, setCheckInReportStartDate] = useState(new Date().setMonth(new Date().getMonth() - 1));
 	const [goalCycleReportCycle, setGoalCycleReportCycle] = useState({});
+	const [goalSettingReversalReportCycle, setGoalSettingReversalReportCycle] = useState({});
 	const [goalCycleReportCycleList, setGoalCycleReportCycleList] = useState([]);
+	const [goalSettingReversalCycleList, setGoalSettingReversalCycleList] = useState([]);
 	const [goalCycleReportList, setGoalCycleReportList] = useState([]);
 	const [goalCycleReport, setGoalCycleReport] = useState({});
 	const { performanceGoalCycle, goalUserCycle } = useSelector((state) => state?.adminSettingReducer);
@@ -84,6 +89,7 @@ export default function DownloadReports(props) {
 	const [quarterLoader, setQuarterLoader] = useState(false);
 	const [statusLoader, setStatusLoader] = useState(false);
 	const [goalStatusLoader, setGoalStatusLoader] = useState(false);
+	const [goalSettingReversalLoader, setGoalSettingReversalLoader] = useState(false);
 	const [quarterReportData, setQuarterReportData] = useState([]);
 	const [progressReportData, setProgressReportData] = useState([]);
 	const [assessmentLoader, setAssessmentLoader] = useState(0);
@@ -150,51 +156,9 @@ export default function DownloadReports(props) {
 		name: '',
 	});
 	useEffect(() => {
-		//getGoalCycleList();
 		getGoalCycleRecordList();
+		getGoalSettingReversalCycleList();
 	}, []);
-	const getGoalCycleList = async () => {
-		let requestPayload = {
-			finder: '',
-			pageIndex: 1,
-			sortingText: 'createdOn',
-			order: 'desc',
-			pageSize: 100,
-		};
-		try {
-			const response = await dispatch(goalCycleList(requestPayload));
-			if (response) {
-				if (response && response.data && response.data.status === 200) {
-					const { entity } = response.data;
-					if (entity) {
-						let records = entity.records;
-						if (records && records.length) {
-							records = records.filter((item) => item.status !== 1 && item.status !== 2);
-							let recordsCpy = records.map((item) => {
-								return {
-									...item,
-									performanceCycleId: item.performanceGoalCycleId,
-								};
-							});
-							setGoalCycleReportCycleList(recordsCpy);
-							let activeCycle = recordsCpy.filter((item) => item.status === 3);
-							if (activeCycle.length > 0) {
-								setGoalCycleReportCycle(activeCycle[0]);
-							}
-						} else {
-							setGoalCycleReportCycleList([]);
-						}
-					} else {
-						setGoalCycleReportCycleList([]);
-					}
-				} else {
-					setGoalCycleReportCycleList([]);
-				}
-			}
-		} catch (e) {
-			console.error(e);
-		}
-	};
 
 	const getGoalCycleRecordList = async () => {
 		let requestPayload = {
@@ -212,7 +176,7 @@ export default function DownloadReports(props) {
 					if (entityList) {
 						let records = entityList;
 						if (records && records.length) {
-							records = records.filter((item) => item.status !== 1 && item.status !== 2);
+							//records = records.filter((item) => item.status !== 1 && item.status !== 2);
 							let recordsCpy = records.map((item) => {
 								return {
 									...item,
@@ -243,6 +207,40 @@ export default function DownloadReports(props) {
 			console.error(e);
 		}
 	};
+
+	const getGoalSettingReversalCycleList = async () => {
+		try {
+			const response = await dispatch(getWorkflowReversalCycleList());
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entityList } = response.data;
+					if (entityList) {
+						let records = entityList;
+						if (records && records.length) {
+							let recordsCpy = records.map((item) => {
+								return {
+									...item,
+									performanceCycleId: item.performanceGoalCycleId,
+									name: item.performanceGoalCycleName,
+								};
+							});
+							setGoalSettingReversalCycleList(recordsCpy);
+							setGoalSettingReversalReportCycle(recordsCpy[0]);
+						} else {
+							setGoalSettingReversalCycleList([]);
+						}
+					} else {
+						setGoalSettingReversalCycleList([]);
+					}
+				} else {
+					setGoalSettingReversalCycleList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
 	useEffect(() => {
 		if (performanceCycleReportList && performanceCycleReportList.length > 0) {
 			setPerformList(performanceCycleReportList[0]);
@@ -609,7 +607,6 @@ export default function DownloadReports(props) {
 
 	const goalCycleStatusReportClick = async () => {
 		try {
-			console.log('goalCycleReportCycle', goalCycleReportCycle);
 			setGoalStatusLoader(true);
 			const response = await dispatch(
 				performanceGoalFormDownloadStatusReport(`performanceCycleId=` + goalCycleReportCycle.performanceGoalCycleId)
@@ -632,6 +629,44 @@ export default function DownloadReports(props) {
 		}
 	};
 	/* userList report end*/
+
+	/* goal setting reversal report start*/
+	const handleGoalSettingReversalReportClick = async (performanceCycleId, name) => {
+		let data = goalSettingReversalCycleList.filter((item) => item.performanceCycleId === performanceCycleId);
+		if (data.length > 0) {
+			setGoalSettingReversalReportCycle({
+				...data[0],
+				name: name,
+			});
+		}
+	};
+
+	const goalCycleSettingReversalReportClick = async () => {
+		try {
+			setGoalSettingReversalLoader(true);
+			const response = await dispatch(
+				performanceGoalSettingReversalDownloadReport(
+					`performanceGoalCycleId=` + goalSettingReversalReportCycle.performanceGoalCycleId
+				)
+			);
+			if (response) {
+				const defaultName = 'GoalSettingReversalReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setGoalSettingReversalLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	/* goal setting reversal report end*/
 
 	/* oneOnOne report start*/
 	const handleOneOnOneReportClick = async (performanceCycleId, name) => {
@@ -918,9 +953,12 @@ export default function DownloadReports(props) {
 						{checkPermission(getPermissionResult?.employeePermissions, goalCycleStatusReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
-									<Typography variant='body1'>{t('Goal Cycle Status Report')}</Typography>
+									<Typography variant='body1'>{t('goalCycleStatusReportTitle')}</Typography>
 									<Typography variant='h6' className='font-weight-normal'>
-										{t('Goal Cycle Status Report')}
+										{t('goalCycleStatusReportTitle')}
+										{/**
+										 * sdgsgsggsg
+										 */}
 									</Typography>
 								</Box>
 								<Box className='col col-2'>
@@ -948,6 +986,56 @@ export default function DownloadReports(props) {
 										disabled={goalCycleReportCycleList.length === 0 || null}
 									/>
 									{goalStatusLoader ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+
+						{checkPermission(getPermissionResult?.employeePermissions, goalSettingReversalReport) ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('goalSettingReversalReportTitle')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('goalSettingReversalReportTitle')}
+										{/**
+										 * sdgsgsggsg
+										 */}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									{
+										<Box className='helperText-bottom drawer-date-field'>
+											<CycleDropdownDownloadReport
+												{...props}
+												className={'cycle-dropdown-dl-report'}
+												handleCycleClick={handleGoalSettingReversalReportClick}
+												performanceCycleReportList={goalSettingReversalCycleList}
+												dropdownType={'performReport'}
+												setPerformList={setGoalSettingReversalReportCycle}
+												performList={goalSettingReversalReportCycle}
+											/>
+										</Box>
+									}
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											goalCycleSettingReversalReportClick();
+										}}
+										disabled={goalSettingReversalCycleList.length === 0 || null}
+									/>
+									{goalSettingReversalLoader ? (
 										<Box className='spinner'>
 											<Box className='bounce1'></Box>
 											<Box className='bounce2'></Box>

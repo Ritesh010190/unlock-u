@@ -243,6 +243,11 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
 				postData.feedbackId = feedbackFormDetails.feedbackId;
 			}
+			if(feedbackFormDetails.reviewers && feedbackFormDetails.reviewers.length > 0){
+				feedbackFormDetails.reviewers.forEach((item: any) => {
+					postData.reviewerIds.push(item.id)
+				})
+			}
 			saveFeedback(postData);
 		} else {
 			if (isFormEdited === true) {

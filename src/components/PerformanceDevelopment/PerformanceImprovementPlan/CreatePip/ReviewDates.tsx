@@ -32,6 +32,7 @@ export const ReviewDates = (props: any) => {
 		setIsFormCleared,
 		hideCloneIcon,
 		noValidate = false,
+		feedbackReviewersList = [],
 	} = props;
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
@@ -117,7 +118,12 @@ export const ReviewDates = (props: any) => {
 				contributors && contributors.length
 					? contributors.find((item: any) => item.employeeId === selectedUserDetails.employeeId)
 					: null;
-			if (!isExist) {
+
+			const isReviewerExist =
+				feedbackReviewersList && feedbackReviewersList.length
+					? feedbackReviewersList.find((item: any) => item.id === selectedUserDetails.employeeId)
+					: null;
+			if (!isExist && !isReviewerExist) {
 				updatedReviewDateDetails[selectedReviewItemIndex].performanceImprovementPlanReviewers = [
 					...updatedReviewDateDetails[selectedReviewItemIndex].performanceImprovementPlanReviewers,
 					{ ...selectedUserDetails },
@@ -387,7 +393,7 @@ export const ReviewDates = (props: any) => {
 									</Box>
 								)}
 								<Box className='pip-reviewers-list'>
-									{!reviewerList?.length ? (
+									{!reviewerList?.length && !feedbackReviewersList.length ? (
 										<Box className='review-initiator'>
 											{creatorDetail ? (
 												<Tooltip arrow title={`${creatorDetail?.firstName || ''} ${creatorDetail?.lastName || ''}`}>
@@ -411,7 +417,7 @@ export const ReviewDates = (props: any) => {
 										<></>
 									)}
 									<Box className='review-others'>
-										{reviewerList?.length ? (
+										{reviewerList?.length || feedbackReviewersList.length ? (
 											<UserAvatarGroup
 												{...props}
 												contributorClassName={'contributor-details-popover'}
@@ -420,7 +426,7 @@ export const ReviewDates = (props: any) => {
 												contributorDetailsType={true}
 												isOnHoverVisible={true}
 												loginUserAvatar={creatorDetail}
-												contributorDetails={reviewerList}
+												contributorDetails={[...feedbackReviewersList, ...reviewerList]}
 												isUserPlaceholder={true}
 												subTitle={' '}
 												helpText={' '}

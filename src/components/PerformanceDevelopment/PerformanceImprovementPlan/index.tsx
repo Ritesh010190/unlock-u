@@ -696,6 +696,14 @@ export const PerformanceImprovementPlan = (props: any) => {
 						  })
 						: [];
 				updatedPipFormDetails.performanceImprovementPlanStatusId = status || Enums.ONE;
+				
+				if (updatedPipFormDetails.reviewers && updatedPipFormDetails.reviewers.length > 0){
+					updatedPipFormDetails.performanceImprovementPlanReviewDates.forEach((revierwes: any) => {
+						updatedPipFormDetails.reviewers.forEach((item: any) => {
+							revierwes.reviewerIds.push(item.id)
+						})
+					})
+				}
 				const requestPayload = { ...updatedPipFormDetails };
 				let response: any = null;
 				if (formType === 'Add') {

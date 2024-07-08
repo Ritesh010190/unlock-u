@@ -30,7 +30,9 @@ import {
 	performPreviewForm,
 	goalFormListAPI,
 	goalCycleListAPI,
+	workflowReversalListAPI,
 	goalCycleRecordListAPI,
+	getWorkflowReversalCycleListAPI,
 	goalCycleDetailsAPI,
 	addGoalCycleAPI,
 	isTimeframeOverlapAPI,
@@ -52,6 +54,7 @@ import {
 	getPerformanceGoalTeamDetailsAPI,
 	performanceGoalFormDeleteReportAPI,
 	performanceGoalFormDownloadStatusReportAPI,
+	performanceGoalSettingReversalDownloadReportAPI,
 	getPerformanceGoalResponseListAPI,
 	exportGoalCycleAPI,
 	validateBulkUploadGoalFormApi,
@@ -60,7 +63,7 @@ import {
 	savePerformanceWorkflowAPI,
 	searchOngoingApi,
 	savePerformanceWorkflowCurrentStageAPI,
-	getGoalConversationAlert
+	getGoalConversationAlert,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -78,6 +81,7 @@ import {
 	ALIGN_GOAL_PAGINATION_DATA,
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	ALIGN_GOAL_CYCLE_WORKFLOW_PAGINATION_DATA,
 	SET_GOAL_CYCLE_FORM,
 	MANAGE_GOAL_TAB_COUNT_SUCCESS,
 	MANAGE_GOAL_TAB_COUNT_FAILED,
@@ -289,6 +293,12 @@ export const goalFormList = (data) => {
 	};
 };
 
+export const workflowReversalList = (data) => {
+	return () => {
+		return workflowReversalListAPI(data);
+	};
+};
+
 export const cycleDateOverlap = (data) => {
 	return () => {
 		return cycleDateOverlapAPI(data);
@@ -424,6 +434,11 @@ export const goalCycleList = (data) => {
 export const goalCycleRecordList = (data) => {
 	return () => {
 		return goalCycleRecordListAPI(data);
+	};
+};
+export const getWorkflowReversalCycleList = (data) => {
+	return () => {
+		return getWorkflowReversalCycleListAPI(data);
 	};
 };
 const getGoalConversationAlertSuccess = (payload) => ({
@@ -574,6 +589,12 @@ export const performanceGoalFormDownloadStatusReport = (data) => {
 	};
 };
 
+export const performanceGoalSettingReversalDownloadReport = (data) => {
+	return () => {
+		return performanceGoalSettingReversalDownloadReportAPI(data);
+	};
+};
+
 export const setHighlightGoalFormId = (payload) => ({
 	type: HIGHLIGHT_GOAL_FORM_ID,
 	payload,
@@ -596,6 +617,11 @@ export const setHighlightGoalCycleId = (payload) => ({
 
 export const setGoalCyclePaginationData = (payload) => ({
 	type: ALIGN_GOAL_CYCLE_PAGINATION_DATA,
+	payload,
+});
+
+export const setGoalCycleWorkflowPaginationData = (payload) => ({
+	type: ALIGN_GOAL_CYCLE_WORKFLOW_PAGINATION_DATA,
 	payload,
 });
 

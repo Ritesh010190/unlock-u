@@ -70,6 +70,9 @@ export const Settings: React.FC<any> = (props: any) => {
 		goalCycleOpen,
 		setGoalCycleOpen,
 		handleGoalCycleOpen,
+		workflowReversalOpen,
+		setWorkflowReversalOpen,
+		handleWorkflowReversalOpen,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(
@@ -118,6 +121,9 @@ export const Settings: React.FC<any> = (props: any) => {
 						goalCycleOpen={goalCycleOpen}
 						setGoalCycleOpen={setGoalCycleOpen}
 						handleGoalCycleOpen={handleGoalCycleOpen}
+						workflowReversalOpen={workflowReversalOpen}
+						setWorkflowReversalOpen={setWorkflowReversalOpen}
+						handleWorkflowReversalOpen={handleWorkflowReversalOpen}
 						{...props}
 					/>
 				) : (

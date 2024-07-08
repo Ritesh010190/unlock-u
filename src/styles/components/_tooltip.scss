@@ -18,13 +18,21 @@ body {
 		&.MuiTooltip-popperArrow[x-placement*='top'] {
 			.MuiTooltip-arrow {
 				bottom: 1px !important;
-				left: 50% !important;
-				margin-left: -6px;
 			}
 		}
 		&.MuiTooltip-popperArrow[x-placement*='bottom'] {
 			.MuiTooltip-arrow {
 				margin-top: -0.68em;
+			}
+		}
+		&.MuiTooltip-popperArrow[x-placement*='right'] {
+			.MuiTooltip-arrow {
+				left: 1px !important;
+			}
+		}
+		&.MuiTooltip-popperArrow[x-placement*='left'] {
+			.MuiTooltip-arrow {
+				right: 1px !important;
 			}
 		}
 		.MuiTypography-root {

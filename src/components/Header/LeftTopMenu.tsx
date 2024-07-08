@@ -551,6 +551,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 																<></>
 															)
 														}
+														arrow
 													>
 														<Badge
 															invisible={
@@ -587,6 +588,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 																<></>
 															)
 														}
+														arrow
 													>
 														<Badge
 															invisible={pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert}

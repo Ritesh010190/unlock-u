@@ -42,6 +42,7 @@ import { extendMoment } from 'moment-range';
 import { globalSearchAPIWithTeam } from '../../../../action/search';
 import { OKRButton } from '../../../Common/OKRButton';
 import { HeaderTooltip } from '../../../Reports/HeaderTooltip';
+import { getSearchDefaultUser } from '../../../../action/personalFeedback';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -87,6 +88,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const [categoriesOptions, setCategoriesOptions] = useState<any>([]);
 	const [feedbackTypesOptions, setFeedbackTypesOptions] = useState<any>([]);
 	const [openReasonDropdown, setOpenReasonDropdown] = useState<Boolean>(false);
+	const [feedbackReviewersList, setFeedbackReviewersList] = useState<any>([]);
 
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
@@ -142,9 +144,18 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const handleUserSelectionClick = async (value: any) => {
 		try {
 			if (value && value.length > Enums.ZERO) {
-				updateFeedbackFormDetails('nomineeId', value);
+				addDefaultReviewers(value);
+				console.log(value);
 			} else {
 				updateFeedbackFormDetails('nomineeId', null);
+				setFeedbackReviewersList([]);
+				const nomineeDetails = {
+					nomineeId: Enums.ZERO,
+					nomineeDetails: null,
+					nomineeError: '',
+				};
+				setIsFormEdited(true);
+				setFeedbackFormDetails({ ...feedbackFormDetails, reviewers: [], ...nomineeDetails });
 			}
 			setReportingToOptions([]);
 			setEmptyRecords({ ...emptyRecords, reportingTo: false });
@@ -153,6 +164,39 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const addDefaultReviewers = async (employeeData: any[]) => {
+		const requestParam = `employeeId=${employeeData[0].employeeId}&emailModuleId=2`;
+		const resp: any = await dispatch(getSearchDefaultUser(requestParam));
+		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+			let entity: any = resp.data.entity;
+			let reviewers: any = [];
+			if (entity.isBusinessUnitHead && entity.businessUnitHeadResponse) {
+				reviewers.push({
+					...entity.businessUnitHeadResponse,
+					isDeleteDisabled: true,
+					id: entity.businessUnitHeadResponse.businessUnitHeadId,
+				});
+			}
+			if (entity.isHRBP && entity.hrbpResponse) {
+				reviewers.push({ ...entity.hrbpResponse, isDeleteDisabled: true, id: entity.hrbpResponse.hrbpId });
+			}
+			if (entity.isSkipLevelManager && entity.skipLevelManagerResponse) {
+				reviewers.push({
+					...entity.skipLevelManagerResponse,
+					isDeleteDisabled: true,
+					id: entity.skipLevelManagerResponse.skipLevelManagerId,
+				});
+			}
+			const nomineeDetails = {
+				nomineeId: employeeData ? employeeData[0]?.employeeId : Enums.ZERO,
+				nomineeDetails: employeeData || null,
+				nomineeError: '',
+			};
+			setIsFormEdited(true);
+			setFeedbackFormDetails({ ...feedbackFormDetails, reviewers: reviewers, ...nomineeDetails });
+			setFeedbackReviewersList(reviewers);
+		}
+	};
 	const getFeedbackTypes = async (feedbackTypeId = 0) => {
 		const requestParam = ``;
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
@@ -490,11 +534,37 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																) => {
 																	if (range) {
 																		setSelectedEndDate(range);
-																		setFeedbackFormDetails({
-																			...feedbackFormDetails,
-																			timeframeEndDate: range,
-																			isTimeFrameChanged: true,
-																		});
+																		if (!feedbackFormDetails?.fromExtension && feedbackFormDetails.feedbackId) {
+																			let hasAlreadySelectedValue = feedbackFormDetails?.feedbackTimeframeResponse.find(
+																				(item: any) => item?.feedbackTimeframeId === Enums.ZERO
+																			);
+																			if (!hasAlreadySelectedValue || hasAlreadySelectedValue.length === 0) {
+																				let timeFrameResponse = feedbackFormDetails?.feedbackTimeframeResponse;
+																				console.log(range);
+																				timeFrameResponse.push({
+																					feedbackTimeframeId: Enums.ZERO,
+																					feedbackId: feedbackFormDetails.feedbackId,
+																					extendTimeframeStartDate: feedbackFormDetails.timeframeStartDate?._d
+																						? formatFeedbackDate(feedbackFormDetails.timeframeStartDate?._d)
+																						: '',
+																					extendTimeframeEndDate: range?._d ? formatFeedbackDate(range?._d) : '',
+																					feedbackReasonId: 0,
+																					createdBy: userDetail.employeeId,
+																				});
+																				setFeedbackFormDetails({
+																					...feedbackFormDetails,
+																					timeframeEndDate: range,
+																					isTimeFrameChanged: true,
+																					timeFrameResponse: timeFrameResponse,
+																				});
+																			}
+																		} else {
+																			setFeedbackFormDetails({
+																				...feedbackFormDetails,
+																				timeframeEndDate: range,
+																				isTimeFrameChanged: true,
+																			});
+																		}
 																	}
 																}}
 																isDateRangeTextFieldVisible={true}
@@ -727,6 +797,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 									hideCloneIcon={true}
 									noValidate={true}
 									showMsg={showMsg}
+									feedbackReviewersList={feedbackReviewersList}
 								/>
 								<Box className='feedback-reviewers-notes'>
 									<Typography variant='h6'>{t('feedbackReviewersNotes')}</Typography>
