@@ -26,6 +26,7 @@ import {
 	setPaginationData,
 	exportGoalFormListReport,
 	exportGoalCycleListReport,
+	getWorkflowReversalCycleList,
 } from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
@@ -35,6 +36,8 @@ import { CrossIcon } from '../../../../config/svg/CommonSvgIcon';
 import AlertDialog from '../../../Common/Dialog';
 import { OKRButton } from '../../../Common/OKRButton';
 import { GoalWorkflow } from './GoalWorkflow';
+import { WorkflowReversalList } from './GoalWorkflow/WorkflowReversalList';
+import { WorkflowReversalCycleFilter } from './GoalWorkflow/WorkflowReversalCycleFilter';
 
 export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const {
@@ -47,6 +50,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		setGoalFormOpen,
 		goalCycleOpen,
 		setGoalCycleOpen,
+		workflowReversalOpen,
+		setWorkflowReversalOpen,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -57,6 +62,12 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const [goalCycleSearchValue, setGoalCycleSearchValue] = useState<string>('');
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const { paginationData } = useSelector((state: any) => state?.adminSettingReducer);
+	const [workflowReversalCycleList, setWorkflowReversalCycleList] = useState([]);
+	const [selectedWorkflowFilterCycleId, setSelectedWorkflowFilterCycleId] = useState<any>(0);
+
+	useEffect(() => {
+		getWorkflowReversalCycle();
+	}, []);
 
 	// ==============================================================================
 	//                Goal Cycle List Start
@@ -134,6 +145,40 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+
+	const getWorkflowReversalCycle = async () => {
+		try {
+			const response: any = await dispatch(getWorkflowReversalCycleList());
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entityList } = response.data;
+					if (entityList) {
+						let records = entityList;
+						if (records && records.length) {
+							let recordsCpy = records.map((item: any) => {
+								return {
+									...item,
+									performanceCycleId: item.performanceGoalCycleId,
+									name: item.performanceGoalCycleName,
+								};
+							});
+							setWorkflowReversalCycleList(recordsCpy);
+							//setGoalSettingReversalReportCycle(recordsCpy[0]);
+						} else {
+							setWorkflowReversalCycleList([]);
+						}
+					} else {
+						setWorkflowReversalCycleList([]);
+					}
+				} else {
+					setWorkflowReversalCycleList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
 	const handleExportGoalCycleReport = async () => {
 		try {
 			const response: any = await dispatch(exportGoalCycleListReport(''));
@@ -154,6 +199,11 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+
+	const handleWorkflowFilterChanged = (value: number) => {
+		setSelectedWorkflowFilterCycleId(value);
+	};
+
 	return (
 		<>
 			{loader && (
@@ -174,6 +224,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 					goalCycleOpen={goalCycleOpen}
 					setGoalCycleOpen={setGoalCycleOpen}
 				/>
+			) : workflowReversalOpen && workflowReversalOpen.open ? (
+				<GoalWorkflow setTabSelected={setTabSelected} setWorkflowReversalOpen={setWorkflowReversalOpen} />
 			) : (
 				<Box className='align-settings'>
 					<Box className='admin-tabpanel-inner'>
@@ -188,7 +240,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 									}}
 								/>
 							</Box>
-							{tabSelected !== 2 && <Box className='admin-tabpanel-head-right align-goals-head-right'>
+							{/* {tabSelected !== 2 && ( */}
+							<Box className='admin-tabpanel-head-right align-goals-head-right'>
 								<>
 									{paginationData && paginationData?.totalRecords && (
 										<Box>
@@ -207,6 +260,13 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 												}}
 											/>
 										</Box>
+									)}
+									{paginationData && paginationData?.totalRecords && tabSelected === 2 && (
+										<WorkflowReversalCycleFilter
+											workflowReversalCycleList={workflowReversalCycleList}
+											handleWorkflowFilterChanged={handleWorkflowFilterChanged}
+											selectedWorkflowFilterCycleId={selectedWorkflowFilterCycleId}
+										/>
 									)}
 									{!(paginationData && paginationData?.totalRecords) &&
 									goalCycleSearchValue === '' &&
@@ -263,7 +323,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									)}
-									{paginationData?.totalRecords > 0 && (
+									{tabSelected !== 2 && paginationData?.totalRecords > 0 && (
 										<Box className='align-goals-download'>
 											<OKRButton
 												className='btn-circle-white download-btn'
@@ -274,7 +334,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 										</Box>
 									)}
 								</>
-							</Box>}
+							</Box>
+							{/* //)} */}
 						</Box>
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<GoalCyclesList
@@ -300,7 +361,13 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 							/>
 						</SettingsTabPanel>
 						<SettingsTabPanel value={tabSelected} index={2}>
-							<GoalWorkflow />
+							<WorkflowReversalList
+								goalCycleSearchTextArray={goalCycleSearchTextArray}
+								pageIndex={pageIndex}
+								pageSize={pageSize}
+								setLoader={setLoader}
+								selectedWorkflowFilterCycleId={selectedWorkflowFilterCycleId}
+							/>
 						</SettingsTabPanel>
 					</Box>
 				</Box>

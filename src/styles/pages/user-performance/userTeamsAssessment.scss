@@ -6,7 +6,9 @@
 	@include align-items(center);
 	@include justify-content(space-between);
 	.my-teams-assessment-head-left {
-		@include flex;
+		.my-teams-assessment-head-left-inner {
+			@include flex;
+		}
 	}
 	.MuiTypography-root.alert-text {
 		margin-right: 40px;
@@ -202,14 +204,15 @@
 					font-weight: normal;
 				}
 				.user-info-details {
+					width: 100%;
 					.MuiTypography-root {
 						text-overflow: ellipsis;
 						white-space: nowrap;
 						overflow: hidden;
-						max-width: 134px;
-						@media screen and (max-width: 1282px) {
-							max-width: 77px;
-						}
+						max-width: 100%;
+						// @media screen and (max-width: 1282px) {
+						// 	max-width: 77px;
+						// }
 					}
 				}
 			}
@@ -361,24 +364,32 @@
 	&.my-team-assessment-listing {
 		table {
 			.MuiTableCell-root {
-				min-width: 178px;
-				width: 178px;
-				&:first-child {
+				min-width: 168px;
+				width: 168px;
+				&.user-col1 {
 					min-width: 230px;
 					width: 230px;
-					@media screen and (max-width: 1282px) {
-						width: 130px;
+					.user-info {
+						width: calc(100% - 40px);
 					}
-					min-width: 130px;
+					// @media screen and (max-width: 1282px) {
+					// 	width: 130px;
+					// }
+					// min-width: 130px;
 				}
-				&.user-col5 {
-					min-width: 198px;
-					width: 198px;
-					@media screen and (max-width: 1282px) {
-						width: 178px;
-						min-width: 178px;
-					}
+				&.manage-assessment-col {
+					min-width: 170px;
+					width: 170px;
+					padding: 8px;
 				}
+				// &.user-col5 {
+				// 	min-width: 198px;
+				// 	width: 198px;
+				// 	@media screen and (max-width: 1282px) {
+				// 		width: 178px;
+				// 		min-width: 178px;
+				// 	}
+				// }
 				&:last-child {
 					min-width: 60px;
 					width: 60px;
@@ -687,7 +698,9 @@
 	}
 	.my-teams-assessment-head {
 		.my-teams-assessment-head-left {
-			@include align-items(center);
+			.my-teams-assessment-head-left-inner {
+				@include align-items(center);
+			}
 			.alert-text {
 				@include align-items(flex-start);
 				svg {

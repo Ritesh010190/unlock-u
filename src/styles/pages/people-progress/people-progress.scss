@@ -103,11 +103,6 @@
 					width: 14px;
 					height: 14px;
 				}
-				.sorting-created-on {
-					.MuiListItemIcon-root {
-						@include transform(rotate(360deg));
-					}
-				}
 			}
 			.task-sorting-btn {
 				padding: 5px 5px 5px 15px;
@@ -152,6 +147,7 @@
 				font-size: $font-size-h2;
 				line-height: $line-height2;
 				font-weight: $font-weight-bold;
+				text-transform: capitalize;
 			}
 			.icon {
 				margin: 5px 0 0 10px;
@@ -441,6 +437,9 @@
 	}
 }
 .users-progress-listing {
+	.users-progress-list-notes {
+		padding: 0 60px;
+	}
 	.users-progress-listing-top {
 		padding: 0 60px;
 		@include flex;

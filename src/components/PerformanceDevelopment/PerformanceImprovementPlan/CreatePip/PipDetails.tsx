@@ -25,6 +25,7 @@ import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import { getOkrMasterData } from '../../../../action/myGoal';
 import { DueDateIcon } from '../../../../config/svg/CommonSvg';
+import { getSearchDefaultUser } from '../../../../action/personalFeedback';
 
 export const PipDetails = (props: any) => {
 	const {
@@ -68,6 +69,8 @@ export const PipDetails = (props: any) => {
 		isCancel: false,
 	});
 	const [allReviewersList, setAllReviewersList] = useState<any[]>([]);
+	const [feedbackReviewersList, setFeedbackReviewersList] = useState<any>([]);
+
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const minDateValue = pipFormDetails?.timeframeStartDate ? new Date(pipFormDetails?.timeframeStartDate) : new Date(); //set minDateValue based on admin condition
 	minDateValue.setMonth(
@@ -276,7 +279,7 @@ export const PipDetails = (props: any) => {
 				const empId = value && value?.length ? value[0]?.employeeId : Enums.ZERO;
 				if (pipFormDetails?.feedbackIds?.length) {
 					setModalProps({ open: false, type: '', message: '', details: null });
-					updatePipFormDetails('nomineeId', modalProps?.details);
+					addDefaultReviewers(value);
 					// setTimeout(() => {
 					setModalFeedbackProps({
 						open: true,
@@ -289,7 +292,7 @@ export const PipDetails = (props: any) => {
 				} else {
 					setModalProps({ open: false, type: '', message: '', details: null });
 					await getNomineeFeedbackList(empId);
-					updatePipFormDetails('nomineeId', modalProps?.details);
+					addDefaultReviewers(modalProps?.details);
 				}
 			} else if (modalProps?.type === 'NomineeSearchDirect') {
 				setModalProps({ open: false, type: '', message: '', details: null });
@@ -298,9 +301,11 @@ export const PipDetails = (props: any) => {
 			if (modalProps?.type === 'NomineeSearch') {
 				setModalProps({ open: false, type: '', message: '', details: null });
 				updatePipFormDetails('nomineeId', null);
+				setFeedbackReviewersList([]);
 			} else if (modalProps?.type === 'NomineeSearchDirect') {
 				setModalProps({ open: false, type: '', message: '', details: null });
 				updatePipFormDetails('nomineeId', null);
+				setFeedbackReviewersList([]);
 			}
 		}
 		// setModalProps({ open: false, type: '', message: '', details: null });
@@ -314,7 +319,7 @@ export const PipDetails = (props: any) => {
 				if (isExist) {
 					if (pipFormDetails?.feedbackIds?.length) {
 						await getNomineeFeedbackList(empId);
-						updatePipFormDetails('nomineeId', value);
+						addDefaultReviewers(value);
 						setModalFeedbackProps({
 							open: true,
 							type: 'NomineeFeedbackList',
@@ -324,7 +329,7 @@ export const PipDetails = (props: any) => {
 						});
 					} else {
 						await getNomineeFeedbackList(empId);
-						updatePipFormDetails('nomineeId', value);
+						addDefaultReviewers(value);
 					}
 				} else {
 					setTimeout(() => {
@@ -338,6 +343,7 @@ export const PipDetails = (props: any) => {
 				}
 			} else {
 				updatePipFormDetails('nomineeId', null);
+				setFeedbackReviewersList([]);
 			}
 			setReportingToOptions([]);
 			setEmptyRecords({ ...emptyRecords, reportingTo: false });
@@ -349,6 +355,40 @@ export const PipDetails = (props: any) => {
 		updatePipFormDetails('feedbackIds', selectedFeedbackData);
 	};
 
+	const addDefaultReviewers = async (employeeData: any[]) => {
+		const requestParam = `employeeId=${employeeData[0].employeeId}&emailModuleId=1`;
+		const resp: any = await dispatch(getSearchDefaultUser(requestParam));
+		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+			let entity: any = resp.data.entity;
+			let reviewers: any = [];
+			if (entity.isBusinessUnitHead && entity.businessUnitHeadResponse) {
+				reviewers.push({
+					...entity.businessUnitHeadResponse,
+					isDeleteDisabled: true,
+					id: entity.businessUnitHeadResponse.businessUnitHeadId,
+				});
+			}
+			if (entity.isHRBP && entity.hrbpResponse) {
+				reviewers.push({ ...entity.hrbpResponse, isDeleteDisabled: true, id: entity.hrbpResponse.hrbpId });
+			}
+			if (entity.isSkipLevelManager && entity.skipLevelManagerResponse) {
+				reviewers.push({
+					...entity.skipLevelManagerResponse,
+					isDeleteDisabled: true,
+					id: entity.skipLevelManagerResponse.skipLevelManagerId,
+				});
+			}
+			const nomineeInfo = {
+				nomineeId: employeeData ? employeeData[0]?.employeeId : Enums.ZERO,
+				nomineeInfo: employeeData || null,
+				nomineeError: '',
+			};
+			setIsFormEdited(true);
+			setPIPFormDetails({ ...pipFormDetails, reviewers: reviewers, ...nomineeInfo });
+			setFeedbackReviewersList(reviewers);
+		}
+	};
+	console.log(pipFormDetails, pipFormDetails.nomineeId);
 	return (
 		<>
 			<Box className='pip-details-area'>
@@ -583,6 +623,7 @@ export const PipDetails = (props: any) => {
 							setIsFormEdited={setIsFormEdited}
 							isFormCleared={isFormCleared}
 							setIsFormCleared={setIsFormCleared}
+							feedbackReviewersList={feedbackReviewersList}
 						/>
 
 						<Box className='pip-reviewers-notes'>

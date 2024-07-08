@@ -22,13 +22,7 @@ const useStyle = makeStyles((theme) => ({
 }));
 
 const Reports = (props) => {
-	const {
-		showLoader,
-		getAvgOkrReport,
-		getMostWeeklyKrReport,
-		getWeeklyKrGrowthReport,
-		getLeastRiskOkrReport,
-	} = props;
+	const { showLoader, getAvgOkrReport, getMostWeeklyKrReport, getWeeklyKrGrowthReport, getLeastRiskOkrReport } = props;
 	const classes = useStyle();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [isFullScreen, setIsFullScreen] = useState(false);
@@ -147,7 +141,7 @@ const Reports = (props) => {
 							<Box className='graph-full-container'>
 								<Box className='graph-title' display='flex'>
 									<Typography variant='h4'>{t('okrstoFocus')}</Typography>
-									<Tooltip title={t('okrstoFocusTooltip')}>
+									<Tooltip arrow title={t('okrstoFocusTooltip')}>
 										<Icon className='allign-tooltip'>
 											<TipsIcon />
 										</Icon>
@@ -169,7 +163,7 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title'>
 								<Typography variant='h4'>{t('contributorPerformance')}</Typography>
-								<Tooltip title={t('teamPerformanceTooltip')}>
+								<Tooltip arrow title={t('teamPerformanceTooltip')}>
 									<Icon className='allign-tooltip'>
 										<TipsIcon />
 									</Icon>
@@ -218,7 +212,7 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title'>
 								<Typography variant='h4'>{t('mostActivityKrs')}</Typography>
-								<Tooltip title={t('mostActivityKrsTooltip')}>
+								<Tooltip arrow title={t('mostActivityKrsTooltip')}>
 									<Icon className='allign-tooltip'>
 										<TipsIcon />
 									</Icon>

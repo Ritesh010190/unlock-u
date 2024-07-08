@@ -12,6 +12,7 @@ import { Enums } from '../../../config/enums';
 import { AssignedTrainings } from './AssignedTrainings';
 import { getUserDetails } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { InfoprolearningDomainName } from '../../../config/constant';
 
 export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { setIsFormEdited, selectedUserAssessment, setSelectedUserAssessment, isFinalSubmitted, setIsFinalSubmitted } =
@@ -221,7 +222,10 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						<Box className='final-rating-label'>
 							<CommentIcon />
 							<Typography variant='h4' className='font-weight-normal'>
-								{t('reflectionOrRemarksLabel')} {isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
+								{tenantData && tenantData.domainName === InfoprolearningDomainName
+									? t('reflectionOrRemarksLabelInfoPro')
+									: t('reflectionOrRemarksLabel')}{' '}
+								{isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
 							</Typography>
 						</Box>
 						<Box
@@ -273,7 +277,9 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='final-rating-comment-mssg'>
 				<Typography variant='h6' className='font-weight-normal'>
-					{t('reflectionOrRemarksEditMessage')}
+					{tenantData && tenantData.domainName === InfoprolearningDomainName
+						? t('reflectionOrRemarksEditMessageInfoPro')
+						: t('reflectionOrRemarksEditMessage')}
 				</Typography>
 			</Box>
 			{userDetail.employeeId === 819 && <AssignedTrainings />}

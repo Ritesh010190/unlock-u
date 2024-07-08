@@ -25,6 +25,7 @@ import { checkSupportPermissionType } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	GoalFormColoredIcon,
+	GoalWorkflowColoredIcon,
 	GoalsCycleColoredIcon,
 	ImportOkrsIcon,
 	ObjectiveIcon,
@@ -55,6 +56,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		handleGoalCycleOpen,
 		handleBulkGoalFormOpen,
 		openImportOkr,
+		handleWorkflowReversalOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -394,14 +396,26 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItemText primary={t('goalFormLabel')} />
 											</ListItem>
 											<ListItem
-												id='add-goal-form-tab'
+												id='add-workflow-reversal-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleWorkflowReversalOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<GoalWorkflowColoredIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('workflowReversal')} />
+											</ListItem>
+											<ListItem
+												id='add-bulk-goal-form-tab'
 												onClick={(e: any) => {
 													handleClose(e);
 													handleBulkGoalFormOpen(e, true, '');
 												}}
 											>
 												<ListItemAvatar>
-													<GoalFormColoredIcon />
+													<ImportOkrsIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('addBulkGoalFormUpload')} />
 											</ListItem>

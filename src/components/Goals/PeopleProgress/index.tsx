@@ -37,7 +37,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [directReportResultStatus, setDirectReportResultStatus] = React.useState<Boolean>(false);
 	const [searchTextArray, setSearchTextArray] = useState<boolean>(false);
 	const staticFilterObj = {
-		sortingText: '',
+		sortingText: 'aToZ',
 		order: '',
 	};
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
@@ -155,7 +155,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 							handleClick={handleClick}
 							text={
 								<span className='dropdown-btn-txt'>
-									{peopleProgressType[selectedOption]}
+									{peopleProgressType[selectedOption]}{' '}
 									{selectedOption === 0 && okrMasterData?.totalDirectReportees
 										? `(${okrMasterData?.totalDirectReportees})`
 										: ''}
@@ -176,22 +176,23 @@ export const PeopleProgress: React.FC<any> = (props) => {
 												className={`${selectedOption === 0 ? 'active' : ''} `}
 											>
 												<ListItemText>
-													{peopleProgressType[Enums.ZERO]}
-													{selectedOption === 0 ? `(${filterData?.totalRecords})` : ''}
+													{`${peopleProgressType[Enums.ZERO]} ${
+														selectedOption === 0 ? `(${filterData?.totalRecords})` : ''
+													}`}
 												</ListItemText>
 											</ListItem>
 											{/* {props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && ( */}
-												<ListItem
-													component='div'
-													onClick={(e) => {
-														handleClickAway();
-														handleOptionClick(1);
-														setOpenPeopleProgress(true);
-													}}
-													className={`${selectedOption === 1 ? 'active' : ''} `}
-												>
-													<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
-												</ListItem>
+											<ListItem
+												component='div'
+												onClick={(e) => {
+													handleClickAway();
+													handleOptionClick(1);
+													setOpenPeopleProgress(true);
+												}}
+												className={`${selectedOption === 1 ? 'active' : ''} `}
+											>
+												<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
+											</ListItem>
 											{/* )} */}
 										</List>
 									</Box>

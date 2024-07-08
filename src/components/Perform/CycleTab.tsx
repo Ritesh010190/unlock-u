@@ -7,7 +7,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { getPerfomanceCycleList, setPerformaceCurrentCycle } from '../../action/perform';
 import { DownArrowIcon, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../config/utils';
-import { getGoalCycleSelectorApi } from '../../action/adminSettings';
+import { getGoalAlertConversation, getGoalCycleSelectorApi } from '../../action/adminSettings';
 
 export const CycleTab = (props: any) => {
 	const { t } = useTranslation();
@@ -57,6 +57,7 @@ export const CycleTab = (props: any) => {
 
 	const handleBack = () => {
 		setActiveStep((prevActiveStep: number) => prevActiveStep - 1);
+		dispatch(getGoalAlertConversation());
 	};
 
 	return (

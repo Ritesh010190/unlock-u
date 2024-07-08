@@ -21,7 +21,13 @@ import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../config/s
 import CkEditor from '../Common/CkEditor/CkEditor';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { CategorySettings } from './CategorySettings';
-import { getPerformanceGoalDocument, getPerformanceGoalList, saveUserGoalApi } from '../../action/adminSettings';
+import {
+	getGoalAlertConversation,
+	getPerformanceGoalDocument,
+	getPerformanceGoalList,
+	saveUserGoalApi,
+	setPerfomanceGoalAttachmentCount,
+} from '../../action/adminSettings';
 import {
 	checkUnSavePopUpVisible,
 	formatDate,
@@ -170,6 +176,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	};
 	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any, tabToOpen?: string) => {
 		setCategorySettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
+		dispatch(setPerfomanceGoalAttachmentCount(0));
 		if (tabToOpen) {
 			setCurrentTab(tabToOpen);
 		}
@@ -180,7 +187,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setCategorySettingsOpen({ open: false, data: '' });
-		//getUserPerformanceGoalsList();
+		if (currentTab === 'conversation') {
+			getUserPerformanceGoalsList();
+			dispatch(getGoalAlertConversation());
+		}
 	};
 
 	const handleGoalSettingsDrawerOpen = (
@@ -546,12 +556,14 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																			variant='dot'
 																			className='dot-bubble'
 																			overlap='circular'
-																			invisible={!item.conversationRedDotAlert ? true : false}
+																			invisible={!item.isConversationRedDotAlert ? true : false}
 																		>
 																			<ConversationIcon />
 																		</Badge>
 																	}
-																	title={t('conversationLabel')}
+																	title={`${t('conversationLabel')} ${
+																		item.isConversationRedDotAlert ? `(${item.conversationRedDotAlert})` : ''
+																	}`}
 																	handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
 																/>
 															</Box>
@@ -765,7 +777,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	<Typography>{goalList?.description}</Typography>
 																</Box>
 															) : goalList?.questionType === 4 ? (
-																<Box className='user-goal-num-date-saved'>
+																<Box className={`${goalList.descriptionDate ? 'user-goal-num-date-saved' : ''}`}>
 																	{goalList.descriptionDate ? (
 																		<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
 																	) : (
@@ -773,8 +785,12 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	)}
 																</Box>
 															) : goalList?.questionType === 5 ? (
-																<Box className='user-goal-num-date-saved'>
-																	{goalList?.description ? <Typography>{goalList?.description}</Typography> : <></>}
+																<Box
+																	className={`${
+																		goalList?.description || goalList.descriptionDate ? 'user-goal-num-date-saved' : ''
+																	}`}
+																>
+																	<Typography>{goalList?.description}</Typography>
 																	{goalList.descriptionDate ? (
 																		<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
 																	) : (

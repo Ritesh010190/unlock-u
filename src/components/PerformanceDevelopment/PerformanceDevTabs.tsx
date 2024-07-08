@@ -47,6 +47,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 					<>
 						{t('feedbackLabel')}
 						<Tooltip
+							arrow
 							title={
 								feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
 									<>
@@ -82,6 +83,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 					<>
 						{t('prsImprovementPlan')}
 						<Tooltip
+							arrow
 							title={
 								pipAlert?.isNewComment && pipAlert?.isTimeFrameAlert ? (
 									<>
