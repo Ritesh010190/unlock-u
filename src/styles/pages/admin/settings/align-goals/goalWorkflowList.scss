@@ -58,6 +58,12 @@
 					display: block;
 					@include flex-direction(column);
 				}
+				&.workflow-reversal-col4,
+				&.workflow-reversal-col5 {
+					.workflow-reversal-status {
+						margin-left: 0'
+					}
+				}
 				&.workflow-reversal-col5,
 				&.workflow-reversal-col6 {
 					.MuiTypography-h4 {
