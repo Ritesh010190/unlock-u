@@ -56,6 +56,7 @@ import {
 	SEARCH_ONGOING_EMPLOYEE,
 	GOAL_CONVERSATION_ALERT,
 	GET_WORKFLOW_REVERSAL_LIST,
+	WORKFLOW_REVERSAL_DOWNLOAD,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -111,6 +112,7 @@ export const updatePerformanceGoalFormAPI = (data) => putRequest(`${PERFORMACE_G
 export const getPerformanceGoalResponseTypeAPI = (data) => getRequest(PERFORMACE_RESPONSE_TYPE, data);
 export const exportGoalFormAPI = (data) => downloadXLSFile(`${GOAL_FORM_DOWNLOAD}${data}`, data);
 export const exportGoalCycleAPI = (data) => downloadXLSFile(`${GOAL_CYCLE_DOWNLOAD}${data}`, data);
+export const exportWorkflowReversalAPI = (data) => downloadXLSFile(`${WORKFLOW_REVERSAL_DOWNLOAD}${data}`, data);
 export const exportEachGoalFormAPI = (data) => downloadXLSFile(`${EACH_GOAL_FORM_DOWNLOAD}?${data}`, data);
 export const performanceGoalFormDeleteReportAPI = (data) =>
 	downloadXLSFile(`${PERFORMANCE_GOAL_FORM_DELETE_REPORT}?${data}`, data);
