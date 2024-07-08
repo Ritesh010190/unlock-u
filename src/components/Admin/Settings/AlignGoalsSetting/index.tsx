@@ -27,6 +27,7 @@ import {
 	exportGoalFormListReport,
 	exportGoalCycleListReport,
 	getWorkflowReversalCycleList,
+	exportWorkflowReversalReport,
 } from '../../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { GoalCyclesList } from './GoalCycle/GoalCycleListing/GoalCyclesList';
@@ -204,6 +205,27 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		setSelectedWorkflowFilterCycleId(value);
 	};
 
+	const handleWorkflowReversalReport = async () => {
+		try {
+			const response: any = await dispatch(exportWorkflowReversalReport(''));
+			if (response) {
+				const defaultName = 'workflowReversalList.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<>
 			{loader && (
@@ -323,13 +345,25 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									)}
-									{tabSelected !== 2 && paginationData?.totalRecords > 0 && (
+									{paginationData?.totalRecords > 0 && (
 										<Box className='align-goals-download'>
 											<OKRButton
 												className='btn-circle-white download-btn'
 												icon={<DownloadIcon />}
-												title={tabSelected === 1 ? t('downloadGoalFormsDetails') : t('downloadGoalCycleDetails')}
-												handleClick={tabSelected === 1 ? handleExportGoalFormReport : handleExportGoalCycleReport}
+												title={
+													tabSelected === 1
+														? t('downloadGoalFormsDetails')
+														: tabSelected === 2
+														? t('downloadWorkflowReversalDetails')
+														: t('downloadGoalCycleDetails')
+												}
+												handleClick={
+													tabSelected === 1
+														? handleExportGoalFormReport
+														: tabSelected === 2
+														? handleWorkflowReversalReport
+														: handleExportGoalCycleReport
+												}
 											></OKRButton>
 										</Box>
 									)}

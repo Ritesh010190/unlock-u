@@ -717,7 +717,6 @@ export const TeamsAssessment = (props: any) => {
 											) : (
 												<></>
 											)}
-											<Box className='team-assessment-note'></Box>
 										</Box>
 										{performanceCycle?.performanceCycleId ? (
 											<Box className='my-teams-assessment-head-right'>
