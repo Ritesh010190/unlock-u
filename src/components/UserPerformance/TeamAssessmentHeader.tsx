@@ -346,7 +346,7 @@ export const TeamAssessmentHeader = (props: any) => {
 											<Box className='box-head-right'>
 												<Typography variant='h2'>
 													{takeAssessmentData.finalScore && assessmentType === 'FinalAssessment' ? (
-														takeAssessmentData.isFinalScoreVisible ? (
+														teamAssessmentResponse?.isFinalScoreVisible ? (
 															finalRatingScore
 														) : (
 															<Typography variant='h2'>Done</Typography>
@@ -354,13 +354,13 @@ export const TeamAssessmentHeader = (props: any) => {
 													) : selectedUserAssessment?.isManagerAssessmentCompleted &&
 													  selectedUserAssessment?.isSelfAssessmentCompleted &&
 													  takeAssessmentData.finalScore ? (
-														takeAssessmentData.isFinalScoreVisible ? (
+														teamAssessmentResponse?.isFinalScoreVisible ? (
 															finalRatingScore
 														) : (
 															<Typography variant='h2'>Done</Typography>
 														)
 													) : takeAssessmentData.isFinalRatingScoreVisible && takeAssessmentData.finalScore > 0 ? (
-														takeAssessmentData.isFinalScoreVisible ? (
+														teamAssessmentResponse?.isFinalScoreVisible ? (
 															takeAssessmentData.finalScore
 														) : (
 															<Typography variant='h2'>Done</Typography>
@@ -372,18 +372,18 @@ export const TeamAssessmentHeader = (props: any) => {
 													)}
 												</Typography>
 												{assessmentType === 'FinalAssessment' ? (
-													finalRating && takeAssessmentData.isFinalScoreVisible ? (
+													finalRating && teamAssessmentResponse?.isFinalScoreVisible ? (
 														finalRating
 													) : (
 														<Typography variant='h6' className='overall-txt'>
-															{takeAssessmentData.finalRating && takeAssessmentData.isFinalScoreVisible
+															{takeAssessmentData.finalRating && teamAssessmentResponse?.isFinalScoreVisible
 																? takeAssessmentData.finalRating
 																: ''}
 														</Typography>
 													)
 												) : takeAssessmentData.isFinalRatingScoreVisible ? (
 													<Typography variant='h6' className='overall-txt'>
-														{takeAssessmentData.isFinalScoreVisible ? takeAssessmentData.finalRating : ''}
+														{teamAssessmentResponse?.isFinalScoreVisible ? takeAssessmentData.finalRating : ''}
 													</Typography>
 												) : (
 													<Typography variant='h6' className='overall-txt'></Typography>
