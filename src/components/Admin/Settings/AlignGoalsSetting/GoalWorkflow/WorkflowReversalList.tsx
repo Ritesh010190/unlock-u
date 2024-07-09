@@ -134,9 +134,9 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 						<ListItem className='workflow-reversal-col4'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortWorkflowReversalList(e, 'newStatusName')}
+								onClick={(e) => sortWorkflowReversalList(e, 'oldStatusName')}
 								className={
-									sortingData.column === 'newStatusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+									sortingData.column === 'oldStatusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>
@@ -149,9 +149,9 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 						<ListItem className='workflow-reversal-col5'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortWorkflowReversalList(e, 'oldStatusName')}
+								onClick={(e) => sortWorkflowReversalList(e, 'newStatusName')}
 								className={
-									sortingData.column === 'oldStatusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+									sortingData.column === 'newStatusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
 								}
 							>
 								<span className={`sortable-label `}>

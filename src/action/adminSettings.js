@@ -64,6 +64,7 @@ import {
 	searchOngoingApi,
 	savePerformanceWorkflowCurrentStageAPI,
 	getGoalConversationAlert,
+	exportWorkflowReversalAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -568,6 +569,12 @@ export const exportGoalFormListReport = (data) => {
 export const exportGoalCycleListReport = (data) => {
 	return () => {
 		return exportGoalCycleAPI(data);
+	};
+};
+
+export const exportWorkflowReversalReport = (data) => {
+	return () => {
+		return exportWorkflowReversalAPI(data);
 	};
 };
 

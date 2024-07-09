@@ -621,6 +621,7 @@ export const PERFORMACE_GOAL_FORM = `${UserManagement}/PerformanceGoalForm`;
 export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/ResponseType`;
 export const GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormAdminReport`;
 export const GOAL_CYCLE_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalCycleReport`;
+export const WORKFLOW_REVERSAL_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/GoalSettingReversalReport`;
 export const EACH_GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormByIdReport`;
 export const PERFORMANCE_GOAL_FORM_DELETE_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormDeleteReport`;
 export const EMPLOYEE_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/EmployeeStatusReport`;
@@ -649,5 +650,3 @@ export const GOAL_CONVERSATION_ALERT = `${UserManagement}/PerformanceGoalSet/Red
 export const DEFAULT_CC_USER = `${UserManagement}/User/DefaultReviewers`;
 export const FEEDBACK_AVAILABLE_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/IsInitiateMeetingPermissionAvailable`;
 export const FEEDBACK_SEARCH_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneEmployeeSearch`;
-
-

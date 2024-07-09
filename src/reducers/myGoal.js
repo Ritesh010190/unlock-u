@@ -50,7 +50,18 @@ const INITIAL_STATE = {
 	krList: [],
 	krListDataStatus: [],
 	dragDisabled: false,
-	progressPopupOpenKrId: false
+	progressPopupOpenKrId: false,
+	peopleProgressFilters: {
+		pageIndex: 1,
+		filterData: { pageIndex: 1, pageSize: 99999, totalPages: 1 },
+		filterDetails: {
+			sortingText: 'aToZ',
+			order: '',
+		},
+		searchText: '',
+		teamToFilter: [],
+	},
+	peopleSelectedOption: 0,
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -281,6 +292,8 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				checkInData: state.checkInData,
 				okrMasterData: state.okrMasterData,
 				confidenceAlertData: state.confidenceAlertData,
+				peopleProgressFilters: state.peopleProgressFilters,
+				peopleSelectedOption: state.peopleSelectedOption,
 			};
 		}
 		case actionTypes.ARCHIVE_OKR_PENDING: {
@@ -582,6 +595,18 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				krList: [],
 				krListDataStatus: 'failed',
+			};
+		}
+		case actionTypes.PEOPLE_PROGRESS_FILTER: {
+			return {
+				...state,
+				peopleProgressFilters: action.payload,
+			};
+		}
+		case actionTypes.PEOPLE_PROGRESS_SELECTED_OPTION: {
+			return {
+				...state,
+				peopleSelectedOption: action.payload,
 			};
 		}
 		case actionTypes.DRAG_DISABLED: {
