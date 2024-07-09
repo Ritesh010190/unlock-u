@@ -717,7 +717,6 @@ export const TeamsAssessment = (props: any) => {
 											) : (
 												<></>
 											)}
-											<Box className='team-assessment-note'></Box>
 										</Box>
 										{performanceCycle?.performanceCycleId ? (
 											<Box className='my-teams-assessment-head-right'>
@@ -1248,14 +1247,20 @@ export const TeamsAssessment = (props: any) => {
 																							className='text-wrap-box'
 																							onClick={(e) => teamTakeAssessment(e, user, true)}
 																						>
-																							<Box className='btn-wrap-box '>
-																								<Typography className='cursor-pointer clickable-text'>
-																									{user.finalScore}{' '}
-																								</Typography>
-																							</Box>
-																							<Box className='btn-wrap-box '>
-																								<span className='short-text'>{user.finalRating}</span>
-																							</Box>
+																							{teamAssessmentResponse?.isFinalScoreVisible ? (
+																								<>
+																									<Box className='btn-wrap-box '>
+																										<Typography className='cursor-pointer clickable-text'>
+																											{user.finalScore}{' '}
+																										</Typography>
+																									</Box>
+																									<Box className='btn-wrap-box '>
+																										<span className='short-text'>{user.finalRating}</span>
+																									</Box>
+																								</>
+																							) : (
+																								<Typography variant='h2'>Done</Typography>
+																							)}
 																						</Box>
 																					)
 																				) : (

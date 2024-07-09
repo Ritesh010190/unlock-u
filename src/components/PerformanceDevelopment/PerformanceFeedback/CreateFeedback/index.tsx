@@ -112,10 +112,12 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			if (openCreatePipForm.feedbackFormEditDetails.timeframeEndDate) {
 				endDateValue = new Date(openCreatePipForm.feedbackFormEditDetails.timeframeEndDate);
 			}
+			let dateVisible = false;
 			if (openCreatePipForm?.feedbackFormEditDetails?.feedbackTypeResponse?.isCategoryRequired) {
 				setIsCategoryVisible(true);
 				if (openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse) {
-					setIsTimeFrameVisible(openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.timeframeType !== 3);
+					dateVisible = openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.timeframe !== 3;
+					setIsTimeFrameVisible(dateVisible || false);
 					setIsTimeFrameRequired(
 						openCreatePipForm.feedbackFormEditDetails.feedbackCategoryResponse.isTimeframeRequired
 					);
@@ -125,7 +127,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				}
 			}
 			setSelectedEndDate(endDateValue);
-			formData.timeframeEndDate = moment(endDateValue);
+			formData.timeframeEndDate = dateVisible ? moment(endDateValue) : '';
 			setFeedbackFormDetails(formData);
 			setIsDatesDisabled({
 				start: formData?.feedbackCategoryResponse?.editTimeFrameType !== 1,
@@ -243,10 +245,10 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			if (openCreatePipForm && openCreatePipForm.type === 'Edit') {
 				postData.feedbackId = feedbackFormDetails.feedbackId;
 			}
-			if(feedbackFormDetails.reviewers && feedbackFormDetails.reviewers.length > 0){
+			if (feedbackFormDetails.reviewers && feedbackFormDetails.reviewers.length > 0) {
 				feedbackFormDetails.reviewers.forEach((item: any) => {
-					postData.reviewerIds.push(item.id)
-				})
+					postData.reviewerIds.push(item.id);
+				});
 			}
 			saveFeedback(postData);
 		} else {

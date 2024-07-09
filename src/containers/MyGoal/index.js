@@ -202,6 +202,7 @@ const mapStateToProps = (state) => {
 		okrImportCategoryDataStatus: state.okrReducer.okrImportCategoryDataStatus,
 		myOkrImportData: state.okrReducer.myOkrImportData,
 		myOkrImportDataStatus: state.okrReducer.myOkrImportDataStatus,
+		peopleProgressFilters: state.commonReducer.peopleProgressFilters,
 	};
 };
 
@@ -332,5 +333,4 @@ const mapDispatchToProps = (dispatch) =>
 		},
 		dispatch
 	);
-
 export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Goals));
