@@ -49,7 +49,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	}, []);
 	useEffect(() => {
 		setSelectedOption(peopleSelectedOption);
-		console.log('peopleSelectedOption', peopleSelectedOption);
 	}, [peopleSelectedOption]);
 	/*useEffect(() => {
 		console.log(searchText, pageIndex, filterDetails, teamToFilter);
