@@ -825,6 +825,8 @@ export const PerformanceImprovementPlan = (props: any) => {
 				deletePIPApiCall(pipItem, pipFormType);
 			} else if (modalProps?.type === 'NomineeSearch') {
 				handleSavePIPFormAPICall(Enums.TWO, modalProps?.details);
+				setModalProps({ open: false, event: null, message: '' });
+
 			}
 			setModalProps({ open: false, event: null, message: '' });
 		} else {
