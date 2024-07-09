@@ -1264,7 +1264,7 @@
 		}
 	}
 	.box-rectangle-info {
-		padding: 15px;
+		padding: 12px;
 		margin: 0 0 10px 0;
 		.box-head {
 			h2 {
@@ -1302,6 +1302,9 @@
 			.performance-goals-status {
 				@include flex;
 				@include align-items(center);
+				.status-alert {
+					@include flex;
+				}
 				svg {
 					margin-right: 5px;
 					width: 14px;
@@ -1310,10 +1313,4 @@
 			}
 		}
 	}
-	// .dashboard-task-widget {
-	// 	.task-widget-list {
-	// 		max-height: 420px;
-	// 		min-height: 200px;
-	// 	}
-	// }
 }

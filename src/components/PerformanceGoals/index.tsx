@@ -779,7 +779,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 															) : goalList?.questionType === 4 ? (
 																<Box className={`${goalList.descriptionDate ? 'user-goal-num-date-saved' : ''}`}>
 																	{goalList.descriptionDate ? (
-																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																		<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
 																	) : (
 																		<></>
 																	)}
@@ -792,7 +792,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																>
 																	<Typography>{goalList?.description}</Typography>
 																	{goalList.descriptionDate ? (
-																		<Typography> {getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
+																		<Typography>{getMonthDateYearTime(new Date(goalList.descriptionDate))}</Typography>
 																	) : (
 																		<></>
 																	)}

@@ -71,7 +71,7 @@ export const AddBulkFormDrawer: React.FC<any> = (props) => {
 					//refresh list here
 					setFormError({});
 					setLoader(false);
-					dispatch(reloadGoalFormList(true))
+					dispatch(reloadGoalFormList(true));
 				} else {
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 					setFormError({ bulkUserError: messages });

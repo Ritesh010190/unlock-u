@@ -1,4 +1,4 @@
-import React, { useState, ChangeEvent, FormEvent, useEffect, useRef } from 'react';
+import React, { useState, ChangeEvent, FormEvent, useEffect } from 'react';
 import { Box, Input, Button, FormControl, Select, MenuItem, Typography, TextField, InputAdornment, Popper, TablePagination, ListItem, FormControlLabel, Checkbox, List, Paper, Tooltip, Link } from '@material-ui/core';
 
 import LetterTable from './LetterTable';
@@ -20,17 +20,20 @@ import { Enums } from '../../config/enums';
 
 const LetterGen: React.FC = (props: any) => {
 	const {
-		minDateValue,
-		maxDateValue,
 		selectedFilterDateRange,
 		setSelectedFilterDateRange = () => { },
 		type = 'lg',
 	} = props;
+	const minDateValue = new Date();
+	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
+	const maxDateValue = new Date();
+	maxDateValue.setFullYear(maxDateValue.getFullYear() + 5);
 
 	interface Template {
 		id: string;
 		name: string;
 	}
+
 	const [selectedFile, setSelectedFile] = useState<File | null>(null);
 	const [selectTemplate, setSelectTemplate] = useState<string>('Select Template');
 	const { t } = useTranslation();
@@ -48,23 +51,20 @@ const LetterGen: React.FC = (props: any) => {
 	const [filterTrigger, setFilterTrigger] = useState(0);
 	const [recordsAvailable, setRecordsAvailable] = useState<boolean>(true);
 	const [selectedTemplates, setSelectedTemplates] = useState<string[]>([]);
-	const currentCycleDetails = getLocalStorageItem('currentCycle');
-	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
-	const startDateValue = new Date('01-01-2012');
-	const endDateValue = new Date();
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<any>(null);
-	const [chipVisible, setChipVisible] = useState(true);
-	const [filterApplied, setFilterApplied] = useState(false);
-	const [dateRange, setDateRange] = useState<any>(new Date());
+	const [selectedEndDate, setSelectedEndDate] = useState<any>(null);
+
 
 	const dateChanged = (range: any) => {
 		range && setIsDateRangeChanged(true);
 		range && setSelectedFilterDateRange(range);
-		console.log(range);
+		range && setSelectedEndDate(range);
+		applyFilters();
 	};
 	const resetCalendarDate = () => {
 		setIsDateRangeChanged(false);
-		setSelectedFilterDateRange(true);
+		setSelectedFilterDateRange(null);
+		setSelectedEndDate(null);
 	};
 
 
@@ -78,35 +78,26 @@ const LetterGen: React.FC = (props: any) => {
 		const isChecked = event.target.checked;
 		setFilterType((prevFilterTypes) => {
 			if (isChecked) {
+				// Add to filter types if checked
 				return [...prevFilterTypes, templateName];
 			} else {
+				// Remove from filter types if unchecked
 				return prevFilterTypes.filter((type) => type !== templateName);
 			}
 		});
 		setSelectedTemplates((prevSelected) =>
 			isChecked ? [...prevSelected, templateName] : prevSelected.filter((name) => name !== templateName)
 		);
-		setChipVisible(true);
 	};
-
-
 
 	const handleSortChange = (key: string) => {
 		setSortKey(key);
 		setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
 	};
 
-	const popperRef = useRef<HTMLDivElement>(null);
-
-	const handleClosePopper = () => {
-		setOpenFilter(false);
-		setAnchorEl(null);
-	};
-
 	const applyFilters = () => {
-		setFilterApplied(true);
 		setFilterTrigger(prev => prev + 1);
-		handleClosePopper();
+
 
 	};
 	const refreshData = () => {
@@ -116,9 +107,6 @@ const LetterGen: React.FC = (props: any) => {
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
-		if (filterApplied) {
-			setFilterApplied(true);
-		}
 	};
 
 	const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -155,22 +143,6 @@ const LetterGen: React.FC = (props: any) => {
 			window.removeEventListener('scroll', scrollPageHeader);
 		};
 	});
-
-
-	useEffect(() => {
-		if (openFilter) {
-			// Initialize checkbox state based on selected templates
-			const checkboxes = document.querySelectorAll<HTMLInputElement>('input[value]');
-			checkboxes.forEach((checkbox) => {
-				const templateName = checkbox.value;
-				const isChecked = selectedTemplates.includes(templateName);
-				checkbox.checked = isChecked;
-			});
-		}
-	}, [openFilter, selectedTemplates]);
-
-
-
 	const scrollPageHeader = (e: any) => {
 		const objElement = document.getElementById('page-engagement-subheader');
 		if (window.pageYOffset >= 88) {
@@ -195,26 +167,12 @@ const LetterGen: React.FC = (props: any) => {
 		setPage(0);
 	};
 
-	const handleCloseChip = (templateName: string) => {
-		console.log(templateName);
-		setSelectedTemplates((prevSelectedTemplates) => {
-			const newSelectedTemplates = prevSelectedTemplates.filter(template => template !== templateName);
-			if (newSelectedTemplates.length === 0) {
-				setChipVisible(false);
-			}
-			setFilterType(newSelectedTemplates);
-			return newSelectedTemplates;
-		});
-		applyFilters();
-	};
+	const handleCloseChip = () => {
 
-
+	}
 
 	const clearFilter = () => {
-		setSelectedTemplates([]);
-		setFilterTrigger(0);
-		setFilterType([]);
-		setChipVisible(false);
+
 	}
 
 	const handleClose = (event: any) => {
@@ -256,24 +214,7 @@ const LetterGen: React.FC = (props: any) => {
 							rowsPerPage={rowsPerPage}
 							onRowsPerPageChange={handleChangeRowsPerPage}
 						/> */}
-						<Box className='user-search'>
-							<TextField
-								className='search-text-field'
-								id='user-src-field'
-								placeholder='Search'
-								value={searchTerm}
-								onChange={handleSearchChange}
-								fullWidth
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											<SearchIcon />
-										</InputAdornment>
-									),
-								}}
-							/>
-						</Box>
-
+						
 
 						<Box className='lg-area-cal'>
 							<Box className='range-selector-calender'>
@@ -282,25 +223,21 @@ const LetterGen: React.FC = (props: any) => {
 									tooltipText={type !== 'feedback' ? t('PipListDateRangeText') : t('FeedbackListDateRangeText')}
 									hideTooltip={type !== 'feedback'}
 									selectedCycleDetails={{}}
-									minimumDate={startDateValue}
-									maximumDate={endDateValue}
+									minimumDate={minDateValue}
+									maximumDate={maxDateValue}
 									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-										if (range) {
-											setDateRange(range);
-										}
+										dateChanged(range);
 									}}
 									isDateRangeTextFieldVisible={true}
 									isOnlyDueDateVisible={false}
 									allCycleDetails={[]}
 									isCycleVisible={false}
-									isEndOfMonthVisible={true}
-									numberOfCalendars={Enums.ONE}
-									selectionType={'single'}
-									selectedDateRange={dateRange || null}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.TWO}
+									selectionType={'range'}
+									selectedDateRange={selectedEndDate || null}
 									setSelectedDateRange={(range: any) => {
-										if (range) {
-											setDateRange(range);
-										}
+										dateChanged(range);
 									}}
 									placeholderText={t('dateRangeText')}
 								/>
@@ -317,39 +254,29 @@ const LetterGen: React.FC = (props: any) => {
 							</Box>
 						</Box>
 
+						<Box className='goal-okr-filter alignment-map-filter lg-okr-filter' style={{ 'display': 'none' }}>
+							<Box className={`filter-chip `}>
 
-						{/* Filter structure */}
+								<List>
+									{selectedTemplates.map((templateName) => (
+										<ListItem>
+											<Tooltip arrow title={templateName}>
+												<Typography variant='body2'>{templateName}</Typography>
+											</Tooltip>
+											<Button className='cancel-btn' onClick={() => handleCloseChip()}>
+												<CancelIcon />
+											</Button>
+										</ListItem>
 
-						<Box className='goal-okr-filter alignment-map-filter lg-okr-filter'>
-							{chipVisible && (
-								<Box className={`filter-chip ${selectedTemplates.length > 1 ? 'multiple-filters' : ''}`}>
-									<List>
-										{selectedTemplates.slice(0, 1).map((templateName, index) => (
-											<ListItem key={index}>
-												<Tooltip arrow title={templateName}>
-													<Typography variant='body2'>{templateName}</Typography>
-												</Tooltip>
-												<Button className='cancel-btn' onClick={() => handleCloseChip(templateName)}>
-													<CancelIcon />
-												</Button>
-											</ListItem>
-										))}
-										{selectedTemplates.length > 1 && (
-											<ListItem>
-												<Typography variant='body2'>{`+ ${selectedTemplates.length}`}</Typography>
-											</ListItem>
-										)}
-										{selectedTemplates.length > 0 && (
-											<ListItem className='clear-all'>
-												<Link onClick={clearFilter}>{`${t('clearAll')}`}</Link>
-											</ListItem>
-										)}
-									</List>
-								</Box>
-							)}
+
+									))}
+									<ListItem className='clear-all'>
+										<Link onClick={clearFilter}>{t('clearAll')}</Link>
+									</ListItem>
+
+								</List>
+							</Box>
 						</Box>
-
-
 						<Box>
 							<OKRButton
 								className={`list-filter-btn ${openFilter ? 'active' : ''}`}
@@ -363,9 +290,7 @@ const LetterGen: React.FC = (props: any) => {
 								handleClick={handleToggleFilter}
 								id='dashboard-filter-btn'
 							/>
-							<Popper
-								ref={popperRef}
-								id={id}
+							<Popper id={id}
 								className={`okr-filter alignmentmap-filter-list dashboard-filter-list letter-filter`}
 								open={openFilter}
 								anchorEl={anchorEl}
@@ -398,6 +323,10 @@ const LetterGen: React.FC = (props: any) => {
 												className='btn-secondary'
 												text={t('applyLabel')}
 												handleClick={applyFilters}
+											// handleClick={(e: any) => {
+											// 	handleClose(e);
+											// 	applyFilters;
+											// }}
 											/>
 										</Box>
 									</Box>
@@ -406,7 +335,23 @@ const LetterGen: React.FC = (props: any) => {
 
 						</Box>
 
-						{/* end of Filter structure */}
+						<Box className='user-search'>
+							<TextField
+								className='search-text-field'
+								id='user-src-field'
+								placeholder='Search'
+								value={searchTerm}
+								onChange={handleSearchChange}
+								fullWidth
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											<SearchIcon />
+										</InputAdornment>
+									),
+								}}
+							/>
+						</Box>
 
 						<LetterColumn />
 						<LetterDrawer onRefreshData={refreshData} templates={templates} setTemplates={setTemplates} />
@@ -468,7 +413,7 @@ const LetterGen: React.FC = (props: any) => {
 							shouldUpdateData={shouldUpdateData}
 							onUpdated={() => setShouldUpdateData(false)}
 							filterTrigger={filterTrigger}
-							dateRange={dateRange}
+							selectedDateRange={selectedEndDate}
 						/>
 					) : (
 						<Box>No match found</Box>
