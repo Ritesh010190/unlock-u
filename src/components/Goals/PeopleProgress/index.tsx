@@ -49,13 +49,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	}, []);
 	useEffect(() => {
 		setSelectedOption(peopleSelectedOption);
-		console.log('peopleSelectedOption', peopleSelectedOption);
 	}, [peopleSelectedOption]);
 	/*useEffect(() => {
 		console.log(searchText, pageIndex, filterDetails, teamToFilter);
 	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);*/
 	useEffect(() => {
-		console.log(peopleProgressFilters, JSON.stringify(peopleProgressFilters));
 		getDrDetails();
 	}, [peopleProgressFilters, props.userSelectedCycle?.organisationCycleId]);
 
@@ -131,7 +129,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	const handleOptionClick = (option: any) => {
 		setSelectedOption(option);
-		console.log('setting option', option)
 		dispatch(setPeopleSelectedOption(option))
 		if (option === 0) {
 			//setTeamToFilter([]);
@@ -161,18 +158,10 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				},
 			})
 		);
-		
-		setFilterData({ pageIndex: 1, pageSize: 99999, totalPages: 1 });
-		setPageIndex(1);
 	};
-	const handlePeopleProgressClose = (event: any, type: any, ids: any = []) => {
+	const handlePeopleProgressClose = (event: any, type: any) => {
 		if (type !== 'save') {
 			handleOptionClick(0);
-		} else{
-			setTeamToFilter(ids);
-			setFilterData({ pageIndex: 1, pageSize: 99999, totalPages: 1 });
-			setPageIndex(1);
-			setSearchText('');
 		}
 		setOpenPeopleProgress(false);
 	};
