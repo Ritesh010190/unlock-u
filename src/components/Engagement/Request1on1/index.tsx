@@ -146,7 +146,6 @@ export const Request1on1 = (props: any) => {
 	const [OtherAllTaskList, setOtherAllTaskList] = useState<any>(null);
 	const [addPermission, setAddPermission] = useState<boolean>(false);
 
-
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
@@ -221,13 +220,11 @@ export const Request1on1 = (props: any) => {
 			if (response) {
 				if (response && response.data && response.data.status === 200) {
 					const { entity } = response.data;
-					setAddPermission(entity)
+					setAddPermission(entity);
 				} else {
-					
 				}
 			}
 		} catch (e) {
-			
 			console.error(e);
 		}
 	};
@@ -1515,7 +1512,7 @@ export const Request1on1 = (props: any) => {
 							)}
 						</div>
 						<div ref={ref1}>
-							{addPermission && (oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+							{(addPermission && oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
 								<OKRButton
 									handleClick={handleClickRequestOneOnOneCreate}
 									icon={<AddIconSvg />}
@@ -1760,27 +1757,32 @@ export const Request1on1 = (props: any) => {
 							<Box className={`no-records-area request-no-record`}>
 								<Box className='no-record-message'>
 									<Box className='create-align-link-area'>
-										<Box className='no-record-head'>
-											<Typography variant='h2'>{t('no1on1Yet')}</Typography>
-											<Typography>{t('oneOnOneDes')}</Typography>
-										</Box>
-										<Box className='create-align-card create-new-obj-card' onClick={handleClickRequestOneOnOneCreate}>
-											<Box className='card-left'>
-												<RequestColorIcon />
-												<Box>
-													<Typography variant='h2'>{t('requestOnetoOneText')}</Typography>
-													<Typography>{t('oneOnOneNoRecord')}</Typography>
+									{(addPermission && oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (<Box className='no-record-head'>
+											<Typography variant='h2'>{t('noPermissionOneonOne')}</Typography>
+											<Typography>{t('noPermissionOneonOne2')}</Typography>
+										</Box>) : (<><Typography variant='h2'>{t('no1on1Yet')}</Typography>
+											<Typography>{t('oneOnOneDes')}</Typography></>)}
+										{(addPermission && oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+											<Box className='create-align-card create-new-obj-card' onClick={handleClickRequestOneOnOneCreate}>
+												<Box className='card-left'>
+													<RequestColorIcon />
+													<Box>
+														<Typography variant='h2'>{t('requestOnetoOneText')}</Typography>
+														<Typography>{t('oneOnOneNoRecord')}</Typography>
+													</Box>
+												</Box>
+												<Box className='card-right'>
+													<OKRButton
+														//handleClick={handleClickRequestOneOnOneCreate}
+														className='add-btn-white'
+														id='one-on-one'
+														icon={<AddIconSvg />}
+													/>
 												</Box>
 											</Box>
-											<Box className='card-right'>
-												<OKRButton
-													//handleClick={handleClickRequestOneOnOneCreate}
-													className='add-btn-white'
-													id='one-on-one'
-													icon={<AddIconSvg />}
-												/>
-											</Box>
-										</Box>
+										) : (
+											<></>
+										)}
 									</Box>
 								</Box>
 							</Box>

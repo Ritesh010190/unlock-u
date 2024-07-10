@@ -10,7 +10,12 @@ import '../../../styles/pages/people-progress/people-progress.scss';
 import '../../../styles/pages/admin/bulkUserEdit.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
 import { useDispatch, useSelector } from 'react-redux';
-import { getDrApiDetails, getOkrMasterData, setPeoplefiltersList, setPeopleSelectedOption } from '../../../action/myGoal';
+import {
+	getDrApiDetails,
+	getOkrMasterData,
+	setPeoplefiltersList,
+	setPeopleSelectedOption,
+} from '../../../action/myGoal';
 import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
 import { ProgressSorting } from './ProgressSorting';
 import { TeamProgressDrawer } from './TeamProgressDrawer';
@@ -43,19 +48,23 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const { okrMasterData, peopleProgressFilters, peopleSelectedOption } = useSelector((state: any) => state?.okrReducer);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
+	const [selectedUsers, setSelectedUsers] = useState<any>({});
 	useEffect(() => {
 		setShowLoadMore(false);
 		dispatch(getOkrMasterData());
 	}, []);
 	useEffect(() => {
 		setSelectedOption(peopleSelectedOption);
-		console.log('peopleSelectedOption', peopleSelectedOption);
+		let flList: any = {};
+		peopleProgressFilters.teamToFilter.forEach((element: any) => {
+			flList[element] = {};
+		});
+		setSelectedUsers(flList);
 	}, [peopleSelectedOption]);
 	/*useEffect(() => {
 		console.log(searchText, pageIndex, filterDetails, teamToFilter);
 	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);*/
 	useEffect(() => {
-		console.log(peopleProgressFilters, JSON.stringify(peopleProgressFilters));
 		getDrDetails();
 	}, [peopleProgressFilters, props.userSelectedCycle?.organisationCycleId]);
 
@@ -131,8 +140,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	const handleOptionClick = (option: any) => {
 		setSelectedOption(option);
-		console.log('setting option', option)
-		dispatch(setPeopleSelectedOption(option))
+		dispatch(setPeopleSelectedOption(option));
 		if (option === 0) {
 			//setTeamToFilter([]);
 			dispatch(setPeoplefiltersList({ ...peopleProgressFilters, teamToFilter: [] }));
@@ -236,6 +244,8 @@ export const PeopleProgress: React.FC<any> = (props) => {
 							//setTeamToFilter(teamValue);
 							dispatch(setPeoplefiltersList({ ...peopleProgressFilters, teamToFilter: teamValue }));
 						}}
+						selectedUsers={selectedUsers}
+						setSelectedUsers={setSelectedUsers}
 					/>
 				)}
 				{directReportResultStatus && drUserData && drUserData.length > 0 ? (
