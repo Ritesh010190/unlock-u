@@ -156,7 +156,12 @@ export const TeamAssessmentHeader = (props: any) => {
 														icon={''}
 													/>
 												) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
-													<Typography variant='h2'>Done</Typography>
+													<OKRButton
+														className={`btn-link`}
+														color='primary'
+														text={<Typography variant='h2'>Done</Typography>}
+														icon={''}
+													/>
 												) : (
 													<Typography variant='h2' className='blank-text'>
 														--
@@ -349,7 +354,12 @@ export const TeamAssessmentHeader = (props: any) => {
 														teamAssessmentResponse?.isFinalScoreVisible ? (
 															finalRatingScore
 														) : (
-															<Typography variant='h2'>Done</Typography>
+															<OKRButton
+																className={`btn-link`}
+																color='primary'
+																text={<Typography variant='h2'>Done</Typography>}
+																icon={''}
+															/>
 														)
 													) : selectedUserAssessment?.isManagerAssessmentCompleted &&
 													  selectedUserAssessment?.isSelfAssessmentCompleted &&
@@ -357,13 +367,23 @@ export const TeamAssessmentHeader = (props: any) => {
 														teamAssessmentResponse?.isFinalScoreVisible ? (
 															finalRatingScore
 														) : (
-															<Typography variant='h2'>Done</Typography>
+															<OKRButton
+																className={`btn-link`}
+																color='primary'
+																text={<Typography variant='h2'>Done</Typography>}
+																icon={''}
+															/>
 														)
 													) : takeAssessmentData.isFinalRatingScoreVisible && takeAssessmentData.finalScore > 0 ? (
 														teamAssessmentResponse?.isFinalScoreVisible ? (
 															takeAssessmentData.finalScore
 														) : (
-															<Typography variant='h2'>Done</Typography>
+															<OKRButton
+																className={`btn-link`}
+																color='primary'
+																text={<Typography variant='h2'>Done</Typography>}
+																icon={''}
+															/>
 														)
 													) : (
 														<Typography variant='h2' className='blank-text'>
