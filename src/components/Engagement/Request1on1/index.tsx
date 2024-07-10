@@ -1757,11 +1757,11 @@ export const Request1on1 = (props: any) => {
 							<Box className={`no-records-area request-no-record`}>
 								<Box className='no-record-message'>
 									<Box className='create-align-link-area'>
-										<Box className='no-record-head'>
-											<Typography variant='h2'>{t('no1on1Yet')}</Typography>
-											{(addPermission && oneOnOneList && oneOnOneList.length > 0) ||
-												(noShowAddIcon && <Typography>{t('oneOnOneDes')}</Typography>)}
-										</Box>
+									{(addPermission && oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (<Box className='no-record-head'>
+											<Typography variant='h2'>{t('noPermissionOneonOne')}</Typography>
+											<Typography>{t('noPermissionOneonOne2')}</Typography>
+										</Box>) : (<><Typography variant='h2'>{t('no1on1Yet')}</Typography>
+											<Typography>{t('oneOnOneDes')}</Typography></>)}
 										{(addPermission && oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
 											<Box className='create-align-card create-new-obj-card' onClick={handleClickRequestOneOnOneCreate}>
 												<Box className='card-left'>
