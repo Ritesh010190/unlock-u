@@ -10,7 +10,12 @@ import '../../../styles/pages/people-progress/people-progress.scss';
 import '../../../styles/pages/admin/bulkUserEdit.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
 import { useDispatch, useSelector } from 'react-redux';
-import { getDrApiDetails, getOkrMasterData, setPeoplefiltersList, setPeopleSelectedOption } from '../../../action/myGoal';
+import {
+	getDrApiDetails,
+	getOkrMasterData,
+	setPeoplefiltersList,
+	setPeopleSelectedOption,
+} from '../../../action/myGoal';
 import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
 import { ProgressSorting } from './ProgressSorting';
 import { TeamProgressDrawer } from './TeamProgressDrawer';
@@ -42,6 +47,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	const { okrMasterData, peopleProgressFilters, peopleSelectedOption } = useSelector((state: any) => state?.okrReducer);
 	const [showLoadMore, setShowLoadMore] = useState(false);
+	const [listLoading, setListLoading] = useState(false);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	useEffect(() => {
 		setShowLoadMore(false);
@@ -60,6 +66,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const getDrDetails = async () => {
 		try {
 			//setLoader(true);
+			setListLoading(true);
 			let requestParam: any = {
 				cycleId: props.userSelectedCycle?.organisationCycleId || cycleId,
 				employeeId: userDetail.employeeId,
@@ -101,9 +108,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				} else {
 					setShowLoadMore(false);
 				}
+				setListLoading(false);
 				//setLoader(false);
 			} else {
 				setDirectReportResultStatus(false);
+				setListLoading(false);
 				//setLoader(false);
 			}
 		} catch (error) {}
@@ -129,7 +138,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	const handleOptionClick = (option: any) => {
 		setSelectedOption(option);
-		dispatch(setPeopleSelectedOption(option))
+		dispatch(setPeopleSelectedOption(option));
 		if (option === 0) {
 			//setTeamToFilter([]);
 			dispatch(setPeoplefiltersList({ ...peopleProgressFilters, teamToFilter: [] }));
@@ -251,7 +260,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 			</Box>
 			<Box className='people-progress-panel-area'>
 				{/* Cards listing */}
-				{directReportResultStatus && drUserData && drUserData.length > 0 ? (
+				{listLoading ? (
+					<Box className='loading-center-global'>
+					<Typography>Loading...</Typography>
+				</Box>
+				) : directReportResultStatus && drUserData && drUserData.length > 0 ? (
 					<Box className='people-progress-listing-area'>
 						{drUserData.map((item: any, index: any) => (
 							<>
