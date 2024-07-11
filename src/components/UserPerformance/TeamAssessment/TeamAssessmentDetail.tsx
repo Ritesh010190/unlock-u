@@ -74,8 +74,7 @@ export const TeamAssessmentDetail = (props: any) => {
 
 	const handleClickOutside = (event: any) => {
 		if (
-			(ref.current ||
-				ref1.current?.contains(event.target) ||
+			(ref1.current?.contains(event.target) ||
 				ref2.current?.contains(event.target) ||
 				refSelf.current?.contains(event.target) ||
 				refThreeSixty.current?.contains(event.target) ||
