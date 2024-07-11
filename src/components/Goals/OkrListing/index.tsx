@@ -162,6 +162,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		module: '',
 		isCancel: false,
 		id: 0,
+		okr: null,
 		moduleType: 1,
 	});
 
@@ -1721,6 +1722,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			open: true,
 			type: goalType,
 			id,
+			okr,
 			message,
 			module: module,
 			moduleType: 2,
@@ -1755,7 +1757,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleCloseObjectiveModal = async (event: any, type: Number) => {
 		const userDetail: any = getUserDetails();
 		const dataProps = modalProps;
-		const { id } = dataProps;
+		const { id, okr } = dataProps;
 		const { employeeId } = userDetail;
 		let message = '';
 		if (type === 1) {
@@ -1766,9 +1768,12 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
 					fetchOkr();
-
+					fetchDashboardProgress();
+					if (okr && okr.goalObjectiveId) {
+						setLocalStorageItem('currentKey', okr.goalObjectiveId);
+					}
 					// get objetiveId of kr which is being deleted
-					let cokr = myGoalList
+					/*let cokr = myGoalList
 						.map((okr: any) => {
 							return {
 								...okr,
@@ -1823,7 +1828,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						}
 						const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${currentYear}`;
 						props.getDashboardProgress(data, true);
-					});
+					});*/
 				} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 					showErrorMsgWithObject(response);
 				}

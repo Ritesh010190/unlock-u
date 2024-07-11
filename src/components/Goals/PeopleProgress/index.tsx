@@ -10,7 +10,12 @@ import '../../../styles/pages/people-progress/people-progress.scss';
 import '../../../styles/pages/admin/bulkUserEdit.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
 import { useDispatch, useSelector } from 'react-redux';
-import { getDrApiDetails, getOkrMasterData } from '../../../action/myGoal';
+import {
+	getDrApiDetails,
+	getOkrMasterData,
+	setPeoplefiltersList,
+	setPeopleSelectedOption,
+} from '../../../action/myGoal';
 import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
 import { ProgressSorting } from './ProgressSorting';
 import { TeamProgressDrawer } from './TeamProgressDrawer';
@@ -40,16 +45,28 @@ export const PeopleProgress: React.FC<any> = (props) => {
 		sortingText: 'aToZ',
 		order: '',
 	};
-	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+	const { okrMasterData, peopleProgressFilters, peopleSelectedOption } = useSelector((state: any) => state?.okrReducer);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
+	const [selectedUsers, setSelectedUsers] = useState<any>({});
 	useEffect(() => {
 		setShowLoadMore(false);
+		dispatch(getOkrMasterData());
 	}, []);
 	useEffect(() => {
-		dispatch(getOkrMasterData());
+		setSelectedOption(peopleSelectedOption);
+		let flList: any = {};
+		peopleProgressFilters.teamToFilter.forEach((element: any) => {
+			flList[element] = {};
+		});
+		setSelectedUsers(flList);
+	}, [peopleSelectedOption]);
+	/*useEffect(() => {
+		console.log(searchText, pageIndex, filterDetails, teamToFilter);
+	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);*/
+	useEffect(() => {
 		getDrDetails();
-	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);
+	}, [peopleProgressFilters, props.userSelectedCycle?.organisationCycleId]);
 
 	const getDrDetails = async () => {
 		try {
@@ -57,11 +74,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 			let requestParam: any = {
 				cycleId: props.userSelectedCycle?.organisationCycleId || cycleId,
 				employeeId: userDetail.employeeId,
-				pageIndex: pageIndex,
-				pageSize: filterData.pageSize,
-				sortingType: filterDetails.id || 5,
-				finder: searchText ? [searchText] : [],
-				teamToFilter: teamToFilter,
+				pageIndex: peopleProgressFilters.pageIndex,
+				pageSize: 99999,
+				sortingType: peopleProgressFilters.filterDetails.id || 5,
+				finder: peopleProgressFilters.searchText ? [peopleProgressFilters.searchText] : [],
+				teamToFilter: peopleProgressFilters.teamToFilter,
 			};
 			const response: any = await dispatch(getDrApiDetails(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -72,6 +89,18 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				} else {
 					setDrUserData(response?.data.entity.teamAndDrEmployees);
 				}
+
+				/*dispatch(
+					setPeoplefiltersList({
+						...peopleProgressFilters,
+						filterData: {
+							pageIndex: response?.data.entity.pageIndex,
+							pageSize: response?.data.entity.pageSize,
+							totalPages: response?.data.entity.totalPages,
+							totalRecords: response?.data.entity.totalRecords,
+						},
+					})
+				);*/
 				setFilterData({
 					pageIndex: response?.data.entity.pageIndex,
 					pageSize: response?.data.entity.pageSize,
@@ -111,24 +140,35 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	const handleOptionClick = (option: any) => {
 		setSelectedOption(option);
+		dispatch(setPeopleSelectedOption(option));
 		if (option === 0) {
-			setTeamToFilter([]);
+			//setTeamToFilter([]);
+			dispatch(setPeoplefiltersList({ ...peopleProgressFilters, teamToFilter: [] }));
 		}
 		setOpen(false);
 	};
 	const handleSearchText = (searchString = '') => {
-		setPageIndex(1);
-		setSearchText(searchString);
+		dispatch(setPeoplefiltersList({ ...peopleProgressFilters, searchText: searchString, pageIndex: 1 }));
 	};
 	const loadMore = () => {
-		setPageIndex(pageIndex + 1);
+		dispatch(setPeoplefiltersList({ ...peopleProgressFilters, pageIndex: peopleProgressFilters.pageIndex + 1 }));
 	};
 	const handleSortingFilterClick = (sortingText: string, order: string, id: any) => {
-		setFilterDetails({
+		/*setFilterDetails({
 			sortingText: sortingText,
 			order: order,
 			id: id,
-		});
+		});*/
+		dispatch(
+			setPeoplefiltersList({
+				...peopleProgressFilters,
+				filterDetails: {
+					sortingText: sortingText,
+					order: order,
+					id: id,
+				},
+			})
+		);
 	};
 	const handlePeopleProgressClose = (event: any, type: any) => {
 		if (type !== 'save') {
@@ -200,7 +240,12 @@ export const PeopleProgress: React.FC<any> = (props) => {
 						userDetail={userDetail}
 						openPeopleProgress={openPeopleProgress}
 						handlePeopleProgressClose={handlePeopleProgressClose}
-						setTeamToFilter={setTeamToFilter}
+						setTeamToFilter={(teamValue: any[]) => {
+							//setTeamToFilter(teamValue);
+							dispatch(setPeoplefiltersList({ ...peopleProgressFilters, teamToFilter: teamValue }));
+						}}
+						selectedUsers={selectedUsers}
+						setSelectedUsers={setSelectedUsers}
 					/>
 				)}
 				{directReportResultStatus && drUserData && drUserData.length > 0 ? (

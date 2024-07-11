@@ -1259,7 +1259,7 @@ export const TeamsAssessment = (props: any) => {
 																									</Box>
 																								</>
 																							) : (
-																								<Typography variant='h2'>Done</Typography>
+																								<Typography className='cursor-pointer clickable-text'>Done</Typography>
 																							)}
 																						</Box>
 																					)

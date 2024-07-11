@@ -1348,3 +1348,13 @@ export const fetchDownloadPipReport = (data) => {
 		return fetchPipReportAPI(data);
 	};
 };
+
+export const setPeoplefiltersList = (payload) => ({
+	type: actionTypes.PEOPLE_PROGRESS_FILTER,
+	payload,
+});
+
+export const setPeopleSelectedOption = (payload) => ({
+	type: actionTypes.PEOPLE_PROGRESS_SELECTED_OPTION,
+	payload,
+});

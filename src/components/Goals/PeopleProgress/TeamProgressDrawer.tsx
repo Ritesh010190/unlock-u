@@ -10,7 +10,15 @@ import _ from 'lodash';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const TeamProgressDrawer = (props: any) => {
-	const { openPeopleProgress, handlePeopleProgressClose, cycleId, userDetail, setTeamToFilter } = props;
+	const {
+		openPeopleProgress,
+		handlePeopleProgressClose,
+		cycleId,
+		userDetail,
+		setTeamToFilter,
+		selectedUsers,
+		setSelectedUsers,
+	} = props;
 	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
 	const [pageIndex, setPageIndex] = useState<any>(1);
@@ -23,14 +31,13 @@ export const TeamProgressDrawer = (props: any) => {
 	const dispatch = useDispatch();
 	const [drOtherData, setDrOtherData] = useState<any>([]);
 	const [paggingInfo, setPaggingInfo] = useState<any>({});
-	const [selectedUsers, setSelectedUsers] = useState<any>({});
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [checkAll, setCheckAll] = useState(false);
 	const [modalOpen, setModalOpen] = useState<any>({ open: false, item: null });
+	const { peopleProgressFilters } = useSelector((state: any) => state?.okrReducer);
 
 	useEffect(() => {
 		setDrOtherData([]);
-		setSelectedUsers([]);
 		setShowLoadMore(false);
 		setPaggingInfo({});
 		setCheckAll(false);
@@ -81,14 +88,25 @@ export const TeamProgressDrawer = (props: any) => {
 	};
 
 	const handleDrawerClose = (event: any, type: string) => {
-		if (type === 'save' &&  Object.keys(selectedUsers).length !== 0) {
+		if (type === 'save' && Object.keys(selectedUsers).length !== 0) {
 			setTeamToFilter(Object.keys(selectedUsers));
 			handlePeopleProgressClose(event, type);
 		} else {
-			if (Object.keys(selectedUsers).length > 0) {
+			let hasChange = false;
+			Object.keys(selectedUsers).forEach((element: any) => {
+				if (peopleProgressFilters.teamToFilter.indexOf(element) === -1) {
+					hasChange = true;
+				}
+			});
+			if (Object.keys(selectedUsers).length > 0 && hasChange) {
 				setModalOpen({ open: true, item: null });
 			} else {
-				handlePeopleProgressClose(event, 'close');
+				setTeamToFilter(Object.keys(selectedUsers));
+				if (Object.keys(selectedUsers).length > 0) {
+					handlePeopleProgressClose(event, 'save');
+				} else {
+					handlePeopleProgressClose(event, 'close');
+				}
 			}
 		}
 	};
@@ -160,9 +178,7 @@ export const TeamProgressDrawer = (props: any) => {
 			{modalOpen.open && (
 				<DialogComponent
 					module='information'
-					message={
-						t('unSavedItemAlert')
-					}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseAlertModal}
 					modalOpen={modalOpen.open}
 				/>

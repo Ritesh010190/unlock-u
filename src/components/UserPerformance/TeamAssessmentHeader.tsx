@@ -156,7 +156,12 @@ export const TeamAssessmentHeader = (props: any) => {
 														icon={''}
 													/>
 												) : takeAssessmentData.isSelfAssessmentCompleted && !takeAssessmentData.isSelfScoreVisible ? (
-													<Typography variant='h2'>Done</Typography>
+													<OKRButton
+														className={`btn-link`}
+														color='primary'
+														text={<Typography variant='h2'>Done</Typography>}
+														icon={''}
+													/>
 												) : (
 													<Typography variant='h2' className='blank-text'>
 														--
@@ -346,24 +351,39 @@ export const TeamAssessmentHeader = (props: any) => {
 											<Box className='box-head-right'>
 												<Typography variant='h2'>
 													{takeAssessmentData.finalScore && assessmentType === 'FinalAssessment' ? (
-														takeAssessmentData.isFinalScoreVisible ? (
+														teamAssessmentResponse?.isFinalScoreVisible ? (
 															finalRatingScore
 														) : (
-															<Typography variant='h2'>Done</Typography>
+															<OKRButton
+																className={`btn-link`}
+																color='primary'
+																text={<Typography variant='h2'>Done</Typography>}
+																icon={''}
+															/>
 														)
 													) : selectedUserAssessment?.isManagerAssessmentCompleted &&
 													  selectedUserAssessment?.isSelfAssessmentCompleted &&
 													  takeAssessmentData.finalScore ? (
-														takeAssessmentData.isFinalScoreVisible ? (
+														teamAssessmentResponse?.isFinalScoreVisible ? (
 															finalRatingScore
 														) : (
-															<Typography variant='h2'>Done</Typography>
+															<OKRButton
+																className={`btn-link`}
+																color='primary'
+																text={<Typography variant='h2'>Done</Typography>}
+																icon={''}
+															/>
 														)
 													) : takeAssessmentData.isFinalRatingScoreVisible && takeAssessmentData.finalScore > 0 ? (
-														takeAssessmentData.isFinalScoreVisible ? (
+														teamAssessmentResponse?.isFinalScoreVisible ? (
 															takeAssessmentData.finalScore
 														) : (
-															<Typography variant='h2'>Done</Typography>
+															<OKRButton
+																className={`btn-link`}
+																color='primary'
+																text={<Typography variant='h2'>Done</Typography>}
+																icon={''}
+															/>
 														)
 													) : (
 														<Typography variant='h2' className='blank-text'>
@@ -372,18 +392,18 @@ export const TeamAssessmentHeader = (props: any) => {
 													)}
 												</Typography>
 												{assessmentType === 'FinalAssessment' ? (
-													finalRating && takeAssessmentData.isFinalScoreVisible ? (
+													finalRating && teamAssessmentResponse?.isFinalScoreVisible ? (
 														finalRating
 													) : (
 														<Typography variant='h6' className='overall-txt'>
-															{takeAssessmentData.finalRating && takeAssessmentData.isFinalScoreVisible
+															{takeAssessmentData.finalRating && teamAssessmentResponse?.isFinalScoreVisible
 																? takeAssessmentData.finalRating
 																: ''}
 														</Typography>
 													)
 												) : takeAssessmentData.isFinalRatingScoreVisible ? (
 													<Typography variant='h6' className='overall-txt'>
-														{takeAssessmentData.isFinalScoreVisible ? takeAssessmentData.finalRating : ''}
+														{teamAssessmentResponse?.isFinalScoreVisible ? takeAssessmentData.finalRating : ''}
 													</Typography>
 												) : (
 													<Typography variant='h6' className='overall-txt'></Typography>

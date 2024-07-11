@@ -37,7 +37,7 @@ export const TeamAssessmentDetail = (props: any) => {
 		handleSnapshot,
 		getSelfAssessmentDetails,
 		performanceRatings,
-		setSelectedUserAssessment
+		setSelectedUserAssessment,
 	} = props;
 	const { t } = useTranslation();
 
@@ -59,7 +59,7 @@ export const TeamAssessmentDetail = (props: any) => {
 	const [selectedTile, setSelectedTile] = useState<number>(2);
 	// ======= HANDLING UN_SAVE CHANGES WITH BELOW CODE =========== //
 	useEffect(() => {
-		if ( isFinalRating) {
+		if (isFinalRating) {
 			setShowTeamAssessment(5);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -74,8 +74,8 @@ export const TeamAssessmentDetail = (props: any) => {
 
 	const handleClickOutside = (event: any) => {
 		if (
-			ref.current &&
-			(ref1.current?.contains(event.target) ||
+			(ref.current ||
+				ref1.current?.contains(event.target) ||
 				ref2.current?.contains(event.target) ||
 				refSelf.current?.contains(event.target) ||
 				refThreeSixty.current?.contains(event.target) ||

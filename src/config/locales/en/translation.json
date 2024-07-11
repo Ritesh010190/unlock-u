@@ -2199,5 +2199,7 @@
 	"reviewDurationLevel":"Review Duration",
 	"reviewWorkflowGroupLevel":"Review Workflow Group",
 	"scoreToBeCalculatedOutOf":"Score To Be Calculated Out Of",
-	"reviewCycleLevel":"Review Cycle"
+	"reviewCycleLevel":"Review Cycle",
+	"noPermissionOneonOne":"There are no 1-on-1 meetings initiated with you yet.",
+	"noPermissionOneonOne2":"You will start seeing data once meetings are scheduled with you."
 }
