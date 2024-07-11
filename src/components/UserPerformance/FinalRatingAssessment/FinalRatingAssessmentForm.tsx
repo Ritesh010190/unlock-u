@@ -37,7 +37,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (employeeFinalRatingData && employeeFinalRatingData.length) {
 			if (!employeeFinalRatingData[0].isShowFinalRatingField) {
-				handleFinalRatingClick({ preventDefault: () => {} }, { performanceRatingId: 0, ratingName: '' });
+				handleFinalRatingClick({ preventDefault: () => {} }, { performanceRatingId: 0, ratingName: '' }, false);
 			}
 			setFinalRatingList(employeeFinalRatingData);
 			//setFinalRatingScore(employeeFinalRatingData[0].finalScore);
