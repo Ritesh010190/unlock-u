@@ -49,6 +49,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [listLoading, setListLoading] = useState(false);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
+	const [selectedUsers, setSelectedUsers] = useState<any>({});
 	useEffect(() => {
 		setShowLoadMore(false);
 		dispatch(getOkrMasterData());
@@ -242,6 +243,8 @@ export const PeopleProgress: React.FC<any> = (props) => {
 							//setTeamToFilter(teamValue);
 							dispatch(setPeoplefiltersList({ ...peopleProgressFilters, teamToFilter: teamValue }));
 						}}
+						selectedUsers={selectedUsers}
+						setSelectedUsers={setSelectedUsers}
 					/>
 				)}
 				{directReportResultStatus && drUserData && drUserData.length > 0 ? (

@@ -2204,5 +2204,7 @@
 	"reflectionOrRemarksLabelInfoPro":"The readiness of the individual to move to another role (High, Medium, Well Placed)",
 	"reflectionOrRemarksEditMessageInfoPro":"Note: Data cannot be edited, once submitted.",
 	"myTeamAssessmentInfoMssg":"Review and discuss the self reflection rating and comments added by your team member/s. Click on 'Done' under Self Assessment, to view the responses.",
-	"asOnTodayMssg":"# of members in the team shows based on count as of today."
+	"asOnTodayMssg":"# of members in the team shows based on count as of today.",
+	"noPermissionOneonOne":"There are no 1-on-1 meetings initiated with you yet.",
+	"noPermissionOneonOne2":"You will start seeing data once meetings are scheduled with you."
 }

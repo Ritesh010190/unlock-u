@@ -157,9 +157,9 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		const selectedYear = getLocalStorageItem('year') || year;
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
-		const goalListUpdated = updateExpandOption(false);
-		setMyGoalList(goalListUpdated);
 		if (props.listOkrSuccess === 'success') {
+			const goalListUpdated = updateExpandOption(false);
+			setMyGoalList(goalListUpdated);
 			removeLocalStorageItem('confidenceOkr');
 			if (props.listOkrResult) {
 				setMyGoalList(goalListUpdated);

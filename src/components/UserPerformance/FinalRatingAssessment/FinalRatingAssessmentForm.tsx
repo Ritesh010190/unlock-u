@@ -91,7 +91,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 		setOpenFinalRating(false);
 	};
 
-	const handleFinalRatingClick = (e: any, rating: any) => {
+	const handleFinalRatingClick = (e: any, rating: any, isDataSelected: any) => {
 		e.preventDefault();
 		setErrorData({ ...errorData, rating: false });
 		setSelectedRating(rating || null);
@@ -105,7 +105,9 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 			updateData.push({ finalRatingId: rating.performanceRatingId, ratingName: rating.ratingName, open: false });
 		}
 		setFinalRatingList(updateData);
-		setIsFormEdited(true);
+		if (isDataSelected) {
+			setIsFormEdited(true);
+		}
 	};
 
 	const handleFinalRatingSubmitClick = async () => {
@@ -202,7 +204,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 																className={
 																	rating?.performanceRatingId === selectedRating?.performanceRatingId ? 'active' : ''
 																}
-																onClick={(e) => handleFinalRatingClick(e, rating)}
+																onClick={(e) => handleFinalRatingClick(e, rating, true)}
 															>
 																<Typography>{rating?.ratingName || ''}</Typography>
 															</ListItem>

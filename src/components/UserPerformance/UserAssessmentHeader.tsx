@@ -233,7 +233,7 @@ export const UserAssessmentHeader = (props: any) => {
 																Done
 															</Typography>
 														) : (
-															<Typography variant='h2'>Done</Typography>
+															<Typography variant='h2' className='hyperlinked'>Done</Typography>
 														)
 													) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
 														<Typography variant='h2' className='blank-text'>
@@ -384,7 +384,7 @@ export const UserAssessmentHeader = (props: any) => {
 														{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalScoreVisible ? (
 															selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingScore
 														) : (
-															<Typography variant='h2'>Done</Typography>
+															<Typography variant='h2' className='hyperlinked'>Done</Typography>
 														)}
 													</Typography>
 												) : (
