@@ -43,7 +43,7 @@ export const DashboardMyGoals: React.FC<any> = (props: any) => {
 										classes={{ popper: 'tooltip-alert' }}
 										title={performanceGoalsData?.myGoalsView?.alertMessage}
 									>
-										<span>
+										<span className='status-alert'>
 											<AlertInfoIcon />
 										</span>
 									</Tooltip>

@@ -9,6 +9,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { saveEmployeesFinalRating, setTeamUserDataCompleted } from '../../../action/perform';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../config/enums';
+import { AssignedTrainings } from './AssignedTrainings';
+import { getUserDetails } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { InfoprolearningDomainName } from '../../../config/constant';
 
@@ -29,6 +31,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
+	const userDetail = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
@@ -281,6 +284,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						: t('reflectionOrRemarksEditMessage')}
 				</Typography>
 			</Box>
+			{userDetail.employeeId === 819 && <AssignedTrainings />}
 		</>
 	);
 };

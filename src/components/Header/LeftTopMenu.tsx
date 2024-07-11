@@ -226,7 +226,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		}
 		if (!props.confidenceAlertData?.isNewOkrAlert) {
 			const confidenceData = `cycle=${cycleId}`;
-			// props.getConfidenceAlertDetails(confidenceData);
+			//props.getConfidenceAlertDetails(confidenceData);
 		}
 	};
 

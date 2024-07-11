@@ -47,6 +47,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	const { okrMasterData, peopleProgressFilters, peopleSelectedOption } = useSelector((state: any) => state?.okrReducer);
 	const [showLoadMore, setShowLoadMore] = useState(false);
+	const [listLoading, setListLoading] = useState(false);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	const [selectedUsers, setSelectedUsers] = useState<any>({});
 	useEffect(() => {
@@ -55,11 +56,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	}, []);
 	useEffect(() => {
 		setSelectedOption(peopleSelectedOption);
-		let flList: any = {};
-		peopleProgressFilters.teamToFilter.forEach((element: any) => {
-			flList[element] = {};
-		});
-		setSelectedUsers(flList);
 	}, [peopleSelectedOption]);
 	/*useEffect(() => {
 		console.log(searchText, pageIndex, filterDetails, teamToFilter);
@@ -71,6 +67,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const getDrDetails = async () => {
 		try {
 			//setLoader(true);
+			setListLoading(true);
 			let requestParam: any = {
 				cycleId: props.userSelectedCycle?.organisationCycleId || cycleId,
 				employeeId: userDetail.employeeId,
@@ -112,9 +109,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				} else {
 					setShowLoadMore(false);
 				}
+				setListLoading(false);
 				//setLoader(false);
 			} else {
 				setDirectReportResultStatus(false);
+				setListLoading(false);
 				//setLoader(false);
 			}
 		} catch (error) {}
@@ -264,7 +263,11 @@ export const PeopleProgress: React.FC<any> = (props) => {
 			</Box>
 			<Box className='people-progress-panel-area'>
 				{/* Cards listing */}
-				{directReportResultStatus && drUserData && drUserData.length > 0 ? (
+				{listLoading ? (
+					<Box className='loading-center-global'>
+					<Typography>Loading...</Typography>
+				</Box>
+				) : directReportResultStatus && drUserData && drUserData.length > 0 ? (
 					<Box className='people-progress-listing-area'>
 						{drUserData.map((item: any, index: any) => (
 							<>
