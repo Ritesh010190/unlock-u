@@ -346,17 +346,6 @@ export default function DownloadReports(props) {
 			performanceCycleId: list[0].performanceCycleId,
 			name: list[0].name,
 		});
-		setDirectPipReportStartDate({
-			...directPipReportStartDate,
-			performanceCycleId: list[0].performanceCycleId,
-			name: list[0].name,
-		});
-		setOrgPipReportStartDate({
-			...orgPipReportStartDate,
-			performanceCycleId: list[0].performanceCycleId,
-			name: list[0].name,
-		});
-
 		setDaysSelectionList(list);
 	};
 
