@@ -2004,7 +2004,8 @@
 	"noOfExtensionsAllowed":"No. of extensions allowed",
 	"goalFormPlaceholder":"Search or select goal form",
 	"alignOkrsLabel":"Align - OKRs",
-	"alignGoalsLabel":"Align - Goals",
+	"alignGoalsLabel":"Goal Settings",
+	"goalReviewsLevel":"Goal Reviews",
 	"categoryLabel":"Category",
 	"goalLabel":"Goal",
 	"goalCycleLabel":"Goal cycle",
@@ -2192,5 +2193,11 @@
 	"reflectionOrRemarksLabelInfoPro":"The readiness of the individual to move to another role (High, Medium, Well Placed)",
 	"reflectionOrRemarksEditMessageInfoPro":"Note: Data cannot be edited, once submitted.",
 	"myTeamAssessmentInfoMssg":"Review and discuss the self reflection rating and comments added by your team member/s. Click on 'Done' under Self Assessment, to view the responses.",
-	"asOnTodayMssg":"# of members in the team shows based on count as of today."
+	"asOnTodayMssg":"# of members in the team shows based on count as of today.",
+	"goalReviewCycleLevel":"Goal Review Cycle",
+	"cycleNameLevel":"Cycle Name",
+	"reviewDurationLevel":"Review Duration",
+	"reviewWorkflowGroupLevel":"Review Workflow Group",
+	"scoreToBeCalculatedOutOf":"Score To Be Calculated Out Of",
+	"reviewCycleLevel":"Review Cycle"
 }

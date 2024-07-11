@@ -15,6 +15,7 @@ import { EngageSetting } from './EngageSetting';
 import { AdminPerformanceDevelopment } from './AdminPerformanceDevelopment';
 import { AlignGoalsSetting } from './AlignGoalsSetting';
 import { LetterGeneration } from './LetterGeneration';
+import { GoalReviewSettings } from './GoalReviewSettings';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -73,6 +74,9 @@ export const Settings: React.FC<any> = (props: any) => {
 		workflowReversalOpen,
 		setWorkflowReversalOpen,
 		handleWorkflowReversalOpen,
+		goalReviewOpen,
+		setGoalReviewOpen,
+		handleGoalReviewOpen,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(
@@ -125,6 +129,20 @@ export const Settings: React.FC<any> = (props: any) => {
 						setWorkflowReversalOpen={setWorkflowReversalOpen}
 						handleWorkflowReversalOpen={handleWorkflowReversalOpen}
 						{...props}
+					/>
+				) : (
+					<></>
+				)}
+				{currentSettingTab === 'goalReviews' ? (
+					<GoalReviewSettings
+						{...props}
+						setTabSelected={setTabSelected}
+						tabSelected={tabSelected}
+						handleTabChange={handleTabChange}
+						a11yProps={a11yProps}
+						goalReviewOpen={goalReviewOpen}
+						setGoalReviewOpen={setGoalReviewOpen}
+						handleGoalReviewOpen={handleGoalReviewOpen}
 					/>
 				) : (
 					<></>
