@@ -72,7 +72,7 @@ const TenureStepper = (props) => {
 	}, [stepper]);
 
 	useEffect(() => {
-		if (stepper[activeStep].organisationCycleId < currentCycleId) {
+		if (stepper[activeStep]?.organisationCycleId < currentCycleId) {
 			props.setPastCycles(true);
 		} else {
 			props.setPastCycles(false);
@@ -85,7 +85,7 @@ const TenureStepper = (props) => {
 	return (
 		<Box
 			className={`tenure-stepper ${
-				stepper[activeStep].organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
+				stepper[activeStep]?.organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
 			}`}
 		>
 			<OKRButton

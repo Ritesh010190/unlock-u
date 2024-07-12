@@ -193,7 +193,8 @@ export const Settings: React.FC<any> = (props: any) => {
 					<></>
 				)}
 
-				{currentSettingTab === 'lettergen' ? <LetterGeneration /> : <></>}
+				{currentSettingTab === 'lettergen' ? <LetterGeneration 
+					{...props}/> : <></>}
 			</Box>
 		</Box>
 	);

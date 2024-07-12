@@ -438,7 +438,7 @@ export const RECOGNITION_SEARCH_WITH_TEAM = `${UserManagement}/User/RecognitionS
 /**
  * API URL Performance Assessment Reports
  */
-export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceImprovementPlanReport`;
+export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-quick-report`;
 export const ASSESSMENT_DETAILED_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-detail-report`;
 
 // API URL Global Task
