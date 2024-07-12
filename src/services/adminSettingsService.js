@@ -57,6 +57,7 @@ import {
 	GOAL_CONVERSATION_ALERT,
 	GET_WORKFLOW_REVERSAL_LIST,
 	WORKFLOW_REVERSAL_DOWNLOAD,
+	GET_GOAL_REVIEW_LIST,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -95,6 +96,7 @@ export const deleteManageScaleAPI = (data) => deleteRequest(`${DELETE_MANAGE_SCA
 export const goalFormListAPI = (data) => postRequest(`${GET_GOALS_FORM}`, data);
 export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`, data);
 export const workflowReversalListAPI = (data) => postRequest(`${GET_WORKFLOW_REVERSAL_LIST}`, data);
+export const goalReviewListAPI = (data) => postRequest(`${GET_GOAL_REVIEW_LIST}`, data);
 export const goalCycleRecordListAPI = (data) => getRequest(`${GET_GOALS_CYCLE_RECORD_LIST}`, data);
 export const getWorkflowReversalCycleListAPI = (data) =>
 	getRequest(`${GOAL_SETTING_WORKFLOW_REVERSAL_CYCLE_LIST}`, data);

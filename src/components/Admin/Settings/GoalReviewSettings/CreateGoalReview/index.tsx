@@ -24,6 +24,7 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { CancelIcon } from '../../../../../config/svg/Action';
 
 export const CreateGoalReview: React.FC<any> = (props: any) => {
+	const { goalReviewOpen, setGoalReviewOpen, setTabSelected } = props;
 	const { t } = useTranslation();
 	const [selectedDurationStartDateRange, setSelectedDurationStartDateRange] = useState<any>(null);
 	const [selectedDurationEndDateRange, setSelectedDurationEndDateRange] = useState<any>(null);
@@ -39,8 +40,8 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 	};
 	const [selectedUser, setSelectedUser] = useState([]);
 	const handleBackButtonOnClick = (event: any) => {
-		setWorkflowReversalOpen({ open: false, data: {} });
-		setTabSelected(2);
+		setGoalReviewOpen({ open: false, data: {} });
+		setTabSelected(0);
 	};
 	return (
 		<Box className='create-goal-review-area'>

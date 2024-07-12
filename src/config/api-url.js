@@ -93,6 +93,7 @@ export const ASSIGN_USER_SEARCH_BY_NAME = `${UserManagement}/PerformanceGoalCycl
 export const VALIDATE_MANUAL_ASSIGNED_USER = `${UserManagement}/PerformanceGoalCycleEmployee/ValidateManualAssignedUser`;
 export const VALIDATE_BULK_ASSIGNED_USER = `${UserManagement}/PerformanceGoalCycleEmployee/ValidateBulkAssignedUser`;
 export const GET_WORKFLOW_REVERSAL_LIST = `${UserManagement}/PerformanceGoalWorkflow/List`;
+export const GET_GOAL_REVIEW_LIST = `${UserManagement}/PerformanceGoalReviewCycle/List`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;

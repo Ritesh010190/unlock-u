@@ -2201,5 +2201,7 @@
 	"scoreToBeCalculatedOutOf":"Score To Be Calculated Out Of",
 	"reviewCycleLevel":"Review Cycle",
 	"noPermissionOneonOne":"There are no 1-on-1 meetings initiated with you yet.",
-	"noPermissionOneonOne2":"You will start seeing data once meetings are scheduled with you."
+	"noPermissionOneonOne2":"You will start seeing data once meetings are scheduled with you.",
+	"reviewCycleNameLevel":"Review cycle name",
+	"settingCycleNameLevel":"Setting cycle name"
 }

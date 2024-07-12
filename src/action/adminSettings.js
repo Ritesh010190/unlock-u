@@ -31,6 +31,7 @@ import {
 	goalFormListAPI,
 	goalCycleListAPI,
 	workflowReversalListAPI,
+	goalReviewListAPI,
 	goalCycleRecordListAPI,
 	getWorkflowReversalCycleListAPI,
 	goalCycleDetailsAPI,
@@ -297,6 +298,12 @@ export const goalFormList = (data) => {
 export const workflowReversalList = (data) => {
 	return () => {
 		return workflowReversalListAPI(data);
+	};
+};
+
+export const goalReviewList = (data) => {
+	return () => {
+		return goalReviewListAPI(data);
 	};
 };
 

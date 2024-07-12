@@ -7,13 +7,14 @@ import { Enums } from '../../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 
 export const GoalReviewsSettingsTab: React.FC<any> = (props) => {
-	const { t } = useTranslation();
-	const dispatch = useDispatch();
 	const { a11yProps, tabSelected, handleTabChange } = props;
 
-	useEffect(() => {
-		dispatch(getPerformanceGoalTabCount());
-	}, []);
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+
+	// useEffect(() => {
+	// 	dispatch(getPerformanceGoalTabCount());
+	// }, []);
 
 	const handleTabClick = (event: any, newValue: Number) => {
 		event.preventDefault();
@@ -23,7 +24,7 @@ export const GoalReviewsSettingsTab: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<Tabs className='okr-tab-button align-setting-tab-button ' value={tabSelected} aria-label='Align Tabs'>
+			<Tabs className='okr-tab-button align-setting-tab-button ' value={tabSelected} aria-label='Goal Review Tabs'>
 				<Tab
 					icon={<GoalCycleIcon />}
 					label={`${t('reviewCycleLevel')}`}
