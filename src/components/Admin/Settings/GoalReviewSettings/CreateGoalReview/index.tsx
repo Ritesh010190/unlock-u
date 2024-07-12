@@ -22,13 +22,32 @@ import { GoalWorkflowIcon } from '../../../../../config/svg/MyGoalSvg';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { CancelIcon } from '../../../../../config/svg/Action';
-
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	goalCycleList,
+	deleteGoalCycle,
+	setHighlightGoalCycleId,
+	setGoalFormCount,
+	setGoalCyclePaginationData,
+	getPerformanceGoalTabCount,
+} from '../../../../../action/adminSettings';
+import { MultiSelectGoalReviewPopper } from './MultiSelectGoalReviewPopper';
+import { FormSelectPopper } from '../../PerformanceReview/AssessmentFormsSetting/FormSelectPopper';
 export const CreateGoalReview: React.FC<any> = (props: any) => {
+	const { goalReviewOpen, setGoalReviewOpen, setTabSelected } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [selectedDurationStartDateRange, setSelectedDurationStartDateRange] = useState<any>(null);
 	const [selectedDurationEndDateRange, setSelectedDurationEndDateRange] = useState<any>(null);
 	const [performanceFormData, setPerformanceFormData] = useState<any>(null);
+	const [goalCycleListData, setGoalCycleListData] = useState<any[]>([]);
+	const [formObjectData, setFormObjectData] = useState<any>({
+		ratingFormId: 0,
+		ratingFormName: '',
+		ratingFormSectionResponse: [],
+	});
 
+	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const handleScoreChange = (e: any, value: any) => {
 		setPerformanceFormData({
 			...performanceFormData,
@@ -37,10 +56,44 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			scoreCalculatedUponText: '',
 		});
 	};
+	useEffect(() => {
+		getGoalCycleList({
+			finder: goalCycleSearchTextArray,
+			pageIndex: 1,
+			sortingText: 'createdOn',
+			order: 'desc',
+			pageSize: 100,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 	const [selectedUser, setSelectedUser] = useState([]);
 	const handleBackButtonOnClick = (event: any) => {
-		setWorkflowReversalOpen({ open: false, data: {} });
-		setTabSelected(2);
+		setGoalReviewOpen({ open: false, data: {} });
+		setTabSelected(0);
+	};
+	const getGoalCycleList = async (requestPayload: any) => {
+		try {
+			const response: any = await dispatch(goalCycleList(requestPayload));
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entity } = response.data;
+					if (entity) {
+						const { records } = entity || {};
+						if (records && records.length) {
+							setGoalCycleListData(records);
+						} else {
+							setGoalCycleListData([]);
+						}
+					} else {
+						setGoalCycleListData([]);
+					}
+				} else {
+					setGoalCycleListData([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
 	};
 	return (
 		<Box className='create-goal-review-area'>
@@ -242,27 +295,16 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='setting-card-row'>
-					<FormControl variant='outlined'>
-						{/* <MultiSelect
-							key={'employeeSelect'}
-							{...props}
-							isMulti={true}
-							selectedOptions={selectedUser}
-							//optionsList={updateValue()}
-							//onSelectOption={onSelectEmployee}
-							//customFilter={customFilter}
-							placeHolder={t('designationPlaceholder')}
-							noOptionsMessage={t('designationNotFound')}
-							showNoOptions={true}
-							performSearch={() => {}}
-							labelTemplate={'selectGoalReviewCycle'}
-							id={'employee-select'}
-							selectClassName={`select-search-dropdown select-search-icon`}
-							selectClassNamePrefix={'react-select'}
-							//disableSearch={allEmployeeChecked}
-							//disabled={allEmployeeChecked}
-						/> */}
-					</FormControl>
+					<MultiSelectGoalReviewPopper
+						{...props}
+						formObjectData={formObjectData}
+						setFormObjectData={setFormObjectData}
+						goalCycleListData={goalCycleListData}
+						setToggleClick={() => {}}
+						setIsFormEdited={() => {}}
+						nonRatingQuestion={[]}
+						setNonRatingQuestion={() => {}}
+					/>
 				</Box>
 			</Box>
 		</Box>
