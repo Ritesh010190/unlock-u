@@ -10,7 +10,7 @@ export const ReviewWorkflowGroup: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 	const [selectedValue, setSelectedValue] = useState<any>({});
-	const [optionsList, setOptionsList] = useState<any>([]);
+	//const [reviewWorkflowGroupList, setReviewWorkflowGroupList] = useState<any>([]);
 	const reviewWorkflowGroupList = [
 		{ status: 0, statusName: 'Review Workflow 1' },
 		{ status: 1, statusName: 'Review Workflow 2' },
