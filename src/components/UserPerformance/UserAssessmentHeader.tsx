@@ -1,4 +1,4 @@
-import { Box, ClickAwayListener, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -19,6 +19,9 @@ import { UserSnapshotDrawer } from '../Perform/Snapshot/UserSnapshotDrawer';
 import { getMonthDateYearTime } from '../../config/utils';
 import { UserSnapshot } from '../Common/UserSnapshot';
 import { Enums } from '../../config/enums';
+import { InfoprolearningDomainName } from '../../config/constant';
+import { getLocalStorageItem } from '../../services/StorageService';
+import { BulkTeamCsvTemplateUrl, SelfAssessmentGuideTemplateUrl } from '../../config/url';
 
 export const UserAssessmentHeader = (props: any) => {
 	const {
@@ -44,6 +47,7 @@ export const UserAssessmentHeader = (props: any) => {
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState<any>(userDetails);
 	const [activeTile, setActiveTile] = useState(1);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		if (threeSixtyBackClicked) {
@@ -233,7 +237,9 @@ export const UserAssessmentHeader = (props: any) => {
 																Done
 															</Typography>
 														) : (
-															<Typography variant='h2' className='hyperlinked'>Done</Typography>
+															<Typography variant='h2' className='hyperlinked'>
+																Done
+															</Typography>
 														)
 													) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
 														<Typography variant='h2' className='blank-text'>
@@ -384,7 +390,9 @@ export const UserAssessmentHeader = (props: any) => {
 														{selfAssessmentVisibilityData?.finalRatingAssessment?.isFinalScoreVisible ? (
 															selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingScore
 														) : (
-															<Typography variant='h2' className='hyperlinked'>Done</Typography>
+															<Typography variant='h2' className='hyperlinked'>
+																Done
+															</Typography>
 														)}
 													</Typography>
 												) : (
@@ -473,12 +481,28 @@ export const UserAssessmentHeader = (props: any) => {
 						</Box> */}
 
 						<Box className='score-info'>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('scoreInfo1')} {selfAssessmentVisibilityData?.scoreCalculatedUpon}
-							</Typography>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('scoreInfo2')}
-							</Typography>
+							{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
+								<>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('Mid-Year Development Review Assessment Period:')}
+									</Typography>
+									<Typography variant='h6' className='font-weight-bold'>
+										{t('January 1 to June 30.')}
+									</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('This review does not carry any score/weightage towards annual performance scores or ratings.')}
+									</Typography>
+								</>
+							) : (
+								<>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('scoreInfo1')} {selfAssessmentVisibilityData?.scoreCalculatedUpon}
+									</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('scoreInfo2')}
+									</Typography>
+								</>
+							)}
 						</Box>
 					</Box>
 				)}

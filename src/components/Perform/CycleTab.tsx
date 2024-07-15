@@ -76,9 +76,9 @@ export const CycleTab = (props: any) => {
 								}`}
 								text={
 									cycleData[activeStep]
-										? getMonthDateYear(cycleData[activeStep].startDate) +
+										? getMonthDateYear(cycleData[activeStep].performancePeriodStartDate) +
 										  ' - ' +
-										  getMonthDateYear(cycleData[activeStep].endDate)
+										  getMonthDateYear(cycleData[activeStep].performancePeriodEndDate)
 										: ''
 								}
 								className='tenure-stepper-text'
