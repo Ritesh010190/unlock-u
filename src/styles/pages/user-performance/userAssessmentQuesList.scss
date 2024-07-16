@@ -5,6 +5,7 @@
 		position: absolute;
 		right: 0;
 		top: 0;
+		z-index: 1;
 		a {
 			color: $color-primary1;
 			text-decoration: underline;
@@ -575,6 +576,7 @@
 		position: absolute;
 		right: 0;
 		top: 0;
+		z-index: 1;
 		a {
 			color: $color-primary1;
 			text-decoration: underline;
