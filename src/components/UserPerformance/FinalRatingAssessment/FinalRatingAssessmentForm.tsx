@@ -301,7 +301,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						: t('reflectionOrRemarksEditMessage')}
 				</Typography>
 			</Box>
-			{userDetail.employeeId === 819 && <AssignedTrainings />}
+			{/* J & J Demo {userDetail.employeeId === 819 && <AssignedTrainings />} */}
 		</>
 	);
 };
