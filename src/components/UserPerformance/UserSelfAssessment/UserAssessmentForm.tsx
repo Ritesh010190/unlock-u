@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Collapse, Tooltip, Typography } from '@material-ui/core';
+import { Box, Collapse, Link, Tooltip, Typography } from '@material-ui/core';
 // import { Rating, IconContainerProps } from '@material-ui/lab';
 // import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 // import { getPerformanceRatings } from '../../../config/utils';
@@ -14,6 +14,9 @@ import { SliderRating } from '../../Common/PerformanceComponent/SliderRating';
 import { ShortAnswerRating } from '../../Common/PerformanceComponent/ShortAnswerRating';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { NoRecordPerformance } from '../NoRecordPerformance';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { InfoprolearningDomainName } from '../../../config/constant';
+import { ManagerAssessmentGuideTemplateUrl, SelfAssessmentGuideTemplateUrl } from '../../../config/url';
 
 export const UserAssessmentForm = (props: any) => {
 	const {
@@ -39,8 +42,10 @@ export const UserAssessmentForm = (props: any) => {
 		handleSectionToggle = () => {},
 		handleOneOnOneClick = () => {},
 		disableDraftBtn = false,
+		selfAssessmentVisibilityData,
 	} = props;
 	const { t } = useTranslation();
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	// const [commentsCollapse, setCommentsCollapse] = useState<any[]>([]);
 	// const [sliderValue, setSliderValue] = useState<any>(0);
@@ -117,6 +122,39 @@ export const UserAssessmentForm = (props: any) => {
 
 	return (
 		<Box className='user-assessment-section-area'>
+			<Box className='user-assessment-guide-link'>
+				{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
+					selfAssessmentVisibilityData?.selfAssessment ? (
+						<>
+							<Typography variant='h5'>
+								<Link
+									id={'download-temp-self-assess-guide'}
+									target='_blank'
+									rel='noopener noreferrer'
+									href={SelfAssessmentGuideTemplateUrl}
+								>
+									{t('Self Assessment Guide')}
+								</Link>
+							</Typography>
+						</>
+					) : (
+						<>
+							<Typography variant='h5'>
+								<Link
+									id={'download-temp-manager-assess-guide'}
+									target='_blank'
+									rel='noopener noreferrer'
+									href={ManagerAssessmentGuideTemplateUrl}
+								>
+									{t('Manager Assessment Guide')}
+								</Link>
+							</Typography>
+						</>
+					)
+				) : (
+					<></>
+				)}
+			</Box>
 			{assessmentFormDetails && assessmentFormDetails?.length ? (
 				assessmentFormDetails?.map((section: any, sectionIndex: number) => {
 					const { performanceRoleLinkedFormSectionId = 0, performanceRoleLinkedFormDetails } = section;
