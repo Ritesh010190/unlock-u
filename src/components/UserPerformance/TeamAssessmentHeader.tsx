@@ -457,34 +457,35 @@ export const TeamAssessmentHeader = (props: any) => {
 								</div>
 							)}
 						</Box>
-						<Box className='score-info'>
-							{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
-								<>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('Mid-Year Development Review Assessment Period:')}
-									</Typography>
-									<Typography variant='h6' className='font-weight-bold'>
-										{t('January 1 to June 30.')}
-									</Typography>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('This review does not carry any score/weightage towards annual performance scores or ratings.')}
-									</Typography>
-								</>
-							) : (
-								<>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('scoreInfo1')}
-										{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
-									</Typography>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('scoreInfo2')}
-									</Typography>
-								</>
-							)}
-						</Box>
 					</Box>
 				)}
 			</Box>
+			{teamAssessmentResponse && (
+				<Box className='mid-year-review-info'>
+					{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
+						<>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('Mid-Year Development Review Assessment Period: ')}
+								<strong>{t('January 1 to June 30.')}</strong>
+							</Typography>
+
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('This review does not carry any score/weightage towards annual performance scores or ratings.')}
+							</Typography>
+						</>
+					) : (
+						<>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('scoreInfo1')}
+								{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
+							</Typography>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('scoreInfo2')}
+							</Typography>
+						</>
+					)}
+				</Box>
+			)}
 			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
 				selectedUser={selectedUser}

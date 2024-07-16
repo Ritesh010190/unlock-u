@@ -167,7 +167,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='assessment-final-rating-area'>
-				<Box>
+				<Box className='role-transition-guide-link'>
 					{tenantData && tenantData.domainName === InfoprolearningDomainName && (
 						<>
 							<Typography variant='h5'>

@@ -1,5 +1,11 @@
 @import '../../../styles/sass-utils/variables';
 .user-assessment-section-area {
+	position: relative;
+	.user-assessment-guide-link {
+		position: absolute;
+		right: 0;
+		top: 20px;
+	}
 	.user-assessment-ques-area {
 		margin-top: 30px;
 		.user-assessment-ques-head {
@@ -559,7 +565,13 @@
 }
 /*Final Assessment Rating*/
 .assessment-final-rating-area {
+	position: relative;
 	margin-top: 30px;
+	.role-transition-guide-link {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
 	.final-rating-head {
 		.MuiTypography-h4 {
 			margin-bottom: 3px;

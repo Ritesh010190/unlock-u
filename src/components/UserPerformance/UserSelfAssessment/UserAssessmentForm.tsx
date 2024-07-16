@@ -122,7 +122,7 @@ export const UserAssessmentForm = (props: any) => {
 
 	return (
 		<Box className='user-assessment-section-area'>
-			<Box>
+			<Box className='user-assessment-guide-link'>
 				{tenantData &&
 				tenantData.domainName === InfoprolearningDomainName &&
 				selfAssessmentVisibilityData?.selfAssessment ? (
