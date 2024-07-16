@@ -6,16 +6,12 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const ReviewWorkflowGroup: React.FC<any> = (props: any) => {
-	const { handleChange, statusValue, type, reversalStatus, errorMessage } = props;
+	const { handleChange, statusValue, type, reversalStatus, errorMessage,reviewWorkflowGroupList } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 	const [selectedValue, setSelectedValue] = useState<any>({});
 	//const [reviewWorkflowGroupList, setReviewWorkflowGroupList] = useState<any>([]);
-	const reviewWorkflowGroupList = [
-		{ status: 0, statusName: 'Review Workflow 1' },
-		{ status: 1, statusName: 'Review Workflow 2' },
-		{ status: 2, statusName: 'Review Workflow 3' },
-	];
+	
 
 	useEffect(() => {
 		if (statusValue && statusValue?.status) {
@@ -34,6 +30,8 @@ export const ReviewWorkflowGroup: React.FC<any> = (props: any) => {
 	const handleSelection = (selectedValue: any) => {
 		handleClickAway();
 		setSelectedValue(selectedValue);
+		console.log(selectedValue)
+
 		handleChange(selectedValue);
 	};
 	return (
@@ -43,7 +41,7 @@ export const ReviewWorkflowGroup: React.FC<any> = (props: any) => {
 				icon={<BottomArrowIcon />}
 				handleClick={handleClick}
 				disabled={false}
-				text={selectedValue && selectedValue?.statusName ? selectedValue?.statusName : t('Select Status')}
+				text={selectedValue && selectedValue?.name ? selectedValue?.name : t('Select Status')}
 			/>
 
 			{open && (
@@ -56,12 +54,12 @@ export const ReviewWorkflowGroup: React.FC<any> = (props: any) => {
 										{reviewWorkflowGroupList?.map((item: any) => (
 											<ListItem
 												component='div'
-												className={selectedValue?.status === item?.status ? 'active' : ''}
+												className={selectedValue?.performanceGoalReviewWorkFlowId === item?.performanceGoalReviewWorkFlowId ? 'active' : ''}
 												onClick={() => {
 													handleSelection(item);
 												}}
 											>
-												<ListItemText>{item.statusName}</ListItemText>
+												<ListItemText>{item.name}</ListItemText>
 											</ListItem>
 										))}
 									</List>

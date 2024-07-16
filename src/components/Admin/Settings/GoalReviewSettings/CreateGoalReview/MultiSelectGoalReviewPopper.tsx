@@ -28,7 +28,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
 
 	useEffect(() => {
-		if (formObjectData?.ratingFormId) {
+		if (formObjectData?.performanceGoalCycleId) {
 			setRatingFormData(formObjectData);
 		}
 	}, []);
@@ -57,7 +57,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 		let selectedFormData = [
 			{
 				...ratingForm,
-				id: ratingForm.ratingFormId,
+				id: ratingForm.performanceGoalCycleId,
 				name: ratingForm.ratingFormName,
 			},
 		];
@@ -87,7 +87,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 		if (values && values.length > 0) {
 			let value = values[0];
 			let formObjectDataCopy: any = {
-				ratingFormId: 0,
+				performanceGoalCycleId: 0,
 				ratingFormName: '',
 				ratingFormSectionResponse: [],
 				performanceCycleId: formObjectData.performanceCycleId,
@@ -119,7 +119,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 			if (!noToggle) {
 				setNonRatingQuestion(nonRaitingQuestion);
 			}
-			formObjectDataCopy.ratingFormId = value.ratingFormId;
+			formObjectDataCopy.performanceGoalCycleId = value.performanceGoalCycleId;
 			formObjectDataCopy.ratingFormName = value.name;
 			formObjectDataCopy.totalSectionsCount = value.totalSectionsCount;
 			formObjectDataCopy.totalQuestionsCount = value.totalQuestionsCount;
@@ -127,7 +127,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 			setSelectedValue(values);
 		} else {
 			setSelectedValue([]);
-			setFormObjectData({ ratingFormId: 0, ratingFormName: '', ratingFormSectionResponse: [] });
+			setFormObjectData({ performanceGoalCycleId: 0, ratingFormName: '', ratingFormSectionResponse: [] });
 		}
 		if (!noToggle) {
 			setToggleClick(false);
@@ -140,7 +140,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 	};
 
 	const handlOpenDialog = async (details: any) => {
-		const response: any = await dispatch(getPreviewFormData(`formId=${details.ratingFormId}&performanceCycleId=${0}`));
+		const response: any = await dispatch(getPreviewFormData(`formId=${details.performanceGoalCycleId}&performanceCycleId=${0}`));
 		if (response.status === 200) {
 			setPerformanceRatings(response.data.entity);
 		}
