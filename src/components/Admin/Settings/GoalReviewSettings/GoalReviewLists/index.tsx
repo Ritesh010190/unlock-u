@@ -6,7 +6,7 @@ import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
 import '../../../../../styles/pages/admin/settings/align-goals/goalWorkflowList.scss';
 import { useDispatch } from 'react-redux';
-import { goalReviewList, setGoalCycleWorkflowPaginationData } from '../../../../../action/adminSettings';
+import { goalReviewList, setGoalReviewPaginationData } from '../../../../../action/adminSettings';
 import { getFullName, getMonthDateYear } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 
@@ -41,7 +41,7 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 		if (response) {
 			if (response && response.data && response.data.status === 200) {
 				const { entity } = response.data;
-				dispatch(setGoalCycleWorkflowPaginationData(entity));
+				dispatch(setGoalReviewPaginationData(entity));
 				if (entity) {
 					const { records } = entity || {};
 					if (records && records.length) {
@@ -75,6 +75,7 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 			pageSize: pageSize,
 		});
 	};
+
 	return (
 		<Box className='goal-review-listing'>
 			{goalReviewListData && goalReviewListData?.length > 0 ? (
@@ -130,10 +131,8 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 						<ListItem className='goal-review-col4'>
 							<Typography
 								variant='body2'
-								onClick={(e) => sortGoalReviewList(e, 'oldStatusName')}
-								className={
-									sortingData.column === 'oldStatusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
-								}
+								onClick={(e) => sortGoalReviewList(e, 'usersCount')}
+								className={sortingData.column === 'usersCount' ? `sort-title ${sortingData.order}` : 'sort-title asc'}
 							>
 								<span className={`sortable-label `}>
 									<span className='txt-wrap'>
@@ -208,8 +207,8 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 				})
 			) : (
 				<NoRecord
-					noRecordMessage={t('noWorkflowReversalYet')}
-					subHead={t('clickPlusIconToWorkflowReverse')}
+					noRecordMessage={t('noGoalReviewYet')}
+					subHead={t('clickPlusIconToGoalReview')}
 					noDataImgWidth={'516'}
 					noImg={NoDataImg}
 					{...props}

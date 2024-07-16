@@ -460,6 +460,106 @@
 		}
 	}
 }
+/**Goal cycle select form css start here**/
+.goal-cycle-select-dropdown {
+	.react-select__indicators {
+		display: none;
+	}
+
+	.react-select__control {
+		.react-select__value-container {
+			// background: url(../../../../images/search-sprite.svg) no-repeat 0 0;
+			// background-position: 10px 12px;
+			//padding-left: 30px;
+			padding-left: 20px;
+			padding-right: 20px;
+			min-height: 32px;
+			.react-select__multi-value {
+				padding-right: 0;
+				width: 99%;
+				@include border-radius(0px!important);
+				background: none !important;
+				margin: 0px !important;
+				.react-select__multi-value__label {
+					width: 100%;
+					.search-user-result {
+						padding-left: 0px;
+					}
+				}
+				& + .react-select__input-container {
+					padding-left: 0px !important;
+					position: absolute;
+					opacity: 0;
+				}
+			}
+			.react-select__multi-value__remove {
+				position: absolute;
+				right: 0;
+				width: 14px;
+				padding: 0;
+				margin: 0 5px;
+				svg {
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+			.react-select__placeholder {
+				margin-left: 12px !important;
+			}
+			.react-select__input-container {
+				margin-left: -11px;
+				padding-left: 22px !important;
+			}
+		}
+	}
+	.react-select__menu {
+		.react-select__menu-list {
+			.react-select__option {
+				padding: 9px 20px;
+				border-bottom: 1.4px solid $color-hover;
+			}
+		}
+	}
+	.search-user-result {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.col-1 {
+		}
+		.col-2 {
+		}
+		.col-3 {
+		}
+		.form-name {
+			.MuiTypography-body1 {
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				overflow: hidden;
+			}
+		}
+		.section-count {
+			margin-right: 25px;
+		}
+		.section-count,
+		.questions-count {
+			@include flex;
+			@include align-items(center);
+			min-width: calc(50% - 25px);
+			.MuiTypography-body1 {
+				margin-right: 5px;
+			}
+			.MuiTypography-h6 {
+				font-weight: normal;
+			}
+		}
+		.preview {
+			@include flex;
+			@include justify-content(flex-end);
+		}
+	}
+}
+
 /*Assigned users list*/
 .assigned-users-list-area-outer {
 	margin-top: 20px;

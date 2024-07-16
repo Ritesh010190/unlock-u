@@ -2215,5 +2215,7 @@
 	"noPermissionOneonOne":"There are no 1-on-1 meetings initiated with you yet.",
 	"noPermissionOneonOne2":"You will start seeing data once meetings are scheduled with you.",
 	"reviewCycleNameLevel":"Review cycle name",
-	"settingCycleNameLevel":"Setting cycle name"
+	"settingCycleNameLevel":"Setting cycle name",
+	"noGoalReviewYet":"No goal review created yet",
+	"clickPlusIconToGoalReview":"Click on the + icon to initiate goal review for user/s"
 }

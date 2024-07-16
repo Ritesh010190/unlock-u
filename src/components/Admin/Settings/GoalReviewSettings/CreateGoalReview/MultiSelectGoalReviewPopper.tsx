@@ -170,7 +170,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 				isSingleSelection={true}
 				getOptions={getParentTeamCall}
 				closeMenuOnSelect={true}
-				selectClassName={'select-search-dropdown select-search-icon assessment-form-select'}
+				selectClassName={'select-search-dropdown select-search-icon goal-cycle-select-dropdown'}
 				selectClassNamePrefix={'react-select'}
 				error={''}
 				// helperText={
