@@ -5,6 +5,10 @@
 		position: absolute;
 		right: 0;
 		top: 20px;
+		a {
+			color: $color-primary1;
+			text-decoration: underline;
+		}
 	}
 	.user-assessment-ques-area {
 		margin-top: 30px;
@@ -571,6 +575,10 @@
 		position: absolute;
 		right: 0;
 		top: 0;
+		a {
+			color: $color-primary1;
+			text-decoration: underline;
+		}
 	}
 	.final-rating-head {
 		.MuiTypography-h4 {

@@ -123,34 +123,36 @@ export const UserAssessmentForm = (props: any) => {
 	return (
 		<Box className='user-assessment-section-area'>
 			<Box className='user-assessment-guide-link'>
-				{tenantData &&
-				tenantData.domainName === InfoprolearningDomainName &&
-				selfAssessmentVisibilityData?.selfAssessment ? (
-					<>
-						<Typography variant='h5'>
-							<Link
-								id={'download-temp-self-assess-guide'}
-								target='_blank'
-								rel='noopener noreferrer'
-								href={SelfAssessmentGuideTemplateUrl}
-							>
-								{t('Self Assessment Guide')}
-							</Link>
-						</Typography>
-					</>
+				{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
+					selfAssessmentVisibilityData?.selfAssessment ? (
+						<>
+							<Typography variant='h5'>
+								<Link
+									id={'download-temp-self-assess-guide'}
+									target='_blank'
+									rel='noopener noreferrer'
+									href={SelfAssessmentGuideTemplateUrl}
+								>
+									{t('Self Assessment Guide')}
+								</Link>
+							</Typography>
+						</>
+					) : (
+						<>
+							<Typography variant='h5'>
+								<Link
+									id={'download-temp-manager-assess-guide'}
+									target='_blank'
+									rel='noopener noreferrer'
+									href={ManagerAssessmentGuideTemplateUrl}
+								>
+									{t('Manager Assessment Guide')}
+								</Link>
+							</Typography>
+						</>
+					)
 				) : (
-					<>
-						<Typography variant='h5'>
-							<Link
-								id={'download-temp-manager-assess-guide'}
-								target='_blank'
-								rel='noopener noreferrer'
-								href={ManagerAssessmentGuideTemplateUrl}
-							>
-								{t('Manager Assessment Guide')}
-							</Link>
-						</Typography>
-					</>
+					<></>
 				)}
 			</Box>
 			{assessmentFormDetails && assessmentFormDetails?.length ? (

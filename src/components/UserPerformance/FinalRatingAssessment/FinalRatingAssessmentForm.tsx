@@ -177,7 +177,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 									rel='noopener noreferrer'
 									href={FinalAssessmentGuideTemplateUrl}
 								>
-									{t('Role Transition level Guide')}
+									{t('Role Transition Level Guide')}
 								</Link>
 							</Typography>
 						</>
