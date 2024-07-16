@@ -107,7 +107,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 		}
 		setFinalRatingList(updateData);
 		if (isDataSelected) {
-			setIsFormEdited(true);
+			//setIsFormEdited(true);
 		}
 	};
 
@@ -270,7 +270,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 												setErrorData({ ...errorData, comment: false });
 											}
 											setFinalRatingComment(value);
-											setIsFormEdited(true);
+											//setIsFormEdited(true);
 										}}
 									/>
 									{errorData?.comment ? <Typography className='error-field'>Please add comment</Typography> : <></>}
@@ -301,7 +301,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						: t('reflectionOrRemarksEditMessage')}
 				</Typography>
 			</Box>
-			{userDetail.employeeId === 819 && <AssignedTrainings />}
+			{/* J & J Demo {userDetail.employeeId === 819 && <AssignedTrainings />} */}
 		</>
 	);
 };
