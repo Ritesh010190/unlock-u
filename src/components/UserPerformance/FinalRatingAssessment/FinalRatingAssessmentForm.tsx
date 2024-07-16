@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Link, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { CommentIcon } from '../../../config/svg/CommonSvg';
 import CkEditor from '../../Common/CkEditor/CkEditor';
@@ -13,6 +13,7 @@ import { AssignedTrainings } from './AssignedTrainings';
 import { getUserDetails } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { InfoprolearningDomainName } from '../../../config/constant';
+import { FinalAssessmentGuideTemplateUrl } from '../../../config/url';
 
 export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	const { setIsFormEdited, selectedUserAssessment, setSelectedUserAssessment, isFinalSubmitted, setIsFinalSubmitted } =
@@ -166,6 +167,22 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='assessment-final-rating-area'>
+				<Box className='role-transition-guide-link'>
+					{tenantData && tenantData.domainName === InfoprolearningDomainName && (
+						<>
+							<Typography variant='h5'>
+								<Link
+									id={'download-temp-final-assess-guide'}
+									target='_blank'
+									rel='noopener noreferrer'
+									href={FinalAssessmentGuideTemplateUrl}
+								>
+									{t('Role Transition Level Guide')}
+								</Link>
+							</Typography>
+						</>
+					)}
+				</Box>
 				<Box className='final-rating-head'>
 					<Typography variant='h4'>{t('finalRating')}</Typography>
 				</Box>
