@@ -308,7 +308,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 	// ==============================================================================
 	//               User name Tab End
 	// ===============================================================================
-	const handleAllToggle = (value) => {
+	const handleAllToggle = (value: any) => {
 		if (value) {
 			handleAllToggleCheck(value);
 		} else {
