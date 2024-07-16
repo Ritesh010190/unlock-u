@@ -64,7 +64,7 @@ export const CycleTab = (props: any) => {
 		<>
 			{cycleData && cycleData.length > 0 && (
 				<Box className='page-subheader-right-inner'>
-					<Box className='tenure-navigation dfghj'>
+					<Box className='tenure-navigation'>
 						<Box className={`tenure-stepper`}>
 							<OKRButton
 								title={`${

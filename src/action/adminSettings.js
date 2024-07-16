@@ -66,6 +66,8 @@ import {
 	savePerformanceWorkflowCurrentStageAPI,
 	getGoalConversationAlert,
 	exportWorkflowReversalAPI,
+	goalReviewWorkFlowListAPI,
+	goalReviewAssignUserListAPI
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -438,6 +440,16 @@ export const deleteManageScale = (payload) => {
 export const goalCycleList = (data) => {
 	return () => {
 		return goalCycleListAPI(data);
+	};
+};
+export const goalWorkflowListApi = (data) => {
+	return () => {
+		return goalReviewWorkFlowListAPI(data);
+	};
+};
+export const goalWorkflowAssignUserListApi = (data) => {
+	return () => {
+		return goalReviewAssignUserListAPI(data);
 	};
 };
 export const goalCycleRecordList = (data) => {

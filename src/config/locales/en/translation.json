@@ -2217,5 +2217,6 @@
 	"reviewCycleNameLevel":"Review cycle name",
 	"settingCycleNameLevel":"Setting cycle name",
 	"noGoalReviewYet":"No goal review created yet",
-	"clickPlusIconToGoalReview":"Click on the + icon to initiate goal review for user/s"
+	"clickPlusIconToGoalReview":"Click on the + icon to initiate goal review for user/s",
+	"byGoalsRoles":"By Goal Roles"
 }
