@@ -52,6 +52,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [toggle, setToggle] = useState<boolean>(false);
 	const [totalUserCount, setTotalUserCount] = useState<number>(0);
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
@@ -61,10 +62,16 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	useEffect(() => {
+		setToggle(goalCycleData.allUsersChecked);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalCycleData.allUsersChecked]);
+
 	const handleIsAllEmployees = async (e: any, isChecked = false) => {
 		try {
 			// e.preventDefault();
 			// e.stopPropagation();
+			setToggle(isChecked);
 			handleAllToggleCheck(isChecked);
 		} catch (error) {
 			console.error(error);
@@ -113,12 +120,12 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 			</Tabs>
 			<Box className='so-setting-switch switch-button'>
 				<FormControlLabel
-					control={<Switch name='isAllEmployees' />}
+					control={<Switch name='isAllEmployees' checked={toggle === true ? true : false} />}
 					label={`${t('assignAllEmployees')} (${totalUserCount})`}
 					labelPlacement='end'
 					className='toggle-label'
-					checked={goalCycleData.allUsersChecked === true}
-					disabled={disableToggle || goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+					checked={goalCycleData.allUsersChecked === true ? true : false}
+					disabled={disableToggle || !goalCycleData.goalFormCycleId}
 					onChange={(e: any) => {
 						handleIsAllEmployees(e, e.target.checked);
 					}}

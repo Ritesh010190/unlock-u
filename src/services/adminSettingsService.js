@@ -51,6 +51,7 @@ import {
 	PERFORMANCE_FORM_BULK_UPLOAD,
 	SAVE_PERFORMANCE_WORKFLOW,
 	SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE,
+	POST_GOALS_REVIEW,
 	EACH_GOAL_FORM_DOWNLOAD,
 	PERFORMANCE_GOAL_WORKFLOW,
 	SEARCH_ONGOING_EMPLOYEE,
@@ -143,3 +144,5 @@ export const savePerformanceWorkflowCurrentStageAPI = (data) =>
 	getRequest(`${SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE}?${data}`, data);
 export const searchOngoingApi = (data) => getRequest(`${SEARCH_ONGOING_EMPLOYEE}?${data}`, data);
 export const getGoalConversationAlert = (data) => getRequest(`${GOAL_CONVERSATION_ALERT}`, data);
+export const savePerformanceGoalReviewCycleAPI = (data) =>
+	postRequest(`${POST_GOALS_REVIEW}`, data);

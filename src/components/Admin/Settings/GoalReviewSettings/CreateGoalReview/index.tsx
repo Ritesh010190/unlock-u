@@ -13,7 +13,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
 import { CalendarIcon, DummyIcon, NameRenameIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
-import { getRemainingCharacter } from '../../../../../config/utils';
+import { formatFeedbackDate, getRemainingCharacter } from '../../../../../config/utils';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../config/enums';
 import { ReviewWorkflowGroup } from './ReviewWorkflowGroup';
@@ -31,14 +31,19 @@ import {
 	setGoalCyclePaginationData,
 	getPerformanceGoalTabCount,
 	goalWorkflowListApi,
+	savePerformanceGoalReviewCycle,
+	setHighlightGoalReviewCycleId,
+	refreshGoalReviewReviewList,
 } from '../../../../../action/adminSettings';
 import { MultiSelectGoalReviewPopper } from './MultiSelectGoalReviewPopper';
 import { FormSelectPopper } from '../../PerformanceReview/AssessmentFormsSetting/FormSelectPopper';
 import { AssignReviewUsers } from '../AssignUsers';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import { useSnackbar } from 'notistack';
 export const CreateGoalReview: React.FC<any> = (props: any) => {
 	const { goalReviewOpen, setGoalReviewOpen, setTabSelected } = props;
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const [goalCycleListData, setGoalCycleListData] = useState<any[]>([]);
 	const [formObjectData, setFormObjectData] = useState<any>({
@@ -56,11 +61,11 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		name: '',
 		startDate: null,
 		endDate: null,
-		settingDurationStartDate: null,
-		settingDurationEndDate: null,
 		isAssignToAllEmployee: true,
 		status: 1,
+		scoreCalculatedOn: 0,
 		assignedEmployeeIds: [],
+		assignedUsers: [],
 	};
 
 	const minDateValue = new Date();
@@ -70,7 +75,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 	const [goalCycleData, setGoalCycleData] = useState<any>(goalCycleObj);
 	const [goalFormError, setGoalFormError] = useState<any>({
 		name: '',
-		settingDurationStartDate: '',
+		startDate: '',
 		scoreCalculatedUponRadio: 0,
 	});
 	const [isGoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
@@ -131,10 +136,101 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 	};
 	const saveGoalCycleAsDraft = (e: any) => {
 		//submitGoalCycleCreateRequest(1);
+		if (isGoalCycleFormEdited) {
+			console.log('unsaved item alert');
+		} else {
+			setGoalReviewOpen({ open: false, data: {} });
+		}
 	};
-
-	const saveGoalCycleAsSubmit = (e: any) => {
+	const validateForm = () => {
+		let goalFormErrorCpy: any = { ...goalFormError };
+		let error: boolean = true;
+		if (!goalCycleData.name) {
+			goalFormErrorCpy.name = 'Please Enter Name';
+			error = false;
+		}
+		if (!goalCycleData.startDate) {
+			goalFormErrorCpy.startDate = 'Please Enter startDate';
+			error = false;
+		}
+		if (!goalCycleData.endDate) {
+			goalFormErrorCpy.endDate = 'Please Enter endDate';
+			error = false;
+		}
+		if (!goalCycleData.performanceGoalReviewWorkFlowId) {
+			goalFormErrorCpy.performanceGoalReviewWorkFlowId = 'Please Enter performanceGoalReviewWorkFlowId';
+			error = false;
+		}
+		if (!goalCycleData.scoreCalculatedOn) {
+			goalFormErrorCpy.scoreCalculatedOn = 'Please Enter scoreCalculatedOn';
+			error = false;
+		}
+		if (!goalCycleData.performanceGoalCycleId) {
+			goalFormErrorCpy.performanceGoalCycleId = 'Please Enter performanceGoalCycleId';
+			error = false;
+		}
+		if (!goalCycleData.assignedUsers || goalCycleData.assignedUsers.length === 0) {
+			goalFormErrorCpy.assignedUsers = 'Please Enter assignedUsers';
+			setGoalCycleAssignedUserError({
+				error: '',
+				helperText: 'Please Enter assignedUsers',
+				type: 'assignedUser',
+			});
+			error = false;
+		}
+		setGoalFormError(goalFormErrorCpy);
+		return error;
+	};
+	const saveGoalCycleAsSubmit = async (e: any) => {
 		//submitGoalCycleCreateRequest(2);
+		if (validateForm()) {
+			const reviewStartDate = goalCycleData.startDate?._d || goalCycleData.startDate;
+			const reviewEndDate = goalCycleData.endDate?._d || goalCycleData.endDate;
+			let requestPayload: any = {
+				name: goalCycleData.name,
+				startDate: reviewStartDate ? formatFeedbackDate(reviewStartDate) : null,
+				endDate: reviewEndDate ? formatFeedbackDate(reviewEndDate) : null,
+				performanceGoalReviewWorkFlowId: goalCycleData.performanceGoalReviewWorkFlowId,
+				assignedUsers: goalCycleData.assignedUsers,
+				scoreCalculatedOn: goalCycleData.scoreCalculatedOn,
+				performanceGoalCycleId: goalCycleData.performanceGoalCycleId,
+				status: 0,
+			};
+			const response: any = await dispatch(savePerformanceGoalReviewCycle(requestPayload));
+			if (response && response.data && response.data.status === 200) {
+				const { messageList, isSuccess, entity } = response.data;
+				if (isSuccess) {
+					dispatch(setHighlightGoalReviewCycleId(entity));
+					dispatch(refreshGoalReviewReviewList(true));
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages && messages.length > 0 ? messages : `Goal review cycle created successfully`, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+					setGoalReviewOpen({ open: false, data: {} });
+				} else {
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					window.scrollTo(0, 0);
+				}
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				window.scrollTo(0, 0);
+			}
+		} else {
+			console.log('invalid form');
+		}
 	};
 	const getGoalCycleList = async (requestPayload: any) => {
 		try {
@@ -162,7 +258,6 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 	};
 
 	const handleGoalCycleValueChange = (name: any, value: any, extraData: any = {}) => {
-		console.log('name', name, value);
 		if (value) {
 			setGoalFormError({
 				...goalFormError,
@@ -173,8 +268,9 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		} else {
 			setGoalCycleData({ ...goalCycleData, [name]: '', ...extraData });
 		}
+		setIsGoalCycleFormEdited(true);
 	};
-	console.log('goalCycleData', goalCycleData);
+
 	return (
 		<Box className='create-goal-review-area'>
 			<Box className='admin-tabpanel-inner'>
@@ -222,7 +318,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									goalFormError?.name !== '' && (
 										<>
 											<ErrorIcon />
-											{goalFormError?.helperText}
+											{goalFormError?.name}
 										</>
 									)
 								}
@@ -244,7 +340,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 							<Box className='calendar-start-end-fields'>
 								<ReactDateRangePicker
 									type={'ContributorList'}
-									name='settingDurationStartDate'
+									name='startDate'
 									selectedCycleDetails={{}}
 									startDateValue={null}
 									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
@@ -253,7 +349,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										if (range) {
 											setIsGoalCycleFormEdited(true);
 											setSelectedDurationStartDateRange(range);
-											handleGoalCycleValueChange('settingDurationStartDate', range);
+											handleGoalCycleValueChange('startDate', range);
 										}
 									}}
 									isDateRangeTextFieldVisible={true}
@@ -272,9 +368,9 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									calendarTitle={t('singleDateStartDateTitle')}
 									placeholderText={t('selectStartDateLabel')}
 								/>
-								{goalFormError?.settingDurationStartDate && goalFormError?.settingDurationStartDate !== '' ? (
+								{goalFormError?.startDate && goalFormError?.startDate !== '' ? (
 									<Typography className='error-field'>
-										<ErrorIcon /> {goalFormError?.settingDurationStartDate}
+										<ErrorIcon /> {goalFormError?.startDate}
 									</Typography>
 								) : (
 									<></>
@@ -282,7 +378,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 
 								<ReactDateRangePicker
 									type={'ContributorList'}
-									name='settingDurationEndDate'
+									name='endDate'
 									selectedCycleDetails={{}}
 									startDateValue={null}
 									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
@@ -291,7 +387,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										if (range) {
 											setIsGoalCycleFormEdited(true);
 											setSelectedDurationEndDateRange(range);
-											handleGoalCycleValueChange('settingDurationEndDate', range);
+											handleGoalCycleValueChange('endDate', range);
 										}
 									}}
 									isDateRangeTextFieldVisible={true}
@@ -311,9 +407,9 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									placeholderText={t('selectEndDateLabel')}
 									//isDatePickerDisable={false}
 								/>
-								{goalFormError?.settingDurationEndDate && goalFormError?.settingDurationEndDate !== '' ? (
+								{goalFormError?.endDate && goalFormError?.endDate !== '' ? (
 									<Typography className='error-field'>
-										<ErrorIcon /> {goalFormError?.settingDurationEndDate}
+										<ErrorIcon /> {goalFormError?.endDate}
 									</Typography>
 								) : (
 									<></>
@@ -331,10 +427,16 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 							reviewWorkflowGroupList={reviewWorkflowGroupList}
 							setReviewWorkflowGroupList={setReviewWorkflowGroupList}
 							handleChange={(value: any) => {
-								console.log(value);
 								handleGoalCycleValueChange('performanceGoalReviewWorkFlowId', value.performanceGoalReviewWorkFlowId);
 							}}
 						/>
+						{goalFormError?.performanceGoalReviewWorkFlowId && goalFormError?.performanceGoalReviewWorkFlowId !== '' ? (
+							<Typography className='error-field'>
+								<ErrorIcon /> {goalFormError?.performanceGoalReviewWorkFlowId}
+							</Typography>
+						) : (
+							<></>
+						)}
 					</Box>
 					<Box className='settings-card-col'>
 						<Box className='review-score-radio'>
@@ -349,6 +451,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									onChange={(e: any, value: any) => {
 										handleGoalCycleValueChange('scoreCalculatedUponRadio', parseInt(value), {
 											scoreCalculatedUponText: '',
+											scoreCalculatedOn: parseInt(value),
 										});
 									}}
 								>
@@ -387,6 +490,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										onChange={(e: any) => {
 											handleGoalCycleValueChange('scoreCalculatedUponText', e.target.value, {
 												scoreCalculatedUponRadio: '',
+												scoreCalculatedOn: parseInt(e.target.value),
 											});
 										}}
 										InputLabelProps={{
@@ -399,6 +503,13 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										}}
 									/>
 								</Box>
+								{goalFormError?.scoreCalculatedOn && goalFormError?.scoreCalculatedOn !== '' ? (
+									<Typography className='error-field'>
+										<ErrorIcon /> {goalFormError?.scoreCalculatedOn}
+									</Typography>
+								) : (
+									<></>
+								)}
 							</Box>
 						</Box>
 					</Box>
@@ -412,6 +523,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 							handleGoalCycleValueChange('goalForm', value, {
 								goalFormCycleId: value.performanceGoalCycleId,
 								allUsersChecked: true,
+								performanceGoalCycleId: value.performanceGoalCycleId,
 							});
 						}}
 						goalCycleListData={goalCycleListData}
@@ -420,6 +532,13 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 						nonRatingQuestion={[]}
 						setNonRatingQuestion={() => {}}
 					/>
+					{goalFormError?.performanceGoalCycleId && goalFormError?.performanceGoalCycleId !== '' ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {goalFormError?.performanceGoalCycleId}
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			<Box>
@@ -427,15 +546,39 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 					{...props}
 					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
 					selectedUsersOptions={selectedUsersOptions}
-					setSelectedUsersOptions={setSelectedUsersOptions}
+					setSelectedUsersOptions={(value: any[]) => {
+						setSelectedUsersOptions(value);
+						setGoalCycleData({ ...goalCycleData, assignedUsers: value });
+						setIsGoalCycleFormEdited(true);
+						setGoalCycleAssignedUserError({
+							error: '',
+							helperText: '',
+							type: '',
+						});
+					}}
 					//setLoader={setLoader}
 					//loader={loader}
 					goalCycleAssignedUserError={goalCycleAssignedUserError}
 					setGoalCycleAssignedUserError={setGoalCycleAssignedUserError}
 					goalCycleData={goalCycleData}
+					allUsersChecked={goalCycleData.allUsersChecked}
 					setGoalCycleData={setGoalCycleData}
 					handleAllToggleCheck={(value: any) => {
 						setGoalCycleData({ ...goalCycleData, allUsersChecked: value });
+						setIsGoalCycleFormEdited(true);
+						setGoalCycleAssignedUserError({
+							error: '',
+							helperText: '',
+							type: '',
+						});
+						if (!value) {
+							setSelectedUsersOptions([]);
+							setGoalCycleAssignedUserError({
+								error: '',
+								helperText: '',
+								type: '',
+							});
+						}
 					}}
 				/>
 				<Box className='create-goal-cycle-actions'>
