@@ -2271,7 +2271,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(updatedKrList);
 		if (cycleId) {
 			const data = `cycle=${cycleId}`;
-			// props.getConfidenceAlertDetails(data);
+			//props.getConfidenceAlertDetails(data);
 		}
 	};
 	const handleBackButtonOnClick = () => {
