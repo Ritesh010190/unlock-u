@@ -682,6 +682,7 @@ export const UserSelfAssessment = (props: any) => {
 									loader={loader}
 									isFormEdited={isFormEdited}
 									handleOneOnOneClick={handleOneOnOneClick}
+									selfAssessmentVisibilityData={selfAssessmentVisibilityData}
 								/>
 							)}
 						</div>

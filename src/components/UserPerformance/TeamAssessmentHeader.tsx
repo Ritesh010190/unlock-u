@@ -1,4 +1,4 @@
-import { Box, ClickAwayListener, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -20,6 +20,9 @@ import { UserSnapshot } from '../Common/UserSnapshot';
 import { getMonthDateYearTime } from '../../config/utils';
 import { saveEmployeesFinalRating, setTeamUserDataCompleted } from '../../action/perform';
 import { Enums } from '../../config/enums';
+import { getLocalStorageItem } from '../../services/StorageService';
+import { InfoprolearningDomainName } from '../../config/constant';
+import { ManagerAssessmentGuideTemplateUrl } from '../../config/url';
 
 export const TeamAssessmentHeader = (props: any) => {
 	const {
@@ -56,6 +59,8 @@ export const TeamAssessmentHeader = (props: any) => {
 	const [finalRatingScore, setFinalRatingScore] = React.useState<any>(0);
 	const [finalRating, setFinalRating] = React.useState<any>('');
 	const dispatch = useDispatch();
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+
 	useEffect(() => {
 		if (employeeFinalRatingData && employeeFinalRatingData.length) {
 			setFinalRatingList(employeeFinalRatingData);
@@ -452,7 +457,24 @@ export const TeamAssessmentHeader = (props: any) => {
 								</div>
 							)}
 						</Box>
-						<Box className='score-info'>
+					</Box>
+				)}
+			</Box>
+			{teamAssessmentResponse && (
+				<Box className='mid-year-review-info'>
+					{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
+						<>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('Mid-Year Development Review Assessment Period: ')}
+								<strong>{t('January 1 to June 30.')}</strong>
+							</Typography>
+
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('This review does not carry any score/weightage towards annual performance scores or ratings.')}
+							</Typography>
+						</>
+					) : (
+						<>
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('scoreInfo1')}
 								{teamAssessmentResponse?.myTeamsAssessment?.scoreCalculatedUpon}
@@ -460,10 +482,10 @@ export const TeamAssessmentHeader = (props: any) => {
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('scoreInfo2')}
 							</Typography>
-						</Box>
-					</Box>
-				)}
-			</Box>
+						</>
+					)}
+				</Box>
+			)}
 			{/* <UserSnapshotDrawer
 				openSnapshot={openSnapshot}
 				selectedUser={selectedUser}
