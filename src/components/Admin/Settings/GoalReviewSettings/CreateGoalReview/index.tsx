@@ -403,23 +403,25 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='setting-card-row'>
-					<MultiSelectGoalReviewPopper
-						{...props}
-						formObjectData={formObjectData}
-						setFormObjectData={(value: any) => {
-							setFormObjectData(value);
-							handleGoalCycleValueChange('goalForm', value, {
-								goalFormCycleId: value.performanceGoalCycleId,
-								allUsersChecked: true,
-							});
-						}}
-						goalCycleListData={goalCycleListData}
-						setToggleClick={() => {}}
-						setIsFormEdited={() => {}}
-						nonRatingQuestion={[]}
-						setNonRatingQuestion={() => {}}
-					/>
+				<Box className='settings-card-row goal-cycle-select-dropdown'>
+					<Box className='settings-card-col'>
+						<MultiSelectGoalReviewPopper
+							{...props}
+							formObjectData={formObjectData}
+							setFormObjectData={(value: any) => {
+								setFormObjectData(value);
+								handleGoalCycleValueChange('goalForm', value, {
+									goalFormCycleId: value.performanceGoalCycleId,
+									allUsersChecked: true,
+								});
+							}}
+							goalCycleListData={goalCycleListData}
+							setToggleClick={() => {}}
+							setIsFormEdited={() => {}}
+							nonRatingQuestion={[]}
+							setNonRatingQuestion={() => {}}
+						/>
+					</Box>
 				</Box>
 			</Box>
 			<Box>

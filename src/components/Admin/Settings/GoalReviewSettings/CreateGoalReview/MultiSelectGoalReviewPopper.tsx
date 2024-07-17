@@ -140,7 +140,9 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 	};
 
 	const handlOpenDialog = async (details: any) => {
-		const response: any = await dispatch(getPreviewFormData(`formId=${details.performanceGoalCycleId}&performanceCycleId=${0}`));
+		const response: any = await dispatch(
+			getPreviewFormData(`formId=${details.performanceGoalCycleId}&performanceCycleId=${0}`)
+		);
 		if (response.status === 200) {
 			setPerformanceRatings(response.data.entity);
 		}
@@ -165,7 +167,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 					secondaryText: 'teamHeadName',
 					count: 'employeeCount',
 				}}
-				placeHolder={t('selectForm')}
+				placeHolder={t('selectGoalCycleLevel')}
 				isMulti={true}
 				isSingleSelection={true}
 				getOptions={getParentTeamCall}

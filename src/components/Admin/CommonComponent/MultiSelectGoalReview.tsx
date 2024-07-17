@@ -88,65 +88,53 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 		if (context && context.context === 'value') {
 			return (
 				<Box className='search-user-result' id={`${'option-' + value}`}>
-					<Box className='col-1'>
-						<Box className='form-name'>
+					<List disablePadding>
+						<ListItem className='col-1'>
 							<Tooltip title={props.name} arrow>
 								<Typography>{props.name}</Typography>
 							</Tooltip>
-						</Box>
-					</Box>
-					<Box className='col-2'>
-						<Box className='section-count'>
+						</ListItem>
+						<ListItem className='col-2'>
 							<Typography>
 								{getMonthDateYearTime(props.startDate)} - {getMonthDateYearTime(props.endDate)}
 							</Typography>
-						</Box>
-					</Box>
-					<Box className='col-3'>
-						<Box className='preview'>
+						</ListItem>
+						<ListItem className='col-3'>
 							<Typography>
 								{getMonthDateYearTime(props.settingDurationStartDate)} -{' '}
 								{getMonthDateYearTime(props.settingDurationEndDate)}
 							</Typography>
-						</Box>
-					</Box>
-					<Box className='col-4'>
-						<Box className='preview'>
+						</ListItem>
+						<ListItem className='col-4'>
 							<Typography>{props.assigedUsersCount}</Typography>
-						</Box>
-					</Box>
+						</ListItem>
+					</List>
 				</Box>
 			);
 		}
 		return (
 			<Box className='search-user-result' id={`${'option-' + value}`}>
-				<Box className='col-1'>
-					<Box className='form-name'>
+				<List disablePadding>
+					<ListItem className='col-1'>
 						<Tooltip title={props.name} arrow>
 							<Typography>{props.name}</Typography>
 						</Tooltip>
-					</Box>
-				</Box>
-				<Box className='col-2'>
-					<Box className='section-count'>
+					</ListItem>
+					<ListItem className='col-2'>
 						<Typography>
 							{getMonthDateYearTime(props.startDate)} - {getMonthDateYearTime(props.endDate)}
 						</Typography>
-					</Box>
-				</Box>
-				<Box className='col-3'>
-					<Box className='preview'>
+					</ListItem>
+					<ListItem className='col-3'>
 						<Typography>
 							{getMonthDateYearTime(props.settingDurationStartDate)} -{' '}
 							{getMonthDateYearTime(props.settingDurationEndDate)}
 						</Typography>
-					</Box>
-				</Box>
-				<Box className='col-4'>
-					<Box className='preview'>
+					</ListItem>
+					<ListItem className='col-4'>
 						<Typography>{props.assigedUsersCount}</Typography>
-					</Box>
-				</Box>
+					</ListItem>
+				</List>
 			</Box>
 		);
 	};
@@ -191,27 +179,29 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 		return (
 			<components.MenuList {...props}>
 				<Box className='menu-list'>
-					<Box className='search-user-result' id={`${'option-0'}`}>
-						<Box className='col-1'>
-							<Box className='form-name'>
-								<Typography>Name</Typography>
-							</Box>
-						</Box>
-						<Box className='col-2'>
-							<Box className='section-count'>
-								<Typography>Timeframe</Typography>
-							</Box>
-						</Box>
-						<Box className='col-3'>
-							<Box className='preview'>
-								<Typography>Setting Duration</Typography>
-							</Box>
-						</Box>
-						<Box className='col-4'>
-							<Box className='preview'>
-								<Typography># Users</Typography>
-							</Box>
-						</Box>
+					<Box className='okr-list-panel-head' id={`${'option-0'}`}>
+						<List disablePadding>
+							<ListItem className='col-1'>
+								<Typography variant='body2'>
+									<span className='txt-wrap'>Name</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='col-2'>
+								<Typography variant='body2'>
+									<span className='txt-wrap'>Timeframe</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='col-3'>
+								<Typography variant='body2'>
+									<span className='txt-wrap'>Setting Duration</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='col-4'>
+								<Typography variant='body2'>
+									<span className='txt-wrap'># Users</span>
+								</Typography>
+							</ListItem>
+						</List>
 					</Box>
 					{props.children}
 				</Box>

@@ -123,6 +123,12 @@
 					}
 				}
 			}
+			&.goal-cycle-select-dropdown {
+				width: calc(66.666% - 10px);
+				.settings-card-col {
+					width: 100%;
+				}
+			}
 		}
 	}
 	.create-goal-cycle-actions {
@@ -750,6 +756,67 @@
 			border: 1px solid $color-on-track;
 			.MuiChip-label {
 				color: $color-white;
+			}
+		}
+	}
+}
+
+.goal-cycle-select-dropdown {
+	.react-select__control {
+		.search-user-result {
+			margin-top: 2px;
+			ul {
+				width: calc(100% + 60px);
+				@include flex;
+				@include justify-content(space-between);
+				@include align-items(center);
+				li {
+					padding: 0 10px 0 15px;
+					&.col-1 {
+						padding-left: 0;
+						width: 31%;
+					}
+					&.col-2 {
+						width: 30%;
+					}
+					&.col-3 {
+						width: 30%;
+					}
+					&.col-4 {
+						width: 9%;
+					}
+				}
+			}
+		}
+	}
+	.react-select__menu {
+		.react-select__menu-list {
+			padding-top: 5px;
+			.okr-list-panel-head,
+			.search-user-result {
+				ul {
+					width: 100%;
+					@include flex;
+					@include justify-content(space-between);
+					li {
+						padding: 0 10px 0 15px;
+						&.col-1 {
+							width: 32%;
+						}
+						&.col-2 {
+							width: 28%;
+						}
+						&.col-3 {
+							width: 28%;
+						}
+						&.col-4 {
+							width: 12%;
+						}
+					}
+				}
+			}
+			.react-select__option {
+				padding: 10px 0;
 			}
 		}
 	}
