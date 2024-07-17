@@ -2224,5 +2224,6 @@
 	"reviewWorkflowGroupErrorMssg":"Please select review workflow group",
 	"reviewScoreErrorMssg":"Please select/enter score",
 	"goalCycleErrorMssg":"Please select goal cycle",
-	"goalSettingCycleLevel":"Goal setting cycle for which review cycle is being created"
+	"goalSettingCycleLevel":"Goal setting cycle for which review cycle is being created",
+	"usersInThisCycleLevel":"Users in this cycle"
 }

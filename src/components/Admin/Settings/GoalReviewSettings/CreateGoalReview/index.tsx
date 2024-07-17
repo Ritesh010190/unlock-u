@@ -166,10 +166,10 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			error = false;
 		}
 		if (!goalCycleData.assignedUsers || goalCycleData.assignedUsers.length === 0) {
-			goalFormErrorCpy.assignedUsers = 'Please Enter assignedUsers';
+			goalFormErrorCpy.assignedUsers = t('goalCycleAssignUserErrorMsg');
 			setGoalCycleAssignedUserError({
 				error: '',
-				helperText: 'Please Enter assignedUsers',
+				helperText: t('goalCycleAssignUserErrorMsg'),
 				type: 'assignedUser',
 			});
 			error = false;
@@ -533,7 +533,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='settings-card-row goal-cycle-select-dropdown'>
+				<Box className='settings-card-row goal-cycle-select-field'>
 					<Box
 						className={`settings-card-col helperText-bottom ${
 							goalFormError?.performanceGoalCycleId && goalFormError?.performanceGoalCycleId !== ''

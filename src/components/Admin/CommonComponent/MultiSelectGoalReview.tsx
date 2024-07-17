@@ -183,22 +183,22 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 						<List disablePadding>
 							<ListItem className='col-1'>
 								<Typography variant='body2'>
-									<span className='txt-wrap'>Name</span>
+									<span className='txt-wrap'>{t('nameLabel')}</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='col-2'>
 								<Typography variant='body2'>
-									<span className='txt-wrap'>Timeframe</span>
+									<span className='txt-wrap'>{t('timeframeLabel')}</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='col-3'>
 								<Typography variant='body2'>
-									<span className='txt-wrap'>Setting Duration</span>
+									<span className='txt-wrap'>{t('settingDurationLabel')}</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='col-4'>
 								<Typography variant='body2'>
-									<span className='txt-wrap'># Users</span>
+									<span className='txt-wrap'>{t('numberUser')}</span>
 								</Typography>
 							</ListItem>
 						</List>

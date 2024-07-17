@@ -145,14 +145,26 @@
 					}
 				}
 			}
-			&.goal-cycle-select-dropdown {
+			&.goal-cycle-select-field {
 				width: calc(66.666% - 10px);
 				.settings-card-col {
 					width: 100%;
-					svg {
-						width: 14px;
-						height: 14px;
-						margin-right: 5px;
+					.MuiFormLabel-root {
+						svg {
+							width: 14px;
+							height: 14px;
+							margin-right: 5px;
+						}
+					}
+					&.custom-error-field {
+						.select-search-dropdown {
+							.react-select__control {
+								border: 1.4px solid $color-text-info;
+							}
+						}
+						.dropdown-button {
+							border: 1.4px solid $color-text-info;
+						}
 					}
 				}
 			}

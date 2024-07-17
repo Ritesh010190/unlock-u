@@ -326,7 +326,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 				}`}
 			>
 				<Typography variant='h4' className='font-weight-normal'>
-					{t('assigneUser')}
+					{t('usersInThisCycleLevel')}
 				</Typography>
 				{goalCycleAssignedUserError?.type === 'assignedUser' && goalCycleAssignedUserError?.helperText ? (
 					<Typography className='error-field'>
