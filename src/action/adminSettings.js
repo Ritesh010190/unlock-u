@@ -69,6 +69,7 @@ import {
 	goalReviewWorkFlowListAPI,
 	goalReviewAssignUserListAPI,
 	savePerformanceGoalReviewCycleAPI,
+	deleteGoalReviewCycleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -712,5 +713,11 @@ export const savePerformanceWorkflowCurrentStage = (data) => {
 export const savePerformanceGoalReviewCycle = (data) => {
 	return () => {
 		return savePerformanceGoalReviewCycleAPI(data);
+	};
+};
+
+export const deleteGoalReviewCycle = (data) => {
+	return () => {
+		return deleteGoalReviewCycleAPI(data);
 	};
 };
