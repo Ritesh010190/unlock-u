@@ -66,7 +66,6 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 	}, [currentUsersAddedCount, currentUsersRemovedCount]);
 
 	useEffect(() => {
-		console.log('selectedUsersOptions', selectedUsersOptions);
 		setLocalUserList(selectedUsersOptions && selectedUsersOptions?.length ? selectedUsersOptions : []);
 		resetCheckState();
 	}, [selectedUsersOptions]);

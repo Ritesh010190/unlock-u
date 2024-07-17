@@ -5,8 +5,12 @@ import { SortingIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
 import '../../../../../styles/pages/admin/settings/align-goals/goalWorkflowList.scss';
-import { useDispatch } from 'react-redux';
-import { goalReviewList, setGoalReviewPaginationData } from '../../../../../action/adminSettings';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	goalReviewList,
+	refreshGoalReviewReviewList,
+	setGoalReviewPaginationData,
+} from '../../../../../action/adminSettings';
 import { getFullName, getMonthDateYear } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 
@@ -16,7 +20,9 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const [goalReviewListData, setGoalReviewListData] = useState<any>(null);
 	const [sortingData, setSortingData] = useState<any>({ column: '', order: '' });
-
+	const { refreshGoalReviewReviewListing, goalReviewCycleIdHighlight } = useSelector(
+		(state: any) => state.adminSettingReducer
+	);
 	useEffect(() => {
 		getGoalReviewList({
 			finder: goalCycleSearchTextArray,
@@ -28,7 +34,20 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalCycleSearchTextArray, pageIndex, pageSize]);
-
+	useEffect(() => {
+		if (refreshGoalReviewReviewListing) {
+			getGoalReviewList({
+				finder: '',
+				pageIndex: pageIndex,
+				sortingText: sortingData.column,
+				//performanceGoalCycleId: selectedWorkflowFilterCycleId,
+				order: sortingData.order,
+				pageSize: pageSize,
+			});
+			dispatch(refreshGoalReviewReviewList(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [refreshGoalReviewReviewListing]);
 	const getGoalReviewList = async (requestPayload: any) => {
 		let requestParam = {
 			...requestPayload,

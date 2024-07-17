@@ -284,7 +284,7 @@ export const ReplyList = (props: any) => {
 					return (
 						<>
 							<Box
-								className={`cfr-reply-list-info ${savedId === item.commentDetailsId ? 'highlight' : ''}`}
+								className={`cfr-reply-list-info ${item.isCommentHighlight ? 'highlight' : ''}`}
 								id={`${'commentPost-' + item.commentDetailsId}`}
 							>
 								<Box className='cfr-reply-list-content'>

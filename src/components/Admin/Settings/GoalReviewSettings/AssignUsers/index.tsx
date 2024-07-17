@@ -36,6 +36,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 		goalCycleData,
 		setGoalCycleData,
 		handleAllToggleCheck,
+		allUsersChecked,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -146,11 +147,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 	const validateManualAssignedUserList = async (requestPayload: any, type: any = 0) => {
 		//setLoader(true);
 		const response: any = await dispatch(goalWorkflowAssignUserListApi(requestPayload));
-		console.log(response);
 		if (response) {
 			//setLoader(false);
 			if (Boolean(response) && response.data && response.data && response.data.status === 200) {
-				console.log(response.data.entity);
 				if (response.data.entity && response.data.entity.errorRecordCount > 0) {
 					const errorDetail = response.data.entity.errors;
 					setErrorLogMessage(errorDetail);
@@ -169,9 +168,14 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 							uniqueSelectedUsers.push({ ...item });
 						}
 					});
-					const allUsers = [...uniqueSelectedUsers, ...selectedUsersOptions];
-					setCurrentUsersAddedCount(allUsers?.length - selectedUsersOptions?.length > 0 ? allUsers?.length : 0);
-					setSelectedUsersOptions(allUsers);
+					if (type === 0) {
+						setCurrentUsersAddedCount(entity?.records?.length > 0 ? entity?.records?.length : 0);
+						setSelectedUsersOptions(entity?.records ? entity?.records : []);
+					} else {
+						const allUsers = [...uniqueSelectedUsers, ...selectedUsersOptions];
+						setCurrentUsersAddedCount(allUsers?.length - selectedUsersOptions?.length > 0 ? allUsers?.length : 0);
+						setSelectedUsersOptions(allUsers);
+					}
 					setGoalCycleAssignedUserError({
 						error: '',
 						helperText: '',
@@ -202,7 +206,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 		if (type === 1 && selectedUser && selectedUser?.length) {
 			const employeeIds = selectedUser.map((emp: any) => emp.employeeId);
 			setSelectedUsersOptions([...selectedUsersOptions, ...selectedUser]);
-			/*await validateManualAssignedUserList(
+			await validateManualAssignedUserList(
 				{
 					performanceGoalCycleId: goalCycleData.goalFormCycleId,
 					finder: '',
@@ -214,7 +218,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 				},
 				type
 			);
-			setSelectedUser([]);*/
+			setSelectedUser([]);
 		}
 		if (type === 2 && selectedEndDate) {
 			await validateManualAssignedUserList(
@@ -309,16 +313,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 	//               User name Tab End
 	// ===============================================================================
 	const handleAllToggle = (value: any) => {
-		if (value) {
-			handleAllToggleCheck(value);
-		} else {
+		handleAllToggleCheck(value);
+		if (!value) {
 			setCurrentUsersAddedCount(0);
-			setSelectedUsersOptions([]);
-			setGoalCycleAssignedUserError({
-				error: '',
-				helperText: '',
-				type: '',
-			});
 		}
 	};
 	return (
@@ -388,7 +385,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 							loggedInUserIds={[]}
 							emptyRecords={emptyRecords}
 							setEmptyRecords={setEmptyRecords}
-							disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+							disabled={!goalCycleData.goalFormCycleId}
 						/>
 						{selectedUser && selectedUser?.length ? (
 							<Box className='textfield-action-btn'>
