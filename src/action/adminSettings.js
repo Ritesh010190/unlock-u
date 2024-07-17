@@ -31,6 +31,7 @@ import {
 	goalFormListAPI,
 	goalCycleListAPI,
 	workflowReversalListAPI,
+	goalReviewListAPI,
 	goalCycleRecordListAPI,
 	getWorkflowReversalCycleListAPI,
 	goalCycleDetailsAPI,
@@ -65,6 +66,9 @@ import {
 	savePerformanceWorkflowCurrentStageAPI,
 	getGoalConversationAlert,
 	exportWorkflowReversalAPI,
+	goalReviewWorkFlowListAPI,
+	goalReviewAssignUserListAPI,
+	savePerformanceGoalReviewCycleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -83,6 +87,7 @@ import {
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
 	ALIGN_GOAL_CYCLE_WORKFLOW_PAGINATION_DATA,
+	GOAL_REVIEW_PAGINATION_DATA,
 	SET_GOAL_CYCLE_FORM,
 	MANAGE_GOAL_TAB_COUNT_SUCCESS,
 	MANAGE_GOAL_TAB_COUNT_FAILED,
@@ -92,6 +97,8 @@ import {
 	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
 	GOAL_CONVERSATION_ALERT_SUCCESS,
 	GOAL_CONVERSATION_ALERT_FAILED,
+	REFRESH_GOAL_REVIEW_LIST,
+	HIGHLIGHT_GOAL_REVIEW_CYCLE_ID,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -300,6 +307,12 @@ export const workflowReversalList = (data) => {
 	};
 };
 
+export const goalReviewList = (data) => {
+	return () => {
+		return goalReviewListAPI(data);
+	};
+};
+
 export const cycleDateOverlap = (data) => {
 	return () => {
 		return cycleDateOverlapAPI(data);
@@ -430,6 +443,16 @@ export const deleteManageScale = (payload) => {
 export const goalCycleList = (data) => {
 	return () => {
 		return goalCycleListAPI(data);
+	};
+};
+export const goalWorkflowListApi = (data) => {
+	return () => {
+		return goalReviewWorkFlowListAPI(data);
+	};
+};
+export const goalWorkflowAssignUserListApi = (data) => {
+	return () => {
+		return goalReviewAssignUserListAPI(data);
 	};
 };
 export const goalCycleRecordList = (data) => {
@@ -622,6 +645,16 @@ export const setHighlightGoalCycleId = (payload) => ({
 	payload,
 });
 
+export const setHighlightGoalReviewCycleId = (payload) => ({
+	type: HIGHLIGHT_GOAL_REVIEW_CYCLE_ID,
+	payload,
+});
+
+export const refreshGoalReviewReviewList = (payload) => ({
+	type: REFRESH_GOAL_REVIEW_LIST,
+	payload,
+});
+
 export const setGoalCyclePaginationData = (payload) => ({
 	type: ALIGN_GOAL_CYCLE_PAGINATION_DATA,
 	payload,
@@ -629,6 +662,11 @@ export const setGoalCyclePaginationData = (payload) => ({
 
 export const setGoalCycleWorkflowPaginationData = (payload) => ({
 	type: ALIGN_GOAL_CYCLE_WORKFLOW_PAGINATION_DATA,
+	payload,
+});
+
+export const setGoalReviewPaginationData = (payload) => ({
+	type: GOAL_REVIEW_PAGINATION_DATA,
 	payload,
 });
 
@@ -668,5 +706,11 @@ export const searchOngoingEmployee = (data) => {
 export const savePerformanceWorkflowCurrentStage = (data) => {
 	return () => {
 		return savePerformanceWorkflowCurrentStageAPI(data);
+	};
+};
+
+export const savePerformanceGoalReviewCycle = (data) => {
+	return () => {
+		return savePerformanceGoalReviewCycleAPI(data);
 	};
 };

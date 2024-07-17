@@ -29,6 +29,7 @@ import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
+import NoDataFound from '../../../../Common/NoDataFound';
 
 export const GoalWorkflow: React.FC<any> = (props) => {
 	const { workflowReversalOpen, setWorkflowReversalOpen, setTabSelected } = props;
@@ -233,7 +234,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 								}}
 								customFilter={() => {}}
 								placeHolder={t('selectCycle')}
-								noOptionsMessage={<NoSearchRecord />}
+								noOptionsMessage={<NoDataFound />}
 								showNoOptions={!cycleList || cycleList.length === 0}
 								fetchAsyncData={true}
 								isSingleSelection={false}

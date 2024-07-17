@@ -526,9 +526,10 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 							<>
 								<List className='cfr-list comment-list' disablePadding>
 									{listData.map((item: any, index: any) => (
+										
 										<ListItem
 											id={`${'recogConversationPost-' + item.commentDetailsId}`}
-											className={`${savedId === item.commentDetailsId ? 'highlight' : ''}`}
+											className={`${item.isCommentHighlight ? 'highlight' : ''}`}
 										>
 											<Box className='conversation-list-content'>
 												{item.imagePath ? (
@@ -544,7 +545,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 														{getUserName(item)}
 													</Avatar>
 												)}
-												<Box className='comment-section'>
+												<Box className={`comment-section`}>
 													<Box className='cfr-list-inner'>
 														<Box className='cfr-list-content'>
 															<Typography className='author-name'>{item.fullName}</Typography>

@@ -25,6 +25,7 @@ import { checkSupportPermissionType } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	GoalFormColoredIcon,
+	GoalReviewColoredIcon,
 	GoalWorkflowColoredIcon,
 	GoalsCycleColoredIcon,
 	ImportOkrsIcon,
@@ -57,6 +58,8 @@ export const SubHeader: React.FC<any> = (props) => {
 		handleBulkGoalFormOpen,
 		openImportOkr,
 		handleWorkflowReversalOpen,
+		setGoalReviewOpen,
+		handleGoalReviewOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -119,6 +122,7 @@ export const SubHeader: React.FC<any> = (props) => {
 						handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
 						setDefaultOkrOpen={setDefaultOkrOpen}
 						setGoalFormOpen={setGoalFormOpen}
+						setGoalReviewOpen={setGoalReviewOpen}
 						{...props}
 					/>
 				</Box>
@@ -232,7 +236,7 @@ export const SubHeader: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								{currentSettingTab !== 'alignGoals' && (
+								{currentSettingTab !== 'alignGoals' && currentSettingTab !== 'goalReviews' && (
 									<PopperMenu
 										{...props}
 										anchorEl={anchorEl}
@@ -375,7 +379,6 @@ export const SubHeader: React.FC<any> = (props) => {
 												onClick={(e: any) => {
 													handleClose(e);
 													handleGoalCycleOpen(e, true, '');
-													//handleAddPerformanceReviewBtnClick(e, true, '');
 												}}
 											>
 												<ListItemAvatar>
@@ -418,6 +421,43 @@ export const SubHeader: React.FC<any> = (props) => {
 													<ImportOkrsIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('addBulkGoalFormUpload')} />
+											</ListItem>
+										</>
+									}
+									connectorIcon={true}
+								/>
+							</>
+						) : (
+							<></>
+						)}
+						{props.tabSelected === 3 && currentSettingTab === 'goalReviews' ? (
+							<>
+								<Button
+									className={open ? 'add-btn active' : 'add-btn'}
+									color='primary'
+									onClick={handleClick}
+									id={'quick-link-add'}
+								>
+									<AddIconSvg />
+								</Button>
+								<PopperMenu
+									{...props}
+									anchorEl={anchorEl}
+									open={open}
+									handleClose={handleClose}
+									children={
+										<>
+											<ListItem
+												id='add-goal-cycle-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleGoalReviewOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<GoalReviewColoredIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('goalReviewsLevel')} />
 											</ListItem>
 										</>
 									}
