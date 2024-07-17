@@ -187,132 +187,6 @@
 	}
 }
 
-/* Goal cycles listing CSS*/
-.goal-cycles-listing {
-	.okr-list-panel-head,
-	.goal-cycles-list-content {
-		ul {
-			li {
-				&.goal-cycles-col1 {
-					width: 23%;
-				}
-				&.goal-cycles-col2 {
-					width: 25%;
-				}
-				&.goal-cycles-col3 {
-					width: 25%;
-				}
-				&.goal-cycles-col4 {
-					width: 15%;
-				}
-				&.goal-cycles-col5 {
-					width: 12%;
-				}
-			}
-		}
-	}
-	.goal-cycles-list-content {
-		ul {
-			li {
-				&.goal-cycles-col4 {
-					.MuiAvatar-root {
-						&.avatar-default-grey {
-							cursor: default;
-						}
-					}
-				}
-			}
-		}
-		.goal-cycles-chip {
-			&.MuiChip-root {
-				padding: 0 7px;
-				color: $color-primary2;
-				line-height: 1;
-				border: 1px solid $color-bg-tag;
-				&.draft-chip {
-					color: $color-tags;
-					border: 1px solid $color-tags;
-					background-color: $color-okr-highlighter;
-				}
-			}
-		}
-		&.heighlight-row {
-			background-color: $color-okr-highlighter !important;
-		}
-	}
-	.goal-cycles-list-content {
-		min-height: 65px;
-		position: relative;
-		padding: 15px 0;
-		margin-bottom: -1px;
-		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
-		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		background-color: $color-white;
-		border: 1.4px solid $color-border-tile;
-		@include border-radius(6px);
-		ul {
-			@include flex;
-			@include align-items(center);
-			padding: 0;
-			li {
-				padding: 0 12px 0 20px;
-				flex: auto;
-				&.goal-cycles-col1 {
-					@include flex;
-					@include justify-content(space-between);
-					.goal-cycles-list-actions {
-						@include flex;
-						@include align-items(center);
-						button {
-							padding: 0;
-							min-width: auto;
-							width: 24px;
-							height: 24px;
-							@include border-radius(100%);
-							margin-left: 0.5em;
-							@include transition(0.25s);
-							opacity: 0;
-							svg {
-								width: 14px;
-								height: 14px;
-								path {
-									fill: $color-primary1;
-								}
-							}
-						}
-					}
-				}
-				&.goal-cycles-col2,
-				&.goal-cycles-col3 {
-					.MuiTypography-body2 {
-						color: $color-secondary1;
-						font-weight: $font-weight-regular;
-						line-height: $line-height2;
-					}
-					svg {
-						path {
-							stroke: $color-primary2;
-						}
-					}
-				}
-			}
-		}
-		&:hover {
-			@include default-shadow;
-			z-index: 1;
-			li {
-				&.goal-cycles-col1 {
-					.goal-cycles-list-actions {
-						button {
-							opacity: 1;
-						}
-					}
-				}
-			}
-		}
-	}
-}
 /*Assign users CSS*/
 .assign-users-card {
 	.assign-users-header {
@@ -744,6 +618,31 @@
 			li {
 				padding: 0 12px 0 20px;
 				flex: auto;
+				&.goal-review-col1 {
+					@include flex;
+					@include justify-content(space-between);
+					.goal-review-list-actions {
+						@include flex;
+						@include align-items(center);
+						button {
+							padding: 0;
+							min-width: auto;
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							margin-left: 0.5em;
+							@include transition(0.25s);
+							opacity: 0;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+					}
+				}
 				&.goal-review-col4 {
 					.MuiTypography-h4 {
 						font-weight: $font-weight-regular;
@@ -769,6 +668,15 @@
 		&:hover {
 			@include default-shadow;
 			z-index: 1;
+			li {
+				&.goal-review-col1 {
+					.goal-review-list-actions {
+						button {
+							opacity: 1;
+						}
+					}
+				}
+			}
 		}
 		&.heighlight-row {
 			background-color: $color-okr-highlighter !important;

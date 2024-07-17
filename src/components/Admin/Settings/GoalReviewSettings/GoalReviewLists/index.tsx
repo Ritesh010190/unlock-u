@@ -134,9 +134,9 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 	};
 
 	const handleDeleteReviewCycle = async () => {
-		if (modalProps.details && modalProps.details.performanceGoalCycleId) {
+		if (modalProps.details && modalProps.details.performanceGoalReviewCycleId) {
 			setLoader(true);
-			const queryParams = `performanceGoalCycleId=${modalProps.details.performanceGoalCycleId}`;
+			const queryParams = `performanceGoalReviewCycleId=${modalProps.details.performanceGoalReviewCycleId}`;
 			setModalProps({ open: false, message: '', details: '' });
 			const response: any = await dispatch(deleteGoalReviewCycle(queryParams));
 			if (response) {
@@ -262,7 +262,7 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 							<List component='ul' disablePadding key={`goal-review-list-${index}`}>
 								<ListItem className='goal-review-col1'>
 									<Typography>{item.performanceGoalReviewCycleName}</Typography>
-									<Box className='goal-cycles-list-actions'>
+									<Box className='goal-review-list-actions'>
 										<OKRButton
 											handleClick={(event: any) => handleRecordClick(event, item, 'Delete')}
 											icon={<DeleteIcon />}
