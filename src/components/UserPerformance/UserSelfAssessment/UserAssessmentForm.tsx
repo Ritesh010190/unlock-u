@@ -17,6 +17,7 @@ import { NoRecordPerformance } from '../NoRecordPerformance';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { InfoprolearningDomainName } from '../../../config/constant';
 import { ManagerAssessmentGuideTemplateUrl, SelfAssessmentGuideTemplateUrl } from '../../../config/url';
+import { DownloadIcon } from '../../../config/svg/CommonSvg';
 
 export const UserAssessmentForm = (props: any) => {
 	const {
@@ -133,6 +134,9 @@ export const UserAssessmentForm = (props: any) => {
 									rel='noopener noreferrer'
 									href={SelfAssessmentGuideTemplateUrl}
 								>
+									<span>
+										<DownloadIcon />
+									</span>
 									{t('Self Assessment Guide')}
 								</Link>
 							</Typography>
