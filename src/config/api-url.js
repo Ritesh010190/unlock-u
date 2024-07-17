@@ -58,7 +58,6 @@ export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
 export const GET_USER_DETAILS = `${OkrUserManagement}/users`;
 export const IMPERSONATE_USER = `${OkrUserManagement}/Identity/ImpersonateUserByToken`;
 export const USER_DEPARTMENT_LIST = `${OkrUserManagement}/users/Department`;
-
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
 export const ADD_ROLES = `${UserManagement}/Role/AddRole`;
@@ -84,6 +83,9 @@ export const UPLOAD_BULK_GOAL_ROLE = `${OkrUserManagement}/users/bulkGoalFormMap
 export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
 export const GET_GOALS_FORM = `${UserManagement}/PerformanceGoalForm/List`;
 export const GET_GOALS_CYCLE_LIST = `${UserManagement}/PerformanceGoalCycle/List`;
+export const GET_GOALS_REVIEW_WORKFLOW_LIST = `${UserManagement}/PerformanceGoalReviewWorkFlow/List`;
+export const GET_REVIEW_USER_LIST = `${UserManagement}/PerformanceGoalCycleEmployee/List`;
+export const POST_GOALS_REVIEW = `${UserManagement}/PerformanceGoalReviewCycle`;
 export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/GetDetails`;
 export const PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/ValidateBulkUploadGoalForm`;
 export const PERFORMANCE_FORM_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/BulkUploadGoalForm`;
@@ -93,6 +95,7 @@ export const ASSIGN_USER_SEARCH_BY_NAME = `${UserManagement}/PerformanceGoalCycl
 export const VALIDATE_MANUAL_ASSIGNED_USER = `${UserManagement}/PerformanceGoalCycleEmployee/ValidateManualAssignedUser`;
 export const VALIDATE_BULK_ASSIGNED_USER = `${UserManagement}/PerformanceGoalCycleEmployee/ValidateBulkAssignedUser`;
 export const GET_WORKFLOW_REVERSAL_LIST = `${UserManagement}/PerformanceGoalWorkflow/List`;
+export const GET_GOAL_REVIEW_LIST = `${UserManagement}/PerformanceGoalReviewCycle/List`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;

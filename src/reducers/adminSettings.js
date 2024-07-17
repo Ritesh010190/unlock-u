@@ -15,6 +15,7 @@ import {
 	HIGHLIGHT_GOAL_CYCLE_ID,
 	ALIGN_GOAL_CYCLE_PAGINATION_DATA,
 	ALIGN_GOAL_CYCLE_WORKFLOW_PAGINATION_DATA,
+	GOAL_REVIEW_PAGINATION_DATA,
 	SET_GOAL_CYCLE_FORM,
 	MANAGE_GOAL_TAB_COUNT_SUCCESS,
 	MANAGE_GOAL_TAB_COUNT_FAILED,
@@ -24,6 +25,8 @@ import {
 	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
 	GOAL_CONVERSATION_ALERT_SUCCESS,
 	GOAL_CONVERSATION_ALERT_FAILED,
+	REFRESH_GOAL_REVIEW_LIST,
+	HIGHLIGHT_GOAL_REVIEW_CYCLE_ID,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -47,6 +50,8 @@ const INITIAL_STATE = {
 	performanceGoalCycle: null,
 	goalAttachmentCont: 0,
 	goalConversationAlert: false,
+	refreshGoalReviewReviewListing: false,
+	goalReviewCycleIdHighlight: 0,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -144,6 +149,11 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				...state,
 				paginationData: action.payload || {},
 			};
+		case GOAL_REVIEW_PAGINATION_DATA:
+			return {
+				...state,
+				paginationData: action.payload || {},
+			};
 		case SET_GOAL_CYCLE_FORM:
 			return {
 				...state,
@@ -184,6 +194,16 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				goalAttachmentCont: action.payload || 0,
+			};
+		case HIGHLIGHT_GOAL_REVIEW_CYCLE_ID:
+			return {
+				...state,
+				goalReviewCycleIdHighlight: action.payload,
+			};
+		case REFRESH_GOAL_REVIEW_LIST:
+			return {
+				...state,
+				refreshGoalReviewReviewListing: action.payload,
 			};
 		default:
 			return state;
