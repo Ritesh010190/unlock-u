@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
 	Box,
 	FormControl,
@@ -40,6 +40,8 @@ import { FormSelectPopper } from '../../PerformanceReview/AssessmentFormsSetting
 import { AssignReviewUsers } from '../AssignUsers';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { useSnackbar } from 'notistack';
+import { checkUnSavePopUpVisible } from '../../../../../config/utils';
+
 export const CreateGoalReview: React.FC<any> = (props: any) => {
 	const { goalReviewOpen, setGoalReviewOpen, setTabSelected } = props;
 	const { t } = useTranslation();
@@ -80,6 +82,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 	});
 	const [isGoalCycleFormEdited, setIsGoalCycleFormEdited] = useState<boolean>(false);
 	const [selectedUsersOptions, setSelectedUsersOptions] = useState<any>([]);
+	const ref = useRef<any>(null);
 
 	const [goalCycleAssignedUserError, setGoalCycleAssignedUserError] = useState<any>(staticErrorObj);
 	const [reviewWorkflowGroupList, setReviewWorkflowGroupList] = useState<any>([]);
@@ -88,6 +91,20 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 	const [selectedDurationEndDateRange, setSelectedDurationEndDateRange] = useState<any>(null);
 	const [downloadErrorUsers, setDownloadErrorUsers] = useState([]);
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
+	const [goalReviewModalProps, setGoalReviewModalProps] = useState<any>({
+		open: false,
+		event: null,
+		message: '',
+		details: '',
+		type: '',
+	});
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isGoalCycleFormEdited]);
 	useEffect(() => {
 		getGoalCycleList({
 			finder: goalCycleSearchTextArray,
@@ -166,10 +183,10 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			error = false;
 		}
 		if (!goalCycleData.assignedUsers || goalCycleData.assignedUsers.length === 0) {
-			goalFormErrorCpy.assignedUsers = 'Please Enter assignedUsers';
+			goalFormErrorCpy.assignedUsers = t('goalCycleAssignUserErrorMsg');
 			setGoalCycleAssignedUserError({
 				error: '',
-				helperText: 'Please Enter assignedUsers',
+				helperText: t('goalCycleAssignUserErrorMsg'),
 				type: 'assignedUser',
 			});
 			error = false;
@@ -190,7 +207,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				assignedUsers: goalCycleData.assignedUsers,
 				scoreCalculatedOn: goalCycleData.scoreCalculatedOn,
 				performanceGoalCycleId: goalCycleData.performanceGoalCycleId,
-				status: 0,
+				status: 2,
 			};
 			const response: any = await dispatch(savePerformanceGoalReviewCycle(requestPayload));
 			if (response && response.data && response.data.status === 200) {
@@ -252,7 +269,28 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			console.error(e);
 		}
 	};
+	const handleClickOutside = (event: any) => {
+		const datePickerPopup = document.getElementsByClassName('DateRangePicker');
 
+		const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			checkUnSavePopUpVisible(event) &&
+			isGoalCycleFormEdited &&
+			!datePickerPopup.length
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0) {
+				event.preventDefault();
+				event.stopPropagation();
+				setGoalReviewModalProps({ open: true, event: event, message: t('taskUnsavedChanges'), details: '', type: '' });
+			}
+		} else {
+			//
+		}
+	
+	};
 	const handleGoalCycleValueChange = (name: any, value: any, extraData: any = {}) => {
 		if (value) {
 			setGoalFormError({
@@ -533,7 +571,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='settings-card-row goal-cycle-select-dropdown'>
+				<Box className='settings-card-row goal-cycle-select-field'>
 					<Box
 						className={`settings-card-col helperText-bottom ${
 							goalFormError?.performanceGoalCycleId && goalFormError?.performanceGoalCycleId !== ''

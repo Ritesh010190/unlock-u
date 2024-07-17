@@ -60,7 +60,8 @@ import {
 	WORKFLOW_REVERSAL_DOWNLOAD,
 	GET_GOAL_REVIEW_LIST,
 	GET_GOALS_REVIEW_WORKFLOW_LIST,
-	GET_REVIEW_USER_LIST
+	GET_REVIEW_USER_LIST,
+	GOALS_REVIEW_CYCLE_DELETE,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -144,5 +145,5 @@ export const savePerformanceWorkflowCurrentStageAPI = (data) =>
 	getRequest(`${SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE}?${data}`, data);
 export const searchOngoingApi = (data) => getRequest(`${SEARCH_ONGOING_EMPLOYEE}?${data}`, data);
 export const getGoalConversationAlert = (data) => getRequest(`${GOAL_CONVERSATION_ALERT}`, data);
-export const savePerformanceGoalReviewCycleAPI = (data) =>
-	postRequest(`${POST_GOALS_REVIEW}`, data);
+export const savePerformanceGoalReviewCycleAPI = (data) => postRequest(`${POST_GOALS_REVIEW}`, data);
+export const deleteGoalReviewCycleAPI = (data) => deleteRequest(`${GOALS_REVIEW_CYCLE_DELETE}?${data}`, data);
