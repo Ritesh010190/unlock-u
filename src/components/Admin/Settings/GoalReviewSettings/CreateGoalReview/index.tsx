@@ -18,7 +18,7 @@ import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../config/enums';
 import { ReviewWorkflowGroup } from './ReviewWorkflowGroup';
 import { NumberFormatComponent } from '../../../../Common/NumberFormat';
-import { GoalWorkflowIcon } from '../../../../../config/svg/MyGoalSvg';
+import { GoalCycleIcon, GoalWorkflowIcon } from '../../../../../config/svg/MyGoalSvg';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { CancelIcon } from '../../../../../config/svg/Action';
@@ -146,27 +146,23 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		let goalFormErrorCpy: any = { ...goalFormError };
 		let error: boolean = true;
 		if (!goalCycleData.name) {
-			goalFormErrorCpy.name = 'Please Enter Name';
+			goalFormErrorCpy.name = t('goalCycleNameErrorMsg');
 			error = false;
 		}
-		if (!goalCycleData.startDate) {
-			goalFormErrorCpy.startDate = 'Please Enter startDate';
-			error = false;
-		}
-		if (!goalCycleData.endDate) {
-			goalFormErrorCpy.endDate = 'Please Enter endDate';
+		if (!goalCycleData.startDate || !goalCycleData.endDate) {
+			goalFormErrorCpy.startDate = t('reviewDuartionErrorMssg');
 			error = false;
 		}
 		if (!goalCycleData.performanceGoalReviewWorkFlowId) {
-			goalFormErrorCpy.performanceGoalReviewWorkFlowId = 'Please Enter performanceGoalReviewWorkFlowId';
+			goalFormErrorCpy.performanceGoalReviewWorkFlowId = t('reviewWorkflowGroupErrorMssg');
 			error = false;
 		}
 		if (!goalCycleData.scoreCalculatedOn) {
-			goalFormErrorCpy.scoreCalculatedOn = 'Please Enter scoreCalculatedOn';
+			goalFormErrorCpy.scoreCalculatedOn = t('reviewScoreErrorMssg');
 			error = false;
 		}
 		if (!goalCycleData.performanceGoalCycleId) {
-			goalFormErrorCpy.performanceGoalCycleId = 'Please Enter performanceGoalCycleId';
+			goalFormErrorCpy.performanceGoalCycleId = t('goalCycleErrorMssg');
 			error = false;
 		}
 		if (!goalCycleData.assignedUsers || goalCycleData.assignedUsers.length === 0) {
@@ -331,7 +327,14 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='settings-card-row settings-card-row-3'>
 					<Box className='settings-card-col'>
-						<Box className='setting-duration-field helperText-bottom'>
+						<Box
+							className={`setting-duration-field helperText-bottom ${
+								(goalFormError?.startDate && goalFormError?.startDate !== '') ||
+								(goalFormError?.endDate && goalFormError?.endDate !== '')
+									? 'custom-error-field'
+									: ''
+							}`}
+						>
 							<FormLabel id='add-duration-start' component='legend' className='form-label-required'>
 								<CalendarIcon />
 								{t('reviewDurationLevel')}
@@ -368,7 +371,8 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									calendarTitle={t('singleDateStartDateTitle')}
 									placeholderText={t('selectStartDateLabel')}
 								/>
-								{goalFormError?.startDate && goalFormError?.startDate !== '' ? (
+								{(goalFormError?.startDate && goalFormError?.startDate !== '') ||
+								(goalFormError?.endDate && goalFormError?.endDate !== '') ? (
 									<Typography className='error-field'>
 										<ErrorIcon /> {goalFormError?.startDate}
 									</Typography>
@@ -407,42 +411,57 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									placeholderText={t('selectEndDateLabel')}
 									//isDatePickerDisable={false}
 								/>
-								{goalFormError?.endDate && goalFormError?.endDate !== '' ? (
+								{/* {goalFormError?.endDate && goalFormError?.endDate !== '' ? (
 									<Typography className='error-field'>
 										<ErrorIcon /> {goalFormError?.endDate}
 									</Typography>
 								) : (
 									<></>
-								)}
+								)} */}
 							</Box>
 						</Box>
 					</Box>
 					<Box className='settings-card-col'>
-						<FormLabel component='legend'>
-							<GoalWorkflowIcon />
-							{t('reviewWorkflowGroupLevel')}
-						</FormLabel>
-						<ReviewWorkflowGroup
-							{...props}
-							reviewWorkflowGroupList={reviewWorkflowGroupList}
-							setReviewWorkflowGroupList={setReviewWorkflowGroupList}
-							handleChange={(value: any) => {
-								handleGoalCycleValueChange('performanceGoalReviewWorkFlowId', value.performanceGoalReviewWorkFlowId);
-							}}
-						/>
-						{goalFormError?.performanceGoalReviewWorkFlowId && goalFormError?.performanceGoalReviewWorkFlowId !== '' ? (
-							<Typography className='error-field'>
-								<ErrorIcon /> {goalFormError?.performanceGoalReviewWorkFlowId}
-							</Typography>
-						) : (
-							<></>
-						)}
+						<Box
+							className={`review-workflow-group-field helperText-bottom ${
+								goalFormError?.performanceGoalReviewWorkFlowId && goalFormError?.performanceGoalReviewWorkFlowId !== ''
+									? 'custom-error-field'
+									: ''
+							}`}
+						>
+							<FormLabel component='legend'>
+								<GoalWorkflowIcon />
+								{t('reviewWorkflowGroupLevel')}
+								<i style={{ color: 'red' }}>*</i>
+							</FormLabel>
+							<ReviewWorkflowGroup
+								{...props}
+								reviewWorkflowGroupList={reviewWorkflowGroupList}
+								setReviewWorkflowGroupList={setReviewWorkflowGroupList}
+								handleChange={(value: any) => {
+									handleGoalCycleValueChange('performanceGoalReviewWorkFlowId', value.performanceGoalReviewWorkFlowId);
+								}}
+							/>
+							{goalFormError?.performanceGoalReviewWorkFlowId &&
+							goalFormError?.performanceGoalReviewWorkFlowId !== '' ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {goalFormError?.performanceGoalReviewWorkFlowId}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
 					</Box>
 					<Box className='settings-card-col'>
-						<Box className='review-score-radio'>
+						<Box
+							className={`review-score-radio helperText-bottom ${
+								goalFormError?.scoreCalculatedOn && goalFormError?.scoreCalculatedOn !== '' ? 'custom-error-field' : ''
+							}`}
+						>
 							<FormLabel id='review-score-radio-label'>
 								<DummyIcon />
 								{t('scoreToBeCalculatedOutOf')}
+								<i style={{ color: 'red' }}>*</i>
 							</FormLabel>
 							<Box className='review-score-group-box'>
 								<RadioGroup
@@ -515,7 +534,18 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='settings-card-row goal-cycle-select-dropdown'>
-					<Box className='settings-card-col'>
+					<Box
+						className={`settings-card-col helperText-bottom ${
+							goalFormError?.performanceGoalCycleId && goalFormError?.performanceGoalCycleId !== ''
+								? 'custom-error-field'
+								: ''
+						}`}
+					>
+						<FormLabel id='goal-setting-cycle-level'>
+							<GoalCycleIcon />
+							{t('goalSettingCycleLevel')}
+							<i style={{ color: 'red' }}>*</i>
+						</FormLabel>
 						<MultiSelectGoalReviewPopper
 							{...props}
 							formObjectData={formObjectData}
