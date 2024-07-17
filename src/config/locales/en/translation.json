@@ -2225,5 +2225,9 @@
 	"reviewScoreErrorMssg":"Please select/enter score",
 	"goalCycleErrorMssg":"Please select goal cycle",
 	"goalSettingCycleLevel":"Goal setting cycle for which review cycle is being created",
-	"usersInThisCycleLevel":"Users in this cycle"
+	"usersInThisCycleLevel":"Users in this cycle",
+	"deleteDraftGoalReviewText":"Are you sure you want to delete this goal review cycle?",
+	"deleteSubmittedGoalReviewText":"You will not be able to retrieve the data added in this cycle",
+	"deleteOngoingGoalReviewText":"This is an Ongoing Goal review cycle. Deleting will remove all assessments done or not done by employee, managers etc. Also, you will not be able to retrieve the data added in this cycle.",
+	"deleteCompletedGoalReviewText":"You will not be able to retrieve the data added in this cycle. However, goals assessed for the employees will continue to show at the user side."
 }

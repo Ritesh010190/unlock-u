@@ -112,12 +112,13 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 				setModalProps({
 					open: true,
 					message:
-						record.status === EnumPerformanceGoalCycleStatus.Draft ||
-						record.status === EnumPerformanceGoalCycleStatus.Submitted
-							? t('deleteDraftGoalCycleText')
+						record.status === EnumPerformanceGoalCycleStatus.Draft
+							? t('deleteDraftGoalReviewText')
+							: record.status === EnumPerformanceGoalCycleStatus.Submitted
+							? t('deleteSubmittedGoalReviewText')
 							: record.status === EnumPerformanceGoalCycleStatus.Published
-							? t('deleteOngoingGoalCycleText')
-							: t('deleteCompleteGoalCycleText'),
+							? t('deleteOngoingGoalReviewText')
+							: t('deleteCompletedGoalReviewText'),
 					details: record,
 				});
 			}
