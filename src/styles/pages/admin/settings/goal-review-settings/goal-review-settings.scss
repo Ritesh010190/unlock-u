@@ -111,6 +111,18 @@
 								min-width: 274px;
 							}
 						}
+						&.custom-error-field {
+							.MuiFormControlLabel-label {
+								border: 1.4px solid $color-text-info;
+							}
+							.other-score {
+								.MuiFormControl-root {
+									.MuiInputBase-root {
+										border: 1.4px solid $color-text-info;
+									}
+								}
+							}
+						}
 					}
 					.okr-team-dropdown {
 						&.review-workflow-dropdown {
@@ -121,12 +133,27 @@
 							}
 						}
 					}
+					.error-field {
+						z-index: 1;
+					}
+					.review-workflow-group-field {
+						&.custom-error-field {
+							.dropdown-button {
+								border: 1.4px solid $color-text-info;
+							}
+						}
+					}
 				}
 			}
 			&.goal-cycle-select-dropdown {
 				width: calc(66.666% - 10px);
 				.settings-card-col {
 					width: 100%;
+					svg {
+						width: 14px;
+						height: 14px;
+						margin-right: 5px;
+					}
 				}
 			}
 		}

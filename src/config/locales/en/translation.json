@@ -2219,5 +2219,10 @@
 	"noGoalReviewYet":"No goal review created yet",
 	"clickPlusIconToGoalReview":"Click on the + icon to initiate goal review for user/s",
 	"byGoalsRoles":"By Goal Roles",
-	"selectGoalCycleLevel":"-- Select Goal Cycle --"
+	"selectGoalCycleLevel":"-- Select Goal Cycle --",
+	"reviewDuartionErrorMssg":"Please select review duration",
+	"reviewWorkflowGroupErrorMssg":"Please select review workflow group",
+	"reviewScoreErrorMssg":"Please select/enter score",
+	"goalCycleErrorMssg":"Please select goal cycle",
+	"goalSettingCycleLevel":"Goal setting cycle for which review cycle is being created"
 }
