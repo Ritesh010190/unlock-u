@@ -553,6 +553,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 						setCurrentUsersAddedCount={setCurrentUsersAddedCount}
 						currentUsersRemovedCount={currentUsersRemovedCount}
 						setCurrentUsersRemovedCount={setCurrentUsersRemovedCount}
+						tooltipText={'gfkhd ifgu hsd'}
 					/>
 				</Box>
 			</Box>

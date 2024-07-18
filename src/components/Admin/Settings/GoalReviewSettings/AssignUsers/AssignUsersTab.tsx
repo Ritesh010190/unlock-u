@@ -121,7 +121,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 			<Box className='so-setting-switch switch-button'>
 				<FormControlLabel
 					control={<Switch name='isAllEmployees' checked={toggle === true ? true : false} />}
-					label={`${t('assignAllEmployees')} (${totalUserCount})`}
+					label={`${t('assignAllEmployees')}`}
 					labelPlacement='end'
 					className='toggle-label'
 					checked={goalCycleData.allUsersChecked === true ? true : false}
@@ -130,10 +130,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 						handleIsAllEmployees(e, e.target.checked);
 					}}
 				/>
-				<HeaderTooltip
-					infoTooltipClass='all-users-info-tooltip'
-					tooltipText={t('assignAllEmployeesInfoText', { totalEmployeesCount: totalUserCount })}
-				/>
+				
 			</Box>
 		</>
 	);
