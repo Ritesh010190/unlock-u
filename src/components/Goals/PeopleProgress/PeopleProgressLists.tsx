@@ -8,6 +8,7 @@ import {
 	Tab,
 	Tabs,
 	TextField,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import React, { useState } from 'react';
@@ -158,12 +159,27 @@ export const PeopleProgressLists = (props: any) => {
 								>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>
-											{t('nameLabel')} <SortingIcon />
+											{t('teamNameLabel')} <SortingIcon />
 										</span>
 									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='users-progress-col2'>
+								<Typography
+									onClick={(e) => sortList(e, 'parentTeamName', sorting.order === 'asc' ? 'desc' : 'asc')}
+									className={`sort-title ${
+										sorting.sortingText === 'parentTeamName' && sorting.order === 'asc' ? 'desc' : ''
+									}`}
+									variant='body2'
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>
+											{t('parentTeamNameLabel')} <SortingIcon />
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='users-progress-col3'>
 								<Typography
 									onClick={(e) => sortList(e, 'employeeCount', sorting.order === 'asc' ? 'desc' : 'asc')}
 									className={`sort-title ${
@@ -179,7 +195,7 @@ export const PeopleProgressLists = (props: any) => {
 									</span>
 								</Typography>
 							</ListItem>
-							<ListItem className='users-progress-col3'>
+							<ListItem className='users-progress-col4'>
 								<Typography
 									onClick={(e) => sortList(e, 'score', sorting.order === 'asc' ? 'desc' : 'asc')}
 									className={`sort-title ${sorting.sortingText === 'score' && sorting.order === 'asc' ? 'desc' : ''}`}
@@ -217,12 +233,23 @@ export const PeopleProgressLists = (props: any) => {
 												}
 												label=''
 											/>
-											<Typography>{item.teamName}</Typography>
+											<Tooltip arrow title={item.teamName}>
+												<Typography>{item.teamName}</Typography>
+											</Tooltip>
 										</ListItem>
 										<ListItem className='users-progress-col2'>
-											<Typography variant='body1'>{item.employeeCount}</Typography>
+											{item.parentTeamName ? (
+												<Tooltip arrow title={item.parentTeamName}>
+													<Typography>{item.parentTeamName}</Typography>
+												</Tooltip>
+											) : (
+												<Typography>--</Typography>
+											)}
 										</ListItem>
 										<ListItem className='users-progress-col3'>
+											<Typography variant='body1'>{item.employeeCount}</Typography>
+										</ListItem>
+										<ListItem className='users-progress-col4'>
 											<Typography variant='subtitle1'>
 												{item.score}
 												<sup>%</sup>
