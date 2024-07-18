@@ -41,6 +41,7 @@ import { AssignReviewUsers } from '../AssignUsers';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { useSnackbar } from 'notistack';
 import { checkUnSavePopUpVisible } from '../../../../../config/utils';
+import AlertDialog from '../../../../Common/Dialog';
 
 export const CreateGoalReview: React.FC<any> = (props: any) => {
 	const { goalReviewOpen, setGoalReviewOpen, setTabSelected } = props;
@@ -152,6 +153,14 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const saveGoalCycleAsDraft = (e: any) => {
+		let goalFormErrorCpy: any = { ...goalFormError };
+		if (!goalCycleData.name) {
+			goalFormErrorCpy.name = t('goalCycleNameErrorMsg');
+			setGoalFormError(goalFormErrorCpy);
+			return false;
+		} else {
+			saveGoalCycleAsSubmit(e, 1);
+		}
 		//submitGoalCycleCreateRequest(1);
 		if (isGoalCycleFormEdited) {
 			console.log('unsaved item alert');
@@ -159,28 +168,66 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			setGoalReviewOpen({ open: false, data: {} });
 		}
 	};
+
+	const scrollTo = (elementId: string) => {
+		setTimeout(function () {
+			const element = document.getElementById(elementId);
+			let topPos = element?.offsetTop;
+			topPos = topPos ? topPos - 0 : 0;
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+		}, 100);
+	};
 	const validateForm = () => {
 		let goalFormErrorCpy: any = { ...goalFormError };
 		let error: boolean = true;
+		let scrollToId = '';
 		if (!goalCycleData.name) {
 			goalFormErrorCpy.name = t('goalCycleNameErrorMsg');
 			error = false;
+			scrollToId = 'name-field';
 		}
 		if (!goalCycleData.startDate || !goalCycleData.endDate) {
 			goalFormErrorCpy.startDate = t('reviewDuartionErrorMssg');
 			error = false;
+			if (!scrollToId) {
+				scrollToId = 'duration-field';
+			}
+		} else {
+			let todaysDate = formatFeedbackDate(new Date());
+			let startDate = formatFeedbackDate(new Date(goalCycleData.startDate?._d));
+			let endDate = formatFeedbackDate(new Date(goalCycleData.endDate?._d));
+			if (startDate > endDate) {
+				goalFormErrorCpy.startDate = 'End date should be greater than start date';
+				error = false;
+				if (!scrollToId) {
+					scrollToId = 'duration-field';
+				}
+				//setModalProps({ open: true, type: 2, event: null, message: t('pastFeedbackDate') });
+				//return false;
+			}
 		}
 		if (!goalCycleData.performanceGoalReviewWorkFlowId) {
 			goalFormErrorCpy.performanceGoalReviewWorkFlowId = t('reviewWorkflowGroupErrorMssg');
 			error = false;
+			if (!scrollToId) {
+				scrollToId = 'review-field';
+			}
 		}
 		if (!goalCycleData.scoreCalculatedOn) {
 			goalFormErrorCpy.scoreCalculatedOn = t('reviewScoreErrorMssg');
 			error = false;
+			if (!scrollToId) {
+				scrollToId = 'score-field';
+			}
 		}
 		if (!goalCycleData.performanceGoalCycleId) {
-			goalFormErrorCpy.performanceGoalCycleId = t('goalCycleErrorMssg');
+			goalFormErrorCpy.goalForm = t('goalCycleErrorMssg');
 			error = false;
+			if (!scrollToId) {
+				scrollToId = 'cycle-field';
+			}
 		}
 		if (!goalCycleData.assignedUsers || goalCycleData.assignedUsers.length === 0) {
 			goalFormErrorCpy.assignedUsers = t('goalCycleAssignUserErrorMsg');
@@ -190,13 +237,19 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				type: 'assignedUser',
 			});
 			error = false;
+			if (!scrollToId) {
+				scrollToId = 'user-field';
+			}
+		}
+		if (scrollToId) {
+			scrollTo(scrollToId);
 		}
 		setGoalFormError(goalFormErrorCpy);
 		return error;
 	};
-	const saveGoalCycleAsSubmit = async (e: any) => {
+	const saveGoalCycleAsSubmit = async (e: any, status: number) => {
 		//submitGoalCycleCreateRequest(2);
-		if (validateForm()) {
+		if (status === 1 || validateForm()) {
 			const reviewStartDate = goalCycleData.startDate?._d || goalCycleData.startDate;
 			const reviewEndDate = goalCycleData.endDate?._d || goalCycleData.endDate;
 			let requestPayload: any = {
@@ -207,7 +260,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				assignedUsers: goalCycleData.assignedUsers,
 				scoreCalculatedOn: goalCycleData.scoreCalculatedOn,
 				performanceGoalCycleId: goalCycleData.performanceGoalCycleId,
-				status: 2,
+				status: status,
 			};
 			const response: any = await dispatch(savePerformanceGoalReviewCycle(requestPayload));
 			if (response && response.data && response.data.status === 200) {
@@ -245,6 +298,21 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			console.log('invalid form');
 		}
 	};
+	const handleCloseGoalCycleModal = async (e: any, type: any) => {
+		e.preventDefault();
+
+		if (type === 1) {
+			await setIsGoalCycleFormEdited(false);
+			const { target } = goalReviewModalProps?.event || {};
+			if (target) {
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
+			}
+		}
+
+		setGoalReviewModalProps({ open: false, event: null, message: '', details: '', type: '' });
+	};
 	const getGoalCycleList = async (requestPayload: any) => {
 		try {
 			const response: any = await dispatch(goalCycleList(requestPayload));
@@ -273,6 +341,13 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		const datePickerPopup = document.getElementsByClassName('DateRangePicker');
 
 		const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+		console.log(
+			ref.current,
+			!ref.current?.contains(event.target),
+			checkUnSavePopUpVisible(event),
+			isGoalCycleFormEdited,
+			!datePickerPopup.length
+		);
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
@@ -289,12 +364,16 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		} else {
 			//
 		}
-	
 	};
 	const handleGoalCycleValueChange = (name: any, value: any, extraData: any = {}) => {
 		if (value) {
+			let errorsList: any = {};
+			if (name === 'scoreCalculatedUponText' || name === 'scoreCalculatedUponRadio') {
+				errorsList.scoreCalculatedOn = '';
+			}
 			setGoalFormError({
 				...goalFormError,
+				...errorsList,
 				[name]: '',
 			});
 			setIsGoalCycleFormEdited(true);
@@ -307,371 +386,391 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='create-goal-review-area'>
-			<Box className='admin-tabpanel-inner'>
-				<Box className='admin-tabpanel-head'>
-					<Box className='back-to-main' onClick={handleBackButtonOnClick}>
-						<Typography variant='body2'>
-							<Link id='back-btn'>
-								<BackArrow /> {t('back')}
-							</Link>
-						</Typography>
-					</Box>
-					<Typography variant='h2'>{t('goalReviewCycleLevel')}</Typography>
-				</Box>
-			</Box>
-			<Box className='full-rectangular-card create-review-form-card'>
-				<Box className='settings-card-row settings-card-row-3'>
-					<Box className='settings-card-col'>
-						<Box className='review-form-name-field'>
-							<TextField
-								id='name'
-								fullWidth
-								className='helperText-bottom'
-								placeholder={t('goalCycleNamePlaceholder')}
-								value={goalCycleData?.name || ''}
-								label={
-									<>
-										<NameRenameIcon /> {t('cycleNameLevel')}
-										<i style={{ color: 'red' }}>*</i>
-									</>
-								}
-								name={t('cycleNameLevel')}
-								onChange={(e: any) => handleGoalCycleValueChange('name', e.target.value)}
-								inputProps={{ maxLength: 50 }}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									'aria-label': t('cycleNameLevel'),
-									disableUnderline: true,
-									//disabled: goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed,
-								}}
-								error={goalFormError?.name && goalFormError?.name !== '' ? true : false}
-								helperText={
-									goalFormError?.name &&
-									goalFormError?.name !== '' && (
-										<>
-											<ErrorIcon />
-											{goalFormError?.name}
-										</>
-									)
-								}
-							/>
-							<Typography variant='h6' className='input-label-pad'>
-								{`50 ${t('charactersRemaining')}`}
+			<div ref={ref}>
+				{' '}
+				<Box className='admin-tabpanel-inner'>
+					<Box className='admin-tabpanel-head'>
+						<Box className='back-to-main' onClick={handleBackButtonOnClick}>
+							<Typography variant='body2'>
+								<Link id='back-btn'>
+									<BackArrow /> {t('back')}
+								</Link>
 							</Typography>
 						</Box>
+						<Typography variant='h2'>{t('goalReviewCycleLevel')}</Typography>
 					</Box>
 				</Box>
-				<Box className='settings-card-row settings-card-row-3'>
-					<Box className='settings-card-col'>
-						<Box
-							className={`setting-duration-field helperText-bottom ${
-								(goalFormError?.startDate && goalFormError?.startDate !== '') ||
-								(goalFormError?.endDate && goalFormError?.endDate !== '')
-									? 'custom-error-field'
-									: ''
-							}`}
-						>
-							<FormLabel id='add-duration-start' component='legend' className='form-label-required'>
-								<CalendarIcon />
-								{t('reviewDurationLevel')}
-								<i style={{ color: 'red' }}>*</i>
-							</FormLabel>
-							<Box className='calendar-start-end-fields'>
-								<ReactDateRangePicker
-									type={'ContributorList'}
-									name='startDate'
-									selectedCycleDetails={{}}
-									startDateValue={null}
-									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-									handleDateSelection={(range: any, start: any, end: any) => {
-										if (range) {
-											setIsGoalCycleFormEdited(true);
-											setSelectedDurationStartDateRange(range);
-											handleGoalCycleValueChange('startDate', range);
-										}
+				<Box className='full-rectangular-card create-review-form-card'>
+					<Box className='settings-card-row settings-card-row-3'>
+						<Box className='settings-card-col'>
+							<Box className='review-form-name-field' id='name-field'>
+								<TextField
+									id='name'
+									fullWidth
+									className='helperText-bottom'
+									placeholder={t('goalCycleNamePlaceholder')}
+									value={goalCycleData?.name || ''}
+									label={
+										<>
+											<NameRenameIcon /> {t('cycleNameLevel')}
+											<i style={{ color: 'red' }}>*</i>
+										</>
+									}
+									name={t('cycleNameLevel')}
+									onChange={(e: any) => handleGoalCycleValueChange('name', e.target.value)}
+									inputProps={{ maxLength: 50 }}
+									InputLabelProps={{
+										shrink: true,
 									}}
-									isDateRangeTextFieldVisible={true}
-									isOnlyDueDateVisible={false}
-									allCycleDetails={[]}
-									isCycleVisible={false}
-									isEndOfMonthVisible={false}
-									numberOfCalendars={Enums.ONE}
-									selectionType={'single'}
-									selectedDateRange={selectedDurationStartDateRange || null}
-									setSelectedDateRange={(range: any) => {
-										if (range) {
-											setSelectedDurationStartDateRange(range);
-										}
+									InputProps={{
+										'aria-label': t('cycleNameLevel'),
+										disableUnderline: true,
+										//disabled: goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed,
 									}}
-									calendarTitle={t('singleDateStartDateTitle')}
-									placeholderText={t('selectStartDateLabel')}
+									error={goalFormError?.name && goalFormError?.name !== '' ? true : false}
+									helperText={
+										goalFormError?.name &&
+										goalFormError?.name !== '' && (
+											<>
+												<ErrorIcon />
+												{goalFormError?.name}
+											</>
+										)
+									}
 								/>
-								{(goalFormError?.startDate && goalFormError?.startDate !== '') ||
-								(goalFormError?.endDate && goalFormError?.endDate !== '') ? (
-									<Typography className='error-field'>
-										<ErrorIcon /> {goalFormError?.startDate}
-									</Typography>
-								) : (
-									<></>
-								)}
+								<Typography variant='h6' className='input-label-pad'>
+									{`50 ${t('charactersRemaining')}`}
+								</Typography>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='settings-card-row settings-card-row-3'>
+						<Box className='settings-card-col' id='duration-field'>
+							<Box
+								className={`setting-duration-field helperText-bottom ${
+									(goalFormError?.startDate && goalFormError?.startDate !== '') ||
+									(goalFormError?.endDate && goalFormError?.endDate !== '')
+										? 'custom-error-field'
+										: ''
+								}`}
+							>
+								<FormLabel id='add-duration-start' component='legend' className='form-label-required'>
+									<CalendarIcon />
+									{t('reviewDurationLevel')}
+									<i style={{ color: 'red' }}>*</i>
+								</FormLabel>
+								<Box className='calendar-start-end-fields'>
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										name='startDate'
+										selectedCycleDetails={{}}
+										startDateValue={null}
+										minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+										handleDateSelection={(range: any, start: any, end: any) => {
+											if (range) {
+												setIsGoalCycleFormEdited(true);
+												setSelectedDurationStartDateRange(range);
+												handleGoalCycleValueChange('startDate', range);
+											}
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={selectedDurationStartDateRange || null}
+										setSelectedDateRange={(range: any) => {
+											if (range) {
+												setSelectedDurationStartDateRange(range);
+											}
+										}}
+										calendarTitle={t('singleDateStartDateTitle')}
+										placeholderText={t('selectStartDateLabel')}
+									/>
+									{(goalFormError?.startDate && goalFormError?.startDate !== '') ||
+									(goalFormError?.endDate && goalFormError?.endDate !== '') ? (
+										<Typography className='error-field'>
+											<ErrorIcon /> {goalFormError?.startDate}
+										</Typography>
+									) : (
+										<></>
+									)}
 
-								<ReactDateRangePicker
-									type={'ContributorList'}
-									name='endDate'
-									selectedCycleDetails={{}}
-									startDateValue={null}
-									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-									handleDateSelection={(range: any, start: any, end: any) => {
-										if (range) {
-											setIsGoalCycleFormEdited(true);
-											setSelectedDurationEndDateRange(range);
-											handleGoalCycleValueChange('endDate', range);
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										name='endDate'
+										selectedCycleDetails={{}}
+										startDateValue={null}
+										minimumDate={
+											selectedDurationStartDateRange?._d ? new Date(selectedDurationStartDateRange?._d) : new Date()
 										}
-									}}
-									isDateRangeTextFieldVisible={true}
-									isOnlyDueDateVisible={false}
-									allCycleDetails={[]}
-									isCycleVisible={false}
-									isEndOfMonthVisible={false}
-									numberOfCalendars={Enums.ONE}
-									selectionType={'single'}
-									selectedDateRange={selectedDurationEndDateRange || null}
-									setSelectedDateRange={(range: any) => {
-										if (range) {
-											selectedDurationEndDateRange(range);
-										}
-									}}
-									calendarTitle={t('singleDateTitle')}
-									placeholderText={t('selectEndDateLabel')}
-									//isDatePickerDisable={false}
-								/>
-								{/* {goalFormError?.endDate && goalFormError?.endDate !== '' ? (
+										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+										handleDateSelection={(range: any, start: any, end: any) => {
+											if (range) {
+												setIsGoalCycleFormEdited(true);
+												setSelectedDurationEndDateRange(range);
+												handleGoalCycleValueChange('endDate', range);
+											}
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={selectedDurationEndDateRange || null}
+										setSelectedDateRange={(range: any) => {
+											if (range) {
+												selectedDurationEndDateRange(range);
+											}
+										}}
+										calendarTitle={t('singleDateTitle')}
+										placeholderText={t('selectEndDateLabel')}
+										//isDatePickerDisable={false}
+									/>
+									{/* {goalFormError?.endDate && goalFormError?.endDate !== '' ? (
 									<Typography className='error-field'>
 										<ErrorIcon /> {goalFormError?.endDate}
 									</Typography>
 								) : (
 									<></>
 								)} */}
+								</Box>
 							</Box>
 						</Box>
-					</Box>
-					<Box className='settings-card-col'>
-						<Box
-							className={`review-workflow-group-field helperText-bottom ${
-								goalFormError?.performanceGoalReviewWorkFlowId && goalFormError?.performanceGoalReviewWorkFlowId !== ''
-									? 'custom-error-field'
-									: ''
-							}`}
-						>
-							<FormLabel component='legend'>
-								<GoalWorkflowIcon />
-								{t('reviewWorkflowGroupLevel')}
-								<i style={{ color: 'red' }}>*</i>
-							</FormLabel>
-							<ReviewWorkflowGroup
-								{...props}
-								reviewWorkflowGroupList={reviewWorkflowGroupList}
-								setReviewWorkflowGroupList={setReviewWorkflowGroupList}
-								handleChange={(value: any) => {
-									handleGoalCycleValueChange('performanceGoalReviewWorkFlowId', value.performanceGoalReviewWorkFlowId);
-								}}
-							/>
-							{goalFormError?.performanceGoalReviewWorkFlowId &&
-							goalFormError?.performanceGoalReviewWorkFlowId !== '' ? (
-								<Typography className='error-field'>
-									<ErrorIcon /> {goalFormError?.performanceGoalReviewWorkFlowId}
-								</Typography>
-							) : (
-								<></>
-							)}
-						</Box>
-					</Box>
-					<Box className='settings-card-col'>
-						<Box
-							className={`review-score-radio helperText-bottom ${
-								goalFormError?.scoreCalculatedOn && goalFormError?.scoreCalculatedOn !== '' ? 'custom-error-field' : ''
-							}`}
-						>
-							<FormLabel id='review-score-radio-label'>
-								<DummyIcon />
-								{t('scoreToBeCalculatedOutOf')}
-								<i style={{ color: 'red' }}>*</i>
-							</FormLabel>
-							<Box className='review-score-group-box'>
-								<RadioGroup
-									aria-labelledby='review-score-buttons-label'
-									name='review-score-group'
-									onChange={(e: any, value: any) => {
-										handleGoalCycleValueChange('scoreCalculatedUponRadio', parseInt(value), {
-											scoreCalculatedUponText: '',
-											scoreCalculatedOn: parseInt(value),
-										});
+						<Box className='settings-card-col'>
+							<Box
+								className={`review-workflow-group-field helperText-bottom ${
+									goalFormError?.performanceGoalReviewWorkFlowId &&
+									goalFormError?.performanceGoalReviewWorkFlowId !== ''
+										? 'custom-error-field'
+										: ''
+								}`} id='review-field'
+							>
+								<FormLabel component='legend'>
+									<GoalWorkflowIcon />
+									{t('reviewWorkflowGroupLevel')}
+									<i style={{ color: 'red' }}>*</i>
+								</FormLabel>
+								<ReviewWorkflowGroup
+									{...props}
+									reviewWorkflowGroupList={reviewWorkflowGroupList}
+									setReviewWorkflowGroupList={setReviewWorkflowGroupList}
+									handleChange={(value: any) => {
+										handleGoalCycleValueChange(
+											'performanceGoalReviewWorkFlowId',
+											value.performanceGoalReviewWorkFlowId
+										);
 									}}
-								>
-									<FormControlLabel
-										value={4}
-										control={<Radio />}
-										label='4'
-										checked={goalCycleData.scoreCalculatedUponRadio === 4}
-									/>
-									<FormControlLabel
-										value={5}
-										control={<Radio />}
-										label='5'
-										checked={goalCycleData.scoreCalculatedUponRadio === 5}
-									/>
-									<FormControlLabel
-										value={10}
-										control={<Radio />}
-										label='10'
-										checked={goalCycleData.scoreCalculatedUponRadio === 10}
-									/>
-									<FormControlLabel
-										value={100}
-										control={<Radio />}
-										label='100'
-										checked={goalCycleData.scoreCalculatedUponRadio === 100}
-									/>
-								</RadioGroup>
-								<Box className='other-score'>
-									<TextField
-										id='other'
-										value={goalCycleData?.scoreCalculatedUponText}
-										fullWidth
-										placeholder={t('other')}
-										name={'scoreToBeCalculatedOutOf'}
-										onChange={(e: any) => {
-											handleGoalCycleValueChange('scoreCalculatedUponText', e.target.value, {
-												scoreCalculatedUponRadio: '',
-												scoreCalculatedOn: parseInt(e.target.value),
-											});
-										}}
-										InputLabelProps={{
-											shrink: true,
-										}}
-										inputProps={{
-											maxLength: Enums.FIVE,
-											inputType: 'numberFieldProgress',
-											inputComponent: NumberFormatComponent,
-										}}
-									/>
-								</Box>
-								{goalFormError?.scoreCalculatedOn && goalFormError?.scoreCalculatedOn !== '' ? (
+								/>
+								{goalFormError?.performanceGoalReviewWorkFlowId &&
+								goalFormError?.performanceGoalReviewWorkFlowId !== '' ? (
 									<Typography className='error-field'>
-										<ErrorIcon /> {goalFormError?.scoreCalculatedOn}
+										<ErrorIcon /> {goalFormError?.performanceGoalReviewWorkFlowId}
 									</Typography>
 								) : (
 									<></>
 								)}
 							</Box>
 						</Box>
+						<Box className='settings-card-col'>
+							<Box
+								className={`review-score-radio helperText-bottom ${
+									goalFormError?.scoreCalculatedOn && goalFormError?.scoreCalculatedOn !== ''
+										? 'custom-error-field'
+										: ''
+								}`} id='score-field'
+							>
+								<FormLabel id='review-score-radio-label'>
+									<DummyIcon />
+									{t('scoreToBeCalculatedOutOf')}
+									<i style={{ color: 'red' }}>*</i>
+								</FormLabel>
+								<Box className='review-score-group-box'>
+									<RadioGroup
+										aria-labelledby='review-score-buttons-label'
+										name='review-score-group'
+										onChange={(e: any, value: any) => {
+											handleGoalCycleValueChange('scoreCalculatedUponRadio', parseInt(value), {
+												scoreCalculatedUponText: '',
+												scoreCalculatedOn: parseInt(value),
+											});
+										}}
+									>
+										<FormControlLabel
+											value={4}
+											control={<Radio />}
+											label='4'
+											checked={goalCycleData.scoreCalculatedUponRadio === 4}
+										/>
+										<FormControlLabel
+											value={5}
+											control={<Radio />}
+											label='5'
+											checked={goalCycleData.scoreCalculatedUponRadio === 5}
+										/>
+										<FormControlLabel
+											value={10}
+											control={<Radio />}
+											label='10'
+											checked={goalCycleData.scoreCalculatedUponRadio === 10}
+										/>
+										<FormControlLabel
+											value={100}
+											control={<Radio />}
+											label='100'
+											checked={goalCycleData.scoreCalculatedUponRadio === 100}
+										/>
+									</RadioGroup>
+									<Box className='other-score'>
+										<TextField
+											id='other'
+											value={goalCycleData?.scoreCalculatedUponText}
+											fullWidth
+											placeholder={t('other')}
+											name={'scoreToBeCalculatedOutOf'}
+											onChange={(e: any) => {
+												handleGoalCycleValueChange('scoreCalculatedUponText', e.target.value, {
+													scoreCalculatedUponRadio: '',
+													scoreCalculatedOn: parseInt(e.target.value),
+												});
+											}}
+											InputLabelProps={{
+												shrink: true,
+											}}
+											inputProps={{
+												maxLength: Enums.FIVE,
+												inputType: 'numberFieldProgress',
+												inputComponent: NumberFormatComponent,
+											}}
+										/>
+									</Box>
+									{goalFormError?.scoreCalculatedOn && goalFormError?.scoreCalculatedOn !== '' ? (
+										<Typography className='error-field'>
+											<ErrorIcon /> {goalFormError?.scoreCalculatedOn}
+										</Typography>
+									) : (
+										<></>
+									)}
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='settings-card-row goal-cycle-select-field'>
+						<Box
+							className={`settings-card-col helperText-bottom ${
+								goalFormError?.performanceGoalCycleId && goalFormError?.performanceGoalCycleId !== ''
+									? 'custom-error-field'
+									: ''
+							}`} id='cycle-field'
+						>
+							<FormLabel id='goal-setting-cycle-level'>
+								<GoalCycleIcon />
+								{t('goalSettingCycleLevel')}
+								<i style={{ color: 'red' }}>*</i>
+							</FormLabel>
+							<MultiSelectGoalReviewPopper
+								{...props}
+								formObjectData={formObjectData}
+								setFormObjectData={(value: any) => {
+									setFormObjectData(value);
+									handleGoalCycleValueChange('goalForm', value, {
+										goalFormCycleId: value.performanceGoalCycleId,
+										allUsersChecked: true,
+										performanceGoalCycleId: value.performanceGoalCycleId,
+									});
+								}}
+								goalCycleListData={goalCycleListData}
+								setToggleClick={() => {}}
+								setIsFormEdited={() => {}}
+								nonRatingQuestion={[]}
+								setNonRatingQuestion={() => {}}
+							/>
+							{goalFormError?.goalForm && goalFormError?.goalForm !== '' ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {goalFormError?.goalForm}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
 					</Box>
 				</Box>
-				<Box className='settings-card-row goal-cycle-select-field'>
-					<Box
-						className={`settings-card-col helperText-bottom ${
-							goalFormError?.performanceGoalCycleId && goalFormError?.performanceGoalCycleId !== ''
-								? 'custom-error-field'
-								: ''
-						}`}
-					>
-						<FormLabel id='goal-setting-cycle-level'>
-							<GoalCycleIcon />
-							{t('goalSettingCycleLevel')}
-							<i style={{ color: 'red' }}>*</i>
-						</FormLabel>
-						<MultiSelectGoalReviewPopper
-							{...props}
-							formObjectData={formObjectData}
-							setFormObjectData={(value: any) => {
-								setFormObjectData(value);
-								handleGoalCycleValueChange('goalForm', value, {
-									goalFormCycleId: value.performanceGoalCycleId,
-									allUsersChecked: true,
-									performanceGoalCycleId: value.performanceGoalCycleId,
-								});
-							}}
-							goalCycleListData={goalCycleListData}
-							setToggleClick={() => {}}
-							setIsFormEdited={() => {}}
-							nonRatingQuestion={[]}
-							setNonRatingQuestion={() => {}}
-						/>
-						{goalFormError?.performanceGoalCycleId && goalFormError?.performanceGoalCycleId !== '' ? (
-							<Typography className='error-field'>
-								<ErrorIcon /> {goalFormError?.performanceGoalCycleId}
-							</Typography>
-						) : (
-							<></>
-						)}
-					</Box>
-				</Box>
-			</Box>
-			<Box>
-				<AssignReviewUsers
-					{...props}
-					setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
-					selectedUsersOptions={selectedUsersOptions}
-					setSelectedUsersOptions={(value: any[]) => {
-						setSelectedUsersOptions(value);
-						setGoalCycleData({ ...goalCycleData, assignedUsers: value });
-						setIsGoalCycleFormEdited(true);
-						setGoalCycleAssignedUserError({
-							error: '',
-							helperText: '',
-							type: '',
-						});
-					}}
-					//setLoader={setLoader}
-					//loader={loader}
-					goalCycleAssignedUserError={goalCycleAssignedUserError}
-					setGoalCycleAssignedUserError={setGoalCycleAssignedUserError}
-					goalCycleData={goalCycleData}
-					allUsersChecked={goalCycleData.allUsersChecked}
-					setGoalCycleData={setGoalCycleData}
-					handleAllToggleCheck={(value: any) => {
-						setGoalCycleData({ ...goalCycleData, allUsersChecked: value });
-						setIsGoalCycleFormEdited(true);
-						setGoalCycleAssignedUserError({
-							error: '',
-							helperText: '',
-							type: '',
-						});
-						if (!value) {
-							setSelectedUsersOptions([]);
+				<Box>
+					<AssignReviewUsers
+						{...props}
+						setIsGoalCycleFormEdited={setIsGoalCycleFormEdited}
+						selectedUsersOptions={selectedUsersOptions}
+						setSelectedUsersOptions={(value: any[]) => {
+							setSelectedUsersOptions(value);
+							setGoalCycleData({ ...goalCycleData, assignedUsers: value });
+							setIsGoalCycleFormEdited(true);
 							setGoalCycleAssignedUserError({
 								error: '',
 								helperText: '',
 								type: '',
 							});
-						}
-					}}
-				/>
-				<Box className='create-goal-cycle-actions'>
-					{goalCycleData?.performanceGoalCycleId === 0 || goalCycleData?.status === Enums.ONE ? (
-						<OKRButton
-							className='btn-link'
-							id='save-as-draft'
-							handleClick={saveGoalCycleAsDraft}
-							text={t('saveAsDraft')}
-							//disabled={loader}
-						/>
-					) : (
-						<></>
-					)}
-					<OKRButton
-						className='btn-primary'
-						id='save-btn'
-						//	disabled={loader}
-						handleClick={saveGoalCycleAsSubmit}
-						text={t('saveBtn')}
+						}}
+						//setLoader={setLoader}
+						//loader={loader}
+						goalCycleAssignedUserError={goalCycleAssignedUserError}
+						setGoalCycleAssignedUserError={setGoalCycleAssignedUserError}
+						goalCycleData={goalCycleData}
+						allUsersChecked={goalCycleData.allUsersChecked}
+						setGoalCycleData={setGoalCycleData}
+						handleAllToggleCheck={(value: any) => {
+							setGoalCycleData({ ...goalCycleData, allUsersChecked: value });
+							setIsGoalCycleFormEdited(true);
+							setGoalCycleAssignedUserError({
+								error: '',
+								helperText: '',
+								type: '',
+							});
+							if (!value) {
+								setSelectedUsersOptions([]);
+								setGoalCycleAssignedUserError({
+									error: '',
+									helperText: '',
+									type: '',
+								});
+							}
+						}}
 					/>
+					<Box className='create-goal-cycle-actions'>
+						{goalCycleData?.performanceGoalCycleId === 0 || goalCycleData?.status === Enums.ONE ? (
+							<OKRButton
+								className='btn-link'
+								id='save-as-draft'
+								handleClick={saveGoalCycleAsDraft}
+								text={t('saveAsDraft')}
+								//disabled={loader}
+							/>
+						) : (
+							<></>
+						)}
+						<OKRButton
+							className='btn-primary'
+							id='save-btn'
+							//	disabled={loader}
+							handleClick={(e: any) => saveGoalCycleAsSubmit(e, 2)}
+							text={t('saveBtn')}
+						/>
+					</Box>
 				</Box>
-			</Box>
+			</div>
+			{goalReviewModalProps && goalReviewModalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={goalReviewModalProps?.message || ''}
+					handleCloseModal={handleCloseGoalCycleModal}
+					modalOpen={goalReviewModalProps.open}
+				/>
+			)}
 		</Box>
 	);
 };
