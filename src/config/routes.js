@@ -543,6 +543,14 @@ export default function AppRoutes(props) {
 				isValidUrl = false;
 				removeLocalStorageItem('redirectUrl');
 				history.push('/forbidden');
+			} else if (Boolean(redirectUrl) && Boolean(userDetail) && !Boolean(empId) && urlType === 'recognize') {
+				setTimeout(() => {
+					store.dispatch(currentDashboardTabForSO(false));
+					store.dispatch(currentDashboardTab(0));
+					store.dispatch(updateRoute(RECOGNIZE));
+				}, 3000);
+				history.push(RECOGNIZE);
+				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else {
 				clearLocalStorage();
 			}
