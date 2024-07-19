@@ -632,4 +632,4 @@ export const TeamsFilterOptions = [
 	{ id: 3, label: 'Reconsider' },
 	{ id: 4, label: 'Approved' },
 ];
-export const InfoprolearningDomainName = 'infoprolearning.unlocku.com';
+export const InfoprolearningDomainName = 'dev.unlocku.com';

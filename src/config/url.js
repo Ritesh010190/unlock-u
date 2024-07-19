@@ -68,13 +68,13 @@ export const BulkAssignUsersCsvTemplateUrl = `${BaseBlobUrl}/common/AssignBulkUs
 export const BulkTeamCsvTemplateUrl = `${BaseBlobUrl}/common/TeamBulkUploadTemplate.csv`;
 
 /**Self Assessment Guide Template Url */
-export const SelfAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_for_Self_Assessment_Rubrics.xlsx`;
+export const SelfAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_for_Self_Assessment_Rubrics.csv`;
 
 /**Manager Assessment Guide Template Url */
-export const ManagerAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_for_Managers_Enabling_Questions.xlsx`;
+export const ManagerAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_for_Managers_Enabling_Questions.csv`;
 
 /**Final Assessment Guide Template Url*/
-export const FinalAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_Readiness_for_Role_Transition.xlsx`;
+export const FinalAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_Readiness_for_Role_Transition.csv`;
 
 /** team management  */
 export const OkrTeamManagement = `${BaseUrl}/user${apiEndpointSuffix}`;

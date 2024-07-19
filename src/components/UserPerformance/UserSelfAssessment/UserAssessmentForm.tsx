@@ -150,6 +150,9 @@ export const UserAssessmentForm = (props: any) => {
 									rel='noopener noreferrer'
 									href={ManagerAssessmentGuideTemplateUrl}
 								>
+									<span>
+										<DownloadIcon />
+									</span>
 									{t('Manager Assessment Guide')}
 								</Link>
 							</Typography>
