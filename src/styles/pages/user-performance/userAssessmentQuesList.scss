@@ -7,8 +7,38 @@
 		top: 0;
 		z-index: 1;
 		a {
+			@include flex;
+			@include align-items(center);
 			color: $color-primary1;
-			text-decoration: underline;
+			//text-decoration: underline;
+			span {
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				margin-right: 5px;
+				width: 30px;
+				height: 30px;
+				background: rgba($color-white, 0.5);
+				@include border-radius(40px);
+				border: 1.4px solid $color-border-tile;
+				animation-iteration-count: infinite;
+				animation-duration: 1s;
+				animation-name: pulse;
+				transform-origin: center bottom;
+				animation-fill-mode: both;
+			}
+			svg {
+				width: 12px;
+				height: 12px;
+				animation-iteration-count: infinite;
+				animation-duration: 1s;
+				animation-name: pulse_animation;
+				transform-origin: center bottom;
+				animation-fill-mode: both;
+				path {
+					//fill: $color-primary1;
+				}
+			}
 		}
 	}
 	.user-assessment-ques-area {
@@ -578,8 +608,38 @@
 		top: 0;
 		z-index: 1;
 		a {
+			@include flex;
+			@include align-items(center);
 			color: $color-primary1;
-			text-decoration: underline;
+			//text-decoration: underline;
+			span {
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				margin-right: 5px;
+				width: 30px;
+				height: 30px;
+				background: rgba($color-white, 0.5);
+				@include border-radius(40px);
+				border: 1.4px solid $color-border-tile;
+				animation-iteration-count: infinite;
+				animation-duration: 1s;
+				animation-name: pulse;
+				transform-origin: center bottom;
+				animation-fill-mode: both;
+			}
+			svg {
+				width: 12px;
+				height: 12px;
+				animation-iteration-count: infinite;
+				animation-duration: 1s;
+				animation-name: pulse_animation;
+				transform-origin: center bottom;
+				animation-fill-mode: both;
+				path {
+					//fill: $color-primary1;
+				}
+			}
 		}
 	}
 	.final-rating-head {

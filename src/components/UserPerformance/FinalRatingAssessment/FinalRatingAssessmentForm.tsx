@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box, ClickAwayListener, Link, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CommentIcon } from '../../../config/svg/CommonSvg';
+import { CommentIcon, DownloadIcon } from '../../../config/svg/CommonSvg';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { BottomArrowIcon, FinalRatingIcon2 } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
@@ -177,6 +177,9 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 									rel='noopener noreferrer'
 									href={FinalAssessmentGuideTemplateUrl}
 								>
+									<span>
+										<DownloadIcon />
+									</span>
 									{t('Role Transition Level Guide')}
 								</Link>
 							</Typography>
