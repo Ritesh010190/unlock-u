@@ -72,6 +72,8 @@ export const GoalCyclesList: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalCycleListData, highlightGoalCycleId]);
 
+
+	
 	const getGoalCycleList = async (requestPayload: any) => {
 		try {
 			setLoader(true);

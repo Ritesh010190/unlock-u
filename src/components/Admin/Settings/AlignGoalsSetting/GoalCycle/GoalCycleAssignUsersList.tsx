@@ -37,6 +37,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		setCurrentUsersAddedCount,
 		currentUsersRemovedCount,
 		setCurrentUsersRemovedCount,
+		tooltipText,
 	} = props;
 	const { t } = useTranslation();
 
@@ -261,8 +262,9 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 													<Box className='tooltip-text'>
 														<LikeThumbIcon />
 														<Typography
+
 															dangerouslySetInnerHTML={{
-																__html: t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
+																__html: tooltipText ? 'Hey! These are all users mapped to the selected Goal setting cycle' : t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
 															}}
 														></Typography>
 													</Box>

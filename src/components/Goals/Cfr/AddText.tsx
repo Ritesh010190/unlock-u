@@ -42,7 +42,7 @@ export const AddText: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
 	const dispatch = useDispatch();
-	
+
 	useEffect(() => {
 		if (setShowEditor) {
 			setShowEditor(false);
@@ -52,7 +52,7 @@ export const AddText: React.FC<any> = (props) => {
 	useEffect(() => {
 		setErrorText('');
 	}, [showEditor]);
-	
+
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
 		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
@@ -97,7 +97,7 @@ export const AddText: React.FC<any> = (props) => {
 							if (isAdded === true && isTaskEdited === true) {
 								e.preventDefault();
 								e.stopPropagation();
-								setUnsavedCfrProps({ open: true, event: {...e}, source: '' });
+								setUnsavedCfrProps({ open: true, event: { ...e }, source: '' });
 								let customBtn = document.getElementById('cfr-add-field');
 								customBtn?.blur();
 							} else {

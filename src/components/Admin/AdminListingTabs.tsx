@@ -47,7 +47,7 @@ import {
 import { useSelector, useDispatch } from 'react-redux';
 import { currentOrgTabs, currentSettingTabs } from '../../action/common';
 import { checkSupportPermissionType } from '../../config/utils';
-import { GoalCycleIcon } from '../../config/svg/MyGoalSvg';
+import { GoalCycleIcon, GoalReviewIcon } from '../../config/svg/MyGoalSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 export const AdminTabPanel: React.FC<any> = (props: any) => {
@@ -89,6 +89,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		handleTabMenuChange,
 		setDefaultOkrOpen,
 		setGoalFormOpen,
+		setGoalReviewOpen,
 	} = props;
 	const { t } = useTranslation();
 	const divRef = React.useRef<any>();
@@ -303,21 +304,38 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<></>
 											)}
 											{checkSupportPermissionType(supportModuleAlignGoals) ? (
-												<ListItem
-													className={currentSettingTab === 'alignGoals' ? 'active' : ''}
-													id='align-goals-link'
-													onClick={(e) => {
-														setGoalFormOpen({ open: false, data: {} });
-														dispatch(currentSettingTabs('alignGoals'));
-														handleClose(e);
-														handleTabMenuChange(e, 3);
-													}}
-												>
-													<ListItemAvatar>
-														<GoalCycleIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('alignGoalsLabel')} />
-												</ListItem>
+												<>
+													<ListItem
+														className={currentSettingTab === 'alignGoals' ? 'active' : ''}
+														id='align-goals-link'
+														onClick={(e) => {
+															setGoalFormOpen({ open: false, data: {} });
+															dispatch(currentSettingTabs('alignGoals'));
+															handleClose(e);
+															handleTabMenuChange(e, 3);
+														}}
+													>
+														<ListItemAvatar>
+															<GoalCycleIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('alignGoalsLabel')} />
+													</ListItem>
+													<ListItem
+														className={currentSettingTab === 'goalReviews' ? 'active' : ''}
+														id='align-goals-link'
+														onClick={(e) => {
+															setGoalReviewOpen({ open: false, data: {} });
+															dispatch(currentSettingTabs('goalReviews'));
+															handleClose(e);
+															handleTabMenuChange(e, 3);
+														}}
+													>
+														<ListItemAvatar>
+															<GoalReviewIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('goalReviewsLevel')} />
+													</ListItem>
+												</>
 											) : (
 												<></>
 											)}

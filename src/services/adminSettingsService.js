@@ -51,12 +51,17 @@ import {
 	PERFORMANCE_FORM_BULK_UPLOAD,
 	SAVE_PERFORMANCE_WORKFLOW,
 	SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE,
+	POST_GOALS_REVIEW,
 	EACH_GOAL_FORM_DOWNLOAD,
 	PERFORMANCE_GOAL_WORKFLOW,
 	SEARCH_ONGOING_EMPLOYEE,
 	GOAL_CONVERSATION_ALERT,
 	GET_WORKFLOW_REVERSAL_LIST,
 	WORKFLOW_REVERSAL_DOWNLOAD,
+	GET_GOAL_REVIEW_LIST,
+	GET_GOALS_REVIEW_WORKFLOW_LIST,
+	GET_REVIEW_USER_LIST,
+	GOALS_REVIEW_CYCLE_DELETE,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -94,7 +99,10 @@ export const updateManageScaleStatusAPI = (data, queryParams) =>
 export const deleteManageScaleAPI = (data) => deleteRequest(`${DELETE_MANAGE_SCALE}?${data}`, data);
 export const goalFormListAPI = (data) => postRequest(`${GET_GOALS_FORM}`, data);
 export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`, data);
+export const goalReviewWorkFlowListAPI = (data) => postRequest(`${GET_GOALS_REVIEW_WORKFLOW_LIST}`, data);
+export const goalReviewAssignUserListAPI = (data) => postRequest(`${GET_REVIEW_USER_LIST}`, data);
 export const workflowReversalListAPI = (data) => postRequest(`${GET_WORKFLOW_REVERSAL_LIST}`, data);
+export const goalReviewListAPI = (data) => postRequest(`${GET_GOAL_REVIEW_LIST}`, data);
 export const goalCycleRecordListAPI = (data) => getRequest(`${GET_GOALS_CYCLE_RECORD_LIST}`, data);
 export const getWorkflowReversalCycleListAPI = (data) =>
 	getRequest(`${GOAL_SETTING_WORKFLOW_REVERSAL_CYCLE_LIST}`, data);
@@ -137,3 +145,5 @@ export const savePerformanceWorkflowCurrentStageAPI = (data) =>
 	getRequest(`${SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE}?${data}`, data);
 export const searchOngoingApi = (data) => getRequest(`${SEARCH_ONGOING_EMPLOYEE}?${data}`, data);
 export const getGoalConversationAlert = (data) => getRequest(`${GOAL_CONVERSATION_ALERT}`, data);
+export const savePerformanceGoalReviewCycleAPI = (data) => postRequest(`${POST_GOALS_REVIEW}`, data);
+export const deleteGoalReviewCycleAPI = (data) => deleteRequest(`${GOALS_REVIEW_CYCLE_DELETE}?${data}`, data);
