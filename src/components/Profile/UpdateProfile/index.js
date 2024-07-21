@@ -207,7 +207,7 @@ export default function UpdateProfile(props) {
 								</Box>
 							</Box>
 
-							<Box className='drawer-form-fields-group profile-contact-details'>
+							{/* <Box className='drawer-form-fields-group profile-contact-details'>
 								<Box className='details-wrapper field-head'>
 									<Typography className='title' variant='h4'>
 										{t('contactDetails')}
@@ -301,12 +301,12 @@ export default function UpdateProfile(props) {
 										id='user-linkedin-id'
 									/>
 								</Box>
-							</Box>
+							</Box> */}
 						</form>
 					</Box>
 				</Box>
 			</Box>
-			<Box className='drawer-footer-actions'>
+			{/* <Box className='drawer-footer-actions'>
 				<Box>
 					<Button
 						className='cancel-btn btn-link'
@@ -327,7 +327,7 @@ export default function UpdateProfile(props) {
 						{t('saveAndExitBtn')}
 					</Button>
 				</Box>
-			</Box>
+			</Box> */}
 		</Fragment>
 	);
 }

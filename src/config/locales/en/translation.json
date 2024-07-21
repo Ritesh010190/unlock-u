@@ -2229,5 +2229,9 @@
 	"deleteDraftGoalReviewText":"Are you sure you want to delete this goal review cycle?",
 	"deleteSubmittedGoalReviewText":"You will not be able to retrieve the data added in this cycle",
 	"deleteOngoingGoalReviewText":"This is an Ongoing Goal review cycle. Deleting will remove all assessments done or not done by employee, managers etc. Also, you will not be able to retrieve the data added in this cycle.",
-	"deleteCompletedGoalReviewText":"You will not be able to retrieve the data added in this cycle. However, goals assessed for the employees will continue to show at the user side."
+	"deleteCompletedGoalReviewText":"You will not be able to retrieve the data added in this cycle. However, goals assessed for the employees will continue to show at the user side.",
+    "fetchAllUsersLevel":"Fetch all users mapped",
+	"fetchAllUsersInfoLevel":"Enabling this will fetch all users who were mapped to the selected Goal setting cycle.",
+	"selectedGoalSettingCycleNote":"Note: Only those users who were mapped to the selected Goal setting cycle can be added for review"
+	
 }
