@@ -324,7 +324,7 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 					handleCloseModal={(e: any) => handleCloseModal(e, 2)}
 					matchString={Enums.DELETE_TEXT}
 					handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
-					headingText={t('deletePerformanceCycleHeadingText')}
+					headingText={t('deleteGoalReviewCycleTitle')}
 					subHeading={modalProps.message}
 				/>
 			)}
