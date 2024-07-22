@@ -2232,6 +2232,7 @@
 	"deleteCompletedGoalReviewText":"You will not be able to retrieve the data added in this cycle. However, goals assessed for the employees will continue to show at the user side.",
     "fetchAllUsersLevel":"Fetch all users mapped",
 	"fetchAllUsersInfoLevel":"Enabling this will fetch all users who were mapped to the selected Goal setting cycle.",
-	"selectedGoalSettingCycleNote":"Note: Only those users who were mapped to the selected Goal setting cycle can be added for review"
-	
+	"selectedGoalSettingCycleNote":"Note: Only those users who were mapped to the selected Goal setting cycle can be added for review",
+	"deleteGoalReviewCycleTitle":"Deleting Goal review cycle?",
+	"noGoalSettingCycleMssg":"No goal setting cycle is completed"
 }
