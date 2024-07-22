@@ -163,7 +163,6 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		}
 		//submitGoalCycleCreateRequest(1);
 		if (isGoalCycleFormEdited) {
-			console.log('unsaved item alert');
 		} else {
 			setGoalReviewOpen({ open: false, data: {} });
 		}
@@ -341,13 +340,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		const datePickerPopup = document.getElementsByClassName('DateRangePicker');
 
 		const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-		console.log(
-			ref.current,
-			!ref.current?.contains(event.target),
-			checkUnSavePopUpVisible(event),
-			isGoalCycleFormEdited,
-			!datePickerPopup.length
-		);
+
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
@@ -386,20 +379,20 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='create-goal-review-area'>
+			<Box className='admin-tabpanel-inner'>
+				<Box className='admin-tabpanel-head'>
+					<Box className='back-to-main' onClick={handleBackButtonOnClick}>
+						<Typography variant='body2'>
+							<Link id='back-btn'>
+								<BackArrow /> {t('back')}
+							</Link>
+						</Typography>
+					</Box>
+					<Typography variant='h2'>{t('goalReviewCycleLevel')}</Typography>
+				</Box>
+			</Box>
 			<div ref={ref}>
 				{' '}
-				<Box className='admin-tabpanel-inner'>
-					<Box className='admin-tabpanel-head'>
-						<Box className='back-to-main' onClick={handleBackButtonOnClick}>
-							<Typography variant='body2'>
-								<Link id='back-btn'>
-									<BackArrow /> {t('back')}
-								</Link>
-							</Typography>
-						</Box>
-						<Typography variant='h2'>{t('goalReviewCycleLevel')}</Typography>
-					</Box>
-				</Box>
 				<Box className='full-rectangular-card create-review-form-card'>
 					<Box className='settings-card-row settings-card-row-3'>
 						<Box className='settings-card-col'>
@@ -549,7 +542,8 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									goalFormError?.performanceGoalReviewWorkFlowId !== ''
 										? 'custom-error-field'
 										: ''
-								}`} id='review-field'
+								}`}
+								id='review-field'
 							>
 								<FormLabel component='legend'>
 									<GoalWorkflowIcon />
@@ -583,7 +577,8 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									goalFormError?.scoreCalculatedOn && goalFormError?.scoreCalculatedOn !== ''
 										? 'custom-error-field'
 										: ''
-								}`} id='score-field'
+								}`}
+								id='score-field'
 							>
 								<FormLabel id='review-score-radio-label'>
 									<DummyIcon />
@@ -666,7 +661,8 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 								goalFormError?.performanceGoalCycleId && goalFormError?.performanceGoalCycleId !== ''
 									? 'custom-error-field'
 									: ''
-							}`} id='cycle-field'
+							}`}
+							id='cycle-field'
 						>
 							<FormLabel id='goal-setting-cycle-level'>
 								<GoalCycleIcon />

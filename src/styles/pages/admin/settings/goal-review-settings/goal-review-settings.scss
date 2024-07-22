@@ -377,6 +377,9 @@
 				}
 			}
 		}
+		.users-goal-review-cycle-notes {
+			margin-top: 3px;
+		}
 	}
 }
 /**Goal cycle select form css start here**/
@@ -444,12 +447,6 @@
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
-		.col-1 {
-		}
-		.col-2 {
-		}
-		.col-3 {
-		}
 		.form-name {
 			.MuiTypography-body1 {
 				text-overflow: ellipsis;
@@ -721,16 +718,17 @@
 					padding: 0 10px 0 15px;
 					&.col-1 {
 						padding-left: 0;
-						width: 31%;
+						width: 30%;
 					}
 					&.col-2 {
-						width: 30%;
+						width: 29%;
 					}
 					&.col-3 {
-						width: 30%;
+						width: 29%;
 					}
 					&.col-4 {
-						width: 9%;
+						padding: 0 10px;
+						width: 12%;
 					}
 				}
 			}
@@ -748,15 +746,16 @@
 					li {
 						padding: 0 10px 0 15px;
 						&.col-1 {
-							width: 32%;
+							width: 30%;
 						}
 						&.col-2 {
-							width: 28%;
+							width: 29%;
 						}
 						&.col-3 {
-							width: 28%;
+							width: 29%;
 						}
 						&.col-4 {
+							padding: 0 10px;
 							width: 12%;
 						}
 					}
@@ -765,6 +764,11 @@
 			.react-select__option {
 				padding: 10px 0;
 			}
+		}
+	}
+	.no-record-message {
+		.MuiTypography-body1 {
+			display: none;
 		}
 	}
 }

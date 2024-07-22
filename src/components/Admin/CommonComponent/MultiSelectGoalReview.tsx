@@ -50,7 +50,7 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 			let finalOptions =
 				records && records?.length
 					? records
-							.filter((item: any) => item?.status !== 2)
+							.filter((item: any) => item?.status === 4)
 							.map((fieldValue: any) => {
 								if (optionId === 0) {
 									optionId = fieldValue['performanceGoalCycleId'];
@@ -179,30 +179,34 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 		return (
 			<components.MenuList {...props}>
 				<Box className='menu-list'>
-					<Box className='okr-list-panel-head' id={`${'option-0'}`}>
-						<List disablePadding>
-							<ListItem className='col-1'>
-								<Typography variant='body2'>
-									<span className='txt-wrap'>{t('nameLabel')}</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='col-2'>
-								<Typography variant='body2'>
-									<span className='txt-wrap'>{t('timeframeLabel')}</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='col-3'>
-								<Typography variant='body2'>
-									<span className='txt-wrap'>{t('settingDurationLabel')}</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='col-4'>
-								<Typography variant='body2'>
-									<span className='txt-wrap'>{t('numberUser')}</span>
-								</Typography>
-							</ListItem>
-						</List>
-					</Box>
+					{optionsList && optionsList.length > 0 ? (
+						<Box className='okr-list-panel-head' id={`${'option-0'}`}>
+							<List disablePadding>
+								<ListItem className='col-1'>
+									<Typography variant='body2'>
+										<span className='txt-wrap'>{t('nameLabel')}</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='col-2'>
+									<Typography variant='body2'>
+										<span className='txt-wrap'>{t('timeframeLabel')}</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='col-3'>
+									<Typography variant='body2'>
+										<span className='txt-wrap'>{t('settingDurationLabel')}</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='col-4'>
+									<Typography variant='body2'>
+										<span className='txt-wrap'>{t('numberUser')}</span>
+									</Typography>
+								</ListItem>
+							</List>
+						</Box>
+					) : (
+						<></>
+					)}
 					{props.children}
 				</Box>
 				{!hideLoadMore &&
@@ -260,7 +264,13 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 				onInputChange={(value) => {
 					handleSearchThrottled(value);
 				}}
-				noOptionsMessage={() => (apiLoading === true ? t('loading') : <NoSearchRecord {...props} selectForm={true} />)}
+				noOptionsMessage={() =>
+					apiLoading === true ? (
+						t('loading')
+					) : (
+						<NoSearchRecord {...props} selectForm={true} noRecordsTitle={t('noGoalSettingCycleMssg')} />
+					)
+				}
 				className={`${selectClassName} ${optionsList.length > 0 ? 'menu-open' : ''}`}
 				classNamePrefix={selectClassNamePrefix}
 				isClearable={false}

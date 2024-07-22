@@ -175,15 +175,6 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 				selectClassName={'select-search-dropdown select-search-icon goal-cycle-select-dropdown'}
 				selectClassNamePrefix={'react-select'}
 				error={''}
-				// helperText={
-				// 	formError['ParentId'] && (
-				// 		<>
-				// 			<ErrorIcon />
-				// 			{(formError['ParentId'] && formError['ParentId']) || ''}
-				// 		</>
-				// 	)
-				// }
-				//disabled={isEditForm === true}
 				isMenuOpen={setIsMenuOpen}
 				handleIconClick={handlOpenDialog}
 				hideLoadMore={true}

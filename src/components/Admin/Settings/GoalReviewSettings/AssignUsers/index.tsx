@@ -410,6 +410,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 							<></>
 						)}
 					</Box>
+					<Box className='users-goal-review-cycle-notes'>
+						<Typography variant='h6'>{t('selectedGoalSettingCycleNote')}</Typography>
+					</Box>
 				</AssignUsersTabPanel>
 				{/* <AssignUsersTabPanel value={selectedAssignUsersTab} index={1}></AssignUsersTabPanel> */}
 				<AssignUsersTabPanel value={selectedAssignUsersTab} index={2}>
