@@ -914,6 +914,15 @@ export default function Notification(props) {
 				redirectToCycle(okrCycleId, 'home');
 				//dispatch(updateRoute(HOME));
 				//history.push(HOME);
+			} else if (item.url && item.url.includes('userdeleted')) {
+				removeLocalStorageItem('currentUser');
+				const itemArray = item.url && item.url.split('/');
+				const okrCycleId = itemArray[1] ? parseInt(itemArray[1]) : 0; // this is kr id
+				props.resetOkr();
+				handleNotificationClose();
+				dispatch(currentDashboardTabForSO(false));
+				dispatch(currentDashboardTab(0));
+				redirectToCycle(okrCycleId, 'home');
 			} else if (item.url && item.url.includes('WeightChange')) {
 				removeLocalStorageItem('currentUser');
 				const itemArray = item.url && item.url.split('/');
@@ -1217,6 +1226,29 @@ export default function Notification(props) {
 		}
 		return false;
 	};
+	const checkUserdeletedNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			const type = itemArray[4] ? parseInt(itemArray[4]) : 0; //=== 0 = action already been taken yet
+			let flag = false;
+			if (notification.url && notification.url.toLowerCase().includes('userdeleted')) {
+				if (
+					type > 0 &&
+					(notification.notificationTypeId === Enums.TWENTY_EIGHT ||
+						notification.notificationTypeId === Enums.TWENTY_NINE)
+				) {
+					flag = true;
+				} else {
+					flag = false;
+				}
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+	
 
 	const checkRequestOneOnOneIfAcceptedOrDeclined = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
@@ -1662,6 +1694,17 @@ export default function Notification(props) {
 						</ListItemText>
 					) : checkRecognizeNotification(item) ? (
 						<ListItemText onClick={(e) => handleRecognizeNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
+							<Typography variant='h6' id={`created-on-${item.id}`}>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					) : checkUserdeletedNotification(item) ? (
+						<ListItemText onClick={(e) => readNotifications(item)}>
 							<Typography
 								id={`notification-msg-${item.id}`}
 								component='p'
