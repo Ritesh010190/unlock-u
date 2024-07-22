@@ -50,7 +50,7 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 			let finalOptions =
 				records && records?.length
 					? records
-							.filter((item: any) => item?.status !== 2)
+							.filter((item: any) => item?.status === 4)
 							.map((fieldValue: any) => {
 								if (optionId === 0) {
 									optionId = fieldValue['performanceGoalCycleId'];
