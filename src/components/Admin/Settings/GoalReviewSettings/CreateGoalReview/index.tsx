@@ -498,7 +498,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										selectedCycleDetails={{}}
 										startDateValue={null}
 										minimumDate={
-											selectedDurationStartDateRange?._d ? new Date(selectedDurationStartDateRange?._d) : new Date()
+											new Date()
 										}
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
