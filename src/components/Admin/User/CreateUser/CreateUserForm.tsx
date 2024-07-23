@@ -1,6 +1,17 @@
-import { Box, TextField, Typography, FormLabel, Switch, FormControlLabel, Checkbox } from '@material-ui/core';
+import {
+	Box,
+	TextField,
+	Typography,
+	FormLabel,
+	Switch,
+	FormControlLabel,
+	Checkbox,
+	Link,
+	List,
+	ListItem,
+} from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
-import React, { Fragment, useCallback, useEffect, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	EmployeeIDIcon,
@@ -18,7 +29,7 @@ import {
 	RoleIcon,
 	JobLevelIcon,
 } from '../../../../config/svg/formElementIcons';
-import { CalendarIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, DeleteIcon, DownloadIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
@@ -35,6 +46,11 @@ import { goalFormList, performanceRoleDetail, userDepartmentList } from '../../.
 import ReactDateRangePicker from '../../../Common/ReactDateRangePicker';
 import { GoalFormIcon } from '../../../../config/svg/MyGoalSvg';
 import { supportModuleAlignGoals, supportModulePerformAssessment } from '../../AdminConstant';
+import UploadImg from '../../../../images/upload-img-new.svg';
+import { InfoprolearningDomainName, PIFileExtension, PIFileFormat } from '../../../../config/constant';
+import { getLocalStorageItem } from '../../../../services/StorageService';
+import { useSnackbar } from 'notistack';
+import { uploadPIPDocument } from '../../../../action/performanceImprovementPlan';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -56,7 +72,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		isExcludeFromCurrentPerformanceCycleShow,
 		selectedDateRange,
 		setSelectedDateRange,
+		featureListType = 8,
+		setLoader,
 	} = props;
+	const { enqueueSnackbar } = useSnackbar();
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
@@ -79,6 +98,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
 	const maxDateValue = new Date();
 	maxDateValue.setFullYear(maxDateValue.getFullYear() + 10);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const preventDefault = (event: any) => event.preventDefault();
+	const inputFileRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
 		getGoalFormListDetails({
@@ -304,6 +326,155 @@ export const CreateUserForm: React.FC<any> = (props) => {
 	const handleEditField = () => {
 		setIsEditField(true);
 	};
+
+	// =========== Upload File ========================================================================
+	const handleDragOver = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+	};
+	const handleDrop = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+
+		const { file } = e?.dataTransfer || {};
+		if (file && file.length) {
+			onUpload(e, file);
+		}
+	};
+	const onUpload = (e: any, file: any) => {
+		if (file) {
+			callUploadFileAPI(e, file);
+		} else {
+			showApiMsgs(`An error occurred`, 'error');
+		}
+	};
+
+	const callUploadFileAPI = async (e: any, files: any) => {
+		try {
+			if (files && files?.length) {
+				const allFiles: any[] = [];
+				let isSizeError = false;
+				let isFileTypeError = false;
+				[...files]?.forEach((file: any) => {
+					const fSize = file.size;
+					const size = Math.round(fSize / 1024);
+					const fileType = file.type;
+					const extension = getFileExtension(file.name);
+					if (size <= 30000) {
+						if (PIFileFormat.includes(fileType.toLowerCase()) || PIFileExtension.includes(extension)) {
+							allFiles.push(file);
+						} else {
+							isFileTypeError = true;
+						}
+					} else {
+						isSizeError = true;
+					}
+				});
+				if (isSizeError) {
+					showApiMsgs(`File size exceeds the maximum allowed size of 30 MB.`, 'error');
+				} else if (isFileTypeError) {
+					showApiMsgs(t('Format of the file is not supported to upload.'), 'error');
+				} else {
+					await validateBulkTeam(allFiles);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const getFileExtension = (fileName: any) => {
+		return fileName.slice(((fileName.lastIndexOf('.') - 1) >>> 0) + 2).toLowerCase();
+	};
+
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+
+	const validateBulkTeam = async (files: any) => {
+		try {
+			const formData = new FormData();
+			files.forEach((fileData: any) => {
+				formData.append('uploadFiles', fileData);
+			});
+			setLoader(true);
+			const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = response?.data || {};
+				const newFile: any = {};
+				if (entity) {
+					const storageFileName = entity ? entity.split('/').at(-1) : '';
+					newFile.filePath = entity || '';
+					newFile.uploadFileName = files[0]?.name || '';
+					newFile.storageFileName = storageFileName || entity?.name || '';
+
+					setUserFormData({
+						...userFormData,
+						[userDataFields.piFilePath]: newFile.filePath,
+						[userDataFields.piUploadFileName]: newFile.uploadFileName,
+						[userDataFields.piStorageFileName]: newFile.storageFileName,
+					});
+					setFormEdited(true);
+					setLoader(false);
+				}
+			} else if (response?.data?.status === 400 || response?.data?.errors?.status === 400) {
+				const responseAPI = response?.data?.messageList || response?.data?.errors?.UploadFiles || {};
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				showApiMsgs(`${messages} `, 'error');
+				setLoader(false);
+			}
+		} catch (error) {
+			showApiMsgs(`An error occurred`, 'error');
+			setLoader(false);
+		}
+	};
+
+	const handleUploadedFileDownload = async (e: any, file: any) => {
+		try {
+			const s3Url = file?.piFilePath || '';
+			if (s3Url) {
+				const response = await fetch(s3Url);
+				const blob = await response.blob();
+
+				// Create a link element and simulate a click to trigger the download
+				const link = document.createElement('a');
+				link.href = window.URL.createObjectURL(blob);
+				link.download = file?.piUploadFileName || 'PI Form'; // Set the desired file name
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			} else {
+				showApiMsgs(`An error occurred`, 'error');
+			}
+		} catch (error) {
+			showApiMsgs(`An error occurred`, 'error');
+		}
+	};
+	const handleUploadedFileDeletion = (e: any, file: any) => {
+		setUserFormData({
+			...userFormData,
+			[userDataFields.piFilePath]: '',
+			[userDataFields.piUploadFileName]: '',
+			[userDataFields.piStorageFileName]: '',
+		});
+		setFormEdited(true);
+	};
+
+	const handleFileChange = async (e: any) => {
+		const file = e.target.files;
+		callUploadFileAPI(e, file);
+	};
+
+	const uploadFile = (e: any) => {
+		if (inputFileRef) {
+			inputFileRef?.current?.click();
+		}
+	};
+	// =========== Upload File ========================================================================
 
 	return (
 		<Fragment>
@@ -1030,9 +1201,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								)}
 							</Box>
 						</Box>
-					</Box>
-					{checkSupportPermission(supportModuleAlignGoals) ? (
-						<Box className={`drawer-form-fields-group department-fields-group`}>
+						{checkSupportPermission(supportModuleAlignGoals) ? (
 							<Box className='drawer-input-field drawer-input-field-col2'>
 								<Box className='field-col2'>
 									<FormLabel>
@@ -1067,10 +1236,90 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}
 								</Box>
 							</Box>
-						</Box>
-					) : (
-						<></>
-					)}
+						) : (
+							<></>
+						)}
+						{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
+							<Box className='drawer-input-field drawer-input-field-col2 drawer-pi-attachment-field'>
+								<Box className='field-col2'>
+									<input
+										ref={inputFileRef}
+										type='file'
+										style={{ display: 'none' }}
+										onChange={handleFileChange}
+										multiple={true}
+									/>
+									<Box className={`upload-documents`}>
+										<Box className='upload-documents-field'>
+											<FormLabel id='upload-document' component='legend' className='form-label'>
+												<DownloadIcon />
+												{t('PI Form')}
+											</FormLabel>
+											<div onDrop={handleDrop} onDragOver={handleDragOver}>
+												<Box
+													className='upload-file'
+													onClick={(event: any) => {
+														uploadFile(event);
+													}}
+												>
+													<Box className='upload-file-inner'>
+														<img src={UploadImg} alt='Upload File' className='upload-img' />
+														<Box className='upload-right'>
+															<Typography variant='h5'>
+																{t('uploadText')}
+																<Link id={'browse-btn'} href='#' onClick={preventDefault}>
+																	{t('UsersBulkUploadBrowseFile')}
+																</Link>
+															</Typography>
+														</Box>
+													</Box>
+												</Box>
+											</div>
+											<Box className='file-des'>
+												<Typography variant='h6'>{t('piFormttachmentNotes')}</Typography>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+								<Box className='field-col2'>
+									<Box className='upload-attachments-list'>
+										<List>
+											{userFormData?.piFilePath ? (
+												<ListItem>
+													<span className='count'>{1}</span>
+													<Box className='file-name'>
+														<Typography>{userFormData?.piUploadFileName}</Typography>
+														<Box className='attachment-action'>
+															<OKRButton
+																icon={<DownloadIcon />}
+																title={t('download')}
+																handleClick={(e: any) =>
+																	handleUploadedFileDownload(e, { ...userFormData, fileIndex: 1 })
+																}
+																className='btn'
+															/>
+															<OKRButton
+																icon={<DeleteIcon />}
+																title={t('delete')}
+																handleClick={(e: any) =>
+																	handleUploadedFileDeletion(e, { ...userFormData, fileIndex: 1 })
+																}
+																className='btn'
+															/>
+														</Box>
+													</Box>
+												</ListItem>
+											) : (
+												<></>
+											)}
+										</List>
+									</Box>
+								</Box>
+							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
 				</>
 			</form>
 		</Fragment>

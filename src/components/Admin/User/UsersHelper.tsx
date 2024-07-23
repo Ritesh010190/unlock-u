@@ -24,6 +24,9 @@ export const userDataFields = {
 	joiningDate: 'joiningDate',
 	isProbationPeriod: 'isProbationPeriod',
 	performanceGoalFormId: 'performanceGoalFormId',
+	piFilePath: 'piFilePath',
+	piUploadFileName: 'piUploadFileName',
+	piStorageFileName: 'piStorageFileName',
 };
 
 export interface UserDataProps {
@@ -48,6 +51,9 @@ export interface UserDataProps {
 	joiningDate: string | null;
 	isProbationPeriod: boolean;
 	performanceGoalFormId: number;
+	piFilePath: string;
+	piUploadFileName: string;
+	piStorageFileName: string;
 }
 
 /** users section default values */
@@ -72,6 +78,9 @@ export const defaultUserData: UserDataProps = {
 	joiningDate: null,
 	isProbationPeriod: false,
 	performanceGoalFormId: 0,
+	piFilePath: '',
+	piUploadFileName: '',
+	piStorageFileName: '',
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId', 'performanceRoleName'];
@@ -144,6 +153,9 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.joiningDate = payload.joiningDate ? formatFeedbackDate(payload.joiningDate) : null;
 	createUserPayload.isProbationPeriod = payload.isProbationPeriod;
 	createUserPayload.performanceGoalFormId = payload.performanceGoalFormId || 0;
+	createUserPayload.piFilePath = payload.piFilePath || '';
+	createUserPayload.piUploadFileName = payload.piUploadFileName || '';
+	createUserPayload.piStorageFileName = payload.piStorageFileName || '';
 
 	if (payload.performanceGoalFormId && payload.performanceGoalFormId.length > 0) {
 		createUserPayload.performanceGoalFormId = payload.performanceGoalFormId[0].value || 0;
@@ -196,6 +208,9 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.isProbationPeriod = userData.isProbationPeriod;
 	formDefaultData.joiningDate = userData.joiningDate || null;
 	formDefaultData.performanceGoalFormId = userData.performanceGoalFormId || 0;
+	formDefaultData.piFilePath = userData. piFilePath|| '';
+	formDefaultData.piUploadFileName = userData. piUploadFileName|| '';
+	formDefaultData.piStorageFileName = userData. piStorageFileName|| '';
 	if (userData.reportingManagerResponse.reportingManagerId) {
 		formDefaultData.reportingTo = [
 			{

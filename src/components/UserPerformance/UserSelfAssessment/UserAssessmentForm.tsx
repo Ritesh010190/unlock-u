@@ -44,6 +44,7 @@ export const UserAssessmentForm = (props: any) => {
 		handleOneOnOneClick = () => {},
 		disableDraftBtn = false,
 		selfAssessmentVisibilityData,
+		selectedUserAssessment,
 	} = props;
 	const { t } = useTranslation();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
@@ -143,6 +144,23 @@ export const UserAssessmentForm = (props: any) => {
 						</>
 					) : (
 						<>
+							{selectedUserAssessment && selectedUserAssessment?.piFilePath ? (
+								<Typography variant='h5'>
+									<Link
+										id={'download-pi-form'}
+										target='_blank'
+										rel='noopener noreferrer'
+										href={selectedUserAssessment?.piFilePath}
+									>
+										<span>
+											<DownloadIcon />
+										</span>
+										{selectedUserAssessment?.firstName + t(`'s PI Report`)}
+									</Link>
+								</Typography>
+							) : (
+								<></>
+							)}
 							<Typography variant='h5'>
 								<Link
 									id={'download-temp-manager-assess-guide'}

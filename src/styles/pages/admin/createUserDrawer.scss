@@ -537,6 +537,39 @@
 										margin: 0 60px 30px;
 										border-top: 1.4px solid $color-hover;
 									}
+									.drawer-pi-attachment-field {
+										.upload-attachments-list {
+											width: 340px;
+											margin-top: 27px;
+											ul {
+												li {
+													margin-bottom: 1px;
+													padding: 10px;
+													background: $color-bg-form;
+													.file-name {
+														.MuiTypography-body1 {
+															text-overflow: ellipsis;
+															white-space: nowrap;
+															overflow: hidden;
+														}
+													}
+													.attachment-action {
+														.btn {
+															margin-left: 5px;
+														}
+													}
+												}
+											}
+										}
+									}
+									.upload-documents {
+										max-width: 100%;
+										@include flex;
+										@include justify-content(space-between);
+										.upload-documents-field {
+											width: 100%;
+										}
+									}
 								}
 							}
 							.drawer-date-field {
