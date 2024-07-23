@@ -121,8 +121,9 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 			<Box className='so-setting-switch switch-button'>
 				<FormControlLabel
 					control={<Switch name='isAllEmployees' checked={toggle === true ? true : false} />}
-					label={`${t('fetchAllUsersLevel')}`}
-					labelPlacement='end'
+					label={`${t('fetchAllUsersLevel')} ${
+						goalCycleData?.goalForm?.assigedUsersCount ? '(' + goalCycleData?.goalForm?.assigedUsersCount + ')' : ''
+					}`}
 					className='toggle-label'
 					checked={goalCycleData.allUsersChecked === true ? true : false}
 					disabled={disableToggle || !goalCycleData.goalFormCycleId}
