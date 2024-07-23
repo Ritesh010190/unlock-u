@@ -39,7 +39,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 				publishType: 1,
 				finder: data.finder,
 				pageIndex: data.pageIndex,
-				sortingText: 'createdOn',
+				sortingText: 'settingDurationEndDate',
 				order: 'desc',
 				pageSize: data.pageSize,
 				/*finder: data.finder,
@@ -123,6 +123,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 			formObjectDataCopy.ratingFormName = value.name;
 			formObjectDataCopy.totalSectionsCount = value.totalSectionsCount;
 			formObjectDataCopy.totalQuestionsCount = value.totalQuestionsCount;
+			formObjectDataCopy.assigedUsersCount = value.assigedUsersCount;
 			setFormObjectData(formObjectDataCopy);
 			setSelectedValue(values);
 		} else {

@@ -189,10 +189,10 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const handleUserSearch = async (data: string) => {
+	const handleUserSearch = (data: string, goalCycleDataId: any) => {
 		if (data && data.length >= 3) {
-			await getUserListDetails({
-				performanceGoalCycleId: 46,
+			getUserListDetails({
+				performanceGoalCycleId: goalCycleDataId,
 				finder: data,
 				pageIndex: Enums.ONE,
 				pageSize: Enums.MAX_USER_SIZE,
@@ -380,7 +380,10 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 							onInputFocus={() => {
 								setEmptyRecords({ ...emptyRecords, user: false });
 							}}
-							performSearch={handleUserSearch}
+							performSearch={(data: any, allReviewersListVal: any, customQString: any) => {
+								handleUserSearch(data, customQString);
+							}}
+							customQueryString={goalCycleData.goalFormCycleId}
 							hideLoggedIn={true}
 							loggedInUserIds={[]}
 							emptyRecords={emptyRecords}

@@ -209,7 +209,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		customQString = ''
 	) => {
 		if (!isLoadMore) {
-			performSearch(finder, allReviewersListVal);
+			performSearch(finder, allReviewersListVal, customQString);
 		} else {
 			performLoadMoreSearch(finder, pageIndex, pageSize, append, customQString);
 		}

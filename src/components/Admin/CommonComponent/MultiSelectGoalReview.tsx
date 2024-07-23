@@ -43,20 +43,30 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 			pageSize = 200;
 		}
 		const response = await getOptions({ finder, pageIndex, pageSize });
-		if (response.data.status === 200) {
+		if (response?.data?.status === 200) {
 			let options = Object.assign([], optionsList);
 			let optionId = 0;
-			const { records, pageIndex, pageSize, totalPages, totalRecords } = response.data.entity;
+			let records = [];
+			let totalPages = 0;
+			let totalRecords = 0;
+			if (response?.data?.entity) {
+				records = response.data.entity.records;
+				totalPages = response.data.entity.totalPages;
+				totalRecords = response.data.entity.totalRecords;
+				pageIndex = response.data.entity.pageIndex;
+				pageSize = response.data.entity.pageSize;
+			}
 			let finalOptions =
 				records && records?.length
 					? records
-							.filter((item: any) => item?.status === 4)
+							//.filter((item: any) => item?.status === 4)
 							.map((fieldValue: any) => {
 								if (optionId === 0) {
 									optionId = fieldValue['performanceGoalCycleId'];
 								}
 								fieldValue.label = fieldValue['name'];
 								fieldValue.value = fieldValue['performanceGoalCycleId'];
+								fieldValue.assigedUsersCount = fieldValue['assigedUsersCount'];
 								return fieldValue;
 							})
 					: [];
@@ -151,6 +161,8 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 	const _handleSearch = async (value: string) => {
 		if (value !== searchText) {
 			setSearchText(value);
+			performSearch(value, 1, paggingInfo.pageSize);
+		} else if (!value) {
 			performSearch(value, 1, paggingInfo.pageSize);
 		}
 	};
