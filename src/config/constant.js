@@ -633,3 +633,15 @@ export const TeamsFilterOptions = [
 	{ id: 4, label: 'Approved' },
 ];
 export const InfoprolearningDomainName = 'infoprolearning.unlocku.com';
+export const PIFileFormat = [
+	'application/vnd.ms-excel',
+	'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+	'text/csv',
+	'application/pdf',
+	'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+	'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+	'application/vnd.ms-powerpoint',
+	'application/msword',
+	'text/plain',
+];
+export const PIFileExtension = ['msg', 'zip', 'tar', 'rar', 'vtt', 'mp4'];

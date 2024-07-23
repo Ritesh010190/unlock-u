@@ -484,6 +484,7 @@ export const TeamAssessmentDetailForm = (props: any) => {
 							? true
 							: fullAssessmentFormDetails?.status === Enums.TWO && selectedUserAssessment?.finalRatingId > 0
 					}
+					selectedUserAssessment={selectedUserAssessment}
 					performanceCycle={performanceCycle}
 					questionTypeMasterData={questionTypeMasterData}
 					assessmentFormDetails={assessmentFormDetails}

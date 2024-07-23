@@ -2233,6 +2233,8 @@
     "fetchAllUsersLevel":"Fetch all users mapped",
 	"fetchAllUsersInfoLevel":"Enabling this will fetch all users who were mapped to the selected Goal setting cycle.",
 	"selectedGoalSettingCycleNote":"Note: Only those users who were mapped to the selected Goal setting cycle can be added for review",
+	"piFormttachmentNotes":"Only .doc, .xls, .pdf files are allowed. Individual file upload size limit is 30 MB max",
+	"uploadPiForm":"Upload PI form",
 	"deleteGoalReviewCycleTitle":"Deleting Goal review cycle?",
 	"noGoalSettingCycleMssg":"No goal setting cycle is completed"
 }
