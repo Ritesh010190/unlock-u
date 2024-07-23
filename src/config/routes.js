@@ -311,6 +311,13 @@ export default function AppRoutes(props) {
 		} else if (urlType === 'perform') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'userdeleted') {
+			store.dispatch(currentDashboardTabForSO(false));
+			store.dispatch(currentDashboardTab(0));
+			store.dispatch(updateRoute(HOME));
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			setLocalStorageItem('empId', empId);
+			history.push(HOME);
 		} else if (urlType === 'perform-development' || urlType === 'perform-feedback') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
@@ -465,6 +472,13 @@ export default function AppRoutes(props) {
 						store.dispatch(setPerformanceGoalForRedirection(payload));
 						store.dispatch(currentDashboardTabForSO(false));
 						store.dispatch(currentDashboardTab(tabId === 1 ? 6 : 7));
+						store.dispatch(updateRoute(HOME));
+					}, 3000);
+					history.push(HOME);
+				} else if (urlType === 'userdeleted') {
+					setTimeout(() => {
+						store.dispatch(currentDashboardTabForSO(false));
+						store.dispatch(currentDashboardTab(0));
 						store.dispatch(updateRoute(HOME));
 					}, 3000);
 					history.push(HOME);
