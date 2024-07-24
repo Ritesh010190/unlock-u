@@ -93,6 +93,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const { getConversationStatus, conversationList } = useSelector((state: any) => state?.performReducer);
+	const [highlightIds, setHighlightIds] = useState<any[]>([]);
 
 	const dispatch = useDispatch();
 
@@ -117,7 +118,15 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			}
 
 			if (conversationList.pagingInfo?.pageIndex === 1) {
+				let data = conversationList.entityList;
 				setListData(conversationList.entityList);
+				let highlightIdList: any[] = [];
+				data.forEach((item: any) => {
+					if (item.isCommentHighlight) {
+						highlightIdList.push(item.commentDetailsId);
+					}
+				});
+				setHighlightIds(highlightIdList);
 				let conversationHighlight: any = getLocalStorageItem('conversationHighlight');
 				if (Boolean(conversationHighlight)) {
 					conversationHighlight = JSON.parse(conversationHighlight);
@@ -137,12 +146,26 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 				setTimeout(() => {
 					removeLocalStorageItem('isNoteRedirection');
 				}, 7000);
+				setTimeout(() => {
+					setHighlightIds([]);
+				}, 3000);
 			} else {
+				let data: any[] = [...conversationList.entityList];
+				let highlightIdList: any[] = [];
+				data.forEach((item: any) => {
+					if (item.isCommentHighlight) {
+						highlightIdList.push(item.commentDetailsId);
+					}
+				});
+				setHighlightIds(highlightIdList);
 				if (conversationList.entityList) {
 					setListData([...listData, ...conversationList.entityList]);
 				} else if (conversationList.entityList === null) {
 					setListData([]);
 				}
+				setTimeout(() => {
+					setHighlightIds([]);
+				}, 3000);
 			}
 			listPending && setListPending(false);
 			setLoader(false);
@@ -528,7 +551,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 									{listData.map((item: any, index: any) => (
 										<ListItem
 											id={`${'recogConversationPost-' + item.commentDetailsId}`}
-											className={`${savedId === item.commentDetailsId ? 'highlight' : ''}`}
+											className={`${highlightIds.indexOf(item.commentDetailsId) !== -1 ? 'highlight' : ''}`}
 										>
 											<Box className='conversation-list-content'>
 												{item.imagePath ? (
@@ -544,7 +567,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 														{getUserName(item)}
 													</Avatar>
 												)}
-												<Box className='comment-section'>
+												<Box className={`comment-section`}>
 													<Box className='cfr-list-inner'>
 														<Box className='cfr-list-content'>
 															<Typography className='author-name'>{item.fullName}</Typography>

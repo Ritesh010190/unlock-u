@@ -32,8 +32,8 @@
 	.select-search-dropdown {
 		.react-select__control {
 			min-width: 316px;
-			min-height: 32px;
-			max-height: 32px;
+			min-height: 36px;
+			max-height: 36px;
 			border: 1.4px solid rgba($color-white, 0.5);
 			@include border-radius(20px);
 			background: rgba($color-white, 0.5);

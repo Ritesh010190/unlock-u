@@ -311,6 +311,13 @@ export default function AppRoutes(props) {
 		} else if (urlType === 'perform') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'userdeleted') {
+			store.dispatch(currentDashboardTabForSO(false));
+			store.dispatch(currentDashboardTab(0));
+			store.dispatch(updateRoute(HOME));
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			setLocalStorageItem('empId', empId);
+			history.push(HOME);
 		} else if (urlType === 'perform-development' || urlType === 'perform-feedback') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
@@ -468,6 +475,13 @@ export default function AppRoutes(props) {
 						store.dispatch(updateRoute(HOME));
 					}, 3000);
 					history.push(HOME);
+				} else if (urlType === 'userdeleted') {
+					setTimeout(() => {
+						store.dispatch(currentDashboardTabForSO(false));
+						store.dispatch(currentDashboardTab(0));
+						store.dispatch(updateRoute(HOME));
+					}, 3000);
+					history.push(HOME);
 				} else if (urlType === 'perform') {
 					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;
@@ -543,6 +557,14 @@ export default function AppRoutes(props) {
 				isValidUrl = false;
 				removeLocalStorageItem('redirectUrl');
 				history.push('/forbidden');
+			} else if (Boolean(redirectUrl) && Boolean(userDetail) && !Boolean(empId) && urlType === 'recognize') {
+				setTimeout(() => {
+					store.dispatch(currentDashboardTabForSO(false));
+					store.dispatch(currentDashboardTab(0));
+					store.dispatch(updateRoute(RECOGNIZE));
+				}, 3000);
+				history.push(RECOGNIZE);
+				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else {
 				clearLocalStorage();
 			}

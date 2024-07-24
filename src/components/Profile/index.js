@@ -70,7 +70,7 @@ export default function Profile(props) {
 			<Drawer
 				open={open}
 				anchor='right'
-				className='main-drawer-panel main-drawer-titlepanel'
+				className='main-drawer-panel main-drawer-titlepanel drawer-no-footer'
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>

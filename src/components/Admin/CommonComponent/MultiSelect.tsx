@@ -182,11 +182,20 @@ export const MultiSelect: React.FC<any> = (props) => {
 						<div className='secondary-text'>{userCount + ' Users'}</div>
 					</div>
 				);
-			default:
+			case 'selectGoalReviewCycle':
 				return (
 					<div className='selected-chip'>
 						<div className='primary-text'>{label}</div>
-						<div className='secondary-text'>{emailId}</div>
+						<div className='secondary-text'>{userCount + ' Users'}</div>
+					</div>
+				);
+			default:
+				return (
+					<div className='selected-chip'>
+						<div className='col-1'>Name</div>
+						<div className='col-2'>Timeframe</div>
+						<div className='col-3'>Setting Duration</div>
+						<div className='col-4'>Users</div>
 					</div>
 				);
 		}
@@ -200,12 +209,18 @@ export const MultiSelect: React.FC<any> = (props) => {
 		customQString = ''
 	) => {
 		if (!isLoadMore) {
-			performSearch(finder, allReviewersListVal);
+			performSearch(finder, allReviewersListVal, customQString);
 		} else {
 			performLoadMoreSearch(finder, pageIndex, pageSize, append, customQString);
 		}
 	};
-	const performLoadMoreSearch = async (finder = '', pageIndex = 1, pageSize = 6, append = false, customQString='') => {
+	const performLoadMoreSearch = async (
+		finder = '',
+		pageIndex = 1,
+		pageSize = 6,
+		append = false,
+		customQString = ''
+	) => {
 		setApiLoading(true);
 		const response = await performSearch(
 			'finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize + customQString,
@@ -217,11 +232,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 		if (response.data.status === 200) {
 			let options = Object.assign([], optionsList);
 			let optionId = 0;
-			let responseList = response.data.entityList ? response.data.entityList : []
+			let responseList = response.data.entityList ? response.data.entityList : [];
 			if (hideLoggedIn) {
-				responseList = responseList.filter(
-					(item: any) => !loggedInUserIds.includes(item.employeeId)
-				);
+				responseList = responseList.filter((item: any) => !loggedInUserIds.includes(item.employeeId));
 			}
 			let finalOptions = responseList.map((userData: any) => {
 				if (optionId === 0) {

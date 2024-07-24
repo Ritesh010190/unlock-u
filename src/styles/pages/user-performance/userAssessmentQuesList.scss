@@ -2,11 +2,14 @@
 .user-assessment-section-area {
 	position: relative;
 	.user-assessment-guide-link {
+		@include flex;
+		@include align-items(center);
 		position: absolute;
 		right: 0;
 		top: 0;
 		z-index: 1;
 		a {
+			margin-left: 10px;
 			@include flex;
 			@include align-items(center);
 			color: $color-primary1;

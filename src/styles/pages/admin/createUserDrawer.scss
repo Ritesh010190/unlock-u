@@ -144,8 +144,8 @@
 /**search select dropdown css start here**/
 .select-search-dropdown {
 	.react-select__control {
-		min-height: 32px;
-		max-height: 32px;
+		min-height: 36px;
+		max-height: 36px;
 		overflow-y: auto;
 		@include custom-scrollbar;
 		@include border-radius(6px);
@@ -536,6 +536,39 @@
 									.assign-role-field-divider {
 										margin: 0 60px 30px;
 										border-top: 1.4px solid $color-hover;
+									}
+									.drawer-pi-attachment-field {
+										.upload-attachments-list {
+											width: 340px;
+											margin-top: 27px;
+											ul {
+												li {
+													margin-bottom: 1px;
+													padding: 10px;
+													background: $color-bg-form;
+													.file-name {
+														.MuiTypography-body1 {
+															text-overflow: ellipsis;
+															white-space: nowrap;
+															overflow: hidden;
+														}
+													}
+													.attachment-action {
+														.btn {
+															margin-left: 5px;
+														}
+													}
+												}
+											}
+										}
+									}
+									.upload-documents {
+										max-width: 100%;
+										@include flex;
+										@include justify-content(space-between);
+										.upload-documents-field {
+											width: 100%;
+										}
 									}
 								}
 							}

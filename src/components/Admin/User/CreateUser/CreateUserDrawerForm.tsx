@@ -72,6 +72,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 						setFormError={setFormError}
 						setFormEdited={setFormEdited}
 						isEditForm={isEditForm}
+						setLoader={setLoader}
 					/>
 				)}
 				{selectedAddNewUserTab === 1 && (
