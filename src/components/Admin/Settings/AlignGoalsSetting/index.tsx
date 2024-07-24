@@ -66,6 +66,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 	const [workflowReversalCycleList, setWorkflowReversalCycleList] = useState([]);
 	const [selectedWorkflowFilterCycleId, setSelectedWorkflowFilterCycleId] = useState<any>(0);
 
+	let defaultFinalSettings: any[] = [];
+	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
 	useEffect(() => {
 		getWorkflowReversalCycle();
 	}, []);
@@ -226,6 +228,9 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const applyFilter = (filterData: any) => {
+		setFinalFilterCondition(filterData);
+	};
 	return (
 		<>
 			{loader && (
@@ -288,6 +293,8 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 											workflowReversalCycleList={workflowReversalCycleList}
 											handleWorkflowFilterChanged={handleWorkflowFilterChanged}
 											selectedWorkflowFilterCycleId={selectedWorkflowFilterCycleId}
+											setFinalFilterCondition={applyFilter}
+											finalFilterCondition={finalFilterCondition}
 										/>
 									)}
 									{!(paginationData && paginationData?.totalRecords) &&
@@ -401,6 +408,7 @@ export const AlignGoalsSetting: React.FC<any> = (props: any) => {
 								pageSize={pageSize}
 								setLoader={setLoader}
 								selectedWorkflowFilterCycleId={selectedWorkflowFilterCycleId}
+								finalFilterCondition={finalFilterCondition}
 							/>
 						</SettingsTabPanel>
 					</Box>

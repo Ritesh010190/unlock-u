@@ -245,18 +245,26 @@
 	}
 	ul {
 		li {
-			padding: 10px;
+			padding: 5px 10px;
 			border-bottom: 1px solid rgba($color-input-field, 0.2);
 			cursor: pointer;
-			&:last-child {
-				border-bottom: none;
-			}
 			&:hover {
 				background: $color-hover;
 			}
 			// &.active {
 			// 	background: $color-secondary2;
 			// }
+			label {
+				width: 100%;
+				margin: 0;
+				position: relative;
+				z-index: 9;
+			}
 		}
+	}
+	.filter-list-actions {
+		padding: 10px;
+		@include flex;
+		@include justify-content(flex-end);
 	}
 }
