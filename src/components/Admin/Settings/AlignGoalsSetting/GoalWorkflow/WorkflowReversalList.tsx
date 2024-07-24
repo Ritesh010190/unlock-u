@@ -11,7 +11,14 @@ import { getFullName, getMonthDateYear } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 
 export const WorkflowReversalList: React.FC<any> = (props: any) => {
-	const { setLoader, goalCycleSearchTextArray, pageIndex, pageSize, selectedWorkflowFilterCycleId } = props;
+	const {
+		setLoader,
+		goalCycleSearchTextArray,
+		pageIndex,
+		pageSize,
+		selectedWorkflowFilterCycleId,
+		finalFilterCondition,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [workflowReversalListData, setWorkflowReversalListData] = useState<any>(null);
@@ -31,7 +38,7 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 			pageSize: pageSize,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [goalCycleSearchTextArray, pageIndex, pageSize, selectedWorkflowFilterCycleId]);
+	}, [goalCycleSearchTextArray, pageIndex, pageSize, selectedWorkflowFilterCycleId, finalFilterCondition]);
 
 	const getWorkflowReversalList = async (requestPayload: any) => {
 		let requestParam = {
@@ -40,6 +47,11 @@ export const WorkflowReversalList: React.FC<any> = (props: any) => {
 			startDate: null,
 			endDate: null,
 		};
+		let filters: any = [];
+		finalFilterCondition.map((value: any, index: number) => {
+			filters.push(value.performanceCycleId);
+		});
+		requestParam.performanceGoalCycleId = filters;
 		setLoader(true);
 		const response: any = await dispatch(workflowReversalList(requestParam));
 		if (response) {
