@@ -86,7 +86,7 @@ export const WorkflowReversalCycleFilter: React.FC<any> = (props) => {
 	};
 	return (
 		<Box className='filter-list-dropdown'>
-			<Box className={`filter-chip `}>
+			{/* <Box className={`filter-chip `}>
 				{appliedFilter && (
 					<List>
 						{finalFilterCondition && finalFilterCondition.length > 0 ? (
@@ -116,7 +116,7 @@ export const WorkflowReversalCycleFilter: React.FC<any> = (props) => {
 						)}
 					</List>
 				)}
-			</Box>
+			</Box> */}
 			<OKRButton
 				className={`list-filter-btn ${openFilter ? 'active' : ''}`}
 				icon={<NewFilterIcon />}
@@ -175,7 +175,7 @@ export const WorkflowReversalCycleFilter: React.FC<any> = (props) => {
 												})}
 										</List>
 									</Box>
-									<Box className='task-filter-actions list-filter-actions'>
+									<Box className='filter-list-actions'>
 										<OKRButton
 											className='apply-btn btn-primary'
 											text={t('applyLabel')}
