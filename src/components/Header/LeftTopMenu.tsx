@@ -60,6 +60,7 @@ import {
 	PERFORM_DEVELOPMENT,
 	LETTER_GEN,
 	GLOBAL_Task,
+	GOAL_REVIEW,
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import {
@@ -159,6 +160,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(LETTER_GEN);
 			props.switchUser(e, 'user', LETTER_GEN);
+		} else if (routeToOpen === GOAL_REVIEW) {
+			dispatch(currentDashboardTabForSO(false));
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute(GOAL_REVIEW);
+			props.switchUser(e, 'user', GOAL_REVIEW);
 		} else {
 			removeLocalStorageItem('backUrl');
 			if (tabToOpen === 0 && routeToOpen === HOME && typeForSO === 'SO') {
@@ -597,6 +603,43 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 															overlap='circular'
 														></Badge>
 													</Tooltip>
+												</ListItem>
+											</List>
+										</Box>
+									)}
+									{checkSupportPermission(supportModuleAlignGoals) && (
+										<Box className='left-sub-menu-row'>
+											<Typography variant='h6'>{t('performanceLabel')}</Typography>
+											<List className='left-sub-menu' disablePadding>
+												<ListItem
+													className={`${
+														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 0 ? 'active' : ''
+													}`}
+													id='self-review'
+													onClick={(e) => handleMenuClick(e, 0, GOAL_REVIEW)}
+												>
+													<SelfReviewIcon />
+													<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
+												</ListItem>
+												<ListItem
+													id='team-review'
+													className={`${
+														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
+													}`}
+													onClick={(e) => handleMenuClick(e, 1, GOAL_REVIEW)}
+												>
+													<TeamUserIcon />
+													<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
+												</ListItem>
+												<ListItem
+													className={`${
+														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''
+													}`}
+													id='review-approvals'
+													onClick={(e) => handleMenuClick(e, 2, GOAL_REVIEW)}
+												>
+													<Perform360Icon />
+													<Typography variant='h5'>{t('reviewApprovalsLevel')}</Typography>
 												</ListItem>
 											</List>
 										</Box>
