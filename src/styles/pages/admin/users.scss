@@ -630,6 +630,22 @@
 			}
 		}
 	}
+	.menu-list{
+		.selected-chip{
+			@include flex;
+			justify-content: space-between;
+			.col-1{
+				width: 40%;
+			}
+			.col-2{
+				width: 45%;
+			}
+			.col-3{
+				width: 15%;
+			}
+		}
+	}
+	
 }
 .users-listing {
 	//margin-top: 1.5625em;
