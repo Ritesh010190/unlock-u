@@ -70,7 +70,7 @@ import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
 import { LEARNING, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 import { GlobalTask } from './GlobalTask';
-import { supportModuleAlignGoals } from '../Admin/AdminConstant';
+import { supportModuleAlignGoals, supportModuleAlignOkr } from '../Admin/AdminConstant';
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
@@ -511,6 +511,12 @@ export default function Header(props) {
 								{window?.location?.pathname === HOME && checkSupportPermission(supportModuleAlignGoals) && (
 									<GoalCycleTab {...props} />
 								)}
+								{window?.location?.pathname === HOME && checkSupportPermission(supportModuleAlignOkr) && (
+									<>
+										<PrimarySearch {...props} />
+										<TenureNavigation {...props} handleToggle={handleToggle} />
+									</>
+								)}
 								<OKRButton
 									className='global-task-btn'
 									icon={<TasksIcon />}
@@ -620,13 +626,13 @@ export default function Header(props) {
 										</Button>
 									</Tooltip>
 								)}
-								{checkSupportPermission(supportModuleAlignGoals) ? (
+								{/* {checkSupportPermission(supportModuleAlignGoals) ? (
 									<GoalCycleTab {...props} />
-								) : (
-									
-										<TenureNavigation {...props} handleToggle={handleToggle} />
-									
-								)}
+								) : ( */}
+
+								<TenureNavigation {...props} handleToggle={handleToggle} />
+
+								{/* )} */}
 
 								<OKRButton
 									className='global-task-btn'
