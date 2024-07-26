@@ -69,6 +69,7 @@ import {
 	goalReviewWorkFlowListAPI,
 	goalReviewAssignUserListAPI,
 	savePerformanceGoalReviewCycleAPI,
+	getPerformanceGoalReviewCycleAPI,
 	deleteGoalReviewCycleAPI,
 } from '../services/adminSettingsService';
 import {
@@ -713,6 +714,12 @@ export const savePerformanceWorkflowCurrentStage = (data) => {
 export const savePerformanceGoalReviewCycle = (data) => {
 	return () => {
 		return savePerformanceGoalReviewCycleAPI(data);
+	};
+};
+
+export const getPerformanceGoalReviewCycle = (data) => {
+	return () => {
+		return getPerformanceGoalReviewCycleAPI(data);
 	};
 };
 

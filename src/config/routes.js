@@ -76,6 +76,7 @@ import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
 import { setPipImprovementData, setFeedbackImprovementData } from '../action/performanceImprovementPlan';
+import { GoalsReview } from '../components/GoalsReview'
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -682,6 +683,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={LETTER_GEN} exact component={LetterGen} />
 				<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
 				<PrivateRoute path={PERFORM_DEVELOPMENT} exact component={PerformanceDevelopment} />
+				<PrivateRoute path={GOAL_REVIEW} exact component={GoalsReview} />
 			</RenderRoute>
 		</Switch>
 	);
