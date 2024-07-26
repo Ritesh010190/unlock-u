@@ -192,9 +192,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 			default:
 				return (
 					<div className='selected-chip'>
-						<div className='col-1'>{label}</div>
-						<div className='col-2'>{emailId}</div>
-						<div className='col-3'>{userCount + ' Users'}</div>
+						<div className='primary-text'>{label}</div>
+						<div className='secondary-text'>{emailId}</div>
 					</div>
 				);
 				/*return (

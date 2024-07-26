@@ -13,7 +13,6 @@
 			@include flex;
 			@include align-items(center);
 			color: $color-primary1;
-			//text-decoration: underline;
 			span {
 				@include flex;
 				@include align-items(center);
@@ -41,6 +40,9 @@
 				path {
 					//fill: $color-primary1;
 				}
+			}
+			&:hover{
+				text-decoration: none;
 			}
 		}
 	}
@@ -614,7 +616,6 @@
 			@include flex;
 			@include align-items(center);
 			color: $color-primary1;
-			//text-decoration: underline;
 			span {
 				@include flex;
 				@include align-items(center);
@@ -642,6 +643,9 @@
 				path {
 					//fill: $color-primary1;
 				}
+			}
+			&:hover{
+				text-decoration: none;
 			}
 		}
 	}
