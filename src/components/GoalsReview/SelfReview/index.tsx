@@ -50,6 +50,7 @@ import { CommonEditorBox } from '../../Common/CommonEditorBox';
 import { GoalSettings } from '../GoalSettings';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { ChangeStatusIcon, ManagerAssessmentIcon, SelfAssessmentIcon } from '../../../config/svg/AssessmentSvg';
+import { StarRating } from './StarRating';
 
 export const SelfReview: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -366,7 +367,7 @@ export const SelfReview: React.FC<any> = (props) => {
 								</Typography>
 							</Box> */}
 							<Box className='box-content'>
-								<Typography variant='h5'>{t('selfAssessment')}</Typography>
+								<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
 								<Typography variant='h6'>Rate own goals achievements</Typography>
 							</Box>
 						</Box>
@@ -387,7 +388,7 @@ export const SelfReview: React.FC<any> = (props) => {
 								</Typography>
 							</Box> */}
 							<Box className='box-content'>
-								<Typography variant='h5'>{t('Manager Review')}</Typography>
+								<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
 								<Typography variant='h6'>Rate goals & plan for growth</Typography>
 							</Box>
 						</Box>
@@ -894,6 +895,95 @@ export const SelfReview: React.FC<any> = (props) => {
 																		}
 																	/>
 																</Box>
+															</Box>
+															<Box className='goal-review-rating-area'>
+																<StarRating t={t}
+																item={item}
+																catIndex={catIndex}
+																								goalList={goalList}
+																								goalIndex={goalIndex}
+																								
+																								getQuestionNumber={getQuestionNumber}
+																								isViewMode={isViewMode}
+																								getSelectedStartValueIndex={getSelectedStartValueIndex}
+																								getLabelText={getLabelText}
+																								handleChangeStarQuestionValue={(
+																									event: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeStarQuestionValue(
+																										event,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								handleChangeStarQuestionHoverValue={(
+																									event: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeStarQuestionHoverValue(
+																										event,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								handleCommentsToggle={(
+																									e: any,
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleCommentsToggle(
+																										e,
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								handleChangeQuestionComment={(
+																									value: any,
+																									question: any,
+																									questionIndex: number,
+																									section: any,
+																									sectionIndex: number
+																								) =>
+																									handleChangeQuestionComment(
+																										value,
+																										question,
+																										questionIndex,
+																										section,
+																										sectionIndex,
+																										employee,
+																										employeeIndex
+																									)
+																								}
+																								isMultipleUserAssessment={true}
+																								employeeDetails={employee}
+																								handleEmployeeActionClick={handleEmployeeActionClick}/>
 															</Box>
 														</Box>
 													</Collapse>
