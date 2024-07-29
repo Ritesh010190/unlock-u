@@ -221,7 +221,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 
 	const getConversation = (page = 1) => {
-		let data = `moduleId=5&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&ConversationLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
+		let data = `moduleId=8&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&ConversationLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
 		dispatch(getGoalDataApi(data));
 	};
 

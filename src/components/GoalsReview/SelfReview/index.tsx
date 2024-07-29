@@ -73,6 +73,8 @@ export const SelfReview: React.FC<any> = (props) => {
 	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 	const userDetails = getUserDetails();
 
+	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
+
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
 	const maxDateValue = new Date();
@@ -162,8 +164,10 @@ export const SelfReview: React.FC<any> = (props) => {
 	}, [redirectedPerformanceGoalDetails, performanceGoalsList]);
 
 	useEffect(() => {
-		getUserPerformanceGoalsList();
-	}, []);
+		if (currentGoalReviewCycle?.performanceGoalReviewCycleId) {
+			getUserPerformanceGoalsList();
+		}
+	}, [currentGoalReviewCycle]);
 
 	const handleExpandGoals = (e: any, goals: any) => {
 		let list = Object.assign([], expandedGoalList);
@@ -218,9 +222,7 @@ export const SelfReview: React.FC<any> = (props) => {
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
 					: 0;
-			let requestParam: any = `performanceGoalCycleReviewId=15&employeeId=${
-				userDetails?.employeeId
-			}`;
+			let requestParam: any = `performanceGoalCycleReviewId=${currentGoalReviewCycle?.performanceGoalReviewCycleId}&employeeId=${userDetails?.employeeId}`;
 			const response: any = await dispatch(getSelfReviewList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
@@ -242,8 +244,7 @@ export const SelfReview: React.FC<any> = (props) => {
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][
 			'isDescriptionChanged'
 		] = true;
-		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] =
-			false;
+		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
 
 		setPerformanceGoalsList(goalCopy);
 	};
@@ -923,7 +924,7 @@ export const SelfReview: React.FC<any> = (props) => {
 										}}
 									/>
 								)}
-								{performanceGoalsList?.status === 2 ? (
+								{performanceGoalsList?.status === 0 ? (
 									<>
 										<OKRButton
 											className={'btn-link'}

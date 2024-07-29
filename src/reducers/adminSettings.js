@@ -27,6 +27,10 @@ import {
 	GOAL_CONVERSATION_ALERT_FAILED,
 	REFRESH_GOAL_REVIEW_LIST,
 	HIGHLIGHT_GOAL_REVIEW_CYCLE_ID,
+	SET_PERFORMANCE_REVIEW_CYCLE,
+	GET_PERFORMANCE_REVIEW_PENDING,
+	GET_PERFORMANCE_REVIEW_SUCCESS,
+	GET_PERFORMANCE_REVIEW_FAILED,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -52,6 +56,9 @@ const INITIAL_STATE = {
 	goalConversationAlert: false,
 	refreshGoalReviewReviewListing: false,
 	goalReviewCycleIdHighlight: 0,
+	goalReviewCycle: [],
+	goalReviewCycleFailed: false,
+	currentGoalReviewCycle:{}
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -199,6 +206,23 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				goalReviewCycleIdHighlight: action.payload,
+			};
+		case SET_PERFORMANCE_REVIEW_CYCLE:
+			return {
+				...state,
+				currentGoalReviewCycle: action.payload,
+			};
+		case GET_PERFORMANCE_REVIEW_SUCCESS:
+			return {
+				...state,
+				goalReviewCycle: action.payload.entityList,
+				goalReviewCycleFailed: false,
+			};
+		case GET_PERFORMANCE_REVIEW_FAILED:
+			return {
+				...state,
+				goalReviewCycle: [],
+				goalReviewCycleFailed: true,
 			};
 		case REFRESH_GOAL_REVIEW_LIST:
 			return {
