@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetails } from '../../config/utils';
 import { currentDashboardTab, hidePerformanceCycle } from '../../action/common';
 import { UserPerformTabPanel, UserPerformTabs } from '../UserPerformance/UserPerformTabs';
-import { PerformanceReview } from '../PerformanceReview';
+import { SelfReview } from './SelfReview';
 
 export const GoalsReview = (props: any) => {
 	const { t } = useTranslation();
@@ -64,13 +64,13 @@ export const GoalsReview = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<UserPerformTabPanel value={tabSelected} index={0}>
-					<PerformanceReview {...props} fromTeamDetails={false} drUserData={userDetails} backClicked={() => {}} />
+					<SelfReview {...props} fromTeamDetails={false} drUserData={userDetails} backClicked={() => {}} />
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={1}>
-					<PerformanceReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+					<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>
-					<PerformanceReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+					<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
 				</UserPerformTabPanel>
 			</Box>
 		</>

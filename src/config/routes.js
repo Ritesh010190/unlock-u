@@ -76,7 +76,7 @@ import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
 import { setPipImprovementData, setFeedbackImprovementData } from '../action/performanceImprovementPlan';
-import { GoalsReview } from '../components/GoalsReview'
+import { GoalsReview } from '../components/GoalsReview';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {

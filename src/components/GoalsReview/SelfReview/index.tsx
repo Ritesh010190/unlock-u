@@ -13,14 +13,14 @@ import {
 	Typography,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../Common/OKRButton';
-import { AttachmentIcon, CalendarIcon, KpiIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
-import '../../styles/pages/user-goals/user-goals-listing.scss';
-import '../../styles/pages/user-goals/teams-goals-card.scss';
-import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../config/svg/CommonSvg';
-import CkEditor from '../Common/CkEditor/CkEditor';
-import ReactDateRangePicker from '../Common/ReactDateRangePicker';
-import { CategorySettings } from './CategorySettings';
+import { OKRButton } from '../../Common/OKRButton';
+import { AttachmentIcon, CalendarIcon, KpiIcon, RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
+import '../../../styles/pages/user-goals/user-goals-listing.scss';
+import '../../../styles/pages/user-goals/teams-goals-card.scss';
+import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../../config/svg/CommonSvg';
+import CkEditor from '../../Common/CkEditor/CkEditor';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { CategorySettings } from '../CategorySettings';
 import {
 	getGoalAlertConversation,
 	getPerformanceGoalDocument,
@@ -28,7 +28,7 @@ import {
 	getSelfReviewList,
 	saveUserGoalApi,
 	setPerfomanceGoalAttachmentCount,
-} from '../../action/adminSettings';
+} from '../../../action/adminSettings';
 import {
 	checkUnSavePopUpVisible,
 	formatDate,
@@ -36,22 +36,22 @@ import {
 	getMonthDateYearTime,
 	getUserDetails,
 	getUserName,
-} from '../../config/utils';
+} from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
-import { Enums } from '../../config/enums';
-import { ErrorIcon } from '../../config/svg/formElementIcons';
-import { BackArrow } from '../../config/svg/GlobalSvg';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
-import WelcomeImage from '../../images/my-goal-bg.svg';
-import AlertDialog from '../Common/Dialog';
-import { setPerformanceGoalForRedirection } from '../../action/common';
+import { Enums } from '../../../config/enums';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import WelcomeImage from '../../../images/my-goal-bg.svg';
+import AlertDialog from '../../Common/Dialog';
+import { setPerformanceGoalForRedirection } from '../../../action/common';
 import { useSnackbar } from 'notistack';
-import { CommonEditorBox } from '../Common/CommonEditorBox';
-import { GoalSettings } from './GoalSettings';
-import { NumberFormatComponent } from '../Common/NumberFormat';
-import { ChangeStatusIcon, ManagerAssessmentIcon, SelfAssessmentIcon } from '../../config/svg/AssessmentSvg';
+import { CommonEditorBox } from '../../Common/CommonEditorBox';
+import { GoalSettings } from '../GoalSettings';
+import { NumberFormatComponent } from '../../Common/NumberFormat';
+import { ChangeStatusIcon, ManagerAssessmentIcon, SelfAssessmentIcon } from '../../../config/svg/AssessmentSvg';
 
-export const PerformanceReview: React.FC<any> = (props) => {
+export const SelfReview: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
 	const [editorText, setEditorText] = useState<any>('');
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
