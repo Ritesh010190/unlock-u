@@ -48,6 +48,7 @@ import { useSnackbar } from 'notistack';
 import { CommonEditorBox } from '../Common/CommonEditorBox';
 import { GoalSettings } from './GoalSettings';
 import { NumberFormatComponent } from '../Common/NumberFormat';
+import { ChangeStatusIcon, ManagerAssessmentIcon, SelfAssessmentIcon } from '../../config/svg/AssessmentSvg';
 
 export const PerformanceReview: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -347,6 +348,74 @@ export const PerformanceReview: React.FC<any> = (props) => {
 
 	return (
 		<>
+			<Box className='goals-review-stats-area'>
+				<Box className='goals-review-stats-box-area'>
+					<Box className='self-manager-review-box active'>
+						<Box className='goals-review-stats-box'>
+							<Box className='box-outer-head'>
+								<Box className='box-head'>
+									<SelfAssessmentIcon />
+									<Box className='box-head-right'>
+										<OKRButton className={`btn-link give-review-btn`} text={t('Give Review')} icon={''} />
+									</Box>
+								</Box>
+							</Box>
+							{/* <Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('performsubText')}
+								</Typography>
+							</Box> */}
+							<Box className='box-content'>
+								<Typography variant='h5'>{t('selfAssessment')}</Typography>
+								<Typography variant='h6'>Rate own goals achievements</Typography>
+							</Box>
+						</Box>
+						<Box className='goals-review-stats-box'>
+							<Box className='box-outer-head'>
+								<Box className='box-head'>
+									<ManagerAssessmentIcon />
+									<Box className='box-head-right'>
+										<Typography variant='h2' className='blank-text'>
+											--
+										</Typography>
+									</Box>
+								</Box>
+							</Box>
+							{/* <Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('performsubText')}
+								</Typography>
+							</Box> */}
+							<Box className='box-content'>
+								<Typography variant='h5'>{t('Manager Review')}</Typography>
+								<Typography variant='h6'>Rate goals & plan for growth</Typography>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='goals-review-stats-box'>
+						<Box className='box-outer-head'>
+							<Box className='box-head'>
+								<ChangeStatusIcon />
+								<Box className='box-head-right'>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('Skip Manager')}
+									</Typography>
+								</Box>
+							</Box>
+						</Box>
+						{/* <Box className='box-setting-des'>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('performsubText')}
+							</Typography>
+						</Box> */}
+						<Box className='box-content'>
+							<Typography variant='h5'>{t('Review Status')}</Typography>
+							<Typography variant='h6'>Managerial approval status</Typography>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='goals-review-stats-notes'></Box>
+			</Box>
 			{loader ? (
 				<Box className='loading-center-global'>
 					<Typography>Loading...</Typography>

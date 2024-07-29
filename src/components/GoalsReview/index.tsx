@@ -4,16 +4,13 @@ import { Box, Typography } from '@material-ui/core';
 
 import LinearLoader from '../Common/Loader';
 import Header from '../../containers/Header';
-import '../../styles/pages/user-performance/userAssessmentHeaderBox.scss';
-
-import '../../styles/pages/user-performance/userAssessmentQuesList.scss';
+import '../../styles/pages/goals-review/goalsReview.scss'
 import { CycleTab } from '../Perform/CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetails } from '../../config/utils';
 import { currentDashboardTab, hidePerformanceCycle } from '../../action/common';
 import { UserPerformTabPanel, UserPerformTabs } from '../UserPerformance/UserPerformTabs';
 import { PerformanceReview } from '../PerformanceReview';
-import { PerformanceTeamReview } from '../PerformanceReview/PerformanceTeamReview';
 
 export const GoalsReview = (props: any) => {
 	const { t } = useTranslation();
@@ -46,7 +43,6 @@ export const GoalsReview = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-
 			<Box className='page-subheader' id='page-perform-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
