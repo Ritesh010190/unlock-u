@@ -71,6 +71,7 @@ import {
 	savePerformanceGoalReviewCycleAPI,
 	getPerformanceGoalReviewCycleAPI,
 	deleteGoalReviewCycleAPI,
+	getSelfReviewListAPI
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -112,6 +113,11 @@ export const getPerformanceCycleList = (data) => {
 export const getPerformanceGoalList = (data) => {
 	return () => {
 		return getPerformanceGoalListAPI(data);
+	};
+};
+export const getSelfReviewList = (data) => {
+	return () => {
+		return getSelfReviewListAPI(data);
 	};
 };
 export const getPerformanceGoalResponseLog = (data) => {

@@ -25,6 +25,7 @@ import {
 	getGoalAlertConversation,
 	getPerformanceGoalDocument,
 	getPerformanceGoalList,
+	getSelfReviewList,
 	saveUserGoalApi,
 	setPerfomanceGoalAttachmentCount,
 } from '../../action/adminSettings';
@@ -70,6 +71,7 @@ export const PerformanceReview: React.FC<any> = (props) => {
 	const ref = useRef<any>(null);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
+	const userDetails = getUserDetails();
 
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
@@ -148,7 +150,7 @@ export const PerformanceReview: React.FC<any> = (props) => {
 			const { tabId, cycleId, employeeId, categoryId, conversationId, conversationsReplyId } =
 				redirectedPerformanceGoalDetails || {};
 			if (categoryId) {
-				const performanceGoalsCategory = performanceGoalsList?.performanceGoalSetListingCategories?.find(
+				const performanceGoalsCategory = performanceGoalsList?.goalListingFormCategories?.find(
 					(item: any) => item.performanceGoalLinkedFormCategoryId === categoryId
 				);
 				if (performanceGoalsCategory) {
@@ -160,10 +162,8 @@ export const PerformanceReview: React.FC<any> = (props) => {
 	}, [redirectedPerformanceGoalDetails, performanceGoalsList]);
 
 	useEffect(() => {
-		if (performanceGoalCycle !== null) {
-			getUserPerformanceGoalsList();
-		}
-	}, [performanceGoalCycle]);
+		getUserPerformanceGoalsList();
+	}, []);
 
 	const handleExpandGoals = (e: any, goals: any) => {
 		let list = Object.assign([], expandedGoalList);
@@ -218,10 +218,10 @@ export const PerformanceReview: React.FC<any> = (props) => {
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
 					: 0;
-			let requestParam: any = `performanceGoalCycleId=${performanceGoalCycleId}&employeeId=${
-				drUserData.employeeId
-			}&isMangerView=${fromTeamDetails === true}`;
-			const response: any = await dispatch(getPerformanceGoalList(requestParam));
+			let requestParam: any = `performanceGoalCycleReviewId=15&employeeId=${
+				userDetails?.employeeId
+			}`;
+			const response: any = await dispatch(getSelfReviewList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
 				setLoader(false);
@@ -234,15 +234,15 @@ export const PerformanceReview: React.FC<any> = (props) => {
 	const handleGoalDetailsChange = (key: string, catIndex: number, goalIndex: number, value: any) => {
 		let goalCopy = { ...performanceGoalsList };
 		let oldValue: any =
-			goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key];
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key];
 		if ((key === 'description' || key === 'descriptionDate') && oldValue !== value) {
 			setIsDataChanged(true);
 		}
-		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
-		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][
+		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
+		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][
 			'isDescriptionChanged'
 		] = true;
-		goalCopy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] =
+		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] =
 			false;
 
 		setPerformanceGoalsList(goalCopy);
@@ -277,7 +277,7 @@ export const PerformanceReview: React.FC<any> = (props) => {
 		let expandListCopy = [...expandedGoalList];
 		let goalCopy = { ...performanceGoalsList };
 		let scrollToId = '';
-		goalCopy.performanceGoalSetListingCategories.forEach((catData: any) => {
+		goalCopy.goalListingFormCategories.forEach((catData: any) => {
 			catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
 				if (
 					goalData.isMandatory &&
@@ -503,7 +503,7 @@ export const PerformanceReview: React.FC<any> = (props) => {
 					) : (
 						<Box className='user-goal-section-head'>
 							<Box className='user-goal-section-head-left'>
-								{performanceGoalsList?.performanceGoalSetListingCategories?.length > 0 && (
+								{performanceGoalsList?.goalListingFormCategories?.length > 0 && (
 									<>
 										<Typography variant='h2'>{t('goalsLabel')}</Typography>
 
@@ -557,8 +557,8 @@ export const PerformanceReview: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					)}
-					{!performanceGoalsList?.performanceGoalSetListingCategories ||
-					performanceGoalsList?.performanceGoalSetListingCategories?.length === 0 ? (
+					{!performanceGoalsList?.goalListingFormCategories ||
+					performanceGoalsList?.goalListingFormCategories?.length === 0 ? (
 						<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
 							<Box textAlign='center' className='pad-container'>
 								<Typography variant='h2'>{t('performanceGoalsNoCycleData1')}</Typography>
@@ -574,9 +574,9 @@ export const PerformanceReview: React.FC<any> = (props) => {
 						</Box>
 					) : (
 						<Box className='user-goals-section-content'>
-							{performanceGoalsList?.performanceGoalSetListingCategories &&
-							performanceGoalsList?.performanceGoalSetListingCategories?.length ? (
-								performanceGoalsList?.performanceGoalSetListingCategories?.map((item: any, catIndex: number) => (
+							{performanceGoalsList?.goalListingFormCategories &&
+							performanceGoalsList?.goalListingFormCategories?.length ? (
+								performanceGoalsList?.goalListingFormCategories?.map((item: any, catIndex: number) => (
 									<Box className='user-goals-section-list-panel'>
 										<Box className='user-goals-section-list-panel-inner'>
 											<Box className='user-goals-section-name-panel'>
@@ -909,7 +909,7 @@ export const PerformanceReview: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					{performanceGoalsList?.isEditable && performanceGoalsList?.performanceGoalSetListingCategories?.length > 0 && (
+					{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
 						<Box className='performance-goals-action'>
 							<Box></Box>
 							<Box>
