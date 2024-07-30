@@ -611,7 +611,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('performanceLabel')}</Typography>
 											<List className='left-sub-menu' disablePadding>
-												<ListItem
+											<ListItem
 													className={`${
 														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 0 ? 'active' : ''
 													}`}
@@ -621,7 +621,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<SelfReviewIcon />
 													<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
 												</ListItem>
-												<ListItem
+												{okrMasterData?.isTeamReview && (	<ListItem
 													id='team-review'
 													className={`${
 														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
@@ -630,8 +630,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												>
 													<TeamUserIcon />
 													<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
-												</ListItem>
-												<ListItem
+												</ListItem>)}
+												{okrMasterData?.isApprovals && (	<ListItem
 													className={`${
 														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''
 													}`}
@@ -640,7 +640,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												>
 													<Perform360Icon />
 													<Typography variant='h5'>{t('reviewApprovalsLevel')}</Typography>
-												</ListItem>
+												</ListItem>)}
 											</List>
 										</Box>
 									)}

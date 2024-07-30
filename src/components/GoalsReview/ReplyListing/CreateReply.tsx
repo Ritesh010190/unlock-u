@@ -69,7 +69,7 @@ export const CreateReply = (props: any) => {
 				commentDetailsId: 0,
 				comments: postText,
 				moduleDetailsId:commentDetailsId,// commentData.performanceGoalLinkedFormCategoryId,
-				moduleId: 6,
+				moduleId: 8,
 				employeeId: props.drUserData.employeeId || loggedInUserDetail.employeeId,
 				status: props.performanceGoalsList.status,
 				performanceGoalCycleId:

@@ -94,6 +94,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const { getConversationStatus, conversationList } = useSelector((state: any) => state?.performReducer);
 	const [highlightIds, setHighlightIds] = useState<any[]>([]);
+	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 
 	const dispatch = useDispatch();
 
@@ -199,7 +200,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 
 	const getUserPerformanceGoalsList = async () => {
 		try {
-			let requestParam: any = `moduleId=3&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}&documentLinkId=${performanceGoalsList?.performanceGoalCycleEmployeeId}`;
+			let requestParam: any = `moduleId=8&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}&documentLinkId=${performanceGoalsList?.performanceGoalReviewCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
@@ -221,7 +222,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 
 	const getConversation = (page = 1) => {
-		let data = `moduleId=8&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&ConversationLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
+		let data = `moduleId=7&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&ConversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}`;
 		dispatch(getGoalDataApi(data));
 	};
 
@@ -252,15 +253,15 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	const createConversation = (content = '', editedImageList = []) => {
 		let payLoad: any = {
 			commentDetailsId: 0,
-			ConversationLinkId: performanceGoalsList.performanceGoalCycleEmployeeId,
+			ConversationLinkId: performanceGoalsList.performanceGoalReviewCycleEmployeeId,
 			comments: conversationContent,
 			moduleDetailsId: kr.performanceGoalLinkedFormCategoryId,
-			moduleId: 5,
+			moduleId: 7,
 			employeeId: props.drUserData.employeeId || loggedInUserDetail.employeeId,
 			status: performanceGoalsList.status,
 			performanceGoalCycleId:
-				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
-					? performanceGoalCycle.performanceGoalCycleId
+			currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId
+					? currentGoalReviewCycle?.performanceGoalReviewCycleId
 					: 0,
 			documentRequest: [],
 			type,
@@ -379,7 +380,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		setLikeAnimation(conversation.commentDetailsId);
 		let payload = {
 			moduleDetailsId: conversation.commentDetailsId,
-			moduleId: 5,
+			moduleId: 8,
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: isLike,
 			status: performanceGoalsList.status,
