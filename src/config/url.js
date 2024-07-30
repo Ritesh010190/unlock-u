@@ -74,7 +74,7 @@ export const SelfAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azur
 export const ManagerAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_for_Managers_Enabling_questions.pdf`;
 
 /**Final Assessment Guide Template Url*/
-export const FinalAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_Readiness_for_Role_Transition.pdf`;
+export const FinalAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_for_Potential_Rating.pdf`;
 
 /** team management  */
 export const OkrTeamManagement = `${BaseUrl}/user${apiEndpointSuffix}`;
