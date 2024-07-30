@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
+
 import LinearLoader from '../Common/Loader';
 import Header from '../../containers/Header';
 import '../../styles/pages/goals-review/goalsReview.scss'
-import { CycleTab } from './CycleTab';
+import { CycleTab } from '../Perform/CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetails } from '../../config/utils';
 import { currentDashboardTab, hidePerformanceCycle } from '../../action/common';
@@ -57,7 +58,7 @@ export const GoalsReview = (props: any) => {
 					</Box>
 					<Box className='page-subheader-right'>
 						<CycleTab {...props} fromReview={true} />
-						
+						<Header {...props} fromTab={true} isPerform={true} />
 					</Box>
 				</Box>
 			</Box>

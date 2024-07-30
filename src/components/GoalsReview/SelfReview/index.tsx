@@ -50,6 +50,7 @@ import { CommonEditorBox } from '../../Common/CommonEditorBox';
 import { GoalSettings } from '../GoalSettings';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { ChangeStatusIcon, ManagerAssessmentIcon, SelfAssessmentIcon } from '../../../config/svg/AssessmentSvg';
+import { StarRating } from './StarRating';
 
 export const SelfReview: React.FC<any> = (props) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -72,8 +73,6 @@ export const SelfReview: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 	const userDetails = getUserDetails();
-
-	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
@@ -164,10 +163,8 @@ export const SelfReview: React.FC<any> = (props) => {
 	}, [redirectedPerformanceGoalDetails, performanceGoalsList]);
 
 	useEffect(() => {
-		if (currentGoalReviewCycle?.performanceGoalReviewCycleId) {
-			getUserPerformanceGoalsList();
-		}
-	}, [currentGoalReviewCycle]);
+		getUserPerformanceGoalsList();
+	}, []);
 
 	const handleExpandGoals = (e: any, goals: any) => {
 		let list = Object.assign([], expandedGoalList);
@@ -222,7 +219,9 @@ export const SelfReview: React.FC<any> = (props) => {
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
 					: 0;
-			let requestParam: any = `performanceGoalCycleReviewId=${currentGoalReviewCycle?.performanceGoalReviewCycleId}&employeeId=${userDetails?.employeeId}`;
+			let requestParam: any = `performanceGoalCycleReviewId=15&employeeId=${
+				userDetails?.employeeId
+			}`;
 			const response: any = await dispatch(getSelfReviewList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
@@ -244,7 +243,8 @@ export const SelfReview: React.FC<any> = (props) => {
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][
 			'isDescriptionChanged'
 		] = true;
-		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
+		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] =
+			false;
 
 		setPerformanceGoalsList(goalCopy);
 	};
@@ -373,7 +373,7 @@ export const SelfReview: React.FC<any> = (props) => {
 								</Typography>
 							</Box> */}
 							<Box className='box-content'>
-								<Typography variant='h5'>{t('selfAssessment')}</Typography>
+								<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
 								<Typography variant='h6'>Rate own goals achievements</Typography>
 							</Box>
 						</Box>
@@ -394,7 +394,7 @@ export const SelfReview: React.FC<any> = (props) => {
 								</Typography>
 							</Box> */}
 							<Box className='box-content'>
-								<Typography variant='h5'>{t('Manager Review')}</Typography>
+								<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
 								<Typography variant='h6'>Rate goals & plan for growth</Typography>
 							</Box>
 						</Box>
@@ -904,6 +904,9 @@ export const SelfReview: React.FC<any> = (props) => {
 																	/>
 																</Box>
 															</Box>
+															<Box className='goal-review-rating-area'>
+																<StarRating t={t}/>
+															</Box>
 														</Box>
 													</Collapse>
 												))
@@ -932,7 +935,7 @@ export const SelfReview: React.FC<any> = (props) => {
 										}}
 									/>
 								)}
-								{performanceGoalsList?.status === 0 ? (
+								{performanceGoalsList?.status === 2 ? (
 									<>
 										<OKRButton
 											className={'btn-link'}

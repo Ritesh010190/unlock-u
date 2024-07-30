@@ -2239,5 +2239,6 @@
 	"noGoalSettingCycleMssg":"No goal setting cycle is completed",
 	"selfReviewLevel":"Self Review",
 	"teamReviewLevel":"Team Review",
-	"reviewApprovalsLevel":"Review Approvals"
+	"reviewApprovalsLevel":"Review Approvals",
+	"managerReviewLevel":"Manager Review"
 }
