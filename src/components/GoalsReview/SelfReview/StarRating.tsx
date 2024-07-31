@@ -14,21 +14,22 @@ const labels: { [index: number]: string } = {
 	4: 'Consistently Exceeding Expectations',
   };
 
-
 export const StarRating = (props: any) => {
 	const [rating, setRating] = useState<number | null>(null);
-
+  const [hover, setHover] = useState<number>(-1);
   return (
-    <Box display="flex" justifyContent="center" alignItems="center">
+    <Box className='goal-review-rating-box' display="flex" justifyContent="center" alignItems="center">
       {Object.entries(labels).map(([value, label]) => (
         <Box key={value} textAlign="center" marginRight={2} marginLeft={2}>
           <Rating
             name={label}
-            value={rating && rating >= Number(value) ? 1 : 0}
+            value={(rating !== null ? rating : hover) >= Number(value) ? 1 : 0}
             max={1}
             onChange={(event, newValue) => {
               setRating(Number(value));
             }}
+            onMouseEnter={() => setHover(Number(value))}
+            onMouseLeave={() => setHover(-1)}
             icon={<StarFilledIcon />}
             emptyIcon={<StarBorderIcon />}
           />
