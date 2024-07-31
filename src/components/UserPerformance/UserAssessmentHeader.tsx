@@ -495,9 +495,6 @@ export const UserAssessmentHeader = (props: any) => {
 									<Typography variant='h6' className='font-weight-bold'>
 										{t('January 1 to June 30.')}
 									</Typography>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('This review does not carry any score/weightage towards annual performance scores or ratings.')}
-									</Typography>
 								</>
 							) : (
 								<>
@@ -520,9 +517,6 @@ export const UserAssessmentHeader = (props: any) => {
 						<>
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('Mid-Year Development Review Assessment Period: ')} <strong>{t('January 1 to June 30.')}</strong>
-							</Typography>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('This review does not carry any score/weightage towards annual performance scores or ratings.')}
 							</Typography>
 						</>
 					) : (
