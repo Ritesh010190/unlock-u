@@ -738,6 +738,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																			setDescripError(false);
 																		}}
 																		editorText={goalList.description}
+																		disabled={true}
 																	/>
 																	{(goalList.isError && (
 																		<Typography className='error-field'>
@@ -781,6 +782,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																			handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
 																		}}
 																		defaultValue={goalList.description}
+																		disabled={true}
 																		//value={goalList.number}
 																	/>
 																</Box>
@@ -815,7 +817,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																		placeholderText={`${t('addDate')} ${
 																			goalList.isMandatory === true ? '(mandatory)' : ''
 																		}`}
-																		isDatePickerDisable={!performanceGoalsList?.isEditable}
+																		isDatePickerDisable={true}
 																	/>
 																	{(goalList.isError && (
 																		<Typography className='error-field'>
@@ -858,6 +860,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																				handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
 																			}}
 																			defaultValue={goalList.description}
+																			disabled={true}
 																		/>
 																	</Box>
 																	<Box className='helperText-bottom'>
@@ -890,7 +893,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																			placeholderText={`${t('addDate')} ${
 																				goalList.isMandatory === true ? '(mandatory)' : ''
 																			}`}
-																			isDatePickerDisable={!performanceGoalsList?.isEditable}
+																			isDatePickerDisable={true}
 																		/>
 																		{(goalList.isError && !goalList.descriptionDate && (
 																			<Typography className='error-field'>

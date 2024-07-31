@@ -94,20 +94,6 @@ export const StarRating = (props: any) => {
 						</Box>
 					</Box>
 				))}
-				{question.score ? (
-					<Box className='assess-comment-field editior-pane preview-overlay'>
-						<CkEditor
-							placeholder={t('Write your comments')}
-							showEmoticons={true}
-							value={question.comment}
-							handleEditorChange={(value: string) => {
-								handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex);
-							}}
-						/>
-					</Box>
-				) : (
-					<></>
-				)}
 			</Box>
 			<Box className={'goal-review-comment-box'}>
 				<OKRButton
@@ -122,12 +108,16 @@ export const StarRating = (props: any) => {
 					handleClick={(e: any) => {}}
 				/>
 				<Box className='assess-comment-field editior-pane preview-overlay'>
-					<CkEditor
-						placeholder={t('Write your comments')}
-						showEmoticons={true}
-						value={''}
-						handleEditorChange={(value: string) => {}}
-					/>
+					<Box className='assess-comment-field editior-pane preview-overlay'>
+						<CkEditor
+							placeholder={t('Write your comments')}
+							showEmoticons={true}
+							value={question.comment}
+							handleEditorChange={(value: string) => {
+								handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex);
+							}}
+						/>
+					</Box>
 				</Box>
 			</Box>
 		</Box>
