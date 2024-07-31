@@ -332,7 +332,7 @@ export const SelfReview: React.FC<any> = (props) => {
 			let postGoalData: any[] = formData.postGoalData;
 			let formError: boolean = formData.formError;
 			const requestParams = {
-				performanceGoalRatingAssessmentId: performanceGoalsList.performanceGoalReviewCycleEmployeeId,
+				performanceGoalRatingAssessmentId: 0,
 				performanceGoalReviewCycleId: currentGoalReviewCycle?.performanceGoalReviewCycleId,
 				employeeId: userDetails?.employeeId,
 				performanceGoalSetId:performanceGoalsList.performanceGoalSetId,
