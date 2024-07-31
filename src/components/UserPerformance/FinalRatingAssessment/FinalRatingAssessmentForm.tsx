@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, ClickAwayListener, Link, List, ListItem, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, Link, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { CommentIcon, DownloadIcon } from '../../../config/svg/CommonSvg';
 import CkEditor from '../../Common/CkEditor/CkEditor';
@@ -180,7 +180,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 									<span>
 										<DownloadIcon />
 									</span>
-									{t('Role Transition Level Guide')}
+									{t('Potential Rating Guide')}
 								</Link>
 							</Typography>
 						</>
@@ -243,12 +243,29 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 					<Box className='final-rating-comment-box'>
 						<Box className='final-rating-label'>
 							<CommentIcon />
-							<Typography variant='h4' className='font-weight-normal'>
-								{tenantData && tenantData.domainName === InfoprolearningDomainName
-									? t('reflectionOrRemarksLabelInfoPro')
-									: t('reflectionOrRemarksLabel')}{' '}
-								{isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
-							</Typography>
+							{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
+								<>
+									<Tooltip
+										arrow
+										title={
+											`Use the "Potential Rating Guide" to accurately assess an team member's potential by rating them as High, Medium, or Emerging based on clear and concise criteria.`
+										}
+										aria-label=''
+									>
+										<Typography variant='h4' className='font-weight-normal'>
+											{t('reflectionOrRemarksLabelInfoPro')}
+											{isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
+										</Typography>
+									</Tooltip>
+								</>
+							) : (
+								<>
+									<Typography variant='h4' className='font-weight-normal'>
+										{t('reflectionOrRemarksLabel')}
+										{isFinalCommentMandatory && <i style={{ color: 'red' }}>*</i>}
+									</Typography>
+								</>
+							)}
 						</Box>
 						<Box
 							className={`final-rating-comment-field helperText-bottom editior-pane long-text preview-overlay ${
