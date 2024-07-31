@@ -81,7 +81,6 @@ export const SelfReview: React.FC<any> = (props) => {
 	const maxDateValue = new Date();
 	maxDateValue.setFullYear(maxDateValue.getFullYear() + 20);
 	useEffect(() => {
-		console.log(currentGoalReviewCycle)
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
 				dispatch(setPerformanceGoalForRedirection(null));
@@ -99,7 +98,7 @@ export const SelfReview: React.FC<any> = (props) => {
 	}, [isDataChanged]);
 	useEffect(() => {
 		if (currentGoalReviewCycle?.performanceGoalReviewCycleId) {
-		getUserPerformanceGoalsList();
+			getUserPerformanceGoalsList();
 		}
 	}, [currentGoalReviewCycle]);
 	const handleCheckUnSaveData = (event: any) => {
@@ -227,8 +226,8 @@ export const SelfReview: React.FC<any> = (props) => {
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
 					: 0;
-					let requestParam: any = `performanceGoalCycleReviewId=${currentGoalReviewCycle?.performanceGoalReviewCycleId}&employeeId=${userDetails?.employeeId}`;
-					const response: any = await dispatch(getSelfReviewList(requestParam));
+			let requestParam: any = `performanceGoalCycleReviewId=${currentGoalReviewCycle?.performanceGoalReviewCycleId}&employeeId=${userDetails?.employeeId}`;
+			const response: any = await dispatch(getSelfReviewList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
 				setLoader(false);
@@ -335,7 +334,7 @@ export const SelfReview: React.FC<any> = (props) => {
 				performanceGoalRatingAssessmentId: 0,
 				performanceGoalReviewCycleId: currentGoalReviewCycle?.performanceGoalReviewCycleId,
 				employeeId: userDetails?.employeeId,
-				performanceGoalSetId:performanceGoalsList.performanceGoalSetId,
+				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
 				performanceGoalReviewWorkFlowTypeId: 1,
 				status: isDraft ? 1 : status,
 				performanceGoalRatingAssessmentDetailRequest: postGoalData,
@@ -1030,7 +1029,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					{!performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
+					{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
 						<Box className='performance-goals-action'>
 							<Box></Box>
 							<Box>
@@ -1059,7 +1058,7 @@ export const SelfReview: React.FC<any> = (props) => {
 											id='pip_create_submit_form'
 											text={t('approveLabel')}
 											handleClick={() => {
-												showSavePopup(false, 4);
+												saveUserGoalClick(false, 2);
 											}}
 										/>
 									</>
