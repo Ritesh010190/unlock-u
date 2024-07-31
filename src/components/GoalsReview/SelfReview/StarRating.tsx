@@ -72,7 +72,7 @@ export const StarRating = (props: any) => {
 							name={`${
 								question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
 							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
-							value={(question.score && question.score ? question.score : hover) >= Number(value) ? 1 : 0}
+							value={question.score && question.score >= Number(value) ? 1 : 0}
 							//value={(rating !== null ? rating : hover) >= Number(value) ? 1 : 0}
 							max={1}
 							onChange={(event, newValue) => {
