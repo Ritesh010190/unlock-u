@@ -2236,5 +2236,9 @@
 	"piFormttachmentNotes":"Only .doc, .xls, .pdf files are allowed. Individual file upload size limit is 30 MB max",
 	"uploadPiForm":"Upload PI form",
 	"deleteGoalReviewCycleTitle":"Deleting Goal review cycle?",
-	"noGoalSettingCycleMssg":"No goal setting cycle is completed"
+	"noGoalSettingCycleMssg":"No goal setting cycle is completed",
+	"selfReviewLevel":"Self Review",
+	"teamReviewLevel":"Team Review",
+	"reviewApprovalsLevel":"Review Approvals",
+	"managerReviewLevel":"Manager Review"
 }

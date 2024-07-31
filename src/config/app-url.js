@@ -29,6 +29,7 @@ export const RECOGNIZE = '/recognize';
 export const GLOBAL_Task = '/task';
 export const PERFORM_DEVELOPMENT = '/perform-development';
 export const LETTER_GEN = "/lettergen"
+export const GOAL_REVIEW = "/goal-review"
 export const USER_ROUTES = [
 	'admin',
 	'unlock-me',
@@ -49,6 +50,7 @@ export const USER_ROUTES = [
 	'perform',
 	'task',
 	'perform-development',
+	'goal-review',
 ];
 export const VALID_ROUTES = [
 	'admin',
@@ -73,4 +75,5 @@ export const VALID_ROUTES = [
 	'lettergen',
 	'task',
 	'perform-development',
+	'goal-review',
 ];

@@ -38,6 +38,7 @@ import {
 	LETTER_GEN,
 	GLOBAL_Task,
 	PERFORM_DEVELOPMENT,
+	GOAL_REVIEW,
 } from './app-url';
 import {
 	updateRoute,
@@ -75,6 +76,7 @@ import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
 import { setPipImprovementData, setFeedbackImprovementData } from '../action/performanceImprovementPlan';
+import { GoalsReview } from '../components/GoalsReview';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -499,6 +501,14 @@ export default function AppRoutes(props) {
 						store.dispatch(updateRoute(PERFORM));
 					}, 3000);
 					history.push(PERFORM);
+					
+				} else if (urlType === 'goal-review') {
+					setTimeout(() => {
+						store.dispatch(currentDashboardTabForSO(false));
+						//store.dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
+						store.dispatch(updateRoute(GOAL_REVIEW));
+					}, 3000);
+					history.push(GOAL_REVIEW);
 				} else if (urlType === 'perform-development') {
 					const pipId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					let pipData = {
@@ -673,6 +683,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={LETTER_GEN} exact component={LetterGen} />
 				<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
 				<PrivateRoute path={PERFORM_DEVELOPMENT} exact component={PerformanceDevelopment} />
+				<PrivateRoute path={GOAL_REVIEW} exact component={GoalsReview} />
 			</RenderRoute>
 		</Switch>
 	);
