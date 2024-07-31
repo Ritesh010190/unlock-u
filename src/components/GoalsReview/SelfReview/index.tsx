@@ -26,6 +26,7 @@ import {
 	getPerformanceGoalDocument,
 	getPerformanceGoalList,
 	getSelfReviewList,
+	saveGoalReviewSavedApi,
 	saveUserGoalApi,
 	setPerfomanceGoalAttachmentCount,
 } from '../../../action/adminSettings';
@@ -73,12 +74,14 @@ export const SelfReview: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 	const userDetails = getUserDetails();
+	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
 	const maxDateValue = new Date();
 	maxDateValue.setFullYear(maxDateValue.getFullYear() + 20);
 	useEffect(() => {
+		console.log(currentGoalReviewCycle)
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
 				dispatch(setPerformanceGoalForRedirection(null));
@@ -94,6 +97,11 @@ export const SelfReview: React.FC<any> = (props) => {
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isDataChanged]);
+	useEffect(() => {
+		if (currentGoalReviewCycle?.performanceGoalReviewCycleId) {
+		getUserPerformanceGoalsList();
+		}
+	}, [currentGoalReviewCycle]);
 	const handleCheckUnSaveData = (event: any) => {
 		// if (ref3?.current?.contains(event?.target)) {
 		// 	//
@@ -219,8 +227,8 @@ export const SelfReview: React.FC<any> = (props) => {
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
 					: 0;
-			let requestParam: any = `performanceGoalCycleReviewId=15&employeeId=${userDetails?.employeeId}`;
-			const response: any = await dispatch(getSelfReviewList(requestParam));
+					let requestParam: any = `performanceGoalCycleReviewId=${currentGoalReviewCycle?.performanceGoalReviewCycleId}&employeeId=${userDetails?.employeeId}`;
+					const response: any = await dispatch(getSelfReviewList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
 				setLoader(false);
@@ -325,16 +333,15 @@ export const SelfReview: React.FC<any> = (props) => {
 			let formError: boolean = formData.formError;
 			const requestParams = {
 				performanceGoalRatingAssessmentId: performanceGoalsList.performanceGoalReviewCycleEmployeeId,
-				performanceGoalReviewCycleId: 0,
-				performanceGoalSetId: 0,
-				employeeId: 0,
-				reportingTo: 0,
-				performanceGoalReviewWorkFlowTypeId: 0,
+				performanceGoalReviewCycleId: currentGoalReviewCycle?.performanceGoalReviewCycleId,
+				employeeId: userDetails?.employeeId,
+				performanceGoalSetId:performanceGoalsList.performanceGoalSetId,
+				performanceGoalReviewWorkFlowTypeId: 1,
 				status: isDraft ? 1 : status,
 				performanceGoalRatingAssessmentDetailRequest: postGoalData,
 			};
 			if (!formError || isDraft) {
-				const response: any = await dispatch(saveUserGoalApi(requestParams));
+				const response: any = await dispatch(saveGoalReviewSavedApi(requestParams));
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					setPerformanceGoalsList(response?.data.entity);
 					getUserPerformanceGoalsList();
@@ -1023,7 +1030,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
+					{!performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
 						<Box className='performance-goals-action'>
 							<Box></Box>
 							<Box>
@@ -1037,7 +1044,7 @@ export const SelfReview: React.FC<any> = (props) => {
 										}}
 									/>
 								)}
-								{performanceGoalsList?.status === 2 ? (
+								{performanceGoalsList?.status === 0 ? (
 									<>
 										<OKRButton
 											className={'btn-link'}

@@ -656,3 +656,4 @@ export const GOAL_CONVERSATION_ALERT = `${UserManagement}/PerformanceGoalSet/Red
 export const DEFAULT_CC_USER = `${UserManagement}/User/DefaultReviewers`;
 export const FEEDBACK_AVAILABLE_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/IsInitiateMeetingPermissionAvailable`;
 export const FEEDBACK_SEARCH_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneEmployeeSearch`;
+export const GOAL_REVIEW_SAVE = `${UserManagement}/PerformanceGoalRatingAssessment`;
