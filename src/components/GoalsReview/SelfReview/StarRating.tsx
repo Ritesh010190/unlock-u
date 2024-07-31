@@ -49,11 +49,15 @@ export const StarRating = (props: any) => {
 		getLabelText,
 		t,
 	} = props;
-	const [rating, setRating] = useState<number | null>(null);
 	const [hover, setHover] = useState<number>(-1);
+	const [openComments, setOpenComments] = useState<boolean>(false);
 
 	const getDetailsBasedOnKey = (keyName: string) => {
 		return question[keyName];
+	};
+
+	const handleCommentsToggle = () => {
+		setOpenComments((prev) => !prev);
 	};
 	return (
 		<Box className='goal-self-review-area'>
@@ -68,7 +72,7 @@ export const StarRating = (props: any) => {
 							name={`${
 								question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
 							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
-							value={question.score && question.score >= Number(value) ? 1 : 0}
+							value={(question.score && question.score ? question.score : hover) >= Number(value) ? 1 : 0}
 							//value={(rating !== null ? rating : hover) >= Number(value) ? 1 : 0}
 							max={1}
 							onChange={(event, newValue) => {
@@ -78,13 +82,13 @@ export const StarRating = (props: any) => {
 							onMouseLeave={() => setHover(-1)}
 							onChangeActive={(event, newHover) => {
 								/*handleChangeStarQuestionHoverValue(
-                event,
-                newHover,
-                question,
-                questionIndex,
-                section,
-                sectionIndex
-              );*/
+									event,
+									newHover,
+									question,
+									questionIndex,
+									section,
+									sectionIndex
+								);*/
 							}}
 							icon={<StarFilledIcon />}
 							emptyIcon={<StarBorderIcon />}
@@ -98,17 +102,19 @@ export const StarRating = (props: any) => {
 			<Box className={'goal-review-comment-box'}>
 				<OKRButton
 					id='comment-btn'
-					className='btn-small-text assess-comments-btn'
+					className='btn-small-text goal-review-comments-btn'
 					icon={<CommentIcon />}
 					text={
 						<>
 							{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 						</>
 					}
-					handleClick={(e: any) => {}}
+					handleClick={(e: any) => {
+						handleCommentsToggle();
+					}}
 				/>
-				<Box className='assess-comment-field editior-pane preview-overlay'>
-					<Box className='assess-comment-field editior-pane preview-overlay'>
+				<Collapse in={openComments} className='goal-review-comments-field'>
+					<Box className='goal-review-comments-editor-panel editior-pane preview-overlay'>
 						<CkEditor
 							placeholder={t('Write your comments')}
 							showEmoticons={true}
@@ -118,7 +124,7 @@ export const StarRating = (props: any) => {
 							}}
 						/>
 					</Box>
-				</Box>
+				</Collapse>
 			</Box>
 		</Box>
 	);

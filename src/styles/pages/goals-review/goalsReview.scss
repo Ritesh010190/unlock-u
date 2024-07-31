@@ -211,7 +211,7 @@
 	.goal-review-comment-box {
 		margin-top: 10px;
 		position: relative;
-		.assess-comments-btn {
+		.goal-review-comments-btn {
 			text-transform: unset !important;
 			.MuiButton-label {
 				@include flex;
@@ -231,9 +231,12 @@
 				font-weight: $font-weight-bold;
 			}
 		}
-		.assessment-comments-field {
+		.goal-review-comments-field {
 			.MuiCollapse-wrapper {
 				margin-top: 10px;
+				.MuiCollapse-wrapperInner {
+					padding: 0;
+				}
 			}
 		}
 		.error-field {
@@ -246,7 +249,7 @@
 			}
 		}
 		&.assess-comment-box-error {
-			.assessment-comments-field {
+			.goal-review-comments-field {
 				.ck.ck-toolbar {
 					border-color: $color-text-info !important;
 				}
