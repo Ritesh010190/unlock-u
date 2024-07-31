@@ -12,6 +12,10 @@
 	}
 	.MuiTypography-root.alert-text {
 		margin-right: 40px;
+		svg {
+			width: 14px;
+			height: 14px;
+		}
 	}
 	ul {
 		@include flex;
