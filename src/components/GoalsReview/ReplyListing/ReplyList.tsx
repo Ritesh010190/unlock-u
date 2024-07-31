@@ -196,7 +196,7 @@ export const ReplyList = (props: any) => {
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: like,
 			moduleDetailsId: conversation.commentDetailsId,
-			moduleId: 6,
+			moduleId: 9,
 		};
 		let response: any = await dispatch(saveLikeGoalData(payload));
 		if (response.data.status === Enums.STATUS_SUCCESS) {

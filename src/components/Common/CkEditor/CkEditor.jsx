@@ -213,6 +213,8 @@ export default class CkEditor extends React.Component {
 							extraPlugins:
 								this.props.uploadImage && this.props.enableTagging
 									? [MentionCustomization, SpecialCharactersEmoji, MyCustomUploadAdapterPlugin]
+									: this.props.uploadImage
+									? [SpecialCharactersEmoji, MyCustomUploadAdapterPlugin]
 									: this.props.enableTagging
 									? [MentionCustomization, SpecialCharactersEmoji]
 									: [SpecialCharactersEmoji],

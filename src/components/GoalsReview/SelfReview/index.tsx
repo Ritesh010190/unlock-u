@@ -301,7 +301,12 @@ export const SelfReview: React.FC<any> = (props) => {
 				}
 				postGoalData.push({
 					performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
-					description: String(goalData.description),
+					performanceGoalSetId: goalData.performanceGoalSetId,
+					performanceGoalSetDetailId: goalData.performanceGoalSetDetailId,
+					performanceGoalReviewWorkFlowTypeId: catData.performanceGoalLinkedFormCategoryId,
+					score: goalData.score ? goalData.score : 0,
+					comment: String(goalData.description),
+					status: 0,
 					isDescriptionChanged: goalData.isDescriptionChanged || false,
 					descriptionDate: goalData.descriptionDate ? formatFeedbackDate(new Date(goalData.descriptionDate)) : null,
 				});
@@ -317,6 +322,7 @@ export const SelfReview: React.FC<any> = (props) => {
 	const saveUserGoalClick = async (isDraft = false, status: number) => {
 		try {
 			let formData: any = validateForm(isDraft);
+			//console.log('formData', formData); return false;
 			let postGoalData: any[] = formData.postGoalData;
 			let formError: boolean = formData.formError;
 			const requestParams = {
@@ -483,16 +489,15 @@ export const SelfReview: React.FC<any> = (props) => {
 								)}
 							</Box>
 							<Box className='user-goal-section-head-right'>
-								{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
-									<Tooltip title={t('goalSettingDuration')} arrow>
-										<Box className='user-goals-setting-duration'>
-											<CalendarIcon />
-											<Typography variant='h6'>{`${getMonthDateYearTime(
-												performanceGoalsList?.settingDurationStartDate
-											)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
-										</Box>
-									</Tooltip>
-								)}
+								<Tooltip title={t('goalSettingDuration')} arrow>
+									<Box className='user-goals-setting-duration'>
+										<CalendarIcon />
+										<Typography variant='h6'>{`${getMonthDateYearTime(
+											performanceGoalsList?.settingDurationStartDate
+										)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+									</Box>
+								</Tooltip>
+
 								{performanceGoalsList?.goalFormName && (
 									<Box className='user-goal-form-name'>
 										<KpiIcon />
@@ -527,14 +532,17 @@ export const SelfReview: React.FC<any> = (props) => {
 													label={performanceGoalsList?.statusName}
 												/>
 											))}
-										{performanceGoalsList?.isAlertMessageVisible ? (
-											<Box className='goals-remaining-days'>
-												<AlertInfoIcon />
-												<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
-											</Box>
-										) : (
-											<></>
-										)}
+
+										<Box
+											className={
+												performanceGoalsList?.isAlertMessageVisible
+													? 'goals-remaining-days'
+													: 'user-goal-section-head-right'
+											}
+										>
+											{performanceGoalsList?.isAlertMessageVisible && <AlertInfoIcon />}
+											<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
+										</Box>
 									</>
 								)}
 							</Box>

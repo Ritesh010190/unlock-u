@@ -48,7 +48,7 @@ export const GoalSettingsDrawer: React.FC<any> = (props) => {
 	const getUserPerformanceGoalsList = async () => {
 		try {
 			setLoader(true);
-			let requestParam: any = `moduleId=4&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${props.performanceGoalsList?.performanceGoalCycleEmployeeId}`;
+			let requestParam: any = `moduleId=4&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${props.performanceGoalsList?.PerformanceGoalReviewCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
