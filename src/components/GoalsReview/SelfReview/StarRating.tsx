@@ -56,23 +56,28 @@ export const StarRating = (props: any) => {
 		return question[keyName];
 	};
 	return (
-		<Box className='goal-review-rating-box' display='flex' justifyContent='center' alignItems='center'>
-			{Object.entries(labels).map(([value, label]) => (
-				<Box key={value} textAlign='center' marginRight={2} marginLeft={2}>
-					<Rating
-						name={`${
-							question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
-						}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
-						value={question.score && question.score >= Number(value) ? 1 : 0}
-						//value={(rating !== null ? rating : hover) >= Number(value) ? 1 : 0}
-						max={1}
-						onChange={(event, newValue) => {
-							handleChangeStarQuestionValue(event, Number(value), question, questionIndex, section, sectionIndex);
-						}}
-						onMouseEnter={() => setHover(Number(value))}
-						onMouseLeave={() => setHover(-1)}
-						onChangeActive={(event, newHover) => {
-							/*handleChangeStarQuestionHoverValue(
+		<Box className='goal-self-review-area'>
+			<Box className='goal-self-review-title'>
+				<SelfReviewIcon />
+				<Typography>{t('selfReviewLevel')}</Typography>
+			</Box>
+			<Box className='goal-review-rating-box'>
+				{Object.entries(labels).map(([value, label]) => (
+					<Box key={value} textAlign='center' className='goal-review-star-rating'>
+						<Rating
+							name={`${
+								question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
+							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
+							value={question.score && question.score >= Number(value) ? 1 : 0}
+							//value={(rating !== null ? rating : hover) >= Number(value) ? 1 : 0}
+							max={1}
+							onChange={(event, newValue) => {
+								handleChangeStarQuestionValue(event, Number(value), question, questionIndex, section, sectionIndex);
+							}}
+							onMouseEnter={() => setHover(Number(value))}
+							onMouseLeave={() => setHover(-1)}
+							onChangeActive={(event, newHover) => {
+								/*handleChangeStarQuestionHoverValue(
                 event,
                 newHover,
                 question,
@@ -80,27 +85,51 @@ export const StarRating = (props: any) => {
                 section,
                 sectionIndex
               );*/
-						}}
-						icon={<StarFilledIcon />}
-						emptyIcon={<StarBorderIcon />}
-					/>
-					<Typography variant='body2'>{label}</Typography>
-				</Box>
-			))}
-			{question.score ? (
+							}}
+							icon={<StarFilledIcon />}
+							emptyIcon={<StarBorderIcon />}
+						/>
+						<Box className='goal-rating-level'>
+							<Typography>{label}</Typography>
+						</Box>
+					</Box>
+				))}
+				{question.score ? (
+					<Box className='assess-comment-field editior-pane preview-overlay'>
+						<CkEditor
+							placeholder={t('Write your comments')}
+							showEmoticons={true}
+							value={question.comment}
+							handleEditorChange={(value: string) => {
+								handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex);
+							}}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
+			</Box>
+			<Box className={'goal-review-comment-box'}>
+				<OKRButton
+					id='comment-btn'
+					className='btn-small-text assess-comments-btn'
+					icon={<CommentIcon />}
+					text={
+						<>
+							{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+						</>
+					}
+					handleClick={(e: any) => {}}
+				/>
 				<Box className='assess-comment-field editior-pane preview-overlay'>
 					<CkEditor
 						placeholder={t('Write your comments')}
 						showEmoticons={true}
-						value={question.comment}
-						handleEditorChange={(value: string) => {
-							handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex);
-						}}
+						value={''}
+						handleEditorChange={(value: string) => {}}
 					/>
 				</Box>
-			) : (
-				<></>
-			)}
+			</Box>
 		</Box>
 	);
 };

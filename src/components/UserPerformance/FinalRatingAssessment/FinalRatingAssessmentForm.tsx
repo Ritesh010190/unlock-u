@@ -251,6 +251,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 											`Use the "Potential Rating Guide" to accurately assess an team member's potential by rating them as High, Medium, or Emerging based on clear and concise criteria.`
 										}
 										aria-label=''
+										classes={{ popper: 'tooltip-layout-auto' }}
 									>
 										<Typography variant='h4' className='font-weight-normal'>
 											{t('reflectionOrRemarksLabelInfoPro')}

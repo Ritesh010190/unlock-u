@@ -20,10 +20,10 @@
 				border: none;
 				@include border-radius(0px);
 				&:first-child {
-                    border-right: 1.4px solid $color-border-tile;
+					border-right: 1.4px solid $color-border-tile;
 				}
 			}
-            &.active {
+			&.active {
 				background-color: $color-white !important;
 				border: 1.4px solid $color-primary1;
 				@include default-shadow;
@@ -101,7 +101,7 @@
 				padding-left: 34px;
 			}
 			.box-content {
-                margin-top: 15px;
+				margin-top: 15px;
 				.MuiTypography-h6 {
 					font-weight: $font-weight-regular;
 					line-height: $line-height5;
@@ -125,65 +125,135 @@
 	}
 }
 /* Goal rating review CSS */
-.goal-review-rating-box {
-	.MuiRating-root {
-		.MuiRating-label {
-			padding-bottom: 15px;
+.goal-self-review-area {
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1.4px solid $color-hover;
+	.goal-self-review-title {
+		padding-bottom: 15px;
+		@include flex;
+		@include align-items(center);
+		svg {
+			margin-right: 5px;
+			width: 14px;
+			height: 14px;
+		}
+	}
+	.goal-review-rating-box {
+		@include flex;
+		.goal-review-star-rating {
 			width: 110px;
-			@include flex;
-			@include flex-direction(column);
-			@include align-items(center);
-			.MuiRating-icon {
-				@include transition(transform 0.2s);
-				&.MuiRating-iconHover,
-				&.MuiRating-iconActive {
-					transform: scale(1);
-				}
-			}
-			span {
-				&.MuiRating-visuallyhidden {
-					position: relative;
-					text-align: center;
-					top: 5px;
-					width: 110px;
-					height: auto;
-					clip: unset;
+			.goal-rating-level {
+				.MuiTypography-root {
 					font-size: $font-size-h6;
 					line-height: $line-height5;
 					color: $color-secondary1;
-					opacity: 0;
-					@include transition(0.25s);
-				}
-				&.first-rating + .MuiRating-visuallyhidden,
-				&.last-rating + .MuiRating-visuallyhidden {
-					opacity: 1;
-				}
-				&.star-hover-rating + .MuiRating-visuallyhidden,
-				&.selected-last-rating + .MuiRating-visuallyhidden {
-					opacity: 1;
 				}
 			}
 		}
-		&.Mui-disabled {
-			opacity: 1;
+		.MuiRating-root {
 			.MuiRating-label {
+				padding-bottom: 15px;
+				width: 110px;
+				@include flex;
+				@include flex-direction(column);
+				@include align-items(center);
+				.MuiRating-icon {
+					@include transition(transform 0.2s);
+					&.MuiRating-iconHover,
+					&.MuiRating-iconActive {
+						transform: scale(1);
+					}
+				}
 				span {
 					&.MuiRating-visuallyhidden {
-						color: $color-primary2;
+						// position: relative;
+						// text-align: center;
+						// top: 5px;
+						// width: 110px;
+						// height: auto;
+						// clip: unset;
+						// font-size: $font-size-h6;
+						// line-height: $line-height5;
+						// color: $color-secondary1;
+						// opacity: 0;
+						// @include transition(0.25s);
+						display: none;
+					}
+				}
+			}
+			&.Mui-disabled {
+				opacity: 1;
+				.MuiRating-label {
+					span {
+						&.MuiRating-visuallyhidden {
+							color: $color-primary2;
+						}
+					}
+				}
+			}
+		}
+		&.assessment-rating-box-error {
+			.MuiRating-root {
+				.MuiRating-label {
+					.MuiRating-icon {
+						svg {
+							path {
+								fill: $color-text-info;
+								fill-opacity: 1;
+							}
+						}
 					}
 				}
 			}
 		}
 	}
-	&.assessment-rating-box-error {
-		.MuiRating-root {
-			.MuiRating-label {
-				.MuiRating-icon {
-					svg {
-						path {
-							fill: $color-text-info;
-							fill-opacity: 1;
-						}
+	.goal-review-comment-box {
+		margin-top: 10px;
+		position: relative;
+		.assess-comments-btn {
+			text-transform: unset !important;
+			.MuiButton-label {
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				line-height: 1;
+			}
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+				path {
+					fill: $color-primary1;
+				}
+			}
+			i {
+				font-weight: $font-weight-bold;
+			}
+		}
+		.assessment-comments-field {
+			.MuiCollapse-wrapper {
+				margin-top: 10px;
+			}
+		}
+		.error-field {
+			left: -35px;
+			bottom: calc(100% + 5px);
+			width: 280px;
+			&::before,
+			&::after {
+				right: 70%;
+			}
+		}
+		&.assess-comment-box-error {
+			.assessment-comments-field {
+				.ck.ck-toolbar {
+					border-color: $color-text-info !important;
+				}
+				.ck.ck-editor__main {
+					> .ck-content {
+						border: 1.4px solid $color-text-info;
+						border-top: 1.4px solid rgba($color-primary2, 0.2);
 					}
 				}
 			}
