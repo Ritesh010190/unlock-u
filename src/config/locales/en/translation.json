@@ -2240,5 +2240,8 @@
 	"selfReviewLevel":"Self Review",
 	"teamReviewLevel":"Team Review",
 	"reviewApprovalsLevel":"Review Approvals",
-	"managerReviewLevel":"Manager Review"
+	"managerReviewLevel":"Manager Review",
+	"giveReviewLevel":"Give Review",
+	"rateOnAchievementsLevel":"Rate own goals achievements",
+	"rateGoalsAndPlanForGrowthLevel":"Rate goals & plan for growth"
 }

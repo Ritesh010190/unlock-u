@@ -422,7 +422,7 @@ export const SelfReview: React.FC<any> = (props) => {
 								<Box className='box-head'>
 									<SelfAssessmentIcon />
 									<Box className='box-head-right'>
-										<OKRButton className={`btn-link give-review-btn`} text={t('Give Review')} icon={''} />
+										<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevels')} icon={''} />
 									</Box>
 								</Box>
 							</Box>
@@ -433,7 +433,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Box> */}
 							<Box className='box-content'>
 								<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
-								<Typography variant='h6'>Rate own goals achievements</Typography>
+								<Typography variant='h6'>{t('rateOnAchievementsLevel')}</Typography>
 							</Box>
 						</Box>
 						<Box className='goals-review-stats-box'>
@@ -454,7 +454,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Box> */}
 							<Box className='box-content'>
 								<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
-								<Typography variant='h6'>Rate goals & plan for growth</Typography>
+								<Typography variant='h6'>{t('rateGoalsAndPlanForGrowthLevel')}</Typography>
 							</Box>
 						</Box>
 					</Box>
@@ -1048,18 +1048,18 @@ export const SelfReview: React.FC<any> = (props) => {
 								)}
 								{performanceGoalsList?.status === 0 ? (
 									<>
-										<OKRButton
+										{/* <OKRButton
 											className={'btn-link'}
 											id='pip_create_submit_form'
 											text={t('reconsiderLabel')}
 											handleClick={() => {
 												showSavePopup(false, 3);
 											}}
-										/>
+										/> */}
 										<OKRButton
 											className={'btn-primary'}
 											id='pip_create_submit_form'
-											text={t('approveLabel')}
+											text={t('submit')}
 											handleClick={() => {
 												saveUserGoalClick(false, 2);
 											}}

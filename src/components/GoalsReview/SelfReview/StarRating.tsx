@@ -72,16 +72,18 @@ export const StarRating = (props: any) => {
 							name={`${
 								question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
 							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
-							value={question.score && question.score >= Number(value) ? 1 : 0}
-							//value={(rating !== null ? rating : hover) >= Number(value) ? 1 : 0}
+							//value={question.score && question.score >= Number(value) ? 1 : 0}
+							value={(hover !== -1 ? hover : question.score) >= Number(value) ? 1 : 0}
 							max={1}
 							onChange={(event, newValue) => {
-								handleChangeStarQuestionValue(event, Number(value), question, questionIndex, section, sectionIndex);
+								const newRating = question.score === Number(value) ? 0 : Number(value);
+								handleChangeStarQuestionValue(event, newRating, question, questionIndex, section, sectionIndex);
+								//handleChangeStarQuestionValue(event, Number(value), question, questionIndex, section, sectionIndex);
 							}}
 							onMouseEnter={() => setHover(Number(value))}
 							onMouseLeave={() => setHover(-1)}
-							onChangeActive={(event, newHover) => {
-								/*handleChangeStarQuestionHoverValue(
+							//onChangeActive={(event, newHover) => {
+							/*handleChangeStarQuestionHoverValue(
 									event,
 									newHover,
 									question,
@@ -89,7 +91,7 @@ export const StarRating = (props: any) => {
 									section,
 									sectionIndex
 								);*/
-							}}
+							//}}
 							icon={<StarFilledIcon />}
 							emptyIcon={<StarBorderIcon />}
 						/>
