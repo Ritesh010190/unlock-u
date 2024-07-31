@@ -47,15 +47,16 @@ export const StarRating = (props: any) => {
 		sectionIndex,
 		handleChangeStarQuestionHoverValue,
 		getLabelText,
-    t,
+		t,
 	} = props;
 	const [rating, setRating] = useState<number | null>(null);
+	const [hover, setHover] = useState<number>(-1);
 
 	const getDetailsBasedOnKey = (keyName: string) => {
 		return question[keyName];
 	};
 	return (
-		<Box display='flex' justifyContent='center' alignItems='center'>
+		<Box className='goal-review-rating-box' display='flex' justifyContent='center' alignItems='center'>
 			{Object.entries(labels).map(([value, label]) => (
 				<Box key={value} textAlign='center' marginRight={2} marginLeft={2}>
 					<Rating
@@ -63,10 +64,13 @@ export const StarRating = (props: any) => {
 							question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
 						}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
 						value={question.score && question.score >= Number(value) ? 1 : 0}
+						//value={(rating !== null ? rating : hover) >= Number(value) ? 1 : 0}
 						max={1}
 						onChange={(event, newValue) => {
 							handleChangeStarQuestionValue(event, Number(value), question, questionIndex, section, sectionIndex);
 						}}
+						onMouseEnter={() => setHover(Number(value))}
+						onMouseLeave={() => setHover(-1)}
 						onChangeActive={(event, newHover) => {
 							/*handleChangeStarQuestionHoverValue(
                 event,
@@ -90,11 +94,13 @@ export const StarRating = (props: any) => {
 						showEmoticons={true}
 						value={question.comment}
 						handleEditorChange={(value: string) => {
-              handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex)
-            }}
+							handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex);
+						}}
 					/>
 				</Box>
-			) : <></>}
+			) : (
+				<></>
+			)}
 		</Box>
 	);
 };
