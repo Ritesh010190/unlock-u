@@ -12,29 +12,89 @@ const labels: { [index: number]: string } = {
 	2: 'Successful',
 	3: 'Often Exceeding Expectations',
 	4: 'Consistently Exceeding Expectations',
-  };
+};
 
+const labelslist: any[] = [
+	{
+		id: 1,
+		value: 1,
+		name: 'Not Meeting Expectations',
+	},
+	{
+		id: 2,
+		value: 2,
+		name: 'Successful',
+	},
+	{
+		id: 3,
+		value: 3,
+		name: 'Often Exceeding Expectations',
+	},
+	{
+		id: 4,
+		value: 4,
+		name: 'Consistently Exceeding Expectations',
+	},
+];
 
 export const StarRating = (props: any) => {
+	const {
+		question,
+		section,
+		handleChangeStarQuestionValue,
+		handleChangeStarQuestionTextValue,
+		questionIndex,
+		sectionIndex,
+		handleChangeStarQuestionHoverValue,
+		getLabelText,
+    t,
+	} = props;
 	const [rating, setRating] = useState<number | null>(null);
 
-  return (
-    <Box display="flex" justifyContent="center" alignItems="center">
-      {Object.entries(labels).map(([value, label]) => (
-        <Box key={value} textAlign="center" marginRight={2} marginLeft={2}>
-          <Rating
-            name={label}
-            value={rating && rating >= Number(value) ? 1 : 0}
-            max={1}
-            onChange={(event, newValue) => {
-              setRating(Number(value));
+	const getDetailsBasedOnKey = (keyName: string) => {
+		return question[keyName];
+	};
+	return (
+		<Box display='flex' justifyContent='center' alignItems='center'>
+			{Object.entries(labels).map(([value, label]) => (
+				<Box key={value} textAlign='center' marginRight={2} marginLeft={2}>
+					<Rating
+						name={`${
+							question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
+						}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
+						value={question.score && question.score >= Number(value) ? 1 : 0}
+						max={1}
+						onChange={(event, newValue) => {
+							handleChangeStarQuestionValue(event, Number(value), question, questionIndex, section, sectionIndex);
+						}}
+						onChangeActive={(event, newHover) => {
+							/*handleChangeStarQuestionHoverValue(
+                event,
+                newHover,
+                question,
+                questionIndex,
+                section,
+                sectionIndex
+              );*/
+						}}
+						icon={<StarFilledIcon />}
+						emptyIcon={<StarBorderIcon />}
+					/>
+					<Typography variant='body2'>{label}</Typography>
+				</Box>
+			))}
+			{question.score ? (
+				<Box className='assess-comment-field editior-pane preview-overlay'>
+					<CkEditor
+						placeholder={t('Write your comments')}
+						showEmoticons={true}
+						value={question.comment}
+						handleEditorChange={(value: string) => {
+              handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex)
             }}
-            icon={<StarFilledIcon />}
-            emptyIcon={<StarBorderIcon />}
-          />
-          <Typography variant="body2">{label}</Typography>
-        </Box>
-      ))}
-    </Box>
-  );
+					/>
+				</Box>
+			) : <></>}
+		</Box>
+	);
 };

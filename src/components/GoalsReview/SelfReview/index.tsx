@@ -219,9 +219,7 @@ export const SelfReview: React.FC<any> = (props) => {
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
 					: 0;
-			let requestParam: any = `performanceGoalCycleReviewId=15&employeeId=${
-				userDetails?.employeeId
-			}`;
+			let requestParam: any = `performanceGoalCycleReviewId=15&employeeId=${userDetails?.employeeId}`;
 			const response: any = await dispatch(getSelfReviewList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
@@ -243,8 +241,7 @@ export const SelfReview: React.FC<any> = (props) => {
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][
 			'isDescriptionChanged'
 		] = true;
-		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] =
-			false;
+		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
 
 		setPerformanceGoalsList(goalCopy);
 	};
@@ -272,7 +269,7 @@ export const SelfReview: React.FC<any> = (props) => {
 			}
 		}, 300);
 	};
-	const validateForm = (isDraft = false) => {
+	const validateForm = (isDraft = false, status = 0) => {
 		let postGoalData: any[] = [];
 		let formError: boolean = false;
 		let expandListCopy = [...expandedGoalList];
@@ -305,8 +302,9 @@ export const SelfReview: React.FC<any> = (props) => {
 					performanceGoalSetDetailId: goalData.performanceGoalSetDetailId,
 					performanceGoalReviewWorkFlowTypeId: catData.performanceGoalLinkedFormCategoryId,
 					score: goalData.score ? goalData.score : 0,
-					comment: String(goalData.description),
-					status: 0,
+					comment: String(goalData.comment),
+					description: String(goalData.description),
+					status: status,
 					isDescriptionChanged: goalData.isDescriptionChanged || false,
 					descriptionDate: goalData.descriptionDate ? formatFeedbackDate(new Date(goalData.descriptionDate)) : null,
 				});
@@ -321,20 +319,19 @@ export const SelfReview: React.FC<any> = (props) => {
 	};
 	const saveUserGoalClick = async (isDraft = false, status: number) => {
 		try {
-			let formData: any = validateForm(isDraft);
-			//console.log('formData', formData); return false;
+			let formData: any = validateForm(isDraft, status);
+			//console.log('formData', formData);return false;
 			let postGoalData: any[] = formData.postGoalData;
 			let formError: boolean = formData.formError;
 			const requestParams = {
-				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
-				employeeId: fromTeamDetails ? drUserData.employeeId : userDetail.employeeId,
-				reportingTo: fromTeamDetails ? userDetail.employeeId : userDetail.reportingTo ? userDetail.reportingTo : 0,
-				performanceGoalCycleId:
-					performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
-						? performanceGoalCycle.performanceGoalCycleId
-						: 0,
+				performanceGoalRatingAssessmentId: performanceGoalsList.performanceGoalReviewCycleEmployeeId,
+				performanceGoalReviewCycleId: 0,
+				performanceGoalSetId: 0,
+				employeeId: 0,
+				reportingTo: 0,
+				performanceGoalReviewWorkFlowTypeId: 0,
 				status: isDraft ? 1 : status,
-				performanceGoalSetDetailRequest: postGoalData,
+				performanceGoalRatingAssessmentDetailRequest: postGoalData,
 			};
 			if (!formError || isDraft) {
 				const response: any = await dispatch(saveUserGoalApi(requestParams));
@@ -353,6 +350,62 @@ export const SelfReview: React.FC<any> = (props) => {
 		} catch (error) {}
 	};
 
+	const getLabelText = (value: number, labels: any) => {
+		return `${labels[value - 1]?.name || ''}`;
+	};
+	const handleChangeStarQuestionValue = (
+		event: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number
+	) => {
+		try {
+			handleGoalDetailsChange('score', sectionIndex, questionIndex, value);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const handleChangeStarQuestionTextValue = (
+		event: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number
+	) => {
+		try {
+			handleGoalDetailsChange('comment', sectionIndex, questionIndex, value);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleChangeStarQuestionHoverValue = (
+		event: any,
+		value: any,
+		question: any,
+		questionIndex: number,
+		section: any,
+		sectionIndex: number,
+		employeeDetails: any,
+		employeeIndex: number
+	) => {
+		try {
+			event.preventDefault();
+			event.stopPropagation();
+			/*updateAssessmentFormDetails(
+				{ employeeDetails, employeeIndex },
+				sectionIndex,
+				questionIndex,
+				'starRatingHoverValue',
+				value
+			);*/
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	return (
 		<>
 			<Box className='goals-review-stats-area'>
@@ -905,7 +958,56 @@ export const SelfReview: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 															<Box className='goal-review-rating-area'>
-																<StarRating t={t}/>
+																<StarRating
+																	t={t}
+																	questionIndex={goalIndex}
+																	sectionIndex={catIndex}
+																	question={goalList}
+																	getLabelText={getLabelText}
+																	section={item}
+																	handleChangeStarQuestionValue={(
+																		event: any,
+																		value: any,
+																		question: any,
+																		questionIndex: number,
+																		section: any,
+																		sectionIndex: number
+																	) =>
+																		handleChangeStarQuestionValue(
+																			event,
+																			value,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		)
+																	}
+																	handleChangeStarQuestionTextValue={(
+																		event: any,
+																		value: any,
+																		question: any,
+																		questionIndex: number,
+																		section: any,
+																		sectionIndex: number
+																	) =>
+																		handleChangeStarQuestionTextValue(
+																			event,
+																			value,
+																			question,
+																			questionIndex,
+																			section,
+																			sectionIndex
+																		)
+																	}
+																	handleChangeStarQuestionHoverValue={(
+																		event: any,
+																		value: any,
+																		question: any,
+																		questionIndex: number,
+																		section: any,
+																		sectionIndex: number
+																	) => console.log(event, value, question, questionIndex, section, sectionIndex)}
+																/>
 															</Box>
 														</Box>
 													</Collapse>
