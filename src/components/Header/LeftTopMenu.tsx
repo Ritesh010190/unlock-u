@@ -611,7 +611,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('performanceLabel')}</Typography>
 											<List className='left-sub-menu' disablePadding>
-											<ListItem
+												<ListItem
 													className={`${
 														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 0 ? 'active' : ''
 													}`}
@@ -621,26 +621,30 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<SelfReviewIcon />
 													<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
 												</ListItem>
-												{okrMasterData?.isTeamReview && (	<ListItem
-													id='team-review'
-													className={`${
-														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
-													}`}
-													onClick={(e) => handleMenuClick(e, 1, GOAL_REVIEW)}
-												>
-													<TeamUserIcon />
-													<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
-												</ListItem>)}
-												{okrMasterData?.isApprovals && (	<ListItem
-													className={`${
-														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''
-													}`}
-													id='review-approvals'
-													onClick={(e) => handleMenuClick(e, 2, GOAL_REVIEW)}
-												>
-													<Perform360Icon />
-													<Typography variant='h5'>{t('reviewApprovalsLevel')}</Typography>
-												</ListItem>)}
+												{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
+													<ListItem
+														id='team-review'
+														className={`${
+															props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
+														}`}
+														onClick={(e) => handleMenuClick(e, 1, GOAL_REVIEW)}
+													>
+														<TeamUserIcon />
+														<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
+													</ListItem>
+												)}
+												{okrMasterData?.performanceGoalReviewPermission?.isApprovals && (
+													<ListItem
+														className={`${
+															props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''
+														}`}
+														id='review-approvals'
+														onClick={(e) => handleMenuClick(e, 2, GOAL_REVIEW)}
+													>
+														<Perform360Icon />
+														<Typography variant='h5'>{t('reviewApprovalsLevel')}</Typography>
+													</ListItem>
+												)}
 											</List>
 										</Box>
 									)}
