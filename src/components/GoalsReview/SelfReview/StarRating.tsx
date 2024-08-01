@@ -48,6 +48,7 @@ export const StarRating = (props: any) => {
 		handleChangeStarQuestionHoverValue,
 		getLabelText,
 		t,
+		performanceGoalsList,
 	} = props;
 	const [hover, setHover] = useState<number>(-1);
 	const [openComments, setOpenComments] = useState<boolean>(false);
@@ -94,6 +95,7 @@ export const StarRating = (props: any) => {
 							//}}
 							icon={<StarFilledIcon />}
 							emptyIcon={<StarBorderIcon />}
+							disabled={!performanceGoalsList?.isEditable}
 						/>
 						<Box className='goal-rating-level'>
 							<Typography>{label}</Typography>
@@ -124,6 +126,7 @@ export const StarRating = (props: any) => {
 							handleEditorChange={(value: string) => {
 								handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex);
 							}}
+							disabled={!performanceGoalsList?.isEditable}
 						/>
 					</Box>
 				</Collapse>

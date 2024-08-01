@@ -422,7 +422,15 @@ export const SelfReview: React.FC<any> = (props) => {
 								<Box className='box-head'>
 									<SelfAssessmentIcon />
 									<Box className='box-head-right'>
-										<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevels')} icon={''} />
+										{performanceGoalsList?.selfReviewStatus === 0 ? (
+											<OKRButton className={`btn-link give-review-btn`} text={t('Give Review')} icon={''} />
+										) : performanceGoalsList?.selfReviewStatus === 1 ? (
+											<OKRButton className={`btn-link give-review-btn`} text={t('Resume Review')} icon={''} />
+										) : performanceGoalsList?.selfReviewStatus === 2 ? (
+											<Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
+										) : (
+											<></>
+										)}
 									</Box>
 								</Box>
 							</Box>
@@ -969,6 +977,7 @@ export const SelfReview: React.FC<any> = (props) => {
 															<Box className='goal-review-rating-area'>
 																<StarRating
 																	t={t}
+																	performanceGoalsList={performanceGoalsList}
 																	questionIndex={goalIndex}
 																	sectionIndex={catIndex}
 																	question={goalList}
