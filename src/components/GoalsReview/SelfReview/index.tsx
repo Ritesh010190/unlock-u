@@ -434,6 +434,22 @@ export const SelfReview: React.FC<any> = (props) => {
 										) : (
 											<></>
 										)}
+										<Box className='goal-review-status'>
+											<Chip
+												className={
+													performanceGoalsList?.selfReviewStatus === Enums.ONE
+														? 'draft-chip'
+														: performanceGoalsList?.selfReviewStatus === Enums.TWO
+														? 'lagging-chip'
+														: performanceGoalsList?.selfReviewStatus === Enums.THREE
+														? 'default-grey-chip'
+														: performanceGoalsList?.selfReviewStatus === Enums.FOUR
+														? 'on-track-chip'
+														: ''
+												}
+												label={performanceGoalsList.selfReviewStatusName}
+											/>
+										</Box>
 									</Box>
 								</Box>
 							</Box>
@@ -497,7 +513,16 @@ export const SelfReview: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className='goals-review-stats-notes'></Box>
+				<Box
+					className={`goals-review-stats-notes ${
+						performanceGoalsList?.isAlertMessageVisible ? 'goal-review-error-notes' : ''
+					}`}
+				>
+					{performanceGoalsList?.isAlertMessageVisible && <AlertInfoIcon />}
+					<Typography variant='body2' className='font-weight-normal'>
+						{performanceGoalsList?.alterMessage}
+					</Typography>
+				</Box>
 			</Box>
 			{loader ? (
 				<Box className='loading-center-global'>
@@ -587,38 +612,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							<Box className='user-goal-section-head-left'>
 								{performanceGoalsList?.goalListingFormCategories?.length > 0 && (
 									<>
-										<Typography variant='h2'>{t('goalsLabel')}</Typography>
-
-										{fromTeamDetails ||
-											(performanceGoalsList?.statusName && (
-												<Chip
-													className={
-														performanceGoalsList?.status === Enums.ZERO
-															? 'default-grey-chip'
-															: performanceGoalsList?.status === Enums.ONE
-															? 'draft-chip'
-															: performanceGoalsList?.status === Enums.TWO
-															? 'lagging-chip'
-															: performanceGoalsList?.status === Enums.THREE
-															? 'default-grey-chip'
-															: performanceGoalsList?.status === Enums.FOUR
-															? 'on-track-chip'
-															: ''
-													}
-													label={performanceGoalsList?.statusName}
-												/>
-											))}
-
-										<Box
-											className={
-												performanceGoalsList?.isAlertMessageVisible
-													? 'goals-remaining-days'
-													: 'user-goal-section-head-right'
-											}
-										>
-											{performanceGoalsList?.isAlertMessageVisible && <AlertInfoIcon />}
-											<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
-										</Box>
+										<Typography variant='h2'>{t('selfReviewLevel')}</Typography>
 									</>
 								)}
 							</Box>
@@ -1066,14 +1060,17 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Box>
 							<Box>
 								{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
-									<OKRButton
-										className={'btn-link'}
-										id='pip_create_saveAsDraft_form'
-										text={t('saveDraft')}
-										handleClick={() => {
-											saveUserGoalClick(true, 1);
-										}}
-									/>
+									<>
+										<OKRButton
+											className={'btn-link'}
+											id='pip_create_saveAsDraft_form'
+											text={t('saveDraft')}
+											handleClick={() => {
+												saveUserGoalClick(true, 1);
+											}}
+										/>
+										<Typography>{t('orLabel')}</Typography>
+									</>
 								)}
 								{performanceGoalsList?.status === 0 ? (
 									<>
