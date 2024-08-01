@@ -2243,5 +2243,7 @@
 	"managerReviewLevel":"Manager Review",
 	"giveReviewLevel":"Give Review",
 	"rateOnAchievementsLevel":"Rate own goals achievements",
-	"rateGoalsAndPlanForGrowthLevel":"Rate goals & plan for growth"
+	"rateGoalsAndPlanForGrowthLevel":"Rate goals & plan for growth",
+	"GoalsReviewYetToBeginTitle":"Hang On! Your review is yet to begin.",
+	"GoalsReviewYetToBeginSubTitle":"You have not been added to the review cycle"
 }

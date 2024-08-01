@@ -43,7 +43,7 @@ import { Enums } from '../../../config/enums';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import WelcomeImage from '../../../images/my-goal-bg.svg';
+import YetToBeginImage from '../../../images/assessment-yet-to-begin.svg';
 import AlertDialog from '../../Common/Dialog';
 import { setPerformanceGoalForRedirection } from '../../../action/common';
 import { useSnackbar } from 'notistack';
@@ -631,14 +631,14 @@ export const SelfReview: React.FC<any> = (props) => {
 					performanceGoalsList?.goalListingFormCategories?.length === 0 ? (
 						<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
 							<Box textAlign='center' className='pad-container'>
-								<Typography variant='h2'>{t('performanceGoalsNoCycleData1')}</Typography>
-								<Typography>{t('performanceGoalsNoCycleData2')}</Typography>
+								<Typography variant='h2'>{t('GoalsReviewYetToBeginTitle')}</Typography>
+								<Typography>{t('GoalsReviewYetToBeginSubTitle')}</Typography>
 								<AnimatedIcon
 									className=''
-									width='516'
+									width='388'
 									type='image/svg+xml'
 									alt='WelcomeImage'
-									imagePath={WelcomeImage}
+									imagePath={YetToBeginImage}
 								/>
 							</Box>
 						</Box>

@@ -261,14 +261,30 @@
 		}
 		.error-field {
 			left: -35px;
+			top: auto;
 			bottom: calc(100% + 5px);
-			width: 280px;
+			width: 180px;
+			&::before {
+				top: calc(100% - 1.4px);
+				border-top: 8px solid $color-bg-info;
+			}
+			&::after {
+				top: 100%;
+				border-top: 8px solid $color-border-info;
+			}
+
 			&::before,
 			&::after {
+				margin-right: -3px;
+				border-left: 6px solid transparent;
+				border-right: 6px solid transparent;
 				right: 70%;
 			}
+			.helperText-bottom {
+				color: $color-text-info;
+			}
 		}
-		&.assess-comment-box-error {
+		&.goal-review-comment-box-error {
 			.goal-review-comments-field {
 				.ck.ck-toolbar {
 					border-color: $color-text-info !important;
