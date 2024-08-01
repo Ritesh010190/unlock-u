@@ -81,7 +81,6 @@ export const SelfReview: React.FC<any> = (props) => {
 	const maxDateValue = new Date();
 	maxDateValue.setFullYear(maxDateValue.getFullYear() + 20);
 	useEffect(() => {
-		console.log(currentGoalReviewCycle)
 		if (redirectedPerformanceGoalDetails) {
 			setTimeout(() => {
 				dispatch(setPerformanceGoalForRedirection(null));
@@ -99,7 +98,7 @@ export const SelfReview: React.FC<any> = (props) => {
 	}, [isDataChanged]);
 	useEffect(() => {
 		if (currentGoalReviewCycle?.performanceGoalReviewCycleId) {
-		getUserPerformanceGoalsList();
+			getUserPerformanceGoalsList();
 		}
 	}, [currentGoalReviewCycle]);
 	const handleCheckUnSaveData = (event: any) => {
@@ -227,8 +226,8 @@ export const SelfReview: React.FC<any> = (props) => {
 				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
 					? performanceGoalCycle.performanceGoalCycleId
 					: 0;
-					let requestParam: any = `performanceGoalCycleReviewId=${currentGoalReviewCycle?.performanceGoalReviewCycleId}&employeeId=${userDetails?.employeeId}`;
-					const response: any = await dispatch(getSelfReviewList(requestParam));
+			let requestParam: any = `performanceGoalCycleReviewId=${currentGoalReviewCycle?.performanceGoalReviewCycleId}&employeeId=${userDetails?.employeeId}`;
+			const response: any = await dispatch(getSelfReviewList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
 				setLoader(false);
@@ -335,7 +334,7 @@ export const SelfReview: React.FC<any> = (props) => {
 				performanceGoalRatingAssessmentId: 0,
 				performanceGoalReviewCycleId: currentGoalReviewCycle?.performanceGoalReviewCycleId,
 				employeeId: userDetails?.employeeId,
-				performanceGoalSetId:performanceGoalsList.performanceGoalSetId,
+				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
 				performanceGoalReviewWorkFlowTypeId: 1,
 				status: isDraft ? 1 : status,
 				performanceGoalRatingAssessmentDetailRequest: postGoalData,
@@ -423,7 +422,15 @@ export const SelfReview: React.FC<any> = (props) => {
 								<Box className='box-head'>
 									<SelfAssessmentIcon />
 									<Box className='box-head-right'>
-										<OKRButton className={`btn-link give-review-btn`} text={t('Give Review')} icon={''} />
+										{performanceGoalsList?.selfReviewStatus === 0 ? (
+											<OKRButton className={`btn-link give-review-btn`} text={t('Give Review')} icon={''} />
+										) : performanceGoalsList?.selfReviewStatus === 1 ? (
+											<OKRButton className={`btn-link give-review-btn`} text={t('Resume Review')} icon={''} />
+										) : performanceGoalsList?.selfReviewStatus === 2 ? (
+											<Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
+										) : (
+											<></>
+										)}
 									</Box>
 								</Box>
 							</Box>
@@ -434,7 +441,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Box> */}
 							<Box className='box-content'>
 								<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
-								<Typography variant='h6'>Rate own goals achievements</Typography>
+								<Typography variant='h6'>{t('rateOnAchievementsLevel')}</Typography>
 							</Box>
 						</Box>
 						<Box className='goals-review-stats-box'>
@@ -455,7 +462,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Box> */}
 							<Box className='box-content'>
 								<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
-								<Typography variant='h6'>Rate goals & plan for growth</Typography>
+								<Typography variant='h6'>{t('rateGoalsAndPlanForGrowthLevel')}</Typography>
 							</Box>
 						</Box>
 					</Box>
@@ -739,6 +746,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																			setDescripError(false);
 																		}}
 																		editorText={goalList.description}
+																		disabled={true}
 																	/>
 																	{(goalList.isError && (
 																		<Typography className='error-field'>
@@ -782,6 +790,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																			handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
 																		}}
 																		defaultValue={goalList.description}
+																		disabled={true}
 																		//value={goalList.number}
 																	/>
 																</Box>
@@ -816,7 +825,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																		placeholderText={`${t('addDate')} ${
 																			goalList.isMandatory === true ? '(mandatory)' : ''
 																		}`}
-																		isDatePickerDisable={!performanceGoalsList?.isEditable}
+																		isDatePickerDisable={true}
 																	/>
 																	{(goalList.isError && (
 																		<Typography className='error-field'>
@@ -859,6 +868,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																				handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
 																			}}
 																			defaultValue={goalList.description}
+																			disabled={true}
 																		/>
 																	</Box>
 																	<Box className='helperText-bottom'>
@@ -891,7 +901,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																			placeholderText={`${t('addDate')} ${
 																				goalList.isMandatory === true ? '(mandatory)' : ''
 																			}`}
-																			isDatePickerDisable={!performanceGoalsList?.isEditable}
+																			isDatePickerDisable={true}
 																		/>
 																		{(goalList.isError && !goalList.descriptionDate && (
 																			<Typography className='error-field'>
@@ -967,6 +977,7 @@ export const SelfReview: React.FC<any> = (props) => {
 															<Box className='goal-review-rating-area'>
 																<StarRating
 																	t={t}
+																	performanceGoalsList={performanceGoalsList}
 																	questionIndex={goalIndex}
 																	sectionIndex={catIndex}
 																	question={goalList}
@@ -1030,7 +1041,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							)}
 						</Box>
 					)}
-					{!performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
+					{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
 						<Box className='performance-goals-action'>
 							<Box></Box>
 							<Box>
@@ -1046,20 +1057,20 @@ export const SelfReview: React.FC<any> = (props) => {
 								)}
 								{performanceGoalsList?.status === 0 ? (
 									<>
-										<OKRButton
+										{/* <OKRButton
 											className={'btn-link'}
 											id='pip_create_submit_form'
 											text={t('reconsiderLabel')}
 											handleClick={() => {
 												showSavePopup(false, 3);
 											}}
-										/>
+										/> */}
 										<OKRButton
 											className={'btn-primary'}
 											id='pip_create_submit_form'
-											text={t('approveLabel')}
+											text={t('submit')}
 											handleClick={() => {
-												showSavePopup(false, 4);
+												saveUserGoalClick(false, 2);
 											}}
 										/>
 									</>

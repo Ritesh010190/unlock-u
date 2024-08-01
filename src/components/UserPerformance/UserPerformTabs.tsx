@@ -7,6 +7,8 @@ import { useSelector } from 'react-redux';
 
 export const UserPerformTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+
 	return (
 		<Box
 			role='tabpanel'
