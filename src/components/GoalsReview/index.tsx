@@ -4,7 +4,7 @@ import { Box, Typography } from '@material-ui/core';
 
 import LinearLoader from '../Common/Loader';
 import Header from '../../containers/Header';
-import '../../styles/pages/goals-review/goalsReview.scss'
+import '../../styles/pages/goals-review/goalsReview.scss';
 import { CycleTab } from './CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetails } from '../../config/utils';
@@ -20,6 +20,7 @@ export const GoalsReview = (props: any) => {
 
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	useEffect(() => {
 		dispatch(hidePerformanceCycle(true));
@@ -65,12 +66,16 @@ export const GoalsReview = (props: any) => {
 				<UserPerformTabPanel value={tabSelected} index={0}>
 					<SelfReview {...props} fromTeamDetails={false} drUserData={userDetails} backClicked={() => {}} />
 				</UserPerformTabPanel>
-				<UserPerformTabPanel value={tabSelected} index={1}>
-					<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
-				</UserPerformTabPanel>
-				<UserPerformTabPanel value={tabSelected} index={2}>
-					<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
-				</UserPerformTabPanel>
+				{okrMasterData?.isTeamReview && (
+					<UserPerformTabPanel value={tabSelected} index={1}>
+						<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+					</UserPerformTabPanel>
+				)}
+				{okrMasterData?.isApprovals && (
+					<UserPerformTabPanel value={tabSelected} index={2}>
+						<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+					</UserPerformTabPanel>
+				)}
 			</Box>
 		</>
 	);
