@@ -96,7 +96,7 @@ export const ReplyList = (props: any) => {
 	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false, isCounterAdd = true) => {
 		setEditEditId(0);
 		setApiLoading(true);
-		let data = `moduleId=6&moduleDetailsId=${commentDetailsId}&pageSize=10&pageIndex=1`;
+		let data = `moduleId=8&moduleDetailsId=${commentDetailsId}&pageSize=10&pageIndex=1`;
 		const response: any = await dispatch(getRepliesData(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setPagingInfo(response.data.pagingInfo ? response.data.pagingInfo : pagingInfo);

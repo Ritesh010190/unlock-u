@@ -103,12 +103,14 @@ export const StarRating = (props: any) => {
 					</Box>
 				))}
 			</Box>
-			<Box className={'goal-review-comment-box goal-review-comment-box-error'}>
-				<Box className='error-field'>
-					<Typography variant='body2' className='helperText-bottom'>
-						{t('Comment is required')}
-					</Typography>
-				</Box>
+			<Box className={`goal-review-comment-box ${question.isCommentError ? 'goal-review-comment-box-error' : ''}`}>
+				{question.isCommentError && (
+					<Box className='error-field'>
+						<Typography variant='body2' className='helperText-bottom'>
+							{t('Comment is required')}
+						</Typography>
+					</Box>
+				)}
 				<OKRButton
 					id='comment-btn'
 					className='btn-small-text goal-review-comments-btn'

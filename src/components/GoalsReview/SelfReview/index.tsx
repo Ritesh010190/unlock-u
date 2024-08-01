@@ -66,7 +66,6 @@ export const SelfReview: React.FC<any> = (props) => {
 	const [expandedGoalList, setExpandedGoalList] = useState<number[]>([]);
 	const [errorText, setErrorText] = useState<any>('');
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
-	const [descripError, setDescripError] = useState<boolean>(false);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, isDraft: false, status: 0 });
 	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
 	const { enqueueSnackbar } = useSnackbar();
@@ -241,13 +240,17 @@ export const SelfReview: React.FC<any> = (props) => {
 		let goalCopy = { ...performanceGoalsList };
 		let oldValue: any =
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key];
-		if ((key === 'description' || key === 'descriptionDate') && oldValue !== value) {
-			setIsDataChanged(true);
+		if (key === 'comment' || key === 'comment') {
+			if (oldValue !== value) {
+				setIsDataChanged(true);
+			}
+			console.log('error');
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentError'] =
+				false;
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentChanged'] =
+				true;
 		}
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
-		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][
-			'isDescriptionChanged'
-		] = true;
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
 
 		setPerformanceGoalsList(goalCopy);
@@ -285,15 +288,14 @@ export const SelfReview: React.FC<any> = (props) => {
 		let expandListCopy = [...expandedGoalList];
 		let goalCopy = { ...performanceGoalsList };
 		let scrollToId = '';
-		goalCopy.goalListingFormCategories.forEach((catData: any) => {
-			catData.performanceGoalSetListingFormDetails.forEach((goalData: any) => {
+		goalCopy.goalListingFormCategories.map((catData: any) => {
+			catData.performanceGoalSetListingFormDetails.map((goalData: any) => {
 				if (
-					goalData.isMandatory &&
-					((goalData?.questionType !== 5 && goalData?.questionType !== 4 && goalData.description === '') ||
-						(goalData?.questionType == 4 && !goalData.descriptionDate) ||
-						(goalData?.questionType == 5 && (!goalData.descriptionDate || !goalData.description)))
+					!goalData.comment ||
+					goalData.comment.trim() === '' ||
+					goalData.comment.trim() === '<p></p>' ||
+					goalData.comment.trim() === '<p><br></p>'
 				) {
-					setDescripError(true);
 					if (!isDraft) {
 						goalData.isError = true;
 						formError = true;
@@ -304,6 +306,7 @@ export const SelfReview: React.FC<any> = (props) => {
 						if (scrollToId === '') {
 							scrollToId = 'performanceGoalLinkedFormDetailId' + goalData.performanceGoalLinkedFormDetailId;
 						}
+						goalData.isCommentError = true;
 					}
 				}
 				postGoalData.push({
@@ -372,6 +375,7 @@ export const SelfReview: React.FC<any> = (props) => {
 	) => {
 		try {
 			handleGoalDetailsChange('score', sectionIndex, questionIndex, value);
+			setIsDataChanged(true);
 		} catch (error) {
 			console.error(error);
 		}
@@ -414,6 +418,18 @@ export const SelfReview: React.FC<any> = (props) => {
 		} catch (error) {
 			console.error(error);
 		}
+	};
+	const clearForm = () => {
+		let goalCopy = { ...performanceGoalsList };
+		goalCopy.goalListingFormCategories.map((catData: any) => {
+			catData.performanceGoalSetListingFormDetails.map((goalData: any) => {
+				goalData.comment = '';
+				delete goalData.rating;
+				goalData.isCommentError = false;
+				goalData.isError = false;
+			});
+		});
+		setPerformanceGoalsList(goalCopy);
 	};
 	return (
 		<>
@@ -746,18 +762,10 @@ export const SelfReview: React.FC<any> = (props) => {
 																		handleEditorChange={(value: string) => {
 																			handleGoalDetailsChange('description', catIndex, goalIndex, value);
 																			setEditorText(value);
-																			setDescripError(false);
 																		}}
 																		editorText={goalList.description}
 																		disabled={true}
 																	/>
-																	{(goalList.isError && (
-																		<Typography className='error-field'>
-																			<ErrorIcon />
-																			{t('detailsRequiredMssg')}
-																		</Typography>
-																	)) ||
-																		''}
 																</Box>
 															) : performanceGoalsList?.isEditable && goalList?.questionType === 3 ? (
 																<Box className={`user-goal-number ${goalList.isError ? 'helperText-bottom' : ''}`}>
@@ -782,13 +790,13 @@ export const SelfReview: React.FC<any> = (props) => {
 																			inputComponent: NumberFormatComponent,
 																		}}
 																		error={goalList.isError || false}
-																		helperText={
+																		/*helperText={
 																			goalList.isError ? (
 																				<>
 																					<ErrorIcon /> {t('goalsTargetRequiredMssg')}
 																				</>
 																			) : null
-																		}
+																		}*/
 																		onChange={(e: any) => {
 																			handleGoalDetailsChange('description', catIndex, goalIndex, e.target.value);
 																		}}
@@ -986,6 +994,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																	question={goalList}
 																	getLabelText={getLabelText}
 																	section={item}
+																	isCommentError={goalList?.isCommentError}
 																	handleChangeStarQuestionValue={(
 																		event: any,
 																		value: any,
@@ -1053,7 +1062,7 @@ export const SelfReview: React.FC<any> = (props) => {
 										id='pip_create_submit_form'
 										text={t('Clear Form')}
 										handleClick={() => {
-											showSavePopup(false, 3);
+											clearForm();
 										}}
 									/>
 								)}

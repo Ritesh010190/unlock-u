@@ -22,7 +22,7 @@ export const GoalAttachments: React.FC<any> = (props) => {
 	const getUserPerformanceGoalsList = async () => {
 		try {
 			setLoader(true);
-			let requestParam: any = `moduleId=8&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${performanceGoalsList?.PerformanceGoalReviewCycleEmployeeId}`;
+			let requestParam: any = `moduleId=8&moduleDetailsId=${props.kr.goalList.performanceGoalSetDetailId}&documentLinkId=${props.performanceGoalsList.performanceGoalCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				let docList: any[] = [],
@@ -63,7 +63,7 @@ export const GoalAttachments: React.FC<any> = (props) => {
 						documents: performanceGoalsDocument,
 						performanceGoalsList: performanceGoalsList,
 					}}
-					featureListType={7}
+					featureListType={8}
 					moduleDetailId={props.kr.goalList.performanceGoalLinkedFormDetailId}
 					pipFormType={feedbackFormType}
 					setLoader={() => {}}
