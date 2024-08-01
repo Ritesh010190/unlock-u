@@ -260,8 +260,11 @@ export const SelfReview: React.FC<any> = (props) => {
 	};
 
 	const handleDialogCancelClick = (e: any, type: any) => {
-		if (type === 1) {
+		if (type === 1 && openDeleteDialog.status !== 3) {
 			saveUserGoalClick(openDeleteDialog.isDraft, openDeleteDialog.status);
+		}
+		if (type === 1 && openDeleteDialog.status === 3) {
+			//setPerformanceGoalsList([]);
 		}
 		setOpenDeleteDialog({ open: false, isDraft: false, status: 0 });
 	};
@@ -449,9 +452,15 @@ export const SelfReview: React.FC<any> = (props) => {
 								<Box className='box-head'>
 									<ManagerAssessmentIcon />
 									<Box className='box-head-right'>
-										<Typography variant='h2' className='blank-text'>
-											--
-										</Typography>
+										{performanceGoalsList?.selfReviewStatus === 0 || performanceGoalsList?.selfReviewStatus === 1 ? (
+											<Typography variant='h2' className='blank-text'>
+												--
+											</Typography>
+										) : performanceGoalsList?.selfReviewStatus === 2 ? (
+											<Typography variant='h2'>Done</Typography>
+										) : (
+											<></>
+										)}
 									</Box>
 								</Box>
 							</Box>
@@ -1043,7 +1052,18 @@ export const SelfReview: React.FC<any> = (props) => {
 					)}
 					{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
 						<Box className='performance-goals-action'>
-							<Box></Box>
+							<Box>
+								{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
+									<OKRButton
+										className={'btn-link'}
+										id='pip_create_submit_form'
+										text={t('Clear Form')}
+										handleClick={() => {
+											showSavePopup(false, 3);
+										}}
+									/>
+								)}
+							</Box>
 							<Box>
 								{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
 									<OKRButton
@@ -1115,7 +1135,7 @@ export const SelfReview: React.FC<any> = (props) => {
 					module='information'
 					message={
 						openDeleteDialog.status === 3
-							? t('reconsiderGoal')
+							? t('clearSelfReview')
 							: openDeleteDialog.status === 2
 							? t('userApproval')
 							: t('approveGoal')
