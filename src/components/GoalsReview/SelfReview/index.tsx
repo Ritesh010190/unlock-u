@@ -256,7 +256,7 @@ export const SelfReview: React.FC<any> = (props) => {
 		setPerformanceGoalsList(goalCopy);
 	};
 	const showSavePopup = (isDraft = false, status: number) => {
-		let formData: any = validateForm(isDraft);
+		let formData: any = status !== 3 ? validateForm(isDraft) : {};
 		if (!formData.formError) {
 			setOpenDeleteDialog({ open: true, isDraft: isDraft, status: status });
 		}
@@ -267,7 +267,7 @@ export const SelfReview: React.FC<any> = (props) => {
 			saveUserGoalClick(openDeleteDialog.isDraft, openDeleteDialog.status);
 		}
 		if (type === 1 && openDeleteDialog.status === 3) {
-			//setPerformanceGoalsList([]);
+			clearForm();
 		}
 		setOpenDeleteDialog({ open: false, isDraft: false, status: 0 });
 	};
@@ -354,8 +354,9 @@ export const SelfReview: React.FC<any> = (props) => {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
+					window.scroll({ top: 0, behavior: 'smooth' });
 				} else {
-					//setLoader(false);
+					window.scroll({ top: 0, behavior: 'smooth' });
 				}
 				setIsDataChanged(false);
 			}
@@ -425,15 +426,17 @@ export const SelfReview: React.FC<any> = (props) => {
 			catData.performanceGoalSetListingFormDetails.map((goalData: any) => {
 				goalData.comment = '';
 				delete goalData.rating;
+				delete goalData.score;
 				goalData.isCommentError = false;
 				goalData.isError = false;
 			});
 		});
 		setPerformanceGoalsList(goalCopy);
+		setIsDataChanged(false);
 	};
 	return (
 		<>
-			<Box className='goals-review-stats-area'>
+			<Box className='goals-review-stats-area' id='goals-review-stats-area'>
 				<Box className='goals-review-stats-box-area'>
 					<Box className='self-manager-review-box active'>
 						<Box className='goals-review-stats-box'>
@@ -838,13 +841,6 @@ export const SelfReview: React.FC<any> = (props) => {
 																		}`}
 																		isDatePickerDisable={true}
 																	/>
-																	{(goalList.isError && (
-																		<Typography className='error-field'>
-																			<ErrorIcon />
-																			{t('goalsDateReuiredMssg')}
-																		</Typography>
-																	)) ||
-																		''}
 																</Box>
 															) : performanceGoalsList?.isEditable && goalList?.questionType === 5 ? (
 																<Box className={`user-goal-number-date`}>
@@ -914,13 +910,6 @@ export const SelfReview: React.FC<any> = (props) => {
 																			}`}
 																			isDatePickerDisable={true}
 																		/>
-																		{(goalList.isError && !goalList.descriptionDate && (
-																			<Typography className='error-field'>
-																				<ErrorIcon />
-																				{t('goalsDateReuiredMssg')}
-																			</Typography>
-																		)) ||
-																			''}
 																	</Box>
 																</Box>
 															) : goalList?.description && goalList?.questionType === 2 ? (
@@ -1059,10 +1048,11 @@ export const SelfReview: React.FC<any> = (props) => {
 								{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
 									<OKRButton
 										className={'btn-link'}
+										disabled={!isDataChanged}
 										id='pip_create_submit_form'
 										text={t('Clear Form')}
 										handleClick={() => {
-											clearForm();
+											showSavePopup(false, 3);
 										}}
 									/>
 								)}
@@ -1078,7 +1068,6 @@ export const SelfReview: React.FC<any> = (props) => {
 												saveUserGoalClick(true, 1);
 											}}
 										/>
-										<Typography>{t('orLabel')}</Typography>
 									</>
 								)}
 								{performanceGoalsList?.status === 0 ? (
