@@ -7,15 +7,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
 
 export const GoalAttachments: React.FC<any> = (props) => {
-	const {
-		t,
-		feedbackFormDetails,
-		feedbackFormType,
-		performanceGoalsList,
-		setGoalDocumentCount,
-		loader,
-		setLoader,
-	} = props;
+	const { t, feedbackFormDetails, feedbackFormType, performanceGoalsList, setGoalDocumentCount, loader, setLoader } =
+		props;
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const preventDefault = (event: any) => event.preventDefault();
 	const dispatch = useDispatch();
@@ -29,7 +22,7 @@ export const GoalAttachments: React.FC<any> = (props) => {
 	const getUserPerformanceGoalsList = async () => {
 		try {
 			setLoader(true);
-			let requestParam: any = `moduleId=4&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${performanceGoalsList?.PerformanceGoalReviewCycleEmployeeId}`;
+			let requestParam: any = `moduleId=8&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${performanceGoalsList?.PerformanceGoalReviewCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				let docList: any[] = [],
@@ -45,9 +38,9 @@ export const GoalAttachments: React.FC<any> = (props) => {
 				setPerformanceGoalsDeletedDocument(deletedDocList);
 				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
 
-			setLoader(false);
+				setLoader(false);
 			} else {
-				dispatch(setPerfomanceGoalAttachmentCount(0));				
+				dispatch(setPerfomanceGoalAttachmentCount(0));
 				setLoader(false);
 			}
 		} catch (error) {}
@@ -78,8 +71,6 @@ export const GoalAttachments: React.FC<any> = (props) => {
 					uploadDocumentType='goalscategoryattachments'
 					showDeletedList={true}
 					deletedDocumentList={performanceGoalsDeletedDocument}
-
-
 				/>
 			</Box>
 			{modalProps.open && (

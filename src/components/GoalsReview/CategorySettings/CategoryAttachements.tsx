@@ -28,7 +28,6 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 	const [performanceGoalsDocument, setPerformanceGoalsDocument] = useState<any[]>([]);
 	const [performanceGoalsDeletedDocument, setPerformanceGoalsDeletedDocument] = useState<any[]>([]);
 
-	console.log(props.loader, props.setLoader)
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	useEffect(() => {
 		getUserPerformanceGoalsList();
@@ -37,8 +36,8 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 		try {
 			setLoader(true);
 			let requestParam: any = `moduleId=8&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}
-			&documentLinkId=${props.kr.performanceGoalLinkedFormCategoryId}`;
-						const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
+			&documentLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&documentGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
+			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				let docList: any[] = [],
 					deletedDocList: any[] = [];
@@ -77,7 +76,7 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 						documents: performanceGoalsDocument,
 						performanceGoalsList: performanceGoalsList,
 					}}
-					featureListType={6}
+					featureListType={8}
 					moduleDetailId={props.kr.performanceGoalLinkedFormCategoryId}
 					pipFormType={feedbackFormType}
 					setLoader={() => {}}
