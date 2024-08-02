@@ -11,6 +11,7 @@ import { getUserDetails } from '../../config/utils';
 import { currentDashboardTab, hidePerformanceCycle } from '../../action/common';
 import { UserPerformTabPanel, UserPerformTabs } from '../UserPerformance/UserPerformTabs';
 import { SelfReview } from './SelfReview';
+import { TeamReview } from './TeamReview';
 
 export const GoalsReview = (props: any) => {
 	const { t } = useTranslation();
@@ -66,7 +67,7 @@ export const GoalsReview = (props: any) => {
 					<SelfReview {...props} fromTeamDetails={false} drUserData={userDetails} backClicked={() => {}} />
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={1}>
-					<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+					<TeamReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
 				</UserPerformTabPanel>
 				<UserPerformTabPanel value={tabSelected} index={2}>
 					<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />

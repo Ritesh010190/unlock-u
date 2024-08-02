@@ -2243,5 +2243,16 @@
 	"managerReviewLevel":"Manager Review",
 	"giveReviewLevel":"Give Review",
 	"rateOnAchievementsLevel":"Rate own goals achievements",
-	"rateGoalsAndPlanForGrowthLevel":"Rate goals & plan for growth"
+	"rateGoalsAndPlanForGrowthLevel":"Rate goals & plan for growth",
+	"skipManagerReviewLabel":"Skip Manager Review",
+	"buHeadReviewLabel":"BU Head Review",
+	"hrReviewLabel":"HR Review",
+	"publishedLabel":"Published",
+	"reviewStatusLabel":"Review Status",
+	"selfReviewDescriptionText":"Rate own goals achievements",
+	"managerReviewDescriptionText":"Rate goals & plan for growth",
+	"skipManagerReviewDescriptionText":"Validate review & growth",
+	"buHeadReviewDescriptionText":"Varify final ratings",
+	"hrReviewDescriptionText":"Confirm & publish the scores",
+	"publishedDescriptionText":"Employees see final review"
 }
