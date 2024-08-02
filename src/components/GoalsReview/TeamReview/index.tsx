@@ -45,6 +45,7 @@ export const TeamReview = (props: any) => {
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
