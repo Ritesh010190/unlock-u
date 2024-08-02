@@ -31,12 +31,9 @@ import {
 	FinalAssessmentIcon,
 	PerformUserMgtIcon,
 } from '../../../config/svg/CommonSvg';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
-import { supportModuleAlignOkr } from '../../Admin/AdminConstant';
-import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { getOkrMasterData } from '../../../action/myGoal';
-import { Assessment360DegreeIcon, CommittedColoredIcon } from '../../../config/svg/AssessmentSvg';
+import { getTeamReviewUserList } from '../../../action/adminSettings';
+import { Enums } from '../../../config/enums';
 
 export const TeamReview = (props: any) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -46,10 +43,59 @@ export const TeamReview = (props: any) => {
 	let userDetail = getUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
+	const [teamReviewUserListResponse, setTeamReviewUserListResponse] = useState<any>({});
+	const [teamReviewUserList, setTeamReviewUserList] = useState<any>([]);
+	const [loader, setLoader] = useState<boolean>(false);
+	const [searchText, setSearchText] = useState<any>('');
+	const [isMyActionable, setIsMyActionable] = useState<boolean>(false);
+	const [isPublished, setIsPublished] = useState<boolean>(false);
+	const [performanceGoalReviewWorkFlowTypeId, setPerformanceGoalReviewWorkFlowTypeId] = useState<any>(0);
+	const [sortingData, setSortingData] = useState<any>({ column: 'firstName', order: 'asc' });
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
+
+	useEffect(() => {
+		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
+			let performanceGoalCycleId =
+				currentGoalReviewCycle && currentGoalReviewCycle.performanceGoalReviewCycleId
+					? currentGoalReviewCycle.performanceGoalReviewCycleId
+					: 0;
+
+			let requestParam: any = {
+				performanceGoalReviewCycleId: performanceGoalCycleId,
+				sortingText: sortingData.column,
+				order: sortingData.order,
+				finder: searchText,
+				isMyActionable: isMyActionable,
+				performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
+				isPublished: isPublished,
+			};
+			getTeamReviewUserListDetails(requestParam);
+		}
+	}, [currentGoalReviewCycle]);
+
+	const getTeamReviewUserListDetails = async (requestPayload: any) => {
+		try {
+			setLoader(true);
+			const response: any = await dispatch(getTeamReviewUserList(requestPayload));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				if (response?.data) {
+					const { entity } = response.data;
+					setTeamReviewUserListResponse(entity);
+					const { reviewEmployeeDetailsResponse, reviewWorkFlowApprovalResponse, teamsReviewHeaderResponse } = entity;
+					setTeamReviewUserList(reviewEmployeeDetailsResponse);
+				} else {
+					setTeamReviewUserListResponse(null);
+					setTeamReviewUserList([]);
+				}
+				setLoader(false);
+			} else {
+				setLoader(false);
+			}
+		} catch (error) {}
+	};
 
 	return (
 		<>
@@ -262,61 +308,83 @@ export const TeamReview = (props: any) => {
 							<TableCell align='center' id={`team-assessment-cell-6`} className='user-col6'></TableCell>
 						</TableRow>
 					</TableHead>
-					<TableBody>
-						<Fragment key={`permission${1}`}>
-							<TableRow className={'team-assessment-row'}>
-								<TableCell className='user-col1'>
-									<Box className='cell-wrap'>
-										<Typography>Name</Typography>
-									</Box>
-								</TableCell>
-								<TableCell className='user-col2 col-small self-assessment-col'>
-									<Box className='cell-wrap'>
-										<Typography>team</Typography>
-									</Box>
-								</TableCell>
-								<TableCell className='user-col3 manage-assessment-col'>
-									<Box className='cell-wrap'>
-										<Typography>self review</Typography>
-									</Box>
-								</TableCell>
-								<TableCell className='user-col3-1 three-sixty-column col-small'>
-									<Box className='cell-wrap'>
-										<Typography>manager review</Typography>
-									</Box>
-								</TableCell>
-
-								<TableCell className='user-col4 blue-color-column col-small'>
-									<Box className='cell-wrap'>
-										<Typography>review status</Typography>
-									</Box>
-								</TableCell>
-
-								<TableCell className='user-col4 blue-color-column col-small'>
-									<Box className='cell-wrap'>
-										<Typography>
-											<OKRButton
-												className={`conversation-btn`}
-												wrapClassName={'conversation-btn-wrap'}
-												icon={
-													<Badge
-														variant='dot'
-														className='dot-bubble'
-														overlap='circular'
-														//invisible={!item.isConversationRedDotAlert ? true : false}
+					{teamReviewUserList.map((users: any, index: any) => (
+						<>
+							<TableBody>
+								<Fragment key={`permission${1}`}>
+									<TableRow className={'team-assessment-row'}>
+										<TableCell className='user-col1'>
+											<Box className='cell-wrap'>
+												<Box className='user-img'>
+													<Avatar
+														className='avatar-default'
+														key={`user-icon-${users.employeeId}`}
+														src={users.imagePath || ''}
 													>
-														<ConversationIcon />
-													</Badge>
-												}
-												title={t('conversationLabel')}
-												//handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
-											/>
-										</Typography>
-									</Box>
-								</TableCell>
-							</TableRow>
-						</Fragment>
-					</TableBody>
+														{getUserName({
+															firstName: users.firstName || '',
+															lastName: users.lastName || '',
+															fullName: users.firstName + ' ' + users.lastName || '',
+														})}
+													</Avatar>
+												</Box>
+												<Typography>{users.firstName + ' ' + users.lastName || ''}</Typography>
+											</Box>
+										</TableCell>
+										<TableCell className='user-col2 col-small self-assessment-col'>
+											<Box className='cell-wrap'>
+												<Typography>
+													{users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName}
+												</Typography>
+												<Typography>{users.employeeTeamDetails.length - 1}</Typography>
+											</Box>
+										</TableCell>
+										<TableCell className='user-col3 manage-assessment-col'>
+											<Box className='cell-wrap'>
+												<Typography>
+													{users.selfReviewStatus} {users.selfFinalRatingId > 0 && users.selfFinalRating}
+												</Typography>
+											</Box>
+										</TableCell>
+										<TableCell className='user-col3-1 three-sixty-column col-small'>
+											<Box className='cell-wrap'>
+												<Typography>{users.managerReviewStatus} {users.finalRatingId > 0 && users.finalRating}</Typography>
+											</Box>
+										</TableCell>
+
+										<TableCell className='user-col4 blue-color-column col-small'>
+											<Box className='cell-wrap'>
+												<Typography>{users.statusName}</Typography>
+											</Box>
+										</TableCell>
+
+										<TableCell className='user-col4 blue-color-column col-small'>
+											<Box className='cell-wrap'>
+												<Typography>
+													<OKRButton
+														className={`conversation-btn`}
+														wrapClassName={'conversation-btn-wrap'}
+														icon={
+															<Badge
+																variant='dot'
+																className='dot-bubble'
+																overlap='circular'
+																//invisible={!item.isConversationRedDotAlert ? true : false}
+															>
+																<ConversationIcon />
+															</Badge>
+														}
+														title={t('conversationLabel')}
+														//handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
+													/>
+												</Typography>
+											</Box>
+										</TableCell>
+									</TableRow>
+								</Fragment>
+							</TableBody>
+						</>
+					))}
 				</Table>
 			</TableContainer>
 		</>
