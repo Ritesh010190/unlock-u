@@ -244,8 +244,9 @@ export const SelfReview: React.FC<any> = (props) => {
 			if (oldValue !== value) {
 				setIsDataChanged(true);
 			}
-			console.log('error');
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentError'] =
+				false;
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isQuestionError'] =
 				false;
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentChanged'] =
 				true;
@@ -307,6 +308,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							scrollToId = 'performanceGoalLinkedFormDetailId' + goalData.performanceGoalLinkedFormDetailId;
 						}
 						goalData.isCommentError = true;
+						goalData.isQuestionError = true;
 					}
 				}
 				postGoalData.push({
@@ -428,6 +430,7 @@ export const SelfReview: React.FC<any> = (props) => {
 				delete goalData.rating;
 				delete goalData.score;
 				goalData.isCommentError = false;
+				goalData.isQuestionError = false;
 				goalData.isError = false;
 			});
 		});
@@ -983,7 +986,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																	question={goalList}
 																	getLabelText={getLabelText}
 																	section={item}
-																	isCommentError={goalList?.isCommentError}
+																	isCommentError={goalList?.isCommentError || goalList.isQuestionError}
 																	handleChangeStarQuestionValue={(
 																		event: any,
 																		value: any,
