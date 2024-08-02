@@ -45,6 +45,7 @@ import {
 	GLOBAL_Task,
 	PERFORM_DEVELOPMENT,
 	LETTER_GEN,
+	GOAL_REVIEW,
 } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';

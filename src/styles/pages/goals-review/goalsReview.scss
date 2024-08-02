@@ -1,0 +1,318 @@
+@import '../../../styles/sass-utils/variables';
+
+.goals-review-stats-area {
+	.goals-review-stats-box-area {
+		margin-top: 30px;
+		@include flex;
+		.self-manager-review-box {
+			@include flex;
+			padding: 20px 0;
+			max-width: 450px;
+			min-width: 450px;
+			background-color: rgba($color-white, 0.5);
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			cursor: default;
+			.goals-review-stats-box {
+				padding: 0 20px;
+				margin: 0;
+				background: transparent;
+				border: none;
+				@include border-radius(0px);
+				&:first-child {
+					border-right: 1.4px solid $color-border-tile;
+				}
+			}
+			&.active {
+				background-color: $color-white !important;
+				border: 1.4px solid $color-primary1;
+				@include default-shadow;
+				cursor: pointer;
+			}
+		}
+		.goals-review-stats-box {
+			@include flex;
+			@include justify-content(space-between);
+			@include flex-direction(column);
+			flex: 1;
+			margin-left: 10px;
+			padding: 20px;
+			max-width: 225px;
+			min-width: 194px;
+			background-color: rgba($color-white, 0.5);
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			cursor: default;
+
+			&:last-child {
+				margin-right: 0px;
+			}
+			.box-head {
+				@include flex;
+				.box-head-right {
+					@include flex;
+					@include justify-content(center);
+					.btn-link {
+						.MuiTypography-h2 {
+							color: $color-primary1;
+						}
+					}
+					.goal-review-status {
+						margin-left: 5px;
+					}
+				}
+				.MuiTypography-h2 {
+					font-size: $font-size-tile-head;
+					line-height: 28px;
+					font-weight: $font-weight-bold;
+					&.blank-text {
+						opacity: 0.3;
+						//margin-top: -18px;
+					}
+				}
+				svg {
+					margin-right: 10px;
+					width: 24px;
+					height: 24px;
+				}
+				.overall-txt {
+					font-size: $font-size-h6;
+					line-height: $line-height5;
+					font-weight: $font-weight-regular;
+
+					display: block;
+				}
+				sub.final-rating-text {
+					font-size: $font-size-h6;
+					line-height: $line-height5;
+					font-weight: $font-weight-bold;
+					color: $color-secondary1;
+					margin-left: 7px;
+				}
+				.btn-link {
+					height: auto;
+					line-height: 1;
+					font-size: $font-size-h6;
+					font-weight: $font-weight-bold;
+					margin: 0px;
+					display: block;
+					text-decoration: none;
+				}
+			}
+			.box-setting-des {
+				padding-left: 34px;
+			}
+			.box-content {
+				margin-top: 15px;
+				.MuiTypography-h6 {
+					font-weight: $font-weight-regular;
+					line-height: $line-height5;
+				}
+			}
+			&.active {
+				background-color: $color-white !important;
+				border: 1.4px solid $color-primary1;
+				@include default-shadow;
+				cursor: pointer;
+			}
+			&.enable-box {
+				background-color: $color-white;
+				cursor: pointer;
+				&:hover {
+					border: 1.4px solid $color-primary1;
+					@include default-shadow;
+				}
+			}
+		}
+	}
+	.goals-review-stats-notes {
+		margin-top: 15px;
+		@include flex;
+		@include align-items(center);
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+		}
+		.MuiTypography-body2 {
+			color: $color-secondary1;
+		}
+		&.goal-review-error-notes {
+			.MuiTypography-body2 {
+				color: $color-text-info;
+			}
+		}
+	}
+}
+/* Goal rating review CSS */
+.goal-self-review-area {
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1.4px solid $color-hover;
+	.goal-self-review-title {
+		padding-bottom: 15px;
+		@include flex;
+		@include align-items(center);
+		svg {
+			margin-right: 5px;
+			width: 14px;
+			height: 14px;
+		}
+	}
+	.goal-review-rating-box {
+		@include flex;
+		.goal-review-star-rating {
+			width: 110px;
+			.goal-rating-level {
+				.MuiTypography-root {
+					font-size: $font-size-h6;
+					line-height: $line-height5;
+					color: $color-secondary1;
+				}
+			}
+		}
+		.MuiRating-root {
+			.MuiRating-label {
+				padding-bottom: 15px;
+				width: 110px;
+				@include flex;
+				@include flex-direction(column);
+				@include align-items(center);
+				.MuiRating-icon {
+					@include transition(transform 0.2s);
+					&.MuiRating-iconHover,
+					&.MuiRating-iconActive {
+						transform: scale(1);
+					}
+				}
+				span {
+					&.MuiRating-visuallyhidden {
+						// position: relative;
+						// text-align: center;
+						// top: 5px;
+						// width: 110px;
+						// height: auto;
+						// clip: unset;
+						// font-size: $font-size-h6;
+						// line-height: $line-height5;
+						// color: $color-secondary1;
+						// opacity: 0;
+						// @include transition(0.25s);
+						display: none;
+					}
+				}
+			}
+			&.Mui-disabled {
+				opacity: 1;
+				.MuiRating-label {
+					span {
+						&.MuiRating-visuallyhidden {
+							color: $color-primary2;
+						}
+					}
+				}
+			}
+		}
+		&.assessment-rating-box-error {
+			.MuiRating-root {
+				.MuiRating-label {
+					.MuiRating-icon {
+						svg {
+							path {
+								fill: $color-text-info;
+								fill-opacity: 1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.goal-review-comment-box {
+		margin-top: 10px;
+		position: relative;
+		.goal-review-comments-btn {
+			text-transform: unset !important;
+			.MuiButton-label {
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				line-height: 1;
+			}
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+				path {
+					fill: $color-primary1;
+				}
+			}
+			i {
+				font-weight: $font-weight-bold;
+			}
+		}
+		.goal-review-comments-field {
+			.MuiCollapse-wrapper {
+				margin-top: 10px;
+				.MuiCollapse-wrapperInner {
+					padding: 0;
+				}
+			}
+		}
+		.error-field {
+			left: -35px;
+			top: auto;
+			bottom: calc(100% + 5px);
+			width: 180px;
+			&::before {
+				top: calc(100% - 1.4px);
+				border-top: 8px solid $color-bg-info;
+			}
+			&::after {
+				top: 100%;
+				border-top: 8px solid $color-border-info;
+			}
+
+			&::before,
+			&::after {
+				margin-right: -3px;
+				border-left: 6px solid transparent;
+				border-right: 6px solid transparent;
+				right: 70%;
+			}
+			.helperText-bottom {
+				color: $color-text-info;
+			}
+		}
+		&.goal-review-comment-box-error {
+			.goal-review-comments-field {
+				.ck.ck-toolbar {
+					border-color: $color-text-info !important;
+				}
+				.ck.ck-editor__main {
+					> .ck-content {
+						border: 1.4px solid $color-text-info;
+						border-top: 1.4px solid rgba($color-primary2, 0.2);
+					}
+				}
+			}
+		}
+	}
+}
+.goals-review-actions {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(space-between);
+	.goals-review-action-left {
+	}
+	.goals-review-action-right {
+		@include flex;
+		@include align-items(center);
+		.MuiTypography-root {
+			font-style: italic;
+			font-size: $font-size-base;
+			text-transform: lowercase;
+			color: $color-input-field;
+		}
+	}
+}

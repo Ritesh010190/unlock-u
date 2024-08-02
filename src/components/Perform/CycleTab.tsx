@@ -7,9 +7,14 @@ import { OKRButton } from '../Common/OKRButton';
 import { getPerfomanceCycleList, setPerformaceCurrentCycle } from '../../action/perform';
 import { DownArrowIcon, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../config/utils';
-import { getGoalAlertConversation, getGoalCycleSelectorApi } from '../../action/adminSettings';
+import {
+	getGoalAlertConversation,
+	getGoalCycleSelectorApi,
+	getPerformanceGoalReviewCycle,
+} from '../../action/adminSettings';
 
 export const CycleTab = (props: any) => {
+	const { fromReview } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { employeeAssessmentCycleList } = useSelector((state: any) => state.performReducer);
@@ -30,9 +35,14 @@ export const CycleTab = (props: any) => {
 	useEffect(() => {
 		dispatch(setPerformaceCurrentCycle(null));
 		setActiveStep(null);
+		if (fromReview) {
+			dispatch(getPerformanceGoalReviewCycle());
+		} else {
+			dispatch(getPerfomanceCycleList());
+			dispatch(getGoalCycleSelectorApi());
+		}
 		dispatch(getPerfomanceCycleList());
 		dispatch(getGoalCycleSelectorApi());
-
 	}, []);
 
 	useEffect(() => {

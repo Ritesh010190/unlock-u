@@ -69,7 +69,10 @@ import {
 	goalReviewWorkFlowListAPI,
 	goalReviewAssignUserListAPI,
 	savePerformanceGoalReviewCycleAPI,
+	getPerformanceGoalReviewCycleAPI,
 	deleteGoalReviewCycleAPI,
+	getSelfReviewListAPI,
+	saveGoalReviewSaveAPI
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -100,6 +103,10 @@ import {
 	GOAL_CONVERSATION_ALERT_FAILED,
 	REFRESH_GOAL_REVIEW_LIST,
 	HIGHLIGHT_GOAL_REVIEW_CYCLE_ID,
+	SET_PERFORMANCE_REVIEW_CYCLE,
+	GET_PERFORMANCE_REVIEW_PENDING,
+	GET_PERFORMANCE_REVIEW_SUCCESS,
+	GET_PERFORMANCE_REVIEW_FAILED,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -111,6 +118,11 @@ export const getPerformanceCycleList = (data) => {
 export const getPerformanceGoalList = (data) => {
 	return () => {
 		return getPerformanceGoalListAPI(data);
+	};
+};
+export const getSelfReviewList = (data) => {
+	return () => {
+		return getSelfReviewListAPI(data);
 	};
 };
 export const getPerformanceGoalResponseLog = (data) => {
@@ -566,6 +578,11 @@ export const saveUserGoalApi = (payload) => {
 		return savePerformanceGoalUserAPI(payload);
 	};
 };
+export const saveGoalReviewSavedApi = (payload) => {
+	return () => {
+		return saveGoalReviewSaveAPI(payload);
+	};
+};
 export const deleteGoalForm = (payload) => {
 	return () => {
 		return deleteGoalFormAPI(payload);
@@ -716,8 +733,41 @@ export const savePerformanceGoalReviewCycle = (data) => {
 	};
 };
 
+
 export const deleteGoalReviewCycle = (data) => {
 	return () => {
 		return deleteGoalReviewCycleAPI(data);
 	};
 };
+export const setGoalReviewCurrentCycle = (payload) => ({
+	type: SET_PERFORMANCE_REVIEW_CYCLE,
+	payload,
+});
+const getPerformanceGoalReviewCyclePending = () => ({
+	type: GET_PERFORMANCE_REVIEW_PENDING,
+});
+const getPerformanceGoalReviewCycleSuccess = (payload) => ({
+	type: GET_PERFORMANCE_REVIEW_SUCCESS,
+	payload,
+});
+const getPerformanceGoalReviewCycleFailed = (error) => ({
+	type: GET_PERFORMANCE_REVIEW_FAILED,
+	payload: error,
+});
+export const getPerformanceGoalReviewCycle = (data) => {
+	return (dispatch) => {
+		dispatch(getPerformanceGoalReviewCyclePending());
+		return getPerformanceGoalReviewCycleAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(getPerformanceGoalReviewCycleSuccess(response.data));
+				} else {
+					dispatch(getPerformanceGoalReviewCycleFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(getPerformanceGoalReviewCycleFailed(error));
+			});
+		}
+};
+
