@@ -980,6 +980,9 @@ body {
 	.MuiTypography-h2 {
 		text-transform: capitalize;
 	}
+	.MuiTypography-body1 {
+		line-height: $line-height2;
+	}
 }
 /*Bounce Loading effect*/
 .spinner {

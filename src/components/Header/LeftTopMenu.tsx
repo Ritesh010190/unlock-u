@@ -621,7 +621,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<SelfReviewIcon />
 													<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
 												</ListItem>
-												{okrMasterData?.isTeamReview && (
+												{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
 													<ListItem
 														id='team-review'
 														className={`${
@@ -633,7 +633,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 														<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
 													</ListItem>
 												)}
-												{okrMasterData?.isApprovals && (
+												{okrMasterData?.performanceGoalReviewPermission?.isApprovals && (
 													<ListItem
 														className={`${
 															props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''

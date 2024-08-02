@@ -41,25 +41,6 @@ export const GoalSettingsDrawer: React.FC<any> = (props) => {
 	const { t, handleTabChange = {}, tabSelected = 0, setLoader, loader } = props;
 	const [goalDocumentCount, setGoalDocumentCount] = useState<number>(0);
 	const { goalAttachmentCont } = useSelector((state: any) => state?.adminSettingReducer);
-	const dispatch = useDispatch();
-	useEffect(() => {
-		getUserPerformanceGoalsList();
-	}, []);
-	const getUserPerformanceGoalsList = async () => {
-		try {
-			setLoader(true);
-			let requestParam: any = `moduleId=4&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${props.performanceGoalsList?.PerformanceGoalReviewCycleEmployeeId}`;
-			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
-			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
-
-				setLoader(false);
-			} else {
-				dispatch(setPerfomanceGoalAttachmentCount(0));
-				setLoader(false);
-			}
-		} catch (error) {}
-	};
 	return (
 		<>
 			<Box className='added-category-name'>

@@ -51,12 +51,14 @@
 				@include flex;
 				.box-head-right {
 					@include flex;
-					@include flex-direction(column);
 					@include justify-content(center);
 					.btn-link {
 						.MuiTypography-h2 {
 							color: $color-primary1;
 						}
+					}
+					.goal-review-status {
+						margin-left: 5px;
 					}
 				}
 				.MuiTypography-h2 {
@@ -120,6 +122,24 @@
 					border: 1.4px solid $color-primary1;
 					@include default-shadow;
 				}
+			}
+		}
+	}
+	.goals-review-stats-notes {
+		margin-top: 15px;
+		@include flex;
+		@include align-items(center);
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+		}
+		.MuiTypography-body2 {
+			color: $color-secondary1;
+		}
+		&.goal-review-error-notes {
+			.MuiTypography-body2 {
+				color: $color-text-info;
 			}
 		}
 	}
@@ -241,14 +261,30 @@
 		}
 		.error-field {
 			left: -35px;
+			top: auto;
 			bottom: calc(100% + 5px);
-			width: 280px;
+			width: 180px;
+			&::before {
+				top: calc(100% - 1.4px);
+				border-top: 8px solid $color-bg-info;
+			}
+			&::after {
+				top: 100%;
+				border-top: 8px solid $color-border-info;
+			}
+
 			&::before,
 			&::after {
+				margin-right: -3px;
+				border-left: 6px solid transparent;
+				border-right: 6px solid transparent;
 				right: 70%;
 			}
+			.helperText-bottom {
+				color: $color-text-info;
+			}
 		}
-		&.assess-comment-box-error {
+		&.goal-review-comment-box-error {
 			.goal-review-comments-field {
 				.ck.ck-toolbar {
 					border-color: $color-text-info !important;
@@ -260,6 +296,23 @@
 					}
 				}
 			}
+		}
+	}
+}
+.goals-review-actions {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(space-between);
+	.goals-review-action-left {
+	}
+	.goals-review-action-right {
+		@include flex;
+		@include align-items(center);
+		.MuiTypography-root {
+			font-style: italic;
+			font-size: $font-size-base;
+			text-transform: lowercase;
+			color: $color-input-field;
 		}
 	}
 }
