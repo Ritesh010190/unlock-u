@@ -96,7 +96,7 @@ export const SelfReview: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isDataChanged]);
 	useEffect(() => {
-		if (currentGoalReviewCycle?.performanceGoalReviewCycleId) {
+		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
 			getUserPerformanceGoalsList();
 		}
 	}, [currentGoalReviewCycle]);
@@ -168,10 +168,6 @@ export const SelfReview: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [redirectedPerformanceGoalDetails, performanceGoalsList]);
 
-	useEffect(() => {
-		getUserPerformanceGoalsList();
-	}, []);
-
 	const handleExpandGoals = (e: any, goals: any) => {
 		let list = Object.assign([], expandedGoalList);
 		const elementIndex = list.indexOf(goals.performanceGoalLinkedFormCategoryId);
@@ -222,10 +218,10 @@ export const SelfReview: React.FC<any> = (props) => {
 		try {
 			setLoader(true);
 			let performanceGoalCycleId =
-				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
-					? performanceGoalCycle.performanceGoalCycleId
+				currentGoalReviewCycle && currentGoalReviewCycle.performanceGoalReviewCycleId
+					? currentGoalReviewCycle.performanceGoalReviewCycleId
 					: 0;
-			let requestParam: any = `performanceGoalCycleReviewId=${currentGoalReviewCycle?.performanceGoalReviewCycleId}&employeeId=${userDetails?.employeeId}`;
+			let requestParam: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${userDetails?.employeeId}`;
 			const response: any = await dispatch(getSelfReviewList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
@@ -244,8 +240,9 @@ export const SelfReview: React.FC<any> = (props) => {
 			if (oldValue !== value) {
 				setIsDataChanged(true);
 			}
-			console.log('error');
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentError'] =
+				false;
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isQuestionError'] =
 				false;
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentChanged'] =
 				true;
@@ -307,6 +304,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							scrollToId = 'performanceGoalLinkedFormDetailId' + goalData.performanceGoalLinkedFormDetailId;
 						}
 						goalData.isCommentError = true;
+						goalData.isQuestionError = true;
 					}
 				}
 				postGoalData.push({
@@ -428,6 +426,7 @@ export const SelfReview: React.FC<any> = (props) => {
 				delete goalData.rating;
 				delete goalData.score;
 				goalData.isCommentError = false;
+				goalData.isQuestionError = false;
 				goalData.isError = false;
 			});
 		});
@@ -436,207 +435,196 @@ export const SelfReview: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Box className='goals-review-stats-area' id='goals-review-stats-area'>
-				<Box className='goals-review-stats-box-area'>
-					<Box className='self-manager-review-box active'>
-						<Box className='goals-review-stats-box'>
-							<Box className='box-outer-head'>
-								<Box className='box-head'>
-									<SelfAssessmentIcon />
-									<Box className='box-head-right'>
-										{performanceGoalsList?.selfReviewStatus === 0 ? (
-											<OKRButton className={`btn-link give-review-btn`} text={t('Give Review')} icon={''} />
-										) : performanceGoalsList?.selfReviewStatus === 1 ? (
-											<OKRButton className={`btn-link give-review-btn`} text={t('Resume Review')} icon={''} />
-										) : performanceGoalsList?.selfReviewStatus === 2 ? (
-											<Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
-										) : (
-											<></>
-										)}
-										<Box className='goal-review-status'>
-											<Chip
-												className={
-													performanceGoalsList?.selfReviewStatus === Enums.ONE
-														? 'draft-chip'
-														: performanceGoalsList?.selfReviewStatus === Enums.TWO
-														? 'lagging-chip'
-														: performanceGoalsList?.selfReviewStatus === Enums.THREE
-														? 'default-grey-chip'
-														: performanceGoalsList?.selfReviewStatus === Enums.FOUR
-														? 'on-track-chip'
-														: ''
-												}
-												label={performanceGoalsList.selfReviewStatusName}
-											/>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-							{/* <Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('performsubText')}
-								</Typography>
-							</Box> */}
-							<Box className='box-content'>
-								<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
-								<Typography variant='h6'>{t('rateOnAchievementsLevel')}</Typography>
-							</Box>
-						</Box>
-						<Box className='goals-review-stats-box'>
-							<Box className='box-outer-head'>
-								<Box className='box-head'>
-									<ManagerAssessmentIcon />
-									<Box className='box-head-right'>
-										{performanceGoalsList?.selfReviewStatus === 0 || performanceGoalsList?.selfReviewStatus === 1 ? (
-											<Typography variant='h2' className='blank-text'>
-												--
-											</Typography>
-										) : performanceGoalsList?.selfReviewStatus === 2 ? (
-											<Typography variant='h2'>Done</Typography>
-										) : (
-											<></>
-										)}
-									</Box>
-								</Box>
-							</Box>
-							{/* <Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('performsubText')}
-								</Typography>
-							</Box> */}
-							<Box className='box-content'>
-								<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
-								<Typography variant='h6'>{t('rateGoalsAndPlanForGrowthLevel')}</Typography>
-							</Box>
-						</Box>
-					</Box>
-					<Box className='goals-review-stats-box'>
-						<Box className='box-outer-head'>
-							<Box className='box-head'>
-								<ChangeStatusIcon />
-								<Box className='box-head-right'>
-									<Typography variant='h6' className='font-weight-normal'>
-										{t('Skip Manager')}
-									</Typography>
-								</Box>
-							</Box>
-						</Box>
-						{/* <Box className='box-setting-des'>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('performsubText')}
-							</Typography>
-						</Box> */}
-						<Box className='box-content'>
-							<Typography variant='h5'>{t('Review Status')}</Typography>
-							<Typography variant='h6'>Managerial approval status</Typography>
-						</Box>
-					</Box>
-				</Box>
-				<Box
-					className={`goals-review-stats-notes ${
-						performanceGoalsList?.isAlertMessageVisible ? 'goal-review-error-notes' : ''
-					}`}
-				>
-					{performanceGoalsList?.isAlertMessageVisible && <AlertInfoIcon />}
-					<Typography variant='body2' className='font-weight-normal'>
-						{performanceGoalsList?.alterMessage}
-					</Typography>
-				</Box>
-			</Box>
 			{loader ? (
 				<Box className='loading-center-global'>
 					<Typography>Loading...</Typography>
 				</Box>
+			) : currentGoalReviewCycle === null ? (
+				<Box className='welcome-content goals-review-welcome' id='performance-goals-welcome'>
+					<Box textAlign='center' className='pad-container'>
+						<Typography variant='h2'>{t('GoalsReviewYetToBeginTitle')}</Typography>
+						<Typography>{t('GoalsReviewYetToBeginSubTitle')}</Typography>
+						<AnimatedIcon
+							className=''
+							width='388'
+							type='image/svg+xml'
+							alt='WelcomeImage'
+							imagePath={YetToBeginImage}
+						/>
+					</Box>
+				</Box>
 			) : (
-				<div id='createLinkPopupDetail' ref={ref}>
-					{fromTeamDetails ? (
-						<Box className='user-goal-section-head' id='user-goal-section-head-id'>
-							<Box className='user-goal-section-head-left'>
-								<Box className='back-to-main' id='back-to-main'>
-									<Typography variant='body2' onClick={() => props.backClicked(false)}>
-										<Link id='back-btn'>
-											<BackArrow /> {t('back')}
-										</Link>
-									</Typography>
+				<>
+					{' '}
+					<Box className='goals-review-stats-area' id='goals-review-stats-area'>
+						<Box className='goals-review-stats-box-area'>
+							<Box className='self-manager-review-box active'>
+								<Box className='goals-review-stats-box'>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<SelfAssessmentIcon />
+											<Box className='box-head-right'>
+												{performanceGoalsList?.selfReviewStatus === 0 ? (
+													<OKRButton className={`btn-link give-review-btn`} text={t('Give Review')} icon={''} />
+												) : performanceGoalsList?.selfReviewStatus === 1 ? (
+													<OKRButton className={`btn-link give-review-btn`} text={t('Resume Review')} icon={''} />
+												) : performanceGoalsList?.selfReviewStatus === 2 ? (
+													<Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
+												) : (
+													<></>
+												)}
+												<Box className='goal-review-status'>
+													<Chip
+														className={
+															performanceGoalsList?.selfReviewStatus === Enums.ONE
+																? 'draft-chip'
+																: performanceGoalsList?.selfReviewStatus === Enums.FOUR
+																? 'lagging-chip'
+																: performanceGoalsList?.selfReviewStatus === Enums.THREE
+																? 'default-grey-chip'
+																: performanceGoalsList?.selfReviewStatus === Enums.TWO
+																? 'on-track-chip'
+																: ''
+														}
+														label={performanceGoalsList.selfReviewStatusName}
+													/>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+									{/* <Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('performsubText')}
+								</Typography>
+							</Box> */}
+									<Box className='box-content'>
+										<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
+										<Typography variant='h6'>{t('rateOnAchievementsLevel')}</Typography>
+									</Box>
 								</Box>
-								<Box className='user-info v-center'>
-									<Box className='user-img'>
-										{drUserData?.imagePath ? (
-											<Avatar
-												className='avatar-default'
-												alt={`${drUserData?.firstName} ${drUserData?.lastName}`}
-												src={drUserData?.imagePath}
-											/>
-										) : (
-											<Avatar className='avatar-default'>
-												{getUserName({
-													firstName: drUserData?.firstName,
-													lastName: drUserData?.lastName,
-													fullName: drUserData?.fullname,
-												})}
-											</Avatar>
-										)}
+								<Box className='goals-review-stats-box'>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<ManagerAssessmentIcon />
+											<Box className='box-head-right'>
+												{performanceGoalsList?.selfReviewStatus === 0 ||
+												performanceGoalsList?.selfReviewStatus === 1 ? (
+													<Typography variant='h2' className='blank-text'>
+														--
+													</Typography>
+												) : performanceGoalsList?.selfReviewStatus === 2 ? (
+													<Typography variant='h2'>Done</Typography>
+												) : (
+													<></>
+												)}
+											</Box>
+										</Box>
 									</Box>
-									<Box className='user-info-details'>
-										<Typography variant='h4'>
-											{drUserData.firstName} {drUserData.lastName}
-										</Typography>
+									{/* <Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('performsubText')}
+								</Typography>
+							</Box> */}
+									<Box className='box-content'>
+										<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
+										<Typography variant='h6'>{t('rateGoalsAndPlanForGrowthLevel')}</Typography>
 									</Box>
 								</Box>
-								{performanceGoalsList?.statusName && (
-									<Chip
-										className={
-											performanceGoalsList?.status === Enums.ZERO
-												? 'default-grey-chip'
-												: performanceGoalsList?.status === Enums.ONE
-												? 'draft-chip'
-												: performanceGoalsList?.status === Enums.TWO
-												? 'lagging-chip'
-												: performanceGoalsList?.status === Enums.THREE
-												? 'default-grey-chip'
-												: performanceGoalsList?.status === Enums.FOUR
-												? 'on-track-chip'
-												: ''
-										}
-										label={performanceGoalsList?.statusName}
-									/>
-								)}
-								{performanceGoalsList?.isAlertMessageVisible && (
-									<Box className='goals-remaining-days'>
-										<AlertInfoIcon />
-										<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
-									</Box>
-								)}
 							</Box>
-							<Box className='user-goal-section-head-right'>
-								<Tooltip title={t('goalSettingDuration')} arrow>
-									<Box className='user-goals-setting-duration'>
-										<CalendarIcon />
-										<Typography variant='h6'>{`${getMonthDateYearTime(
-											performanceGoalsList?.settingDurationStartDate
-										)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+							<Box className='goals-review-stats-box'>
+								<Box className='box-outer-head'>
+									<Box className='box-head'>
+										<ChangeStatusIcon />
+										<Box className='box-head-right'>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('Skip Manager')}
+											</Typography>
+										</Box>
 									</Box>
-								</Tooltip>
-
-								{performanceGoalsList?.goalFormName && (
-									<Box className='user-goal-form-name'>
-										<KpiIcon />
-										<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
-									</Box>
-								)}
+								</Box>
+								{/* <Box className='box-setting-des'>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('performsubText')}
+							</Typography>
+						</Box> */}
+								<Box className='box-content'>
+									<Typography variant='h5'>{t('Review Status')}</Typography>
+									<Typography variant='h6'>Managerial approval status</Typography>
+								</Box>
 							</Box>
 						</Box>
-					) : (
-						<Box className='user-goal-section-head'>
-							<Box className='user-goal-section-head-left'>
-								{performanceGoalsList?.goalListingFormCategories?.length > 0 && (
-									<>
-										<Typography variant='h2'>{t('selfReviewLevel')}</Typography>
-									</>
-								)}
-							</Box>
-							<Box className='user-goal-section-head-right'>
-								{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+						<Box
+							className={`goals-review-stats-notes ${
+								performanceGoalsList?.isAlertMessageVisible ? 'goal-review-error-notes' : ''
+							}`}
+						>
+							{performanceGoalsList?.isAlertMessageVisible && <AlertInfoIcon />}
+							<Typography variant='body2' className='font-weight-normal'>
+								{performanceGoalsList?.alterMessage}
+							</Typography>
+						</Box>
+					</Box>
+					<div id='createLinkPopupDetail' ref={ref}>
+						{fromTeamDetails ? (
+							<Box className='user-goal-section-head' id='user-goal-section-head-id'>
+								<Box className='user-goal-section-head-left'>
+									<Box className='back-to-main' id='back-to-main'>
+										<Typography variant='body2' onClick={() => props.backClicked(false)}>
+											<Link id='back-btn'>
+												<BackArrow /> {t('back')}
+											</Link>
+										</Typography>
+									</Box>
+									<Box className='user-info v-center'>
+										<Box className='user-img'>
+											{drUserData?.imagePath ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${drUserData?.firstName} ${drUserData?.lastName}`}
+													src={drUserData?.imagePath}
+												/>
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														firstName: drUserData?.firstName,
+														lastName: drUserData?.lastName,
+														fullName: drUserData?.fullname,
+													})}
+												</Avatar>
+											)}
+										</Box>
+										<Box className='user-info-details'>
+											<Typography variant='h4'>
+												{drUserData.firstName} {drUserData.lastName}
+											</Typography>
+										</Box>
+									</Box>
+									{performanceGoalsList?.statusName && (
+										<Chip
+											className={
+												performanceGoalsList?.status === Enums.ZERO
+													? 'default-grey-chip'
+													: performanceGoalsList?.status === Enums.ONE
+													? 'draft-chip'
+													: performanceGoalsList?.status === Enums.TWO
+													? 'lagging-chip'
+													: performanceGoalsList?.status === Enums.THREE
+													? 'default-grey-chip'
+													: performanceGoalsList?.status === Enums.FOUR
+													? 'on-track-chip'
+													: ''
+											}
+											label={performanceGoalsList?.statusName}
+										/>
+									)}
+									{performanceGoalsList?.isAlertMessageVisible && (
+										<Box className='goals-remaining-days'>
+											<AlertInfoIcon />
+											<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
+										</Box>
+									)}
+								</Box>
+								<Box className='user-goal-section-head-right'>
 									<Tooltip title={t('goalSettingDuration')} arrow>
 										<Box className='user-goals-setting-duration'>
 											<CalendarIcon />
@@ -645,32 +633,44 @@ export const SelfReview: React.FC<any> = (props) => {
 											)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
 										</Box>
 									</Tooltip>
-								)}
-								{performanceGoalsList?.goalFormName && (
-									<Box className='user-goal-form-name'>
-										<KpiIcon />
-										<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
-									</Box>
-								)}
+
+									{performanceGoalsList?.goalFormName && (
+										<Box className='user-goal-form-name'>
+											<KpiIcon />
+											<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
+										</Box>
+									)}
+								</Box>
 							</Box>
-						</Box>
-					)}
-					{!performanceGoalsList?.goalListingFormCategories ||
-					performanceGoalsList?.goalListingFormCategories?.length === 0 ? (
-						<Box className='welcome-content performance-goals-welcome' id='performance-goals-welcome'>
-							<Box textAlign='center' className='pad-container'>
-								<Typography variant='h2'>{t('GoalsReviewYetToBeginTitle')}</Typography>
-								<Typography>{t('GoalsReviewYetToBeginSubTitle')}</Typography>
-								<AnimatedIcon
-									className=''
-									width='388'
-									type='image/svg+xml'
-									alt='WelcomeImage'
-									imagePath={YetToBeginImage}
-								/>
+						) : (
+							<Box className='user-goal-section-head'>
+								<Box className='user-goal-section-head-left'>
+									{performanceGoalsList?.goalListingFormCategories?.length > 0 && (
+										<>
+											<Typography variant='h2'>{t('selfReviewLevel')}</Typography>
+										</>
+									)}
+								</Box>
+								<Box className='user-goal-section-head-right'>
+									{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+										<Tooltip title={t('goalSettingDuration')} arrow>
+											<Box className='user-goals-setting-duration'>
+												<CalendarIcon />
+												<Typography variant='h6'>{`${getMonthDateYearTime(
+													performanceGoalsList?.settingDurationStartDate
+												)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+											</Box>
+										</Tooltip>
+									)}
+									{performanceGoalsList?.goalFormName && (
+										<Box className='user-goal-form-name'>
+											<KpiIcon />
+											<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
+										</Box>
+									)}
+								</Box>
 							</Box>
-						</Box>
-					) : (
+						)}
 						<Box className='user-goals-section-content'>
 							{performanceGoalsList?.goalListingFormCategories &&
 							performanceGoalsList?.goalListingFormCategories?.length ? (
@@ -983,7 +983,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																	question={goalList}
 																	getLabelText={getLabelText}
 																	section={item}
-																	isCommentError={goalList?.isCommentError}
+																	isCommentError={goalList?.isCommentError || goalList.isQuestionError}
 																	handleChangeStarQuestionValue={(
 																		event: any,
 																		value: any,
@@ -1041,38 +1041,38 @@ export const SelfReview: React.FC<any> = (props) => {
 								<></>
 							)}
 						</Box>
-					)}
-					{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
-						<Box className='performance-goals-action'>
-							<Box>
-								{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
-									<OKRButton
-										className={'btn-link'}
-										disabled={!isDataChanged}
-										id='pip_create_submit_form'
-										text={t('Clear Form')}
-										handleClick={() => {
-											showSavePopup(false, 3);
-										}}
-									/>
-								)}
-							</Box>
-							<Box>
-								{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
-									<>
+
+						{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
+							<Box className='performance-goals-action'>
+								<Box>
+									{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
 										<OKRButton
 											className={'btn-link'}
-											id='pip_create_saveAsDraft_form'
-											text={t('saveDraft')}
+											disabled={!isDataChanged}
+											id='pip_create_submit_form'
+											text={t('Clear Form')}
 											handleClick={() => {
-												saveUserGoalClick(true, 1);
+												showSavePopup(false, 3);
 											}}
 										/>
-									</>
-								)}
-								{performanceGoalsList?.status === 0 ? (
-									<>
-										{/* <OKRButton
+									)}
+								</Box>
+								<Box>
+									{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
+										<>
+											<OKRButton
+												className={'btn-link'}
+												id='pip_create_saveAsDraft_form'
+												text={t('saveDraft')}
+												handleClick={() => {
+													saveUserGoalClick(true, 1);
+												}}
+											/>
+										</>
+									)}
+									{performanceGoalsList?.status === 0 ? (
+										<>
+											{/* <OKRButton
 											className={'btn-link'}
 											id='pip_create_submit_form'
 											text={t('reconsiderLabel')}
@@ -1080,49 +1080,50 @@ export const SelfReview: React.FC<any> = (props) => {
 												showSavePopup(false, 3);
 											}}
 										/> */}
+											<OKRButton
+												className={'btn-primary'}
+												id='pip_create_submit_form'
+												text={t('submit')}
+												handleClick={() => {
+													saveUserGoalClick(false, 2);
+												}}
+											/>
+										</>
+									) : (
 										<OKRButton
 											className={'btn-primary'}
 											id='pip_create_submit_form'
 											text={t('submit')}
 											handleClick={() => {
-												saveUserGoalClick(false, 2);
+												showSavePopup(false, 2);
 											}}
 										/>
-									</>
-								) : (
-									<OKRButton
-										className={'btn-primary'}
-										id='pip_create_submit_form'
-										text={t('submit')}
-										handleClick={() => {
-											showSavePopup(false, 2);
-										}}
-									/>
-								)}
+									)}
+								</Box>
 							</Box>
-						</Box>
-					)}
-					{categorySettingsOpen.open && (
-						<CategorySettings
-							{...props}
-							t={t}
-							categorySettingsOpen={categorySettingsOpen}
-							handleSettingsDrawerClose={handleSettingsDrawerClose}
-							selectTab={currentTab}
-							performanceGoalsList={performanceGoalsList}
-						/>
-					)}
-					{goalSettingsOpen.open && (
-						<GoalSettings
-							{...props}
-							t={t}
-							goalSettingsOpen={goalSettingsOpen}
-							handleGoalSettingsDrawerClose={handleGoalSettingsDrawerClose}
-							selectTab={currentTab}
-							performanceGoalsList={performanceGoalsList}
-						/>
-					)}
-				</div>
+						)}
+						{categorySettingsOpen.open && (
+							<CategorySettings
+								{...props}
+								t={t}
+								categorySettingsOpen={categorySettingsOpen}
+								handleSettingsDrawerClose={handleSettingsDrawerClose}
+								selectTab={currentTab}
+								performanceGoalsList={performanceGoalsList}
+							/>
+						)}
+						{goalSettingsOpen.open && (
+							<GoalSettings
+								{...props}
+								t={t}
+								goalSettingsOpen={goalSettingsOpen}
+								handleGoalSettingsDrawerClose={handleGoalSettingsDrawerClose}
+								selectTab={currentTab}
+								performanceGoalsList={performanceGoalsList}
+							/>
+						)}
+					</div>
+				</>
 			)}
 
 			{openDeleteDialog.open && (

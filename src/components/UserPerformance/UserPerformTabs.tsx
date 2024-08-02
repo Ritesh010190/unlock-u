@@ -59,7 +59,7 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 				}
 				{...a11yProps(0)}
 			/>
-			{!okrMasterData?.performanceGoalReviewPermission.isTeamReview && (
+			{okrMasterData?.performanceGoalReviewPermission.isTeamReview && (
 				<Tab
 					label={
 						<>

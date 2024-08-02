@@ -18,6 +18,7 @@ export const GoalsReview = (props: any) => {
 	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
 	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
