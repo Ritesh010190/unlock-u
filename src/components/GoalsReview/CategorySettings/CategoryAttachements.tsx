@@ -35,7 +35,7 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 	const getUserPerformanceGoalsList = async () => {
 		try {
 			setLoader(true);
-			let requestParam: any = `moduleId=8&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}
+			let requestParam: any = `moduleId=5&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}
 			&documentLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&documentGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
