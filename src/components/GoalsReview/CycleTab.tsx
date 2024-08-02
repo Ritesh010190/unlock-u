@@ -18,9 +18,7 @@ export const CycleTab = (props: any) => {
 	const dispatch = useDispatch();
 	const { goalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 	const [activeStep, setActiveStep] = useState(
-		goalReviewCycle && goalReviewCycle.length > 0
-			? goalReviewCycle.findIndex((item: any) => item.status === 3)
-			: {}
+		goalReviewCycle && goalReviewCycle.length > 0 ? goalReviewCycle.findIndex((item: any) => item.status === 3) : {}
 	);
 	const [cycleData, setCycleData] = useState<any[]>([]);
 	const [maxSteps, setMaxSteps] = useState<number>(0);
