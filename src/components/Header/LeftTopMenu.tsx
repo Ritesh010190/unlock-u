@@ -609,7 +609,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									)}
 									{checkSupportPermission(supportModuleAlignGoals) && (
 										<Box className='left-sub-menu-row'>
-											<Typography variant='h6'>{t('performanceLabel')}</Typography>
+											<Typography variant='h6'>{t('performanceAssessment')}</Typography>
 											<List className='left-sub-menu' disablePadding>
 												<ListItem
 													className={`${
@@ -652,7 +652,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 														onClick={(e) => handleMenuClick(e, 2, GOAL_REVIEW)}
 													>
 														<Perform360Icon />
-														<Typography variant='h5'>{t('reviewApprovalsLevel')}</Typography>
+														<Typography variant='h5'>{t('Approvals')}</Typography>
 													</ListItem>
 												)} */}
 											</List>

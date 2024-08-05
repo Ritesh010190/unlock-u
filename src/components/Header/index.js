@@ -493,6 +493,7 @@ export default function Header(props) {
 					{props.isDashboard &&
 					(props.currentRoute === DASHBOARD ||
 						window?.location?.pathname === DASHBOARD ||
+						window?.location?.pathname === HOME ||
 						props.currentRoute === '/') ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
