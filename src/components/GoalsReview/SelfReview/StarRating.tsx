@@ -66,7 +66,7 @@ export const StarRating = (props: any) => {
 				<SelfReviewIcon />
 				<Typography>{t('selfReviewLevel')}</Typography>
 			</Box>
-			<Box className={`goal-review-rating-box ${question.isError ? 'goal-review-comment-box-error' : ''}`}>
+			<Box className={`goal-review-rating-box ${question.isRatingError ? 'goal-review-comment-box-error' : ''}`}>
 				{Object.entries(labels).map(([value, label]) => (
 					<Box key={value} textAlign='center' className='goal-review-star-rating'>
 						<Rating
@@ -102,6 +102,7 @@ export const StarRating = (props: any) => {
 						</Box>
 					</Box>
 				))}
+				{question.isRatingError ? 'Error' : ''}
 			</Box>
 			<Box className={`goal-review-comment-box ${question.isCommentError ? 'goal-review-comment-box-error' : ''}`}>
 				{question.isCommentError && (
