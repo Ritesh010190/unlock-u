@@ -68,11 +68,9 @@ export const GoalsReview = (props: any) => {
 				<UserPerformTabPanel value={tabSelected} index={0}>
 					<SelfReview {...props} fromTeamDetails={false} drUserData={userDetails} backClicked={() => {}} />
 				</UserPerformTabPanel>
-				{/* {okrMasterData?.isTeamReview && ( */}
-					<UserPerformTabPanel value={tabSelected} index={1}>
-						<TeamReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
-					</UserPerformTabPanel>
-				{/* )} */}
+				<UserPerformTabPanel value={tabSelected} index={1}>
+					<TeamReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+				</UserPerformTabPanel>
 				{okrMasterData?.isApprovals && (
 					<UserPerformTabPanel value={tabSelected} index={2}>
 						<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
