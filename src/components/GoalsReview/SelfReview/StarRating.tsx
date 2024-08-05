@@ -6,6 +6,7 @@ import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { CommentIcon, SelfReviewIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import CkEditor from '../../Common/CkEditor/CkEditor';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 const labels: { [index: number]: string } = {
 	1: 'Not Meeting Expectations',
@@ -66,7 +67,7 @@ export const StarRating = (props: any) => {
 				<SelfReviewIcon />
 				<Typography>{t('selfReviewLevel')}</Typography>
 			</Box>
-			<Box className={`goal-review-rating-box ${question.isRatingError ? 'goal-review-comment-box-error' : ''}`}>
+			<Box className={`goal-review-rating-box ${question.isRatingError ? 'goal-review-rating-box-error' : ''}`}>
 				{Object.entries(labels).map(([value, label]) => (
 					<Box key={value} textAlign='center' className='goal-review-star-rating'>
 						<Rating
@@ -102,14 +103,20 @@ export const StarRating = (props: any) => {
 						</Box>
 					</Box>
 				))}
-				{question.isRatingError ? 'Error' : ''}
+				{question.isRatingError ? (
+					<Box className='error-field'>
+						<ErrorIcon />
+						<Typography variant='body2'>{t('Rating is required')}</Typography>
+					</Box>
+				) : (
+					''
+				)}
 			</Box>
 			<Box className={`goal-review-comment-box ${question.isCommentError ? 'goal-review-comment-box-error' : ''}`}>
 				{question.isCommentError && (
 					<Box className='error-field'>
-						<Typography variant='body2' className='helperText-bottom'>
-							{t('Comment is required')}
-						</Typography>
+						<ErrorIcon />
+						<Typography variant='body2'>{t('Comment is required')}</Typography>
 					</Box>
 				)}
 				<OKRButton
