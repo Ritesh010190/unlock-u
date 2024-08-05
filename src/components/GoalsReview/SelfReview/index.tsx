@@ -247,6 +247,18 @@ export const SelfReview: React.FC<any> = (props) => {
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentChanged'] =
 				true;
 		}
+		if (key === 'score' || key === 'score') {
+			if (oldValue !== value) {
+				setIsDataChanged(true);
+			}
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isRatingError'] =
+				false;
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isQuestionError'] =
+				false;
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isRatingChanged'] =
+				true;
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
+		}
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
 
@@ -306,6 +318,12 @@ export const SelfReview: React.FC<any> = (props) => {
 						goalData.isCommentError = true;
 						goalData.isQuestionError = true;
 					}
+				}
+				if (!goalData.score) {
+					goalData.isRatingError = true;
+					goalData.isQuestionError = true;
+					goalData.isError = true;
+					formError = true;
 				}
 				postGoalData.push({
 					performanceGoalLinkedFormDetailId: goalData.performanceGoalLinkedFormDetailId,
@@ -974,6 +992,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																	/>
 																</Box>
 															</Box>
+
 															<Box className='goal-review-rating-area'>
 																<StarRating
 																	t={t}

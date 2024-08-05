@@ -90,7 +90,7 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 								</Badge>
 							</>
 						) : (*/
-								<span dangerouslySetInnerHTML={{ __html: t('reviewApprovalsLevel') }}></span>
+								<span dangerouslySetInnerHTML={{ __html: t('Approvals') }}></span>
 								/*)*/
 							}
 						</>
