@@ -59,25 +59,25 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 				}
 				{...a11yProps(0)}
 			/>
-			{okrMasterData?.performanceGoalReviewPermission.isTeamReview && (
-				<Tab
-					label={
-						<>
-							{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
-								<>
-									<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
-										{t('teamReviewLevel')}
-									</Badge>
-								</>
-							) : (
-								t('teamReviewLevel')
-							)}
-						</>
-					}
-					value={1}
-					{...a11yProps(1)}
-				/>
-			)}
+			{/* {okrMasterData?.performanceGoalReviewPermission.isTeamReview && ( */}
+			<Tab
+				label={
+					<>
+						{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
+							<>
+								<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
+									{t('teamReviewLevel')}
+								</Badge>
+							</>
+						) : (
+							t('teamReviewLevel')
+						)}
+					</>
+				}
+				value={1}
+				{...a11yProps(1)}
+			/>
+			{/* )} */}
 			{okrMasterData?.performanceGoalReviewPermission.isApprovals && (
 				<Tab
 					label={

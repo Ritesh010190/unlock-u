@@ -441,7 +441,7 @@ export const SelfReview: React.FC<any> = (props) => {
 		<>
 			<Box className='goals-review-stats-area' id='goals-review-stats-area'>
 				<Box className='goals-review-stats-box-area'>
-					<Box className='self-manager-review-box active'>
+					<Box className='self-review-box active'>
 						<Box className='goals-review-stats-box'>
 							<Box className='box-outer-head'>
 								<Box className='box-head'>

@@ -621,6 +621,16 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<SelfReviewIcon />
 													<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
 												</ListItem>
+												<ListItem
+													id='team-review'
+													className={`${
+														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
+													}`}
+													onClick={(e) => handleMenuClick(e, 1, GOAL_REVIEW)}
+												>
+													<TeamUserIcon />
+													<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
+												</ListItem>
 												{/* 	{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
 													<ListItem
 														id='team-review'
