@@ -282,7 +282,6 @@ export const AssignDefaultObjDrawer: React.FC<any> = (props: any) => {
 		}
 		return selectedCount ? `(${selectedCount})` : '';
 	};
-	// console.log('AssignDefaultObjDrawer ===> ', defaultOkrDesignationDetails, defaultOkPerformanceRoleDetails);
 
 	return (
 		<>

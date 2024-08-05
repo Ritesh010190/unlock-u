@@ -156,7 +156,6 @@ export const LaunchTemplate = (props: any) => {
 	}, [formDetails]);
 
 	useEffect(() => {
-		console.log(openLaunchForm.details.isReciver, openLaunchForm.details);
 		if (openLaunchForm && openLaunchForm?.open && openLaunchForm?.details) {
 			const { notesDetails, tasksDetails, isTaskAddUpdated } = openLaunchForm?.details || {};
 			const { myNotes, otherNotes } = notesDetails || {};
@@ -1311,13 +1310,11 @@ export const LaunchTemplate = (props: any) => {
 				const responseAPI = deleteTaskResponse?.data?.messageList || {};
 				const keys = Object.keys(responseAPI);
 				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-				console.log('handleConfirmDeleteTaskClick ===> Error ', messages);
 				// showApiMsgs(`${messages} `, 'error');
 				setLoader(false);
 			}
 		} catch (error) {
 			// showApiMsgs(t('someErrorOccurred'), 'error');
-			console.log('handleConfirmDeleteTaskClick ===> Error ', error);
 			setLoader(false);
 		}
 	};

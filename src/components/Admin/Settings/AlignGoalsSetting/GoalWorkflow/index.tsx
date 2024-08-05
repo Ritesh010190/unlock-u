@@ -48,7 +48,6 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 	const [optionsList, setOptionsList] = useState<any>([]);
 
 	useEffect(() => {
-		console.log('cycleFetched:', cycleFetched, 'goalUserCycle::', goalUserCycle);
 		loadCycles();
 		setCycleFetched(true);
 	}, [goalUserCycle]);
