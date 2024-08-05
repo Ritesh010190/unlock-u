@@ -19,7 +19,7 @@ import {
 	Badge,
 	Chip,
 } from '@material-ui/core';
-import { getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
+import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
@@ -27,6 +27,7 @@ import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/user-performance/userTeamsAssessment.scss';
 import {
 	AlertInfoIcon,
+	CalenderIcon,
 	ConversationIcon,
 	DirectReportReviewIcon,
 	FinalAssessmentIcon,
@@ -46,6 +47,8 @@ export const TeamReview = (props: any) => {
 	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 	const [teamReviewUserListResponse, setTeamReviewUserListResponse] = useState<any>({});
 	const [teamReviewUserList, setTeamReviewUserList] = useState<any>([]);
+	const [reviewWorkFlowApprovalList, setReviewWorkFlowApprovalList] = useState<any>([]);
+	const [teamsReviewHeaderResponse, setTeamsReviewHeaderResponse] = useState<any>(null);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [searchText, setSearchText] = useState<any>('');
 	const [isMyActionable, setIsMyActionable] = useState<boolean>(false);
@@ -87,6 +90,8 @@ export const TeamReview = (props: any) => {
 					setTeamReviewUserListResponse(entity);
 					const { reviewEmployeeDetailsResponse, reviewWorkFlowApprovalResponse, teamsReviewHeaderResponse } = entity;
 					setTeamReviewUserList(reviewEmployeeDetailsResponse);
+					setReviewWorkFlowApprovalList(reviewWorkFlowApprovalResponse);
+					setTeamsReviewHeaderResponse(teamsReviewHeaderResponse);
 				} else {
 					setTeamReviewUserListResponse(null);
 					setTeamReviewUserList([]);
@@ -102,106 +107,36 @@ export const TeamReview = (props: any) => {
 		<>
 			<Box className='goals-review-stats-area' id='goals-team-review-stats-area'>
 				<Box className='goals-review-stats-box-area'>
+					{teamsReviewHeaderResponse &&
+						teamsReviewHeaderResponse?.reviewWorkFlowResponse &&
+						teamsReviewHeaderResponse?.reviewWorkFlowResponse.map((review: any, index: any) => (
+							<Box className='team-review-box'>
+								<Box className='team-review-box-head'>
+									<Box className='team-review-head-status'>
+										<Typography variant='h2'>{review?.pendingCount}</Typography>
+										<Chip className='lagging-chip' label={'Pending'} />
+									</Box>
+									<Box className='team-review-head-status'>
+										<Typography variant='h2'>{review?.reconsiderCount}</Typography>
+										<Chip className='at-risk-chip' label={'Reconsider'} />
+									</Box>
+								</Box>
+								<Box className={'box-content'}>
+									<Typography variant='h5'>
+										<span>{review?.workFlowName} </span>
+									</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{review?.workFlowDescription}
+									</Typography>
+								</Box>
+							</Box>
+						))}
 					<Box className='team-review-box'>
 						<Box className='team-review-box-head'>
 							<Box className='team-review-head-status'>
-								<Typography variant='h2'>5</Typography>
-								<Chip className='lagging-chip' label={'Pending'} />
-							</Box>
-							<Box className='team-review-head-status'>
-								<Typography variant='h2'>2</Typography>
-								<Chip className='at-risk-chip' label={'Reconsider'} />
-							</Box>
-						</Box>
-						<Box className={'box-content'}>
-							<Typography variant='h5'>
-								<span>{t('selfReviewLevel')} </span>
-							</Typography>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('selfReviewDescriptionText')}
-							</Typography>
-						</Box>
-					</Box>
-					<Box className='team-review-box'>
-						<Box className='team-review-box-head'>
-							<Box className='team-review-head-status'>
-								<Typography variant='h2'>3</Typography>
-								<Chip className='lagging-chip' label={'Pending'} />
-							</Box>
-							<Box className='team-review-head-status'>
-								<Typography variant='h2'>1</Typography>
-								<Chip className='at-risk-chip' label={'Reconsider'} />
-							</Box>
-						</Box>
-						<Box className={'box-content'}>
-							<Typography variant='h5'>
-								<span>{t('managerReviewLevel')} </span>
-							</Typography>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('managerReviewDescriptionText')}
-							</Typography>
-						</Box>
-					</Box>
-					<Box className='team-review-box'>
-						<Box className='team-review-box-head'>
-							<Box className='team-review-head-status'>
-								<Typography variant='h2'>2</Typography>
-								<Chip className='lagging-chip' label={'Pending'} />
-							</Box>
-							<Box className='team-review-head-status'>
-								<Typography variant='h2'>0</Typography>
-								<Chip className='at-risk-chip' label={'Reconsider'} />
-							</Box>
-						</Box>
-						<Box className={'box-content'}>
-							<Typography variant='h5'>
-								<span>{t('skipManagerReviewLabel')} </span>
-							</Typography>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('skipManagerReviewDescriptionText')}
-							</Typography>
-						</Box>
-					</Box>
-					<Box className='team-review-box'>
-						<Box className='team-review-box-head'>
-							<Box className='team-review-head-status'>
-								<Typography variant='h2'>5</Typography>
-								<Chip className='lagging-chip' label={'Pending'} />
-							</Box>
-							<Box className='team-review-head-status'>
-								<Typography variant='h2'>0</Typography>
-								<Chip className='at-risk-chip' label={'Reconsider'} />
-							</Box>
-						</Box>
-						<Box className={'box-content'}>
-							<Typography variant='h5'>
-								<span>{t('buHeadReviewLabel')} </span>
-							</Typography>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('buHeadReviewDescriptionText')}
-							</Typography>
-						</Box>
-					</Box>
-					<Box className='team-review-box'>
-						<Box className='team-review-box-head'>
-							<Box className='team-review-head-status'>
-								<Typography variant='h2'>10</Typography>
-								<Chip className='lagging-chip' label={'Pending'} />
-							</Box>
-						</Box>
-						<Box className={'box-content'}>
-							<Typography variant='h5'>
-								<span>{t('hrReviewLabel')} </span>
-							</Typography>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('hrReviewDescriptionText')}
-							</Typography>
-						</Box>
-					</Box>
-					<Box className='team-review-box'>
-						<Box className='team-review-box-head'>
-							<Box className='team-review-head-status'>
-								<Typography variant='h2'>3</Typography>
+								<Typography variant='h2'>
+									{teamsReviewHeaderResponse && teamsReviewHeaderResponse?.publishedCount}
+								</Typography>
 								<Chip className='on-track-chip' label={t('publishedLabel')} />
 							</Box>
 						</Box>
@@ -215,12 +150,21 @@ export const TeamReview = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<Box className={`goals-review-stats-notes goal-review-error-notes`}>
-					<AlertInfoIcon />
-					<Typography variant='body2' className='font-weight-normal'>
-						<strong>{t('3 days remaining ')}</strong>
-						{t('review period: Mar 1,2023 - Mar 1,2023')}
-					</Typography>
+				<Box
+					className={`goals-review-stats-notes ${teamReviewUserListResponse?.isAlert ? 'goal-review-error-notes' : ''}`}
+				>
+					{teamReviewUserListResponse && (
+						<>
+							{teamReviewUserListResponse?.isAlert ? <AlertInfoIcon /> : <CalenderIcon />}
+							<Typography variant='body2' className='font-weight-normal'>
+								<strong>{teamReviewUserListResponse?.DaysDifferent + ' days remaining '}</strong>
+								{teamReviewUserListResponse?.isAlert ? 'Review Period: ' : ''}
+								{getMonthDate(teamReviewUserListResponse?.StartDate) +
+									' - ' +
+									getMonthDate(teamReviewUserListResponse?.EndDate)}
+							</Typography>
+						</>
+					)}
 				</Box>
 			</Box>
 
@@ -281,83 +225,87 @@ export const TeamReview = (props: any) => {
 							<TableCell align='center' id={`team-assessment-cell-6`} className='user-col6'></TableCell>
 						</TableRow>
 					</TableHead>
-					{teamReviewUserList.map((users: any, index: any) => (
-						<>
-							<TableBody>
-								<Fragment key={`permission${1}`}>
-									<TableRow className={'team-assessment-row'}>
-										<TableCell className='user-col1'>
-											<Box className='cell-wrap'>
-												<Box className='user-img'>
-													<Avatar
-														className='avatar-default'
-														key={`user-icon-${users.employeeId}`}
-														src={users.imagePath || ''}
-													>
-														{getUserName({
-															firstName: users.firstName || '',
-															lastName: users.lastName || '',
-															fullName: users.firstName + ' ' + users.lastName || '',
-														})}
-													</Avatar>
+					{teamReviewUserList &&
+						teamReviewUserList.map((users: any, index: any) => (
+							<>
+								<TableBody>
+									<Fragment key={`permission${1}`}>
+										<TableRow className={'team-assessment-row'}>
+											<TableCell className='user-col1'>
+												<Box className='cell-wrap'>
+													<Box className='user-img'>
+														<Avatar
+															className='avatar-default'
+															key={`user-icon-${users.employeeId}`}
+															src={users.imagePath || ''}
+														>
+															{getUserName({
+																firstName: users.firstName || '',
+																lastName: users.lastName || '',
+																fullName: users.firstName + ' ' + users.lastName || '',
+															})}
+														</Avatar>
+													</Box>
+													<Typography>{users.firstName + ' ' + users.lastName || ''}</Typography>
 												</Box>
-												<Typography>{users.firstName + ' ' + users.lastName || ''}</Typography>
-											</Box>
-										</TableCell>
-										<TableCell className='user-col2 col-small self-assessment-col'>
-											<Box className='cell-wrap'>
-												<Typography>
-													{users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName}
-												</Typography>
-												<Typography>{users.employeeTeamDetails.length - 1}</Typography>
-											</Box>
-										</TableCell>
-										<TableCell className='user-col3 manage-assessment-col'>
-											<Box className='cell-wrap'>
-												<Typography>
-													{users.selfReviewStatus} {users.selfFinalRatingId > 0 && users.selfFinalRating}
-												</Typography>
-											</Box>
-										</TableCell>
-										<TableCell className='user-col3-1 three-sixty-column col-small'>
-											<Box className='cell-wrap'>
-												<Typography>{users.managerReviewStatus} {users.finalRatingId > 0 && users.finalRating}</Typography>
-											</Box>
-										</TableCell>
+											</TableCell>
+											<TableCell className='user-col2 col-small self-assessment-col'>
+												<Box className='cell-wrap'>
+													<Typography>
+														{users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName}
+													</Typography>
+													<Typography>{users.employeeTeamDetails.length - 1}</Typography>
+												</Box>
+											</TableCell>
+											<TableCell className='user-col3 manage-assessment-col'>
+												<Box className='cell-wrap'>
+													<Typography>
+														{users.selfReviewStatus} {users.selfFinalRatingId > 0 && users.selfFinalRating}
+													</Typography>
+												</Box>
+											</TableCell>
+											<TableCell className='user-col3-1 three-sixty-column col-small'>
+												<Box className='cell-wrap'>
+													<Typography>
+														{users.managerReviewStatus} {users.finalRatingId > 0 && users.finalRating}
+													</Typography>
+												</Box>
+											</TableCell>
 
-										<TableCell className='user-col4 blue-color-column col-small'>
-											<Box className='cell-wrap'>
-												<Typography>{users.statusName}</Typography>
-											</Box>
-										</TableCell>
+											<TableCell className='user-col4 blue-color-column col-small'>
+												<Box className='cell-wrap'>
+													<Typography>{users.PerformanceGoalReviewWorkFlowType}</Typography>
+													<Typography>{users.statusName}</Typography>
+												</Box>
+											</TableCell>
 
-										<TableCell className='user-col4 blue-color-column col-small'>
-											<Box className='cell-wrap'>
-												<Typography>
-													<OKRButton
-														className={`conversation-btn`}
-														wrapClassName={'conversation-btn-wrap'}
-														icon={
-															<Badge
-																variant='dot'
-																className='dot-bubble'
-																overlap='circular'
-																//invisible={!item.isConversationRedDotAlert ? true : false}
-															>
-																<ConversationIcon />
-															</Badge>
-														}
-														title={t('conversationLabel')}
-														//handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
-													/>
-												</Typography>
-											</Box>
-										</TableCell>
-									</TableRow>
-								</Fragment>
-							</TableBody>
-						</>
-					))}
+											<TableCell className='user-col4 blue-color-column col-small'>
+												<Box className='cell-wrap'>
+													<Typography>
+														<OKRButton
+															className={`conversation-btn`}
+															wrapClassName={'conversation-btn-wrap'}
+															icon={
+																<Badge
+																	variant='dot'
+																	className='dot-bubble'
+																	overlap='circular'
+																	//invisible={!item.isConversationRedDotAlert ? true : false}
+																>
+																	<ConversationIcon />
+																</Badge>
+															}
+															title={t('conversationLabel')}
+															//handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
+														/>
+													</Typography>
+												</Box>
+											</TableCell>
+										</TableRow>
+									</Fragment>
+								</TableBody>
+							</>
+						))}
 				</Table>
 			</TableContainer>
 		</>
