@@ -55,6 +55,7 @@ export const TeamReview = (props: any) => {
 	const [isPublished, setIsPublished] = useState<boolean>(false);
 	const [performanceGoalReviewWorkFlowTypeId, setPerformanceGoalReviewWorkFlowTypeId] = useState<any>(0);
 	const [sortingData, setSortingData] = useState<any>({ column: 'firstName', order: 'asc' });
+	const [performanceGoalReviewCycleId, setPerformanceGoalReviewCycleId] = useState<number>(0);
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
@@ -62,13 +63,14 @@ export const TeamReview = (props: any) => {
 
 	useEffect(() => {
 		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
-			let performanceGoalCycleId =
+			let performanceGoalReviewCycleId =
 				currentGoalReviewCycle && currentGoalReviewCycle.performanceGoalReviewCycleId
 					? currentGoalReviewCycle.performanceGoalReviewCycleId
 					: 0;
 
+			setPerformanceGoalReviewCycleId(performanceGoalReviewCycleId);
 			let requestParam: any = {
-				performanceGoalReviewCycleId: performanceGoalCycleId,
+				performanceGoalReviewCycleId: performanceGoalReviewCycleId,
 				sortingText: sortingData.column,
 				order: sortingData.order,
 				finder: searchText,
@@ -101,6 +103,23 @@ export const TeamReview = (props: any) => {
 				setLoader(false);
 			}
 		} catch (error) {}
+	};
+
+	const sortList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingData.column) {
+			newSortOrder = sortingData.order === 'asc' ? 'desc' : 'asc';
+		}
+		setSortingData({ column: column, order: newSortOrder });
+		getTeamReviewUserListDetails({
+			performanceGoalReviewCycleId: performanceGoalReviewCycleId,
+			sortingText: column,
+			order: newSortOrder,
+			finder: searchText,
+			isMyActionable: isMyActionable,
+			performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
+			isPublished: isPublished,
+		});
 	};
 
 	return (
@@ -157,11 +176,15 @@ export const TeamReview = (props: any) => {
 						<>
 							{teamReviewUserListResponse?.isAlert ? <AlertInfoIcon /> : <CalenderIcon />}
 							<Typography variant='body2' className='font-weight-normal'>
-								<strong>{teamReviewUserListResponse?.DaysDifferent + ' days remaining '}</strong>
+								{teamReviewUserListResponse?.isAlert ? (
+									<strong>{teamReviewUserListResponse?.daysDifferent + ' days remaining '}</strong>
+								) : (
+									''
+								)}
 								{teamReviewUserListResponse?.isAlert ? 'Review Period: ' : ''}
-								{getMonthDate(teamReviewUserListResponse?.StartDate) +
+								{getMonthDateYear(teamReviewUserListResponse?.startDate) +
 									' - ' +
-									getMonthDate(teamReviewUserListResponse?.EndDate)}
+									getMonthDateYear(teamReviewUserListResponse?.endDate)}
 							</Typography>
 						</>
 					)}
@@ -178,7 +201,14 @@ export const TeamReview = (props: any) => {
 								className='user-col2 col-small self-assessment-col'
 							>
 								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'name'}>
+									<Typography
+										onClick={(e) => sortList(e, 'firstName')}
+										variant='body2'
+										className={
+											sortingData.column === 'firstName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+										}
+										id={'name'}
+									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
 										</span>
@@ -188,7 +218,16 @@ export const TeamReview = (props: any) => {
 
 							<TableCell align='center' id={`team-assessment-cell-3`} className='user-col3 manage-assessment-col'>
 								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'team'}>
+									<Typography
+										variant='body2'
+										onClick={(e) => sortList(e, 'employeeTeamDetails.teamName')}
+										className={
+											sortingData.column === 'employeeTeamDetails.teamName'
+												? `sort-title ${sortingData.order}`
+												: 'sort-title asc'
+										}
+										id={'team'}
+									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('teamLabel')}</span> <SortingIcon />
 										</span>
@@ -197,7 +236,14 @@ export const TeamReview = (props: any) => {
 							</TableCell>
 							<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
 								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'self-review'}>
+									<Typography
+										variant='body2'
+										onClick={(e) => sortList(e, 'selfReviewStatus')}
+										className={
+											sortingData.column === 'selfReviewStatus' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+										}
+										id={'self-review'}
+									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('selfReviewLevel')}</span> <SortingIcon />
 										</span>
@@ -206,7 +252,14 @@ export const TeamReview = (props: any) => {
 							</TableCell>
 							<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
 								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'manager-review'}>
+									<Typography
+										variant='body2'
+										onClick={(e) => sortList(e, 'statusName')}
+										className={
+											sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+										}
+										id={'manager-review'}
+									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('managerReviewLevel')}</span> <SortingIcon />
 										</span>
@@ -215,7 +268,16 @@ export const TeamReview = (props: any) => {
 							</TableCell>
 							<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
 								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'review-status'}>
+									<Typography
+										variant='body2'
+										onClick={(e) => sortList(e, 'managerReviewStatus')}
+										className={
+											sortingData.column === 'managerReviewStatus'
+												? `sort-title ${sortingData.order}`
+												: 'sort-title asc'
+										}
+										id={'review-status'}
+									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('reviewStatusLabel')}</span> <SortingIcon />
 										</span>
