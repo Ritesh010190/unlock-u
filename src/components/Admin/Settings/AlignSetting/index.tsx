@@ -572,7 +572,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
-	// console.log(selectedCycleDetails);
 	return (
 		<>
 			{showLoader && (

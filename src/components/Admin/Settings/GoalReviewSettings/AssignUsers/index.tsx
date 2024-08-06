@@ -560,6 +560,10 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 						currentUsersRemovedCount={currentUsersRemovedCount}
 						setCurrentUsersRemovedCount={setCurrentUsersRemovedCount}
 						tooltipText={'gfkhd ifgu hsd'}
+						handleDelete={(list: any[]) => {
+							console.log('list', list);
+							setDisableToggle(list.length > 0 ? true : false);
+						}}
 					/>
 				</Box>
 			</Box>

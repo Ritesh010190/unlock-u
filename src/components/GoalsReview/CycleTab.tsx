@@ -42,12 +42,15 @@ export const CycleTab = (props: any) => {
 			if (currentCycle === -1) {
 				currentCycle = data.findIndex((item: any) => item.isLastCompletedCycle);
 			}
+			dispatch(setGoalReviewCurrentCycle(data[currentCycle]));
 			setActiveStep(currentCycle);
 			setCycleData(data);
 			setMaxSteps(data.length);
 		} else {
 			dispatch(setGoalReviewCurrentCycle(null));
 			setActiveStep(null);
+			setCycleData([]);
+			setMaxSteps(0);
 		}
 	}, [goalReviewCycle]);
 
