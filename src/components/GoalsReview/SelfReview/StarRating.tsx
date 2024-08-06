@@ -6,6 +6,7 @@ import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { CommentIcon, SelfReviewIcon } from '../../../config/svg/CommonSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import CkEditor from '../../Common/CkEditor/CkEditor';
+import { goalRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 const labels: { [index: number]: string } = {
@@ -141,6 +142,10 @@ export const StarRating = (props: any) => {
 							handleEditorChange={(value: string) => {
 								handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex);
 							}}
+							enableTagging={false}
+							uploadImage={false}
+							removedPlugins={goalRemovePlugin}
+							removedPluginsList={[...goalRemovePlugin, 'insertTable']}
 							disabled={!performanceGoalsList?.isEditable}
 						/>
 					</Box>

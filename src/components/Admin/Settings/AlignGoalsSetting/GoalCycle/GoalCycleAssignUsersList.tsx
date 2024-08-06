@@ -38,6 +38,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 		currentUsersRemovedCount,
 		setCurrentUsersRemovedCount,
 		tooltipText,
+		handleDelete,
 	} = props;
 	const { t } = useTranslation();
 
@@ -234,6 +235,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 			setGoalCycleData({ ...goalCycleData, assignedUsersHistory: updatedList });
 			setIsGoalCycleFormEdited(true);
 			setModalProps({ open: false, message: '', details: '', type: '' });
+			handleDelete && handleDelete(updatedList);
 		} else {
 			setModalProps({ open: false, message: '', details: '', type: '' });
 		}
@@ -262,9 +264,10 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 													<Box className='tooltip-text'>
 														<LikeThumbIcon />
 														<Typography
-
 															dangerouslySetInnerHTML={{
-																__html: tooltipText ? 'Hey! These are all users mapped to the selected Goal setting cycle' : t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
+																__html: tooltipText
+																	? 'Hey! These are all users mapped to the selected Goal setting cycle'
+																	: t('assignedUsersAddedText', { userCount: currentUsersAddedCount }),
 															}}
 														></Typography>
 													</Box>

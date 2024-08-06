@@ -58,7 +58,7 @@ const INITIAL_STATE = {
 	goalReviewCycleIdHighlight: 0,
 	goalReviewCycle: [],
 	goalReviewCycleFailed: false,
-	currentGoalReviewCycle:{}
+	currentGoalReviewCycle: {},
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -212,7 +212,7 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				...state,
 				refreshGoalReviewReviewListing: action.payload,
 			};
-			case SET_PERFORMANCE_REVIEW_CYCLE:
+		case SET_PERFORMANCE_REVIEW_CYCLE:
 			return {
 				...state,
 				currentGoalReviewCycle: action.payload,

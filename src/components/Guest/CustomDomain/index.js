@@ -156,7 +156,6 @@ export default function CustomDomain(props) {
 	const submitForm = (e) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
-		console.log(formData);
 		//if (formData.formValid) {
 		// const data = {
 		// 	url: formData.url,

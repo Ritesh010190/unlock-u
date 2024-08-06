@@ -73,7 +73,7 @@ import {
 	deleteGoalReviewCycleAPI,
 	getSelfReviewListAPI,
 	saveGoalReviewSaveAPI,
-	getTeamReviewUserListAPI
+	getTeamReviewUserListAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -591,7 +591,6 @@ export const getTeamReviewUserList = (payload) => {
 	};
 };
 
-
 export const deleteGoalForm = (payload) => {
 	return () => {
 		return deleteGoalFormAPI(payload);
@@ -742,7 +741,6 @@ export const savePerformanceGoalReviewCycle = (data) => {
 	};
 };
 
-
 export const deleteGoalReviewCycle = (data) => {
 	return () => {
 		return deleteGoalReviewCycleAPI(data);
@@ -777,6 +775,5 @@ export const getPerformanceGoalReviewCycle = (data) => {
 			.catch((error) => {
 				dispatch(getPerformanceGoalReviewCycleFailed(error));
 			});
-		}
+	};
 };
-
