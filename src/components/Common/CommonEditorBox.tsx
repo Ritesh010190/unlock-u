@@ -47,7 +47,7 @@ export const CommonEditorBox: React.FC<any> = (props) => {
 								value={editorText}
 								uploadType={'4'}
 								uploadImage={false}
-								showEmoticons={false}
+								showEmoticons={true}
 								removedPlugins={goalRemovePlugin}
 								removedPluginsList={[...goalRemovePlugin, 'insertTable']}
 								handleEditorChange={handleEditorChange}
