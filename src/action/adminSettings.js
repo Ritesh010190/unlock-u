@@ -72,7 +72,7 @@ import {
 	getPerformanceGoalReviewCycleAPI,
 	deleteGoalReviewCycleAPI,
 	getSelfReviewListAPI,
-	saveGoalReviewSaveAPI
+	saveGoalReviewSaveAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -733,7 +733,6 @@ export const savePerformanceGoalReviewCycle = (data) => {
 	};
 };
 
-
 export const deleteGoalReviewCycle = (data) => {
 	return () => {
 		return deleteGoalReviewCycleAPI(data);
@@ -768,6 +767,5 @@ export const getPerformanceGoalReviewCycle = (data) => {
 			.catch((error) => {
 				dispatch(getPerformanceGoalReviewCycleFailed(error));
 			});
-		}
+	};
 };
-
