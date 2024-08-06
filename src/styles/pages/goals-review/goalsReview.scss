@@ -1,5 +1,19 @@
 @import '../../../styles/sass-utils/variables';
 
+.goals-review-list-area {
+	.user-goals-section-content {
+		.user-goals-section-list-panel {
+			.user-goals-actions {
+				.user-goals-hvr-actions {
+					button {
+						opacity: 1;
+					}
+				}
+			}
+		}
+	}
+}
+
 .goals-review-stats-area {
 	.goals-review-stats-box-area {
 		margin-top: 30px;
@@ -272,12 +286,12 @@
 				}
 			}
 		}
-		&.assessment-rating-box-error {
+		&.goal-review-rating-box-error {
 			.MuiRating-root {
 				.MuiRating-label {
 					.MuiRating-icon {
 						svg {
-							path {
+							path:nth-child(2) {
 								fill: $color-text-info;
 								fill-opacity: 1;
 							}
@@ -289,7 +303,6 @@
 	}
 	.goal-review-comment-box {
 		margin-top: 10px;
-		position: relative;
 		.goal-review-comments-btn {
 			text-transform: unset !important;
 			.MuiButton-label {
@@ -318,6 +331,23 @@
 				}
 			}
 		}
+		&.goal-review-comment-box-error {
+			.goal-review-comments-field {
+				.ck.ck-toolbar {
+					border-color: $color-text-info !important;
+				}
+				.ck.ck-editor__main {
+					> .ck-content {
+						border: 1.4px solid $color-text-info;
+						border-top: 1.4px solid rgba($color-primary2, 0.2);
+					}
+				}
+			}
+		}
+	}
+	.goal-review-rating-box,
+	.goal-review-comment-box {
+		position: relative;
 		.error-field {
 			left: -35px;
 			top: auto;
@@ -325,7 +355,7 @@
 			width: 180px;
 			&::before {
 				top: calc(100% - 1.4px);
-				border-top: 8px solid $color-bg-info;
+				border-top: 8px solid $color-avatar-disable;
 			}
 			&::after {
 				top: 100%;
@@ -339,21 +369,16 @@
 				border-right: 6px solid transparent;
 				right: 70%;
 			}
-			.helperText-bottom {
+			.MuiTypography-body2 {
 				color: $color-text-info;
 			}
 		}
-		&.goal-review-comment-box-error {
-			.goal-review-comments-field {
-				.ck.ck-toolbar {
-					border-color: $color-text-info !important;
-				}
-				.ck.ck-editor__main {
-					> .ck-content {
-						border: 1.4px solid $color-text-info;
-						border-top: 1.4px solid rgba($color-primary2, 0.2);
-					}
-				}
+	}
+	.goal-review-rating-box {
+		.error-field {
+			&::before,
+			&::after {
+				right: 48%;
 			}
 		}
 	}
@@ -375,9 +400,9 @@
 		}
 	}
 }
-.goals-review-welcome{
-	margin-top:50px;
-	object{
-		margin-top:30px;
+.goals-review-welcome {
+	margin-top: 50px;
+	object {
+		margin-top: 30px;
 	}
 }
