@@ -2242,8 +2242,8 @@
 	"reviewApprovalsLevel": "Review Approvals",
 	"managerReviewLevel": "Manager Review",
 	"giveReviewLevel": "Give Review",
-	"rateOnAchievementsLevel": "Rate own goals achievements",
-	"rateGoalsAndPlanForGrowthLevel": "Rate goals & plan for growth",
+	"rateOnAchievementsLevel": "Rate your set goal achievements",
+	"achievementReviewAndDevelopment": "Achievement review & development plan",
 	"clearSelfReview": "You are clearing the data. This action cannot be undone. Are you sure you want to proceed? ",
 	"GoalsReviewYetToBeginTitle":"Hang On! Your review is yet to begin.",
 	"GoalsReviewYetToBeginSubTitle":"You have not been added to the review cycle"

@@ -472,7 +472,7 @@ export const SelfReview: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			) : (
-				<>
+				<Box className='goals-review-list-area'>
 					{' '}
 					<Box className='goals-review-stats-area' id='goals-review-stats-area'>
 						<Box className='goals-review-stats-box-area'>
@@ -545,7 +545,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Box> */}
 									<Box className='box-content'>
 										<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
-										<Typography variant='h6'>{t('rateGoalsAndPlanForGrowthLevel')}</Typography>
+										<Typography variant='h6'>{t('achievementReviewAndDevelopment')}</Typography>
 									</Box>
 								</Box>
 							</Box>
@@ -1142,7 +1142,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							/>
 						)}
 					</div>
-				</>
+				</Box>
 			)}
 
 			{openDeleteDialog.open && (

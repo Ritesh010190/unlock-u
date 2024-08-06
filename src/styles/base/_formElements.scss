@@ -248,8 +248,8 @@ body {
 		margin: 0;
 		color: $color-text-info !important;
 		font-weight: $font-weight-bold;
-		background: $color-bg-info;
-		border: 1px solid $color-border-info;
+		background: $color-avatar-disable;
+		border: 1.4px solid $color-border-info;
 		@include border-radius(6px);
 		@include box-shadow(0px 10px 25px rgba($color-primary2, 0.1));
 		font-size: $font-size-h6 !important;
@@ -264,7 +264,7 @@ body {
 			height: 0;
 			border-top: 5px solid transparent;
 			border-bottom: 5px solid transparent;
-			border-right: 10px solid $color-bg-info;
+			border-right: 10px solid $color-avatar-disable;
 		}
 		&:after {
 			content: '';
@@ -311,7 +311,7 @@ body {
 				@include transform(rotate(90deg));
 			}
 			&::before {
-				border-right: 8px solid $color-bg-info;
+				border-right: 8px solid $color-avatar-disable;
 			}
 			&::after {
 				border-right: 8px solid $color-border-info;
