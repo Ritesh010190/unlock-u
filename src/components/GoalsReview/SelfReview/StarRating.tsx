@@ -53,7 +53,7 @@ export const StarRating = (props: any) => {
 		performanceGoalsList,
 	} = props;
 	const [hover, setHover] = useState<number>(-1);
-	const [openComments, setOpenComments] = useState<boolean>(false);
+	const [openComments, setOpenComments] = useState<boolean>(question.openComments || false);
 
 	const getDetailsBasedOnKey = (keyName: string) => {
 		return question[keyName];
@@ -81,6 +81,7 @@ export const StarRating = (props: any) => {
 							onChange={(event, newValue) => {
 								const newRating = question.score === Number(value) ? 0 : Number(value);
 								handleChangeStarQuestionValue(event, newRating, question, questionIndex, section, sectionIndex);
+								setOpenComments(true);
 								//handleChangeStarQuestionValue(event, Number(value), question, questionIndex, section, sectionIndex);
 							}}
 							onMouseEnter={() => setHover(Number(value))}
