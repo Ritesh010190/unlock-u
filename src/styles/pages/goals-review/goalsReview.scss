@@ -217,7 +217,7 @@
 		}
 	}
 }
-/* Goal rating review CSS */
+/* Goal Self review CSS */
 .goal-self-review-area {
 	margin-top: 20px;
 	padding-top: 20px;
@@ -404,5 +404,22 @@
 	margin-top: 50px;
 	object {
 		margin-top: 30px;
+	}
+}
+/* Goal Team review CSS */
+.goal-team-review-area {
+	.team-review-listing-header {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		margin-top: 30px;
+		margin-bottom: 30px;
+		.team-review-listing-header-left {
+			.my-actionable-switch {
+				.MuiFormControlLabel-root {
+					margin-left: 0;
+				}
+			}
+		}
 	}
 }

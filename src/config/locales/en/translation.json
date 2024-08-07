@@ -2260,5 +2260,6 @@
 	"GoalsReviewYetToBeginTitle": "Hang On! Your review is yet to begin.",
 	"GoalsReviewYetToBeginSubTitle": "You have not been added to the review cycle",
 	"allowPastDateFeedbackRights": "Allow creation/edit of Feedback with Past (start or end) dates",
-	"selfReviewSubmit": "Are you sure you want to send your rating for Manager review?"
+	"selfReviewSubmit": "Are you sure you want to send your rating for Manager review?",
+	"myActionableLevel":"My Actionable"
 }

@@ -18,10 +18,13 @@ import {
 	Link,
 	Badge,
 	Chip,
+	Switch,
+	TextField,
+	InputAdornment,
 } from '@material-ui/core';
 import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { DownloadIcon, Perform360Icon, SearchIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/user-performance/userTeamsAssessment.scss';
@@ -168,6 +171,76 @@ export const TeamReview = (props: any) => {
 					teamsReviewHeaderResponse={teamsReviewHeaderResponse}
 					teamReviewUserListResponse={teamReviewUserListResponse}
 				/>
+			</Box>
+			<Box className='goal-team-review-area'>
+				<Box className='team-review-listing-header'>
+					<Box className='team-review-listing-header-left'>
+						<Box className='my-actionable-switch'>
+							<FormControlLabel
+								control={
+									<Switch
+										id='my-actionable'
+										name='myActionable'
+										checked={false}
+										inputProps={{ 'aria-label': 'controlled' }}
+									/>
+								}
+								label={t('myActionableLevel')}
+							/>
+						</Box>
+					</Box>
+					<Box className='team-review-listing-header-left'>
+						<Box className='user-search'>
+							<TextField
+								className='search-text-field'
+								id='user-src-field'
+								placeholder={'Search by user'}
+								fullWidth
+								//value={searchValue}
+								//onChange={(e: any) => handleInputThrottled(e.target.value)}
+								//onKeyDown={(e: any) => searchClicked(e)}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											<SearchIcon />
+										</InputAdornment>
+									),
+								}}
+							/>
+							{/* {searchTextArray && (
+								<Box className='user-search-chip'>
+									<List>
+										<ListItem>
+											{searchTextArray.length > 20 ? (
+												<Tooltip title={searchTextArray} arrow>
+													<Chip
+														label={searchTextArray.substring(0, 20) + '...'}
+														onDelete={clearSearch}
+														deleteIcon={
+															<span>
+																<CrossIcon />
+															</span>
+														}
+													/>
+												</Tooltip>
+											) : (
+												<Chip
+													label={searchTextArray}
+													onDelete={clearSearch}
+													deleteIcon={
+														<span>
+															<CrossIcon />
+														</span>
+													}
+												/>
+											)}
+										</ListItem>
+									</List>
+								</Box>
+							)} */}
+						</Box>
+					</Box>
+				</Box>
 				<TableContainer className='team-assessment-listing my-team-assessment-listing'>
 					<Table>
 						<TableHead>

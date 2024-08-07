@@ -52,26 +52,25 @@ export const TeamReviewStats = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-            <Box
-					className={`goals-review-stats-notes ${teamReviewUserListResponse?.isAlert ? 'goal-review-error-notes' : ''}`}
-				>
-					{teamReviewUserListResponse && (
-						<>
-							{teamReviewUserListResponse?.isAlert ? <AlertInfoIcon /> : <CalenderIcon />}
-							<Typography variant='body2' className='font-weight-normal'>
-								{teamReviewUserListResponse?.isAlert ? (
-									<strong>{teamReviewUserListResponse?.daysDifferent + ' days remaining '}</strong>
-								) : (
-									''
-								)}
-								{teamReviewUserListResponse?.isAlert ? 'Review Period: ' : ''}
-								{getMonthDateYear(teamReviewUserListResponse?.startDate) +
-									' - ' +
-									getMonthDateYear(teamReviewUserListResponse?.endDate)}
-							</Typography>
-						</>
-					)}
-				</Box>
+			<Box
+				className={`goals-review-stats-notes ${teamReviewUserListResponse?.isAlert ? 'goal-review-error-notes' : ''}`}
+			>
+				{teamReviewUserListResponse && (
+					<>
+						{teamReviewUserListResponse?.isAlert ? <AlertInfoIcon /> : <CalenderIcon />}
+						<Typography variant='body2' className='font-weight-normal'>
+							{teamReviewUserListResponse?.isAlert ? (
+								<strong>{teamReviewUserListResponse?.daysDifferent + ' days remaining '}</strong>
+							) : (
+								''
+							)}
+							{teamReviewUserListResponse?.isAlert ? 'Review Period: ' : ''}
+							{getMonthDateYear(teamReviewUserListResponse?.startDate) +
+								' - ' +
+								getMonthDateYear(teamReviewUserListResponse?.endDate)}
+						</Typography>
+					</>
+				)}
 			</Box>
 		</>
 	);
