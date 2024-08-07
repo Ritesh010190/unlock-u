@@ -146,7 +146,6 @@ export const StarRating = (props: any) => {
 							uploadImage={false}
 							removedPlugins={goalRemovePlugin}
 							removedPluginsList={[...goalRemovePlugin, 'insertTable']}
-							disabled={!performanceGoalsList?.isEditable}
 						/>
 					</Box>
 				</Collapse>
