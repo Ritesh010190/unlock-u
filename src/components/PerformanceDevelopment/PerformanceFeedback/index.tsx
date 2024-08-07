@@ -675,12 +675,14 @@ export const PerformanceFeedback = (props: any) => {
 							) : (
 								<></>
 							)}
-							<OKRButton
-								className='add-btn'
-								icon={<AddIconSvg />}
-								title={t('createFeedback')}
-								handleClick={handleCreateFeedbackClick}
-							/>
+							{okrMasterData?.employeeFeedbackPermission?.isPastDateFeedbackCreationAllow && (
+								<OKRButton
+									className='add-btn'
+									icon={<AddIconSvg />}
+									title={t('createFeedback')}
+									handleClick={handleCreateFeedbackClick}
+								/>
+							)}
 						</Box>
 					</Box>
 				)}

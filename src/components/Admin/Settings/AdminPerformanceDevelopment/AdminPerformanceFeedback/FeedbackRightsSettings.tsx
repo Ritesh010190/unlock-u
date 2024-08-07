@@ -30,6 +30,14 @@ export const FeedbackRightsSettings: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	const handleAllowPastDateToEditChange = (event: any) => {
+		try {
+			const { name, checked } = event?.target || {};
+			updateFeedbackSetting(name, checked);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 	const updateFeedbackSetting = (key: string, value: boolean) => {
 		setIsFeedbackStatusUpdated(true);
 		setFeedbackSettingDetails({ ...feedbackSettingDetails, [key]: value });
@@ -68,6 +76,21 @@ export const FeedbackRightsSettings: React.FC<any> = (props: any) => {
 						/>
 					}
 					label={t('allowNomineeReportingManagerFeedback')}
+				/>
+			</Box>
+			{console.log('feedbackSettingDetails', feedbackSettingDetails)}
+			<Box className='pd-card-switch'>
+				<FormControlLabel
+					control={
+						<Switch
+							id='isPastDateFeedbackCreationAllow'
+							name='isPastDateFeedbackCreationAllow'
+							checked={feedbackSettingDetails?.isPastDateFeedbackCreationAllow || false}
+							inputProps={{ 'aria-label': 'controlled' }}
+							onChange={handleAllowPastDateToEditChange}
+						/>
+					}
+					label={t('allowPastDateFeedbackRights')}
 				/>
 			</Box>
 			<Box className='pd-setting-card-actions'>
