@@ -639,8 +639,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 												)}
 										</Box>
 									</Box>
-									<Box className='drawer-input-field' id='feedback_extend_reason'>
-										{feedbackFormDetails?.fromExtension && feedbackFormDetails?.isTimeFrameChanged && (
+									{feedbackFormDetails?.fromExtension && feedbackFormDetails?.isTimeFrameChanged && (
+										<Box className='drawer-input-field' id='feedback_extend_reason'>
 											<Box className='pip-input-field '>
 												<Box className='helperText-bottom'>
 													<FormLabel id='pip-reason' component='legend'>
@@ -709,8 +709,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 													{t('reasonNote')}
 												</Typography>
 											</Box>
-										)}
-									</Box>
+										</Box>
+									)}
 								</>
 							)}
 
