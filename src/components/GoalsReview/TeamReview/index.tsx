@@ -25,17 +25,11 @@ import { DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../co
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/user-performance/userTeamsAssessment.scss';
-import {
-	AlertInfoIcon,
-	CalenderIcon,
-	ConversationIcon,
-	DirectReportReviewIcon,
-	FinalAssessmentIcon,
-	PerformUserMgtIcon,
-} from '../../../config/svg/CommonSvg';
+import { ConversationIcon } from '../../../config/svg/CommonSvg';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { getTeamReviewUserList } from '../../../action/adminSettings';
 import { Enums } from '../../../config/enums';
+import { TeamReviewStats } from './TeamReviewStats';
 
 export const TeamReview = (props: any) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -55,6 +49,7 @@ export const TeamReview = (props: any) => {
 	const [isPublished, setIsPublished] = useState<boolean>(false);
 	const [performanceGoalReviewWorkFlowTypeId, setPerformanceGoalReviewWorkFlowTypeId] = useState<any>(0);
 	const [sortingData, setSortingData] = useState<any>({ column: 'firstName', order: 'asc' });
+	const [performanceGoalReviewCycleId, setPerformanceGoalReviewCycleId] = useState<number>(0);
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
@@ -62,13 +57,14 @@ export const TeamReview = (props: any) => {
 
 	useEffect(() => {
 		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
-			let performanceGoalCycleId =
+			let performanceGoalReviewCycleId =
 				currentGoalReviewCycle && currentGoalReviewCycle.performanceGoalReviewCycleId
 					? currentGoalReviewCycle.performanceGoalReviewCycleId
 					: 0;
 
+			setPerformanceGoalReviewCycleId(performanceGoalReviewCycleId);
 			let requestParam: any = {
-				performanceGoalReviewCycleId: performanceGoalCycleId,
+				performanceGoalReviewCycleId: performanceGoalReviewCycleId,
 				sortingText: sortingData.column,
 				order: sortingData.order,
 				finder: searchText,
@@ -103,10 +99,27 @@ export const TeamReview = (props: any) => {
 		} catch (error) {}
 	};
 
+	const sortList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingData.column) {
+			newSortOrder = sortingData.order === 'asc' ? 'desc' : 'asc';
+		}
+		setSortingData({ column: column, order: newSortOrder });
+		getTeamReviewUserListDetails({
+			performanceGoalReviewCycleId: performanceGoalReviewCycleId,
+			sortingText: column,
+			order: newSortOrder,
+			finder: searchText,
+			isMyActionable: isMyActionable,
+			performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
+			isPublished: isPublished,
+		});
+	};
+
 	return (
 		<>
 			<Box className='goals-review-stats-area' id='goals-team-review-stats-area'>
-				<Box className='goals-review-stats-box-area'>
+				{/* <Box className='goals-review-stats-box-area'>
 					{teamsReviewHeaderResponse &&
 						teamsReviewHeaderResponse?.reviewWorkFlowResponse &&
 						teamsReviewHeaderResponse?.reviewWorkFlowResponse.map((review: any, index: any) => (
@@ -149,165 +162,192 @@ export const TeamReview = (props: any) => {
 							</Typography>
 						</Box>
 					</Box>
-				</Box>
-				<Box
-					className={`goals-review-stats-notes ${teamReviewUserListResponse?.isAlert ? 'goal-review-error-notes' : ''}`}
-				>
-					{teamReviewUserListResponse && (
-						<>
-							{teamReviewUserListResponse?.isAlert ? <AlertInfoIcon /> : <CalenderIcon />}
-							<Typography variant='body2' className='font-weight-normal'>
-								<strong>{teamReviewUserListResponse?.DaysDifferent + ' days remaining '}</strong>
-								{teamReviewUserListResponse?.isAlert ? 'Review Period: ' : ''}
-								{getMonthDate(teamReviewUserListResponse?.StartDate) +
-									' - ' +
-									getMonthDate(teamReviewUserListResponse?.EndDate)}
-							</Typography>
-						</>
-					)}
-				</Box>
-			</Box>
+				</Box> */}
+				<TeamReviewStats
+					t={t}
+					teamsReviewHeaderResponse={teamsReviewHeaderResponse}
+					teamReviewUserListResponse={teamReviewUserListResponse}
+				/>
+				<TableContainer className='team-assessment-listing my-team-assessment-listing'>
+					<Table>
+						<TableHead>
+							<TableRow>
+								<TableCell
+									align='center'
+									id={`team-assessment-cell-2`}
+									className='user-col2 col-small self-assessment-col'
+								>
+									<Box className='cell-wrap'>
+										<Typography
+											onClick={(e) => sortList(e, 'firstName')}
+											variant='body2'
+											className={
+												sortingData.column === 'firstName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+											}
+											id={'name'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</Box>
+								</TableCell>
 
-			<TableContainer className='team-assessment-listing my-team-assessment-listing'>
-				<Table>
-					<TableHead>
-						<TableRow>
-							<TableCell
-								align='center'
-								id={`team-assessment-cell-2`}
-								className='user-col2 col-small self-assessment-col'
-							>
-								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'name'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
-										</span>
-									</Typography>
-								</Box>
-							</TableCell>
-
-							<TableCell align='center' id={`team-assessment-cell-3`} className='user-col3 manage-assessment-col'>
-								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'team'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('teamLabel')}</span> <SortingIcon />
-										</span>
-									</Typography>
-								</Box>
-							</TableCell>
-							<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
-								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'self-review'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('selfReviewLevel')}</span> <SortingIcon />
-										</span>
-									</Typography>
-								</Box>
-							</TableCell>
-							<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
-								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'manager-review'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('managerReviewLevel')}</span> <SortingIcon />
-										</span>
-									</Typography>
-								</Box>
-							</TableCell>
-							<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
-								<Box className='cell-wrap'>
-									<Typography variant='body2' className={'sort-title asc'} id={'review-status'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('reviewStatusLabel')}</span> <SortingIcon />
-										</span>
-									</Typography>
-								</Box>
-							</TableCell>
-							<TableCell align='center' id={`team-assessment-cell-6`} className='user-col6'></TableCell>
-						</TableRow>
-					</TableHead>
-					{teamReviewUserList &&
-						teamReviewUserList.map((users: any, index: any) => (
-							<>
-								<TableBody>
-									<Fragment key={`permission${1}`}>
-										<TableRow className={'team-assessment-row'}>
-											<TableCell className='user-col1'>
-												<Box className='cell-wrap'>
-													<Box className='user-img'>
-														<Avatar
-															className='avatar-default'
-															key={`user-icon-${users.employeeId}`}
-															src={users.imagePath || ''}
-														>
-															{getUserName({
-																firstName: users.firstName || '',
-																lastName: users.lastName || '',
-																fullName: users.firstName + ' ' + users.lastName || '',
-															})}
-														</Avatar>
+								<TableCell align='center' id={`team-assessment-cell-3`} className='user-col3 manage-assessment-col'>
+									<Box className='cell-wrap'>
+										<Typography
+											variant='body2'
+											onClick={(e) => sortList(e, 'employeeTeamDetails.teamName')}
+											className={
+												sortingData.column === 'employeeTeamDetails.teamName'
+													? `sort-title ${sortingData.order}`
+													: 'sort-title asc'
+											}
+											id={'team'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('teamLabel')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</Box>
+								</TableCell>
+								<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+									<Box className='cell-wrap'>
+										<Typography
+											variant='body2'
+											onClick={(e) => sortList(e, 'selfReviewStatus')}
+											className={
+												sortingData.column === 'selfReviewStatus' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+											}
+											id={'self-review'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('selfReviewLevel')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</Box>
+								</TableCell>
+								<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+									<Box className='cell-wrap'>
+										<Typography
+											variant='body2'
+											onClick={(e) => sortList(e, 'statusName')}
+											className={
+												sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+											}
+											id={'manager-review'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('managerReviewLevel')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</Box>
+								</TableCell>
+								<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+									<Box className='cell-wrap'>
+										<Typography
+											variant='body2'
+											onClick={(e) => sortList(e, 'managerReviewStatus')}
+											className={
+												sortingData.column === 'managerReviewStatus'
+													? `sort-title ${sortingData.order}`
+													: 'sort-title asc'
+											}
+											id={'review-status'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('reviewStatusLabel')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</Box>
+								</TableCell>
+								<TableCell align='center' id={`team-assessment-cell-6`} className='user-col6'></TableCell>
+							</TableRow>
+						</TableHead>
+						{teamReviewUserList &&
+							teamReviewUserList.map((users: any, index: any) => (
+								<>
+									<TableBody>
+										<Fragment key={`permission${1}`}>
+											<TableRow className={'team-assessment-row'}>
+												<TableCell className='user-col1'>
+													<Box className='cell-wrap'>
+														<Box className='user-img'>
+															<Avatar
+																className='avatar-default'
+																key={`user-icon-${users.employeeId}`}
+																src={users.imagePath || ''}
+															>
+																{getUserName({
+																	firstName: users.firstName || '',
+																	lastName: users.lastName || '',
+																	fullName: users.firstName + ' ' + users.lastName || '',
+																})}
+															</Avatar>
+														</Box>
+														<Typography>{users.firstName + ' ' + users.lastName || ''}</Typography>
 													</Box>
-													<Typography>{users.firstName + ' ' + users.lastName || ''}</Typography>
-												</Box>
-											</TableCell>
-											<TableCell className='user-col2 col-small self-assessment-col'>
-												<Box className='cell-wrap'>
-													<Typography>
-														{users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName}
-													</Typography>
-													<Typography>{users.employeeTeamDetails.length - 1}</Typography>
-												</Box>
-											</TableCell>
-											<TableCell className='user-col3 manage-assessment-col'>
-												<Box className='cell-wrap'>
-													<Typography>
-														{users.selfReviewStatus} {users.selfFinalRatingId > 0 && users.selfFinalRating}
-													</Typography>
-												</Box>
-											</TableCell>
-											<TableCell className='user-col3-1 three-sixty-column col-small'>
-												<Box className='cell-wrap'>
-													<Typography>
-														{users.managerReviewStatus} {users.finalRatingId > 0 && users.finalRating}
-													</Typography>
-												</Box>
-											</TableCell>
+												</TableCell>
+												<TableCell className='user-col2 col-small self-assessment-col'>
+													<Box className='cell-wrap'>
+														<Typography>
+															{users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName}
+														</Typography>
+														<Typography>{users.employeeTeamDetails.length - 1}</Typography>
+													</Box>
+												</TableCell>
+												<TableCell className='user-col3 manage-assessment-col'>
+													<Box className='cell-wrap'>
+														<Typography>
+															{users.selfReviewStatus} {users.selfFinalRatingId > 0 && users.selfFinalRating}
+														</Typography>
+													</Box>
+												</TableCell>
+												<TableCell className='user-col3-1 three-sixty-column col-small'>
+													<Box className='cell-wrap'>
+														<Typography>
+															{users.managerReviewStatus} {users.finalRatingId > 0 && users.finalRating}
+														</Typography>
+													</Box>
+												</TableCell>
 
-											<TableCell className='user-col4 blue-color-column col-small'>
-												<Box className='cell-wrap'>
-													<Typography>{users.PerformanceGoalReviewWorkFlowType}</Typography>
-													<Typography>{users.statusName}</Typography>
-												</Box>
-											</TableCell>
+												<TableCell className='user-col4 blue-color-column col-small'>
+													<Box className='cell-wrap'>
+														<Typography>{users.PerformanceGoalReviewWorkFlowType}</Typography>
+														<Typography>{users.statusName}</Typography>
+													</Box>
+												</TableCell>
 
-											<TableCell className='user-col4 blue-color-column col-small'>
-												<Box className='cell-wrap'>
-													<Typography>
-														<OKRButton
-															className={`conversation-btn`}
-															wrapClassName={'conversation-btn-wrap'}
-															icon={
-																<Badge
-																	variant='dot'
-																	className='dot-bubble'
-																	overlap='circular'
-																	//invisible={!item.isConversationRedDotAlert ? true : false}
-																>
-																	<ConversationIcon />
-																</Badge>
-															}
-															title={t('conversationLabel')}
-															//handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
-														/>
-													</Typography>
-												</Box>
-											</TableCell>
-										</TableRow>
-									</Fragment>
-								</TableBody>
-							</>
-						))}
-				</Table>
-			</TableContainer>
+												<TableCell className='user-col4 blue-color-column col-small'>
+													<Box className='cell-wrap'>
+														<Typography>
+															<OKRButton
+																className={`conversation-btn`}
+																wrapClassName={'conversation-btn-wrap'}
+																icon={
+																	<Badge
+																		variant='dot'
+																		className='dot-bubble'
+																		overlap='circular'
+																		//invisible={!item.isConversationRedDotAlert ? true : false}
+																	>
+																		<ConversationIcon />
+																	</Badge>
+																}
+																title={t('conversationLabel')}
+																//handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
+															/>
+														</Typography>
+													</Box>
+												</TableCell>
+											</TableRow>
+										</Fragment>
+									</TableBody>
+								</>
+							))}
+					</Table>
+				</TableContainer>
+			</Box>
 		</>
 	);
 };
