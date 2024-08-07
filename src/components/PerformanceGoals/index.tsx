@@ -197,9 +197,13 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		event: any,
 		performanceGoalSetListingFormDetails: any,
 		tabToOpen?: string,
-		goalList?: any
+		goalList?: any,
+		goalListIndex?: any
 	) => {
-		setGoalSettingsOpen({ open: true, data: { ...performanceGoalSetListingFormDetails, goalList: goalList } });
+		setGoalSettingsOpen({
+			open: true,
+			data: { ...performanceGoalSetListingFormDetails, goalList: goalList, goalListIndex: goalListIndex },
+		});
 		if (tabToOpen) {
 			setCurrentTab(tabToOpen);
 		}
@@ -207,8 +211,16 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 	const handleGoalSettingsDrawerClose = (event: any) => {
 		event.preventDefault();
 		event.stopPropagation();
+		let performanceGoalsListCpy = { ...performanceGoalsList };
+		let catIndex = goalSettingsOpen?.data?.goalListIndex?.catIndex;
+		let goalIndex = goalSettingsOpen?.data?.goalListIndex?.goalIndex;
+		if (catIndex !== undefined && goalIndex !== undefined) {
+			performanceGoalsListCpy.performanceGoalSetListingCategories[catIndex].performanceGoalSetListingFormDetails[
+				goalIndex
+			]['isResponseLogRedDotAlert'] = false;
+		}
 		setGoalSettingsOpen({ open: false, data: '' });
-		//getUserPerformanceGoalsList();
+		setPerformanceGoalsList(performanceGoalsListCpy);
 	};
 	const getUserPerformanceGoalsList = async () => {
 		try {
@@ -818,10 +830,22 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 																	/>
 																	<OKRButton
 																		className={`conversation-btn`}
-																		icon={<ResponseLogIcon />}
+																		icon={
+																			<Badge
+																				variant='dot'
+																				className='dot-bubble'
+																				overlap='circular'
+																				invisible={goalList.isResponseLogRedDotAlert ? false : true}
+																			>
+																				<ResponseLogIcon />
+																			</Badge>
+																		}
 																		title={t('responseLog')}
 																		handleClick={(event: any) =>
-																			handleGoalSettingsDrawerOpen(event, item, 'conversation', goalList)
+																			handleGoalSettingsDrawerOpen(event, item, 'conversation', goalList, {
+																				catIndex,
+																				goalIndex,
+																			})
 																		}
 																	/>
 																</Box>

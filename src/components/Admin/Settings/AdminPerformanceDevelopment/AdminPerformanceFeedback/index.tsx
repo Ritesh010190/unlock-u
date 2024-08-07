@@ -76,6 +76,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 										...entity,
 										allowReviewersToEditFeedbackHistory: entity?.allowReviewersToEditFeedback || false,
 										isFeedbackVisibleToRMHistory: entity?.isFeedbackVisibleToRM || false,
+										isPastDateFeedbackCreationAllow: entity?.isPastDateFeedbackCreationAllow || false,
 								  }
 								: null;
 							setFeedbackSettingDetails(settingDetails);
@@ -127,6 +128,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 								...requestParams,
 								allowReviewersToEditFeedbackHistory: requestParams?.allowReviewersToEditFeedback || false,
 								isFeedbackVisibleToRMHistory: requestParams?.isFeedbackVisibleToRM || false,
+								isPastDateFeedbackCreationAllow: requestParams?.isPastDateFeedbackCreationAllow || false,
 						  }
 						: null;
 					setFeedbackSettingDetails(settingDetails);
@@ -152,6 +154,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 						...feedbackSettingDetails,
 						allowReviewersToEditFeedback: feedbackSettingDetails?.allowReviewersToEditFeedbackHistory || false,
 						isFeedbackVisibleToRM: feedbackSettingDetails?.isFeedbackVisibleToRMHistory || false,
+						isPastDateFeedbackCreationAllow: feedbackSettingDetails?.isPastDateFeedbackCreationAllow || false,
 				  }
 				: null;
 			setFeedbackSettingDetails(settingDetails);
