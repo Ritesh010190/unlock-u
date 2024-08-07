@@ -57,15 +57,15 @@ export const TeamReviewStats = (props: any) => {
 			>
 				{teamReviewUserListResponse && (
 					<>
-						{teamReviewUserListResponse?.isAlert ? <AlertInfoIcon /> : <CalenderIcon />}
+						{teamReviewUserListResponse?.isAlert && <AlertInfoIcon />}
 						<Typography variant='body2' className='font-weight-normal'>
 							{teamReviewUserListResponse?.isAlert ? (
 								<strong>{teamReviewUserListResponse?.daysDifferent + ' days remaining '}</strong>
 							) : (
 								''
 							)}
-							{teamReviewUserListResponse?.isAlert ? 'Review Period: ' : ''}
-							{getMonthDateYear(teamReviewUserListResponse?.startDate) +
+							{'Review Period: ' +
+								getMonthDateYear(teamReviewUserListResponse?.startDate) +
 								' - ' +
 								getMonthDateYear(teamReviewUserListResponse?.endDate)}
 						</Typography>
