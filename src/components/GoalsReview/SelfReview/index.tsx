@@ -74,6 +74,7 @@ export const SelfReview: React.FC<any> = (props) => {
 	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 	const userDetails = getUserDetails();
 	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
+	const [tooltipId, setTooltipId] = useState<any>('');
 
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
@@ -258,6 +259,12 @@ export const SelfReview: React.FC<any> = (props) => {
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isRatingChanged'] =
 				true;
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['openComments'] =
+				true;
+			setTooltipId(catIndex + '' + goalIndex);
+			setTimeout(function () {
+				setTooltipId('');
+			}, 5000);
 		}
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
@@ -487,26 +494,19 @@ export const SelfReview: React.FC<any> = (props) => {
 												) : performanceGoalsList?.selfReviewStatus === 1 ? (
 													<OKRButton className={`btn-link give-review-btn`} text={t('Resume Review')} icon={''} />
 												) : performanceGoalsList?.selfReviewStatus === 2 ? (
-													<Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
+													<Typography variant='h2'>Done</Typography>
 												) : (
+													// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
 													<></>
 												)}
-												<Box className='goal-review-status'>
-													<Chip
-														className={
-															performanceGoalsList?.selfReviewStatus === Enums.ONE
-																? 'draft-chip'
-																: performanceGoalsList?.selfReviewStatus === Enums.FOUR
-																? 'lagging-chip'
-																: performanceGoalsList?.selfReviewStatus === Enums.THREE
-																? 'default-grey-chip'
-																: performanceGoalsList?.selfReviewStatus === Enums.TWO
-																? 'on-track-chip'
-																: ''
-														}
-														label={performanceGoalsList.selfReviewStatusName}
-													/>
-												</Box>
+												{performanceGoalsList?.selfReviewStatus === Enums.ONE && (
+													<Box className='goal-review-status'>
+														<Chip
+															className={performanceGoalsList?.selfReviewStatus === Enums.ONE ? 'draft-chip' : ''}
+															label={performanceGoalsList.selfReviewStatusName}
+														/>
+													</Box>
+												)}
 											</Box>
 										</Box>
 									</Box>
@@ -571,16 +571,20 @@ export const SelfReview: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						</Box>
-						<Box
-							className={`goals-review-stats-notes ${
-								performanceGoalsList?.isAlertMessageVisible ? 'goal-review-error-notes' : ''
-							}`}
-						>
-							{performanceGoalsList?.isAlertMessageVisible && <AlertInfoIcon />}
-							<Typography variant='body2' className='font-weight-normal'>
-								{performanceGoalsList?.alterMessage}
-							</Typography>
-						</Box>
+						{performanceGoalsList?.isAlertMessageVisible ? (
+							<Box className='goals-review-stats-notes goal-review-error-notes'>
+								<AlertInfoIcon />
+								<Typography variant='body2' className='font-weight-normal'>
+									<strong>{performanceGoalsList.dateMessage}</strong>
+									{'  '}
+									{performanceGoalsList?.alertMessage}
+								</Typography>
+							</Box>
+						) : (
+							<Box className='goals-review-stats-notes'>
+								<Typography>{performanceGoalsList?.alertMessage}</Typography>
+							</Box>
+						)}
 					</Box>
 					<div id='createLinkPopupDetail' ref={ref}>
 						{fromTeamDetails ? (
@@ -974,6 +978,21 @@ export const SelfReview: React.FC<any> = (props) => {
 																	text={`${goalList.weightage}%`}
 																/>
 																<Box className='user-goals-hvr-actions'>
+																	{/* {catIndex + '' + goalIndex === tooltipId ? (
+																		<Tooltip title={'highlightHere'} arrow>
+																			<Box>
+																				I am here
+																				<OKRButton
+																					className={`attachments-btn`}
+																					icon={<AttachmentIcon />}
+																					title={`${t('attachmentsLabel')}`}
+																					handleClick={(event: any) =>
+																						handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
+																					}
+																				/>
+																			</Box>
+																		</Tooltip>
+																	) : ( */}
 																	<OKRButton
 																		className={`attachments-btn`}
 																		icon={<AttachmentIcon />}
@@ -982,6 +1001,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																			handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
 																		}
 																	/>
+																	{/* )} */}
 																	<OKRButton
 																		className={`conversation-btn`}
 																		icon={<ResponseLogIcon />}
@@ -1104,7 +1124,7 @@ export const SelfReview: React.FC<any> = (props) => {
 												id='pip_create_submit_form'
 												text={t('submit')}
 												handleClick={() => {
-													saveUserGoalClick(false, 2);
+													showSavePopup(false, 2);
 												}}
 											/>
 										</>
@@ -1152,8 +1172,8 @@ export const SelfReview: React.FC<any> = (props) => {
 						openDeleteDialog.status === 3
 							? t('clearSelfReview')
 							: openDeleteDialog.status === 2
-							? t('userApproval')
-							: t('approveGoal')
+							? t('selfReviewSubmit')
+							: t('selfReviewSubmit')
 					}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}

@@ -2259,5 +2259,6 @@
 	"clearSelfReview": "You are clearing the data. This action cannot be undone. Are you sure you want to proceed? ",
 	"GoalsReviewYetToBeginTitle": "Hang On! Your review is yet to begin.",
 	"GoalsReviewYetToBeginSubTitle": "You have not been added to the review cycle",
-	"allowPastDateFeedbackRights": "Allow creation/edit of Feedback with Past (start or end) dates"
+	"allowPastDateFeedbackRights": "Allow creation/edit of Feedback with Past (start or end) dates",
+	"selfReviewSubmit": "Are you sure you want to send your rating for Manager review?"
 }
