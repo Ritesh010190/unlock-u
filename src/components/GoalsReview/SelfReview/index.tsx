@@ -578,16 +578,20 @@ export const SelfReview: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						</Box>
-						<Box
-							className={`goals-review-stats-notes ${
-								performanceGoalsList?.isAlertMessageVisible ? 'goal-review-error-notes' : ''
-							}`}
-						>
-							{performanceGoalsList?.isAlertMessageVisible && <AlertInfoIcon />}
-							<Typography variant='body2' className='font-weight-normal'>
-								{performanceGoalsList?.alterMessage}
-							</Typography>
-						</Box>
+						{performanceGoalsList?.isAlertMessageVisible ? (
+							<Box className='goals-review-stats-notes goal-review-error-notes'>
+								<AlertInfoIcon />
+								<Typography variant='body2' className='font-weight-normal'>
+									<strong>{performanceGoalsList.dateMessage}</strong>
+									{'  '}
+									{performanceGoalsList?.alertMessage}
+								</Typography>
+							</Box>
+						) : (
+							<Box className='goals-review-stats-notes'>
+								<Typography>{performanceGoalsList?.alertMessage}</Typography>
+							</Box>
+						)}
 					</Box>
 					<div id='createLinkPopupDetail' ref={ref}>
 						{fromTeamDetails ? (
@@ -981,7 +985,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																	text={`${goalList.weightage}%`}
 																/>
 																<Box className='user-goals-hvr-actions'>
-																	{catIndex + '' + goalIndex === tooltipId ? (
+																	{/* {catIndex + '' + goalIndex === tooltipId ? (
 																		<Tooltip title={'highlightHere'} arrow>
 																			<Box>
 																				I am here
@@ -995,16 +999,16 @@ export const SelfReview: React.FC<any> = (props) => {
 																				/>
 																			</Box>
 																		</Tooltip>
-																	) : (
-																		<OKRButton
-																			className={`attachments-btn`}
-																			icon={<AttachmentIcon />}
-																			title={`${t('attachmentsLabel')}`}
-																			handleClick={(event: any) =>
-																				handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
-																			}
-																		/>
-																	)}
+																	) : ( */}
+																	<OKRButton
+																		className={`attachments-btn`}
+																		icon={<AttachmentIcon />}
+																		title={`${t('attachmentsLabel')}`}
+																		handleClick={(event: any) =>
+																			handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
+																		}
+																	/>
+																	{/* )} */}
 																	<OKRButton
 																		className={`conversation-btn`}
 																		icon={<ResponseLogIcon />}
