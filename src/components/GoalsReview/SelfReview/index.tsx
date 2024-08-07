@@ -494,26 +494,19 @@ export const SelfReview: React.FC<any> = (props) => {
 												) : performanceGoalsList?.selfReviewStatus === 1 ? (
 													<OKRButton className={`btn-link give-review-btn`} text={t('Resume Review')} icon={''} />
 												) : performanceGoalsList?.selfReviewStatus === 2 ? (
-													<Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
+													<Typography variant='h2'>Done</Typography>
 												) : (
+													// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
 													<></>
 												)}
-												<Box className='goal-review-status'>
-													<Chip
-														className={
-															performanceGoalsList?.selfReviewStatus === Enums.ONE
-																? 'draft-chip'
-																: performanceGoalsList?.selfReviewStatus === Enums.FOUR
-																? 'lagging-chip'
-																: performanceGoalsList?.selfReviewStatus === Enums.THREE
-																? 'default-grey-chip'
-																: performanceGoalsList?.selfReviewStatus === Enums.TWO
-																? 'on-track-chip'
-																: ''
-														}
-														label={performanceGoalsList.selfReviewStatusName}
-													/>
-												</Box>
+												{performanceGoalsList?.selfReviewStatus === Enums.ONE && (
+													<Box className='goal-review-status'>
+														<Chip
+															className={performanceGoalsList?.selfReviewStatus === Enums.ONE ? 'draft-chip' : ''}
+															label={performanceGoalsList.selfReviewStatusName}
+														/>
+													</Box>
+												)}
 											</Box>
 										</Box>
 									</Box>
@@ -1131,7 +1124,7 @@ export const SelfReview: React.FC<any> = (props) => {
 												id='pip_create_submit_form'
 												text={t('submit')}
 												handleClick={() => {
-													saveUserGoalClick(false, 2);
+													showSavePopup(false, 2);
 												}}
 											/>
 										</>
@@ -1179,8 +1172,8 @@ export const SelfReview: React.FC<any> = (props) => {
 						openDeleteDialog.status === 3
 							? t('clearSelfReview')
 							: openDeleteDialog.status === 2
-							? t('userApproval')
-							: t('approveGoal')
+							? t('selfReviewSubmit')
+							: t('selfReviewSubmit')
 					}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
