@@ -74,6 +74,7 @@ export const SelfReview: React.FC<any> = (props) => {
 	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 	const userDetails = getUserDetails();
 	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
+	const [tooltipId, setTooltipId] = useState<any>('');
 
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
@@ -258,6 +259,12 @@ export const SelfReview: React.FC<any> = (props) => {
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isRatingChanged'] =
 				true;
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
+			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['openComments'] =
+				true;
+			setTooltipId(catIndex + '' + goalIndex);
+			setTimeout(function () {
+				setTooltipId('');
+			}, 5000);
 		}
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
 		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
@@ -974,14 +981,30 @@ export const SelfReview: React.FC<any> = (props) => {
 																	text={`${goalList.weightage}%`}
 																/>
 																<Box className='user-goals-hvr-actions'>
-																	<OKRButton
-																		className={`attachments-btn`}
-																		icon={<AttachmentIcon />}
-																		title={`${t('attachmentsLabel')}`}
-																		handleClick={(event: any) =>
-																			handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
-																		}
-																	/>
+																	{catIndex + '' + goalIndex === tooltipId ? (
+																		<Tooltip title={'highlightHere'} arrow>
+																			<Box>
+																				I am here
+																				<OKRButton
+																					className={`attachments-btn`}
+																					icon={<AttachmentIcon />}
+																					title={`${t('attachmentsLabel')}`}
+																					handleClick={(event: any) =>
+																						handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
+																					}
+																				/>
+																			</Box>
+																		</Tooltip>
+																	) : (
+																		<OKRButton
+																			className={`attachments-btn`}
+																			icon={<AttachmentIcon />}
+																			title={`${t('attachmentsLabel')}`}
+																			handleClick={(event: any) =>
+																				handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
+																			}
+																		/>
+																	)}
 																	<OKRButton
 																		className={`conversation-btn`}
 																		icon={<ResponseLogIcon />}
