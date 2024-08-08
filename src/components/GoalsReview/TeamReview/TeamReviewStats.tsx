@@ -14,11 +14,11 @@ export const TeamReviewStats = (props: any) => {
 					teamsReviewHeaderResponse?.reviewWorkFlowResponse.map((review: any, index: any) => (
 						<Box className='team-review-box'>
 							<Box className='team-review-box-head'>
-								<Box className='team-review-head-status'>
+								<Box className='team-review-status'>
 									<Typography variant='h2'>{review?.pendingCount}</Typography>
 									<Chip className='lagging-chip' label={'Pending'} />
 								</Box>
-								<Box className='team-review-head-status'>
+								<Box className='team-review-status'>
 									<Typography variant='h2'>{review?.reconsiderCount}</Typography>
 									<Chip className='at-risk-chip' label={'Reconsider'} />
 								</Box>
@@ -35,7 +35,7 @@ export const TeamReviewStats = (props: any) => {
 					))}
 				<Box className='team-review-box'>
 					<Box className='team-review-box-head'>
-						<Box className='team-review-head-status'>
+						<Box className='team-review-status'>
 							<Typography variant='h2'>
 								{teamsReviewHeaderResponse && teamsReviewHeaderResponse?.publishedCount}
 							</Typography>
@@ -57,15 +57,15 @@ export const TeamReviewStats = (props: any) => {
 			>
 				{teamReviewUserListResponse && (
 					<>
-						{teamReviewUserListResponse?.isAlert ? <AlertInfoIcon /> : <CalenderIcon />}
+						{teamReviewUserListResponse?.isAlert && <AlertInfoIcon />}
 						<Typography variant='body2' className='font-weight-normal'>
 							{teamReviewUserListResponse?.isAlert ? (
 								<strong>{teamReviewUserListResponse?.daysDifferent + ' days remaining '}</strong>
 							) : (
 								''
 							)}
-							{teamReviewUserListResponse?.isAlert ? 'Review Period: ' : ''}
-							{getMonthDateYear(teamReviewUserListResponse?.startDate) +
+							{'Review Period: ' +
+								getMonthDateYear(teamReviewUserListResponse?.startDate) +
 								' - ' +
 								getMonthDateYear(teamReviewUserListResponse?.endDate)}
 						</Typography>

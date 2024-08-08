@@ -101,7 +101,10 @@ body {
 			@extend .MuiTypography-h6;
 		}
 		&.font-weight-normal {
-			font-weight: normal !important;
+			font-weight: 400 !important;
+		}
+		&.font-weight-bold {
+			font-weight: 700 !important;
 		}
 		&.text-upper-case {
 			text-transform: uppercase !important;

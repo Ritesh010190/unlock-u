@@ -24,7 +24,14 @@ import {
 } from '@material-ui/core';
 import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { DownloadIcon, Perform360Icon, SearchIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import {
+	CrossIcon,
+	DownloadIcon,
+	Perform360Icon,
+	SearchIcon,
+	SortingIcon,
+	TickIcon,
+} from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ConversationIcon } from '../../../config/svg/CommonSvg';
@@ -46,7 +53,8 @@ export const TeamReview = (props: any) => {
 	const [reviewWorkFlowApprovalList, setReviewWorkFlowApprovalList] = useState<any>([]);
 	const [teamsReviewHeaderResponse, setTeamsReviewHeaderResponse] = useState<any>(null);
 	const [loader, setLoader] = useState<boolean>(false);
-	const [searchText, setSearchText] = useState<any>('');
+	const [searchValue, setSearchValue] = useState<string>('');
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [isMyActionable, setIsMyActionable] = useState<boolean>(false);
 	const [isPublished, setIsPublished] = useState<boolean>(false);
 	const [performanceGoalReviewWorkFlowTypeId, setPerformanceGoalReviewWorkFlowTypeId] = useState<any>(0);
@@ -69,14 +77,14 @@ export const TeamReview = (props: any) => {
 				performanceGoalReviewCycleId: performanceGoalReviewCycleId,
 				sortingText: sortingData.column,
 				order: sortingData.order,
-				finder: searchText,
+				finder: searchTextArray,
 				isMyActionable: isMyActionable,
 				performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
 				isPublished: isPublished,
 			};
 			getTeamReviewUserListDetails(requestParam);
 		}
-	}, [currentGoalReviewCycle]);
+	}, [currentGoalReviewCycle, searchTextArray, isMyActionable]);
 
 	const getTeamReviewUserListDetails = async (requestPayload: any) => {
 		try {
@@ -111,11 +119,38 @@ export const TeamReview = (props: any) => {
 			performanceGoalReviewCycleId: performanceGoalReviewCycleId,
 			sortingText: column,
 			order: newSortOrder,
-			finder: searchText,
+			finder: searchTextArray,
 			isMyActionable: isMyActionable,
 			performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
 			isPublished: isPublished,
 		});
+	};
+
+	const handleIsMyActionableOnly = (e: any) => {
+		const { checked } = e?.target;
+		setLoader(true);
+		setIsMyActionable(checked);
+	};
+
+	const handleSearchChange = (e: any) => {
+		setSearchValue(e.target.value);
+	};
+
+	const searchClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleSearch(e.target.value);
+			}
+			setSearchValue('');
+		}
+	};
+	const handleSearch = (value: any) => {
+		setSearchTextArray(value);
+		setLoader(true);
+	};
+
+	const clearSearch = () => {
+		setSearchTextArray('');
 	};
 
 	return (
@@ -127,11 +162,11 @@ export const TeamReview = (props: any) => {
 						teamsReviewHeaderResponse?.reviewWorkFlowResponse.map((review: any, index: any) => (
 							<Box className='team-review-box'>
 								<Box className='team-review-box-head'>
-									<Box className='team-review-head-status'>
+									<Box className='team-review-status'>
 										<Typography variant='h2'>{review?.pendingCount}</Typography>
 										<Chip className='lagging-chip' label={'Pending'} />
 									</Box>
-									<Box className='team-review-head-status'>
+									<Box className='team-review-status'>
 										<Typography variant='h2'>{review?.reconsiderCount}</Typography>
 										<Chip className='at-risk-chip' label={'Reconsider'} />
 									</Box>
@@ -148,7 +183,7 @@ export const TeamReview = (props: any) => {
 						))}
 					<Box className='team-review-box'>
 						<Box className='team-review-box-head'>
-							<Box className='team-review-head-status'>
+							<Box className='team-review-status'>
 								<Typography variant='h2'>
 									{teamsReviewHeaderResponse && teamsReviewHeaderResponse?.publishedCount}
 								</Typography>
@@ -180,7 +215,8 @@ export const TeamReview = (props: any) => {
 									<Switch
 										id='my-actionable'
 										name='myActionable'
-										checked={false}
+										checked={Boolean(isMyActionable)}
+										onChange={handleIsMyActionableOnly}
 										inputProps={{ 'aria-label': 'controlled' }}
 									/>
 								}
@@ -195,9 +231,9 @@ export const TeamReview = (props: any) => {
 								id='user-src-field'
 								placeholder={'Search by user'}
 								fullWidth
-								//value={searchValue}
-								//onChange={(e: any) => handleInputThrottled(e.target.value)}
-								//onKeyDown={(e: any) => searchClicked(e)}
+								value={searchValue}
+								onChange={(e) => handleSearchChange(e)}
+								onKeyDown={(e) => searchClicked(e)}
 								InputProps={{
 									startAdornment: (
 										<InputAdornment position='start'>
@@ -206,7 +242,7 @@ export const TeamReview = (props: any) => {
 									),
 								}}
 							/>
-							{/* {searchTextArray && (
+							{searchTextArray && (
 								<Box className='user-search-chip'>
 									<List>
 										<ListItem>
@@ -236,7 +272,7 @@ export const TeamReview = (props: any) => {
 										</ListItem>
 									</List>
 								</Box>
-							)} */}
+							)}
 						</Box>
 					</Box>
 				</Box>
@@ -376,8 +412,12 @@ export const TeamReview = (props: any) => {
 												</TableCell>
 												<TableCell className='user-col3'>
 													<Box className='cell-wrap'>
-														<Typography className='cursor-pointer clickable-text'>
-															{users.selfReviewStatus} {users.selfFinalRatingId > 0 && users.selfFinalRating}
+														{/* Add cursor pointer clickable-text class when text is clickable */}
+														<Typography className='cursor-pointer clickable-text font-weight-bold'>
+															{users.selfReviewStatus}
+														</Typography>
+														<Typography variant='body2' className='font-weight-normal'>
+															{users.selfFinalRatingId > 0 && users.selfFinalRating}
 														</Typography>
 													</Box>
 												</TableCell>
@@ -388,11 +428,12 @@ export const TeamReview = (props: any) => {
 														</Typography>
 													</Box>
 												</TableCell>
-
 												<TableCell className='user-col5'>
 													<Box className='cell-wrap'>
 														<Typography>{users.PerformanceGoalReviewWorkFlowType}</Typography>
-														<Typography>{users.statusName}</Typography>
+														<Box className='team-review-status'>
+															<Chip className='lagging-chip' label={users.statusName} />
+														</Box>
 													</Box>
 												</TableCell>
 
@@ -422,6 +463,78 @@ export const TeamReview = (props: any) => {
 										</Fragment>
 									</>
 								))}
+							<TableRow className={'team-review-table-row'}>
+								<TableCell className='user-col1'>
+									<Box className='cell-wrap'>
+										<Box className='user-info v-center'>
+											<Box className='user-img'>
+												<Avatar className='avatar-default'>RS</Avatar>
+											</Box>
+											<Box className='user-info-details'>
+												<Tooltip arrow title={'Ritesh Shrivastava'}>
+													<Typography>Ritesh Shrivastava</Typography>
+												</Tooltip>
+											</Box>
+										</Box>
+									</Box>
+								</TableCell>
+								<TableCell className='user-col2'>
+									<Box className='cell-wrap'>
+										<Tooltip arrow title={'Infopro Learning'}>
+											<Typography>Infopro Learning</Typography>
+										</Tooltip>
+										<Box className='other-teams-chip'>
+											<Typography variant='body2'>{100}</Typography>
+										</Box>
+									</Box>
+								</TableCell>
+								<TableCell className='user-col3'>
+									<Box className='cell-wrap'>
+										{/* Add cursor pointer clickable-text class when text is clickable */}
+										<Typography className='cursor-pointer clickable-text font-weight-bold'>Done</Typography>
+										<Typography variant='body2' className='font-weight-normal'>
+											Outstanding
+										</Typography>
+									</Box>
+								</TableCell>
+								<TableCell className='user-col4'>
+									<Box className='cell-wrap'>
+										<OKRButton className='btn-link' text={'Give Review'} />
+									</Box>
+								</TableCell>
+								<TableCell className='user-col5'>
+									<Box className='cell-wrap'>
+										<Typography variant='body2' className='font-weight-normal'>
+											Manager
+										</Typography>
+										<Box className='team-review-status'>
+											<Chip className='lagging-chip' label={'Pending'} />
+										</Box>
+									</Box>
+								</TableCell>
+								<TableCell className='user-col6'>
+									<Box className='cell-wrap'>
+										<Typography>
+											<OKRButton
+												className={`conversation-btn`}
+												wrapClassName={'conversation-btn-wrap'}
+												icon={
+													<Badge
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+														//invisible={!item.isConversationRedDotAlert ? true : false}
+													>
+														<ConversationIcon />
+													</Badge>
+												}
+												title={t('conversationLabel')}
+												//handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
+											/>
+										</Typography>
+									</Box>
+								</TableCell>
+							</TableRow>
 						</TableBody>
 					</Table>
 				</TableContainer>

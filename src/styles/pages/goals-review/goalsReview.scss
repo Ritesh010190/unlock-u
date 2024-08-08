@@ -13,7 +13,50 @@
 		}
 	}
 }
-
+.team-review-status {
+	margin-right: 10px;
+	&:last-child {
+		margin-right: 0;
+	}
+	.MuiChip-root {
+		height: auto;
+		padding: 0 7px;
+		color: $color-primary2;
+		line-height: 1;
+		.MuiChip-label {
+			padding: 0;
+			font-size: $font-size-subtitle2;
+			line-height: $line-height5;
+			text-transform: uppercase;
+		}
+		&.draft-chip {
+			color: $color-tags;
+			border: 1px solid $color-tags;
+			background-color: $color-okr-highlighter;
+		}
+		&.lagging-chip {
+			background: $color-lagging;
+			border: 1px solid $color-lagging;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
+		&.on-track-chip {
+			background: $color-on-track;
+			border: 1px solid $color-on-track;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
+		&.at-risk-chip {
+			background: $color-text-info;
+			border: 1px solid $color-text-info;
+			.MuiChip-label {
+				color: $color-white;
+			}
+		}
+	}
+}
 .goals-review-stats-area {
 	.goals-review-stats-box-area {
 		margin-top: 30px;
@@ -149,49 +192,9 @@
 				margin-bottom: 25px;
 				@include flex;
 				@include align-items(center);
-				.team-review-head-status {
-					margin-right: 10px;
-					&:last-child {
-						margin-right: 0;
-					}
+				.team-review-status {
 					.MuiChip-root {
 						margin-top: 10px;
-						height: auto;
-						padding: 0 7px;
-						color: $color-primary2;
-						line-height: 1;
-						.MuiChip-label {
-							padding: 0;
-							font-size: $font-size-subtitle2;
-							line-height: $line-height5;
-							text-transform: uppercase;
-						}
-						&.draft-chip {
-							color: $color-tags;
-							border: 1px solid $color-tags;
-							background-color: $color-okr-highlighter;
-						}
-						&.lagging-chip {
-							background: $color-lagging;
-							border: 1px solid $color-lagging;
-							.MuiChip-label {
-								color: $color-white;
-							}
-						}
-						&.on-track-chip {
-							background: $color-on-track;
-							border: 1px solid $color-on-track;
-							.MuiChip-label {
-								color: $color-white;
-							}
-						}
-						&.at-risk-chip {
-							background: $color-text-info;
-							border: 1px solid $color-text-info;
-							.MuiChip-label {
-								color: $color-white;
-							}
-						}
 					}
 				}
 			}
@@ -453,6 +456,9 @@
 			//min-width: 200px;
 			padding: 0px;
 			border: 0px;
+			.clickable-text {
+				color: $color-primary1;
+			}
 			&.user-col1,
 			&.user-col2 {
 				width: 260px;
@@ -499,34 +505,71 @@
 					overflow: hidden;
 					max-width: 100%;
 				}
+				.other-teams-chip {
+					@include flex;
+					@include align-items(center);
+					@include justify-content(center);
+					min-width: 16px;
+					height: 16px;
+					margin-left: 5px;
+					background-color: $color-primary1;
+					border: none;
+					padding: 0 3px;
+					@include border-radius(20px);
+					.MuiTypography-root {
+						color: $color-white;
+						font-size: $font-size-subtitle2;
+						line-height: $line-height5;
+						font-weight: $font-weight-bold;
+					}
+				}
 			}
-			// &:last-child {
-			// 	min-width: 100px;
-			// 	width: 100px;
-			// 	.cell-wrap {
-			// 		@include justify-content(center);
-			// 	}
-			// }
-			// &.manage-assessment-col {
-			// 	&:hover {
-			// 		.edit-button {
-			// 			opacity: 1;
-			// 		}
-			// 	}
-			// }
-			// &.three-sixty-column {
-			// 	.view-button {
-			// 		margin-left: 10px !important;
-			// 		margin-right: 0px !important;
-			// 	}
-			// 	&:hover {
-			// 		.edit-button {
-			// 			opacity: 1;
-			// 		}
-			// 	}
-			// }
-			.clickable-text {
-				color: $color-primary1;
+			&.user-col3 {
+				.cell-wrap {
+					.MuiTypography-body1 {
+						margin-right: 15px;
+					}
+					.MuiTypography-body2 {
+						color: $color-secondary1;
+					}
+				}
+			}
+			&.user-col5 {
+				.cell-wrap {
+					.MuiTypography-body2 {
+						margin-right: 15px;
+					}
+				}
+			}
+			&.user-col6 {
+				.cell-wrap {
+					@include justify-content(center);
+				}
+				.conversation-btn {
+					padding: 0;
+					svg {
+						width: 14px;
+						height: 14px;
+						path {
+							fill: $color-primary1;
+						}
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+
+					&:hover {
+						background-color: transparent;
+					}
+					&.Mui-disabled {
+						cursor: default;
+						svg {
+							path {
+								fill: rgba($color-input-field, 0.5);
+							}
+						}
+					}
+				}
 			}
 		}
 		.cell-wrap {
