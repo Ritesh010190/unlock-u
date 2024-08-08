@@ -135,18 +135,25 @@ export const StarRating = (props: any) => {
 				/>
 				<Collapse in={openComments} className='goal-review-comments-field'>
 					<Box className='goal-review-comments-editor-panel editior-pane preview-overlay'>
-						<CkEditor
-							placeholder={t('Write your comments')}
-							showEmoticons={true}
-							value={question.comment}
-							handleEditorChange={(value: string) => {
-								handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex);
-							}}
-							enableTagging={false}
-							uploadImage={false}
-							removedPlugins={goalRemovePlugin}
-							removedPluginsList={[...goalRemovePlugin, 'insertTable']}
-						/>
+						{!performanceGoalsList?.isEditable ? (
+							<Box
+								className='long-text'
+								dangerouslySetInnerHTML={{ __html: question.comment ? question.comment : '--' }}
+							></Box>
+						) : (
+							<CkEditor
+								placeholder={t('Write your comments')}
+								showEmoticons={true}
+								value={question.comment}
+								handleEditorChange={(value: string) => {
+									handleChangeStarQuestionTextValue({}, value, question, questionIndex, section, sectionIndex);
+								}}
+								enableTagging={false}
+								uploadImage={false}
+								removedPlugins={goalRemovePlugin}
+								removedPluginsList={[...goalRemovePlugin, 'insertTable']}
+							/>
+						)}
 					</Box>
 				</Collapse>
 			</Box>
