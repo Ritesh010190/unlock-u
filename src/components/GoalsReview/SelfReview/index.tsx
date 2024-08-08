@@ -511,10 +511,10 @@ export const SelfReview: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 									{/* <Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('performsubText')}
-								</Typography>
-							</Box> */}
+								        <Typography variant='h6' className='font-weight-normal'>
+									       {t('performsubText')}
+								        </Typography>
+							        </Box> */}
 									<Box className='box-content'>
 										<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
 										<Typography variant='h6'>{t('rateOnAchievementsLevel')}</Typography>
