@@ -34,7 +34,6 @@ import {
 } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import '../../../styles/pages/user-performance/userTeamsAssessment.scss';
 import { ConversationIcon } from '../../../config/svg/CommonSvg';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { getTeamReviewUserList } from '../../../action/adminSettings';
@@ -163,11 +162,11 @@ export const TeamReview = (props: any) => {
 						teamsReviewHeaderResponse?.reviewWorkFlowResponse.map((review: any, index: any) => (
 							<Box className='team-review-box'>
 								<Box className='team-review-box-head'>
-									<Box className='team-review-head-status'>
+									<Box className='team-review-status'>
 										<Typography variant='h2'>{review?.pendingCount}</Typography>
 										<Chip className='lagging-chip' label={'Pending'} />
 									</Box>
-									<Box className='team-review-head-status'>
+									<Box className='team-review-status'>
 										<Typography variant='h2'>{review?.reconsiderCount}</Typography>
 										<Chip className='at-risk-chip' label={'Reconsider'} />
 									</Box>
@@ -184,7 +183,7 @@ export const TeamReview = (props: any) => {
 						))}
 					<Box className='team-review-box'>
 						<Box className='team-review-box-head'>
-							<Box className='team-review-head-status'>
+							<Box className='team-review-status'>
 								<Typography variant='h2'>
 									{teamsReviewHeaderResponse && teamsReviewHeaderResponse?.publishedCount}
 								</Typography>
@@ -225,7 +224,7 @@ export const TeamReview = (props: any) => {
 							/>
 						</Box>
 					</Box>
-					<Box className='team-review-listing-header-left'>
+					<Box className='team-review-listing-header-right'>
 						<Box className='user-search'>
 							<TextField
 								className='search-text-field'
@@ -277,15 +276,11 @@ export const TeamReview = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-				<TableContainer className='team-assessment-listing my-team-assessment-listing'>
+				<TableContainer className='team-review-table-listing'>
 					<Table>
 						<TableHead>
 							<TableRow>
-								<TableCell
-									align='center'
-									id={`team-assessment-cell-2`}
-									className='user-col2 col-small self-assessment-col'
-								>
+								<TableCell align='center' id={`team-review-col-1`} className='user-col1'>
 									<Box className='cell-wrap'>
 										<Typography
 											onClick={(e) => sortList(e, 'firstName')}
@@ -301,8 +296,7 @@ export const TeamReview = (props: any) => {
 										</Typography>
 									</Box>
 								</TableCell>
-
-								<TableCell align='center' id={`team-assessment-cell-3`} className='user-col3 manage-assessment-col'>
+								<TableCell align='center' id={`team-review-col-2`} className='user-col2'>
 									<Box className='cell-wrap'>
 										<Typography
 											variant='body2'
@@ -320,7 +314,7 @@ export const TeamReview = (props: any) => {
 										</Typography>
 									</Box>
 								</TableCell>
-								<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+								<TableCell align='center' id={`team-review-col-3`} className='user-col3'>
 									<Box className='cell-wrap'>
 										<Typography
 											variant='body2'
@@ -336,7 +330,7 @@ export const TeamReview = (props: any) => {
 										</Typography>
 									</Box>
 								</TableCell>
-								<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+								<TableCell align='center' id={`team-review-col-4`} className='user-col4'>
 									<Box className='cell-wrap'>
 										<Typography
 											variant='body2'
@@ -352,7 +346,7 @@ export const TeamReview = (props: any) => {
 										</Typography>
 									</Box>
 								</TableCell>
-								<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+								<TableCell align='center' id={`team-review-col-5`} className='user-col5'>
 									<Box className='cell-wrap'>
 										<Typography
 											variant='body2'
@@ -370,64 +364,80 @@ export const TeamReview = (props: any) => {
 										</Typography>
 									</Box>
 								</TableCell>
-								<TableCell align='center' id={`team-assessment-cell-6`} className='user-col6'></TableCell>
+								<TableCell align='center' id={`team-review-col-6`} className='user-col6'></TableCell>
 							</TableRow>
 						</TableHead>
-						{teamReviewUserList &&
-							teamReviewUserList.map((users: any, index: any) => (
-								<>
-									<TableBody>
+						<TableBody>
+							{teamReviewUserList &&
+								teamReviewUserList.map((users: any, index: any) => (
+									<>
 										<Fragment key={`permission${1}`}>
-											<TableRow className={'team-assessment-row'}>
+											<TableRow className={'team-review-table-row'}>
 												<TableCell className='user-col1'>
 													<Box className='cell-wrap'>
-														<Box className='user-img'>
-															<Avatar
-																className='avatar-default'
-																key={`user-icon-${users.employeeId}`}
-																src={users.imagePath || ''}
-															>
-																{getUserName({
-																	firstName: users.firstName || '',
-																	lastName: users.lastName || '',
-																	fullName: users.firstName + ' ' + users.lastName || '',
-																})}
-															</Avatar>
+														<Box className='user-info v-center'>
+															<Box className='user-img'>
+																<Avatar
+																	className='avatar-default'
+																	key={`user-icon-${users.employeeId}`}
+																	src={users.imagePath || ''}
+																>
+																	{getUserName({
+																		firstName: users.firstName || '',
+																		lastName: users.lastName || '',
+																		fullName: users.firstName + ' ' + users.lastName || '',
+																	})}
+																</Avatar>
+															</Box>
+															<Box className='user-info-details'>
+																<Tooltip arrow title={users.firstName + ' ' + users.lastName}>
+																	<Typography>{users.firstName + ' ' + users.lastName || ''}</Typography>
+																</Tooltip>
+															</Box>
 														</Box>
-														<Typography>{users.firstName + ' ' + users.lastName || ''}</Typography>
 													</Box>
 												</TableCell>
-												<TableCell className='user-col2 col-small self-assessment-col'>
+												<TableCell className='user-col2'>
 													<Box className='cell-wrap'>
-														<Typography>
-															{users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName}
-														</Typography>
-														<Typography>{users.employeeTeamDetails.length - 1}</Typography>
+														<Tooltip
+															arrow
+															title={users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName}
+														>
+															<Typography>
+																{users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName}
+															</Typography>
+														</Tooltip>
+														{/* <Typography>{users.employeeTeamDetails.length - 1}</Typography> */}
 													</Box>
 												</TableCell>
-												<TableCell className='user-col3 manage-assessment-col'>
+												<TableCell className='user-col3'>
 													<Box className='cell-wrap'>
-														<Typography>
-															{users.selfReviewStatus} {users.selfFinalRatingId > 0 && users.selfFinalRating}
+														{/* Add cursor pointer clickable-text class when text is clickable */}
+														<Typography className='cursor-pointer clickable-text font-weight-bold'>
+															{users.selfReviewStatus}
+														</Typography>
+														<Typography variant='body2' className='font-weight-normal'>
+															{users.selfFinalRatingId > 0 && users.selfFinalRating}
 														</Typography>
 													</Box>
 												</TableCell>
-												<TableCell className='user-col3-1 three-sixty-column col-small'>
+												<TableCell className='user-col4'>
 													<Box className='cell-wrap'>
 														<Typography>
 															{users.managerReviewStatus} {users.finalRatingId > 0 && users.finalRating}
 														</Typography>
 													</Box>
 												</TableCell>
-
-												<TableCell className='user-col4 blue-color-column col-small'>
+												<TableCell className='user-col5'>
 													<Box className='cell-wrap'>
 														<Typography>{users.PerformanceGoalReviewWorkFlowType}</Typography>
-														<Typography>{users.statusName}</Typography>
+														<Box className='team-review-status'>
+															<Chip className='lagging-chip' label={users.statusName} />
+														</Box>
 													</Box>
 												</TableCell>
 
-												<TableCell className='user-col4 blue-color-column col-small'>
+												<TableCell className='user-col6'>
 													<Box className='cell-wrap'>
 														<Typography>
 															<OKRButton
@@ -451,9 +461,81 @@ export const TeamReview = (props: any) => {
 												</TableCell>
 											</TableRow>
 										</Fragment>
-									</TableBody>
-								</>
-							))}
+									</>
+								))}
+							<TableRow className={'team-review-table-row'}>
+								<TableCell className='user-col1'>
+									<Box className='cell-wrap'>
+										<Box className='user-info v-center'>
+											<Box className='user-img'>
+												<Avatar className='avatar-default'>RS</Avatar>
+											</Box>
+											<Box className='user-info-details'>
+												<Tooltip arrow title={'Ritesh Shrivastava'}>
+													<Typography>Ritesh Shrivastava</Typography>
+												</Tooltip>
+											</Box>
+										</Box>
+									</Box>
+								</TableCell>
+								<TableCell className='user-col2'>
+									<Box className='cell-wrap'>
+										<Tooltip arrow title={'Infopro Learning'}>
+											<Typography>Infopro Learning</Typography>
+										</Tooltip>
+										<Box className='other-teams-chip'>
+											<Typography variant='body2'>{100}</Typography>
+										</Box>
+									</Box>
+								</TableCell>
+								<TableCell className='user-col3'>
+									<Box className='cell-wrap'>
+										{/* Add cursor pointer clickable-text class when text is clickable */}
+										<Typography className='cursor-pointer clickable-text font-weight-bold'>Done</Typography>
+										<Typography variant='body2' className='font-weight-normal'>
+											Outstanding
+										</Typography>
+									</Box>
+								</TableCell>
+								<TableCell className='user-col4'>
+									<Box className='cell-wrap'>
+										<OKRButton className='btn-link' text={'Give Review'} />
+									</Box>
+								</TableCell>
+								<TableCell className='user-col5'>
+									<Box className='cell-wrap'>
+										<Typography variant='body2' className='font-weight-normal'>
+											Manager
+										</Typography>
+										<Box className='team-review-status'>
+											<Chip className='lagging-chip' label={'Pending'} />
+										</Box>
+									</Box>
+								</TableCell>
+								<TableCell className='user-col6'>
+									<Box className='cell-wrap'>
+										<Typography>
+											<OKRButton
+												className={`conversation-btn`}
+												wrapClassName={'conversation-btn-wrap'}
+												icon={
+													<Badge
+														variant='dot'
+														className='dot-bubble'
+														overlap='circular'
+														//invisible={!item.isConversationRedDotAlert ? true : false}
+													>
+														<ConversationIcon />
+													</Badge>
+												}
+												title={t('conversationLabel')}
+												//handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
+											/>
+										</Typography>
+									</Box>
+								</TableCell>
+							</TableRow>
+						</TableBody>
 					</Table>
 				</TableContainer>
 			</Box>
