@@ -689,7 +689,6 @@ export const PerformanceFeedback = (props: any) => {
 							) : (
 								<></>
 							)}
-							{console.log(feedbackPermissionData?.isAddIconVisible)}
 							{feedbackPermissionData?.isAddIconVisible && (
 								<OKRButton
 									className='add-btn'
