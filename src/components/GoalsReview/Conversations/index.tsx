@@ -222,7 +222,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 
 	const getConversation = (page = 1) => {
-		let data = `moduleId=7&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&ConversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}`;
+		let data = `moduleId=7&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&ConversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
 		dispatch(getGoalDataApi(data));
 	};
 
@@ -260,7 +260,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			employeeId: props.drUserData.employeeId || loggedInUserDetail.employeeId,
 			status: performanceGoalsList.status,
 			performanceGoalCycleId:
-			currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId
+				currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId
 					? currentGoalReviewCycle?.performanceGoalReviewCycleId
 					: 0,
 			documentRequest: [],
@@ -605,7 +605,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																<></>
 															)}
 														</Box>
-														{loggedInUserDetail.employeeId === item.employeeId && (
+														{loggedInUserDetail.employeeId === item.employeeId && item.moduleId === 7 && (
 															<OKRButton
 																title={t('moreOptions')}
 																className={`menu-btn ${
@@ -674,6 +674,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																			likeConversationClicked(item, false);
 																		}}
 																		tooltipClassName={'tooltip-html'}
+																		disabled={item.moduleId !== 7}
 																	/>
 																</Box>
 															)}
@@ -682,7 +683,9 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																icon={<CommentIcon />}
 																text={t('reply')}
 																handleClick={() => {
-																	setShowReplyBox(true);
+																	if (item.moduleId === 7) {
+																		setShowReplyBox(true);
+																	}
 																	setConversationReplyId(item.commentDetailsId);
 																	setPrefilledUser(item);
 
@@ -697,6 +700,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																		}
 																	}, 500);
 																}}
+																//disabled={item.moduleId !== 7}
 															/>
 														</Box>
 														<Box className='cfr-reply-btm-right'>

@@ -51,10 +51,10 @@ export const FeedbackRightSettingDropdown: React.FC<any> = (props: any) => {
 	});
 
 	useEffect(() => {
-		if (emailRecipientDetails?.permissionGroupId) {
+		if (feedbackSettingDetails.permissionGroupId) {
 			let selectedValues: any[] = [];
 			emailRecipientOptions.forEach((element: any) => {
-				if (emailRecipientDetails?.permissionGroupId.includes(element.id)) {
+				if (feedbackSettingDetails.permissionGroupId.includes(element.id)) {
 					selectedValues.push(element);
 				}
 			});
@@ -63,7 +63,6 @@ export const FeedbackRightSettingDropdown: React.FC<any> = (props: any) => {
 				recipients: selectedValues,
 			});
 		} else {
-			console.log('ELSE HEE', emailRecipientDetails?.permissionGroupId);
 			setEmailRecipientDetails({
 				receipientId: [EnumAllowUsersToCreateFeedback.ReportingManager],
 				recipients: [
@@ -105,7 +104,6 @@ export const FeedbackRightSettingDropdown: React.FC<any> = (props: any) => {
 							<Typography variant='h4' className='font-weight-normal'>
 								{t('Allow these users to create feedback')}
 							</Typography>
-							<Typography variant='h6'>{messageNote}</Typography>
 						</Box>
 						<MultiSelect
 							key={'receipientId'}

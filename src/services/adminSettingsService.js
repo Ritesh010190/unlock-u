@@ -64,7 +64,8 @@ import {
 	GET_REVIEW_USER_LIST,
 	GOALS_REVIEW_CYCLE_DELETE,
 	GET_SELF_REVIEW_LISTING,
-	GOAL_REVIEW_SAVE
+	GOAL_REVIEW_SAVE,
+	TEAM_REVIEW_USER_LIST
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -136,6 +137,7 @@ export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOA
 export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}?${data}`, data);
 export const savePerformanceGoalUserAPI = (data) => postRequest(`${PERFORMANCE_GOAL_SAVE}`, data);
 export const saveGoalReviewSaveAPI = (data) => postRequest(`${GOAL_REVIEW_SAVE}`, data);
+export const getTeamReviewUserListAPI = (data) => postRequest(`${TEAM_REVIEW_USER_LIST}`, data);
 export const getPerformanceGoalAttachmentAPI = (data) => getRequest(`${PERFORMANCE_GOAL_DOCUMENT}?${data}`, data);
 export const getPerformanceGoalTeamDetailsAPI = (data) => postRequest(`${PERFORMANCE_GOAL_TEAM_DETAILS}`, data);
 export const getSelfReviewListAPI = (data) => getRequest(`${GET_SELF_REVIEW_LISTING}?${data}`, data);
