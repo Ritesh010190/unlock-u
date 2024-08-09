@@ -131,9 +131,9 @@ export const TeamReview = (props: any) => {
 		});
 	};
 
-	const handleHeaderFilter = (performanceGoalReviewWorkFlowTypeId: any, isPublished: boolean) => {
-		setPerformanceGoalReviewWorkFlowTypeId(performanceGoalReviewWorkFlowTypeId);
-		setIsPublished(isPublished);
+	const handleHeaderFilter = (workFlowTypeId: any, published: boolean) => {
+		setPerformanceGoalReviewWorkFlowTypeId(workFlowTypeId === performanceGoalReviewWorkFlowTypeId ? 0 : workFlowTypeId);
+		setIsPublished(published && isPublished ? false : published);
 	};
 
 	const handleIsMyActionableOnly = (e: any) => {
@@ -173,6 +173,8 @@ export const TeamReview = (props: any) => {
 						teamsReviewHeaderResponse={teamsReviewHeaderResponse}
 						teamReviewUserListResponse={teamReviewUserListResponse}
 						handleHeaderFilter={handleHeaderFilter}
+						performanceGoalReviewWorkFlowTypeId={performanceGoalReviewWorkFlowTypeId}
+						isPublished={isPublished}
 					/>
 				</Box>
 				<Box className='goal-team-review-area'>
@@ -269,11 +271,9 @@ export const TeamReview = (props: any) => {
 										<Box className='cell-wrap'>
 											<Typography
 												variant='body2'
-												onClick={(e) => sortList(e, 'employeeTeamDetails.teamName')}
+												onClick={(e) => sortList(e, 'teamName')}
 												className={
-													sortingData.column === 'employeeTeamDetails.teamName'
-														? `sort-title ${sortingData.order}`
-														: 'sort-title asc'
+													sortingData.column === 'teamName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
 												}
 												id={'team'}
 											>
@@ -372,15 +372,8 @@ export const TeamReview = (props: any) => {
 															</TableCell>
 															<TableCell className='user-col2'>
 																<Box className='cell-wrap'>
-																	<Tooltip
-																		arrow
-																		title={
-																			users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName
-																		}
-																	>
-																		<Typography>
-																			{users.employeeTeamDetails.length > 0 && users.employeeTeamDetails[0].teamName}
-																		</Typography>
+																	<Tooltip arrow title={users.teamName}>
+																		<Typography>{users.teamName}</Typography>
 																	</Tooltip>
 																	{users.employeeTeamDetails.length - 1 > 0 && (
 																		<Box className='other-teams-chip'>

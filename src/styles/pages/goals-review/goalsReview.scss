@@ -198,7 +198,8 @@
 					}
 				}
 			}
-			&:hover {
+			&:hover,
+			&.active {
 				border: 1.4px solid $color-primary1;
 				@include default-shadow;
 			}
