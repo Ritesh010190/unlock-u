@@ -321,9 +321,9 @@ export const TeamReview = (props: any) => {
 										<Box className='cell-wrap'>
 											<Typography
 												variant='body2'
-												onClick={(e) => sortList(e, 'managerReviewStatus')}
+												onClick={(e) => sortList(e, 'performanceGoalReviewWorkFlowType')}
 												className={
-													sortingData.column === 'managerReviewStatus'
+													sortingData.column === 'performanceGoalReviewWorkFlowType'
 														? `sort-title ${sortingData.order}`
 														: 'sort-title asc'
 												}
@@ -385,7 +385,11 @@ export const TeamReview = (props: any) => {
 															<TableCell className='user-col3'>
 																<Box className='cell-wrap'>
 																	{/* Add cursor pointer clickable-text class when text is clickable */}
-																	<Typography className='cursor-pointer clickable-text font-weight-bold'>
+																	<Typography
+																		className={` ${
+																			users.statusName !== '--'
+																		}? 'cursor-pointer clickable-text': 'font-weight-bold'`}
+																	>
 																		{users.selfReviewStatus}
 																	</Typography>
 																	<Typography variant='body2' className='font-weight-normal'>
@@ -395,19 +399,23 @@ export const TeamReview = (props: any) => {
 															</TableCell>
 															<TableCell className='user-col4'>
 																<Box className='cell-wrap'>
-																	<Typography>
+																	<Typography
+																		className={`${
+																			users.selfFinalRatingId > 0 && users.isMyActionable
+																				? 'cursor-pointer clickable-text font-weight-bold'
+																				: ''
+																		}`}
+																	>
 																		{users.managerReviewStatus} {users.finalRatingId > 0 && users.finalRating}
 																	</Typography>
 																</Box>
 															</TableCell>
 															<TableCell className='user-col5'>
 																<Box className='cell-wrap'>
-																	<Typography>{users.PerformanceGoalReviewWorkFlowType}</Typography>
-																	{users.statusName === '--' ? (
-																		<Typography className='cursor-pointer clickable-text font-weight-bold'>
-																			{users.selfReviewStatus}
-																		</Typography>
-																	) : (
+																	<Typography variant='body2' className='font-weight-bold'>
+																		{users.performanceGoalReviewWorkFlowType}
+																	</Typography>
+																	{users.statusName !== '--' && (
 																		<Box className='team-review-status'>
 																			<Chip className='lagging-chip' label={users.statusName} />
 																		</Box>
