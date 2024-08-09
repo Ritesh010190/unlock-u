@@ -30,7 +30,9 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
-	const [feedbackSettingDetails, setFeedbackSettingDetails] = useState<any>(null);
+	const [feedbackSettingDetails, setFeedbackSettingDetails] = useState<any>({
+		allowAllUsersCreateFeedback: true,
+	});
 	const [feedbackStatusDetails, setFeedbackStatusDetails] = useState<any>(null);
 	// const [performancePlanEmailConfDetails, setPerformancePlanEmailConfDetails] = useState<any>(null);
 	const [isFeedbackStatusUpdated, setIsFeedbackStatusUpdated] = useState<boolean>(false);
@@ -77,6 +79,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 										allowReviewersToEditFeedbackHistory: entity?.allowReviewersToEditFeedback || false,
 										isFeedbackVisibleToRMHistory: entity?.isFeedbackVisibleToRM || false,
 										isPastDateFeedbackCreationAllow: entity?.isPastDateFeedbackCreationAllow || false,
+										allowAllUsersCreateFeedback: entity?.allowAllUsersCreateFeedback || false,
 								  }
 								: null;
 							setFeedbackSettingDetails(settingDetails);
@@ -129,6 +132,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 								allowReviewersToEditFeedbackHistory: requestParams?.allowReviewersToEditFeedback || false,
 								isFeedbackVisibleToRMHistory: requestParams?.isFeedbackVisibleToRM || false,
 								isPastDateFeedbackCreationAllow: requestParams?.isPastDateFeedbackCreationAllow || false,
+								allowAllUsersCreateFeedback: requestParams?.allowAllUsersCreateFeedback || false,
 						  }
 						: null;
 					setFeedbackSettingDetails(settingDetails);
@@ -155,6 +159,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 						allowReviewersToEditFeedback: feedbackSettingDetails?.allowReviewersToEditFeedbackHistory || false,
 						isFeedbackVisibleToRM: feedbackSettingDetails?.isFeedbackVisibleToRMHistory || false,
 						isPastDateFeedbackCreationAllow: feedbackSettingDetails?.isPastDateFeedbackCreationAllow || false,
+						allowAllUsersCreateFeedback: feedbackSettingDetails?.allowAllUsersCreateFeedback || false,
 				  }
 				: null;
 			setFeedbackSettingDetails(settingDetails);

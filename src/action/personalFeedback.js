@@ -14,6 +14,7 @@ import {
 	searchDefaultCc,
 	getPermissionForFeedback,
 	getSearchForFeedbackOneToOneApi,
+	getFeedbackPermissionSearch,
 } from '../services/FeedbackService';
 
 export const requestOneToOnePersonalFeedback = (data) => {
@@ -54,7 +55,11 @@ export const getAllFeedbackCount = (data) => {
 		return getAllFeedbackCountAPI(data);
 	};
 };
-
+export const getSearchFeedbackApi = (data) => {
+	return () => {
+		return getFeedbackPermissionSearch(data);
+	};
+};
 export const pendingPersonalFeedback = (data) => {
 	return () => {
 		return pendingPersonalFeedbackAPI(data);

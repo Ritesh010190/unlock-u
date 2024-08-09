@@ -22,6 +22,7 @@ import {
 	DEFAULT_CC_USER,
 	FEEDBACK_AVAILABLE_FOR_ONETOONE,
 	FEEDBACK_SEARCH_FOR_ONETOONE,
+	FEEDBACK_PERMISSION_SEARCH,
 } from '../config/api-url';
 
 export const fetchFeedbackAPI = (data) => getRequest(`${FETCH_FEEDBACK}/${data}`, data);
@@ -55,3 +56,4 @@ export const searchDefaultCc = (data) => getRequest(`${DEFAULT_CC_USER}?${data}`
 export const getPermissionForFeedback = (data) => getRequest(`${FEEDBACK_AVAILABLE_FOR_ONETOONE}`, data);
 export const getSearchForFeedbackOneToOneApi = (data) => getRequest(`${FEEDBACK_SEARCH_FOR_ONETOONE}?${data}`, data);
 /** Personal Feedback API End Here */
+export const getFeedbackPermissionSearch = (data) => getRequest(`${FEEDBACK_PERMISSION_SEARCH}?${data}`, data);

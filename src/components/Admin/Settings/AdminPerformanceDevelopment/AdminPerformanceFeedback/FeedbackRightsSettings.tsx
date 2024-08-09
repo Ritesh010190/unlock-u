@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Box, FormControlLabel, Switch, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../../Common/OKRButton';
+import { EmailRecipientSetting } from '../Common/EmailRecipientSetting';
+import { EnumEmailModule } from '../../../../../config/enums';
+import { FeedbackRightSettingDropdown } from './FeedbackRightsSettingsDropdown';
 
 export const FeedbackRightsSettings: React.FC<any> = (props: any) => {
 	const {
@@ -31,6 +34,14 @@ export const FeedbackRightsSettings: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleAllowPastDateToEditChange = (event: any) => {
+		try {
+			const { name, checked } = event?.target || {};
+			updateFeedbackSetting(name, checked);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleAllowuserCreateFeedback = (event: any) => {
 		try {
 			const { name, checked } = event?.target || {};
 			updateFeedbackSetting(name, checked);
@@ -78,7 +89,6 @@ export const FeedbackRightsSettings: React.FC<any> = (props: any) => {
 					label={t('allowNomineeReportingManagerFeedback')}
 				/>
 			</Box>
-			{console.log('feedbackSettingDetails', feedbackSettingDetails)}
 			<Box className='pd-card-switch'>
 				<FormControlLabel
 					control={
@@ -93,6 +103,36 @@ export const FeedbackRightsSettings: React.FC<any> = (props: any) => {
 					label={t('allowPastDateFeedbackRights')}
 				/>
 			</Box>
+			<Box className='pd-card-switch'>
+				<FormControlLabel
+					control={
+						<Switch
+							id='allowAllUsersCreateFeedback'
+							name='allowAllUsersCreateFeedback'
+							checked={feedbackSettingDetails?.allowAllUsersCreateFeedback || false}
+							inputProps={{ 'aria-label': 'controlled' }}
+							onChange={handleAllowuserCreateFeedback}
+						/>
+					}
+					label={t('allowAllToCreateFeedback')}
+				/>
+			</Box>
+			{!feedbackSettingDetails?.allowAllUsersCreateFeedback ? (
+				<Box className='pd-card-switch'>
+					<FeedbackRightSettingDropdown
+						t={t}
+						loader={loader}
+						messageNote={t('sendUpdateEmailsToNoteFeedback')}
+						emailModuleId={EnumEmailModule.Feedback}
+						feedbackSettingDetails={feedbackSettingDetails}
+						setFeedbackSettingDetails={setFeedbackSettingDetails}
+						setIsFeedbackStatusUpdated={setIsFeedbackStatusUpdated}
+						//setLoader={setLoader}
+					/>
+				</Box>
+			) : (
+				<></>
+			)}
 			<Box className='pd-setting-card-actions'>
 				<Box className='pd-setting-card-actions-left'></Box>
 				<Box className='pd-setting-card-actions-right'>
