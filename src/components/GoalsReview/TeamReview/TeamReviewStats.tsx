@@ -4,7 +4,14 @@ import { getMonthDateYear } from '../../../config/utils';
 import { AlertInfoIcon, CalenderIcon } from '../../../config/svg/CommonSvg';
 
 export const TeamReviewStats = (props: any) => {
-	const { t, teamsReviewHeaderResponse, teamReviewUserListResponse } = props;
+	const {
+		t,
+		teamsReviewHeaderResponse,
+		teamReviewUserListResponse,
+		handleHeaderFilter,
+		performanceGoalReviewWorkFlowTypeId,
+		isPublished,
+	} = props;
 
 	return (
 		<>
@@ -12,7 +19,14 @@ export const TeamReviewStats = (props: any) => {
 				{teamsReviewHeaderResponse &&
 					teamsReviewHeaderResponse?.reviewWorkFlowResponse &&
 					teamsReviewHeaderResponse?.reviewWorkFlowResponse.map((review: any, index: any) => (
-						<Box className='team-review-box'>
+						<Box
+							className={`team-review-box ${
+								review?.performanceGoalReviewWorkFlowTypeId === performanceGoalReviewWorkFlowTypeId ? 'active' : ''
+							}`}
+							onClick={(e) => {
+								handleHeaderFilter(review?.performanceGoalReviewWorkFlowTypeId, false);
+							}}
+						>
 							<Box className='team-review-box-head'>
 								<Box className='team-review-status'>
 									<Typography variant='h2'>{review?.pendingCount}</Typography>
@@ -33,7 +47,12 @@ export const TeamReviewStats = (props: any) => {
 							</Box>
 						</Box>
 					))}
-				<Box className='team-review-box'>
+				<Box
+					className={`team-review-box ${isPublished ? 'active' : ''}`}
+					onClick={(e) => {
+						handleHeaderFilter(0, true);
+					}}
+				>
 					<Box className='team-review-box-head'>
 						<Box className='team-review-status'>
 							<Typography variant='h2'>
