@@ -73,6 +73,7 @@ import {
 	deleteGoalReviewCycleAPI,
 	getSelfReviewListAPI,
 	saveGoalReviewSaveAPI,
+	getTeamReviewUserListAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -583,6 +584,13 @@ export const saveGoalReviewSavedApi = (payload) => {
 		return saveGoalReviewSaveAPI(payload);
 	};
 };
+
+export const getTeamReviewUserList = (payload) => {
+	return () => {
+		return getTeamReviewUserListAPI(payload);
+	};
+};
+
 export const deleteGoalForm = (payload) => {
 	return () => {
 		return deleteGoalFormAPI(payload);
