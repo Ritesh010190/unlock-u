@@ -30,6 +30,7 @@ import {
 	DELETE_UPLOADED_CONVERSATION,
 	FEEDBACK_PLAN_REASON,
 	FEEDBACK_PERMISSION,
+	FEEDBACK_PERMISSION_SEARCH,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);

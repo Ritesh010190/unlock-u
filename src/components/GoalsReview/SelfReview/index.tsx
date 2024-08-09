@@ -326,7 +326,7 @@ export const SelfReview: React.FC<any> = (props) => {
 						goalData.isQuestionError = true;
 					}
 				}
-				if (!goalData.score) {
+				if (!isDraft && !goalData.score) {
 					goalData.isRatingError = true;
 					goalData.isQuestionError = true;
 					goalData.isError = true;

@@ -124,7 +124,7 @@ export const PerformanceFeedback = (props: any) => {
 	const getFeedbackPermissionData = async () => {
 		const response: any = await dispatch(getFeedbackPermissionApi());
 		if (Boolean(response) && response.data.status === 200) {
-			setFeedbackPermissionData(response.data);
+			setFeedbackPermissionData(response.data.entity);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -689,6 +689,7 @@ export const PerformanceFeedback = (props: any) => {
 							) : (
 								<></>
 							)}
+							{console.log(feedbackPermissionData?.isAddIconVisible)}
 							{feedbackPermissionData?.isAddIconVisible && (
 								<OKRButton
 									className='add-btn'
