@@ -336,7 +336,7 @@ export const ReplyList = (props: any) => {
 													)}
 												</Box>
 											</Box>
-											{loggedInUserDetail.employeeId === item.employeeId && (
+											{loggedInUserDetail.employeeId === item.employeeId && item.moduleId === 7 && (
 												<OKRButton
 													title={t('moreOptions')}
 													className={`menu-btn ${
@@ -381,6 +381,7 @@ export const ReplyList = (props: any) => {
 																likeReplyList(item, false);
 																setLikeAnimation(0);
 															}}
+															disabled={item.moduleId !== 7}
 														/>
 													</Box>
 												)}
@@ -389,7 +390,9 @@ export const ReplyList = (props: any) => {
 													className='reply-btn'
 													text={t('reply')}
 													handleClick={() => {
-														setShowReplyBox(true);
+														if (item.moduleId === 7) {
+															setShowReplyBox(true);
+														}
 														setPrefilledUser(item);
 														scrollTo('create-reply-box');
 													}}
