@@ -28,15 +28,16 @@ import {
 	FEEDBACK_ALERT,
 	MULTI_UPLOAD_CONVERSATION_FILES,
 	DELETE_UPLOADED_CONVERSATION,
-	FEEDBACK_PLAN_REASON
+	FEEDBACK_PLAN_REASON,
+	FEEDBACK_PERMISSION,
+	FEEDBACK_PERMISSION_SEARCH,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
 export const createPIPPlanAPI = (data) => postRequest(`${PIP_CREATE_PIP_PLAN}`, data);
 export const updatePIPPlanAPI = (data) => putRequest(`${PIP_CREATE_PIP_PLAN}`, data);
 export const uploadPIPDocumentAPI = (data, type) => postRequest(`${UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
-export const uploadPIPMultiDocumentAPI = (data, type) =>
-	postRequest(`${MULTI_UPLOAD_CONVERSATION_FILES}${type}`, data);
+export const uploadPIPMultiDocumentAPI = (data, type) => postRequest(`${MULTI_UPLOAD_CONVERSATION_FILES}${type}`, data);
 // export const uploadPIPMultiDocumentAPI = (data, type) =>
 // uploadFile(`${MULTI_UPLOAD_CONVERSATION_FILES}?type=${type}`, data);
 export const getPIPListing = (data) => postRequest(`${PIP_MY_LISTING}`, data);
@@ -60,6 +61,7 @@ export const getNomineeFeedbackListAPI = (data) => getRequest(`${NOMINEE_FEEDBAC
 export const getFeedbackListing = (data) => postRequest(`${FEEDBACK_MY_LISTING}`, data);
 export const getFeedbackDetailsForViewAPI = (data) => getRequest(`${FEEDBACK_VIEW_PIP_PLAN}/${data}`, data);
 export const getOtherFeedbackListing = (data) => postRequest(`${FEEDBACK_OTHERS_LISTING}`, data);
+export const getFeedbackPermission = (data) => getRequest(`${FEEDBACK_PERMISSION}`, data);
 export const getFeedbackCategory = (data) => getRequest(`${FEEDBACK_CATEGORY}?${data}`, data);
 export const getFeedbackStatus = (data) => getRequest(`${FEEDBACK_STATUS}?${data}`, data);
 export const getFeedbackType = (data) => getRequest(`${FEEDBACK_TYPE}?${data}`, data);
