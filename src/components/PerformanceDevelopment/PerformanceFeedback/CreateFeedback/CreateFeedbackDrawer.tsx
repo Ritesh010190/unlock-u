@@ -42,7 +42,7 @@ import { extendMoment } from 'moment-range';
 import { globalSearchAPIWithTeam } from '../../../../action/search';
 import { OKRButton } from '../../../Common/OKRButton';
 import { HeaderTooltip } from '../../../Reports/HeaderTooltip';
-import { getSearchDefaultUser } from '../../../../action/personalFeedback';
+import { getSearchDefaultUser, getSearchFeedbackApi } from '../../../../action/personalFeedback';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -76,6 +76,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		minEndDateValue,
 		setMinDateValue,
 		timeFrameChangeReasonTypes,
+		isPastDateFeedbackCreationAllow,
 	} = props;
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
@@ -110,7 +111,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	) => {
 		if (value.length >= 3) {
 			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
-			const resp: any = await dispatch(globalSearchAPIWithTeam(value, 1, 99999, 1));
+			const resp: any = await dispatch(getSearchFeedbackApi(requestParam)); // change here
 			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = resp?.data || {};
 				// console.log(allReviewersListValue);

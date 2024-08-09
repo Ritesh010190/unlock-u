@@ -19,6 +19,7 @@ import {
 	setFeedbackImprovementData,
 	getFeedbackAlertData,
 	getPipAlertData,
+	getFeedbackPermissionApi,
 } from '../../../action/performanceImprovementPlan';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails } from '../../../config/utils';
@@ -105,6 +106,7 @@ export const PerformanceFeedback = (props: any) => {
 	const [feedbackFiltersList, setFeedbackFiltersList] = useState<any>({});
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
+	const [feedbackPermissionData, setFeedbackPermissionData] = useState<any>({});
 
 	const { reloadFeeback, feedbackImprovementData } = useSelector(
 		(state: any) => state?.performanceImprovementPlanReducer
@@ -116,8 +118,20 @@ export const PerformanceFeedback = (props: any) => {
 		dispatch(getOkrMasterData());
 		getAllCommonFilters();
 		dispatch(reloadFeedbackList(true));
+		getFeedbackPermissionData();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	const getFeedbackPermissionData = async () => {
+		const response: any = await dispatch(getFeedbackPermissionApi());
+		if (Boolean(response) && response.data.status === 200) {
+			setFeedbackPermissionData(response.data.entity);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
 
 	useEffect(() => {
 		if (feedbackImprovementData && feedbackImprovementData.feedbackId) {
@@ -675,7 +689,8 @@ export const PerformanceFeedback = (props: any) => {
 							) : (
 								<></>
 							)}
-							{okrMasterData?.employeeFeedbackPermission?.isPastDateFeedbackCreationAllow && (
+							{console.log(feedbackPermissionData?.isAddIconVisible)}
+							{feedbackPermissionData?.isAddIconVisible && (
 								<OKRButton
 									className='add-btn'
 									icon={<AddIconSvg />}

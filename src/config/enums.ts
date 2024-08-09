@@ -157,3 +157,11 @@ export enum EnumPerformanceGoalCycleStatus {
 	Published,
 	Completed,
 }
+
+export enum EnumAllowUsersToCreateFeedback {
+	ReportingManager = 1,
+	AllInlineReportingManagers = 2,
+	SkipManager = 3,
+	BUHead = 4,
+	HRBP = 5
+}
