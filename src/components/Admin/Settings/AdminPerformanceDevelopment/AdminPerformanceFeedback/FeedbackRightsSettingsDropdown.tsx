@@ -105,7 +105,6 @@ export const FeedbackRightSettingDropdown: React.FC<any> = (props: any) => {
 							<Typography variant='h4' className='font-weight-normal'>
 								{t('Allow these users to create feedback')}
 							</Typography>
-							<Typography variant='h6'>{messageNote}</Typography>
 						</Box>
 						<MultiSelect
 							key={'receipientId'}
