@@ -218,6 +218,9 @@
 			color: $color-secondary1;
 		}
 		&.goal-review-error-notes {
+			.review-days-remaining {
+				margin-right: 7px;
+			}
 			.MuiTypography-body2 {
 				color: $color-text-info;
 			}
