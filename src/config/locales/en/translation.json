@@ -2262,5 +2262,9 @@
 	"allowPastDateFeedbackRights": "Allow creation/edit of Feedback with Past (start or end) dates",
 	"selfReviewSubmit": "Are you sure you want to send your rating for Manager review?",
 	"myActionableLevel":"My Actionable",
-	"allowAllToCreateFeedback": "Allow all users to create feedback"
+	"allowAllToCreateFeedback": "Allow all users to create feedback",
+	"TeamReviewNoDRAssignedForThisCycleTitle":"It looks like you currently have no direct or skip-level reports available for this review cycle.",
+	"TeamReviewNoDRAssignedForThisCycleSubTitle":"Once you have team members assigned to any cycle, their names will appear here for you to provide ratings and review.",
+	"TeamReviewBlankUserListTitle":"No records match the searched or filtered criteria.",
+	"TeamReviewBlankUserListSubTitle":"Please try adjusting your filters or search terms and try again."
 }
