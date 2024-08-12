@@ -46,15 +46,27 @@ export const FeedbackRightSettingDropdown: React.FC<any> = (props: any) => {
 	const [emailRecipientDetails, setEmailRecipientDetails] = useState<any>({
 		receipientId: [EnumAllowUsersToCreateFeedback.ReportingManager],
 		recipients: [
-			{ label: 'Reporting Manager', value: EnumAllowUsersToCreateFeedback.ReportingManager, isNotDeletable: true },
+			{
+				label: 'Reporting Manager',
+				id: EnumAllowUsersToCreateFeedback.ReportingManager,
+				value: EnumAllowUsersToCreateFeedback.ReportingManager,
+				isNotDeletable: true,
+			},
 		],
 	});
 
 	useEffect(() => {
-		if (emailRecipientDetails?.permissionGroupId) {
-			let selectedValues: any[] = [];
+		if (feedbackSettingDetails.permissionGroupId && feedbackSettingDetails.permissionGroupId.length !== 0) {
+			let selectedValues: any[] = [
+				{
+					label: 'Reporting Manager',
+					id: EnumAllowUsersToCreateFeedback.ReportingManager,
+					value: EnumAllowUsersToCreateFeedback.ReportingManager,
+					isNotDeletable: true,
+				},
+			];
 			emailRecipientOptions.forEach((element: any) => {
-				if (emailRecipientDetails?.permissionGroupId.includes(element.id)) {
+				if (feedbackSettingDetails.permissionGroupId.includes(element.id)) {
 					selectedValues.push(element);
 				}
 			});
@@ -63,7 +75,6 @@ export const FeedbackRightSettingDropdown: React.FC<any> = (props: any) => {
 				recipients: selectedValues,
 			});
 		} else {
-			console.log('ELSE HEE', emailRecipientDetails?.permissionGroupId);
 			setEmailRecipientDetails({
 				receipientId: [EnumAllowUsersToCreateFeedback.ReportingManager],
 				recipients: [

@@ -21,6 +21,7 @@ import {
 	Switch,
 	TextField,
 	InputAdornment,
+<<<<<<< HEAD
 	Popper,
 	Paper,
 	ClickAwayListener,
@@ -28,6 +29,8 @@ import {
 	MenuItem,
 	ListItemAvatar,
 	ListItemText,
+=======
+>>>>>>> df9422f8c41ff82bb5a6939b0c71ba06ab2613de
 } from '@material-ui/core';
 import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -35,7 +38,10 @@ import {
 	CrossIcon,
 	DownloadIcon,
 	Perform360Icon,
+<<<<<<< HEAD
 	RecommendedIcon,
+=======
+>>>>>>> df9422f8c41ff82bb5a6939b0c71ba06ab2613de
 	SearchIcon,
 	SortingIcon,
 	TickIcon,
@@ -73,10 +79,13 @@ export const TeamReview = (props: any) => {
 	const [performanceGoalReviewWorkFlowTypeId, setPerformanceGoalReviewWorkFlowTypeId] = useState<any>(0);
 	const [sortingData, setSortingData] = useState<any>({ column: 'firstName', order: 'asc' });
 	const [performanceGoalReviewCycleId, setPerformanceGoalReviewCycleId] = useState<number>(0);
+<<<<<<< HEAD
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
 	const [anchorElRecommend, setAnchorElRecommend] = useState<HTMLElement | null>(null);
+=======
+>>>>>>> df9422f8c41ff82bb5a6939b0c71ba06ab2613de
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
@@ -175,6 +184,7 @@ export const TeamReview = (props: any) => {
 		setSearchTextArray('');
 	};
 
+<<<<<<< HEAD
 	const handleOpenTeam = (event: any) => {
 		setAnchorElTeam(event.currentTarget);
 		setOpenTeamMenu(true);
@@ -191,6 +201,8 @@ export const TeamReview = (props: any) => {
 		setAnchorElRecommend(null);
 		setOpenRecommendPopup(false);
 	};
+=======
+>>>>>>> df9422f8c41ff82bb5a6939b0c71ba06ab2613de
 	return (
 		<>
 			{loader && <LinearLoader />}
@@ -349,9 +361,15 @@ export const TeamReview = (props: any) => {
 										<Box className='cell-wrap'>
 											<Typography
 												variant='body2'
+<<<<<<< HEAD
 												onClick={(e) => sortList(e, 'managerReviewStatus')}
 												className={
 													sortingData.column === 'managerReviewStatus'
+=======
+												onClick={(e) => sortList(e, 'performanceGoalReviewWorkFlowType')}
+												className={
+													sortingData.column === 'performanceGoalReviewWorkFlowType'
+>>>>>>> df9422f8c41ff82bb5a6939b0c71ba06ab2613de
 														? `sort-title ${sortingData.order}`
 														: 'sort-title asc'
 												}
@@ -461,7 +479,11 @@ export const TeamReview = (props: any) => {
 															<TableCell className='user-col3'>
 																<Box className='cell-wrap'>
 																	{/* Add cursor pointer clickable-text class when text is clickable */}
-																	<Typography className='cursor-pointer clickable-text font-weight-bold'>
+																	<Typography
+																		className={` ${
+																			users.statusName !== '--'
+																		}? 'cursor-pointer clickable-text': 'font-weight-bold'`}
+																	>
 																		{users.selfReviewStatus}
 																	</Typography>
 																	<Typography variant='body2' className='font-weight-normal'>
