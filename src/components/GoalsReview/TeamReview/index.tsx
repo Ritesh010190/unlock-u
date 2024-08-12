@@ -21,6 +21,13 @@ import {
 	Switch,
 	TextField,
 	InputAdornment,
+	Popper,
+	Paper,
+	ClickAwayListener,
+	MenuList,
+	MenuItem,
+	ListItemAvatar,
+	ListItemText,
 } from '@material-ui/core';
 import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -28,6 +35,7 @@ import {
 	CrossIcon,
 	DownloadIcon,
 	Perform360Icon,
+	RecommendedIcon,
 	SearchIcon,
 	SortingIcon,
 	TickIcon,
@@ -65,6 +73,10 @@ export const TeamReview = (props: any) => {
 	const [performanceGoalReviewWorkFlowTypeId, setPerformanceGoalReviewWorkFlowTypeId] = useState<any>(0);
 	const [sortingData, setSortingData] = useState<any>({ column: 'firstName', order: 'asc' });
 	const [performanceGoalReviewCycleId, setPerformanceGoalReviewCycleId] = useState<number>(0);
+	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
+	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
+	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
+	const [anchorElRecommend, setAnchorElRecommend] = useState<HTMLElement | null>(null);
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
@@ -163,6 +175,22 @@ export const TeamReview = (props: any) => {
 		setSearchTextArray('');
 	};
 
+	const handleOpenTeam = (event: any) => {
+		setAnchorElTeam(event.currentTarget);
+		setOpenTeamMenu(true);
+	};
+	const handleCloseTeam = (event: any) => {
+		setAnchorElTeam(null);
+		setOpenTeamMenu(false);
+	};
+	const handleOpenRecommendPopup = (event: any) => {
+		setAnchorElRecommend(event.currentTarget);
+		setOpenRecommendPopup(true);
+	};
+	const handleCloseRecommendPopup = (event: any) => {
+		setAnchorElRecommend(null);
+		setOpenRecommendPopup(false);
+	};
 	return (
 		<>
 			{loader && <LinearLoader />}
@@ -376,8 +404,56 @@ export const TeamReview = (props: any) => {
 																		<Typography>{users.teamName}</Typography>
 																	</Tooltip>
 																	{users.employeeTeamDetails.length - 1 > 0 && (
-																		<Box className='other-teams-chip'>
+																		<Box
+																			className='other-teams-chip'
+																			aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
+																			aria-haspopup='true'
+																			onMouseOver={handleOpenTeam}
+																			onMouseLeave={handleCloseTeam}
+																		>
 																			<Typography variant='body2'>{users.employeeTeamDetails.length - 1}</Typography>
+																			<Popper
+																				className='popper-menu-list team-filter-list-menu'
+																				transition
+																				open={openTeamMenu}
+																				anchorEl={anchorElTeam}
+																				placement='bottom-start'
+																			>
+																				<Paper>
+																					<ClickAwayListener onClickAway={handleCloseTeam}>
+																						<MenuList id='team-review-team-list'>
+																							{users.employeeTeamDetails.length > 0 &&
+																								users.employeeTeamDetails.map((item: any, index: number) => (
+																									<>
+																										{index > 0 && (
+																											<MenuItem key={item?.teamId} id={`team-name-${users.teamName}`}>
+																												<ListItemText
+																													primary={
+																														<>
+																															{item?.teamName && item?.teamName.length > 12 ? (
+																																<Tooltip
+																																	arrow
+																																	title={item?.teamName}
+																																	aria-label='Teams'
+																																>
+																																	<Typography variant='h5' className='team-filter-txt'>
+																																		{item?.teamName.substring(0, 25)}...
+																																	</Typography>
+																																</Tooltip>
+																															) : (
+																																<Typography>{item?.teamName}</Typography>
+																															)}
+																														</>
+																													}
+																												/>
+																											</MenuItem>
+																										)}
+																									</>
+																								))}
+																						</MenuList>
+																					</ClickAwayListener>
+																				</Paper>
+																			</Popper>
 																		</Box>
 																	)}
 																</Box>
@@ -399,30 +475,56 @@ export const TeamReview = (props: any) => {
 															</TableCell>
 															<TableCell className='user-col4'>
 																<Box className='cell-wrap'>
-																	<Typography
-																		className={`${
-																			users.selfFinalRatingId > 0 && users.isMyActionable
-																				? 'cursor-pointer clickable-text font-weight-bold'
-																				: ''
-																		}`}
-																	>
-																		{users.managerReviewStatus} {users.finalRatingId > 0 && users.finalRating}
-																	</Typography>
+																	{users.managerReviewStatus && (
+																		<OKRButton className='btn-link' text={users.managerReviewStatus} />
+																	)}
+																	{/* {users.finalRatingId > 0 && ( */}
+																	<Box className='manager-review-status'>
+																		<Typography variant='body2' className='font-weight-normal'>
+																			{/* {users.selfFinalRatingId > 0 && users.selfFinalRating} */}Test
+																		</Typography>
+																		<Box
+																			className=''
+																			aria-owns={openRecommendPopup ? 'mouse-over-popover' : undefined}
+																			aria-haspopup='true'
+																		>
+																			<OKRButton
+																				handleClick={handleOpenRecommendPopup}
+																				className='recommended-btn'
+																				icon={<RecommendedIcon />}
+																			/>
+																			<Popper
+																				className='recommend-popper'
+																				transition
+																				open={openRecommendPopup}
+																				anchorEl={anchorElRecommend}
+																				placement='bottom-start'
+																			>
+																				<Paper>
+																					<ClickAwayListener onClickAway={handleCloseRecommendPopup}>
+																						<Typography>Test</Typography>
+																					</ClickAwayListener>
+																				</Paper>
+																			</Popper>
+																		</Box>
+																	</Box>
+																	{/* )} */}
 																</Box>
 															</TableCell>
 															<TableCell className='user-col5'>
 																<Box className='cell-wrap'>
-																	<Typography variant='body2' className='font-weight-bold'>
-																		{users.performanceGoalReviewWorkFlowType}
-																	</Typography>
-																	{users.statusName !== '--' && (
+																	<Typography>{users.PerformanceGoalReviewWorkFlowType}</Typography>
+																	{users.statusName === '--' ? (
+																		<Typography className='cursor-pointer clickable-text font-weight-bold'>
+																			{users.selfReviewStatus}
+																		</Typography>
+																	) : (
 																		<Box className='team-review-status'>
 																			<Chip className='lagging-chip' label={users.statusName} />
 																		</Box>
 																	)}
 																</Box>
 															</TableCell>
-
 															<TableCell className='user-col6'>
 																<Box className='cell-wrap'>
 																	<Typography>
