@@ -574,15 +574,18 @@ export const SelfReview: React.FC<any> = (props) => {
 						{performanceGoalsList?.isAlertMessageVisible ? (
 							<Box className='goals-review-stats-notes goal-review-error-notes'>
 								<AlertInfoIcon />
-								<Typography variant='body2' className='font-weight-normal'>
+								<Typography variant='body2' className='review-days-remaining font-weight-normal'>
 									<strong>{performanceGoalsList.alertMessage}</strong>
-									{'  '}
+								</Typography>
+								<Typography variant='body2' className='font-weight-normal'>
 									{performanceGoalsList?.dateMessage}
 								</Typography>
 							</Box>
 						) : (
 							<Box className='goals-review-stats-notes'>
-								<Typography>{performanceGoalsList?.dateMessage}</Typography>
+								<Typography variant='body2' className='font-weight-normal'>
+									{performanceGoalsList?.dateMessage}
+								</Typography>
 							</Box>
 						)}
 					</Box>

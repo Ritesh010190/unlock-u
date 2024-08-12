@@ -218,6 +218,9 @@
 			color: $color-secondary1;
 		}
 		&.goal-review-error-notes {
+			.review-days-remaining {
+				margin-right: 7px;
+			}
 			.MuiTypography-body2 {
 				color: $color-text-info;
 			}
@@ -462,25 +465,25 @@
 			}
 			&.user-col1,
 			&.user-col2 {
-				width: 250px;
-				max-width: 250px;
+				width: 260px;
+				max-width: 260px;
 			}
 			&.user-col3,
 			&.user-col4,
 			&.user-col5 {
-				width: 200px;
-				max-width: 200px;
+				width: 190px;
+				max-width: 190px;
 			}
 			&.user-col6 {
 				width: 50px;
 			}
 			&.user-col1 {
-				min-width: 250px;
+				min-width: 260px;
 				left: 0;
 				position: -webkit-sticky;
 				position: sticky;
 				z-index: 9;
-				width: 250px;
+				width: 260px;
 				.user-info {
 					flex: 1;
 					.user-img {
@@ -532,41 +535,6 @@
 					}
 					.MuiTypography-body2 {
 						color: $color-secondary1;
-					}
-				}
-			}
-			&.user-col4 {
-				.manager-review-status {
-					@include flex;
-					@include align-items(center);
-					.MuiTypography-body2 {
-						color: $color-secondary1;
-					}
-					.recommended-btn {
-						margin-left: 10px;
-						padding: 0;
-						svg {
-							width: 14px;
-							height: 14px;
-							path {
-								fill: $color-primary1;
-							}
-						}
-						.MuiTouchRipple-root {
-							display: none;
-						}
-
-						&:hover {
-							background-color: transparent;
-						}
-						&.Mui-disabled {
-							cursor: default;
-							svg {
-								path {
-									fill: rgba($color-input-field, 0.5);
-								}
-							}
-						}
 					}
 				}
 			}
