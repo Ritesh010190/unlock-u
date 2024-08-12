@@ -249,7 +249,7 @@ export const TeamReview = (props: any) => {
 												inputProps={{ 'aria-label': 'controlled' }}
 											/>
 										}
-										label={t('myActionableLevel')}
+										label={`${t('myActionableLevel')} (${teamReviewUserListResponse.myActionableCount})`}
 									/>
 								</Box>
 							</Box>
