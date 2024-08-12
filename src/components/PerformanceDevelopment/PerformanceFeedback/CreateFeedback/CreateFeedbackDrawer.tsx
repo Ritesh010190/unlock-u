@@ -524,7 +524,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 															<ReactDateRangePicker
 																type={'FeedbackDates'}
 																selectedCycleDetails={{}}
-																minimumDate={minEndDateValue ? new Date(minEndDateValue) : new Date()}
+																minimumDate={minEndDateValue ? feedbackFormDetails.timeframeStartDate : new Date()}
 																maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 																handleDateSelection={(
 																	range: any,
