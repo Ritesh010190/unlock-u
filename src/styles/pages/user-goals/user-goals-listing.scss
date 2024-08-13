@@ -171,12 +171,12 @@ body {
 					@include flex;
 					.MuiTypography-h4 {
 						line-height: $line-height4;
-						-webkit-line-clamp: 2;
-						-webkit-box-orient: vertical;
-						display: -webkit-box;
-						overflow: hidden;
-						text-overflow: ellipsis;
-						overflow-wrap: break-word;
+						// -webkit-line-clamp: 2;
+						// -webkit-box-orient: vertical;
+						// display: -webkit-box;
+						// overflow: hidden;
+						// text-overflow: ellipsis;
+						// overflow-wrap: break-word;
 					}
 				}
 			}
@@ -196,12 +196,12 @@ body {
 						@include flex;
 						.MuiTypography-h4 {
 							line-height: $line-height4;
-							-webkit-line-clamp: 2;
-							-webkit-box-orient: vertical;
-							display: -webkit-box;
-							overflow: hidden;
-							text-overflow: ellipsis;
-							overflow-wrap: break-word;
+							// -webkit-line-clamp: 2;
+							// -webkit-box-orient: vertical;
+							// display: -webkit-box;
+							// overflow: hidden;
+							// text-overflow: ellipsis;
+							// overflow-wrap: break-word;
 						}
 					}
 					.user-goal-description {
