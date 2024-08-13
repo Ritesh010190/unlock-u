@@ -52,7 +52,7 @@ const Reports = (props: any) => {
 
 	return (
 		<>
-			{isReportDataAvailable && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
+			{isReportDataAvailable ? (
 				<Fragment>
 					<ReportHeader
 						tabSelected={tabSelected}
