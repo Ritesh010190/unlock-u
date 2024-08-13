@@ -38,7 +38,7 @@ export const UserAssessmentForm = (props: any) => {
 		handleCommentsToggle,
 		loader,
 		isFormEdited,
-		isViewMode,
+		isViewMode = false,
 		isAssessmentPopup = false,
 		handleSectionToggle = () => {},
 		handleOneOnOneClick = () => {},
