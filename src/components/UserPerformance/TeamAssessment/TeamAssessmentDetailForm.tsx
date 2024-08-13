@@ -482,7 +482,7 @@ export const TeamAssessmentDetailForm = (props: any) => {
 					isViewMode={
 						(selectedTile !== undefined && selectedTile !== 2) || managerRatingDateExceeded
 							? true
-							: fullAssessmentFormDetails?.status === Enums.TWO
+							: fullAssessmentFormDetails?.status === Enums.TWO && selectedUserAssessment?.isPerformanceCycleDone
 					}
 					selectedUserAssessment={selectedUserAssessment}
 					performanceCycle={performanceCycle}
