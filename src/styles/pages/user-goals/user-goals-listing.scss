@@ -282,9 +282,9 @@ body {
 						background: $color-white;
 						border: 1.4px solid rgba($color-input-field, 0.5);
 						@include border-radius(6px);
-						// max-height: 112px;
-						// overflow-y: auto;
-						// @include custom-scrollbar;
+						max-height: 112px;
+						overflow-y: auto;
+						@include custom-scrollbar;
 						ul {
 							display: block;
 							list-style-type: disc;
@@ -553,6 +553,18 @@ body {
 											}
 											.MuiTouchRipple-root {
 												display: none;
+											}
+										}
+									}
+									&.disabled {
+										.attachment-action {
+											.delete-btn {
+												cursor: default;
+												svg {
+													path {
+														fill: rgba($color-primary2, 0.5);
+													}
+												}
 											}
 										}
 									}
