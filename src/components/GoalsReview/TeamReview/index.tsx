@@ -258,7 +258,7 @@ export const TeamReview = (props: any) => {
 									<TextField
 										className='search-text-field'
 										id='user-src-field'
-										placeholder={'Search by user'}
+										placeholder={t('searchNameOrTeam')}
 										fullWidth
 										value={searchValue}
 										onChange={(e) => handleSearchChange(e)}
