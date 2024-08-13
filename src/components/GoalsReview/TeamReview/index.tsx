@@ -21,6 +21,13 @@ import {
 	Switch,
 	TextField,
 	InputAdornment,
+	Popper,
+	Paper,
+	ClickAwayListener,
+	MenuList,
+	MenuItem,
+	ListItemAvatar,
+	ListItemText,
 } from '@material-ui/core';
 import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -28,6 +35,7 @@ import {
 	CrossIcon,
 	DownloadIcon,
 	Perform360Icon,
+	RecommendedIcon,
 	SearchIcon,
 	SortingIcon,
 	TickIcon,
@@ -65,6 +73,10 @@ export const TeamReview = (props: any) => {
 	const [performanceGoalReviewWorkFlowTypeId, setPerformanceGoalReviewWorkFlowTypeId] = useState<any>(0);
 	const [sortingData, setSortingData] = useState<any>({ column: 'firstName', order: 'asc' });
 	const [performanceGoalReviewCycleId, setPerformanceGoalReviewCycleId] = useState<number>(0);
+	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
+	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
+	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
+	const [anchorElRecommend, setAnchorElRecommend] = useState<HTMLElement | null>(null);
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
@@ -163,64 +175,121 @@ export const TeamReview = (props: any) => {
 		setSearchTextArray('');
 	};
 
+	const handleOpenTeam = (event: any) => {
+		setAnchorElTeam(event.currentTarget);
+		setOpenTeamMenu(true);
+	};
+	const handleCloseTeam = (event: any) => {
+		setAnchorElTeam(null);
+		setOpenTeamMenu(false);
+	};
+	const handleOpenRecommendPopup = (event: any) => {
+		setAnchorElRecommend(event.currentTarget);
+		setOpenRecommendPopup(true);
+	};
+	const handleCloseRecommendPopup = (event: any) => {
+		setAnchorElRecommend(null);
+		setOpenRecommendPopup(false);
+	};
 	return (
 		<>
 			{loader && <LinearLoader />}
-			<>
-				<Box className='goals-review-stats-area' id='goals-team-review-stats-area'>
-					<TeamReviewStats
-						t={t}
-						teamsReviewHeaderResponse={teamsReviewHeaderResponse}
-						teamReviewUserListResponse={teamReviewUserListResponse}
-						handleHeaderFilter={handleHeaderFilter}
-						performanceGoalReviewWorkFlowTypeId={performanceGoalReviewWorkFlowTypeId}
-						isPublished={isPublished}
-					/>
+
+			{currentGoalReviewCycle === null ? (
+				<Box className='welcome-content goals-review-welcome' id='performance-goals-welcome'>
+					<Box textAlign='center' className='pad-container'>
+						<Typography variant='h2'>{t('GoalsReviewYetToBeginTitle')}</Typography>
+						<Typography>{t('GoalsReviewYetToBeginSubTitle')}</Typography>
+						<AnimatedIcon
+							className=''
+							width='388'
+							type='image/svg+xml'
+							alt='WelcomeImage'
+							imagePath={YetToBeginImage}
+						/>
+					</Box>
 				</Box>
-				<Box className='goal-team-review-area'>
-					<Box className='team-review-listing-header'>
-						<Box className='team-review-listing-header-left'>
-							<Box className='my-actionable-switch'>
-								<FormControlLabel
-									control={
-										<Switch
-											id='my-actionable'
-											name='myActionable'
-											checked={Boolean(isMyActionable)}
-											onChange={handleIsMyActionableOnly}
-											inputProps={{ 'aria-label': 'controlled' }}
-										/>
-									}
-									label={t('myActionableLevel')}
-								/>
+			) : teamReviewUserListResponse && !teamReviewUserListResponse.isUsersAssigned ? (
+				<Box className='welcome-content goals-review-welcome' id='performance-goals-welcome'>
+					<Box textAlign='center' className='pad-container'>
+						<Typography variant='h2'>{t('TeamReviewNoDRAssignedForThisCycleTitle')}</Typography>
+						<Typography>{t('TeamReviewNoDRAssignedForThisCycleSubTitle')}</Typography>
+						<AnimatedIcon
+							className=''
+							width='388'
+							type='image/svg+xml'
+							alt='WelcomeImage'
+							imagePath={YetToBeginImage}
+						/>
+					</Box>
+				</Box>
+			) : (
+				<>
+					<Box className='goals-review-stats-area' id='goals-team-review-stats-area'>
+						<TeamReviewStats
+							t={t}
+							teamsReviewHeaderResponse={teamsReviewHeaderResponse}
+							teamReviewUserListResponse={teamReviewUserListResponse}
+							handleHeaderFilter={handleHeaderFilter}
+							performanceGoalReviewWorkFlowTypeId={performanceGoalReviewWorkFlowTypeId}
+							isPublished={isPublished}
+						/>
+					</Box>
+					<Box className='goal-team-review-area'>
+						<Box className='team-review-listing-header'>
+							<Box className='team-review-listing-header-left'>
+								<Box className='my-actionable-switch'>
+									<FormControlLabel
+										control={
+											<Switch
+												id='my-actionable'
+												name='myActionable'
+												checked={Boolean(isMyActionable)}
+												onChange={handleIsMyActionableOnly}
+												inputProps={{ 'aria-label': 'controlled' }}
+											/>
+										}
+										label={`${t('myActionableLevel')} (${teamReviewUserListResponse.myActionableCount})`}
+									/>
+								</Box>
 							</Box>
-						</Box>
-						<Box className='team-review-listing-header-right'>
-							<Box className='user-search'>
-								<TextField
-									className='search-text-field'
-									id='user-src-field'
-									placeholder={'Search by user'}
-									fullWidth
-									value={searchValue}
-									onChange={(e) => handleSearchChange(e)}
-									onKeyDown={(e) => searchClicked(e)}
-									InputProps={{
-										startAdornment: (
-											<InputAdornment position='start'>
-												<SearchIcon />
-											</InputAdornment>
-										),
-									}}
-								/>
-								{searchTextArray && (
-									<Box className='user-search-chip'>
-										<List>
-											<ListItem>
-												{searchTextArray.length > 20 ? (
-													<Tooltip title={searchTextArray} arrow>
+							<Box className='team-review-listing-header-right'>
+								<Box className='user-search'>
+									<TextField
+										className='search-text-field'
+										id='user-src-field'
+										placeholder={'Search by user'}
+										fullWidth
+										value={searchValue}
+										onChange={(e) => handleSearchChange(e)}
+										onKeyDown={(e) => searchClicked(e)}
+										InputProps={{
+											startAdornment: (
+												<InputAdornment position='start'>
+													<SearchIcon />
+												</InputAdornment>
+											),
+										}}
+									/>
+									{searchTextArray && (
+										<Box className='user-search-chip'>
+											<List>
+												<ListItem>
+													{searchTextArray.length > 20 ? (
+														<Tooltip title={searchTextArray} arrow>
+															<Chip
+																label={searchTextArray.substring(0, 20) + '...'}
+																onDelete={clearSearch}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														</Tooltip>
+													) : (
 														<Chip
-															label={searchTextArray.substring(0, 20) + '...'}
+															label={searchTextArray}
 															onDelete={clearSearch}
 															deleteIcon={
 																<span>
@@ -228,121 +297,109 @@ export const TeamReview = (props: any) => {
 																</span>
 															}
 														/>
-													</Tooltip>
-												) : (
-													<Chip
-														label={searchTextArray}
-														onDelete={clearSearch}
-														deleteIcon={
-															<span>
-																<CrossIcon />
-															</span>
-														}
-													/>
-												)}
-											</ListItem>
-										</List>
-									</Box>
-								)}
+													)}
+												</ListItem>
+											</List>
+										</Box>
+									)}
+								</Box>
 							</Box>
 						</Box>
-					</Box>
-					<TableContainer className='team-review-table-listing'>
-						<Table>
-							<TableHead>
-								<TableRow>
-									<TableCell align='center' id={`team-review-col-1`} className='user-col1'>
-										<Box className='cell-wrap'>
-											<Typography
-												onClick={(e) => sortList(e, 'firstName')}
-												variant='body2'
-												className={
-													sortingData.column === 'firstName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
-												}
-												id={'name'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-review-col-2`} className='user-col2'>
-										<Box className='cell-wrap'>
-											<Typography
-												variant='body2'
-												onClick={(e) => sortList(e, 'teamName')}
-												className={
-													sortingData.column === 'teamName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
-												}
-												id={'team'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('teamLabel')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-review-col-3`} className='user-col3'>
-										<Box className='cell-wrap'>
-											<Typography
-												variant='body2'
-												onClick={(e) => sortList(e, 'selfReviewStatus')}
-												className={
-													sortingData.column === 'selfReviewStatus'
-														? `sort-title ${sortingData.order}`
-														: 'sort-title asc'
-												}
-												id={'self-review'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('selfReviewLevel')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-review-col-4`} className='user-col4'>
-										<Box className='cell-wrap'>
-											<Typography
-												variant='body2'
-												onClick={(e) => sortList(e, 'statusName')}
-												className={
-													sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
-												}
-												id={'manager-review'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('managerReviewLevel')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-review-col-5`} className='user-col5'>
-										<Box className='cell-wrap'>
-											<Typography
-												variant='body2'
-												onClick={(e) => sortList(e, 'performanceGoalReviewWorkFlowType')}
-												className={
-													sortingData.column === 'performanceGoalReviewWorkFlowType'
-														? `sort-title ${sortingData.order}`
-														: 'sort-title asc'
-												}
-												id={'review-status'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('reviewStatusLabel')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-review-col-6`} className='user-col6'></TableCell>
-								</TableRow>
-							</TableHead>
-							<TableBody>
-								{
-									teamReviewUserList && teamReviewUserList?.length > 0
-										? teamReviewUserList &&
-										  teamReviewUserList.map((users: any, index: any) => (
+						<TableContainer className='team-review-table-listing'>
+							{teamReviewUserList && teamReviewUserList?.length > 0 ? (
+								<Table>
+									<TableHead>
+										<TableRow>
+											<TableCell align='center' id={`team-review-col-1`} className='user-col1'>
+												<Box className='cell-wrap'>
+													<Typography
+														onClick={(e) => sortList(e, 'firstName')}
+														variant='body2'
+														className={
+															sortingData.column === 'firstName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+														}
+														id={'name'}
+													>
+														<span className='sortable-label'>
+															<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
+														</span>
+													</Typography>
+												</Box>
+											</TableCell>
+											<TableCell align='center' id={`team-review-col-2`} className='user-col2'>
+												<Box className='cell-wrap'>
+													<Typography
+														variant='body2'
+														onClick={(e) => sortList(e, 'teamName')}
+														className={
+															sortingData.column === 'teamName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+														}
+														id={'team'}
+													>
+														<span className='sortable-label'>
+															<span className='txt-wrap'>{t('teamLabel')}</span> <SortingIcon />
+														</span>
+													</Typography>
+												</Box>
+											</TableCell>
+											<TableCell align='center' id={`team-review-col-3`} className='user-col3'>
+												<Box className='cell-wrap'>
+													<Typography
+														variant='body2'
+														onClick={(e) => sortList(e, 'selfReviewStatus')}
+														className={
+															sortingData.column === 'selfReviewStatus'
+																? `sort-title ${sortingData.order}`
+																: 'sort-title asc'
+														}
+														id={'self-review'}
+													>
+														<span className='sortable-label'>
+															<span className='txt-wrap'>{t('selfReviewLevel')}</span> <SortingIcon />
+														</span>
+													</Typography>
+												</Box>
+											</TableCell>
+											<TableCell align='center' id={`team-review-col-4`} className='user-col4'>
+												<Box className='cell-wrap'>
+													<Typography
+														variant='body2'
+														onClick={(e) => sortList(e, 'statusName')}
+														className={
+															sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+														}
+														id={'manager-review'}
+													>
+														<span className='sortable-label'>
+															<span className='txt-wrap'>{t('managerReviewLevel')}</span> <SortingIcon />
+														</span>
+													</Typography>
+												</Box>
+											</TableCell>
+											<TableCell align='center' id={`team-review-col-5`} className='user-col5'>
+												<Box className='cell-wrap'>
+													<Typography
+														variant='body2'
+														onClick={(e) => sortList(e, 'performanceGoalReviewWorkFlowType')}
+														className={
+															sortingData.column === 'performanceGoalReviewWorkFlowType'
+																? `sort-title ${sortingData.order}`
+																: 'sort-title asc'
+														}
+														id={'review-status'}
+													>
+														<span className='sortable-label'>
+															<span className='txt-wrap'>{t('reviewStatusLabel')}</span> <SortingIcon />
+														</span>
+													</Typography>
+												</Box>
+											</TableCell>
+											<TableCell align='center' id={`team-review-col-6`} className='user-col6'></TableCell>
+										</TableRow>
+									</TableHead>
+									<TableBody>
+										{teamReviewUserList &&
+											teamReviewUserList.map((users: any, index: any) => (
 												<>
 													<Fragment key={`permission${1}`}>
 														<TableRow className={'team-review-table-row'}>
@@ -376,8 +433,56 @@ export const TeamReview = (props: any) => {
 																		<Typography>{users.teamName}</Typography>
 																	</Tooltip>
 																	{users.employeeTeamDetails.length - 1 > 0 && (
-																		<Box className='other-teams-chip'>
+																		<Box
+																			className='other-teams-chip'
+																			aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
+																			aria-haspopup='true'
+																			onMouseOver={handleOpenTeam}
+																			onMouseLeave={handleCloseTeam}
+																		>
 																			<Typography variant='body2'>{users.employeeTeamDetails.length - 1}</Typography>
+																			<Popper
+																				className='popper-menu-list team-filter-list-menu'
+																				transition
+																				open={openTeamMenu}
+																				anchorEl={anchorElTeam}
+																				placement='bottom-start'
+																			>
+																				<Paper>
+																					<ClickAwayListener onClickAway={handleCloseTeam}>
+																						<MenuList id={`team-review-team-list-${users?.teamId}`}>
+																							{users.employeeTeamDetails.length > 0 &&
+																								users.employeeTeamDetails.map((item: any, index: number) => (
+																									<>
+																										{index > 0 && (
+																											<MenuItem key={item?.teamId} id={`team-name-${item?.teamId}`}>
+																												<ListItemText
+																													primary={
+																														<>
+																															{item?.teamName && item?.teamName.length > 12 ? (
+																																<Tooltip
+																																	arrow
+																																	title={item?.teamName}
+																																	aria-label='Teams'
+																																>
+																																	<Typography variant='h5' className='team-filter-txt'>
+																																		{item?.teamName.substring(0, 25)}...
+																																	</Typography>
+																																</Tooltip>
+																															) : (
+																																<Typography>{item?.teamName}</Typography>
+																															)}
+																														</>
+																													}
+																												/>
+																											</MenuItem>
+																										)}
+																									</>
+																								))}
+																						</MenuList>
+																					</ClickAwayListener>
+																				</Paper>
+																			</Popper>
 																		</Box>
 																	)}
 																</Box>
@@ -387,7 +492,7 @@ export const TeamReview = (props: any) => {
 																	{/* Add cursor pointer clickable-text class when text is clickable */}
 																	<Typography
 																		className={` ${
-																			users.statusName !== '--'
+																			users.selfFinalRatingId > 0
 																		}? 'cursor-pointer clickable-text': 'font-weight-bold'`}
 																	>
 																		{users.selfReviewStatus}
@@ -399,30 +504,62 @@ export const TeamReview = (props: any) => {
 															</TableCell>
 															<TableCell className='user-col4'>
 																<Box className='cell-wrap'>
-																	<Typography
-																		className={`${
-																			users.selfFinalRatingId > 0 && users.isMyActionable
-																				? 'cursor-pointer clickable-text font-weight-bold'
-																				: ''
-																		}`}
-																	>
-																		{users.managerReviewStatus} {users.finalRatingId > 0 && users.finalRating}
-																	</Typography>
+																	{users.managerReviewStatus && (
+																		<OKRButton
+																			className='btn-link-type1'
+																			disabled={users.selfFinalRatingId <= 0}
+																			text={users.managerReviewStatus}
+																		/>
+																	)}
+																	{users.finalRatingId > 0 && (
+																		<Box className='manager-review-status'>
+																			<Typography variant='body2' className='font-weight-normal'>
+																				{users.selfFinalRatingId > 0 && users.selfFinalRating}
+																			</Typography>
+																			<Box
+																				className=''
+																				aria-owns={openRecommendPopup ? 'mouse-over-popover' : undefined}
+																				aria-haspopup='true'
+																			>
+																				<OKRButton
+																					handleClick={handleOpenRecommendPopup}
+																					className='recommended-btn'
+																					icon={<RecommendedIcon />}
+																				/>
+																				<Popper
+																					className='recommend-popper'
+																					transition
+																					open={openRecommendPopup}
+																					anchorEl={anchorElRecommend}
+																					placement='bottom-start'
+																				>
+																					<Paper>
+																						<ClickAwayListener onClickAway={handleCloseRecommendPopup}>
+																							<Typography>Test</Typography>
+																						</ClickAwayListener>
+																					</Paper>
+																				</Popper>
+																			</Box>
+																		</Box>
+																	)}
 																</Box>
 															</TableCell>
 															<TableCell className='user-col5'>
 																<Box className='cell-wrap'>
-																	<Typography variant='body2' className='font-weight-bold'>
-																		{users.performanceGoalReviewWorkFlowType}
-																	</Typography>
-																	{users.statusName !== '--' && (
+																	{users.selfFinalRatingId > 0 && (
+																		<Typography variant='body2' className='font-weight-normal'>
+																			{users.performanceGoalReviewWorkFlowType}
+																		</Typography>
+																	)}
+																	{users.statusName === '--' ? (
+																		<Typography className='font-weight-normal'>{users.selfReviewStatus}</Typography>
+																	) : (
 																		<Box className='team-review-status'>
 																			<Chip className='lagging-chip' label={users.statusName} />
 																		</Box>
 																	)}
 																</Box>
 															</TableCell>
-
 															<TableCell className='user-col6'>
 																<Box className='cell-wrap'>
 																	<Typography>
@@ -448,21 +585,24 @@ export const TeamReview = (props: any) => {
 														</TableRow>
 													</Fragment>
 												</>
-										  ))
-										: t('No Records')
-									// <NoRecord
-									// 	noRecordMessage={searchTextArray ? t('noRecordPip') : t('noGoalCyclesCreatedYet')}
-									// 	subHead={searchTextArray ? t('noRecordPipText') : t('clickPlusIconToAddCycles')}
-									// 	noDataImgWidth={'516'}
-									// 	noImg={NoDataImg}
-									// 	{...props}
-									// />
-								}
-							</TableBody>
-						</Table>
-					</TableContainer>
-				</Box>
-			</>
+											))}
+									</TableBody>
+								</Table>
+							) : (
+								<>
+									<NoRecord
+										noRecordMessage={t('TeamReviewBlankUserListTitle')}
+										subHead={t('TeamReviewBlankUserListSubTitle')}
+										noDataImgWidth={'516'}
+										noImg={NoDataImg}
+										{...props}
+									/>
+								</>
+							)}
+						</TableContainer>
+					</Box>
+				</>
+			)}
 		</>
 	);
 };
