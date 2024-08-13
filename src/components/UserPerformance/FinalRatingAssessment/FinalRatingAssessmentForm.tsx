@@ -145,6 +145,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						...selectedUserAssessment,
 						...response.data.entity.finalRatingScoreRequest[0],
 						finalRating: data.finalRatingScoreRequest[0].ratingName,
+						isPerformanceCycleDone: true,
 					});
 					dispatch(
 						setTeamUserDataCompleted({

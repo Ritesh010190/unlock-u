@@ -179,7 +179,6 @@ export const TeamAssessmentDetail = (props: any) => {
 				getRatingData={getRatingData}
 				selectedUserAssessment={selectedUserAssessment}
 			/>
-
 			{showTeamAssessment === 3 ? (
 				<MultipleThreeSixtyAssessmentDetailsForm
 					{...props}
