@@ -556,6 +556,18 @@ body {
 											}
 										}
 									}
+									&.disabled {
+										.attachment-action {
+											.delete-btn {
+												cursor: default;
+												svg {
+													path {
+														fill: rgba($color-primary2, 0.5);
+													}
+												}
+											}
+										}
+									}
 								}
 							}
 							.deleted-attachments-list {

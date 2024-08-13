@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, FormLabel, Link, List, ListItem, ListItemText, Typography } from '@material-ui/core';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
 import UploadImg from '../../../images/upload-img-new.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
@@ -13,7 +12,7 @@ import {
 } from '../../../action/performanceImprovementPlan';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
-import { DownloadIcon, UploadIcon } from '../../../config/svg/CommonSvgIcon';
+import { DownloadIcon, DeleteIcon } from '../../../config/svg/CommonSvgIcon';
 import { getTime } from '../../../config/utils';
 
 export const UploadDocuments = (props: any) => {
@@ -361,14 +360,14 @@ export const UploadDocuments = (props: any) => {
 													icon={<DownloadIcon />}
 													title={t('download')}
 													handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
-													className='btn'
+													className='btn download-btn'
 													disabled={file?.moduleId === 3 || file?.moduleId === 4}
 												/>
 												<OKRButton
 													icon={<DeleteIcon />}
 													title={t('delete')}
 													handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
-													className='btn'
+													className='btn delete-btn'
 													disabled={file?.moduleId === 3 || file?.moduleId === 4}
 												/>
 											</Box>
