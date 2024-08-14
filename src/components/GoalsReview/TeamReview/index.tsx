@@ -546,18 +546,12 @@ export const TeamReview = (props: any) => {
 															</TableCell>
 															<TableCell className='user-col5'>
 																<Box className='cell-wrap'>
-																	{users.selfFinalRatingId > 0 && (
-																		<Typography variant='body2' className='font-weight-normal'>
-																			{users.performanceGoalReviewWorkFlowType}
-																		</Typography>
-																	)}
-																	{users.statusName === '--' ? (
-																		<Typography className='font-weight-normal'>{users.selfReviewStatus}</Typography>
-																	) : (
-																		<Box className='team-review-status'>
-																			<Chip className='lagging-chip' label={users.statusName} />
-																		</Box>
-																	)}
+																	<Typography variant='body2' className='font-weight-normal'>
+																		{users.performanceGoalReviewWorkFlowType}
+																	</Typography>
+																	<Box className='team-review-status'>
+																		<Chip className='lagging-chip' label={users.statusName} />
+																	</Box>
 																</Box>
 															</TableCell>
 															<TableCell className='user-col6'>
