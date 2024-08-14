@@ -71,26 +71,34 @@ export const TeamReviewStats = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box
-				className={`goals-review-stats-notes ${teamReviewUserListResponse?.isAlert ? 'goal-review-error-notes' : ''}`}
-			>
-				{teamReviewUserListResponse && (
-					<>
-						{teamReviewUserListResponse?.isAlert && <AlertInfoIcon />}
-						<Typography variant='body2' className='font-weight-normal'>
-							{teamReviewUserListResponse?.isAlert ? (
-								<strong>{teamReviewUserListResponse?.daysDifferent + ' days remaining '}</strong>
-							) : (
-								''
-							)}
-							{'Review Period: ' +
-								getMonthDateYear(teamReviewUserListResponse?.startDate) +
-								' - ' +
-								getMonthDateYear(teamReviewUserListResponse?.endDate)}
-						</Typography>
-					</>
-				)}
-			</Box>
+
+			{teamReviewUserListResponse && (
+				<>
+					{!teamReviewUserListResponse?.isAlert ? (
+						<Box className='goals-review-stats-notes goal-review-error-notes'>
+							<AlertInfoIcon />
+							<Typography variant='body2' className='review-days-remaining font-weight-normal'>
+								<strong>{teamReviewUserListResponse?.daysDifferent + ' days remaining.'}</strong>
+							</Typography>
+							<Typography variant='body2' className='font-weight-normal'>
+								{'Review Period: ' +
+									getMonthDateYear(teamReviewUserListResponse?.startDate) +
+									' - ' +
+									getMonthDateYear(teamReviewUserListResponse?.endDate)}
+							</Typography>
+						</Box>
+					) : (
+						<Box className='goals-review-stats-notes'>
+							<Typography variant='body2' className='font-weight-normal'>
+								{'Review Period: ' +
+									getMonthDateYear(teamReviewUserListResponse?.startDate) +
+									' - ' +
+									getMonthDateYear(teamReviewUserListResponse?.endDate)}
+							</Typography>
+						</Box>
+					)}
+				</>
+			)}
 		</>
 	);
 };
