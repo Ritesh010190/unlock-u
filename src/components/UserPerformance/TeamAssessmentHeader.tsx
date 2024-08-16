@@ -147,9 +147,10 @@ export const TeamAssessmentHeader = (props: any) => {
 											? 'enable-box'
 											: ''
 									}`}
-									onClick={() => {
+									onClick={(event: any) => {
 										if (takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0) {
 											setActiveTileData(1);
+											ctrlClick(event);
 										}
 									}}
 									ref={refSelf}
