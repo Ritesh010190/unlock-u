@@ -467,8 +467,8 @@ export const SelfReview: React.FC<any> = (props) => {
 			) : currentGoalReviewCycle === null ? (
 				<Box className='welcome-content goals-review-welcome' id='performance-goals-welcome'>
 					<Box textAlign='center' className='pad-container'>
-						<Typography variant='h2'>{t('GoalsReviewYetToBeginTitle')}</Typography>
-						<Typography>{t('GoalsReviewYetToBeginSubTitle')}</Typography>
+						<Typography variant='h2'>{t('goalsReviewYetToBeginTitle')}</Typography>
+						<Typography>{t('goalsReviewYetToBeginSubTitle')}</Typography>
 						<AnimatedIcon
 							className=''
 							width='388'

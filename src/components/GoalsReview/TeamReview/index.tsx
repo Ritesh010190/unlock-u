@@ -36,6 +36,7 @@ import {
 	DownloadIcon,
 	Perform360Icon,
 	RecommendedIcon,
+	ReportsTooltipIcon,
 	SearchIcon,
 	SortingIcon,
 	TickIcon,
@@ -44,7 +45,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ConversationIcon } from '../../../config/svg/CommonSvg';
 import { getOkrMasterData } from '../../../action/myGoal';
-import { getTeamReviewUserList } from '../../../action/adminSettings';
+import { getTeamReviewUserList, getGoalAlertConversation } from '../../../action/adminSettings';
 import { Enums } from '../../../config/enums';
 import { TeamReviewStats } from './TeamReviewStats';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -52,6 +53,8 @@ import YetToBeginImage from '../../../images/assessment-yet-to-begin.svg';
 import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 import NoDataImg from '../../../images/my-goal-bg.svg';
 import LinearLoader from '../../Common/Loader';
+import { ReviewConversationsSettings } from '../ReviewConversationsSettings';
+import { HeaderTooltip } from '../../Reports/HeaderTooltip';
 
 export const TeamReview = (props: any) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -77,6 +80,10 @@ export const TeamReview = (props: any) => {
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
 	const [anchorElRecommend, setAnchorElRecommend] = useState<HTMLElement | null>(null);
+	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
+	const [currentTab, setCurrentTab] = useState<string>('');
+	const [openReviewApproval, setOpenReviewApproval] = useState<boolean>(false);
+	const [anchorElReviewApproval, setAnchorElReviewApproval] = useState<HTMLElement | null>(null);
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
@@ -191,6 +198,33 @@ export const TeamReview = (props: any) => {
 		setAnchorElRecommend(null);
 		setOpenRecommendPopup(false);
 	};
+
+	const handleSettingsDrawerOpen = (event: any, usersDetails: any, tabToOpen?: string) => {
+		setCategorySettingsOpen({ open: true, data: usersDetails });
+		if (tabToOpen) {
+			setCurrentTab(tabToOpen);
+		}
+	};
+
+	const handleSettingsDrawerClose = (event: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setCategorySettingsOpen({ open: false, data: '' });
+		if (currentTab === 'conversation') {
+			//getUserPerformanceGoalsList();
+			dispatch(getGoalAlertConversation());
+		}
+	};
+
+	const handleReviewApprovalOpen = (event: any) => {
+		setAnchorElReviewApproval(event.currentTarget);
+		setOpenReviewApproval(true);
+	};
+	const handleReviewApprovalClose = () => {
+		setOpenReviewApproval(false);
+		setAnchorElReviewApproval(null);
+	};
+
 	return (
 		<>
 			{loader && <LinearLoader />}
@@ -198,8 +232,8 @@ export const TeamReview = (props: any) => {
 			{currentGoalReviewCycle === null ? (
 				<Box className='welcome-content goals-review-welcome' id='performance-goals-welcome'>
 					<Box textAlign='center' className='pad-container'>
-						<Typography variant='h2'>{t('GoalsReviewYetToBeginTitle')}</Typography>
-						<Typography>{t('GoalsReviewYetToBeginSubTitle')}</Typography>
+						<Typography variant='h2'>{t('goalsReviewYetToBeginTitle')}</Typography>
+						<Typography>{t('goalsReviewYetToBeginSubTitle')}</Typography>
 						<AnimatedIcon
 							className=''
 							width='388'
@@ -212,8 +246,8 @@ export const TeamReview = (props: any) => {
 			) : teamReviewUserListResponse && !teamReviewUserListResponse.isUsersAssigned ? (
 				<Box className='welcome-content goals-review-welcome' id='performance-goals-welcome'>
 					<Box textAlign='center' className='pad-container'>
-						<Typography variant='h2'>{t('TeamReviewNoDRAssignedForThisCycleTitle')}</Typography>
-						<Typography>{t('TeamReviewNoDRAssignedForThisCycleSubTitle')}</Typography>
+						<Typography variant='h2'>{t('teamReviewNoDRAssignedForThisCycleTitle')}</Typography>
+						<Typography>{t('teamReviewNoDRAssignedForThisCycleSubTitle')}</Typography>
 						<AnimatedIcon
 							className=''
 							width='388'
@@ -392,6 +426,53 @@ export const TeamReview = (props: any) => {
 															<span className='txt-wrap'>{t('reviewStatusLabel')}</span> <SortingIcon />
 														</span>
 													</Typography>
+													<OKRButton
+														className='info-icon-btn'
+														id={'my-team-prg-tooltip'}
+														icon={<ReportsTooltipIcon />}
+														handleClick={handleReviewApprovalOpen}
+													/>
+													<Popper
+														className={`review-status-info-tooltip`}
+														open={openReviewApproval}
+														anchorEl={anchorElReviewApproval}
+														transition
+														placement={'bottom-start'}
+													>
+														<ClickAwayListener onClickAway={handleReviewApprovalClose}>
+															<Box className='textarea-expand'>
+																<Typography variant='body2'>{t('reviewApprovalsSequence')}</Typography>
+																<Box className='review-approval-sequence-list '>
+																	{reviewWorkFlowApprovalList &&
+																		reviewWorkFlowApprovalList.length &&
+																		reviewWorkFlowApprovalList.map((item: any, index: any) => (
+																			<Box className='review-approval-sequence'>
+																				<Typography className='review-approval-sequence-index'>
+																					{item.workFlowName}
+																				</Typography>
+																			</Box>
+																		))}
+																</Box>
+																<Box className='review-approval-sequence-content'>
+																	<Typography variant='body2' className='font-weight-normal'>
+																	{t('reviewApprovalsSequenceLineOne')}
+																	</Typography>
+																	<Typography variant='body2' className='font-weight-normal'>
+																	{t('reviewApprovalsSequenceLineTwo')}
+																	</Typography>
+																</Box>
+															</Box>
+														</ClickAwayListener>
+													</Popper>
+													{/* <HeaderTooltip
+														infoTooltipClass='review-status-info-tooltip'
+														tooltipText={
+															<Box className='review-approvals-seq'>
+																<Typography variant='body2'>Review Approvals Sequence</Typography>
+															</Box>
+														}
+														btnId={'my-team-prg-tooltip'}
+													/> */}
 												</Box>
 											</TableCell>
 											<TableCell align='center' id={`team-review-col-6`} className='user-col6'></TableCell>
@@ -489,11 +570,10 @@ export const TeamReview = (props: any) => {
 															</TableCell>
 															<TableCell className='user-col3'>
 																<Box className='cell-wrap'>
-																	{/* Add cursor pointer clickable-text class when text is clickable */}
 																	<Typography
-																		className={` ${
-																			users.selfFinalRatingId > 0
-																		}? 'cursor-pointer clickable-text': 'font-weight-bold'`}
+																		className={`font-weight-bold ${
+																			users.selfFinalRatingId > 0 ? 'cursor-pointer clickable-text' : ''
+																		}`}
 																	>
 																		{users.selfReviewStatus}
 																	</Typography>
@@ -565,13 +645,15 @@ export const TeamReview = (props: any) => {
 																					variant='dot'
 																					className='dot-bubble'
 																					overlap='circular'
-																					//invisible={!item.isConversationRedDotAlert ? true : false}
+																					invisible={!users.isConversationRedDotAlert ? true : false}
 																				>
 																					<ConversationIcon />
 																				</Badge>
 																			}
-																			title={t('conversationLabel')}
-																			//handleClick={(event: any) => handleSettingsDrawerOpen(event, item, 'conversation')}
+																			title={t('reviewConversation')}
+																			handleClick={(event: any) =>
+																				handleSettingsDrawerOpen(event, users, 'conversation')
+																			}
 																		/>
 																	</Typography>
 																</Box>
@@ -585,8 +667,8 @@ export const TeamReview = (props: any) => {
 							) : (
 								<>
 									<NoRecord
-										noRecordMessage={t('TeamReviewBlankUserListTitle')}
-										subHead={t('TeamReviewBlankUserListSubTitle')}
+										noRecordMessage={t('teamReviewBlankUserListTitle')}
+										subHead={t('teamReviewBlankUserListSubTitle')}
 										noDataImgWidth={'516'}
 										noImg={NoDataImg}
 										{...props}
@@ -596,6 +678,16 @@ export const TeamReview = (props: any) => {
 						</TableContainer>
 					</Box>
 				</>
+			)}
+			{categorySettingsOpen.open && (
+				<ReviewConversationsSettings
+					{...props}
+					t={t}
+					categorySettingsOpen={categorySettingsOpen}
+					handleSettingsDrawerClose={handleSettingsDrawerClose}
+					selectTab={currentTab}
+					teamReviewUserListResponse={teamReviewUserListResponse}
+				/>
 			)}
 		</>
 	);
