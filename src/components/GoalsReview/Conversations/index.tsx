@@ -16,7 +16,7 @@ import {
 import { OKRButton } from '../../Common/OKRButton';
 import { CommentIcon, KebabIcon, LikeFilledIcon, LikeIcon } from '../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
-import { DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon, InformationIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';
@@ -64,6 +64,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		userTagged,
 		setUserTaggged,
 		performanceGoalsList,
+		isTeamReviewConversation = false,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -222,8 +223,11 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 
 	const getConversation = (page = 1) => {
-		let data = `moduleId=7&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
-		dispatch(getGoalDataApi(data));
+		if (isTeamReviewConversation) {
+		} else {
+			let data = `moduleId=7&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
+			dispatch(getGoalDataApi(data));
+		}
 	};
 
 	const canEditOrModify = () => {
@@ -500,6 +504,12 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 	return (
 		<>
+			<Box className='information-message'>
+				<Typography variant='h6' className='no-sentence-case'>
+					<ReportsTooltipIcon />
+					<span dangerouslySetInnerHTML={{ __html: t('reviewConversationRedNote') }}></span>
+				</Typography>
+			</Box>
 			<Box className='cfr-tab-inner-head'>
 				<AddText
 					{...props}
@@ -896,8 +906,10 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 						) : (
 							<CfrNoRecord
 								{...props}
-								noRecordHead={t('noConversationHead')}
-								noRecordMsg={t('noConversationGoalSubtitle')}
+								noRecordHead={isTeamReviewConversation ? t('noConversationHeadForReview') : t('noConversationHead')}
+								noRecordMsg={
+									isTeamReviewConversation ? t('noConversationHeadForReviewMsg') : t('noConversationGoalSubtitle')
+								}
 								noRecordImg={ConversationImg}
 							/>
 						)}
