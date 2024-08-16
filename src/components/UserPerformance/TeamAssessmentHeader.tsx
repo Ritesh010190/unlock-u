@@ -102,6 +102,13 @@ export const TeamAssessmentHeader = (props: any) => {
 	const handleRatingDropdown = () => {
 		setOpenFinalRating((prev: Boolean) => !prev);
 	};
+	const ctrlClick = (event: any) => {
+		if (event.ctrlKey) {
+			window.open(window.location.href, '_blank');
+		} else {
+			//console.log('Ctrl key not pressed, default behavior');
+		}
+	};
 	const handleRatingClickAway = () => {
 		setOpenFinalRating(false);
 	};
@@ -198,8 +205,9 @@ export const TeamAssessmentHeader = (props: any) => {
 							)}
 							<div
 								className={`assessment-box enable-box ${activeTile === 2 && 'active'}`}
-								onClick={() => {
+								onClick={(event: any) => {
 									setActiveTileData(2);
+									ctrlClick(event);
 								}}
 								ref={refManager}
 							>
