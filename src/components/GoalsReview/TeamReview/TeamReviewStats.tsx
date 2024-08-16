@@ -74,7 +74,7 @@ export const TeamReviewStats = (props: any) => {
 
 			{teamReviewUserListResponse && (
 				<>
-					{!teamReviewUserListResponse?.isAlert ? (
+					{teamReviewUserListResponse?.isAlert ? (
 						<Box className='goals-review-stats-notes goal-review-error-notes'>
 							<AlertInfoIcon />
 							<Typography variant='body2' className='review-days-remaining font-weight-normal'>
