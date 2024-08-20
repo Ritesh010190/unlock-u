@@ -480,9 +480,11 @@ export const TeamAssessmentDetailForm = (props: any) => {
 				<UserAssessmentForm
 					callingFrom={'MyTeamsAssessment'}
 					isViewMode={
-						(selectedTile !== undefined && selectedTile !== 2) || managerRatingDateExceeded
+						(selectedTile !== undefined && selectedTile !== 2) ||
+						managerRatingDateExceeded ||
+						selectedUserAssessment?.isPerformanceCycleDone
 							? true
-							: fullAssessmentFormDetails?.status === Enums.TWO && selectedUserAssessment?.isPerformanceCycleDone
+							: fullAssessmentFormDetails?.status === Enums.TWO
 					}
 					selectedUserAssessment={selectedUserAssessment}
 					performanceCycle={performanceCycle}
