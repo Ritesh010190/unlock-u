@@ -103,7 +103,9 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		setListPending(true);
 		setListData([]);
 		getConversation();
-		getUserPerformanceGoalsList();
+		if (!isTeamReviewConversation) {
+			getUserPerformanceGoalsList();
+		}
 	}, []);
 
 	React.useEffect(() => {
@@ -223,11 +225,13 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 
 	const getConversation = (page = 1) => {
+		let data = '';
 		if (isTeamReviewConversation) {
+			data = `moduleId=9&moduleDetailsId=${kr.performanceGoalReviewCycleEmployeeId}&pageSize=10&pageIndex=${page}&conversationLinkId=${kr.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${kr.performanceGoalReviewCycleEmployeeId}`;
 		} else {
-			let data = `moduleId=7&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
-			dispatch(getGoalDataApi(data));
+			data = `moduleId=7&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
 		}
+		dispatch(getGoalDataApi(data));
 	};
 
 	const canEditOrModify = () => {
@@ -257,16 +261,21 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	const createConversation = (content = '', editedImageList = []) => {
 		let payLoad: any = {
 			commentDetailsId: 0,
-			ConversationLinkId: performanceGoalsList.performanceGoalReviewCycleEmployeeId,
+			ConversationLinkId: isTeamReviewConversation
+				? kr.performanceGoalReviewCycleEmployeeId
+				: performanceGoalsList.performanceGoalReviewCycleEmployeeId,
 			comments: conversationContent,
-			moduleDetailsId: kr.performanceGoalLinkedFormCategoryId,
-			moduleId: 7,
+			moduleDetailsId: isTeamReviewConversation
+				? kr.performanceGoalReviewCycleEmployeeId
+				: kr.performanceGoalLinkedFormCategoryId,
+			moduleId: isTeamReviewConversation ? 9 : 7,
 			employeeId: props.drUserData.employeeId || loggedInUserDetail.employeeId,
-			status: performanceGoalsList.status,
-			performanceGoalCycleId:
-				currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId
-					? currentGoalReviewCycle?.performanceGoalReviewCycleId
-					: 0,
+			status: isTeamReviewConversation ? 2 : performanceGoalsList.status,
+			performanceGoalCycleId: isTeamReviewConversation
+				? kr.teamReviewUserListResponse.performanceGoalReviewCycleId
+				: currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId
+				? currentGoalReviewCycle?.performanceGoalReviewCycleId
+				: 0,
 			documentRequest: [],
 			type,
 		};
@@ -384,14 +393,15 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		setLikeAnimation(conversation.commentDetailsId);
 		let payload = {
 			moduleDetailsId: conversation.commentDetailsId,
-			moduleId: 8,
+			moduleId: isTeamReviewConversation ? 10 : 8,
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: isLike,
-			status: performanceGoalsList.status,
-			performanceGoalCycleId:
-				performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
-					? performanceGoalCycle.performanceGoalCycleId
-					: 0,
+			status: isTeamReviewConversation ? 2 : performanceGoalsList.status,
+			performanceGoalCycleId: isTeamReviewConversation
+				? kr.teamReviewUserListResponse.performanceGoalReviewCycleId
+				: performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
+				? performanceGoalCycle.performanceGoalCycleId
+				: 0,
 		};
 		let response: any = await dispatch(saveLikeGoalData(payload));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
@@ -504,12 +514,14 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Box className='information-message'>
-				<Typography variant='h6' className='no-sentence-case'>
-					<ReportsTooltipIcon />
-					<span dangerouslySetInnerHTML={{ __html: t('reviewConversationRedNote') }}></span>
-				</Typography>
-			</Box>
+			{isTeamReviewConversation && (
+				<Box className='information-message'>
+					<Typography variant='h6' className='no-sentence-case'>
+						<ReportsTooltipIcon />
+						<span dangerouslySetInnerHTML={{ __html: t('reviewConversationRedNote') }}></span>
+					</Typography>
+				</Box>
+			)}
 			<Box className='cfr-tab-inner-head'>
 				<AddText
 					{...props}
@@ -615,18 +627,19 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																<></>
 															)}
 														</Box>
-														{loggedInUserDetail.employeeId === item.employeeId && item.moduleId === 7 && (
-															<OKRButton
-																title={t('moreOptions')}
-																className={`menu-btn ${
-																	open && clickedData.commentDetailsId === item.commentDetailsId ? 'active' : ''
-																}`}
-																handleClick={(e: any) => {
-																	handleClick(e, item);
-																}}
-																icon={<KebabIcon />}
-															/>
-														)}
+														{loggedInUserDetail.employeeId === item.employeeId &&
+															(item.moduleId === 7 || item.moduleId === 9) && (
+																<OKRButton
+																	title={t('moreOptions')}
+																	className={`menu-btn ${
+																		open && clickedData.commentDetailsId === item.commentDetailsId ? 'active' : ''
+																	}`}
+																	handleClick={(e: any) => {
+																		handleClick(e, item);
+																	}}
+																	icon={<KebabIcon />}
+																/>
+															)}
 													</Box>
 													<Box className='cfr-reply-action'>
 														<Box className='cfr-reply-btm-left'>
@@ -684,7 +697,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																			likeConversationClicked(item, false);
 																		}}
 																		tooltipClassName={'tooltip-html'}
-																		disabled={item.moduleId !== 7}
+																		disabled={item.moduleId !== 7 && item.moduleId !== 9}
 																	/>
 																</Box>
 															)}
@@ -693,7 +706,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																icon={<CommentIcon />}
 																text={t('reply')}
 																handleClick={() => {
-																	if (item.moduleId === 7) {
+																	if (item.moduleId === 7 || item.moduleId === 9) {
 																		setShowReplyBox(true);
 																	}
 																	setConversationReplyId(item.commentDetailsId);
@@ -882,6 +895,8 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 													setHideBox={setHideBox}
 													hideBox={hideBox}
 													performanceGoalsList={performanceGoalsList}
+													isTeamReviewConversation={isTeamReviewConversation}
+													kr={kr}
 												/>
 											) : (
 												<></>

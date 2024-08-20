@@ -44,6 +44,8 @@ export const ReplyList = (props: any) => {
 		setModalProps,
 		setHideBox,
 		hideBox,
+		isTeamReviewConversation,
+		kr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -196,7 +198,7 @@ export const ReplyList = (props: any) => {
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: like,
 			moduleDetailsId: conversation.commentDetailsId,
-			moduleId: 9,
+			moduleId: isTeamReviewConversation ? 10 : 9,
 		};
 		let response: any = await dispatch(saveLikeGoalData(payload));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
@@ -329,6 +331,8 @@ export const ReplyList = (props: any) => {
 																setShowReplyBox={setShowReplyBox}
 																setIsTaskEdited={setIsTaskEdited}
 																performanceGoalsList={props.performanceGoalsList}
+																kr={kr}
+																isTeamReviewConversation={isTeamReviewConversation}
 															/>{' '}
 														</>
 													) : (

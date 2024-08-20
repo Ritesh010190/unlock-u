@@ -82,7 +82,7 @@ export const ReviewSettingsDrawer: React.FC<any> = (props) => {
 			{loader && <LinearLoader />}
 			<Box className={`drawer-tabs-panel`}>
 				<ReviewSettingsTabPanel value={tabSelected} index={0}>
-					<ReviewConversations {...props} tabSelected={tabSelected} />
+					<ReviewConversations {...props} tabSelected={tabSelected} kr={kr} />
 				</ReviewSettingsTabPanel>
 				<ReviewSettingsTabPanel value={tabSelected} index={1}>
 					{/* final rating */}
