@@ -26,6 +26,8 @@ export const CreateReply = (props: any) => {
 		setShowReplyBox,
 		commentDetailsId,
 		commentData,
+		kr,
+		isTeamReviewConversation,
 	} = props;
 	const { t } = useTranslation();
 	const [postText, setPostText] = React.useState<any>('');
@@ -68,14 +70,15 @@ export const CreateReply = (props: any) => {
 			let data: any = {
 				commentDetailsId: 0,
 				comments: postText,
-				moduleDetailsId:commentDetailsId,// commentData.performanceGoalLinkedFormCategoryId,
-				moduleId: 8,
+				moduleDetailsId: commentDetailsId, // commentData.performanceGoalLinkedFormCategoryId,
+				moduleId: isTeamReviewConversation ? 10 : 8,
 				employeeId: props.drUserData.employeeId || loggedInUserDetail.employeeId,
-				status: props.performanceGoalsList.status,
-				performanceGoalCycleId:
-					performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
-						? performanceGoalCycle.performanceGoalCycleId
-						: 0,
+				status: isTeamReviewConversation ? 2 : props.performanceGoalsList.status,
+				performanceGoalCycleId: isTeamReviewConversation
+					? kr.teamReviewUserListResponse.performanceGoalReviewCycleId
+					: performanceGoalCycle && performanceGoalCycle.performanceGoalCycleId
+					? performanceGoalCycle.performanceGoalCycleId
+					: 0,
 				documentRequest: [],
 				type: 4,
 			};
@@ -115,7 +118,12 @@ export const CreateReply = (props: any) => {
 				dispatch(showLoader(false));
 				setEditedConversation({});
 				setShowReplyBox(false);
-				props.getReplies(1, 9999, props.replyData?.commentDetailsId ? false : true, props.replyData?.commentDetailsId ? false : true);
+				props.getReplies(
+					1,
+					9999,
+					props.replyData?.commentDetailsId ? false : true,
+					props.replyData?.commentDetailsId ? false : true
+				);
 				setPostText('');
 				/* enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',
