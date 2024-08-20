@@ -20,7 +20,7 @@ import { DeleteIcon, EditIcon, InformationIcon, ReportsTooltipIcon } from '../..
 import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';
-import { Enums } from '../../../config/enums';
+import { EnumCommentModuleId, EnumLikeModule, Enums } from '../../../config/enums';
 import {
 	getCurrentUserDetails,
 	getRandomBackgroundColor,
@@ -227,9 +227,9 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	const getConversation = (page = 1) => {
 		let data = '';
 		if (isTeamReviewConversation) {
-			data = `moduleId=9&moduleDetailsId=${kr.performanceGoalReviewCycleEmployeeId}&pageSize=10&pageIndex=${page}&conversationLinkId=${kr.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${kr.performanceGoalReviewCycleEmployeeId}`;
+			data = `moduleId=${EnumCommentModuleId.PerformanceTeamReviewComments}&moduleDetailsId=${kr.performanceGoalReviewCycleEmployeeId}&pageSize=10&pageIndex=${page}&conversationLinkId=${kr.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${kr.performanceGoalReviewCycleEmployeeId}`;
 		} else {
-			data = `moduleId=7&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
+			data = `moduleId=${EnumCommentModuleId.PerformanceTeamReviewComments}&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
 		}
 		dispatch(getGoalDataApi(data));
 	};
@@ -268,7 +268,9 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 			moduleDetailsId: isTeamReviewConversation
 				? kr.performanceGoalReviewCycleEmployeeId
 				: kr.performanceGoalLinkedFormCategoryId,
-			moduleId: isTeamReviewConversation ? 9 : 7,
+			moduleId: isTeamReviewConversation
+				? EnumCommentModuleId.PerformanceTeamReviewComments
+				: EnumCommentModuleId.PerformanceGoalReviewComments,
 			employeeId: props.drUserData.employeeId || loggedInUserDetail.employeeId,
 			status: isTeamReviewConversation ? 2 : performanceGoalsList.status,
 			performanceGoalCycleId: isTeamReviewConversation
@@ -393,7 +395,9 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		setLikeAnimation(conversation.commentDetailsId);
 		let payload = {
 			moduleDetailsId: conversation.commentDetailsId,
-			moduleId: isTeamReviewConversation ? 10 : 8,
+			moduleId: isTeamReviewConversation
+				? EnumLikeModule.CommentsTeamReviewLike
+				: EnumLikeModule.CommentsReviewGoalLike,
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: isLike,
 			status: isTeamReviewConversation ? 2 : performanceGoalsList.status,
@@ -628,7 +632,8 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 															)}
 														</Box>
 														{loggedInUserDetail.employeeId === item.employeeId &&
-															(item.moduleId === 7 || item.moduleId === 9) && (
+															(item.moduleId === EnumCommentModuleId.PerformanceGoalReviewComments ||
+																item.moduleId === EnumCommentModuleId.PerformanceTeamReviewComments) && (
 																<OKRButton
 																	title={t('moreOptions')}
 																	className={`menu-btn ${
@@ -697,7 +702,10 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																			likeConversationClicked(item, false);
 																		}}
 																		tooltipClassName={'tooltip-html'}
-																		disabled={item.moduleId !== 7 && item.moduleId !== 9}
+																		disabled={
+																			item.moduleId !== EnumCommentModuleId.PerformanceGoalReviewComments &&
+																			item.moduleId !== EnumCommentModuleId.PerformanceTeamReviewComments
+																		}
 																	/>
 																</Box>
 															)}
@@ -706,7 +714,10 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 																icon={<CommentIcon />}
 																text={t('reply')}
 																handleClick={() => {
-																	if (item.moduleId === 7 || item.moduleId === 9) {
+																	if (
+																		item.moduleId === EnumCommentModuleId.PerformanceGoalReviewComments ||
+																		item.moduleId === EnumCommentModuleId.PerformanceTeamReviewComments
+																	) {
 																		setShowReplyBox(true);
 																	}
 																	setConversationReplyId(item.commentDetailsId);
