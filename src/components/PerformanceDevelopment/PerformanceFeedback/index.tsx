@@ -739,6 +739,7 @@ export const PerformanceFeedback = (props: any) => {
 						feedbackFormEditDetails={openCreateFeedbackForm?.feedbackFormEditDetails || null}
 						setOpenFeedbackDrawer={setOpenCreateFeedbackForm}
 						showMsg={showMsg}
+						employeeFeedbackPermission={employeeFeedbackPermission}
 					/>
 				) : (
 					<></>
