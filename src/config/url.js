@@ -103,3 +103,9 @@ export const versionDetails = `${UserManagement}/Master`;
 export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefaultOKRTemplate.xlsx`;
 /**Bilk CSV Template url */
 export const BulkCsvGoalFormUrl = `${BaseBlobUrl}/common/BulkGoalFormUpload.csv`;
+
+/**Synergita Feedback Backup Report Url*/
+export const SynergitaFeedbackBackupReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Feedback_Report_Export.xlsx`;
+
+/**Synergita PIP Backup Report Url*/
+export const SynergitaPIPBackupReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/PIP_Report_Export.xlsx`;

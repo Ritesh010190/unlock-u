@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-expressions */
 import React, { useRef, useState, useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
-import { Box, MenuItem, Typography, MenuList, Tooltip, FormLabel, FormControl, Select } from '@material-ui/core';
+import { Box, MenuItem, Typography, MenuList, Tooltip, FormLabel, FormControl, Select, Link } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { getQuarterStartEnd, formatDate, getDownloadableReportStartDate } from '../../../config/utils';
 import {
@@ -45,11 +45,12 @@ import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
 import { CycleDropdownDownloadReport } from '../../Common/CycleDropdownDownloadReport';
-import { downloadReportsDropdownText } from '../../../config/constant';
+import { downloadReportsDropdownText, CompunnelDomainName } from '../../../config/constant';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
 import { getEmployeePermission } from '../../../action/roles';
 import { checkPermission } from '../../../config/rolePermission';
+import { SynergitaFeedbackBackupReportUrl, SynergitaPIPBackupReportUrl } from '../../../config/url';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -155,6 +156,8 @@ export default function DownloadReports(props) {
 		performanceCycleId: 0,
 		name: '',
 	});
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+
 	useEffect(() => {
 		getGoalCycleRecordList();
 		getGoalSettingReversalCycleList();
@@ -848,6 +851,45 @@ export default function DownloadReports(props) {
 			name: name,
 		});
 	};
+
+	const handleSynergitaFeedbackBackupReportDownloadClick = async () => {
+		const fileUrl = SynergitaFeedbackBackupReportUrl;
+		const fileName = 'Feedback_Report_Export.xlsx';
+
+		fetch(fileUrl)
+			.then((response) => response.blob())
+			.then((blob) => {
+				const url = window.URL.createObjectURL(blob);
+				const link = document.createElement('a');
+				link.href = url;
+				link.setAttribute('download', fileName); // Specify the file name
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+				window.URL.revokeObjectURL(url); // Clean up the URL object
+			})
+			.catch((error) => console.error('Download error:', error));
+	};
+
+	const handleSynergitaPIPBackupReportDownloadClick = async () => {
+		const fileUrl = SynergitaPIPBackupReportUrl;
+		const fileName = 'PIP_Report_Export.xlsx';
+
+		fetch(fileUrl)
+			.then((response) => response.blob())
+			.then((blob) => {
+				const url = window.URL.createObjectURL(blob);
+				const link = document.createElement('a');
+				link.href = url;
+				link.setAttribute('download', fileName); // Specify the file name
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+				window.URL.revokeObjectURL(url); // Clean up the URL object
+			})
+			.catch((error) => console.error('Download error:', error));
+	};
+
 	return (
 		<Fragment>
 			{/* {roleId !== 1 && !directReports ? (
@@ -1525,6 +1567,49 @@ export default function DownloadReports(props) {
 									)}
 								</Box>
 							</MenuItem>
+						) : (
+							<></>
+						)}
+
+						{tenantData && tenantData.domainName === CompunnelDomainName ? (
+							<>
+								<MenuItem className='reports-download'>
+									<Box className='col col-1'>
+										<Typography variant='body1'>{t('synergitaFeedbackBackupReport')}</Typography>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('synergitaFeedbackBackupReport')}
+										</Typography>
+									</Box>
+									<Box className='col col-2'></Box>
+									<Box className='col col-3'>
+										<OKRButton
+											text={'Download'}
+											className='btn-primary'
+											handleClick={() => {
+												handleSynergitaFeedbackBackupReportDownloadClick();
+											}}
+										/>
+									</Box>
+								</MenuItem>
+								<MenuItem className='reports-download'>
+									<Box className='col col-1'>
+										<Typography variant='body1'>{t('synergitaPIPBackupReport')}</Typography>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('synergitaPIPBackupReport')}
+										</Typography>
+									</Box>
+									<Box className='col col-2'></Box>
+									<Box className='col col-3'>
+										<OKRButton
+											text={'Download'}
+											className='btn-primary'
+											handleClick={() => {
+												handleSynergitaPIPBackupReportDownloadClick();
+											}}
+										/>
+									</Box>
+								</MenuItem>
+							</>
 						) : (
 							<></>
 						)}
