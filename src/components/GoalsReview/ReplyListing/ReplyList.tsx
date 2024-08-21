@@ -21,7 +21,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import LikeImg from '../../../images/Like.svg';
 import { ReadMore } from '../ReadMore';
 import { KebabIcon } from '../../../config/svg/CommonSvg';
-import { Enums } from '../../../config/enums';
+import { EnumCommentModuleId, EnumLikeModule, Enums } from '../../../config/enums';
 import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 import { getGoalDataApi, getRepliesData, saveLikeGoalData } from '../../../action/perform';
 
@@ -45,6 +45,8 @@ export const ReplyList = (props: any) => {
 		setHideBox,
 		hideBox,
 		isViewOnly,
+		isTeamReviewConversation,
+		kr,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -97,7 +99,11 @@ export const ReplyList = (props: any) => {
 	const getReplies = async (pageIndex = 1, pageSize = 5, scrollToEnd = false, isCounterAdd = true) => {
 		setEditEditId(0);
 		setApiLoading(true);
-		let data = `moduleId=8&moduleDetailsId=${commentDetailsId}&pageSize=10&pageIndex=1`;
+		let data = `moduleId=${
+			isTeamReviewConversation
+				? EnumCommentModuleId.PerformanceTeamReviewReplyComments
+				: EnumCommentModuleId.PerformanceGoalReviewReplyComments
+		}&moduleDetailsId=${commentDetailsId}&pageSize=10&pageIndex=1`;
 		const response: any = await dispatch(getRepliesData(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setPagingInfo(response.data.pagingInfo ? response.data.pagingInfo : pagingInfo);
@@ -197,7 +203,9 @@ export const ReplyList = (props: any) => {
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: like,
 			moduleDetailsId: conversation.commentDetailsId,
-			moduleId: 9,
+			moduleId: isTeamReviewConversation
+				? EnumLikeModule.CommentReplyTeamReviewLike
+				: EnumLikeModule.CommentReplyReviewGoalLike,
 		};
 		let response: any = await dispatch(saveLikeGoalData(payload));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
@@ -330,6 +338,8 @@ export const ReplyList = (props: any) => {
 																setShowReplyBox={setShowReplyBox}
 																setIsTaskEdited={setIsTaskEdited}
 																performanceGoalsList={props.performanceGoalsList}
+																kr={kr}
+																isTeamReviewConversation={isTeamReviewConversation}
 															/>{' '}
 														</>
 													) : (
@@ -337,18 +347,20 @@ export const ReplyList = (props: any) => {
 													)}
 												</Box>
 											</Box>
-											{loggedInUserDetail.employeeId === item.employeeId && item.moduleId === 7 && (
-												<OKRButton
-													title={t('moreOptions')}
-													className={`menu-btn ${
-														open && clickedData.commentDetailsId === item.commentDetailsId ? 'active' : ''
-													}`}
-													handleClick={(e: any) => {
-														handleClick(e, item);
-													}}
-													icon={<KebabIcon />}
-												/>
-											)}
+											{loggedInUserDetail.employeeId === item.employeeId &&
+												(item.moduleId === EnumCommentModuleId.PerformanceGoalReviewComments ||
+													item.moduleId === EnumCommentModuleId.PerformanceTeamReviewReplyComments) && (
+													<OKRButton
+														title={t('moreOptions')}
+														className={`menu-btn ${
+															open && clickedData.commentDetailsId === item.commentDetailsId ? 'active' : ''
+														}`}
+														handleClick={(e: any) => {
+															handleClick(e, item);
+														}}
+														icon={<KebabIcon />}
+													/>
+												)}
 										</Box>
 										<Box className='cfr-reply-action'>
 											<Box className='cfr-reply-btm-left'>
@@ -382,7 +394,10 @@ export const ReplyList = (props: any) => {
 																likeReplyList(item, false);
 																setLikeAnimation(0);
 															}}
-															disabled={item.moduleId !== 7}
+															disabled={
+																item.moduleId !== EnumCommentModuleId.PerformanceGoalReviewComments &&
+																item.moduleId !== EnumCommentModuleId.PerformanceTeamReviewReplyComments
+															}
 														/>
 													</Box>
 												)}
@@ -391,7 +406,10 @@ export const ReplyList = (props: any) => {
 													className='reply-btn'
 													text={t('reply')}
 													handleClick={() => {
-														if (item.moduleId === 7) {
+														if (
+															item.moduleId === EnumCommentModuleId.PerformanceGoalReviewComments ||
+															item.moduleId === EnumCommentModuleId.PerformanceTeamReviewReplyComments
+														) {
 															setShowReplyBox(true);
 														}
 														setPrefilledUser(item);
