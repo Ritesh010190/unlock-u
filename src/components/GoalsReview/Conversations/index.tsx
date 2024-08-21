@@ -882,6 +882,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 													setHideBox={setHideBox}
 													hideBox={hideBox}
 													performanceGoalsList={performanceGoalsList}
+													isViewOnly={item.moduleId !== 7}
 												/>
 											) : (
 												<></>

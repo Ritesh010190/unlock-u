@@ -44,6 +44,7 @@ export const ReplyList = (props: any) => {
 		setModalProps,
 		setHideBox,
 		hideBox,
+		isViewOnly,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -520,7 +521,7 @@ export const ReplyList = (props: any) => {
 					</>
 				}
 			></PopperMenu>
-			{showReplyBox && !editedConversation?.commentDetailsId && !apiLoading && (
+			{!isViewOnly && showReplyBox && !editedConversation?.commentDetailsId && !apiLoading && (
 				<>
 					<Box className='cfr-reply-list-info'>
 						<Box className='cfr-reply-list-content'>
