@@ -229,7 +229,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		if (isTeamReviewConversation) {
 			data = `moduleId=${EnumCommentModuleId.PerformanceTeamReviewComments}&moduleDetailsId=${kr.performanceGoalReviewCycleEmployeeId}&pageSize=10&pageIndex=${page}&conversationLinkId=${kr.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${kr.performanceGoalReviewCycleEmployeeId}`;
 		} else {
-			data = `moduleId=${EnumCommentModuleId.PerformanceTeamReviewComments}&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
+			 data = `moduleId=${EnumCommentModuleId.PerformanceGoalReviewComments}&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
 		}
 		dispatch(getGoalDataApi(data));
 	};
