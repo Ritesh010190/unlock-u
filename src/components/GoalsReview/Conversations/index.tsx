@@ -162,9 +162,9 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 					}
 				});
 				setHighlightIds(highlightIdList);
-				if (conversationList.entityList) {
+				if (conversationList.entityList.length > 0) {
 					setListData([...listData, ...conversationList.entityList]);
-				} else if (conversationList.entityList === null) {
+				} else {
 					setListData([]);
 				}
 				setTimeout(() => {
@@ -229,7 +229,7 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 		if (isTeamReviewConversation) {
 			data = `moduleId=${EnumCommentModuleId.PerformanceTeamReviewComments}&moduleDetailsId=${kr.performanceGoalReviewCycleEmployeeId}&pageSize=10&pageIndex=${page}&conversationLinkId=${kr.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${kr.performanceGoalReviewCycleEmployeeId}`;
 		} else {
-			 data = `moduleId=${EnumCommentModuleId.PerformanceGoalReviewComments}&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
+			data = `moduleId=${EnumCommentModuleId.PerformanceGoalReviewComments}&moduleDetailsId=${kr.performanceGoalLinkedFormCategoryId}&pageSize=10&pageIndex=${page}&conversationLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}&conversationGoalLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}`;
 		}
 		dispatch(getGoalDataApi(data));
 	};
@@ -906,7 +906,10 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 													setHideBox={setHideBox}
 													hideBox={hideBox}
 													performanceGoalsList={performanceGoalsList}
-													isViewOnly={item.moduleId !== 7}
+													isViewOnly={
+														item.moduleId !== EnumCommentModuleId.PerformanceGoalReviewComments &&
+														item.moduleId !== EnumCommentModuleId.PerformanceTeamReviewComments
+													}
 													isTeamReviewConversation={isTeamReviewConversation}
 													kr={kr}
 												/>
