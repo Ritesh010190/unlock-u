@@ -87,7 +87,7 @@ export const TeamsAssessment = (props: any) => {
 	} = useSelector((state: any) => state.performReducer);
 
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
-
+	const { redirectedEmployeeDetails } = useSelector((state: any) => state.commonReducer);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
@@ -183,6 +183,14 @@ export const TeamsAssessment = (props: any) => {
 			setUserList(teamAssessmentResponse.myTeamAssessmentDetails);
 			setListFilters(teamAssessmentResponse?.performanceRoleEmployeeResponse);
 			dispatch(showLoader(false));
+			if (redirectedEmployeeDetails && redirectedEmployeeDetails.employeeId) {
+				let findSelectedUser: any = teamAssessmentResponse.myTeamAssessmentDetails.find(
+					(item: any) => item.employeeId === redirectedEmployeeDetails.employeeId
+				);
+				if (findSelectedUser && findSelectedUser?.employeeId) {
+					teamTakeAssessment({}, findSelectedUser);
+				}
+			}
 		}
 		// else {
 		// 	setUserList([]);

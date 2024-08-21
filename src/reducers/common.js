@@ -40,6 +40,7 @@ const INITIAL_STATE = {
 	globalTaskDrawerOpen: false,
 	globalTaskAutoFocus: false,
 	redirectedNomineeDetails: null,
+	redirectedEmployeeDetails: null,
 	currentOrgTab: null,
 	dashboardCurrentTabForSO: false,
 	dashboardCurrentTabForSORedirectionSoDetailsId: null,
@@ -51,7 +52,7 @@ const INITIAL_STATE = {
 	okrCreationPopup: { open: false, type: '', data: {}, event: null },
 	defaultOkrTagName: '',
 	notificationOKRCycle: 0,
-	hidePerformaceCycle: false
+	hidePerformaceCycle: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -202,6 +203,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION:
 			return { ...state, redirectedNomineeDetails: action.payload };
+		case actionTypes.SET_EMPLOYEE_DETAIL_FOR_REDIRECTION:
+			return { ...state, redirectedEmployeeDetails: action.payload };
 		case actionTypes.SET_PERFORMANCE_GOAL_FOR_REDIRECTION:
 			return { ...state, redirectedPerformanceGoalDetails: action.payload };
 		case actionTypes.CURRENT_ORG_TAB:

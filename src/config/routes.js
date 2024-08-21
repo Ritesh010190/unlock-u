@@ -46,6 +46,7 @@ import {
 	setNomineeDetailsForRedirection,
 	setPerformanceGoalForRedirection,
 	currentDashboardTabForSO,
+	setEmployeeDetailsForRedirection,
 } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
@@ -575,10 +576,13 @@ export default function AppRoutes(props) {
 				if (redirectUrl) {
 					const urlItem = redirectUrl.url.split('/');
 					const selectedTab = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					const selectedTile = urlItem[4] ? parseInt(urlItem[4]) : 0;
+					const selectedEmployee = urlItem[2] ? parseInt(urlItem[2]) : 0;
 					setTimeout(() => {
 						removeLocalStorageItem('redirectUrl');
 						store.dispatch(currentDashboardTabForSO(false));
 						store.dispatch(currentDashboardTab(selectedTab));
+						store.dispatch(setEmployeeDetailsForRedirection({ employeeId: selectedEmployee, selectedTile }));
 						store.dispatch(updateRoute(PERFORM));
 					}, 3000);
 					history.push(PERFORM);

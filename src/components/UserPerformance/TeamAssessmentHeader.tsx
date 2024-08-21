@@ -23,7 +23,7 @@ import { Enums } from '../../config/enums';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { InfoprolearningDomainName } from '../../config/constant';
 import { ManagerAssessmentGuideTemplateUrl } from '../../config/url';
-import { currentDashboardTabForSO } from '../../action/common';
+import { currentDashboardTabForSO, setEmployeeDetailsForRedirection } from '../../action/common';
 import { HOME, PERFORM, PERFORM_DEVELOPMENT } from '../../config/app-url';
 
 export const TeamAssessmentHeader = (props: any) => {
@@ -62,7 +62,16 @@ export const TeamAssessmentHeader = (props: any) => {
 	const [finalRating, setFinalRating] = React.useState<any>('');
 	const dispatch = useDispatch();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const { redirectedEmployeeDetails } = useSelector((state: any) => state.commonReducer);
 
+	useEffect(() => {
+		if (redirectedEmployeeDetails && redirectedEmployeeDetails.employeeId) {
+			if (redirectedEmployeeDetails.selectedTile && redirectedEmployeeDetails.selectedTile == 1) {
+				setActiveTileData(1);
+			}
+			dispatch(setEmployeeDetailsForRedirection(null));
+		}
+	}, [redirectedEmployeeDetails]);
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	useEffect(() => {
 		if (employeeFinalRatingData && employeeFinalRatingData.length) {
@@ -107,7 +116,7 @@ export const TeamAssessmentHeader = (props: any) => {
 	};
 	const ctrlClick = (event: any, selectedTab: number) => {
 		if (event.ctrlKey) {
-			let url = 'redirectUrl=perform/' + cycleId + '/' + employeeId + '/' + selectedTab;
+			let url = 'redirectUrl=perform/' + cycleId + '/' + selectedUserAssessment?.employeeId + '/1/' + (selectedTab + 1);
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			window.open(window.location.href, '_blank');
 		} else {
