@@ -130,7 +130,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			});
 		}
 	}, [okr]);
-	
+
 	useEffect(() => {
 		if (props.isAddContributor) {
 			props.setIsAddContributor(false);
@@ -232,7 +232,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				goalId: childData && childData ? childData.goalId : 0,
 			});
 		});
-		
+
 		setSelectedUsersData(contributorDetails);
 		setSelectedValues(selVal);
 		setTreeNodesData(contributorsList);
@@ -734,8 +734,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								treeNodesDataCp.children[0].targetValue =
 									parseInt(treeNodesDataCp.children[0].targetValue) + targetValue;
 							} else {
-								treeNodesDataCp.children[0].startValue =
-									parseInt(treeNodesDataCp.children[0].startValue) + startValue;
+								treeNodesDataCp.children[0].startValue = parseInt(treeNodesDataCp.children[0].startValue) + startValue;
 							}
 						}
 					}
@@ -942,7 +941,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					onHandleAddUserClick(event, completeOrgData.length > 0, selectedTeamIds.length > 0);
 				}
 			} else {
-				if (contData && contData.length > 0 && contData[0].isKrOwner) {
+				if (modalProps.data.actualValue < 0 && contData && contData.length > 0 && contData[0].isKrOwner) {
 					if (modalProps.data.deviationOn) {
 						contData[0].startValue = parseInt(contData[0].startValue) + parseInt(modalProps.data.value);
 					} else {
@@ -984,17 +983,18 @@ export const AssignContributors: React.FC<any> = (props) => {
 			});
 			const apiRes = await props.underAssign(data);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
-				if (apiRes.data.entity.deviationValue < 0) {
+				if (apiRes.data.entity.deviationValue !== 0) {
 					setModalProps({
 						open: true,
 						type: 'underAssign',
-						message: t('underAssignAlert', {
+						message: t(apiRes.data.entity.deviationValue < 0 ? 'underAssignAlert' : 'overAssignAlert', {
 							value: getMetricCurrencyIcon(Math.abs(apiRes.data.entity.deviationValue)),
 						}),
 						module: 'user',
 						event: null,
 						data: {
 							value: Math.abs(apiRes.data.entity.deviationValue),
+							actualValue: apiRes.data.entity.deviationValue,
 							contributors: updatedContributorList,
 							deviationOn: apiRes.data.entity.isReverseProgress,
 							type,

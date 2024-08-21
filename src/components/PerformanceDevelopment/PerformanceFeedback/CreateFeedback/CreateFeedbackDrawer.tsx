@@ -76,7 +76,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		minEndDateValue,
 		setMinDateValue,
 		timeFrameChangeReasonTypes,
-		isPastDateFeedbackCreationAllow,
+		employeeFeedbackPermission,
 	} = props;
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
@@ -454,7 +454,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 															<ReactDateRangePicker
 																type={'FeedbackDates'}
 																selectedCycleDetails={{}}
-																minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+																minimumDate={
+																	employeeFeedbackPermission.isPastDateFeedbackCreationAllow
+																		? new Date(minDateValue)
+																		: new Date()
+																}
 																maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 																handleDateSelection={(
 																	range: any,
