@@ -348,7 +348,7 @@ export const ReplyList = (props: any) => {
 												</Box>
 											</Box>
 											{loggedInUserDetail.employeeId === item.employeeId &&
-												(item.moduleId === EnumCommentModuleId.PerformanceGoalReviewComments ||
+												(item.moduleId === EnumCommentModuleId.PerformanceGoalReviewReplyComments ||
 													item.moduleId === EnumCommentModuleId.PerformanceTeamReviewReplyComments) && (
 													<OKRButton
 														title={t('moreOptions')}
@@ -395,7 +395,7 @@ export const ReplyList = (props: any) => {
 																setLikeAnimation(0);
 															}}
 															disabled={
-																item.moduleId !== EnumCommentModuleId.PerformanceGoalReviewComments &&
+																item.moduleId !== EnumCommentModuleId.PerformanceGoalReviewReplyComments &&
 																item.moduleId !== EnumCommentModuleId.PerformanceTeamReviewReplyComments
 															}
 														/>
@@ -407,7 +407,7 @@ export const ReplyList = (props: any) => {
 													text={t('reply')}
 													handleClick={() => {
 														if (
-															item.moduleId === EnumCommentModuleId.PerformanceGoalReviewComments ||
+															item.moduleId === EnumCommentModuleId.PerformanceGoalReviewReplyComments ||
 															item.moduleId === EnumCommentModuleId.PerformanceTeamReviewReplyComments
 														) {
 															setShowReplyBox(true);
