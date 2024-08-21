@@ -44,7 +44,7 @@ export const ReviewConversationsSettings: React.FC<any> = (props) => {
 						<ReviewSettingsDrawer
 							kr={{
 								...categorySettingsOpen.data,
-								goalSourceId: categorySettingsOpen.data.performanceGoalReviewCycleEmployeeId,
+								performanceGoalReviewCycleEmployeeId: categorySettingsOpen.data.performanceGoalReviewCycleEmployeeId,
 								usersDetails: categorySettingsOpen.data,
 								teamReviewUserListResponse: teamReviewUserListResponse,
 							}}

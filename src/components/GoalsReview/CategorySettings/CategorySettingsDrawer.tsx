@@ -45,7 +45,7 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 	}, []);
 	return (
 		<>
-			<Box className='added-category-name sss'>
+			<Box className='added-category-name sssaaa'>
 				<Typography variant='h4'>
 					<CategoryColoredIcon />
 					{props.kr.categoryName}
