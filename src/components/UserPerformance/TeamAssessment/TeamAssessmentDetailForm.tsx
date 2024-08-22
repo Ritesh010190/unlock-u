@@ -67,8 +67,9 @@ export const TeamAssessmentDetailForm = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	const { redirectedEmployeeDetails } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
-		if (performanceCycle?.performanceCycleId) {
+		if (performanceCycle?.performanceCycleId && !(redirectedEmployeeDetails && redirectedEmployeeDetails.employeeId)) {
 			setLoader(true);
 			getEmployeeAssessmentDetails(
 				employeeId || Enums.ZERO,
