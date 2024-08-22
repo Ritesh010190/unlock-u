@@ -574,13 +574,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : t('acceptedOkr'),
 				isSelfCreation: existingContributor.length > 0 ? existingContributor[0].isSelfCreation : false,
 				score: 0,
-				startDate: isParent === true ? contributorDetail.startDate : selectedTeam.startDate,
-				dueDate: isParent === true ? contributorDetail.dueDate : selectedTeam.dueDate,
-				startValue: isParent === true ? contributorDetail.startValue : selectedTeam.startValue,
-				targetValue: isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue,
+				startDate: isParent ? contributorDetail.startDate : selectedTeam.startDate,
+				dueDate: isParent ? contributorDetail.dueDate : selectedTeam.dueDate,
+				startValue: isParent ? contributorDetail.startValue : selectedTeam.startValue,
+				targetValue: isParent ? contributorDetail.targetValue : selectedTeam.targetValue,
 				myScore: 0,
-				ownTargetValue: parseInt(isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue) || 0,
-				ownStartValue: parseInt(isParent === true ? contributorDetail.startValue : selectedTeam.startValue) || 0,
+				ownTargetValue: parseInt(isParent ? contributorDetail.targetValue : selectedTeam.targetValue) || 0,
+				ownStartValue: parseInt(isParent ? contributorDetail.startValue : selectedTeam.startValue) || 0,
 				realScore: 0,
 				actualContribution: 0,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
@@ -935,7 +935,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 			let contData = modalProps.data.contributors.map((item: any) => item);
 			setSelectedUsersData(modalProps.data.contributors);
 			if (type === 1) {
-				setCurrentScreen(0);
+				if (modalProps.data.actualValue < 0) {
+					setCurrentScreen(0);
+				}
 				if (modalProps.data.type === 'manage') {
 					closeDrawer(contData, modalProps.data.type);
 					onHandleAddUserClick(event, completeOrgData.length > 0, selectedTeamIds.length > 0);
