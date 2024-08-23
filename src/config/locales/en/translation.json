@@ -2278,6 +2278,5 @@
 	"reviewApprovalsSequence": "Review Approvals Sequence",
 	"reviewApprovalsSequenceLineOne": "If no skip manager is assigned to an employee, the approval will go directly to the BU Head.",
 	"reviewApprovalsSequenceLineTwo": "The employee can view the final score once it is published by the HR BP.",
-	"synergitaFeedbackBackupReport": "Synergita - Continuous Feedback Backup Report",
-	"synergitaPIPBackupReport": "Synergita - PIP Backup Report"
+	"synergitaBackupReport": "Synergita Reports"
 }
