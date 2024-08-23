@@ -105,7 +105,8 @@ export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefaul
 export const BulkCsvGoalFormUrl = `${BaseBlobUrl}/common/BulkGoalFormUpload.csv`;
 
 /**Synergita Feedback Backup Report Url*/
-export const SynergitaFeedbackBackupReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Feedback_Report_Export.xlsx`;
-
-/**Synergita PIP Backup Report Url*/
-export const SynergitaPIPBackupReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/PIP_Report_Export.xlsx`;
+export const SynergitaFeedbackDumpReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Feedback_Dump_Report.xlsx`;
+export const SynergitaPIPSummaryReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/PIP_Summary_Report.xlsx`;
+export const SynergitaPromotionStatusReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Promotion_Status_Report.xlsx`;
+export const SynergitaContinuousFeedbackReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Continuous_Feedback_Report.xlsx`;
+export const SynergitaPIPPDFReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/PIP_PDF_Report.zip`;
