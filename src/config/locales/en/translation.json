@@ -1133,7 +1133,7 @@
 	"targetEmpty": "Target cannot be zero",
 	"startTargetSame": "Start and Target value cannot be same",
 	"underAssignAlert": "You will be assigned the pending target of {{value}}. Would you rather like to assign the pending target to another contributor?",
-	"overAssignAlert": "You have over assigned the target by {{value}}. Would you rather like to reassign the target?",
+	"overAssignAlert": "Looks like you have over assigned the target. Would you want to review your contributions again?",
 	"feedbacksReceived": "Received",
 	"feedbacksRequested": "Requested",
 	"feedbacksGiven": "Given",
@@ -2278,6 +2278,6 @@
 	"reviewApprovalsSequence": "Review Approvals Sequence",
 	"reviewApprovalsSequenceLineOne": "If no skip manager is assigned to an employee, the approval will go directly to the BU Head.",
 	"reviewApprovalsSequenceLineTwo": "The employee can view the final score once it is published by the HR BP.",
-	"synergitaFeedbackBackupReport":"Synergita - Continuous Feedback Backup Report",
-	"synergitaPIPBackupReport":"Synergita - PIP Backup Report"
+	"synergitaFeedbackBackupReport": "Synergita - Continuous Feedback Backup Report",
+	"synergitaPIPBackupReport": "Synergita - PIP Backup Report"
 }
