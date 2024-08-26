@@ -103,3 +103,8 @@ export const versionDetails = `${UserManagement}/Master`;
 export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefaultOKRTemplate.xlsx`;
 /**Bilk CSV Template url */
 export const BulkCsvGoalFormUrl = `${BaseBlobUrl}/common/BulkGoalFormUpload.csv`;
+
+//aiBot
+export const aiBotBaseUrl = `https://unlockokr-apim-prod.azure-api.net`;
+export const aiBotOKRBaseUrl = `https://aiauthor-api-dev.unlocku.com`;
+

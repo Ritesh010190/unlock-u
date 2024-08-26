@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
-
+import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Dialog, DialogContent, Typography } from '@material-ui/core';
 import CkEditor from '../CkEditor/CkEditor';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { SelfReviewIcon } from '../../../config/svg/CommonSvg';
 import { PerformanceIcon } from '../../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { getFullName, getUserName } from '../../../config/utils';
+import ChatBotIcon from '../../../images/chatbot_blink.svg';
 
 export const ShortAnswerRating = (props: any) => {
 	const {
@@ -22,20 +22,28 @@ export const ShortAnswerRating = (props: any) => {
 		employeeDetails = {},
 		handleEmployeeActionClick,
 		isActionMenuHidden = false,
-		callingFrom = '', // AdminAssessmentView
+		callingFrom = '',
 	} = props;
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [showIframeDialog, setShowIframeDialog] = useState<boolean>(false);
 
 	const handleClose = () => {
 		setPopperMenuClicked(true);
 		setAnchorEl(null);
 	};
 
+	const handleChatBotClick = () => {
+		setShowIframeDialog(true);
+	};
+
+	const handleCloseModal = () => {
+		setShowIframeDialog(false);
+	};
+
 	const getDetailsBasedOnKey = (keyName: string) => {
 		const selectedKeyValue = isMultipleUserAssessment ? employeeDetails[keyName] : question[keyName];
-
 		return isMultipleUserAssessment && keyName === 'ratingAssessmentId'
 			? `${employeeDetails?.employeeId}_${sectionIndex}_${questionIndex}`
 			: selectedKeyValue || '';
@@ -53,22 +61,15 @@ export const ShortAnswerRating = (props: any) => {
 										{getDetailsBasedOnKey('isQuestionErrorMsg')}
 									</Typography>
 								</Box>
-							) : (
-								<></>
-							)}
-							{/* {!isMultipleUserAssessment ? ( */}
+							) : null}
 							<Typography variant='h4' className='ques-title font-weight-normal'>
 								<span>{getQuestionNumber(section, question, sectionIndex, questionIndex)}</span>
 								{question?.questionsName || ''}
-								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+								{question?.isQuestionsMandatory ? <i style={{ color: 'red' }}>*</i> : null}
 							</Typography>
-							{/* ) : (
-							<></>
-						)} */}
 						</Box>
-					) : (
-						<></>
-					)}
+					) : null}
+
 					<Box className='user-assess-ques-des'>
 						<Box className='user-assess-ques-row'>
 							{isMultipleUserAssessment ? (
@@ -80,9 +81,7 @@ export const ShortAnswerRating = (props: any) => {
 													{getDetailsBasedOnKey('isQuestionErrorMsg')}
 												</Typography>
 											</Box>
-										) : (
-											<></>
-										)}
+										) : null}
 										<Box className='user-img'>
 											{employeeDetails?.imagePath ? (
 												<Avatar className='avatar-default' src={employeeDetails.imagePath} />
@@ -109,7 +108,6 @@ export const ShortAnswerRating = (props: any) => {
 													btnId={`more-btn-`}
 													popperPlacement={'bottom-start'}
 													popperClassName={'popper-menu'}
-													// {...props}
 													children={
 														<>
 															<ListItem
@@ -181,17 +179,14 @@ export const ShortAnswerRating = (props: any) => {
 														</>
 													}
 												></PopperMenu>
-											) : (
-												<></>
-											)}
+											) : null}
 										</Box>
 									</Box>
 								</Box>
-							) : (
-								<></>
-							)}
-							{callingFrom === 'AdminAssessmentView' && isViewMode ? (
-								<Box className='user-assess-ques-right'>
+							) : null}
+
+							<Box className='user-assess-ques-right'>
+								{callingFrom === 'AdminAssessmentView' && isViewMode ? (
 									<Box className={'preview-overlay'}>
 										<CkEditor
 											placeholder={t('Write your answer')}
@@ -204,40 +199,49 @@ export const ShortAnswerRating = (props: any) => {
 											}}
 										/>
 									</Box>
-								</Box>
-							) : (
-								<Box className='user-assess-ques-right'>
-									{isViewMode && getDetailsBasedOnKey('ratingValue') ? (
-										<Box
-											className='view-only-comment long-text'
-											dangerouslySetInnerHTML={{
-												__html: getDetailsBasedOnKey('ratingValue') || 'No response',
+								) : isViewMode && getDetailsBasedOnKey('ratingValue') ? (
+									<Box
+										className='view-only-comment long-text'
+										dangerouslySetInnerHTML={{
+											__html: getDetailsBasedOnKey('ratingValue') || 'No response',
+										}}
+									></Box>
+								) : !isViewMode ? (
+									<Box
+										className={`${getDetailsBasedOnKey('isQuestionError') ? 'assessment-descriptive-box-error' : ''}`}
+									>
+										<CkEditor
+											placeholder={t('Write your answer')}
+											showEmoticons={true}
+											value={getDetailsBasedOnKey('ratingValue') || ''}
+											handleEditorChange={(value: string) => {
+												if (getDetailsBasedOnKey('ratingValue') !== value) {
+													handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
+												}
 											}}
-										></Box>
-									) : !isViewMode ? (
-										<Box
-											className={`${getDetailsBasedOnKey('isQuestionError') ? 'assessment-descriptive-box-error' : ''}`}
-										>
-											<CkEditor
-												placeholder={t('Write your answer')}
-												showEmoticons={true}
-												value={getDetailsBasedOnKey('ratingValue') || ''}
-												handleEditorChange={(value: string) => {
-													if (getDetailsBasedOnKey('ratingValue') !== value) {
-														handleChangeShortQuestionValue(value, question, questionIndex, section, sectionIndex);
-													}
-												}}
-											/>
-										</Box>
-									) : (
-										<Typography className='no-response-txt'>No response</Typography>
-									)}
+										/>
+									</Box>
+								) : (
+									<Typography className='no-response-txt'>No response</Typography>
+								)}
+								<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: "30px" }}>
+									<img src={ChatBotIcon} alt="Chatbot" style={{ cursor: 'pointer', marginTop: '10px' }} />
 								</Box>
-							)}
+							</Box>
 						</Box>
 					</Box>
 				</Box>
 			</Box>
+
+			<Dialog open={showIframeDialog} onClose={handleCloseModal} maxWidth="md" fullWidth>
+				<DialogContent>
+					<iframe
+						src="https://aiauthor-dev.unlocku.com/"
+						title="Chatbot"
+						style={{ width: '100%', height: '500px', border: 'none' }}
+					></iframe>
+				</DialogContent>
+			</Dialog>
 		</>
 	);
 };

@@ -22,6 +22,8 @@ import {
 	versionDetails,
 	UnlockUServer,
 	TemplateController,
+	aiBotBaseUrl,
+	aiBotOKRBaseUrl,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -654,3 +656,8 @@ export const GOAL_CONVERSATION_ALERT = `${UserManagement}/PerformanceGoalSet/Red
 export const DEFAULT_CC_USER = `${UserManagement}/User/DefaultReviewers`;
 export const FEEDBACK_AVAILABLE_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/IsInitiateMeetingPermissionAvailable`;
 export const FEEDBACK_SEARCH_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneEmployeeSearch`;
+
+//Ai Bot
+export const aiBotLogin = `${aiBotBaseUrl}/aiauthor-dev/identity/login`;
+export const aiBotOKRDataReader = `${aiBotOKRBaseUrl}/okr_data_reader`;
+export const aiBotChatOKR = `${aiBotOKRBaseUrl}/chat_okr`;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Collapse, Link, Tooltip, Typography } from '@material-ui/core';
 // import { Rating, IconContainerProps } from '@material-ui/lab';
@@ -18,8 +18,15 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { InfoprolearningDomainName } from '../../../config/constant';
 import { ManagerAssessmentGuideTemplateUrl, SelfAssessmentGuideTemplateUrl } from '../../../config/url';
 import { DownloadIcon } from '../../../config/svg/CommonSvg';
+import { aiAuthorLogin, aiBotOKRDataReader } from '../../../action/aiBot';
+import { useDispatch } from 'react-redux';
+import { getUserDetails } from '../../../config/utils';
 
 export const UserAssessmentForm = (props: any) => {
+	const dispatch = useDispatch();
+	const userDetails = getUserDetails();
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	console.log("", userDetails);
 	const {
 		// performanceCycle,
 		// defaultAssessmentFormDetails,
@@ -40,8 +47,8 @@ export const UserAssessmentForm = (props: any) => {
 		isFormEdited,
 		isViewMode = false,
 		isAssessmentPopup = false,
-		handleSectionToggle = () => {},
-		handleOneOnOneClick = () => {},
+		handleSectionToggle = () => { },
+		handleOneOnOneClick = () => { },
 		disableDraftBtn = false,
 		selfAssessmentVisibilityData,
 		selectedUserAssessment,
@@ -64,6 +71,58 @@ export const UserAssessmentForm = (props: any) => {
 	// 		setCommentsCollapse([...commentsCollapse, performanceRoleLinkedFormDetailsId]);
 	// 	}
 	// };
+
+	useEffect(() => {
+		async function authenticateUser() {
+			try {
+				const emailId = userDetails.emailId;
+				const password = 'abcd';
+				const organizationId = '3147798D-43B1-4937-A2F5-3B64D8EC70DF';
+				const isSSO = true;
+				const projectId = 'FE3C7C3E-F15C-465C-80CD-55F80F2A9253';
+				const OrgSecretKey = 'VWPHUE31ueytwSM4WNT3'
+
+				let userData = {
+					emailId: emailId,
+					password: password,
+					organizationId: organizationId,
+					isSSO: isSSO,
+					projectId: projectId,
+					OrgSecretKey: OrgSecretKey
+				};
+
+				const actionResult: any = await dispatch(aiAuthorLogin(userData));
+				if (actionResult && actionResult.data) {
+
+					let userData = {
+						orgId: organizationId,
+						project_id: projectId,
+						userId:5, // not available in userDetails or storage
+						module_name: "PMS",
+						pms_request: {
+							employeeId: userDetails.employeeId,
+							cycleId: cycleId
+						},   
+						emailId: emailId,
+							password: password,
+							isSSO: isSSO,
+							OrgSecretKey: OrgSecretKey
+						};
+
+
+						const actionDataReader: any = await dispatch(aiBotOKRDataReader(userData));
+						console.log(actionDataReader.data);
+					}
+					console.log(actionResult.data);
+					return actionResult;
+				} catch (error) {
+					console.error("Error:", error);
+				}
+			}
+
+		authenticateUser();
+		}, [dispatch]);
+
 	const getLabelText = (value: number, labels: any) => {
 		return `${labels[value - 1]?.name || ''}`;
 	};
@@ -74,17 +133,15 @@ export const UserAssessmentForm = (props: any) => {
 			label:
 				index === 0 || index === marksLength?.length - 1 ? (
 					<span
-						className={`${ratingValue ? '' : 'show_slider_label'} ${
-							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
-						}`}
+						className={`${ratingValue ? '' : 'show_slider_label'} ${!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+							}`}
 					>
 						{item?.name || index.toString()}
 					</span>
 				) : (
 					<span
-						className={`${ratingValue ? '' : 'show_slider_label'} ${
-							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
-						}`}
+						className={`${ratingValue ? '' : 'show_slider_label'} ${!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+							}`}
 					>
 						{item?.name || index.toString()}
 					</span>
