@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	Box,
@@ -16,6 +16,7 @@ import {
 	TableBody,
 	Tooltip,
 	Link,
+	Button,
 } from '@material-ui/core';
 import {
 	getEmployeesFinalRating,
@@ -24,7 +25,7 @@ import {
 	resetTeamAssessmentList,
 	setTeamUserDataCompleted,
 } from '../../../action/perform';
-import { getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
+import { getMonthDateYear, getMonthDateYearTime, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
@@ -64,6 +65,11 @@ import { NoRecordPerformance } from '../NoRecordPerformance';
 import { MultipleThreeSixtyAssessmentDetails } from '../UserThreeSixtyAssessment/MultipleThreeSixtyAssessmentDetails';
 import { ThreeSixtyAssessmentDetail } from '../UserThreeSixtyAssessment/ThreeSixtyAssessmentDetail';
 import { InfoprolearningDomainName } from '../../../config/constant';
+import { getMeetingNotes } from '../../../action/oneOnOneRequest';
+import { useSnackbar } from 'notistack';
+import { AssessmentDetailPdf } from './AssessmentDetailPdf';
+import { PDFDownloadLink } from '@react-pdf/renderer';
+import { getDownloadAssessmentData } from '../../../action/UserPerformance';
 
 export const TeamsAssessment = (props: any) => {
 	const {
@@ -85,6 +91,9 @@ export const TeamsAssessment = (props: any) => {
 		teamAssessmentResponseStatus,
 		employeeAssessmentResponse,
 	} = useSelector((state: any) => state.performReducer);
+	const [assesmentPdfData, setAssesmentPdfData] = useState<any>(null); // or useState({})
+	const { enqueueSnackbar } = useSnackbar();
+	const [showDownload, setShowDownload] = useState(false);
 
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { redirectedEmployeeDetails } = useSelector((state: any) => state.commonReducer);
@@ -112,7 +121,6 @@ export const TeamsAssessment = (props: any) => {
 	const [isDownloadIconDisabled, setIsDownloadIconDisabled] = useState<boolean>(false);
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-
 	const [showNomineeThreeSixty, setShowNomineeThreeSixty] = useState<boolean>(false);
 	const [threeSixtyNominee, setThreeSixtyNominee] = useState<any>({});
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
@@ -231,6 +239,41 @@ export const TeamsAssessment = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [userList]);
 
+	const fetchOkrDetail = async (e: any, user: any) => {
+		try {
+			const requestParams = `empId=${user?.employeeId}&performanceCycleId=${performanceCycle?.performanceCycleId}`;
+			const response1: any = await dispatch(getDownloadAssessmentData(requestParams));
+			if (response1 && response1?.data?.status === Enums.STATUS_SUCCESS) {
+				setAssesmentPdfData({ ...response1.data.entity, loggedInEmployeeTasks: [], otherEmployeeTasks: [] });
+				setLoader(false);
+			} else {
+				setLoader(false);
+			}
+		} catch (error) {
+			setLoader(false);
+			setShowDownload(false);
+			//setMeetingDetail('');
+			enqueueSnackbar('Error occurred while downloading Meeting Notes', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	};
+
+	const textInput: any = useRef();
+	useEffect(() => {
+		if (assesmentPdfData) {
+			setShowDownload(true);
+			setTimeout(() => {
+				textInput.current.click();
+				setLoader(false);
+			}, 1000);
+		}
+	}, [assesmentPdfData]);
+	const downloadPdf = async (e: any, user: any) => {
+		setLoader(true);
+		fetchOkrDetail(e, user); // Ensure fetchOkrDetail completes
+	};
 	const showThreeSixtyForUser = (user: any) => {
 		try {
 			if (user?.employeeId) {
@@ -541,6 +584,7 @@ export const TeamsAssessment = (props: any) => {
 	const handleBackClicked = () => {
 		setShowNomineeThreeSixty(false);
 	};
+
 	return (
 		<>
 			{selfAssessmentView ? (
@@ -1314,6 +1358,11 @@ export const TeamsAssessment = (props: any) => {
 																			) : (
 																				<></>
 																			)}
+																			<Tooltip title={t('downloadMOM')} arrow>
+																				<Button className='download-btn btn-link' onClick={(e) => downloadPdf(e, user)}>
+																					<DownloadIcon />
+																				</Button>
+																			</Tooltip>
 																		</Box>
 																	</TableCell>
 																</TableRow>
@@ -1512,6 +1561,21 @@ export const TeamsAssessment = (props: any) => {
 				/>
 			) : (
 				<></>
+			)}
+			{showDownload && assesmentPdfData && (
+				<PDFDownloadLink
+					document={assesmentPdfData && <AssessmentDetailPdf data={assesmentPdfData} {...props} />}
+					fileName={`Employee_Overview.pdf`}
+					style={{ display: 'none' }}
+				>
+					{
+						<Tooltip title={'Employee_Overview'} arrow>
+							<Button className='download-btn' ref={textInput}>
+								<DownloadIcon />
+							</Button>
+						</Tooltip>
+					}
+				</PDFDownloadLink>
 			)}
 		</>
 	);

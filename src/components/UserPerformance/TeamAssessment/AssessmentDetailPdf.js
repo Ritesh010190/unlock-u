@@ -1,0 +1,283 @@
+import React, { Fragment, useState, useEffect } from 'react';
+import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
+import { useTranslation } from 'react-i18next';
+import OKR_LOGO from '../../../images/unlock-talent.png';
+import OKR_Profile_Pic from '../../../images/pdf-user.png';
+
+import {
+	getMonthDateYearTime,
+	getPriorityIcon,
+	getPriorityName,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
+
+import { styles } from './AssessmentDetailPdfStyle';
+import Html from 'react-pdf-html';
+import { Enums } from '../../../config/enums';
+
+const getSource = (imagePath, type) =>
+	type === 1
+		? {
+				uri: imagePath,
+				method: 'GET',
+		  }
+		: imagePath;
+// const html = `
+// <p>vdsdsdsffsdf</p><p>&nbsp;</p><p><strong>sasas</strong></p><p><i>asasasa</i></p><p><a target="_blank" rel="noopener noreferrer" href="http://SDSADSD">http://SDSADSD</a></p><ul style="list-style-type:circle;"><li>FDF</li><li>JKJHK</li></ul><p>&nbsp;</p><ol style="list-style-type:lower-latin;"><li>DFSD</li><li>LK;</li><li>&nbsp;</li></ol>
+// 		`;
+export function AssessmentDetailPdf(props) {
+	const { data } = props;
+	const { t } = useTranslation();
+	const rowCount = data?.selfAssessment?.length;
+	const rowOtherCount = data?.managerAssessment?.length;
+	const rowOkrCount = data?.performanceOkr?.length;
+
+	return (
+		<Fragment>
+			<Document>
+				<Page size='A4' style={styles.page} wrap>
+					<View style={styles.page_wrap}>
+						<View fixed style={styles.header_top}>
+							<Image style={styles.okr_logo} source={getSource(OKR_LOGO, 0)} />
+						</View>
+						<View style={styles.header_middle}>
+							<View style={styles.meeting_title}>
+								<Text style={styles.meeting_title_text}>{'Employee Name'}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>
+										{`${data.selfAssessment?.employeeDetailsResponse?.firstName} ${data.selfAssessment?.employeeDetailsResponse?.lastName}`}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.nature_of_meeting}>
+								<Text style={styles.meeting_title_text}>{'Email Id'}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>
+										{data.selfAssessment?.employeeDetailsResponse?.emailId}{' '}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.meeting_link}>
+								<Text style={styles.meeting_title_text}>{'employee ID'}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>
+										{data.selfAssessment?.employeeDetailsResponse?.employeeId}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.meeting_link}>
+								<Text style={styles.meeting_title_text}>{'Joining Date'}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>
+										{getMonthDateYearTime(data.selfAssessment?.employeeDetailsResponse?.joiningDate)}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.meeting_link}>
+								<Text style={styles.meeting_title_text}>{'Designation'}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>
+										{data.selfAssessment?.employeeDetailsResponse?.designation}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.meeting_link}>
+								<Text style={styles.meeting_title_text}>{'Reporting Manager'}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>
+										{data.selfAssessment?.employeeDetailsResponse?.reportingManagerName}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.meeting_link}>
+								<Text style={styles.meeting_title_text}>{'Department'}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>
+										{data.selfAssessment?.employeeDetailsResponse?.department}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.meeting_link}>
+								<Text style={styles.meeting_title_text}>{'Grade'}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>
+										{data.selfAssessment?.employeeDetailsResponse?.performanceRoleName}
+									</Text>
+								</View>
+							</View>
+						</View>
+
+						<View style={styles.meeting_section}>
+							<View style={styles.meeting_content_head}>
+								<Text style={styles.meeting_title_text}>{'My Assessment'}</Text>
+							</View>
+							{data.selfAssessment?.performanceRoleLinkedFormSection?.length > 0 ? (
+								<View style={styles.meeting_notes}>
+									<View style={styles.meeting_notes_inner}>
+										<View style={styles.meeting_tasks_inner_wrap}>
+											{data.selfAssessment?.performanceRoleLinkedFormSection?.map((task, index) => (
+												<View style={[styles.section, styles.sectionBackground]}>
+													<Text style={styles.meeting_title_text}>{task.name}</Text>
+													<Text style={styles.meeting_title_content}>{task.description}</Text>
+													{task?.performanceRoleLinkedFormDetails?.map((item, index) => (
+														<View key={index} style={styles.section}>
+															<Text style={styles.question}>{item.questionsName}</Text>
+
+															{item.ratingValue ? (
+																<Text key={index} style={styles.answer}>
+																	{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}
+																</Text>
+															) : (
+																<Text>--</Text>
+															)}
+															{item.questionCommentBox ? (
+																<Text key={index} style={styles.answer}>
+																	{item.questionCommentBox.replace(/<\/?[^>]+>/gi, '')}
+																</Text>
+															) : (
+																<Text>--</Text>
+															)}
+														</View>
+													))}
+												</View>
+											))}
+										</View>
+									</View>
+								</View>
+							) : (
+								<></>
+							)}
+						</View>
+
+						<View style={styles.meeting_section}>
+							<View style={styles.meeting_content_head}>
+								<Text style={styles.meeting_title_text}>{'Manager Assessment'}</Text>
+							</View>
+							{data.managerAssessment?.performanceRoleLinkedFormSection?.length > 0 ? (
+								<View style={styles.meeting_notes}>
+									<View style={styles.meeting_notes_inner}>
+										<View style={styles.meeting_tasks_inner_wrap}>
+											{data.selfAssessment?.performanceRoleLinkedFormSection?.map((task, index) => (
+												<View style={styles.meeting_tasks_inner_wrap}>
+													<Text style={styles.meeting_title_text}>{task.name}</Text>
+													<Text style={styles.meeting_title_content}>{task.description}</Text>
+													{task?.performanceRoleLinkedFormDetails?.map((item, index) => (
+														<View key={index} style={styles.section}>
+															<Text style={styles.question}>{item.questionsName}</Text>
+
+															{item.ratingValue ? (
+																<Text key={index} style={styles.answer}>
+																	{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}
+																</Text>
+															) : (
+																<Text>--</Text>
+															)}
+															{item.questionCommentBox ? (
+																<Text key={index} style={styles.answer}>
+																	{item.questionCommentBox.replace(/<\/?[^>]+>/gi, '')}
+																</Text>
+															) : (
+																<Text>--</Text>
+															)}
+														</View>
+													))}
+												</View>
+											))}
+										</View>
+									</View>
+								</View>
+							) : (
+								<></>
+							)}
+						</View>
+
+						<View style={styles.meeting_section}>
+							<View style={styles.meeting_content_head}>
+								<Text style={styles.meeting_title_text}>{'Okr Data'}</Text>
+							</View>
+							{data.performanceOkr?.length > 0 ? (
+								<View style={styles.table}>
+									{/* Header Row */}
+									<View style={[styles.tableRow, styles.tableHeader]}>
+										<View style={styles.tableCol}>
+											<Text style={[styles.headerText, { fontWeight: 'bold', fontSize: 12 }]}>Objective Title</Text>
+										</View>
+										<View style={styles.tableCol}>
+											<Text></Text>
+										</View>
+										<View style={styles.tableCol}>
+											<Text style={[styles.headerText, { fontWeight: 'bold', fontSize: 12 }]}>Objective Score</Text>
+										</View>
+										<View style={styles.tableCol}>
+											<Text style={[styles.headerText, { fontWeight: 'bold', fontSize: 12 }]}>Status</Text>
+										</View>
+									</View>
+
+									{/* Content Rows */}
+									{data.performanceOkr?.map((item, index) => (
+										<React.Fragment key={index}>
+											{/* Objective Row */}
+											<View style={[styles.tableRow, styles.tableHeader]}>
+												<View style={styles.tableCol}>
+													<Text style={{ fontWeight: 'bold' }}>{item?.objectiveName}</Text>
+												</View>
+												<View style={styles.tableCol1}>
+													<Text></Text>
+												</View>
+												<View style={styles.tableCol2}>
+													<Text style={{ fontWeight: 'bold' }}>{item?.score}</Text>
+												</View>
+											</View>
+
+											{/* Key Results Header Row */}
+											<View style={[styles.tableRow, styles.tableHeader]}>
+												<View style={styles.tableCol}>
+													<Text></Text>
+												</View>
+												<View style={styles.tableCol1}>
+													<Text style={{ fontWeight: 'bold' }}>{'Target'}</Text>
+												</View>
+												<View style={styles.tableCol2}>
+													<Text style={{ fontWeight: 'bold' }}>{'Actual'}</Text>
+												</View>
+											</View>
+
+											{/* Key Results Rows */}
+											{item.performanceKrs?.map((kr, index) => (
+												<View style={styles.tableRow} key={index}>
+													<View style={styles.tableCol}>
+														<Text style={styles.inner_text_kr}>{kr.keyResult}</Text>
+														<Text style={styles.inner_text}>
+															<Text style={styles.inner_text_bold}>End Date :</Text> {getMonthDateYearTime(kr.endDate)}{' '}
+															<Text style={styles.inner_text_bold}>Assigned By :</Text> {kr.score}{' '}
+															<Text style={styles.inner_text_bold}>Status :</Text> {kr.progress}
+														</Text>
+													</View>
+													<View style={styles.tableCol1}>
+														<Text>{kr.target}</Text>
+													</View>
+													<View style={styles.tableCol2}>
+														<Text>{kr.score}</Text>
+													</View>
+												</View>
+											))}
+										</React.Fragment>
+									))}
+								</View>
+							) : (
+								<></>
+							)}
+						</View>
+					</View>
+
+					<Text
+						style={styles.pageNumber}
+						render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
+						fixed
+					/>
+				</Page>
+			</Document>
+		</Fragment>
+	);
+}
