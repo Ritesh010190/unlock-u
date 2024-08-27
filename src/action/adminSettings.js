@@ -70,7 +70,6 @@ import {
 	goalReviewAssignUserListAPI,
 	savePerformanceGoalReviewCycleAPI,
 	getPerformanceGoalReviewCycleAPI,
-	deleteGoalReviewCycleAPI,
 	getSelfReviewListAPI,
 	saveGoalReviewSaveAPI,
 	getTeamReviewUserListAPI,
