@@ -60,7 +60,7 @@
 	background: none;
 	@include custom-scrollbar-small-height;
 	padding-bottom: 20px;
-	max-height: calc(100vh - 150px);
+	//max-height: calc(100vh - 150px);
 	max-width: 1221px;
 	@media screen and (max-width: 1282px) {
 		max-width: 1150px;
