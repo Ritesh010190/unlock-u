@@ -537,6 +537,7 @@ export const GET_SELF_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetAssessment`;
 export const SAVE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveAssessment`;
 export const SAVE_MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/SaveMultipleAssessment`;
+export const GET_ASSESSMENT_DATA = `${UserManagement}/Assessment/PerformanceSummeryData`;
 
 /*
  * User Letter Gen API Endpoints
