@@ -633,6 +633,7 @@ export const TeamsFilterOptions = [
 	{ id: 4, label: 'Approved' },
 ];
 export const InfoprolearningDomainName = 'infoprolearning.unlocku.com';
+export const CompunnelDomainName = 'compunnel.unlocku.com';
 export const PIFileFormat = [
 	'application/vnd.ms-excel',
 	'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

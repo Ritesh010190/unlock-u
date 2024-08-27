@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-expressions */
 import React, { useRef, useState, useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
-import { Box, MenuItem, Typography, MenuList, Tooltip, FormLabel, FormControl, Select } from '@material-ui/core';
+import { Box, MenuItem, Typography, MenuList, Tooltip, FormLabel, FormControl, Select, Link } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { getQuarterStartEnd, formatDate, getDownloadableReportStartDate } from '../../../config/utils';
 import {
@@ -45,11 +45,18 @@ import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
 import { CycleDropdownDownloadReport } from '../../Common/CycleDropdownDownloadReport';
-import { downloadReportsDropdownText } from '../../../config/constant';
+import { downloadReportsDropdownText, CompunnelDomainName } from '../../../config/constant';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
 import { getEmployeePermission } from '../../../action/roles';
 import { checkPermission } from '../../../config/rolePermission';
+import {
+	SynergitaFeedbackDumpReportUrl,
+	SynergitaPIPSummaryReportUrl,
+	SynergitaPromotionStatusReportUrl,
+	SynergitaContinuousFeedbackReportUrl,
+	SynergitaPIPPDFReportUrl,
+} from '../../../config/url';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -155,6 +162,22 @@ export default function DownloadReports(props) {
 		performanceCycleId: 0,
 		name: '',
 	});
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+
+	const [synergitaReportSelectionList, setSynergitaReportSelectionList] = useState([
+		{ performanceCycleId: '1', name: 'Feedback Dump' },
+		{ performanceCycleId: '2', name: 'PIP Summary' },
+		{ performanceCycleId: '3', name: 'Promotion Status' },
+		{ performanceCycleId: '4', name: 'Continuous Feedback' },
+		{ performanceCycleId: '5', name: 'PIP PDF' },
+	]);
+
+	const [synergitaReportData, setSynergitaReportData] = useState({
+		performanceCycleId: 1,
+		name: 'Feedback Dump',
+	});
+	const [synergitaLoader, setSynergitaLoader] = useState(false);
+
 	useEffect(() => {
 		getGoalCycleRecordList();
 		getGoalSettingReversalCycleList();
@@ -858,6 +881,54 @@ export default function DownloadReports(props) {
 			name: name,
 		});
 	};
+
+	/* Synergita report start*/
+	const handleSynergitaReportDownloadClick = async () => {
+		setSynergitaLoader(true);
+		let fileUrl = SynergitaFeedbackDumpReportUrl;
+		let fileName = 'Feedback_Dump_Report.xlsx';
+		if (synergitaReportData.performanceCycleId === '1') {
+			fileUrl = SynergitaFeedbackDumpReportUrl;
+			fileName = 'Feedback_Dump_Report.xlsx';
+		} else if (synergitaReportData.performanceCycleId === '2') {
+			fileUrl = SynergitaPIPSummaryReportUrl;
+			fileName = 'PIP_Summary_Report.xlsx';
+		} else if (synergitaReportData.performanceCycleId === '3') {
+			fileUrl = SynergitaPromotionStatusReportUrl;
+			fileName = 'Promotion_Status_Report.xlsx';
+		} else if (synergitaReportData.performanceCycleId === '4') {
+			fileUrl = SynergitaContinuousFeedbackReportUrl;
+			fileName = 'Continuous_Feedback_Report.xlsx';
+		} else if (synergitaReportData.performanceCycleId === '5') {
+			fileUrl = SynergitaPIPPDFReportUrl;
+			fileName = 'PIP_PDF_Report.zip';
+		}
+
+		fetch(fileUrl)
+			.then((response) => response.blob())
+			.then((blob) => {
+				const url = window.URL.createObjectURL(blob);
+				const link = document.createElement('a');
+				link.href = url;
+				link.setAttribute('download', fileName); // Specify the file name
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+				window.URL.revokeObjectURL(url); // Clean up the URL object
+			})
+			.catch((error) => console.error('Download error:', error));
+		setSynergitaLoader(false);
+	};
+
+	const handleSynergitaReportClick = async (performanceCycleId, name) => {
+		setSynergitaReportData({
+			performanceCycleId: performanceCycleId,
+			name: name,
+		});
+	};
+
+	/* Synergita report end*/
+
 	return (
 		<Fragment>
 			{/* {roleId !== 1 && !directReports ? (
@@ -1535,6 +1606,50 @@ export default function DownloadReports(props) {
 									)}
 								</Box>
 							</MenuItem>
+						) : (
+							<></>
+						)}
+
+						{tenantData && tenantData.domainName === CompunnelDomainName ? (
+							<>
+								<MenuItem className='reports-download'>
+									<Box className='col col-1'>
+										<Typography variant='body1'>{t('synergitaBackupReport')}</Typography>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('synergitaBackupReport')}
+										</Typography>
+									</Box>
+									<Box className='col col-2'>
+										<Box className='helperText-bottom drawer-date-field'>
+											<CycleDropdownDownloadReport
+												{...props}
+												className={'cycle-dropdown-dl-report'}
+												handleCycleClick={handleSynergitaReportClick}
+												performanceCycleReportList={synergitaReportSelectionList}
+												dropdownType={'performReport'}
+												setPerformList={setSynergitaReportData}
+												performList={synergitaReportData}
+											/>
+										</Box>
+									</Box>
+									<Box className='col col-3'>
+										<OKRButton
+											text={'Download'}
+											className='btn-primary'
+											handleClick={() => {
+												handleSynergitaReportDownloadClick();
+											}}
+										/>
+										{synergitaLoader && (
+											<Box className='spinner'>
+												<Box className='bounce1'></Box>
+												<Box className='bounce2'></Box>
+												<Box className='bounce3'></Box>
+											</Box>
+										)}
+									</Box>
+								</MenuItem>
+							</>
 						) : (
 							<></>
 						)}

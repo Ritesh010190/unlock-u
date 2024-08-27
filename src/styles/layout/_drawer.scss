@@ -206,6 +206,19 @@
 			}
 		}
 	}
+	&.review-conversation-drawer {
+		.drawer-area {
+			.drawer-content {
+				.drawer-inner-content {
+					.drawer-tabs-panel {
+						max-height: calc(100vh - 160px);
+						min-height: calc(100vh - 160px);
+					}
+				}
+			}
+		}
+	}
+
 	/**main drawer sub panel css start here**/
 	&.main-drawer-subpanel {
 		.MuiDrawer-paper {

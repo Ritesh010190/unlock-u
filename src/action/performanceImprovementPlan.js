@@ -31,7 +31,8 @@ import {
 	getFeedbackAlertApi,
 	uploadPIPMultiDocumentAPI,
 	deleteUploadedFilesAPI,
-	getFeedbackReasonAPI
+	getFeedbackReasonAPI,
+	getFeedbackPermission,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -165,6 +166,11 @@ const fetchPipFilterFailed = (error) => ({
 export const getOtherFeedbackListingData = (data) => {
 	return () => {
 		return getOtherFeedbackListing(data);
+	};
+};
+export const getFeedbackPermissionApi = (data) => {
+	return () => {
+		return getFeedbackPermission(data);
 	};
 };
 export const getPipListingFilter = (data) => {

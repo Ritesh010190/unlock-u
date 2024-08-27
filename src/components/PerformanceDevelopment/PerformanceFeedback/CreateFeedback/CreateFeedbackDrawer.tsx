@@ -42,7 +42,7 @@ import { extendMoment } from 'moment-range';
 import { globalSearchAPIWithTeam } from '../../../../action/search';
 import { OKRButton } from '../../../Common/OKRButton';
 import { HeaderTooltip } from '../../../Reports/HeaderTooltip';
-import { getSearchDefaultUser } from '../../../../action/personalFeedback';
+import { getSearchDefaultUser, getSearchFeedbackApi } from '../../../../action/personalFeedback';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -76,6 +76,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		minEndDateValue,
 		setMinDateValue,
 		timeFrameChangeReasonTypes,
+		employeeFeedbackPermission,
 	} = props;
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
@@ -110,7 +111,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	) => {
 		if (value.length >= 3) {
 			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
-			const resp: any = await dispatch(globalSearchAPIWithTeam(value, 1, 99999, 1));
+			const resp: any = await dispatch(getSearchFeedbackApi(requestParam)); // change here
 			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 				const { entityList } = resp?.data || {};
 				// console.log(allReviewersListValue);
@@ -453,7 +454,11 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 															<ReactDateRangePicker
 																type={'FeedbackDates'}
 																selectedCycleDetails={{}}
-																minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+																minimumDate={
+																	employeeFeedbackPermission.isPastDateFeedbackCreationAllow
+																		? new Date(minDateValue)
+																		: new Date()
+																}
 																maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 																handleDateSelection={(
 																	range: any,
@@ -523,7 +528,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 															<ReactDateRangePicker
 																type={'FeedbackDates'}
 																selectedCycleDetails={{}}
-																minimumDate={minEndDateValue ? new Date(minEndDateValue) : new Date()}
+																minimumDate={minEndDateValue ? feedbackFormDetails.timeframeStartDate : new Date()}
 																maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 																handleDateSelection={(
 																	range: any,
@@ -639,8 +644,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 												)}
 										</Box>
 									</Box>
-									<Box className='drawer-input-field' id='feedback_extend_reason'>
-										{feedbackFormDetails?.fromExtension && feedbackFormDetails?.isTimeFrameChanged && (
+									{feedbackFormDetails?.fromExtension && feedbackFormDetails?.isTimeFrameChanged && (
+										<Box className='drawer-input-field' id='feedback_extend_reason'>
 											<Box className='pip-input-field '>
 												<Box className='helperText-bottom'>
 													<FormLabel id='pip-reason' component='legend'>
@@ -709,8 +714,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 													{t('reasonNote')}
 												</Typography>
 											</Box>
-										)}
-									</Box>
+										</Box>
+									)}
 								</>
 							)}
 

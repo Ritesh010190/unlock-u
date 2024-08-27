@@ -52,6 +52,7 @@ import {
 	SAVE_PERFORMANCE_WORKFLOW,
 	SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE,
 	POST_GOALS_REVIEW,
+	GET_GOALS_REVIEW_LIST,
 	EACH_GOAL_FORM_DOWNLOAD,
 	PERFORMANCE_GOAL_WORKFLOW,
 	SEARCH_ONGOING_EMPLOYEE,
@@ -62,6 +63,9 @@ import {
 	GET_GOALS_REVIEW_WORKFLOW_LIST,
 	GET_REVIEW_USER_LIST,
 	GOALS_REVIEW_CYCLE_DELETE,
+	GET_SELF_REVIEW_LISTING,
+	GOAL_REVIEW_SAVE,
+	TEAM_REVIEW_USER_LIST,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -132,8 +136,11 @@ export const deleteGoalFormAPI = (data) => deleteRequest(`${PERFORMACE_GOAL_FORM
 export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOAL_LIST}?${data}`, data);
 export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}?${data}`, data);
 export const savePerformanceGoalUserAPI = (data) => postRequest(`${PERFORMANCE_GOAL_SAVE}`, data);
+export const saveGoalReviewSaveAPI = (data) => postRequest(`${GOAL_REVIEW_SAVE}`, data);
+export const getTeamReviewUserListAPI = (data) => postRequest(`${TEAM_REVIEW_USER_LIST}`, data);
 export const getPerformanceGoalAttachmentAPI = (data) => getRequest(`${PERFORMANCE_GOAL_DOCUMENT}?${data}`, data);
 export const getPerformanceGoalTeamDetailsAPI = (data) => postRequest(`${PERFORMANCE_GOAL_TEAM_DETAILS}`, data);
+export const getSelfReviewListAPI = (data) => getRequest(`${GET_SELF_REVIEW_LISTING}?${data}`, data);
 
 export const getPerformanceGoalResponseListAPI = (data) =>
 	getRequest(`${PERFORMANCE_GOAL_RESPONSE_LIST}?${data}`, data);
@@ -147,3 +154,4 @@ export const searchOngoingApi = (data) => getRequest(`${SEARCH_ONGOING_EMPLOYEE}
 export const getGoalConversationAlert = (data) => getRequest(`${GOAL_CONVERSATION_ALERT}`, data);
 export const savePerformanceGoalReviewCycleAPI = (data) => postRequest(`${POST_GOALS_REVIEW}`, data);
 export const deleteGoalReviewCycleAPI = (data) => deleteRequest(`${GOALS_REVIEW_CYCLE_DELETE}?${data}`, data);
+export const getPerformanceGoalReviewCycleAPI = (data) => getRequest(`${GET_GOALS_REVIEW_LIST}`, data);

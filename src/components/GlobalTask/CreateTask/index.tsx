@@ -346,7 +346,6 @@ export const CreateTask: React.FC<any> = (props: any) => {
 	const handleRemoveKR = (e: any) => {
 		setFormDetails({ ...formDetails, goalTypeId: Enums.ZERO, goalId: Enums.ZERO, linkedKRDetails: null });
 	};
-	// console.log('CreateTask ===> formDetails ===>', formDetails);
 
 	return (
 		<Box className='create-task-block'>

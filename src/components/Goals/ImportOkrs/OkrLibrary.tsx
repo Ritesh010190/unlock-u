@@ -176,9 +176,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 		} else if (counter > 0 && counter < mainData.importLibraryOkrResponse.length) {
 			selection = 2;
 		}
-		if (mainData.importLibrarySubCategoryId === 3) {
-			console.log(selection, mainData.name);
-		}
+
 		return selection;
 	};
 	return (
@@ -354,7 +352,9 @@ export const OkrLibrary: React.FC<any> = (props) => {
 														/>
 														<Accordion
 															expanded={expanded === `panel${index + '_' + librarySubData.importLibrarySubCategoryId}`}
-															onChange={handlePanelChange(`panel${index + '_' + librarySubData.importLibrarySubCategoryId}`)}
+															onChange={handlePanelChange(
+																`panel${index + '_' + librarySubData.importLibrarySubCategoryId}`
+															)}
 														>
 															<AccordionSummary
 																expandIcon={<RightArrowIcon />}
