@@ -3,6 +3,7 @@ import {
 	getSelfAssessmentAPI,
 	saveAssessmentFormAPI,
 	saveMultipleAssessmentFormAPI,
+	getAllAssessmentData,
 } from '../services/UserPerformance';
 import {
 	GET_EMPLOYEE_ASSESSMENT_FAILED,
@@ -21,6 +22,11 @@ export const saveAssessmentForm = (data) => {
 export const getSelfAssessment = (data) => {
 	return () => {
 		return getSelfAssessmentAPI(data);
+	};
+};
+export const getDownloadAssessmentData = (data) => {
+	return () => {
+		return getAllAssessmentData(data);
 	};
 };
 const getSelfAssessmentFailed = (error) => ({
