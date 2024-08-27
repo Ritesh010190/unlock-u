@@ -144,7 +144,7 @@ export const UserAssessmentForm = (props: any) => {
 						</>
 					) : (
 						<>
-							<Typography variant='h5'>
+							{/* <Typography variant='h5'>
 								<Link
 									id={'employee_overview'}
 									target='_blank'
@@ -157,7 +157,7 @@ export const UserAssessmentForm = (props: any) => {
 									</span>
 									{t('Employee Overview')}
 								</Link>
-							</Typography>
+							</Typography> */}
 							{selectedUserAssessment && selectedUserAssessment?.piFilePath ? (
 								<Typography variant='h5'>
 									<Link
