@@ -35,7 +35,6 @@ export function AssessmentDetailPdf(props) {
 
 	return (
 		<Fragment>
-			{console.log(data.finalRatingScoreResponse)}
 			<Document>
 				<Page size='A4' style={styles.page} wrap>
 					<View style={styles.page_wrap}>
