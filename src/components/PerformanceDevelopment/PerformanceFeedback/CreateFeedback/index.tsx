@@ -22,7 +22,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 
 export const CreateFeedback: React.FC<any> = (props: any) => {
-	const { openCreatePipForm, setOpenFeedbackDrawer, showMsg } = props;
+	const { openCreatePipForm, setOpenFeedbackDrawer, showMsg, employeeFeedbackPermission } = props;
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [isCategoryVisible, setIsCategoryVisible] = useState<boolean>(false);
 	const [isTimeFrameVisible, setIsTimeFrameVisible] = useState<boolean>(false);
@@ -435,6 +435,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 							minEndDateValue={minDateValue}
 							setMinDateValue={setMinDateValue}
 							timeFrameChangeReasonTypes={timeFrameChangeReasonTypes}
+							employeeFeedbackPermission={employeeFeedbackPermission}
 						/>
 					</Box>
 				}

@@ -114,13 +114,13 @@ export const TeamAssessmentHeader = (props: any) => {
 	const handleRatingDropdown = () => {
 		setOpenFinalRating((prev: Boolean) => !prev);
 	};
-	const ctrlClick = (event: any, selectedTab: number) => {
+	const ctrlClick = (event: any, selectedTab: number, activeTile: number) => {
 		if (event.ctrlKey) {
 			let url = 'redirectUrl=perform/' + cycleId + '/' + selectedUserAssessment?.employeeId + '/1/' + (selectedTab + 1);
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			window.open(window.location.href, '_blank');
 		} else {
-			//console.log('Ctrl key not pressed, default behavior');
+			setActiveTileData(activeTile);
 		}
 	};
 	const handleRatingClickAway = () => {
@@ -164,8 +164,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									}`}
 									onClick={(event: any) => {
 										if (takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0) {
-											setActiveTileData(1);
-											ctrlClick(event, 0);
+											ctrlClick(event, 0, 1);
 										}
 									}}
 									ref={refSelf}
@@ -222,8 +221,7 @@ export const TeamAssessmentHeader = (props: any) => {
 							<div
 								className={`assessment-box enable-box ${activeTile === 2 && 'active'}`}
 								onClick={(event: any) => {
-									setActiveTileData(2);
-									ctrlClick(event, 1);
+									ctrlClick(event, 1, 2);
 								}}
 								ref={refManager}
 							>

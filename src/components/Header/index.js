@@ -45,6 +45,7 @@ import {
 	GLOBAL_Task,
 	PERFORM_DEVELOPMENT,
 	LETTER_GEN,
+	GOAL_REVIEW,
 } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
@@ -70,7 +71,7 @@ import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
 import { LEARNING, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 import { GlobalTask } from './GlobalTask';
-import { supportModuleAlignGoals } from '../Admin/AdminConstant';
+import { supportModuleAlignGoals, supportModuleAlignOkr } from '../Admin/AdminConstant';
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
@@ -492,6 +493,7 @@ export default function Header(props) {
 					{props.isDashboard &&
 					(props.currentRoute === DASHBOARD ||
 						window?.location?.pathname === DASHBOARD ||
+						window?.location?.pathname === HOME ||
 						props.currentRoute === '/') ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
@@ -510,6 +512,12 @@ export default function Header(props) {
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
 								{window?.location?.pathname === HOME && checkSupportPermission(supportModuleAlignGoals) && (
 									<GoalCycleTab {...props} />
+								)}
+								{window?.location?.pathname === HOME && checkSupportPermission(supportModuleAlignOkr) && (
+									<>
+										<PrimarySearch {...props} />
+										<TenureNavigation {...props} handleToggle={handleToggle} />
+									</>
 								)}
 								<OKRButton
 									className='global-task-btn'
@@ -620,13 +628,13 @@ export default function Header(props) {
 										</Button>
 									</Tooltip>
 								)}
-								{checkSupportPermission(supportModuleAlignGoals) ? (
+								{/* {checkSupportPermission(supportModuleAlignGoals) ? (
 									<GoalCycleTab {...props} />
-								) : (
-									
-										<TenureNavigation {...props} handleToggle={handleToggle} />
-									
-								)}
+								) : ( */}
+
+								<TenureNavigation {...props} handleToggle={handleToggle} />
+
+								{/* )} */}
 
 								<OKRButton
 									className='global-task-btn'

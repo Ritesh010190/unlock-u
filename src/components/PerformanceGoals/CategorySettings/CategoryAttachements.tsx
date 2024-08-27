@@ -28,7 +28,6 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 	const [performanceGoalsDocument, setPerformanceGoalsDocument] = useState<any[]>([]);
 	const [performanceGoalsDeletedDocument, setPerformanceGoalsDeletedDocument] = useState<any[]>([]);
 
-	console.log(props.loader, props.setLoader)
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	useEffect(() => {
 		getUserPerformanceGoalsList();

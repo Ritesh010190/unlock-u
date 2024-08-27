@@ -47,7 +47,6 @@ export const EditConversations: React.FC<any> = (props) => {
 				setEditorText={setEditedConversationsContent}
 				editorText={editedConversationsContent}
 				handleSave={(e: any) => {
-					console.log(editedConversationsContent, editedImageList)
 					createConversation(editedConversationsContent, editedImageList);
 				}}
 				handleCancel={() => {

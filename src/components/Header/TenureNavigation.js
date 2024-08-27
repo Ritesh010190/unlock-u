@@ -286,6 +286,11 @@ export default function TenureNavigation(props) {
 					removeLocalStorageItem('redirectUrl');
 					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
+				} else if (redirectUrl.url.includes('userdeleted')) {
+					setLocalStorageItem('LoginAs', 'user');
+					removeLocalStorageItem('redirectUrl');
+					setLocalStorageItem('reloadComplete', 'user');
+					history.push(HOME);
 				} else if (redirectUrl.url.includes('unlockaccount')) {
 					// handles redirection click from email
 					setLocalStorageItem('unlockUser', true);
@@ -345,10 +350,11 @@ export default function TenureNavigation(props) {
 
 	useEffect(() => {
 		let saveCycleObject = { index: 0, quarter: {} };
+		let cycleId = getLocalStorageItem('cycleId');
 		if (organizationCycle.cycleDetails && organizationCycle.cycleDetails.length) {
 			let currentCycleObj = organizationCycle.cycleDetails.filter((item) =>
 				item.quarterDetails.some((quarter, index) => {
-					if (quarter.organisationCycleId === parseInt(props.currentCycleId.organisationCycleId)) {
+					if (quarter.organisationCycleId === parseInt(currentCycleId || cycleId)) {
 						saveCycleObject = {
 							cycleYear: item.year,
 							quarter: quarter,

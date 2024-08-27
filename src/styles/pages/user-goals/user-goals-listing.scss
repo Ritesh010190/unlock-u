@@ -296,20 +296,16 @@ body {
 					}
 					.user-goals-actions {
 						margin-top: 15px;
+						.user-goals-hvr-actions {
+							button {
+								opacity: 1;
+							}
+						}
 					}
 					.helperText-bottom {
 						.error-field,
 						.Mui-error {
 							z-index: 1;
-						}
-					}
-				}
-				&:hover {
-					.user-goals-actions {
-						.user-goals-hvr-actions {
-							button {
-								opacity: 1;
-							}
 						}
 					}
 				}
@@ -392,7 +388,6 @@ body {
 			.user-goals-hvr-actions {
 				button {
 					padding: 0;
-					opacity: 0;
 				}
 			}
 		}
@@ -558,6 +553,18 @@ body {
 											}
 											.MuiTouchRipple-root {
 												display: none;
+											}
+										}
+									}
+									&.disabled {
+										.attachment-action {
+											.delete-btn {
+												cursor: default;
+												svg {
+													path {
+														fill: rgba($color-primary2, 0.5);
+													}
+												}
 											}
 										}
 									}

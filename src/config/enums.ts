@@ -157,3 +157,35 @@ export enum EnumPerformanceGoalCycleStatus {
 	Published,
 	Completed,
 }
+
+export enum EnumAllowUsersToCreateFeedback {
+	ReportingManager = 1,
+	AllInlineReportingManagers = 2,
+	SkipManager = 3,
+	BUHead = 4,
+	HRBP = 5
+}
+
+export enum EnumCommentModuleId {
+	Recognisation = 1,
+       ReplyComments = 2,
+       PIPComments = 3,
+       FeedbackComments = 4,
+       PerformanceGoalComments = 5,
+       PerformanceGoalReplyComments = 6,
+       PerformanceGoalReviewComments = 7,
+       PerformanceGoalReviewReplyComments = 8,
+       PerformanceTeamReviewComments = 9,
+       PerformanceTeamReviewReplyComments = 10,
+}
+export enum EnumLikeModule {
+	CommentsLike = 3,
+    CommentReplyLike = 4,
+    CommentsGoalLike = 5,
+    CommentReplyGoalLike = 6,
+    TaskConversation = 7,
+    CommentsReviewGoalLike = 8,
+    CommentReplyReviewGoalLike = 9,
+    CommentsTeamReviewLike = 10,
+    CommentReplyTeamReviewLike = 11,
+}
