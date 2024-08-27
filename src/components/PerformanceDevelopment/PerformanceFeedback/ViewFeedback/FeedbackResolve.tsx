@@ -213,7 +213,7 @@ export const FeedbackResolve = (props: any) => {
 							/>
 						</Box>
 					</Box>
-				) : feedbackDetails?.feedbackStatusId === Enums.FOUR || feedbackDetails?.feedbackStatusId === Enums.FIVE ? (
+				) : feedbackDetails?.feedbackStatusId > Enums.THREE ? (
 					<>
 						{feedbackDetails?.resolveDetails ? (
 							<Box className='resolve-read-mode'>

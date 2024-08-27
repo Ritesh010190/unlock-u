@@ -388,7 +388,6 @@ export const PipDetails = (props: any) => {
 			setFeedbackReviewersList(reviewers);
 		}
 	};
-	console.log(pipFormDetails, pipFormDetails.nomineeId);
 	return (
 		<>
 			<Box className='pip-details-area'>

@@ -58,7 +58,6 @@ export const PeopleProgress: React.FC<any> = (props) => {
 		setSelectedOption(peopleSelectedOption);
 	}, [peopleSelectedOption]);
 	/*useEffect(() => {
-		console.log(searchText, pageIndex, filterDetails, teamToFilter);
 	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);*/
 	useEffect(() => {
 		getDrDetails();
@@ -265,8 +264,8 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				{/* Cards listing */}
 				{listLoading ? (
 					<Box className='loading-center-global'>
-					<Typography>Loading...</Typography>
-				</Box>
+						<Typography>Loading...</Typography>
+					</Box>
 				) : directReportResultStatus && drUserData && drUserData.length > 0 ? (
 					<Box className='people-progress-listing-area'>
 						{drUserData.map((item: any, index: any) => (

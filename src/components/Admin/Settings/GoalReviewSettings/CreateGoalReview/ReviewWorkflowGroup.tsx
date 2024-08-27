@@ -29,8 +29,6 @@ export const ReviewWorkflowGroup: React.FC<any> = (props: any) => {
 	const handleSelection = (selectedValue: any) => {
 		handleClickAway();
 		setSelectedValue(selectedValue);
-		console.log(selectedValue);
-
 		handleChange(selectedValue);
 	};
 	return (

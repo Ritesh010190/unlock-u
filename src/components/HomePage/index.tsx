@@ -87,7 +87,6 @@ const Home: React.FC<any> = (props: any) => {
 	const { isDashboardRefreshValue } = useSelector((state: any) => state.signalRReducer);
 	useEffect(() => {
 		getPerformanceGoalsDashboardData();
-		console.log(performanceGoalsData);
 	}, []);
 
 	useEffect(() => {
