@@ -113,7 +113,8 @@ export function AssessmentDetailPdf(props) {
 							<View style={styles.meeting_content_head}>
 								<Text style={styles.meeting_title_text}>{'My Assessment'}</Text>
 							</View>
-							{data.selfAssessment?.performanceRoleLinkedFormSection?.length > 0 ? (
+							{data.selfAssessment?.performanceRoleLinkedFormSection?.length > 0 &&
+							data.selfAssessment?.status !== 0 ? (
 								<View style={styles.meeting_notes}>
 									<View style={styles.meeting_notes_inner}>
 										<View style={styles.meeting_tasks_inner_wrap}>
@@ -146,7 +147,15 @@ export function AssessmentDetailPdf(props) {
 									</View>
 								</View>
 							) : (
-								<></>
+								<View style={styles.meeting_notes}>
+									<View style={styles.meeting_notes_inner}>
+										<View style={styles.meeting_tasks_inner_wrap}>
+											<View style={styles.sectionBackground}>
+												<Text style={styles.not_yet_submitted}>Not yet submitted</Text>
+											</View>
+										</View>
+									</View>
+								</View>
 							)}
 						</View>
 
@@ -154,7 +163,8 @@ export function AssessmentDetailPdf(props) {
 							<View style={styles.meeting_content_head}>
 								<Text style={styles.meeting_title_text}>{'Manager Assessment'}</Text>
 							</View>
-							{data.managerAssessment?.performanceRoleLinkedFormSection?.length > 0 ? (
+							{data.managerAssessment?.performanceRoleLinkedFormSection?.length > 0 &&
+							data.managerAssessment?.status !== 0 ? (
 								<View style={styles.meeting_notes}>
 									<View style={styles.meeting_notes_inner}>
 										<View style={styles.meeting_tasks_inner_wrap}>
@@ -187,7 +197,15 @@ export function AssessmentDetailPdf(props) {
 									</View>
 								</View>
 							) : (
-								<></>
+								<View style={styles.meeting_notes}>
+									<View style={styles.meeting_notes_inner}>
+										<View style={styles.meeting_tasks_inner_wrap}>
+											<View style={styles.sectionBackground}>
+												<Text style={styles.not_yet_submitted}>Not yet submitted</Text>
+											</View>
+										</View>
+									</View>
+								</View>
 							)}
 						</View>
 
@@ -195,7 +213,7 @@ export function AssessmentDetailPdf(props) {
 							<View style={styles.meeting_content_head}>
 								<Text style={styles.meeting_title_text}>{'Final Assessment'}</Text>
 							</View>
-							{data.finalRatingScoreResponse ? (
+							{data.finalRatingScoreResponse && data.finalRatingScoreResponse?.status !== 0 ? (
 								<View style={styles.meeting_notes}>
 									<View style={styles.meeting_notes_inner}>
 										<View style={styles.meeting_tasks_inner_wrap}>
@@ -220,7 +238,15 @@ export function AssessmentDetailPdf(props) {
 									</View>
 								</View>
 							) : (
-								<></>
+								<View style={styles.meeting_notes}>
+									<View style={styles.meeting_notes_inner}>
+										<View style={styles.meeting_tasks_inner_wrap}>
+											<View style={styles.sectionBackground}>
+												<Text style={styles.not_yet_submitted}>Not yet submitted</Text>
+											</View>
+										</View>
+									</View>
+								</View>
 							)}
 						</View>
 
@@ -258,7 +284,7 @@ export function AssessmentDetailPdf(props) {
 													{/* Objective Row */}
 													<View style={styles.tableRow}>
 														<View style={[styles.tableCol, styles.tableColfull]}>
-															<Text style={[styles.tableHeader, styles.tableColfull]}>{item?.objectiveName}</Text>
+															<Text style={[styles.tableHeader]}>{item?.objectiveName}</Text>
 														</View>
 														<View style={styles.tableCol}></View>
 														<View style={styles.tableCol}>
@@ -305,10 +331,14 @@ export function AssessmentDetailPdf(props) {
 														<View style={styles.tableRow}>
 															<View style={[styles.tableCol, styles.tableColfull]}>
 																<Text style={styles.tableCell}>{kr.keyResult}</Text>
-																<Text style={styles.tableCell}>
-																	End Date: {getMonthDateYearTime(kr.endDate)}; Assigned By: {kr.score}; Status:{' '}
-																	{kr.progress}
-																</Text>
+																<View style={styles.tableKrDetails}>
+																	<Text style={[styles.tableInnerCell, styles.tableInnerCellBold]}>End Date:</Text>
+																	<Text style={styles.tableInnerCell}>{getMonthDateYearTime(kr.endDate)};</Text>
+																	<Text style={[styles.tableInnerCell, styles.tableInnerCellBold]}>Assigned By:</Text>
+																	<Text style={styles.tableInnerCell}>{kr.score};</Text>
+																	<Text style={[styles.tableInnerCell, styles.tableInnerCellBold]}>Status:</Text>
+																	<Text style={styles.tableInnerCell}>{kr.progress}</Text>
+																</View>
 															</View>
 															<View style={styles.tableCol}>
 																<Text style={styles.tableCell}>{kr.target}</Text>

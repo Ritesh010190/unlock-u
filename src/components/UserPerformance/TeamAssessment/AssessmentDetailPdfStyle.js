@@ -503,6 +503,7 @@ export const styles = StyleSheet.create({
 	},
 	comments_title: {
 		paddingTop: 10,
+		paddingBottom: 3,
 		fontWeight: 700,
 		fontFamily: 'Helvetica-Bold',
 	},
@@ -583,5 +584,25 @@ export const styles = StyleSheet.create({
 		borderLeftWidth: 0,
 		borderTopWidth: 0,
 		borderColor: '#cee3ff',
+	},
+	tableKrDetails: {
+		paddingLeft: 10,
+		paddingRight: 10,
+		paddingTop: 3,
+		paddingBottom: 5,
+		display: 'flex',
+		justifyContent: 'flex-start',
+		flexDirection: 'row',
+		alignItems: 'center',
+	},
+	tableInnerCell: {
+		marginRight: 5,
+		fontSize: 10,
+	},
+	tableInnerCellBold: {
+		color: '#416390',
+	},
+	not_yet_submitted: {
+		fontSize: 12,
 	},
 });
