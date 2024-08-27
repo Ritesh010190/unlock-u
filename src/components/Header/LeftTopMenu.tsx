@@ -607,7 +607,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											</List>
 										</Box>
 									)}
-									{checkSupportPermission(supportModuleAlignGoals) && (
+									{/* {checkSupportPermission(supportModuleAlignGoals) && (
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('performanceAssessment')}</Typography>
 											<List className='left-sub-menu' disablePadding>
@@ -621,7 +621,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<SelfReviewIcon />
 													<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
 												</ListItem>
-												{/* <ListItem
+												<ListItem
 													id='team-review'
 													className={`${
 														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
@@ -630,7 +630,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												>
 													<TeamUserIcon />
 													<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
-												</ListItem> */}
+												</ListItem>
 												{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
 													<ListItem
 														id='team-review'
@@ -643,7 +643,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 														<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
 													</ListItem>
 												)}
-												{/* {okrMasterData?.performanceGoalReviewPermission?.isApprovals && (
+												{okrMasterData?.performanceGoalReviewPermission?.isApprovals && (
 													<ListItem
 														className={`${
 															props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''
@@ -654,10 +654,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 														<Perform360Icon />
 														<Typography variant='h5'>{t('Approvals')}</Typography>
 													</ListItem>
-												)} */}
+												)}
 											</List>
 										</Box>
-									)}
+									)} */}
 									{checkSupportPermission(supportModulePerformAssessment) && (
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('performanceAssessment')}</Typography>
