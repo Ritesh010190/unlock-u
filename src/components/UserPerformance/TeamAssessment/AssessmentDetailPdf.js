@@ -35,6 +35,7 @@ export function AssessmentDetailPdf(props) {
 
 	return (
 		<Fragment>
+			{console.log(data.finalRatingScoreResponse)}
 			<Document>
 				<Page size='A4' style={styles.page} wrap>
 					<View style={styles.page_wrap}>
@@ -59,7 +60,7 @@ export function AssessmentDetailPdf(props) {
 								</View>
 							</View>
 							<View style={styles.meeting_link}>
-								<Text style={styles.meeting_title_text}>{'employee ID'}</Text>
+								<Text style={styles.meeting_title_text}>{'Employee ID'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
 										{data.selfAssessment?.employeeDetailsResponse?.employeeId}
@@ -117,22 +118,21 @@ export function AssessmentDetailPdf(props) {
 									<View style={styles.meeting_notes_inner}>
 										<View style={styles.meeting_tasks_inner_wrap}>
 											{data.selfAssessment?.performanceRoleLinkedFormSection?.map((task, index) => (
-												<View style={[styles.section, styles.sectionBackground]}>
+												<View style={[styles.sectionBackground]}>
 													<Text style={styles.meeting_title_text}>{task.name}</Text>
 													<Text style={styles.meeting_title_content}>{task.description}</Text>
 													{task?.performanceRoleLinkedFormDetails?.map((item, index) => (
-														<View key={index} style={styles.section}>
+														<View style={styles.section}>
 															<Text style={styles.question}>{item.questionsName}</Text>
 
 															{item.ratingValue ? (
-																<Text key={index} style={styles.answer}>
-																	{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}
-																</Text>
+																<Text style={styles.answer}>{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}</Text>
 															) : (
 																<Text>--</Text>
 															)}
+															<Text style={styles.comments_title}>{'Comments'}</Text>
 															{item.questionCommentBox ? (
-																<Text key={index} style={styles.answer}>
+																<Text style={styles.comments_text}>
 																	{item.questionCommentBox.replace(/<\/?[^>]+>/gi, '')}
 																</Text>
 															) : (
@@ -163,18 +163,17 @@ export function AssessmentDetailPdf(props) {
 													<Text style={styles.meeting_title_text}>{task.name}</Text>
 													<Text style={styles.meeting_title_content}>{task.description}</Text>
 													{task?.performanceRoleLinkedFormDetails?.map((item, index) => (
-														<View key={index} style={styles.section}>
+														<View style={styles.section}>
 															<Text style={styles.question}>{item.questionsName}</Text>
 
 															{item.ratingValue ? (
-																<Text key={index} style={styles.answer}>
-																	{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}
-																</Text>
+																<Text style={styles.answer}>{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}</Text>
 															) : (
 																<Text>--</Text>
 															)}
+															<Text style={styles.comments_title}>{'Comments'}</Text>
 															{item.questionCommentBox ? (
-																<Text key={index} style={styles.answer}>
+																<Text style={styles.comments_text}>
 																	{item.questionCommentBox.replace(/<\/?[^>]+>/gi, '')}
 																</Text>
 															) : (
@@ -194,16 +193,55 @@ export function AssessmentDetailPdf(props) {
 
 						<View style={styles.meeting_section}>
 							<View style={styles.meeting_content_head}>
-								<Text style={styles.meeting_title_text}>{'Okr Data'}</Text>
+								<Text style={styles.meeting_title_text}>{'Final Assessment'}</Text>
 							</View>
-							{data.performanceOkr?.length > 0 ? (
-								<View style={styles.table}>
-									{/* Header Row */}
-									<View style={[styles.tableRow, styles.tableHeader]}>
-										<View style={styles.tableCol}>
-											<Text style={[styles.headerText, { fontWeight: 'bold', fontSize: 12 }]}>Objective Title</Text>
+							{data.finalRatingScoreResponse ? (
+								<View style={styles.meeting_notes}>
+									<View style={styles.meeting_notes_inner}>
+										<View style={styles.meeting_tasks_inner_wrap}>
+											<View style={[styles.sectionBackground]}>
+												<View style={styles.section}>
+													{data.finalRatingScoreResponse?.finalScoreName ? (
+														<Text style={styles.final_rating_value}>{data.finalRatingScoreResponse.questionsName}</Text>
+													) : (
+														<></>
+													)}
+													<Text style={styles.final_comments_title}>{'Comments'}</Text>
+													{data.finalRatingScoreResponse?.finalScoreComment ? (
+														<Text style={styles.final_comments_text}>
+															{data.finalRatingScoreResponse?.finalScoreComment.replace(/<\/?[^>]+>/gi, '')}
+														</Text>
+													) : (
+														<Text>--</Text>
+													)}
+												</View>
+											</View>
 										</View>
-										<View style={styles.tableCol}>
+									</View>
+								</View>
+							) : (
+								<></>
+							)}
+						</View>
+
+						<View style={styles.meeting_section}>
+							<View style={styles.meeting_content_head}>
+								<Text style={styles.meeting_title_text}>{'Objectives & Key Results'}</Text>
+							</View>
+							{data.cycleDetails?.length > 0 ? (
+								data.cycleDetails?.map((cycleData, index) => (
+									<View style={styles.table}>
+										<View style={styles.tableRow}>
+											<View style={styles.tableColHeader}>
+												<Text style={[styles.tableHeader, styles.tableCycleHeader]}>{cycleData.cycle}</Text>
+											</View>
+										</View>
+										{/* Header Row */}
+										{/* <View style={[styles.tableRow, styles.tableHeader]}>
+											<View style={styles.tableCol}>
+												<Text style={[styles.headerText, { fontWeight: 'bold', fontSize: 12 }]}>{cycleData.cycle}</Text>
+											</View>
+											<View style={styles.tableCol}>
 											<Text></Text>
 										</View>
 										<View style={styles.tableCol}>
@@ -212,59 +250,102 @@ export function AssessmentDetailPdf(props) {
 										<View style={styles.tableCol}>
 											<Text style={[styles.headerText, { fontWeight: 'bold', fontSize: 12 }]}>Status</Text>
 										</View>
+										</View> */}
+										{/* Content Rows */}
+										{cycleData.performanceOkrs?.length > 0 ? (
+											cycleData.performanceOkrs?.map((item, index) => (
+												<React.Fragment key={index}>
+													{/* Objective Row */}
+													<View style={styles.tableRow}>
+														<View style={[styles.tableCol, styles.tableColfull]}>
+															<Text style={[styles.tableHeader, styles.tableColfull]}>{item?.objectiveName}</Text>
+														</View>
+														<View style={styles.tableCol}></View>
+														<View style={styles.tableCol}>
+															<Text style={styles.tableHeader}>{item?.score}</Text>
+														</View>
+													</View>
+													<View style={styles.tableRow}>
+														<View style={[styles.tableCol, styles.tableColfull]}></View>
+														<View style={styles.tableCol}>
+															<Text style={styles.tableHeader}>Target</Text>
+														</View>
+														<View style={styles.tableCol}>
+															<Text style={styles.tableHeader}>Actual</Text>
+														</View>
+													</View>
+
+													{/* <View style={[styles.tableRow, styles.tableHeader]}>
+														<View style={styles.tableCol}>
+															<Text style={{ fontWeight: 'bold' }}>{item?.objectiveName}</Text>
+														</View>
+														<View style={styles.tableCol1}>
+															<Text></Text>
+														</View>
+														<View style={styles.tableCol2}>
+															<Text style={{ fontWeight: 'bold' }}>{item?.score}</Text>
+														</View>
+													</View> */}
+
+													{/* Key Results Header Row */}
+													{/* <View style={[styles.tableRow, styles.tableHeader]}>
+														<View style={styles.tableCol}>
+															<Text></Text>
+														</View>
+														<View style={styles.tableCol1}>
+															<Text style={{ fontWeight: 'bold' }}>{'Target'}</Text>
+														</View>
+														<View style={styles.tableCol2}>
+															<Text style={{ fontWeight: 'bold' }}>{'Actual'}</Text>
+														</View>
+													</View> */}
+
+													{/* Key Results Rows */}
+													{item.performanceKrs?.map((kr, index) => (
+														<View style={styles.tableRow}>
+															<View style={[styles.tableCol, styles.tableColfull]}>
+																<Text style={styles.tableCell}>{kr.keyResult}</Text>
+																<Text style={styles.tableCell}>
+																	End Date: {getMonthDateYearTime(kr.endDate)}; Assigned By: {kr.score}; Status:{' '}
+																	{kr.progress}
+																</Text>
+															</View>
+															<View style={styles.tableCol}>
+																<Text style={styles.tableCell}>{kr.target}</Text>
+															</View>
+															<View style={styles.tableCol}>
+																<Text style={styles.tableCell}>{kr.score}</Text>
+															</View>
+														</View>
+
+														// <View style={styles.tableRow} key={index}>
+														// 	<View style={styles.tableCol}>
+														// 		<Text style={styles.inner_text_kr}>{kr.keyResult}</Text>
+														// 		<Text style={styles.inner_text}>
+														// 			<Text style={styles.inner_text_bold}>End Date :</Text>{' '}
+														// 			{getMonthDateYearTime(kr.endDate)}{' '}
+														// 			<Text style={styles.inner_text_bold}>Assigned By :</Text> {kr.score}{' '}
+														// 			<Text style={styles.inner_text_bold}>Status :</Text> {kr.progress}
+														// 		</Text>
+														// 	</View>
+														// 	<View style={styles.tableCol1}>
+														// 		<Text>{kr.target}</Text>
+														// 	</View>
+														// 	<View style={styles.tableCol2}>
+														// 		<Text>{kr.score}</Text>
+														// 	</View>
+														// </View>
+													))}
+													<View style={styles.tableRow}>
+														<View style={styles.tableColFullBlank}></View>
+													</View>
+												</React.Fragment>
+											))
+										) : (
+											<></>
+										)}
 									</View>
-
-									{/* Content Rows */}
-									{data.performanceOkr?.map((item, index) => (
-										<React.Fragment key={index}>
-											{/* Objective Row */}
-											<View style={[styles.tableRow, styles.tableHeader]}>
-												<View style={styles.tableCol}>
-													<Text style={{ fontWeight: 'bold' }}>{item?.objectiveName}</Text>
-												</View>
-												<View style={styles.tableCol1}>
-													<Text></Text>
-												</View>
-												<View style={styles.tableCol2}>
-													<Text style={{ fontWeight: 'bold' }}>{item?.score}</Text>
-												</View>
-											</View>
-
-											{/* Key Results Header Row */}
-											<View style={[styles.tableRow, styles.tableHeader]}>
-												<View style={styles.tableCol}>
-													<Text></Text>
-												</View>
-												<View style={styles.tableCol1}>
-													<Text style={{ fontWeight: 'bold' }}>{'Target'}</Text>
-												</View>
-												<View style={styles.tableCol2}>
-													<Text style={{ fontWeight: 'bold' }}>{'Actual'}</Text>
-												</View>
-											</View>
-
-											{/* Key Results Rows */}
-											{item.performanceKrs?.map((kr, index) => (
-												<View style={styles.tableRow} key={index}>
-													<View style={styles.tableCol}>
-														<Text style={styles.inner_text_kr}>{kr.keyResult}</Text>
-														<Text style={styles.inner_text}>
-															<Text style={styles.inner_text_bold}>End Date :</Text> {getMonthDateYearTime(kr.endDate)}{' '}
-															<Text style={styles.inner_text_bold}>Assigned By :</Text> {kr.score}{' '}
-															<Text style={styles.inner_text_bold}>Status :</Text> {kr.progress}
-														</Text>
-													</View>
-													<View style={styles.tableCol1}>
-														<Text>{kr.target}</Text>
-													</View>
-													<View style={styles.tableCol2}>
-														<Text>{kr.score}</Text>
-													</View>
-												</View>
-											))}
-										</React.Fragment>
-									))}
-								</View>
+								))
 							) : (
 								<></>
 							)}
