@@ -5,10 +5,14 @@ import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { SelfReviewIcon } from '../../../config/svg/CommonSvg';
 import { PerformanceIcon } from '../../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
-import { getFullName, getUserName } from '../../../config/utils';
+import { getFullName, getUserName, getUserDetails } from '../../../config/utils';
 import ChatBotIcon from '../../../images/chatbot_blink.svg';
+import { aiBotOKRDataReader } from '../../../action/aiBot';
+import { useDispatch } from 'react-redux';
 
 export const ShortAnswerRating = (props: any) => {
+	const dispatch = useDispatch();
+	const userDetails = getUserDetails();
 	const {
 		t,
 		section,
@@ -48,6 +52,57 @@ export const ShortAnswerRating = (props: any) => {
 			? `${employeeDetails?.employeeId}_${sectionIndex}_${questionIndex}`
 			: selectedKeyValue || '';
 	};
+
+	const organizationId = 'd78ed092-0dd6-46ea-8e08-af648f53cfc7';
+	const projectId = '583EC284-1A50-444B-A9E7-6B5C6E52BF8B';
+	const seckey = 'authorkey';
+	const emailId = userDetails.emailId || 'default-email@example.com';
+
+	const encodeBase64 = (str: string) => btoa(btoa(str));
+	const orgencode = encodeBase64(`${organizationId}~${seckey}`);
+	const projectencode = encodeBase64(`${projectId}~${seckey}`);
+	const emailidencode = encodeBase64(`${emailId}~${seckey}`);
+
+	const iframeUrl = `https://aiauthor-dev.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}`;
+
+	async function authenticateUser() {
+		try {
+			const emailId = userDetails.emailId;
+			const password = 'abcd';
+			const organizationId = 'd78ed092-0dd6-46ea-8e08-af648f53cfc7';
+			const isSSO = true;
+			const projectId = '583EC284-1A50-444B-A9E7-6B5C6E52BF8B';
+			const OrgSecretKey = 'ReC5vOsnE8sKfYxgtgQb';
+
+			let userData = {
+				orgId: organizationId,
+				project_id: projectId,
+				userId: 5, // not available in userDetails or storage
+				module_name: 'PMS',
+				pms_request: {
+					employeeId: 1305,
+					cycleId: 288,
+				},
+				emailId: emailId,
+				password: password,
+				isSSO: isSSO,
+				OrgSecretKey: OrgSecretKey,
+			};
+
+			const actionDataReader: any = await dispatch(aiBotOKRDataReader(userData));
+			console.log(actionDataReader.data);
+
+			// Post the response data to the iframe
+			const iframe = document.getElementById('chatbot-iframe') as HTMLIFrameElement;
+			if (iframe && iframe.contentWindow) {
+				iframe.contentWindow.postMessage(actionDataReader.data, '*');
+			}
+
+			return actionDataReader;
+		} catch (error) {
+			console.error('Error:', error);
+		}
+	}
 
 	return (
 		<>
@@ -224,8 +279,8 @@ export const ShortAnswerRating = (props: any) => {
 								) : (
 									<Typography className='no-response-txt'>No response</Typography>
 								)}
-								<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: "30px" }}>
-									<img src={ChatBotIcon} alt="Chatbot" style={{ cursor: 'pointer', marginTop: '10px' }} />
+								<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: '30px' }}>
+									<img src={ChatBotIcon} alt='Chatbot' style={{ cursor: 'pointer', marginTop: '10px' }} />
 								</Box>
 							</Box>
 						</Box>
@@ -233,12 +288,14 @@ export const ShortAnswerRating = (props: any) => {
 				</Box>
 			</Box>
 
-			<Dialog open={showIframeDialog} onClose={handleCloseModal} maxWidth="md" fullWidth>
+			<Dialog open={showIframeDialog} onClose={handleCloseModal} maxWidth='md' fullWidth>
 				<DialogContent>
 					<iframe
-						src="https://aiauthor-dev.unlocku.com/"
-						title="Chatbot"
+						id='chatbot-iframe'
+						src={iframeUrl}
+						title='Chatbot'
 						style={{ width: '100%', height: '500px', border: 'none' }}
+						onLoad={authenticateUser}
 					></iframe>
 				</DialogContent>
 			</Dialog>

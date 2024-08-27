@@ -658,6 +658,4 @@ export const FEEDBACK_AVAILABLE_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/Is
 export const FEEDBACK_SEARCH_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneEmployeeSearch`;
 
 //Ai Bot
-export const aiBotLogin = `${aiBotBaseUrl}/aiauthor-dev/identity/login`;
 export const aiBotOKRDataReader = `${aiBotOKRBaseUrl}/okr_data_reader`;
-export const aiBotChatOKR = `${aiBotOKRBaseUrl}/chat_okr`;
