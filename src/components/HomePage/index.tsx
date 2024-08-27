@@ -843,18 +843,20 @@ const Home: React.FC<any> = (props: any) => {
 										</Box>
 									)}
 
-									<Box
-										className='landing-col-row landing-page-row-3'
-										//style={{ display: coursesDataLoaded && trendingCoursesLoaded ? '' : 'none' }}
-									>
-										<Box className='col-left recommended-courses white-box'>
-											<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
+									{tenantData.tenantId !== '4f2e7e9e-acd3-4d6a-b83c-216827b87196' && (
+										<Box
+											className='landing-col-row landing-page-row-3'
+											//style={{ display: coursesDataLoaded && trendingCoursesLoaded ? '' : 'none' }}
+										>
+											<Box className='col-left recommended-courses white-box'>
+												<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
+											</Box>
+											<Box className='col-right to-do-courses white-box'>
+												<Typography variant='h6'>{t('toDoCourses')}</Typography>
+												<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />
+											</Box>
 										</Box>
-										<Box className='col-right to-do-courses white-box'>
-											<Typography variant='h6'>{t('toDoCourses')}</Typography>
-											<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />
-										</Box>
-									</Box>
+									)}
 									{/* {(!coursesDataLoaded || !trendingCoursesLoaded) && (
 									<Box className='loading-center-type1'>{t('loading')}</Box>
 								)} */}

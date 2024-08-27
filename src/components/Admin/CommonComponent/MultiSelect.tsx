@@ -198,6 +198,14 @@ export const MultiSelect: React.FC<any> = (props) => {
 						<div className='col-4'>Users</div>
 					</div>
 				);
+			/*return (
+					<div className='selected-chip'>
+						<div className='col-1'>Name</div>
+						<div className='col-2'>Timeframe</div>
+						<div className='col-3'>Setting Duration</div>
+						<div className='col-4'>Users</div>
+					</div>
+				);*/
 		}
 	};
 	const performInternalSearch = async (

@@ -266,12 +266,7 @@ export default function DownloadReports(props) {
 
 	useEffect(() => {
 		if (performanceCycleReportList && performanceCycleReportList.length > 0) {
-			setPerformList(performanceCycleReportList[0]);
 			setPerformDetailList(performanceCycleReportList[0]);
-			setPerformNameQuickSelectionData({
-				...performNameQuickSelectionData,
-				performanceCycleId: performanceCycleReportList[0].performanceCycleId,
-			});
 			setPerformNameDetailSelectionData({
 				...performNameDetailSelectionData,
 				performanceCycleId: performanceCycleReportList[0].performanceCycleId,
@@ -375,6 +370,7 @@ export default function DownloadReports(props) {
 	const checkCycleDetails = async () => {
 		const performanceCycleDetails = getLocalStorageItem('performanceCycleDetails');
 		let list = [];
+		let sortedList = [];
 		if (performanceCycleDetails) {
 			const perList = JSON.parse(performanceCycleDetails);
 			list = perList && perList.length ? perList.filter((item) => item.status === 2 || item.status === 3) : [];
@@ -389,15 +385,29 @@ export default function DownloadReports(props) {
 				setIsAssessmentReportsShow(false);
 			}
 		}
-
-		if (list.length > 0) {
+		let list3 = [];
+		let list2 = [];
+		list.forEach((item) => {
+			if (item.status === 3) {
+				list3.push(item);
+			} else {
+				list2.push(item);
+			}
+		});
+		sortedList = [...list3, ...list2];
+		if (sortedList.length > 0) {
 			setPerformanceCycleList(list);
-			setPerformanceCycleQuickReportList(list);
+			setPerformList(sortedList[0]);
+			setPerformanceCycleQuickReportList(sortedList);
 			setPerformanceCycleReportList(list);
 
 			setAssessmentQuickReportFilterValue(list[0].performanceCycleId);
 			setAssessmentReportFilterValue(list[0].performanceCycleId);
 			setIsAssessmentReportsShow(true);
+			setPerformNameQuickSelectionData({
+				...performNameQuickSelectionData,
+				performanceCycleId: sortedList[0].performanceCycleId,
+			});
 		} else {
 			setIsAssessmentReportsShow(false);
 		}

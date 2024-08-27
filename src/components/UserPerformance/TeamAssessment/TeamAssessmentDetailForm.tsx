@@ -67,8 +67,9 @@ export const TeamAssessmentDetailForm = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+	const { redirectedEmployeeDetails } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
-		if (performanceCycle?.performanceCycleId) {
+		if (performanceCycle?.performanceCycleId && !(redirectedEmployeeDetails && redirectedEmployeeDetails.employeeId)) {
 			setLoader(true);
 			getEmployeeAssessmentDetails(
 				employeeId || Enums.ZERO,
@@ -480,9 +481,11 @@ export const TeamAssessmentDetailForm = (props: any) => {
 				<UserAssessmentForm
 					callingFrom={'MyTeamsAssessment'}
 					isViewMode={
-						(selectedTile !== undefined && selectedTile !== 2) || managerRatingDateExceeded
+						(selectedTile !== undefined && selectedTile !== 2) ||
+						managerRatingDateExceeded ||
+						selectedUserAssessment?.isPerformanceCycleDone
 							? true
-							: fullAssessmentFormDetails?.status === Enums.TWO && selectedUserAssessment?.finalRatingId > 0
+							: fullAssessmentFormDetails?.status === Enums.TWO
 					}
 					selectedUserAssessment={selectedUserAssessment}
 					performanceCycle={performanceCycle}

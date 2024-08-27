@@ -74,6 +74,7 @@ import {
 	getSelfReviewListAPI,
 	saveGoalReviewSaveAPI,
 	getTeamReviewUserListAPI,
+	deleteGoalReviewCycleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,

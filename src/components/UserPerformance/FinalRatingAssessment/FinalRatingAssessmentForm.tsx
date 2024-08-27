@@ -145,6 +145,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 						...selectedUserAssessment,
 						...response.data.entity.finalRatingScoreRequest[0],
 						finalRating: data.finalRatingScoreRequest[0].ratingName,
+						isPerformanceCycleDone: true,
 					});
 					dispatch(
 						setTeamUserDataCompleted({
@@ -247,9 +248,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 								<>
 									<Tooltip
 										arrow
-										title={
-											`Use the "Potential Rating Guide" to accurately assess an team member's potential by rating them as High, Medium, or Emerging based on clear and concise criteria.`
-										}
+										title={`Use the "Potential Rating Guide" to accurately assess an team member's potential by rating them as High, Medium, or Emerging based on clear and concise criteria.`}
 										aria-label=''
 										classes={{ popper: 'tooltip-layout-auto' }}
 									>

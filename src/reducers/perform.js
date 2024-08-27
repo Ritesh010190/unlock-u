@@ -21,6 +21,7 @@ const INITIAL_STATE = {
 		pagingInfo: {},
 	},
 	getConversationStatus: '',
+	teamAssessmentResponseDone: false,
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -29,18 +30,21 @@ export default function performReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				teamAssessmentResponseStatus: false,
+				teamAssessmentResponseDone: false,
 			};
 		case actionTypes.GET_ACCESS_TEAM_LIST_SUCCESS:
 			return {
 				...state,
 				teamAssessmentResponse: action.payload.entity,
 				teamAssessmentResponseStatus: true,
+				teamAssessmentResponseDone: true,
 			};
 		case actionTypes.GET_ACCESS_TEAM_LIST_FAILED:
 			return {
 				...state,
 				teamAssessmentResponse: {},
 				teamAssessmentResponseStatus: false,
+				teamAssessmentResponseDone: true,
 			};
 		case actionTypes.GET_MULTIPLE_ASSESSMENT_PENDING:
 			return {
