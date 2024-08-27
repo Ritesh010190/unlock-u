@@ -2273,7 +2273,7 @@
 	"noConversationHeadForReview": "No Goal Review Conversation Yet.",
 	"noConversationHeadForReviewMsg": "Be the first to add a comment, or to share your views between manager, skip-manager, BU Head and HR",
 	"reviewConversationRedNote": "The conversation will remain confidential and will not be visible to the employees, even after the score is published. Only the manager, skip-manager, BU Head and HR will be involved in this conversation.",
-	"searchNameOrTeam": "Search Name or Team",
+	"searchNameOrTeam": "Search by name or team",
 	"reviewConversation": "Review conversation",
 	"reviewApprovalsSequence": "Review Approvals Sequence",
 	"reviewApprovalsSequenceLineOne": "If no skip manager is assigned to an employee, the approval will go directly to the BU Head.",
