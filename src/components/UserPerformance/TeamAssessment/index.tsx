@@ -1384,14 +1384,14 @@ export const TeamsAssessment = (props: any) => {
 																					) : (
 																						<></>
 																					)}
-																					{/* <Tooltip title={t('Download Employee Overview')} arrow>
+																					<Tooltip title={t('Download Employee Overview')} arrow>
 																						<Button
 																							className='download-btn btn-link'
 																							onClick={(e) => downloadPdf(e, user)}
 																						>
 																							<DownloadIcon />
 																						</Button>
-																					</Tooltip> */}
+																					</Tooltip>
 																				</Box>
 																			</TableCell>
 																		</TableRow>
