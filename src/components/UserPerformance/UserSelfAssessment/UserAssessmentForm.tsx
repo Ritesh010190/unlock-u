@@ -144,6 +144,20 @@ export const UserAssessmentForm = (props: any) => {
 						</>
 					) : (
 						<>
+							<Typography variant='h5'>
+								<Link
+									id={'employee_overview'}
+									target='_blank'
+									rel='noopener noreferrer'
+									href={ManagerAssessmentGuideTemplateUrl}
+									//onClick={(e) => downloadPdf(e, user)}
+								>
+									<span>
+										<DownloadIcon />
+									</span>
+									{t('Employee Overview')}
+								</Link>
+							</Typography>
 							{selectedUserAssessment && selectedUserAssessment?.piFilePath ? (
 								<Typography variant='h5'>
 									<Link
@@ -155,7 +169,7 @@ export const UserAssessmentForm = (props: any) => {
 										<span>
 											<DownloadIcon />
 										</span>
-										{selectedUserAssessment?.firstName + t(`'s PI Report`)}
+										{t('PI Report')}
 									</Link>
 								</Typography>
 							) : (
@@ -309,7 +323,6 @@ export const UserAssessmentForm = (props: any) => {
 			) : (
 				<></>
 			)}
-			{console.log(isViewMode)}
 			{assessmentFormDetails && assessmentFormDetails?.length && !isViewMode ? (
 				<>
 					<Box className='user-assessment-notes-txt'>
