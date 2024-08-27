@@ -20,9 +20,11 @@ import { UserSnapshot } from '../Common/UserSnapshot';
 import { getMonthDateYearTime } from '../../config/utils';
 import { saveEmployeesFinalRating, setTeamUserDataCompleted } from '../../action/perform';
 import { Enums } from '../../config/enums';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { InfoprolearningDomainName } from '../../config/constant';
 import { ManagerAssessmentGuideTemplateUrl } from '../../config/url';
+import { currentDashboardTabForSO, setEmployeeDetailsForRedirection } from '../../action/common';
+import { HOME, PERFORM, PERFORM_DEVELOPMENT } from '../../config/app-url';
 
 export const TeamAssessmentHeader = (props: any) => {
 	const {
@@ -34,7 +36,7 @@ export const TeamAssessmentHeader = (props: any) => {
 		fromTeamAssessment,
 		employeeId,
 		getRatingData,
-		assessmentType = '', //  Manager OR FinalAssessment
+		assessmentType = '', // Manager OR FinalAssessment
 		isThreeSixty,
 		// isFinalRating,
 		refSelf,
@@ -60,7 +62,17 @@ export const TeamAssessmentHeader = (props: any) => {
 	const [finalRating, setFinalRating] = React.useState<any>('');
 	const dispatch = useDispatch();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const { redirectedEmployeeDetails } = useSelector((state: any) => state.commonReducer);
 
+	useEffect(() => {
+		if (redirectedEmployeeDetails && redirectedEmployeeDetails.employeeId) {
+			if (redirectedEmployeeDetails.selectedTile && redirectedEmployeeDetails.selectedTile == 1) {
+				setActiveTileData(1);
+			}
+			dispatch(setEmployeeDetailsForRedirection(null));
+		}
+	}, [redirectedEmployeeDetails]);
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	useEffect(() => {
 		if (employeeFinalRatingData && employeeFinalRatingData.length) {
 			setFinalRatingList(employeeFinalRatingData);
@@ -102,6 +114,15 @@ export const TeamAssessmentHeader = (props: any) => {
 	const handleRatingDropdown = () => {
 		setOpenFinalRating((prev: Boolean) => !prev);
 	};
+	const ctrlClick = (event: any, selectedTab: number, activeTile: number) => {
+		if (event.ctrlKey) {
+			let url = 'redirectUrl=perform/' + cycleId + '/' + selectedUserAssessment?.employeeId + '/1/' + (selectedTab + 1);
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			window.open(window.location.href, '_blank');
+		} else {
+			setActiveTileData(activeTile);
+		}
+	};
 	const handleRatingClickAway = () => {
 		setOpenFinalRating(false);
 	};
@@ -127,6 +148,7 @@ export const TeamAssessmentHeader = (props: any) => {
 		setActiveTile(type);
 		getRatingData(type);
 	};
+
 	return (
 		<>
 			<Box className='user-assessment-box-area'>
@@ -140,9 +162,9 @@ export const TeamAssessmentHeader = (props: any) => {
 											? 'enable-box'
 											: ''
 									}`}
-									onClick={() => {
+									onClick={(event: any) => {
 										if (takeAssessmentData.isSelfFormVisble && takeAssessmentData.selfAssessmentScore > 0) {
-											setActiveTileData(1);
+											ctrlClick(event, 0, 1);
 										}
 									}}
 									ref={refSelf}
@@ -198,8 +220,8 @@ export const TeamAssessmentHeader = (props: any) => {
 							)}
 							<div
 								className={`assessment-box enable-box ${activeTile === 2 && 'active'}`}
-								onClick={() => {
-									setActiveTileData(2);
+								onClick={(event: any) => {
+									ctrlClick(event, 1, 2);
 								}}
 								ref={refManager}
 							>
@@ -307,7 +329,7 @@ export const TeamAssessmentHeader = (props: any) => {
 								</div>
 							)}
 							{teamAssessmentResponse?.myTeamsAssessment?.isOkrTileDisplay && (
-								<Box className='assessment-box  '>
+								<Box className='assessment-box '>
 									<Box className='box-outer-head'>
 										<Box className='box-head'>
 											<CommittedColoredIcon />
@@ -331,14 +353,14 @@ export const TeamAssessmentHeader = (props: any) => {
 							)}
 							<Box
 								className={`assessment-box assessment-box-type-2
-									${activeTile === 5 && 'active'}
-									 ${
-											teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen &&
-											selectedUserAssessment?.isManagerAssessmentCompleted &&
-											selectedUserAssessment?.isSelfAssessmentCompleted
-												? 'enable-box'
-												: ''
-										} `}
+ ${activeTile === 5 && 'active'}
+ ${
+		teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen &&
+		selectedUserAssessment?.isManagerAssessmentCompleted &&
+		selectedUserAssessment?.isSelfAssessmentCompleted
+			? 'enable-box'
+			: ''
+ } `}
 								onClick={(e: any) => {
 									if (
 										teamAssessmentResponse?.myTeamsAssessment?.isFinalRatingAssessmentPeriodOpen &&
@@ -483,12 +505,12 @@ export const TeamAssessmentHeader = (props: any) => {
 				</Box>
 			)}
 			{/* <UserSnapshotDrawer
-				openSnapshot={openSnapshot}
-				selectedUser={selectedUser}
-				performanceCycle={performanceCycle}
-				handleDrawerClose={handleDrawerClose}
-				isTeamAssessment={props.fromTeamAssessment ? true : false}
-			/> */}
+ openSnapshot={openSnapshot}
+ selectedUser={selectedUser}
+ performanceCycle={performanceCycle}
+ handleDrawerClose={handleDrawerClose}
+ isTeamAssessment={props.fromTeamAssessment ? true : false}
+ /> */}
 			{openSnapshot ? (
 				<UserSnapshot
 					openSnapshot={openSnapshot}

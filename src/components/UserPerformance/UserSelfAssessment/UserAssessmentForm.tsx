@@ -309,6 +309,7 @@ export const UserAssessmentForm = (props: any) => {
 			) : (
 				<></>
 			)}
+			{console.log(isViewMode)}
 			{assessmentFormDetails && assessmentFormDetails?.length && !isViewMode ? (
 				<>
 					<Box className='user-assessment-notes-txt'>

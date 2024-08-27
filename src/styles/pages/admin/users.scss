@@ -557,7 +557,6 @@
 }
 /**user listing**/
 .users-select-fields {
-	padding-left: 0.75em;
 	.MuiFormControl-root {
 		width: 100%;
 	}
@@ -630,6 +629,30 @@
 			}
 		}
 	}
+	.menu-list{
+		.selected-chip{
+			@include flex;
+			.primary-text{
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				font-size: $font-size-base;
+				line-height: $line-height2;
+				color: $color-primary2;
+				font-weight: $font-weight-regular;
+			}
+			.primary-text {
+				width: 40%;
+				max-width: 40%;
+				padding-right: 20px;	
+			}
+			.secondary-text {
+				width: 60%;
+				max-width: 60%;
+			}
+		}
+	}
+	
 }
 .users-listing {
 	//margin-top: 1.5625em;

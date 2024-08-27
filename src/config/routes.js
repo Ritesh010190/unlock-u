@@ -47,6 +47,7 @@ import {
 	setNomineeDetailsForRedirection,
 	setPerformanceGoalForRedirection,
 	currentDashboardTabForSO,
+	setEmployeeDetailsForRedirection,
 } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
@@ -87,10 +88,10 @@ export default function AppRoutes(props) {
 	);
 
 	// useEffect(() => {
-	// 	process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
+	// process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);
 	// useEffect(() => {
-	// 	GApageView(window.location.pathname + window.location.search);
+	// GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);
 	const switchUser = (e, type, url) => {
 		e.preventDefault();
@@ -577,6 +578,25 @@ export default function AppRoutes(props) {
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else {
 				clearLocalStorage();
+			}
+		} else {
+			let redirectUrl = getLocalStorageItem('redirectUrl');
+			if (redirectUrl) {
+				redirectUrl = JSON.parse(redirectUrl);
+				if (redirectUrl) {
+					const urlItem = redirectUrl.url.split('/');
+					const selectedTab = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					const selectedTile = urlItem[4] ? parseInt(urlItem[4]) : 0;
+					const selectedEmployee = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					setTimeout(() => {
+						removeLocalStorageItem('redirectUrl');
+						store.dispatch(currentDashboardTabForSO(false));
+						store.dispatch(currentDashboardTab(selectedTab));
+						store.dispatch(setEmployeeDetailsForRedirection({ employeeId: selectedEmployee, selectedTile }));
+						store.dispatch(updateRoute(PERFORM));
+					}, 3000);
+					history.push(PERFORM);
+				}
 			}
 		}
 		if (!isValidUrl) {

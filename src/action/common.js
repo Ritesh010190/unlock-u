@@ -454,7 +454,12 @@ export const setNomineeDetailsForRedirection = (payload) => {
 		payload,
 	};
 };
-
+export const setEmployeeDetailsForRedirection = (payload) => {
+	return {
+		type: actionTypes.SET_EMPLOYEE_DETAIL_FOR_REDIRECTION,
+		payload,
+	};
+};
 export const currentOrgTabs = (payload) => {
 	return {
 		type: actionTypes.CURRENT_ORG_TAB,

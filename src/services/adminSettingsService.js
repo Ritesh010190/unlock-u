@@ -65,7 +65,7 @@ import {
 	GOALS_REVIEW_CYCLE_DELETE,
 	GET_SELF_REVIEW_LISTING,
 	GOAL_REVIEW_SAVE,
-	TEAM_REVIEW_USER_LIST
+	TEAM_REVIEW_USER_LIST,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);

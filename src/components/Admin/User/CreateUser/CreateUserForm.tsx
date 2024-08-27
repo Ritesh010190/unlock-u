@@ -776,7 +776,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										/>
 									)}
 								/>
-								{(!isTrialVersion() || isEditForm === true) && (
+								{
 									<Box
 										className={`field-col2 ${
 											formError[userDataFields.teamId] && formError[userDataFields.teamId]
@@ -835,10 +835,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											}
 										/>
 									</Box>
-								)}
+								}
 							</Box>
 							<Box className={`drawer-input-field drawer-input-field-col2`}>
-								{(!isTrialVersion() || isEditForm === true) && (
+								{
 									<Box
 										className={`field-col2 ${
 											formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
@@ -878,7 +878,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											}
 										/>
 									</Box>
-								)}
+								}
 								<Box
 									className={`field-col2 ${
 										formError[userDataFields.skipLevelManagerId] && formError[userDataFields.skipLevelManagerId]
@@ -1081,7 +1081,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 					<Box className='drawer-form-fields-group assign-role-fields-group'>
 						<Box className='assign-role-field-divider'></Box>
 						<Box className='drawer-input-field drawer-input-field-col2'>
-							{(!isTrialVersion() || isEditForm === true) && (
+							{
 								<Box
 									className={`field-col2  ${
 										formError[userDataFields.roleId] && formError[userDataFields.roleId]
@@ -1129,7 +1129,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										}
 									/>
 								</Box>
-							)}
+							}
 							<Box className='field-col2 '>
 								<Autocomplete
 									freeSolo

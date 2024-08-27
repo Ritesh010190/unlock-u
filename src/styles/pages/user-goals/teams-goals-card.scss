@@ -3,9 +3,9 @@
 .performance-team-goals {
 	.team-goals-card-area {
 		width: 100%;
-		grid-template-columns: repeat(3, 1fr);
-		grid-column-gap: 20px;
 		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(calc(33% - 15px), 1fr));
+		grid-gap: 15px;
 		.team-goals-card {
 			cursor: pointer;
 			@include border-radius(6px);
@@ -24,7 +24,6 @@
 }
 .team-goals-card {
 	padding: 20px;
-	margin-bottom: 20px;
 	min-height: 128px;
 	.team-goals-card-top {
 		@include flex;
@@ -134,6 +133,13 @@
 		&:hover {
 			border: 1.4px solid rgba($color-border-tile, 0.3);
 			@include box-shadow(none);
+		}
+	}
+}
+@media screen and (min-width: $desktop-breakpoint3) {
+	.performance-team-goals {
+		.team-goals-card-area {
+			grid-template-columns: repeat(auto-fill, minmax(calc(25% - 15px), 1fr));
 		}
 	}
 }
