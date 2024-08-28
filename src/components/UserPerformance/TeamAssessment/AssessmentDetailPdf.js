@@ -226,7 +226,7 @@ export function AssessmentDetailPdf(props) {
 							<View style={styles.meeting_content_head}>
 								<Text style={styles.meeting_title_text}>{'Final Assessment'}</Text>
 							</View>
-							{data.finalRatingScoreResponse && data.finalRatingScoreResponse?.status !== 0 ? (
+							{data.finalRatingScoreResponse && data.finalRatingScoreResponse?.isPerformanceCycleDone ? (
 								<View style={styles.meeting_notes}>
 									<View style={styles.meeting_notes_inner}>
 										<View style={styles.meeting_tasks_inner_wrap}>
