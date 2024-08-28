@@ -64,7 +64,7 @@
 	background: none;
 	@include custom-scrollbar-small-height;
 	padding-bottom: 2em;
-	max-height: calc(100vh - 150px);
+	// max-height: calc(100vh - 150px);
 	table {
 		position: relative;
 		border-collapse: separate; /* Don't collapse */

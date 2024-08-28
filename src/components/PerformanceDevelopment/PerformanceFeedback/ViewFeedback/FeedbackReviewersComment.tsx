@@ -300,7 +300,8 @@ export const FeedbackReviewersComment = (props: any) => {
 					{feedbackFormType !== 'PIP' &&
 					(feedbackDetails?.feedbackStatusId === Enums.THREE ||
 						feedbackDetails?.feedbackStatusId === Enums.ONE ||
-						feedbackDetails?.feedbackStatusId === Enums.TWO) && feedbackDetails?.isFeedbackEditRights ? (
+						feedbackDetails?.feedbackStatusId === Enums.TWO) &&
+					feedbackDetails?.isFeedbackEditRights ? (
 						<Box className='reviewers-comment-top'>
 							<Box className='user-info'>
 								<Box className='user-img'>
@@ -488,9 +489,10 @@ export const FeedbackReviewersComment = (props: any) => {
 					{/* No Record content */}
 					{!reviewDatesComments?.commentCount &&
 					!commentListDetails?.length &&
-					(feedbackDetails?.feedbackStatusId === Enums.FOUR || feedbackDetails?.feedbackStatusId === Enums.FIVE) ? (
+					feedbackDetails?.feedbackStatusId > Enums.THREE ? (
 						<Box className='user-no-record'>
 							<Typography variant='h2'>{t('feedbackResolved')}</Typography>
+							<Typography>{t('feedbackResolvedText')}</Typography>
 							<AnimatedIcon
 								className=''
 								width='230'

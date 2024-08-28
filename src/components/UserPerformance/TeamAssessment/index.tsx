@@ -25,7 +25,13 @@ import {
 	resetTeamAssessmentList,
 	setTeamUserDataCompleted,
 } from '../../../action/perform';
-import { getMonthDateYear, getMonthDateYearTime, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	getMonthDateYear,
+	getMonthDateYearTime,
+	getUserDetails,
+	getUserName,
+	formatDateWithoutSpace,
+} from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
@@ -189,6 +195,7 @@ export const TeamsAssessment = (props: any) => {
 						: 0
 				);
 			}
+
 			setUserList(teamAssessmentResponse.myTeamAssessmentDetails);
 			setListFilters(teamAssessmentResponse?.performanceRoleEmployeeResponse);
 			dispatch(showLoader(false));
@@ -245,7 +252,12 @@ export const TeamsAssessment = (props: any) => {
 			const requestParams = `empId=${user?.employeeId}&performanceCycleId=${performanceCycle?.performanceCycleId}`;
 			const response1: any = await dispatch(getDownloadAssessmentData(requestParams));
 			if (response1 && response1?.data?.status === Enums.STATUS_SUCCESS) {
-				setAssesmentPdfData({ ...response1.data.entity, loggedInEmployeeTasks: [], otherEmployeeTasks: [] });
+				setAssesmentPdfData({
+					...response1.data.entity,
+					loggedInEmployeeTasks: [],
+					otherEmployeeTasks: [],
+					userDetails: user,
+				});
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -273,6 +285,8 @@ export const TeamsAssessment = (props: any) => {
 	}, [assesmentPdfData]);
 	const downloadPdf = async (e: any, user: any) => {
 		setLoader(true);
+		setAssesmentPdfData(null);
+		setShowDownload(false);
 		fetchOkrDetail(e, user); // Ensure fetchOkrDetail completes
 	};
 	const showThreeSixtyForUser = (user: any) => {
@@ -1384,14 +1398,14 @@ export const TeamsAssessment = (props: any) => {
 																					) : (
 																						<></>
 																					)}
-																					{/* <Tooltip title={t('Download Employee Overview')} arrow>
+																					<Tooltip title={t('Download Employee Overview')} arrow>
 																						<Button
 																							className='download-btn btn-link'
 																							onClick={(e) => downloadPdf(e, user)}
 																						>
 																							<DownloadIcon />
 																						</Button>
-																					</Tooltip> */}
+																					</Tooltip>
 																				</Box>
 																			</TableCell>
 																		</TableRow>
@@ -1597,7 +1611,9 @@ export const TeamsAssessment = (props: any) => {
 			{showDownload && assesmentPdfData && (
 				<PDFDownloadLink
 					document={assesmentPdfData && <AssessmentDetailPdf data={assesmentPdfData} {...props} />}
-					fileName={`Employee_Overview.pdf`}
+					fileName={`${
+						assesmentPdfData?.userDetails?.firstName + '_' + assesmentPdfData?.userDetails?.lastName
+					}'s_Overview_${formatDateWithoutSpace(new Date())}.pdf`}
 					style={{ display: 'none' }}
 				>
 					{
