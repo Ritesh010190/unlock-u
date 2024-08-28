@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Collapse, Link, Tooltip, Typography } from '@material-ui/core';
+import { Box, Button, Collapse, Link, Tooltip, Typography } from '@material-ui/core';
 // import { Rating, IconContainerProps } from '@material-ui/lab';
 // import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 // import { getPerformanceRatings } from '../../../config/utils';
@@ -18,6 +18,12 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { InfoprolearningDomainName } from '../../../config/constant';
 import { ManagerAssessmentGuideTemplateUrl, SelfAssessmentGuideTemplateUrl } from '../../../config/url';
 import { DownloadIcon } from '../../../config/svg/CommonSvg';
+import { useSnackbar } from 'notistack';
+import { getDownloadAssessmentData } from '../../../action/UserPerformance';
+import { useDispatch, useSelector } from 'react-redux';
+import { PDFDownloadLink } from '@react-pdf/renderer';
+import { AssessmentDetailPdf } from '../TeamAssessment/AssessmentDetailPdf';
+import { formatDateWithoutSpace } from '../../../config/utils';
 
 export const UserAssessmentForm = (props: any) => {
 	const {
@@ -48,6 +54,11 @@ export const UserAssessmentForm = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const [assesmentPdfData, setAssesmentPdfData] = useState<any>(null); // or useState({})
+	const { enqueueSnackbar } = useSnackbar();
+	const [showDownload, setShowDownload] = useState(false);
+	const dispatch = useDispatch();
+	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 
 	// const [commentsCollapse, setCommentsCollapse] = useState<any[]>([]);
 	// const [sliderValue, setSliderValue] = useState<any>(0);
@@ -121,6 +132,49 @@ export const UserAssessmentForm = (props: any) => {
 
 		return `${question?.questionNumber || 0}. `;
 	};
+	const fetchOkrDetail = async (e: any, user: any) => {
+		try {
+			const requestParams = `empId=${user?.employeeId}&performanceCycleId=${performanceCycle.performanceCycleId}`;
+			const response1: any = await dispatch(getDownloadAssessmentData(requestParams));
+			if (response1 && response1?.data?.status === Enums.STATUS_SUCCESS) {
+				setAssesmentPdfData({
+					...response1.data.entity,
+					loggedInEmployeeTasks: [],
+					otherEmployeeTasks: [],
+					userDetails: user,
+				});
+				//setLoader(false);
+			} else {
+				//setLoader(false);
+			}
+		} catch (error) {
+			//setLoader(false);
+			setShowDownload(false);
+			//setMeetingDetail('');
+			enqueueSnackbar('Error occurred while downloading Meeting Notes', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	};
+
+	const textInput: any = useRef();
+	useEffect(() => {
+		if (assesmentPdfData) {
+			setShowDownload(true);
+			setTimeout(() => {
+				textInput.current.click();
+				//setLoader(false);
+			}, 1000);
+		}
+	}, [assesmentPdfData]);
+	const downloadPdf = async (e: any, user: any) => {
+		//setLoader(true);	e.preventDefault();
+
+		setAssesmentPdfData(null);
+		setShowDownload(false);
+		fetchOkrDetail(e, user); // Ensure fetchOkrDetail completes
+	};
 
 	return (
 		<Box className='user-assessment-section-area'>
@@ -147,10 +201,11 @@ export const UserAssessmentForm = (props: any) => {
 							<Typography variant='h5'>
 								<Link
 									id={'employee_overview'}
-									target='_blank'
+									//target='_blank'
 									rel='noopener noreferrer'
-									href={ManagerAssessmentGuideTemplateUrl}
-									//onClick={(e) => downloadPdf(e, user)}
+									//ref={textInput}
+									//href={ManagerAssessmentGuideTemplateUrl}
+									onClick={(e) => downloadPdf(e, selectedUserAssessment)}
 								>
 									<span>
 										<DownloadIcon />
@@ -361,6 +416,23 @@ export const UserAssessmentForm = (props: any) => {
 				</>
 			) : (
 				<></>
+			)}
+			{showDownload && assesmentPdfData && (
+				<PDFDownloadLink
+					document={assesmentPdfData && <AssessmentDetailPdf data={assesmentPdfData} {...props} />}
+					fileName={`${
+						assesmentPdfData?.userDetails?.firstName + '_' + assesmentPdfData?.userDetails?.lastName
+					}'s_Overview_${formatDateWithoutSpace(new Date())}.pdf`}
+					style={{ display: 'none' }}
+				>
+					{
+						<Tooltip title={'Employee_Overview'} arrow>
+							<Button className='download-btn' ref={textInput}>
+								<DownloadIcon />
+							</Button>
+						</Tooltip>
+					}
+				</PDFDownloadLink>
 			)}
 		</Box>
 	);
