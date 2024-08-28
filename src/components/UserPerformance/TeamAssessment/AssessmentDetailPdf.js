@@ -10,6 +10,7 @@ import {
 	getPriorityName,
 	getUserDetails,
 	getUserName,
+	formatNumberWithCommas,
 } from '../../../config/utils';
 
 import { styles } from './AssessmentDetailPdfStyle';
@@ -181,7 +182,7 @@ export function AssessmentDetailPdf(props) {
 								<View style={styles.meeting_notes}>
 									<View style={styles.meeting_notes_inner}>
 										<View style={styles.meeting_tasks_inner_wrap}>
-											{data.selfAssessment?.performanceRoleLinkedFormSection?.map((task, index) => (
+											{data.managerAssessment?.performanceRoleLinkedFormSection?.map((task, index) => (
 												<View style={styles.meeting_tasks_inner_wrap}>
 													<Text style={styles.meeting_title_text}>{task.name}</Text>
 													<Text style={styles.meeting_title_content}>{task.description}</Text>
@@ -316,7 +317,7 @@ export function AssessmentDetailPdf(props) {
 																</View>
 															</View>
 															<View style={styles.tableCol}>
-																<Text style={styles.tableCell}>{kr.target}</Text>
+																<Text style={styles.tableCell}>{formatNumberWithCommas(kr.target)}</Text>
 															</View>
 															<View style={styles.tableCol}>
 																<Text style={styles.tableCell}>{kr.score}</Text>
