@@ -399,7 +399,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										</Typography>
 									</Box>
 								</Box>
-								{performanceGoalsList?.statusName && (
+								{performanceGoalsList?.statusName ? (
 									<Chip
 										className={
 											performanceGoalsList?.status === Enums.ZERO
@@ -416,6 +416,8 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 										}
 										label={performanceGoalsList?.statusName}
 									/>
+								) : (
+									<></>
 								)}
 								{performanceGoalsList?.isAlertMessageVisible && (
 									<Box className='goals-remaining-days'>
