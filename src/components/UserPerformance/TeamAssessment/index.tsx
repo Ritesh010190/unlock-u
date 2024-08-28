@@ -195,6 +195,7 @@ export const TeamsAssessment = (props: any) => {
 						: 0
 				);
 			}
+
 			setUserList(teamAssessmentResponse.myTeamAssessmentDetails);
 			setListFilters(teamAssessmentResponse?.performanceRoleEmployeeResponse);
 			dispatch(showLoader(false));
