@@ -554,6 +554,14 @@ export const styles = StyleSheet.create({
 		borderTopWidth: 0,
 		borderColor: '#cee3ff',
 	},
+	tableColTwo: {
+		width: '30%',
+		borderStyle: 'solid',
+		borderWidth: 1,
+		borderLeftWidth: 0,
+		borderTopWidth: 0,
+		borderColor: '#cee3ff',
+	},
 	tableCell: {
 		marginTop: 5,
 		fontSize: 12,
@@ -570,6 +578,9 @@ export const styles = StyleSheet.create({
 		textAlign: 'left',
 		fontWeight: 700,
 		fontFamily: 'Helvetica-Bold',
+	},
+	tableHeaderCenter: {
+		margin: 'auto',
 	},
 	tableCycleHeader: {
 		margin: 'auto',
@@ -593,7 +604,7 @@ export const styles = StyleSheet.create({
 		display: 'flex',
 		justifyContent: 'flex-start',
 		flexDirection: 'row',
-		alignItems: 'center',
+		alignItems: 'flex-start',
 	},
 	tableInnerCell: {
 		marginRight: 5,
@@ -601,6 +612,10 @@ export const styles = StyleSheet.create({
 	},
 	tableInnerCellBold: {
 		color: '#416390',
+	},
+	tableInnerCellSeparator: {
+		marginRight: 5,
+		fontSize: 9,
 	},
 	not_yet_submitted: {
 		fontSize: 12,

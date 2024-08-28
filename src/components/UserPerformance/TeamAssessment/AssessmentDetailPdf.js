@@ -285,9 +285,8 @@ export function AssessmentDetailPdf(props) {
 														<View style={[styles.tableCol, styles.tableColfull]}>
 															<Text style={[styles.tableHeader]}>{item?.objectiveName}</Text>
 														</View>
-														<View style={styles.tableCol}></View>
-														<View style={styles.tableCol}>
-															<Text style={styles.tableHeader}>{item?.score}</Text>
+														<View style={[styles.tableColTwo]}>
+															<Text style={[styles.tableHeader, styles.tableHeaderCenter]}>{item?.score}%</Text>
 														</View>
 													</View>
 													<View style={styles.tableRow}>
@@ -307,9 +306,11 @@ export function AssessmentDetailPdf(props) {
 																<Text style={styles.tableCell}>{kr.keyResult}</Text>
 																<View style={styles.tableKrDetails}>
 																	<Text style={[styles.tableInnerCell, styles.tableInnerCellBold]}>End Date:</Text>
-																	<Text style={styles.tableInnerCell}>{getMonthDateYearTime(kr.endDate)};</Text>
+																	<Text style={styles.tableInnerCell}>{getMonthDateYearTime(kr.endDate)}</Text>
+																	<Text style={styles.tableInnerCellSeparator}>|</Text>
 																	<Text style={[styles.tableInnerCell, styles.tableInnerCellBold]}>Assigned By:</Text>
-																	<Text style={styles.tableInnerCell}>{kr.assignedBy ? kr.assignedBy : '--'};</Text>
+																	<Text style={styles.tableInnerCell}>{kr.assignedBy ? kr.assignedBy : '--'}</Text>
+																	<Text style={styles.tableInnerCellSeparator}>|</Text>
 																	<Text style={[styles.tableInnerCell, styles.tableInnerCellBold]}>Status:</Text>
 																	<Text style={styles.tableInnerCell}>{kr.progress}</Text>
 																</View>
@@ -318,7 +319,7 @@ export function AssessmentDetailPdf(props) {
 																<Text style={styles.tableCell}>{kr.target}</Text>
 															</View>
 															<View style={styles.tableCol}>
-																<Text style={styles.tableCell}>{kr.currentValue}</Text>
+																<Text style={styles.tableCell}>{kr.score}</Text>
 															</View>
 														</View>
 
