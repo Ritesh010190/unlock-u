@@ -212,8 +212,8 @@ export const TeamReview = (props: any) => {
 			{currentGoalReviewCycle === null ? (
 				<Box className='welcome-content goals-review-welcome' id='performance-goals-welcome'>
 					<Box textAlign='center' className='pad-container'>
-						<Typography variant='h2'>{t('goalsReviewYetToBeginTitle')}</Typography>
-						<Typography>{t('goalsReviewYetToBeginSubTitle')}</Typography>
+						<Typography variant='h2'>{t('teamReviewYetToBeginTitle')}</Typography>
+						<Typography>{t('teamReviewYetToBeginSubTitle')}</Typography>
 						<AnimatedIcon
 							className=''
 							width='388'

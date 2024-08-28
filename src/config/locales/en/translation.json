@@ -2278,5 +2278,7 @@
 	"reviewApprovalsSequence": "Review Approvals Sequence",
 	"reviewApprovalsSequenceLineOne": "If no skip manager is assigned to an employee, the approval will go directly to the BU Head.",
 	"reviewApprovalsSequenceLineTwo": "The employee can view the final score once it is published by the HR BP.",
-	"synergitaBackupReport": "Synergita Reports"
+	"synergitaBackupReport": "Synergita Reports",
+	"teamReviewYetToBeginTitle": "Hang On! The review is yet to begin.",
+	"teamReviewYetToBeginSubTitle": "You have not have any reportee's added to the review cycle."
 }
