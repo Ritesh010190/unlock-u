@@ -25,7 +25,13 @@ import {
 	resetTeamAssessmentList,
 	setTeamUserDataCompleted,
 } from '../../../action/perform';
-import { getMonthDateYear, getMonthDateYearTime, getUserDetails, getUserName, formatDateWithoutSpace } from '../../../config/utils';
+import {
+	getMonthDateYear,
+	getMonthDateYearTime,
+	getUserDetails,
+	getUserName,
+	formatDateWithoutSpace,
+} from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownloadIcon, Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
@@ -189,6 +195,7 @@ export const TeamsAssessment = (props: any) => {
 						: 0
 				);
 			}
+
 			setUserList(teamAssessmentResponse.myTeamAssessmentDetails);
 			setListFilters(teamAssessmentResponse?.performanceRoleEmployeeResponse);
 			dispatch(showLoader(false));
@@ -278,6 +285,8 @@ export const TeamsAssessment = (props: any) => {
 	}, [assesmentPdfData]);
 	const downloadPdf = async (e: any, user: any) => {
 		setLoader(true);
+		setAssesmentPdfData(null);
+		setShowDownload(false);
 		fetchOkrDetail(e, user); // Ensure fetchOkrDetail completes
 	};
 	const showThreeSixtyForUser = (user: any) => {
@@ -1602,7 +1611,9 @@ export const TeamsAssessment = (props: any) => {
 			{showDownload && assesmentPdfData && (
 				<PDFDownloadLink
 					document={assesmentPdfData && <AssessmentDetailPdf data={assesmentPdfData} {...props} />}
-					fileName={`${assesmentPdfData?.userDetails?.firstName}'s_Overview_${formatDateWithoutSpace(new Date())}.pdf`}
+					fileName={`${
+						assesmentPdfData?.userDetails?.firstName + '_' + assesmentPdfData?.userDetails?.lastName
+					}'s_Overview_${formatDateWithoutSpace(new Date())}.pdf`}
 					style={{ display: 'none' }}
 				>
 					{
