@@ -65,8 +65,8 @@ export function AssessmentDetailPdf(props) {
 								<Text style={styles.meeting_title_text}>{'Employee ID'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
-										{data.selfAssessment?.employeeDetailsResponse?.employeeId
-											? data.selfAssessment?.employeeDetailsResponse?.employeeId
+										{data.selfAssessment?.employeeDetailsResponse?.employeeCode
+											? data.selfAssessment?.employeeDetailsResponse?.employeeCode
 											: '--'}
 									</Text>
 								</View>
