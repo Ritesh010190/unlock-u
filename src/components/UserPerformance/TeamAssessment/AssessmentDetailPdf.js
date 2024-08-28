@@ -320,7 +320,7 @@ export function AssessmentDetailPdf(props) {
 																<Text style={styles.tableCell}>{formatNumberWithCommas(kr.target)}</Text>
 															</View>
 															<View style={styles.tableCol}>
-																<Text style={styles.tableCell}>{kr.score}</Text>
+																<Text style={styles.tableCell}>{formatNumberWithCommas(kr.score)}</Text>
 															</View>
 														</View>
 
