@@ -35,7 +35,6 @@ export function AssessmentDetailPdf(props) {
 
 	return (
 		<Fragment>
-			{console.log(data.finalRatingScoreResponse)}
 			<Document>
 				<Page size='A4' style={styles.page} wrap>
 					<View style={styles.page_wrap}>
@@ -55,7 +54,9 @@ export function AssessmentDetailPdf(props) {
 								<Text style={styles.meeting_title_text}>{'Email Id'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
-										{data.selfAssessment?.employeeDetailsResponse?.emailId}{' '}
+										{data.selfAssessment?.employeeDetailsResponse?.emailId
+											? data.selfAssessment?.employeeDetailsResponse?.emailId
+											: '--'}{' '}
 									</Text>
 								</View>
 							</View>
@@ -63,7 +64,9 @@ export function AssessmentDetailPdf(props) {
 								<Text style={styles.meeting_title_text}>{'Employee ID'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
-										{data.selfAssessment?.employeeDetailsResponse?.employeeId}
+										{data.selfAssessment?.employeeDetailsResponse?.employeeId
+											? data.selfAssessment?.employeeDetailsResponse?.employeeId
+											: '--'}
 									</Text>
 								</View>
 							</View>
@@ -71,7 +74,9 @@ export function AssessmentDetailPdf(props) {
 								<Text style={styles.meeting_title_text}>{'Joining Date'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
-										{getMonthDateYearTime(data.selfAssessment?.employeeDetailsResponse?.joiningDate)}
+										{data.selfAssessment?.employeeDetailsResponse?.joiningDate
+											? getMonthDateYearTime(data.selfAssessment?.employeeDetailsResponse?.joiningDate)
+											: '--'}
 									</Text>
 								</View>
 							</View>
@@ -79,7 +84,9 @@ export function AssessmentDetailPdf(props) {
 								<Text style={styles.meeting_title_text}>{'Designation'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
-										{data.selfAssessment?.employeeDetailsResponse?.designation}
+										{data.selfAssessment?.employeeDetailsResponse?.designation
+											? data.selfAssessment?.employeeDetailsResponse?.designation
+											: '--'}
 									</Text>
 								</View>
 							</View>
@@ -87,7 +94,9 @@ export function AssessmentDetailPdf(props) {
 								<Text style={styles.meeting_title_text}>{'Reporting Manager'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
-										{data.selfAssessment?.employeeDetailsResponse?.reportingManagerName}
+										{data.selfAssessment?.employeeDetailsResponse?.reportingManagerName
+											? data.selfAssessment?.employeeDetailsResponse?.reportingManagerName
+											: '--'}
 									</Text>
 								</View>
 							</View>
@@ -95,7 +104,9 @@ export function AssessmentDetailPdf(props) {
 								<Text style={styles.meeting_title_text}>{'Department'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
-										{data.selfAssessment?.employeeDetailsResponse?.department}
+										{data.selfAssessment?.employeeDetailsResponse?.department
+											? data.selfAssessment?.employeeDetailsResponse?.department
+											: '--'}
 									</Text>
 								</View>
 							</View>
@@ -103,7 +114,9 @@ export function AssessmentDetailPdf(props) {
 								<Text style={styles.meeting_title_text}>{'Grade'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
-										{data.selfAssessment?.employeeDetailsResponse?.performanceRoleName}
+										{data.selfAssessment?.employeeDetailsResponse?.performanceRoleName
+											? data.selfAssessment?.employeeDetailsResponse?.performanceRoleName
+											: '--'}
 									</Text>
 								</View>
 							</View>
@@ -262,21 +275,7 @@ export function AssessmentDetailPdf(props) {
 												<Text style={[styles.tableHeader, styles.tableCycleHeader]}>{cycleData.cycle}</Text>
 											</View>
 										</View>
-										{/* Header Row */}
-										{/* <View style={[styles.tableRow, styles.tableHeader]}>
-											<View style={styles.tableCol}>
-												<Text style={[styles.headerText, { fontWeight: 'bold', fontSize: 12 }]}>{cycleData.cycle}</Text>
-											</View>
-											<View style={styles.tableCol}>
-											<Text></Text>
-										</View>
-										<View style={styles.tableCol}>
-											<Text style={[styles.headerText, { fontWeight: 'bold', fontSize: 12 }]}>Objective Score</Text>
-										</View>
-										<View style={styles.tableCol}>
-											<Text style={[styles.headerText, { fontWeight: 'bold', fontSize: 12 }]}>Status</Text>
-										</View>
-										</View> */}
+
 										{/* Content Rows */}
 										{cycleData.performanceOkrs?.length > 0 ? (
 											cycleData.performanceOkrs?.map((item, index) => (
@@ -301,31 +300,6 @@ export function AssessmentDetailPdf(props) {
 														</View>
 													</View>
 
-													{/* <View style={[styles.tableRow, styles.tableHeader]}>
-														<View style={styles.tableCol}>
-															<Text style={{ fontWeight: 'bold' }}>{item?.objectiveName}</Text>
-														</View>
-														<View style={styles.tableCol1}>
-															<Text></Text>
-														</View>
-														<View style={styles.tableCol2}>
-															<Text style={{ fontWeight: 'bold' }}>{item?.score}</Text>
-														</View>
-													</View> */}
-
-													{/* Key Results Header Row */}
-													{/* <View style={[styles.tableRow, styles.tableHeader]}>
-														<View style={styles.tableCol}>
-															<Text></Text>
-														</View>
-														<View style={styles.tableCol1}>
-															<Text style={{ fontWeight: 'bold' }}>{'Target'}</Text>
-														</View>
-														<View style={styles.tableCol2}>
-															<Text style={{ fontWeight: 'bold' }}>{'Actual'}</Text>
-														</View>
-													</View> */}
-
 													{/* Key Results Rows */}
 													{item.performanceKrs?.map((kr, index) => (
 														<View style={styles.tableRow}>
@@ -335,7 +309,7 @@ export function AssessmentDetailPdf(props) {
 																	<Text style={[styles.tableInnerCell, styles.tableInnerCellBold]}>End Date:</Text>
 																	<Text style={styles.tableInnerCell}>{getMonthDateYearTime(kr.endDate)};</Text>
 																	<Text style={[styles.tableInnerCell, styles.tableInnerCellBold]}>Assigned By:</Text>
-																	<Text style={styles.tableInnerCell}>{kr.score};</Text>
+																	<Text style={styles.tableInnerCell}>{kr.assignedBy ? kr.assignedBy : '--'};</Text>
 																	<Text style={[styles.tableInnerCell, styles.tableInnerCellBold]}>Status:</Text>
 																	<Text style={styles.tableInnerCell}>{kr.progress}</Text>
 																</View>
@@ -344,7 +318,7 @@ export function AssessmentDetailPdf(props) {
 																<Text style={styles.tableCell}>{kr.target}</Text>
 															</View>
 															<View style={styles.tableCol}>
-																<Text style={styles.tableCell}>{kr.score}</Text>
+																<Text style={styles.tableCell}>{kr.currentValue}</Text>
 															</View>
 														</View>
 
@@ -377,7 +351,17 @@ export function AssessmentDetailPdf(props) {
 									</View>
 								))
 							) : (
-								<></>
+								<>
+									<View style={styles.meeting_notes}>
+										<View style={styles.meeting_notes_inner}>
+											<View style={styles.meeting_tasks_inner_wrap}>
+												<View style={styles.sectionBackground}>
+													<Text style={styles.not_yet_submitted}>No OKRS created for the Assessment Period</Text>
+												</View>
+											</View>
+										</View>
+									</View>
+								</>
 							)}
 						</View>
 					</View>
