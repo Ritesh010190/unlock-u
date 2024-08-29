@@ -301,9 +301,10 @@ export const styles = StyleSheet.create({
 	p: {
 		margin: '0 0 10px 0px',
 		padding: 0,
-		fontSize: 11,
+		fontSize: 12,
 		fontWeight: 400,
 		color: '#292929',
+		lineHeight: 1.5,
 	},
 
 	a: {
@@ -328,21 +329,24 @@ export const styles = StyleSheet.create({
 	ul: {
 		margin: '5px 0 10px 2px',
 		padding: 0,
-		fontSize: 11,
+		fontSize: 12,
 		fontWeight: 400,
+		lineHeight: 1.5,
 		color: '#292929',
 		//width: '100px',
 		maxWidth: '85%',
 	},
 	li: {
-		fontSize: 11,
+		fontSize: 12,
 		fontWeight: 400,
+		lineHeight: 1.5,
 		color: '#292929',
 	},
 	ol: {
 		margin: '5px 0 10px 2px',
 		padding: 0,
-		fontSize: 11,
+		fontSize: 12,
+		lineHeight: 1.5,
 		fontWeight: 400,
 		color: '#292929',
 		//width: '100px',
@@ -355,7 +359,7 @@ export const styles = StyleSheet.create({
 	td: {
 		padding: '8px',
 		borderCollapse: 'collapse',
-		fontSize: 11,
+		fontSize: 12,
 		fontWeight: 400,
 		//borderColor: '#efefef',
 		//borderWidth: 1,
@@ -366,7 +370,7 @@ export const styles = StyleSheet.create({
 	th: {
 		padding: '8px',
 		borderCollapse: 'collapse',
-		fontSize: 11,
+		fontSize: 12,
 		color: '#292929',
 	},
 	task_action: {

@@ -301,7 +301,7 @@ export function AssessmentDetailPdf(props) {
 											cycleData.performanceOkrs?.map((item, index) => (
 												<React.Fragment key={index}>
 													{/* Objective Row */}
-													<View style={styles.tableRow}>
+													<View style={styles.tableRow} breakInside='avoid'>
 														<View style={[styles.tableCol, styles.tableColfull]}>
 															<Text style={[styles.tableHeader]}>{item?.objectiveName}</Text>
 														</View>
@@ -309,7 +309,7 @@ export function AssessmentDetailPdf(props) {
 															<Text style={[styles.tableHeader, styles.tableHeaderCenter]}>{item?.score}%</Text>
 														</View>
 													</View>
-													<View style={styles.tableRow}>
+													<View style={styles.tableRow} breakInside='avoid'>
 														<View style={[styles.tableCol, styles.tableColfull]}></View>
 														<View style={styles.tableCol}>
 															<Text style={styles.tableHeader}>Target</Text>
