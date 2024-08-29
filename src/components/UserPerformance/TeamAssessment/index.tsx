@@ -1611,9 +1611,9 @@ export const TeamsAssessment = (props: any) => {
 			{showDownload && assesmentPdfData && (
 				<PDFDownloadLink
 					document={assesmentPdfData && <AssessmentDetailPdf data={assesmentPdfData} {...props} />}
-					fileName={`${
+					fileName={`${formatDateWithoutSpace(new Date())}_${
 						assesmentPdfData?.userDetails?.firstName + '_' + assesmentPdfData?.userDetails?.lastName
-					}'s_Overview_${formatDateWithoutSpace(new Date())}.pdf`}
+					}_Overview.pdf`}
 					style={{ display: 'none' }}
 				>
 					{

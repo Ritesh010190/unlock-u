@@ -58,7 +58,7 @@ export function AssessmentDetailPdf(props) {
 								</View>
 							</View>
 							<View style={styles.nature_of_meeting}>
-								<Text style={styles.meeting_title_text}>{'Email Id'}</Text>
+								<Text style={styles.meeting_title_text}>{'Email ID'}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>
 										{data.selfAssessment?.employeeDetailsResponse?.emailId
@@ -148,7 +148,9 @@ export function AssessmentDetailPdf(props) {
 
 															{item.ratingValue ? (
 																item.questionsType === 4 ? (
-																	<Html stylesheet={styles}>{item.ratingValue.replace(/figure/g, 'div')}</Html>
+																	<View style={styles.shortDescAnswer}>
+																		<Html stylesheet={[styles]}>{item.ratingValue.replace(/figure/g, 'div')}</Html>
+																	</View>
 																) : (
 																	<Text style={styles.answer}>{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}</Text>
 																)
@@ -203,7 +205,9 @@ export function AssessmentDetailPdf(props) {
 
 															{item.ratingValue ? (
 																item.questionsType === 4 ? (
-																	<Html stylesheet={styles}>{item.ratingValue.replace(/figure/g, 'div')}</Html>
+																	<View style={styles.shortDescAnswer}>
+																		<Html stylesheet={styles}>{item.ratingValue.replace(/figure/g, 'div')}</Html>
+																	</View>
 																) : (
 																	<Text style={styles.answer}>{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}</Text>
 																)
