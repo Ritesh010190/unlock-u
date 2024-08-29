@@ -95,6 +95,7 @@ const Home: React.FC<any> = (props: any) => {
 		getDashboardTilesData();
 		getGlobalTaskList();
 		dispatch(getOkrMasterData());
+		getPerformanceGoalsDashboardData();
 	}, [userImpersonated]);
 
 	useEffect(() => {
