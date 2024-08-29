@@ -43,7 +43,7 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
-			{checkSupportPermission(supportModuleAlignGoals) ? (
+			{/* {checkSupportPermission(supportModuleAlignGoals) ? (
 				<>
 					<Tab
 						value={0}
@@ -86,9 +86,8 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 					)}
 				</>
 			) : (
-				<> </>
-			)}
-			{/* <><Tab
+				<> */}
+			<Tab
 				value={0}
 				label={
 					<>
@@ -134,17 +133,17 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 									<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 								</Badge>
 							</>
-						) : (
+						) : (*/
 							<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
-							
+							/*)*/
 						}
 					</>
 				}
 				value={2}
 				{...a11yProps(2)}
 			/>
-			
-			)} </>*/}
+			{/* </>
+			)} */}
 		</Tabs>
 	);
 };
