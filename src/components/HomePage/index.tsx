@@ -104,6 +104,7 @@ const Home: React.FC<any> = (props: any) => {
 			getDashboardTilesData();
 			getGlobalTaskList();
 			dispatch(isDashboardRefresh(false));
+			getPerformanceGoalsDashboardData();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isDashboardRefreshValue]);
