@@ -321,7 +321,7 @@ export function AssessmentDetailPdf(props) {
 
 													{/* Key Results Rows */}
 													{item.performanceKrs?.map((kr, index) => (
-														<View style={styles.tableRow}>
+														<View style={styles.tableRow} breakInside='avoid'>
 															<View style={[styles.tableCol, styles.tableColfull]}>
 																<Text style={styles.tableCell}>{kr.keyResult}</Text>
 																<View style={styles.tableKrDetails}>
@@ -381,7 +381,7 @@ export function AssessmentDetailPdf(props) {
 										<View style={styles.meeting_notes_inner}>
 											<View style={styles.meeting_tasks_inner_wrap}>
 												<View style={styles.sectionBackground}>
-													<Text style={styles.not_yet_submitted}>No OKRS created for the Assessment Period</Text>
+													<Text style={styles.not_yet_submitted}>No OKRs created for the Assessment Period</Text>
 												</View>
 											</View>
 										</View>
