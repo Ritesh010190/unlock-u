@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
-import OKR_LOGO from '../../../images/unlock-talent.png';
+import OKR_LOGO from '../../../images/unlocku-new-logo.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
 import RobotoRegular from '../../../fonts/Roboto-Regular.ttf';
 import {
