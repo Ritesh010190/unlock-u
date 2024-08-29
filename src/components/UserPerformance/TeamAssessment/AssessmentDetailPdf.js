@@ -3,7 +3,7 @@ import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlock-talent.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
-
+import RobotoRegular from '../../../fonts/Roboto-Regular.ttf';
 import {
 	getMonthDateYearTime,
 	getPriorityIcon,
@@ -16,6 +16,12 @@ import {
 import { styles } from './AssessmentDetailPdfStyle';
 import Html from 'react-pdf-html';
 import { Enums } from '../../../config/enums';
+
+// Register font
+Font.register({
+	family: 'Roboto',
+	src: RobotoRegular,
+});
 
 const getSource = (imagePath, type) =>
 	type === 1
@@ -123,7 +129,7 @@ export function AssessmentDetailPdf(props) {
 							</View>
 						</View>
 
-						<View style={styles.meeting_section}>
+						<View style={styles.meeting_section} break>
 							<View style={styles.meeting_content_head}>
 								<Text style={styles.meeting_title_text}>{'My Assessment'}</Text>
 							</View>
@@ -141,16 +147,21 @@ export function AssessmentDetailPdf(props) {
 															<Text style={styles.question}>{item.questionsName}</Text>
 
 															{item.ratingValue ? (
-																<Text style={styles.answer}>{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}</Text>
+																item.questionsType === 4 ? (
+																	<Html stylesheet={styles}>{item.ratingValue.replace(/figure/g, 'div')}</Html>
+																) : (
+																	<Text style={styles.answer}>{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}</Text>
+																)
 															) : (
 																<Text>--</Text>
 															)}
 															<Text style={styles.comments_title}>{'Comments'}</Text>
 															{item.questionCommentBox ? (
-																<Text style={styles.comments_text}>
-																	{item.questionCommentBox.replace(/<\/?[^>]+>/gi, '')}
-																</Text>
+																<Html stylesheet={styles}>{item.questionCommentBox.replace(/figure/g, 'div')}</Html>
 															) : (
+																// <Text style={styles.comments_text}>
+																// 	{item.questionCommentBox.replace(/<\/?[^>]+>/gi, '')}
+																// </Text>
 																<Text>--</Text>
 															)}
 														</View>
@@ -173,7 +184,7 @@ export function AssessmentDetailPdf(props) {
 							)}
 						</View>
 
-						<View style={styles.meeting_section}>
+						<View style={styles.meeting_section} break>
 							<View style={styles.meeting_content_head}>
 								<Text style={styles.meeting_title_text}>{'Manager Assessment'}</Text>
 							</View>
@@ -191,16 +202,21 @@ export function AssessmentDetailPdf(props) {
 															<Text style={styles.question}>{item.questionsName}</Text>
 
 															{item.ratingValue ? (
-																<Text style={styles.answer}>{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}</Text>
+																item.questionsType === 4 ? (
+																	<Html stylesheet={styles}>{item.ratingValue.replace(/figure/g, 'div')}</Html>
+																) : (
+																	<Text style={styles.answer}>{item.ratingValue.replace(/<\/?[^>]+>/gi, '')}</Text>
+																)
 															) : (
 																<Text>--</Text>
 															)}
 															<Text style={styles.comments_title}>{'Comments'}</Text>
 															{item.questionCommentBox ? (
-																<Text style={styles.comments_text}>
-																	{item.questionCommentBox.replace(/<\/?[^>]+>/gi, '')}
-																</Text>
+																<Html stylesheet={styles}>{item.questionCommentBox.replace(/figure/g, 'div')}</Html>
 															) : (
+																// <Text style={styles.comments_text}>
+																// 	{item.questionCommentBox.replace(/<\/?[^>]+>/gi, '')}
+																// </Text>
 																<Text>--</Text>
 															)}
 														</View>
@@ -223,7 +239,7 @@ export function AssessmentDetailPdf(props) {
 							)}
 						</View>
 
-						<View style={styles.meeting_section}>
+						<View style={styles.meeting_section} break>
 							<View style={styles.meeting_content_head}>
 								<Text style={styles.meeting_title_text}>{'Final Assessment'}</Text>
 							</View>
@@ -240,10 +256,13 @@ export function AssessmentDetailPdf(props) {
 													)}
 													<Text style={styles.final_comments_title}>{'Comments'}</Text>
 													{data.finalRatingScoreResponse?.finalScoreComment ? (
-														<Text style={styles.final_comments_text}>
-															{data.finalRatingScoreResponse?.finalScoreComment.replace(/<\/?[^>]+>/gi, '')}
-														</Text>
+														<Html stylesheet={styles}>
+															{data.finalRatingScoreResponse?.finalScoreComment.replace(/figure/g, 'div')}
+														</Html>
 													) : (
+														// <Text style={styles.final_comments_text}>
+														// 	{data.finalRatingScoreResponse?.finalScoreComment.replace(/<\/?[^>]+>/gi, '')}
+														// </Text>
 														<Text>--</Text>
 													)}
 												</View>
@@ -264,7 +283,7 @@ export function AssessmentDetailPdf(props) {
 							)}
 						</View>
 
-						<View style={styles.meeting_section}>
+						<View style={styles.meeting_section} break>
 							<View style={styles.meeting_content_head}>
 								<Text style={styles.meeting_title_text}>{'Objectives & Key Results'}</Text>
 							</View>
@@ -282,7 +301,7 @@ export function AssessmentDetailPdf(props) {
 											cycleData.performanceOkrs?.map((item, index) => (
 												<React.Fragment key={index}>
 													{/* Objective Row */}
-													<View style={styles.tableRow}>
+													<View style={styles.tableRow} breakInside='avoid'>
 														<View style={[styles.tableCol, styles.tableColfull]}>
 															<Text style={[styles.tableHeader]}>{item?.objectiveName}</Text>
 														</View>
@@ -290,7 +309,7 @@ export function AssessmentDetailPdf(props) {
 															<Text style={[styles.tableHeader, styles.tableHeaderCenter]}>{item?.score}%</Text>
 														</View>
 													</View>
-													<View style={styles.tableRow}>
+													<View style={styles.tableRow} breakInside='avoid'>
 														<View style={[styles.tableCol, styles.tableColfull]}></View>
 														<View style={styles.tableCol}>
 															<Text style={styles.tableHeader}>Target</Text>
@@ -302,7 +321,7 @@ export function AssessmentDetailPdf(props) {
 
 													{/* Key Results Rows */}
 													{item.performanceKrs?.map((kr, index) => (
-														<View style={styles.tableRow}>
+														<View style={styles.tableRow} breakInside='avoid'>
 															<View style={[styles.tableCol, styles.tableColfull]}>
 																<Text style={styles.tableCell}>{kr.keyResult}</Text>
 																<View style={styles.tableKrDetails}>
@@ -317,10 +336,14 @@ export function AssessmentDetailPdf(props) {
 																</View>
 															</View>
 															<View style={styles.tableCol}>
-																<Text style={styles.tableCell}>{formatNumberWithCommas(kr.target)}</Text>
+																<Text style={[styles.tableCell, styles.tableCellCurrencyText]}>
+																	{formatNumberWithCommas(kr.target)}
+																</Text>
 															</View>
 															<View style={styles.tableCol}>
-																<Text style={styles.tableCell}>{formatNumberWithCommas(kr.score)}</Text>
+																<Text style={[styles.tableCell, styles.tableCellCurrencyText]}>
+																	{formatNumberWithCommas(kr.score)}
+																</Text>
 															</View>
 														</View>
 
@@ -358,7 +381,7 @@ export function AssessmentDetailPdf(props) {
 										<View style={styles.meeting_notes_inner}>
 											<View style={styles.meeting_tasks_inner_wrap}>
 												<View style={styles.sectionBackground}>
-													<Text style={styles.not_yet_submitted}>No OKRS created for the Assessment Period</Text>
+													<Text style={styles.not_yet_submitted}>No OKRs created for the Assessment Period</Text>
 												</View>
 											</View>
 										</View>
