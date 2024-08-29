@@ -255,22 +255,27 @@ export const styles = StyleSheet.create({
 		paddingTop: 20,
 		paddingBottom: 10,
 	},
+	body: {
+		fontSize: 12,
+		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
+	},
 	h1: {
-		fontSize: 18,
+		fontSize: 14,
 		fontWeight: 700,
 		fontFamily: 'Helvetica-Bold',
 		margin: 0,
 		color: '#292929',
 	},
 	h2: {
-		fontSize: 16,
+		fontSize: 14,
 		fontWeight: 700,
 		fontFamily: 'Helvetica-Bold',
 		margin: 0,
 		color: '#292929',
 	},
 	h3: {
-		fontSize: 14,
+		fontSize: 12,
 		fontWeight: 700,
 		fontFamily: 'Helvetica-Bold',
 		margin: 0,
@@ -288,16 +293,22 @@ export const styles = StyleSheet.create({
 		margin: 0,
 		color: '#292929',
 	},
+	h6: {
+		fontSize: 12,
+		margin: 0,
+		color: '#292929',
+	},
 	p: {
 		margin: '0 0 10px 0px',
 		padding: 0,
-		fontSize: 11,
+		fontSize: 12,
 		fontWeight: 400,
 		color: '#292929',
+		lineHeight: 1.5,
 	},
 
 	a: {
-		color: '#292929',
+		color: '#0664B1',
 		cursor: 'pointer',
 	},
 	b: {
@@ -318,21 +329,24 @@ export const styles = StyleSheet.create({
 	ul: {
 		margin: '5px 0 10px 2px',
 		padding: 0,
-		fontSize: 11,
+		fontSize: 12,
 		fontWeight: 400,
+		lineHeight: 1.5,
 		color: '#292929',
 		//width: '100px',
 		maxWidth: '85%',
 	},
 	li: {
-		fontSize: 11,
+		fontSize: 12,
 		fontWeight: 400,
+		lineHeight: 1.5,
 		color: '#292929',
 	},
 	ol: {
 		margin: '5px 0 10px 2px',
 		padding: 0,
-		fontSize: 11,
+		fontSize: 12,
+		lineHeight: 1.5,
 		fontWeight: 400,
 		color: '#292929',
 		//width: '100px',
@@ -345,7 +359,7 @@ export const styles = StyleSheet.create({
 	td: {
 		padding: '8px',
 		borderCollapse: 'collapse',
-		fontSize: 11,
+		fontSize: 12,
 		fontWeight: 400,
 		//borderColor: '#efefef',
 		//borderWidth: 1,
@@ -356,7 +370,7 @@ export const styles = StyleSheet.create({
 	th: {
 		padding: '8px',
 		borderCollapse: 'collapse',
-		fontSize: 11,
+		fontSize: 12,
 		color: '#292929',
 	},
 	task_action: {
@@ -498,6 +512,12 @@ export const styles = StyleSheet.create({
 		borderBottomWidth: 1.4,
 		borderBottomColor: '#e5f0ff',
 		borderBottomStyle: 'solid',
+		fontSize: 12,
+		fontWeight: 700,
+		fontFamily: 'Helvetica-Bold',
+	},
+	answer: {
+		fontSize: 12,
 		fontWeight: 700,
 		fontFamily: 'Helvetica-Bold',
 	},
@@ -568,6 +588,10 @@ export const styles = StyleSheet.create({
 		paddingLeft: 10,
 		paddingRight: 10,
 		textAlign: 'left',
+	},
+	tableCellCurrencyText: {
+		fontFamily: 'Roboto',
+		fontSize: 11,
 	},
 	tableHeader: {
 		fontSize: 12,
