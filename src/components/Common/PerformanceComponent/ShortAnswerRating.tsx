@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Dialog, DialogContent, Typography } from '@material-ui/core';
 import CkEditor from '../CkEditor/CkEditor';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
@@ -11,6 +11,7 @@ import ChatBotIcon from '../../../images/chatbot_blink.svg';
 import { aiBotOKRDataReader } from '../../../action/aiBot';
 import { useDispatch } from 'react-redux';
 import { OKRButton } from '../../Common/OKRButton';
+import { ubotOKRORGID, ubotOKRProjectID } from '../../../config/url';
 
 export const ShortAnswerRating = (props: any) => {
 	const dispatch = useDispatch();
@@ -29,11 +30,12 @@ export const ShortAnswerRating = (props: any) => {
 		handleEmployeeActionClick,
 		isActionMenuHidden = false,
 		callingFrom = '',
+		selectedUserAssessment,
 	} = props;
-
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const [showIframeDialog, setShowIframeDialog] = useState<boolean>(false);
+	const [iframeUrl, setIframeUrl] = useState<string>('');
 
 	const handleClose = () => {
 		setPopperMenuClicked(true);
@@ -54,24 +56,26 @@ export const ShortAnswerRating = (props: any) => {
 			? `${employeeDetails?.employeeId}_${sectionIndex}_${questionIndex}`
 			: selectedKeyValue || '';
 	};
+	useEffect(() => {
+		if (selectedUserAssessment) {
+			const organizationId = '4F508629-E1FF-41C7-8942-EC0907D26D0F';//replace for env
+			const projectId = '0BD76422-6F10-4125-8871-490C7213C7B0';//replace for env
+			const seckey = 'authorkey';
+			const moduleName = 'PMS';
+			const emailId = userDetails.emailId || 'default-email@example.com';
+			const employeeName = selectedUserAssessment.firstName + ' ' + selectedUserAssessment.lastName || '';
+			const promptData = "List the training programs the employee has completed in H1. Evaluate the impact of these trainings on their performance. Based on the identified development areas and future role requirements, suggest additional training opportunities that would benefit the employee's professional growth.";
+			const encodeBase64 = (str: string) => btoa(btoa(str));
+			const orgencode = encodeBase64(`${organizationId}~${seckey}`);
+			const projectencode = encodeBase64(`${projectId}~${seckey}`);
+			const emailidencode = encodeBase64(`${emailId}~${seckey}`);
+			const pms = encodeBase64(`${moduleName}~${seckey}`);
+			const empName = encodeBase64(`${employeeName}~${seckey}`);
+			const prompt = encodeBase64(`${promptData}~${seckey}`);
 
-	const organizationId = '4F508629-E1FF-41C7-8942-EC0907D26D0F';
-	const projectId = '0BD76422-6F10-4125-8871-490C7213C7B0';
-	const seckey = 'authorkey';
-	const moduleName = 'PMS';
-	const emailId = userDetails.emailId || 'default-email@example.com';
-	const employeeName = userDetails.emailId || 'default-email@example.com';
-	const promptData = "List the training programs the employee has completed in H1. Evaluate the impact of these trainings on their performance. Based on the identified development areas and future role requirements, suggest additional training opportunities that would benefit the employee's professional growth.";
-
-	const encodeBase64 = (str: string) => btoa(btoa(str));
-	const orgencode = encodeBase64(`${organizationId}~${seckey}`);
-	const projectencode = encodeBase64(`${projectId}~${seckey}`);
-	const emailidencode = encodeBase64(`${emailId}~${seckey}`);
-	const pms = encodeBase64(`${moduleName}~${seckey}`);
-	const empName = encodeBase64(`${employeeName}~${seckey}`);
-	const prompt = encodeBase64(`${promptData}~${seckey}`);
-
-	const iframeUrl = `https://aiauthor-dev.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}`;
+			setIframeUrl(`https://aiauthor-dev.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}`);
+		}
+	}, [selectedUserAssessment]);
 
 	async function authenticateUser() {
 		try {
@@ -111,7 +115,6 @@ export const ShortAnswerRating = (props: any) => {
 			console.error('Error:', error);
 		}
 	}
-
 	return (
 		<>
 			<Box className={`${isMultipleUserAssessment ? 'user-multiple-row' : 'user-assess-ques-panel light-blue-panel'}`}>

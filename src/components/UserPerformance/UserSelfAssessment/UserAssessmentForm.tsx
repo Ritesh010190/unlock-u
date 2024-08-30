@@ -286,6 +286,7 @@ export const UserAssessmentForm = (props: any) => {
 															isViewMode={isViewMode}
 															handleChangeShortQuestionValue={handleChangeShortQuestionValue}
 															callingFrom={callingFrom}
+															selectedUserAssessment={selectedUserAssessment}
 														/>
 													</>
 												) : (
