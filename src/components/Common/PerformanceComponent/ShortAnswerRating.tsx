@@ -3,12 +3,14 @@ import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Dialog, DialogCont
 import CkEditor from '../CkEditor/CkEditor';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { SelfReviewIcon } from '../../../config/svg/CommonSvg';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { PerformanceIcon } from '../../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { getFullName, getUserName, getUserDetails } from '../../../config/utils';
 import ChatBotIcon from '../../../images/chatbot_blink.svg';
 import { aiBotOKRDataReader } from '../../../action/aiBot';
 import { useDispatch } from 'react-redux';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const ShortAnswerRating = (props: any) => {
 	const dispatch = useDispatch();
@@ -53,17 +55,23 @@ export const ShortAnswerRating = (props: any) => {
 			: selectedKeyValue || '';
 	};
 
-	const organizationId = 'd78ed092-0dd6-46ea-8e08-af648f53cfc7';
-	const projectId = '583EC284-1A50-444B-A9E7-6B5C6E52BF8B';
+	const organizationId = '4F508629-E1FF-41C7-8942-EC0907D26D0F';
+	const projectId = '0BD76422-6F10-4125-8871-490C7213C7B0';
 	const seckey = 'authorkey';
+	const moduleName = 'PMS';
 	const emailId = userDetails.emailId || 'default-email@example.com';
+	const employeeName = userDetails.emailId || 'default-email@example.com';
+	const promptData = "List the training programs the employee has completed in H1. Evaluate the impact of these trainings on their performance. Based on the identified development areas and future role requirements, suggest additional training opportunities that would benefit the employee's professional growth.";
 
 	const encodeBase64 = (str: string) => btoa(btoa(str));
 	const orgencode = encodeBase64(`${organizationId}~${seckey}`);
 	const projectencode = encodeBase64(`${projectId}~${seckey}`);
 	const emailidencode = encodeBase64(`${emailId}~${seckey}`);
+	const pms = encodeBase64(`${moduleName}~${seckey}`);
+	const empName = encodeBase64(`${employeeName}~${seckey}`);
+	const prompt = encodeBase64(`${promptData}~${seckey}`);
 
-	const iframeUrl = `https://aiauthor-dev.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}`;
+	const iframeUrl = `https://aiauthor-dev.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}`;
 
 	async function authenticateUser() {
 		try {
@@ -240,7 +248,10 @@ export const ShortAnswerRating = (props: any) => {
 								</Box>
 							) : null}
 
-							<Box className='user-assess-ques-right'>
+							<Box className='user-assess-ques-right' style={{ position: 'relative' }}>
+								<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: '22px', position: 'absolute', zIndex: 1, top: '42px', left: '-14px' }}>
+									<img src={ChatBotIcon} alt='Chatbot' style={{ cursor: 'pointer', marginTop: '10px' }} />
+								</Box>
 								{callingFrom === 'AdminAssessmentView' && isViewMode ? (
 									<Box className={'preview-overlay'}>
 										<CkEditor
@@ -279,22 +290,25 @@ export const ShortAnswerRating = (props: any) => {
 								) : (
 									<Typography className='no-response-txt'>No response</Typography>
 								)}
-								<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: '30px' }}>
-									<img src={ChatBotIcon} alt='Chatbot' style={{ cursor: 'pointer', marginTop: '10px' }} />
-								</Box>
 							</Box>
 						</Box>
 					</Box>
 				</Box>
 			</Box>
 
-			<Dialog open={showIframeDialog} onClose={handleCloseModal} maxWidth='md' fullWidth>
-				<DialogContent>
+			<Dialog className='chat-container' open={showIframeDialog} onClose={handleCloseModal} maxWidth='md' fullWidth>
+				<OKRButton
+					icon={<CrossIcon />}
+					className={'btn-cross'}
+					id={'btn-close'}
+					handleClick={handleCloseModal}
+				/>
+				<DialogContent className='ubot_wrapper_inner'>
 					<iframe
 						id='chatbot-iframe'
 						src={iframeUrl}
 						title='Chatbot'
-						style={{ width: '100%', height: '500px', border: 'none' }}
+						style={{ width: '100%', height: '100%', border: 'none' }}
 						onLoad={authenticateUser}
 					></iframe>
 				</DialogContent>
