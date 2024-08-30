@@ -12,6 +12,7 @@ import { currentDashboardTab, hidePerformanceCycle } from '../../action/common';
 import { UserPerformTabPanel, UserPerformTabs } from '../UserPerformance/UserPerformTabs';
 import { SelfReview } from './SelfReview';
 import { TeamReview } from './TeamReview';
+import { GoalReviewTabPanel, GoalReviewTabs } from './GoalReviewTabs';
 
 export const GoalsReview = (props: any) => {
 	const { t } = useTranslation();
@@ -52,7 +53,7 @@ export const GoalsReview = (props: any) => {
 						<Box className='page-subheader-title'>
 							<Typography variant='h2'>{t('performanceAssessment')}</Typography>
 						</Box>
-						<UserPerformTabs
+						<GoalReviewTabs
 							tabSelected={tabSelected}
 							handleTabChange={handleTabChange}
 							{...props}
@@ -65,16 +66,16 @@ export const GoalsReview = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='pad-container'>
-				<UserPerformTabPanel value={tabSelected} index={0}>
+				<GoalReviewTabPanel value={tabSelected} index={0}>
 					<SelfReview {...props} fromTeamDetails={false} drUserData={userDetails} backClicked={() => {}} />
-				</UserPerformTabPanel>
-				<UserPerformTabPanel value={tabSelected} index={1}>
+				</GoalReviewTabPanel>
+				<GoalReviewTabPanel value={tabSelected} index={1}>
 					<TeamReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
-				</UserPerformTabPanel>
+				</GoalReviewTabPanel>
 				{okrMasterData?.isApprovals && (
-					<UserPerformTabPanel value={tabSelected} index={2}>
+					<GoalReviewTabPanel value={tabSelected} index={2}>
 						<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
-					</UserPerformTabPanel>
+					</GoalReviewTabPanel>
 				)}
 			</Box>
 		</>
