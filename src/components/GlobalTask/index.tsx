@@ -361,6 +361,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			if (type) {
 				data = {
 					...defaultTaskListRequest,
+					isMyTask: newValue === Enums.ONE ? true : false,
 					isTagged: newValue === Enums.THREE ? true : false,
 					isCompleted,
 					finder: type && type?.trim() !== '' ? [type] : [],
