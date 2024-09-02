@@ -1088,7 +1088,7 @@ export default function Notification(props) {
 				const globalTaskId = itemArray[1] ? itemArray[1].trim() : 0;
 				const globalTaskTabId = itemArray[2] ? itemArray[2].trim() : 0;
 				const conversationId = itemArray[3] ? itemArray[3].trim() : 0;
-				const conversationsReplyId = itemArray[3] ? itemArray[4].trim() : 0;
+				const conversationsReplyId = itemArray[4] ? itemArray[4].trim() : 0;
 				//handle conversation redirection
 				if (conversationId > 0 || conversationsReplyId > 0) {
 					setLocalStorageItem(

@@ -144,32 +144,13 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 	}, [globalTaskListStatus, globalTaskListResponse]);
 	useEffect(() => {
 		const { isRedirected, taskName, taskId, tabId, isCompleted } = isRedirectedFromNotification;
-		if (isRedirected && taskName) {
-			if (tabId === Enums.TWO) {
-				setSearchTextArray(taskName);
-				setHighlightRedirectedTask(taskId ? taskId : Enums.ZERO);
-				setFilterDetails({
-					...filterDetails,
-					isCompleted: isCompleted || false,
-				});
-				handleTabChange({}, tabId, taskId ? taskName : '', isCompleted || false);
-			} else {
-				setSearchTextArray(taskName);
-				setHighlightRedirectedTask(taskId ? taskId : Enums.ZERO);
-				setFilterDetails({
-					...filterDetails,
-					isCompleted: isCompleted || false,
-				});
-				// handleSearchText(taskName);
-				handleTabChange({}, Enums.ONE, taskId ? taskName : '', isCompleted || false);
-			}
-			removeLocalStorageItem('taskRedirected');
-		} else if (isRedirected && tabId) {
+		if (isRedirected) {
 			setSearchTextArray(taskName);
 			setHighlightRedirectedTask(taskId ? taskId : Enums.ZERO);
 			setFilterDetails({
 				...filterDetails,
 				isCompleted: isCompleted || false,
+				isTagged: tabId === Enums.THREE ? true : false,
 			});
 			handleTabChange({}, tabId ? tabId : Enums.ONE, taskId ? taskName : '', isCompleted || false);
 			removeLocalStorageItem('taskRedirected');
@@ -380,6 +361,8 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 			if (type) {
 				data = {
 					...defaultTaskListRequest,
+					isTagged: newValue === Enums.THREE ? true : false,
+					isCompleted,
 					finder: type && type?.trim() !== '' ? [type] : [],
 				};
 			} else {
