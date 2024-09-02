@@ -1,7 +1,7 @@
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CalendarIcon, NameRenameIcon } from '../../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, NameRenameIcon, NotificationIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
 import { FeedbackCategoryDropdown } from './FeedbackCategoryDropdown';
 import { NumberFormatComponent } from '../../../../../Common/NumberFormat';
@@ -290,7 +290,7 @@ export const CreateAdminFeedbackDrawer: React.FC<any> = (props: any) => {
 												fullWidth
 												label={
 													<Fragment>
-														<NameRenameIcon />
+														<NotificationIcon />
 														{t('notificationDurationEveryXDays')}
 														{createEditData.timeframe === 1 && <i style={{ color: 'red' }}>*</i>}
 													</Fragment>

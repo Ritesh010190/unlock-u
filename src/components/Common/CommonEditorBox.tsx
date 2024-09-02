@@ -6,11 +6,13 @@ import CkEditor from './CkEditor/CkEditor';
 import { goalRemovePlugin } from './CkEditor/CkEditorEnums';
 
 export const CommonEditorBox: React.FC<any> = (props) => {
-	const { placeholderText, editorText, setEditorText, maxLength, handleEditorChange } = props;
+	const { placeholderText, editorText, setEditorText, maxLength, handleEditorChange, disabled = false } = props;
 	const { t } = useTranslation();
 	const [showEditor, setShowEditor] = useState(false);
 	const toggleEditor = () => {
-		setShowEditor(!showEditor);
+		if (!disabled) {
+			setShowEditor(!showEditor);
+		}
 	};
 	const handleClickAway = () => {
 		setShowEditor(false);
@@ -45,7 +47,7 @@ export const CommonEditorBox: React.FC<any> = (props) => {
 								value={editorText}
 								uploadType={'4'}
 								uploadImage={false}
-								showEmoticons={false}
+								showEmoticons={true}
 								removedPlugins={goalRemovePlugin}
 								removedPluginsList={[...goalRemovePlugin, 'insertTable']}
 								handleEditorChange={handleEditorChange}

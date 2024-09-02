@@ -196,7 +196,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 						<div className='secondary-text'>{emailId}</div>
 					</div>
 				);
-				/*return (
+			/*return (
 					<div className='selected-chip'>
 						<div className='col-1'>Name</div>
 						<div className='col-2'>Timeframe</div>

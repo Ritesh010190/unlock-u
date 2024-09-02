@@ -1,14 +1,27 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Badge } from '@material-ui/core';
 import { ConversationIcon } from '../../../../config/svg/CommonSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 //import '../../style.scss';
 import { isConversationDisabled, isConversationUnread } from '../../../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 
 export const Conversation: React.FC<any> = (props) => {
 	const { handleCfrOpen, kr, okr, type, selectTab, currentUser } = props;
 	const { t } = useTranslation();
+
+	//notification conversation Highlight
+	useEffect(() => {
+		let conversationHighlight: any = getLocalStorageItem('conversationHighlight');
+		if (Boolean(conversationHighlight)) {
+			handleCfrOpen('', type, kr, okr, selectTab);
+		}
+		setTimeout(() => {
+			removeLocalStorageItem('conversationHighlight');
+		}, 5000);
+	});
+
 	const handleOpen = (event: any) => {
 		handleCfrOpen(event, type, kr, okr, selectTab);
 	};
