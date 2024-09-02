@@ -8,6 +8,7 @@ import { GiveFeedbackIcon } from '../../../../config/svg/PersonalFeedbackSvg';
 import { PipIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/adminPerformanceDevelopment.scss';
 import LinearLoader from '../../../Common/Loader';
+import { AdminThreeSixtyExperience } from './AdminThreeSixtyExperience';
 
 export const AdminPerformanceDevelopment: React.FC<any> = (props: any) => {
 	const { tabSelected, a11yProps, handleTabChange } = props;
@@ -39,6 +40,7 @@ export const AdminPerformanceDevelopment: React.FC<any> = (props: any) => {
 							>
 								<Tab icon={<GiveFeedbackIcon />} label={t('feedbackLabel')} value={0} {...a11yProps(0)}></Tab>
 								<Tab icon={<PipIcon />} label={t('prsImprovementPlan')} value={1} {...a11yProps(1)}></Tab>
+								<Tab icon={<GiveFeedbackIcon />} label={t('360ExperienceTitle')} value={2} {...a11yProps(2)}></Tab>
 							</Tabs>
 						</Box>
 						<Box className='admin-tabpanel-head-right'></Box>
@@ -48,6 +50,9 @@ export const AdminPerformanceDevelopment: React.FC<any> = (props: any) => {
 					</SettingsTabPanel>
 					<SettingsTabPanel value={tabSelected} index={1}>
 						<AdminPerformanceImprovementPlan loader={loader} setLoader={setLoader} />
+					</SettingsTabPanel>
+					<SettingsTabPanel value={tabSelected} index={2}>
+						<AdminThreeSixtyExperience loader={loader} setLoader={setLoader} />
 					</SettingsTabPanel>
 				</Box>
 			</Box>
