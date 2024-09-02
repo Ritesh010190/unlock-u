@@ -913,6 +913,7 @@
 		iframe {
 			border-radius: 8px !important;
 		}
+
 	}
 	#btn-close{
 		position: absolute;
@@ -922,5 +923,26 @@
 		height: 30px;
 		background: #fff;
 		z-index: 9999999999;
+	}
+}
+
+
+
+
+.header-wrapper:after {
+	height: 50px;
+}
+
+iframe header {
+	height: 46px;
+}
+
+iframe {
+	header {
+		height: 46px;
+	}
+
+	main {
+		margin-top: 51px;
 	}
 }
