@@ -168,7 +168,9 @@ export function AssessmentDetailPdf(props) {
 					</View>
 					{/* Footer */}
 					<View style={styles.footer}>
-						<Image style={styles.unlockUfooterLogo} source={getSource(OKR_LOGO, 0)} />
+						<View style={styles.footerLogo}>
+							<Image style={styles.unlockUfooterLogo} source={getSource(OKR_LOGO, 0)} />
+						</View>
 						<View style={styles.footerText}>
 							<Text style={styles.infoProLearn_text}>&copy; 2024 Infopro Learning</Text>
 						</View>
@@ -451,7 +453,9 @@ export function AssessmentDetailPdf(props) {
 					{/* Footer */}
 					<View style={styles.footer}>
 						<View style={styles.footerInner}>
-							<Image style={styles.unlockUfooterLogo} source={getSource(OKR_LOGO, 0)} />
+							<View style={styles.footerLogo}>
+								<Image style={styles.unlockUfooterLogo} source={getSource(OKR_LOGO, 0)} />
+							</View>
 							<View style={styles.footerText}>
 								<Text style={styles.infoProLearn_text}>&copy; 2024 Infopro Learning</Text>
 							</View>

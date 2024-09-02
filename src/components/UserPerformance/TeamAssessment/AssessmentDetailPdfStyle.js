@@ -50,6 +50,7 @@ export const styles = StyleSheet.create({
 	},
 	employeeCol: {
 		width: '50%',
+		paddingRight: 10,
 	},
 	employeeColTitle: {
 		paddingBottom: 3,
@@ -206,22 +207,22 @@ export const styles = StyleSheet.create({
 		color: '#292929',
 	},
 	h3: {
-		fontSize: 11,
+		fontSize: 10,
 		margin: 0,
 		color: '#292929',
 	},
 	h4: {
-		fontSize: 11,
+		fontSize: 10,
 		margin: 0,
 		color: '#292929',
 	},
 	h5: {
-		fontSize: 11,
+		fontSize: 10,
 		margin: 0,
 		color: '#292929',
 	},
 	h6: {
-		fontSize: 11,
+		fontSize: 10,
 		margin: 0,
 		color: '#292929',
 	},
@@ -255,7 +256,7 @@ export const styles = StyleSheet.create({
 	ul: {
 		margin: '5px 0 10px 2px',
 		padding: 0,
-		fontSize: 11,
+		fontSize: 9,
 		fontWeight: 400,
 		lineHeight: 1.5,
 		color: '#292929',
@@ -263,7 +264,7 @@ export const styles = StyleSheet.create({
 		maxWidth: '85%',
 	},
 	li: {
-		fontSize: 11,
+		fontSize: 9,
 		fontWeight: 400,
 		lineHeight: 1.5,
 		color: '#292929',
@@ -271,7 +272,7 @@ export const styles = StyleSheet.create({
 	ol: {
 		margin: '5px 0 10px 2px',
 		padding: 0,
-		fontSize: 11,
+		fontSize: 9,
 		lineHeight: 1.5,
 		fontWeight: 400,
 		color: '#292929',
@@ -285,14 +286,14 @@ export const styles = StyleSheet.create({
 	td: {
 		padding: '8px',
 		borderCollapse: 'collapse',
-		fontSize: 11,
+		fontSize: 9,
 		fontWeight: 400,
 		color: '#292929',
 	},
 	th: {
 		padding: '8px',
 		borderCollapse: 'collapse',
-		fontSize: 11,
+		fontSize: 9,
 		color: '#292929',
 	},
 	table: {
@@ -386,6 +387,7 @@ export const styles = StyleSheet.create({
 		color: '#416390',
 	},
 	quarterDetails: {
+		marginBottom: 10,
 		backgroundColor: '#e5f0ff',
 		paddingTop: 10,
 		paddingBottom: 10,
