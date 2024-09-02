@@ -133,11 +133,14 @@ export const styles = StyleSheet.create({
 		lineHeight: 1.5,
 	},
 	assessmentQues: {
-		paddingTop: 4,
-		paddingBottom: 4,
+		paddingTop: 5,
+		paddingBottom: 5,
 		paddingLeft: 5,
 		paddingRight: 5,
 		backgroundColor: '#f4f8ff',
+	},
+	question: {
+		fontSize: 11,
 	},
 	assessmentAns: {
 		paddingLeft: 10,
@@ -387,7 +390,6 @@ export const styles = StyleSheet.create({
 		color: '#416390',
 	},
 	quarterDetails: {
-		marginBottom: 10,
 		backgroundColor: '#e5f0ff',
 		paddingTop: 10,
 		paddingBottom: 10,

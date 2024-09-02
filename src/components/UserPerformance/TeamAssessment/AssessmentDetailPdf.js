@@ -200,10 +200,10 @@ export function AssessmentDetailPdf(props) {
 														{item.questionsType !== 4 ? (
 															<>
 																<Text style={styles.assessmentAnsTitle}>Rating:</Text>
-																<View style={styles.assessmentScaleSection}>
+																<View style={styles.assessmentScaleSection} breakInside='avoid'>
 																	{item?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.map(
 																		(scaleItem) => (
-																			<View style={styles.scaleDetails}>
+																			<View style={styles.scaleDetails} breakInside='avoid'>
 																				{scaleItem.isSelected ? (
 																					<Text style={[styles.scaleTextSelected, styles.fontNormal]}>
 																						{scaleItem.name}
@@ -266,10 +266,10 @@ export function AssessmentDetailPdf(props) {
 														{item.questionsType !== 4 ? (
 															<>
 																<Text style={styles.assessmentAnsTitle}>Rating:</Text>
-																<View style={styles.assessmentScaleSection}>
+																<View style={styles.assessmentScaleSection} breakInside='avoid'>
 																	{item?.performanceRoleLinkedFormScales?.performanceRoleLinkedFormScaleDetails?.map(
 																		(scaleItem) => (
-																			<View style={styles.scaleDetails}>
+																			<View style={styles.scaleDetails} breakInside='avoid'>
 																				{scaleItem.isSelected ? (
 																					<Text style={[styles.scaleTextSelected, styles.fontNormal]}>
 																						{scaleItem.name}
@@ -461,11 +461,6 @@ export function AssessmentDetailPdf(props) {
 							</View>
 						</View>
 					</View>
-					{/* <Text
-						style={styles.pageNumber}
-						render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
-						fixed
-					/> */}
 				</Page>
 			</Document>
 		</Fragment>
