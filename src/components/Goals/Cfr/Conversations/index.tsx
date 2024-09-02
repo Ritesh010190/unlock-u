@@ -131,9 +131,9 @@ export const Conversations: React.FC<any> = (props) => {
 					conversationHighlight = JSON.parse(conversationHighlight);
 					if (conversationHighlight.conversationsReplyId > 0) {
 						setReplyHighlight(true);
-						setConversationReplyId(conversationHighlight.conversationId);
+						setConversationReplyId(parseInt(conversationHighlight.conversationId));
 					} else if (conversationHighlight.conversationId > 0) {
-						setSavedId(conversationHighlight.conversationId);
+						setSavedId(parseInt(conversationHighlight.conversationId));
 						setTimeout(() => {
 							setSavedId(0);
 							removeLocalStorageItem('conversationHighlight');

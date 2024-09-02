@@ -22,6 +22,8 @@ import {
 	versionDetails,
 	UnlockUServer,
 	TemplateController,
+	aiBotBaseUrl,
+	aiBotOKRBaseUrl,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -661,3 +663,7 @@ export const GOAL_REVIEW_SAVE = `${UserManagement}/PerformanceGoalRatingAssessme
 export const TEAM_REVIEW_USER_LIST = `${UserManagement}/PerformanceGoalRatingAssessment/TeamsReviewList`;
 export const FEEDBACK_PERMISSION_SEARCH = `${FEEDBACK_BASE_URL}/EmployeeFeedback/FeedbackEmployeeSearch`;
 export const FEEDBACK_PERMISSION = `${FEEDBACK_BASE_URL}/FeedbackSetting/EmployeeFeedbackPermission`;
+
+//Ai Bot
+export const aiBotOKRDataReader = `${aiBotOKRBaseUrl}/okr_data_reader`;
+export const aiBotLogin = `${aiBotBaseUrl}/aiauthor-dev/identity/login`;

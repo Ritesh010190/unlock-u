@@ -354,6 +354,39 @@ export const requestOKR = async (path, data, method, axiosConfig) => {
 	return initiateAxiosCall(method, path, headers, data, axiosConfig);
 };
 
+export const requestAIBot = async (path, data, method, originHost, axiosConfig) => {
+	let headers = {};
+	headers = {
+		'Authorization': '',
+		'AccessTokenId': '',
+		OriginHost: originHost,
+		'Ocp-Apim-Subscription-Key': process.env.REACT_APP_AZURE_SUBSCRIPTIONKEYBOT,
+		token: getCryptoToken(),
+		'Access-Control-Allow-Origin': '*',
+		'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+	};
+
+	return initiateAxiosCall(method, path, headers, data, axiosConfig);
+};
+
+export const requestAIBotDataReader = async (path, data, method, originHost, axiosConfig) => {
+	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
+	const tenantId = getLocalStorageItem('TenantId');
+	let headers = {};
+	data.apim_header = {
+		token: `Bearer ${tokenId}`,
+		tenant: tenantId,
+		origin_host: originHost,
+	};
+	headers = {
+		"Content-Type": "application/json",
+		'Access-Control-Allow-Origin': '*',
+		'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+	};
+
+	return initiateAxiosCall(method, path, headers, data, axiosConfig);
+};
+
 export const postRequestFreeTrial = (path, data, axiosConfig) => requestFreeTrial(path, data, 'POST', axiosConfig);
 
 export const getRequest = (path, data, axiosConfig) => request(path, data, 'GET', axiosConfig);
