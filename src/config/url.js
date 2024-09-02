@@ -7,8 +7,8 @@ export const BaseBlobUrl = process.env.REACT_APP_BLOB_BASEURL;
 export const BaseUnlockU = Object.values(unlockLearnChangeUrlForDomains).includes(window.location.host.split('.')[0])
 	? process.env.REACT_APP_UNLOCK_U_SERVER_INFO
 	: tenantData?.learnUrl
-	? `${tenantData?.learnUrl}/${process.env.REACT_APP_UNLOCK_U_SERVER}`
-	: '';
+		? `${tenantData?.learnUrl}/${process.env.REACT_APP_UNLOCK_U_SERVER}`
+		: '';
 export const BaseUnlockUToken = process.env.REACT_APP_UNLOCK_U_TOKEN;
 export const apiEndpointSuffix =
 	process.env.REACT_APP_API_END_POINT_SUFFIX === '-' ? '' : process.env.REACT_APP_API_END_POINT_SUFFIX || '';
@@ -103,6 +103,14 @@ export const versionDetails = `${UserManagement}/Master`;
 export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefaultOKRTemplate.xlsx`;
 /**Bilk CSV Template url */
 export const BulkCsvGoalFormUrl = `${BaseBlobUrl}/common/BulkGoalFormUpload.csv`;
+
+//aiBot
+export const aiBotBaseUrl = `https://unlockokr-apim-prod.azure-api.net`;
+export const aiBotOKRBaseUrl = `https://aiauthor-api-dev.unlocku.com`;
+export const ubotOKRORGID = process.env.REACT_APP_UBOT_ORGID;
+export const ubotOKRProjectID = process.env.REACT_APP_UBOT_PROJECTID;
+export const ubotOKRORGSecretKey = process.env.REACT_APP_UBOT_ORGSECRETKEY;
+
 
 /**Synergita Feedback Backup Report Url*/
 export const SynergitaFeedbackDumpReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Feedback_Dump_Report.xlsx`;
