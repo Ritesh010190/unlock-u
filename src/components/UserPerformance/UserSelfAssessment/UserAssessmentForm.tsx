@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Collapse, Link, Tooltip, Typography } from '@material-ui/core';
 // import { Rating, IconContainerProps } from '@material-ui/lab';
@@ -18,8 +18,16 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { InfoprolearningDomainName } from '../../../config/constant';
 import { ManagerAssessmentGuideTemplateUrl, SelfAssessmentGuideTemplateUrl } from '../../../config/url';
 import { DownloadIcon } from '../../../config/svg/CommonSvg';
+import { useDispatch, useSelector } from 'react-redux';
+import { aiAuthorLogin } from '../../../action/aiBot';
+import { aiBotOKRDataReader } from '../../../action/aiBot';
+import { ubotOKRORGID, ubotOKRProjectID, ubotOKRORGSecretKey } from '../../../config/url';
 
 export const UserAssessmentForm = (props: any) => {
+	const dispatch = useDispatch();
+	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const [userId, setUserId] = useState<any>(null);
+	// console.log(ubotOKRORGID);
 	const {
 		// performanceCycle,
 		// defaultAssessmentFormDetails,
@@ -120,6 +128,59 @@ export const UserAssessmentForm = (props: any) => {
 
 		return `${question?.questionNumber || 0}. `;
 	};
+
+	useEffect(() => {
+		async function authenticateUser() {
+			try {
+				let userData = {
+					emailId: selectedUserAssessment.emailId,
+					password: 'aiauthor@@1234',
+					organizationId: ubotOKRORGID,
+					isSSO: false,
+					projectId: ubotOKRProjectID,
+					OrgSecretKey: ubotOKRORGSecretKey
+				};
+
+				const actionResult: any = await dispatch(aiAuthorLogin(userData));
+				if (actionResult && actionResult.data) {
+					setUserId(actionResult.data.entity.userId);
+				}
+			} catch (error) {
+				console.error("Error:", error);
+			}
+		}
+		if (selectedUserAssessment) {
+			authenticateUser();
+		}
+	}, [selectedUserAssessment]);
+
+	useEffect(() => {
+		async function okrDataReader() {
+			try {
+				let userData = {
+					orgId: ubotOKRORGID,
+					project_id: ubotOKRProjectID,
+					userId: userId,
+					module_name: 'PMS',
+					pms_request: {
+						employeeId: selectedUserAssessment.employeeId,
+						cycleId: performanceCycle.performanceCycleId,
+					},
+				};
+
+				const actionDataReader: any = await dispatch(aiBotOKRDataReader(userData));
+				if (actionDataReader && actionDataReader.data) {
+					console.log(actionDataReader.data);
+				}
+			} catch (error) {
+				console.error('Error:', error);
+			}
+		}
+		if (userId) {
+			console.log("", userId);
+			okrDataReader();
+		}
+	}, [userId]);
 
 	return (
 		<Box className='user-assessment-section-area'>
@@ -287,6 +348,7 @@ export const UserAssessmentForm = (props: any) => {
 															handleChangeShortQuestionValue={handleChangeShortQuestionValue}
 															callingFrom={callingFrom}
 															selectedUserAssessment={selectedUserAssessment}
+															userId={userId}
 														/>
 													</>
 												) : (

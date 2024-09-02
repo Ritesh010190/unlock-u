@@ -1,4 +1,5 @@
 import {
+	aiAuthorLoginAPI,
 	aiBotOKRDataReaderAPI,
 
 } from '../services/aiBot';
@@ -9,5 +10,9 @@ export const aiBotOKRDataReader = (payload) => {
 	};
 };
 
-
+export const aiAuthorLogin = (payload) => {
+	return () => {
+		return aiAuthorLoginAPI(payload);
+	};
+};
 

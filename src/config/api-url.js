@@ -659,3 +659,4 @@ export const FEEDBACK_SEARCH_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/OneTo
 
 //Ai Bot
 export const aiBotOKRDataReader = `${aiBotOKRBaseUrl}/okr_data_reader`;
+export const aiBotLogin = `${aiBotBaseUrl}/aiauthor-dev/identity/login`;

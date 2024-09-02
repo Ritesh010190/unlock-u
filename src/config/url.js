@@ -109,4 +109,5 @@ export const aiBotBaseUrl = `https://unlockokr-apim-prod.azure-api.net`;
 export const aiBotOKRBaseUrl = `https://aiauthor-api-dev.unlocku.com`;
 export const ubotOKRORGID = process.env.REACT_APP_UBOT_ORGID;
 export const ubotOKRProjectID = process.env.REACT_APP_UBOT_PROJECTID;
+export const ubotOKRORGSecretKey = process.env.REACT_APP_UBOT_ORGSECRETKEY;
 

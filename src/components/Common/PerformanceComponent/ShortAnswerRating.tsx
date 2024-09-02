@@ -8,13 +8,10 @@ import { PerformanceIcon } from '../../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { getFullName, getUserName, getUserDetails } from '../../../config/utils';
 import ChatBotIcon from '../../../images/chatbot_blink.svg';
-import { aiBotOKRDataReader } from '../../../action/aiBot';
-import { useDispatch } from 'react-redux';
 import { OKRButton } from '../../Common/OKRButton';
 import { ubotOKRORGID, ubotOKRProjectID } from '../../../config/url';
 
 export const ShortAnswerRating = (props: any) => {
-	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
 	const {
 		t,
@@ -31,6 +28,7 @@ export const ShortAnswerRating = (props: any) => {
 		isActionMenuHidden = false,
 		callingFrom = '',
 		selectedUserAssessment,
+		userId,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -56,65 +54,31 @@ export const ShortAnswerRating = (props: any) => {
 			? `${employeeDetails?.employeeId}_${sectionIndex}_${questionIndex}`
 			: selectedKeyValue || '';
 	};
+
+	const chatWithBot = () => {
+		const seckey = 'authorkey';
+		const moduleName = 'PMS';
+		const emailId = userDetails.emailId || 'default-email@example.com';
+		const employeeName = selectedUserAssessment.firstName + ' ' + selectedUserAssessment.lastName || '';
+		const promptData = question.questionsName;
+		const encodeBase64 = (str: string) => btoa(btoa(str));
+		const orgencode = encodeBase64(`${ubotOKRORGID}~${seckey}`);
+		const projectencode = encodeBase64(`${ubotOKRProjectID}~${seckey}`);
+		const emailidencode = encodeBase64(`${emailId}~${seckey}`);
+		const pms = encodeBase64(`${moduleName}~${seckey}`);
+		const empName = encodeBase64(`${employeeName}~${seckey}`);
+		const prompt = encodeBase64(`${promptData}~${seckey}`);
+		const empUserId = encodeBase64(`${userId}~${seckey}`);
+
+		setIframeUrl(`https://aiauthor-dev.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}&empUI=${empUserId}`);
+	};
+
 	useEffect(() => {
-		if (selectedUserAssessment) {
-			const organizationId = '4F508629-E1FF-41C7-8942-EC0907D26D0F';//replace for env
-			const projectId = '0BD76422-6F10-4125-8871-490C7213C7B0';//replace for env
-			const seckey = 'authorkey';
-			const moduleName = 'PMS';
-			const emailId = userDetails.emailId || 'default-email@example.com';
-			const employeeName = selectedUserAssessment.firstName + ' ' + selectedUserAssessment.lastName || '';
-			const promptData = "List the training programs the employee has completed in H1. Evaluate the impact of these trainings on their performance. Based on the identified development areas and future role requirements, suggest additional training opportunities that would benefit the employee's professional growth.";
-			const encodeBase64 = (str: string) => btoa(btoa(str));
-			const orgencode = encodeBase64(`${organizationId}~${seckey}`);
-			const projectencode = encodeBase64(`${projectId}~${seckey}`);
-			const emailidencode = encodeBase64(`${emailId}~${seckey}`);
-			const pms = encodeBase64(`${moduleName}~${seckey}`);
-			const empName = encodeBase64(`${employeeName}~${seckey}`);
-			const prompt = encodeBase64(`${promptData}~${seckey}`);
-
-			setIframeUrl(`https://aiauthor-dev.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}`);
+		if (selectedUserAssessment && userId) {
+			chatWithBot();
 		}
-	}, [selectedUserAssessment]);
+	}, [userId]);
 
-	async function authenticateUser() {
-		try {
-			const emailId = userDetails.emailId;
-			const password = 'abcd';
-			const organizationId = 'd78ed092-0dd6-46ea-8e08-af648f53cfc7';
-			const isSSO = true;
-			const projectId = '583EC284-1A50-444B-A9E7-6B5C6E52BF8B';
-			const OrgSecretKey = 'ReC5vOsnE8sKfYxgtgQb';
-
-			let userData = {
-				orgId: organizationId,
-				project_id: projectId,
-				userId: 5, // not available in userDetails or storage
-				module_name: 'PMS',
-				pms_request: {
-					employeeId: 1305,
-					cycleId: 288,
-				},
-				emailId: emailId,
-				password: password,
-				isSSO: isSSO,
-				OrgSecretKey: OrgSecretKey,
-			};
-
-			const actionDataReader: any = await dispatch(aiBotOKRDataReader(userData));
-			console.log(actionDataReader.data);
-
-			// Post the response data to the iframe
-			const iframe = document.getElementById('chatbot-iframe') as HTMLIFrameElement;
-			if (iframe && iframe.contentWindow) {
-				iframe.contentWindow.postMessage(actionDataReader.data, '*');
-			}
-
-			return actionDataReader;
-		} catch (error) {
-			console.error('Error:', error);
-		}
-	}
 	return (
 		<>
 			<Box className={`${isMultipleUserAssessment ? 'user-multiple-row' : 'user-assess-ques-panel light-blue-panel'}`}>
@@ -312,7 +276,6 @@ export const ShortAnswerRating = (props: any) => {
 						src={iframeUrl}
 						title='Chatbot'
 						style={{ width: '100%', height: '100%', border: 'none' }}
-						onLoad={authenticateUser}
 					></iframe>
 				</DialogContent>
 			</Dialog>
