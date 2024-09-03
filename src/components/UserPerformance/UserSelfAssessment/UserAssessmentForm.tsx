@@ -18,14 +18,21 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { InfoprolearningDomainName } from '../../../config/constant';
 import { ManagerAssessmentGuideTemplateUrl, SelfAssessmentGuideTemplateUrl } from '../../../config/url';
 import { DownloadIcon } from '../../../config/svg/CommonSvg';
+import { useDispatch, useSelector } from 'react-redux';
+import { aiAuthorLogin } from '../../../action/aiBot';
+import { aiBotOKRDataReader } from '../../../action/aiBot';
+import { ubotOKRORGID, ubotOKRProjectID, ubotOKRORGSecretKey } from '../../../config/url';
 import { useSnackbar } from 'notistack';
 import { getDownloadAssessmentData } from '../../../action/UserPerformance';
-import { useDispatch, useSelector } from 'react-redux';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { AssessmentDetailPdf } from '../TeamAssessment/AssessmentDetailPdf';
 import { formatDateWithoutSpace } from '../../../config/utils';
 
 export const UserAssessmentForm = (props: any) => {
+	const dispatch = useDispatch();
+	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const [userId, setUserId] = useState<any>(null);
+	// console.log(ubotOKRORGID);
 	const {
 		// performanceCycle,
 		// defaultAssessmentFormDetails,
@@ -46,8 +53,8 @@ export const UserAssessmentForm = (props: any) => {
 		isFormEdited,
 		isViewMode = false,
 		isAssessmentPopup = false,
-		handleSectionToggle = () => {},
-		handleOneOnOneClick = () => {},
+		handleSectionToggle = () => { },
+		handleOneOnOneClick = () => { },
 		disableDraftBtn = false,
 		selfAssessmentVisibilityData,
 		selectedUserAssessment,
@@ -57,8 +64,6 @@ export const UserAssessmentForm = (props: any) => {
 	const [assesmentPdfData, setAssesmentPdfData] = useState<any>(null); // or useState({})
 	const { enqueueSnackbar } = useSnackbar();
 	const [showDownload, setShowDownload] = useState(false);
-	const dispatch = useDispatch();
-	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 
 	// const [commentsCollapse, setCommentsCollapse] = useState<any[]>([]);
 	// const [sliderValue, setSliderValue] = useState<any>(0);
@@ -75,6 +80,7 @@ export const UserAssessmentForm = (props: any) => {
 	// 		setCommentsCollapse([...commentsCollapse, performanceRoleLinkedFormDetailsId]);
 	// 	}
 	// };
+
 	const getLabelText = (value: number, labels: any) => {
 		return `${labels[value - 1]?.name || ''}`;
 	};
@@ -85,17 +91,15 @@ export const UserAssessmentForm = (props: any) => {
 			label:
 				index === 0 || index === marksLength?.length - 1 ? (
 					<span
-						className={`${ratingValue ? '' : 'show_slider_label'} ${
-							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
-						}`}
+						className={`${ratingValue ? '' : 'show_slider_label'} ${!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+							}`}
 					>
 						{item?.name || index.toString()}
 					</span>
 				) : (
 					<span
-						className={`${ratingValue ? '' : 'show_slider_label'} ${
-							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
-						}`}
+						className={`${ratingValue ? '' : 'show_slider_label'} ${!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+							}`}
 					>
 						{item?.name || index.toString()}
 					</span>
@@ -132,6 +136,59 @@ export const UserAssessmentForm = (props: any) => {
 
 		return `${question?.questionNumber || 0}. `;
 	};
+
+	useEffect(() => {
+		async function authenticateUser() {
+			try {
+				let userData = {
+					emailId: selectedUserAssessment.emailId,
+					password: 'aiauthor@@1234',
+					organizationId: ubotOKRORGID,
+					isSSO: false,
+					projectId: ubotOKRProjectID,
+					OrgSecretKey: ubotOKRORGSecretKey
+				};
+
+				const actionResult: any = await dispatch(aiAuthorLogin(userData));
+				if (actionResult && actionResult.data) {
+					setUserId(actionResult.data.entity.userId);
+				}
+			} catch (error) {
+				console.error("Error:", error);
+			}
+		}
+		if (selectedUserAssessment) {
+			authenticateUser();
+		}
+	}, [selectedUserAssessment]);
+
+	useEffect(() => {
+		async function okrDataReader() {
+			try {
+				let userData = {
+					orgId: ubotOKRORGID,
+					project_id: ubotOKRProjectID,
+					userId: userId,
+					module_name: 'PMS',
+					pms_request: {
+						employeeId: selectedUserAssessment.employeeId,
+						cycleId: performanceCycle.performanceCycleId,
+					},
+				};
+
+				const actionDataReader: any = await dispatch(aiBotOKRDataReader(userData));
+				if (actionDataReader && actionDataReader.data) {
+					console.log(actionDataReader.data);
+				}
+			} catch (error) {
+				console.error('Error:', error);
+			}
+		}
+		if (userId) {
+			console.log("", userId);
+			okrDataReader();
+		}
+	}, [userId]);
 	const fetchOkrDetail = async (e: any, user: any) => {
 		try {
 			const requestParams = `empId=${user?.employeeId}&performanceCycleId=${performanceCycle.performanceCycleId}`;
@@ -394,6 +451,8 @@ export const UserAssessmentForm = (props: any) => {
 															isViewMode={isViewMode}
 															handleChangeShortQuestionValue={handleChangeShortQuestionValue}
 															callingFrom={callingFrom}
+															selectedUserAssessment={selectedUserAssessment}
+															userId={userId}
 														/>
 													</>
 												) : (
