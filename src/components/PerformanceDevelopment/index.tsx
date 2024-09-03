@@ -15,6 +15,7 @@ import '../../styles/pages/performance-development/pipList.scss';
 import '../../styles/pages/performance-development/pip-view-mode.scss';
 import '../../styles/pages/performance-development/performanceFeedback.scss';
 import '../../styles/pages/performance-development/upload-documents.scss';
+import { ThreeSixetyExperience } from './ThreeSixetyExperience';
 
 export const PerformanceDevelopment = (props: any) => {
 	const { t } = useTranslation();
@@ -136,6 +137,20 @@ export const PerformanceDevelopment = (props: any) => {
 						goBackToFeedback={goBackToFeedback}
 						setGoBackToFeedback={setGoBackToFeedback}
 						goBackToFeedbackDetails={goBackToFeedbackDetails}
+					/>
+				</PerformanceDevTabPanel>
+				<PerformanceDevTabPanel value={tabSelected} index={2}>
+					<ThreeSixetyExperience
+						loader={loader}
+						setLoader={setLoader}
+						handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
+						openViewFeedbackForm={openViewFeedbackForm}
+						setOpenViewFeedbackForm={setOpenViewFeedbackForm}
+						handleFeedbackItemClick={handleFeedbackItemClick}
+						openCreateFeedbackForm={openCreateFeedbackForm}
+						setOpenCreateFeedbackForm={setOpenCreateFeedbackForm}
+						setFeedbackDetailsForPip={setFeedbackDetailsForPip}
+						setGoBackToFeedback={setGoBackToFeedback}
 					/>
 				</PerformanceDevTabPanel>
 			</Box>
