@@ -99,7 +99,7 @@ export function AssessmentDetailPdf(props) {
 									{data.performanceDetailsDb?.periodName}
 								</Text>
 								<View style={styles.performancePeriod}>
-									<Text style={[styles.performancePeriodHead, styles.fontMedium]}>{'Review Period: '}</Text>
+									<Text style={[styles.performancePeriodHead, styles.fontMedium]}>{'Performance Period: '}</Text>
 									<Text style={styles.performancePeriodTime}>
 										{getMonthDateYearTime(data.performanceDetailsDb?.startDate)} -{' '}
 										{getMonthDateYearTime(data.performanceDetailsDb?.endDate)}
@@ -179,14 +179,14 @@ export function AssessmentDetailPdf(props) {
 						</View>
 					</View>
 					{/* Footer */}
-					<View style={styles.footer}>
+					{/* <View style={styles.footer}>
 						<View style={styles.footerLogo}>
 							<Image style={styles.unlockUfooterLogo} source={getSource(OKR_LOGO, 0)} />
 						</View>
 						<View style={styles.footerText}>
 							<Text style={styles.infoProLearn_text}>&copy; 2024 Infopro Learning</Text>
 						</View>
-					</View>
+					</View> */}
 				</Page>
 				<Page size='A4' style={styles.page}>
 					<View style={styles.page_wrap}>
@@ -463,7 +463,7 @@ export function AssessmentDetailPdf(props) {
 						</View>
 					</View>
 					{/* Footer */}
-					<View style={styles.footer}>
+					{/* <View style={styles.footer}>
 						<View style={styles.footerInner}>
 							<View style={styles.footerLogo}>
 								<Image style={styles.unlockUfooterLogo} source={getSource(OKR_LOGO, 0)} />
@@ -472,7 +472,7 @@ export function AssessmentDetailPdf(props) {
 								<Text style={styles.infoProLearn_text}>&copy; 2024 Infopro Learning</Text>
 							</View>
 						</View>
-					</View>
+					</View> */}
 				</Page>
 			</Document>
 		</Fragment>
