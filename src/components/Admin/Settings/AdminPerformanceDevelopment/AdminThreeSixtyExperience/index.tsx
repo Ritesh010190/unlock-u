@@ -34,13 +34,6 @@ export const AdminThreeSixtyExperience: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	const showMsg = (variant: any, messages: any) => {
-		enqueueSnackbar(messages || `Error occurred while fetching comments`, {
-			variant: variant || 'success',
-			autoHideDuration: 3000,
-		});
-	};
-
 	//HERE
 	return (
 		<>
@@ -48,8 +41,8 @@ export const AdminThreeSixtyExperience: React.FC<any> = (props: any) => {
 				<EmailRecipientSetting
 					t={t}
 					loader={loader}
-					messageNote={t('sendUpdateEmailsToNoteFeedback')}
-					emailModuleId={EnumEmailModule.Feedback}
+					messageNote={t('sendUpdateEmailsToNote360Experience')}
+					emailModuleId={EnumEmailModule.ThreeSixtyExperience}
 					setLoader={setLoader}
 				/>
 			</Box>
