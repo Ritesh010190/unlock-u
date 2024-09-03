@@ -10,8 +10,10 @@ import { getFullName, getUserName, getUserDetails } from '../../../config/utils'
 import ChatBotIcon from '../../../images/chatbot_blink.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { ubotOKRORGID, ubotOKRProjectID } from '../../../config/url';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const ShortAnswerRating = (props: any) => {
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const userDetails = getUserDetails();
 	const {
 		t,
@@ -216,7 +218,7 @@ export const ShortAnswerRating = (props: any) => {
 							) : null}
 
 							<Box className='user-assess-ques-right' style={{ position: 'relative' }}>
-								{callingFrom === 'MyTeamsAssessment' && !isViewMode ? (<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: '22px', position: 'absolute', zIndex: 1, top: '42px', left: '-14px' }}>
+								{tenantData.isChatBotAllowed && callingFrom === 'MyTeamsAssessment' && !isViewMode ? (<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: '22px', position: 'absolute', zIndex: 1, top: '42px', left: '-14px' }}>
 									<img src={ChatBotIcon} alt='Chatbot' style={{ cursor: 'pointer', marginTop: '10px' }} />
 								</Box>) : ''}
 								{callingFrom === 'AdminAssessmentView' && isViewMode ? (
