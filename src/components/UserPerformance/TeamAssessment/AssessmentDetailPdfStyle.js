@@ -29,7 +29,26 @@ export const styles = StyleSheet.create({
 	unlockULogo: {
 		width: 118,
 		height: 30,
-		marginBottom: 20,
+		marginBottom: 10,
+	},
+	performancePeriodDetail: {
+		paddingBottom: 10,
+	},
+	performancePeriodTitle: {
+		paddingBottom: 5,
+		fontSize: 12,
+		color: '#416390',
+	},
+	performancePeriod: {
+		display: 'flex',
+		flexDirection: 'row',
+	},
+	performancePeriodHead: {
+		fontSize: 9,
+		color: '#416390',
+	},
+	performancePeriodTime: {
+		fontSize: 9,
 	},
 	fontRegular: {
 		fontFamily: 'Roboto',
@@ -112,6 +131,11 @@ export const styles = StyleSheet.create({
 		color: '#000000',
 		fontSize: 8,
 	},
+	assessmentSectionTitle: {
+		paddingBottom: 5,
+		marginBottom: 15,
+		borderBottom: '1 solid #dcdbdc',
+	},
 	assessmentSectionTitleText: {
 		fontSize: 12,
 		paddingBottom: 3,
@@ -167,13 +191,11 @@ export const styles = StyleSheet.create({
 		flexDirection: 'row',
 	},
 	scaleText: {
-		marginRight: 5,
 		fontSize: 9,
 		lineHeight: 1.5,
 		color: '#949494',
 	},
 	scaleTextSelected: {
-		marginRight: 5,
 		fontSize: 9,
 		lineHeight: 1.5,
 		color: '#292929',
@@ -380,10 +402,6 @@ export const styles = StyleSheet.create({
 		borderRadius: 3,
 		backgroundColor: '#e5f0ff',
 	},
-	not_yet_submitted: {
-		fontSize: 10,
-		color: '#949494',
-	},
 
 	quarterTitle: {
 		fontSize: 9,
@@ -430,7 +448,6 @@ export const styles = StyleSheet.create({
 		fontSize: 10,
 	},
 	noContentBlock: {
-		paddingTop: 10,
 		paddingBottom: 10,
 	},
 	noContentText: {

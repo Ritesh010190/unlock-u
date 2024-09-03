@@ -94,6 +94,18 @@ export function AssessmentDetailPdf(props) {
 					<View style={styles.pageFirst_wrap}>
 						<View fixed style={styles.header_top}>
 							<Image style={styles.unlockULogo} source={getSource(OKR_LOGO, 0)} />
+							<View style={styles.performancePeriodDetail}>
+								<Text style={[styles.performancePeriodTitle, styles.fontMedium]}>
+									{data.performanceDetailsDb?.periodName}
+								</Text>
+								<View style={styles.performancePeriod}>
+									<Text style={[styles.performancePeriodHead, styles.fontMedium]}>{'Review Period: '}</Text>
+									<Text style={styles.performancePeriodTime}>
+										{getMonthDateYearTime(data.performanceDetailsDb?.startDate)} -
+										{getMonthDateYearTime(data.performanceDetailsDb?.endDate)}
+									</Text>
+								</View>
+							</View>
 							<View style={styles.employeeRow}>
 								<View style={styles.employeeCol}>
 									<Text style={styles.employeeColTitle}>{'Employee Name'}</Text>
