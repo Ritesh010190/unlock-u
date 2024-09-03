@@ -320,7 +320,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 														</ListItemAvatar>
 														<ListItemText primary={t('alignGoalsLabel')} />
 													</ListItem>
-													{/* <ListItem
+													<ListItem
 														className={currentSettingTab === 'goalReviews' ? 'active' : ''}
 														id='align-goals-link'
 														onClick={(e) => {
@@ -334,7 +334,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 															<GoalReviewIcon />
 														</ListItemAvatar>
 														<ListItemText primary={t('goalReviewsLevel')} />
-													</ListItem> */}
+													</ListItem>
 												</>
 											) : (
 												<></>

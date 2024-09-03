@@ -1087,9 +1087,22 @@ export default function Notification(props) {
 				const itemArray = item.url && item.url.split('/');
 				const globalTaskId = itemArray[1] ? itemArray[1].trim() : 0;
 				const globalTaskTabId = itemArray[2] ? itemArray[2].trim() : 0;
+				const conversationId = itemArray[3] ? itemArray[3].trim() : 0;
+				const conversationsReplyId = itemArray[4] ? itemArray[4].trim() : 0;
+				//handle conversation redirection
+				if (conversationId > 0 || conversationsReplyId > 0) {
+					setLocalStorageItem(
+						'conversationHighlight',
+						JSON.stringify({
+							conversationId: conversationId,
+							conversationsReplyId: conversationsReplyId,
+						})
+					);
+				}
 				if (globalTaskId && parseInt(globalTaskId)) {
 					const defaultTaskListRequest = {
 						isMyTask: parseInt(globalTaskTabId) && parseInt(globalTaskTabId) === Enums.TWO ? false : true,
+						isTagged:parseInt(globalTaskTabId) && parseInt(globalTaskTabId) === Enums.THREE ? true:false,
 						isCompleted: false,
 						pageSize: Enums.FIVE,
 						pageIndex: Enums.ONE,
@@ -1248,7 +1261,6 @@ export default function Notification(props) {
 		}
 		return false;
 	};
-	
 
 	const checkRequestOneOnOneIfAcceptedOrDeclined = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
