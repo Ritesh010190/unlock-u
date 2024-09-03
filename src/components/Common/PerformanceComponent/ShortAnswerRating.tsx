@@ -271,7 +271,7 @@ export const ShortAnswerRating = (props: any) => {
 					handleClick={handleCloseModal}
 				/>
 				<DialogContent className='ubot_wrapper_inner'>
-					<iframe
+					<iframe allow="clipboard-write"
 						id='chatbot-iframe'
 						src={iframeUrl}
 						title='Chatbot'

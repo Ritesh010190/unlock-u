@@ -194,8 +194,45 @@ export const UserAssessmentForm = (props: any) => {
 			const requestParams = `empId=${user?.employeeId}&performanceCycleId=${performanceCycle.performanceCycleId}`;
 			const response1: any = await dispatch(getDownloadAssessmentData(requestParams));
 			if (response1 && response1?.data?.status === Enums.STATUS_SUCCESS) {
+				const updatedData = { ...response1.data.entity }; // Make a shallow copy of the data to update
+				//updated selfAssessment isSelected flag based on rating value
+				updatedData.selfAssessment.performanceRoleLinkedFormSection.forEach((section: any) => {
+					section.performanceRoleLinkedFormDetails.forEach((detail: any) => {
+						const { performanceRoleLinkedFormScales, ratingValue } = detail;
+
+						if (performanceRoleLinkedFormScales && ratingValue) {
+							const scaleDetails = performanceRoleLinkedFormScales.performanceRoleLinkedFormScaleDetails;
+
+							// Using a for loop for early exit and to avoid multiple iterations
+							for (const scaleDetail of scaleDetails) {
+								if (scaleDetail.name.toLowerCase() === ratingValue.toLowerCase()) {
+									scaleDetail.isSelected = true;
+									break; // Stop loop once we find the matching scale detail
+								}
+							}
+						}
+					});
+				});
+				//updated managerAssessment isSelected flag based on rating value
+				updatedData.managerAssessment.performanceRoleLinkedFormSection.forEach((section: any) => {
+					section.performanceRoleLinkedFormDetails.forEach((detail: any) => {
+						const { performanceRoleLinkedFormScales, ratingValue } = detail;
+
+						if (performanceRoleLinkedFormScales && ratingValue) {
+							const scaleDetails = performanceRoleLinkedFormScales.performanceRoleLinkedFormScaleDetails;
+
+							// Using a for loop for early exit and to avoid multiple iterations
+							for (const scaleDetail of scaleDetails) {
+								if (scaleDetail.name.toLowerCase() === ratingValue.toLowerCase()) {
+									scaleDetail.isSelected = true;
+									break; // Stop loop once we find the matching scale detail
+								}
+							}
+						}
+					});
+				});
 				setAssesmentPdfData({
-					...response1.data.entity,
+					...updatedData,
 					loggedInEmployeeTasks: [],
 					otherEmployeeTasks: [],
 					userDetails: user,
