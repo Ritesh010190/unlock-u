@@ -408,7 +408,7 @@ export function AssessmentDetailPdf(props) {
 																				fontWeight: 'medium',
 																				fontSize: 8,
 																				textTransform: 'uppercase',
-																				color: item?.progressColurCode,
+																				color: kr?.progressColurCode,
 																			}}
 																		>
 																			{kr?.progress}
