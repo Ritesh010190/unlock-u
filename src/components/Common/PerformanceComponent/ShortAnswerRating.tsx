@@ -11,6 +11,7 @@ import ChatBotIcon from '../../../images/chatbot_blink.svg';
 import { OKRButton } from '../../Common/OKRButton';
 import { ubotOKRORGID, ubotOKRProjectID } from '../../../config/url';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { ubotApiEndpointSuffix } from '../../../config/url';
 
 export const ShortAnswerRating = (props: any) => {
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
@@ -72,7 +73,7 @@ export const ShortAnswerRating = (props: any) => {
 		const prompt = encodeBase64(`${promptData}~${seckey}`);
 		const empUserId = encodeBase64(`${userId}~${seckey}`);
 
-		setIframeUrl(`https://aiauthor-dev.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}&empUI=${empUserId}`);
+		setIframeUrl(`https://aiauthor${ubotApiEndpointSuffix}.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}&empUI=${empUserId}`);
 	};
 
 	useEffect(() => {
