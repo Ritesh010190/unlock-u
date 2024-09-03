@@ -99,7 +99,7 @@ export function AssessmentDetailPdf(props) {
 									{data.performanceDetailsDb?.periodName}
 								</Text>
 								<View style={styles.performancePeriod}>
-									<Text style={[styles.performancePeriodHead, styles.fontMedium]}>{'Review Period: '}</Text>
+									<Text style={[styles.performancePeriodHead, styles.fontMedium]}>{'Performance Period: '}</Text>
 									<Text style={styles.performancePeriodTime}>
 										{getMonthDateYearTime(data.performanceDetailsDb?.startDate)} -{' '}
 										{getMonthDateYearTime(data.performanceDetailsDb?.endDate)}
