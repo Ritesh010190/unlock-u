@@ -178,11 +178,15 @@ export const styles = StyleSheet.create({
 		fontSize: 9,
 	},
 	assessmentScaleSection: {
+		paddingRight: 10,
 		display: 'flex',
 		justifyContent: 'flex-start',
 		flexDirection: 'row',
 		alignItems: 'center',
 		flexWrap: 'wrap',
+	},
+	shortDescAnswer: {
+		paddingRight: 10,
 	},
 	scaleDetails: {
 		display: 'flex',
