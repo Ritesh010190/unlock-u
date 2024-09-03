@@ -438,7 +438,7 @@ export function AssessmentDetailPdf(props) {
 																		{formatNumberWithCommas(kr.score)}
 																	</Text>
 																	<Text style={[styles.tableCell, styles.tableCellCurrencyText]}>
-																		{formatNumberWithCommas(kr.currentValue)}
+																		{formatNumberWithCommas(kr.actualValue)}
 																	</Text>
 																</View>
 															</View>
