@@ -216,9 +216,9 @@ export const ShortAnswerRating = (props: any) => {
 							) : null}
 
 							<Box className='user-assess-ques-right' style={{ position: 'relative' }}>
-								<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: '22px', position: 'absolute', zIndex: 1, top: '42px', left: '-14px' }}>
+								{callingFrom === 'MyTeamsAssessment' && !isViewMode ? (<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: '22px', position: 'absolute', zIndex: 1, top: '42px', left: '-14px' }}>
 									<img src={ChatBotIcon} alt='Chatbot' style={{ cursor: 'pointer', marginTop: '10px' }} />
-								</Box>
+								</Box>) : ''}
 								{callingFrom === 'AdminAssessmentView' && isViewMode ? (
 									<Box className={'preview-overlay'}>
 										<CkEditor
