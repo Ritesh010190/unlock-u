@@ -117,6 +117,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 		handleApplyFilterClick(filterData);
 	};
 	const handleFilterChanged = (key: any, value: number) => {
+		debugger;
 		let filterData: any = { ...localFilterCondition };
 		if (filterData[key]) {
 			let indexParent = filterData[key].indexOf(value);
@@ -137,6 +138,7 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 	};
 
 	const handleApplyFilterClick = (filtersData: any) => {
+		debugger;
 		let filters: any = {
 			...defaultLocalSettings,
 		};
