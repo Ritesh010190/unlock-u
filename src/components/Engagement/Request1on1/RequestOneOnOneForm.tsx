@@ -12,6 +12,8 @@ import {
 	RadioGroup,
 	FormControlLabel,
 	Radio,
+	Select,
+	MenuItem,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import GlobalSearch from '../../Common/GlobalSearch';
@@ -19,7 +21,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 import { useDispatch, useSelector } from 'react-redux';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { getUserById, updatePage } from '../../../action/common';
-import { getUserName, urlPatternValidation } from '../../../config/utils';
+import { generateTimeOptions, getUserName, urlPatternValidation } from '../../../config/utils';
 import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
@@ -31,6 +33,8 @@ import { AddLinkIcon } from '../../../config/svg/CommonSvg';
 import { NatureMeetingOptions } from '../../../config/constant';
 import { getSearchForFeedbackOneToOne } from '../../../action/personalFeedback';
 import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
+import { Enums } from '../../../config/enums';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const {
@@ -62,6 +66,12 @@ export const RequestOneOnOneForm = (props: any) => {
 		team: false,
 		roleId: false,
 	});
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth());
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+	const timeOptions = generateTimeOptions();
+
 	useEffect(() => {
 		if (!oneToOneSettings) {
 			dispatch(getFeedbackOneToOneSetting());
@@ -302,9 +312,7 @@ export const RequestOneOnOneForm = (props: any) => {
 										isMulti={true}
 										customFilter={() => {}}
 										placeHolder={'Search'}
-										noOptionsMessage={
-											<NoSearchRecord/>
-										}
+										noOptionsMessage={<NoSearchRecord />}
 										showNoOptions={emptyRecords.reportingTo === true}
 										fetchAsyncData={true}
 										isSingleSelection={true}
@@ -397,6 +405,114 @@ export const RequestOneOnOneForm = (props: any) => {
 									''
 								}
 							/>
+						</Box>
+						<Box className='drawer-input-field'>
+							<Box className='calendar-start-end-fields'>
+								<ReactDateRangePicker
+									type={'ContributorList'}
+									name='timeframeStartDate'
+									selectedCycleDetails={{}}
+									startDateValue={null} //{goalCycleData?.startDate ? new Date(goalCycleData?.startDate) : null}
+									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+									handleDateSelection={(range: any, start: any, end: any) => {
+										{
+										}
+										// if (range) {
+										// 	setIsGoalCycleFormEdited(true);
+										// 	setSelectedTimeframeStartDateRange(range);
+										// 	setGoalCycleData({ ...goalCycleData, startDate: range });
+										// 	setGoalCycleTimeframeError({
+										// 		error: '',
+										// 		helperText: '',
+										// 		type: '',
+										// 	});
+										// }
+									}}
+									isDateRangeTextFieldVisible={true}
+									isOnlyDueDateVisible={false}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.ONE}
+									selectionType={'single'}
+									selectedDateRange={null} //{selectedTimeframeStartDateRange || null}
+									setSelectedDateRange={(range: any) => {
+										{
+										}
+										// if (range) {
+										// 	setSelectedTimeframeStartDateRange(range);
+										// }
+									}}
+									calendarTitle={t('singleDateStartDateTitle')}
+									placeholderText={t('selectStartDateLabel')}
+									isDatePickerDisable={false}
+								/>
+								{/* {goalCycleTimeframeError?.type === 'timeframeDate' && goalCycleTimeframeError?.helperText ? (
+									<Typography className='error-field'>
+										<ErrorIcon /> {goalCycleTimeframeError?.helperText}
+									</Typography>
+								) : (
+									<></>
+								)} */}
+
+								<Select value={'00:00'} className='drawer-okr-links' id='start-time'>
+									{timeOptions.map((time) => (
+										<MenuItem value={time} id={'view-feedback-link'}>
+											{time}
+										</MenuItem>
+									))}
+								</Select>
+
+								<ReactDateRangePicker
+									type={'ContributorList'}
+									name='timeframeEndDate'
+									selectedCycleDetails={{}}
+									startDateValue={null} //{goalCycleData?.endDate ? new Date(goalCycleData?.endDate) : null}
+									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+									handleDateSelection={(range: any, start: any, end: any) => {
+										{
+										}
+										// if (range) {
+										// 	setIsGoalCycleFormEdited(true);
+										// 	setSelectedTimeframeEndDateRange(range);
+										// 	setGoalCycleData({ ...goalCycleData, endDate: range });
+										// 	setGoalCycleTimeframeError({
+										// 		error: '',
+										// 		helperText: '',
+										// 		type: '',
+										// 	});
+										// }
+									}}
+									isDateRangeTextFieldVisible={true}
+									isOnlyDueDateVisible={false}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.ONE}
+									selectionType={'single'}
+									selectedDateRange={null} //{selectedTimeframeEndDateRange || null}
+									setSelectedDateRange={(range: any) => {
+										{
+										}
+										// if (range) {
+										// 	setSelectedTimeframeEndDateRange(range);
+										// }
+									}}
+									calendarTitle={t('singleDateTitle')}
+									placeholderText={t('selectEndDateLabel')}
+									isDatePickerDisable={false}
+								/>
+
+								<Select value={'00:00'} className='drawer-okr-links' id='end-time'>
+									{timeOptions.map((time) => (
+										<MenuItem value={time} id={'view-feedback-link'}>
+											{time}
+										</MenuItem>
+									))}
+								</Select>
+							</Box>
 						</Box>
 						<Box className='drawer-input-field'>
 							<FormLabel>{t('natureOfMeeting')}</FormLabel>
