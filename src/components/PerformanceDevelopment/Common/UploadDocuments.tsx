@@ -13,7 +13,7 @@ import {
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DownloadIcon, DeleteIcon } from '../../../config/svg/CommonSvgIcon';
-import { getTime } from '../../../config/utils';
+import { getMonthDateYear, getTime } from '../../../config/utils';
 
 export const UploadDocuments = (props: any) => {
 	const {
@@ -353,6 +353,9 @@ export const UploadDocuments = (props: any) => {
 											{file?.createdBy && (
 												<Box className='uploded-by'>
 													<Typography>{`By: ${file?.createdBy}`}</Typography>
+													{file?.createdOn && (
+														<Typography variant='body2'>{getMonthDateYear(file?.createdOn)}</Typography>
+													)}
 												</Box>
 											)}
 											<Box className='attachment-action'>
