@@ -739,7 +739,7 @@
 				@include justify-content(space-between);
 				.MuiTypography-body1 {
 					color: $color-primary1;
-					cursor: pointer;
+					//cursor: pointer;
 					max-width: calc(100% - 60px);
 					overflow: hidden;
 					text-overflow: ellipsis;
