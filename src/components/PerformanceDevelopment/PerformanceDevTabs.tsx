@@ -117,7 +117,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 				label={
 					<>
 						{t('threeSixetyExperience')}
-						<Tooltip
+						{/* <Tooltip
 							arrow
 							title={
 								feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
@@ -144,7 +144,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 									badgeContent={<AlertInfoIcon />}
 								></Badge>
 							}
-						</Tooltip>
+						</Tooltip> */}
 					</>
 				}
 				{...a11yProps(2)}

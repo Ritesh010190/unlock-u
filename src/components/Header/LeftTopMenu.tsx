@@ -615,7 +615,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												>
 													<GiveFeedbackIcon />
 													<Typography variant='h5'>{t('threeSixetyExperience')}</Typography>
-													<Tooltip
+													{/* <Tooltip
 														title={
 															feedbackAlert && feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
 																<>
@@ -639,7 +639,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 															className='dot-bubble'
 															overlap='circular'
 														></Badge>
-													</Tooltip>
+													</Tooltip> */}
 												</ListItem>
 											</List>
 										</Box>

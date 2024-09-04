@@ -39,10 +39,11 @@ import _ from 'lodash';
 import { ReviewDates } from '../../PerformanceImprovementPlan/CreatePip/ReviewDates';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
-import { globalSearchAPIWithTeam } from '../../../../action/search';
+import { globalSearchAPIWithTeam, searchEmployee } from '../../../../action/search';
 import { OKRButton } from '../../../Common/OKRButton';
 import { HeaderTooltip } from '../../../Reports/HeaderTooltip';
 import { getSearchDefaultUser, getSearchFeedbackApi } from '../../../../action/personalFeedback';
+import GlobalSearch from '../../../Common/GlobalSearch';
 
 export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -90,7 +91,8 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	const [feedbackTypesOptions, setFeedbackTypesOptions] = useState<any>([]);
 	const [openReasonDropdown, setOpenReasonDropdown] = useState<Boolean>(false);
 	const [feedbackReviewersList, setFeedbackReviewersList] = useState<any>([]);
-
+	const [pageIndex, setPageIndex] = useState<any>(0);
+	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 	});
@@ -102,51 +104,14 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		getFeedbackTypes();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-	const searchReportingTo = async (
-		value: string,
-		// finder: any,
-		// pageIndex: any,
-		// pageSize: any,
-		allReviewersListValue: any
-	) => {
-		if (value.length >= 3) {
-			const requestParam = `finder=${value}&pageIndex=1&pageSize=${Enums.MAX_USER_SIZE}`;
-			const resp: any = await dispatch(getSearchFeedbackApi(requestParam)); // change here
-			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
-				const { entityList } = resp?.data || {};
-				// console.log(allReviewersListValue);
-				let list = entityList && entityList?.length ? [...entityList] : [];
-				list =
-					list &&
-					list.filter(
-						(item: any) => item.employeeId !== userDetail.employeeId && !allReviewersListValue.includes(item.employeeId)
-					);
-				if (list && list.length > 0) {
-					setReportingToOptions(
-						list.map((userData: any) => {
-							return {
-								...userData,
-								label: userData.firstName + ' ' + userData.lastName,
-								value: userData.employeeId,
-								secondaryText: userData.designation,
-							};
-						})
-					);
-				} else {
-					setReportingToOptions([]);
-					setEmptyRecords({ ...emptyRecords, reportingTo: true });
-				}
-			} else {
-				setReportingToOptions([]);
-				setEmptyRecords({ ...emptyRecords, reportingTo: true });
-			}
-		}
+
+	const globalSearchThreeSixety = (searchStr: any, page: any, pageSize: any) => {
+		return dispatch(searchEmployee(searchStr, 1, 10));
 	};
 	const handleUserSelectionClick = async (value: any) => {
 		try {
 			if (value && value.length > Enums.ZERO) {
 				addDefaultReviewers(value);
-				console.log(value);
 			} else {
 				updateFeedbackFormDetails('nomineeId', null);
 				setFeedbackReviewersList([]);
@@ -367,7 +332,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 								showNoOptions={emptyRecords.reportingTo === true}
 								fetchAsyncData={true}
 								isSingleSelection={true}
-								performSearch={searchReportingTo}
+								performSearch={globalSearchThreeSixety}
 								closeMenuOnSelect={true}
 								labelTemplate={'avatarLabel'}
 								selectClassName={'select-search-dropdown select-search-icon feedback-search-field '}
