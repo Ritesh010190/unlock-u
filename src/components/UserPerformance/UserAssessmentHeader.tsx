@@ -206,17 +206,17 @@ export const UserAssessmentHeader = (props: any) => {
 								{
 									<Box
 										className={`assessment-box  ${activeTile === 2 && 'active'} ${
-											selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ||
-											(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
-												selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
+											selfAssessmentVisibilityData?.managerAssessment?.isManagerAssessmentDone &&
+											(selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ||
+												selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible)
 												? 'enable-box'
 												: ''
 										}`}
 										onClick={() => {
 											if (
-												selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ||
-												(selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible &&
-													selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0)
+												selfAssessmentVisibilityData?.managerAssessment?.isManagerAssessmentDone &&
+												(selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ||
+													selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible)
 											) {
 												showManagerRating();
 											}
@@ -226,31 +226,21 @@ export const UserAssessmentHeader = (props: any) => {
 											<Box className='box-head'>
 												<ManagerAssessmentIcon />
 												<Box className='box-head-right'>
-													{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible ? (
+													{selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+													selfAssessmentVisibilityData?.managerAssessment?.isManagerAssessmentDone ? (
 														<Typography variant='h2'>
 															{selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore}
 														</Typography>
+													) : !selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
+													  selfAssessmentVisibilityData?.managerAssessment?.isManagerAssessmentDone &&
+													  selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible ? (
+														<Typography variant='h2' className='hyperlinked'>
+															Done
+														</Typography>
 													) : (
-														!selfAssessmentVisibilityData?.managerAssessment?.isManagerScoreVisible &&
-														(selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore > 0 ? (
-															selfAssessmentVisibilityData?.managerAssessment?.isManagerFormVisible ? (
-																<Typography variant='h2' className='hyperlinked'>
-																	Done
-																</Typography>
-															) : (
-																<Typography variant='h2' className='hyperlinked'>
-																	Done
-																</Typography>
-															)
-														) : selfAssessmentVisibilityData?.managerAssessment?.managerAssessmentScore === 0 ? (
-															<Typography variant='h2' className='blank-text'>
-																--
-															</Typography>
-														) : (
-															<Typography variant='h2' className='blank-text'>
-																--
-															</Typography>
-														))
+														<Typography variant='h2' className='blank-text'>
+															--
+														</Typography>
 													)}
 												</Box>
 											</Box>
