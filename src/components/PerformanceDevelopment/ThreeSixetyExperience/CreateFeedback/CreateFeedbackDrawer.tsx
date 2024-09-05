@@ -105,8 +105,38 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	const globalSearchThreeSixety = (searchStr: any, page: any, pageSize: any) => {
-		return dispatch(searchEmployee(searchStr, 1, 10));
+	const globalSearchThreeSixety = async (searchStr: any, page: any, pageSize: any) => {
+		if (searchStr.length >= 3) {
+			const resp: any = await dispatch(searchEmployee(searchStr, 1, 10)); // change here
+			if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
+				const { entityList } = resp?.data || {};
+				// console.log(allReviewersListValue);
+				let list = entityList && entityList?.length ? [...entityList] : [];
+				list =
+					list &&
+					list.filter(
+						(item: any) => item.employeeId !== userDetail.employeeId // && !allReviewersListValue.includes(item.employeeId)
+					);
+				if (list && list.length > 0) {
+					setReportingToOptions(
+						list.map((userData: any) => {
+							return {
+								...userData,
+								label: userData.firstName + ' ' + userData.lastName,
+								value: userData.employeeId,
+								secondaryText: userData.designation,
+							};
+						})
+					);
+				} else {
+					setReportingToOptions([]);
+					setEmptyRecords({ ...emptyRecords, reportingTo: true });
+				}
+			} else {
+				setReportingToOptions([]);
+				setEmptyRecords({ ...emptyRecords, reportingTo: true });
+			}
+		}
 	};
 	const handleUserSelectionClick = async (value: any) => {
 		try {
@@ -164,7 +194,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		}
 	};
 	const getFeedbackTypes = async (feedbackTypeId = 0) => {
-		const requestParam = ``;
+		const requestParam = `isThreeSixtyExperience=true`;
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
@@ -185,7 +215,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		}
 	};
 	const getCategories = async (feedbackTypeId = 0) => {
-		const requestParam = `feedbackTypeId=${feedbackTypeId}&isThreeSixtyExperience=true`;
+		const requestParam = `feedbackTypeId=${feedbackTypeId}`;
 		const resp: any = await dispatch(getFeedbackCategoryData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};

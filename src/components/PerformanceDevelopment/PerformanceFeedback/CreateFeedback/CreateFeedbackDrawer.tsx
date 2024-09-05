@@ -199,7 +199,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		}
 	};
 	const getFeedbackTypes = async (feedbackTypeId = 0) => {
-		const requestParam = ``;
+		const requestParam = `isThreeSixtyExperience=false`;
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
@@ -220,7 +220,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		}
 	};
 	const getCategories = async (feedbackTypeId = 0) => {
-		const requestParam = `feedbackTypeId=${feedbackTypeId}&isThreeSixtyExperience=false`;
+		const requestParam = `feedbackTypeId=${feedbackTypeId}`;
 		const resp: any = await dispatch(getFeedbackCategoryData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
