@@ -183,7 +183,7 @@ export const FeedbackTypesSettings: React.FC<any> = (props: any) => {
 	const getFeedbackTypeCategoryData = async (feedbackTypeId: number, panel = '') => {
 		try {
 			setLoader(true);
-			let requestParams: any = `feedbackTypeId=${feedbackTypeId}`;
+			let requestParams: any = `feedbackTypeId=${feedbackTypeId}&isThreeSixtyExperience=false`;
 			const response: any = await dispatch(getFeedbackCategoryData(requestParams));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				let feedbackCatData = response?.data.entityList;

@@ -437,7 +437,7 @@ const Home: React.FC<any> = (props: any) => {
 									icon={<FeedbackColorIcon />}
 									mainHead={feebackData?.totalFeedbackReceive > 1 ? t('Feedbacks Received') : t('Feedbacks Received')}
 									subHead={''}
-									description={feebackData.totalFeedbackReceive + ' received in 90 days'}
+									description={feebackData.feedbackReceive + ' received in last 14 days'}
 									feebackData={feebackData}
 									isAssessment={false}
 									type={'feedBackRequest'}

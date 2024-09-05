@@ -238,6 +238,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				documents: feedbackFormDetails.documents,
 				isTimeFrameChanged: feedbackFormDetails.isTimeFrameChanged,
 				feedbackTimeframeResponse: feedbackFormDetails.feedbackTimeframeResponse,
+				isThreeSixtyExperience: false,
 			};
 			if (feedbackFormDetails?.performanceImprovementPlanReviewDates.length > 0) {
 				postData.reviewerIds = feedbackFormDetails?.performanceImprovementPlanReviewDates[0].reviewerIds;

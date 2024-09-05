@@ -378,6 +378,7 @@ export const PerformanceFeedback = (props: any) => {
 			}
 		}
 		payload.visibleFeedbackIndex = visibleFeedbackIndex;
+		payload.isThreeSixtyExperience = false;
 		setVisibleFeedback(visibleFeedbackIndex);
 		return payload;
 	};

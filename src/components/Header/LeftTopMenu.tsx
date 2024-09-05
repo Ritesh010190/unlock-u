@@ -604,6 +604,45 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 														></Badge>
 													</Tooltip>
 												</ListItem>
+												<ListItem
+													id='ThreeSixty-link'
+													className={`${
+														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0
+															? 'active'
+															: ''
+													}`}
+													onClick={(e) => handleMenuClick(e, 2, PERFORM_DEVELOPMENT)}
+												>
+													<GiveFeedbackIcon />
+													<Typography variant='h5'>{t('threeSixetyExperience')}</Typography>
+													<Tooltip
+														title={
+															feedbackAlert && feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
+																<>
+																	{t('timeFramePassed')} <br /> {t('newComment')}
+																</>
+															) : feedbackAlert && feedbackAlert?.isNewComment ? (
+																t('newComment')
+															) : feedbackAlert && feedbackAlert?.isTimeFrameAlert ? (
+																t('timeFramePassed')
+															) : (
+																<></>
+															)
+														}
+														arrow
+													>
+														<Badge
+															invisible={
+																feedbackAlert &&
+																!feedbackAlert.isThreeSixtyExperienceNewComment &&
+																!feedbackAlert.isThreeSixtyExperienceTimeFrameAlert
+															}
+															variant='dot'
+															className='dot-bubble'
+															overlap='circular'
+														></Badge>
+													</Tooltip>
+												</ListItem>
 											</List>
 										</Box>
 									)}
