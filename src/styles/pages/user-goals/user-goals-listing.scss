@@ -558,11 +558,8 @@ body {
 											.MuiTouchRipple-root {
 												display: none;
 											}
-										}
-									}
-									&.disabled {
-										.attachment-action {
-											.delete-btn {
+
+											&.Mui-disabled {
 												cursor: default;
 												svg {
 													path {

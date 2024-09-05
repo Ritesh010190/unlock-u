@@ -348,14 +348,7 @@ export const UploadDocuments = (props: any) => {
 						{uploadFileData && uploadFileData?.length ? (
 							uploadFileData?.map((file: any, index: number) => {
 								return (
-									<ListItem
-										className={
-											uploadDocumentType !== 'goalsCategoryAttachments' &&
-											(file?.moduleId === 3 || file?.moduleId === 4)
-												? 'disabled'
-												: ''
-										}
-									>
+									<ListItem>
 										<span className='count'>{index + 1}</span>
 										<Box className='file-name'>
 											<Typography>{file?.uploadFileName}</Typography>
@@ -390,7 +383,7 @@ export const UploadDocuments = (props: any) => {
 															title={t('download')}
 															handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
 															className='btn download-btn'
-															disabled={file?.moduleId === 3 || file?.moduleId === 4}
+															//disabled={file?.moduleId === 3 || file?.moduleId === 4}
 														/>
 														<OKRButton
 															icon={<DeleteIcon />}
