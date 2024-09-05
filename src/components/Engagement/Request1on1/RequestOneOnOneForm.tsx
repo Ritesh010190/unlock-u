@@ -82,10 +82,18 @@ export const RequestOneOnOneForm = (props: any) => {
 	const timeOptions = generateTimeOptions();
 	const defaultTimeOptions = generateDefaultTimeOptions();
 
-	const [meetingStartDateRange, setMeetingStartDateRange] = useState<any>(new Date());
-	const [meetingEndDateRange, setMeetingEndDateRange] = useState<any>(new Date());
-	const [meetingStartTime, setMeetingStartTime] = useState<any>(defaultTimeOptions[0]);
-	const [meetingEndTime, setMeetingEndTime] = useState<any>(defaultTimeOptions[1]);
+	const [meetingStartDateRange, setMeetingStartDateRange] = useState<any>(
+		isEdit && editableDetails ? editableDetails?.meetingStartDate : formData?.meetingStartDate || new Date()
+	);
+	const [meetingEndDateRange, setMeetingEndDateRange] = useState<any>(
+		isEdit && editableDetails ? editableDetails?.meetingEndDate : formData?.meetingEndDate || new Date()
+	);
+	const [meetingStartTime, setMeetingStartTime] = useState<any>(
+		isEdit && editableDetails ? editableDetails?.meetingStartTime : formData?.meetingStartTime || defaultTimeOptions[0]
+	);
+	const [meetingEndTime, setMeetingEndTime] = useState<any>(
+		isEdit && editableDetails ? editableDetails?.meetingEndTime : formData?.meetingEndTime || defaultTimeOptions[1]
+	);
 
 	useEffect(() => {
 		if (!oneToOneSettings) {
@@ -97,13 +105,6 @@ export const RequestOneOnOneForm = (props: any) => {
 		if (isEdit && formData && formData.natureOfMeeting !== null && formData.natureOfMeeting !== undefined) {
 			setNatureOfMeetingSelected(NatureMeetingOptions.filter((item: any) => item.id === formData.natureOfMeeting));
 		}
-		// setFormData({
-		// 	...formData,
-		// 	meetingStartDate: meetingStartDateRange,
-		// 	meetingEndDate: meetingEndDateRange,
-		// 	meetingStartTime: meetingStartTime,
-		// 	meetingEndTime: meetingEndTime,
-		// });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [formData]);
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
@@ -117,6 +118,10 @@ export const RequestOneOnOneForm = (props: any) => {
 				onetoOneRemark: editableDetails?.oneToOneRemark || null,
 				meetingLink: editableDetails?.meetingLink || '',
 				natureOfMeeting: editableDetails.natureOfMeeting,
+				meetingStartDate: editableDetails.meetingStartDate || new Date(),
+				meetingEndDate: editableDetails.meetingEndDate || new Date(),
+				meetingStartTime: editableDetails.meetingStartTime || defaultTimeOptions[0],
+				meetingEndTime: editableDetails.meetingEndTime || defaultTimeOptions[1],
 				// selectedUser: [editableDetails],
 				// requestedTo: editableDetails?.employeeId || 0,
 			});
@@ -129,6 +134,10 @@ export const RequestOneOnOneForm = (props: any) => {
 				requestedTo: directEmpDetails?.employeeId || 0,
 				natureOfMeeting: directEmpDetails?.natureOfMeeting,
 				meetingLink: '',
+				meetingStartDate: directEmpDetails.meetingStartDate || new Date(),
+				meetingEndDate: directEmpDetails.meetingEndDate || new Date(),
+				meetingStartTime: directEmpDetails.meetingStartTime || defaultTimeOptions[0],
+				meetingEndTime: directEmpDetails.meetingEndTime || defaultTimeOptions[1],
 			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -409,6 +418,7 @@ export const RequestOneOnOneForm = (props: any) => {
 											setMeetingStartDateRange(range);
 											setMeetingEndDateRange(range);
 											setUserFieldData('meetingStartDate', range);
+											setUserFieldData('meetingEndDate', range);
 										}
 									}}
 									isDateRangeTextFieldVisible={true}

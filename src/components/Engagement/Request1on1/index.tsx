@@ -57,6 +57,7 @@ import {
 	urlPatternValidation,
 	combineDateTime,
 	convertDateTimeToUTC,
+	convertDateTimeToUserTimezone,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
@@ -297,8 +298,21 @@ export const Request1on1 = (props: any) => {
 					if (entity) {
 						const { oneToOneDetails, completedCount, notCompletedCount, totalRecords } = entity || {};
 						if (oneToOneDetails && oneToOneDetails.length) {
-							const updatedData = oneToOneDetails;
-							setOneOnOneList(updatedData);
+							oneToOneDetails.map((data: any) => {
+								let localStartDateTime = convertDateTimeToUserTimezone(
+									data.meetingStartDate || '',
+									data.meetingStartTime || ''
+								);
+								let localEndDateTime = convertDateTimeToUserTimezone(
+									data.meetingEndDate || '',
+									data.meetingEndTime || ''
+								);
+								data.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
+								data.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
+								data.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
+								data.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
+							});
+							setOneOnOneList(oneToOneDetails);
 							// getTeamDetails();
 						} else {
 							setDefaultData(1);

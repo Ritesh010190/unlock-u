@@ -1759,6 +1759,36 @@ export const convertDateTimeToUTC = (date, time) => {
 	return [utcDateString, utcTimeString];
 };
 
+export const convertDateTimeToUserTimezone = (date, time) => {
+	const dates = new Date(date).toISOString().split('T')[0];
+	const dateTime = new Date(`${dates}T${time}`);
+
+	// Format the date and time to the user's local timezone
+	const formattedDate = new Intl.DateTimeFormat(undefined, {
+		year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+		hour: '2-digit',
+		minute: '2-digit',
+		//second: '2-digit',
+		hourCycle: 'h23', // 24-hour format
+		//timeZoneName: 'short',
+	}).format(dateTime);
+
+	const localDate = new Date(formattedDate.split(',')[0]);
+	const localTimeString = formattedDate.split(',')[1].trim();
+
+	// Get the year, month, and day from the local time
+	const year = localDate.getFullYear();
+	const month = String(localDate.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+	const day = String(localDate.getDate()).padStart(2, '0');
+
+	// Format the date manually as 'YYYY-MM-DDT00:00:00.000Z' but keeping it in local time
+	const localDateString = `${year}-${month}-${day}T00:00:00.000Z`;
+
+	return [localDateString, localTimeString];
+};
+
 export const calculateDateDifference = (startDate, startTime, endDate, endTime) => {
 	// Combine date and time into Date objects
 	const start = new Date(startDate).toISOString().split('T')[0];
