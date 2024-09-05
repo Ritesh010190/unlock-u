@@ -353,7 +353,7 @@
 	.obj-progress-slider,
 	.kr-progress-slider {
 		@include flex;
-		@include align-items(end);
+		@include align-items(flex-end);
 		.MuiSlider-thumb {
 			display: none;
 		}

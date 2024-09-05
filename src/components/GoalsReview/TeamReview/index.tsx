@@ -28,12 +28,15 @@ import {
 	MenuItem,
 	ListItemAvatar,
 	ListItemText,
+	Grow,
+	Button,
 } from '@material-ui/core';
 import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import {
 	CrossIcon,
 	DownloadIcon,
+	NewFilterIcon,
 	Perform360Icon,
 	RecommendedIcon,
 	ReportsTooltipIcon,
@@ -56,6 +59,10 @@ import LinearLoader from '../../Common/Loader';
 import { ReviewConversationsSettings } from '../ReviewConversationsSettings';
 import { HeaderTooltip } from '../../Reports/HeaderTooltip';
 import { TeamReviewData } from './TeamReviewData';
+import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
+import { CancelIcon } from '../../../config/svg/Action';
+import { TeamReviewFilterList } from '../../../config/constant';
 
 export const TeamReview = (props: any) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
@@ -82,6 +89,12 @@ export const TeamReview = (props: any) => {
 	const [openReviewApproval, setOpenReviewApproval] = useState<boolean>(false);
 	const [anchorElReviewApproval, setAnchorElReviewApproval] = useState<HTMLElement | null>(null);
 
+	const [openFilter, setOpenFilter] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
+	const [localFilterCondition, setLocalFilterCondition] = useState<any>([]);
+	const [finalFilterCondition, setFinalFilterCondition] = useState<any>([]);
+
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
@@ -102,10 +115,68 @@ export const TeamReview = (props: any) => {
 				isMyActionable: isMyActionable,
 				performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
 				isPublished: isPublished,
+				filterList: finalFilterCondition && finalFilterCondition.map((item: any) => item.subCategoryId),
 			};
 			getTeamReviewUserListDetails(requestParam);
 		}
-	}, [currentGoalReviewCycle, searchTextArray, isMyActionable, performanceGoalReviewWorkFlowTypeId, isPublished]);
+	}, [
+		currentGoalReviewCycle,
+		searchTextArray,
+		isMyActionable,
+		performanceGoalReviewWorkFlowTypeId,
+		isPublished,
+		finalFilterCondition,
+	]);
+
+	const handleToggleFilter = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpenFilter((prev) => !prev);
+	};
+
+	const handleClose = (event: any) => {
+		setAnchorEl(null);
+		setOpenFilter(false);
+	};
+
+	const clearFilter = () => {
+		setLocalFilterCondition([]);
+		setFinalFilterCondition([]);
+	};
+
+	const handleFilterChanged = (value: number) => {
+		let filterData: any = [...localFilterCondition];
+		let indexParent = filterData.indexOf(value);
+		if (indexParent === -1) {
+			filterData.push(value);
+		} else {
+			filterData.splice(indexParent, 1);
+		}
+		setLocalFilterCondition(filterData);
+	};
+
+	const handleCloseChip = (value: any) => {
+		let filterData: any = [...localFilterCondition];
+		let indexParent = filterData.indexOf(value.subCategoryId);
+		if (indexParent !== -1) {
+			filterData.splice(indexParent, 1);
+		}
+		setLocalFilterCondition(filterData);
+		handleApplyFilterClick(filterData);
+	};
+	const handleApplyFilterClick = (filtersData: any) => {
+		let filters: any = [];
+		TeamReviewFilterList.map((category: any, index: number) => {
+			category.subCategories.map((subCategory: any, index: number) => {
+				if (filtersData && filtersData.indexOf(subCategory.subCategoryId) !== -1) {
+					filters.push({
+						...subCategory,
+					});
+				}
+			});
+		});
+		setAppliedFilter(true);
+		setFinalFilterCondition([...filters]);
+	};
 
 	const getTeamReviewUserListDetails = async (requestPayload: any) => {
 		try {
@@ -170,6 +241,7 @@ export const TeamReview = (props: any) => {
 			setSearchValue('');
 		}
 	};
+
 	const handleSearch = (value: any) => {
 		setSearchTextArray(value);
 		setLoader(true);
@@ -268,6 +340,121 @@ export const TeamReview = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='team-review-listing-header-right'>
+								<Box className='filter-list-dropdown'>
+									<OKRButton
+										className={`list-filter-btn ${openFilter ? 'active' : ''}`}
+										icon={<NewFilterIcon />}
+										text={
+											<span className='filter-txt'>
+												{t('filterLabel')}
+												{openFilter ? <UpArrowIcon /> : <DownArrowIcon />}
+											</span>
+										}
+										handleClick={handleToggleFilter}
+										id='dashboard-filter-btn'
+									/>
+									<Box className={`filter-chip `}>
+										{appliedFilter && (
+											<List>
+												{finalFilterCondition && finalFilterCondition.length > 0 ? (
+													<>
+														{finalFilterCondition.slice(0, 1).map((item: any, index: any) => (
+															<ListItem key={index}>
+																<Tooltip arrow title={item.subCategoryName}>
+																	<Typography variant='body2'>{item.subCategoryName}</Typography>
+																</Tooltip>
+																<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
+																	<CancelIcon />
+																</Button>
+															</ListItem>
+														))}
+														{finalFilterCondition.length > 1 && (
+															<ListItem className='more-filter-count'>
+																<Typography variant='body2'>+{finalFilterCondition.length - 1}</Typography>
+															</ListItem>
+														)}
+
+														<ListItem className='clear-all'>
+															<Link onClick={clearFilter}>{t('clearAll')}</Link>
+														</ListItem>
+													</>
+												) : (
+													<></>
+												)}
+											</List>
+										)}
+									</Box>
+									<Popper
+										className={`filter-list-popup`}
+										open={openFilter}
+										anchorEl={anchorEl}
+										id='filtersPopper'
+										placement={'bottom-start'}
+										modifiers={{
+											flip: {
+												enabled: false,
+											},
+										}}
+									>
+										{({ TransitionProps }) => (
+											<Grow {...TransitionProps}>
+												<ClickAwayListener onClickAway={handleClose}>
+													<Paper>
+														<Box className='list-filter-wrap'>
+															<Box className='list-filter-wrap-inner'>
+																{TeamReviewFilterList &&
+																	TeamReviewFilterList.length > 0 &&
+																	TeamReviewFilterList?.map((category: any) => (
+																		<>
+																			<Box className='task-priority-filter'>
+																				<Typography variant='body2'>{category.categoryName}</Typography>
+																				<List>
+																					{category.subCategories.map((subCategory: any, index: number) => {
+																						return (
+																							<ListItem key={`type-filter-date-list-${subCategory.subCategoryId}`}>
+																								<FormControlLabel
+																									control={
+																										<Checkbox
+																											icon={<BorderCheckboxIcon />}
+																											checkedIcon={<CheckedIcon />}
+																											checked={
+																												localFilterCondition &&
+																												localFilterCondition.includes(subCategory.subCategoryId)
+																											}
+																											value={subCategory.subCategoryId}
+																											onChange={() => {
+																												handleFilterChanged(subCategory.subCategoryId);
+																											}}
+																											color='primary'
+																										/>
+																									}
+																									label={subCategory.subCategoryName}
+																								/>
+																							</ListItem>
+																						);
+																					})}
+																				</List>
+																			</Box>
+																		</>
+																	))}
+															</Box>
+															<Box className='filter-list-actions'>
+																<OKRButton
+																	className='apply-btn btn-primary'
+																	text={t('applyLabel')}
+																	handleClick={(e: any) => {
+																		handleClose(e);
+																		handleApplyFilterClick(localFilterCondition);
+																	}}
+																/>
+															</Box>
+														</Box>
+													</Paper>
+												</ClickAwayListener>
+											</Grow>
+										)}
+									</Popper>
+								</Box>
 								<Box className='user-search'>
 									<TextField
 										className='search-text-field'

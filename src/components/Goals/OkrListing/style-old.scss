@@ -1264,7 +1264,7 @@
 		@include border-radius(0.375em 0.375em 0 0);
 		.popup-progress-box {
 			@include flex;
-			@include align-items(end);
+			@include align-items(flex-end);
 			> .MuiTypography-h6 {
 				width: 42px;
 				color: $color-threshold;
