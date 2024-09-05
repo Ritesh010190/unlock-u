@@ -1,5 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Dialog, DialogContent, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Dialog,
+	DialogContent,
+	Typography,
+} from '@material-ui/core';
 import CkEditor from '../CkEditor/CkEditor';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { SelfReviewIcon } from '../../../config/svg/CommonSvg';
@@ -12,6 +21,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { ubotOKRORGID, ubotOKRProjectID } from '../../../config/url';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { ubotApiEndpointSuffix } from '../../../config/url';
+import { AnimatedIcon } from '../AnimatedIcon';
 
 export const ShortAnswerRating = (props: any) => {
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
@@ -73,7 +83,9 @@ export const ShortAnswerRating = (props: any) => {
 		const prompt = encodeBase64(`${promptData}~${seckey}`);
 		const empUserId = encodeBase64(`${userId}~${seckey}`);
 
-		setIframeUrl(`https://aiauthor${ubotApiEndpointSuffix}.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}&empUI=${empUserId}`);
+		setIframeUrl(
+			`https://aiauthor${ubotApiEndpointSuffix}.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}&empUI=${empUserId}`
+		);
 	};
 
 	useEffect(() => {
@@ -218,10 +230,40 @@ export const ShortAnswerRating = (props: any) => {
 								</Box>
 							) : null}
 
-							<Box className='user-assess-ques-right' style={{ position: 'relative' }}>
-								{tenantData.isChatBotAllowed && callingFrom === 'MyTeamsAssessment' && !isViewMode ? (<Box className='chatbot-icon' onClick={handleChatBotClick} style={{ width: '22px', position: 'absolute', zIndex: 1, top: '42px', left: '-14px' }}>
-									<img src={ChatBotIcon} alt='Chatbot' style={{ cursor: 'pointer', marginTop: '10px' }} />
-								</Box>) : ''}
+							<Box className='user-assess-ques-right'>
+								{tenantData.isChatBotAllowed && callingFrom === 'MyTeamsAssessment' && !isViewMode ? (
+									<Box className='pms-chat-bot-btn-box'>
+										<span className='chat-bot-btn-layer' onClick={handleChatBotClick}></span>
+										<OKRButton
+											className='pms-chat-bot-btn'
+											title='Open ChatBot'
+											icon={
+												<AnimatedIcon
+													className='chat-bot-img'
+													width='30'
+													type='image/svg+xml'
+													alt='No user'
+													imagePath={ChatBotIcon}
+												/>
+											}
+										/>
+										<Box className='chat-bot-help-txt-box'>
+											<Typography variant='h6'>
+												Try U:Bot to get a response using your DR's OKRs, Self Assessment & PI Report (if available)
+												{/* <span className='blinking-cursor'></span> */}
+											</Typography>
+										</Box>
+									</Box>
+								) : (
+									// <Box
+									// 	className='chatbot-icon'
+									// 	onClick={handleChatBotClick}
+									// 	style={{ width: '22px', position: 'absolute', zIndex: 1, top: '42px', left: '-14px' }}
+									// >
+									// 	<img src={ChatBotIcon} alt='Chatbot' style={{ cursor: 'pointer', marginTop: '10px' }} />
+									// </Box>
+									''
+								)}
 								{callingFrom === 'AdminAssessmentView' && isViewMode ? (
 									<Box className={'preview-overlay'}>
 										<CkEditor
@@ -267,14 +309,10 @@ export const ShortAnswerRating = (props: any) => {
 			</Box>
 
 			<Dialog className='chat-container' open={showIframeDialog} onClose={handleCloseModal} maxWidth='md' fullWidth>
-				<OKRButton
-					icon={<CrossIcon />}
-					className={'btn-cross'}
-					id={'btn-close'}
-					handleClick={handleCloseModal}
-				/>
+				<OKRButton icon={<CrossIcon />} className={'btn-cross'} id={'btn-close'} handleClick={handleCloseModal} />
 				<DialogContent className='ubot_wrapper_inner'>
-					<iframe allow="clipboard-write"
+					<iframe
+						allow='clipboard-write'
 						id='chatbot-iframe'
 						src={iframeUrl}
 						title='Chatbot'
