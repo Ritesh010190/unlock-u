@@ -161,7 +161,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 	};
 
 	const addDefaultReviewers = async (employeeData: any[]) => {
-		const requestParam = `employeeId=${employeeData[0].employeeId}&emailModuleId=2`;
+		const requestParam = `employeeId=${employeeData[0].employeeId}&emailModuleId=5`;
 		const resp: any = await dispatch(getSearchDefaultUser(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			let entity: any = resp.data.entity;
