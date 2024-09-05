@@ -361,39 +361,20 @@ export const UploadDocuments = (props: any) => {
 												</Box>
 											)}
 											<Box className='attachment-action'>
-												{uploadDocumentType === 'goalsCategoryAttachments' ? (
-													<>
-														<OKRButton
-															icon={<DownloadIcon />}
-															title={t('download')}
-															handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
-															className='btn download-btn'
-														/>
-														<OKRButton
-															icon={<DeleteIcon />}
-															title={t('delete')}
-															handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
-															className='btn delete-btn'
-														/>
-													</>
-												) : (
-													<>
-														<OKRButton
-															icon={<DownloadIcon />}
-															title={t('download')}
-															handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
-															className='btn download-btn'
-															//disabled={file?.moduleId === 3 || file?.moduleId === 4}
-														/>
-														<OKRButton
-															icon={<DeleteIcon />}
-															title={t('delete')}
-															handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
-															className='btn delete-btn'
-															disabled={file?.moduleId === 3 || file?.moduleId === 4}
-														/>
-													</>
-												)}
+												<OKRButton
+													icon={<DownloadIcon />}
+													title={t('download')}
+													handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
+													className='btn download-btn'
+													//disabled={file?.moduleId === 3 || file?.moduleId === 4}
+												/>
+												<OKRButton
+													icon={<DeleteIcon />}
+													title={t('delete')}
+													handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
+													className='btn delete-btn'
+													disabled={file?.moduleId === 3 || file?.moduleId === 4}
+												/>
 											</Box>
 										</Box>
 									</ListItem>
