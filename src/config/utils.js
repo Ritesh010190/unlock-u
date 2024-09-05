@@ -1713,12 +1713,78 @@ export const checkSupportPermission = (moduleId) => {
 export const generateTimeOptions = () => {
 	const times = [];
 	for (let hour = 0; hour < 24; hour++) {
-	  for (let minute = 0; minute < 60; minute += 30) { // Adjust interval as needed
-		const timeString = `${hour.toString().padStart(2, '0')}:${minute
-		  .toString()
-		  .padStart(2, '0')}`;
-		times.push(timeString);
-	  }
+		for (let minute = 0; minute < 60; minute += 30) {
+			// Adjust interval as needed
+			const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+			times.push(timeString);
+		}
 	}
 	return times;
-  };
+};
+
+export const generateDefaultTimeOptions = () => {
+	const times = [];
+	const currentDate = new Date();
+
+	// Round up to the next 30-minute mark
+	currentDate.setMinutes(Math.ceil(currentDate.getMinutes() / 30) * 30);
+	currentDate.setSeconds(0);
+	currentDate.setMilliseconds(0);
+
+	// Generate times for the next 12 hours (or adjust as needed)
+	for (let i = 0; i < 24; i++) {
+		times.push(new Date(currentDate));
+		currentDate.setMinutes(currentDate.getMinutes() + 30);
+	}
+
+	return times.map((time) => {
+		const hours = time.getHours().toString().padStart(2, '0');
+		const minutes = time.getMinutes().toString().padStart(2, '0');
+		return `${hours}:${minutes}`;
+	});
+};
+
+export const combineDateTime = (date, time) => {
+	const dates = new Date(date).toISOString().split('T')[0];
+	return new Date(`${dates}T${time}`);
+};
+
+export const convertDateTimeToUTC = (date, time) => {
+	const dates = new Date(date).toISOString().split('T')[0];
+	const dateTime = new Date(`${dates}T${time}`);
+
+	const utcDateString = dateTime.toISOString().split('T')[0];
+	const utcTimeString = dateTime.toISOString().split('T')[1].split('.')[0];
+
+	return [utcDateString, utcTimeString];
+};
+
+export const calculateDateDifference = (startDate, startTime, endDate, endTime) => {
+	// Combine date and time into Date objects
+	const start = new Date(startDate).toISOString().split('T')[0];
+	const end = new Date(endDate).toISOString().split('T')[0];
+	const startDateTime = new Date(`${start}T${startTime}`);
+	const endDateTime = new Date(`${end}T${endTime}`);
+
+	// Calculate the difference in milliseconds
+	const diffInMs = endDateTime - startDateTime;
+
+	if (diffInMs < 0) {
+		return '';
+	}
+
+	// Convert milliseconds to days, hours, and minutes
+	const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+	const remainingMsAfterDays = diffInMs % (1000 * 60 * 60 * 24);
+	const diffInHours = Math.floor(remainingMsAfterDays / (1000 * 60 * 60));
+	const remainingMsAfterHours = remainingMsAfterDays % (1000 * 60 * 60);
+	const diffInMinutes = Math.floor(remainingMsAfterHours / (1000 * 60));
+
+	if (diffInDays > 0 && diffInHours > 0) {
+		return `${diffInDays}d ${diffInHours}h ${diffInMinutes > 0 ? ` ${diffInMinutes}m` : ''}`;
+	} else if (diffInHours > 0) {
+		return `${diffInHours}h ${diffInMinutes > 0 ? ` ${diffInMinutes}m` : ''}`;
+	} else {
+		return `${diffInMinutes > 0 ? ` ${diffInMinutes}m` : ''}`;
+	}
+};

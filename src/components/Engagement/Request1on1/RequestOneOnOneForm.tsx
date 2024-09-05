@@ -21,7 +21,13 @@ import GlobalSearch from '../../Common/GlobalSearch';
 import { useDispatch, useSelector } from 'react-redux';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { getUserById, updatePage } from '../../../action/common';
-import { generateTimeOptions, getUserName, urlPatternValidation } from '../../../config/utils';
+import {
+	generateDefaultTimeOptions,
+	generateTimeOptions,
+	getUserName,
+	urlPatternValidation,
+	calculateDateDifference,
+} from '../../../config/utils';
 import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
@@ -56,6 +62,8 @@ export const RequestOneOnOneForm = (props: any) => {
 		oneToOneSettings,
 		oneToOneAgendaError,
 		setOneToOneAgendaError,
+		oneToOneMeetingDateError,
+		setOneToOneMeetingDateError,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -70,7 +78,14 @@ export const RequestOneOnOneForm = (props: any) => {
 	minDateValue.setMonth(minDateValue.getMonth());
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+
 	const timeOptions = generateTimeOptions();
+	const defaultTimeOptions = generateDefaultTimeOptions();
+
+	const [meetingStartDateRange, setMeetingStartDateRange] = useState<any>(new Date());
+	const [meetingEndDateRange, setMeetingEndDateRange] = useState<any>(new Date());
+	const [meetingStartTime, setMeetingStartTime] = useState<any>(defaultTimeOptions[0]);
+	const [meetingEndTime, setMeetingEndTime] = useState<any>(defaultTimeOptions[1]);
 
 	useEffect(() => {
 		if (!oneToOneSettings) {
@@ -82,6 +97,13 @@ export const RequestOneOnOneForm = (props: any) => {
 		if (isEdit && formData && formData.natureOfMeeting !== null && formData.natureOfMeeting !== undefined) {
 			setNatureOfMeetingSelected(NatureMeetingOptions.filter((item: any) => item.id === formData.natureOfMeeting));
 		}
+		// setFormData({
+		// 	...formData,
+		// 	meetingStartDate: meetingStartDateRange,
+		// 	meetingEndDate: meetingEndDateRange,
+		// 	meetingStartTime: meetingStartTime,
+		// 	meetingEndTime: meetingEndTime,
+		// });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [formData]);
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
@@ -249,42 +271,6 @@ export const RequestOneOnOneForm = (props: any) => {
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{!isEdit && !isDirect ? (
 						<>
-							{/* <Box
-								className={`drawer-input-field helperText-bottom ${
-									oneToOneUserError && oneToOneUserError?.error ? 'error-search' : ''
-								} `}
-							>
-								<FormControl variant='outlined' style={{ width: '100%' }}>
-									<InputLabel htmlFor='ask-feedback-from'>
-										<RequestFeedbackAgain /> {'1-on-1 with'}
-										<sup>*</sup>
-									</InputLabel>
-									<GlobalSearch
-										{...props}
-										module={'feedback'}
-										onSelectedUser={onSelectedUser}
-										fetchCycleUsers={true}
-										customClass={'user-quick-search-type2'}
-										customId={'give-pf-src'}
-										multiple={false}
-										defaultValue={null}
-										defaultFocus={null}
-										placeHolderText={null}
-										searchEmployee={searchCustomEmployee}
-										updatePage={updateCustomPage}
-										globalSearchAPIWithTeam={globalSearchWithTeam}
-										getUserById={getCustomUserById}
-									/>
-									{oneToOneUserError && oneToOneUserError.error ? (
-										<Typography className='error-field' variant='caption' color='error'>
-											{oneToOneUserError?.helperText || t('selectEmployee')}
-										</Typography>
-									) : (
-										''
-									)}
-								</FormControl>
-							</Box> */}
-							{/*  */}
 							<Box
 								// className={`field-col2 ${
 								// 	oneToOneUserError && oneToOneUserError.error ? 'select-error helperText-bottom ' : ''
@@ -410,24 +396,20 @@ export const RequestOneOnOneForm = (props: any) => {
 							<Box className='calendar-start-end-fields'>
 								<ReactDateRangePicker
 									type={'ContributorList'}
-									name='timeframeStartDate'
+									name='startDate'
 									selectedCycleDetails={{}}
-									startDateValue={null} //{goalCycleData?.startDate ? new Date(goalCycleData?.startDate) : null}
+									startDateValue={
+										formData?.meetingStartDate ? new Date(formData?.meetingStartDate) : new Date(new Date())
+									}
 									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
 									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 									handleDateSelection={(range: any, start: any, end: any) => {
-										{
+										if (range) {
+											setIsFormEdited(true);
+											setMeetingStartDateRange(range);
+											setMeetingEndDateRange(range);
+											setUserFieldData('meetingStartDate', range);
 										}
-										// if (range) {
-										// 	setIsGoalCycleFormEdited(true);
-										// 	setSelectedTimeframeStartDateRange(range);
-										// 	setGoalCycleData({ ...goalCycleData, startDate: range });
-										// 	setGoalCycleTimeframeError({
-										// 		error: '',
-										// 		helperText: '',
-										// 		type: '',
-										// 	});
-										// }
 									}}
 									isDateRangeTextFieldVisible={true}
 									isOnlyDueDateVisible={false}
@@ -436,27 +418,29 @@ export const RequestOneOnOneForm = (props: any) => {
 									isEndOfMonthVisible={false}
 									numberOfCalendars={Enums.ONE}
 									selectionType={'single'}
-									selectedDateRange={null} //{selectedTimeframeStartDateRange || null}
+									selectedDateRange={meetingStartDateRange || null}
 									setSelectedDateRange={(range: any) => {
-										{
+										if (range) {
+											setMeetingStartDateRange(range);
 										}
-										// if (range) {
-										// 	setSelectedTimeframeStartDateRange(range);
-										// }
 									}}
 									calendarTitle={t('singleDateStartDateTitle')}
 									placeholderText={t('selectStartDateLabel')}
 									isDatePickerDisable={false}
 								/>
-								{/* {goalCycleTimeframeError?.type === 'timeframeDate' && goalCycleTimeframeError?.helperText ? (
-									<Typography className='error-field'>
-										<ErrorIcon /> {goalCycleTimeframeError?.helperText}
-									</Typography>
-								) : (
-									<></>
-								)} */}
-
-								<Select value={'00:00'} className='drawer-okr-links' id='start-time'>
+								<Select
+									value={meetingStartTime}
+									onChange={(event: any) => {
+										if (event.target.value) {
+											const value = event.target.value;
+											setIsFormEdited(true);
+											setMeetingStartTime(value);
+											setUserFieldData('meetingStartTime', value);
+										}
+									}}
+									className='drawer-okr-links'
+									id='start-time'
+								>
 									{timeOptions.map((time) => (
 										<MenuItem value={time} id={'view-feedback-link'}>
 											{time}
@@ -466,24 +450,17 @@ export const RequestOneOnOneForm = (props: any) => {
 
 								<ReactDateRangePicker
 									type={'ContributorList'}
-									name='timeframeEndDate'
+									name='endDate'
 									selectedCycleDetails={{}}
-									startDateValue={null} //{goalCycleData?.endDate ? new Date(goalCycleData?.endDate) : null}
-									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+									startDateValue={formData?.meetingEndDate ? new Date(formData?.meetingEndDate) : new Date(new Date())}
+									minimumDate={meetingStartDateRange ? new Date(meetingStartDateRange) : new Date()}
 									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 									handleDateSelection={(range: any, start: any, end: any) => {
-										{
+										if (range) {
+											setIsFormEdited(true);
+											setMeetingEndDateRange(range);
+											setUserFieldData('meetingEndDate', range);
 										}
-										// if (range) {
-										// 	setIsGoalCycleFormEdited(true);
-										// 	setSelectedTimeframeEndDateRange(range);
-										// 	setGoalCycleData({ ...goalCycleData, endDate: range });
-										// 	setGoalCycleTimeframeError({
-										// 		error: '',
-										// 		helperText: '',
-										// 		type: '',
-										// 	});
-										// }
 									}}
 									isDateRangeTextFieldVisible={true}
 									isOnlyDueDateVisible={false}
@@ -492,26 +469,51 @@ export const RequestOneOnOneForm = (props: any) => {
 									isEndOfMonthVisible={false}
 									numberOfCalendars={Enums.ONE}
 									selectionType={'single'}
-									selectedDateRange={null} //{selectedTimeframeEndDateRange || null}
+									selectedDateRange={meetingEndDateRange || null}
 									setSelectedDateRange={(range: any) => {
-										{
+										if (range) {
+											setMeetingEndDateRange(range);
 										}
-										// if (range) {
-										// 	setSelectedTimeframeEndDateRange(range);
-										// }
 									}}
 									calendarTitle={t('singleDateTitle')}
 									placeholderText={t('selectEndDateLabel')}
 									isDatePickerDisable={false}
 								/>
-
-								<Select value={'00:00'} className='drawer-okr-links' id='end-time'>
+								<Select
+									value={meetingEndTime}
+									onChange={(event: any) => {
+										if (event.target.value) {
+											const value = event.target.value;
+											setIsFormEdited(true);
+											setMeetingEndTime(value);
+											setUserFieldData('meetingEndTime', value);
+										}
+									}}
+									className='drawer-okr-links'
+									id='end-time'
+									error={oneToOneMeetingDateError?.error || false}
+								>
 									{timeOptions.map((time) => (
 										<MenuItem value={time} id={'view-feedback-link'}>
 											{time}
 										</MenuItem>
 									))}
 								</Select>
+								{(oneToOneMeetingDateError?.error && (
+									<Typography className='error-field'>
+										<ErrorIcon />
+										{oneToOneMeetingDateError?.helperText || ''}
+									</Typography>
+								)) ||
+									''}
+								<label>
+									{calculateDateDifference(
+										new Date(meetingStartDateRange),
+										meetingStartTime,
+										new Date(meetingEndDateRange),
+										meetingEndTime
+									)}
+								</label>
 							</Box>
 						</Box>
 						<Box className='drawer-input-field'>
@@ -545,35 +547,6 @@ export const RequestOneOnOneForm = (props: any) => {
 										/>
 									))}
 							</RadioGroup>
-							{/* <MultiSelect
-								key={'employeeSelect'}
-								id='employee-select'
-								selectedOptions={natureOfMeetingSelected}
-								optionsList={NatureMeetingOptions}
-								onSelectOption={(value: any) => {
-									if (value.length > 0) {
-										setNatureOfMeetingSelected(value);
-										setFormData({ ...formData, natureOfMeeting: value[0].id, meetingLink: '' });
-										setIsFormEdited(true);
-									}
-								}}
-								customFilter={(option: any, searchText: any) => {
-									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-										return true;
-									}
-								}}
-								placeHolder={t('timeFramePlaceholdar')}
-								noOptionsMessage={<NoSearchRecord />}
-								fetchAsyncData={false}
-								isSingleSelection={false}
-								performSearch={() => {}}
-								closeMenuOnSelect={true}
-								labelTemplate={'onlyLabel'}
-								isMulti={false}
-								selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
-								selectClassNamePrefix={'dropdown-default'}
-								disableSearch={true}
-							/> */}
 						</Box>
 						{natureOfMeetingSelected && natureOfMeetingSelected.length > 0 && natureOfMeetingSelected[0].id === 1 && (
 							<Box className='drawer-input-field'>
