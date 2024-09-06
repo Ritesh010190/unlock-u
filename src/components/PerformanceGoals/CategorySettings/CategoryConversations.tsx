@@ -12,7 +12,7 @@ export const CategoryConversations: React.FC<any> = (props) => {
 
 	return (
 		<Box className=''>
-			<InformationMessage messageText={t('goalSettingConversationInfo')} icon={true} />
+			{/* <InformationMessage messageText={t('goalSettingConversationInfo')} icon={true} /> */}
 			<ConversationsGoal
 				{...props}
 				setLoader={setLoader}
