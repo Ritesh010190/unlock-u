@@ -529,7 +529,7 @@ export const Request1on1 = (props: any) => {
 		}
 		const startDateTime = combineDateTime(requestPayload?.meetingStartDate, requestPayload?.meetingStartTime);
 		const endDateTime = combineDateTime(requestPayload?.meetingEndDate, requestPayload?.meetingEndTime);
-		if (endDateTime < startDateTime) {
+		if (endDateTime <= startDateTime) {
 			setOneToOneMeetingDateError({
 				error: true,
 				helperText: 'Please enter valid meeting date or time',

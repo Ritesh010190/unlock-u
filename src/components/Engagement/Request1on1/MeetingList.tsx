@@ -14,7 +14,7 @@ import {
 	MissionVisionIcon,
 } from '../../../config/svg/CommonSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
+import { getDateMonthTime, getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
 import MeetingNotesDownload from './MeetingNotesDownload';
 
 export const MeetingList = (props: any) => {
@@ -153,9 +153,23 @@ export const MeetingList = (props: any) => {
 										<Typography>{item?.title.substring(0, 25)}...</Typography>
 									</Tooltip>
 								) : ( */}
-								<Tooltip arrow title={item?.title || ''}>
-									<Typography className='title-name'>{item?.title || ''}</Typography>
-								</Tooltip>
+								<Box className='user-info-details'>
+									<Box>
+										<Tooltip arrow title={item?.title || ''}>
+											<Typography className='title-name'>{item?.title || ''}</Typography>
+										</Tooltip>
+									</Box>
+									<Box>
+										<Typography className='title-name'>
+											{getMonthDateYear(item?.meetingStartDate) + ' ' + item?.meetingStartTime}
+										</Typography>
+									</Box>
+									<Box>
+										<Typography className='title-name'>
+											{getMonthDateYear(item?.meetingEndDate) + ' ' + item?.meetingEndTime}
+										</Typography>
+									</Box>
+								</Box>
 								{/* )} */}
 								{item?.meetingLink ? (
 									<OKRButton

@@ -74,7 +74,12 @@ export const RequestOneOnOneForm = (props: any) => {
 		team: false,
 		roleId: false,
 	});
-	const minDateValue = new Date();
+	const minDateValue =
+		isEdit && editableDetails
+			? new Date(editableDetails.meetingStartDate) > new Date()
+				? new Date()
+				: new Date(editableDetails.meetingStartDate)
+			: new Date();
 	minDateValue.setMonth(minDateValue.getMonth());
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
@@ -407,18 +412,14 @@ export const RequestOneOnOneForm = (props: any) => {
 									type={'ContributorList'}
 									name='startDate'
 									selectedCycleDetails={{}}
-									startDateValue={
-										formData?.meetingStartDate ? new Date(formData?.meetingStartDate) : new Date(new Date())
-									}
+									startDateValue={meetingStartDateRange}
 									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
 									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 									handleDateSelection={(range: any, start: any, end: any) => {
 										if (range) {
 											setIsFormEdited(true);
 											setMeetingStartDateRange(range);
-											setMeetingEndDateRange(range);
 											setUserFieldData('meetingStartDate', range);
-											setUserFieldData('meetingEndDate', range);
 										}
 									}}
 									isDateRangeTextFieldVisible={true}
@@ -462,7 +463,7 @@ export const RequestOneOnOneForm = (props: any) => {
 									type={'ContributorList'}
 									name='endDate'
 									selectedCycleDetails={{}}
-									startDateValue={formData?.meetingEndDate ? new Date(formData?.meetingEndDate) : new Date(new Date())}
+									startDateValue={meetingEndDateRange}
 									minimumDate={meetingStartDateRange ? new Date(meetingStartDateRange) : new Date()}
 									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 									handleDateSelection={(range: any, start: any, end: any) => {

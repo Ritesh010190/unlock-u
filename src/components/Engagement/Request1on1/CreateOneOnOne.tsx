@@ -89,7 +89,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 		}
 		const startDateTime = combineDateTime(requestPayload?.meetingStartDate, requestPayload?.meetingStartTime);
 		const endDateTime = combineDateTime(requestPayload?.meetingEndDate, requestPayload?.meetingEndTime);
-		if (endDateTime < startDateTime) {
+		if (endDateTime <= startDateTime) {
 			setOneToOneMeetingDateError({
 				error: true,
 				helperText: 'Please enter valid meeting date or time',

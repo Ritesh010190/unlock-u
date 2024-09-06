@@ -1745,56 +1745,46 @@ export const generateDefaultTimeOptions = () => {
 };
 
 export const combineDateTime = (date, time) => {
-	const dates = new Date(date).toISOString().split('T')[0];
-	return new Date(`${dates}T${time}`);
+	date = formatOneOnOneRequestDate(date);
+	let [hour, minute] = time.split(':');
+	let timeHourMinute = `${hour}:${minute}`;
+
+	const dateTimeString = `${date}T${timeHourMinute}:00Z`;
+	return new Date(dateTimeString);
 };
 
 export const convertDateTimeToUTC = (date, time) => {
-	const dates = new Date(date).toISOString().split('T')[0];
-	const dateTime = new Date(`${dates}T${time}`);
+	date = formatOneOnOneRequestDate(date);
+	let [hour, minute] = time.split(':');
+	let timeHourMinute = `${hour}:${minute}`;
 
+	let dateTime = new Date(`${date}' '${timeHourMinute}:00`);
 	const utcDateString = dateTime.toISOString().split('T')[0];
 	const utcTimeString = dateTime.toISOString().split('T')[1].split('.')[0];
 
 	return [utcDateString, utcTimeString];
 };
-
-export const convertDateTimeToUserTimezone = (date, time) => {
-	const dates = new Date(date).toISOString().split('T')[0];
-	const dateTime = new Date(`${dates}T${time}`);
-
-	// Format the date and time to the user's local timezone
-	const formattedDate = new Intl.DateTimeFormat(undefined, {
+export const convertDateTimeToUserTimezone = (utcDate, time) => {
+	const utcDateTimeString = combineDateTime(utcDate, time);
+	const utcDateTime = new Date(utcDateTimeString);
+	const localDateTime = new Date(utcDateTime.toLocaleString());
+	const formattedDate = localDateTime.toLocaleDateString(undefined, {
 		year: 'numeric',
 		month: '2-digit',
 		day: '2-digit',
+	});
+	const formattedTime = localDateTime.toLocaleTimeString(undefined, {
 		hour: '2-digit',
 		minute: '2-digit',
-		//second: '2-digit',
 		hourCycle: 'h23', // 24-hour format
-		//timeZoneName: 'short',
-	}).format(dateTime);
-
-	const localDate = new Date(formattedDate.split(',')[0]);
-	const localTimeString = formattedDate.split(',')[1].trim();
-
-	// Get the year, month, and day from the local time
-	const year = localDate.getFullYear();
-	const month = String(localDate.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-	const day = String(localDate.getDate()).padStart(2, '0');
-
-	// Format the date manually as 'YYYY-MM-DDT00:00:00.000Z' but keeping it in local time
-	const localDateString = `${year}-${month}-${day}T00:00:00.000Z`;
-
-	return [localDateString, localTimeString];
+	});
+	return [formattedDate, formattedTime];
 };
 
 export const calculateDateDifference = (startDate, startTime, endDate, endTime) => {
 	// Combine date and time into Date objects
-	const start = new Date(startDate).toISOString().split('T')[0];
-	const end = new Date(endDate).toISOString().split('T')[0];
-	const startDateTime = new Date(`${start}T${startTime}`);
-	const endDateTime = new Date(`${end}T${endTime}`);
+	const startDateTime = combineDateTime(startDate, startTime);
+	const endDateTime = combineDateTime(endDate, endTime);
 
 	// Calculate the difference in milliseconds
 	const diffInMs = endDateTime - startDateTime;
