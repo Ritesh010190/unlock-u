@@ -614,7 +614,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													onClick={(e) => handleMenuClick(e, 2, PERFORM_DEVELOPMENT)}
 												>
 													<GiveFeedbackIcon />
-													<Typography variant='h5'>{t('threeSixetyExperience')}</Typography>
+													<Typography
+														variant='h5'
+														dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}
+													></Typography>
 													<Tooltip
 														title={
 															feedbackAlert && feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (

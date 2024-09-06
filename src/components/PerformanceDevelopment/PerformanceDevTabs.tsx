@@ -116,7 +116,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 				value={2}
 				label={
 					<>
-						{t('threeSixetyExperience')}
+						<span dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}></span>
 						<Tooltip
 							arrow
 							title={
