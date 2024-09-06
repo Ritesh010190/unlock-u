@@ -817,18 +817,6 @@ export const Request1on1 = (props: any) => {
 				const requestParams = `requestId=${record?.oneToOneDetailId}`;
 				const response: any = await dispatch(launchDateOneOnOneRequest(requestParams));
 				if (response && response?.data && response?.data?.status === 200) {
-					let localStartDateTime = convertDateTimeToUserTimezone(
-						record.meetingStartDate || '',
-						record.meetingStartTime || ''
-					);
-					let localEndDateTime = convertDateTimeToUserTimezone(
-						record.meetingEndDate || '',
-						record.meetingEndTime || ''
-					);
-					record.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
-					record.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
-					record.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
-					record.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
 					directLaunchRequestOneOnOne(record);
 				} else {
 					setLoader(false);
@@ -890,16 +878,6 @@ export const Request1on1 = (props: any) => {
 		setModalProps({ open: false, type: '', message: '', details: '' });
 		try {
 			setLoader(true);
-			let localStartDateTime = convertDateTimeToUserTimezone(
-				record.meetingStartDate || '',
-				record.meetingStartTime || ''
-			);
-			let localEndDateTime = convertDateTimeToUserTimezone(record.meetingEndDate || '', record.meetingEndTime || '');
-			record.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
-			record.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
-			record.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
-			record.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
-
 			const details = await getNotesAndTaskDetails(record);
 			setLoader(false);
 			setOpenLaunchForm({
