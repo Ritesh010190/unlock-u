@@ -161,12 +161,12 @@ export const MeetingList = (props: any) => {
 									</Box>
 									<Box>
 										<Typography className='title-name'>
-											{getMonthDateYear(item?.meetingStartDate) + ' ' + item?.meetingStartTime}
+											{item?.meetingStartDate + ' ' + item?.meetingStartTime}
 										</Typography>
 									</Box>
 									<Box>
 										<Typography className='title-name'>
-											{getMonthDateYear(item?.meetingEndDate) + ' ' + item?.meetingEndTime}
+											{item?.meetingEndDate + ' ' + item?.meetingEndTime}
 										</Typography>
 									</Box>
 								</Box>

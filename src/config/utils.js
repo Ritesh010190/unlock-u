@@ -1765,15 +1765,13 @@ export const convertDateTimeToUTC = (date, time) => {
 	return [utcDateString, utcTimeString];
 };
 export const convertDateTimeToUserTimezone = (utcDate, time) => {
-	const utcDateTimeString = combineDateTime(utcDate, time);
-	const utcDateTime = new Date(utcDateTimeString);
-	const localDateTime = new Date(utcDateTime.toLocaleString());
-	const formattedDate = localDateTime.toLocaleDateString(undefined, {
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-	});
-	const formattedTime = localDateTime.toLocaleTimeString(undefined, {
+	const utcDateTime = combineDateTime(utcDate, time);
+
+	if (isNaN(utcDateTime.getTime())) {
+		return ['', ''];
+	}
+	const formattedDate = moment(utcDateTime).format('MMM D, YYYY');
+	const formattedTime = utcDateTime.toLocaleTimeString(undefined, {
 		hour: '2-digit',
 		minute: '2-digit',
 		hourCycle: 'h23', // 24-hour format

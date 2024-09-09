@@ -1106,6 +1106,8 @@ export const Request1on1 = (props: any) => {
 		} else if (!isNoteAdded && oneToOnePrivateNotesData?.description !== requestPayload?.oneToOnePrivateNotes) {
 			isNoteAdded = true;
 		}
+		let meetingStartDateTime = convertDateTimeToUTC(requestPayload.meetingStartDate, requestPayload.meetingStartTime);
+		let meetingEndDateTime = convertDateTimeToUTC(requestPayload.meetingEndDate, requestPayload.meetingEndTime);
 		const requestOneOneUpdate = {
 			requestId: requestPayload?.oneToOneDetailId || 0,
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
@@ -1115,6 +1117,10 @@ export const Request1on1 = (props: any) => {
 			natureOfMeeting: requestPayload?.natureOfMeeting,
 			taskCreateRequests,
 			noteCreateRequests,
+			meetingStartDate: meetingStartDateTime[0] || '',
+			meetingStartTime: meetingStartDateTime[1] || '',
+			meetingEndDate: meetingEndDateTime[0] || '',
+			meetingEndTime: meetingEndDateTime[1] || '',
 		};
 		const response: any = await dispatch(updateOneOneRequest(requestOneOneUpdate));
 		handleAPIResponse(response, 'Edit', 'save');
