@@ -41,7 +41,7 @@ export function MeetingDetailPdf(props) {
 							<Image style={styles.okr_logo} source={getSource(OKR_LOGO, 0)} />
 						</View>
 						<View style={styles.header_middle}>
-							{data?.launchCompletedDate ? (
+							{/* {data?.launchCompletedDate ? (
 								<View style={styles.meeting_date}>
 									<Text style={styles.meeting_title_content}>{t('Meeting Date:')}</Text>
 									<View style={styles.meeting_title_wrap}>
@@ -55,13 +55,24 @@ export function MeetingDetailPdf(props) {
 										<Text style={styles.meeting_title_content}>--</Text>
 									</View>
 								</View>
-							)}
+							)} */}
 							<View style={styles.meeting_title}>
 								<Text style={styles.meeting_title_text}>{t('titleLabel')}</Text>
 								<View style={styles.meeting_title_wrap}>
 									<Text style={styles.meeting_title_content}>{data?.oneToOneTitle}</Text>
 								</View>
 							</View>
+
+							<View style={styles.meeting_date}>
+								<Text style={styles.meeting_title_content}>{t('Meeting Date:')}</Text>
+								<View style={styles.meeting_title_wrap}>
+									<Text style={styles.meeting_title_content}>
+										{data?.meetingStartDate + ' ' + data?.meetingStartTime}
+									</Text>
+									<Text style={styles.meeting_title_content}>{data?.meetingEndDate + ' ' + data?.meetingEndTime}</Text>
+								</View>
+							</View>
+
 							<View style={styles.nature_of_meeting}>
 								<Text style={styles.meeting_title_text}>{t('natureOfMeeting')}</Text>
 								<View style={styles.meeting_title_wrap}>
