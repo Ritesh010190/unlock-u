@@ -558,11 +558,8 @@ body {
 											.MuiTouchRipple-root {
 												display: none;
 											}
-										}
-									}
-									&.disabled {
-										.attachment-action {
-											.delete-btn {
+
+											&.Mui-disabled {
 												cursor: default;
 												svg {
 													path {
@@ -599,6 +596,28 @@ body {
 				}
 				.tab-panel-inner {
 					padding: 28px 60px;
+				}
+			}
+		}
+		.information-message {
+			position: absolute;
+			width: 100%;
+			left: 0;
+			top: 0;
+			padding: 3px 3.75em;
+			background: $color-bg-info;
+			@include animation(slideUp 0.8s);
+			.MuiTypography-h6 {
+				@include inline-flex;
+				@include align-items(center);
+				color: $color-text-info;
+				text-transform: initial;
+				line-height: 14px;
+				svg {
+					margin-right: 0.25em;
+					path {
+						fill: $color-text-info;
+					}
 				}
 			}
 		}

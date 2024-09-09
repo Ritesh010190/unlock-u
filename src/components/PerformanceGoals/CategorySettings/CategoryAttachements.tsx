@@ -80,7 +80,7 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 					pipFormType={feedbackFormType}
 					setLoader={() => {}}
 					documentList={performanceGoalsDocument}
-					uploadDocumentType='goalscategoryattachments'
+					uploadDocumentType='goalsCategoryAttachments'
 					showDeletedList={true}
 					deletedDocumentList={performanceGoalsDeletedDocument}
 				/>

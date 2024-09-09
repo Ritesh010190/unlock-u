@@ -40,7 +40,12 @@ export const AdminPerformanceDevelopment: React.FC<any> = (props: any) => {
 							>
 								<Tab icon={<GiveFeedbackIcon />} label={t('feedbackLabel')} value={0} {...a11yProps(0)}></Tab>
 								<Tab icon={<PipIcon />} label={t('prsImprovementPlan')} value={1} {...a11yProps(1)}></Tab>
-								<Tab icon={<GiveFeedbackIcon />} label={t('360ExperienceTitle')} value={2} {...a11yProps(2)}></Tab>
+								<Tab
+									icon={<GiveFeedbackIcon />}
+									label={<span dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}></span>}
+									value={2}
+									{...a11yProps(2)}
+								></Tab>
 							</Tabs>
 						</Box>
 						<Box className='admin-tabpanel-head-right'></Box>

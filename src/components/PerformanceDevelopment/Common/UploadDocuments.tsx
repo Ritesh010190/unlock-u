@@ -304,11 +304,13 @@ export const UploadDocuments = (props: any) => {
 			<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} multiple={true} />
 			<Box
 				className={`upload-documents ${uploadDocumentType === 'pipFeedbackAttachments' ? 'pip-attachments-box' : ''} ${
-					uploadDocumentType === 'goalscategoryattachments' ? 'goals-attachments-box' : ''
+					uploadDocumentType === 'goalsCategoryAttachments' || uploadDocumentType === 'goalsReviewAttachments'
+						? 'goals-attachments-box'
+						: ''
 				}`}
 			>
 				<Box className='upload-documents-field'>
-					{uploadDocumentType === 'goalscategoryattachments' ? (
+					{uploadDocumentType === 'goalsCategoryAttachments' || uploadDocumentType === 'goalsReviewAttachments' ? (
 						<></>
 					) : (
 						<FormLabel id='upload-document' component='legend' className='form-label'>
@@ -346,7 +348,7 @@ export const UploadDocuments = (props: any) => {
 						{uploadFileData && uploadFileData?.length ? (
 							uploadFileData?.map((file: any, index: number) => {
 								return (
-									<ListItem className={file?.moduleId === 3 || file?.moduleId === 4 ? 'disabled' : ''}>
+									<ListItem>
 										<span className='count'>{index + 1}</span>
 										<Box className='file-name'>
 											<Typography>{file?.uploadFileName}</Typography>
@@ -364,7 +366,7 @@ export const UploadDocuments = (props: any) => {
 													title={t('download')}
 													handleClick={(e: any) => handleUploadedFileDownload(e, { ...file, fileIndex: index })}
 													className='btn download-btn'
-													disabled={file?.moduleId === 3 || file?.moduleId === 4}
+													//disabled={file?.moduleId === 3 || file?.moduleId === 4}
 												/>
 												<OKRButton
 													icon={<DeleteIcon />}

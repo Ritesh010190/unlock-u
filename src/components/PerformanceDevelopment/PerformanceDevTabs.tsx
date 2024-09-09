@@ -112,6 +112,45 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 				value={1}
 				{...a11yProps(1)}
 			/>
+			<Tab
+				value={2}
+				label={
+					<>
+						<span dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}></span>
+						<Tooltip
+							arrow
+							title={
+								feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
+									<>
+										{t('timeFramePassed')} <br /> {t('newComment')}
+									</>
+								) : feedbackAlert?.isNewComment ? (
+									t('newComment')
+								) : feedbackAlert?.isTimeFrameAlert ? (
+									t('timeFramePassed')
+								) : (
+									<></>
+								)
+							}
+						>
+							{
+								<Badge
+									className='badge-icon'
+									invisible={
+										(feedbackAlert &&
+											!feedbackAlert.isThreeSixtyExperienceNewComment &&
+											!feedbackAlert.isThreeSixtyExperienceTimeFrameAlert) ||
+										tabSelected === 0
+									}
+									overlap='rectangular'
+									badgeContent={<AlertInfoIcon />}
+								></Badge>
+							}
+						</Tooltip>
+					</>
+				}
+				{...a11yProps(2)}
+			/>
 		</Tabs>
 	);
 };
