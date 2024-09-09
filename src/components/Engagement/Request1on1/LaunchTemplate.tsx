@@ -18,7 +18,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
-import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, CalendarIcon, DashIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
@@ -1507,123 +1507,136 @@ export const LaunchTemplate = (props: any) => {
 					/>
 				</Box>
 				<Box className='launch-template-row first-row'>
-					<ReactDateRangePicker
-						type={'ContributorList'}
-						name='startDate'
-						selectedCycleDetails={{}}
-						startDateValue={meetingStartDateRange}
-						minimumDate={minDateValueMeetingDate ? new Date(minDateValueMeetingDate) : new Date()}
-						maximumDate={maxDateValueMeetingDate ? new Date(maxDateValueMeetingDate) : new Date()}
-						handleDateSelection={(range: any, start: any, end: any) => {
-							if (range) {
-								setIsLaunchFormEdited(true);
-								setMeetingStartDateRange(range);
-								handleAgendaChange(range, 'meetingStartDate');
-							}
-						}}
-						isDateRangeTextFieldVisible={true}
-						isOnlyDueDateVisible={false}
-						allCycleDetails={[]}
-						isCycleVisible={false}
-						isEndOfMonthVisible={false}
-						numberOfCalendars={Enums.ONE}
-						selectionType={'single'}
-						selectedDateRange={meetingStartDateRange || null}
-						setSelectedDateRange={(range: any) => {
-							if (range) {
-								setMeetingStartDateRange(range);
-							}
-						}}
-						calendarTitle={t('singleDateStartDateTitle')}
-						placeholderText={t('selectStartDateLabel')}
-						isDatePickerDisable={false}
-					/>
-					<Select
-						value={meetingStartTime}
-						onChange={(event: any) => {
-							if (event.target.value) {
-								const value = event.target.value;
-								setIsLaunchFormEdited(true);
-								setMeetingStartTime(value);
-								handleAgendaChange(value, 'meetingStartTime');
-							}
-						}}
-						className='drawer-okr-links'
-						id='start-time'
-					>
-						{timeOptions.map((time) => (
-							<MenuItem value={time} id={'view-feedback-link'}>
-								{time}
-							</MenuItem>
-						))}
-					</Select>
-
-					<ReactDateRangePicker
-						type={'ContributorList'}
-						name='endDate'
-						selectedCycleDetails={{}}
-						startDateValue={meetingEndDateRange}
-						minimumDate={meetingStartDateRange ? new Date(meetingStartDateRange) : new Date()}
-						maximumDate={maxDateValueMeetingDate ? new Date(maxDateValueMeetingDate) : new Date()}
-						handleDateSelection={(range: any, start: any, end: any) => {
-							if (range) {
-								setIsLaunchFormEdited(true);
-								setMeetingEndDateRange(range);
-								handleAgendaChange(range, 'meetingEndDate');
-							}
-						}}
-						isDateRangeTextFieldVisible={true}
-						isOnlyDueDateVisible={false}
-						allCycleDetails={[]}
-						isCycleVisible={false}
-						isEndOfMonthVisible={false}
-						numberOfCalendars={Enums.ONE}
-						selectionType={'single'}
-						selectedDateRange={meetingEndDateRange || null}
-						setSelectedDateRange={(range: any) => {
-							if (range) {
-								setMeetingEndDateRange(range);
-							}
-						}}
-						calendarTitle={t('singleDateTitle')}
-						placeholderText={t('selectEndDateLabel')}
-						isDatePickerDisable={false}
-					/>
-					<Select
-						value={meetingEndTime}
-						onChange={(event: any) => {
-							if (event.target.value) {
-								const value = event.target.value;
-								setIsLaunchFormEdited(true);
-								setMeetingEndTime(value);
-								handleAgendaChange(value, 'meetingEndTime');
-							}
-						}}
-						className='drawer-okr-links'
-						id='end-time'
-						error={oneToOneMeetingDateError?.error || false}
-					>
-						{timeOptions.map((time) => (
-							<MenuItem value={time} id={'view-feedback-link'}>
-								{time}
-							</MenuItem>
-						))}
-					</Select>
-					{(oneToOneMeetingDateError?.error && (
-						<Typography className='error-field'>
-							<ErrorIcon />
-							{oneToOneMeetingDateError?.helperText || ''}
-						</Typography>
-					)) ||
-						''}
-					<label>
-						{calculateDateDifference(
-							new Date(meetingStartDateRange),
-							meetingStartTime,
-							new Date(meetingEndDateRange),
-							meetingEndTime
-						)}
-					</label>
+					<FormLabel component='legend'>
+						<CalendarIcon />
+						{t('dateAndTime')}
+						<i style={{ color: 'red' }}>*</i>
+					</FormLabel>
+					<Box className='meeting-date-and-time'>
+						<Box className='meeting-date-from'>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								name='startDate'
+								selectedCycleDetails={{}}
+								startDateValue={meetingStartDateRange}
+								minimumDate={minDateValueMeetingDate ? new Date(minDateValueMeetingDate) : new Date()}
+								maximumDate={maxDateValueMeetingDate ? new Date(maxDateValueMeetingDate) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any) => {
+									if (range) {
+										setIsLaunchFormEdited(true);
+										setMeetingStartDateRange(range);
+										handleAgendaChange(range, 'meetingStartDate');
+									}
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.ONE}
+								selectionType={'single'}
+								selectedDateRange={meetingStartDateRange || null}
+								setSelectedDateRange={(range: any) => {
+									if (range) {
+										setMeetingStartDateRange(range);
+									}
+								}}
+								calendarTitle={t('singleDateStartDateTitle')}
+								placeholderText={t('selectStartDateLabel')}
+								isDatePickerDisable={false}
+							/>
+							<Select
+								value={meetingStartTime}
+								onChange={(event: any) => {
+									if (event.target.value) {
+										const value = event.target.value;
+										setIsLaunchFormEdited(true);
+										setMeetingStartTime(value);
+										handleAgendaChange(value, 'meetingStartTime');
+									}
+								}}
+								className='drawer-okr-links'
+								id='start-time'
+							>
+								{timeOptions.map((time) => (
+									<MenuItem value={time} id={'view-feedback-link'}>
+										{time}
+									</MenuItem>
+								))}
+							</Select>
+						</Box>
+						<Typography> to </Typography>
+						<Box className='meeting-date-to'>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								name='endDate'
+								selectedCycleDetails={{}}
+								startDateValue={meetingEndDateRange}
+								minimumDate={meetingStartDateRange ? new Date(meetingStartDateRange) : new Date()}
+								maximumDate={maxDateValueMeetingDate ? new Date(maxDateValueMeetingDate) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any) => {
+									if (range) {
+										setIsLaunchFormEdited(true);
+										setMeetingEndDateRange(range);
+										handleAgendaChange(range, 'meetingEndDate');
+									}
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.ONE}
+								selectionType={'single'}
+								selectedDateRange={meetingEndDateRange || null}
+								setSelectedDateRange={(range: any) => {
+									if (range) {
+										setMeetingEndDateRange(range);
+									}
+								}}
+								calendarTitle={t('singleDateTitle')}
+								placeholderText={t('selectEndDateLabel')}
+								isDatePickerDisable={false}
+							/>
+							<Select
+								value={meetingEndTime}
+								onChange={(event: any) => {
+									if (event.target.value) {
+										const value = event.target.value;
+										setIsLaunchFormEdited(true);
+										setMeetingEndTime(value);
+										handleAgendaChange(value, 'meetingEndTime');
+									}
+								}}
+								className='drawer-okr-links'
+								id='end-time'
+								error={oneToOneMeetingDateError?.error || false}
+							>
+								{timeOptions.map((time) => (
+									<MenuItem value={time} id={'view-feedback-link'}>
+										{time}
+									</MenuItem>
+								))}
+							</Select>
+						</Box>
+						{(oneToOneMeetingDateError?.error && (
+							<Typography className='error-field'>
+								<ErrorIcon />
+								{oneToOneMeetingDateError?.helperText || ''}
+							</Typography>
+						)) ||
+							''}
+						<Box className='meeting-duration'>
+							<Typography variant='body2'>
+								{calculateDateDifference(
+									new Date(meetingStartDateRange),
+									meetingStartTime,
+									new Date(meetingEndDateRange),
+									meetingEndTime
+								)}
+							</Typography>
+						</Box>
+					</Box>
 				</Box>
 
 				<Box className='launch-template-row first-row'>

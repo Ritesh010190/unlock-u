@@ -419,6 +419,11 @@ body {
 	.MuiFormHelperText-root {
 		color: $color-text-info;
 	}
+	.MuiSelect-select {
+		&:focus {
+			background-color: transparent;
+		}
+	}
 }
 
 .drawer-form-fields {
