@@ -14,7 +14,7 @@ import {
 	MissionVisionIcon,
 } from '../../../config/svg/CommonSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
+import { getDateMonthTime, getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
 import MeetingNotesDownload from './MeetingNotesDownload';
 
 export const MeetingList = (props: any) => {
@@ -73,7 +73,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('requestedOn')}</span> <SortingIcon />
+								<span className='txt-wrap'>{t('scheduledOnText')}</span> <SortingIcon />
 							</span>
 						</Typography>
 					</ListItem>
@@ -120,11 +120,6 @@ export const MeetingList = (props: any) => {
 										)}
 									</Box>
 									<Box className='user-info-details'>
-										{/* {item?.firstName && getFullName(item) && getFullName(item).length > 14 ? (
-											<Tooltip arrow title={getFullName(item) || ''}>
-												<Typography variant='h4'>{getFullName(item).substring(0, 14)}...</Typography>
-											</Tooltip>
-										) : ( */}
 										<Box>
 											<Tooltip arrow title={getFullName(item) || ''}>
 												<Typography variant='h4'>
@@ -132,12 +127,7 @@ export const MeetingList = (props: any) => {
 												</Typography>
 											</Tooltip>
 										</Box>
-										{/* )} */}
-										{/* {item?.emailId && item?.emailId.length > 18 ? (
-											<Tooltip arrow title={item?.emailId || ''}>
-												<Typography variant='subtitle2'>{item?.emailId.substring(0, 18)}...</Typography>
-											</Tooltip>
-										) : ( */}
+
 										<Box>
 											<Tooltip arrow title={item?.emailId || ''}>
 												<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>
@@ -148,15 +138,12 @@ export const MeetingList = (props: any) => {
 								</Box>
 							</ListItem>
 							<ListItem className='meeting-col2 meeting-col2-link'>
-								{/* {item?.title && item?.title.length > 25 ? (
+								<Box className='meeting-title-details'>
 									<Tooltip arrow title={item?.title || ''}>
-										<Typography>{item?.title.substring(0, 25)}...</Typography>
+										<Typography className='title-name'>{item?.title || ''}</Typography>
 									</Tooltip>
-								) : ( */}
-								<Tooltip arrow title={item?.title || ''}>
-									<Typography className='title-name'>{item?.title || ''}</Typography>
-								</Tooltip>
-								{/* )} */}
+								</Box>
+
 								{item?.meetingLink ? (
 									<OKRButton
 										className='meeting-btn'
@@ -171,9 +158,30 @@ export const MeetingList = (props: any) => {
 								)}
 							</ListItem>
 							<ListItem className='meeting-col3'>
-								<Box className='date-txt'>
+								{/* <Box className='date-txt'>
 									<Typography>{item?.createdOn ? getMonthDateYear(item?.createdOn) : ''}</Typography>
-								</Box>
+								</Box> */}
+								{item?.meetingStartDate === item?.meetingEndDate ? (
+									<>
+										<Box className='meeting-schedule-date meeting-schedule-single-date'>
+											<Typography className='schedule-date'>{item?.meetingStartDate}</Typography>
+											<Typography className='schedule-time'>
+												{item?.meetingStartTime + ' - ' + item?.meetingEndTime}
+											</Typography>
+										</Box>
+									</>
+								) : (
+									<>
+										<Box className='meeting-schedule-date'>
+											<Typography className='schedule-date'>{item?.meetingStartDate + ' - '} </Typography>
+											<Typography className='schedule-time'>{item?.meetingStartTime}</Typography>
+										</Box>
+										<Box className='meeting-schedule-date'>
+											<Typography className='schedule-date'>{item?.meetingEndDate + ' - '}</Typography>
+											<Typography className='schedule-time'>{item?.meetingEndTime}</Typography>
+										</Box>
+									</>
+								)}
 							</ListItem>
 							<ListItem className='meeting-col4'>
 								<Box className='date-txt'>

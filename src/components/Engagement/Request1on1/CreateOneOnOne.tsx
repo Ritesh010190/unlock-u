@@ -7,7 +7,13 @@ import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
 import { RequestOneOnOneForm } from './RequestOneOnOneForm';
 import { MissionVisionIcon } from '../../../config/svg/CommonSvg';
 import AlertDialog from '../../Common/Dialog';
-import { getUserDetails, urlPatternValidation } from '../../../config/utils';
+import {
+	combineDateTime,
+	convertDateTimeToUTC,
+	generateDefaultTimeOptions,
+	getUserDetails,
+	urlPatternValidation,
+} from '../../../config/utils';
 import { createOneOneRequest } from '../../../action/oneOnOneRequest';
 import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
 
@@ -19,6 +25,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const userDetail = getUserDetails();
 	const staticTitleText = '1-on-1 Meeting';
+	const defaultTimeOptions = generateDefaultTimeOptions();
 	const staticData = {
 		requestId: 0,
 		requestedTo: 0,
@@ -27,6 +34,10 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 		isQuickLaunch: false,
 		selectedUser: [],
 		meetingLink: '',
+		meetingStartDate: new Date(),
+		meetingEndDate: new Date(),
+		meetingStartTime: defaultTimeOptions[0],
+		meetingEndTime: defaultTimeOptions[1],
 	};
 	const staticErrorObject = {
 		error: '',
@@ -43,6 +54,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 	const [formData, setFormData] = useState<any>(staticData);
 	const [formDataUpdated, setFormDataUpdated] = useState<any>(false);
 	const [oneToOneAgendaError, setOneToOneAgendaError] = useState<any>(staticErrorObject);
+	const [oneToOneMeetingDateError, setOneToOneMeetingDateError] = useState<any>(staticErrorObject);
 	const { oneToOneSettings } = useSelector((state: any) => state?.adminPerformanceDevelopmentReducer);
 	useEffect(() => {
 		if (!oneToOneSettings) {
@@ -73,6 +85,17 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 				helperText: 'Please enter valid meeting link',
 				type: 'oneToOneTitle',
 			});
+			return false;
+		}
+		const startDateTime = combineDateTime(requestPayload?.meetingStartDate, requestPayload?.meetingStartTime);
+		const endDateTime = combineDateTime(requestPayload?.meetingEndDate, requestPayload?.meetingEndTime);
+		if (endDateTime <= startDateTime) {
+			setOneToOneMeetingDateError({
+				error: true,
+				helperText: 'Please enter valid meeting date or time',
+				type: 'meetingEndTime',
+			});
+			return false;
 		} else {
 			return true;
 		}
@@ -86,6 +109,14 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 			delete requestPayload?.selectedUser;
 			delete requestPayload?.isError;
 			let response: any = null;
+
+			let meetingStartDateTime = convertDateTimeToUTC(requestPayload.meetingStartDate, requestPayload.meetingStartTime);
+			let meetingEndDateTime = convertDateTimeToUTC(requestPayload.meetingEndDate, requestPayload.meetingEndTime);
+			requestPayload.meetingStartDate = meetingStartDateTime[0] || '';
+			requestPayload.meetingStartTime = meetingStartDateTime[1] || '';
+			requestPayload.meetingEndDate = meetingEndDateTime[0] || '';
+			requestPayload.meetingEndTime = meetingEndDateTime[1] || '';
+
 			if (requestType === 'Direct') {
 				response = await dispatch(createOneOneRequest(requestPayload));
 				handleAPIResponse(response, requestType, type);
@@ -144,6 +175,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneUserError(staticErrorObject);
 			setOneToOneMeetingLinkError(staticErrorObject);
+			setOneToOneMeetingDateError(staticErrorObject);
 			const requestPayload = { ...formData, isQuickLaunch: false };
 			handleSubmitOneOnOneRequest(type, requestPayload, 'Direct');
 			setIsFormEdited(false);
@@ -159,6 +191,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
 				setOneToOneMeetingLinkError(staticErrorObject);
+				setOneToOneMeetingDateError(staticErrorObject);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
 			}
@@ -171,7 +204,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
 				setOneToOneMeetingLinkError(staticErrorObject);
-
+				setOneToOneMeetingDateError(staticErrorObject);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
 
@@ -208,6 +241,7 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 							setOneToOneTitleError={setOneToOneTitleError}
 							oneToOneMeetingLinkError={oneToOneMeetingLinkError}
 							setOneToOneMeetingLinkError={setOneToOneMeetingLinkError}
+							setOneToOneMeetingDateError={setOneToOneMeetingLinkError}
 							isEdit={false}
 							editableDetails={null}
 							isDirect={isDirect ? false : true}
