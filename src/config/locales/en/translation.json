@@ -2284,5 +2284,7 @@
 	"teamReviewYetToBeginSubTitle": "You have not have any reportee's added to the review cycle.",
 	"sendUpdateEmailsToNote360Experience": "Along with the nominee, initiator and reviewer, this will send all 360 Experience related email updates to selected participants.",
 	"threeSixetyExperience": "360&#176; Experience",
-	"goalSettingConversationInfo":"The goal setting phase has ended. Modifications or deletions of previous conversations are no longer permitted."
+	"goalSettingConversationInfo":"The goal setting phase has ended. Modifications or deletions of previous conversations are no longer permitted.",
+	"scheduledOnText":"Scheduled on",
+	"dateAndTime":"Date & Time"
 }
