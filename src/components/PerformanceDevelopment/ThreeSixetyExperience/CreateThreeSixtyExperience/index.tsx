@@ -2,7 +2,6 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../../Admin/CommonComponent/MainDrawer';
-import { CreateFeedbackDrawer } from './CreateFeedbackDrawer';
 import { Enums } from '../../../../config/enums';
 import { formatFeedbackDate, getDifferenceBetweenDates } from '../../../../config/utils';
 import {
@@ -20,8 +19,9 @@ import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 import AlertDialog from '../../../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import { CreateThreeSixtyExperienceDrawer } from './CreateThreeSixtyExperienceDrawer';
 
-export const CreateFeedback: React.FC<any> = (props: any) => {
+export const CreateThreeSixtyExperience: React.FC<any> = (props: any) => {
 	const { openCreatePipForm, setOpenFeedbackDrawer, showMsg, employeeFeedbackPermission } = props;
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [isCategoryVisible, setIsCategoryVisible] = useState<boolean>(false);
@@ -397,14 +397,16 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			<MainDrawer
 				open={openCreatePipForm?.open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={<Typography variant='h2'>Feedback</Typography>}
+				headerTitle={
+					<Typography variant='h2' dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}></Typography>
+				}
 				rightCloseBtn={false}
 				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				//loader={loader}
 				saveButtonText={t('submit')}
 				children={
 					<Box className='drawer-inner-content'>
-						<CreateFeedbackDrawer
+						<CreateThreeSixtyExperienceDrawer
 							{...props}
 							feedbackFormDetails={feedbackFormDetails}
 							updateFeedbackFormDetails={updateFeedbackFormDetails}

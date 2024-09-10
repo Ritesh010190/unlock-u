@@ -32,6 +32,8 @@ import {
 	getMonthDateYear,
 	getUserDetails,
 	getUserName,
+	convertDateTimeToUserTimezone,
+	generateDefaultTimeOptions,
 } from '../../../config/utils';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { useSnackbar } from 'notistack';
@@ -50,6 +52,22 @@ export const MomDrawer = (props: any) => {
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 
 	const userDetail = getUserDetails();
+
+	const staticTitleText = '1-on-1 Meeting';
+	const defaultTimeOptions = generateDefaultTimeOptions();
+	const staticData = {
+		requestId: 0,
+		requestedTo: 0,
+		onetoOneRemark: '',
+		oneToOneTitle: staticTitleText,
+		isQuickLaunch: false,
+		selectedUser: [],
+		meetingLink: '',
+		meetingStartDate: new Date(),
+		meetingEndDate: new Date(),
+		meetingStartTime: defaultTimeOptions[0],
+		meetingEndTime: defaultTimeOptions[1],
+	};
 
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(0);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
@@ -87,6 +105,20 @@ export const MomDrawer = (props: any) => {
 				const { entity } = resp?.data || {};
 				const { results, totalPages } = entity || {};
 				const updatedTaskListings = results && results.length ? results : [];
+
+				if (updatedTaskListings.length) {
+					updatedTaskListings.map((data: any) => {
+						let localStartDateTime = convertDateTimeToUserTimezone(
+							data.meetingStartDate || '',
+							data.meetingStartTime || ''
+						);
+						let localEndDateTime = convertDateTimeToUserTimezone(data.meetingEndDate || '', data.meetingEndTime || '');
+						data.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
+						data.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
+						data.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
+						data.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
+					});
+				}
 
 				if (totalPages > Enums.ONE && totalPages > pageIndex) {
 					setShowLoadMore(true);
@@ -975,7 +1007,10 @@ export const MomDrawer = (props: any) => {
 													</Tooltip>
 													<Box className='mom-meeting-title'>
 														<Typography>{item?.oneToOneTitle}</Typography>
-														<Typography variant='h6'>{getMonthDateYear(item?.createdOn)}</Typography>
+														<Typography variant='h6'>
+															{item?.meetingStartDate + ' ' + item?.meetingStartTime}
+														</Typography>
+														<Typography variant='h6'>{item?.meetingEndDate + ' ' + item?.meetingEndTime}</Typography>
 													</Box>
 												</Box>
 											</Box>

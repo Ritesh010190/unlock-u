@@ -26,7 +26,14 @@ import {
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon, KebabIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
-import { getQuarterStartEnd, getSelectedCycle, getTime, getUserName } from '../../config/utils';
+import {
+	getQuarterStartEnd,
+	getSelectedCycle,
+	getTime,
+	getUserName,
+	generateDefaultTimeOptions,
+	convertDateTimeToUserTimezone,
+} from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
@@ -103,6 +110,22 @@ export default function Notification(props) {
 	const isLocked = listOkrResult && listOkrResult.isLocked;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
+	const staticTitleText = '1-on-1 Meeting';
+	const defaultTimeOptions = generateDefaultTimeOptions();
+	const staticData = {
+		requestId: 0,
+		requestedTo: 0,
+		onetoOneRemark: '',
+		oneToOneTitle: staticTitleText,
+		isQuickLaunch: false,
+		selectedUser: [],
+		meetingLink: '',
+		meetingStartDate: new Date(),
+		meetingEndDate: new Date(),
+		meetingStartTime: defaultTimeOptions[0],
+		meetingEndTime: defaultTimeOptions[1],
+	};
 	/**
 	 * Used hooks to dispatch action and et data from redux state
 	 */
@@ -1063,6 +1086,16 @@ export default function Notification(props) {
 					if (oneOnOneDetails && oneOnOneDetails?.data && oneOnOneDetails?.data?.status === 200) {
 						const { entity } = oneOnOneDetails?.data || {};
 						//console.log('1-On-1 Details', entity);
+						let localStartDateTime = convertDateTimeToUserTimezone(
+							entity.meetingStartDate || '',
+							entity.meetingStartTime || ''
+						);
+						let localEndDateTime = convertDateTimeToUserTimezone(entity.meetingEndDate || '', entity.meetingEndTime || '');
+						entity.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
+						entity.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
+						entity.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
+						entity.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
+			
 						setOpenOneOnOneDrawer(true);
 						setOneOnOneEntity(entity);
 						setOpenNotification(false);
@@ -1102,7 +1135,7 @@ export default function Notification(props) {
 				if (globalTaskId && parseInt(globalTaskId)) {
 					const defaultTaskListRequest = {
 						isMyTask: parseInt(globalTaskTabId) && parseInt(globalTaskTabId) === Enums.TWO ? false : true,
-						isTagged:parseInt(globalTaskTabId) && parseInt(globalTaskTabId) === Enums.THREE ? true:false,
+						isTagged: parseInt(globalTaskTabId) && parseInt(globalTaskTabId) === Enums.THREE ? true : false,
 						isCompleted: false,
 						pageSize: Enums.FIVE,
 						pageIndex: Enums.ONE,

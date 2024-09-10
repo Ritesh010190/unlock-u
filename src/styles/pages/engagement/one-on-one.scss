@@ -184,10 +184,10 @@
 					@include justify-content(space-between);
 				}
 				&.meeting-col3 {
-					width: 18%;
+					width: 21%;
 				}
 				&.meeting-col4 {
-					width: 34%;
+					width: 31%;
 				}
 			}
 		}
@@ -315,7 +315,32 @@
 					}
 				}
 			}
-
+			&.meeting-col2 {
+				padding-right: 0;
+				.meeting-title-details {
+					width: calc(100% - 15px);
+				}
+				.meeting-btn {
+					padding: 0;
+					width: 14px;
+					height: 14px;
+					margin: 0 !important;
+				}
+			}
+			&.meeting-col3 {
+				@include flex-direction(column);
+				@include align-items(flex-start);
+				.meeting-schedule-date {
+					@include flex;
+					@include align-items(center);
+					.schedule-time {
+						color: $color-secondary1;
+					}
+					&.meeting-schedule-single-date {
+						@include flex-direction(column);
+					}
+				}
+			}
 			&.meeting-col4 {
 				@include justify-content(space-between);
 				.user-actions {
@@ -464,6 +489,34 @@
 				}
 			}
 		}
+		.meeting-date-and-time {
+			@include flex;
+			@include align-items(center);
+			input {
+				&.form-control {
+					width: 120px;
+					padding: 4px 10px;
+					margin-right: 5px;
+					font-size: $font-size-h5;
+					line-height: $line-height2;
+					border: 1.4px solid rgba($color-input-field, 0.5);
+					@include border-radius(6px);
+					font-family: $font-family-lato;
+				}
+			}
+			.meeting-date-from {
+				margin-right: 10px;
+			}
+			.meeting-date-to {
+				margin: 0 10px;
+			}
+			.meeting-duration {
+				.MuiTypography-body2 {
+					font-weight: $font-weight-bold;
+					color: $color-secondary1;
+				}
+			}
+		}
 	}
 	.no-record-meeting {
 		text-align: center;
@@ -502,6 +555,34 @@
 	.one-on-one-field {
 		sup {
 			margin-left: 2.5px;
+		}
+	}
+	.meeting-date-and-time {
+		@include flex;
+		@include align-items(center);
+		input {
+			&.form-control {
+				width: 110px;
+				padding: 4px 10px;
+				margin-right: 5px;
+				font-size: $font-size-h5;
+				line-height: $line-height2;
+				border: 1.4px solid rgba($color-input-field, 0.5);
+				@include border-radius(6px);
+				font-family: $font-family-lato;
+			}
+		}
+		.meeting-date-from {
+			margin-right: 10px;
+		}
+		.meeting-date-to {
+			margin: 0 10px;
+		}
+		.meeting-duration {
+			.MuiTypography-body2 {
+				font-weight: $font-weight-bold;
+				color: $color-secondary1;
+			}
 		}
 	}
 }

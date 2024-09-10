@@ -33,7 +33,7 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 										<ListItem className='meeting-col3'>
 											<Typography variant='body2'>
 												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('Requested on')}</span>
+													<span className='txt-wrap'>{t('requestedOn')}</span>
 												</span>
 											</Typography>
 										</ListItem>
@@ -95,7 +95,14 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 											<ListItem className='meeting-col3'>
 												<Box className='date-txt'>
 													<Typography>
-														{oneOnOneEntity?.createdOn ? getMonthDateYear(oneOnOneEntity?.createdOn) : ''}
+														{oneOnOneEntity?.meetingStartDate && oneOnOneEntity?.meetingStartTime
+															? oneOnOneEntity?.meetingStartDate + ' ' + oneOnOneEntity?.meetingStartTime
+															: ''}
+													</Typography>
+													<Typography>
+														{oneOnOneEntity?.meetingEndDate && oneOnOneEntity?.meetingEndTime
+															? oneOnOneEntity?.meetingEndDate + ' ' + oneOnOneEntity?.meetingEndTime
+															: ''}
 													</Typography>
 												</Box>
 											</ListItem>

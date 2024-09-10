@@ -149,6 +149,7 @@ export enum EnumEmailModule {
 	Feedback = 2,
 	RECOGNITION = 3,
 	ONEonONE = 4,
+	ThreeSixtyExperience = 5,
 }
 
 export enum EnumPerformanceGoalCycleStatus {
