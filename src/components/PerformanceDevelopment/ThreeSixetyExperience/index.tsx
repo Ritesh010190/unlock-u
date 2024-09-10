@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
-import { CreateFeedback } from './CreateFeedback';
 import '../../../styles/pages/performance-development/performanceFeedback.scss';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
@@ -33,6 +32,7 @@ import { Enums } from '../../../config/enums';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { feedbackFiltersLabels } from '../../../config/constant';
 import AlertDialog from '../../Common/Dialog';
+import { CreateThreeSixtyExperience } from './CreateThreeSixtyExperience';
 
 export const ThreeSixetyExperience = (props: any) => {
 	const {
@@ -731,7 +731,7 @@ export const ThreeSixetyExperience = (props: any) => {
 					<></>
 				)}
 				{openCreateFeedbackForm?.open ? (
-					<CreateFeedback
+					<CreateThreeSixtyExperience
 						{...props}
 						feedbackFormType={openCreateFeedbackForm?.feedbackFormEditDetails ? 'Edit' : 'Add'}
 						loader={loader}

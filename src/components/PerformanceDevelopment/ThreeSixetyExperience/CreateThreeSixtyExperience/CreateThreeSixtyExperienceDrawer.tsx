@@ -45,7 +45,7 @@ import { HeaderTooltip } from '../../../Reports/HeaderTooltip';
 import { getSearchDefaultUser, getSearchFeedbackApi } from '../../../../action/personalFeedback';
 import GlobalSearch from '../../../Common/GlobalSearch';
 
-export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
+export const CreateThreeSixtyExperienceDrawer: React.FC<any> = (props: any) => {
 	const {
 		feedbackFormDetails,
 		feedbackFormType,
