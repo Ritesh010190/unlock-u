@@ -291,6 +291,11 @@ export default function TenureNavigation(props) {
 					removeLocalStorageItem('redirectUrl');
 					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
+				}else if (redirectUrl.url.includes('onetoone')) {
+					setLocalStorageItem('LoginAs', 'user');
+					removeLocalStorageItem('redirectUrl');
+					setLocalStorageItem('reloadComplete', 'user');
+					history.push(HOME);
 				} else if (redirectUrl.url.includes('unlockaccount')) {
 					// handles redirection click from email
 					setLocalStorageItem('unlockUser', true);

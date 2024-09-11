@@ -3,6 +3,7 @@ import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/c
 import { OKRDrawer } from '../Common/OKRDrawer';
 import { useTranslation } from 'react-i18next';
 import { getFullName, getMonthDateYear, getUserName } from '../../config/utils';
+import { Enums } from '../../config/enums';
 
 export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 	const { openOneOnOneDrawer, handleDrawerClose, oneOnOneEntity } = props;
@@ -144,6 +145,20 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 										<Box className='expanded-row'>
 											<Typography variant='h4'>{t('titleLabel')}</Typography>
 											<Typography>{oneOnOneEntity?.title || ''}</Typography>
+										</Box>
+										<Box className='expanded-row'>
+											<Typography variant='h4'>{t('natureOfMeeting')}</Typography>
+											<Typography>
+												{oneOnOneEntity?.natureOfMeeting === Enums.ONE
+													? 'Online'
+													: oneOnOneEntity?.natureOfMeeting === Enums.TWO
+													? 'In-person'
+													: '' || ''}
+											</Typography>
+										</Box>
+										<Box className='expanded-row'>
+											<Typography variant='h4'>{t('meetingLink')}</Typography>
+											<Typography>{oneOnOneEntity?.meetingLink || '--'}</Typography>
 										</Box>
 										<Box className='expanded-row'>
 											<Typography variant='h4'>{t('agendaLabel')}</Typography>

@@ -486,6 +486,12 @@ export const Request1on1 = (props: any) => {
 	};
 	const validateDetails = (requestPayload: any) => {
 		if (requestOneOnOneDrawer?.type !== 'Edit') {
+			const employeeId =
+				requestPayload?.selectedUser.length > 0
+					? requestPayload?.selectedUser.find((user: any) => user.employeeId)?.employeeId
+					: null;
+
+			requestPayload.requestedTo = requestPayload.requestedTo || employeeId;
 			if (!requestPayload?.requestedTo) {
 				setOneToOneUserError({
 					error: true,
@@ -504,6 +510,24 @@ export const Request1on1 = (props: any) => {
 			});
 			return false;
 		}
+		const startDateTime = combineDateTime(requestPayload?.meetingStartDate, requestPayload?.meetingStartTime);
+		const endDateTime = combineDateTime(requestPayload?.meetingEndDate, requestPayload?.meetingEndTime);
+		if (endDateTime <= startDateTime) {
+			setOneToOneMeetingDateError({
+				error: true,
+				helperText: 'Please enter valid meeting date or time',
+				type: 'meetingEndTime',
+			});
+			return false;
+		}
+		if (requestPayload?.meetingLink && !urlPatternValidation(requestPayload?.meetingLink)) {
+			setOneToOneMeetingLinkError({
+				error: true,
+				helperText: 'Please enter valid meeting link',
+				type: 'oneToOneMeetingLink',
+			});
+			return false;
+		}
 		let remarkText = requestPayload.onetoOneRemark.trim();
 		if (
 			oneToOneSettings?.isOneToOneAgendaRequired &&
@@ -517,24 +541,7 @@ export const Request1on1 = (props: any) => {
 				helperText: 'Please enter Agenda',
 				type: 'oneToOneAgenda',
 			});
-			return false;
-		}
-		if (requestPayload?.meetingLink && !urlPatternValidation(requestPayload?.meetingLink)) {
-			setOneToOneMeetingLinkError({
-				error: true,
-				helperText: 'Please enter valid meeting link',
-				type: 'oneToOneMeetingLink',
-			});
-			return false;
-		}
-		const startDateTime = combineDateTime(requestPayload?.meetingStartDate, requestPayload?.meetingStartTime);
-		const endDateTime = combineDateTime(requestPayload?.meetingEndDate, requestPayload?.meetingEndTime);
-		if (endDateTime <= startDateTime) {
-			setOneToOneMeetingDateError({
-				error: true,
-				helperText: 'Please enter valid meeting date or time',
-				type: 'meetingEndTime',
-			});
+			moveScrollToBox('box-requestOneOnOneAgenda');
 			return false;
 		} else {
 			return true;
@@ -560,7 +567,6 @@ export const Request1on1 = (props: any) => {
 			requestPayload.meetingStartTime = meetingStartDateTime[1] || '';
 			requestPayload.meetingEndDate = meetingEndDateTime[0] || '';
 			requestPayload.meetingEndTime = meetingEndDateTime[1] || '';
-
 			if (requestType === 'Add' || requestType === 'Direct') {
 				response = await dispatch(createOneOneRequest(requestPayload));
 				handleAPIResponse(response, requestType, type);
@@ -1880,6 +1886,7 @@ export const Request1on1 = (props: any) => {
 								userDetail={userDetail}
 								oneToOneMeetingLinkError={oneToOneMeetingLinkError}
 								setOneToOneMeetingLinkError={setOneToOneMeetingLinkError}
+								oneToOneMeetingDateError={oneToOneMeetingDateError}
 								setOneToOneMeetingDateError={setOneToOneMeetingDateError}
 								oneToOneSettings={oneToOneSettings}
 							/>

@@ -60,7 +60,14 @@ import Forbidden from '../containers/Forbidden';
 import { InternalServerError } from '../components/InternalServerError';
 import { UnderMaintainence } from '../components/UnderMaintainence';
 import { toLower } from 'lodash';
-import { getParameterByName, GAevent, GApageView, isTrialVersion } from './utils';
+import {
+	getParameterByName,
+	GAevent,
+	GApageView,
+	isTrialVersion,
+	convertDateTimeToUserTimezone,
+	generateDefaultTimeOptions,
+} from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
@@ -78,6 +85,7 @@ import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
 import { setPipImprovementData, setFeedbackImprovementData } from '../action/performanceImprovementPlan';
 import { GoalsReview } from '../components/GoalsReview';
+
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -485,6 +493,13 @@ export default function AppRoutes(props) {
 						store.dispatch(updateRoute(HOME));
 					}, 3000);
 					history.push(HOME);
+				} else if (urlType.toLowerCase() === 'onetoone') {
+					const oneToOneDetailId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					if (oneToOneDetailId) {
+						setLocalStorageItem('oneToOneEmailHighlight', oneToOneDetailId);
+						store.dispatch(updateRoute(HOME));
+						history.push(HOME);
+					}				
 				} else if (urlType === 'perform') {
 					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;
@@ -502,7 +517,6 @@ export default function AppRoutes(props) {
 						store.dispatch(updateRoute(PERFORM));
 					}, 3000);
 					history.push(PERFORM);
-					
 				} else if (urlType === 'goal-review') {
 					setTimeout(() => {
 						store.dispatch(currentDashboardTabForSO(false));
@@ -671,40 +685,42 @@ export default function AppRoutes(props) {
 	const FreeTrialComponent = () => <FreeTrial {...props} />;
 
 	return (
-		<Switch>
-			<Route path='/secretlogin' exact component={SignInComponent} />
-			<Route path='/sso-login' exact component={SsoLogin} />
-			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
-			<Route path='/reset-password' exact component={ResetPasswordComponent} />
-			<Route path='/custom-login' exact component={CustomDomainComponent} />
-			<Route path='/unauthorized' exact component={UnauthorizedAccessComponent} />
-			<Route path={PRIVACY_POLICY} exact component={PrivacyPolicyComponent} />
-			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
-			<Route path={'/logout'} exact component={LogoutComponent} />
-			<Route path={'/500'} exact component={InternalServerErrorComponent} />
-			<Route path={'/under-maintenance'} exact component={UnderMaintainenceComponent} />
-			<Route path={'/free-trial'} exact component={FreeTrialComponent} />
+		<>
+			<Switch>
+				<Route path='/secretlogin' exact component={SignInComponent} />
+				<Route path='/sso-login' exact component={SsoLogin} />
+				<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
+				<Route path='/reset-password' exact component={ResetPasswordComponent} />
+				<Route path='/custom-login' exact component={CustomDomainComponent} />
+				<Route path='/unauthorized' exact component={UnauthorizedAccessComponent} />
+				<Route path={PRIVACY_POLICY} exact component={PrivacyPolicyComponent} />
+				<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
+				<Route path={'/logout'} exact component={LogoutComponent} />
+				<Route path={'/500'} exact component={InternalServerErrorComponent} />
+				<Route path={'/under-maintenance'} exact component={UnderMaintainenceComponent} />
+				<Route path={'/free-trial'} exact component={FreeTrialComponent} />
 
-			<RenderRoute>
-				<PrivateRoute path={ADMIN} exact component={Admin} />
-				<Route path='/' exact component={Home} />
-				<PrivateRoute path={DASHBOARD} exact component={Home} />
-				<PrivateRoute path='/forbidden' exact component={Forbidden} />
-				<PrivateRoute path={HOME} exact component={Dashboard} />
-				<PrivateRoute path={MY_GOAL} exact component={MyGoal} />
-				<PrivateRoute path={USER_VIEW} exact component={MyGoal} />
-				{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}
-				<PrivateRoute path={REPORTS} exact component={Reports} />
-				<PrivateRoute path={INSIGHT} exact component={Insight} />
-				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
-				<PrivateRoute path={ENGAGE} exact component={Engagement} />
-				<PrivateRoute path={PERFORM} exact component={UserPerformance} />
-				<PrivateRoute path={RECOGNIZE} exact component={Recognize} />
-				<PrivateRoute path={LETTER_GEN} exact component={LetterGen} />
-				<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
-				<PrivateRoute path={PERFORM_DEVELOPMENT} exact component={PerformanceDevelopment} />
-				<PrivateRoute path={GOAL_REVIEW} exact component={GoalsReview} />
-			</RenderRoute>
-		</Switch>
+				<RenderRoute>
+					<PrivateRoute path={ADMIN} exact component={Admin} />
+					<Route path='/' exact component={Home} />
+					<PrivateRoute path={DASHBOARD} exact component={Home} />
+					<PrivateRoute path='/forbidden' exact component={Forbidden} />
+					<PrivateRoute path={HOME} exact component={Dashboard} />
+					<PrivateRoute path={MY_GOAL} exact component={MyGoal} />
+					<PrivateRoute path={USER_VIEW} exact component={MyGoal} />
+					{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}
+					<PrivateRoute path={REPORTS} exact component={Reports} />
+					<PrivateRoute path={INSIGHT} exact component={Insight} />
+					<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
+					<PrivateRoute path={ENGAGE} exact component={Engagement} />
+					<PrivateRoute path={PERFORM} exact component={UserPerformance} />
+					<PrivateRoute path={RECOGNIZE} exact component={Recognize} />
+					<PrivateRoute path={LETTER_GEN} exact component={LetterGen} />
+					<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
+					<PrivateRoute path={PERFORM_DEVELOPMENT} exact component={PerformanceDevelopment} />
+					<PrivateRoute path={GOAL_REVIEW} exact component={GoalsReview} />
+				</RenderRoute>
+			</Switch>
+		</>
 	);
 }

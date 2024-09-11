@@ -406,7 +406,11 @@ export const RequestOneOnOneForm = (props: any) => {
 								}
 							/>
 						</Box>
-						<Box className={`drawer-input-field meeting-schedule-details helperText-bottom`}>
+						<Box
+							className={`drawer-input-field meeting-schedule-details ${
+								oneToOneMeetingDateError?.error ? 'helperText-bottom' : ''
+							}`}
+						>
 							<FormLabel component='legend'>
 								<CalendarIcon />
 								{t('dateAndTime')}
@@ -518,14 +522,13 @@ export const RequestOneOnOneForm = (props: any) => {
 										))}
 									</Select>
 								</Box>
-								{/* {(oneToOneMeetingDateError?.error && ( */}
-								<Typography className='error-field'>
-									<ErrorIcon />
-									Error
-									{oneToOneMeetingDateError?.helperText || ''}
-								</Typography>
-								{/* )) ||
-									''} */}
+								{(oneToOneMeetingDateError?.error && (
+									<Typography className='error-field'>
+										<ErrorIcon />
+										{oneToOneMeetingDateError?.helperText || ''}
+									</Typography>
+								)) ||
+									''}
 								<Box className='meeting-duration'>
 									<Typography variant='body2'>
 										{calculateDateDifference(
@@ -602,7 +605,7 @@ export const RequestOneOnOneForm = (props: any) => {
 								/>
 							</Box>
 						)}
-						<Box className='drawer-input-field helperText-bottom'>
+						<Box className='drawer-input-field helperText-bottom' id='box-requestOneOnOneAgenda'>
 							<FormLabel>
 								<DocumentIcon /> {t('agendaLabel')}
 								{oneToOneSettings?.isOneToOneAgendaRequired ? <i style={{ color: 'red' }}>*</i> : ''}
