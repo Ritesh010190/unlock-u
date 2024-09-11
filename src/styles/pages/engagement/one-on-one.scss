@@ -570,7 +570,7 @@
 		.meeting-date-and-time {
 			.form-control,
 			.meeting-time-dropdown {
-				border-color: $color-text-info;
+				border-color: $color-text-info !important;
 			}
 		}
 	}
