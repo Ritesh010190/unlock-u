@@ -25,7 +25,7 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 										<ListItem className='meeting-col1'>
 											<Typography variant='body2'>
 												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('1-on-1 With')}</span>
+													<span className='txt-wrap'>{t('oneOnOneWith')}</span>
 												</span>
 											</Typography>
 										</ListItem>
@@ -33,14 +33,14 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 										<ListItem className='meeting-col3'>
 											<Typography variant='body2'>
 												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('requestedOn')}</span>
+													<span className='txt-wrap'>{t('scheduledOnText')}</span>
 												</span>
 											</Typography>
 										</ListItem>
 										<ListItem className='meeting-col4'>
 											<Typography variant='body2'>
 												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('Last Modified')}</span>
+													<span className='txt-wrap'>{t('lastModifiedLabel')}</span>
 												</span>
 											</Typography>
 										</ListItem>
@@ -93,7 +93,7 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 											</ListItem>
 
 											<ListItem className='meeting-col3'>
-												<Box className='date-txt'>
+												{/* <Box className='date-txt'>
 													<Typography>
 														{oneOnOneEntity?.meetingStartDate && oneOnOneEntity?.meetingStartTime
 															? oneOnOneEntity?.meetingStartDate + ' ' + oneOnOneEntity?.meetingStartTime
@@ -104,7 +104,32 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 															? oneOnOneEntity?.meetingEndDate + ' ' + oneOnOneEntity?.meetingEndTime
 															: ''}
 													</Typography>
-												</Box>
+												</Box> */}
+												{oneOnOneEntity?.meetingStartDate === oneOnOneEntity?.meetingEndDate ? (
+													<>
+														<Box className='meeting-schedule-date meeting-schedule-single-date'>
+															<Typography className='schedule-date'>{oneOnOneEntity?.meetingStartDate}</Typography>
+															<Typography className='schedule-time'>
+																{oneOnOneEntity?.meetingStartTime + ' - ' + oneOnOneEntity?.meetingEndTime}
+															</Typography>
+														</Box>
+													</>
+												) : (
+													<>
+														<Box className='meeting-schedule-date'>
+															<Typography className='schedule-date'>
+																{oneOnOneEntity?.meetingStartDate + ' - '}{' '}
+															</Typography>
+															<Typography className='schedule-time'>{oneOnOneEntity?.meetingStartTime}</Typography>
+														</Box>
+														<Box className='meeting-schedule-date'>
+															<Typography className='schedule-date'>
+																{oneOnOneEntity?.meetingEndDate + ' - '}
+															</Typography>
+															<Typography className='schedule-time'>{oneOnOneEntity?.meetingEndTime}</Typography>
+														</Box>
+													</>
+												)}
 											</ListItem>
 											<ListItem className='meeting-col4'>
 												<Box className='date-txt'>

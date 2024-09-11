@@ -406,13 +406,13 @@ export const RequestOneOnOneForm = (props: any) => {
 								}
 							/>
 						</Box>
-						<Box className='drawer-input-field'>
+						<Box className={`drawer-input-field meeting-schedule-details helperText-bottom`}>
 							<FormLabel component='legend'>
 								<CalendarIcon />
 								{t('dateAndTime')}
 								<i style={{ color: 'red' }}>*</i>
 							</FormLabel>
-							<Box className='meeting-date-and-time helperText-bottom'>
+							<Box className='meeting-date-and-time '>
 								<Box className='meeting-date-from'>
 									<ReactDateRangePicker
 										type={'ContributorList'}
@@ -455,7 +455,7 @@ export const RequestOneOnOneForm = (props: any) => {
 												setUserFieldData('meetingStartTime', value);
 											}
 										}}
-										className='drawer-okr-links'
+										className='meeting-time-dropdown'
 										id='start-time'
 									>
 										{timeOptions.map((time) => (
@@ -508,9 +508,9 @@ export const RequestOneOnOneForm = (props: any) => {
 												setUserFieldData('meetingEndTime', value);
 											}
 										}}
-										className='drawer-okr-links'
+										className='meeting-time-dropdown'
 										id='end-time'
-										error={oneToOneMeetingDateError?.error || false}
+										//error={oneToOneMeetingDateError?.error || false}
 									>
 										{timeOptions.map((time) => (
 											<MenuItem value={time} id={'view-feedback-link'}>
@@ -519,13 +519,14 @@ export const RequestOneOnOneForm = (props: any) => {
 										))}
 									</Select>
 								</Box>
-								{(oneToOneMeetingDateError?.error && (
-									<Typography className='error-field'>
-										<ErrorIcon />
-										{oneToOneMeetingDateError?.helperText || ''}
-									</Typography>
-								)) ||
-									''}
+								{/* {(oneToOneMeetingDateError?.error && ( */}
+								<Typography className='error-field'>
+									<ErrorIcon />
+									Error
+									{oneToOneMeetingDateError?.helperText || ''}
+								</Typography>
+								{/* )) ||
+									''} */}
 								<Box className='meeting-duration'>
 									<Typography variant='body2'>
 										{calculateDateDifference(

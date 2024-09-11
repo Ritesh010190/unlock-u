@@ -521,49 +521,6 @@
 				}
 			}
 		}
-		&.meeting-schedule-details {
-			&.helperText-bottom {
-				.MuiFormLabel-root {
-					color: $color-text-info;
-					svg {
-						path {
-							fill: $color-text-info;
-						}
-					}
-				}
-				.error-field {
-					left: 110px;
-					top: -4px;
-					bottom: auto;
-					&::after,
-					&::before {
-						@include transform(rotate(0deg));
-						left: auto;
-						top: auto;
-					}
-					&::before {
-						right: 100%;
-						top: 11px;
-						border-top: 5px solid transparent;
-						border-bottom: 5px solid transparent;
-						border-right: 10px solid #ffeded;
-					}
-					&::after {
-						right: 100%;
-						top: 9.5px;
-						border-top: 6px solid transparent;
-						border-bottom: 6px solid transparent;
-						border-right: 12px solid #f3c3c3;
-					}
-				}
-				.meeting-date-and-time {
-					.form-control,
-					.meeting-time-dropdown {
-						border-color: $color-text-info;
-					}
-				}
-			}
-		}
 	}
 	.no-record-meeting {
 		text-align: center;
@@ -575,7 +532,49 @@
 		}
 	}
 }
-
+.meeting-schedule-details {
+	&.helperText-bottom {
+		.MuiFormLabel-root {
+			color: $color-text-info;
+			svg {
+				path {
+					fill: $color-text-info;
+				}
+			}
+		}
+		.error-field {
+			left: 110px;
+			top: -4px;
+			bottom: auto;
+			&::after,
+			&::before {
+				@include transform(rotate(0deg));
+				left: auto;
+				top: auto;
+			}
+			&::before {
+				right: 100%;
+				top: 11px;
+				border-top: 5px solid transparent;
+				border-bottom: 5px solid transparent;
+				border-right: 10px solid #ffeded;
+			}
+			&::after {
+				right: 100%;
+				top: 9.5px;
+				border-top: 6px solid transparent;
+				border-bottom: 6px solid transparent;
+				border-right: 12px solid #f3c3c3;
+			}
+		}
+		.meeting-date-and-time {
+			.form-control,
+			.meeting-time-dropdown {
+				border-color: $color-text-info;
+			}
+		}
+	}
+}
 /**request 1-on-1 panel css start here**/
 .drawer-request-panel {
 	.drawer-form-fields {
