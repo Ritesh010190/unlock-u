@@ -1506,7 +1506,11 @@ export const LaunchTemplate = (props: any) => {
 						}}
 					/>
 				</Box>
-				<Box className='launch-template-row first-row'>
+				<Box
+					className={`launch-template-row first-row meeting-schedule-details ${
+						oneToOneMeetingDateError?.error ? 'helperText-bottom' : ''
+					}`}
+				>
 					<FormLabel component='legend'>
 						<CalendarIcon />
 						{t('dateAndTime')}
@@ -1555,7 +1559,7 @@ export const LaunchTemplate = (props: any) => {
 										handleAgendaChange(value, 'meetingStartTime');
 									}
 								}}
-								className='drawer-okr-links'
+								className='meeting-time-dropdown'
 								id='start-time'
 							>
 								{timeOptions.map((time) => (
@@ -1608,9 +1612,9 @@ export const LaunchTemplate = (props: any) => {
 										handleAgendaChange(value, 'meetingEndTime');
 									}
 								}}
-								className='drawer-okr-links'
+								className='meeting-time-dropdown'
 								id='end-time'
-								error={oneToOneMeetingDateError?.error || false}
+								//error={oneToOneMeetingDateError?.error || false}
 							>
 								{timeOptions.map((time) => (
 									<MenuItem value={time} id={'view-feedback-link'}>

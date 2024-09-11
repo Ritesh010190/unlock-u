@@ -335,9 +335,13 @@
 					@include align-items(center);
 					.schedule-time {
 						color: $color-secondary1;
+						margin-left: 3px;
 					}
 					&.meeting-schedule-single-date {
 						@include flex-direction(column);
+						.schedule-time {
+							margin-left: 0;
+						}
 					}
 				}
 			}
@@ -514,6 +518,49 @@
 				.MuiTypography-body2 {
 					font-weight: $font-weight-bold;
 					color: $color-secondary1;
+				}
+			}
+		}
+		&.meeting-schedule-details {
+			&.helperText-bottom {
+				.MuiFormLabel-root {
+					color: $color-text-info;
+					svg {
+						path {
+							fill: $color-text-info;
+						}
+					}
+				}
+				.error-field {
+					left: 110px;
+					top: -4px;
+					bottom: auto;
+					&::after,
+					&::before {
+						@include transform(rotate(0deg));
+						left: auto;
+						top: auto;
+					}
+					&::before {
+						right: 100%;
+						top: 11px;
+						border-top: 5px solid transparent;
+						border-bottom: 5px solid transparent;
+						border-right: 10px solid #ffeded;
+					}
+					&::after {
+						right: 100%;
+						top: 9.5px;
+						border-top: 6px solid transparent;
+						border-bottom: 6px solid transparent;
+						border-right: 12px solid #f3c3c3;
+					}
+				}
+				.meeting-date-and-time {
+					.form-control,
+					.meeting-time-dropdown {
+						border-color: $color-text-info;
+					}
 				}
 			}
 		}
@@ -1355,6 +1402,26 @@
 					.MuiTypography-body1 {
 						margin-bottom: 8px;
 						font-weight: $font-weight-bold;
+						&.meeting-to-txt {
+							margin: 0 5px;
+						}
+					}
+					.meeting-schedule-calender {
+						@include flex;
+						.meeting-schedule-date {
+							@include flex;
+							@include align-items(center);
+							.schedule-time {
+								color: $color-secondary1;
+							}
+						}
+						&.meeting-schedule-calender-single {
+							.meeting-schedule-date {
+								.schedule-date {
+									margin-right: 5px;
+								}
+							}
+						}
 					}
 				}
 			}
