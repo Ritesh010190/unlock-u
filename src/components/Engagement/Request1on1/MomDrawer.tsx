@@ -1007,10 +1007,49 @@ export const MomDrawer = (props: any) => {
 													</Tooltip>
 													<Box className='mom-meeting-title'>
 														<Typography>{item?.oneToOneTitle}</Typography>
-														<Typography variant='h6'>
+														{item?.meetingStartDate === item?.meetingEndDate ? (
+															<Box className='meeting-schedule-calender meeting-schedule-calender-single'>
+																<Box className='meeting-schedule-date'>
+																	<Typography className='schedule-date font-weight-normal'>
+																		{item?.meetingStartDate}
+																	</Typography>
+																	<Typography className='schedule-time font-weight-normal'>
+																		{item?.meetingStartTime + ' - '}
+																	</Typography>
+																	<Typography className='schedule-time font-weight-normal'>
+																		{item?.meetingEndTime}
+																	</Typography>
+																</Box>
+															</Box>
+														) : (
+															<Box className='meeting-schedule-calender'>
+																<Box className='meeting-schedule-date'>
+																	<Typography className='schedule-date font-weight-normal'>
+																		{item?.meetingStartDate + ' - '}
+																	</Typography>
+																	<Typography className='schedule-time font-weight-normal'>
+																		{item?.meetingStartTime}
+																	</Typography>
+																	<Typography className='schedule-time font-weight-normal'>
+																		{item?.meetingEndTime}
+																	</Typography>
+																</Box>
+																<Typography className='meeting-to-txt font-weight-normal'>to</Typography>
+																<Box className='meeting-schedule-date'>
+																	<Typography className='schedule-date font-weight-normal'>
+																		{item?.meetingEndDate + ' - '}
+																	</Typography>
+																	<Typography className='schedule-time font-weight-normal'>
+																		{item?.meetingEndTime}
+																	</Typography>
+																</Box>
+															</Box>
+														)}
+
+														{/* <Typography variant='h6'>
 															{item?.meetingStartDate + ' ' + item?.meetingStartTime}
 														</Typography>
-														<Typography variant='h6'>{item?.meetingEndDate + ' ' + item?.meetingEndTime}</Typography>
+														<Typography variant='h6'>{item?.meetingEndDate + ' ' + item?.meetingEndTime}</Typography> */}
 													</Box>
 												</Box>
 											</Box>

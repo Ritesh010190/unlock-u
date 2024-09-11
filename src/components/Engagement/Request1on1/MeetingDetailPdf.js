@@ -64,8 +64,8 @@ export function MeetingDetailPdf(props) {
 							</View>
 
 							<View style={styles.meeting_date}>
-								<Text style={styles.meeting_title_content}>{t('Meeting Date:')}</Text>
-								<View style={styles.meeting_title_wrap}>
+								<Text style={styles.meeting_title_text}>{t('meetingDate')}</Text>
+								<View style={[styles.meeting_title_wrap, styles.meeting_schedule]}>
 									<Text style={styles.meeting_title_content}>
 										{data?.meetingStartDate + ' ' + data?.meetingStartTime}
 									</Text>
