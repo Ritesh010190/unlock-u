@@ -2286,5 +2286,7 @@
 	"threeSixetyExperience": "360&#176; Experience",
 	"goalSettingConversationInfo":"The goal setting phase has ended. Modifications or deletions of previous conversations are no longer permitted.",
 	"scheduledOnText":"Scheduled on",
-	"dateAndTime":"Date & Time"
+	"dateAndTime":"Date & Time",
+	"minutesOfMeeting":"Minutes of Meetings",
+	"meetingDate":"Meeting Date"
 }
