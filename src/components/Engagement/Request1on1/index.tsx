@@ -498,6 +498,7 @@ export const Request1on1 = (props: any) => {
 					helperText: 'Please select a user',
 					type: 'requestedTo',
 				});
+				moveScrollToBox('box-oneToOneUser');
 				return false;
 			}
 		}
@@ -508,6 +509,7 @@ export const Request1on1 = (props: any) => {
 				helperText: 'Please enter title',
 				type: 'oneToOneTitle',
 			});
+			moveScrollToBox('box-oneToOneTitle');
 			return false;
 		}
 		const startDateTime = combineDateTime(requestPayload?.meetingStartDate, requestPayload?.meetingStartTime);
@@ -518,6 +520,7 @@ export const Request1on1 = (props: any) => {
 				helperText: 'Please enter valid meeting date or time',
 				type: 'meetingEndTime',
 			});
+			moveScrollToBox('box-oneToOneMeetingDate');
 			return false;
 		}
 		if (requestPayload?.meetingLink && !urlPatternValidation(requestPayload?.meetingLink)) {
@@ -526,6 +529,7 @@ export const Request1on1 = (props: any) => {
 				helperText: 'Please enter valid meeting link',
 				type: 'oneToOneMeetingLink',
 			});
+			moveScrollToBox('box-oneToOneMeetingLink');
 			return false;
 		}
 		let remarkText = requestPayload.onetoOneRemark.trim();
