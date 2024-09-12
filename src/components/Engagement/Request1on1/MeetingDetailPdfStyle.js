@@ -445,4 +445,7 @@ export const styles = StyleSheet.create({
 		flexDirection: 'row',
 		alignItems: 'center',
 	},
+	meeting_time_text: {
+		color: '#416390',
+	},
 });
