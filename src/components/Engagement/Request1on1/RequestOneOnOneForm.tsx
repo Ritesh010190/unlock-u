@@ -386,6 +386,7 @@ export const RequestOneOnOneForm = (props: any) => {
 									<>
 										<TitleIcon />
 										{t('titleLabel')}
+										<i style={{ color: 'red' }}>*</i>
 									</>
 								}
 								placeholder={t('addTitle')}
