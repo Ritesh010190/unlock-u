@@ -475,7 +475,7 @@ body {
 		@include border-radius(6px);
 		padding: 9px 18px;
 		color: $color-primary1;
-		min-width: 205px;
+		min-width: 145px;
 		@include justify-content(flex-start);
 		.MuiButton-label {
 			span {
