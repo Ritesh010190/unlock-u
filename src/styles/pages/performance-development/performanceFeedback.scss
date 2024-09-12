@@ -68,6 +68,12 @@
 									padding-bottom: 0;
 									@include flex;
 									@include justify-content(space-between);
+									.helperText-bottom {
+										.error-field {
+											z-index: 1;
+											bottom: auto;
+										}
+									}
 								}
 							}
 							.drawer-form-fields-group {

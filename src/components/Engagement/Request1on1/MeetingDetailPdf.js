@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
-import OKR_LOGO from '../../../images/unlock-talent.png';
+import OKR_LOGO from '../../../images/unlock-u-new-logo.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
 
 import {
@@ -15,6 +15,7 @@ import {
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
 import { Enums } from '../../../config/enums';
+import { Typography } from '@material-ui/core';
 
 const getSource = (imagePath, type) =>
 	type === 1
@@ -64,12 +65,15 @@ export function MeetingDetailPdf(props) {
 							</View>
 
 							<View style={styles.meeting_date}>
-								<Text style={styles.meeting_title_text}>{t('meetingDate')}</Text>
+								<Text style={styles.meeting_title_text}>{t('dateAndTime')}</Text>
 								<View style={[styles.meeting_title_wrap, styles.meeting_schedule]}>
-									<Text style={styles.meeting_title_content}>
-										{data?.meetingStartDate + ' ' + data?.meetingStartTime}
-									</Text>
-									<Text style={styles.meeting_title_content}>{data?.meetingEndDate + ' ' + data?.meetingEndTime}</Text>
+									<Text style={styles.meeting_title_content}>{data?.meetingStartDate}</Text>
+									<Text style={styles.meeting_title_content}>-</Text>
+									<Text style={[styles.meeting_title_content, styles.meeting_time_text]}>{data?.meetingStartTime}</Text>
+									<Text style={styles.meeting_title_content}>to</Text>
+									<Text style={styles.meeting_title_content}>{data?.meetingEndDate}</Text>
+									<Text style={styles.meeting_title_content}>-</Text>
+									<Text style={[styles.meeting_title_content, styles.meeting_time_text]}>{data?.meetingEndTime}</Text>
 								</View>
 							</View>
 
