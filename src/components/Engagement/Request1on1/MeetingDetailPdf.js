@@ -14,8 +14,6 @@ import {
 
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
-import { Enums } from '../../../config/enums';
-import { Typography } from '@material-ui/core';
 
 const getSource = (imagePath, type) =>
 	type === 1
