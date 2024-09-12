@@ -508,6 +508,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																}}
 																placeholderText={t('selectedDate')}
 																isDatePickerDisable={isDatesDisabled.start}
+																calendarTitle={t('singleDateStartDateTitle')}
 															/>
 														</Box>
 														{Boolean(validationCheck?.timeframeStartDate) && (
