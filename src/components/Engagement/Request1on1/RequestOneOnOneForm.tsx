@@ -80,7 +80,7 @@ export const RequestOneOnOneForm = (props: any) => {
 				? new Date()
 				: new Date(editableDetails.meetingStartDate)
 			: new Date();
-	minDateValue.setMonth(minDateValue.getMonth());
+	minDateValue.setMonth(minDateValue.getMonth() - 12);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 
@@ -283,100 +283,102 @@ export const RequestOneOnOneForm = (props: any) => {
 			</Tabs>
 			<Box className='drawer-tabs-panel drawer-request-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					{!isEdit && !isDirect ? (
-						<>
-							<Box
-								// className={`field-col2 ${
-								// 	oneToOneUserError && oneToOneUserError.error ? 'select-error helperText-bottom ' : ''
-								// }`}
-								className={`drawer-input-field`}
-							>
+					<Box id='box-oneToOneUser'>
+						{!isEdit && !isDirect ? (
+							<>
 								<Box
-									className={`helperText-bottom one-on-one-field ${
-										oneToOneUserError && oneToOneUserError?.error ? 'select-error' : ''
-									} `}
+									// className={`field-col2 ${
+									// 	oneToOneUserError && oneToOneUserError.error ? 'select-error helperText-bottom ' : ''
+									// }`}
+									className={`drawer-input-field`}
 								>
-									<FormLabel>
-										<RequestFeedbackAgain /> {t('oneOnOneWith')} <i style={{ color: 'red' }}>*</i>
-									</FormLabel>
-									<MultiSelect
-										key={'selectedUser'}
-										id='team-id-dropdown'
-										selectedOptions={getUserFieldData('selectedUser') || 0}
-										optionsList={reportingToOptions}
-										onSelectOption={(value: any) => {
-											setUserFieldData('selectedUser', value);
-											setReportingToOptions([]);
-											setEmptyRecords({ ...emptyRecords, reportingTo: false });
-										}}
-										isMulti={true}
-										customFilter={() => {}}
-										placeHolder={'Search'}
-										noOptionsMessage={<NoSearchRecord />}
-										showNoOptions={emptyRecords.reportingTo === true}
-										fetchAsyncData={true}
-										isSingleSelection={true}
-										performSearch={searchReportingTo}
-										closeMenuOnSelect={true}
-										labelTemplate={'avatarLabel'}
-										selectClassName={'select-search-dropdown select-search-icon'}
-										selectClassNamePrefix={'react-select'}
-										error={(oneToOneUserError && oneToOneUserError.error) || ''}
-										helperText={
-											oneToOneUserError?.helperText && (
-												<>
-													<ErrorIcon />
-													{oneToOneUserError?.helperText || ''}
-												</>
-											)
-										}
-									/>
+									<Box
+										className={`helperText-bottom one-on-one-field ${
+											oneToOneUserError && oneToOneUserError?.error ? 'select-error' : ''
+										} `}
+									>
+										<FormLabel>
+											<RequestFeedbackAgain /> {t('oneOnOneWith')} <i style={{ color: 'red' }}>*</i>
+										</FormLabel>
+										<MultiSelect
+											key={'selectedUser'}
+											id='team-id-dropdown'
+											selectedOptions={getUserFieldData('selectedUser') || 0}
+											optionsList={reportingToOptions}
+											onSelectOption={(value: any) => {
+												setUserFieldData('selectedUser', value);
+												setReportingToOptions([]);
+												setEmptyRecords({ ...emptyRecords, reportingTo: false });
+											}}
+											isMulti={true}
+											customFilter={() => {}}
+											placeHolder={'Search'}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={emptyRecords.reportingTo === true}
+											fetchAsyncData={true}
+											isSingleSelection={true}
+											performSearch={searchReportingTo}
+											closeMenuOnSelect={true}
+											labelTemplate={'avatarLabel'}
+											selectClassName={'select-search-dropdown select-search-icon'}
+											selectClassNamePrefix={'react-select'}
+											error={(oneToOneUserError && oneToOneUserError.error) || ''}
+											helperText={
+												oneToOneUserError?.helperText && (
+													<>
+														<ErrorIcon />
+														{oneToOneUserError?.helperText || ''}
+													</>
+												)
+											}
+										/>
+									</Box>
+								</Box>
+							</>
+						) : isEdit && editableDetails ? (
+							<Box className='drawer-input-field user-info '>
+								<Box className='user-img'>
+									{Boolean(editableDetails?.imagePath) ? (
+										<Avatar
+											alt={`${editableDetails?.firstName} ${editableDetails?.lastName}`}
+											src={editableDetails?.imagePath}
+										/>
+									) : (
+										<Avatar>{getUserName(editableDetails)}</Avatar>
+									)}
+								</Box>
+								<Box className='user-details'>
+									<Typography variant='h4'>
+										{editableDetails?.firstName || ''} {editableDetails?.lastName || ''}
+									</Typography>
+									<Typography variant='subtitle2'>{editableDetails?.emailId || ''}</Typography>
 								</Box>
 							</Box>
-						</>
-					) : isEdit && editableDetails ? (
-						<Box className='drawer-input-field user-info '>
-							<Box className='user-img'>
-								{Boolean(editableDetails?.imagePath) ? (
-									<Avatar
-										alt={`${editableDetails?.firstName} ${editableDetails?.lastName}`}
-										src={editableDetails?.imagePath}
-									/>
-								) : (
-									<Avatar>{getUserName(editableDetails)}</Avatar>
-								)}
+						) : isDirect && directEmpDetails ? (
+							<Box className='drawer-input-field user-info '>
+								<Box className='user-img'>
+									{Boolean(directEmpDetails?.imagePath) ? (
+										<Avatar
+											alt={`${directEmpDetails?.firstName} ${directEmpDetails?.lastName}`}
+											src={directEmpDetails?.imagePath}
+										/>
+									) : (
+										<Avatar>{getUserName(directEmpDetails)}</Avatar>
+									)}
+								</Box>
+								<Box className='user-details'>
+									<Typography variant='h4'>
+										{directEmpDetails?.firstName || ''} {directEmpDetails?.lastName || ''}
+									</Typography>
+									<Typography variant='subtitle2'>{directEmpDetails?.emailId || ''}</Typography>
+								</Box>
 							</Box>
-							<Box className='user-details'>
-								<Typography variant='h4'>
-									{editableDetails?.firstName || ''} {editableDetails?.lastName || ''}
-								</Typography>
-								<Typography variant='subtitle2'>{editableDetails?.emailId || ''}</Typography>
-							</Box>
-						</Box>
-					) : isDirect && directEmpDetails ? (
-						<Box className='drawer-input-field user-info '>
-							<Box className='user-img'>
-								{Boolean(directEmpDetails?.imagePath) ? (
-									<Avatar
-										alt={`${directEmpDetails?.firstName} ${directEmpDetails?.lastName}`}
-										src={directEmpDetails?.imagePath}
-									/>
-								) : (
-									<Avatar>{getUserName(directEmpDetails)}</Avatar>
-								)}
-							</Box>
-							<Box className='user-details'>
-								<Typography variant='h4'>
-									{directEmpDetails?.firstName || ''} {directEmpDetails?.lastName || ''}
-								</Typography>
-								<Typography variant='subtitle2'>{directEmpDetails?.emailId || ''}</Typography>
-							</Box>
-						</Box>
-					) : (
-						<></>
-					)}
+						) : (
+							<></>
+						)}
+					</Box>
 					<Box className='drawer-blue-bg-full'>
-						<Box className='drawer-input-field'>
+						<Box className='drawer-input-field' id='box-oneToOneTitle'>
 							<TextField
 								fullWidth
 								className='helperText-bottom'
@@ -410,6 +412,7 @@ export const RequestOneOnOneForm = (props: any) => {
 							className={`drawer-input-field meeting-schedule-details ${
 								oneToOneMeetingDateError?.error ? 'helperText-bottom' : ''
 							}`}
+							id='box-oneToOneMeetingDate'
 						>
 							<FormLabel component='legend'>
 								<CalendarIcon />
@@ -574,7 +577,7 @@ export const RequestOneOnOneForm = (props: any) => {
 							</RadioGroup>
 						</Box>
 						{natureOfMeetingSelected && natureOfMeetingSelected.length > 0 && natureOfMeetingSelected[0].id === 1 && (
-							<Box className='drawer-input-field'>
+							<Box className='drawer-input-field' id='box-oneToOneMeetingLink'>
 								<TextField
 									fullWidth
 									className='helperText-bottom'

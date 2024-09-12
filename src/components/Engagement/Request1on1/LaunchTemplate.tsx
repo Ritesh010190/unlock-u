@@ -143,7 +143,7 @@ export const LaunchTemplate = (props: any) => {
 		new Date(openLaunchForm?.details?.meetingStartDate) > new Date()
 			? new Date()
 			: new Date(openLaunchForm?.details?.meetingStartDate);
-	minDateValueMeetingDate.setMonth(minDateValueMeetingDate.getMonth());
+	minDateValueMeetingDate.setMonth(minDateValueMeetingDate.getMonth() - 12);
 	const maxDateValueMeetingDate = new Date();
 	maxDateValueMeetingDate.setMonth(maxDateValueMeetingDate.getMonth() + 12);
 
@@ -345,6 +345,7 @@ export const LaunchTemplate = (props: any) => {
 				helperText: 'Please enter valid meeting date or time',
 				type: 'meetingEndTime',
 			});
+			window.scrollTo(0, 0);
 			isValid = false;
 		}
 		if (isValid) {
