@@ -452,7 +452,9 @@
 				@include align-items(center);
 				li {
 					&.assigned-user-col4 {
-						@include justify-content(flex-end);
+						.MuiTypography-body1 {
+							min-width: 82px;
+						}
 					}
 				}
 			}
