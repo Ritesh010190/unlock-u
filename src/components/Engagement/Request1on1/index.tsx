@@ -1030,6 +1030,8 @@ export const Request1on1 = (props: any) => {
 		const taskCreateRequests: any = [];
 		const noteCreateRequests: any = [];
 		let myTasks: any[] = [];
+		let isTaskChanged = false;
+
 		if (select1on1Tab === Enums.ONE) {
 			myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		} else if (select1on1Tab === Enums.TWO) {
@@ -1049,7 +1051,11 @@ export const Request1on1 = (props: any) => {
 					moveScrollToBox('my_task_list');
 					return;
 				}*/
+
 			myTasks?.forEach((task: any) => {
+				if (task.isTaskChanged || task?.isTaskAddedNew) {
+					isTaskChanged = true;
+				}
 				let formTaskLink: any[] = [];
 				task?.link?.forEach((linkArray: any) => {
 					formTaskLink.push(linkArray.link);
@@ -1123,6 +1129,7 @@ export const Request1on1 = (props: any) => {
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
 			oneToOneTitle: requestPayload?.title || staticTitleText,
 			isNoteAdded: isNoteAdded,
+			isTaskChanged: isTaskChanged,
 			meetingLink: requestPayload?.natureOfMeeting === Enums.ONE ? requestPayload?.meetingLink || '' : '',
 			natureOfMeeting: requestPayload?.natureOfMeeting,
 			taskCreateRequests,
@@ -1205,6 +1212,7 @@ export const Request1on1 = (props: any) => {
 											...requestPayload,
 											dueDate: requestPayload?.dueDate ? new Date(requestPayload?.dueDate) : null,
 											momentDueDate: requestPayload?.dueDate ? moment(new Date(requestPayload?.dueDate)) : null,
+											isEdited: true,
 										};
 									}
 									return { ...data, isEditMode: false, disabled: false };
