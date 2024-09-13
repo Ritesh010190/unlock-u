@@ -946,6 +946,7 @@ export const LaunchTemplate = (props: any) => {
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
+				taskVal.isTaskChanged = true;
 			});
 
 			updateTaskList(tasksCopy, select1on1Tab);
@@ -967,6 +968,7 @@ export const LaunchTemplate = (props: any) => {
 			if (!task.isEditMode) {
 				task.disabled = true;
 			}
+			task.isTaskChanged = true;
 		});
 
 		updateTaskList(tasksCopy, select1on1Tab);
@@ -1086,6 +1088,8 @@ export const LaunchTemplate = (props: any) => {
 				task.disabled = false;
 			});
 
+			tasksCopy[index].isTaskChanged = true;
+
 			updateTaskList(tasksCopy, select1on1Tab);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
@@ -1100,6 +1104,7 @@ export const LaunchTemplate = (props: any) => {
 			const requestPayload = {
 				...task,
 				link: formTaskLink,
+				isTaskChanged: true,
 			};
 			let index = allTaskList.findIndex((item: any) => item.taskId === task.taskId);
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
@@ -1137,6 +1142,7 @@ export const LaunchTemplate = (props: any) => {
 				const requestPayload = {
 					...task,
 					isCheckedInLinked: isSelected,
+					isTaskChanged: true,
 				};
 				callUpdateTaskDetailsAPI(requestPayload, 'isCheckedInLinked');
 				setDueDateError(null);
@@ -1152,6 +1158,7 @@ export const LaunchTemplate = (props: any) => {
 			const requestPayload = {
 				...task,
 				isCheckedInLinked: isSelected,
+				isTaskChanged: true,
 			};
 			callUpdateTaskDetailsAPI(requestPayload, 'isCheckedInLinked');
 			setDueDateError(null);
@@ -1165,6 +1172,7 @@ export const LaunchTemplate = (props: any) => {
 				...task,
 				priority: getPriorityName(t, taskType || Enums.ONE),
 				priorityId: taskType || Enums.ONE,
+				isTaskChanged: true,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
 			if (type === Enums.ONE) {
@@ -1184,6 +1192,7 @@ export const LaunchTemplate = (props: any) => {
 				dueDateText: value ? getGlobalTaskListDueDate(new Date(value)) : '',
 				overDueText: '',
 				isOverDue: false,
+				isTaskChanged: true,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 			if (type === Enums.ONE) {
@@ -1232,6 +1241,7 @@ export const LaunchTemplate = (props: any) => {
 				goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
 				goalId: selectedKR?.goalKeyId || Enums.ZERO,
 				goalLinkDetails: selectedKR,
+				isTaskChanged: true,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
 			if (type === Enums.ONE) {
@@ -1247,6 +1257,7 @@ export const LaunchTemplate = (props: any) => {
 			goalTypeId: Enums.ZERO,
 			goalId: Enums.ZERO,
 			goalLinkDetails: null,
+			isTaskChanged: true,
 		};
 		// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
 		if (type === Enums.ONE) {
@@ -1257,7 +1268,7 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const onSelectedUserOnEdit = (selectedUser: any, task: any, type: number) => {
 		if (selectedUser && selectedUser?.employeeId) {
-			const requestPayload = { ...task, assignedTo: selectedUser };
+			const requestPayload = { ...task, assignedTo: selectedUser, isTaskChanged: true };
 			// updatedSelectedTaskItem(requestPayload, 'assignedTo');
 			if (type === Enums.ONE) {
 				callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
@@ -1269,7 +1280,11 @@ export const LaunchTemplate = (props: any) => {
 	// const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
 	// 	const requestPayload = { ...task, assignedTo: null };
 	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false, type: number) => {
-		const requestPayload = { ...task, assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null };
+		const requestPayload = {
+			...task,
+			assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null,
+			isTaskChanged: true,
+		};
 		// updatedSelectedTaskItem(requestPayload, 'assignedTo');
 		if (type === Enums.ONE) {
 			callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
@@ -1280,7 +1295,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleCompleteTaskOnEdit = async (e: any, task: any, type: number) => {
 		try {
 			const { checked } = e.target;
-			const updatedTaskDetails = { ...task, isCompleted: checked };
+			const updatedTaskDetails = { ...task, isCompleted: checked, isTaskChanged: true };
 			// updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
 
 			if (task?.taskId && task?.isTaskAddedNew) {
@@ -1313,6 +1328,7 @@ export const LaunchTemplate = (props: any) => {
 		}
 	};
 	const handleDeleteTaskOnEdit = (e: any, task: any) => {
+		task.isTaskChanged = true;
 		if (task?.taskId && task?.isTaskAddedNew) {
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			const myTasksData = tasksCopy?.filter((it: any) => it?.taskId !== task?.taskId);
