@@ -481,8 +481,11 @@ export default function Notification(props) {
 		const { url } = item || {};
 		const urlValues = url && url.includes('/') ? url.split('/') : [];
 		const pipId = urlValues[1] ? parseInt(urlValues[1]) : 0;
-		let selectedTab = 1;
+		let selectedTab = 2; // check here
 		if (urlValues[0] === 'perform-feedback') {
+			selectedTab = 1;
+		}
+		if (urlValues[0] === 'perform-threesixty') {
 			selectedTab = 0;
 		}
 		handleReadNotification(item);
@@ -1090,12 +1093,15 @@ export default function Notification(props) {
 							entity.meetingStartDate || '',
 							entity.meetingStartTime || ''
 						);
-						let localEndDateTime = convertDateTimeToUserTimezone(entity.meetingEndDate || '', entity.meetingEndTime || '');
+						let localEndDateTime = convertDateTimeToUserTimezone(
+							entity.meetingEndDate || '',
+							entity.meetingEndTime || ''
+						);
 						entity.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
 						entity.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
 						entity.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
 						entity.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
-			
+
 						setOpenOneOnOneDrawer(true);
 						setOneOnOneEntity(entity);
 						setOpenNotification(false);
