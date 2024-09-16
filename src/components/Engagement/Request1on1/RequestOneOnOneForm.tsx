@@ -434,6 +434,11 @@ export const RequestOneOnOneForm = (props: any) => {
 												setIsFormEdited(true);
 												setMeetingStartDateRange(range);
 												setUserFieldData('meetingStartDate', range);
+												setOneToOneMeetingDateError({
+													error: '',
+													helperText: '',
+													type: '',
+												});
 											}
 										}}
 										isDateRangeTextFieldVisible={true}
@@ -461,6 +466,11 @@ export const RequestOneOnOneForm = (props: any) => {
 												setIsFormEdited(true);
 												setMeetingStartTime(value);
 												setUserFieldData('meetingStartTime', value);
+												setOneToOneMeetingDateError({
+													error: '',
+													helperText: '',
+													type: '',
+												});
 											}
 										}}
 										className='meeting-time-dropdown'
@@ -487,6 +497,11 @@ export const RequestOneOnOneForm = (props: any) => {
 												setIsFormEdited(true);
 												setMeetingEndDateRange(range);
 												setUserFieldData('meetingEndDate', range);
+												setOneToOneMeetingDateError({
+													error: '',
+													helperText: '',
+													type: '',
+												});
 											}
 										}}
 										isDateRangeTextFieldVisible={true}
@@ -514,6 +529,11 @@ export const RequestOneOnOneForm = (props: any) => {
 												setIsFormEdited(true);
 												setMeetingEndTime(value);
 												setUserFieldData('meetingEndTime', value);
+												setOneToOneMeetingDateError({
+													error: '',
+													helperText: '',
+													type: '',
+												});
 											}
 										}}
 										className='meeting-time-dropdown'

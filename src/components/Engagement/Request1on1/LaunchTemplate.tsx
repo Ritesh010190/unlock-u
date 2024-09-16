@@ -1547,6 +1547,11 @@ export const LaunchTemplate = (props: any) => {
 										setIsLaunchFormEdited(true);
 										setMeetingStartDateRange(range);
 										handleAgendaChange(range, 'meetingStartDate');
+										setOneToOneMeetingDateError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
 									}
 								}}
 								isDateRangeTextFieldVisible={true}
@@ -1574,6 +1579,11 @@ export const LaunchTemplate = (props: any) => {
 										setIsLaunchFormEdited(true);
 										setMeetingStartTime(value);
 										handleAgendaChange(value, 'meetingStartTime');
+										setOneToOneMeetingDateError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
 									}
 								}}
 								className='meeting-time-dropdown'
@@ -1600,6 +1610,11 @@ export const LaunchTemplate = (props: any) => {
 										setIsLaunchFormEdited(true);
 										setMeetingEndDateRange(range);
 										handleAgendaChange(range, 'meetingEndDate');
+										setOneToOneMeetingDateError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
 									}
 								}}
 								isDateRangeTextFieldVisible={true}
@@ -1627,6 +1642,11 @@ export const LaunchTemplate = (props: any) => {
 										setIsLaunchFormEdited(true);
 										setMeetingEndTime(value);
 										handleAgendaChange(value, 'meetingEndTime');
+										setOneToOneMeetingDateError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
 									}
 								}}
 								className='meeting-time-dropdown'
