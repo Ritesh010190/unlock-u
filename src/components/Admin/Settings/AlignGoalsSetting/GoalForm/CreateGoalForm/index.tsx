@@ -157,7 +157,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth' });
 				//if (scrollId === 'top-section') {
-					window.scroll({ top: topPos, behavior: 'smooth' });
+				window.scroll({ top: topPos, behavior: 'smooth' });
 				//}
 			}
 		}
@@ -728,7 +728,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 									</Link>
 								</Typography>
 							</Box>
-							<Typography variant='h2'>{t('goalFormCreation')}</Typography>
+							<Typography variant='h2'>{t('goalFormLabel')}</Typography>
 						</Box>
 						{(goalFormData.formMappedWithGoalCycleStatusSubmitted ||
 							goalFormData.formMappedWithGoalCycleStatusOngoing ||
