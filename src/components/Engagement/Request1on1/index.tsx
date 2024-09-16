@@ -596,6 +596,18 @@ export const Request1on1 = (props: any) => {
 	const handleAPIResponse = async (response: any, requestType: string, type: string) => {
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
+				const { entity } = response?.data || {};
+
+				let localStartDateTime = convertDateTimeToUserTimezone(
+					entity.meetingStartDate || '',
+					entity.meetingStartTime || ''
+				);
+				let localEndDateTime = convertDateTimeToUserTimezone(entity.meetingEndDate || '', entity.meetingEndTime || '');
+				entity.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
+				entity.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
+				entity.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
+				entity.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
+
 				// const { messageList } = response.data;
 				// const keys = Object.keys(messageList);
 				// const messages = keys.map((item) => messageList[item]);
@@ -606,7 +618,7 @@ export const Request1on1 = (props: any) => {
 				// setFormData(staticData);
 				if (type === 'launch') {
 					setOpenLaunchForm({ open: false, type: '', details: null });
-					handleDirectLaunchClick(type, response?.data?.entity, requestType);
+					handleDirectLaunchClick(type, entity, requestType);
 				} else {
 					//=================================================================
 					if (requestType === 'Add' || requestType === 'Direct') {
@@ -615,7 +627,6 @@ export const Request1on1 = (props: any) => {
 						setFormData(staticData);
 						setOpenLaunchForm({ open: false, type: '', details: null });
 					} else {
-						const { entity } = response?.data || {};
 						const details = await getNotesAndTaskDetails(entity);
 						setOpenLaunchForm({
 							open: true,
@@ -696,11 +707,22 @@ export const Request1on1 = (props: any) => {
 			const reqParams = `requestId=${requestPayload?.oneToOneDetailId}`;
 			const resp: any = await dispatch(launchOneOnOneData(reqParams));
 			if (resp && resp?.data) {
+				const { entity } = resp?.data || {};
+				let localStartDateTime = convertDateTimeToUserTimezone(
+					entity.meetingStartDate || '',
+					entity.meetingStartTime || ''
+				);
+				let localEndDateTime = convertDateTimeToUserTimezone(entity.meetingEndDate || '', entity.meetingEndTime || '');
+				entity.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
+				entity.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
+				entity.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
+				entity.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
+
 				setLoader(false);
 				if (requestType === 'Direct' || type === 'launch') {
-					resp?.data?.entity && directLaunchRequestOneOnOne(resp?.data?.entity);
+					entity && directLaunchRequestOneOnOne(entity);
 				} else {
-					resp?.data?.entity && handleClickRequestOneOnOneLaunch({}, resp?.data?.entity);
+					entity && handleClickRequestOneOnOneLaunch({}, entity);
 				}
 			} else {
 				setLoader(false);
