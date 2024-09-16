@@ -70,7 +70,7 @@ export const ShortAnswerRating = (props: any) => {
 		const prompt = encodeBase64(`${promptData}~${seckey}`);
 		const empUserId = encodeBase64(`${userId}~${seckey}`);
 
-		setIframeUrl(`https://aiauthor-dev.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}&empUI=${empUserId}`);
+		setIframeUrl(`https://aiauthor-dev.unlocku.com/chatbotqa?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}&empUI=${empUserId}`);
 	};
 
 	useEffect(() => {
