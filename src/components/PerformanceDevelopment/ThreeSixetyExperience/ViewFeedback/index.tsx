@@ -221,25 +221,6 @@ export const ViewFeedback = (props: any) => {
 									buttonType={!feedbackDetails?.isExtensionsAllowed ? 'disableButtonTooltip' : ''}
 								/>
 							)}
-						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId && isUserHavePIPPermission() ? (
-							<>
-								{/* Changed this for Unsave popup */}
-								<Typography variant='body2' onClick={(e: any) => handleCreatePIPClick(e, feedbackDetails)}>
-									<Link id='open_pip_create_form' className='btn-link-type1 font-weight-bold'>
-										<PipIcon /> {t('createPipButtonLabel')}
-									</Link>
-								</Typography>
-								{/* <OKRButton
-									id='open_pip_create_form'
-									className='btn-link-type1 font-weight-bold'
-									icon={<PipIcon />}
-									text={t('createPipButtonLabel')}
-									handleClick={(e) => handleCreatePIPClick(e, feedbackDetails)}
-								/> */}
-							</>
-						) : (
-							<></>
-						)}
 						{feedbackDetails?.nomineeDetails?.employeeId !== userDetails?.employeeId &&
 						(feedbackDetails?.createdBy === userDetails?.employeeId || isUserHaveFeedbackEditPermission()) &&
 						(feedbackDetails?.feedbackStatusId === Enums.THREE ||
