@@ -115,7 +115,7 @@ export const PerformanceDevelopment = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<PerformanceDevTabPanel value={tabSelected} index={0}>
-					<PerformanceFeedback
+					<ThreeSixetyExperience
 						loader={loader}
 						setLoader={setLoader}
 						handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
@@ -129,18 +129,7 @@ export const PerformanceDevelopment = (props: any) => {
 					/>
 				</PerformanceDevTabPanel>
 				<PerformanceDevTabPanel value={tabSelected} index={1}>
-					<PerformanceImprovementPlan
-						loader={loader}
-						setLoader={setLoader}
-						feedbackDetailsForPip={feedbackDetailsForPip}
-						setFeedbackDetailsForPip={setFeedbackDetailsForPip}
-						goBackToFeedback={goBackToFeedback}
-						setGoBackToFeedback={setGoBackToFeedback}
-						goBackToFeedbackDetails={goBackToFeedbackDetails}
-					/>
-				</PerformanceDevTabPanel>
-				<PerformanceDevTabPanel value={tabSelected} index={2}>
-					<ThreeSixetyExperience
+					<PerformanceFeedback
 						loader={loader}
 						setLoader={setLoader}
 						handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
@@ -151,6 +140,17 @@ export const PerformanceDevelopment = (props: any) => {
 						setOpenCreateFeedbackForm={setOpenCreateFeedbackForm}
 						setFeedbackDetailsForPip={setFeedbackDetailsForPip}
 						setGoBackToFeedback={setGoBackToFeedback}
+					/>
+				</PerformanceDevTabPanel>
+				<PerformanceDevTabPanel value={tabSelected} index={2}>
+					<PerformanceImprovementPlan
+						loader={loader}
+						setLoader={setLoader}
+						feedbackDetailsForPip={feedbackDetailsForPip}
+						setFeedbackDetailsForPip={setFeedbackDetailsForPip}
+						goBackToFeedback={goBackToFeedback}
+						setGoBackToFeedback={setGoBackToFeedback}
+						goBackToFeedbackDetails={goBackToFeedbackDetails}
 					/>
 				</PerformanceDevTabPanel>
 			</Box>

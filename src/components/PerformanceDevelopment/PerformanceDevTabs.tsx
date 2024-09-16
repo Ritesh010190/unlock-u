@@ -45,77 +45,6 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 				value={0}
 				label={
 					<>
-						{t('feedbackLabel')}
-						<Tooltip
-							arrow
-							title={
-								feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
-									<>
-										{t('timeFramePassed')} <br /> {t('newComment')}
-									</>
-								) : feedbackAlert?.isNewComment ? (
-									t('newComment')
-								) : feedbackAlert?.isTimeFrameAlert ? (
-									t('timeFramePassed')
-								) : (
-									<></>
-								)
-							}
-						>
-							{
-								<Badge
-									className='badge-icon'
-									invisible={
-										(feedbackAlert && !feedbackAlert?.isNewComment && !feedbackAlert?.isTimeFrameAlert) ||
-										tabSelected === 0
-									}
-									overlap='rectangular'
-									badgeContent={<AlertInfoIcon />}
-								></Badge>
-							}
-						</Tooltip>
-					</>
-				}
-				{...a11yProps(0)}
-			/>
-			<Tab
-				label={
-					<>
-						{t('prsImprovementPlan')}
-						<Tooltip
-							arrow
-							title={
-								pipAlert?.isNewComment && pipAlert?.isTimeFrameAlert ? (
-									<>
-										{t('timeFramePassed')} <br /> {t('newComment')}
-									</>
-								) : pipAlert?.isNewComment ? (
-									t('newComment')
-								) : pipAlert?.isTimeFrameAlert ? (
-									t('timeFramePassed')
-								) : (
-									<></>
-								)
-							}
-						>
-							{
-								<Badge
-									className='badge-icon'
-									invisible={(pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert) || tabSelected === 1}
-									overlap='rectangular'
-									badgeContent={<AlertInfoIcon />}
-								></Badge>
-							}
-						</Tooltip>
-					</>
-				}
-				value={1}
-				{...a11yProps(1)}
-			/>
-			<Tab
-				value={2}
-				label={
-					<>
 						<span dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}></span>
 						<Tooltip
 							arrow
@@ -149,6 +78,77 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 						</Tooltip>
 					</>
 				}
+				{...a11yProps(0)}
+			/>{' '}
+			<Tab
+				value={1}
+				label={
+					<>
+						{t('feedbackLabel')}
+						<Tooltip
+							arrow
+							title={
+								feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
+									<>
+										{t('timeFramePassed')} <br /> {t('newComment')}
+									</>
+								) : feedbackAlert?.isNewComment ? (
+									t('newComment')
+								) : feedbackAlert?.isTimeFrameAlert ? (
+									t('timeFramePassed')
+								) : (
+									<></>
+								)
+							}
+						>
+							{
+								<Badge
+									className='badge-icon'
+									invisible={
+										(feedbackAlert && !feedbackAlert?.isNewComment && !feedbackAlert?.isTimeFrameAlert) ||
+										tabSelected === 1
+									}
+									overlap='rectangular'
+									badgeContent={<AlertInfoIcon />}
+								></Badge>
+							}
+						</Tooltip>
+					</>
+				}
+				{...a11yProps(1)}
+			/>
+			<Tab
+				label={
+					<>
+						{t('prsImprovementPlan')}
+						<Tooltip
+							arrow
+							title={
+								pipAlert?.isNewComment && pipAlert?.isTimeFrameAlert ? (
+									<>
+										{t('timeFramePassed')} <br /> {t('newComment')}
+									</>
+								) : pipAlert?.isNewComment ? (
+									t('newComment')
+								) : pipAlert?.isTimeFrameAlert ? (
+									t('timeFramePassed')
+								) : (
+									<></>
+								)
+							}
+						>
+							{
+								<Badge
+									className='badge-icon'
+									invisible={(pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert) || tabSelected === 2}
+									overlap='rectangular'
+									badgeContent={<AlertInfoIcon />}
+								></Badge>
+							}
+						</Tooltip>
+					</>
+				}
+				value={2}
 				{...a11yProps(2)}
 			/>
 		</Tabs>

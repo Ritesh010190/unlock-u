@@ -329,7 +329,11 @@ export default function AppRoutes(props) {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
 			history.push(HOME);
-		} else if (urlType === 'perform-development' || urlType === 'perform-feedback') {
+		} else if (
+			urlType === 'perform-development' ||
+			urlType === 'perform-feedback' ||
+			urlType === 'perform-threesixty'
+		) {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'recognize') {
@@ -499,7 +503,7 @@ export default function AppRoutes(props) {
 						setLocalStorageItem('oneToOneEmailHighlight', oneToOneDetailId);
 						store.dispatch(updateRoute(HOME));
 						history.push(HOME);
-					}				
+					}
 				} else if (urlType === 'perform') {
 					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;
@@ -538,11 +542,26 @@ export default function AppRoutes(props) {
 					setTimeout(() => {
 						if (pipId) {
 							store.dispatch(setPipImprovementData(pipData));
-							store.dispatch(currentDashboardTab(1));
+							store.dispatch(currentDashboardTab(2));
 						}
 						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));
 					}, 2000);
 				} else if (urlType === 'perform-feedback') {
+					setTimeout(() => {
+						if (urlItem[1]) {
+							store.dispatch(
+								setFeedbackImprovementData({
+									feedbackId: urlItem[1] ? parseInt(urlItem[1]) : 0,
+									commentId: urlItem[2] || 0,
+								})
+							);
+							store.dispatch(currentDashboardTab(1));
+						}
+						//store.dispatch(currentDashboardTab(0));
+						store.dispatch(updateRoute(PERFORM_DEVELOPMENT));
+					}, 3000);
+					history.push(PERFORM_DEVELOPMENT);
+				} else if (urlType === 'perform-threesixty') {
 					setTimeout(() => {
 						if (urlItem[1]) {
 							store.dispatch(
