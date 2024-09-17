@@ -12,6 +12,7 @@ const INITIAL_STATE = {
 	pipImprovementData: {},
 	feedbackImprovementData: {},
 	highlightedFeedbackId: 0,
+	threeSixtyData: {},
 };
 
 export default function performanceImprovementPlanReducer(state = INITIAL_STATE, action) {
@@ -100,6 +101,11 @@ export default function performanceImprovementPlanReducer(state = INITIAL_STATE,
 			return {
 				...state,
 				feedbackImprovementData: action.payload,
+			};
+		case actionTypes.SET_THREE_SIXTY_ID:
+			return {
+				...state,
+				threeSixtyData: action.payload,
 			};
 		default:
 			return state;

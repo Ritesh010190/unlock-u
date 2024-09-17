@@ -64,7 +64,11 @@ import {
 	showOnCreatePopup,
 	notificationOkrCycle,
 } from '../../action/common';
-import { setPipImprovementData, setFeedbackImprovementData } from '../../action/performanceImprovementPlan';
+import {
+	setPipImprovementData,
+	setFeedbackImprovementData,
+	setThreeSixtyData,
+} from '../../action/performanceImprovementPlan';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
 import { GLOBAL_Task } from '../../config/app-url';
@@ -490,9 +494,17 @@ export default function Notification(props) {
 		}
 		handleReadNotification(item);
 		if (pipId) {
-			if (selectedTab === 0) {
+			if (selectedTab === 1) {
 				dispatch(
 					setFeedbackImprovementData({
+						feedbackId: pipId,
+						commentId: urlValues[2] || 0,
+						//commentId: urlValues[3] || 0,
+					})
+				);
+			} else if (selectedTab === 0) {
+				dispatch(
+					setThreeSixtyData({
 						feedbackId: pipId,
 						commentId: urlValues[2] || 0,
 						//commentId: urlValues[3] || 0,
@@ -1364,7 +1376,8 @@ export default function Notification(props) {
 			let flag = false;
 			if (
 				(notification.url && notification.url.includes('perform-development/')) ||
-				notification.url.includes('perform-feedback/')
+				notification.url.includes('perform-feedback/') ||
+				notification.url.includes('perform-threesixty/')
 			) {
 				flag = true;
 			} else {

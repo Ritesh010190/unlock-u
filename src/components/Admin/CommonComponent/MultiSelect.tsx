@@ -258,6 +258,10 @@ export const MultiSelect: React.FC<any> = (props) => {
 			});
 			if (append === true) {
 				finalOptions = options.concat(finalOptions);
+			} else {
+				if (!finalOptions || finalOptions.length === 0) {
+					setEmptyRecords({ ...emptyRecords, reportingTo: true });
+				}
 			}
 			setOptionsList(finalOptions);
 			setPaggingInfo(response.data.paggingInfo);

@@ -22,6 +22,7 @@ export const EmployeeSearch = (props: any) => {
 	let userDetail = getUserDetails();
 
 	const getTeamData = (data: any) => {
+		console.log('getTeamData');
 		return dispatch(recognitionSearchWithTeam(data));
 	};
 	const searchReportingTo = async (value: string) => {
@@ -64,6 +65,7 @@ export const EmployeeSearch = (props: any) => {
 				blurCalled={(value: any) => {
 					setReportingToOptions([]);
 				}}
+				setEmptyRecords={setEmptyRecords}
 				blurInputOnSelect={true}
 				isMulti={true}
 				customFilter={() => {}}
