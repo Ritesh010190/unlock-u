@@ -66,6 +66,7 @@ export const TeamEmployeeSearch = (props: any) => {
 				}}
 				isLoadMore={true}
 				blurInputOnSelect={true}
+				setEmptyRecords={setEmptyRecords}
 				//isMulti={true}
 				customFilter={() => {}}
 				placeHolder={t('recognizeSrcPlaceholder')}
