@@ -47,6 +47,7 @@ export const PerformanceDevelopment = (props: any) => {
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
 		dispatch(currentDashboardTab(newValue));
+		setOpenViewFeedbackForm({ open: false, feedbackItem: null });
 	};
 	const handleCreatePIPFormOpenClick = (e: any, feedbackDetails: any, feedbackItem: any) => {
 		try {

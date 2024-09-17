@@ -19,6 +19,7 @@ import {
 	getFeedbackAlertData,
 	getPipAlertData,
 	getFeedbackPermissionApi,
+	setThreeSixtyData,
 } from '../../../action/performanceImprovementPlan';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkUnSavePopUpVisible, formatFeedbackDate, getUserDetails } from '../../../config/utils';
@@ -108,9 +109,7 @@ export const ThreeSixetyExperience = (props: any) => {
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(Enums.ONE);
 	const [feedbackPermissionData, setFeedbackPermissionData] = useState<any>({});
 
-	const { reloadFeeback, feedbackImprovementData } = useSelector(
-		(state: any) => state?.performanceImprovementPlanReducer
-	);
+	const { reloadFeeback, threeSixtyData } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 	useEffect(() => {
 		setFeedbackDetailsForPip(null);
 		setGoBackToFeedback(null);
@@ -134,16 +133,16 @@ export const ThreeSixetyExperience = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (feedbackImprovementData && feedbackImprovementData.feedbackId) {
-			handleFeedbackItemClick({}, feedbackImprovementData);
+		if (threeSixtyData && threeSixtyData.feedbackId) {
+			handleFeedbackItemClick({}, threeSixtyData);
 			/*setOpenViewPipForm({
 				open: true,
 				pipItem: { performanceImprovementPlanId: pipImprovementData?.pipId },
 			});*/
-			dispatch(setFeedbackImprovementData(null));
+			dispatch(setThreeSixtyData(null));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [feedbackImprovementData]);
+	}, [threeSixtyData]);
 	useEffect(() => {
 		if (feedbackFilters) {
 			if (feedbackFiltersList && feedbackFiltersList.length > 0) {
