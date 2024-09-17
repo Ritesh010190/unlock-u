@@ -146,6 +146,81 @@
 
 			.user-assess-ques-row {
 				padding: 0px 20px 0px;
+				.user-assess-ques-right {
+					position: relative;
+					.pms-chat-bot-btn-box {
+						width: 40px;
+						height: 34px;
+						position: absolute;
+						left: -40px;
+						top: 75px;
+						z-index: 9;
+						.chat-bot-btn-layer {
+							cursor: pointer;
+							position: absolute;
+							width: 40px;
+							height: 34px;
+							@include border-radius(40px 0 0 40px);
+							z-index: 3;
+						}
+						.chat-bot-help-txt-box {
+							padding: 8px;
+							width: 495px;
+							height: 34px;
+							position: absolute;
+							left: -502px;
+							bottom: 0px;
+							z-index: 1;
+							opacity: 0;
+							@include transition(all ease-in-out 0.25s);
+							// background: url(../../../images/chat-bot-help-text-bg.svg) no-repeat;
+							background-color: rgba(0, 0, 0, 0.75);
+							@include border-radius(20px 20px 20px 0);
+							.MuiTypography-h6 {
+								@include flex;
+								@include align-items(center);
+								font-weight: $font-weight-regular;
+								color: $color-white;
+							}
+							.blinking-cursor {
+								margin-left: 2px;
+								display: inline-block;
+								vertical-align: baseline;
+								width: 1.4px; /* Width of the cursor line */
+								height: 12px; /* Height of the cursor line */
+								background-color: $color-white; /* Cursor line color */
+								@include animation(blink 0.5s infinite);
+							}
+						}
+						&:hover {
+							.chat-bot-help-txt-box {
+								left: 40px;
+								opacity: 1;
+							}
+						}
+					}
+					.pms-chat-bot-btn {
+						position: absolute;
+						z-index: 2;
+						padding: 6px 7px;
+						width: 40px;
+						height: 34px;
+						@include justify-content(flex-start);
+						border: 1.4px solid $color-white;
+						@include border-radius(40px 0 0 40px);
+						background: $color-bg-form;
+						@include transition(all ease-in-out 0.25s);
+						.chat-bot-img {
+							cursor: pointer;
+							width: 24px;
+							height: 24px;
+						}
+						img {
+							width: 24px;
+							height: 24px;
+						}
+					}
+				}
 			}
 
 			.assessment-rating-box {
@@ -181,13 +256,13 @@
 								@include transition(0.25s);
 							}
 
-							&.first-rating+.MuiRating-visuallyhidden,
-							&.last-rating+.MuiRating-visuallyhidden {
+							&.first-rating + .MuiRating-visuallyhidden,
+							&.last-rating + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
 
-							&.star-hover-rating+.MuiRating-visuallyhidden,
-							&.selected-last-rating+.MuiRating-visuallyhidden {
+							&.star-hover-rating + .MuiRating-visuallyhidden,
+							&.selected-last-rating + .MuiRating-visuallyhidden {
 								opacity: 1;
 							}
 						}
@@ -249,7 +324,7 @@
 					}
 
 					&.Mui-disabled {
-						.Mui-checked+.MuiFormControlLabel-label {
+						.Mui-checked + .MuiFormControlLabel-label {
 							color: $color-primary2;
 						}
 					}
@@ -351,7 +426,7 @@
 						}
 
 						.ck.ck-editor__main {
-							>.ck-content {
+							> .ck-content {
 								border: 1.4px solid $color-text-info;
 								border-top: 1.4px solid rgba($color-primary2, 0.2);
 							}
@@ -366,7 +441,7 @@
 				}
 
 				.ck.ck-editor__main {
-					>.ck-content {
+					> .ck-content {
 						border: 1.4px solid $color-text-info;
 						border-top: 1.4px solid rgba($color-primary2, 0.2);
 					}
@@ -887,7 +962,7 @@
 	margin: auto;
 	width: 100%;
 	height: 100%;
-	background: rgba(0, 0, 0, .6);
+	background: rgba(0, 0, 0, 0.6);
 
 	.MuiPaper-rounded {
 		box-shadow: 0 0 6px #898787;
@@ -913,9 +988,8 @@
 		iframe {
 			border-radius: 8px !important;
 		}
-
 	}
-	#btn-close{
+	#btn-close {
 		position: absolute;
 		top: -11px;
 		right: -14px;
@@ -925,9 +999,6 @@
 		z-index: 9999999999;
 	}
 }
-
-
-
 
 .header-wrapper:after {
 	height: 50px;
