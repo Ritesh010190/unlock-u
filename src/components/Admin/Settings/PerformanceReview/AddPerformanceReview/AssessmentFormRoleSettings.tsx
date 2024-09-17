@@ -212,7 +212,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 										 */}{' '}
 										<Box className={hasFormError(0, 1) ? 'error-btn  helperText-bottom' : ''}>
 											{getAssementFormLabel(coreRecord, 1)}
-											{hasError(0) ? (
+											{hasFormError(0, 1) ? (
 												<Typography className='error-field'>
 													<ErrorIcon /> {t('addAssessmentForm')}
 												</Typography>
@@ -225,12 +225,26 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 								<ListItem className='assessment-form-role-col3'>
 									<Box className={hasFormError(0, 2) ? 'error-btn  helperText-bottom' : ''}>
 										{getAssementFormLabel(coreRecord, 2)}
+										{hasFormError(0, 2) ? (
+											<Typography className='error-field'>
+												<ErrorIcon /> {t('addAssessmentForm')}
+											</Typography>
+										) : (
+											''
+										)}
 									</Box>
 								</ListItem>
 								{isThreeSixtyOn() && (
 									<ListItem className='assessment-form-role-col4'>
 										<Box className={hasFormError(0, 3) ? 'error-btn  helperText-bottom' : ''}>
 											{getAssementFormLabel(coreRecord, 3)}
+											{hasFormError(0, 3) ? (
+												<Typography className='error-field'>
+													<ErrorIcon /> {t('addAssessmentForm')}
+												</Typography>
+											) : (
+												''
+											)}
 										</Box>
 									</ListItem>
 								)}
