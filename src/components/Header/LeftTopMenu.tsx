@@ -532,48 +532,49 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('prsDevelopment')}</Typography>
 											<List className='left-sub-menu' disablePadding>
-												<ListItem
-													id='ThreeSixty-link'
-													className={`${
-														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0
-															? 'active'
-															: ''
-													}`}
-													onClick={(e) => handleMenuClick(e, 0, PERFORM_DEVELOPMENT)}
-												>
-													<GiveFeedbackIcon />
-													<Typography
-														variant='h5'
-														dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}
-													></Typography>
-													<Tooltip
-														title={
-															feedbackAlert && feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
-																<>
-																	{t('timeFramePassed')} <br /> {t('newComment')}
-																</>
-															) : feedbackAlert && feedbackAlert?.isNewComment ? (
-																t('newComment')
-															) : feedbackAlert && feedbackAlert?.isTimeFrameAlert ? (
-																t('timeFramePassed')
-															) : (
-																<></>
-															)
-														}
-														arrow
+												{checkSupportPermission(supportModuleAlignGoals) ? (
+													<ListItem
+														id='ThreeSixty-link'
+														className={`${
+															props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0
+																? 'active'
+																: ''
+														}`}
+														onClick={(e) => handleMenuClick(e, 0, PERFORM_DEVELOPMENT)}
 													>
-														<Badge
-															invisible={
-																feedbackAlert &&
-																!feedbackAlert.isThreeSixtyExperienceNewComment &&
-																!feedbackAlert.isThreeSixtyExperienceTimeFrameAlert
+														<GiveFeedbackIcon />
+														<Typography
+															variant='h5'
+															dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}
+														></Typography>
+														<Tooltip
+															title={
+																feedbackAlert && feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
+																	<>
+																		{t('timeFramePassed')} <br /> {t('newComment')}
+																	</>
+																) : feedbackAlert && feedbackAlert?.isNewComment ? (
+																	t('newComment')
+																) : feedbackAlert && feedbackAlert?.isTimeFrameAlert ? (
+																	t('timeFramePassed')
+																) : (
+																	<></>
+																)
 															}
-															variant='dot'
-															className='dot-bubble'
-															overlap='circular'
-														></Badge>
-													</Tooltip>
-												</ListItem>
+															arrow
+														>
+															<Badge
+																invisible={feedbackAlert && !feedbackAlert.isThreeSixtyExperienceNewComment}
+																variant='dot'
+																className='dot-bubble'
+																overlap='circular'
+															></Badge>
+														</Tooltip>
+													</ListItem>
+												) : (
+													<></>
+												)}
+
 												<ListItem
 													id='feedback-link'
 													className={`${
