@@ -173,7 +173,7 @@ export const formatDate = (date) => {
 };
 
 export const formatDateWithoutSpace = (date) => {
-	return moment(new Date(date)).format('DDMMYYYY');
+	return moment(new Date(date)).format('YYYYMMDD');
 };
 
 export const formatFeedbackDate = (date) => {

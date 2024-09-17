@@ -4,9 +4,11 @@ import { Box, Tab, Tabs, Badge } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 import { useSelector } from 'react-redux';
-
+import { checkSupportPermission } from '../../config/utils';
+import { supportModuleAlignGoals } from '../Admin/AdminConstant';
 export const UserPerformTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
+
 	return (
 		<Box
 			role='tabpanel'
@@ -36,10 +38,55 @@ function a11yProps(index: number) {
 export const UserPerformTabs: React.FC<any> = (props) => {
 	const { tabSelected = 0, handleTabChange } = props;
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { t } = useTranslation();
 
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
+			{/* {checkSupportPermission(supportModuleAlignGoals) ? (
+				<>
+					<Tab
+						value={0}
+						label={
+							<>
+								{performanceAlert && performanceAlert.isSelfAssessmentAlert && tabSelected !== 0 ? (
+									<>
+										<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
+											{t('selfReviewLevel')}
+										</Badge>
+									</>
+								) : (
+									t('selfReviewLevel')
+								)}
+							</>
+						}
+						{...a11yProps(0)}
+					/>
+					{okrMasterData?.performanceGoalReviewPermission.isTeamReview && (
+						<Tab
+							label={
+								<>
+									{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
+										<>
+											<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
+												{t('teamReviewLevel')}
+											</Badge>
+										</>
+									) : (
+										t('teamReviewLevel')
+									)}
+								</>
+							}
+							value={1}
+							{...a11yProps(1)}
+						/>
+					)}
+					{okrMasterData?.performanceGoalReviewPermission.isApprovals && (
+						<Tab label={<>{t('Approvals')}</>} value={2} {...a11yProps(2)} />
+					)}
+				</>
+			) : (
+				<> */}
 			<Tab
 				value={0}
 				label={
@@ -47,11 +94,11 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 						{performanceAlert && performanceAlert.isSelfAssessmentAlert && tabSelected !== 0 ? (
 							<>
 								<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
-									{t('selfReviewLevel')}
+									{t('myAssessment')}
 								</Badge>
 							</>
 						) : (
-							t('selfReviewLevel')
+							t('myAssessment')
 						)}
 					</>
 				}
@@ -64,11 +111,11 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 							{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
 								<>
 									<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
-										{t('teamReviewLevel')}
+										{t('myTeamsAssessment')}
 									</Badge>
 								</>
 							) : (
-								t('teamReviewLevel')
+								t('myTeamsAssessment')
 							)}
 						</>
 					}
@@ -87,7 +134,7 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 								</Badge>
 							</>
 						) : (*/
-							<span dangerouslySetInnerHTML={{ __html: t('reviewApprovalsLevel') }}></span>
+							<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 							/*)*/
 						}
 					</>
@@ -95,6 +142,8 @@ export const UserPerformTabs: React.FC<any> = (props) => {
 				value={2}
 				{...a11yProps(2)}
 			/>
+			{/* </>
+			)} */}
 		</Tabs>
 	);
 };

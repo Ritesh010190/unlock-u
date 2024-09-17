@@ -22,6 +22,7 @@ import {
 	versionDetails,
 	UnlockUServer,
 	TemplateController,
+	ubotApiEndpointSuffix,
 	aiBotBaseUrl,
 	aiBotOKRBaseUrl,
 } from './url';
@@ -666,4 +667,4 @@ export const FEEDBACK_PERMISSION = `${FEEDBACK_BASE_URL}/FeedbackSetting/Employe
 
 //Ai Bot
 export const aiBotOKRDataReader = `${aiBotOKRBaseUrl}/okr_data_reader`;
-export const aiBotLogin = `${aiBotBaseUrl}/aiauthor-dev/identity/login`;
+export const aiBotLogin = `${aiBotBaseUrl}/aiauthor${ubotApiEndpointSuffix}/identity/login`;
