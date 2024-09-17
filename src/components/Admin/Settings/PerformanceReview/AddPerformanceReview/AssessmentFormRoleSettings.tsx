@@ -103,7 +103,7 @@ export const AssessmentFormRoleSettings: React.FC<any> = (props: any) => {
 					icon={<TemplateIcon />}
 					text={
 						<>
-							{t('selectedRatingForm')}
+							{t('selectAssessmentTemplateLevel')}
 							<sup>*</sup>
 						</>
 					}
