@@ -105,8 +105,10 @@ export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefaul
 export const BulkCsvGoalFormUrl = `${BaseBlobUrl}/common/BulkGoalFormUpload.csv`;
 
 //aiBot
+
+export const ubotApiEndpointSuffix = process.env.REACT_APP_UBOT_API_END_POINT_SUFFIX === '-' ? '' : process.env.REACT_APP_UBOT_API_END_POINT_SUFFIX || '';
 export const aiBotBaseUrl = `https://unlockokr-apim-prod.azure-api.net`;
-export const aiBotOKRBaseUrl = `https://aiauthor-api-dev.unlocku.com`;
+export const aiBotOKRBaseUrl = `https://aiauthor-api${ubotApiEndpointSuffix}.unlocku.com`;
 export const ubotOKRORGID = process.env.REACT_APP_UBOT_ORGID;
 export const ubotOKRProjectID = process.env.REACT_APP_UBOT_PROJECTID;
 export const ubotOKRORGSecretKey = process.env.REACT_APP_UBOT_ORGSECRETKEY;

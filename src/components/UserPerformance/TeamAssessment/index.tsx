@@ -1396,19 +1396,23 @@ export const TeamsAssessment = (props: any) => {
 																							''
 																						)
 																					) : (
-																						<OKRButton
-																							className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
-																							text={t('takeFinalAssessment')}
-																							buttonType={'disableButtonTooltip'}
-																							icon={''}
-																							title={
-																								teamAssessmentResponse?.myTeamsAssessment
-																									?.isFinalRatingAssessmentPeriodOpenForFuture
-																									? 'Assessment is yet to begin'
-																									: 'Cannot take the assessment as the last day for final assessment is over'
-																							}
-																							disabled={true}
-																						/>
+																						<>
+																							<Box
+																								className='text-wrap-box'
+																								onClick={(e) => teamTakeAssessment(e, user, true)}
+																							>
+																								<Typography className='cursor-pointer clickable-text'>Done</Typography>
+																							</Box>
+																							{/* <OKRButton
+																								className={`${
+																									performanceCycle?.isCycleCompleted && 'grey-btn'
+																								} btn-link`}
+																								text={t('Done')}
+																								buttonType={'disableButtonTooltip'}
+																								icon={''}
+																								handleClick={(e) => teamTakeAssessment(e, user, true)}
+																							/> */}
+																						</>
 																					)}
 																				</Box>
 																			</TableCell>
@@ -1648,9 +1652,9 @@ export const TeamsAssessment = (props: any) => {
 			{showDownload && assesmentPdfData && (
 				<PDFDownloadLink
 					document={assesmentPdfData && <AssessmentDetailPdf data={assesmentPdfData} {...props} />}
-					fileName={`${
+					fileName={`${formatDateWithoutSpace(new Date())}_${
 						assesmentPdfData?.userDetails?.firstName + '_' + assesmentPdfData?.userDetails?.lastName
-					}'s_Overview_${formatDateWithoutSpace(new Date())}.pdf`}
+					}_Overview.pdf`}
 					style={{ display: 'none' }}
 				>
 					{
