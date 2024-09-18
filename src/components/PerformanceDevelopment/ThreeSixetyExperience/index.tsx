@@ -31,7 +31,7 @@ import { CreateOneOnOne } from '../../Engagement/Request1on1/CreateOneOnOne';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { Enums } from '../../../config/enums';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
-import { feedbackFiltersLabels } from '../../../config/constant';
+import { threeSixtyFilter } from '../../../config/constant';
 import AlertDialog from '../../Common/Dialog';
 import { CreateThreeSixtyExperience } from './CreateThreeSixtyExperience';
 
@@ -158,7 +158,7 @@ export const ThreeSixetyExperience = (props: any) => {
 				});
 				setFeedbackFiltersList(pipFiltersListCopy);
 			} else {
-				let pipFiltersListCopy: any[] = Object.assign([], feedbackFiltersLabels);
+				let pipFiltersListCopy: any[] = Object.assign([], threeSixtyFilter);
 				pipFiltersListCopy.forEach((item: any, selectedCycleIndex: number) => {
 					if (feedbackFilters[item.performanceImprovementPlanStatusId]) {
 						pipFiltersListCopy[selectedCycleIndex].values =
@@ -685,6 +685,7 @@ export const ThreeSixetyExperience = (props: any) => {
 									defaultLocalSettings={defaultFinalSettings}
 									pipFiltersList={feedbackFiltersList}
 									type={'feedback'}
+									fromThreeSixety={true}
 								/>
 							) : (
 								<></>
