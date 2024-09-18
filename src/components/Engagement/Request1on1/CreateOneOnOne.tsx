@@ -87,6 +87,14 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 			});
 			return false;
 		}
+		if (!requestPayload?.meetingStartTime || !requestPayload?.meetingEndTime) {
+			setOneToOneMeetingDateError({
+				error: true,
+				helperText: 'Please enter valid meeting date or time',
+				type: 'meetingEndTime',
+			});
+			return false;
+		}
 		const startDateTime = combineDateTime(requestPayload?.meetingStartDate, requestPayload?.meetingStartTime);
 		const endDateTime = combineDateTime(requestPayload?.meetingEndDate, requestPayload?.meetingEndTime);
 		if (endDateTime <= startDateTime) {

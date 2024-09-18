@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	Box,
 	Typography,
@@ -27,6 +27,7 @@ import {
 	getUserName,
 	urlPatternValidation,
 	calculateDateDifference,
+	addThirtyMinutes,
 } from '../../../config/utils';
 import { CalendarIcon, DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
@@ -35,12 +36,13 @@ import { ErrorIcon, ReportingToIcon, TitleIcon } from '../../../config/svg/formE
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { AddLinkIcon } from '../../../config/svg/CommonSvg';
+import { AddLinkIcon, DesignationIcon } from '../../../config/svg/CommonSvg';
 import { NatureMeetingOptions } from '../../../config/constant';
 import { getSearchForFeedbackOneToOne } from '../../../action/personalFeedback';
 import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
 import { Enums } from '../../../config/enums';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { Autocomplete } from '@material-ui/lab';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const {
@@ -99,8 +101,10 @@ export const RequestOneOnOneForm = (props: any) => {
 	const [meetingEndTime, setMeetingEndTime] = useState<any>(
 		isEdit && editableDetails ? editableDetails?.meetingEndTime : formData?.meetingEndTime || defaultTimeOptions[1]
 	);
+	const [dateDifference, setDateDifference] = useState<any>();
 
 	useEffect(() => {
+		calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, meetingEndTime);
 		if (!oneToOneSettings) {
 			dispatch(getFeedbackOneToOneSetting());
 		}
@@ -147,6 +151,74 @@ export const RequestOneOnOneForm = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isEdit, editableDetails, isDirect, directEmpDetails]);
+
+	const calculateDateAndTimeDifference = async (startDate: any, startTime: any, endDate: any, endTime: any) => {
+		let difference = calculateDateDifference(
+			new Date(startDate || meetingStartDateRange),
+			startTime || meetingStartTime,
+			new Date(endDate || meetingEndDateRange),
+			endTime || meetingEndTime
+		);
+		setDateDifference(difference);
+	};
+
+	const handleStartTimeChange = async (value: any) => {
+		let newMeetingEndTime = value;
+		if (value) {
+			if (value <= '23:30') {
+				newMeetingEndTime = addThirtyMinutes(value);
+			}
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, value, meetingEndDateRange, newMeetingEndTime);
+		}
+		setMeetingStartTime(value);
+		setMeetingEndTime(newMeetingEndTime);
+		setFormData({ ...formData, meetingStartTime: value, meetingEndTime: newMeetingEndTime });
+	};
+
+	const handleEndTimeChange = async (value: any) => {
+		setMeetingEndTime(value);
+		setUserFieldData('meetingEndTime', value);
+		if (value) {
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, value);
+		}
+	};
+
+	const handleStartDateChange = async (range: any) => {
+		if (range) {
+			setMeetingStartDateRange(range);
+			setUserFieldData('meetingStartDate', range);
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(range, meetingStartTime, meetingEndDateRange, meetingEndTime);
+		}
+	};
+
+	const handleEndDateChange = async (range: any) => {
+		if (range) {
+			setIsFormEdited(true);
+			setMeetingEndDateRange(range);
+			setUserFieldData('meetingEndDate', range);
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, range, meetingEndTime);
+		}
+	};
 
 	const onSelectedUser = async (selected: any) => {
 		const isExist =
@@ -430,16 +502,7 @@ export const RequestOneOnOneForm = (props: any) => {
 										minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
-											if (range) {
-												setIsFormEdited(true);
-												setMeetingStartDateRange(range);
-												setUserFieldData('meetingStartDate', range);
-												setOneToOneMeetingDateError({
-													error: '',
-													helperText: '',
-													type: '',
-												});
-											}
+											handleStartDateChange(range);
 										}}
 										isDateRangeTextFieldVisible={true}
 										isOnlyDueDateVisible={false}
@@ -458,7 +521,34 @@ export const RequestOneOnOneForm = (props: any) => {
 										placeholderText={t('selectStartDateLabel')}
 										isDatePickerDisable={false}
 									/>
-									<Select
+									<Autocomplete
+										freeSolo
+										className='meeting-time-field'
+										classes={{ popper: 'autocomplete-popper' }}
+										id='autocomplete-meetingStartTime'
+										//disableClearable
+										options={timeOptions}
+										value={meetingStartTime}
+										onChange={(event: any, newValue: any) => {
+											handleStartTimeChange(newValue);
+										}}
+										renderInput={(params: any) => (
+											<TextField
+												{...params}
+												id='txt-meetingStartTime'
+												step='60'
+												type='Time'
+												pattern='[0-9]{2}:[0-9]{2}'
+												onChange={(event: any) => {
+													handleStartTimeChange(event.target.value);
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+											/>
+										)}
+									/>
+									{/* <Select
 										value={meetingStartTime}
 										onChange={(event: any) => {
 											if (event.target.value) {
@@ -481,7 +571,7 @@ export const RequestOneOnOneForm = (props: any) => {
 												{time}
 											</MenuItem>
 										))}
-									</Select>
+									</Select> */}
 								</Box>
 								<Typography> to </Typography>
 								<Box className='meeting-date-to'>
@@ -493,16 +583,7 @@ export const RequestOneOnOneForm = (props: any) => {
 										minimumDate={meetingStartDateRange ? new Date(meetingStartDateRange) : new Date()}
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
-											if (range) {
-												setIsFormEdited(true);
-												setMeetingEndDateRange(range);
-												setUserFieldData('meetingEndDate', range);
-												setOneToOneMeetingDateError({
-													error: '',
-													helperText: '',
-													type: '',
-												});
-											}
+											handleEndDateChange(range);
 										}}
 										isDateRangeTextFieldVisible={true}
 										isOnlyDueDateVisible={false}
@@ -521,7 +602,36 @@ export const RequestOneOnOneForm = (props: any) => {
 										placeholderText={t('selectEndDateLabel')}
 										isDatePickerDisable={false}
 									/>
-									<Select
+
+									<Autocomplete
+										freeSolo
+										className='meeting-time-field'
+										classes={{ popper: 'autocomplete-popper' }}
+										id='autocomplete-meetingEndTime'
+										//disableClearable
+										options={timeOptions}
+										value={meetingEndTime}
+										onChange={(event: any, newValue: any) => {
+											handleEndTimeChange(newValue);
+										}}
+										renderInput={(params: any) => (
+											<TextField
+												{...params}
+												id='txt-meetingEndTime'
+												step='60'
+												type='Time'
+												pattern='[0-9]{2}:[0-9]{2}'
+												onChange={(event: any) => {
+													handleEndTimeChange(event.target.value);
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+											/>
+										)}
+									/>
+
+									{/* <Select
 										value={meetingEndTime}
 										onChange={(event: any) => {
 											if (event.target.value) {
@@ -544,7 +654,7 @@ export const RequestOneOnOneForm = (props: any) => {
 												{time}
 											</MenuItem>
 										))}
-									</Select>
+									</Select> */}
 								</Box>
 								{(oneToOneMeetingDateError?.error && (
 									<Typography className='error-field'>
@@ -554,14 +664,7 @@ export const RequestOneOnOneForm = (props: any) => {
 								)) ||
 									''}
 								<Box className='meeting-duration'>
-									<Typography variant='body2'>
-										{calculateDateDifference(
-											new Date(meetingStartDateRange),
-											meetingStartTime,
-											new Date(meetingEndDateRange),
-											meetingEndTime
-										)}
-									</Typography>
+									<Typography variant='body2'>{dateDifference}</Typography>
 								</Box>
 							</Box>
 						</Box>

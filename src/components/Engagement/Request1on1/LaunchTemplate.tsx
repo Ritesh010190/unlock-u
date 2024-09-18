@@ -23,6 +23,7 @@ import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import {
+	addThirtyMinutes,
 	calculateDateDifference,
 	checkIsInitialListCall,
 	combineDateTime,
@@ -62,6 +63,7 @@ import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NatureMeetingOptions } from '../../../config/constant';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { getOkrMasterData } from '../../../action/myGoal';
+import { Autocomplete } from '@material-ui/lab';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -162,8 +164,11 @@ export const LaunchTemplate = (props: any) => {
 	const [meetingEndTime, setMeetingEndTime] = useState<any>(
 		openLaunchForm?.details?.meetingEndTime || defaultTimeOptions[1]
 	);
+	const [dateDifference, setDateDifference] = useState<any>();
 
 	useEffect(() => {
+		calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, meetingEndTime);
+
 		dispatch(getOkrMasterData());
 
 		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
@@ -228,6 +233,7 @@ export const LaunchTemplate = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openLaunchForm]);
+
 	useEffect(() => {
 		if (copiedTaskList && copiedTaskList.length) {
 			const record = openLaunchForm?.details || formDetails;
@@ -297,6 +303,77 @@ export const LaunchTemplate = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [copiedTaskList]);
 
+	const calculateDateAndTimeDifference = async (startDate: any, startTime: any, endDate: any, endTime: any) => {
+		let difference = calculateDateDifference(
+			new Date(startDate || meetingStartDateRange),
+			startTime || meetingStartTime,
+			new Date(endDate || meetingEndDateRange),
+			endTime || meetingEndTime
+		);
+		setDateDifference(difference);
+	};
+
+	const handleStartTimeChange = async (value: any) => {
+		setIsLaunchFormEdited(true);
+		let newMeetingEndTime = value;
+		if (value) {
+			if (value <= '23:30') {
+				newMeetingEndTime = addThirtyMinutes(value);
+			}
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, value, meetingEndDateRange, newMeetingEndTime);
+		}
+		setMeetingStartTime(value);
+		setMeetingEndTime(newMeetingEndTime);
+		setFormDetails({ ...formDetails, meetingStartTime: value, meetingEndTime: newMeetingEndTime });
+	};
+
+	const handleEndTimeChange = async (value: any) => {
+		setIsLaunchFormEdited(true);
+		setMeetingEndTime(value);
+		handleAgendaChange(value, 'meetingEndTime');
+		if (value) {
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, value);
+		}
+	};
+
+	const handleStartDateChange = async (range: any) => {
+		if (range) {
+			setIsLaunchFormEdited(true);
+			setMeetingStartDateRange(range);
+			handleAgendaChange(range, 'meetingStartDate');
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(range, meetingStartTime, meetingEndDateRange, meetingEndTime);
+		}
+	};
+
+	const handleEndDateChange = async (range: any) => {
+		if (range) {
+			setIsLaunchFormEdited(true);
+			setMeetingEndDateRange(range);
+			handleAgendaChange(range, 'meetingEndDate');
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, range, meetingEndTime);
+		}
+	};
+
 	const handleTitleChange = (e: any) => {
 		e.preventDefault();
 		const { name, value } = e?.target || {};
@@ -336,6 +413,15 @@ export const LaunchTemplate = (props: any) => {
 				type: 'oneToOneMeetingLink',
 			});
 			isValid = false;
+		}
+		if (!formDetails?.meetingStartTime || !formDetails?.meetingEndTime) {
+			setOneToOneMeetingDateError({
+				error: true,
+				helperText: 'Please enter valid meeting date or time',
+				type: 'meetingEndTime',
+			});
+			window.scrollTo(0, 0);
+			return false;
 		}
 		const startDateTime = combineDateTime(formDetails?.meetingStartDate, formDetails?.meetingStartTime);
 		const endDateTime = combineDateTime(formDetails?.meetingEndDate, formDetails?.meetingEndTime);
@@ -1543,16 +1629,7 @@ export const LaunchTemplate = (props: any) => {
 								minimumDate={minDateValueMeetingDate ? new Date(minDateValueMeetingDate) : new Date()}
 								maximumDate={maxDateValueMeetingDate ? new Date(maxDateValueMeetingDate) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any) => {
-									if (range) {
-										setIsLaunchFormEdited(true);
-										setMeetingStartDateRange(range);
-										handleAgendaChange(range, 'meetingStartDate');
-										setOneToOneMeetingDateError({
-											error: '',
-											helperText: '',
-											type: '',
-										});
-									}
+									handleStartDateChange(range);
 								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
@@ -1571,7 +1648,34 @@ export const LaunchTemplate = (props: any) => {
 								placeholderText={t('selectStartDateLabel')}
 								isDatePickerDisable={false}
 							/>
-							<Select
+							<Autocomplete
+								freeSolo
+								className='meeting-time-field'
+								classes={{ popper: 'autocomplete-popper' }}
+								id='autocomplete-meetingStartTime'
+								//disableClearable
+								options={timeOptions}
+								value={meetingStartTime}
+								onChange={(event: any, newValue: any) => {
+									handleStartTimeChange(newValue);
+								}}
+								renderInput={(params: any) => (
+									<TextField
+										{...params}
+										id='txt-meetingStartTime'
+										step='60'
+										type='Time'
+										pattern='[0-9]{2}:[0-9]{2}'
+										onChange={(event: any) => {
+											handleStartTimeChange(event.target.value);
+										}}
+										InputLabelProps={{
+											shrink: true,
+										}}
+									/>
+								)}
+							/>
+							{/* <Select
 								value={meetingStartTime}
 								onChange={(event: any) => {
 									if (event.target.value) {
@@ -1586,7 +1690,7 @@ export const LaunchTemplate = (props: any) => {
 										});
 									}
 								}}
-								className='meeting-time-dropdown'
+								className='meeting-time-field'
 								id='start-time'
 							>
 								{timeOptions.map((time) => (
@@ -1594,7 +1698,7 @@ export const LaunchTemplate = (props: any) => {
 										{time}
 									</MenuItem>
 								))}
-							</Select>
+							</Select> */}
 						</Box>
 						<Typography> to </Typography>
 						<Box className='meeting-date-to'>
@@ -1606,16 +1710,7 @@ export const LaunchTemplate = (props: any) => {
 								minimumDate={meetingStartDateRange ? new Date(meetingStartDateRange) : new Date()}
 								maximumDate={maxDateValueMeetingDate ? new Date(maxDateValueMeetingDate) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any) => {
-									if (range) {
-										setIsLaunchFormEdited(true);
-										setMeetingEndDateRange(range);
-										handleAgendaChange(range, 'meetingEndDate');
-										setOneToOneMeetingDateError({
-											error: '',
-											helperText: '',
-											type: '',
-										});
-									}
+									handleEndDateChange(range);
 								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
@@ -1634,7 +1729,34 @@ export const LaunchTemplate = (props: any) => {
 								placeholderText={t('selectEndDateLabel')}
 								isDatePickerDisable={false}
 							/>
-							<Select
+							<Autocomplete
+								freeSolo
+								className='meeting-time-field'
+								classes={{ popper: 'autocomplete-popper' }}
+								id='autocomplete-meetingEndTime'
+								//disableClearable
+								options={timeOptions}
+								value={meetingEndTime}
+								onChange={(event: any, newValue: any) => {
+									handleEndTimeChange(newValue);
+								}}
+								renderInput={(params: any) => (
+									<TextField
+										{...params}
+										id='txt-meetingEndTime'
+										step='60'
+										type='Time'
+										pattern='[0-9]{2}:[0-9]{2}'
+										onChange={(event: any) => {
+											handleEndTimeChange(event.target.value);
+										}}
+										InputLabelProps={{
+											shrink: true,
+										}}
+									/>
+								)}
+							/>
+							{/* <Select
 								value={meetingEndTime}
 								onChange={(event: any) => {
 									if (event.target.value) {
@@ -1649,7 +1771,7 @@ export const LaunchTemplate = (props: any) => {
 										});
 									}
 								}}
-								className='meeting-time-dropdown'
+								className='meeting-time-field'
 								id='end-time'
 								//error={oneToOneMeetingDateError?.error || false}
 							>
@@ -1658,7 +1780,7 @@ export const LaunchTemplate = (props: any) => {
 										{time}
 									</MenuItem>
 								))}
-							</Select>
+							</Select> */}
 						</Box>
 						{(oneToOneMeetingDateError?.error && (
 							<Typography className='error-field'>
@@ -1668,14 +1790,7 @@ export const LaunchTemplate = (props: any) => {
 						)) ||
 							''}
 						<Box className='meeting-duration'>
-							<Typography variant='body2'>
-								{calculateDateDifference(
-									new Date(meetingStartDateRange),
-									meetingStartTime,
-									new Date(meetingEndDateRange),
-									meetingEndTime
-								)}
-							</Typography>
+							<Typography variant='body2'>{dateDifference}</Typography>
 						</Box>
 					</Box>
 				</Box>
