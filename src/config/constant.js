@@ -599,6 +599,17 @@ export const feedbackFiltersLabels = [
 		order: 3,
 	},
 ];
+export const threeSixtyFilter = [
+	{
+		label: 'Type',
+		performanceImprovementPlanStatusId: 'start',
+		values: [
+			{ performanceImprovementPlanStatusId: 1, name: 'My' },
+			{ performanceImprovementPlanStatusId: 2, name: 'All nominations' },
+		],
+		order: 0,
+	},
+];
 
 export const FeedbackTimeFrame = [
 	{ id: 1, name: 'Mandatory' },
