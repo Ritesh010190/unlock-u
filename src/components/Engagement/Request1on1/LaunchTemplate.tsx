@@ -1651,7 +1651,7 @@ export const LaunchTemplate = (props: any) => {
 							<Autocomplete
 								freeSolo
 								className='meeting-time-field'
-								classes={{ popper: 'autocomplete-popper' }}
+								classes={{ popper: 'time-field-popper' }}
 								id='autocomplete-meetingStartTime'
 								//disableClearable
 								options={timeOptions}
@@ -1732,7 +1732,7 @@ export const LaunchTemplate = (props: any) => {
 							<Autocomplete
 								freeSolo
 								className='meeting-time-field'
-								classes={{ popper: 'autocomplete-popper' }}
+								classes={{ popper: 'time-field-popper' }}
 								id='autocomplete-meetingEndTime'
 								//disableClearable
 								options={timeOptions}
