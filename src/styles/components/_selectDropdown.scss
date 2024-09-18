@@ -3,7 +3,7 @@
 	width: 350px;
 	.okr-select__control {
 		padding: 0.5em 3.75em 0.5em 1.3125em;
-		min-height: 50px;
+		min-height: 32px;
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		cursor: pointer;

@@ -512,6 +512,15 @@ export const Request1on1 = (props: any) => {
 			moveScrollToBox('box-oneToOneTitle');
 			return false;
 		}
+		if (!requestPayload?.meetingStartTime || !requestPayload?.meetingEndTime) {
+			setOneToOneMeetingDateError({
+				error: true,
+				helperText: 'Please enter valid meeting date or time',
+				type: 'meetingEndTime',
+			});
+			moveScrollToBox('box-oneToOneMeetingDate');
+			return false;
+		}
 		const startDateTime = combineDateTime(requestPayload?.meetingStartDate, requestPayload?.meetingStartTime);
 		const endDateTime = combineDateTime(requestPayload?.meetingEndDate, requestPayload?.meetingEndTime);
 		if (endDateTime <= startDateTime) {

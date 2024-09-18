@@ -1806,3 +1806,24 @@ export const calculateDateDifference = (startDate, startTime, endDate, endTime) 
 		return `${diffInMinutes > 0 ? ` ${diffInMinutes}m` : ''}`;
 	}
 };
+
+export const addThirtyMinutes = (value) => {
+	let [hours, minutes] = value.split(':').map(Number);
+
+	if (hours < 23 || (hours === 23 && minutes <= 30)) {
+		minutes += 30;
+
+		// Handle overflow of minutes beyond 60
+		if (minutes >= 60) {
+			minutes -= 60;
+			hours += 1;
+		}
+
+		// Handle overflow of hours beyond 24 (though not relevant for this case)
+		if (hours >= 24) {
+			hours = 0;
+		}
+	}
+	// Format the end time to "HH:mm" string
+	return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+};

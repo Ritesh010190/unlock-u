@@ -766,7 +766,7 @@
 	"changeRoleAlert": "Are you sure you want to proceed? <br />All previous permissions will be over written.",
 	"changeReportingToAlert": "Are you sure you want to proceed? <br />The reporting-to field will be updated for all the selected users?",
 	"noRecordsAdded": "No Records Added",
-	"downloadErrorReportsText": "Download Error Reports",
+	"downloadErrorReportsText": "Download error reports",
 	"bulkUploadDragText": "Drag & Drop template to Upload, or",
 	"bulkUploadHeading": " to add or edit “up to 500” users at once.",
 	"bulkUpdateHeading": "to change existing user email IDs in bulk.",
