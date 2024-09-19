@@ -142,7 +142,7 @@ export const RequestOneOnOneForm = (props: any) => {
 				selectedUser: [directEmpDetails],
 				requestedTo: directEmpDetails?.employeeId || 0,
 				natureOfMeeting: directEmpDetails?.natureOfMeeting,
-				meetingLink: '',
+				meetingLink: directEmpDetails?.meetingLink || '',
 				meetingStartDate: directEmpDetails.meetingStartDate || new Date(),
 				meetingEndDate: directEmpDetails.meetingEndDate || new Date(),
 				meetingStartTime: directEmpDetails.meetingStartTime || defaultTimeOptions[0],
