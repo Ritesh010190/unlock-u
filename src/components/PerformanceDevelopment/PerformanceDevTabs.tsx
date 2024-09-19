@@ -4,6 +4,8 @@ import { Box, Tab, Tabs, Badge, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 import { useSelector } from 'react-redux';
+import { checkSupportPermission } from '../../config/utils';
+import { supportModuleAlignGoals } from '../Admin/AdminConstant';
 
 export const PerformanceDevTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -41,8 +43,47 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
+			{checkSupportPermission(supportModuleAlignGoals) ? (
+				<Tab
+					value={0}
+					label={
+						<>
+							<span dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}></span>
+							<Tooltip
+								arrow
+								title={
+									feedbackAlert?.isNewComment && feedbackAlert?.isTimeFrameAlert ? (
+										<>
+											{t('timeFramePassed')} <br /> {t('newComment')}
+										</>
+									) : feedbackAlert?.isNewComment ? (
+										t('newComment')
+									) : feedbackAlert?.isTimeFrameAlert ? (
+										t('timeFramePassed')
+									) : (
+										<></>
+									)
+								}
+							>
+								{
+									<Badge
+										className='badge-icon'
+										invisible={(feedbackAlert && !feedbackAlert.isThreeSixtyExperienceNewComment) || tabSelected === 0}
+										overlap='rectangular'
+										badgeContent={<AlertInfoIcon />}
+									></Badge>
+								}
+							</Tooltip>
+						</>
+					}
+					{...a11yProps(0)}
+				/>
+			) : (
+				<></>
+			)}
+
 			<Tab
-				value={0}
+				value={1}
 				label={
 					<>
 						{t('feedbackLabel')}
@@ -67,7 +108,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 									className='badge-icon'
 									invisible={
 										(feedbackAlert && !feedbackAlert?.isNewComment && !feedbackAlert?.isTimeFrameAlert) ||
-										tabSelected === 0
+										tabSelected === 1
 									}
 									overlap='rectangular'
 									badgeContent={<AlertInfoIcon />}
@@ -76,7 +117,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 						</Tooltip>
 					</>
 				}
-				{...a11yProps(0)}
+				{...a11yProps(1)}
 			/>
 			<Tab
 				label={
@@ -101,7 +142,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 							{
 								<Badge
 									className='badge-icon'
-									invisible={(pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert) || tabSelected === 1}
+									invisible={(pipAlert && !pipAlert?.isNewComment && !pipAlert?.isTimeFrameAlert) || tabSelected === 2}
 									overlap='rectangular'
 									badgeContent={<AlertInfoIcon />}
 								></Badge>
@@ -109,8 +150,8 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 						</Tooltip>
 					</>
 				}
-				value={1}
-				{...a11yProps(1)}
+				value={2}
+				{...a11yProps(2)}
 			/>
 		</Tabs>
 	);

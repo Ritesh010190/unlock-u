@@ -510,6 +510,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 																<Typography>{item?.joiningDate ? getMonthDateYear(item?.joiningDate) : ''}</Typography>
 																<OKRButton
 																	icon={<DeleteIcon />}
+																	title={t('delete')}
 																	className='editIcon'
 																	handleClick={(event) =>
 																		handleSelectedUserDeletion(event, [{ ...item }], indexVal, 'single')

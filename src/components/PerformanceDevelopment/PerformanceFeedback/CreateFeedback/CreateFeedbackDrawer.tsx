@@ -199,7 +199,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		}
 	};
 	const getFeedbackTypes = async (feedbackTypeId = 0) => {
-		const requestParam = ``;
+		const requestParam = `isThreeSixtyExperience=false`;
 		const resp: any = await dispatch(getFeedbackTypeData(requestParam));
 		if (resp && resp?.data && resp.data?.status === Enums.STATUS_SUCCESS) {
 			const { entityList } = resp?.data || {};
@@ -508,6 +508,7 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																}}
 																placeholderText={t('selectedDate')}
 																isDatePickerDisable={isDatesDisabled.start}
+																calendarTitle={t('singleDateStartDateTitle')}
 															/>
 														</Box>
 														{Boolean(validationCheck?.timeframeStartDate) && (

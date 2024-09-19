@@ -10,17 +10,16 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../../../service
 export const Conversation: React.FC<any> = (props) => {
 	const { handleCfrOpen, kr, okr, type, selectTab, currentUser } = props;
 	const { t } = useTranslation();
-	const conversationHighlight: any = getLocalStorageItem('conversationHighlight');
 
 	//notification conversation Highlight
 	useEffect(() => {
-		if (Boolean(conversationHighlight)) {
+		if (Boolean(getLocalStorageItem('conversationHighlight'))) {
 			handleCfrOpen({}, type, kr, okr, selectTab);
 		}
 		setTimeout(() => {
 			removeLocalStorageItem('conversationHighlight');
 		}, 7000);
-	}, [conversationHighlight]);
+	}, [getLocalStorageItem('conversationHighlight')]);
 
 	const handleOpen = (event: any) => {
 		handleCfrOpen(event, type, kr, okr, selectTab);

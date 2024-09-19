@@ -3,6 +3,7 @@ import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/c
 import { OKRDrawer } from '../Common/OKRDrawer';
 import { useTranslation } from 'react-i18next';
 import { getFullName, getMonthDateYear, getUserName } from '../../config/utils';
+import { Enums } from '../../config/enums';
 
 export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 	const { openOneOnOneDrawer, handleDrawerClose, oneOnOneEntity } = props;
@@ -25,7 +26,7 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 										<ListItem className='meeting-col1'>
 											<Typography variant='body2'>
 												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('1-on-1 With')}</span>
+													<span className='txt-wrap'>{t('oneOnOneWith')}</span>
 												</span>
 											</Typography>
 										</ListItem>
@@ -33,14 +34,14 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 										<ListItem className='meeting-col3'>
 											<Typography variant='body2'>
 												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('Requested on')}</span>
+													<span className='txt-wrap'>{t('scheduledOnText')}</span>
 												</span>
 											</Typography>
 										</ListItem>
 										<ListItem className='meeting-col4'>
 											<Typography variant='body2'>
 												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('Last Modified')}</span>
+													<span className='txt-wrap'>{t('lastModifiedLabel')}</span>
 												</span>
 											</Typography>
 										</ListItem>
@@ -93,11 +94,43 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 											</ListItem>
 
 											<ListItem className='meeting-col3'>
-												<Box className='date-txt'>
+												{/* <Box className='date-txt'>
 													<Typography>
-														{oneOnOneEntity?.createdOn ? getMonthDateYear(oneOnOneEntity?.createdOn) : ''}
+														{oneOnOneEntity?.meetingStartDate && oneOnOneEntity?.meetingStartTime
+															? oneOnOneEntity?.meetingStartDate + ' ' + oneOnOneEntity?.meetingStartTime
+															: ''}
 													</Typography>
-												</Box>
+													<Typography>
+														{oneOnOneEntity?.meetingEndDate && oneOnOneEntity?.meetingEndTime
+															? oneOnOneEntity?.meetingEndDate + ' ' + oneOnOneEntity?.meetingEndTime
+															: ''}
+													</Typography>
+												</Box> */}
+												{oneOnOneEntity?.meetingStartDate === oneOnOneEntity?.meetingEndDate ? (
+													<>
+														<Box className='meeting-schedule-date meeting-schedule-single-date'>
+															<Typography className='schedule-date'>{oneOnOneEntity?.meetingStartDate}</Typography>
+															<Typography className='schedule-time'>
+																{oneOnOneEntity?.meetingStartTime + ' - ' + oneOnOneEntity?.meetingEndTime}
+															</Typography>
+														</Box>
+													</>
+												) : (
+													<>
+														<Box className='meeting-schedule-date'>
+															<Typography className='schedule-date'>
+																{oneOnOneEntity?.meetingStartDate + ' - '}{' '}
+															</Typography>
+															<Typography className='schedule-time'>{oneOnOneEntity?.meetingStartTime}</Typography>
+														</Box>
+														<Box className='meeting-schedule-date'>
+															<Typography className='schedule-date'>
+																{oneOnOneEntity?.meetingEndDate + ' - '}
+															</Typography>
+															<Typography className='schedule-time'>{oneOnOneEntity?.meetingEndTime}</Typography>
+														</Box>
+													</>
+												)}
 											</ListItem>
 											<ListItem className='meeting-col4'>
 												<Box className='date-txt'>
@@ -112,6 +145,20 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 										<Box className='expanded-row'>
 											<Typography variant='h4'>{t('titleLabel')}</Typography>
 											<Typography>{oneOnOneEntity?.title || ''}</Typography>
+										</Box>
+										<Box className='expanded-row'>
+											<Typography variant='h4'>{t('natureOfMeeting')}</Typography>
+											<Typography>
+												{oneOnOneEntity?.natureOfMeeting === Enums.ONE
+													? 'Online'
+													: oneOnOneEntity?.natureOfMeeting === Enums.TWO
+													? 'In-person'
+													: '' || ''}
+											</Typography>
+										</Box>
+										<Box className='expanded-row'>
+											<Typography variant='h4'>{t('meetingLink')}</Typography>
+											<Typography>{oneOnOneEntity?.meetingLink || '--'}</Typography>
 										</Box>
 										<Box className='expanded-row'>
 											<Typography variant='h4'>{t('agendaLabel')}</Typography>

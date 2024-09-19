@@ -184,10 +184,10 @@
 					@include justify-content(space-between);
 				}
 				&.meeting-col3 {
-					width: 18%;
+					width: 21%;
 				}
 				&.meeting-col4 {
-					width: 34%;
+					width: 31%;
 				}
 			}
 		}
@@ -315,7 +315,36 @@
 					}
 				}
 			}
-
+			&.meeting-col2 {
+				padding-right: 0;
+				.meeting-title-details {
+					width: calc(100% - 15px);
+				}
+				.meeting-btn {
+					padding: 0;
+					width: 14px;
+					height: 14px;
+					margin: 0 !important;
+				}
+			}
+			&.meeting-col3 {
+				@include flex-direction(column);
+				@include align-items(flex-start);
+				.meeting-schedule-date {
+					@include flex;
+					@include align-items(center);
+					.schedule-time {
+						color: $color-secondary1;
+						margin-left: 3px;
+					}
+					&.meeting-schedule-single-date {
+						@include flex-direction(column);
+						.schedule-time {
+							margin-left: 0;
+						}
+					}
+				}
+			}
 			&.meeting-col4 {
 				@include justify-content(space-between);
 				.user-actions {
@@ -464,6 +493,36 @@
 				}
 			}
 		}
+		.meeting-date-and-time {
+			@include flex;
+			@include align-items(center);
+			input {
+				&.form-control {
+					width: 120px;
+					padding: 4px 10px;
+					margin-right: 5px;
+					font-size: $font-size-h5;
+					line-height: $line-height2;
+					border: 1.4px solid rgba($color-input-field, 0.5);
+					@include border-radius(6px);
+					font-family: $font-family-lato;
+				}
+			}
+			.meeting-date-from {
+				@include flex;
+				margin-right: 10px;
+			}
+			.meeting-date-to {
+				@include flex;
+				margin: 0 10px;
+			}
+			.meeting-duration {
+				.MuiTypography-body2 {
+					font-weight: $font-weight-bold;
+					color: $color-secondary1;
+				}
+			}
+		}
 	}
 	.no-record-meeting {
 		text-align: center;
@@ -475,7 +534,79 @@
 		}
 	}
 }
-
+.meeting-schedule-details {
+	.meeting-date-and-time {
+		.meeting-time-field {
+			min-width: 110px;
+			.MuiAutocomplete-endAdornment {
+				.MuiButtonBase-root {
+					margin: 0;
+					svg {
+						width: 14px;
+						height: 14px;
+					}
+					&:hover {
+						background: transparent;
+					}
+				}
+			}
+			/* Remove default icon for webkit browsers (Chrome, Safari) */
+			input[type='time']::-webkit-calendar-picker-indicator {
+				display: none;
+			}
+			/* Remove default icon for Firefox */
+			input[type='time'] {
+				-moz-appearance: textfield;
+			}
+		}
+	}
+	&.helperText-bottom {
+		.MuiFormLabel-root {
+			color: $color-text-info;
+			svg {
+				path {
+					fill: $color-text-info;
+				}
+			}
+		}
+		.error-field {
+			left: 110px;
+			top: -4px;
+			bottom: auto;
+			&::after,
+			&::before {
+				@include transform(rotate(0deg));
+				left: auto;
+				top: auto;
+			}
+			&::before {
+				right: 100%;
+				top: 11px;
+				border-top: 5px solid transparent;
+				border-bottom: 5px solid transparent;
+				border-right: 10px solid #ffeded;
+			}
+			&::after {
+				right: 100%;
+				top: 9.5px;
+				border-top: 6px solid transparent;
+				border-bottom: 6px solid transparent;
+				border-right: 12px solid #f3c3c3;
+			}
+		}
+		.meeting-date-and-time {
+			.form-control,
+			.meeting-time-dropdown {
+				border-color: $color-text-info !important;
+			}
+		}
+		.meeting-date-and-time {
+			.MuiInputBase-root {
+				border: 1.4px solid $color-text-info;
+			}
+		}
+	}
+}
 /**request 1-on-1 panel css start here**/
 .drawer-request-panel {
 	.drawer-form-fields {
@@ -502,6 +633,60 @@
 	.one-on-one-field {
 		sup {
 			margin-left: 2.5px;
+		}
+	}
+	.meeting-date-and-time {
+		@include flex;
+		@include align-items(center);
+		input {
+			&.form-control {
+				width: 110px;
+				padding: 4px 10px;
+				margin-right: 5px;
+				font-size: $font-size-h5;
+				line-height: $line-height2;
+				border: 1.4px solid rgba($color-input-field, 0.5);
+				@include border-radius(6px);
+				font-family: $font-family-lato;
+			}
+		}
+		.meeting-date-from {
+			@include flex;
+			margin-right: 10px;
+		}
+		.meeting-date-to {
+			@include flex;
+			margin: 0 10px;
+		}
+		.meeting-duration {
+			.MuiTypography-body2 {
+				font-weight: $font-weight-bold;
+				color: $color-secondary1;
+			}
+		}
+		.meeting-time-field {
+			min-width: 110px;
+			.MuiAutocomplete-endAdornment {
+				top: calc(50% - 12px);
+				.MuiButtonBase-root {
+					margin: 0;
+					svg {
+						width: 16px;
+						height: 16px;
+					}
+					&:hover {
+						background: transparent;
+					}
+				}
+			}
+			/* Remove default icon for webkit browsers (Chrome, Safari) */
+			input[type='time']::-webkit-calendar-picker-indicator {
+				display: none;
+			}
+			/* Remove default icon for Firefox */
+			input[type='time'] {
+				-moz-appearance: textfield;
+			}
 		}
 	}
 }
@@ -1274,6 +1459,26 @@
 					.MuiTypography-body1 {
 						margin-bottom: 8px;
 						font-weight: $font-weight-bold;
+						&.meeting-to-txt {
+							margin: 0 5px;
+						}
+					}
+					.meeting-schedule-calender {
+						@include flex;
+						.meeting-schedule-date {
+							@include flex;
+							@include align-items(center);
+							.schedule-time {
+								color: $color-secondary1;
+							}
+						}
+						&.meeting-schedule-calender-single {
+							.meeting-schedule-date {
+								.schedule-date {
+									margin-right: 5px;
+								}
+							}
+						}
 					}
 				}
 			}
@@ -1629,5 +1834,13 @@
 			background: $color-white;
 			margin-top: 25px;
 		}
+	}
+}
+.time-field-popper {
+	.MuiAutocomplete-listbox {
+		@include custom-scrollbar;
+	}
+	.MuiAutocomplete-option {
+		padding: 6px 10px;
 	}
 }

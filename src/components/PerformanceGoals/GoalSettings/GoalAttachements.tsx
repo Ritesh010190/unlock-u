@@ -7,15 +7,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
 
 export const GoalAttachments: React.FC<any> = (props) => {
-	const {
-		t,
-		feedbackFormDetails,
-		feedbackFormType,
-		performanceGoalsList,
-		setGoalDocumentCount,
-		loader,
-		setLoader,
-	} = props;
+	const { t, feedbackFormDetails, feedbackFormType, performanceGoalsList, setGoalDocumentCount, loader, setLoader } =
+		props;
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const preventDefault = (event: any) => event.preventDefault();
 	const dispatch = useDispatch();
@@ -45,9 +38,9 @@ export const GoalAttachments: React.FC<any> = (props) => {
 				setPerformanceGoalsDeletedDocument(deletedDocList);
 				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
 
-			setLoader(false);
+				setLoader(false);
 			} else {
-				dispatch(setPerfomanceGoalAttachmentCount(0));				
+				dispatch(setPerfomanceGoalAttachmentCount(0));
 				setLoader(false);
 			}
 		} catch (error) {}
@@ -75,11 +68,9 @@ export const GoalAttachments: React.FC<any> = (props) => {
 					pipFormType={feedbackFormType}
 					setLoader={() => {}}
 					documentList={performanceGoalsDocument}
-					uploadDocumentType='goalscategoryattachments'
+					uploadDocumentType='goalsCategoryAttachments'
 					showDeletedList={true}
 					deletedDocumentList={performanceGoalsDeletedDocument}
-
-
 				/>
 			</Box>
 			{modalProps.open && (

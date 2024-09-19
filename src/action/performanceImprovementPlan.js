@@ -51,6 +51,7 @@ import {
 	HIGHLIGHT_FEEDBACK_ID,
 	RELOAD_DETAILS_PAGE,
 	SET_FEEDBACK_IMPROVEMENT_ID,
+	SET_THREE_SIXTY_ID,
 } from '../action/actionTypes';
 export const getPIPNomineeSearch = (data) => {
 	return () => {
@@ -312,6 +313,12 @@ export const setPipImprovementData = (reload = null) => {
 export const setFeedbackImprovementData = (reload = null) => {
 	return {
 		type: SET_FEEDBACK_IMPROVEMENT_ID,
+		payload: reload,
+	};
+};
+export const setThreeSixtyData = (reload = null) => {
+	return {
+		type: SET_THREE_SIXTY_ID,
 		payload: reload,
 	};
 };

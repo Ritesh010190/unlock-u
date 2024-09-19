@@ -532,3 +532,7 @@ input::placeholder {
 	color: $color-primary2;
 	opacity: 0.5;
 }
+.ck.ck-editor__main .ck-placeholder {
+	color: $color-primary2 !important;
+	opacity: 0.7 !important;
+}

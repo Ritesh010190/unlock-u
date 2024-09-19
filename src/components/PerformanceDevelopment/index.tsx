@@ -15,6 +15,7 @@ import '../../styles/pages/performance-development/pipList.scss';
 import '../../styles/pages/performance-development/pip-view-mode.scss';
 import '../../styles/pages/performance-development/performanceFeedback.scss';
 import '../../styles/pages/performance-development/upload-documents.scss';
+import { ThreeSixetyExperience } from './ThreeSixetyExperience';
 
 export const PerformanceDevelopment = (props: any) => {
 	const { t } = useTranslation();
@@ -46,6 +47,7 @@ export const PerformanceDevelopment = (props: any) => {
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
 		dispatch(currentDashboardTab(newValue));
+		setOpenViewFeedbackForm({ open: false, feedbackItem: null });
 	};
 	const handleCreatePIPFormOpenClick = (e: any, feedbackDetails: any, feedbackItem: any) => {
 		try {
@@ -114,7 +116,7 @@ export const PerformanceDevelopment = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<PerformanceDevTabPanel value={tabSelected} index={0}>
-					<PerformanceFeedback
+					<ThreeSixetyExperience
 						loader={loader}
 						setLoader={setLoader}
 						handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
@@ -128,6 +130,20 @@ export const PerformanceDevelopment = (props: any) => {
 					/>
 				</PerformanceDevTabPanel>
 				<PerformanceDevTabPanel value={tabSelected} index={1}>
+					<PerformanceFeedback
+						loader={loader}
+						setLoader={setLoader}
+						handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
+						openViewFeedbackForm={openViewFeedbackForm}
+						setOpenViewFeedbackForm={setOpenViewFeedbackForm}
+						handleFeedbackItemClick={handleFeedbackItemClick}
+						openCreateFeedbackForm={openCreateFeedbackForm}
+						setOpenCreateFeedbackForm={setOpenCreateFeedbackForm}
+						setFeedbackDetailsForPip={setFeedbackDetailsForPip}
+						setGoBackToFeedback={setGoBackToFeedback}
+					/>
+				</PerformanceDevTabPanel>
+				<PerformanceDevTabPanel value={tabSelected} index={2}>
 					<PerformanceImprovementPlan
 						loader={loader}
 						setLoader={setLoader}

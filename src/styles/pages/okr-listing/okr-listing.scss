@@ -876,7 +876,7 @@
 		@include custom-scrollbar;
 		.popup-progress-box {
 			@include flex;
-			@include align-items(end);
+			@include align-items(flex-end);
 			> .MuiTypography-h6 {
 				width: 36px;
 				color: $color-threshold;
@@ -1022,8 +1022,8 @@
 				margin-top: 0px;
 				width: calc(100% - 51px);
 				margin-right: 0px;
-				display: flex;
-				justify-content: flex-end;
+				@include flex;
+				@include justify-content(flex-end);
 				padding: 0 5px;
 				min-height: 16px;
 				.MuiTypography-h6 {

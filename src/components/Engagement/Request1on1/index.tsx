@@ -55,6 +55,9 @@ import {
 	checkUnSavePopUpVisible,
 	createUUID,
 	urlPatternValidation,
+	combineDateTime,
+	convertDateTimeToUTC,
+	convertDateTimeToUserTimezone,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
@@ -68,7 +71,7 @@ import moment from 'moment';
 import { isOneOnOneRefresh } from '../../../action/signalR';
 import { MomDrawer } from './MomDrawer';
 import { UpArrowIcon } from '../../../config/svg/ArrowSvg';
-import { getMonthDateYear } from '../../../config/utils';
+import { getMonthDateYear, generateDefaultTimeOptions } from '../../../config/utils';
 import { getAllGlobalTask } from '../../../action/globalTask';
 import MeetingNotesDownload from './MeetingNotesDownload';
 import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
@@ -95,6 +98,7 @@ export const Request1on1 = (props: any) => {
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 
+	const defaultTimeOptions = generateDefaultTimeOptions();
 	const staticData = {
 		requestId: 0,
 		requestedTo: 0,
@@ -103,6 +107,10 @@ export const Request1on1 = (props: any) => {
 		isQuickLaunch: false,
 		selectedUser: [],
 		meetingLink: '',
+		meetingStartDate: new Date(),
+		meetingEndDate: new Date(),
+		meetingStartTime: defaultTimeOptions[0],
+		meetingEndTime: defaultTimeOptions[1],
 	};
 	const staticErrorObject = {
 		error: '',
@@ -119,6 +127,7 @@ export const Request1on1 = (props: any) => {
 	const [oneToOneUserError, setOneToOneUserError] = useState<any>(staticErrorObject);
 	const [oneToOneTitleOnLaunchError, setOneToOneTitleLaunchError] = useState<any>(staticErrorObject);
 	const [oneToOneMeetingLinkError, setOneToOneMeetingLinkError] = useState<any>(staticErrorObject);
+	const [oneToOneMeetingDateError, setOneToOneMeetingDateError] = useState<any>(staticErrorObject);
 
 	const [oneOnOneList, setOneOnOneList] = useState<any>(null);
 	const [totalUser, setTotalUser] = useState(0);
@@ -289,8 +298,21 @@ export const Request1on1 = (props: any) => {
 					if (entity) {
 						const { oneToOneDetails, completedCount, notCompletedCount, totalRecords } = entity || {};
 						if (oneToOneDetails && oneToOneDetails.length) {
-							const updatedData = oneToOneDetails;
-							setOneOnOneList(updatedData);
+							oneToOneDetails.map((data: any) => {
+								let localStartDateTime = convertDateTimeToUserTimezone(
+									data.meetingStartDate || '',
+									data.meetingStartTime || ''
+								);
+								let localEndDateTime = convertDateTimeToUserTimezone(
+									data.meetingEndDate || '',
+									data.meetingEndTime || ''
+								);
+								data.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
+								data.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
+								data.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
+								data.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
+							});
+							setOneOnOneList(oneToOneDetails);
 							// getTeamDetails();
 						} else {
 							setDefaultData(1);
@@ -420,6 +442,7 @@ export const Request1on1 = (props: any) => {
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneUserError(staticErrorObject);
 			setOneToOneMeetingLinkError(staticErrorObject);
+			setOneToOneMeetingDateError(staticErrorObject);
 			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
 			setIsFormEdited(false);
 		} else if (type === 'launch') {
@@ -433,6 +456,7 @@ export const Request1on1 = (props: any) => {
 			setModalProps({ open: false, type: '', message: '', details: '' });
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneMeetingLinkError(staticErrorObject);
+			setOneToOneMeetingDateError(staticErrorObject);
 			setOneToOneUserError(staticErrorObject);
 			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
 			setIsFormEdited(false);
@@ -453,6 +477,7 @@ export const Request1on1 = (props: any) => {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
 				setOneToOneMeetingLinkError(staticErrorObject);
+				setOneToOneMeetingDateError(staticErrorObject);
 				setOneToOneTitleLaunchError(staticErrorObject);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
@@ -461,12 +486,19 @@ export const Request1on1 = (props: any) => {
 	};
 	const validateDetails = (requestPayload: any) => {
 		if (requestOneOnOneDrawer?.type !== 'Edit') {
+			const employeeId =
+				requestPayload?.selectedUser.length > 0
+					? requestPayload?.selectedUser.find((user: any) => user.employeeId)?.employeeId
+					: null;
+
+			requestPayload.requestedTo = requestPayload.requestedTo || employeeId;
 			if (!requestPayload?.requestedTo) {
 				setOneToOneUserError({
 					error: true,
 					helperText: 'Please select a user',
 					type: 'requestedTo',
 				});
+				moveScrollToBox('box-oneToOneUser');
 				return false;
 			}
 		}
@@ -477,6 +509,36 @@ export const Request1on1 = (props: any) => {
 				helperText: 'Please enter title',
 				type: 'oneToOneTitle',
 			});
+			moveScrollToBox('box-oneToOneTitle');
+			return false;
+		}
+		if (!requestPayload?.meetingStartTime || !requestPayload?.meetingEndTime) {
+			setOneToOneMeetingDateError({
+				error: true,
+				helperText: 'Please enter valid meeting date or time',
+				type: 'meetingEndTime',
+			});
+			moveScrollToBox('box-oneToOneMeetingDate');
+			return false;
+		}
+		const startDateTime = combineDateTime(requestPayload?.meetingStartDate, requestPayload?.meetingStartTime);
+		const endDateTime = combineDateTime(requestPayload?.meetingEndDate, requestPayload?.meetingEndTime);
+		if (endDateTime <= startDateTime) {
+			setOneToOneMeetingDateError({
+				error: true,
+				helperText: 'Please enter valid meeting date or time',
+				type: 'meetingEndTime',
+			});
+			moveScrollToBox('box-oneToOneMeetingDate');
+			return false;
+		}
+		if (requestPayload?.meetingLink && !urlPatternValidation(requestPayload?.meetingLink)) {
+			setOneToOneMeetingLinkError({
+				error: true,
+				helperText: 'Please enter valid meeting link',
+				type: 'oneToOneMeetingLink',
+			});
+			moveScrollToBox('box-oneToOneMeetingLink');
 			return false;
 		}
 		let remarkText = requestPayload.onetoOneRemark.trim();
@@ -492,14 +554,8 @@ export const Request1on1 = (props: any) => {
 				helperText: 'Please enter Agenda',
 				type: 'oneToOneAgenda',
 			});
+			moveScrollToBox('box-requestOneOnOneAgenda');
 			return false;
-		}
-		if (requestPayload?.meetingLink && !urlPatternValidation(requestPayload?.meetingLink)) {
-			setOneToOneMeetingLinkError({
-				error: true,
-				helperText: 'Please enter valid meeting link',
-				type: 'oneToOneMeetingLink',
-			});
 		} else {
 			return true;
 		}
@@ -517,6 +573,13 @@ export const Request1on1 = (props: any) => {
 			requestPayload.meetingLink =
 				requestPayload?.natureOfMeeting === Enums.ONE ? requestPayload?.meetingLink || '' : '';
 			let response: any = null;
+
+			let meetingStartDateTime = convertDateTimeToUTC(requestPayload.meetingStartDate, requestPayload.meetingStartTime);
+			let meetingEndDateTime = convertDateTimeToUTC(requestPayload.meetingEndDate, requestPayload.meetingEndTime);
+			requestPayload.meetingStartDate = meetingStartDateTime[0] || '';
+			requestPayload.meetingStartTime = meetingStartDateTime[1] || '';
+			requestPayload.meetingEndDate = meetingEndDateTime[0] || '';
+			requestPayload.meetingEndTime = meetingEndDateTime[1] || '';
 			if (requestType === 'Add' || requestType === 'Direct') {
 				response = await dispatch(createOneOneRequest(requestPayload));
 				handleAPIResponse(response, requestType, type);
@@ -542,6 +605,18 @@ export const Request1on1 = (props: any) => {
 	const handleAPIResponse = async (response: any, requestType: string, type: string) => {
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
+				const { entity } = response?.data || {};
+
+				let localStartDateTime = convertDateTimeToUserTimezone(
+					entity.meetingStartDate || '',
+					entity.meetingStartTime || ''
+				);
+				let localEndDateTime = convertDateTimeToUserTimezone(entity.meetingEndDate || '', entity.meetingEndTime || '');
+				entity.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
+				entity.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
+				entity.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
+				entity.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
+
 				// const { messageList } = response.data;
 				// const keys = Object.keys(messageList);
 				// const messages = keys.map((item) => messageList[item]);
@@ -552,7 +627,7 @@ export const Request1on1 = (props: any) => {
 				// setFormData(staticData);
 				if (type === 'launch') {
 					setOpenLaunchForm({ open: false, type: '', details: null });
-					handleDirectLaunchClick(type, response?.data?.entity, requestType);
+					handleDirectLaunchClick(type, entity, requestType);
 				} else {
 					//=================================================================
 					if (requestType === 'Add' || requestType === 'Direct') {
@@ -561,7 +636,6 @@ export const Request1on1 = (props: any) => {
 						setFormData(staticData);
 						setOpenLaunchForm({ open: false, type: '', details: null });
 					} else {
-						const { entity } = response?.data || {};
 						const details = await getNotesAndTaskDetails(entity);
 						setOpenLaunchForm({
 							open: true,
@@ -642,11 +716,22 @@ export const Request1on1 = (props: any) => {
 			const reqParams = `requestId=${requestPayload?.oneToOneDetailId}`;
 			const resp: any = await dispatch(launchOneOnOneData(reqParams));
 			if (resp && resp?.data) {
+				const { entity } = resp?.data || {};
+				let localStartDateTime = convertDateTimeToUserTimezone(
+					entity.meetingStartDate || '',
+					entity.meetingStartTime || ''
+				);
+				let localEndDateTime = convertDateTimeToUserTimezone(entity.meetingEndDate || '', entity.meetingEndTime || '');
+				entity.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
+				entity.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
+				entity.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
+				entity.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
+
 				setLoader(false);
 				if (requestType === 'Direct' || type === 'launch') {
-					resp?.data?.entity && directLaunchRequestOneOnOne(resp?.data?.entity);
+					entity && directLaunchRequestOneOnOne(entity);
 				} else {
-					resp?.data?.entity && handleClickRequestOneOnOneLaunch({}, resp?.data?.entity);
+					entity && handleClickRequestOneOnOneLaunch({}, entity);
 				}
 			} else {
 				setLoader(false);
@@ -892,7 +977,7 @@ export const Request1on1 = (props: any) => {
 				setOneToOneUserError(staticErrorObject);
 				setOneToOneTitleError(staticErrorObject);
 				setOneToOneMeetingLinkError(staticErrorObject);
-
+				setOneToOneMeetingDateError(staticErrorObject);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
 
@@ -905,6 +990,7 @@ export const Request1on1 = (props: any) => {
 				setModalProps({ open: false, type: '', message: '', details: '' });
 				setOneToOneTitleError(staticErrorObject);
 				setOneToOneMeetingLinkError(staticErrorObject);
+				setOneToOneMeetingDateError(staticErrorObject);
 				setOneToOneUserError(staticErrorObject);
 				handleSubmitOneOnOneRequest(
 					modalProps?.details.type,
@@ -917,6 +1003,7 @@ export const Request1on1 = (props: any) => {
 			setOneToOneUserError(staticErrorObject);
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneMeetingLinkError(staticErrorObject);
+			setOneToOneMeetingDateError(staticErrorObject);
 			setOneToOneTitleLaunchError(staticErrorObject);
 
 			setModalProps({ open: false, type: '', message: '', details: '' });
@@ -974,6 +1061,8 @@ export const Request1on1 = (props: any) => {
 		const taskCreateRequests: any = [];
 		const noteCreateRequests: any = [];
 		let myTasks: any[] = [];
+		let isTaskChanged = false;
+
 		if (select1on1Tab === Enums.ONE) {
 			myTasks = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 		} else if (select1on1Tab === Enums.TWO) {
@@ -993,7 +1082,11 @@ export const Request1on1 = (props: any) => {
 					moveScrollToBox('my_task_list');
 					return;
 				}*/
+
 			myTasks?.forEach((task: any) => {
+				if (task.isTaskChanged || task?.isTaskAddedNew) {
+					isTaskChanged = true;
+				}
 				let formTaskLink: any[] = [];
 				task?.link?.forEach((linkArray: any) => {
 					formTaskLink.push(linkArray.link);
@@ -1060,15 +1153,22 @@ export const Request1on1 = (props: any) => {
 		} else if (!isNoteAdded && oneToOnePrivateNotesData?.description !== requestPayload?.oneToOnePrivateNotes) {
 			isNoteAdded = true;
 		}
+		let meetingStartDateTime = convertDateTimeToUTC(requestPayload.meetingStartDate, requestPayload.meetingStartTime);
+		let meetingEndDateTime = convertDateTimeToUTC(requestPayload.meetingEndDate, requestPayload.meetingEndTime);
 		const requestOneOneUpdate = {
 			requestId: requestPayload?.oneToOneDetailId || 0,
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
 			oneToOneTitle: requestPayload?.title || staticTitleText,
 			isNoteAdded: isNoteAdded,
+			isTaskChanged: isTaskChanged,
 			meetingLink: requestPayload?.natureOfMeeting === Enums.ONE ? requestPayload?.meetingLink || '' : '',
 			natureOfMeeting: requestPayload?.natureOfMeeting,
 			taskCreateRequests,
 			noteCreateRequests,
+			meetingStartDate: meetingStartDateTime[0] || '',
+			meetingStartTime: meetingStartDateTime[1] || '',
+			meetingEndDate: meetingEndDateTime[0] || '',
+			meetingEndTime: meetingEndDateTime[1] || '',
 		};
 		const response: any = await dispatch(updateOneOneRequest(requestOneOneUpdate));
 		handleAPIResponse(response, 'Edit', 'save');
@@ -1143,6 +1243,7 @@ export const Request1on1 = (props: any) => {
 											...requestPayload,
 											dueDate: requestPayload?.dueDate ? new Date(requestPayload?.dueDate) : null,
 											momentDueDate: requestPayload?.dueDate ? moment(new Date(requestPayload?.dueDate)) : null,
+											isEdited: true,
 										};
 									}
 									return { ...data, isEditMode: false, disabled: false };
@@ -1828,6 +1929,8 @@ export const Request1on1 = (props: any) => {
 								userDetail={userDetail}
 								oneToOneMeetingLinkError={oneToOneMeetingLinkError}
 								setOneToOneMeetingLinkError={setOneToOneMeetingLinkError}
+								oneToOneMeetingDateError={oneToOneMeetingDateError}
+								setOneToOneMeetingDateError={setOneToOneMeetingDateError}
 								oneToOneSettings={oneToOneSettings}
 							/>
 						</Box>
@@ -1868,12 +1971,7 @@ export const Request1on1 = (props: any) => {
 					open={momDrawer}
 					drawerClassName={`main-drawer-panel main-drawer-no-footer`}
 					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={
-						<>
-							{t('Minutes of Meetings')}
-							{/* <span className='import-okr-count'>{momHeaderTitle || ''}</span> */}
-						</>
-					}
+					headerTitle={t('minutesOfMeeting')}
 					loader={loader}
 					children={
 						<Box className='drawer-inner-content'>

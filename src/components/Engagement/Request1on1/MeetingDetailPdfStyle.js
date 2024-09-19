@@ -410,11 +410,7 @@ export const styles = StyleSheet.create({
 		width: '100%',
 	},
 	meeting_date: {
-		paddingBottom: 0,
-		display: 'flex',
-		justifyContent: 'flex-end',
-		flexDirection: 'row',
-		alignItems: 'center',
+		paddingBottom: 20,
 	},
 	meeting_attendees: {
 		paddingBottom: 20,
@@ -442,5 +438,14 @@ export const styles = StyleSheet.create({
 		fontSize: 11,
 		fontWeight: 400,
 		color: '#292929',
+	},
+	meeting_schedule: {
+		display: 'flex',
+		justifyContent: 'flex-start',
+		flexDirection: 'row',
+		alignItems: 'center',
+	},
+	meeting_time_text: {
+		color: '#416390',
 	},
 });

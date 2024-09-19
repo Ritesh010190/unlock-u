@@ -8,13 +8,30 @@ import { DownloadIcon } from '../../../config/svg/CommonSvg';
 import { getMeetingNotes } from '../../../action/oneOnOneRequest';
 import { getUserDetails } from '../../../config/utils';
 import { MeetingDetailPdf } from './MeetingDetailPdf';
-import { getMonthDateYearTime } from '../../../config/utils';
+import { getMonthDateYearTime, convertDateTimeToUserTimezone, generateDefaultTimeOptions } from '../../../config/utils';
 
 export default function MeetingNotesDownload(props) {
 	const { itemDetail, setLoader } = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const textInput = useRef();
+
+	const staticTitleText = '1-on-1 Meeting';
+	const defaultTimeOptions = generateDefaultTimeOptions();
+	const staticData = {
+		requestId: 0,
+		requestedTo: 0,
+		onetoOneRemark: '',
+		oneToOneTitle: staticTitleText,
+		isQuickLaunch: false,
+		selectedUser: [],
+		meetingLink: '',
+		meetingStartDate: new Date(),
+		meetingEndDate: new Date(),
+		meetingStartTime: defaultTimeOptions[0],
+		meetingEndTime: defaultTimeOptions[1],
+	};
+
 	const [meetingDetail, setMeetingDetail] = useState(null);
 	const [show, setShow] = useState(false);
 	// const [loader, setLoader] = useState(false);
@@ -41,7 +58,17 @@ export default function MeetingNotesDownload(props) {
 			if (res) {
 				if (res && res.data && res.data.status === 200) {
 					//setShow(true);
-					setMeetingDetail(res.data.entity);
+					let data = res.data.entity;
+					let localStartDateTime = convertDateTimeToUserTimezone(
+						data.meetingStartDate || '',
+						data.meetingStartTime || ''
+					);
+					let localEndDateTime = convertDateTimeToUserTimezone(data.meetingEndDate || '', data.meetingEndTime || '');
+					data.meetingStartDate = localStartDateTime[0] || staticData.meetingStartDate;
+					data.meetingStartTime = localStartDateTime[1] || staticData.meetingStartTime;
+					data.meetingEndDate = localEndDateTime[0] || staticData.meetingEndDate;
+					data.meetingEndTime = localEndDateTime[1] || staticData.meetingEndTime;
+					setMeetingDetail(data);
 				} else {
 					setLoader(false);
 					setShow(false);
@@ -82,9 +109,9 @@ export default function MeetingNotesDownload(props) {
 						document={meetingDetail && <MeetingDetailPdf data={meetingDetail} {...props} />}
 						fileName={
 							meetingDetail &&
-							`${'MoM_'}${
-								meetingDetail?.launchCompletedDate ? getMonthDateYearTime(meetingDetail?.launchCompletedDate) : ''
-							}${meetingDetail?.launchCompletedDate ? '_' : ''}${meetingDetail.oneToOneTitle}.pdf`
+							`${'MoM_'}${meetingDetail.meetingStartDate ? meetingDetail.meetingStartDate : ''}${
+								meetingDetail.meetingStartDate ? '_' : ''
+							}${meetingDetail.oneToOneTitle}.pdf`
 						}
 						style={{ display: 'none' }}
 					>

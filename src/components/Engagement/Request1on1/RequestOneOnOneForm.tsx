@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	Box,
 	Typography,
@@ -12,6 +12,8 @@ import {
 	RadioGroup,
 	FormControlLabel,
 	Radio,
+	Select,
+	MenuItem,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import GlobalSearch from '../../Common/GlobalSearch';
@@ -19,18 +21,28 @@ import GlobalSearch from '../../Common/GlobalSearch';
 import { useDispatch, useSelector } from 'react-redux';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { getUserById, updatePage } from '../../../action/common';
-import { getUserName, urlPatternValidation } from '../../../config/utils';
-import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
+import {
+	generateDefaultTimeOptions,
+	generateTimeOptions,
+	getUserName,
+	urlPatternValidation,
+	calculateDateDifference,
+	addThirtyMinutes,
+} from '../../../config/utils';
+import { CalendarIcon, DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { ErrorIcon, ReportingToIcon, TitleIcon } from '../../../config/svg/formElementIcons';
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { AddLinkIcon } from '../../../config/svg/CommonSvg';
+import { AddLinkIcon, DesignationIcon } from '../../../config/svg/CommonSvg';
 import { NatureMeetingOptions } from '../../../config/constant';
 import { getSearchForFeedbackOneToOne } from '../../../action/personalFeedback';
 import { getFeedbackOneToOneSetting } from '../../../action/adminPerformanceDevelopment';
+import { Enums } from '../../../config/enums';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { Autocomplete } from '@material-ui/lab';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const {
@@ -52,6 +64,8 @@ export const RequestOneOnOneForm = (props: any) => {
 		oneToOneSettings,
 		oneToOneAgendaError,
 		setOneToOneAgendaError,
+		oneToOneMeetingDateError,
+		setOneToOneMeetingDateError,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -62,7 +76,35 @@ export const RequestOneOnOneForm = (props: any) => {
 		team: false,
 		roleId: false,
 	});
+	const minDateValue =
+		isEdit && editableDetails
+			? new Date(editableDetails.meetingStartDate) > new Date()
+				? new Date()
+				: new Date(editableDetails.meetingStartDate)
+			: new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 12);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+
+	const timeOptions = generateTimeOptions();
+	const defaultTimeOptions = generateDefaultTimeOptions();
+
+	const [meetingStartDateRange, setMeetingStartDateRange] = useState<any>(
+		isEdit && editableDetails ? editableDetails?.meetingStartDate : formData?.meetingStartDate || new Date()
+	);
+	const [meetingEndDateRange, setMeetingEndDateRange] = useState<any>(
+		isEdit && editableDetails ? editableDetails?.meetingEndDate : formData?.meetingEndDate || new Date()
+	);
+	const [meetingStartTime, setMeetingStartTime] = useState<any>(
+		isEdit && editableDetails ? editableDetails?.meetingStartTime : formData?.meetingStartTime || defaultTimeOptions[0]
+	);
+	const [meetingEndTime, setMeetingEndTime] = useState<any>(
+		isEdit && editableDetails ? editableDetails?.meetingEndTime : formData?.meetingEndTime || defaultTimeOptions[1]
+	);
+	const [dateDifference, setDateDifference] = useState<any>();
+
 	useEffect(() => {
+		calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, meetingEndTime);
 		if (!oneToOneSettings) {
 			dispatch(getFeedbackOneToOneSetting());
 		}
@@ -85,6 +127,10 @@ export const RequestOneOnOneForm = (props: any) => {
 				onetoOneRemark: editableDetails?.oneToOneRemark || null,
 				meetingLink: editableDetails?.meetingLink || '',
 				natureOfMeeting: editableDetails.natureOfMeeting,
+				meetingStartDate: editableDetails.meetingStartDate || new Date(),
+				meetingEndDate: editableDetails.meetingEndDate || new Date(),
+				meetingStartTime: editableDetails.meetingStartTime || defaultTimeOptions[0],
+				meetingEndTime: editableDetails.meetingEndTime || defaultTimeOptions[1],
 				// selectedUser: [editableDetails],
 				// requestedTo: editableDetails?.employeeId || 0,
 			});
@@ -97,10 +143,82 @@ export const RequestOneOnOneForm = (props: any) => {
 				requestedTo: directEmpDetails?.employeeId || 0,
 				natureOfMeeting: directEmpDetails?.natureOfMeeting,
 				meetingLink: '',
+				meetingStartDate: directEmpDetails.meetingStartDate || new Date(),
+				meetingEndDate: directEmpDetails.meetingEndDate || new Date(),
+				meetingStartTime: directEmpDetails.meetingStartTime || defaultTimeOptions[0],
+				meetingEndTime: directEmpDetails.meetingEndTime || defaultTimeOptions[1],
 			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isEdit, editableDetails, isDirect, directEmpDetails]);
+
+	const calculateDateAndTimeDifference = async (startDate: any, startTime: any, endDate: any, endTime: any) => {
+		let difference = calculateDateDifference(
+			new Date(startDate || meetingStartDateRange),
+			startTime || meetingStartTime,
+			new Date(endDate || meetingEndDateRange),
+			endTime || meetingEndTime
+		);
+		setDateDifference(difference);
+	};
+
+	const handleStartTimeChange = async (value: any) => {
+		let newMeetingEndTime = value;
+		if (value) {
+			if (value <= '23:30') {
+				newMeetingEndTime = addThirtyMinutes(value);
+			}
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, value, meetingEndDateRange, newMeetingEndTime);
+		}
+		setMeetingStartTime(value);
+		setMeetingEndTime(newMeetingEndTime);
+		setFormData({ ...formData, meetingStartTime: value, meetingEndTime: newMeetingEndTime });
+	};
+
+	const handleEndTimeChange = async (value: any) => {
+		setMeetingEndTime(value);
+		setUserFieldData('meetingEndTime', value);
+		if (value) {
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, value);
+		}
+	};
+
+	const handleStartDateChange = async (range: any) => {
+		if (range) {
+			setMeetingStartDateRange(range);
+			setUserFieldData('meetingStartDate', range);
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(range, meetingStartTime, meetingEndDateRange, meetingEndTime);
+		}
+	};
+
+	const handleEndDateChange = async (range: any) => {
+		if (range) {
+			setIsFormEdited(true);
+			setMeetingEndDateRange(range);
+			setUserFieldData('meetingEndDate', range);
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, range, meetingEndTime);
+		}
+	};
 
 	const onSelectedUser = async (selected: any) => {
 		const isExist =
@@ -237,138 +355,102 @@ export const RequestOneOnOneForm = (props: any) => {
 			</Tabs>
 			<Box className='drawer-tabs-panel drawer-request-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					{!isEdit && !isDirect ? (
-						<>
-							{/* <Box
-								className={`drawer-input-field helperText-bottom ${
-									oneToOneUserError && oneToOneUserError?.error ? 'error-search' : ''
-								} `}
-							>
-								<FormControl variant='outlined' style={{ width: '100%' }}>
-									<InputLabel htmlFor='ask-feedback-from'>
-										<RequestFeedbackAgain /> {'1-on-1 with'}
-										<sup>*</sup>
-									</InputLabel>
-									<GlobalSearch
-										{...props}
-										module={'feedback'}
-										onSelectedUser={onSelectedUser}
-										fetchCycleUsers={true}
-										customClass={'user-quick-search-type2'}
-										customId={'give-pf-src'}
-										multiple={false}
-										defaultValue={null}
-										defaultFocus={null}
-										placeHolderText={null}
-										searchEmployee={searchCustomEmployee}
-										updatePage={updateCustomPage}
-										globalSearchAPIWithTeam={globalSearchWithTeam}
-										getUserById={getCustomUserById}
-									/>
-									{oneToOneUserError && oneToOneUserError.error ? (
-										<Typography className='error-field' variant='caption' color='error'>
-											{oneToOneUserError?.helperText || t('selectEmployee')}
-										</Typography>
-									) : (
-										''
-									)}
-								</FormControl>
-							</Box> */}
-							{/*  */}
-							<Box
-								// className={`field-col2 ${
-								// 	oneToOneUserError && oneToOneUserError.error ? 'select-error helperText-bottom ' : ''
-								// }`}
-								className={`drawer-input-field`}
-							>
+					<Box id='box-oneToOneUser'>
+						{!isEdit && !isDirect ? (
+							<>
 								<Box
-									className={`helperText-bottom one-on-one-field ${
-										oneToOneUserError && oneToOneUserError?.error ? 'select-error' : ''
-									} `}
+									// className={`field-col2 ${
+									// 	oneToOneUserError && oneToOneUserError.error ? 'select-error helperText-bottom ' : ''
+									// }`}
+									className={`drawer-input-field`}
 								>
-									<FormLabel>
-										<RequestFeedbackAgain /> {t('oneOnOneWith')} <i style={{ color: 'red' }}>*</i>
-									</FormLabel>
-									<MultiSelect
-										key={'selectedUser'}
-										id='team-id-dropdown'
-										selectedOptions={getUserFieldData('selectedUser') || 0}
-										optionsList={reportingToOptions}
-										onSelectOption={(value: any) => {
-											setUserFieldData('selectedUser', value);
-											setReportingToOptions([]);
-											setEmptyRecords({ ...emptyRecords, reportingTo: false });
-										}}
-										isMulti={true}
-										customFilter={() => {}}
-										placeHolder={'Search'}
-										noOptionsMessage={
-											<NoSearchRecord/>
-										}
-										showNoOptions={emptyRecords.reportingTo === true}
-										fetchAsyncData={true}
-										isSingleSelection={true}
-										performSearch={searchReportingTo}
-										closeMenuOnSelect={true}
-										labelTemplate={'avatarLabel'}
-										selectClassName={'select-search-dropdown select-search-icon'}
-										selectClassNamePrefix={'react-select'}
-										error={(oneToOneUserError && oneToOneUserError.error) || ''}
-										helperText={
-											oneToOneUserError?.helperText && (
-												<>
-													<ErrorIcon />
-													{oneToOneUserError?.helperText || ''}
-												</>
-											)
-										}
-									/>
+									<Box
+										className={`helperText-bottom one-on-one-field ${
+											oneToOneUserError && oneToOneUserError?.error ? 'select-error' : ''
+										} `}
+									>
+										<FormLabel>
+											<RequestFeedbackAgain /> {t('oneOnOneWith')} <i style={{ color: 'red' }}>*</i>
+										</FormLabel>
+										<MultiSelect
+											key={'selectedUser'}
+											id='team-id-dropdown'
+											selectedOptions={getUserFieldData('selectedUser') || 0}
+											optionsList={reportingToOptions}
+											onSelectOption={(value: any) => {
+												setUserFieldData('selectedUser', value);
+												setReportingToOptions([]);
+												setEmptyRecords({ ...emptyRecords, reportingTo: false });
+											}}
+											isMulti={true}
+											customFilter={() => {}}
+											placeHolder={'Search'}
+											noOptionsMessage={<NoSearchRecord />}
+											showNoOptions={emptyRecords.reportingTo === true}
+											fetchAsyncData={true}
+											isSingleSelection={true}
+											performSearch={searchReportingTo}
+											closeMenuOnSelect={true}
+											labelTemplate={'avatarLabel'}
+											selectClassName={'select-search-dropdown select-search-icon'}
+											selectClassNamePrefix={'react-select'}
+											error={(oneToOneUserError && oneToOneUserError.error) || ''}
+											helperText={
+												oneToOneUserError?.helperText && (
+													<>
+														<ErrorIcon />
+														{oneToOneUserError?.helperText || ''}
+													</>
+												)
+											}
+										/>
+									</Box>
+								</Box>
+							</>
+						) : isEdit && editableDetails ? (
+							<Box className='drawer-input-field user-info '>
+								<Box className='user-img'>
+									{Boolean(editableDetails?.imagePath) ? (
+										<Avatar
+											alt={`${editableDetails?.firstName} ${editableDetails?.lastName}`}
+											src={editableDetails?.imagePath}
+										/>
+									) : (
+										<Avatar>{getUserName(editableDetails)}</Avatar>
+									)}
+								</Box>
+								<Box className='user-details'>
+									<Typography variant='h4'>
+										{editableDetails?.firstName || ''} {editableDetails?.lastName || ''}
+									</Typography>
+									<Typography variant='subtitle2'>{editableDetails?.emailId || ''}</Typography>
 								</Box>
 							</Box>
-						</>
-					) : isEdit && editableDetails ? (
-						<Box className='drawer-input-field user-info '>
-							<Box className='user-img'>
-								{Boolean(editableDetails?.imagePath) ? (
-									<Avatar
-										alt={`${editableDetails?.firstName} ${editableDetails?.lastName}`}
-										src={editableDetails?.imagePath}
-									/>
-								) : (
-									<Avatar>{getUserName(editableDetails)}</Avatar>
-								)}
+						) : isDirect && directEmpDetails ? (
+							<Box className='drawer-input-field user-info '>
+								<Box className='user-img'>
+									{Boolean(directEmpDetails?.imagePath) ? (
+										<Avatar
+											alt={`${directEmpDetails?.firstName} ${directEmpDetails?.lastName}`}
+											src={directEmpDetails?.imagePath}
+										/>
+									) : (
+										<Avatar>{getUserName(directEmpDetails)}</Avatar>
+									)}
+								</Box>
+								<Box className='user-details'>
+									<Typography variant='h4'>
+										{directEmpDetails?.firstName || ''} {directEmpDetails?.lastName || ''}
+									</Typography>
+									<Typography variant='subtitle2'>{directEmpDetails?.emailId || ''}</Typography>
+								</Box>
 							</Box>
-							<Box className='user-details'>
-								<Typography variant='h4'>
-									{editableDetails?.firstName || ''} {editableDetails?.lastName || ''}
-								</Typography>
-								<Typography variant='subtitle2'>{editableDetails?.emailId || ''}</Typography>
-							</Box>
-						</Box>
-					) : isDirect && directEmpDetails ? (
-						<Box className='drawer-input-field user-info '>
-							<Box className='user-img'>
-								{Boolean(directEmpDetails?.imagePath) ? (
-									<Avatar
-										alt={`${directEmpDetails?.firstName} ${directEmpDetails?.lastName}`}
-										src={directEmpDetails?.imagePath}
-									/>
-								) : (
-									<Avatar>{getUserName(directEmpDetails)}</Avatar>
-								)}
-							</Box>
-							<Box className='user-details'>
-								<Typography variant='h4'>
-									{directEmpDetails?.firstName || ''} {directEmpDetails?.lastName || ''}
-								</Typography>
-								<Typography variant='subtitle2'>{directEmpDetails?.emailId || ''}</Typography>
-							</Box>
-						</Box>
-					) : (
-						<></>
-					)}
+						) : (
+							<></>
+						)}
+					</Box>
 					<Box className='drawer-blue-bg-full'>
-						<Box className='drawer-input-field'>
+						<Box className='drawer-input-field' id='box-oneToOneTitle'>
 							<TextField
 								fullWidth
 								className='helperText-bottom'
@@ -376,6 +458,7 @@ export const RequestOneOnOneForm = (props: any) => {
 									<>
 										<TitleIcon />
 										{t('titleLabel')}
+										<i style={{ color: 'red' }}>*</i>
 									</>
 								}
 								placeholder={t('addTitle')}
@@ -397,6 +480,193 @@ export const RequestOneOnOneForm = (props: any) => {
 									''
 								}
 							/>
+						</Box>
+						<Box
+							className={`drawer-input-field meeting-schedule-details ${
+								oneToOneMeetingDateError?.error ? 'helperText-bottom' : ''
+							}`}
+							id='box-oneToOneMeetingDate'
+						>
+							<FormLabel component='legend'>
+								<CalendarIcon />
+								{t('dateAndTime')}
+								<i style={{ color: 'red' }}>*</i>
+							</FormLabel>
+							<Box className='meeting-date-and-time '>
+								<Box className='meeting-date-from'>
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										name='startDate'
+										selectedCycleDetails={{}}
+										startDateValue={meetingStartDateRange}
+										minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+										handleDateSelection={(range: any, start: any, end: any) => {
+											handleStartDateChange(range);
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={meetingStartDateRange || null}
+										setSelectedDateRange={(range: any) => {
+											if (range) {
+												setMeetingStartDateRange(range);
+											}
+										}}
+										calendarTitle={t('singleDateStartDateTitle')}
+										placeholderText={t('selectStartDateLabel')}
+										isDatePickerDisable={false}
+									/>
+									<Autocomplete
+										freeSolo
+										className='meeting-time-field'
+										classes={{ popper: 'time-field-popper' }}
+										id='autocomplete-meetingStartTime'
+										//disableClearable
+										options={timeOptions}
+										value={meetingStartTime}
+										onChange={(event: any, newValue: any) => {
+											handleStartTimeChange(newValue);
+										}}
+										renderInput={(params: any) => (
+											<TextField
+												{...params}
+												id='txt-meetingStartTime'
+												step='60'
+												type='Time'
+												pattern='[0-9]{2}:[0-9]{2}'
+												onChange={(event: any) => {
+													handleStartTimeChange(event.target.value);
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+											/>
+										)}
+									/>
+									{/* <Select
+										value={meetingStartTime}
+										onChange={(event: any) => {
+											if (event.target.value) {
+												const value = event.target.value;
+												setIsFormEdited(true);
+												setMeetingStartTime(value);
+												setUserFieldData('meetingStartTime', value);
+												setOneToOneMeetingDateError({
+													error: '',
+													helperText: '',
+													type: '',
+												});
+											}
+										}}
+										className='meeting-time-dropdown'
+										id='start-time'
+									>
+										{timeOptions.map((time) => (
+											<MenuItem value={time} id={'view-feedback-link'}>
+												{time}
+											</MenuItem>
+										))}
+									</Select> */}
+								</Box>
+								<Typography> to </Typography>
+								<Box className='meeting-date-to'>
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										name='endDate'
+										selectedCycleDetails={{}}
+										startDateValue={meetingEndDateRange}
+										minimumDate={meetingStartDateRange ? new Date(meetingStartDateRange) : new Date()}
+										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+										handleDateSelection={(range: any, start: any, end: any) => {
+											handleEndDateChange(range);
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={meetingEndDateRange || null}
+										setSelectedDateRange={(range: any) => {
+											if (range) {
+												setMeetingEndDateRange(range);
+											}
+										}}
+										calendarTitle={t('singleDateTitle')}
+										placeholderText={t('selectEndDateLabel')}
+										isDatePickerDisable={false}
+									/>
+
+									<Autocomplete
+										freeSolo
+										className='meeting-time-field'
+										classes={{ popper: 'time-field-popper' }}
+										id='autocomplete-meetingEndTime'
+										//disableClearable
+										options={timeOptions}
+										value={meetingEndTime}
+										onChange={(event: any, newValue: any) => {
+											handleEndTimeChange(newValue);
+										}}
+										renderInput={(params: any) => (
+											<TextField
+												{...params}
+												id='txt-meetingEndTime'
+												step='60'
+												type='Time'
+												pattern='[0-9]{2}:[0-9]{2}'
+												onChange={(event: any) => {
+													handleEndTimeChange(event.target.value);
+												}}
+												InputLabelProps={{
+													shrink: true,
+												}}
+											/>
+										)}
+									/>
+
+									{/* <Select
+										value={meetingEndTime}
+										onChange={(event: any) => {
+											if (event.target.value) {
+												const value = event.target.value;
+												setIsFormEdited(true);
+												setMeetingEndTime(value);
+												setUserFieldData('meetingEndTime', value);
+												setOneToOneMeetingDateError({
+													error: '',
+													helperText: '',
+													type: '',
+												});
+											}
+										}}
+										className='meeting-time-dropdown'
+										id='end-time'
+									>
+										{timeOptions.map((time) => (
+											<MenuItem value={time} id={'view-feedback-link'}>
+												{time}
+											</MenuItem>
+										))}
+									</Select> */}
+								</Box>
+								{(oneToOneMeetingDateError?.error && (
+									<Typography className='error-field'>
+										<ErrorIcon />
+										{oneToOneMeetingDateError?.helperText || ''}
+									</Typography>
+								)) ||
+									''}
+								<Box className='meeting-duration'>
+									<Typography variant='body2'>{dateDifference}</Typography>
+								</Box>
+							</Box>
 						</Box>
 						<Box className='drawer-input-field'>
 							<FormLabel>{t('natureOfMeeting')}</FormLabel>
@@ -429,38 +699,9 @@ export const RequestOneOnOneForm = (props: any) => {
 										/>
 									))}
 							</RadioGroup>
-							{/* <MultiSelect
-								key={'employeeSelect'}
-								id='employee-select'
-								selectedOptions={natureOfMeetingSelected}
-								optionsList={NatureMeetingOptions}
-								onSelectOption={(value: any) => {
-									if (value.length > 0) {
-										setNatureOfMeetingSelected(value);
-										setFormData({ ...formData, natureOfMeeting: value[0].id, meetingLink: '' });
-										setIsFormEdited(true);
-									}
-								}}
-								customFilter={(option: any, searchText: any) => {
-									if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-										return true;
-									}
-								}}
-								placeHolder={t('timeFramePlaceholdar')}
-								noOptionsMessage={<NoSearchRecord />}
-								fetchAsyncData={false}
-								isSingleSelection={false}
-								performSearch={() => {}}
-								closeMenuOnSelect={true}
-								labelTemplate={'onlyLabel'}
-								isMulti={false}
-								selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
-								selectClassNamePrefix={'dropdown-default'}
-								disableSearch={true}
-							/> */}
 						</Box>
 						{natureOfMeetingSelected && natureOfMeetingSelected.length > 0 && natureOfMeetingSelected[0].id === 1 && (
-							<Box className='drawer-input-field'>
+							<Box className='drawer-input-field' id='box-oneToOneMeetingLink'>
 								<TextField
 									fullWidth
 									className='helperText-bottom'
@@ -491,7 +732,7 @@ export const RequestOneOnOneForm = (props: any) => {
 								/>
 							</Box>
 						)}
-						<Box className='drawer-input-field helperText-bottom'>
+						<Box className='drawer-input-field helperText-bottom' id='box-requestOneOnOneAgenda'>
 							<FormLabel>
 								<DocumentIcon /> {t('agendaLabel')}
 								{oneToOneSettings?.isOneToOneAgendaRequired ? <i style={{ color: 'red' }}>*</i> : ''}

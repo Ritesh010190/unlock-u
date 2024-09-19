@@ -6,8 +6,10 @@ import {
 	FormControlLabel,
 	FormLabel,
 	InputAdornment,
+	MenuItem,
 	Radio,
 	RadioGroup,
+	Select,
 	Tab,
 	Tabs,
 	TextField,
@@ -16,13 +18,19 @@ import {
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
-import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, CalendarIcon, DashIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import {
+	addThirtyMinutes,
+	calculateDateDifference,
 	checkIsInitialListCall,
+	combineDateTime,
 	createUUID,
 	formatOneOnOneRequestDate,
+	generateDefaultTimeOptions,
+	generateTimeOptions,
 	getGlobalTaskListDueDate,
 	getMonthDateYearTime,
 	getPriorityName,
@@ -55,6 +63,7 @@ import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NatureMeetingOptions } from '../../../config/constant';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { getOkrMasterData } from '../../../action/myGoal';
+import { Autocomplete } from '@material-ui/lab';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -130,8 +139,36 @@ export const LaunchTemplate = (props: any) => {
 	const [assignedEmployeeId, setAssignedEmployeeId] = useState<Number>(userDetail?.employeeId);
 	const [dueDateError, setDueDateError] = useState<any>(null);
 	const [natureOfMeetingSelected, setNatureOfMeetingSelected] = useState<any>([{ ...NatureMeetingOptions[0] }]);
+	const [oneToOneMeetingDateError, setOneToOneMeetingDateError] = useState<any>(staticErrorObj);
+
+	const minDateValueMeetingDate =
+		new Date(openLaunchForm?.details?.meetingStartDate) > new Date()
+			? new Date()
+			: new Date(openLaunchForm?.details?.meetingStartDate);
+	minDateValueMeetingDate.setMonth(minDateValueMeetingDate.getMonth() - 12);
+	const maxDateValueMeetingDate = new Date();
+	maxDateValueMeetingDate.setMonth(maxDateValueMeetingDate.getMonth() + 12);
+
+	const timeOptions = generateTimeOptions();
+	const defaultTimeOptions = generateDefaultTimeOptions();
+
+	const [meetingStartDateRange, setMeetingStartDateRange] = useState<any>(
+		openLaunchForm?.details?.meetingStartDate || new Date()
+	);
+	const [meetingEndDateRange, setMeetingEndDateRange] = useState<any>(
+		openLaunchForm?.details?.meetingEndDate || new Date()
+	);
+	const [meetingStartTime, setMeetingStartTime] = useState<any>(
+		openLaunchForm?.details?.meetingStartTime || defaultTimeOptions[0]
+	);
+	const [meetingEndTime, setMeetingEndTime] = useState<any>(
+		openLaunchForm?.details?.meetingEndTime || defaultTimeOptions[1]
+	);
+	const [dateDifference, setDateDifference] = useState<any>();
 
 	useEffect(() => {
+		calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, meetingEndTime);
+
 		dispatch(getOkrMasterData());
 
 		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
@@ -196,6 +233,7 @@ export const LaunchTemplate = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openLaunchForm]);
+
 	useEffect(() => {
 		if (copiedTaskList && copiedTaskList.length) {
 			const record = openLaunchForm?.details || formDetails;
@@ -265,6 +303,77 @@ export const LaunchTemplate = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [copiedTaskList]);
 
+	const calculateDateAndTimeDifference = async (startDate: any, startTime: any, endDate: any, endTime: any) => {
+		let difference = calculateDateDifference(
+			new Date(startDate || meetingStartDateRange),
+			startTime || meetingStartTime,
+			new Date(endDate || meetingEndDateRange),
+			endTime || meetingEndTime
+		);
+		setDateDifference(difference);
+	};
+
+	const handleStartTimeChange = async (value: any) => {
+		setIsLaunchFormEdited(true);
+		let newMeetingEndTime = value;
+		if (value) {
+			if (value <= '23:30') {
+				newMeetingEndTime = addThirtyMinutes(value);
+			}
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, value, meetingEndDateRange, newMeetingEndTime);
+		}
+		setMeetingStartTime(value);
+		setMeetingEndTime(newMeetingEndTime);
+		setFormDetails({ ...formDetails, meetingStartTime: value, meetingEndTime: newMeetingEndTime });
+	};
+
+	const handleEndTimeChange = async (value: any) => {
+		setIsLaunchFormEdited(true);
+		setMeetingEndTime(value);
+		handleAgendaChange(value, 'meetingEndTime');
+		if (value) {
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, value);
+		}
+	};
+
+	const handleStartDateChange = async (range: any) => {
+		if (range) {
+			setIsLaunchFormEdited(true);
+			setMeetingStartDateRange(range);
+			handleAgendaChange(range, 'meetingStartDate');
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(range, meetingStartTime, meetingEndDateRange, meetingEndTime);
+		}
+	};
+
+	const handleEndDateChange = async (range: any) => {
+		if (range) {
+			setIsLaunchFormEdited(true);
+			setMeetingEndDateRange(range);
+			handleAgendaChange(range, 'meetingEndDate');
+			setOneToOneMeetingDateError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+			calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, range, meetingEndTime);
+		}
+	};
+
 	const handleTitleChange = (e: any) => {
 		e.preventDefault();
 		const { name, value } = e?.target || {};
@@ -303,6 +412,26 @@ export const LaunchTemplate = (props: any) => {
 				helperText: 'Please enter valid meeting link',
 				type: 'oneToOneMeetingLink',
 			});
+			isValid = false;
+		}
+		if (!formDetails?.meetingStartTime || !formDetails?.meetingEndTime) {
+			setOneToOneMeetingDateError({
+				error: true,
+				helperText: 'Please enter valid meeting date or time',
+				type: 'meetingEndTime',
+			});
+			window.scrollTo(0, 0);
+			return false;
+		}
+		const startDateTime = combineDateTime(formDetails?.meetingStartDate, formDetails?.meetingStartTime);
+		const endDateTime = combineDateTime(formDetails?.meetingEndDate, formDetails?.meetingEndTime);
+		if (endDateTime <= startDateTime) {
+			setOneToOneMeetingDateError({
+				error: true,
+				helperText: 'Please enter valid meeting date or time',
+				type: 'meetingEndTime',
+			});
+			window.scrollTo(0, 0);
 			isValid = false;
 		}
 		if (isValid) {
@@ -903,6 +1032,7 @@ export const LaunchTemplate = (props: any) => {
 					taskVal.openEditMode = false;
 					taskVal.isEditMode = false;
 				}
+				taskVal.isTaskChanged = true;
 			});
 
 			updateTaskList(tasksCopy, select1on1Tab);
@@ -924,6 +1054,7 @@ export const LaunchTemplate = (props: any) => {
 			if (!task.isEditMode) {
 				task.disabled = true;
 			}
+			task.isTaskChanged = true;
 		});
 
 		updateTaskList(tasksCopy, select1on1Tab);
@@ -1043,6 +1174,8 @@ export const LaunchTemplate = (props: any) => {
 				task.disabled = false;
 			});
 
+			tasksCopy[index].isTaskChanged = true;
+
 			updateTaskList(tasksCopy, select1on1Tab);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
@@ -1057,6 +1190,7 @@ export const LaunchTemplate = (props: any) => {
 			const requestPayload = {
 				...task,
 				link: formTaskLink,
+				isTaskChanged: true,
 			};
 			let index = allTaskList.findIndex((item: any) => item.taskId === task.taskId);
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
@@ -1094,6 +1228,7 @@ export const LaunchTemplate = (props: any) => {
 				const requestPayload = {
 					...task,
 					isCheckedInLinked: isSelected,
+					isTaskChanged: true,
 				};
 				callUpdateTaskDetailsAPI(requestPayload, 'isCheckedInLinked');
 				setDueDateError(null);
@@ -1109,6 +1244,7 @@ export const LaunchTemplate = (props: any) => {
 			const requestPayload = {
 				...task,
 				isCheckedInLinked: isSelected,
+				isTaskChanged: true,
 			};
 			callUpdateTaskDetailsAPI(requestPayload, 'isCheckedInLinked');
 			setDueDateError(null);
@@ -1122,6 +1258,7 @@ export const LaunchTemplate = (props: any) => {
 				...task,
 				priority: getPriorityName(t, taskType || Enums.ONE),
 				priorityId: taskType || Enums.ONE,
+				isTaskChanged: true,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'priority', 'priorityId');
 			if (type === Enums.ONE) {
@@ -1141,6 +1278,7 @@ export const LaunchTemplate = (props: any) => {
 				dueDateText: value ? getGlobalTaskListDueDate(new Date(value)) : '',
 				overDueText: '',
 				isOverDue: false,
+				isTaskChanged: true,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'dueDate', 'dueDateText', 'overDueText', 'isOverDue');
 			if (type === Enums.ONE) {
@@ -1189,6 +1327,7 @@ export const LaunchTemplate = (props: any) => {
 				goalTypeId: selectedKR?.goalKeyId ? Enums.TWO : Enums.ZERO,
 				goalId: selectedKR?.goalKeyId || Enums.ZERO,
 				goalLinkDetails: selectedKR,
+				isTaskChanged: true,
 			};
 			// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
 			if (type === Enums.ONE) {
@@ -1204,6 +1343,7 @@ export const LaunchTemplate = (props: any) => {
 			goalTypeId: Enums.ZERO,
 			goalId: Enums.ZERO,
 			goalLinkDetails: null,
+			isTaskChanged: true,
 		};
 		// updatedSelectedTaskItem(requestPayload, 'goalTypeId', 'goalId', 'goalLinkDetails');
 		if (type === Enums.ONE) {
@@ -1214,7 +1354,7 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const onSelectedUserOnEdit = (selectedUser: any, task: any, type: number) => {
 		if (selectedUser && selectedUser?.employeeId) {
-			const requestPayload = { ...task, assignedTo: selectedUser };
+			const requestPayload = { ...task, assignedTo: selectedUser, isTaskChanged: true };
 			// updatedSelectedTaskItem(requestPayload, 'assignedTo');
 			if (type === Enums.ONE) {
 				callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
@@ -1226,7 +1366,11 @@ export const LaunchTemplate = (props: any) => {
 	// const handleRemoveAssigneeOnEdit = (e: any, task: any) => {
 	// 	const requestPayload = { ...task, assignedTo: null };
 	const handleRemoveAssigneeOnEdit = (e: any, task: any, isAssigneeSelfRemoved = false, type: number) => {
-		const requestPayload = { ...task, assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null };
+		const requestPayload = {
+			...task,
+			assignedTo: isAssigneeSelfRemoved ? task?.assignedBy || null : null,
+			isTaskChanged: true,
+		};
 		// updatedSelectedTaskItem(requestPayload, 'assignedTo');
 		if (type === Enums.ONE) {
 			callUpdateTaskDetailsAPI(requestPayload, 'assignedTo');
@@ -1237,7 +1381,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleCompleteTaskOnEdit = async (e: any, task: any, type: number) => {
 		try {
 			const { checked } = e.target;
-			const updatedTaskDetails = { ...task, isCompleted: checked };
+			const updatedTaskDetails = { ...task, isCompleted: checked, isTaskChanged: true };
 			// updatedSelectedTaskItem(updatedTaskDetails, 'isCompleted');
 
 			if (task?.taskId && task?.isTaskAddedNew) {
@@ -1270,6 +1414,7 @@ export const LaunchTemplate = (props: any) => {
 		}
 	};
 	const handleDeleteTaskOnEdit = (e: any, task: any) => {
+		task.isTaskChanged = true;
 		if (task?.taskId && task?.isTaskAddedNew) {
 			const tasksCopy = allTaskList && allTaskList?.length ? [...allTaskList] : [];
 			const myTasksData = tasksCopy?.filter((it: any) => it?.taskId !== task?.taskId);
@@ -1463,6 +1608,191 @@ export const LaunchTemplate = (props: any) => {
 							readOnly: openLaunchForm?.details?.isReciver,
 						}}
 					/>
+				</Box>
+				<Box
+					className={`launch-template-row first-row meeting-schedule-details ${
+						oneToOneMeetingDateError?.error ? 'helperText-bottom' : ''
+					}`}
+				>
+					<FormLabel component='legend'>
+						<CalendarIcon />
+						{t('dateAndTime')}
+						<i style={{ color: 'red' }}>*</i>
+					</FormLabel>
+					<Box className='meeting-date-and-time'>
+						<Box className='meeting-date-from'>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								name='startDate'
+								selectedCycleDetails={{}}
+								startDateValue={meetingStartDateRange}
+								minimumDate={minDateValueMeetingDate ? new Date(minDateValueMeetingDate) : new Date()}
+								maximumDate={maxDateValueMeetingDate ? new Date(maxDateValueMeetingDate) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any) => {
+									handleStartDateChange(range);
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.ONE}
+								selectionType={'single'}
+								selectedDateRange={meetingStartDateRange || null}
+								setSelectedDateRange={(range: any) => {
+									if (range) {
+										setMeetingStartDateRange(range);
+									}
+								}}
+								calendarTitle={t('singleDateStartDateTitle')}
+								placeholderText={t('selectStartDateLabel')}
+								isDatePickerDisable={false}
+							/>
+							<Autocomplete
+								freeSolo
+								className='meeting-time-field'
+								classes={{ popper: 'time-field-popper' }}
+								id='autocomplete-meetingStartTime'
+								//disableClearable
+								options={timeOptions}
+								value={meetingStartTime}
+								onChange={(event: any, newValue: any) => {
+									handleStartTimeChange(newValue);
+								}}
+								renderInput={(params: any) => (
+									<TextField
+										{...params}
+										id='txt-meetingStartTime'
+										step='60'
+										type='Time'
+										pattern='[0-9]{2}:[0-9]{2}'
+										onChange={(event: any) => {
+											handleStartTimeChange(event.target.value);
+										}}
+										InputLabelProps={{
+											shrink: true,
+										}}
+									/>
+								)}
+							/>
+							{/* <Select
+								value={meetingStartTime}
+								onChange={(event: any) => {
+									if (event.target.value) {
+										const value = event.target.value;
+										setIsLaunchFormEdited(true);
+										setMeetingStartTime(value);
+										handleAgendaChange(value, 'meetingStartTime');
+										setOneToOneMeetingDateError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
+									}
+								}}
+								className='meeting-time-field'
+								id='start-time'
+							>
+								{timeOptions.map((time) => (
+									<MenuItem value={time} id={'view-feedback-link'}>
+										{time}
+									</MenuItem>
+								))}
+							</Select> */}
+						</Box>
+						<Typography> to </Typography>
+						<Box className='meeting-date-to'>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								name='endDate'
+								selectedCycleDetails={{}}
+								startDateValue={meetingEndDateRange}
+								minimumDate={meetingStartDateRange ? new Date(meetingStartDateRange) : new Date()}
+								maximumDate={maxDateValueMeetingDate ? new Date(maxDateValueMeetingDate) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any) => {
+									handleEndDateChange(range);
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.ONE}
+								selectionType={'single'}
+								selectedDateRange={meetingEndDateRange || null}
+								setSelectedDateRange={(range: any) => {
+									if (range) {
+										setMeetingEndDateRange(range);
+									}
+								}}
+								calendarTitle={t('singleDateTitle')}
+								placeholderText={t('selectEndDateLabel')}
+								isDatePickerDisable={false}
+							/>
+							<Autocomplete
+								freeSolo
+								className='meeting-time-field'
+								classes={{ popper: 'time-field-popper' }}
+								id='autocomplete-meetingEndTime'
+								//disableClearable
+								options={timeOptions}
+								value={meetingEndTime}
+								onChange={(event: any, newValue: any) => {
+									handleEndTimeChange(newValue);
+								}}
+								renderInput={(params: any) => (
+									<TextField
+										{...params}
+										id='txt-meetingEndTime'
+										step='60'
+										type='Time'
+										pattern='[0-9]{2}:[0-9]{2}'
+										onChange={(event: any) => {
+											handleEndTimeChange(event.target.value);
+										}}
+										InputLabelProps={{
+											shrink: true,
+										}}
+									/>
+								)}
+							/>
+							{/* <Select
+								value={meetingEndTime}
+								onChange={(event: any) => {
+									if (event.target.value) {
+										const value = event.target.value;
+										setIsLaunchFormEdited(true);
+										setMeetingEndTime(value);
+										handleAgendaChange(value, 'meetingEndTime');
+										setOneToOneMeetingDateError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
+									}
+								}}
+								className='meeting-time-field'
+								id='end-time'
+								//error={oneToOneMeetingDateError?.error || false}
+							>
+								{timeOptions.map((time) => (
+									<MenuItem value={time} id={'view-feedback-link'}>
+										{time}
+									</MenuItem>
+								))}
+							</Select> */}
+						</Box>
+						{(oneToOneMeetingDateError?.error && (
+							<Typography className='error-field'>
+								<ErrorIcon />
+								{oneToOneMeetingDateError?.helperText || ''}
+							</Typography>
+						)) ||
+							''}
+						<Box className='meeting-duration'>
+							<Typography variant='body2'>{dateDifference}</Typography>
+						</Box>
+					</Box>
 				</Box>
 
 				<Box className='launch-template-row first-row'>

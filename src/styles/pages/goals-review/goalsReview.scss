@@ -432,10 +432,12 @@
 			}
 		}
 		.team-review-listing-header-right {
+			@include flex;
+			@include align-items(center);
 			.user-search {
 				.MuiInputBase-root {
-					max-width: 185px;
-					background: $color-white;
+					max-width: 200px;
+					background: $color-bg-form;
 				}
 			}
 		}

@@ -599,6 +599,17 @@ export const feedbackFiltersLabels = [
 		order: 3,
 	},
 ];
+export const threeSixtyFilter = [
+	{
+		label: 'Type',
+		performanceImprovementPlanStatusId: 'start',
+		values: [
+			{ performanceImprovementPlanStatusId: 1, name: 'My' },
+			{ performanceImprovementPlanStatusId: 2, name: 'All nominations' },
+		],
+		order: 0,
+	},
+];
 
 export const FeedbackTimeFrame = [
 	{ id: 1, name: 'Mandatory' },
@@ -646,3 +657,77 @@ export const PIFileFormat = [
 	'text/plain',
 ];
 export const PIFileExtension = ['msg', 'zip', 'tar', 'rar', 'vtt', 'mp4'];
+export const TeamReviewFilterList = [
+	{
+		categoryId: 1,
+		categoryName: 'By Current Pending Status',
+		subCategories: [
+			{
+				subCategoryId: 1,
+				subCategoryName: 'Self Pending',
+			},
+			{
+				subCategoryId: 2,
+				subCategoryName: 'Manager Pending',
+			},
+			{
+				subCategoryId: 3,
+				subCategoryName: 'Skip Pending',
+			},
+			{
+				subCategoryId: 4,
+				subCategoryName: 'BU Head Pending',
+			},
+			{
+				subCategoryId: 5,
+				subCategoryName: 'Published',
+			},
+		],
+	},
+	{
+		categoryId: 2,
+		categoryName: 'By Current Reconsider Status',
+		subCategories: [
+			{
+				subCategoryId: 6,
+				subCategoryName: 'Manager Reconsider',
+			},
+			{
+				subCategoryId: 7,
+				subCategoryName: 'Skip Reconsider',
+			},
+			{
+				subCategoryId: 8,
+				subCategoryName: 'BU Head Reconsider',
+			},
+		],
+	},
+	{
+		categoryId: 3,
+		categoryName: 'By My Role',
+		subCategories: [
+			{
+				subCategoryId: 9,
+				subCategoryName: 'Where I am a Manager',
+			},
+			{
+				subCategoryId: 10,
+				subCategoryName: 'Where I am a Skip-Manager',
+			},
+		],
+	},
+	{
+		categoryId: 4,
+		categoryName: 'By Type',
+		subCategories: [
+			{
+				subCategoryId: 11,
+				subCategoryName: 'Action Pending by Me',
+			},
+			{
+				subCategoryId: 12,
+				subCategoryName: 'Action Pending by Others',
+			},
+		],
+	},
+];

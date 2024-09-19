@@ -1354,9 +1354,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												{...props}
 											/>
 										) : !props.isTeamView &&
-										checkIfOkrList() &&
-										findKrStatusPending(okr) &&
-										(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) ? (
+										  checkIfOkrList() &&
+										  findKrStatusPending(okr) &&
+										  (checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) ? (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1769,29 +1769,29 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															''
 														)}
 														{!props.isTeamView &&
-															checkIfOkrList() &&
-															(kr?.owner === userDetail?.employeeId ||
-																checkTeamIdAndCreatedBy(okr) ||
-																checkCanAddKr(okr, kr)) ? (
-																<OkrFieldActions
-																	openCFR={openCFR}
-																	setOpenCFR={setOpenCFR}
-																	handleCfrOpen={handleCfrOpen}
-																	handleListAction={handleListAction}
-																	showGoalAndKrAttribute={showGoalAndKrAttribute}
-																	showEditLoader={showEditLoader}
-																	okr={okr}
-																	kr={kr}
-																	type={2}
-																	{...props}
-																	settingBtnclassName={
-																		!checkMandatoryFieldforKR(kr) && finalSubmitted
-																			? 'settings-btn settings-btn-error'
-																			: 'settings-btn'
-																	}
-																	showTooltip={isValidOkrKr(kr, 'kr')}
-																/>
-															) : (currentUser || props.isTeamView) && !isPastCycle ? (
+														checkIfOkrList() &&
+														(kr?.owner === userDetail?.employeeId ||
+															checkTeamIdAndCreatedBy(okr) ||
+															checkCanAddKr(okr, kr)) ? (
+															<OkrFieldActions
+																openCFR={openCFR}
+																setOpenCFR={setOpenCFR}
+																handleCfrOpen={handleCfrOpen}
+																handleListAction={handleListAction}
+																showGoalAndKrAttribute={showGoalAndKrAttribute}
+																showEditLoader={showEditLoader}
+																okr={okr}
+																kr={kr}
+																type={2}
+																{...props}
+																settingBtnclassName={
+																	!checkMandatoryFieldforKR(kr) && finalSubmitted
+																		? 'settings-btn settings-btn-error'
+																		: 'settings-btn'
+																}
+																showTooltip={isValidOkrKr(kr, 'kr')}
+															/>
+														) : (currentUser || props.isTeamView) && !isPastCycle ? (
 															<OkrFieldActions
 																peopleViewActions={true}
 																openCFR={openCFR}
@@ -1811,25 +1811,28 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}
 																showTooltip={isValidOkrKr(kr, 'kr')}
 															/>
-														) : (isPastCycle || isLocked) && !props.isTeamView && (
-															<OkrFieldActions
-																openCFR={openCFR}
-																setOpenCFR={setOpenCFR}
-																handleCfrOpen={handleCfrOpen}
-																handleListAction={handleListAction}
-																showGoalAndKrAttribute={showGoalAndKrAttribute}
-																showEditLoader={showEditLoader}
-																okr={okr}
-																kr={kr}
-																type={2}
-																{...props}
-																settingBtnclassName={
-																	!checkMandatoryFieldforKR(kr) && finalSubmitted
-																		? 'settings-btn settings-btn-error'
-																		: 'settings-btn'
-																}
-																showTooltip={isValidOkrKr(kr, 'kr')}
-															/>
+														) : (
+															(isPastCycle || isLocked) &&
+															!props.isTeamView && (
+																<OkrFieldActions
+																	openCFR={openCFR}
+																	setOpenCFR={setOpenCFR}
+																	handleCfrOpen={handleCfrOpen}
+																	handleListAction={handleListAction}
+																	showGoalAndKrAttribute={showGoalAndKrAttribute}
+																	showEditLoader={showEditLoader}
+																	okr={okr}
+																	kr={kr}
+																	type={2}
+																	{...props}
+																	settingBtnclassName={
+																		!checkMandatoryFieldforKR(kr) && finalSubmitted
+																			? 'settings-btn settings-btn-error'
+																			: 'settings-btn'
+																	}
+																	showTooltip={isValidOkrKr(kr, 'kr')}
+																/>
+															)
 														)}
 
 														<Box className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
@@ -2002,7 +2005,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														});
 													}}
 													icon={<AddIconSvg />}
-													text={'Add Key Result'}
+													text={t('addKeyResult')}
 													id={`add-key-btn-${okr.goalObjectiveId}`}
 												/>
 											</Fragment>

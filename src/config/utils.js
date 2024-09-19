@@ -1709,3 +1709,121 @@ export const checkSupportPermission = (moduleId) => {
 		return false;
 	}
 };
+
+export const generateTimeOptions = () => {
+	const times = [];
+	for (let hour = 0; hour < 24; hour++) {
+		for (let minute = 0; minute < 60; minute += 30) {
+			// Adjust interval as needed
+			const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+			times.push(timeString);
+		}
+	}
+	return times;
+};
+
+export const generateDefaultTimeOptions = () => {
+	const times = [];
+	const currentDate = new Date();
+
+	// Round up to the next 30-minute mark
+	currentDate.setMinutes(Math.ceil(currentDate.getMinutes() / 30) * 30);
+	currentDate.setSeconds(0);
+	currentDate.setMilliseconds(0);
+
+	// Generate times for the next 12 hours (or adjust as needed)
+	for (let i = 0; i < 24; i++) {
+		times.push(new Date(currentDate));
+		currentDate.setMinutes(currentDate.getMinutes() + 30);
+	}
+
+	return times.map((time) => {
+		const hours = time.getHours().toString().padStart(2, '0');
+		const minutes = time.getMinutes().toString().padStart(2, '0');
+		return `${hours}:${minutes}`;
+	});
+};
+
+export const combineDateTime = (date, time) => {
+	date = formatOneOnOneRequestDate(date);
+	let [hour, minute] = time.split(':');
+	let timeHourMinute = `${hour}:${minute}`;
+
+	const dateTimeString = `${date}T${timeHourMinute}:00Z`;
+	return new Date(dateTimeString);
+};
+
+export const convertDateTimeToUTC = (date, time) => {
+	date = formatOneOnOneRequestDate(date);
+	let [hour, minute] = time.split(':');
+	let timeHourMinute = `${hour}:${minute}`;
+
+	let dateTime = new Date(`${date}' '${timeHourMinute}:00`);
+	const utcDateString = dateTime.toISOString().split('T')[0];
+	const utcTimeString = dateTime.toISOString().split('T')[1].split('.')[0];
+
+	return [utcDateString, utcTimeString];
+};
+export const convertDateTimeToUserTimezone = (utcDate, time) => {
+	const utcDateTime = combineDateTime(utcDate, time);
+
+	if (isNaN(utcDateTime.getTime())) {
+		return ['', ''];
+	}
+	const formattedDate = moment(utcDateTime).format('MMM D, YYYY');
+	const formattedTime = utcDateTime.toLocaleTimeString(undefined, {
+		hour: '2-digit',
+		minute: '2-digit',
+		hourCycle: 'h23', // 24-hour format
+	});
+	return [formattedDate, formattedTime];
+};
+
+export const calculateDateDifference = (startDate, startTime, endDate, endTime) => {
+	// Combine date and time into Date objects
+	const startDateTime = combineDateTime(startDate, startTime);
+	const endDateTime = combineDateTime(endDate, endTime);
+
+	// Calculate the difference in milliseconds
+	const diffInMs = endDateTime - startDateTime;
+
+	if (diffInMs < 0) {
+		return '';
+	}
+
+	// Convert milliseconds to days, hours, and minutes
+	const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+	const remainingMsAfterDays = diffInMs % (1000 * 60 * 60 * 24);
+	const diffInHours = Math.floor(remainingMsAfterDays / (1000 * 60 * 60));
+	const remainingMsAfterHours = remainingMsAfterDays % (1000 * 60 * 60);
+	const diffInMinutes = Math.floor(remainingMsAfterHours / (1000 * 60));
+
+	if (diffInDays > 0 && diffInHours > 0) {
+		return `${diffInDays}d ${diffInHours}h ${diffInMinutes > 0 ? ` ${diffInMinutes}m` : ''}`;
+	} else if (diffInHours > 0) {
+		return `${diffInHours}h ${diffInMinutes > 0 ? ` ${diffInMinutes}m` : ''}`;
+	} else {
+		return `${diffInMinutes > 0 ? ` ${diffInMinutes}m` : ''}`;
+	}
+};
+
+export const addThirtyMinutes = (value) => {
+	let [hours, minutes] = value.split(':').map(Number);
+
+	if (hours < 23 || (hours === 23 && minutes <= 30)) {
+		minutes += 30;
+
+		// Handle overflow of minutes beyond 60
+		if (minutes >= 60) {
+			minutes -= 60;
+			hours += 1;
+		}
+
+		// Handle overflow of hours beyond 24 (though not relevant for this case)
+		if (hours >= 24) {
+			hours = 0;
+		}
+	}
+	// Format the end time to "HH:mm" string
+	return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+};

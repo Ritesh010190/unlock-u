@@ -210,7 +210,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 														handleClick={(e: any) => handlePerformanceReviewRoleTemplate(e, record)}
 														className={'btn-link'}
 														icon={<TemplateIcon />}
-														text={t('selectedRatingForm')}
+														text={t('selectAssessmentTemplateLevel')}
 													/>
 												</Box>
 											)}
@@ -303,7 +303,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 														handleClick={(e: any) => handlePerformanceCoreValueTemplate(e, record)}
 														className={'btn-link'}
 														icon={<TemplateIcon />}
-														text={t('selectedRatingForm')}
+														text={t('selectAssessmentTemplateLevel')}
 													/>
 												</Box>
 											)}

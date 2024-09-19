@@ -135,8 +135,10 @@ export const ReplyList = (props: any) => {
 			if (Boolean(conversationHighlight)) {
 				conversationHighlight = JSON.parse(conversationHighlight);
 				if (conversationHighlight.conversationsReplyId > 0) {
-					setSavedId(conversationHighlight.conversationsReplyId);
-					const selectedEl = document.getElementById(`${'commentPost-' + conversationHighlight.conversationsReplyId}`);
+					setSavedId(parseInt(conversationHighlight.conversationsReplyId));
+					const selectedEl = document.getElementById(
+						`${'commentPost-' + parseInt(conversationHighlight.conversationsReplyId)}`
+					);
 					if (selectedEl) {
 						selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 					}
