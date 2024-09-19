@@ -83,7 +83,11 @@ import LetterGen from '../components/LetterGen/LetterGen';
 import { GlobalTask } from '../components/GlobalTask';
 import { UserPerformance } from '../components/UserPerformance';
 import { PerformanceDevelopment } from '../components/PerformanceDevelopment';
-import { setPipImprovementData, setFeedbackImprovementData } from '../action/performanceImprovementPlan';
+import {
+	setPipImprovementData,
+	setFeedbackImprovementData,
+	setThreeSixtyData,
+} from '../action/performanceImprovementPlan';
 import { GoalsReview } from '../components/GoalsReview';
 
 // import { GApageView } from './utils';
@@ -565,7 +569,7 @@ export default function AppRoutes(props) {
 					setTimeout(() => {
 						if (urlItem[1]) {
 							store.dispatch(
-								setFeedbackImprovementData({
+								setThreeSixtyData({
 									feedbackId: urlItem[1] ? parseInt(urlItem[1]) : 0,
 									commentId: urlItem[2] || 0,
 								})
