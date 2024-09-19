@@ -578,7 +578,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												<ListItem
 													id='feedback-link'
 													className={`${
-														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 0
+														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 1
 															? 'active'
 															: ''
 													}`}
@@ -615,7 +615,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												<ListItem
 													id='prs-improvement-plan'
 													className={`${
-														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 1
+														props.currentRoute === PERFORM_DEVELOPMENT && props.dashboardCurrentTab === 2
 															? 'active'
 															: ''
 													}`}

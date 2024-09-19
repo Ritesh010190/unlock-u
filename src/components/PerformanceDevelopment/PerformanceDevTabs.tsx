@@ -43,7 +43,7 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
-			{checkSupportPermission(supportModuleAlignGoals) ? (
+			{checkSupportPermission(supportModuleAlignGoals) && (
 				<Tab
 					value={0}
 					label={
@@ -78,8 +78,6 @@ export const PerformanceDevTabs: React.FC<any> = (props) => {
 					}
 					{...a11yProps(0)}
 				/>
-			) : (
-				<></>
 			)}
 
 			<Tab
