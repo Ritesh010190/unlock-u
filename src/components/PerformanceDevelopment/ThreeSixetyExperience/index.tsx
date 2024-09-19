@@ -690,14 +690,13 @@ export const ThreeSixetyExperience = (props: any) => {
 							) : (
 								<></>
 							)}
-							{feedbackPermissionData?.isAddIconVisible && (
-								<OKRButton
-									className='add-btn'
-									icon={<AddIconSvg />}
-									title={t('createFeedback')}
-									handleClick={handleCreateFeedbackClick}
-								/>
-							)}
+
+							<OKRButton
+								className='add-btn'
+								icon={<AddIconSvg />}
+								title={t('createFeedback')}
+								handleClick={handleCreateFeedbackClick}
+							/>
 						</Box>
 					</Box>
 				)}
