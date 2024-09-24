@@ -111,6 +111,7 @@ export const Request1on1 = (props: any) => {
 		meetingEndDate: new Date(),
 		meetingStartTime: defaultTimeOptions[0],
 		meetingEndTime: defaultTimeOptions[1],
+		natureOfMeeting: Enums.ONE,
 	};
 	const staticErrorObject = {
 		error: '',
