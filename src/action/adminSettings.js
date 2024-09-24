@@ -74,6 +74,8 @@ import {
 	saveGoalReviewSaveAPI,
 	getTeamReviewUserListAPI,
 	deleteGoalReviewCycleAPI,
+	getPermissionSearch,
+	getSystemPermissionData,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -590,7 +592,17 @@ export const getTeamReviewUserList = (payload) => {
 		return getTeamReviewUserListAPI(payload);
 	};
 };
+export const getSystemPermissionSearch = (payload) => {
+	return () => {
+		return getPermissionSearch(payload);
+	};
+};
 
+export const getSystemPermissionAdminData = (payload) => {
+	return () => {
+		return getSystemPermissionData(payload);
+	};
+};
 export const deleteGoalForm = (payload) => {
 	return () => {
 		return deleteGoalFormAPI(payload);
