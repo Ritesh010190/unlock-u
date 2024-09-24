@@ -2,7 +2,7 @@ import { Box, Tabs, Tab, Typography, FormLabel, Avatar, Chip, Tooltip } from '@m
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MultiSelectLoadMore } from '../../CommonComponent/MultiSelectLoadMore';
-import { ManageUserDrawerForm } from '../../AddRolePermission/ManageUserDrawerForm';
+import { ManageUserDrawerForm } from '../../RolesAndPermissions/SystemRolesPermissions/ManageUserDrawerForm';
 import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { TextInlineEdit } from '../../CommonComponent/TextInlineEdit';
 import { CameraIcon, NoOrgImgIcon } from '../../../../config/svg/CommonSvgIcon';

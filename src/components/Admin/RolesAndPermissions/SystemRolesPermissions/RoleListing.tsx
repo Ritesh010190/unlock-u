@@ -13,11 +13,11 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import '../../../styles/pages/admin/rolesPage.scss';
+import '../../../../styles/pages/admin/rolesPage.scss';
 import { RoleCard } from './RoleCard';
-import { EmojiDoneIcon, RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
+import { EmojiDoneIcon, RightArrowIcon } from '../../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
-import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
+import { CheckedIcon, PartialCheckedIcon, UnCheckedIcon } from '../../../../config/svg/formElementIcons';
 
 export const RoleListing: React.FC<any> = (props) => {
 	const {

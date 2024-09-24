@@ -899,16 +899,14 @@ export const Goals: React.FC<any> = (props) => {
 					transitionDuration={{ enter: 500, exit: 800 }}
 				>
 					<DialogContent>
-						<DialogContentText>
-							<Typography>
-								{currentUser
-									? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
-									: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
-									? t('watchingOKRS', { name: `${props.userSelectedCycle.label}` })
-									: ''}
-							</Typography>
-							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
-						</DialogContentText>
+						<Typography>
+							{currentUser
+								? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
+								: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+								? t('watchingOKRS', { name: `${props.userSelectedCycle.label}` })
+								: ''}
+						</Typography>
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
 					</DialogContent>
 				</Dialog>
 			)}
