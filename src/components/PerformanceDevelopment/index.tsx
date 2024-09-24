@@ -16,6 +16,8 @@ import '../../styles/pages/performance-development/pip-view-mode.scss';
 import '../../styles/pages/performance-development/performanceFeedback.scss';
 import '../../styles/pages/performance-development/upload-documents.scss';
 import { ThreeSixetyExperience } from './ThreeSixetyExperience';
+import { checkSupportPermission } from '../../config/utils';
+import { supportModuleAlignGoals } from '../Admin/AdminConstant';
 
 export const PerformanceDevelopment = (props: any) => {
 	const { t } = useTranslation();
@@ -36,8 +38,10 @@ export const PerformanceDevelopment = (props: any) => {
 		feedbackFormEditDetails: null,
 		type: 'Add',
 	});
+	console.log('dashboardCurrentTab--------------', dashboardCurrentTab, tabSelected);
 
 	useEffect(() => {
+		console.log('dashboardCurrentTab', dashboardCurrentTab, tabSelected);
 		if (dashboardCurrentTab !== tabSelected) {
 			setTabSelected(dashboardCurrentTab);
 		}
@@ -115,20 +119,24 @@ export const PerformanceDevelopment = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='pad-container'>
-				<PerformanceDevTabPanel value={tabSelected} index={0}>
-					<ThreeSixetyExperience
-						loader={loader}
-						setLoader={setLoader}
-						handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
-						openViewFeedbackForm={openViewFeedbackForm}
-						setOpenViewFeedbackForm={setOpenViewFeedbackForm}
-						handleFeedbackItemClick={handleFeedbackItemClick}
-						openCreateFeedbackForm={openCreateFeedbackForm}
-						setOpenCreateFeedbackForm={setOpenCreateFeedbackForm}
-						setFeedbackDetailsForPip={setFeedbackDetailsForPip}
-						setGoBackToFeedback={setGoBackToFeedback}
-					/>
-				</PerformanceDevTabPanel>
+				{checkSupportPermission(supportModuleAlignGoals) ? (
+					<PerformanceDevTabPanel value={tabSelected} index={0}>
+						<ThreeSixetyExperience
+							loader={loader}
+							setLoader={setLoader}
+							handleCreatePIPFormOpenClick={handleCreatePIPFormOpenClick}
+							openViewFeedbackForm={openViewFeedbackForm}
+							setOpenViewFeedbackForm={setOpenViewFeedbackForm}
+							handleFeedbackItemClick={handleFeedbackItemClick}
+							openCreateFeedbackForm={openCreateFeedbackForm}
+							setOpenCreateFeedbackForm={setOpenCreateFeedbackForm}
+							setFeedbackDetailsForPip={setFeedbackDetailsForPip}
+							setGoBackToFeedback={setGoBackToFeedback}
+						/>
+					</PerformanceDevTabPanel>
+				) : (
+					<></>
+				)}
 				<PerformanceDevTabPanel value={tabSelected} index={1}>
 					<PerformanceFeedback
 						loader={loader}
