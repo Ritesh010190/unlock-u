@@ -7,6 +7,7 @@ import '../../../../styles/pages/admin/settings/adminPerformanceDevelopment.scss
 import LinearLoader from '../../../Common/Loader';
 import { RolesAndPermissionsTabPanel } from '..';
 import { GoalCycleIcon } from '../../../../config/svg/MyGoalSvg';
+import { FeedbackPermissions } from './FeedbackPermissions';
 
 export const AdditionalPermissions: React.FC<any> = (props: any) => {
 	const { tabSelected, a11yProps, handleTabChange } = props;
@@ -54,7 +55,7 @@ export const AdditionalPermissions: React.FC<any> = (props: any) => {
 						Test 1
 					</RolesAndPermissionsTabPanel>
 					<RolesAndPermissionsTabPanel value={tabSelected} index={1}>
-						Test 2
+						<FeedbackPermissions />{' '}
 					</RolesAndPermissionsTabPanel>
 					<RolesAndPermissionsTabPanel value={tabSelected} index={2}>
 						Test 3

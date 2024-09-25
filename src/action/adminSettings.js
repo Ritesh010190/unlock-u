@@ -1,4 +1,6 @@
 import { Enums } from '../config/enums';
+import * as actionTypes from './actionTypes';
+
 import {
 	addPerformanceCycleAPI,
 	cycleDateOverlapAPI,
@@ -111,7 +113,9 @@ import {
 	GET_PERFORMANCE_REVIEW_SUCCESS,
 	GET_PERFORMANCE_REVIEW_FAILED,
 } from './actionTypes';
-
+const searchPending = () => ({
+	type: actionTypes.SEARCH_PENDING,
+});
 export const getPerformanceCycleList = (data) => {
 	return () => {
 		return performanceCycleListAPI(data);
@@ -592,9 +596,11 @@ export const getTeamReviewUserList = (payload) => {
 		return getTeamReviewUserListAPI(payload);
 	};
 };
-export const getSystemPermissionSearch = (payload) => {
-	return () => {
-		return getPermissionSearch(payload);
+
+export const getSystemPermissionSearch = (searchStr, page, pageSize, type) => {
+	return (dispatch) => {
+		dispatch(searchPending());
+		return getPermissionSearch(searchStr, page, pageSize, type);
 	};
 };
 
