@@ -1,4 +1,77 @@
 @import '../../../styles/sass-utils/variables';
 
 .additional-permissions-area {
+	.permission-section-title {
+		padding-bottom: 20px;
+		.permisssions-count-txt {
+			padding-bottom: 2px;
+		}
+		.MuiTypography-h4 {
+			padding-bottom: 5px;
+		}
+	}
+	.permissions-section-fields {
+		.col-full {
+			width: 100%;
+			@include flex;
+			@include justify-content(space-between);
+			.col-half {
+				width: calc(50% - 20px);
+			}
+		}
+		.permission-form-field {
+			.permissions-form-field-top {
+				padding-bottom: 3px;
+				@include flex;
+				@include justify-content(space-between);
+				@include align-items(center);
+				.permissions-form-field-title {
+					@include flex;
+					@include align-items(center);
+					svg {
+						margin-right: 5px;
+						width: 14px;
+						height: 14px;
+					}
+					.info-icon-btn {
+						margin-left: 10px;
+						padding: 0;
+						svg {
+							path {
+								fill: $color-primary1;
+							}
+						}
+						&:hover {
+							background: transparent;
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+				}
+				.everyone-switch {
+					.MuiFormControlLabel-root {
+						margin-left: 0;
+						margin-right: 0;
+					}
+				}
+			}
+		}
+	}
+	.permission-actions {
+		margin-top: 20px;
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+	}
+}
+.report-header-tooltip {
+	&.permission-info-tooltip {
+		.textarea-expand {
+			min-width: 235px;
+			width: 235px;
+			height: 148px;
+			resize: none;
+		}
+	}
 }

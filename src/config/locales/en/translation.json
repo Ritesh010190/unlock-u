@@ -1198,8 +1198,7 @@
 	"assessmentForms": "Assessment Forms",
 	"manageScale": "Manage Scale",
 	"mngRatingForm": "Manage Assessment Forms",
-	"performReviewRoles": "Grade",
-	"performReviewRole": "Grade",
+	"gradeLabel": "Grade",
 	"coreValues": "Core Values",
 	"preview": "Preview",
 	"performNoTemplate": "Form cannot be changed during an active cycle",
@@ -2287,5 +2286,10 @@
 	"scheduledOnText":"Scheduled on",
 	"dateAndTime":"Date & Time",
 	"minutesOfMeeting":"Minutes of Meetings",
-	"additionalPermissions":"Additional Permissions"
+	"additionalPermissions":"Additional Permissions",
+	"grantPermissionsTo":"Grant Permissions To",
+	"accessOn":"Access On",
+	"everyOneLabel":"Everyone",
+	"addPermissionLabel":"Add Permission",
+	"grantPermissionLabel":"You can search users, team names (Access to all members of the team), or even groups (all users falling in the selected group) like Reporting Manager, Skip Manager, BU Head, HR BP)"
 }

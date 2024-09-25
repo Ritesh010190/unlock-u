@@ -1147,7 +1147,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											label={
 												<Fragment>
 													<JobLevelIcon />
-													{t('performReviewRole')}
+													{t('gradeLabel')}
 													<i style={{ color: 'red' }}> *</i>
 												</Fragment>
 											}
@@ -1171,7 +1171,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 													</>
 												)
 											}
-											placeholder={t('performReviewRole')}
+											placeholder={t('gradeLabel')}
 											InputLabelProps={{
 												shrink: true,
 											}}
