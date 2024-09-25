@@ -1910,3 +1910,28 @@ body {
 		}
 	}
 }
+.page-info-box {
+	padding: 10px 20px 10px 20px;
+	@include flex;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	background: $color-bg-form;
+	svg {
+		margin-top: 3px;
+		margin-right: 10px;
+		min-width: 14px;
+		min-height: 14px;
+		width: 14px;
+		height: 14px;
+	}
+	ul {
+		padding: 0;
+		margin-left: 14px;
+		list-style-type: disc;
+		color: $color-primary2;
+		li {
+			padding: 0;
+			display: list-item;
+		}
+	}
+}

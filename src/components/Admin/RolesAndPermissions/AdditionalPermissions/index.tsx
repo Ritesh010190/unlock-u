@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../../../config/svg/PersonalFeedbackSvg';
 import { PerformanceAssessmentIcon, PipIcon } from '../../../../config/svg/CommonSvgIcon';
-import '../../../../styles/pages/admin/settings/adminPerformanceDevelopment.scss';
+import '../../../../styles/pages/admin/additionalPermissions.scss';
 import LinearLoader from '../../../Common/Loader';
 import { RolesAndPermissionsTabPanel } from '..';
 import { GoalCycleIcon } from '../../../../config/svg/MyGoalSvg';
+import { GoalSettingsPermissions } from './GoalSettingsPermissions';
 
 export const AdditionalPermissions: React.FC<any> = (props: any) => {
 	const { tabSelected, a11yProps, handleTabChange } = props;
@@ -51,7 +52,7 @@ export const AdditionalPermissions: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head-right'></Box>
 					</Box>
 					<RolesAndPermissionsTabPanel value={tabSelected} index={0}>
-						Test 1
+						<GoalSettingsPermissions />
 					</RolesAndPermissionsTabPanel>
 					<RolesAndPermissionsTabPanel value={tabSelected} index={1}>
 						Test 2

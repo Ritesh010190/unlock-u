@@ -337,7 +337,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 										className={handleActiveAdminClass(1)}
 										onClick={(e) => {
 											handleAdminMenu(e, 1);
-											dispatch(currentRolePermissionsTabs(0));
+											dispatch(currentRolePermissionsTabs('systemRolesPermissions'));
 										}}
 									>
 										<Box className='link-txt'>

@@ -785,7 +785,7 @@ body {
 		padding-top: 0;
 		overflow: hidden;
 		top: 0px;
-		padding-top: 52px;
+		padding-top: 34px;
 		> div {
 			@include custom-scrollbar;
 		}
@@ -799,7 +799,7 @@ body {
 				padding: 14px 65px 14px 20px;
 				@include flex;
 				@include align-items(center);
-				min-height: 50px;
+				min-height: 34px;
 				cursor: pointer;
 				&:last-child {
 					border-bottom: 0px;
