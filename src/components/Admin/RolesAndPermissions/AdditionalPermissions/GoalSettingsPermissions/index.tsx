@@ -29,6 +29,16 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 						</ListItem>
 					</List>
 				</Box>
+				<Box className='additional-permissions-box full-rectangular-card'>
+					<Box className='permission-section-title'>
+						<Typography variant='subtitle2' className='permisssions-count-txt'>
+							Permissions 1 of 1
+						</Typography>
+						<Typography variant='h4' className='font-weight-normal'>
+							Read Only
+						</Typography>
+					</Box>
+				</Box>
 			</Box>
 		</>
 	);
