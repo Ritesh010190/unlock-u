@@ -115,7 +115,7 @@ export function MeetingDetailPdf(props) {
 							</View>
 						</View>
 						<View style={styles.meeting_section}>
-							{Boolean(!data?.isInitiatorOnly) && (
+							{/* {Boolean(!data?.isInitiatorOnly) && ( */}
 								<View style={styles.meeting_content_head}>
 									<View style={styles.meeting_col2}>
 										<View style={styles.profile_details}>
@@ -141,7 +141,7 @@ export function MeetingDetailPdf(props) {
 										</View>
 									</View>
 								</View>
-							)}
+							{/* )} */}
 							<View style={styles.meeting_content}>
 								<View style={styles.meeting_col2}>
 									{data?.loggedInEmployeeTasks.length <= 0 &&
@@ -281,7 +281,7 @@ export function MeetingDetailPdf(props) {
 								</View>
 							</View>
 						</View>
-						{Boolean(!data?.isInitiatorOnly) && (
+						{/* {Boolean(!data?.isInitiatorOnly) && ( */}
 							<View style={styles.meeting_section}>
 								<View style={styles.meeting_content_head}>
 									<View style={styles.meeting_col2}>
@@ -424,7 +424,7 @@ export function MeetingDetailPdf(props) {
 									</View>
 								</View>
 							</View>
-						)}
+						{/* )} */}
 					</View>
 
 					<Text
