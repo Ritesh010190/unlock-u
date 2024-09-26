@@ -673,3 +673,4 @@ export const aiBotLogin = `${aiBotBaseUrl}/aiauthor${ubotApiEndpointSuffix}/iden
 
 export const PERMISSION_SEARCH = `${UserManagement}/AdditionalPermission/Search`;
 export const GET_SYSTEM_PERMISSION_DATA = `${UserManagement}/AdditionalPermission/GetModulePermission`;
+export const PERMISSION_CATEGORY_SEARCH = `${UserManagement}/AdditionalPermission/FeedbackCategorySearch`;

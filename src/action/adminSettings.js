@@ -78,6 +78,7 @@ import {
 	deleteGoalReviewCycleAPI,
 	getPermissionSearch,
 	getSystemPermissionData,
+	getCategoryAdditionalSearch,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -601,6 +602,12 @@ export const getSystemPermissionSearch = (searchStr, page, pageSize, type) => {
 	return (dispatch) => {
 		dispatch(searchPending());
 		return getPermissionSearch(searchStr, page, pageSize, type);
+	};
+};
+export const getCategoryPermissionSearch = (searchStr, page, pageSize, type) => {
+	return (dispatch) => {
+		dispatch(searchPending());
+		return getCategoryAdditionalSearch(searchStr, page, pageSize, type);
 	};
 };
 

@@ -68,6 +68,7 @@ import {
 	TEAM_REVIEW_USER_LIST,
 	PERMISSION_SEARCH,
 	GET_SYSTEM_PERMISSION_DATA,
+	PERMISSION_CATEGORY_SEARCH,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -145,6 +146,7 @@ export const getPerformanceGoalTeamDetailsAPI = (data) => postRequest(`${PERFORM
 export const getSelfReviewListAPI = (data) => getRequest(`${GET_SELF_REVIEW_LISTING}?${data}`, data);
 export const getPermissionSearch = (data) => getRequest(`${PERMISSION_SEARCH}?${data}`, data);
 export const getSystemPermissionData = (data) => getRequest(`${GET_SYSTEM_PERMISSION_DATA}?${data}`, data);
+export const getCategoryAdditionalSearch = (data) => getRequest(`${PERMISSION_CATEGORY_SEARCH}?${data}`, data);
 
 export const getPerformanceGoalResponseListAPI = (data) =>
 	getRequest(`${PERFORMANCE_GOAL_RESPONSE_LIST}?${data}`, data);
