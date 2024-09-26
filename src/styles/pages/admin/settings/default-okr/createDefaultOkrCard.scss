@@ -102,6 +102,13 @@
 					border: 1.4px solid $color-text-info;
 				}
 			}
+			&.helperText-bottom {
+				.MuiFormHelperText-root {
+					&.Mui-error {
+						top: 34px;
+					}
+				}
+			}
 		}
 		.add-objective {
 			padding-right: 20px;

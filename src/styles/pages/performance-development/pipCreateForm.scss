@@ -173,6 +173,11 @@
 				.error-field {
 					z-index: 8;
 				}
+				#pip_nominee_container {
+					.MuiFormHelperText-root {
+						top: 34px;
+					}
+				}
 			}
 			.pip-details-right {
 				width: 350px;
@@ -476,6 +481,11 @@
 							margin-right: 5px;
 							width: 14px;
 							height: 14px;
+						}
+					}
+					.helperText-bottom {
+						.error-field {
+							top: 0;
 						}
 					}
 				}

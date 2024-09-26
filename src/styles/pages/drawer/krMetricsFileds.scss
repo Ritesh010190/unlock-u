@@ -37,7 +37,7 @@
 	.target-txt-column {
 		&.helperText-bottom {
 			.MuiFormHelperText-root {
-				bottom: -38px;
+				bottom: auto;
 				@include align-items(flex-start);
 				line-height: $line-height5;
 				svg {
@@ -130,6 +130,11 @@
 	&.choose-metric-field {
 		.choose-metric-msg {
 			margin-bottom: 0.3125em;
+		}
+		.helperText-bottom {
+			.error-field {
+				top: 0;
+			}
 		}
 	}
 	&.become-measure-unit {
