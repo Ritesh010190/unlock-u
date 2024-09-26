@@ -373,7 +373,7 @@ export const UploadDocuments = (props: any) => {
 													title={t('delete')}
 													handleClick={(e: any) => handleUploadedFileDeletion(e, { ...file, fileIndex: index })}
 													className='btn delete-btn'
-													disabled={file?.moduleId === 3 || file?.moduleId === 4}
+													//disabled={file?.moduleId === 3 || file?.moduleId === 4}
 												/>
 											</Box>
 										</Box>
