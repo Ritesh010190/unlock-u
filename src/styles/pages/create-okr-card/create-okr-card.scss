@@ -128,6 +128,13 @@
 				@include box-shadow(0 0 5px rgba($color-primary1, 0.5));
 			}
 		}
+		&.helperText-bottom {
+			.MuiFormHelperText-root {
+				&.Mui-error {
+					top: 34px;
+				}
+			}
+		}
 	}
 	.add-kr {
 		.MuiInputBase-root {

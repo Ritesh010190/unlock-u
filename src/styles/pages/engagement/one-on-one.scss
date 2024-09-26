@@ -570,9 +570,8 @@
 			}
 		}
 		.error-field {
-			left: 110px;
-			top: -4px;
-			bottom: auto;
+			left: 115px;
+			top: 23px;
 			&::after,
 			&::before {
 				@include transform(rotate(0deg));
@@ -614,11 +613,16 @@
 			padding-top: 40px;
 			padding-bottom: 10px;
 		}
+		#box-requestOneOnOneAgenda {
+			.error-field {
+				top: calc(100% - 30px);
+			}
+		}
 	}
 	.helperText-bottom.select-error {
 		.select-search-icon {
 			& + .MuiFormHelperText-root {
-				bottom: -30px !important;
+				bottom: auto !important;
 				//z-index: 9;
 			}
 		}
