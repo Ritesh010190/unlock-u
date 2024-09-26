@@ -1143,7 +1143,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													(keyAttribute?.importedId > Enums.ZERO &&
 														keyAttribute?.goalKeyId &&
 														keyAttribute?.isGroupTarget) ||
-													keyAttribute.isDefaultGoalKey || isLocked
+													keyAttribute.isDefaultGoalKey ||
+													isLocked
 														? true
 														: false
 												}
@@ -1230,7 +1231,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													(keyAttribute?.importedId > Enums.ZERO &&
 														keyAttribute?.goalKeyId &&
 														keyAttribute?.isGroupTarget) ||
-													keyAttribute.isDefaultGoalKey || isLocked
+													keyAttribute.isDefaultGoalKey ||
+													isLocked
 														? true
 														: false
 												}
@@ -1315,7 +1317,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
 									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
-										<Box className={`drawer-input-field ${keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''}`}>
+										<Box
+											className={`drawer-input-field ${
+												keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''
+											}`}
+										>
 											<Box className='kr-assign-contributor assignee-data'>
 												<Box className='assign-contributor-label'>
 													<Box display='flex' alignItems='center'>

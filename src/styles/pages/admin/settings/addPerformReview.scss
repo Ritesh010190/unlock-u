@@ -506,7 +506,7 @@
 		margin-bottom: 20px;
 		.helperText-bottom {
 			.MuiFormHelperText-root {
-				bottom: -20px !important;
+				bottom: auto !important;
 			}
 		}
 		.delete-icon {
@@ -629,6 +629,7 @@
 						font-size: $font-size-h5;
 						line-height: $line-height2;
 						&.error-field {
+							top: 32px;
 							z-index: 9;
 						}
 					}

@@ -87,6 +87,11 @@
 						}
 					}
 				}
+				&.helperText-bottom {
+					.MuiFormHelperText-root {
+						top: 32px;
+					}
+				}
 			}
 		}
 		.weightage-toggle-wrapper {
@@ -164,6 +169,11 @@
 				}
 				.input-label-pad {
 					margin-top: 5px;
+				}
+				.helperText-bottom {
+					.MuiFormHelperText-root {
+						top: 32px;
+					}
 				}
 			}
 			.title-edit-mode {
