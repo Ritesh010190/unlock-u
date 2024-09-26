@@ -1,28 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, List, ListItem, Switch, Tab, Tabs, Typography } from '@material-ui/core';
 import LinearLoader from '../../../../Common/Loader';
+import { AlertInfoIcon } from '../../../../../config/svg/CommonSvg';
+import { AddIconSvg, PermissionIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { PermissionSearch } from '../PermissionSearch';
-import { useDispatch, useSelector } from 'react-redux';
-import { recognitionSearch } from '../../../../../action/search';
 import { getSystemPermissionAdminData, getSystemPermissionSearch } from '../../../../../action/adminSettings';
+import { useDispatch } from 'react-redux';
+import { JobLevelIcon } from '../../../../../config/svg/formElementIcons';
+import { OKRButton } from '../../../../Common/OKRButton';
+import { HeaderTooltip } from '../../../../Reports/HeaderTooltip';
 
 export const OneOnOnePermissions: React.FC<any> = (props: any) => {
-	const { onInputFocus, customSearch = false } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const [selectedUser, setSelectedUser] = React.useState<any>([]);
-
 	const [loader, setLoader] = useState<any>(false);
 	const [formErrors, setFormErrors] = useState<any>({});
 	const [focussed, setFocussed] = React.useState<boolean>(false);
-	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(getSystemPermissionSearch(searchStr, page, pageSize, 1));
-	};
+	const [selectedUser, setSelectedUser] = React.useState<any>([]);
 	const [isFormEdited, setIsFormEdited] = React.useState<boolean>(false);
 	useEffect(() => {
 		dispatch(getSystemPermissionAdminData('moduleId=2'));
 	}, []);
+	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
+		return dispatch(getSystemPermissionSearch(searchStr, page, pageSize, 1));
+	};
+
 	const onSelectUser = (data: any) => {
 		if (data && data.length === 0 && props.selectedUser && props.selectedUser.employeeId) {
 		} else {
@@ -40,18 +43,117 @@ export const OneOnOnePermissions: React.FC<any> = (props: any) => {
 			)}
 
 			<Box className='additional-permissions-area'>
-				<PermissionSearch
-					{...props}
-					searchCustomEmployee={searchCustomEmployee}
-					selectedUser={selectedUser}
-					setSelectedUser={onSelectUser}
-					formErrors={formErrors}
-					setFormErrors={setFormErrors}
-					//onInputFocus={onInputFocus}
-					onInputFocus={() => {}}
-					focussed={focussed}
-					//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
-				/>
+				<Box className='page-info-box'>
+					<AlertInfoIcon />
+					<List>
+						<ListItem>
+							<Typography variant='body2' className='font-weight-normal'>
+								Reporting Managers, have default permission to modify responses, send back for reconsideration & approve
+								the set goals of their Direct Reportee's.
+							</Typography>
+						</ListItem>
+					</List>
+				</Box>
+				<Box className='additional-permissions-box full-rectangular-card'>
+					<Box className='permission-section-title'>
+						<Typography variant='subtitle2' className='permisssions-count-txt'>
+							Permissions 1 of 1
+						</Typography>
+						<Typography variant='h4' className='font-weight-normal'>
+							Read Only
+						</Typography>
+						<Typography>The authorized person can only view the goals.</Typography>
+					</Box>
+					<Box className='permissions-section-fields'>
+						<Box className='col-full'>
+							<Box className='permission-form-field col-half'>
+								<Box className='permissions-form-field-top'>
+									<Box className='permissions-form-field-title'>
+										<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
+											<PermissionIcon />
+											{t('grantPermissionsTo')}
+											<i style={{ color: 'red' }}>*</i>
+										</FormLabel>
+										<HeaderTooltip infoTooltipClass='permission-info-tooltip' tooltipText={t('grantPermissionLabel')} />
+									</Box>
+									<Box className='everyone-switch'>
+										<FormControlLabel
+											control={
+												<Switch
+													name='everyonePermission'
+													checked={false}
+													//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+												/>
+											}
+											label={t('everyOneLabel')}
+										/>
+									</Box>
+								</Box>
+								<PermissionSearch
+									{...props}
+									searchCustomEmployee={searchCustomEmployee}
+									selectedUser={selectedUser}
+									setSelectedUser={onSelectUser}
+									formErrors={formErrors}
+									setFormErrors={setFormErrors}
+									//onInputFocus={onInputFocus}
+									onInputFocus={() => {}}
+									focussed={focussed}
+									//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
+								/>
+							</Box>
+							<Box className='permission-form-field col-half'>
+								<Box className='permissions-form-field-top'>
+									<Box className='permissions-form-field-title'>
+										<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
+											<JobLevelIcon />
+											{t('accessOn')}
+											<i style={{ color: 'red' }}>*</i>
+										</FormLabel>
+									</Box>
+									<Box className='everyone-switch'>
+										<FormControlLabel
+											control={
+												<Switch
+													name='everyonePermission'
+													checked={false}
+													//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+												/>
+											}
+											label={t('everyOneLabel')}
+										/>
+									</Box>
+								</Box>
+								<PermissionSearch
+									{...props}
+									searchCustomEmployee={searchCustomEmployee}
+									selectedUser={selectedUser}
+									setSelectedUser={onSelectUser}
+									formErrors={formErrors}
+									setFormErrors={setFormErrors}
+									//onInputFocus={onInputFocus}
+									onInputFocus={() => {}}
+									focussed={focussed}
+									//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
+								/>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='permission-actions'>
+						<Box className='permission-actions-left'>
+							<OKRButton
+								className='btn-add-key'
+								icon={<AddIconSvg />}
+								text={t('addPermissionLabel')}
+								id={'add-goal-btn'}
+							/>
+						</Box>
+						<Box className='permission-actions-right'>
+							<OKRButton className='btn-link' id='save-as-draft' text={t('saveAsDraft')} />
+							<OKRButton className='btn-primary' id='save-btn' text={t('saveBtn')} />
+						</Box>
+					</Box>
+				</Box>
 			</Box>
 		</>
 	);
