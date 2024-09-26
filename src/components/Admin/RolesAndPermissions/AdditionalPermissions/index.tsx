@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Tab, Tabs } from '@material-ui/core';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../../../config/svg/PersonalFeedbackSvg';
@@ -9,13 +9,36 @@ import { RolesAndPermissionsTabPanel } from '..';
 import { GoalCycleIcon } from '../../../../config/svg/MyGoalSvg';
 import { GoalSettingsPermissions } from './GoalSettingsPermissions';
 import { FeedbackPermissions } from './FeedbackPermissions';
+import { useDispatch } from 'react-redux';
+import { getSystemPermissionAdminData } from '../../../../action/adminSettings';
 
 export const AdditionalPermissions: React.FC<any> = (props: any) => {
 	const { tabSelected, a11yProps, handleTabChange } = props;
 	const { t } = useTranslation();
-
+	const dispatch = useDispatch();
+	const tabToModuleMapping: any = {
+		0: 1,
+		1: 2,
+		2: 3,
+		3: 4,
+		4: 5,
+	};
 	const [loader, setLoader] = useState<any>(false);
+	const [formPermissionData, setFormPermissionData] = useState<any>([]);
+	console.log(tabSelected);
+	useEffect(() => {
+		getData(tabSelected);
+	}, [tabSelected]);
 
+	const getData = async (moduleId: number) => {
+		setLoader(true);
+		setFormPermissionData([]);
+		const response: any = await dispatch(getSystemPermissionAdminData('moduleId=' + tabToModuleMapping[moduleId]));
+		if (response?.data?.status === 200) {
+			setFormPermissionData(response.data.entityList);
+			setLoader(false);
+		}
+	};
 	const resetTabDetailsAndChange = (event: any, newValue: Number) => {
 		handleTabChange(event, newValue);
 	};
@@ -53,10 +76,22 @@ export const AdditionalPermissions: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head-right'></Box>
 					</Box>
 					<RolesAndPermissionsTabPanel value={tabSelected} index={0}>
-						<GoalSettingsPermissions />
+						<GoalSettingsPermissions
+							formPermissionData={formPermissionData}
+							setFormPermissionData={setFormPermissionData}
+							getData={getData}
+							loader={loader}
+							setLoader={setLoader}
+						/>
 					</RolesAndPermissionsTabPanel>
 					<RolesAndPermissionsTabPanel value={tabSelected} index={1}>
-						<FeedbackPermissions />
+						<FeedbackPermissions
+							formPermissionData={formPermissionData}
+							setFormPermissionData={setFormPermissionData}
+							getData={getData}
+							loader={loader}
+							setLoader={setLoader}
+						/>
 					</RolesAndPermissionsTabPanel>
 					<RolesAndPermissionsTabPanel value={tabSelected} index={2}>
 						Test 3

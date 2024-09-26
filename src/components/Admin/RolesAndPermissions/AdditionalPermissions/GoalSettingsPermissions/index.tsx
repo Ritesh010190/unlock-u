@@ -19,7 +19,7 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
 	const [isFormEdited, setIsFormEdited] = React.useState<boolean>(false);
 	useEffect(() => {
-		dispatch(getSystemPermissionAdminData('moduleId=2'));
+		//dispatch(getSystemPermissionAdminData('moduleId=2'));
 	}, []);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
 		return dispatch(getSystemPermissionSearch(searchStr, page, pageSize, 1));
