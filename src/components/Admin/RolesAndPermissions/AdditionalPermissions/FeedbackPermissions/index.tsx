@@ -92,7 +92,6 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 	};
 	const saveForm = async (itemIndex: any) => {
 		setLoader(true);
-		console.log('sdfsdf', formData);
 		if (validateForm()) {
 			let data: any = [...formData];
 			formData.forEach((levelOnePermission: any, levelOneIndex: number) => {
@@ -122,7 +121,6 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 					data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
 				});
 			});
-			console.log('data', data);
 			let response: any = await dispatch(saveFeedbackPermission(data[itemIndex]));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);
