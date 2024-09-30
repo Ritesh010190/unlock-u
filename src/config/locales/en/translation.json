@@ -2291,5 +2291,7 @@
 	"accessOn":"Access On",
 	"everyOneLabel":"Everyone",
 	"addPermissionLabel":"Add Permission",
-	"grantPermissionLabel":"You can search users, team names (Access to all members of the team), or even groups (all users falling in the selected group) like Reporting Manager, Skip Manager, BU Head, HR BP)"
+	"grantPermissionInfoText":"You can search users, team names (Access to all members of the team), or even groups (all users falling in the selected group) like Reporting Manager, Skip Manager, BU Head, HR BP)",
+	"accessOnPermissionInfoText":"You can search users, teams (access will be on all members of the team), or groups (all users falling in the selected group) like Direct reportee, Direct Reportee & downwards to give access of.",
+	"allowToAddComments":"Allow to add comments on reviews"
 }

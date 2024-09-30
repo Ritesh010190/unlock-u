@@ -67,6 +67,7 @@ import {
 	GOAL_REVIEW_SAVE,
 	TEAM_REVIEW_USER_LIST,
 	PERMISSION_SEARCH,
+	PERMISSION_FEEDBACK_SAVE,
 	GET_SYSTEM_PERMISSION_DATA,
 	PERMISSION_CATEGORY_SEARCH,
 } from '../config/api-url';
@@ -147,6 +148,7 @@ export const getSelfReviewListAPI = (data) => getRequest(`${GET_SELF_REVIEW_LIST
 export const getPermissionSearch = (data) => getRequest(`${PERMISSION_SEARCH}?${data}`, data);
 export const getSystemPermissionData = (data) => getRequest(`${GET_SYSTEM_PERMISSION_DATA}?${data}`, data);
 export const getCategoryAdditionalSearch = (data) => getRequest(`${PERMISSION_CATEGORY_SEARCH}?${data}`, data);
+export const savePermissionSearch = (data) => postRequest(`${PERMISSION_FEEDBACK_SAVE}`, data);
 
 export const getPerformanceGoalResponseListAPI = (data) =>
 	getRequest(`${PERFORMANCE_GOAL_RESPONSE_LIST}?${data}`, data);

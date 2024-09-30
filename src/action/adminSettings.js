@@ -77,6 +77,7 @@ import {
 	getTeamReviewUserListAPI,
 	deleteGoalReviewCycleAPI,
 	getPermissionSearch,
+	savePermissionSearch,
 	getSystemPermissionData,
 	getCategoryAdditionalSearch,
 } from '../services/adminSettingsService';
@@ -602,6 +603,12 @@ export const getSystemPermissionSearch = (searchStr, page, pageSize, type) => {
 	return (dispatch) => {
 		dispatch(searchPending());
 		return getPermissionSearch(searchStr, page, pageSize, type);
+	};
+};
+
+export const saveFeedbackPermission = (data) => {
+	return (dispatch) => {
+		return savePermissionSearch(data);
 	};
 };
 export const getCategoryPermissionSearch = (searchStr, page, pageSize, type) => {

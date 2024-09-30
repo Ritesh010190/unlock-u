@@ -9,7 +9,14 @@ import { recognitionSearchWithTeam } from '../../../../action/search';
 import { getSystemPermissionSearch } from '../../../../action/adminSettings';
 
 export const PermissionSearch = (props: any) => {
-	const { formErrors, onInputFocus, customSearch = false, searchCustomEmployee } = props;
+	const {
+		formErrors,
+		onInputFocus,
+		customSearch = false,
+		searchCustomEmployee,
+		fieldLabel = null,
+		fieldId = null,
+	} = props;
 	const { t } = useTranslation();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const dispatch = useDispatch();
@@ -73,6 +80,8 @@ export const PermissionSearch = (props: any) => {
 				performSearch={customSearch ? searchCustomEmployee : getTeamData}
 				hideLoggedIn={true}
 				loggedInUserIds={[userDetail.employeeId]}
+				fieldLabel={fieldLabel}
+				fieldId={fieldId}
 			/>
 		</>
 	);

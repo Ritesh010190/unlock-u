@@ -25,7 +25,6 @@ export const AdditionalPermissions: React.FC<any> = (props: any) => {
 	};
 	const [loader, setLoader] = useState<any>(false);
 	const [formPermissionData, setFormPermissionData] = useState<any>([]);
-	console.log(tabSelected);
 	useEffect(() => {
 		getData(tabSelected);
 	}, [tabSelected]);
@@ -36,6 +35,8 @@ export const AdditionalPermissions: React.FC<any> = (props: any) => {
 		const response: any = await dispatch(getSystemPermissionAdminData('moduleId=' + tabToModuleMapping[moduleId]));
 		if (response?.data?.status === 200) {
 			setFormPermissionData(response.data.entityList);
+			setLoader(false);
+		} else {
 			setLoader(false);
 		}
 	};
