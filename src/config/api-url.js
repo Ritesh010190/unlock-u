@@ -672,5 +672,6 @@ export const aiBotLogin = `${aiBotBaseUrl}/aiauthor${ubotApiEndpointSuffix}/iden
 //Permission visibility
 
 export const PERMISSION_SEARCH = `${UserManagement}/AdditionalPermission/Search`;
+export const PERMISSION_FEEDBACK_SAVE = `${UserManagement}/AdditionalPermission`;
 export const GET_SYSTEM_PERMISSION_DATA = `${UserManagement}/AdditionalPermission/GetModulePermission`;
 export const PERMISSION_CATEGORY_SEARCH = `${UserManagement}/AdditionalPermission/FeedbackCategorySearch`;
