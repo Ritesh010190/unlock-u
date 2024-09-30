@@ -344,6 +344,7 @@ export const MomDrawer = (props: any) => {
 			requestedFromEmployee,
 			requestedFromNotes,
 			requestedFromTasks,
+			isInitiatorOnly,
 			// taskListings,
 		} = record || {};
 		let myDetails = requestedFromEmployee;
@@ -370,41 +371,6 @@ export const MomDrawer = (props: any) => {
 			otherNotes = requestedFromNotes;
 			otherTasks = requestedFromTasks;
 		}
-		// if (userDetail?.employeeId === requestedTo) {
-		// 	myDetails = requestedToEmployee;
-		// 	// keyNameMyTask = 'assignedTo';
-		// 	myNotes = requestedToNotes;
-		// 	myTasks =
-		// 		taskListings && taskListings?.length
-		// 			? taskListings.filter((item: any) => item?.assignedTo?.employeeId === requestedTo)
-		// 			: []; // requestedToTasks;
-		// } else {
-		// 	myDetails = requestedFromEmployee;
-		// 	myNotes = requestedFromNotes;
-		// 	// keyNameMyTask = 'assignedBy';
-		// 	myTasks =
-		// 		taskListings && taskListings?.length
-		// 			? taskListings.filter((item: any) => item?.assignedTo?.employeeId !== requestedTo)
-		// 			: []; // requestedFromTasks;
-		// }
-		// if (userDetail?.employeeId !== requestedTo) {
-		// 	otherDetails = requestedToEmployee;
-		// 	// keyNameOtherTask = 'assignedTo';
-		// 	otherNotes = requestedToNotes;
-		// 	otherTasks =
-		// 		taskListings && taskListings?.length
-		// 			? taskListings.filter((item: any) => item?.assignedBy?.employeeId === requestedTo)
-		// 			: []; // requestedToTasks;
-		// } else {
-		// 	otherDetails = requestedFromEmployee;
-		// 	// keyNameOtherTask = 'assignedBy';
-		// 	otherNotes = requestedFromNotes;
-		// 	otherTasks =
-		// 		taskListings && taskListings?.length
-		// 			? taskListings.filter((item: any) => item?.assignedBy?.employeeId !== requestedTo)
-		// 			: []; // requestedFromTasks;
-		// }
-
 		myNotes &&
 			myNotes.length &&
 			myNotes.forEach((item: any) => {
@@ -418,55 +384,48 @@ export const MomDrawer = (props: any) => {
 
 		return (
 			<>
-				{publicNotes || privateNotes || (myTasks && myTasks?.length) ? (
-					<Box className='meeting-participant-info'>
-						<Box className='participants-user-head'>
-							<Box className='user-info v-center'>
-								<Box className='user-img'>
-									{Boolean(myDetails?.imagePath) ? (
-										<Avatar className='avatar-default' alt={myDetails?.employeeName} src={myDetails?.imagePath} />
-									) : (
-										<Avatar>{getUserName({ firstName: '', lastName: '', fullName: myDetails?.employeeName })}</Avatar>
-									)}
-								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='h4'>{myDetails?.employeeName || ''}</Typography>
-								</Box>
-								<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-							</Box>
-							{publicNotes ? (
-								<Box className='user-copy-btn'>
-									{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_publish`}>
-										{t('copiedText')}
-									</Typography>
-									<OKRButton
-										handleClick={(e: any) => handleCopyToClipBoard(e, publicNotes, type, `${type}_${indexVal}_publish`)}
-										className={'btn-link-type1'}
-										title={t('copyNotesClipboard')}
-										//text={t('copyClipboard')}
-										icon={<ContentCopyIcon />}
-									/> */}
-								</Box>
-							) : null}
-						</Box>
-						<Box className='participants-notes-section'>
-							{publicNotes ? (
-								<Box className='participants-user-notes'>
-									<Box className='user-notes-head'>
-										<Typography variant='h6'>{t('meetingNotes')}</Typography>
+				{!isInitiatorOnly ? (
+					<>
+						{publicNotes || privateNotes || (myTasks && myTasks?.length) ? (
+							<Box className='meeting-participant-info'>
+								<Box className='participants-user-head'>
+									<Box className='user-info v-center'>
+										<Box className='user-img'>
+											{Boolean(myDetails?.imagePath) ? (
+												<Avatar className='avatar-default' alt={myDetails?.employeeName} src={myDetails?.imagePath} />
+											) : (
+												<Avatar>
+													{getUserName({ firstName: '', lastName: '', fullName: myDetails?.employeeName })}
+												</Avatar>
+											)}
+										</Box>
+										<Box className='user-info-details'>
+											<Typography variant='h4'>{myDetails?.employeeName || ''}</Typography>
+										</Box>
+										{myDetails?.employeeId === userDetail?.employeeId && (
+											<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
+										)}
 									</Box>
-									<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
+									{publicNotes ? <Box className='user-copy-btn'></Box> : null}
 								</Box>
-							) : (
-								<></>
-							)}
-							{privateNotes ? (
-								<Box className='participants-private-notes-wrap'>
-									<Box className='user-notes-head'>
-										<Typography variant='h6'>{t('privateNotes')}</Typography>
+								<Box className='participants-notes-section'>
+									{publicNotes ? (
+										<Box className='participants-user-notes'>
+											<Box className='user-notes-head'>
+												<Typography variant='h6'>{t('meetingNotes')}</Typography>
+											</Box>
+											<Box className='long-text' dangerouslySetInnerHTML={{ __html: publicNotes }} />
+										</Box>
+									) : (
+										<></>
+									)}
+									{privateNotes ? (
+										<Box className='participants-private-notes-wrap'>
+											<Box className='user-notes-head'>
+												<Typography variant='h6'>{t('privateNotes')}</Typography>
 
-										<Box className='user-copy-btn'>
-											{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
+												<Box className='user-copy-btn'>
+													{/* <Typography variant='h6' style={{ display: 'none' }} id={`${type}_${indexVal}_private`}>
 												{t('copiedText')}
 											</Typography>
 											<OKRButton
@@ -478,46 +437,46 @@ export const MomDrawer = (props: any) => {
 												//text={t('copyClipboard')}
 												icon={<ContentCopyIcon />}
 											/> */}
-										</Box>
-									</Box>
-									<Box className='participants-private-notes'>
-										<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
-									</Box>
-								</Box>
-							) : (
-								<></>
-							)}
-						</Box>
-						{myTasks && myTasks?.length ? (
-							<Box className='participants-task-section'>
-								<Box className='task-count-head'>
-									<Typography variant='h6'>
-										{completedTasks?.length || 0} of {myTasks?.length || 0} Task(s) Completed
-									</Typography>
-								</Box>
-								<Box className='participants-task-list'>
-									{myTasks?.map((item: any) => (
-										<Box className='task-row'>
-											<Box className='col-1 task-info'>
-												<Box className='task-title'>
-													<Checkbox
-														// disabled
-														checked={item?.isCompleted || false}
-														className='task-checkbox'
-														icon={<BorderCheckboxIcon />}
-														checkedIcon={<CheckedIcon />}
-														disabled={Boolean(item?.assignedBy?.employeeId !== userDetail?.employeeId)}
-														aria-label='Task Checkbox'
-														onChange={(e: any) => handleTaskCompleteFromMom(e, item)}
-													/>
-													<Typography variant='subtitle1' component={'p'}>
-														{item?.taskName || ''}
-													</Typography>
 												</Box>
-												<MomDrawerQuickLinks {...props} item={item} />
 											</Box>
-											<Box className='col-2 task-assigned-user'>
-												{/* <Tooltip arrow title={item?.employeeName || ''}>
+											<Box className='participants-private-notes'>
+												<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
+											</Box>
+										</Box>
+									) : (
+										<></>
+									)}
+								</Box>
+								{myTasks && myTasks?.length ? (
+									<Box className='participants-task-section'>
+										<Box className='task-count-head'>
+											<Typography variant='h6'>
+												{completedTasks?.length || 0} of {myTasks?.length || 0} Task(s) Completed
+											</Typography>
+										</Box>
+										<Box className='participants-task-list'>
+											{myTasks?.map((item: any) => (
+												<Box className='task-row'>
+													<Box className='col-1 task-info'>
+														<Box className='task-title'>
+															<Checkbox
+																// disabled
+																checked={item?.isCompleted || false}
+																className='task-checkbox'
+																icon={<BorderCheckboxIcon />}
+																checkedIcon={<CheckedIcon />}
+																disabled={Boolean(item?.assignedBy?.employeeId !== userDetail?.employeeId)}
+																aria-label='Task Checkbox'
+																onChange={(e: any) => handleTaskCompleteFromMom(e, item)}
+															/>
+															<Typography variant='subtitle1' component={'p'}>
+																{item?.taskName || ''}
+															</Typography>
+														</Box>
+														<MomDrawerQuickLinks {...props} item={item} />
+													</Box>
+													<Box className='col-2 task-assigned-user'>
+														{/* <Tooltip arrow title={item?.employeeName || ''}>
 													{Boolean(item?.imagePath) ? (
 														<Avatar className='avatar-default' alt={item?.employeeName} src={item?.imagePath} />
 													) : (
@@ -526,111 +485,125 @@ export const MomDrawer = (props: any) => {
 														</Avatar>
 													)}
 												</Tooltip> */}
-												<Box className='user-avatar-group'>
-													{item?.assignedBy?.employeeId && item?.assignedTo?.employeeId ? (
-														<Box className='task-aligned-users'>
-															{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
-																<Box className='task-assigned-by'>
-																	<Tooltip
-																		arrow
-																		title={`${item?.assignedBy?.firstName} ${item?.assignedBy?.lastName} delegated the task to ${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}
-																	>
-																		{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
-																			<Avatar
-																				src={item?.assignedBy?.imagePath}
-																				className={item?.assignedBy?.isActive ? '' : 'disable-user'}
-																			/>
-																		) : item?.assignedBy?.firstName ? (
-																			<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
-																				{getUserName(item?.assignedBy)}
-																			</Avatar>
-																		) : (
-																			<></>
-																		)}
-																	</Tooltip>
+														<Box className='user-avatar-group'>
+															{item?.assignedBy?.employeeId && item?.assignedTo?.employeeId ? (
+																<Box className='task-aligned-users'>
+																	{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+																		<Box className='task-assigned-by'>
+																			<Tooltip
+																				arrow
+																				title={`${item?.assignedBy?.firstName} ${item?.assignedBy?.lastName} delegated the task to ${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}
+																			>
+																				{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																					<Avatar
+																						src={item?.assignedBy?.imagePath}
+																						className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																					/>
+																				) : item?.assignedBy?.firstName ? (
+																					<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																						{getUserName(item?.assignedBy)}
+																					</Avatar>
+																				) : (
+																					<></>
+																				)}
+																			</Tooltip>
 
-																	<Box className='align-arrow'>
-																		<AlignNewArrow />
-																	</Box>
-																</Box>
-															) : (
-																<Box className='task-assigned-by'>
-																	<Tooltip arrow title={`Delegated to me`}>
-																		{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
-																			<Avatar
-																				src={item?.assignedBy?.imagePath}
-																				className={item?.assignedBy?.isActive ? '' : 'disable-user'}
-																			/>
-																		) : item?.assignedBy?.firstName ? (
-																			<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
-																				{getUserName(item?.assignedBy)}
-																			</Avatar>
-																		) : (
-																			<></>
-																		)}
-																	</Tooltip>
-																</Box>
-															)}
-															{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
-																<Box className='task-assigned-to'>
-																	<Tooltip arrow title={`${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}>
-																		{item?.assignedTo?.imagePath && item?.assignedTo?.imagePath.trim() !== '' ? (
-																			<Avatar src={item?.assignedTo?.imagePath} />
-																		) : item?.assignedTo?.firstName ? (
-																			<Avatar>{getUserName(item?.assignedTo)}</Avatar>
-																		) : (
-																			<></>
-																		)}
-																	</Tooltip>
+																			<Box className='align-arrow'>
+																				<AlignNewArrow />
+																			</Box>
+																		</Box>
+																	) : (
+																		<Box className='task-assigned-by'>
+																			<Tooltip arrow title={`Delegated to me`}>
+																				{item?.assignedBy?.imagePath && item?.assignedBy?.imagePath.trim() !== '' ? (
+																					<Avatar
+																						src={item?.assignedBy?.imagePath}
+																						className={item?.assignedBy?.isActive ? '' : 'disable-user'}
+																					/>
+																				) : item?.assignedBy?.firstName ? (
+																					<Avatar className={item?.assignedBy?.isActive ? '' : 'disable-user'}>
+																						{getUserName(item?.assignedBy)}
+																					</Avatar>
+																				) : (
+																					<></>
+																				)}
+																			</Tooltip>
+																		</Box>
+																	)}
+																	{item?.assignedBy?.employeeId !== item?.assignedTo?.employeeId ? (
+																		<Box className='task-assigned-to'>
+																			<Tooltip
+																				arrow
+																				title={`${item?.assignedTo?.firstName} ${item?.assignedTo?.lastName}`}
+																			>
+																				{item?.assignedTo?.imagePath && item?.assignedTo?.imagePath.trim() !== '' ? (
+																					<Avatar src={item?.assignedTo?.imagePath} />
+																				) : item?.assignedTo?.firstName ? (
+																					<Avatar>{getUserName(item?.assignedTo)}</Avatar>
+																				) : (
+																					<></>
+																				)}
+																			</Tooltip>
+																		</Box>
+																	) : (
+																		<></>
+																	)}
 																</Box>
 															) : (
 																<></>
 															)}
 														</Box>
-													) : (
-														<></>
-													)}
-												</Box>
-											</Box>
-											<Box className='col-3 task-copy'>
-												<Tooltip
-													classes={{
-														popper: item?.isCopied ? 'tooltip-layout3' : '',
-													}}
-													arrow
-													title={item?.isCopied ? t('removeCurrentMeeting') : t('copyCurrentMeeting')}
-												>
-													<FormControlLabel
-														control={
-															<Switch
-																checked={item?.isCopied || false}
-																onChange={(e) => handleTaskCopyClick(e, item, type)}
+													</Box>
+													<Box className='col-3 task-copy'>
+														<Tooltip
+															classes={{
+																popper: item?.isCopied ? 'tooltip-layout3' : '',
+															}}
+															arrow
+															title={item?.isCopied ? t('removeCurrentMeeting') : t('copyCurrentMeeting')}
+														>
+															<FormControlLabel
+																control={
+																	<Switch
+																		checked={item?.isCopied || false}
+																		onChange={(e) => handleTaskCopyClick(e, item, type)}
+																	/>
+																}
+																label={''}
+																className='toggle-label toggle-no-label'
 															/>
-														}
-														label={''}
-														className='toggle-label toggle-no-label'
-													/>
-												</Tooltip>
-											</Box>
+														</Tooltip>
+													</Box>
+												</Box>
+											))}
 										</Box>
-									))}
-								</Box>
+									</Box>
+								) : (
+									<></>
+								)}
 							</Box>
 						) : (
 							<></>
 						)}
-					</Box>
+						<RenderOthersDetail
+							record={record}
+							type={'Other'}
+							myDetails={otherDetails}
+							myNotes={otherNotes}
+							myTasks={otherTasks}
+							indexVal={indexVal}
+						/>
+					</>
 				) : (
-					<></>
+					<RenderOthersDetail
+						record={record}
+						type={'Other'}
+						myDetails={requestedFromEmployee}
+						myNotes={requestedFromNotes}
+						myTasks={requestedFromTasks}
+						indexVal={indexVal}
+					/>
 				)}
-				<RenderOthersDetail
-					record={record}
-					type={'Other'}
-					myDetails={otherDetails}
-					myNotes={otherNotes}
-					myTasks={otherTasks}
-					indexVal={indexVal}
-				/>
 			</>
 		);
 	};
@@ -663,6 +636,9 @@ export const MomDrawer = (props: any) => {
 						<Box className='user-info-details'>
 							<Typography variant='h4'>{myDetails?.employeeName || ''}</Typography>
 						</Box>
+						{myDetails?.employeeId === userDetail?.employeeId && (
+							<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
+						)}
 					</Box>
 					{publicNotes ? (
 						<Box className='user-copy-btn'>
@@ -690,40 +666,6 @@ export const MomDrawer = (props: any) => {
 					) : (
 						<></>
 					)}
-
-					{/* <Box className='participants-private-head'>
-						<Typography variant='h6'>Private Notes</Typography>
-						{privateNotes ? (
-							<OKRButton
-								handleClick={(e: any) => handleCopyToClipBoard(e, privateNotes, type)}
-								className={'btn-link-type1'}
-								title={t('copyNotesClipboard')}
-								text={t('copyClipboard')}
-								icon={<ContentCopyIcon />}
-							/>
-						) : null}
-					</Box>
-
-					{privateNotes ? (
-						<Box className='participants-private-notes'>
-							<Box className='long-text' dangerouslySetInnerHTML={{ __html: privateNotes }} />
-						</Box>
-					) : (
-						<Box className='participants-no-data'>
-							<Box className='no-task-img'>
-								<AnimatedIcon
-									className='no-record-img'
-									width={'100'}
-									type='image/svg+xml'
-									alt={'No Task'}
-									imagePath={noRecordImg}
-								/>
-							</Box>
-							<Box className='no-task-content'>
-								<Typography variant='h6'>{t('No private notes available')}</Typography>
-							</Box>
-						</Box>
-					)} */}
 				</Box>
 				{myTasks && myTasks?.length ? (
 					<Box className='participants-task-section'>
