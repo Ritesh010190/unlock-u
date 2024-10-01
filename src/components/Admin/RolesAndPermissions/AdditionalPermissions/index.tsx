@@ -11,6 +11,7 @@ import { GoalSettingsPermissions } from './GoalSettingsPermissions';
 import { FeedbackPermissions } from './FeedbackPermissions';
 import { useDispatch } from 'react-redux';
 import { getSystemPermissionAdminData } from '../../../../action/adminSettings';
+import { PipPermissions } from './PipPermissions';
 
 export const AdditionalPermissions: React.FC<any> = (props: any) => {
 	const { tabSelected, a11yProps, handleTabChange } = props;
@@ -95,7 +96,13 @@ export const AdditionalPermissions: React.FC<any> = (props: any) => {
 						/>
 					</RolesAndPermissionsTabPanel>
 					<RolesAndPermissionsTabPanel value={tabSelected} index={2}>
-						Test 3
+						<PipPermissions
+							formPermissionData={formPermissionData}
+							setFormPermissionData={setFormPermissionData}
+							getData={getData}
+							loader={loader}
+							setLoader={setLoader}
+						/>
 					</RolesAndPermissionsTabPanel>
 					<RolesAndPermissionsTabPanel value={tabSelected} index={3}>
 						Test 4

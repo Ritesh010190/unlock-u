@@ -11,11 +11,13 @@ import { getSystemPermissionSearch } from '../../../../action/adminSettings';
 export const PermissionSearch = (props: any) => {
 	const {
 		formErrors,
+		elementKey = '',
 		onInputFocus,
 		customSearch = false,
 		searchCustomEmployee,
 		fieldLabel = null,
 		fieldId = null,
+		performSearchOnFocus = false,
 	} = props;
 	const { t } = useTranslation();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -32,7 +34,6 @@ export const PermissionSearch = (props: any) => {
 	const getTeamData = (data: any) => {
 		return dispatch(getSystemPermissionSearch(data));
 	};
-
 	return (
 		<>
 			<MultiSelect
@@ -65,13 +66,13 @@ export const PermissionSearch = (props: any) => {
 					props.selectedUser.length === 0 && props.focussed ? 'error' : ''
 				}`}
 				selectClassNamePrefix={'react-select'}
-				error={(formErrors['receiver'] && formErrors['receiver']) || ''}
+				error={(formErrors[elementKey] && formErrors[elementKey]) || ''}
 				helperText={
-					formErrors['receiver'] &&
-					formErrors['receiver'] && (
+					formErrors[elementKey] &&
+					formErrors[elementKey] && (
 						<>
 							<ErrorIcon />
-							{(formErrors['receiver'] && formErrors['receiver']) || ''}
+							{(formErrors[elementKey] && formErrors[elementKey]) || ''}
 						</>
 					)
 				}
@@ -82,6 +83,7 @@ export const PermissionSearch = (props: any) => {
 				loggedInUserIds={[userDetail.employeeId]}
 				fieldLabel={fieldLabel}
 				fieldId={fieldId}
+				performSearchOnFocus={performSearchOnFocus}
 			/>
 		</>
 	);
