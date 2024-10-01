@@ -1594,7 +1594,7 @@
 	"createdDate": "Created date",
 	"dataSizeExceedsMsg": "The data size exceeds the compatible limit please try for lesser duration or contact support",
 	"generateOkrNote": "Note: You can always edit the Objectives and KRs added from here.",
-	"momBtnTooltip": "Previous minutes of the meetings",
+	"momBtnTooltip": "All minutes of the meetings",
 	"copyCurrentMeeting": "Copy to current meeting",
 	"removeCurrentMeeting": "Remove from current meeting",
 	"copyNotesClipboard": "Copy notes to clipboard",
