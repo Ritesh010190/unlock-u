@@ -3,7 +3,6 @@ import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlock-u-new-logo.png';
 import OKR_Profile_Pic from '../../../images/pdf-user.png';
-import NotoColorEmoji from '../../../fonts/NotoColorEmoji.ttf';
 
 import {
 	getMonthDateYearTime,
@@ -15,12 +14,6 @@ import {
 
 import { styles } from './MeetingDetailPdfStyle';
 import Html from 'react-pdf-html';
-
-Font.register({
-	family: 'NotoColorEmoji',
-	src: 'NotoColorEmoji.ttf',
-	format: 'truetype',
-});
 
 const getSource = (imagePath, type) =>
 	type === 1
@@ -114,14 +107,7 @@ export function MeetingDetailPdf(props) {
 								<Text style={styles.meeting_title_text}>{t('agendaLabel')}</Text>
 								<View style={styles.meeting_agenda_wrap}>
 									{data?.oneToOneRemark ? (
-										<Html
-											stylesheet={styles}
-											style={{
-												fontFamily: 'NotoColorEmoji',
-											}}
-										>
-											{data?.oneToOneRemark}
-										</Html>
+										<Html stylesheet={styles}>{data?.oneToOneRemark}</Html>
 									) : (
 										<Text style={styles.not_agenda}>{t('noAgendaMentioned')}</Text>
 									)}
@@ -259,12 +245,7 @@ export function MeetingDetailPdf(props) {
 														<View style={styles.meeting_notes_inner}>
 															<View style={styles.meeting_notes_inner_wrap}>
 																{data?.loggedInEmployeeNotes ? (
-																	<Html
-																		stylesheet={styles}
-																		style={{
-																			fontFamily: 'NotoColorEmoji',
-																		}}
-																	>
+																	<Html stylesheet={styles}>
 																		{data?.loggedInEmployeeNotes?.description.replace(/figure/g, 'div')}
 																	</Html>
 																) : (
@@ -282,12 +263,7 @@ export function MeetingDetailPdf(props) {
 														<View style={styles.meeting_notes_inner}>
 															<View style={styles.meeting_notes_inner_wrap}>
 																{data?.loggedInPrivateEmployeeNotes ? (
-																	<Html
-																		stylesheet={styles}
-																		style={{
-																			fontFamily: 'NotoColorEmoji',
-																		}}
-																	>
+																	<Html stylesheet={styles}>
 																		{data?.loggedInPrivateEmployeeNotes?.description.replace(/figure/g, 'div')}
 																	</Html>
 																) : (
@@ -428,12 +404,7 @@ export function MeetingDetailPdf(props) {
 														<View style={styles.meeting_notes_inner}>
 															<View style={styles.meeting_notes_inner_wrap}>
 																{data?.otherEmployeeNotes ? (
-																	<Html
-																		stylesheet={styles}
-																		style={{
-																			fontFamily: 'NotoColorEmoji',
-																		}}
-																	>
+																	<Html stylesheet={styles}>
 																		{data?.otherEmployeeNotes?.description.replace(/figure/g, 'div')}
 																	</Html>
 																) : (
@@ -585,12 +556,7 @@ export function MeetingDetailPdf(props) {
 																<View style={styles.meeting_notes_inner}>
 																	<View style={styles.meeting_notes_inner_wrap}>
 																		{data?.loggedInEmployeeNotes ? (
-																			<Html
-																				stylesheet={styles}
-																				style={{
-																					fontFamily: 'NotoColorEmoji',
-																				}}
-																			>
+																			<Html stylesheet={styles}>
 																				{data?.loggedInEmployeeNotes?.description.replace(/figure/g, 'div')}
 																			</Html>
 																		) : (
@@ -608,12 +574,7 @@ export function MeetingDetailPdf(props) {
 																<View style={styles.meeting_notes_inner}>
 																	<View style={styles.meeting_notes_inner_wrap}>
 																		{data?.loggedInPrivateEmployeeNotes ? (
-																			<Html
-																				stylesheet={styles}
-																				style={{
-																					fontFamily: 'NotoColorEmoji',
-																				}}
-																			>
+																			<Html stylesheet={styles}>
 																				{data?.loggedInPrivateEmployeeNotes?.description.replace(/figure/g, 'div')}
 																			</Html>
 																		) : (
@@ -756,12 +717,7 @@ export function MeetingDetailPdf(props) {
 																<View style={styles.meeting_notes_inner}>
 																	<View style={styles.meeting_notes_inner_wrap}>
 																		{data?.otherEmployeeNotes ? (
-																			<Html
-																				stylesheet={styles}
-																				style={{
-																					fontFamily: 'NotoColorEmoji',
-																				}}
-																			>
+																			<Html stylesheet={styles}>
 																				{data?.otherEmployeeNotes?.description.replace(/figure/g, 'div')}
 																			</Html>
 																		) : (
