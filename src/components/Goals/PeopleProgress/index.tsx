@@ -246,7 +246,8 @@ export const PeopleProgress: React.FC<any> = (props) => {
 						setSelectedUsers={setSelectedUsers}
 					/>
 				)}
-				{directReportResultStatus && drUserData && drUserData.length > 0 ? (
+				{(directReportResultStatus && drUserData && drUserData.length > 0) ||
+				(peopleProgressFilters.searchText && peopleProgressFilters.searchText.length) ? (
 					<Box className='pp-sort-search-area'>
 						{' '}
 						<ProgressSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
