@@ -1807,23 +1807,44 @@ export const calculateDateDifference = (startDate, startTime, endDate, endTime) 
 	}
 };
 
-export const addThirtyMinutes = (value) => {
+export const addTimeInMinutes = (value, increasedMinutes) => {
+	// Split and convert the input times to hours and minutes
+	let [startHours, startMinutes] = value.split(':').map(Number);
 	let [hours, minutes] = value.split(':').map(Number);
+	let [increasedHours, increasedMins] = increasedMinutes.split(':').map(Number);
 
-	if (hours < 23 || (hours === 23 && minutes <= 30)) {
-		minutes += 30;
+	// Add the increased minutes and hours to the base time
+	minutes += increasedMins;
+	hours += increasedHours + Math.floor(minutes / 60); // Add overflow minutes to hours
+	minutes = minutes % 60; // Remainder after handling overflow of minutes
 
-		// Handle overflow of minutes beyond 60
-		if (minutes >= 60) {
-			minutes -= 60;
-			hours += 1;
-		}
-
-		// Handle overflow of hours beyond 24 (though not relevant for this case)
-		if (hours >= 24) {
-			hours = 0;
-		}
+	// Handle overflow of hours beyond 24 (assuming clock reset after 24 hours)
+	if (hours > 24 || (hours === 24 && minutes > 0)) {
+		//hours = hours % 24;
+		hours = startHours; //set end time same as start time
+		minutes = startMinutes;
 	}
-	// Format the end time to "HH:mm" string
+
+	// Format the result as "HH:mm"
 	return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+};
+
+export const calculateTimeDifferenceInMinutes = (startTime, endTime) => {
+	const [startHours, startMinutes] = startTime.split(':').map(Number);
+	const [endHours, endMinutes] = endTime.split(':').map(Number);
+
+	const startTotalMinutes = startHours * 60 + startMinutes;
+	const endTotalMinutes = endHours * 60 + endMinutes;
+
+	let differenceInMinutes = endTotalMinutes - startTotalMinutes;
+
+	if (differenceInMinutes < 0) {
+		differenceInMinutes += 24 * 60; // Add 24 hours in minutes
+	}
+
+	const hours = Math.floor(differenceInMinutes / 60);
+	const minutes = differenceInMinutes % 60;
+
+	const formattedTimeDifference = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+	return formattedTimeDifference;
 };

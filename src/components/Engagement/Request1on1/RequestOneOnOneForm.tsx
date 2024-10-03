@@ -27,7 +27,8 @@ import {
 	getUserName,
 	urlPatternValidation,
 	calculateDateDifference,
-	addThirtyMinutes,
+	addTimeInMinutes,
+	calculateTimeDifferenceInMinutes,
 } from '../../../config/utils';
 import { CalendarIcon, DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
@@ -102,6 +103,7 @@ export const RequestOneOnOneForm = (props: any) => {
 		isEdit && editableDetails ? editableDetails?.meetingEndTime : formData?.meetingEndTime || defaultTimeOptions[1]
 	);
 	const [dateDifference, setDateDifference] = useState<any>();
+	const [startEndHourDifference, setStartEndHourDifference] = useState<any>('00:30');
 
 	useEffect(() => {
 		calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, meetingEndTime);
@@ -165,9 +167,7 @@ export const RequestOneOnOneForm = (props: any) => {
 	const handleStartTimeChange = async (value: any) => {
 		let newMeetingEndTime = value;
 		if (value) {
-			if (value <= '23:30') {
-				newMeetingEndTime = addThirtyMinutes(value);
-			}
+			newMeetingEndTime = addTimeInMinutes(value, startEndHourDifference);
 			setOneToOneMeetingDateError({
 				error: '',
 				helperText: '',
@@ -183,6 +183,10 @@ export const RequestOneOnOneForm = (props: any) => {
 	const handleEndTimeChange = async (value: any) => {
 		setMeetingEndTime(value);
 		setUserFieldData('meetingEndTime', value);
+
+		var difference = calculateTimeDifferenceInMinutes(meetingStartTime, value);
+		setStartEndHourDifference(difference);
+
 		if (value) {
 			setOneToOneMeetingDateError({
 				error: '',
