@@ -1,37 +1,104 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, FormControlLabel, FormLabel, List, ListItem, Switch, Tab, Tabs, Typography } from '@material-ui/core';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import LinearLoader from '../../../../Common/Loader';
 import { AlertInfoIcon } from '../../../../../config/svg/CommonSvg';
-import { AddIconSvg, PermissionIcon } from '../../../../../config/svg/CommonSvgIcon';
-import { PermissionSearch } from '../PermissionSearch';
-import { getSystemPermissionAdminData, getSystemPermissionSearch } from '../../../../../action/adminSettings';
+import { saveFeedbackPermission } from '../../../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
-import { JobLevelIcon } from '../../../../../config/svg/formElementIcons';
-import { OKRButton } from '../../../../Common/OKRButton';
-import { HeaderTooltip } from '../../../../Reports/HeaderTooltip';
+import { useSnackbar } from 'notistack';
+import { Enums } from '../../../../../config/enums';
+import { PermissionBox } from '../PermissionBox';
+
 export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
+	const { formPermissionData, loader, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const [loader, setLoader] = useState<any>(false);
 	const [formErrors, setFormErrors] = useState<any>({});
 	const [focussed, setFocussed] = React.useState<boolean>(false);
-	const [selectedUser, setSelectedUser] = React.useState<any>([]);
+	const permissionDefault = { grantPermissionToId: 0, grantPermissionToCategory: 0 };
+	const accessDefault = { accessOnId: 0, accessOnCategory: 0 };
+	const defaultData = {
+		additionalPermissionId: 0,
+		isGrantPermissionToEveryOne: true,
+		isAccessOnEveryOne: true,
+		moduleId: 0,
+		permissionType: 0,
+		isAllowToAddComment: true,
+		additionalPermissionGrantToMappingRequest: [],
+		additionalPermissionAccessOnMappingRequest: [],
+		feedBackCategoryId: [],
+	};
+	const [formData, setFormData] = useState<any>([[{ ...defaultData }]]);
 	const [isFormEdited, setIsFormEdited] = React.useState<boolean>(false);
 	useEffect(() => {
 		//dispatch(getSystemPermissionAdminData('moduleId=2'));
-	}, []);
-	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(getSystemPermissionSearch(searchStr, page, pageSize, 1));
+	}, [formPermissionData]);
+
+	const deleteRolePermission = (index: number, indexChild: number) => {
+		let formDataCp = [...formData];
+		formDataCp[index].splice(indexChild, 1);
+		setFormData(formDataCp);
+	};
+	const validateForm = () => {
+		return true;
 	};
 
-	const onSelectUser = (data: any) => {
-		if (data && data.length === 0 && props.selectedUser && props.selectedUser.employeeId) {
-		} else {
-			setSelectedUser(data);
+	const { enqueueSnackbar } = useSnackbar();
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+	const saveForm = async (itemIndex: any) => {
+		setLoader(true);
+		if (validateForm()) {
+			let data: any = [...formData];
+			formData.forEach((levelOnePermission: any, levelOneIndex: number) => {
+				levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
+					let permissionDataCopy = { ...permissionData };
+					if (permissionDataCopy.additionalPermissionGrantToMappingRequest.length > 0) {
+						permissionDataCopy.additionalPermissionGrantToMappingRequest = [
+							{
+								...permissionDefault,
+								grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].employeeId,
+								grantPermissionToCategory: 0,
+							},
+						];
+					}
+					if (permissionDataCopy.additionalPermissionAccessOnMappingRequest.length > 0) {
+						permissionDataCopy.additionalPermissionAccessOnMappingRequest = [
+							{
+								...accessDefault,
+								accessOnId: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].employeeId,
+								accessOnCategory: 0,
+							},
+						];
+					}
+					if (permissionDataCopy.feedBackCategoryId.length > 0) {
+						permissionDataCopy.feedBackCategoryId = [permissionDataCopy.feedBackCategoryId[0]['feedbackCategoryId']];
+					}
+					data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
+				});
+			});
+			let response: any = await dispatch(saveFeedbackPermission(data[itemIndex]));
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				setLoader(false);
+			} else {
+				setLoader(false);
+				if (response?.data?.messageList) {
+					if (response?.data?.messageList.message) {
+						showApiMsgs(response?.data?.messageList.message, 'error');
+					} else {
+						const responseAPI = response?.data?.messageList;
+						const keys = Object.keys(responseAPI);
+						const messages = keys.map((item) => responseAPI[item]);
+						//showApiMsgs(`${messages} `, 'error');
+						//setFormError(response?.data?.messageList);
+					}
+				}
+			}
 		}
-		setIsFormEdited(true);
-		setFocussed(true);
 	};
 	return (
 		<>
@@ -47,112 +114,31 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 					<List>
 						<ListItem>
 							<Typography variant='body2' className='font-weight-normal'>
-								Reporting Managers, have default permission to modify responses, send back for reconsideration & approve
-								the set goals of their Direct Reportee's.
+								{t('goalSettingNotes')}
 							</Typography>
 						</ListItem>
 					</List>
 				</Box>
-				<Box className='additional-permissions-box full-rectangular-card'>
-					<Box className='permission-section-title'>
-						<Typography variant='subtitle2' className='permisssions-count-txt'>
-							Permissions 1 of 1
-						</Typography>
-						<Typography variant='h4' className='font-weight-normal'>
-							Read Only
-						</Typography>
-						<Typography>The authorized person can only view the goals.</Typography>
-					</Box>
-					<Box className='permissions-section-fields'>
-						<Box className='col-full'>
-							<Box className='permission-form-field col-half'>
-								<Box className='permissions-form-field-top'>
-									<Box className='permissions-form-field-title'>
-										<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
-											<PermissionIcon />
-											{t('grantPermissionsTo')}
-											<i style={{ color: 'red' }}>*</i>
-										</FormLabel>
-										<HeaderTooltip infoTooltipClass='permission-info-tooltip' tooltipText={t('grantPermissionLabel')} />
-									</Box>
-									<Box className='everyone-switch'>
-										<FormControlLabel
-											control={
-												<Switch
-													name='everyonePermission'
-													checked={false}
-													//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
-												/>
-											}
-											label={t('everyOneLabel')}
-										/>
-									</Box>
-								</Box>
-								<PermissionSearch
-									{...props}
-									searchCustomEmployee={searchCustomEmployee}
-									selectedUser={selectedUser}
-									setSelectedUser={onSelectUser}
-									formErrors={formErrors}
-									setFormErrors={setFormErrors}
-									//onInputFocus={onInputFocus}
-									onInputFocus={() => {}}
-									focussed={focussed}
-									//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
-								/>
-							</Box>
-							<Box className='permission-form-field col-half'>
-								<Box className='permissions-form-field-top'>
-									<Box className='permissions-form-field-title'>
-										<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
-											<JobLevelIcon />
-											{t('accessOn')}
-											<i style={{ color: 'red' }}>*</i>
-										</FormLabel>
-									</Box>
-									<Box className='everyone-switch'>
-										<FormControlLabel
-											control={
-												<Switch
-													name='everyonePermission'
-													checked={false}
-													//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
-												/>
-											}
-											label={t('everyOneLabel')}
-										/>
-									</Box>
-								</Box>
-								<PermissionSearch
-									{...props}
-									searchCustomEmployee={searchCustomEmployee}
-									selectedUser={selectedUser}
-									setSelectedUser={onSelectUser}
-									formErrors={formErrors}
-									setFormErrors={setFormErrors}
-									//onInputFocus={onInputFocus}
-									onInputFocus={() => {}}
-									focussed={focussed}
-									//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
-								/>
-							</Box>
-						</Box>
-					</Box>
-					<Box className='permission-actions'>
-						<Box className='permission-actions-left'>
-							<OKRButton
-								className='btn-add-key'
-								icon={<AddIconSvg />}
-								text={t('addPermissionLabel')}
-								id={'add-goal-btn'}
+				{formData &&
+					formData.length > 0 &&
+					formData.map((formElement: any, formIndex: number) => {
+						return (
+							<PermissionBox
+								formElement={formElement}
+								formIndex={formIndex}
+								formData={formData}
+								setFormData={setFormData}
+								setIsFormEdited={setIsFormEdited}
+								setFocussed={setFocussed}
+								formErrors={formErrors}
+								setFormErrors={setFormErrors}
+								focussed={focussed}
+								defaultData={defaultData}
+								saveForm={saveForm}
+								hideCategory={true}
 							/>
-						</Box>
-						<Box className='permission-actions-right'>
-							<OKRButton className='btn-link' id='save-as-draft' text={t('saveAsDraft')} />
-							<OKRButton className='btn-primary' id='save-btn' text={t('saveBtn')} />
-						</Box>
-					</Box>
-				</Box>
+						);
+					})}
 			</Box>
 		</>
 	);

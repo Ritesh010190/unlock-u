@@ -44,6 +44,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		customQueryString,
 		fieldLabel = null,
 		fieldId = null,
+		performSearchOnFocus = false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -409,7 +410,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 				inputId={`${id || 'input-id'}`}
 				instanceId={`${id || 'input-placeholder'}`}
 				onFocus={() => {
-					onInputFocus && onInputFocus();
+					performSearchOnFocus
+						? handleSearchThrottled('', allReviewersList, customQueryString)
+						: onInputFocus && onInputFocus();
 				}}
 				components={{
 					MenuList,

@@ -1,0 +1,269 @@
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Box, FormControlLabel, FormLabel, List, ListItem, Switch, Tab, Tabs, Typography } from '@material-ui/core';
+import LinearLoader from '../../../Common/Loader';
+import { AlertInfoIcon } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, PermissionIcon } from '../../../../config/svg/CommonSvgIcon';
+import { PermissionSearch } from './PermissionSearch';
+import {
+	getCategoryPermissionSearch,
+	getSystemPermissionAdminData,
+	getSystemPermissionSearch,
+	saveFeedbackPermission,
+} from '../../../../action/adminSettings';
+import { useDispatch } from 'react-redux';
+import { JobLevelIcon } from '../../../../config/svg/formElementIcons';
+import { OKRButton } from '../../../Common/OKRButton';
+import { HeaderTooltip } from '../../../Reports/HeaderTooltip';
+import { Enums } from '../../../../config/enums';
+import { useSnackbar } from 'notistack';
+
+export const PermissionBox: React.FC<any> = (props: any) => {
+	const {
+		formElement,
+		formIndex,
+		setIsFormEdited,
+		setFocussed,
+		focussed,
+		defaultData,
+		saveForm,
+		formData,
+		setFormData,
+		hideCategory = false,
+	} = props;
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+
+	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
+		return dispatch(getSystemPermissionSearch(searchStr, page, pageSize, 1));
+	};
+
+	const searchCategoryPermission = (searchStr: string, page: number, pageSize: number) => {
+		return dispatch(getCategoryPermissionSearch(searchStr, page, pageSize, 1));
+	};
+
+	const handleFieldChange = (index: number, indexChild: number, key: any, value: any) => {
+		let formDataCp = [...formData];
+		formDataCp[index][indexChild][key] = value;
+		if (key === 'isAccessOnEveryOne' && value === true) {
+			formDataCp[index][indexChild]['additionalPermissionAccessOnMappingRequest'] = [];
+			formDataCp[index][indexChild]['additionalPermissionAccessOnMappingRequestError'] = '';
+		} else if (key === 'isGrantPermissionToEveryOne' && value === true) {
+			formDataCp[index][indexChild]['additionalPermissionGrantToMappingRequest'] = [];
+			formDataCp[index][indexChild]['additionalPermissionGrantToMappingRequestError'] = '';
+		}
+		setIsFormEdited(true);
+		setFormData(formDataCp);
+	};
+
+	const addRolePermission = (index: number) => {
+		let formDataCp = [...formData];
+		formDataCp[index].push({ ...defaultData });
+		setFormData(formDataCp);
+	};
+
+	const onSelectUser = (data: any, index: number, indexChild: number, key: any) => {
+		let formDataCp = [...formData];
+		formDataCp[index][indexChild][key] = data;
+		formDataCp[index][indexChild][key + 'Error'] = '';
+		setFormData(formDataCp);
+		setIsFormEdited(true);
+		setFocussed(true);
+	};
+	return (
+		<>
+			<Box className='additional-permissions-box full-rectangular-card'>
+				{console.log(formElement)}
+				{formElement.map((element: any, index: number) => {
+					return (
+						<>
+							<Box className={`${index + 1 !== 1 ? 'additional-permissions-box-divider' : ''}`}>
+								<Box className='permission-section-title'>
+									<Typography variant='subtitle2' className='permisssions-count-txt'>
+										Permissions {index + 1} of {formElement.length}
+									</Typography>
+									<Typography variant='h4' className='font-weight-normal'>
+										{t('readOnlyText')}
+									</Typography>
+									<Typography>{t('permissionSubText')}</Typography>
+								</Box>
+								<Box className='permissions-section-fields'>
+									<Box className='col-full'>
+										<Box className='permission-form-field col-half'>
+											<Box className='permissions-form-field-top'>
+												<Box className='permissions-form-field-title'>
+													<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
+														<PermissionIcon />
+														{t('grantPermissionsTo')}
+														<i style={{ color: 'red' }}>*</i>
+													</FormLabel>
+													<HeaderTooltip
+														infoTooltipClass='permission-info-tooltip'
+														tooltipText={t('grantPermissionInfoText')}
+													/>
+												</Box>
+												<Box className='everyone-switch'>
+													<FormControlLabel
+														control={
+															<Switch
+																name='isGrantPermissionToEveryOne'
+																checked={element['isGrantPermissionToEveryOne']}
+																onChange={(e) => {
+																	const { checked } = e?.target || {};
+																	handleFieldChange(formIndex, index, 'isGrantPermissionToEveryOne', checked || false);
+																}}
+															/>
+														}
+														label={t('everyOneLabel')}
+													/>
+												</Box>
+											</Box>
+											<PermissionSearch
+												{...props}
+												searchCustomEmployee={searchCustomEmployee}
+												selectedUser={element['additionalPermissionGrantToMappingRequest']}
+												setSelectedUser={(value: any) => {
+													onSelectUser(value, formIndex, index, 'additionalPermissionGrantToMappingRequest');
+												}}
+												elementKey={'additionalPermissionGrantToMappingRequestError'}
+												formErrors={element}
+												onInputFocus={() => {}}
+												focussed={focussed}
+												disabled={
+													element['isGrantPermissionToEveryOne'] && element['isGrantPermissionToEveryOne'] === true
+														? true
+														: false
+												}
+											/>
+										</Box>
+										<Box className='permission-form-field col-half'>
+											<Box className='permissions-form-field-top'>
+												<Box className='permissions-form-field-title'>
+													<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
+														<JobLevelIcon />
+														{t('accessOn')}
+														<i style={{ color: 'red' }}>*</i>
+													</FormLabel>
+													<HeaderTooltip
+														infoTooltipClass='permission-info-tooltip'
+														tooltipText={t('accessOnPermissionInfoText')}
+													/>
+												</Box>
+												<Box className='everyone-switch'>
+													<FormControlLabel
+														control={
+															<Switch
+																name='isAccessOnEveryOne'
+																checked={element['isAccessOnEveryOne']}
+																onChange={(e) => {
+																	const { checked } = e?.target || {};
+																	handleFieldChange(formIndex, index, 'isAccessOnEveryOne', checked || false);
+																}}
+																//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+															/>
+														}
+														label={t('everyOneLabel')}
+													/>
+												</Box>
+											</Box>
+											<PermissionSearch
+												{...props}
+												disabled={
+													element['isAccessOnEveryOne'] && element['isAccessOnEveryOne'] === true ? true : false
+												}
+												searchCustomEmployee={searchCustomEmployee}
+												selectedUser={element['additionalPermissionAccessOnMappingRequest']}
+												setSelectedUser={(value: any) => {
+													onSelectUser(value, formIndex, index, 'additionalPermissionAccessOnMappingRequest');
+												}}
+												elementKey={'additionalPermissionAccessOnMappingRequestError'}
+												formErrors={element}
+												onInputFocus={() => {}}
+												focussed={focussed}
+											/>
+										</Box>
+									</Box>
+									<Box className='col-full next-row'>
+										{!hideCategory && (
+											<Box className='permission-form-field col-half'>
+												<Box className='permissions-form-field-top'>
+													<Box className='permissions-form-field-title'>
+														<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
+															<PermissionIcon />
+															{t('Categories')}
+															<i style={{ color: 'red' }}>*</i>
+														</FormLabel>
+													</Box>
+												</Box>
+
+												<PermissionSearch
+													{...props}
+													customSearch={true}
+													searchCustomEmployee={searchCategoryPermission}
+													selectedUser={element['feedBackCategoryId']}
+													setSelectedUser={(value: any) => {
+														onSelectUser(value, formIndex, index, 'feedBackCategoryId');
+													}}
+													onInputFocus={() => {
+														searchCategoryPermission('finder=&pageIndex=1&pageSize=10', 1, 10);
+													}}
+													elementKey={'feedBackCategoryIdError'}
+													fieldLabel={'name'}
+													formErrors={element}
+													focussed={focussed}
+													performSearchOnFocus={true}
+												/>
+											</Box>
+										)}
+										<Box className='permission-form-field col-half switch-col'>
+											<Box className='everyone-switch'>
+												<FormControlLabel
+													control={
+														<Switch
+															name='everyonePermission'
+															checked={element['everyonePermission']}
+															onChange={(e) => {
+																const { checked } = e?.target || {};
+																handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+															}}
+															//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+														/>
+													}
+													label={t('allowToAddComments')}
+												/>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+						</>
+					);
+				})}
+				<Box className='permission-actions'>
+					<Box className='permission-actions-left'>
+						<OKRButton
+							handleClick={() => {
+								addRolePermission(formIndex);
+							}}
+							className='btn-add-key'
+							icon={<AddIconSvg />}
+							text={t('addPermissionLabel')}
+							id={'add-goal-btn'}
+						/>
+					</Box>
+					<Box className='permission-actions-right'>
+						<OKRButton className='btn-link' id='save-as-draft' text={t('saveAsDraft')} />
+						<OKRButton
+							className='btn-primary'
+							id='save-btn'
+							text={t('saveBtn')}
+							handleClick={() => {
+								saveForm(formIndex);
+							}}
+						/>
+					</Box>
+				</Box>
+			</Box>
+		</>
+	);
+};
