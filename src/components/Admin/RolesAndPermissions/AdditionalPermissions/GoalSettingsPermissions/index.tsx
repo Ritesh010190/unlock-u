@@ -42,7 +42,6 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 	const validateForm = () => {
 		return true;
 	};
-
 	const { enqueueSnackbar } = useSnackbar();
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {

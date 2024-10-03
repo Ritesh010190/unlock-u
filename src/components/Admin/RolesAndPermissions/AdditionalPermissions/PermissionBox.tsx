@@ -73,7 +73,6 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box className='additional-permissions-box full-rectangular-card'>
-				{console.log(formElement)}
 				{formElement.map((element: any, index: number) => {
 					return (
 						<>
@@ -184,55 +183,76 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 										</Box>
 									</Box>
 									<Box className='col-full next-row'>
-										{!hideCategory && (
-											<Box className='permission-form-field col-half'>
-												<Box className='permissions-form-field-top'>
-													<Box className='permissions-form-field-title'>
-														<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
-															<PermissionIcon />
-															{t('Categories')}
-															<i style={{ color: 'red' }}>*</i>
-														</FormLabel>
+										{!hideCategory ? (
+											<>
+												<Box className='permission-form-field col-half'>
+													<Box className='permissions-form-field-top'>
+														<Box className='permissions-form-field-title'>
+															<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
+																<PermissionIcon />
+																{t('Categories')}
+																<i style={{ color: 'red' }}>*</i>
+															</FormLabel>
+														</Box>
+													</Box>
+
+													<PermissionSearch
+														{...props}
+														customSearch={true}
+														searchCustomEmployee={searchCategoryPermission}
+														selectedUser={element['feedBackCategoryId']}
+														setSelectedUser={(value: any) => {
+															onSelectUser(value, formIndex, index, 'feedBackCategoryId');
+														}}
+														onInputFocus={() => {
+															searchCategoryPermission('finder=&pageIndex=1&pageSize=10', 1, 10);
+														}}
+														elementKey={'feedBackCategoryIdError'}
+														fieldLabel={'name'}
+														formErrors={element}
+														focussed={focussed}
+														performSearchOnFocus={true}
+													/>
+												</Box>
+												<Box className='permission-form-field col-half switch-col'>
+													<Box className='everyone-switch'>
+														<FormControlLabel
+															control={
+																<Switch
+																	name='everyonePermission'
+																	checked={element['everyonePermission']}
+																	onChange={(e) => {
+																		const { checked } = e?.target || {};
+																		handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+																	}}
+																	//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+																/>
+															}
+															label={t('Allow to add review comments')}
+														/>
 													</Box>
 												</Box>
-
-												<PermissionSearch
-													{...props}
-													customSearch={true}
-													searchCustomEmployee={searchCategoryPermission}
-													selectedUser={element['feedBackCategoryId']}
-													setSelectedUser={(value: any) => {
-														onSelectUser(value, formIndex, index, 'feedBackCategoryId');
-													}}
-													onInputFocus={() => {
-														searchCategoryPermission('finder=&pageIndex=1&pageSize=10', 1, 10);
-													}}
-													elementKey={'feedBackCategoryIdError'}
-													fieldLabel={'name'}
-													formErrors={element}
-													focussed={focussed}
-													performSearchOnFocus={true}
-												/>
+											</>
+										) : (
+											<Box className='permission-form-field col-half'>
+												<Box className='everyone-switch'>
+													<FormControlLabel
+														control={
+															<Switch
+																name='everyonePermission'
+																checked={element['everyonePermission']}
+																onChange={(e) => {
+																	const { checked } = e?.target || {};
+																	handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+																}}
+																//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+															/>
+														}
+														label={t('allowToAddComments')}
+													/>
+												</Box>
 											</Box>
 										)}
-										<Box className='permission-form-field col-half switch-col'>
-											<Box className='everyone-switch'>
-												<FormControlLabel
-													control={
-														<Switch
-															name='everyonePermission'
-															checked={element['everyonePermission']}
-															onChange={(e) => {
-																const { checked } = e?.target || {};
-																handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
-															}}
-															//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
-														/>
-													}
-													label={t('allowToAddComments')}
-												/>
-											</Box>
-										</Box>
 									</Box>
 								</Box>
 							</Box>
@@ -252,11 +272,11 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 					<Box className='permission-actions-right'>
-						<OKRButton className='btn-link' id='save-as-draft' text={t('saveAsDraft')} />
+						<OKRButton className='btn-link' text={t('cancelBtn')} />
 						<OKRButton
 							className='btn-primary'
 							id='save-btn'
-							text={t('saveBtn')}
+							text={t('submit')}
 							handleClick={() => {
 								saveForm(formIndex);
 							}}

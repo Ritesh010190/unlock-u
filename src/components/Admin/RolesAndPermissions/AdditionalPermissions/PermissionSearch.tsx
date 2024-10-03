@@ -7,6 +7,7 @@ import { NoSearchRecord } from '../../../Admin/CommonComponent/NoSearchRecord';
 import { useDispatch } from 'react-redux';
 import { recognitionSearchWithTeam } from '../../../../action/search';
 import { getSystemPermissionSearch } from '../../../../action/adminSettings';
+import { Box } from '@material-ui/core';
 
 export const PermissionSearch = (props: any) => {
 	const {
@@ -35,10 +36,10 @@ export const PermissionSearch = (props: any) => {
 		return dispatch(getSystemPermissionSearch(data));
 	};
 	return (
-		<>
+		<Box className={`performance-search-box ${formErrors[elementKey] ? 'helperText-bottom' : ''}`}>
 			<MultiSelect
 				key={'reportingTo'}
-				id='recognize-to-dropdown'
+				id='permission-to-dropdown'
 				selectedOptions={props.selectedUser}
 				optionsList={reportingToOptions}
 				onSelectOption={(value: any) => {
@@ -62,7 +63,9 @@ export const PermissionSearch = (props: any) => {
 				isSingleSelection={false}
 				closeMenuOnSelect={true}
 				labelTemplate={'avatarLabel'}
-				selectClassName={`select-search-dropdown ${props.selectedUser.length === 0 && props.focussed ? 'error' : ''}`}
+				selectClassName={`select-search-dropdown permission-to-dropdown ${
+					props.selectedUser.length === 0 && props.focussed ? 'error' : ''
+				}`}
 				selectClassNamePrefix={'react-select'}
 				error={(formErrors[elementKey] && formErrors[elementKey]) || ''}
 				helperText={
@@ -83,6 +86,6 @@ export const PermissionSearch = (props: any) => {
 				fieldId={fieldId}
 				performSearchOnFocus={performSearchOnFocus}
 			/>
-		</>
+		</Box>
 	);
 };

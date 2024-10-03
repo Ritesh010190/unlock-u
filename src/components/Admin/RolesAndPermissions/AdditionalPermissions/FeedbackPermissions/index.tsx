@@ -71,7 +71,7 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 					];
 				} else if (!permissionData.isGrantPermissionToEveryOne && itemIndex === levelOneIndex) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionGrantToMappingRequestError'] = 'Please Select Grant';
+					permissionDataCopy['additionalPermissionGrantToMappingRequestError'] = 'Please select grant permission to';
 				}
 
 				if (permissionDataCopy.additionalPermissionAccessOnMappingRequest.length > 0) {
@@ -84,14 +84,14 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 					];
 				} else if (!permissionData.isAccessOnEveryOne && itemIndex === levelOneIndex) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionAccessOnMappingRequestError'] = 'Please Select Access';
+					permissionDataCopy['additionalPermissionAccessOnMappingRequestError'] = 'Please select access on grade';
 				}
 
 				if (permissionDataCopy.feedBackCategoryId.length > 0) {
 					permissionDataCopy.feedBackCategoryId = [permissionDataCopy.feedBackCategoryId[0]['feedbackCategoryId']];
 				} else if (itemIndex === levelOneIndex) {
 					isFormValid = false;
-					permissionDataCopy['feedBackCategoryIdError'] = 'Please Select category';
+					permissionDataCopy['feedBackCategoryIdError'] = 'Please select category';
 				}
 				data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
 			});
