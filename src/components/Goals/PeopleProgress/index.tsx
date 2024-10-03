@@ -40,7 +40,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const peopleProgressType: any = { 0: t('myDirectReports'), 1: t('otherTeams') };
 	const dispatch = useDispatch();
 	const [directReportResultStatus, setDirectReportResultStatus] = React.useState<Boolean>(false);
-	const [searchTextArray, setSearchTextArray] = useState<boolean>(false);
+	const [searchTextArray, setSearchTextArray] = useState<any>('');
 	const staticFilterObj = {
 		sortingText: 'aToZ',
 		order: '',
@@ -60,6 +60,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	/*useEffect(() => {
 	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);*/
 	useEffect(() => {
+		setSearchTextArray(peopleProgressFilters.searchText || '');
 		getDrDetails();
 	}, [peopleProgressFilters, props.userSelectedCycle?.organisationCycleId]);
 
