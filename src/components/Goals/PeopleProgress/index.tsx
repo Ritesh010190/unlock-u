@@ -40,7 +40,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const peopleProgressType: any = { 0: t('myDirectReports'), 1: t('otherTeams') };
 	const dispatch = useDispatch();
 	const [directReportResultStatus, setDirectReportResultStatus] = React.useState<Boolean>(false);
-	const [searchTextArray, setSearchTextArray] = useState<boolean>(false);
+	const [searchTextArray, setSearchTextArray] = useState<any>('');
 	const staticFilterObj = {
 		sortingText: 'aToZ',
 		order: '',
@@ -60,6 +60,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	/*useEffect(() => {
 	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);*/
 	useEffect(() => {
+		setSearchTextArray(peopleProgressFilters.searchText || '');
 		getDrDetails();
 	}, [peopleProgressFilters, props.userSelectedCycle?.organisationCycleId]);
 
@@ -246,7 +247,8 @@ export const PeopleProgress: React.FC<any> = (props) => {
 						setSelectedUsers={setSelectedUsers}
 					/>
 				)}
-				{directReportResultStatus && drUserData && drUserData.length > 0 ? (
+				{(directReportResultStatus && drUserData && drUserData.length > 0) ||
+				(peopleProgressFilters.searchText && peopleProgressFilters.searchText.length) ? (
 					<Box className='pp-sort-search-area'>
 						{' '}
 						<ProgressSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
