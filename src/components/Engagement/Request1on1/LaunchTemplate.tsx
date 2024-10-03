@@ -23,7 +23,8 @@ import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import {
-	addThirtyMinutes,
+	addTimeInMinutes,
+	calculateTimeDifferenceInMinutes,
 	calculateDateDifference,
 	checkIsInitialListCall,
 	combineDateTime,
@@ -165,6 +166,7 @@ export const LaunchTemplate = (props: any) => {
 		openLaunchForm?.details?.meetingEndTime || defaultTimeOptions[1]
 	);
 	const [dateDifference, setDateDifference] = useState<any>();
+	const [startEndHourDifference, setStartEndHourDifference] = useState<any>('00:30');
 
 	useEffect(() => {
 		calculateDateAndTimeDifference(meetingStartDateRange, meetingStartTime, meetingEndDateRange, meetingEndTime);
@@ -317,9 +319,7 @@ export const LaunchTemplate = (props: any) => {
 		setIsLaunchFormEdited(true);
 		let newMeetingEndTime = value;
 		if (value) {
-			if (value <= '23:30') {
-				newMeetingEndTime = addThirtyMinutes(value);
-			}
+			newMeetingEndTime = addTimeInMinutes(value, startEndHourDifference);
 			setOneToOneMeetingDateError({
 				error: '',
 				helperText: '',
@@ -336,6 +336,8 @@ export const LaunchTemplate = (props: any) => {
 		setIsLaunchFormEdited(true);
 		setMeetingEndTime(value);
 		handleAgendaChange(value, 'meetingEndTime');
+		var difference = calculateTimeDifferenceInMinutes(meetingStartTime, value);
+		setStartEndHourDifference(difference);
 		if (value) {
 			setOneToOneMeetingDateError({
 				error: '',
