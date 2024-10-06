@@ -17,12 +17,14 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { HeaderTooltip } from '../../../Reports/HeaderTooltip';
 import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
+import AlertDialog from '../../../Common/Dialog';
 
 export const PermissionBox: React.FC<any> = (props: any) => {
 	const {
 		formElement,
 		formIndex,
 		setIsFormEdited,
+		isFormEdited,
 		setFocussed,
 		focussed,
 		defaultData,
@@ -30,9 +32,16 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 		formData,
 		setFormData,
 		hideCategory = false,
+		callingTab,
+		getData,
+		tabSelected,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		data: {},
+	});
 
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
 		return dispatch(getSystemPermissionSearch(searchStr, page, pageSize, 1));
@@ -59,6 +68,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 	const addRolePermission = (index: number) => {
 		let formDataCp = [...formData];
 		formDataCp[index].push({ ...defaultData });
+		setIsFormEdited(true);
 		setFormData(formDataCp);
 	};
 
@@ -69,6 +79,47 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 		setFormData(formDataCp);
 		setIsFormEdited(true);
 		setFocussed(true);
+	};
+
+	const handleDelete = (index: number, indexChild: number) => {
+		setModalProps({
+			open: true,
+			type: 'delete',
+			data: { index, indexChild },
+		});
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		if (type === 1) {
+			if (modalProps.type === 'delete') {
+				deleteRolePermission(modalProps.data.index, modalProps.data.indexChild);
+			} else if (modalProps.type === 'cancel') {
+				setIsFormEdited(false);
+				getData(modalProps.data.tabSelected);
+			}
+		}
+		setModalProps({
+			open: false,
+			data: {},
+		});
+	};
+	const deleteRolePermission = (index: number, indexChild: number) => {
+		let formDataCp = [...formData];
+		formDataCp[index].splice(indexChild, 1);
+		setIsFormEdited(true);
+		setFormData(formDataCp);
+	};
+	const cancelForm = () => {
+		if (isFormEdited) {
+			setModalProps({
+				open: true,
+				type: 'cancel',
+				data: {
+					tabSelected: tabSelected,
+				},
+			});
+		} else {
+			getData(tabSelected);
+		}
 	};
 	return (
 		<>
@@ -84,7 +135,21 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 									<Typography variant='h4' className='font-weight-normal'>
 										{t('readOnlyText')}
 									</Typography>
-									<Typography>{t('permissionSubText')}</Typography>
+									<Typography>
+										{callingTab === 'goalSetting' ? 'Goal Setting Permission' : t('permissionSubText')}
+									</Typography>
+									{index !== 0 ? (
+										<OKRButton
+											handleClick={() => {
+												handleDelete(formIndex, index);
+											}}
+											className='btn-add-key'
+											text={'Delete'}
+											id={'add-goal-btn'}
+										/>
+									) : (
+										''
+									)}
 								</Box>
 								<Box className='permissions-section-fields'>
 									<Box className='col-full'>
@@ -272,7 +337,13 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 						/>
 					</Box>
 					<Box className='permission-actions-right'>
-						<OKRButton className='btn-link' text={t('cancelBtn')} />
+						<OKRButton
+							className='btn-link'
+							text={t('cancelBtn')}
+							handleClick={() => {
+								cancelForm();
+							}}
+						/>
 						<OKRButton
 							className='btn-primary'
 							id='save-btn'
@@ -284,6 +355,14 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
+			{modalProps.open && (
+				<AlertDialog
+					module='information'
+					message={modalProps?.type === 'delete' ? t('Are you sure you want to delete?') : t('unSavedItemAlert')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</>
 	);
 };

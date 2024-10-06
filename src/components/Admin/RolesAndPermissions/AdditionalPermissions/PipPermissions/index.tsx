@@ -7,9 +7,11 @@ import { useDispatch } from 'react-redux';
 import { PermissionBox } from '../PermissionBox';
 import { Enums } from '../../../../../config/enums';
 import { useSnackbar } from 'notistack';
+import { useTranslation } from 'react-i18next';
 
 export const PipPermissions: React.FC<any> = (props: any) => {
-	const { formPermissionData, setFormPermissionData, getData, loader, setLoader } = props;
+	const { formPermissionData, loader, setLoader, isFormEdited, setIsFormEdited, tabSelected, getData } = props;
+	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [formErrors, setFormErrors] = useState<any>({});
 	const [focussed, setFocussed] = React.useState<boolean>(false);
@@ -19,27 +21,22 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 		additionalPermissionId: 0,
 		isGrantPermissionToEveryOne: true,
 		isAccessOnEveryOne: true,
-		moduleId: 0,
+		moduleId: 3,
 		permissionType: 0,
-		isAllowToAddComment: true,
+		isAllowToAddComment: false,
 		additionalPermissionGrantToMappingRequest: [],
 		additionalPermissionAccessOnMappingRequest: [],
 		feedBackCategoryId: [],
 	};
-	const [formData, setFormData] = useState<any>([[{ ...defaultData }], [{ ...defaultData }]]);
-	const [isFormEdited, setIsFormEdited] = React.useState<boolean>(false);
+	const [formData, setFormData] = useState<any>([[{ ...defaultData }]]);
 	useEffect(() => {
-		//dispatch(getSystemPermissionAdminData('moduleId=2'));
+		console.log('formPermissionData', formPermissionData);
+		if (formPermissionData && formPermissionData.length > 0) {
+			//setFormData([formPermissionData]);
+		} else {
+			//setFormData([[{ ...defaultData }]]);
+		}
 	}, [formPermissionData]);
-
-	const deleteRolePermission = (index: number, indexChild: number) => {
-		let formDataCp = [...formData];
-		formDataCp[index].splice(indexChild, 1);
-		setFormData(formDataCp);
-	};
-	const validateForm = () => {
-		return true;
-	};
 
 	const { enqueueSnackbar } = useSnackbar();
 	const showApiMsgs = (msg: string, variant: any) => {
@@ -49,38 +46,46 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 		});
 	};
 	const saveForm = async (itemIndex: any) => {
-		setLoader(true);
-		if (validateForm()) {
-			let data: any = [...formData];
-			formData.forEach((levelOnePermission: any, levelOneIndex: number) => {
-				levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
-					let permissionDataCopy = { ...permissionData };
-					if (permissionDataCopy.additionalPermissionGrantToMappingRequest.length > 0) {
-						permissionDataCopy.additionalPermissionGrantToMappingRequest = [
-							{
-								...permissionDefault,
-								grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].employeeId,
-								grantPermissionToCategory: 0,
-							},
-						];
-					}
-					if (permissionDataCopy.additionalPermissionAccessOnMappingRequest.length > 0) {
-						permissionDataCopy.additionalPermissionAccessOnMappingRequest = [
-							{
-								...accessDefault,
-								accessOnId: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].employeeId,
-								accessOnCategory: 0,
-							},
-						];
-					}
-					if (permissionDataCopy.feedBackCategoryId.length > 0) {
-						permissionDataCopy.feedBackCategoryId = [permissionDataCopy.feedBackCategoryId[0]['feedbackCategoryId']];
-					}
-					data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
-				});
+		let isFormValid = true;
+		let data: any = [...formData];
+		formData.forEach((levelOnePermission: any, levelOneIndex: number) => {
+			levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
+				let permissionDataCopy = { ...permissionData };
+				if (permissionDataCopy.additionalPermissionGrantToMappingRequest.length > 0) {
+					permissionDataCopy.additionalPermissionGrantToMappingRequest = [
+						{
+							...permissionDefault,
+							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].employeeId,
+							grantPermissionToCategory: 0,
+							searchType: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].searchType,
+						},
+					];
+				} else if (!permissionData.isGrantPermissionToEveryOne) {
+					isFormValid = false;
+					permissionDataCopy['additionalPermissionGrantToMappingRequestError'] = 'Please select grant permission to';
+				}
+
+				if (permissionDataCopy.additionalPermissionAccessOnMappingRequest.length > 0) {
+					permissionDataCopy.additionalPermissionAccessOnMappingRequest = [
+						{
+							...accessDefault,
+							accessOnId: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].employeeId,
+							accessOnCategory: 0,
+							searchType: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].searchType,
+						},
+					];
+				} else if (!permissionData.isAccessOnEveryOne) {
+					isFormValid = false;
+					permissionDataCopy['additionalPermissionAccessOnMappingRequestError'] = 'Please select access on grade';
+				}
+				data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
 			});
-			let response: any = await dispatch(saveFeedbackPermission(data[itemIndex]));
-			if (response.data.status === Enums.STATUS_SUCCESS) {
+		});
+		setFormData(data);
+		if (isFormValid) {
+			setLoader(true);
+			let response: any = await dispatch(saveFeedbackPermission(data));
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -94,6 +99,8 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 						//showApiMsgs(`${messages} `, 'error');
 						//setFormError(response?.data?.messageList);
 					}
+				} else {
+					showApiMsgs('Something went wrong', 'error');
 				}
 			}
 		}
@@ -112,8 +119,7 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 					<List>
 						<ListItem>
 							<Typography variant='body2' className='font-weight-normal'>
-								Initiators, Added reviewers (with rights) & Reporting Managers (with rights), have default permission to
-								modify Feedback details, extend & resolve the Feedback.
+								{t('goalSettingNotes')}
 							</Typography>
 						</ListItem>
 					</List>
@@ -135,6 +141,10 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 								defaultData={defaultData}
 								saveForm={saveForm}
 								hideCategory={true}
+								isFormEdited={isFormEdited}
+								callingTab={'oneToOne'}
+								getData={getData}
+								tabSelected={tabSelected}
 							/>
 						);
 					})}

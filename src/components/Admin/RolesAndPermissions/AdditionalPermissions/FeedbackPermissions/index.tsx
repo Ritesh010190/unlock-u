@@ -1,26 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, FormControlLabel, FormLabel, List, ListItem, Switch, Tab, Tabs, Typography } from '@material-ui/core';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import LinearLoader from '../../../../Common/Loader';
 import { AlertInfoIcon } from '../../../../../config/svg/CommonSvg';
-import { AddIconSvg, PermissionIcon } from '../../../../../config/svg/CommonSvgIcon';
-import { PermissionSearch } from '../PermissionSearch';
-import {
-	getCategoryPermissionSearch,
-	getSystemPermissionAdminData,
-	getSystemPermissionSearch,
-	saveFeedbackPermission,
-} from '../../../../../action/adminSettings';
+import { saveFeedbackPermission } from '../../../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
-import { JobLevelIcon } from '../../../../../config/svg/formElementIcons';
-import { OKRButton } from '../../../../Common/OKRButton';
-import { HeaderTooltip } from '../../../../Reports/HeaderTooltip';
 import { Enums } from '../../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { PermissionBox } from '../PermissionBox';
 
 export const FeedbackPermissions: React.FC<any> = (props: any) => {
-	const { formPermissionData, setFormPermissionData, getData, loader, setLoader } = props;
+	const { formPermissionData, loader, setLoader, isFormEdited, setIsFormEdited, tabSelected, getData } = props;
 	const dispatch = useDispatch();
 	const [focussed, setFocussed] = React.useState<boolean>(false);
 	const permissionDefault = { grantPermissionToId: 0, grantPermissionToCategory: 0 };
@@ -29,17 +19,21 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 		additionalPermissionId: 0,
 		isGrantPermissionToEveryOne: true,
 		isAccessOnEveryOne: true,
-		moduleId: 0,
+		moduleId: 2,
 		permissionType: 0,
-		isAllowToAddComment: true,
+		isAllowToAddComment: false,
 		additionalPermissionGrantToMappingRequest: [],
 		additionalPermissionAccessOnMappingRequest: [],
 		feedBackCategoryId: [],
 	};
 	const [formData, setFormData] = useState<any>([[{ ...defaultData }], [{ ...defaultData }]]);
-	const [isFormEdited, setIsFormEdited] = React.useState<boolean>(false);
 	useEffect(() => {
-		//dispatch(getSystemPermissionAdminData('moduleId=2'));
+		console.log('formPermissionData', formPermissionData);
+		if (formPermissionData && formPermissionData.length > 0) {
+			//setFormData(formPermissionData);
+		} else {
+			//setFormData([[{ ...defaultData }], [{ ...defaultData }]]);
+		}
 	}, [formPermissionData]);
 
 	const deleteRolePermission = (index: number, indexChild: number) => {
@@ -100,7 +94,7 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 		if (isFormValid) {
 			setLoader(true);
 			let response: any = await dispatch(saveFeedbackPermission(data[itemIndex]));
-			if (response.data.status === Enums.STATUS_SUCCESS) {
+			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -113,6 +107,8 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 						const messages = keys.map((item) => responseAPI[item]);
 						//showApiMsgs(`${messages} `, 'error');
 					}
+				} else {
+					showApiMsgs('Something went wrong', 'error');
 				}
 			}
 		}
@@ -151,6 +147,10 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 								focussed={focussed}
 								defaultData={defaultData}
 								saveForm={saveForm}
+								callingTab={'feedback'}
+								isFormEdited={isFormEdited}
+								getData={getData}
+								tabSelected={tabSelected}
 							/>
 						);
 					})}
