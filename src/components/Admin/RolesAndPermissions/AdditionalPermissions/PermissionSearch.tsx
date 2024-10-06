@@ -64,7 +64,7 @@ export const PermissionSearch = (props: any) => {
 				closeMenuOnSelect={true}
 				labelTemplate={'avatarLabel'}
 				selectClassName={`select-search-dropdown permission-to-dropdown ${
-					props.selectedUser.length === 0 && props.focussed ? 'error' : ''
+					props.selectedUser && props.selectedUser.length === 0 && props.focussed ? 'error' : ''
 				}`}
 				selectClassNamePrefix={'react-select'}
 				error={(formErrors[elementKey] && formErrors[elementKey]) || ''}
