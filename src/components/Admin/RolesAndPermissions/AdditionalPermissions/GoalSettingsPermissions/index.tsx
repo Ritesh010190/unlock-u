@@ -22,19 +22,19 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 		isGrantPermissionToEveryOne: true,
 		isAccessOnEveryOne: true,
 		moduleId: 1,
-		permissionType: 0,
+		permissionType: 1,
 		isAllowToAddComment: false,
-		additionalPermissionGrantToMappingRequest: [],
-		additionalPermissionAccessOnMappingRequest: [],
+		additionalPermissionGrantToMapping: [],
+		additionalPermissionAccessOnMapping: [],
 		feedBackCategoryId: [],
 	};
 	const [formData, setFormData] = useState<any>([[{ ...defaultData }]]);
 	useEffect(() => {
 		console.log('formPermissionData', formPermissionData);
 		if (formPermissionData && formPermissionData.length > 0) {
-			//setFormData([formPermissionData]);
+			setFormData([formPermissionData]);
 		} else {
-			//setFormData([[{ ...defaultData }]]);
+			setFormData([[{ ...defaultData }]]);
 		}
 	}, [formPermissionData]);
 
@@ -56,32 +56,30 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 		formData.forEach((levelOnePermission: any, levelOneIndex: number) => {
 			levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
 				let permissionDataCopy = { ...permissionData };
-				if (permissionDataCopy.additionalPermissionGrantToMappingRequest.length > 0) {
-					permissionDataCopy.additionalPermissionGrantToMappingRequest = [
+				if (permissionDataCopy.additionalPermissionGrantToMapping.length > 0) {
+					permissionDataCopy.additionalPermissionGrantToMapping = [
 						{
 							...permissionDefault,
-							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].employeeId,
-							grantPermissionToCategory: 0,
-							searchType: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].searchType,
+							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMapping[0].employeeId,
+							grantPermissionToCategory: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType,
 						},
 					];
 				} else if (!permissionData.isGrantPermissionToEveryOne) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionGrantToMappingRequestError'] = 'Please select grant permission to';
+					permissionDataCopy['additionalPermissionGrantToMappingError'] = 'Please select grant permission to';
 				}
 
-				if (permissionDataCopy.additionalPermissionAccessOnMappingRequest.length > 0) {
-					permissionDataCopy.additionalPermissionAccessOnMappingRequest = [
+				if (permissionDataCopy.additionalPermissionAccessOnMapping.length > 0) {
+					permissionDataCopy.additionalPermissionAccessOnMapping = [
 						{
 							...accessDefault,
-							accessOnId: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].employeeId,
-							accessOnCategory: 0,
-							searchType: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].searchType,
+							accessOnId: permissionDataCopy.additionalPermissionAccessOnMapping[0].employeeId,
+							accessOnCategory: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType,
 						},
 					];
 				} else if (!permissionData.isAccessOnEveryOne) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionAccessOnMappingRequestError'] = 'Please select access on grade';
+					permissionDataCopy['additionalPermissionAccessOnMappingError'] = 'Please select access on grade';
 				}
 				data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
 			});
@@ -119,7 +117,7 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 					data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
 				});
 			});*/
-			let response: any = await dispatch(saveFeedbackPermission(data));
+			let response: any = await dispatch(saveFeedbackPermission(data[0]));
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);
 			} else {
