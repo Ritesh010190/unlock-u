@@ -142,7 +142,7 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 								saveForm={saveForm}
 								hideCategory={true}
 								isFormEdited={isFormEdited}
-								callingTab={'oneToOne'}
+								callingTab={'pipPermission'}
 								getData={getData}
 								tabSelected={tabSelected}
 							/>

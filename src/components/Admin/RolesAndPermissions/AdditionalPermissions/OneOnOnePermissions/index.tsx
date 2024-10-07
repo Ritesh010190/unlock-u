@@ -142,7 +142,7 @@ export const OneOnOnePermissions: React.FC<any> = (props: any) => {
 								saveForm={saveForm}
 								hideCategory={true}
 								isFormEdited={isFormEdited}
-								callingTab={'oneToOne'}
+								callingTab={'oneOnOnePermission'}
 								getData={getData}
 								tabSelected={tabSelected}
 							/>

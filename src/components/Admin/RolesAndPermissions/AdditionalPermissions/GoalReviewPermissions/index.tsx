@@ -142,7 +142,7 @@ export const GoalReviewPermissions: React.FC<any> = (props: any) => {
 								saveForm={saveForm}
 								hideCategory={true}
 								isFormEdited={isFormEdited}
-								callingTab={'goalSetting'}
+								callingTab={'goalReview'}
 								getData={getData}
 								tabSelected={tabSelected}
 							/>

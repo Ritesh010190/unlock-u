@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Box, FormControlLabel, FormLabel, List, ListItem, Switch, Tab, Tabs, Typography } from '@material-ui/core';
 import LinearLoader from '../../../Common/Loader';
 import { AlertInfoIcon } from '../../../../config/svg/CommonSvg';
-import { AddIconSvg, PermissionIcon } from '../../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, DeleteIcon, PermissionIcon } from '../../../../config/svg/CommonSvgIcon';
 import { PermissionSearch } from './PermissionSearch';
 import {
 	getCategoryPermissionSearch,
@@ -129,27 +129,35 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 						<>
 							<Box className={`${index + 1 !== 1 ? 'additional-permissions-box-divider' : ''}`}>
 								<Box className='permission-section-title'>
-									<Typography variant='subtitle2' className='permisssions-count-txt'>
-										Permissions {index + 1} of {formElement.length}
-									</Typography>
-									<Typography variant='h4' className='font-weight-normal'>
-										{t('readOnlyText')}
-									</Typography>
-									<Typography>
-										{callingTab === 'goalSetting' ? 'Goal Setting Permission' : t('permissionSubText')}
-									</Typography>
-									{index !== 0 ? (
-										<OKRButton
-											handleClick={() => {
-												handleDelete(formIndex, index);
-											}}
-											className='btn-add-key'
-											text={'Delete'}
-											id={'add-goal-btn'}
-										/>
-									) : (
-										''
-									)}
+									<Box className='permission-section-title-left'>
+										<Typography variant='subtitle2' className='permisssions-count-txt'>
+											Permissions {index + 1} of {formElement.length}
+										</Typography>
+										<Typography variant='h4' className='font-weight-normal'>
+											{t('readOnlyText')}
+										</Typography>
+										<Typography>
+											{callingTab === 'goalSetting'
+												? t('permissionSubText')
+												: callingTab === 'feedback'
+												? t('feedbackSubText')
+												: ''}
+										</Typography>
+									</Box>
+									<Box className='permission-section-title-right'>
+										{index !== 0 ? (
+											<OKRButton
+												className='delete-btn'
+												icon={<DeleteIcon />}
+												title={t('delete')}
+												handleClick={() => {
+													handleDelete(formIndex, index);
+												}}
+											/>
+										) : (
+											''
+										)}
+									</Box>
 								</Box>
 								<Box className='permissions-section-fields'>
 									<Box className='col-full'>

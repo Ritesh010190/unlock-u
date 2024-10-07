@@ -8,12 +8,28 @@
 			border-top: 1.4px solid $color-border-tile;
 		}
 		.permission-section-title {
+			@include flex;
+			@include justify-content(space-between);
 			padding-bottom: 20px;
 			.permisssions-count-txt {
 				padding-bottom: 2px;
 			}
 			.MuiTypography-h4 {
 				padding-bottom: 5px;
+			}
+			.delete-btn {
+				width: 24px;
+				height: 24px;
+				margin-left: 5px !important;
+				padding: 0px !important;
+				@include border-radius(100%);
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
 			}
 		}
 		.permissions-section-fields {
