@@ -30,7 +30,7 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 	};
 	const [formData, setFormData] = useState<any>([[{ ...defaultData }]]);
 	useEffect(() => {
-		console.log('formPermissionData', formPermissionData);
+		//console.log('formPermissionData', formPermissionData);
 		if (formPermissionData && formPermissionData.length > 0) {
 			setFormData([formPermissionData]);
 		} else {
@@ -60,7 +60,10 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 					permissionDataCopy.additionalPermissionGrantToMapping = [
 						{
 							...permissionDefault,
-							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMapping[0].employeeId,
+							grantPermissionToId:
+								permissionDataCopy.additionalPermissionGrantToMapping[0].searchType === 2
+									? permissionDataCopy.additionalPermissionGrantToMapping[0].teamId
+									: permissionDataCopy.additionalPermissionGrantToMapping[0].employeeId,
 							grantPermissionToCategory: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType,
 						},
 					];
@@ -73,7 +76,10 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 					permissionDataCopy.additionalPermissionAccessOnMapping = [
 						{
 							...accessDefault,
-							accessOnId: permissionDataCopy.additionalPermissionAccessOnMapping[0].employeeId,
+							accessOnId:
+								permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType === 2
+									? permissionDataCopy.additionalPermissionAccessOnMapping[0].teamId
+									: permissionDataCopy.additionalPermissionAccessOnMapping[0].employeeId,
 							accessOnCategory: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType,
 						},
 					];
@@ -87,39 +93,10 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 		setFormData(data);
 		if (isFormValid) {
 			setLoader(true);
-			/*let data: any = [...formData];
-			formData.forEach((levelOnePermission: any, levelOneIndex: number) => {
-				levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
-					let permissionDataCopy = { ...permissionData };
-					if (permissionDataCopy.additionalPermissionGrantToMappingRequest.length > 0) {
-						permissionDataCopy.additionalPermissionGrantToMappingRequest = [
-							{
-								...permissionDefault,
-								grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].employeeId,
-								grantPermissionToCategory: 0,
-								searchType: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].searchType,
-							},
-						];
-					}
-					if (permissionDataCopy.additionalPermissionAccessOnMappingRequest.length > 0) {
-						permissionDataCopy.additionalPermissionAccessOnMappingRequest = [
-							{
-								...accessDefault,
-								accessOnId: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].employeeId,
-								accessOnCategory: 0,
-								searchType: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].searchType,
-							},
-						];
-					}
-					if (permissionDataCopy.feedBackCategoryId.length > 0) {
-						//permissionDataCopy.feedBackCategoryId = [permissionDataCopy.feedBackCategoryId[0]['feedbackCategoryId']];
-					}
-					data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
-				});
-			});*/
 			let response: any = await dispatch(saveFeedbackPermission(data[0]));
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);
+				getData(0);
 			} else {
 				setLoader(false);
 				if (response?.data?.messageList) {

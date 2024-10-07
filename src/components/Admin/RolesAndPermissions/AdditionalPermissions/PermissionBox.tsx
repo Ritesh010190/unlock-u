@@ -200,6 +200,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 												elementKey={'additionalPermissionGrantToMappingError'}
 												formErrors={element}
 												onInputFocus={() => {}}
+												fieldLabel={'fullName'}
 												focussed={focussed}
 												disabled={
 													element['isGrantPermissionToEveryOne'] && element['isGrantPermissionToEveryOne'] === true
@@ -248,6 +249,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 												setSelectedUser={(value: any) => {
 													onSelectUser(value, formIndex, index, 'additionalPermissionAccessOnMapping');
 												}}
+												fieldLabel={'fullName'}
 												elementKey={'additionalPermissionAccessOnMappingError'}
 												formErrors={element}
 												onInputFocus={() => {}}
