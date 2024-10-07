@@ -35,6 +35,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 		callingTab,
 		getData,
 		tabSelected,
+		permissionType,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -67,7 +68,11 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 
 	const addRolePermission = (index: number) => {
 		let formDataCp = [...formData];
-		formDataCp[index].push({ ...defaultData });
+		let cpyData = { ...defaultData };
+		if (permissionType) {
+			cpyData.permissionType = permissionType;
+		}
+		formDataCp[index].push({ ...cpyData });
 		setIsFormEdited(true);
 		setFormData(formDataCp);
 	};
@@ -134,7 +139,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 											Permissions {index + 1} of {formElement.length}
 										</Typography>
 										<Typography variant='h4' className='font-weight-normal'>
-											{t('readOnlyText')}
+											{formIndex === 0 ? t('readOnlyText') : 'Full Access'}
 										</Typography>
 										<Typography>
 											{callingTab === 'goalSetting'
@@ -275,14 +280,14 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 														{...props}
 														customSearch={true}
 														searchCustomEmployee={searchCategoryPermission}
-														selectedUser={element['feedBackCategoryId']}
+														selectedUser={element['additionalPermissionCategoriesMapping']}
 														setSelectedUser={(value: any) => {
-															onSelectUser(value, formIndex, index, 'feedBackCategoryId');
+															onSelectUser(value, formIndex, index, 'additionalPermissionCategoriesMapping');
 														}}
 														onInputFocus={() => {
 															searchCategoryPermission('finder=&pageIndex=1&pageSize=10', 1, 10);
 														}}
-														elementKey={'feedBackCategoryIdError'}
+														elementKey={'additionalPermissionCategoriesMappingError'}
 														fieldLabel={'name'}
 														formErrors={element}
 														focussed={focussed}

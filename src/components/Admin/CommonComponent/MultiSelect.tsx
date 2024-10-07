@@ -110,7 +110,6 @@ export const MultiSelect: React.FC<any> = (props) => {
 				</Box>
 			);
 		}
-		console.log(fieldLabelValue, props[fieldLabel], fieldLabel, label);
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
@@ -131,11 +130,11 @@ export const MultiSelect: React.FC<any> = (props) => {
 							{imagePath ? (
 								<Avatar src={imagePath} />
 							) : (
-								<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+								<Avatar>{getUserName({ fullName: fieldLabelValue, firstName: '', lastName: '' })}</Avatar>
 							)}
 						</Box>
 						<Box className='search-user-info'>
-							<Typography variant='h4'>{label}</Typography>
+							<Typography variant='h4'>{fieldLabelValue}</Typography>
 							{secondaryText ? <Typography variant='subtitle2'>{secondaryText}</Typography> : <></>}
 						</Box>
 					</Box>

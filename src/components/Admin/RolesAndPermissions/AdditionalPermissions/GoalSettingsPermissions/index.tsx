@@ -53,50 +53,63 @@ export const GoalSettingsPermissions: React.FC<any> = (props: any) => {
 	const saveForm = async (itemIndex: any) => {
 		let isFormValid = true;
 		let data: any = [...formData];
+		let payload: any = [];
 		formData.forEach((levelOnePermission: any, levelOneIndex: number) => {
+			if (!payload[levelOneIndex]) {
+				payload[levelOneIndex] = [];
+			}
 			levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
-				let permissionDataCopy = { ...permissionData };
+				let permissionDataCopy = Object.assign({}, permissionData);
 				if (permissionDataCopy.additionalPermissionGrantToMapping.length > 0) {
 					permissionDataCopy.additionalPermissionGrantToMapping = [
 						{
 							...permissionDefault,
-							grantPermissionToId:
-								permissionDataCopy.additionalPermissionGrantToMapping[0].searchType === 2
-									? permissionDataCopy.additionalPermissionGrantToMapping[0].teamId
-									: permissionDataCopy.additionalPermissionGrantToMapping[0].employeeId,
-							grantPermissionToCategory: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType,
+							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToId
+								? permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToId
+								: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType === 2
+								? permissionDataCopy.additionalPermissionGrantToMapping[0].teamId
+								: permissionDataCopy.additionalPermissionGrantToMapping[0].employeeId,
+							grantPermissionToCategory: permissionDataCopy.additionalPermissionGrantToMapping[0]
+								.grantPermissionToCategory
+								? permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToCategory
+								: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType,
 						},
 					];
 				} else if (!permissionData.isGrantPermissionToEveryOne) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionGrantToMappingError'] = 'Please select grant permission to';
+					permissionData['additionalPermissionGrantToMappingError'] = 'Please select grant permission to';
 				}
 
 				if (permissionDataCopy.additionalPermissionAccessOnMapping.length > 0) {
 					permissionDataCopy.additionalPermissionAccessOnMapping = [
 						{
 							...accessDefault,
-							accessOnId:
-								permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType === 2
-									? permissionDataCopy.additionalPermissionAccessOnMapping[0].teamId
-									: permissionDataCopy.additionalPermissionAccessOnMapping[0].employeeId,
-							accessOnCategory: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType,
+							accessOnId: permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnId
+								? permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnId
+								: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType === 2
+								? permissionDataCopy.additionalPermissionAccessOnMapping[0].teamId
+								: permissionDataCopy.additionalPermissionAccessOnMapping[0].employeeId,
+							accessOnCategory: permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnCategory
+								? permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnCategory
+								: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType,
 						},
 					];
 				} else if (!permissionData.isAccessOnEveryOne) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionAccessOnMappingError'] = 'Please select access on grade';
+					permissionData['additionalPermissionAccessOnMappingError'] = 'Please select access on grade';
 				}
-				data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
+				data[levelOneIndex][permissionIndex] = { ...permissionData };
+				payload[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
 			});
 		});
 		setFormData(data);
 		if (isFormValid) {
 			setLoader(true);
-			let response: any = await dispatch(saveFeedbackPermission(data[0]));
+			let response: any = await dispatch(saveFeedbackPermission(payload[0]));
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);
 				getData(0);
+				setIsFormEdited(false);
 			} else {
 				setLoader(false);
 				if (response?.data?.messageList) {
