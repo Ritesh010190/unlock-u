@@ -46,15 +46,9 @@ export const EngageSetting: React.FC<any> = (props: any) => {
 	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false);
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [isOneToOneAgendaRequired, setIsOneToOneAgendaRequired] = useState<boolean>(true);
-	const [selectedMeetingNotesTakenByOption, setSelectedMeetingNotesTakenByOption] = useState<any>([
-		{ ...meetingsNotesTakenBy[0] },
-	]);
-	const [selectedWhoCanInitiateMeetingOption, setSelectedWhoCanInitiateMeetingOption] = useState<any>([
-		{ ...whoCanInitiateMeeting[0] },
-	]);
-	const [selectedWithWhomCanMeetingInitiatedOption, setSelectedWithWhomCanMeetingInitiatedOption] = useState<any>([
-		{ ...withWhomCanMeetingInitiated[0] },
-	]);
+	const [selectedMeetingNotesTakenByOption, setSelectedMeetingNotesTakenByOption] = useState<any>([,]);
+	const [selectedWhoCanInitiateMeetingOption, setSelectedWhoCanInitiateMeetingOption] = useState<any>([]);
+	const [selectedWithWhomCanMeetingInitiatedOption, setSelectedWithWhomCanMeetingInitiatedOption] = useState<any>([]);
 	const [meetingDefaultSettings, setMeetingDefaultSettings] = useState<any>({});
 	const dispatch = useDispatch();
 	const [cadenceDaysError, setCadenceDaysError] = useState<any>({

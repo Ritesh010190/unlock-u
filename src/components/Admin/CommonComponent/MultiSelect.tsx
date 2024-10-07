@@ -42,6 +42,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 		emptyRecords = {},
 		allReviewersList = [],
 		customQueryString,
+		fieldLabel = null,
+		fieldId = null,
+		performSearchOnFocus = false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -248,8 +251,13 @@ export const MultiSelect: React.FC<any> = (props) => {
 				}
 				return {
 					...userData,
-					label: userData.searchType === 2 ? userData.teamName : userData.firstName + ' ' + userData.lastName,
-					value: userData.searchType === 2 ? userData.teamId : userData.employeeId,
+					label:
+						userData.searchType === 2
+							? userData.teamName
+							: fieldLabel
+							? userData[fieldLabel]
+							: userData.firstName + ' ' + userData.lastName,
+					value: userData.searchType === 2 ? userData.teamId : fieldId ? userData[fieldId] : userData.employeeId,
 					secondaryText: userData.searchType === 2 ? 'Leader Name: ' + userData.teamHeadName : userData.emailId,
 					imagePath: userData.searchType === 2 ? userData.logoImagePath : userData.imagePath,
 					emailId: userData.emailId,
@@ -402,7 +410,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 				inputId={`${id || 'input-id'}`}
 				instanceId={`${id || 'input-placeholder'}`}
 				onFocus={() => {
-					onInputFocus && onInputFocus();
+					performSearchOnFocus
+						? handleSearchThrottled('', allReviewersList, customQueryString)
+						: onInputFocus && onInputFocus();
 				}}
 				components={{
 					MenuList,

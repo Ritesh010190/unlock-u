@@ -211,6 +211,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, currentOrgTab: action.payload };
 		case actionTypes.CURRENT_SETTING_TAB:
 			return { ...state, currentSettingTab: action.payload };
+		case actionTypes.CURRENT_ROLES_PERMISSIONS_TAB:
+			return { ...state, currentRolePermissionsTab: action.payload };
 		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO:
 			return { ...state, dashboardCurrentTabForSO: action.currentTab };
 		case actionTypes.CURRENT_DASHBOARD_TAB_FOR_SO_NOTI_REDIRECTION:

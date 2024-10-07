@@ -7,7 +7,7 @@ import { getUserName, getUserDetails, checkSupportPermission } from '../../confi
 import GlobalSearch from './GlobalSearch';
 import LinearLoader from './Loader';
 import { useSelector } from 'react-redux';
-import { showOnCreatePopup } from '../../action/common';
+import { currentRolePermissionsTabs, showOnCreatePopup } from '../../action/common';
 import { FaqIcon, GlossaryIcon, HayHandIcon, OKRExamIcon, SupportIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { OpinionIcon, WhatsNewIcon } from '../../config/svg/DrawerSvg';
@@ -333,10 +333,16 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 									<></>
 								)}
 								{checkPermission(getPermissionResult?.employeePermissions, viewRoleManagement) ? (
-									<ListItem className={handleActiveAdminClass(1)} onClick={(e) => handleAdminMenu(e, 1)}>
+									<ListItem
+										className={handleActiveAdminClass(1)}
+										onClick={(e) => {
+											handleAdminMenu(e, 1);
+											dispatch(currentRolePermissionsTabs('systemRolesPermissions'));
+										}}
+									>
 										<Box className='link-txt'>
 											<RoleIcon />
-											<Typography>{t('role&PermissionLabel')}</Typography>
+											<Typography>{t('rolePermissionLabel')}</Typography>
 										</Box>
 									</ListItem>
 								) : (

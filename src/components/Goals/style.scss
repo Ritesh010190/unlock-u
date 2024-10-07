@@ -644,23 +644,24 @@
 			.MuiDialogContent-root:first-child {
 				padding: 0.625em 0.625em 0.625em 1.25em;
 				min-width: 320px;
+				@include flex;
+				@include justify-content(space-between);
+				@include align-items(center);
 				p {
 					margin: 0;
 					font-weight: $font-weight-bold;
-					@include flex;
-					@include justify-content(space-between);
-					button {
-						min-width: 1.5em;
-						padding: 0;
-						height: 1.5em;
-						border-radius: 1.5em;
-						background: rgba($color-primary2, 0.5);
-						margin-left: 0.5em;
-						svg {
-							width: 10px;
-							path {
-								fill: $color-white;
-							}
+				}
+				button {
+					min-width: 1.5em;
+					padding: 0;
+					height: 1.5em;
+					border-radius: 1.5em;
+					background: rgba($color-primary2, 0.5);
+					margin-left: 0.5em;
+					svg {
+						width: 10px;
+						path {
+							fill: $color-white;
 						}
 					}
 				}
@@ -954,29 +955,29 @@
 			.MuiDialogContent-root:first-child {
 				padding: 0.625em 0.625em 0.625em 1.25em;
 				min-width: 250px;
+				@include flex;
+				@include justify-content(space-between);
+				@include align-items(center);
 				p {
 					margin: 0;
 					font-weight: $font-weight-bold;
 					text-align: center;
-					display: block;
-					// @include flex;
-					// @include justify-content(space-between);
-					button {
-						min-width: 1.5em;
-						padding: 0;
-						height: 1.5em;
-						border-radius: 1.5em;
-						background: rgba($color-primary2, 0.5);
-						margin-left: 0.5em;
-						svg {
-							width: 10px;
-							path {
-								fill: $color-white;
-							}
-						}
-					}
 					&.signalR {
 						text-align: center;
+					}
+				}
+				button {
+					min-width: 1.5em;
+					padding: 0;
+					height: 1.5em;
+					border-radius: 1.5em;
+					background: rgba($color-primary2, 0.5);
+					margin-left: 0.5em;
+					svg {
+						width: 10px;
+						path {
+							fill: $color-white;
+						}
 					}
 				}
 			}

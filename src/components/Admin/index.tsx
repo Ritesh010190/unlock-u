@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box } from '@material-ui/core';
 import { AdminTabPanel } from './AdminListingTabs';
 import { SubHeader } from './SubHeader';
-import { RolesPermissionList } from './AddRolePermission';
+import { SystemRolesPermissions } from './RolesAndPermissions/SystemRolesPermissions';
 import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 import { User } from './User';
@@ -13,8 +13,9 @@ import { AddPerformanceReview } from './Settings/PerformanceReview/AddPerformanc
 import { Settings } from './Settings';
 import { updateCurrenTabSelection } from '../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
-import { currentOrgTabs, currentSettingTabs } from '../../action/common';
+import { currentOrgTabs, currentRolePermissionsTabs, currentSettingTabs } from '../../action/common';
 import { AddBulkFormDrawer } from './Settings/AlignGoalsSetting/AddBulkForm';
+import { RolesAndPermissions } from './RolesAndPermissions';
 
 interface SettingDropdownSelected {
 	open: boolean;
@@ -74,7 +75,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	}, [props.getPermissionResult?.employeePermissions]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
-		if (newValue === 2 || newValue === 3) {
+		if (newValue === 1 || newValue === 2 || newValue === 3) {
 			return false;
 		} else {
 			setTabSelected(newValue);
@@ -87,6 +88,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		dispatch(updateCurrenTabSelection(newValue));
 		dispatch(currentOrgTabs(null));
 		dispatch(currentSettingTabs(null));
+		dispatch(currentRolePermissionsTabs(null));
 		setDefaultOkrOpen(false);
 		setGoalFormOpen({ open: false, data: {} });
 		setGoalCycleOpen({ open: false, data: {} });
@@ -166,6 +168,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleGoalReviewOpen = (event: any) => {
 		setGoalReviewOpen({ open: true, data: {} });
 	};
+
 	return (
 		<Fragment>
 			<SubHeader
@@ -212,9 +215,8 @@ export const Admin: React.FC<any> = (props: any) => {
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1} className='admin-role-tab'>
-					<RolesPermissionList
+					<RolesAndPermissions
 						{...props}
-						tabSelected={tabSelected}
 						openRolePermissionDrawer={openRolePermissionDrawer}
 						handleMenuClick={handleMenuClick}
 						openAddTeamDrawer={openAddTeamDrawer}
@@ -284,9 +286,8 @@ export const Admin: React.FC<any> = (props: any) => {
 				</AdminTabPanel>
 
 				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (
-					<RolesPermissionList
+					<SystemRolesPermissions
 						{...props}
-						tabSelected={tabSelected}
 						openRolePermissionDrawer={openRolePermissionDrawer}
 						handleMenuClick={handleMenuClick}
 					/>

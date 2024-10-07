@@ -472,6 +472,12 @@ export const currentSettingTabs = (payload) => {
 		payload,
 	};
 };
+export const currentRolePermissionsTabs = (payload) => {
+	return {
+		type: actionTypes.CURRENT_ROLES_PERMISSIONS_TAB,
+		payload,
+	};
+};
 
 export const setOkrCreationInProgress = (payload) => ({
 	type: actionTypes.OKR_CREATION_INPROGRESS,
