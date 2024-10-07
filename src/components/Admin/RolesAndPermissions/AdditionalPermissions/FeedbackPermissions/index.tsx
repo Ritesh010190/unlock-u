@@ -120,6 +120,8 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 			let response: any = await dispatch(saveFeedbackPermission(payload[itemIndex]));
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);
+				getData(1);
+				setIsFormEdited(false);
 			} else {
 				setLoader(false);
 				if (response?.data?.messageList) {
