@@ -66,6 +66,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			classList,
 			userCount = 0,
 		} = props;
+		let fieldLabelValue = fieldLabel && props[fieldLabel] !== undefined ? props[fieldLabel] : label;
 		if (context && context.context === 'value' && labelTemplate === 'teamAvatarLabel') {
 			return (
 				<Box className='search-user-result' id={`${'option-' + value}`}>
@@ -109,6 +110,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				</Box>
 			);
 		}
+		console.log(fieldLabelValue, props[fieldLabel], fieldLabel, label);
 		switch (labelTemplate) {
 			case 'onlyLabel':
 				return (
@@ -254,7 +256,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 					label:
 						userData.searchType === 2
 							? userData.teamName
-							: fieldLabel
+							: fieldLabel && userData[fieldLabel]
 							? userData[fieldLabel]
 							: userData.firstName + ' ' + userData.lastName,
 					value: userData.searchType === 2 ? userData.teamId : fieldId ? userData[fieldId] : userData.employeeId,
