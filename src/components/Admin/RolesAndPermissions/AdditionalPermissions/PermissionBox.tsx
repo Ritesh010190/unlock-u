@@ -55,11 +55,11 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 		let formDataCp = [...formData];
 		formDataCp[index][indexChild][key] = value;
 		if (key === 'isAccessOnEveryOne' && value === true) {
-			formDataCp[index][indexChild]['additionalPermissionAccessOnMappingRequest'] = [];
-			formDataCp[index][indexChild]['additionalPermissionAccessOnMappingRequestError'] = '';
+			formDataCp[index][indexChild]['additionalPermissionAccessOnMapping'] = [];
+			formDataCp[index][indexChild]['additionalPermissionAccessOnMappingError'] = '';
 		} else if (key === 'isGrantPermissionToEveryOne' && value === true) {
-			formDataCp[index][indexChild]['additionalPermissionGrantToMappingRequest'] = [];
-			formDataCp[index][indexChild]['additionalPermissionGrantToMappingRequestError'] = '';
+			formDataCp[index][indexChild]['additionalPermissionGrantToMapping'] = [];
+			formDataCp[index][indexChild]['additionalPermissionGrantToMappingError'] = '';
 		}
 		setIsFormEdited(true);
 		setFormData(formDataCp);
@@ -185,11 +185,11 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 											<PermissionSearch
 												{...props}
 												searchCustomEmployee={searchCustomEmployee}
-												selectedUser={element['additionalPermissionGrantToMappingRequest']}
+												selectedUser={element['additionalPermissionGrantToMapping']}
 												setSelectedUser={(value: any) => {
-													onSelectUser(value, formIndex, index, 'additionalPermissionGrantToMappingRequest');
+													onSelectUser(value, formIndex, index, 'additionalPermissionGrantToMapping');
 												}}
-												elementKey={'additionalPermissionGrantToMappingRequestError'}
+												elementKey={'additionalPermissionGrantToMappingError'}
 												formErrors={element}
 												onInputFocus={() => {}}
 												focussed={focussed}
@@ -236,11 +236,11 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 													element['isAccessOnEveryOne'] && element['isAccessOnEveryOne'] === true ? true : false
 												}
 												searchCustomEmployee={searchCustomEmployee}
-												selectedUser={element['additionalPermissionAccessOnMappingRequest']}
+												selectedUser={element['additionalPermissionAccessOnMapping']}
 												setSelectedUser={(value: any) => {
-													onSelectUser(value, formIndex, index, 'additionalPermissionAccessOnMappingRequest');
+													onSelectUser(value, formIndex, index, 'additionalPermissionAccessOnMapping');
 												}}
-												elementKey={'additionalPermissionAccessOnMappingRequestError'}
+												elementKey={'additionalPermissionAccessOnMappingError'}
 												formErrors={element}
 												onInputFocus={() => {}}
 												focussed={focussed}
