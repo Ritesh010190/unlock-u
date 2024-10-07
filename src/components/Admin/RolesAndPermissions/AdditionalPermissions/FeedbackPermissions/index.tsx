@@ -22,26 +22,29 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 		moduleId: 2,
 		permissionType: 0,
 		isAllowToAddComment: false,
-		additionalPermissionGrantToMappingRequest: [],
-		additionalPermissionAccessOnMappingRequest: [],
-		feedBackCategoryId: [],
+		additionalPermissionGrantToMapping: [],
+		additionalPermissionAccessOnMapping: [],
+		additionalPermissionCategoriesMapping: [],
 	};
-	const [formData, setFormData] = useState<any>([[{ ...defaultData }], [{ ...defaultData }]]);
+	const [formData, setFormData] = useState<any>([
+		[{ ...defaultData, permissionType: 1 }],
+		[{ ...defaultData, permissionType: 2 }],
+	]);
 	useEffect(() => {
-		console.log('formPermissionData', formPermissionData);
 		if (formPermissionData && formPermissionData.length > 0) {
-			//setFormData(formPermissionData);
+			let formPermissionDataCpy: any[] = [[], []];
+			formPermissionData.forEach((element: any) => {
+				if (element.permissionType === 1) {
+					formPermissionDataCpy[0].push(element);
+				} else if (element.permissionType === 2) {
+					formPermissionDataCpy[1].push(element);
+				}
+			});
+			setFormData(formPermissionDataCpy);
 		} else {
-			//setFormData([[{ ...defaultData }], [{ ...defaultData }]]);
+			setFormData([[{ ...defaultData }], [{ ...defaultData }]]);
 		}
 	}, [formPermissionData]);
-
-	const deleteRolePermission = (index: number, indexChild: number) => {
-		let formDataCp = [...formData];
-		formDataCp[index].splice(indexChild, 1);
-		setFormData(formDataCp);
-	};
-
 	const { enqueueSnackbar } = useSnackbar();
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
@@ -52,48 +55,69 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 	const saveForm = async (itemIndex: any) => {
 		let isFormValid = true;
 		let data: any = [...formData];
+
+		let payload: any = [];
 		formData.forEach((levelOnePermission: any, levelOneIndex: number) => {
+			if (!payload[levelOneIndex]) {
+				payload[levelOneIndex] = [];
+			}
 			levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
-				let permissionDataCopy = { ...permissionData };
-				if (permissionDataCopy.additionalPermissionGrantToMappingRequest.length > 0) {
-					permissionDataCopy.additionalPermissionGrantToMappingRequest = [
+				let permissionDataCopy = Object.assign({}, permissionData);
+				if (permissionDataCopy.additionalPermissionGrantToMapping.length > 0) {
+					permissionDataCopy.additionalPermissionGrantToMapping = [
 						{
 							...permissionDefault,
-							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].employeeId,
-							grantPermissionToCategory: 0,
+							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToId
+								? permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToId
+								: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType === 2
+								? permissionDataCopy.additionalPermissionGrantToMapping[0].teamId
+								: permissionDataCopy.additionalPermissionGrantToMapping[0].employeeId,
+							grantPermissionToCategory: permissionDataCopy.additionalPermissionGrantToMapping[0]
+								.grantPermissionToCategory
+								? permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToCategory
+								: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType,
 						},
 					];
 				} else if (!permissionData.isGrantPermissionToEveryOne && itemIndex === levelOneIndex) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionGrantToMappingRequestError'] = 'Please select grant permission to';
+					permissionData['additionalPermissionGrantToMappingError'] = 'Please select grant permission to';
 				}
 
-				if (permissionDataCopy.additionalPermissionAccessOnMappingRequest.length > 0) {
-					permissionDataCopy.additionalPermissionAccessOnMappingRequest = [
+				if (permissionDataCopy.additionalPermissionAccessOnMapping.length > 0) {
+					permissionDataCopy.additionalPermissionAccessOnMapping = [
 						{
 							...accessDefault,
-							accessOnId: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].employeeId,
-							accessOnCategory: 0,
+							accessOnId: permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnId
+								? permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnId
+								: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType === 2
+								? permissionDataCopy.additionalPermissionAccessOnMapping[0].teamId
+								: permissionDataCopy.additionalPermissionAccessOnMapping[0].employeeId,
+							accessOnCategory: permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnCategory
+								? permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnCategory
+								: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType,
 						},
 					];
 				} else if (!permissionData.isAccessOnEveryOne && itemIndex === levelOneIndex) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionAccessOnMappingRequestError'] = 'Please select access on grade';
+					permissionData['additionalPermissionAccessOnMappingError'] = 'Please select access on grade';
 				}
 
-				if (permissionDataCopy.feedBackCategoryId.length > 0) {
-					permissionDataCopy.feedBackCategoryId = [permissionDataCopy.feedBackCategoryId[0]['feedbackCategoryId']];
+				if (permissionDataCopy.additionalPermissionCategoriesMapping.length > 0) {
+					permissionDataCopy.additionalPermissionCategoriesMapping = [
+						permissionDataCopy.additionalPermissionCategoriesMapping[0]['additionalPermissionCategoriesMapping'],
+					];
 				} else if (itemIndex === levelOneIndex) {
 					isFormValid = false;
-					permissionDataCopy['feedBackCategoryIdError'] = 'Please select category';
+					permissionDataCopy['additionalPermissionCategoriesMappingError'] = 'Please select category';
 				}
-				data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
+				data[levelOneIndex][permissionIndex] = { ...permissionData };
+				payload[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
 			});
 		});
 		setFormData(data);
 		if (isFormValid) {
 			setLoader(true);
-			let response: any = await dispatch(saveFeedbackPermission(data[itemIndex]));
+			let response: any = await dispatch(saveFeedbackPermission(payload[itemIndex]));
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);
 			} else {
@@ -151,6 +175,7 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 								isFormEdited={isFormEdited}
 								getData={getData}
 								tabSelected={tabSelected}
+								permissionType={formIndex + 1}
 							/>
 						);
 					})}

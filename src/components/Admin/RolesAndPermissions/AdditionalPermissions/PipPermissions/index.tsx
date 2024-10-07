@@ -11,9 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 export const PipPermissions: React.FC<any> = (props: any) => {
 	const { formPermissionData, loader, setLoader, isFormEdited, setIsFormEdited, tabSelected, getData } = props;
-	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const [formErrors, setFormErrors] = useState<any>({});
 	const [focussed, setFocussed] = React.useState<boolean>(false);
 	const permissionDefault = { grantPermissionToId: 0, grantPermissionToCategory: 0 };
 	const accessDefault = { accessOnId: 0, accessOnCategory: 0 };
@@ -24,20 +22,29 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 		moduleId: 3,
 		permissionType: 0,
 		isAllowToAddComment: false,
-		additionalPermissionGrantToMappingRequest: [],
-		additionalPermissionAccessOnMappingRequest: [],
-		feedBackCategoryId: [],
+		additionalPermissionGrantToMapping: [],
+		additionalPermissionAccessOnMapping: [],
+		additionalPermissionCategoriesMapping: [],
 	};
-	const [formData, setFormData] = useState<any>([[{ ...defaultData }]]);
+	const [formData, setFormData] = useState<any>([
+		[{ ...defaultData, permissionType: 1 }],
+		[{ ...defaultData, permissionType: 2 }],
+	]);
 	useEffect(() => {
-		console.log('formPermissionData', formPermissionData);
 		if (formPermissionData && formPermissionData.length > 0) {
-			//setFormData([formPermissionData]);
+			let formPermissionDataCpy: any[] = [[], []];
+			formPermissionData.forEach((element: any) => {
+				if (element.permissionType === 1) {
+					formPermissionDataCpy[0].push(element);
+				} else if (element.permissionType === 2) {
+					formPermissionDataCpy[1].push(element);
+				}
+			});
+			setFormData(formPermissionDataCpy);
 		} else {
-			//setFormData([[{ ...defaultData }]]);
+			setFormData([[{ ...defaultData }], [{ ...defaultData }]]);
 		}
 	}, [formPermissionData]);
-
 	const { enqueueSnackbar } = useSnackbar();
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
@@ -48,45 +55,73 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 	const saveForm = async (itemIndex: any) => {
 		let isFormValid = true;
 		let data: any = [...formData];
+
+		let payload: any = [];
 		formData.forEach((levelOnePermission: any, levelOneIndex: number) => {
+			if (!payload[levelOneIndex]) {
+				payload[levelOneIndex] = [];
+			}
 			levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
-				let permissionDataCopy = { ...permissionData };
-				if (permissionDataCopy.additionalPermissionGrantToMappingRequest.length > 0) {
-					permissionDataCopy.additionalPermissionGrantToMappingRequest = [
+				let permissionDataCopy = Object.assign({}, permissionData);
+				if (permissionDataCopy.additionalPermissionGrantToMapping.length > 0) {
+					permissionDataCopy.additionalPermissionGrantToMapping = [
 						{
 							...permissionDefault,
-							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].employeeId,
-							grantPermissionToCategory: 0,
-							searchType: permissionDataCopy.additionalPermissionGrantToMappingRequest[0].searchType,
+							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToId
+								? permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToId
+								: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType === 2
+								? permissionDataCopy.additionalPermissionGrantToMapping[0].teamId
+								: permissionDataCopy.additionalPermissionGrantToMapping[0].employeeId,
+							grantPermissionToCategory: permissionDataCopy.additionalPermissionGrantToMapping[0]
+								.grantPermissionToCategory
+								? permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToCategory
+								: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType,
 						},
 					];
-				} else if (!permissionData.isGrantPermissionToEveryOne) {
+				} else if (!permissionData.isGrantPermissionToEveryOne && itemIndex === levelOneIndex) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionGrantToMappingRequestError'] = 'Please select grant permission to';
+					permissionData['additionalPermissionGrantToMappingError'] = 'Please select grant permission to';
 				}
 
-				if (permissionDataCopy.additionalPermissionAccessOnMappingRequest.length > 0) {
-					permissionDataCopy.additionalPermissionAccessOnMappingRequest = [
+				if (permissionDataCopy.additionalPermissionAccessOnMapping.length > 0) {
+					permissionDataCopy.additionalPermissionAccessOnMapping = [
 						{
 							...accessDefault,
-							accessOnId: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].employeeId,
-							accessOnCategory: 0,
-							searchType: permissionDataCopy.additionalPermissionAccessOnMappingRequest[0].searchType,
+							accessOnId: permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnId
+								? permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnId
+								: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType === 2
+								? permissionDataCopy.additionalPermissionAccessOnMapping[0].teamId
+								: permissionDataCopy.additionalPermissionAccessOnMapping[0].employeeId,
+							accessOnCategory: permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnCategory
+								? permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnCategory
+								: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType,
 						},
 					];
-				} else if (!permissionData.isAccessOnEveryOne) {
+				} else if (!permissionData.isAccessOnEveryOne && itemIndex === levelOneIndex) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionAccessOnMappingRequestError'] = 'Please select access on grade';
+					permissionData['additionalPermissionAccessOnMappingError'] = 'Please select access on grade';
 				}
-				data[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
+
+				/*if (permissionDataCopy.additionalPermissionCategoriesMapping.length > 0) {
+					permissionDataCopy.additionalPermissionCategoriesMapping = [
+						permissionDataCopy.additionalPermissionCategoriesMapping[0]['additionalPermissionCategoriesMapping'],
+					];
+				} else if (itemIndex === levelOneIndex) {
+					isFormValid = false;
+					permissionDataCopy['additionalPermissionCategoriesMappingError'] = 'Please select category';
+				}*/
+				data[levelOneIndex][permissionIndex] = { ...permissionData };
+				payload[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
 			});
 		});
 		setFormData(data);
 		if (isFormValid) {
 			setLoader(true);
-			let response: any = await dispatch(saveFeedbackPermission(data));
+			let response: any = await dispatch(saveFeedbackPermission(payload[itemIndex]));
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);
+				getData(2);
+				setIsFormEdited(false);
 			} else {
 				setLoader(false);
 				if (response?.data?.messageList) {
@@ -97,7 +132,6 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 						const keys = Object.keys(responseAPI);
 						const messages = keys.map((item) => responseAPI[item]);
 						//showApiMsgs(`${messages} `, 'error');
-						//setFormError(response?.data?.messageList);
 					}
 				} else {
 					showApiMsgs('Something went wrong', 'error');
@@ -119,7 +153,8 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 					<List>
 						<ListItem>
 							<Typography variant='body2' className='font-weight-normal'>
-								{t('goalSettingNotes')}
+								Initiators, Added reviewers (with rights) & Reporting Managers (with rights), have default permission to
+								modify Feedback details, extend & resolve the Feedback.
 							</Typography>
 						</ListItem>
 					</List>
@@ -135,16 +170,15 @@ export const PipPermissions: React.FC<any> = (props: any) => {
 								setFormData={setFormData}
 								setIsFormEdited={setIsFormEdited}
 								setFocussed={setFocussed}
-								formErrors={formErrors}
-								setFormErrors={setFormErrors}
 								focussed={focussed}
 								defaultData={defaultData}
 								saveForm={saveForm}
-								hideCategory={true}
+								callingTab={'pip'}
 								isFormEdited={isFormEdited}
-								callingTab={'pipPermission'}
 								getData={getData}
 								tabSelected={tabSelected}
+								permissionType={formIndex + 1}
+								hideCategory={true}
 							/>
 						);
 					})}

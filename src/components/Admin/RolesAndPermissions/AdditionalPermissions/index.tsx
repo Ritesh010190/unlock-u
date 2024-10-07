@@ -105,9 +105,10 @@ export const AdditionalPermissions: React.FC<any> = (props: any) => {
 		if (response?.data?.status === 200) {
 			let formResponse: any[] = [];
 			response.data.entityList.forEach((element: any, index: number) => {
-				element.additionalPermissionAccessOnMappingRequest = element.additionalPermissionCategoriesMappingResponses;
-				element.additionalPermissionGrantToMappingRequest = element.additionalPermissionMappingResponse;
-				element.feedBackCategoryId = [];
+				if (element.additionalPermissionCategoriesMapping && element.additionalPermissionCategoriesMapping.length > 0) {
+					element.additionalPermissionCategoriesMapping[0]['name'] =
+						element.additionalPermissionCategoriesMapping[0]['feedbackCategoryName'];
+				}
 				formResponse[index] = element;
 			});
 			setFormPermissionData(formResponse);
