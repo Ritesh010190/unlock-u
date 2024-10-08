@@ -64,6 +64,9 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 			}
 			levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
 				let permissionDataCopy = Object.assign({}, permissionData);
+				if (!permissionDataCopy['permissionType'] || permissionDataCopy['permissionType'] === 0) {
+					permissionDataCopy['permissionType'] = levelOneIndex + 1;
+				}
 				if (permissionDataCopy.additionalPermissionGrantToMapping.length > 0) {
 					permissionDataCopy.additionalPermissionGrantToMapping = [
 						{
@@ -104,8 +107,9 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 				}
 
 				if (permissionDataCopy.additionalPermissionCategoriesMapping.length > 0) {
+					console.log(permissionDataCopy.additionalPermissionCategoriesMapping);
 					permissionDataCopy.additionalPermissionCategoriesMapping = [
-						permissionDataCopy.additionalPermissionCategoriesMapping[0]['additionalPermissionCategoriesMapping'],
+						permissionDataCopy.additionalPermissionCategoriesMapping[0]['feedbackCategoryId'],
 					];
 				} else if (itemIndex === levelOneIndex) {
 					isFormValid = false;
@@ -118,6 +122,8 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 		setFormData(data);
 		if (isFormValid) {
 			setLoader(true);
+			console.log(payload, formData);
+
 			let response: any = await dispatch(saveFeedbackPermission(payload[itemIndex]));
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
 				setLoader(false);

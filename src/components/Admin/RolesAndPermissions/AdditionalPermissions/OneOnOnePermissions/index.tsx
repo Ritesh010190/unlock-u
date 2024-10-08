@@ -64,6 +64,9 @@ export const OneOnOnePermissions: React.FC<any> = (props: any) => {
 			}
 			levelOnePermission.forEach((permissionData: any, permissionIndex: number) => {
 				let permissionDataCopy = Object.assign({}, permissionData);
+				if (!permissionDataCopy['permissionType'] || permissionDataCopy['permissionType'] === 0) {
+					permissionDataCopy['permissionType'] = levelOneIndex + 1;
+				}
 				if (permissionDataCopy.additionalPermissionGrantToMapping.length > 0) {
 					permissionDataCopy.additionalPermissionGrantToMapping = [
 						{
