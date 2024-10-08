@@ -346,11 +346,7 @@ export const EmployeeAssessment = (props: any) => {
 				</>
 			)}
 			{modalProps.open && (
-				<AlertDialog
-					message={t('checkinUnsavedMessage')}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
+				<AlertDialog message={t('unSavedItemAlert')} handleCloseModal={handleCloseModal} modalOpen={modalProps.open} />
 			)}
 		</>
 	);

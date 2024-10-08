@@ -117,7 +117,7 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 			saveCheckin();
 		} else {
 			if (isVisibilitySettingEdited) {
-				setUnSaveChangeModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+				setUnSaveChangeModalProps({ open: true, message: t('unSavedItemAlert'), details: '' });
 			} else {
 				setOpenSettingDrawer(false);
 			}

@@ -541,7 +541,7 @@ export const QuesAns: React.FC<any> = (props) => {
 
 				{modalProps.open && (
 					<AlertDialog
-						message={t('checkinUnsavedMessage')}
+						message={t('unSavedItemAlert')}
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalProps.open}
 					/>

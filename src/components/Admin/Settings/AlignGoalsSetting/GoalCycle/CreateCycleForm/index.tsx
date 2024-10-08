@@ -108,7 +108,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				if (dialogDiv.length === 0) {
 					event.preventDefault();
 					event.stopPropagation();
-					setGoalCycleModalProps({ open: true, event: event, message: t('taskUnsavedChanges'), details: '', type: '' });
+					setGoalCycleModalProps({ open: true, event: event, message: t('unSavedItemAlert'), details: '', type: '' });
 				}
 			} else {
 				//
@@ -161,7 +161,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 
 	const handleGoalCycleBackButtonOnClick = () => {
 		if (isGoalCycleFormEdited) {
-			setGoalCycleModalProps({ open: true, event: null, message: t('taskUnsavedChanges'), details: '', type: '' });
+			setGoalCycleModalProps({ open: true, event: null, message: t('unSavedItemAlert'), details: '', type: '' });
 		} else {
 			goalCycleBackButtonClick();
 		}

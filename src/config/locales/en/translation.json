@@ -1,6 +1,7 @@
 {
 	"internalServerError": "Internal server error, problem while fetching data from server",
 	"unSavedItemAlert": "You've unsaved changes that will be lost if you proceed without saving. Do you want to proceed without saving?",
+	"unSavedItemAlertTwo":"Are you sure you want to discard your changes?",
 	"emailNotify": "An email notification will be sent to Users.",
 	"saveChangesBtn": "Save Changes",
 	"saveAndExitBtn": "Save & Exit",
@@ -935,7 +936,6 @@
 	"filterTeamsEngagementTooltip": "Selecting teams will impact the 'My teams' bar and line only & Team data to compare will be fetched for the selected teams.",
 	"checkInSaved": "Check-in saved successfully",
 	"checkInSubmittted": "Check-in submitted successfully",
-	"taskUnsavedChanges": "You've unsaved changes that will be lost if you proceed without saving. Do you want to proceed without saving? ",
 	"savingChangesText": "Saving Changes",
 	"notYetCheckedInSecondaryText": "Remind {{userName}} to fill out Check-in.",
 	"checkinsHeading": "Reasons to be proud of this week?",
@@ -1040,7 +1040,6 @@
 	"reloginLabel": "Re-login",
 	"reloginMessage": "System was left idle for a very long time, please re-login!",
 	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list",
-	"checkinUnsavedMessage": "You've unsaved changes that will be lost if you proceed without saving. Do you want to proceed without saving?",
 	"leave": "Leave",
 	"stay": "Stay",
 	"okrExamples": "OKR Examples",

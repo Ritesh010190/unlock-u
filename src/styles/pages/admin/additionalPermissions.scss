@@ -43,13 +43,16 @@
 			}
 			.permission-form-field {
 				.permissions-form-field-top {
-					padding-bottom: 3px;
+					padding-bottom: 5px;
 					@include flex;
 					@include justify-content(space-between);
 					@include align-items(center);
 					.permissions-form-field-title {
 						@include flex;
 						@include align-items(center);
+						.MuiFormLabel-root {
+							padding-bottom: 0;
+						}
 						svg {
 							margin-right: 5px;
 							width: 14px;

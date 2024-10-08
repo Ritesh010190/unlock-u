@@ -410,7 +410,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 			{modalProps.open && (
 				<AlertDialog
 					module='information'
-					message={modalProps?.type === 'delete' ? t('Are you sure you want to delete?') : t('unSavedItemAlert')}
+					message={modalProps?.type === 'delete' ? t('deleteRatingScale') : t('unSavedItemAlertTwo')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={modalProps.open}
 				/>
