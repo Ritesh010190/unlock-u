@@ -1,13 +1,13 @@
 import * as React from 'react';
 import { Box, Typography, FormControl, Tabs, Tab, List, ListItem, Avatar, Tooltip } from '@material-ui/core';
-import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
-import { OKRButton } from '../../Common/OKRButton';
-import { NoRecord } from '../CommonComponent/NoRecord';
-import '../../../styles/pages/admin/users.scss';
-import LinearLoader from '../../Common/Loader';
-import { getUserName } from '../../../config/utils';
-import { MultiSelect } from '../CommonComponent/MultiSelect';
-import { InformationMessage } from '../CommonComponent/InformationMessage';
+import { CrossIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../../Common/OKRButton';
+import { NoRecord } from '../../CommonComponent/NoRecord';
+import '../../../../styles/pages/admin/users.scss';
+import LinearLoader from '../../../Common/Loader';
+import { getUserName } from '../../../../config/utils';
+import { MultiSelect } from '../../CommonComponent/MultiSelect';
+import { InformationMessage } from '../../CommonComponent/InformationMessage';
 
 const AddUserDrawer: React.FC<any> = (props) => {
 	const {

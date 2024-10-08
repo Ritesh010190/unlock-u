@@ -1,4 +1,6 @@
 import { Enums } from '../config/enums';
+import * as actionTypes from './actionTypes';
+
 import {
 	addPerformanceCycleAPI,
 	cycleDateOverlapAPI,
@@ -74,6 +76,10 @@ import {
 	saveGoalReviewSaveAPI,
 	getTeamReviewUserListAPI,
 	deleteGoalReviewCycleAPI,
+	getPermissionSearch,
+	savePermissionSearch,
+	getSystemPermissionData,
+	getCategoryAdditionalSearch,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -109,7 +115,9 @@ import {
 	GET_PERFORMANCE_REVIEW_SUCCESS,
 	GET_PERFORMANCE_REVIEW_FAILED,
 } from './actionTypes';
-
+const searchPending = () => ({
+	type: actionTypes.SEARCH_PENDING,
+});
 export const getPerformanceCycleList = (data) => {
 	return () => {
 		return performanceCycleListAPI(data);
@@ -591,6 +599,30 @@ export const getTeamReviewUserList = (payload) => {
 	};
 };
 
+export const getSystemPermissionSearch = (searchStr, page, pageSize, type) => {
+	return (dispatch) => {
+		dispatch(searchPending());
+		return getPermissionSearch(searchStr, page, pageSize, type);
+	};
+};
+
+export const saveFeedbackPermission = (data) => {
+	return (dispatch) => {
+		return savePermissionSearch(data);
+	};
+};
+export const getCategoryPermissionSearch = (searchStr, page, pageSize, type) => {
+	return (dispatch) => {
+		dispatch(searchPending());
+		return getCategoryAdditionalSearch(searchStr, page, pageSize, type);
+	};
+};
+
+export const getSystemPermissionAdminData = (payload) => {
+	return () => {
+		return getSystemPermissionData(payload);
+	};
+};
 export const deleteGoalForm = (payload) => {
 	return () => {
 		return deleteGoalFormAPI(payload);

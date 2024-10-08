@@ -1,16 +1,16 @@
 import { Box } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Enums } from '../../../config/enums';
-import { MainDrawer } from '../CommonComponent/MainDrawer';
+import { Enums } from '../../../../config/enums';
+import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import AddUserDrawer from './AddUserDrawer';
 import RolePermissionDrawerForm from './RolePermissionDrawerForm';
 import _ from 'lodash';
-import { DialogComponent } from '../CommonComponent/DialogComponent';
-import { checkPermission } from '../../../config/rolePermission';
-import { addNewRole, editExistingRole } from './../AdminConstant';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import { checkPermission } from '../../../../config/rolePermission';
+import { addNewRole, editExistingRole } from '../../AdminConstant';
 import { useCallback } from 'react';
-import { GAevent, isTrialVersion } from '../../../config/utils';
+import { GAevent, isTrialVersion } from '../../../../config/utils';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 	fetchRolePermission?: (event: any) => void;

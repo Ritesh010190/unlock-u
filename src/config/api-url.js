@@ -668,3 +668,10 @@ export const FEEDBACK_PERMISSION = `${FEEDBACK_BASE_URL}/FeedbackSetting/Employe
 //Ai Bot
 export const aiBotOKRDataReader = `${aiBotOKRBaseUrl}/okr_data_reader`;
 export const aiBotLogin = `${aiBotBaseUrl}/aiauthor${ubotApiEndpointSuffix}/identity/login`;
+
+//Permission visibility
+
+export const PERMISSION_SEARCH = `${UserManagement}/AdditionalPermission/Search`;
+export const PERMISSION_FEEDBACK_SAVE = `${UserManagement}/AdditionalPermission`;
+export const GET_SYSTEM_PERMISSION_DATA = `${UserManagement}/AdditionalPermission/GetModulePermission`;
+export const PERMISSION_CATEGORY_SEARCH = `${UserManagement}/AdditionalPermission/FeedbackCategorySearch`;

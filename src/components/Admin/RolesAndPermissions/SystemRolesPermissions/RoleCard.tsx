@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, TextField, Tooltip, Typography } from '@material-ui/core';
-import '../../../styles/pages/admin/rolesPage.scss';
-import { OKRButton } from '../../Common/OKRButton';
+import '../../../../styles/pages/admin/rolesPage.scss';
+import { OKRButton } from '../../../Common/OKRButton';
 import {
 	KababIcon,
 	EditIcon,
@@ -11,15 +11,15 @@ import {
 	SettingIcon,
 	AddIconSvg,
 	AddManageUserIcon,
-} from '../../../config/svg/CommonSvgIcon';
+} from '../../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
-import { PopperMenu } from '../CommonComponent/PopperMenu';
+import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { AvatarGroup } from '@material-ui/lab';
-import { Enums } from '../../../config/enums';
-import { DescriptionTooltip } from '../CommonComponent/DescriptionTooltip';
-import { checkPermission } from '../../../config/rolePermission';
-import { addNewRole, deleteRole, editExistingRole } from './../AdminConstant';
-import { SearchUserPopover } from '../../Common/SearchUserPopover';
+import { Enums } from '../../../../config/enums';
+import { DescriptionTooltip } from '../../CommonComponent/DescriptionTooltip';
+import { checkPermission } from '../../../../config/rolePermission';
+import { addNewRole, deleteRole, editExistingRole } from '../../AdminConstant';
+import { SearchUserPopover } from '../../../Common/SearchUserPopover';
 
 export const RoleCard: React.FC<any> = (props) => {
 	const {

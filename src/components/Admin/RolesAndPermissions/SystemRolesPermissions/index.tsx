@@ -5,22 +5,15 @@ import { useTranslation } from 'react-i18next';
 import RolesAndPermisson from './RolePermission';
 import { RoleListing } from './RoleListing';
 import { useSnackbar } from 'notistack';
-import { DialogComponent } from '../CommonComponent/DialogComponent';
-import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
-import { Enums } from '../../../config/enums';
-import { AddTeam } from '../Organizations/AddTeam/AddTeam';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import CloneRoleComponent from '../../CommonComponent/CloneRoleDialog';
+import { Enums } from '../../../../config/enums';
+import { AddTeam } from '../../Organizations/AddTeam/AddTeam';
+import { useSelector } from 'react-redux';
 
-export const RolesPermissionList: React.FC<any> = (props) => {
-	const {
-		tabSelected,
-		openRolePermissionDrawer,
-		handleMenuClick,
-		permissions,
-		getPermissions,
-		getRole,
-		deleteRole,
-		cloneRole,
-	} = props;
+export const SystemRolesPermissions: React.FC<any> = (props) => {
+	const { openRolePermissionDrawer, handleMenuClick, permissions, getPermissions, getRole, deleteRole, cloneRole } =
+		props;
 	const { t } = useTranslation();
 	const [rolesList, setRolesList] = React.useState<any>({});
 	const [allPermissions, setAllPermission] = useState<any>([]);
@@ -36,12 +29,13 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		open: false,
 		roleDetails: {},
 	});
+	const { currentRolePermissionsTab } = useSelector((state: any) => state.commonReducer);
 
 	useEffect(() => {
-		if (tabSelected === 1) {
+		if (currentRolePermissionsTab === 'systemRolesPermissions') {
 			fetchRolePermission();
 		}
-	}, [tabSelected]);
+	}, [currentRolePermissionsTab]);
 	// useEffect(() => {
 	// 	if (tabSelected === 1) {
 	// 		fetchRolePermission();
@@ -86,7 +80,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 	 * Fetch all permissions
 	 */
 	useEffect(() => {
-		if (tabSelected === 1 && !permissions.length) {
+		if (currentRolePermissionsTab === 'systemRolesPermissions' && !permissions.length) {
 			getPermissions();
 		}
 	}, []);
@@ -295,7 +289,7 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 		<Fragment>
 			<Box className='admin-tabpanel-inner role-inner'>
 				<Box className='admin-tabpanel-head'>
-					{tabSelected === 1 && <Typography variant='h2'>{t('manageRolePermission')}</Typography>}
+					<Typography variant='h2'>{t('manageRolePermission')}</Typography>
 				</Box>
 				<RoleListing
 					{...props}

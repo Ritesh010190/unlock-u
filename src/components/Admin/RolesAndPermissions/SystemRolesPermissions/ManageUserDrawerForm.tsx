@@ -1,12 +1,12 @@
 import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import React, { Fragment } from 'react';
-import { checkPermission } from '../../../config/rolePermission';
-import { USER_ROLE_ID } from '../../../config/users';
-import { getUserName } from '../../../config/utils';
-import { OKRButton } from '../../Common/OKRButton';
-import { editExistingRole } from '../AdminConstant';
-import { NoRecord } from '../CommonComponent/NoRecord';
-import '../../../styles/pages/admin/manageUserDrawer.scss';
+import { checkPermission } from '../../../../config/rolePermission';
+import { USER_ROLE_ID } from '../../../../config/users';
+import { getUserName } from '../../../../config/utils';
+import { OKRButton } from '../../../Common/OKRButton';
+import { editExistingRole } from '../../AdminConstant';
+import { NoRecord } from '../../CommonComponent/NoRecord';
+import '../../../../styles/pages/admin/manageUserDrawer.scss';
 import {
 	AddIconSvg,
 	CrossIcon,
@@ -14,7 +14,7 @@ import {
 	SearchIcon,
 	StarIcon,
 	DisableIcon,
-} from '../../../config/svg/CommonSvgIcon';
+} from '../../../../config/svg/CommonSvgIcon';
 
 export const ManageUserDrawerForm: React.FC<any> = (props) => {
 	const {

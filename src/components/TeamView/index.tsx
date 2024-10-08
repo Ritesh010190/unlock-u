@@ -142,14 +142,12 @@ export const TeamView: React.FC<any> = (props) => {
 					transitionDuration={{ enter: 500, exit: 800 }}
 				>
 					<DialogContent>
-						<DialogContentText>
-							<Typography variant='h4'>
-								{currentOrgData
-									? t('watchingObjective', { name: `${currentOrgData.firstName} ${currentOrgData.lastName}` })
-									: ''}
-							</Typography>
-							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
-						</DialogContentText>
+						<Typography variant='h4'>
+							{currentOrgData
+								? t('watchingObjective', { name: `${currentOrgData.firstName} ${currentOrgData.lastName}` })
+								: ''}
+						</Typography>
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
 					</DialogContent>
 				</Dialog>
 			)}

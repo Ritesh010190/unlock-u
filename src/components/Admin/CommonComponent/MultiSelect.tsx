@@ -42,6 +42,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 		emptyRecords = {},
 		allReviewersList = [],
 		customQueryString,
+		fieldLabel = null,
+		fieldId = null,
+		performSearchOnFocus = false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -63,6 +66,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			classList,
 			userCount = 0,
 		} = props;
+		let fieldLabelValue = fieldLabel && props[fieldLabel] !== undefined ? props[fieldLabel] : label;
 		if (context && context.context === 'value' && labelTemplate === 'teamAvatarLabel') {
 			return (
 				<Box className='search-user-result' id={`${'option-' + value}`}>
@@ -126,11 +130,11 @@ export const MultiSelect: React.FC<any> = (props) => {
 							{imagePath ? (
 								<Avatar src={imagePath} />
 							) : (
-								<Avatar>{getUserName({ fullName: label, firstName: '', lastName: '' })}</Avatar>
+								<Avatar>{getUserName({ fullName: fieldLabelValue, firstName: '', lastName: '' })}</Avatar>
 							)}
 						</Box>
 						<Box className='search-user-info'>
-							<Typography variant='h4'>{label}</Typography>
+							<Typography variant='h4'>{fieldLabelValue}</Typography>
 							{secondaryText ? <Typography variant='subtitle2'>{secondaryText}</Typography> : <></>}
 						</Box>
 					</Box>
@@ -248,8 +252,13 @@ export const MultiSelect: React.FC<any> = (props) => {
 				}
 				return {
 					...userData,
-					label: userData.searchType === 2 ? userData.teamName : userData.firstName + ' ' + userData.lastName,
-					value: userData.searchType === 2 ? userData.teamId : userData.employeeId,
+					label:
+						userData.searchType === 2
+							? userData.teamName
+							: fieldLabel && userData[fieldLabel]
+							? userData[fieldLabel]
+							: userData.firstName + ' ' + userData.lastName,
+					value: userData.searchType === 2 ? userData.teamId : fieldId ? userData[fieldId] : userData.employeeId,
 					secondaryText: userData.searchType === 2 ? 'Leader Name: ' + userData.teamHeadName : userData.emailId,
 					imagePath: userData.searchType === 2 ? userData.logoImagePath : userData.imagePath,
 					emailId: userData.emailId,
@@ -402,7 +411,9 @@ export const MultiSelect: React.FC<any> = (props) => {
 				inputId={`${id || 'input-id'}`}
 				instanceId={`${id || 'input-placeholder'}`}
 				onFocus={() => {
-					onInputFocus && onInputFocus();
+					performSearchOnFocus
+						? handleSearchThrottled('', allReviewersList, customQueryString)
+						: onInputFocus && onInputFocus();
 				}}
 				components={{
 					MenuList,

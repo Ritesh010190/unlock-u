@@ -1,7 +1,7 @@
 import { Box } from '@material-ui/core';
 import React, { Fragment, useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import AddUserDrawer from '../../AddRolePermission/AddUserDrawer';
+import AddUserDrawer from '../../RolesAndPermissions/SystemRolesPermissions/AddUserDrawer';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddTeamForm } from './AddTeamForm';
 import { useSnackbar } from 'notistack';

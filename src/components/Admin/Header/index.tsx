@@ -232,12 +232,10 @@ export const Header: React.FC<any> = (props) => {
 					BackdropProps={{ invisible: true }}
 				>
 					<DialogContent>
-						<DialogContentText>
-							<Typography className='signalR'>
-								{t('impersonatingUser', { name: `${userDetail?.firstName} ${userDetail?.lastName}` })}
-							</Typography>
-							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
-						</DialogContentText>
+						<Typography className='signalR'>
+							{t('impersonatingUser', { name: `${userDetail?.firstName} ${userDetail?.lastName}` })}
+						</Typography>
+						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
 					</DialogContent>
 				</Dialog>
 			)}
