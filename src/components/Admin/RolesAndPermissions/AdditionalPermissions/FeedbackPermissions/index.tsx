@@ -11,6 +11,7 @@ import { PermissionBox } from '../PermissionBox';
 
 export const FeedbackPermissions: React.FC<any> = (props: any) => {
 	const { formPermissionData, loader, setLoader, isFormEdited, setIsFormEdited, tabSelected, getData } = props;
+	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [focussed, setFocussed] = React.useState<boolean>(false);
 	const permissionDefault = { grantPermissionToId: 0, grantPermissionToCategory: 0 };
@@ -153,8 +154,7 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 					<List>
 						<ListItem>
 							<Typography variant='body2' className='font-weight-normal'>
-								Initiators, Added reviewers (with rights) & Reporting Managers (with rights), have default permission to
-								modify Feedback details, extend & resolve the Feedback.
+								{t('feedbackPermissionsNotes')}
 							</Typography>
 						</ListItem>
 					</List>

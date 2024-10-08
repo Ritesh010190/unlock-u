@@ -136,7 +136,7 @@ export const GoalReviewPermissions: React.FC<any> = (props: any) => {
 					<List>
 						<ListItem>
 							<Typography variant='body2' className='font-weight-normal'>
-								{t('goalSettingNotes')}
+								{t('goalReviewsNotes')}
 							</Typography>
 						</ListItem>
 					</List>

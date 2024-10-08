@@ -141,13 +141,19 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 										<Typography variant='h4' className='font-weight-normal'>
 											{formIndex === 0 ? t('readOnlyText') : 'Full Access'}
 										</Typography>
-										<Typography>
-											{callingTab === 'goalSetting'
-												? t('permissionSubText')
-												: callingTab === 'feedback'
-												? t('feedbackSubText')
-												: ''}
-										</Typography>
+										{formIndex === 0 ? (
+											<Typography>
+												{callingTab === 'goalSetting'
+													? t('permissionSubText')
+													: callingTab === 'feedback'
+													? t('feedbackSubText')
+													: callingTab === 'goalReview'
+													? t('goalReviewSubText')
+													: ''}
+											</Typography>
+										) : (
+											<Typography>{t('feedbackFullAccessSubText')}</Typography>
+										)}
 									</Box>
 									<Box className='permission-section-title-right'>
 										{index !== 0 ? (
