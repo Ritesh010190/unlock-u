@@ -228,7 +228,7 @@ export const Cfr: React.FC<any> = (props) => {
 			</Box>
 			{unsavedCfrProps.open && (
 				<AlertDialog
-					message={t('taskUnsavedChanges')}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={unsavedCfrProps.open}
 				/>

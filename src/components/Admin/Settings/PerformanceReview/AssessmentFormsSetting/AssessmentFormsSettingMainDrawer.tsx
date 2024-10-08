@@ -114,7 +114,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 				}),
 			};
 			if (nonRatingQuestion) {
-				nonRatingQuestion.forEach((nonRatingQues:any) => {
+				nonRatingQuestion.forEach((nonRatingQues: any) => {
 					dataToSet[selectionType].ratingFormSectionResponse.push({ ...nonRatingQues, weightagePercentage: 0 });
 				});
 			}
@@ -124,7 +124,7 @@ export const AssessmentFormsSettingMainDrawer: React.FC<any> = (props: any) => {
 		} else if (isFormEdited) {
 			setModalCustomScaleProps({
 				open: true,
-				message: t('taskUnsavedChanges'),
+				message: t('unSavedItemAlert'),
 				details: type,
 				alertType: 'unSaveCustomScale',
 			});

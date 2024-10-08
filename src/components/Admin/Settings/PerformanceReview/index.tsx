@@ -257,7 +257,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			const backBtn = document.getElementById('back-btn');
 			if (backBtn) {
 				if (isPerformanceFormEdited) {
-					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+					setModalPerformanceProps({ open: true, message: t('unSavedItemAlert'), details: '' });
 				} else {
 					setPerformanceReviewFormType('Add');
 					setEditableDetails(null);
@@ -346,7 +346,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
-				setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', event: event });
+				setModalPerformanceProps({ open: true, message: t('unSavedItemAlert'), details: '', event: event });
 			}
 		} else {
 		}
@@ -1273,7 +1273,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		if (isCustomScaleEdited) {
 			setModalCustomScaleProps({
 				open: true,
-				message: t('taskUnsavedChanges'),
+				message: t('unSavedItemAlert'),
 				details: type,
 				alertType: 'unSaveCustomScale',
 			});

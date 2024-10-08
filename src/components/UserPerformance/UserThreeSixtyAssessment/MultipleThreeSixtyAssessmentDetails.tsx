@@ -86,7 +86,7 @@ export const MultipleThreeSixtyAssessmentDetails = (props: any) => {
 			if (dialogDiv.length === 0) {
 				event.preventDefault();
 				event.stopPropagation();
-				setUnSavedmodalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+				setUnSavedmodalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('unSavedItemAlert') });
 			}
 		} else {
 			//
