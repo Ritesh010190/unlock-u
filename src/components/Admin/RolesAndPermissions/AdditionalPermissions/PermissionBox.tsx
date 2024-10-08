@@ -136,23 +136,33 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 								<Box className='permission-section-title'>
 									<Box className='permission-section-title-left'>
 										<Typography variant='subtitle2' className='permisssions-count-txt'>
-											Permissions {index + 1} of {formElement.length}
+											Permission {index + 1} of {formElement.length}
 										</Typography>
 										<Typography variant='h4' className='font-weight-normal'>
-											{formIndex === 0 ? t('readOnlyText') : 'Full Access'}
+											{formIndex === 0 ? t('readOnlyText') : t('fullAccessText')}
 										</Typography>
 										{formIndex === 0 ? (
 											<Typography>
 												{callingTab === 'goalSetting'
-													? t('permissionSubText')
+													? t('goalsPermissionSubText')
 													: callingTab === 'feedback'
-													? t('feedbackSubText')
+													? t('feedbackPermissionsSubText')
+													: callingTab === 'pipPermission'
+													? t('pipPermissionSubText')
+													: callingTab === 'oneOnOnePermission'
+													? t('oneOnOnePermissionSubText')
 													: callingTab === 'goalReview'
 													? t('goalReviewSubText')
 													: ''}
 											</Typography>
 										) : (
-											<Typography>{t('feedbackFullAccessSubText')}</Typography>
+											<Typography>
+												{callingTab === 'feedback'
+													? t('feedbackFullAccessPermissionSubText')
+													: callingTab === 'pipPermission'
+													? t('pipFullAccessPermissionSubText')
+													: ''}
+											</Typography>
 										)}
 									</Box>
 									<Box className='permission-section-title-right'>
@@ -314,12 +324,12 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 																	//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
 																/>
 															}
-															label={t('Allow to add review comments')}
+															label={t('allowToReviewComments')}
 														/>
 													</Box>
 												</Box>
 											</>
-										) : (
+										) : callingTab === 'goalSetting' ? (
 											<Box className='permission-form-field col-half'>
 												<Box className='everyone-switch'>
 													<FormControlLabel
@@ -338,6 +348,27 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 													/>
 												</Box>
 											</Box>
+										) : callingTab === 'pipPermission' ? (
+											<Box className='permission-form-field col-half'>
+												<Box className='everyone-switch'>
+													<FormControlLabel
+														control={
+															<Switch
+																name='everyonePermission'
+																checked={element['everyonePermission']}
+																onChange={(e) => {
+																	const { checked } = e?.target || {};
+																	handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+																}}
+																//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+															/>
+														}
+														label={t('allowToAddTaskAndReviewComments')}
+													/>
+												</Box>
+											</Box>
+										) : (
+											<></>
 										)}
 									</Box>
 								</Box>
