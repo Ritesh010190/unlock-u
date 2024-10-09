@@ -104,6 +104,7 @@ export const GoalReviewPermissions: React.FC<any> = (props: any) => {
 				setLoader(false);
 				getData(4);
 				setIsFormEdited(false);
+				showApiMsgs(t('permissionsSavedSuccessfully'), 'success');
 			} else {
 				setLoader(false);
 				if (response?.data?.messageList) {

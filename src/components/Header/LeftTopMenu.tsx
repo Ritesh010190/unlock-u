@@ -650,21 +650,21 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											</List>
 										</Box>
 									)}
-									{checkSupportPermission(supportModuleAlignGoals) && (
-										<Box className='left-sub-menu-row'>
-											<Typography variant='h6'>{t('performanceAssessment')}</Typography>
-											<List className='left-sub-menu' disablePadding>
-												<ListItem
-													className={`${
-														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 0 ? 'active' : ''
-													}`}
-													id='self-review'
-													onClick={(e) => handleMenuClick(e, 0, GOAL_REVIEW)}
-												>
-													<SelfReviewIcon />
-													<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
-												</ListItem>
-												{/* <ListItem
+									{/* {checkSupportPermission(supportModuleAlignGoals) && ( */}
+									<Box className='left-sub-menu-row'>
+										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
+										<List className='left-sub-menu' disablePadding>
+											<ListItem
+												className={`${
+													props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 0 ? 'active' : ''
+												}`}
+												id='self-review'
+												onClick={(e) => handleMenuClick(e, 0, GOAL_REVIEW)}
+											>
+												<SelfReviewIcon />
+												<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
+											</ListItem>
+											{/* <ListItem
 													id='team-review'
 													className={`${
 														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
@@ -674,33 +674,33 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<TeamUserIcon />
 													<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
 												</ListItem> */}
-												{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
-													<ListItem
-														id='team-review'
-														className={`${
-															props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
-														}`}
-														onClick={(e) => handleMenuClick(e, 1, GOAL_REVIEW)}
-													>
-														<TeamUserIcon />
-														<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
-													</ListItem>
-												)}
-												{okrMasterData?.performanceGoalReviewPermission?.isApprovals && (
-													<ListItem
-														className={`${
-															props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''
-														}`}
-														id='review-approvals'
-														onClick={(e) => handleMenuClick(e, 2, GOAL_REVIEW)}
-													>
-														<Perform360Icon />
-														<Typography variant='h5'>{t('Approvals')}</Typography>
-													</ListItem>
-												)}
-											</List>
-										</Box>
-									)}
+											{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
+												<ListItem
+													id='team-review'
+													className={`${
+														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
+													}`}
+													onClick={(e) => handleMenuClick(e, 1, GOAL_REVIEW)}
+												>
+													<TeamUserIcon />
+													<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
+												</ListItem>
+											)}
+											{okrMasterData?.performanceGoalReviewPermission?.isApprovals && (
+												<ListItem
+													className={`${
+														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''
+													}`}
+													id='review-approvals'
+													onClick={(e) => handleMenuClick(e, 2, GOAL_REVIEW)}
+												>
+													<Perform360Icon />
+													<Typography variant='h5'>{t('Approvals')}</Typography>
+												</ListItem>
+											)}
+										</List>
+									</Box>
+									{/* )} */}
 									{checkSupportPermission(supportModulePerformAssessment) && (
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('performanceAssessment')}</Typography>
