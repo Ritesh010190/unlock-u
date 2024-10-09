@@ -1,6 +1,7 @@
 {
 	"internalServerError": "Internal server error, problem while fetching data from server",
 	"unSavedItemAlert": "You've unsaved changes that will be lost if you proceed without saving. Do you want to proceed without saving?",
+	"unSavedItemAlertTwo": "Are you sure you want to discard your changes?",
 	"emailNotify": "An email notification will be sent to Users.",
 	"saveChangesBtn": "Save Changes",
 	"saveAndExitBtn": "Save & Exit",
@@ -935,7 +936,6 @@
 	"filterTeamsEngagementTooltip": "Selecting teams will impact the 'My teams' bar and line only & Team data to compare will be fetched for the selected teams.",
 	"checkInSaved": "Check-in saved successfully",
 	"checkInSubmittted": "Check-in submitted successfully",
-	"taskUnsavedChanges": "You've unsaved changes that will be lost if you proceed without saving. Do you want to proceed without saving? ",
 	"savingChangesText": "Saving Changes",
 	"notYetCheckedInSecondaryText": "Remind {{userName}} to fill out Check-in.",
 	"checkinsHeading": "Reasons to be proud of this week?",
@@ -1040,7 +1040,6 @@
 	"reloginLabel": "Re-login",
 	"reloginMessage": "System was left idle for a very long time, please re-login!",
 	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list",
-	"checkinUnsavedMessage": "You've unsaved changes that will be lost if you proceed without saving. Do you want to proceed without saving?",
 	"leave": "Leave",
 	"stay": "Stay",
 	"okrExamples": "OKR Examples",
@@ -2306,5 +2305,15 @@
 	"allowToAddComments": "Allow to add comments on conversation",
 	"permissionsSavedSuccessfully": "Permissions saved successfully",
 	"discardAlert": "Are you sure you want to discard your changes?",
-	"permissionRadioAlert": "Since you are selecting everyone, any selections made to this field below will be removed and field will be disabled unless you toggle off. Do you want to continue?"
+	"permissionRadioAlert": "Since you are selecting everyone, any selections made to this field below will be removed and field will be disabled unless you toggle off. Do you want to continue?",
+	"fullAccessText": "Full Access",
+	"goalsPermissionSubText": "The authorized person can only view the goals.",
+	"feedbackPermissionsSubText": "The authorized person can only view the feedback.",
+	"feedbackFullAccessPermissionSubText": "The authorized person can view, edit, delete, add comments, tasks, extend & resolve feedback's.",
+	"goalReviewPermissionSubText": "The authorized person can only view the goal reviews.",
+	"pipPermissionSubText": "The authorized person can only view the goal PIPs.",
+	"pipFullAccessPermissionSubText": "The authorized person can view, edit, delete, add comments, tasks, extend & resolve PIP's.",
+	"oneOnOnePermissionSubText": "The authorized person can only view the 1-on-1.",
+	"allowToReviewComments": "Allow to add review comments",
+	"allowToAddTaskAndReviewComments": "Allow to add tasks & review comments"
 }

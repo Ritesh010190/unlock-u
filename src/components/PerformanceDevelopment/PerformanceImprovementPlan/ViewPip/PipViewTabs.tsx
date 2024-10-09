@@ -84,7 +84,7 @@ export const PipViewTabs = (props: any) => {
 					open: true,
 					details: { newValue, type: 'direct' },
 					type: 'UnSaveTabChanges',
-					message: t('checkinUnsavedMessage'),
+					message: t('unSavedItemAlert'),
 				});
 			} else {
 				setSelectedReviewDateData(null);
@@ -127,7 +127,7 @@ export const PipViewTabs = (props: any) => {
 					open: true,
 					details: { newValue: Enums.THREE, type: 'dateChange', e, date, dateIndex },
 					type: 'UnSaveTabChanges',
-					message: t('checkinUnsavedMessage'),
+					message: t('unSavedItemAlert'),
 				});
 			} else {
 				handleReviewDateSelectionUpdate(e, date, dateIndex);

@@ -200,7 +200,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				...openDeleteDialog,
 				open: true,
 				type: 'editMode',
-				message: t('taskUnsavedChanges'),
+				message: t('unSavedItemAlert'),
 			});
 			setFocus(true);
 			return false;
@@ -413,7 +413,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				...openDeleteDialog,
 				open: true,
 				type: 'editMode',
-				message: t('taskUnsavedChanges'),
+				message: t('unSavedItemAlert'),
 			});
 		} else {
 			setIsNewTaskEdited(true);
@@ -882,7 +882,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 			{/* {showDialog && (
 				<AlertDialog
-					message={t('taskUnsavedChanges')}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={showDialog}
 					isCancel={true}

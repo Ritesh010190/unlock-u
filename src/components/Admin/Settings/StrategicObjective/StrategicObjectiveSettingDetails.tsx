@@ -304,7 +304,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 				setShowDialog({
 					open: true,
 					type: 'ProgressVisibility',
-					message: t('taskUnsavedChanges'),
+					message: t('unSavedItemAlert'),
 					isCancel: false,
 					tagData: null,
 				});
@@ -349,7 +349,7 @@ export const StrategicObjectiveSettingDetails: FC<any> = (props: any) => {
 				setShowDialog({
 					open: true,
 					type: 'SoVisibility',
-					message: t('taskUnsavedChanges'),
+					message: t('unSavedItemAlert'),
 					isCancel: false,
 					tagData: null,
 				});

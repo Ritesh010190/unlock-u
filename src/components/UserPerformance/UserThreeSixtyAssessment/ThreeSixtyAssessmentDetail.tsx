@@ -123,7 +123,7 @@ export const ThreeSixtyAssessmentDetail = (props: any) => {
 				//|| !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
-				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('unSavedItemAlert') });
 			}
 		} else {
 			//

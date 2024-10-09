@@ -352,7 +352,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			if (dialogDiv.length === 0) {
 				event.preventDefault();
 				event.stopPropagation();
-				setGoalReviewModalProps({ open: true, event: event, message: t('taskUnsavedChanges'), details: '', type: '' });
+				setGoalReviewModalProps({ open: true, event: event, message: t('unSavedItemAlert'), details: '', type: '' });
 			}
 		} else {
 			//
@@ -497,9 +497,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										name='endDate'
 										selectedCycleDetails={{}}
 										startDateValue={null}
-										minimumDate={
-											new Date()
-										}
+										minimumDate={new Date()}
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
