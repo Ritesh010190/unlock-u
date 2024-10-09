@@ -800,7 +800,7 @@ export const getTargetValueFormated = (targetValue, metricId, currencyId, okrMas
 	return (
 		<>
 			{metricId !== Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
-			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue, 0)}
+			{metricId === Enums.FIVE ? 'No Unit' : metricId === Enums.FOUR ? 'Yes/No' : abbreviateNumber(targetValue)}
 			{metricId === Enums.ONE ? getSignByType(metricId, currencyId, okrMasterData) : ''}
 		</>
 	);
