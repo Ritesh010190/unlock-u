@@ -366,27 +366,46 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 													</Box>
 												</Box>
 											</>
-										) : (
-											callingTab !== 'pipPermission' && (
-												<Box className='permission-form-field col-half'>
-													<Box className='everyone-switch'>
-														<FormControlLabel
-															control={
-																<Switch
-																	name='everyonePermission'
-																	checked={element['everyonePermission']}
-																	onChange={(e) => {
-																		const { checked } = e?.target || {};
-																		handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
-																	}}
-																	//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
-																/>
-															}
-															label={t('allowToAddComments')}
-														/>
-													</Box>
+										) : callingTab === 'goalSetting' ? (
+											<Box className='permission-form-field col-half'>
+												<Box className='everyone-switch'>
+													<FormControlLabel
+														control={
+															<Switch
+																name='everyonePermission'
+																checked={element['everyonePermission']}
+																onChange={(e) => {
+																	const { checked } = e?.target || {};
+																	handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+																}}
+																//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+															/>
+														}
+														label={t('allowToAddComments')}
+													/>
 												</Box>
-											)
+											</Box>
+										) : callingTab === 'pipPermission' ? (
+											<Box className='permission-form-field col-half'>
+												<Box className='everyone-switch'>
+													<FormControlLabel
+														control={
+															<Switch
+																name='everyonePermission'
+																checked={element['everyonePermission']}
+																onChange={(e) => {
+																	const { checked } = e?.target || {};
+																	handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+																}}
+																//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+															/>
+														}
+														label={t('allowToAddTaskAndReviewComments')}
+													/>
+												</Box>
+											</Box>
+										) : (
+											<></>
 										)}
 									</Box>
 								</Box>
@@ -428,15 +447,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 			{modalProps.open && (
 				<AlertDialog
 					module='information'
-					message={
-						modalProps?.type === 'delete'
-							? t('Are you sure you want to delete?')
-							: modalProps?.type === 'cancel'
-							? t('discardAlert')
-							: modalProps?.type === 'resetData'
-							? t('permissionRadioAlert')
-							: t('unSavedItemAlert')
-					}
+					message={modalProps?.type === 'delete' ? t('deleteRatingScale') : t('unSavedItemAlertTwo')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={modalProps.open}
 				/>
