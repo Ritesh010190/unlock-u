@@ -52,18 +52,42 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 		return dispatch(getCategoryPermissionSearch(searchStr, page, pageSize, 1));
 	};
 
-	const handleFieldChange = (index: number, indexChild: number, key: any, value: any) => {
+	const handleFieldChange = (index: number, indexChild: number, key: any, value: any, validateChange = false) => {
 		let formDataCp = [...formData];
-		formDataCp[index][indexChild][key] = value;
-		if (key === 'isAccessOnEveryOne' && value === true) {
-			formDataCp[index][indexChild]['additionalPermissionAccessOnMapping'] = [];
-			formDataCp[index][indexChild]['additionalPermissionAccessOnMappingError'] = '';
-		} else if (key === 'isGrantPermissionToEveryOne' && value === true) {
-			formDataCp[index][indexChild]['additionalPermissionGrantToMapping'] = [];
-			formDataCp[index][indexChild]['additionalPermissionGrantToMappingError'] = '';
+		if (
+			validateChange === true &&
+			((key === 'isGrantPermissionToEveryOne' &&
+				value === true &&
+				formDataCp[index][indexChild]['additionalPermissionGrantToMapping'] &&
+				formDataCp[index][indexChild]['additionalPermissionGrantToMapping'].length > 0) ||
+				(key === 'isAccessOnEveryOne' &&
+					value === true &&
+					formDataCp[index][indexChild]['additionalPermissionAccessOnMapping'] &&
+					formDataCp[index][indexChild]['additionalPermissionAccessOnMapping'].length > 0))
+		) {
+			setModalProps({
+				open: true,
+				type: 'resetData',
+				data: {
+					index,
+					indexChild,
+					key,
+					value,
+				},
+			});
+			return false;
+		} else {
+			formDataCp[index][indexChild][key] = value;
+			if (key === 'isAccessOnEveryOne' && value === true) {
+				formDataCp[index][indexChild]['additionalPermissionAccessOnMapping'] = [];
+				formDataCp[index][indexChild]['additionalPermissionAccessOnMappingError'] = '';
+			} else if (key === 'isGrantPermissionToEveryOne' && value === true) {
+				formDataCp[index][indexChild]['additionalPermissionGrantToMapping'] = [];
+				formDataCp[index][indexChild]['additionalPermissionGrantToMappingError'] = '';
+			}
+			setIsFormEdited(true);
+			setFormData(formDataCp);
 		}
-		setIsFormEdited(true);
-		setFormData(formDataCp);
 	};
 
 	const addRolePermission = (index: number) => {
@@ -100,6 +124,13 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 			} else if (modalProps.type === 'cancel') {
 				setIsFormEdited(false);
 				getData(modalProps.data.tabSelected);
+			} else if (modalProps.type === 'resetData') {
+				handleFieldChange(
+					modalProps.data.index,
+					modalProps.data.indexChild,
+					modalProps.data.key,
+					modalProps.data.value
+				);
 			}
 		}
 		setModalProps({
@@ -193,7 +224,13 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 																checked={element['isGrantPermissionToEveryOne']}
 																onChange={(e) => {
 																	const { checked } = e?.target || {};
-																	handleFieldChange(formIndex, index, 'isGrantPermissionToEveryOne', checked || false);
+																	handleFieldChange(
+																		formIndex,
+																		index,
+																		'isGrantPermissionToEveryOne',
+																		checked || false,
+																		true
+																	);
 																}}
 															/>
 														}
@@ -241,7 +278,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 																checked={element['isAccessOnEveryOne']}
 																onChange={(e) => {
 																	const { checked } = e?.target || {};
-																	handleFieldChange(formIndex, index, 'isAccessOnEveryOne', checked || false);
+																	handleFieldChange(formIndex, index, 'isAccessOnEveryOne', checked || false, true);
 																}}
 																//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
 															/>
@@ -320,24 +357,26 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 												</Box>
 											</>
 										) : (
-											<Box className='permission-form-field col-half'>
-												<Box className='everyone-switch'>
-													<FormControlLabel
-														control={
-															<Switch
-																name='everyonePermission'
-																checked={element['everyonePermission']}
-																onChange={(e) => {
-																	const { checked } = e?.target || {};
-																	handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
-																}}
-																//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
-															/>
-														}
-														label={t('allowToAddComments')}
-													/>
+											callingTab !== 'pipPermission' && (
+												<Box className='permission-form-field col-half'>
+													<Box className='everyone-switch'>
+														<FormControlLabel
+															control={
+																<Switch
+																	name='everyonePermission'
+																	checked={element['everyonePermission']}
+																	onChange={(e) => {
+																		const { checked } = e?.target || {};
+																		handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+																	}}
+																	//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+																/>
+															}
+															label={t('allowToAddComments')}
+														/>
+													</Box>
 												</Box>
-											</Box>
+											)
 										)}
 									</Box>
 								</Box>
@@ -379,7 +418,15 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 			{modalProps.open && (
 				<AlertDialog
 					module='information'
-					message={modalProps?.type === 'delete' ? t('Are you sure you want to delete?') : t('unSavedItemAlert')}
+					message={
+						modalProps?.type === 'delete'
+							? t('Are you sure you want to delete?')
+							: modalProps?.type === 'cancel'
+							? t('discardAlert')
+							: modalProps?.type === 'resetData'
+							? t('permissionRadioAlert')
+							: t('unSavedItemAlert')
+					}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={modalProps.open}
 				/>
