@@ -381,42 +381,42 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{checkSupportPermissionType(supportModuleAlignGoals) ? (
-												<>
-													<ListItem
-														className={currentSettingTab === 'alignGoals' ? 'active' : ''}
-														id='align-goals-link'
-														onClick={(e) => {
-															setGoalFormOpen({ open: false, data: {} });
-															dispatch(currentSettingTabs('alignGoals'));
-															handleClose(e);
-															handleTabMenuChange(e, 3);
-														}}
-													>
-														<ListItemAvatar>
-															<GoalCycleIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('alignGoalsLabel')} />
-													</ListItem>
-														<ListItem
-														className={currentSettingTab === 'goalReviews' ? 'active' : ''}
-														id='align-goals-link'
-														onClick={(e) => {
-															setGoalReviewOpen({ open: false, data: {} });
-															dispatch(currentSettingTabs('goalReviews'));
-															handleClose(e);
-															handleTabMenuChange(e, 3);
-														}}
-													>
-														<ListItemAvatar>
-															<GoalReviewIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('goalReviewsLevel')} />
-													</ListItem>
-												</>
-											) : (
+											{/* 	{checkSupportPermissionType(supportModuleAlignGoals) ? (
+												<> */}
+											<ListItem
+												className={currentSettingTab === 'alignGoals' ? 'active' : ''}
+												id='align-goals-link'
+												onClick={(e) => {
+													setGoalFormOpen({ open: false, data: {} });
+													dispatch(currentSettingTabs('alignGoals'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<GoalCycleIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('alignGoalsLabel')} />
+											</ListItem>
+											<ListItem
+												className={currentSettingTab === 'goalReviews' ? 'active' : ''}
+												id='align-goals-link'
+												onClick={(e) => {
+													setGoalReviewOpen({ open: false, data: {} });
+													dispatch(currentSettingTabs('goalReviews'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<GoalReviewIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('goalReviewsLevel')} />
+											</ListItem>
+											{/*</>
+											 ) : (
 												<></>
-											)}
+											)} */}
 											<ListItem
 												className={currentSettingTab === 'engage' ? 'active' : ''}
 												id='engage-link'

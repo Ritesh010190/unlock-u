@@ -985,7 +985,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			});
 			const apiRes = await props.underAssign(data);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
-				if (apiRes.data.entity.deviationValue !== 0) {
+				if (!keyAttribute?.isGroupTarget && apiRes.data.entity.deviationValue !== 0) {
 					setModalProps({
 						open: true,
 						type: 'underAssign',
