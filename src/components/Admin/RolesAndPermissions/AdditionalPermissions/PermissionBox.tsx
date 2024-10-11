@@ -36,6 +36,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 		getData,
 		tabSelected,
 		permissionType,
+		hideAllowToggle,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -192,6 +193,8 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 													? t('feedbackFullAccessPermissionSubText')
 													: callingTab === 'pipPermission'
 													? t('pipFullAccessPermissionSubText')
+													: callingTab === 'oneOnOnePermission'
+													? t('oneOnOneFullAccessPermissionSubText')
 													: ''}
 											</Typography>
 										)}
@@ -366,7 +369,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 													</Box>
 												</Box>
 											</>
-										) : callingTab === 'goalSetting' ? (
+										) : !hideAllowToggle ? (
 											<Box className='permission-form-field col-half'>
 												<Box className='everyone-switch'>
 													<FormControlLabel
@@ -382,25 +385,6 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 															/>
 														}
 														label={t('allowToAddComments')}
-													/>
-												</Box>
-											</Box>
-										) : callingTab === 'pipPermission' ? (
-											<Box className='permission-form-field col-half'>
-												<Box className='everyone-switch'>
-													<FormControlLabel
-														control={
-															<Switch
-																name='everyonePermission'
-																checked={element['everyonePermission']}
-																onChange={(e) => {
-																	const { checked } = e?.target || {};
-																	handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
-																}}
-																//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
-															/>
-														}
-														label={t('allowToAddTaskAndReviewComments')}
 													/>
 												</Box>
 											</Box>
