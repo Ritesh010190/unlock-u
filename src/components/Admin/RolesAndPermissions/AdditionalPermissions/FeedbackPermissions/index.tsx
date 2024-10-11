@@ -68,52 +68,57 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 					permissionDataCopy['permissionType'] = levelOneIndex + 1;
 				}
 				if (permissionDataCopy.additionalPermissionGrantToMapping.length > 0) {
-					permissionDataCopy.additionalPermissionGrantToMapping = [
-						{
-							...permissionDefault,
-							grantPermissionToId: permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToId
-								? permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToId
-								: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType === 2
-								? permissionDataCopy.additionalPermissionGrantToMapping[0].teamId
-								: permissionDataCopy.additionalPermissionGrantToMapping[0].employeeId,
-							grantPermissionToCategory: permissionDataCopy.additionalPermissionGrantToMapping[0]
-								.grantPermissionToCategory
-								? permissionDataCopy.additionalPermissionGrantToMapping[0].grantPermissionToCategory
-								: permissionDataCopy.additionalPermissionGrantToMapping[0].searchType,
-						},
-					];
+					let additionalPermissionGrantToMappingCopy: any[] = [];
+					permissionDataCopy.additionalPermissionGrantToMapping.forEach(
+						(additionalPermissionGrantToMappingData: any) => {
+							additionalPermissionGrantToMappingCopy.push({
+								...permissionDefault,
+								grantPermissionToId: additionalPermissionGrantToMappingData.grantPermissionToId
+									? additionalPermissionGrantToMappingData.grantPermissionToId
+									: additionalPermissionGrantToMappingData.searchType === 2
+									? additionalPermissionGrantToMappingData.teamId
+									: additionalPermissionGrantToMappingData.employeeId,
+								grantPermissionToCategory: additionalPermissionGrantToMappingData.grantPermissionToCategory
+									? additionalPermissionGrantToMappingData.grantPermissionToCategory
+									: additionalPermissionGrantToMappingData.searchType,
+							});
+						}
+					);
+					permissionDataCopy.additionalPermissionGrantToMapping = additionalPermissionGrantToMappingCopy;
 				} else if (!permissionData.isGrantPermissionToEveryOne && itemIndex === levelOneIndex) {
 					isFormValid = false;
 					permissionData['additionalPermissionGrantToMappingError'] = 'Please select grant permission to';
 				}
 
 				if (permissionDataCopy.additionalPermissionAccessOnMapping.length > 0) {
-					permissionDataCopy.additionalPermissionAccessOnMapping = [
-						{
-							...accessDefault,
-							accessOnId: permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnId
-								? permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnId
-								: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType === 2
-								? permissionDataCopy.additionalPermissionAccessOnMapping[0].teamId
-								: permissionDataCopy.additionalPermissionAccessOnMapping[0].employeeId,
-							accessOnCategory: permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnCategory
-								? permissionDataCopy.additionalPermissionAccessOnMapping[0].accessOnCategory
-								: permissionDataCopy.additionalPermissionAccessOnMapping[0].searchType,
-						},
-					];
+					let additionalPermissionAccessOnMappingCopy: any[] = [];
+					permissionDataCopy.additionalPermissionAccessOnMapping.forEach(
+						(additionalPermissionGrantToMappingData: any) => {
+							additionalPermissionAccessOnMappingCopy.push({
+								...accessDefault,
+								accessOnId: additionalPermissionGrantToMappingData.accessOnId
+									? additionalPermissionGrantToMappingData.accessOnId
+									: additionalPermissionGrantToMappingData.searchType === 2
+									? additionalPermissionGrantToMappingData.teamId
+									: additionalPermissionGrantToMappingData.employeeId,
+								accessOnCategory: additionalPermissionGrantToMappingData.accessOnCategory
+									? additionalPermissionGrantToMappingData.accessOnCategory
+									: additionalPermissionGrantToMappingData.searchType,
+							});
+						}
+					);
+					permissionDataCopy.additionalPermissionAccessOnMapping = additionalPermissionAccessOnMappingCopy;
 				} else if (!permissionData.isAccessOnEveryOne && itemIndex === levelOneIndex) {
 					isFormValid = false;
 					permissionData['additionalPermissionAccessOnMappingError'] = 'Please select access on grade';
 				}
-
 				if (permissionDataCopy.additionalPermissionCategoriesMapping.length > 0) {
-					console.log(permissionDataCopy.additionalPermissionCategoriesMapping);
 					permissionDataCopy.additionalPermissionCategoriesMapping = [
 						permissionDataCopy.additionalPermissionCategoriesMapping[0]['feedbackCategoryId'],
 					];
 				} else if (itemIndex === levelOneIndex) {
 					isFormValid = false;
-					permissionDataCopy['additionalPermissionCategoriesMappingError'] = 'Please select category';
+					permissionData['additionalPermissionCategoriesMappingError'] = 'Please select category';
 				}
 				data[levelOneIndex][permissionIndex] = { ...permissionData };
 				payload[levelOneIndex][permissionIndex] = { ...permissionDataCopy };
@@ -122,7 +127,6 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 		setFormData(data);
 		if (isFormValid) {
 			setLoader(true);
-			console.log(payload, formData);
 
 			let response: any = await dispatch(saveFeedbackPermission(payload[itemIndex]));
 			if (response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -185,6 +189,7 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 								getData={getData}
 								tabSelected={tabSelected}
 								permissionType={formIndex + 1}
+								hideAllowToggle={false}
 							/>
 						);
 					})}
