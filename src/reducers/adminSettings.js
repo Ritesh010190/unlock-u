@@ -31,6 +31,7 @@ import {
 	GET_PERFORMANCE_REVIEW_PENDING,
 	GET_PERFORMANCE_REVIEW_SUCCESS,
 	GET_PERFORMANCE_REVIEW_FAILED,
+	SET_PERFORMANCE_REVIEW_DRUSERDATA,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -59,6 +60,7 @@ const INITIAL_STATE = {
 	goalReviewCycle: [],
 	goalReviewCycleFailed: false,
 	currentGoalReviewCycle: {},
+	performanceReviewDrUserData: {},
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -216,6 +218,11 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				currentGoalReviewCycle: action.payload,
+			};
+		case SET_PERFORMANCE_REVIEW_DRUSERDATA:
+			return {
+				...state,
+				performanceReviewDrUserData: action.payload,
 			};
 		case GET_PERFORMANCE_REVIEW_SUCCESS:
 			return {

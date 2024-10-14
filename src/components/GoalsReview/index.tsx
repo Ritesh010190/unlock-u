@@ -13,13 +13,16 @@ import { UserPerformTabPanel, UserPerformTabs } from '../UserPerformance/UserPer
 import { SelfReview } from './SelfReview';
 import { TeamReview } from './TeamReview';
 import { GoalReviewTabPanel, GoalReviewTabs } from './GoalReviewTabs';
+import { setPerformanceReviewDrUserData } from '../../action/adminSettings';
 
 export const GoalsReview = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetails = getUserDetails();
 	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
-	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
+	const { currentGoalReviewCycle, performanceReviewDrUserData } = useSelector(
+		(state: any) => state.adminSettingReducer
+	);
 
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
@@ -38,6 +41,10 @@ export const GoalsReview = (props: any) => {
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
 		dispatch(currentDashboardTab(newValue));
+	};
+
+	const giveReviewReset = () => {
+		dispatch(setPerformanceReviewDrUserData({}));
 	};
 
 	return (
@@ -70,7 +77,18 @@ export const GoalsReview = (props: any) => {
 					<SelfReview {...props} fromTeamDetails={false} drUserData={userDetails} backClicked={() => {}} />
 				</GoalReviewTabPanel>
 				<GoalReviewTabPanel value={tabSelected} index={1}>
-					<TeamReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+					{performanceReviewDrUserData && performanceReviewDrUserData.employeeId ? (
+						<SelfReview
+							{...props}
+							fromTeamDetails={true}
+							drUserData={performanceReviewDrUserData}
+							backClicked={() => {
+								giveReviewReset();
+							}}
+						/>
+					) : (
+						<TeamReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+					)}
 				</GoalReviewTabPanel>
 				{okrMasterData?.isApprovals && (
 					<GoalReviewTabPanel value={tabSelected} index={2}>
