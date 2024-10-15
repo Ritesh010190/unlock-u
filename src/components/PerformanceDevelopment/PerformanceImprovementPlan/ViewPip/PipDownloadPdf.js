@@ -95,7 +95,7 @@ export default function PipDownloadPdf(props) {
 				{show && pipPdfDetail && (
 					<PDFDownloadLink
 						document={pipPdfDetail && <PipDetailPdf data={pipPdfDetail} {...props} />}
-						fileName={`PIP.pdf`}
+						fileName={`PIP_${pipPdfDetail?.nomineeDetails?.firstName}_${pipPdfDetail?.nomineeDetails?.lastName}.pdf`}
 						style={{ display: 'none' }}
 					>
 						<Tooltip title={t('downloadMOM')} arrow>

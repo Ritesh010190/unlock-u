@@ -39,6 +39,12 @@ export const styles = StyleSheet.create({
 		borderRadius: 6,
 		backgroundColor: '#f4f8ff',
 	},
+	pageHeaderSection: {
+		display: 'flex',
+		justifyContent: 'space-between',
+		flexDirection: 'row',
+		alignItems: 'center',
+	},
 	unlockULogo: {
 		width: 118,
 		height: 30,

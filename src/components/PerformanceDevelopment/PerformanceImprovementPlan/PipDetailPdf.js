@@ -30,7 +30,10 @@ export function PipDetailPdf(props) {
 				<Page size='A4' style={styles.pageFirst}>
 					<View style={styles.pageFirst_wrap}>
 						<View fixed style={styles.header_top}>
-							<Image style={styles.unlockULogo} source={getSource(OKR_LOGO, 0)} />
+							<View style={styles.pageHeaderSection}>
+								<Image style={styles.unlockULogo} source={getSource(OKR_LOGO, 0)} />
+								{/* <Image style={styles.customerLogo} source={data?.companyLogo} /> */}
+							</View>
 							<View style={styles.pipSectionTitle}>
 								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>User & PIP details</Text>
 							</View>
@@ -107,14 +110,12 @@ export function PipDetailPdf(props) {
 										data?.linkedFeedbacks?.map((feedback, index) => {
 											return (
 												<React.Fragment key={index}>
-													<Text style={[styles.employeeColText, styles.fontMedium]}>
-														{data?.linkedFeedbacks?.length ? feedback?.title : 'Not linked'}
-													</Text>
+													<Text style={[styles.employeeColText, styles.fontMedium]}>{feedback?.title}</Text>
 												</React.Fragment>
 											);
 										})
 									) : (
-										<Text>--</Text>
+										<Text style={[styles.employeeColText, styles.fontMedium]}>Not linked</Text>
 									)}
 								</View>
 								<View style={styles.employeeCol}>
@@ -123,14 +124,12 @@ export function PipDetailPdf(props) {
 										data?.documents?.map((file, index) => {
 											return (
 												<React.Fragment key={index}>
-													<Text style={[styles.employeeColText, styles.fontMedium]}>
-														{data?.documents?.length ? file?.uploadFileName : 'Not uploaded'}
-													</Text>
+													<Text style={[styles.employeeColText, styles.fontMedium]}>{file?.uploadFileName}</Text>
 												</React.Fragment>
 											);
 										})
 									) : (
-										<Text>--</Text>
+										<Text style={[styles.employeeColText, styles.fontMedium]}>Not uploaded</Text>
 									)}
 								</View>
 							</View>
