@@ -31,6 +31,7 @@ import {
 	FEEDBACK_PLAN_REASON,
 	FEEDBACK_PERMISSION,
 	FEEDBACK_PERMISSION_SEARCH,
+	PIP_DETAILS_PDF,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
@@ -74,3 +75,4 @@ export const getFeedbackAlertApi = (data) => getRequest(`${FEEDBACK_ALERT}`, dat
 
 export const deleteUploadedFilesAPI = (params, data) =>
 	deleteRequest(`${DELETE_UPLOADED_CONVERSATION}?${params}`, data);
+export const getDownloadPipDetailsAPI = (data) => getRequest(`${PIP_DETAILS_PDF}/${data}`, data);

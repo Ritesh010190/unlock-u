@@ -1,0 +1,380 @@
+import React, { Fragment, useState, useEffect } from 'react';
+import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
+import { useTranslation } from 'react-i18next';
+import OKR_LOGO from '../../../images/unlocku-new-logo.png';
+import OKR_Profile_Pic from '../../../images/pdf-user.png';
+
+import { getMonthDateYearTime, getMonthDateYear, formatNumberWithCommas } from '../../../config/utils';
+
+import { styles } from './PipPdfStyle';
+import Html from 'react-pdf-html';
+import { Enums } from '../../../config/enums';
+
+const getSource = (imagePath, type) =>
+	type === 1
+		? {
+				uri: imagePath,
+				method: 'GET',
+		  }
+		: imagePath;
+// const html = `
+// <p>vdsdsdsffsdf</p><p>&nbsp;</p><p><strong>sasas</strong></p><p><i>asasasa</i></p><p><a target="_blank" rel="noopener noreferrer" href="http://SDSADSD">http://SDSADSD</a></p><ul style="list-style-type:circle;"><li>FDF</li><li>JKJHK</li></ul><p>&nbsp;</p><ol style="list-style-type:lower-latin;"><li>DFSD</li><li>LK;</li><li>&nbsp;</li></ol>
+// 		`;
+export function PipDetailPdf(props) {
+	const { data } = props;
+	const { t } = useTranslation();
+
+	return (
+		<Fragment>
+			<Document>
+				<Page size='A4' style={styles.pageFirst}>
+					<View style={styles.pageFirst_wrap}>
+						<View fixed style={styles.header_top}>
+							<Image style={styles.unlockULogo} source={getSource(OKR_LOGO, 0)} />
+							<View style={styles.pipSectionTitle}>
+								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>User & PIP details</Text>
+							</View>
+							<View style={styles.employeeRow}>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'Name'}</Text>
+									<Text style={[styles.employeeColText, styles.fontMedium]}>
+										{`${data?.nomineeDetails?.firstName} ${data?.nomineeDetails?.lastName}`}
+									</Text>
+								</View>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'Reporting Manager'}</Text>
+									<Text style={[styles.employeeColText, styles.fontMedium]}>
+										{data?.reporingManagerName ? data?.reporingManagerName : '--'}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.employeeRow}>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'PIP Title'}</Text>
+									<Text style={[styles.employeeColText, styles.fontMedium]}>{data?.title ? data?.title : '--'}</Text>
+								</View>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'PIP Created On'}</Text>
+									<Text style={[styles.employeeColText, styles.fontMedium]}>
+										{data?.createdOn ? getMonthDateYearTime(data?.createdOn) : '--'}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.employeeRow}>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'PIP Status'}</Text>
+									<Text style={[styles.employeeColText, styles.fontMedium]}>
+										{data?.performanceImprovementPlanStatus ? data?.performanceImprovementPlanStatus : '--'}
+									</Text>
+								</View>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'PIP Created By'}</Text>
+									<Text style={[styles.employeeColText, styles.fontMedium]}>
+										{data?.initiatorName ? data?.initiatorName : '--'}
+									</Text>
+								</View>
+							</View>
+							<View style={styles.employeeRow}>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'PIP Duration'}</Text>
+									{data?.timeframeStartDate && data?.timeframeEndDate && data?.isTimeFrameAlert ? (
+										<Text style={[styles.employeeColText, styles.timeframeAlertText, styles.fontMedium]}>
+											{getMonthDateYear(data?.timeframeStartDate)} - {getMonthDateYear(data?.timeframeEndDate)}(
+											{'Timeframe Passed'})
+										</Text>
+									) : (
+										<Text style={[styles.employeeColText, styles.fontMedium]}>
+											{getMonthDateYear(data?.timeframeStartDate)} - {getMonthDateYear(data?.timeframeEndDate)}
+										</Text>
+									)}
+								</View>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'PIP Reviewers'}</Text>
+									{data?.distinctPerformanceImprovementPlanReviewers?.map((reviewDates, index) => {
+										return (
+											<Text style={[styles.employeeColText, styles.fontMedium]} key={index}>
+												{reviewDates?.firstName} {reviewDates?.lastName}
+												{index < data?.distinctPerformanceImprovementPlanReviewers?.length - 1 ? ', ' : ''}
+											</Text>
+										);
+									})}
+								</View>
+							</View>
+							<View style={styles.employeeRow}>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'Feedbacks Linked To This PIP'}</Text>
+									{data?.linkedFeedbacks?.length ? (
+										data?.linkedFeedbacks?.map((feedback, index) => {
+											return (
+												<React.Fragment key={index}>
+													<Text style={[styles.employeeColText, styles.fontMedium]}>
+														{data?.linkedFeedbacks?.length ? feedback?.title : 'Not linked'}
+													</Text>
+												</React.Fragment>
+											);
+										})
+									) : (
+										<Text>--</Text>
+									)}
+								</View>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'Documents Uploaded'}</Text>
+									{data?.documents?.length ? (
+										data?.documents?.map((file, index) => {
+											return (
+												<React.Fragment key={index}>
+													<Text style={[styles.employeeColText, styles.fontMedium]}>
+														{data?.documents?.length ? file?.uploadFileName : 'Not uploaded'}
+													</Text>
+												</React.Fragment>
+											);
+										})
+									) : (
+										<Text>--</Text>
+									)}
+								</View>
+							</View>
+						</View>
+					</View>
+				</Page>
+				<Page size='A4' style={styles.page}>
+					<View style={styles.page_wrap}>
+						<View style={styles.pipSection}>
+							<View style={styles.pipSectionTitle}>
+								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>Objectives & Expectations</Text>
+							</View>
+							<View style={styles.pipBlock}>
+								<View style={styles.pipBlockHead}>
+									<Text style={styles.pipBlockHeadTitle}>Areas of concern</Text>
+								</View>
+								{data?.areasOfConcern ? (
+									<View style={styles.editorBox}>
+										<Html stylesheet={[styles]}>{data?.areasOfConcern.replace(/figure/g, 'div')}</Html>
+									</View>
+								) : (
+									<View style={styles.editorBox}>
+										<View style={styles.noContentBlock}>
+											<Text style={styles.noContentText}>Not data found</Text>
+										</View>
+									</View>
+								)}
+							</View>
+							<View style={styles.pipBlock}>
+								<View style={styles.pipBlockHead}>
+									<Text style={styles.pipBlockHeadTitle}>Role expectations</Text>
+								</View>
+								{data?.roleExpectations ? (
+									<View style={styles.editorBox}>
+										<Html stylesheet={[styles]}>{data?.roleExpectations.replace(/figure/g, 'div')}</Html>
+									</View>
+								) : (
+									<View style={styles.editorBox}>
+										<View style={styles.noContentBlock}>
+											<Text style={styles.noContentText}>Not data found</Text>
+										</View>
+									</View>
+								)}
+							</View>
+							<View style={styles.pipBlock}>
+								<View style={styles.pipBlockHead}>
+									<Text style={styles.pipBlockHeadTitle}>Improvement goals</Text>
+								</View>
+								{data?.improvementGoals ? (
+									<View style={styles.editorBox}>
+										<Html stylesheet={[styles]}>{data?.improvementGoals.replace(/figure/g, 'div')}</Html>
+									</View>
+								) : (
+									<View style={styles.editorBox}>
+										<View style={styles.noContentBlock}>
+											<Text style={styles.noContentText}>Not data found</Text>
+										</View>
+									</View>
+								)}
+							</View>
+						</View>
+						<View style={styles.pipSection} break>
+							<View style={styles.pipBlock}>
+								<View style={styles.pipSectionTitle}>
+									<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>Tasks</Text>
+								</View>
+								{data?.taskPdfListings?.length ? (
+									<View style={styles.taskBlock}>
+										{data?.taskPdfListings?.map((task, index) => {
+											return (
+												<View style={styles.taskPanel}>
+													<Text style={styles.taskTitle}>{task?.taskName}</Text>
+													<View style={styles.taskDetails}>
+														<View style={styles.taskDetail}>
+															<Text style={styles.greyTitle}>Priority: </Text>
+															<Text style={styles.blackSmallText}>{task?.priority}</Text>
+														</View>
+														<View style={styles.taskDetail}>
+															<Text style={styles.greyTitle}>Delegated to: </Text>
+															<Text style={styles.blackSmallText}>{task?.assignedToName}</Text>
+														</View>
+														{task?.dueDate ? (
+															<View style={styles.taskDetail}>
+																<Text style={styles.greyTitle}>Due On: </Text>
+																<Text style={styles.blackSmallText}>{getMonthDateYear(task?.dueDate)}</Text>
+															</View>
+														) : (
+															<></>
+														)}
+														{task?.isCheckedInLinked ? (
+															<View style={styles.taskDetail}>
+																<Text style={styles.greyTitle}>Added to check-in: </Text>
+																<Text style={styles.blackSmallText}>{task?.isCheckedInLinked}</Text>
+															</View>
+														) : (
+															<></>
+														)}
+													</View>
+													{task?.taskLink ? (
+														<View style={styles.taskLinkDetail}>
+															<Text style={styles.greyTitle}>Link details: </Text>
+															<Text style={styles.blackSmallText}>{task?.taskLink}</Text>
+														</View>
+													) : (
+														<></>
+													)}
+												</View>
+											);
+										})}
+									</View>
+								) : (
+									<View style={styles.noContentBlock}>
+										<Text style={styles.noContentText}>No tasks created</Text>
+									</View>
+								)}
+							</View>
+						</View>
+						<View style={styles.pipSection} break>
+							<View style={styles.pipBlock}>
+								<View style={styles.pipSectionTitle}>
+									<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>Review Details</Text>
+								</View>
+								{data?.performanceImprovementPlanReviewDates?.map((reviewDetail, index) => {
+									return (
+										<View style={styles.reviewContentBlock}>
+											<View style={styles.reviewContentHead}>
+												<Text style={styles.reviewInitiator}>{data?.initiatorName}</Text>
+												<Text style={[styles.reviewInitiatedDate, styles.fontMedium]} key={index}>
+													{getMonthDateYear(reviewDetail?.reviewDate)}
+												</Text>
+											</View>
+											<View style={styles.reviewContentDetails}>
+												{reviewDetail?.performanceImprovementPlanReviewers.length ? (
+													<View style={styles.reviewerList}>
+														<Text style={styles.reviewerTitle}>Reviewers:</Text>
+														<View style={styles.reviewersDetailsSetion} breakInside='avoid'>
+															{reviewDetail?.performanceImprovementPlanReviewers?.map((reviewer, index) => {
+																return (
+																	<View style={styles.reviewersDetails} breakInside='avoid'>
+																		<Text style={[styles.reviewerName, styles.fontNormal]}>
+																			{reviewer?.firstName} {reviewer?.lastName}
+																		</Text>
+																		<Text style={styles.reviewerTextSeparator}></Text>
+																	</View>
+																);
+															})}
+														</View>
+													</View>
+												) : (
+													<></>
+												)}
+												{reviewDetail?.commentsList?.length ? (
+													<View style={styles.commentsList}>
+														<Text style={styles.commentTitle}>Comments:</Text>
+														{reviewDetail?.comments?.map((commentInfo, index) => {
+															return (
+																<>
+																	<View style={styles.commentsUserInfo}>
+																		<Image style={styles.userImage} source={commentInfo?.imagePath} />
+																		<View style={styles.commentsUserInfoInner}>
+																			<View style={styles.commentsUserInfoDetails}>
+																				<Text style={styles.blackSmallText}>
+																					{commentInfo?.firstName} {commentInfo?.lastName}
+																				</Text>
+																				<Text style={styles.blackSmallText}>
+																					{getMonthDateYear(commentInfo?.createdOn)}
+																				</Text>
+																			</View>
+																			<View style={styles.commentsUserText}>
+																				<Html stylesheet={styles}>
+																					{commentInfo?.comments.replace(/figure/g, 'div')}
+																				</Html>
+																			</View>
+																		</View>
+																	</View>
+																</>
+															);
+														})}
+													</View>
+												) : (
+													<View style={styles.commentsList}>
+														<Text style={styles.commentTitle}>Comments:</Text>
+														<View style={styles.noContentBlock}>
+															<Text style={styles.noContentText}>No comments yet</Text>
+														</View>
+													</View>
+												)}
+											</View>
+										</View>
+									);
+								})}
+							</View>
+						</View>
+						<View style={styles.pipSection} break>
+							<View style={styles.pipBlock}>
+								<View style={styles.pipSectionTitle}>
+									<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>Resolution Details</Text>
+								</View>
+								{data?.resolveDetails?.firstName ? (
+									<View style={styles.resolvedBlock}>
+										<View style={styles.resolvedPanel}>
+											<View style={styles.resolveBlockDetails}>
+												<Text style={styles.resolveTitle}>Resolve Status:</Text>
+												<Text style={styles.blackSmallText}>{data?.performanceImprovementPlanStatus}</Text>
+											</View>
+											<View style={styles.resolveBlockDetails}>
+												<Text style={styles.resolveTitle}>Resolve By:</Text>
+												<Text style={styles.blackSmallText}>
+													{data?.resolveDetails?.firstName} {data?.resolveDetails?.lastName}
+												</Text>
+											</View>
+											<View style={styles.resolveBlockDetails}>
+												<Text style={styles.resolveTitle}>Resolve On:</Text>
+												<Text style={styles.blackSmallText}>
+													{data?.resolvedOn ? getMonthDateYear(data?.resolvedOn) : ''}
+												</Text>
+											</View>
+											<View style={styles.resolveBlockDetails}>
+												<Text style={styles.resolveTitle}>Resolution Comment:</Text>
+												<Text style={styles.blackSmallText}>{data?.resolveDetails?.statusComment}</Text>
+											</View>
+										</View>
+									</View>
+								) : (
+									<View style={styles.noContentBlock}>
+										<Text style={styles.noContentText}>Not yet Resolved</Text>
+									</View>
+								)}
+							</View>
+						</View>
+					</View>
+					{/* Footer */}
+					{/* <View style={styles.footer}>
+						<View style={styles.footerInner}>
+							<View style={styles.footerLogo}>
+								<Image style={styles.unlockUfooterLogo} source={getSource(OKR_LOGO, 0)} />
+							</View>
+							<View style={styles.footerText}>
+								<Text style={styles.infoProLearn_text}>&copy; 2024 Infopro Learning</Text>
+							</View>
+						</View>
+					</View> */}
+				</Page>
+			</Document>
+		</Fragment>
+	);
+}
