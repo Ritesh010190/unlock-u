@@ -345,6 +345,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 														}}
 														elementKey={'additionalPermissionCategoriesMappingError'}
 														fieldLabel={'name'}
+														fieldId={'feedbackCategoryId'}
 														formErrors={element}
 														focussed={focussed}
 														performSearchOnFocus={true}

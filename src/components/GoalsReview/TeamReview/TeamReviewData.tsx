@@ -19,6 +19,8 @@ import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { RecommendedIcon } from '../../../config/svg/CommonSvgIcon';
 import { ConversationIcon } from '../../../config/svg/CommonSvg';
+import { setPerformanceReviewDrUserData } from '../../../action/adminSettings';
+import { useDispatch } from 'react-redux';
 
 export const TeamReviewData = (props: any) => {
 	const { users, handleSettingsDrawerOpen, t } = props;
@@ -27,6 +29,7 @@ export const TeamReviewData = (props: any) => {
 	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
 	const [anchorElRecommend, setAnchorElRecommend] = useState<HTMLElement | null>(null);
 
+	const dispatch = useDispatch();
 	const handleOpenTeam = (event: any) => {
 		setAnchorElTeam(event.currentTarget);
 		setOpenTeamMenu(true);
@@ -42,6 +45,9 @@ export const TeamReviewData = (props: any) => {
 	const handleCloseRecommendPopup = (event: any) => {
 		setAnchorElRecommend(null);
 		setOpenRecommendPopup(false);
+	};
+	const giveReview = (data: any) => {
+		dispatch(setPerformanceReviewDrUserData(data));
 	};
 
 	return (
@@ -143,6 +149,9 @@ export const TeamReviewData = (props: any) => {
 									className='btn-link-type1'
 									disabled={users.selfFinalRatingId <= 0}
 									text={users.managerReviewStatus}
+									handleClick={() => {
+										giveReview(users);
+									}}
 								/>
 							)}
 							{users.finalRatingId > 0 && (

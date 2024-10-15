@@ -222,7 +222,7 @@ export const SelfReview: React.FC<any> = (props) => {
 				currentGoalReviewCycle && currentGoalReviewCycle.performanceGoalReviewCycleId
 					? currentGoalReviewCycle.performanceGoalReviewCycleId
 					: 0;
-			let requestParam: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${userDetails?.employeeId}`;
+			let requestParam: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}`;
 			const response: any = await dispatch(getSelfReviewList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
@@ -481,6 +481,112 @@ export const SelfReview: React.FC<any> = (props) => {
 			) : (
 				<Box className='goals-review-list-area'>
 					{' '}
+					{fromTeamDetails ? (
+						<Box className='user-goal-section-head' id='user-goal-section-head-id'>
+							<Box className='user-goal-section-head-left'>
+								<Box className='back-to-main' id='back-to-main'>
+									<Typography variant='body2' onClick={() => props.backClicked(false)}>
+										<Link id='back-btn'>
+											<BackArrow /> {t('back')}
+										</Link>
+									</Typography>
+								</Box>
+								<Box className='user-info v-center'>
+									<Box className='user-img'>
+										{drUserData?.imagePath ? (
+											<Avatar
+												className='avatar-default'
+												alt={`${drUserData?.firstName} ${drUserData?.lastName}`}
+												src={drUserData?.imagePath}
+											/>
+										) : (
+											<Avatar className='avatar-default'>
+												{getUserName({
+													firstName: drUserData?.firstName,
+													lastName: drUserData?.lastName,
+													fullName: drUserData?.fullname,
+												})}
+											</Avatar>
+										)}
+									</Box>
+									<Box className='user-info-details'>
+										<Typography variant='h4'>
+											{drUserData.firstName} {drUserData.lastName}
+										</Typography>
+									</Box>
+								</Box>
+								{performanceGoalsList?.statusName && (
+									<Chip
+										className={
+											performanceGoalsList?.status === Enums.ZERO
+												? 'default-grey-chip'
+												: performanceGoalsList?.status === Enums.ONE
+												? 'draft-chip'
+												: performanceGoalsList?.status === Enums.TWO
+												? 'lagging-chip'
+												: performanceGoalsList?.status === Enums.THREE
+												? 'default-grey-chip'
+												: performanceGoalsList?.status === Enums.FOUR
+												? 'on-track-chip'
+												: ''
+										}
+										label={performanceGoalsList?.statusName}
+									/>
+								)}
+								{performanceGoalsList?.isAlertMessageVisible && (
+									<Box className='goals-remaining-days'>
+										<AlertInfoIcon />
+										<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
+									</Box>
+								)}
+							</Box>
+							<Box className='user-goal-section-head-right'>
+								<Tooltip title={t('goalSettingDuration')} arrow>
+									<Box className='user-goals-setting-duration'>
+										<CalendarIcon />
+										<Typography variant='h6'>{`${getMonthDateYearTime(
+											performanceGoalsList?.settingDurationStartDate
+										)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+									</Box>
+								</Tooltip>
+
+								{performanceGoalsList?.goalFormName && (
+									<Box className='user-goal-form-name'>
+										<KpiIcon />
+										<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
+									</Box>
+								)}
+							</Box>
+						</Box>
+					) : (
+						<Box className='user-goal-section-head'>
+							<Box className='user-goal-section-head-left'>
+								{performanceGoalsList?.goalListingFormCategories?.length > 0 && (
+									<>
+										<Typography variant='h2'>{t('selfReviewLevel')}</Typography>
+									</>
+								)}
+							</Box>
+							<Box className='user-goal-section-head-right'>
+								{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
+									<Tooltip title={t('goalSettingDuration')} arrow>
+										<Box className='user-goals-setting-duration'>
+											<CalendarIcon />
+											<Typography variant='h6'>{`${getMonthDateYearTime(
+												performanceGoalsList?.settingDurationStartDate
+											)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
+										</Box>
+									</Tooltip>
+								)}
+								{performanceGoalsList?.goalFormName && (
+									<Box className='user-goal-form-name'>
+										<KpiIcon />
+										<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
+									</Box>
+								)}
+							</Box>
+						</Box>
+					)}
 					<Box className='goals-review-stats-area' id='goals-review-stats-area'>
 						<Box className='goals-review-stats-box-area'>
 							<Box className='self-review-box active'>
@@ -590,112 +696,6 @@ export const SelfReview: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<div id='createLinkPopupDetail' ref={ref}>
-						{fromTeamDetails ? (
-							<Box className='user-goal-section-head' id='user-goal-section-head-id'>
-								<Box className='user-goal-section-head-left'>
-									<Box className='back-to-main' id='back-to-main'>
-										<Typography variant='body2' onClick={() => props.backClicked(false)}>
-											<Link id='back-btn'>
-												<BackArrow /> {t('back')}
-											</Link>
-										</Typography>
-									</Box>
-									<Box className='user-info v-center'>
-										<Box className='user-img'>
-											{drUserData?.imagePath ? (
-												<Avatar
-													className='avatar-default'
-													alt={`${drUserData?.firstName} ${drUserData?.lastName}`}
-													src={drUserData?.imagePath}
-												/>
-											) : (
-												<Avatar className='avatar-default'>
-													{getUserName({
-														firstName: drUserData?.firstName,
-														lastName: drUserData?.lastName,
-														fullName: drUserData?.fullname,
-													})}
-												</Avatar>
-											)}
-										</Box>
-										<Box className='user-info-details'>
-											<Typography variant='h4'>
-												{drUserData.firstName} {drUserData.lastName}
-											</Typography>
-										</Box>
-									</Box>
-									{performanceGoalsList?.statusName && (
-										<Chip
-											className={
-												performanceGoalsList?.status === Enums.ZERO
-													? 'default-grey-chip'
-													: performanceGoalsList?.status === Enums.ONE
-													? 'draft-chip'
-													: performanceGoalsList?.status === Enums.TWO
-													? 'lagging-chip'
-													: performanceGoalsList?.status === Enums.THREE
-													? 'default-grey-chip'
-													: performanceGoalsList?.status === Enums.FOUR
-													? 'on-track-chip'
-													: ''
-											}
-											label={performanceGoalsList?.statusName}
-										/>
-									)}
-									{performanceGoalsList?.isAlertMessageVisible && (
-										<Box className='goals-remaining-days'>
-											<AlertInfoIcon />
-											<Typography variant='h6'>{performanceGoalsList?.alterMessage}</Typography>
-										</Box>
-									)}
-								</Box>
-								<Box className='user-goal-section-head-right'>
-									<Tooltip title={t('goalSettingDuration')} arrow>
-										<Box className='user-goals-setting-duration'>
-											<CalendarIcon />
-											<Typography variant='h6'>{`${getMonthDateYearTime(
-												performanceGoalsList?.settingDurationStartDate
-											)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
-										</Box>
-									</Tooltip>
-
-									{performanceGoalsList?.goalFormName && (
-										<Box className='user-goal-form-name'>
-											<KpiIcon />
-											<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
-										</Box>
-									)}
-								</Box>
-							</Box>
-						) : (
-							<Box className='user-goal-section-head'>
-								<Box className='user-goal-section-head-left'>
-									{performanceGoalsList?.goalListingFormCategories?.length > 0 && (
-										<>
-											<Typography variant='h2'>{t('selfReviewLevel')}</Typography>
-										</>
-									)}
-								</Box>
-								<Box className='user-goal-section-head-right'>
-									{performanceGoalsList?.settingDurationStartDate && performanceGoalsList?.settingDurationEndDate && (
-										<Tooltip title={t('goalSettingDuration')} arrow>
-											<Box className='user-goals-setting-duration'>
-												<CalendarIcon />
-												<Typography variant='h6'>{`${getMonthDateYearTime(
-													performanceGoalsList?.settingDurationStartDate
-												)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
-											</Box>
-										</Tooltip>
-									)}
-									{performanceGoalsList?.goalFormName && (
-										<Box className='user-goal-form-name'>
-											<KpiIcon />
-											<Typography variant='h6'>{performanceGoalsList?.goalFormName}</Typography>
-										</Box>
-									)}
-								</Box>
-							</Box>
-						)}
 						<Box className='user-goals-section-content'>
 							{performanceGoalsList?.goalListingFormCategories &&
 							performanceGoalsList?.goalListingFormCategories?.length ? (
@@ -860,60 +860,62 @@ export const SelfReview: React.FC<any> = (props) => {
 																</Box>
 															</Box>
 
-															<Box className='goal-review-rating-area'>
-																<StarRating
-																	t={t}
-																	performanceGoalsList={performanceGoalsList}
-																	questionIndex={goalIndex}
-																	sectionIndex={catIndex}
-																	question={goalList}
-																	getLabelText={getLabelText}
-																	section={item}
-																	isCommentError={goalList?.isCommentError || goalList.isQuestionError}
-																	handleChangeStarQuestionValue={(
-																		event: any,
-																		value: any,
-																		question: any,
-																		questionIndex: number,
-																		section: any,
-																		sectionIndex: number
-																	) =>
-																		handleChangeStarQuestionValue(
-																			event,
-																			value,
-																			question,
-																			questionIndex,
-																			section,
-																			sectionIndex
-																		)
-																	}
-																	handleChangeStarQuestionTextValue={(
-																		event: any,
-																		value: any,
-																		question: any,
-																		questionIndex: number,
-																		section: any,
-																		sectionIndex: number
-																	) =>
-																		handleChangeStarQuestionTextValue(
-																			event,
-																			value,
-																			question,
-																			questionIndex,
-																			section,
-																			sectionIndex
-																		)
-																	}
-																	handleChangeStarQuestionHoverValue={(
-																		event: any,
-																		value: any,
-																		question: any,
-																		questionIndex: number,
-																		section: any,
-																		sectionIndex: number
-																	) => console.log(event, value, question, questionIndex, section, sectionIndex)}
-																/>
-															</Box>
+															{expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1 && (
+																<Box className='goal-review-rating-area'>
+																	<StarRating
+																		t={t}
+																		performanceGoalsList={performanceGoalsList}
+																		questionIndex={goalIndex}
+																		sectionIndex={catIndex}
+																		question={goalList}
+																		getLabelText={getLabelText}
+																		section={item}
+																		isCommentError={goalList?.isCommentError || goalList.isQuestionError}
+																		handleChangeStarQuestionValue={(
+																			event: any,
+																			value: any,
+																			question: any,
+																			questionIndex: number,
+																			section: any,
+																			sectionIndex: number
+																		) =>
+																			handleChangeStarQuestionValue(
+																				event,
+																				value,
+																				question,
+																				questionIndex,
+																				section,
+																				sectionIndex
+																			)
+																		}
+																		handleChangeStarQuestionTextValue={(
+																			event: any,
+																			value: any,
+																			question: any,
+																			questionIndex: number,
+																			section: any,
+																			sectionIndex: number
+																		) =>
+																			handleChangeStarQuestionTextValue(
+																				event,
+																				value,
+																				question,
+																				questionIndex,
+																				section,
+																				sectionIndex
+																			)
+																		}
+																		handleChangeStarQuestionHoverValue={(
+																			event: any,
+																			value: any,
+																			question: any,
+																			questionIndex: number,
+																			section: any,
+																			sectionIndex: number
+																		) => console.log(event, value, question, questionIndex, section, sectionIndex)}
+																	/>
+																</Box>
+															)}
 														</Box>
 													</Collapse>
 												))

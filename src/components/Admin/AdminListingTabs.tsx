@@ -108,13 +108,16 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		setOpen({ show: true, type: tabId });
 		setAnchorEl(event.currentTarget);
 		if (tabSelected === 1) {
-			dispatch(currentRolePermissionsTabs(null));
+			dispatch(currentSettingTabs(null));
+			dispatch(currentOrgTabs(null));
 		}
 		if (tabSelected === 2) {
 			dispatch(currentSettingTabs(null));
+			dispatch(currentRolePermissionsTabs(null));
 		}
 		if (tabSelected === 3) {
 			dispatch(currentOrgTabs(null));
+			dispatch(currentRolePermissionsTabs(null));
 		}
 	};
 	const handleClose = (event: any) => {
