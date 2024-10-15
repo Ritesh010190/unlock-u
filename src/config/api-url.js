@@ -591,6 +591,7 @@ export const PIP_PLAN_REASON = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlanR
 export const FEEDBACK_PLAN_REASON = `${FEEDBACK_BASE_URL}/FeedbackReason`;
 export const PIP_CHECK_NOMINEE_EXISTS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/IsNomineeExists`;
 export const PIP_ALERT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/RedDotAlert`;
+export const PIP_DETAILS_PDF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/pipPdf`;
 
 // Feedback Tab API endpoints
 export const NOMINEE_FEEDBACK_LIST = `${FEEDBACK_BASE_URL}/EmployeeFeedback/Get`;

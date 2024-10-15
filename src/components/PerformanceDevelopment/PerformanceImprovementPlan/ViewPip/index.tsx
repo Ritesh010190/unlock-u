@@ -25,14 +25,20 @@ import {
 	ExtendTimeframeIcon,
 	ResolveIcon,
 } from '../../../../config/svg/CommonSvg';
-import { CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, DownloadIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../../../Goals/Cfr/ReadMore';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { AttachmentList } from './AttachmentList';
 import { LinkedFeedbackList } from './LinkedFeedbackList';
 import { Enums } from '../../../../config/enums';
 import { PipViewTabs } from './PipViewTabs';
-import { checkUnSavePopUpVisible, getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
+import {
+	checkSupportPermission,
+	checkUnSavePopUpVisible,
+	getDateMonthTime,
+	getMonthDateYearTime,
+	getUserName,
+} from '../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	getPIPDetailsForView,
@@ -43,6 +49,8 @@ import {
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
 import AlertDialog from '../../../Common/Dialog';
+import PipDownloadPdf from './PipDownloadPdf';
+import { supportModuleAlignGoals } from '../../../Admin/AdminConstant';
 
 export const ViewPip = (props: any) => {
 	const {
@@ -395,7 +403,6 @@ export const ViewPip = (props: any) => {
 											</ListItemAvatar>
 											<ListItemText primary={t('editLabel')} />
 										</ListItem>
-
 										<ListItem
 											id='delete_pip_details'
 											onClick={(event: any) => {
@@ -408,6 +415,16 @@ export const ViewPip = (props: any) => {
 											</ListItemAvatar>
 											<ListItemText primary={t('delete')} />
 										</ListItem>
+										<>
+											{checkSupportPermission(supportModuleAlignGoals) && (
+												<PipDownloadPdf
+													handleClose={handleClose}
+													setLoader={setLoader}
+													itemDetail={pipDetails}
+													{...props}
+												/>
+											)}
+										</>
 									</>
 								}
 							></PopperMenu>
