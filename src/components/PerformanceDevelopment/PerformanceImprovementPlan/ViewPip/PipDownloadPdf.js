@@ -7,6 +7,7 @@ import { PDFDownloadLink } from '@react-pdf/renderer';
 import { DownloadIcon } from '../../../../config/svg/CommonSvg';
 import { PipDetailPdf } from '../PipDetailPdf';
 import { getPipDetailsPdf } from '../../../../action/performanceImprovementPlan';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export default function PipDownloadPdf(props) {
 	const { itemDetail, setLoader, handleClose } = props;
@@ -67,7 +68,7 @@ export default function PipDownloadPdf(props) {
 		<Fragment>
 			{/* {loader && <LinearLoader />} */}
 			<Fragment>
-				<Tooltip title={t('downloadMOM')} arrow>
+				{/* <Tooltip title={t('downloadMOM')} arrow>
 					<ListItem
 						id='download_pip_details'
 						onClick={(e) => {
@@ -80,7 +81,16 @@ export default function PipDownloadPdf(props) {
 						</ListItemAvatar>
 						<ListItemText primary={t('download')} />
 					</ListItem>
-				</Tooltip>
+				</Tooltip> */}
+				<OKRButton
+					className='btn-link-type1 font-weight-bold'
+					icon={<DownloadIcon />}
+					text={t('download')}
+					handleClick={(e) => {
+						handleClose();
+						downloadPdf(e, itemDetail);
+					}}
+				/>
 
 				{show && pipPdfDetail && (
 					<PDFDownloadLink

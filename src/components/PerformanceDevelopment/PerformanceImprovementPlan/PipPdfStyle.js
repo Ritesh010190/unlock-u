@@ -160,7 +160,7 @@ export const styles = StyleSheet.create({
 		paddingRight: 10,
 	},
 	taskPanel: {
-		marginBottom: 5,
+		marginBottom: 10,
 		backgroundColor: '#f4f8ff',
 		paddingLeft: 10,
 		paddingRight: 10,

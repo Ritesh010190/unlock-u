@@ -370,6 +370,9 @@ export const ViewPip = (props: any) => {
 									// disabled={pipDetails?.createdBy !== userDetails?.employeeId || !isUserHavePIPPermission()}
 									handleClick={handleResolveClick}
 								/>
+								{checkSupportPermission(supportModuleAlignGoals) && (
+									<PipDownloadPdf handleClose={handleClose} setLoader={setLoader} itemDetail={pipDetails} {...props} />
+								)}
 							</>
 						) : (
 							<></>
