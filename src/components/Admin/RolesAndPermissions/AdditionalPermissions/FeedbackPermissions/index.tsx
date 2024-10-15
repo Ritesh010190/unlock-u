@@ -113,9 +113,13 @@ export const FeedbackPermissions: React.FC<any> = (props: any) => {
 					permissionData['additionalPermissionAccessOnMappingError'] = 'Please select access on grade';
 				}
 				if (permissionDataCopy.additionalPermissionCategoriesMapping.length > 0) {
-					permissionDataCopy.additionalPermissionCategoriesMapping = [
-						permissionDataCopy.additionalPermissionCategoriesMapping[0]['feedbackCategoryId'],
-					];
+					let additionalPermissionCategoriesMapping: any[] = [];
+					permissionDataCopy.additionalPermissionCategoriesMapping.forEach(
+						(additionalPermissionCategoriesMappingData: any) => {
+							additionalPermissionCategoriesMapping.push(additionalPermissionCategoriesMappingData.feedbackCategoryId);
+						}
+					);
+					permissionDataCopy.additionalPermissionCategoriesMapping = additionalPermissionCategoriesMapping;
 				} else if (itemIndex === levelOneIndex) {
 					isFormValid = false;
 					permissionData['additionalPermissionCategoriesMappingError'] = 'Please select category';

@@ -38,7 +38,7 @@ export const PermissionSearch = (props: any) => {
 	return (
 		<Box className={`performance-search-box ${formErrors[elementKey] ? 'helperText-bottom' : ''}`}>
 			<MultiSelect
-				key={'reportingTo'}
+				key={fieldId ? fieldId : 'reportingTo'}
 				id='permission-to-dropdown'
 				selectedOptions={props.selectedUser}
 				optionsList={reportingToOptions}

@@ -114,6 +114,7 @@ import {
 	GET_PERFORMANCE_REVIEW_PENDING,
 	GET_PERFORMANCE_REVIEW_SUCCESS,
 	GET_PERFORMANCE_REVIEW_FAILED,
+	SET_PERFORMANCE_REVIEW_DRUSERDATA,
 } from './actionTypes';
 const searchPending = () => ({
 	type: actionTypes.SEARCH_PENDING,
@@ -780,6 +781,10 @@ export const deleteGoalReviewCycle = (data) => {
 };
 export const setGoalReviewCurrentCycle = (payload) => ({
 	type: SET_PERFORMANCE_REVIEW_CYCLE,
+	payload,
+});
+export const setPerformanceReviewDrUserData = (payload) => ({
+	type: SET_PERFORMANCE_REVIEW_DRUSERDATA,
 	payload,
 });
 const getPerformanceGoalReviewCyclePending = () => ({
