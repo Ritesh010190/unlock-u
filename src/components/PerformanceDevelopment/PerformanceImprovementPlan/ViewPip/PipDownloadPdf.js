@@ -67,8 +67,7 @@ export default function PipDownloadPdf(props) {
 	return (
 		<Fragment>
 			{/* {loader && <LinearLoader />} */}
-			<Fragment>
-				{/* <Tooltip title={t('downloadMOM')} arrow>
+			{/* <Tooltip title={t('downloadMOM')} arrow>
 					<ListItem
 						id='download_pip_details'
 						onClick={(e) => {
@@ -82,30 +81,29 @@ export default function PipDownloadPdf(props) {
 						<ListItemText primary={t('download')} />
 					</ListItem>
 				</Tooltip> */}
-				<OKRButton
-					className='btn-link-type1 font-weight-bold'
-					icon={<DownloadIcon />}
-					text={t('download')}
-					handleClick={(e) => {
-						handleClose();
-						downloadPdf(e, itemDetail);
-					}}
-				/>
+			<OKRButton
+				className='btn-link-type1 font-weight-bold'
+				icon={<DownloadIcon />}
+				text={t('download')}
+				handleClick={(e) => {
+					handleClose();
+					downloadPdf(e, itemDetail);
+				}}
+			/>
 
-				{show && pipPdfDetail && (
-					<PDFDownloadLink
-						document={pipPdfDetail && <PipDetailPdf data={pipPdfDetail} {...props} />}
-						fileName={`PIP_${pipPdfDetail?.nomineeDetails?.firstName}_${pipPdfDetail?.nomineeDetails?.lastName}.pdf`}
-						style={{ display: 'none' }}
-					>
-						<Tooltip title={t('downloadMOM')} arrow>
-							<Button className='download-btn' ref={textInput}>
-								<DownloadIcon />
-							</Button>
-						</Tooltip>
-					</PDFDownloadLink>
-				)}
-			</Fragment>
+			{show && pipPdfDetail && (
+				<PDFDownloadLink
+					document={pipPdfDetail && <PipDetailPdf data={pipPdfDetail} {...props} />}
+					fileName={`PIP_${pipPdfDetail?.nomineeDetails?.firstName}_${pipPdfDetail?.nomineeDetails?.lastName}.pdf`}
+					style={{ display: 'none' }}
+				>
+					<Tooltip title={t('download')} arrow>
+						<Button className='download-btn' ref={textInput}>
+							<DownloadIcon />
+						</Button>
+					</Tooltip>
+				</PDFDownloadLink>
+			)}
 		</Fragment>
 	);
 }

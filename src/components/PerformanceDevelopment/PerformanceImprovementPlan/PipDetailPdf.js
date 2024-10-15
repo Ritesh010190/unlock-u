@@ -1,14 +1,13 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
+import { Page, Text, View, Image, Document } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlocku-new-logo.png';
-import OKR_Profile_Pic from '../../../images/pdf-user.png';
+import CLIENT_LOGO from '../../../images/compunnel-logo.png';
 
-import { getMonthDateYearTime, getMonthDateYear, formatNumberWithCommas } from '../../../config/utils';
+import { getMonthDateYearTime, getMonthDateYear, getUserName } from '../../../config/utils';
 
 import { styles } from './PipPdfStyle';
 import Html from 'react-pdf-html';
-import { Enums } from '../../../config/enums';
 
 const getSource = (imagePath, type) =>
 	type === 1
@@ -32,7 +31,7 @@ export function PipDetailPdf(props) {
 						<View fixed style={styles.header_top}>
 							<View style={styles.pageHeaderSection}>
 								<Image style={styles.unlockULogo} source={getSource(OKR_LOGO, 0)} />
-								{/* <Image style={styles.customerLogo} source={data?.companyLogo} /> */}
+								<Image style={styles.customerLogo} source={getSource(CLIENT_LOGO, 0)} />
 							</View>
 							<View style={styles.pipSectionTitle}>
 								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>User & PIP details</Text>
@@ -256,10 +255,28 @@ export function PipDetailPdf(props) {
 									return (
 										<View style={styles.reviewContentBlock}>
 											<View style={styles.reviewContentHead}>
-												<Text style={styles.reviewInitiator}>{data?.initiatorName}</Text>
-												<Text style={[styles.reviewInitiatedDate, styles.fontMedium]} key={index}>
-													{getMonthDateYear(reviewDetail?.reviewDate)}
-												</Text>
+												{Boolean(data?.initiatorImagePath) && data?.initiatorImagePath.trim() !== '' ? (
+													<Image
+														style={[styles.user_image, styles.user_image_initiator]}
+														source={getSource(data?.initiatorImagePath, 1)}
+													/>
+												) : (
+													<View style={[styles.user_initial, styles.user_image_initiator]}>
+														<Text style={styles.user_initial_name}>
+															{getUserName({
+																fullName: data?.initiatorName,
+																firstName: '',
+																lastName: '',
+															})}
+														</Text>
+													</View>
+												)}
+												<View>
+													<Text style={styles.reviewInitiator}>{data?.initiatorName}</Text>
+													<Text style={[styles.reviewInitiatedDate, styles.fontMedium]} key={index}>
+														{getMonthDateYear(reviewDetail?.reviewDate)}
+													</Text>
+												</View>
 											</View>
 											<View style={styles.reviewContentDetails}>
 												{reviewDetail?.performanceImprovementPlanReviewers.length ? (
@@ -281,31 +298,37 @@ export function PipDetailPdf(props) {
 												) : (
 													<></>
 												)}
-												{reviewDetail?.commentsList?.length ? (
+												{reviewDetail?.commentListing?.length ? (
 													<View style={styles.commentsList}>
 														<Text style={styles.commentTitle}>Comments:</Text>
-														{reviewDetail?.comments?.map((commentInfo, index) => {
+														{reviewDetail?.commentListing?.map((commentInfo, index) => {
 															return (
-																<>
-																	<View style={styles.commentsUserInfo}>
-																		<Image style={styles.userImage} source={commentInfo?.imagePath} />
-																		<View style={styles.commentsUserInfoInner}>
-																			<View style={styles.commentsUserInfoDetails}>
-																				<Text style={styles.blackSmallText}>
-																					{commentInfo?.firstName} {commentInfo?.lastName}
-																				</Text>
-																				<Text style={styles.blackSmallText}>
-																					{getMonthDateYear(commentInfo?.createdOn)}
-																				</Text>
-																			</View>
-																			<View style={styles.commentsUserText}>
-																				<Html stylesheet={styles}>
-																					{commentInfo?.comments.replace(/figure/g, 'div')}
-																				</Html>
-																			</View>
+																<View style={styles.commentsUserInfo}>
+																	{Boolean(commentInfo?.imagePath) && commentInfo?.imagePath.trim() !== '' ? (
+																		<Image style={styles.user_image} source={getSource(commentInfo?.imagePath, 1)} />
+																	) : (
+																		<View style={styles.user_initial}>
+																			<Text style={styles.user_initial_name}>
+																				{getUserName({
+																					fullName: commentInfo?.fullName,
+																					firstName: '',
+																					lastName: '',
+																				})}
+																			</Text>
+																		</View>
+																	)}
+																	<View style={styles.commentsUserInfoInner}>
+																		<View style={styles.commentsUserInfoDetails}>
+																			<Text style={styles.blackSmallText}>
+																				{commentInfo?.firstName} {commentInfo?.lastName}
+																			</Text>
+																			<Text style={styles.greyTitle}>{getMonthDateYear(commentInfo?.createdOn)}</Text>
+																		</View>
+																		<View style={styles.commentsUserText}>
+																			<Html stylesheet={styles}>{commentInfo?.comments.replace(/figure/g, 'div')}</Html>
 																		</View>
 																	</View>
-																</>
+																</View>
 															);
 														})}
 													</View>
