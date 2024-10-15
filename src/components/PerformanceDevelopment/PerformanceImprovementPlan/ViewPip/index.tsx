@@ -418,6 +418,16 @@ export const ViewPip = (props: any) => {
 											</ListItemAvatar>
 											<ListItemText primary={t('delete')} />
 										</ListItem>
+										<>
+											{checkSupportPermission(supportModuleAlignGoals) && (
+												<PipDownloadPdf
+													handleClose={handleClose}
+													setLoader={setLoader}
+													itemDetail={pipDetails}
+													{...props}
+												/>
+											)}
+										</>
 									</>
 								}
 							></PopperMenu>
