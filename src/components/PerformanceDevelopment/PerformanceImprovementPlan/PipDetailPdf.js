@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Page, Text, View, Image, Document } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
-import OKR_LOGO from '../../../images/unlocku-new-logo.png';
+import OKR_LOGO from '../../../images/Unlock_U_Logo.png';
 
 import { getMonthDateYearTime, getMonthDateYear, getUserName } from '../../../config/utils';
 
@@ -29,19 +29,35 @@ export function PipDetailPdf(props) {
 					<View style={styles.pageFirst_wrap}>
 						<View fixed style={styles.header_top}>
 							<View style={styles.pageHeaderSection}>
-								<Image style={styles.unlockULogo} source={getSource(OKR_LOGO, 0)} />
 								{Boolean(data?.companyLogo) && data?.companyLogo.trim() !== '' ? (
 									<Image style={[styles.customerLogo]} source={getSource(data?.companyLogo, 1)} />
 								) : (
 									<></>
 								)}
+								<Image style={styles.unlockULogo} source={getSource(OKR_LOGO, 0)} />
+							</View>
+							<View style={styles.pipMainHeader}>
+								<Text style={[styles.pipMainHeaderText, styles.fontMedium]}>Performance Improvement Plan</Text>
+								<View style={styles.pipDuration}>
+									<Text style={[styles.pipDurationHead, styles.fontMedium]}>{'Duration: '}</Text>
+									{data?.timeframeStartDate && data?.timeframeEndDate && data?.isTimeFrameAlert ? (
+										<Text style={[styles.pipDurationDate, styles.timeframeAlertText]}>
+											{getMonthDateYear(data?.timeframeStartDate)} - {getMonthDateYear(data?.timeframeEndDate)}(
+											{'Timeframe Passed'})
+										</Text>
+									) : (
+										<Text style={styles.pipDurationDate}>
+											{getMonthDateYear(data?.timeframeStartDate)} - {getMonthDateYear(data?.timeframeEndDate)}
+										</Text>
+									)}
+								</View>
 							</View>
 							<View style={styles.pipSectionTitle}>
-								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>User & PIP details</Text>
+								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>General details</Text>
 							</View>
 							<View style={styles.employeeRow}>
 								<View style={styles.employeeCol}>
-									<Text style={styles.employeeColTitle}>{'Name'}</Text>
+									<Text style={styles.employeeColTitle}>{'Employee Name'}</Text>
 									<Text style={[styles.employeeColText, styles.fontMedium]}>
 										{`${data?.nomineeDetails?.firstName} ${data?.nomineeDetails?.lastName}`}
 									</Text>
@@ -55,32 +71,32 @@ export function PipDetailPdf(props) {
 							</View>
 							<View style={styles.employeeRow}>
 								<View style={styles.employeeCol}>
-									<Text style={styles.employeeColTitle}>{'PIP Title'}</Text>
+									<Text style={styles.employeeColTitle}>{'Title'}</Text>
 									<Text style={[styles.employeeColText, styles.fontMedium]}>{data?.title ? data?.title : '--'}</Text>
 								</View>
-								<View style={styles.employeeCol}>
-									<Text style={styles.employeeColTitle}>{'PIP Created On'}</Text>
-									<Text style={[styles.employeeColText, styles.fontMedium]}>
-										{data?.createdOn ? getMonthDateYearTime(data?.createdOn) : '--'}
-									</Text>
-								</View>
-							</View>
-							<View style={styles.employeeRow}>
 								<View style={styles.employeeCol}>
 									<Text style={styles.employeeColTitle}>{'PIP Status'}</Text>
 									<Text style={[styles.employeeColText, styles.fontMedium]}>
 										{data?.performanceImprovementPlanStatus ? data?.performanceImprovementPlanStatus : '--'}
 									</Text>
 								</View>
+							</View>
+							<View style={styles.employeeRow}>
 								<View style={styles.employeeCol}>
-									<Text style={styles.employeeColTitle}>{'PIP Created By'}</Text>
+									<Text style={styles.employeeColTitle}>{'Created On'}</Text>
+									<Text style={[styles.employeeColText, styles.fontMedium]}>
+										{data?.createdOn ? getMonthDateYearTime(data?.createdOn) : '--'}
+									</Text>
+								</View>
+								<View style={styles.employeeCol}>
+									<Text style={styles.employeeColTitle}>{'Created By'}</Text>
 									<Text style={[styles.employeeColText, styles.fontMedium]}>
 										{data?.initiatorName ? data?.initiatorName : '--'}
 									</Text>
 								</View>
 							</View>
 							<View style={styles.employeeRow}>
-								<View style={styles.employeeCol}>
+								{/* <View style={styles.employeeCol}>
 									<Text style={styles.employeeColTitle}>{'PIP Duration'}</Text>
 									{data?.timeframeStartDate && data?.timeframeEndDate && data?.isTimeFrameAlert ? (
 										<Text style={[styles.employeeColText, styles.timeframeAlertText, styles.fontMedium]}>
@@ -92,9 +108,9 @@ export function PipDetailPdf(props) {
 											{getMonthDateYear(data?.timeframeStartDate)} - {getMonthDateYear(data?.timeframeEndDate)}
 										</Text>
 									)}
-								</View>
-								<View style={styles.employeeCol}>
-									<Text style={styles.employeeColTitle}>{'PIP Reviewers'}</Text>
+								</View> */}
+								<View style={styles.employeeColFull}>
+									<Text style={styles.employeeColTitle}>{'Reviewers'}</Text>
 									{data?.distinctPerformanceImprovementPlanReviewers?.map((reviewDates, index) => {
 										return (
 											<Text style={[styles.employeeColText, styles.fontMedium]} key={index}>
@@ -106,8 +122,8 @@ export function PipDetailPdf(props) {
 								</View>
 							</View>
 							<View style={styles.employeeRow}>
-								<View style={styles.employeeCol}>
-									<Text style={styles.employeeColTitle}>{'Feedbacks Linked To This PIP'}</Text>
+								<View style={styles.employeeColFull}>
+									<Text style={styles.employeeColTitle}>{'Feedbacks Linked'}</Text>
 									{data?.linkedFeedbacks?.length ? (
 										data?.linkedFeedbacks?.map((feedback, index) => {
 											return (
@@ -120,7 +136,9 @@ export function PipDetailPdf(props) {
 										<Text style={[styles.employeeColText, styles.fontMedium]}>Not linked</Text>
 									)}
 								</View>
-								<View style={styles.employeeCol}>
+							</View>
+							<View style={styles.employeeRow}>
+								<View style={styles.employeeColFull}>
 									<Text style={styles.employeeColTitle}>{'Documents Uploaded'}</Text>
 									{data?.documents?.length ? (
 										data?.documents?.map((file, index) => {
@@ -146,7 +164,7 @@ export function PipDetailPdf(props) {
 							</View>
 							<View style={styles.pipBlock}>
 								<View style={styles.pipBlockHead}>
-									<Text style={styles.pipBlockHeadTitle}>Areas of concern</Text>
+									<Text style={styles.pipBlockHeadTitle}>Areas Of Concern</Text>
 								</View>
 								{data?.areasOfConcern ? (
 									<View style={styles.editorBox}>
@@ -162,7 +180,7 @@ export function PipDetailPdf(props) {
 							</View>
 							<View style={styles.pipBlock}>
 								<View style={styles.pipBlockHead}>
-									<Text style={styles.pipBlockHeadTitle}>Role expectations</Text>
+									<Text style={styles.pipBlockHeadTitle}>Role Expectations</Text>
 								</View>
 								{data?.roleExpectations ? (
 									<View style={styles.editorBox}>
@@ -178,7 +196,7 @@ export function PipDetailPdf(props) {
 							</View>
 							<View style={styles.pipBlock}>
 								<View style={styles.pipBlockHead}>
-									<Text style={styles.pipBlockHeadTitle}>Improvement goals</Text>
+									<Text style={styles.pipBlockHeadTitle}>Improvement Goals</Text>
 								</View>
 								{data?.improvementGoals ? (
 									<View style={styles.editorBox}>
@@ -371,7 +389,7 @@ export function PipDetailPdf(props) {
 											</View>
 											<View style={styles.resolveBlockDetails}>
 												<Text style={styles.resolveTitle}>Resolution Comment:</Text>
-												<Text style={styles.blackSmallText}>{data?.resolveDetails?.statusComment}</Text>
+												<Html stylesheet={styles}>{data?.resolveDetails?.statusComment.replace(/figure/g, 'div')}</Html>
 											</View>
 										</View>
 									</View>
