@@ -83,7 +83,7 @@ export function PipDetailPdf(props) {
 								</View>
 							</View>
 							<View style={styles.pipSectionTitle}>
-								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>General details</Text>
+								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>General Details</Text>
 							</View>
 							<View style={styles.employeeRow}>
 								<View style={styles.employeeCol}>
@@ -139,7 +139,7 @@ export function PipDetailPdf(props) {
 										</Text>
 									)}
 								</View> */}
-								<View style={styles.employeeColFull}>
+								<View style={styles.employeeCol}>
 									<Text style={styles.employeeColTitle}>{'Reviewers'}</Text>
 									{data?.distinctPerformanceImprovementPlanReviewers?.map((reviewDates, index) => {
 										return (
@@ -150,9 +150,7 @@ export function PipDetailPdf(props) {
 										);
 									})}
 								</View>
-							</View>
-							<View style={styles.employeeRow}>
-								<View style={styles.employeeColFull}>
+								<View style={styles.employeeCol}>
 									<Text style={styles.employeeColTitle}>{'Feedbacks Linked'}</Text>
 									{data?.linkedFeedbacks?.length ? (
 										data?.linkedFeedbacks?.map((feedback, index) => {
@@ -328,7 +326,7 @@ export function PipDetailPdf(props) {
 											<View style={styles.reviewContentDetails}>
 												{reviewDetail?.performanceImprovementPlanReviewers.length ? (
 													<View style={styles.reviewerList}>
-														<Text style={styles.reviewerTitle}>Reviewers:</Text>
+														<Text style={styles.reviewerTitle}>Reviewers</Text>
 														<View style={styles.reviewersDetailsSetion} breakInside='avoid'>
 															{reviewDetail?.performanceImprovementPlanReviewers?.map((reviewer, index) => {
 																return (
@@ -344,7 +342,7 @@ export function PipDetailPdf(props) {
 												)}
 												{reviewDetail?.commentListing?.length ? (
 													<View style={styles.commentsList}>
-														<Text style={styles.commentTitle}>Comments:</Text>
+														<Text style={styles.commentTitle}>Comments</Text>
 														{reviewDetail?.commentListing?.map((commentInfo, index) => {
 															return (
 																<View style={styles.commentsUserInfo}>

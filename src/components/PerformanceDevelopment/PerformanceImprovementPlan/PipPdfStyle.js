@@ -339,7 +339,6 @@ export const styles = StyleSheet.create({
 		color: '#292929',
 	},
 	resolvedBlock: {
-		paddingTop: 10,
 		paddingBottom: 10,
 	},
 	resolvedPanel: {
@@ -542,6 +541,7 @@ export const styles = StyleSheet.create({
 		fontFamily: 'Roboto',
 		fontWeight: 'bold',
 		color: '#292929',
+		wordBreak: 'break-word',
 	},
 
 	tableRow: {
