@@ -90,6 +90,10 @@ export const styles = StyleSheet.create({
 		width: '50%',
 		paddingRight: 10,
 	},
+	employeeColThird: {
+		width: '33.333%',
+		paddingRight: 10,
+	},
 	employeeColFull: {
 		width: '100%',
 	},
@@ -105,6 +109,7 @@ export const styles = StyleSheet.create({
 		color: '#ff0000',
 	},
 	page: {
+		width: '100%',
 		backgroundColor: '#ffffff',
 		paddingTop: 35,
 		paddingBottom: 35,
@@ -188,6 +193,7 @@ export const styles = StyleSheet.create({
 	editorBox: {
 		paddingTop: 10,
 		paddingBottom: 10,
+		width: '100%',
 	},
 	taskPanel: {
 		marginBottom: 10,
@@ -260,17 +266,6 @@ export const styles = StyleSheet.create({
 	},
 	reviewersDetailsSetion: {
 		paddingRight: 10,
-		display: 'flex',
-		justifyContent: 'flex-start',
-		flexDirection: 'row',
-		alignItems: 'center',
-		flexWrap: 'wrap',
-	},
-	reviewersDetails: {
-		display: 'flex',
-		justifyContent: 'flex-start',
-		alignItems: 'center',
-		flexDirection: 'row',
 	},
 	reviewerName: {
 		fontSize: 9,
@@ -297,10 +292,6 @@ export const styles = StyleSheet.create({
 	},
 	commentsUserInfo: {
 		marginBottom: 10,
-		display: 'flex',
-		justifyContent: 'flex-start',
-		alignItems: 'flex-start',
-		flexDirection: 'row',
 	},
 	user_image: {
 		width: 20,
@@ -335,7 +326,6 @@ export const styles = StyleSheet.create({
 		paddingTop: 10,
 		paddingBottom: 10,
 		borderRadius: 6,
-		flex: 1,
 	},
 	greyTitle: {
 		marginRight: 2,
@@ -445,12 +435,12 @@ export const styles = StyleSheet.create({
 	},
 	//Editor CSS Start
 	h1: {
-		fontSize: 11,
+		fontSize: 10,
 		margin: 0,
 		color: '#292929',
 	},
 	h2: {
-		fontSize: 11,
+		fontSize: 10,
 		margin: 0,
 		color: '#292929',
 	},
@@ -460,7 +450,7 @@ export const styles = StyleSheet.create({
 		color: '#292929',
 	},
 	h4: {
-		fontSize: 10,
+		fontSize: 9,
 		margin: 0,
 		color: '#292929',
 	},
@@ -528,47 +518,40 @@ export const styles = StyleSheet.create({
 	},
 	table: {
 		borderCollapse: 'collapse',
-		width: '100%',
-	},
-
-	td: {
-		padding: '8px',
-		borderCollapse: 'collapse',
-		fontSize: 9,
-		fontWeight: 400,
-		color: '#292929',
-	},
-	th: {
-		padding: '8px',
-		borderCollapse: 'collapse',
-		fontSize: 9,
-		color: '#292929',
-	},
-	table: {
+		//width: 'auto',
 		marginBottom: 15,
 		display: 'table',
-		width: 'auto',
 		borderStyle: 'solid',
 		borderWidth: 1,
-		borderRightWidth: 0,
-		borderBottomWidth: 0,
 		borderColor: '#cee3ff',
 		backgroundColor: '#ffffff',
 	},
+	tableCell: {
+		flex: 'none', // Prevent cells from shrinking equally
+		width: 'auto',
+		minWidth: '50px', // Apply minimum constraints
+	},
+	tr: {
+		flexDirection: 'row',
+	},
+	td: {
+		padding: '8px',
+		fontSize: 9,
+		fontWeight: 400,
+		color: '#292929',
+		wordBreak: 'break-word',
+	},
+	th: {
+		padding: '8px',
+		fontSize: 9,
+		fontFamily: 'Roboto',
+		fontWeight: 'bold',
+		color: '#292929',
+	},
+
 	tableRow: {
 		margin: 'auto',
 		flexDirection: 'row',
-	},
-	tableColfull: {
-		width: '70%',
-	},
-	tableCol: {
-		width: '15%', // Adjusted width for 3 equal columns
-		borderStyle: 'solid',
-		borderWidth: 1,
-		borderLeftWidth: 0,
-		borderTopWidth: 0,
-		borderColor: '#cee3ff',
 	},
 	tableCell: {
 		marginTop: 5,
@@ -576,10 +559,6 @@ export const styles = StyleSheet.create({
 		paddingLeft: 5,
 		paddingRight: 5,
 		textAlign: 'left',
-	},
-	tableCellCurrencyText: {
-		fontFamily: 'Roboto',
-		fontSize: 9,
 	},
 	tableHeader: {
 		fontSize: 9,
@@ -589,41 +568,6 @@ export const styles = StyleSheet.create({
 		paddingRight: 5,
 		textAlign: 'left',
 		color: '#416390',
-	},
-	tableColFullBlank: {
-		width: '100%',
-		padding: 10,
-		borderStyle: 'solid',
-		borderWidth: 1,
-		borderLeftWidth: 0,
-		borderTopWidth: 0,
-		borderColor: '#cee3ff',
-	},
-	tableKrDetails: {
-		paddingLeft: 5,
-		paddingRight: 5,
-		paddingTop: 3,
-		paddingBottom: 5,
-		display: 'flex',
-		justifyContent: 'flex-start',
-		flexDirection: 'row',
-		alignItems: 'center',
-	},
-	tableInnerCell: {
-		marginRight: 5,
-		fontSize: 9,
-	},
-	tableInnerCellBold: {
-		color: '#416390',
-	},
-	tableInnerCellSeparator: {
-		marginLeft: 5,
-		marginRight: 5,
-		fontSize: 9,
-		width: 3,
-		height: 3,
-		borderRadius: 3,
-		backgroundColor: '#e5f0ff',
 	},
 	//Editor css end
 	quarterTitle: {
