@@ -526,11 +526,6 @@ export const styles = StyleSheet.create({
 		borderColor: '#cee3ff',
 		backgroundColor: '#ffffff',
 	},
-	tableCell: {
-		flex: 'none', // Prevent cells from shrinking equally
-		width: 'auto',
-		minWidth: '50px', // Apply minimum constraints
-	},
 	tr: {
 		flexDirection: 'row',
 	},
