@@ -328,7 +328,7 @@ export function PipDetailPdf(props) {
 											<View style={styles.reviewContentDetails}>
 												{reviewDetail?.performanceImprovementPlanReviewers.length ? (
 													<View style={styles.reviewerList}>
-														<Text style={styles.reviewerTitle}>Reviewers:</Text>
+														<Text style={styles.reviewerTitle}>Reviewers</Text>
 														<View style={styles.reviewersDetailsSetion} breakInside='avoid'>
 															{reviewDetail?.performanceImprovementPlanReviewers?.map((reviewer, index) => {
 																return (
@@ -344,7 +344,7 @@ export function PipDetailPdf(props) {
 												)}
 												{reviewDetail?.commentListing?.length ? (
 													<View style={styles.commentsList}>
-														<Text style={styles.commentTitle}>Comments:</Text>
+														<Text style={styles.commentTitle}>Comments</Text>
 														{reviewDetail?.commentListing?.map((commentInfo, index) => {
 															return (
 																<View style={styles.commentsUserInfo}>
