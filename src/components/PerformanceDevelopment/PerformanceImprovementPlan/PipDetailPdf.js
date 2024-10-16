@@ -8,6 +8,36 @@ import { getMonthDateYearTime, getMonthDateYear, getUserName } from '../../../co
 import { styles } from './PipPdfStyle';
 import Html from 'react-pdf-html';
 
+function parseCKEditorTableHtml(html) {
+	const parser = new DOMParser();
+	const doc = parser.parseFromString(html, 'text/html');
+
+	// Replace figure with div
+	const divs = doc.querySelectorAll('figure');
+	divs.forEach((figure) => {
+		const div = document.createElement('div');
+		div.innerHTML = figure.innerHTML; // Transfer content from figure to div
+		figure.replaceWith(div); // Replace figure with div
+	});
+
+	// Optional: Extract column widths (if they exist)
+	const tables = doc.querySelectorAll('table');
+	tables.forEach((table) => {
+		const rows = table.querySelectorAll('tr');
+		if (rows.length > 0) {
+			const headerCells = rows[0].querySelectorAll('th');
+			headerCells.forEach((cell) => {
+				// Get width and assign it to the cell
+				const width = cell.style.width || 'auto';
+				cell.style.width = width;
+			});
+		}
+	});
+
+	// Return modified HTML as string
+	return doc.body.innerHTML;
+}
+
 const getSource = (imagePath, type) =>
 	type === 1
 		? {
@@ -115,7 +145,7 @@ export function PipDetailPdf(props) {
 										return (
 											<Text style={[styles.employeeColText, styles.fontMedium]} key={index}>
 												{reviewDates?.firstName} {reviewDates?.lastName}
-												{index < data?.distinctPerformanceImprovementPlanReviewers?.length - 1 ? ', ' : ''}
+												{/* {index < data?.distinctPerformanceImprovementPlanReviewers?.length - 1 ? ', ' : ''} */}
 											</Text>
 										);
 									})}
@@ -168,7 +198,7 @@ export function PipDetailPdf(props) {
 								</View>
 								{data?.areasOfConcern ? (
 									<View style={styles.editorBox}>
-										<Html stylesheet={[styles]}>{data?.areasOfConcern.replace(/figure/g, 'div')}</Html>
+										<Html stylesheet={[styles]}>{parseCKEditorTableHtml(data?.areasOfConcern || '')}</Html>
 									</View>
 								) : (
 									<View style={styles.editorBox}>
@@ -184,7 +214,7 @@ export function PipDetailPdf(props) {
 								</View>
 								{data?.roleExpectations ? (
 									<View style={styles.editorBox}>
-										<Html stylesheet={[styles]}>{data?.roleExpectations.replace(/figure/g, 'div')}</Html>
+										<Html stylesheet={[styles]}>{parseCKEditorTableHtml(data?.roleExpectations || '')}</Html>
 									</View>
 								) : (
 									<View style={styles.editorBox}>
@@ -200,7 +230,7 @@ export function PipDetailPdf(props) {
 								</View>
 								{data?.improvementGoals ? (
 									<View style={styles.editorBox}>
-										<Html stylesheet={[styles]}>{data?.improvementGoals.replace(/figure/g, 'div')}</Html>
+										<Html stylesheet={[styles]}>{parseCKEditorTableHtml(data?.improvementGoals)}</Html>
 									</View>
 								) : (
 									<View style={styles.editorBox}>
@@ -302,12 +332,9 @@ export function PipDetailPdf(props) {
 														<View style={styles.reviewersDetailsSetion} breakInside='avoid'>
 															{reviewDetail?.performanceImprovementPlanReviewers?.map((reviewer, index) => {
 																return (
-																	<View style={styles.reviewersDetails} breakInside='avoid'>
-																		<Text style={[styles.reviewerName, styles.fontNormal]}>
-																			{reviewer?.firstName} {reviewer?.lastName}
-																		</Text>
-																		<Text style={styles.reviewerTextSeparator}></Text>
-																	</View>
+																	<Text style={[styles.reviewerName, styles.fontNormal]}>
+																		{reviewer?.firstName} {reviewer?.lastName}
+																	</Text>
 																);
 															})}
 														</View>
@@ -321,7 +348,7 @@ export function PipDetailPdf(props) {
 														{reviewDetail?.commentListing?.map((commentInfo, index) => {
 															return (
 																<View style={styles.commentsUserInfo}>
-																	{Boolean(commentInfo?.imagePath) && commentInfo?.imagePath.trim() !== '' ? (
+																	{/* {Boolean(commentInfo?.imagePath) && commentInfo?.imagePath.trim() !== '' ? (
 																		<Image style={styles.user_image} source={getSource(commentInfo?.imagePath, 1)} />
 																	) : (
 																		<View style={styles.user_initial}>
@@ -333,7 +360,7 @@ export function PipDetailPdf(props) {
 																				})}
 																			</Text>
 																		</View>
-																	)}
+																	)} */}
 																	<View style={styles.commentsUserInfoInner}>
 																		<View style={styles.commentsUserInfoDetails}>
 																			<Text style={styles.blackSmallText}>
@@ -342,7 +369,7 @@ export function PipDetailPdf(props) {
 																			<Text style={styles.greyTitle}>{getMonthDateYear(commentInfo?.createdOn)}</Text>
 																		</View>
 																		<View style={styles.commentsUserText}>
-																			<Html stylesheet={styles}>{commentInfo?.comments.replace(/figure/g, 'div')}</Html>
+																			<Html stylesheet={styles}>{parseCKEditorTableHtml(commentInfo?.comments)}</Html>
 																		</View>
 																	</View>
 																</View>
@@ -371,25 +398,31 @@ export function PipDetailPdf(props) {
 								{data?.resolveDetails?.firstName ? (
 									<View style={styles.resolvedBlock}>
 										<View style={styles.resolvedPanel}>
-											<View style={styles.resolveBlockDetails}>
-												<Text style={styles.resolveTitle}>Resolve Status:</Text>
-												<Text style={styles.blackSmallText}>{data?.performanceImprovementPlanStatus}</Text>
+											<View style={styles.employeeRow}>
+												<View style={styles.employeeColThird}>
+													<Text style={styles.employeeColTitle}>{'Resolve Status'}</Text>
+													<Text style={[styles.employeeColText, styles.fontMedium]}>
+														{data?.performanceImprovementPlanStatus}
+													</Text>
+												</View>
+												<View style={styles.employeeColThird}>
+													<Text style={styles.employeeColTitle}>{'Resolve By'}</Text>
+													<Text style={[styles.employeeColText, styles.fontMedium]}>
+														{data?.resolveDetails?.firstName} {data?.resolveDetails?.lastName}
+													</Text>
+												</View>
+												<View style={styles.employeeColThird}>
+													<Text style={styles.employeeColTitle}>{'Resolve On'}</Text>
+													<Text style={[styles.employeeColText, styles.fontMedium]}>
+														{data?.resolvedOn ? getMonthDateYear(data?.resolvedOn) : ''}
+													</Text>
+												</View>
 											</View>
-											<View style={styles.resolveBlockDetails}>
-												<Text style={styles.resolveTitle}>Resolve By:</Text>
-												<Text style={styles.blackSmallText}>
-													{data?.resolveDetails?.firstName} {data?.resolveDetails?.lastName}
-												</Text>
-											</View>
-											<View style={styles.resolveBlockDetails}>
-												<Text style={styles.resolveTitle}>Resolve On:</Text>
-												<Text style={styles.blackSmallText}>
-													{data?.resolvedOn ? getMonthDateYear(data?.resolvedOn) : ''}
-												</Text>
-											</View>
-											<View style={styles.resolveBlockDetails}>
-												<Text style={styles.resolveTitle}>Resolution Comment:</Text>
-												<Html stylesheet={styles}>{data?.resolveDetails?.statusComment.replace(/figure/g, 'div')}</Html>
+											<View style={styles.employeeRow}>
+												<View style={styles.employeeColFull}>
+													<Text style={styles.employeeColTitle}>{'Resolution Comment'}</Text>
+													<Html stylesheet={styles}>{parseCKEditorTableHtml(data?.resolveDetails?.statusComment)}</Html>
+												</View>
 											</View>
 										</View>
 									</View>
