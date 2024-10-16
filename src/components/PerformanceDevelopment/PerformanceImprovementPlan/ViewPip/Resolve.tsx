@@ -130,7 +130,7 @@ export const Resolve = (props: any) => {
 			setLoader(false);
 		}
 	};
-
+	//LINE 137, 227
 	return (
 		<>
 			<Box className='full-rectangular-card pip-view-resolve'>
@@ -223,8 +223,7 @@ export const Resolve = (props: any) => {
 							/>
 						</Box>
 					</Box>
-				) : pipDetails?.performanceImprovementPlanStatusId === Enums.FOUR ||
-				  pipDetails?.performanceImprovementPlanStatusId === Enums.FIVE ? (
+				) : pipDetails?.performanceImprovementPlanStatusId > Enums.THREE ? (
 					<>
 						{pipDetails?.resolveDetails ? (
 							<Box className='resolve-read-mode'>
