@@ -35,7 +35,6 @@ export function PipDetailPdf(props) {
 								) : (
 									<></>
 								)}
-								<Image style={styles.customerLogo} source={getSource(data?.companyLogo, 1)} />
 							</View>
 							<View style={styles.pipSectionTitle}>
 								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>User & PIP details</Text>
