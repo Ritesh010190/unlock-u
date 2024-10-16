@@ -83,7 +83,7 @@ export function PipDetailPdf(props) {
 								</View>
 							</View>
 							<View style={styles.pipSectionTitle}>
-								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>General details</Text>
+								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>General Details</Text>
 							</View>
 							<View style={styles.employeeRow}>
 								<View style={styles.employeeCol}>
