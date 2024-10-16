@@ -139,7 +139,7 @@ export function PipDetailPdf(props) {
 										</Text>
 									)}
 								</View> */}
-								<View style={styles.employeeColFull}>
+								<View style={styles.employeeCol}>
 									<Text style={styles.employeeColTitle}>{'Reviewers'}</Text>
 									{data?.distinctPerformanceImprovementPlanReviewers?.map((reviewDates, index) => {
 										return (
@@ -150,9 +150,7 @@ export function PipDetailPdf(props) {
 										);
 									})}
 								</View>
-							</View>
-							<View style={styles.employeeRow}>
-								<View style={styles.employeeColFull}>
+								<View style={styles.employeeCol}>
 									<Text style={styles.employeeColTitle}>{'Feedbacks Linked'}</Text>
 									{data?.linkedFeedbacks?.length ? (
 										data?.linkedFeedbacks?.map((feedback, index) => {
