@@ -40,15 +40,34 @@ export const styles = StyleSheet.create({
 		backgroundColor: '#f4f8ff',
 	},
 	pageHeaderSection: {
+		marginBottom: 20,
 		display: 'flex',
 		justifyContent: 'space-between',
 		flexDirection: 'row',
 		alignItems: 'center',
 	},
 	unlockULogo: {
-		width: 118,
-		height: 30,
-		marginBottom: 10,
+		width: 25,
+		height: 29,
+	},
+	pipMainHeader: {
+		paddingBottom: 20,
+	},
+	pipMainHeaderText: {
+		paddingBottom: 5,
+		fontSize: 12,
+		color: '#416390',
+	},
+	pipDuration: {
+		display: 'flex',
+		flexDirection: 'row',
+	},
+	pipDurationHead: {
+		fontSize: 9,
+		color: '#416390',
+	},
+	pipDurationDate: {
+		fontSize: 9,
 	},
 	fontRegular: {
 		fontFamily: 'Roboto',
@@ -70,6 +89,9 @@ export const styles = StyleSheet.create({
 	employeeCol: {
 		width: '50%',
 		paddingRight: 10,
+	},
+	employeeColFull: {
+		width: '100%',
 	},
 	employeeColTitle: {
 		paddingBottom: 3,
@@ -109,8 +131,8 @@ export const styles = StyleSheet.create({
 		color: '#d5dae1',
 	},
 	customerLogo: {
-		width: 85,
-		height: 54,
+		width: 65,
+		height: 41,
 	},
 	footer: {
 		position: 'absolute',
@@ -166,8 +188,6 @@ export const styles = StyleSheet.create({
 	editorBox: {
 		paddingTop: 10,
 		paddingBottom: 10,
-		paddingLeft: 10,
-		paddingRight: 10,
 	},
 	taskPanel: {
 		marginBottom: 10,
@@ -321,7 +341,7 @@ export const styles = StyleSheet.create({
 		marginRight: 2,
 		fontSize: 9,
 		lineHeight: 1.5,
-		color: '#949494',
+		color: '#909090',
 	},
 	blackSmallText: {
 		fontSize: 9,
