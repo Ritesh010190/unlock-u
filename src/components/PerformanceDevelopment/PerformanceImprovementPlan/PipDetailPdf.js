@@ -2,7 +2,6 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { Page, Text, View, Image, Document } from '@react-pdf/renderer';
 import { useTranslation } from 'react-i18next';
 import OKR_LOGO from '../../../images/unlocku-new-logo.png';
-import CLIENT_LOGO from '../../../images/compunnel-logo.png';
 
 import { getMonthDateYearTime, getMonthDateYear, getUserName } from '../../../config/utils';
 
@@ -31,7 +30,12 @@ export function PipDetailPdf(props) {
 						<View fixed style={styles.header_top}>
 							<View style={styles.pageHeaderSection}>
 								<Image style={styles.unlockULogo} source={getSource(OKR_LOGO, 0)} />
-								<Image style={styles.customerLogo} source={getSource(CLIENT_LOGO, 0)} />
+								{Boolean(data?.companyLogo) && data?.companyLogo.trim() !== '' ? (
+									<Image style={[styles.customerLogo]} source={getSource(data?.companyLogo, 1)} />
+								) : (
+									<></>
+								)}
+								<Image style={styles.customerLogo} source={getSource(data?.companyLogo, 1)} />
 							</View>
 							<View style={styles.pipSectionTitle}>
 								<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>User & PIP details</Text>
@@ -218,14 +222,10 @@ export function PipDetailPdf(props) {
 														) : (
 															<></>
 														)}
-														{task?.isCheckedInLinked ? (
-															<View style={styles.taskDetail}>
-																<Text style={styles.greyTitle}>Added to check-in: </Text>
-																<Text style={styles.blackSmallText}>{task?.isCheckedInLinked}</Text>
-															</View>
-														) : (
-															<></>
-														)}
+														<View style={styles.taskDetail}>
+															<Text style={styles.greyTitle}>Added to check-in: </Text>
+															<Text style={styles.blackSmallText}>{task?.isCheckedInLinked ? 'Yes' : 'No'}</Text>
+														</View>
 													</View>
 													{task?.taskLink ? (
 														<View style={styles.taskLinkDetail}>
