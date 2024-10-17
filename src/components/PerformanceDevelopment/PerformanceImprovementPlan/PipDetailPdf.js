@@ -11,30 +11,21 @@ import Html from 'react-pdf-html';
 function parseCKEditorTableHtml(html) {
 	const parser = new DOMParser();
 	const doc = parser.parseFromString(html, 'text/html');
-<<<<<<< HEAD
-=======
 
->>>>>>> 621ee0a2c8231ed9e36cd57e245f06829392c510
 	// Replace <figure> with <div> and transfer content
 	Array.from(doc.querySelectorAll('figure')).forEach((figure) => {
 		const div = document.createElement('div');
 		div.innerHTML = figure.innerHTML;
 		figure.replaceWith(div);
 	});
-<<<<<<< HEAD
-=======
 
->>>>>>> 621ee0a2c8231ed9e36cd57e245f06829392c510
 	// Remove styles from <table>, <tr>, and <td> elements
 	['table', 'tr', 'td'].forEach((tag) => {
 		Array.from(doc.querySelectorAll(tag)).forEach((el) => {
 			el.removeAttribute('style'); // Remove inline styles
 		});
 	});
-<<<<<<< HEAD
-=======
 
->>>>>>> 621ee0a2c8231ed9e36cd57e245f06829392c510
 	// Remove unwanted tags (<p>, <span>, <strong>, <div>) inside <td>, <th>, and <table>
 	const unwantedTags = ['p', 'span', 'strong', 'div'];
 	['td', 'th', 'table'].forEach((parentTag) => {
@@ -46,10 +37,7 @@ function parseCKEditorTableHtml(html) {
 			});
 		});
 	});
-<<<<<<< HEAD
-=======
 
->>>>>>> 621ee0a2c8231ed9e36cd57e245f06829392c510
 	// Extract and preserve column widths in <th> elements
 	Array.from(doc.querySelectorAll('table')).forEach((table) => {
 		const headerCells = Array.from(table.querySelectorAll('tr th'));
@@ -59,10 +47,7 @@ function parseCKEditorTableHtml(html) {
 			}
 		});
 	});
-<<<<<<< HEAD
-=======
 
->>>>>>> 621ee0a2c8231ed9e36cd57e245f06829392c510
 	// Return modified HTML content
 	return doc.body.innerHTML;
 }
