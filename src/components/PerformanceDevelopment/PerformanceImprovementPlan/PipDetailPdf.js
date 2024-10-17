@@ -12,29 +12,43 @@ function parseCKEditorTableHtml(html) {
 	const parser = new DOMParser();
 	const doc = parser.parseFromString(html, 'text/html');
 
-	// Replace figure with div
-	const divs = doc.querySelectorAll('figure');
-	divs.forEach((figure) => {
+	// Replace <figure> with <div> and transfer content
+	Array.from(doc.querySelectorAll('figure')).forEach((figure) => {
 		const div = document.createElement('div');
-		div.innerHTML = figure.innerHTML; // Transfer content from figure to div
-		figure.replaceWith(div); // Replace figure with div
+		div.innerHTML = figure.innerHTML;
+		figure.replaceWith(div);
 	});
 
-	// Optional: Extract column widths (if they exist)
-	const tables = doc.querySelectorAll('table');
-	tables.forEach((table) => {
-		const rows = table.querySelectorAll('tr');
-		if (rows.length > 0) {
-			const headerCells = rows[0].querySelectorAll('th');
-			headerCells.forEach((cell) => {
-				// Get width and assign it to the cell
-				const width = cell.style.width || 'auto';
-				cell.style.width = width;
+	// Remove styles from <table>, <tr>, and <td> elements
+	['table', 'tr', 'td'].forEach((tag) => {
+		Array.from(doc.querySelectorAll(tag)).forEach((el) => {
+			el.removeAttribute('style'); // Remove inline styles
+		});
+	});
+
+	// Remove unwanted tags (<p>, <span>, <strong>, <div>) inside <td>, <th>, and <table>
+	const unwantedTags = ['p', 'span', 'strong', 'div'];
+	['td', 'th', 'table'].forEach((parentTag) => {
+		Array.from(doc.querySelectorAll(parentTag)).forEach((parent) => {
+			unwantedTags.forEach((tag) => {
+				Array.from(parent.querySelectorAll(tag)).forEach((el) => {
+					el.replaceWith(...el.childNodes); // Replace tag with its content
+				});
 			});
-		}
+		});
 	});
 
-	// Return modified HTML as string
+	// Extract and preserve column widths in <th> elements
+	Array.from(doc.querySelectorAll('table')).forEach((table) => {
+		const headerCells = Array.from(table.querySelectorAll('tr th'));
+		headerCells.forEach((cell) => {
+			if (cell.style.width) {
+				cell.style.width = cell.style.width; // Retain existing width
+			}
+		});
+	});
+
+	// Return modified HTML content
 	return doc.body.innerHTML;
 }
 

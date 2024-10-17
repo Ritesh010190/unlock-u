@@ -531,6 +531,7 @@ export const styles = StyleSheet.create({
 	td: {
 		padding: '8px',
 		fontSize: 9,
+		fontFamily: 'Roboto',
 		fontWeight: 400,
 		color: '#292929',
 		wordBreak: 'break-word',
