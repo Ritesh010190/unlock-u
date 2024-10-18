@@ -76,6 +76,17 @@
 					}
 				}
 				.performance-search-box {
+					.select-search-dropdown {
+						.react-select__menu {
+							.react-select__menu-list {
+								.react-select__option {
+									.search-user-result {
+										@include align-items(center);
+									}
+								}
+							}
+						}
+					}
 					&.helperText-bottom {
 						.MuiFormHelperText-root {
 							z-index: 1;

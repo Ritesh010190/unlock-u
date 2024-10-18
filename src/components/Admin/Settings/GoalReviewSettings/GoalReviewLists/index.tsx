@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Box, Chip, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon, SortingIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon, SortingIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
 import '../../../../../styles/pages/admin/settings/align-goals/goalWorkflowList.scss';
@@ -20,7 +20,14 @@ import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import { useSnackbar } from 'notistack';
 
 export const GoalReviewList: React.FC<any> = (props: any) => {
-	const { setLoader, goalCycleSearchTextArray, pageIndex, pageSize, selectedWorkflowFilterCycleId } = props;
+	const {
+		setLoader,
+		goalCycleSearchTextArray,
+		pageIndex,
+		pageSize,
+		selectedWorkflowFilterCycleId,
+		handleGoalReviewAction,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [goalReviewListData, setGoalReviewListData] = useState<any>(null);
@@ -121,6 +128,8 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 							: t('deleteCompletedGoalReviewText'),
 					details: record,
 				});
+			} else if (type === 'Edit') {
+				handleGoalReviewAction(record, true, type);
 			}
 		}
 	};
@@ -264,6 +273,11 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 								<ListItem className='goal-review-col1'>
 									<Typography>{item.performanceGoalReviewCycleName}</Typography>
 									<Box className='goal-review-list-actions'>
+										<OKRButton
+											handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
+											icon={<EditIcon />}
+											title={t('editLabel')}
+										/>
 										<OKRButton
 											handleClick={(event: any) => handleRecordClick(event, item, 'Delete')}
 											icon={<DeleteIcon />}

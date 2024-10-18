@@ -326,7 +326,7 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 														<Box className='permissions-form-field-title'>
 															<FormLabel id='grant-permissions-to' className='form-label-required' component='legend'>
 																<PermissionIcon />
-																{t('Categories')}
+																{t('categoriesLabel')}
 																<i style={{ color: 'red' }}>*</i>
 															</FormLabel>
 														</Box>
@@ -371,24 +371,45 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 												</Box>
 											</>
 										) : !hideAllowToggle ? (
-											<Box className='permission-form-field col-half'>
-												<Box className='everyone-switch'>
-													<FormControlLabel
-														control={
-															<Switch
-																name='everyonePermission'
-																checked={element['everyonePermission']}
-																onChange={(e) => {
-																	const { checked } = e?.target || {};
-																	handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
-																}}
-																//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
-															/>
-														}
-														label={t('allowToAddComments')}
-													/>
+											callingTab === 'oneOnOnePermission' ? (
+												<Box className='permission-form-field col-half'>
+													<Box className='everyone-switch'>
+														<FormControlLabel
+															control={
+																<Switch
+																	name='everyonePermission'
+																	checked={element['everyonePermission']}
+																	onChange={(e) => {
+																		const { checked } = e?.target || {};
+																		handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+																	}}
+																	//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+																/>
+															}
+															label={t('allowToAddTask')}
+														/>
+													</Box>
 												</Box>
-											</Box>
+											) : (
+												<Box className='permission-form-field col-half'>
+													<Box className='everyone-switch'>
+														<FormControlLabel
+															control={
+																<Switch
+																	name='everyonePermission'
+																	checked={element['everyonePermission']}
+																	onChange={(e) => {
+																		const { checked } = e?.target || {};
+																		handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+																	}}
+																	//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
+																/>
+															}
+															label={t('allowToAddComments')}
+														/>
+													</Box>
+												</Box>
+											)
 										) : (
 											<></>
 										)}
