@@ -59,6 +59,8 @@ export const SelfReview: React.FC<any> = (props) => {
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
+	const loggedInUserDetail = getUserDetails();
+
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
 	const [currentTab, setCurrentTab] = useState<string>('');
 	const dispatch = useDispatch();
@@ -223,7 +225,9 @@ export const SelfReview: React.FC<any> = (props) => {
 					? currentGoalReviewCycle.performanceGoalReviewCycleId
 					: 0;
 			let requestParam: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}`;
-			const response: any = await dispatch(getSelfReviewList(requestParam));
+			let requestParamManager: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}&isManagerView=true&managerId=${loggedInUserDetail.employeeId}`;
+
+			const response: any = await dispatch(getSelfReviewList(fromTeamDetails ? requestParamManager : requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
 				setLoader(false);
