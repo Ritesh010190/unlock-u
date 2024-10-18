@@ -279,11 +279,6 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 											title={t('editLabel')}
 										/> */}
 										<OKRButton
-											handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
-											icon={<EditIcon />}
-											title={t('editLabel')}
-										/>
-										<OKRButton
 											handleClick={(event: any) => handleRecordClick(event, item, 'Delete')}
 											icon={<DeleteIcon />}
 											title={t('delete')}
