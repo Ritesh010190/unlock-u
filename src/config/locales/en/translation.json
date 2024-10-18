@@ -2025,7 +2025,6 @@
 	"responseTypeLabel": "Response type",
 	"selectResponseType": "Select response type",
 	"noneLable": "None",
-	"goalCycleLable": "Goal cycle",
 	"needAdditionalComments": "Need additional Comments?",
 	"timeframeLabel": "Timeframe",
 	"settingDurationLabel": "Setting Duration",
@@ -2312,5 +2311,5 @@
 	"oneOnOnePermissionSubText": "The authorized person can only view the 1-on-1.",
 	"oneOnOneFullAccessPermissionSubText": "The authorized person can view, edit, delete, add comments, tasks, extend & resolve 1-on-1's.",
 	"allowToReviewComments": "Allow to add review comments",
-	"allowToAddTaskAndReviewComments": "Allow to add tasks & review comments"
+	"allowToAddTask": "Allow to add tasks"
 }

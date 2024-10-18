@@ -451,7 +451,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 									</Link>
 								</Typography>
 							</Box>
-							<Typography variant='h2'>{t('goalCycleLable')}</Typography>
+							<Typography variant='h2'>{t('goalCycleLabel')}</Typography>
 						</Box>
 					</Box>
 					<Box className='full-rectangular-card create-cycle-form-card'>

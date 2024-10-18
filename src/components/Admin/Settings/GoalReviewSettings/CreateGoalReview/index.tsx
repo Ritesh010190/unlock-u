@@ -637,7 +637,10 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 											}}
 											inputProps={{
 												maxLength: Enums.FIVE,
-												inputType: 'numberFieldProgress',
+											}}
+											InputProps={{
+												'aria-label': t('noOfExtensionsAllowed'),
+												disableUnderline: true,
 												inputComponent: NumberFormatComponent,
 											}}
 										/>
