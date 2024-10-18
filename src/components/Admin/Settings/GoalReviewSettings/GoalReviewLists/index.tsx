@@ -273,6 +273,11 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 								<ListItem className='goal-review-col1'>
 									<Typography>{item.performanceGoalReviewCycleName}</Typography>
 									<Box className='goal-review-list-actions'>
+										{/* <OKRButton
+											//handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
+											icon={<EditIcon />}
+											title={t('editLabel')}
+										/> */}
 										<OKRButton
 											handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
 											icon={<EditIcon />}
