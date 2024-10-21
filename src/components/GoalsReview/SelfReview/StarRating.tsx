@@ -72,10 +72,17 @@ export const StarRating = (props: any) => {
 				{Object.entries(labels).map(([value, label]) => (
 					<Box key={value} textAlign='center' className='goal-review-star-rating'>
 						<Rating
-							name={`${
-								question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
-							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
+							// name={`${
+							// 	question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
+							// }_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
 							//value={question.score && question.score >= Number(value) ? 1 : 0}
+							name={`${
+								question?.name
+									? `${question?.performanceGoalSetDetailId}_${
+											section?.id || sectionIndex
+									  }_${questionIndex}_${question?.name.replaceAll(' ', '_')}`
+									: ''
+							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
 							value={(hover !== -1 ? hover : question.score) >= Number(value) ? 1 : 0}
 							max={1}
 							onChange={(event, newValue) => {
