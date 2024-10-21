@@ -271,13 +271,15 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 						<Box className={`goal-review-list-content`}>
 							<List component='ul' disablePadding key={`goal-review-list-${index}`}>
 								<ListItem className='goal-review-col1'>
-									<Typography>{item.performanceGoalReviewCycleName}</Typography>
+									<Typography>{item.name}</Typography>
 									<Box className='goal-review-list-actions'>
-										{/* <OKRButton
-											//handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
-											icon={<EditIcon />}
-											title={t('editLabel')}
-										/> */}
+										{
+											<OKRButton
+												handleClick={(event: any) => handleRecordClick(event, item, 'Edit')}
+												icon={<EditIcon />}
+												title={t('editLabel')}
+											/>
+										}
 										<OKRButton
 											handleClick={(event: any) => handleRecordClick(event, item, 'Delete')}
 											icon={<DeleteIcon />}
