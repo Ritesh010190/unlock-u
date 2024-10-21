@@ -368,9 +368,10 @@ export const SelfReview: React.FC<any> = (props) => {
 				performanceGoalReviewCycleId: currentGoalReviewCycle?.performanceGoalReviewCycleId,
 				employeeId: userDetails?.employeeId,
 				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
-				performanceGoalReviewWorkFlowTypeId: 1,
+				performanceGoalReviewWorkFlowTypeId: fromTeamDetails ? 2 : 1,
 				status: isDraft ? 1 : status,
 				performanceGoalRatingAssessmentDetailRequest: postGoalData,
+				reportingTo: fromTeamDetails ? loggedInUserDetail.employeeId : 0,
 			};
 			if (!formError || isDraft) {
 				const response: any = await dispatch(saveGoalReviewSavedApi(requestParams));

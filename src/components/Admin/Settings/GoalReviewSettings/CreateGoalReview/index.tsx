@@ -42,6 +42,7 @@ import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { useSnackbar } from 'notistack';
 import { checkUnSavePopUpVisible } from '../../../../../config/utils';
 import AlertDialog from '../../../../Common/Dialog';
+import moment from 'moment';
 
 export const CreateGoalReview: React.FC<any> = (props: any) => {
 	const { goalReviewOpen, setGoalReviewOpen, setTabSelected } = props;
@@ -99,6 +100,22 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		details: '',
 		type: '',
 	});
+
+	useEffect(() => {
+		console.log(goalReviewOpen);
+		if (goalReviewOpen && goalReviewOpen.open && goalReviewOpen.data && goalReviewOpen.data.isEdit === true) {
+			setGoalCycleData({ ...goalReviewOpen.data, scoreCalculatedUponText: goalReviewOpen.data.scoreCalculatedOn });
+			setSelectedDurationStartDateRange(
+				goalReviewOpen.data.startDate ? moment(new Date(goalReviewOpen.data.startDate)) : null
+			);
+			setSelectedDurationEndDateRange(
+				goalReviewOpen.data.endDate ? moment(new Date(goalReviewOpen.data.endDate)) : null
+			);
+			//setReviewWorkflowGroupList([id:1, name: 'edf']); send whole data here
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [goalReviewOpen]);
+
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
 		return () => {
