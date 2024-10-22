@@ -485,7 +485,6 @@ export const SelfReview: React.FC<any> = (props) => {
 				</Box>
 			) : (
 				<Box className='goals-review-list-area'>
-					{' '}
 					{fromTeamDetails ? (
 						<Box className='user-goal-section-head' id='user-goal-section-head-id'>
 							<Box className='user-goal-section-head-left'>
