@@ -34,6 +34,7 @@ import {
 	savePerformanceGoalReviewCycle,
 	setHighlightGoalReviewCycleId,
 	refreshGoalReviewReviewList,
+	updatePerformanceGoalReviewCycle,
 } from '../../../../../action/adminSettings';
 import { MultiSelectGoalReviewPopper } from './MultiSelectGoalReviewPopper';
 import { FormSelectPopper } from '../../PerformanceReview/AssessmentFormsSetting/FormSelectPopper';
@@ -88,6 +89,9 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 
 	const [goalCycleAssignedUserError, setGoalCycleAssignedUserError] = useState<any>(staticErrorObj);
 	const [reviewWorkflowGroupList, setReviewWorkflowGroupList] = useState<any>([]);
+	const [statusValue, setStatusValue] = useState<any>([]);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>([]);
+	const [selCycleValue, setSelCycleValue] = useState<any>([]);
 
 	const [selectedDurationStartDateRange, setSelectedDurationStartDateRange] = useState<any>(null);
 	const [selectedDurationEndDateRange, setSelectedDurationEndDateRange] = useState<any>(null);
@@ -111,7 +115,8 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			setSelectedDurationEndDateRange(
 				goalReviewOpen.data.endDate ? moment(new Date(goalReviewOpen.data.endDate)) : null
 			);
-			//setReviewWorkflowGroupList([id:1, name: 'edf']); send whole data here
+			setStatusValue({ ...goalReviewOpen.data, name: goalReviewOpen.data.performanceGoalReviewWorkFlowName });
+			setSelCycleValue({ ...goalReviewOpen.data, name: goalReviewOpen.data.performanceGoalReviewWorkFlowName });
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalReviewOpen]);
@@ -124,13 +129,13 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isGoalCycleFormEdited]);
 	useEffect(() => {
-		getGoalCycleList({
+		/*getGoalCycleList({
 			finder: goalCycleSearchTextArray,
 			pageIndex: 1,
 			sortingText: 'createdOn',
 			order: 'desc',
 			pageSize: 100,
-		});
+		});*/
 		getGoalReviewWorkflowList({
 			finder: '',
 			pageIndex: 1,
@@ -452,6 +457,29 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									{`50 ${t('charactersRemaining')}`}
 								</Typography>
 							</Box>
+							<Box>
+								<ReactDateRangePicker
+									type={'ContributorList'}
+									startDateValue={null}
+									endDateValue={null}
+									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+										//range && handleDateOverlapCheck(range, start, end);
+									}}
+									isDateRangeTextFieldVisible={true}
+									isOnlyDueDateVisible={false}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.TWO}
+									selectionType={'range'}
+									selectedDateRange={selectedDateRange}
+									setSelectedDateRange={setSelectedDateRange}
+									placeholderText={t('selectedDateRange')}
+									isDatePickerDisable={false}
+								/>
+							</Box>
 						</Box>
 					</Box>
 					<Box className='settings-card-row settings-card-row-3'>
@@ -575,6 +603,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 											value.performanceGoalReviewWorkFlowId
 										);
 									}}
+									selValue={statusValue}
 								/>
 								{goalFormError?.performanceGoalReviewWorkFlowId &&
 								goalFormError?.performanceGoalReviewWorkFlowId !== '' ? (
@@ -703,6 +732,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 								setIsFormEdited={() => {}}
 								nonRatingQuestion={[]}
 								setNonRatingQuestion={() => {}}
+								selCycleValue={selCycleValue}
 							/>
 							{goalFormError?.goalForm && goalFormError?.goalForm !== '' ? (
 								<Typography className='error-field'>
