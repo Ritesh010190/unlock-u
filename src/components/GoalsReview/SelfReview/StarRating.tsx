@@ -73,29 +73,21 @@ export const StarRating = (props: any) => {
 					<Box key={value} textAlign='center' className='goal-review-star-rating'>
 						<Rating
 							name={`${
-								question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
+								question?.name
+									? `${question?.performanceGoalSetDetailId}_${
+											section?.id || sectionIndex
+									  }_${questionIndex}_${question?.name.replaceAll(' ', '_')}`
+									: ''
 							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
-							//value={question.score && question.score >= Number(value) ? 1 : 0}
 							value={(hover !== -1 ? hover : question.score) >= Number(value) ? 1 : 0}
 							max={1}
 							onChange={(event, newValue) => {
 								const newRating = question.score === Number(value) ? 0 : Number(value);
 								handleChangeStarQuestionValue(event, newRating, question, questionIndex, section, sectionIndex);
 								setOpenComments(true);
-								//handleChangeStarQuestionValue(event, Number(value), question, questionIndex, section, sectionIndex);
 							}}
 							onMouseEnter={() => setHover(Number(value))}
 							onMouseLeave={() => setHover(-1)}
-							//onChangeActive={(event, newHover) => {
-							/*handleChangeStarQuestionHoverValue(
-									event,
-									newHover,
-									question,
-									questionIndex,
-									section,
-									sectionIndex
-								);*/
-							//}}
 							icon={<StarFilledIcon />}
 							emptyIcon={<StarBorderIcon />}
 							disabled={!performanceGoalsList?.isEditable}

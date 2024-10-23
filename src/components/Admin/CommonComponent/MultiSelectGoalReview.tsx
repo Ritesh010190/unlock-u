@@ -111,6 +111,9 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='col-3'>
 							<Typography>
+								{
+									//need these 2 keys
+								}
 								{getMonthDateYearTime(props.settingDurationStartDate)} -{' '}
 								{getMonthDateYearTime(props.settingDurationEndDate)}
 							</Typography>

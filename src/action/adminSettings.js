@@ -80,6 +80,7 @@ import {
 	savePermissionSearch,
 	getSystemPermissionData,
 	getCategoryAdditionalSearch,
+	updatePerformanceGoalReviewCycleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -773,7 +774,11 @@ export const savePerformanceGoalReviewCycle = (data) => {
 		return savePerformanceGoalReviewCycleAPI(data);
 	};
 };
-
+export const updatePerformanceGoalReviewCycle = (data) => {
+	return () => {
+		return updatePerformanceGoalReviewCycleAPI(data);
+	};
+};
 export const deleteGoalReviewCycle = (data) => {
 	return () => {
 		return deleteGoalReviewCycleAPI(data);

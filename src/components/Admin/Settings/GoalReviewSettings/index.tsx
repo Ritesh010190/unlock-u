@@ -53,6 +53,9 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 		setPageIndex(1);
 		setGoalCycleSearchTextArray('');
 	};
+	const handleGoalReviewAction = (record: any, type: string) => {
+		setGoalReviewOpen({ open: true, data: { ...record, isEdit: true } });
+	};
 	return (
 		<>
 			{loader && (
@@ -60,9 +63,15 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 					<LinearLoader />
 				</Box>
 			)}
-
+			{
+				//herer
+			}
 			{goalReviewOpen && goalReviewOpen.open ? (
-				<CreateGoalReview setTabSelected={setTabSelected} setGoalReviewOpen={setGoalReviewOpen} />
+				<CreateGoalReview
+					setTabSelected={setTabSelected}
+					setGoalReviewOpen={setGoalReviewOpen}
+					goalReviewOpen={goalReviewOpen}
+				/>
 			) : (
 				<Box className='goal-review-settings-area'>
 					<Box className='admin-tabpanel-inner'>
@@ -182,6 +191,7 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 								pageIndex={pageIndex}
 								pageSize={pageSize}
 								setLoader={setLoader}
+								handleGoalReviewAction={handleGoalReviewAction}
 							/>
 						</SettingsTabPanel>
 					</Box>

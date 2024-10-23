@@ -120,9 +120,9 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 					open: true,
 					message:
 						record.status === EnumPerformanceGoalCycleStatus.Draft
-							? t('deleteDraftGoalReviewText')
+							? t('deleteCommonGoalReviewText')
 							: record.status === EnumPerformanceGoalCycleStatus.Submitted
-							? t('deleteSubmittedGoalReviewText')
+							? t('deleteCommonGoalReviewText')
 							: record.status === EnumPerformanceGoalCycleStatus.Published
 							? t('deleteOngoingGoalReviewText')
 							: t('deleteCompletedGoalReviewText'),
@@ -271,13 +271,15 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 						<Box className={`goal-review-list-content`}>
 							<List component='ul' disablePadding key={`goal-review-list-${index}`}>
 								<ListItem className='goal-review-col1'>
-									<Typography>{item.performanceGoalReviewCycleName}</Typography>
+									<Typography>{item.name}</Typography>
 									<Box className='goal-review-list-actions'>
-										{/* <OKRButton
-											//handleClick={(event: any) => handleRecordClick(event, record, 'Edit')}
-											icon={<EditIcon />}
-											title={t('editLabel')}
-										/> */}
+										{
+											<OKRButton
+												handleClick={(event: any) => handleRecordClick(event, item, 'Edit')}
+												icon={<EditIcon />}
+												title={t('editLabel')}
+											/>
+										}
 										<OKRButton
 											handleClick={(event: any) => handleRecordClick(event, item, 'Delete')}
 											icon={<DeleteIcon />}
@@ -286,7 +288,7 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 									</Box>
 								</ListItem>
 								<ListItem className='goal-review-col2'>
-									<Typography>{item.performanceGoalCycleName}</Typography>
+									<Typography>{item?.performanceGoalCycleDetail?.name}</Typography>
 								</ListItem>
 								<ListItem className='goal-review-col3'>
 									<Typography>
