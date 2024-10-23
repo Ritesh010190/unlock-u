@@ -120,9 +120,9 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 					open: true,
 					message:
 						record.status === EnumPerformanceGoalCycleStatus.Draft
-							? t('deleteDraftGoalReviewText')
+							? t('deleteCommonGoalReviewText')
 							: record.status === EnumPerformanceGoalCycleStatus.Submitted
-							? t('deleteSubmittedGoalReviewText')
+							? t('deleteCommonGoalReviewText')
 							: record.status === EnumPerformanceGoalCycleStatus.Published
 							? t('deleteOngoingGoalReviewText')
 							: t('deleteCompletedGoalReviewText'),
@@ -288,7 +288,7 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 									</Box>
 								</ListItem>
 								<ListItem className='goal-review-col2'>
-									<Typography>{item.performanceGoalCycleName}</Typography>
+									<Typography>{item?.performanceGoalCycleDetail?.name}</Typography>
 								</ListItem>
 								<ListItem className='goal-review-col3'>
 									<Typography>

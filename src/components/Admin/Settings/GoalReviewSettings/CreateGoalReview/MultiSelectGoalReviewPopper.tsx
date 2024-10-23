@@ -27,14 +27,13 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 	const [selectedValue, setSelectedValue] = useState<any>([]);
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
-
 	useEffect(() => {
-		if (selCycleValue) {
-			console.log(selCycleValue, 'selCycleValue');
+		if (selCycleValue && selCycleValue.length > 0) {
 			setSelectedValue(selCycleValue);
 		}
 	}, [selCycleValue]);
 
+	console.log('selCycleValue', formObjectData, formObjectData?.performanceGoalCycleId);
 	useEffect(() => {
 		if (formObjectData?.performanceGoalCycleId) {
 			setRatingFormData(formObjectData);

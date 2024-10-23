@@ -68,6 +68,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 		fileName: '',
 		fileUploaded: false,
 	});
+
 	useEffect(() => {
 		if (currentUsersErrorCount > 0) {
 			setTimeout(() => {
@@ -113,11 +114,12 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 	const onSelectedUser = (user: any) => {
 		setSelectedUser(user);
 		setUserListOptions([]);
+		console.log('changed');
 		setIsGoalCycleFormEdited(true);
 		setFocussed(true);
 		setEmptyRecords({ ...emptyRecords, user: false });
 	};
-
+	//here
 	const getUserListDetails = async (requestPayload: any) => {
 		const response: any = await dispatch(goalWorkflowAssignUserListApi(requestPayload));
 		if (response) {

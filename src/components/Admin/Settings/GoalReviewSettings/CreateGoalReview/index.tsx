@@ -95,6 +95,8 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 
 	const [selectedDurationStartDateRange, setSelectedDurationStartDateRange] = useState<any>(null);
 	const [selectedDurationEndDateRange, setSelectedDurationEndDateRange] = useState<any>(null);
+	const [selectedDurationTimeframeStartDateRange, setSelectedDurationTimeframeStartDateRange] = useState<any>(null);
+	const [selectedDurationTimeframeEndDateRange, setSelectedDurationTimeframeEndDateRange] = useState<any>(null);
 	const [downloadErrorUsers, setDownloadErrorUsers] = useState([]);
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const [goalReviewModalProps, setGoalReviewModalProps] = useState<any>({
@@ -115,12 +117,67 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			setSelectedDurationEndDateRange(
 				goalReviewOpen.data.endDate ? moment(new Date(goalReviewOpen.data.endDate)) : null
 			);
+			setSelectedDurationTimeframeStartDateRange(
+				goalReviewOpen.data.timeframeStartDate ? moment(new Date(goalReviewOpen.data.timeframeStartDate)) : null
+			);
+			setSelectedDurationTimeframeEndDateRange(
+				goalReviewOpen.data.timeframeEndDate ? moment(new Date(goalReviewOpen.data.timeframeEndDate)) : null
+			);
 			setStatusValue({ ...goalReviewOpen.data, name: goalReviewOpen.data.performanceGoalReviewWorkFlowName });
-			setSelCycleValue({ ...goalReviewOpen.data, name: goalReviewOpen.data.performanceGoalReviewWorkFlowName });
+			setSelCycleValue([
+				{
+					...goalReviewOpen.data.performanceGoalCycleDetail,
+					name: goalReviewOpen.data.performanceGoalCycleDetail.name,
+					id: goalReviewOpen.data.performanceGoalCycleDetail.performanceGoalCycleId,
+				},
+			]);
+			updateFormObject({
+				...goalReviewOpen.data.performanceGoalCycleDetail,
+				name: goalReviewOpen.data.performanceGoalCycleDetail.name,
+				id: goalReviewOpen.data.performanceGoalCycleDetail.performanceGoalCycleId,
+			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalReviewOpen]);
 
+	const updateFormObject = (value: any) => {
+		let formObjectDataCopy: any = {
+			performanceGoalCycleId: 0,
+			ratingFormName: '',
+			ratingFormSectionResponse: [],
+			performanceCycleId: formObjectData.performanceCycleId,
+		};
+		let nonRaitingQuestion: any[] = [];
+		if (value.ratingFormSectionResponse) {
+			value.ratingFormSectionResponse.forEach((element: any) => {
+				if (element['isRatingQuestion'] !== undefined && !element.isRatingQuestion) {
+					nonRaitingQuestion.push(element);
+				} else {
+					formObjectDataCopy.ratingFormSectionResponse.push({
+						...element,
+						weightagePercentage: element.weightagePercentage || 0,
+					});
+				}
+			});
+		} else if (value.formQuestionListRequest) {
+			value.formQuestionListRequest.forEach((element: any) => {
+				if (element['isRatingQuestion'] !== undefined && !element.isRatingQuestion) {
+					nonRaitingQuestion.push(element);
+				} else {
+					formObjectDataCopy.ratingFormSectionResponse.push({
+						...element,
+						weightagePercentage: element.weightagePercentage || 0,
+					});
+				}
+			});
+		}
+		formObjectDataCopy.performanceGoalCycleId = value.performanceGoalCycleId;
+		formObjectDataCopy.ratingFormName = value.name;
+		formObjectDataCopy.totalSectionsCount = value.totalSectionsCount;
+		formObjectDataCopy.totalQuestionsCount = value.totalQuestionsCount;
+		formObjectDataCopy.assigedUsersCount = value.assigedUsersCount;
+		setFormObjectData(formObjectDataCopy);
+	};
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
 		return () => {
@@ -273,17 +330,28 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		if (status === 1 || validateForm()) {
 			const reviewStartDate = goalCycleData.startDate?._d || goalCycleData.startDate;
 			const reviewEndDate = goalCycleData.endDate?._d || goalCycleData.endDate;
+			const timeframeReviewStartDate = goalCycleData.timeframeStartDate?._d || goalCycleData.timeframeStartDate;
+			const timeframeReviewEndDate = goalCycleData.timeframeEndDate?._d || goalCycleData.timeframeEndDate;
 			let requestPayload: any = {
 				name: goalCycleData.name,
 				startDate: reviewStartDate ? formatFeedbackDate(reviewStartDate) : null,
 				endDate: reviewEndDate ? formatFeedbackDate(reviewEndDate) : null,
+				timeframeStartDate: timeframeReviewStartDate ? formatFeedbackDate(timeframeReviewStartDate) : null,
+				timeframeEndDate: timeframeReviewEndDate ? formatFeedbackDate(timeframeReviewEndDate) : null,
 				performanceGoalReviewWorkFlowId: goalCycleData.performanceGoalReviewWorkFlowId,
 				assignedUsers: goalCycleData.assignedUsers,
 				scoreCalculatedOn: goalCycleData.scoreCalculatedOn,
 				performanceGoalCycleId: goalCycleData.performanceGoalCycleId,
 				status: status,
 			};
-			const response: any = await dispatch(savePerformanceGoalReviewCycle(requestPayload));
+			let response: any = {};
+			if (goalCycleData.performanceGoalReviewCycleId) {
+				requestPayload.performanceGoalReviewCycleId = goalCycleData.performanceGoalReviewCycleId;
+				response = await dispatch(updatePerformanceGoalReviewCycle(requestPayload));
+			} else {
+				response = await dispatch(savePerformanceGoalReviewCycle(requestPayload));
+			}
+
 			if (response && response.data && response.data.status === 200) {
 				const { messageList, isSuccess, entity } = response.data;
 				if (isSuccess) {
@@ -391,11 +459,13 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				...errorsList,
 				[name]: '',
 			});
+			console.log('changed', name);
 			setIsGoalCycleFormEdited(true);
 			setGoalCycleData({ ...goalCycleData, [name]: value, ...extraData });
 		} else {
 			setGoalCycleData({ ...goalCycleData, [name]: '', ...extraData });
 		}
+		console.log('changed', name);
 		setIsGoalCycleFormEdited(true);
 	};
 
@@ -457,30 +527,104 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									{`50 ${t('charactersRemaining')}`}
 								</Typography>
 							</Box>
-							<Box>
-								<ReactDateRangePicker
-									type={'ContributorList'}
-									startDateValue={null}
-									endDateValue={null}
-									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
-									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-										//range && handleDateOverlapCheck(range, start, end);
-									}}
-									isDateRangeTextFieldVisible={true}
-									isOnlyDueDateVisible={false}
-									allCycleDetails={[]}
-									isCycleVisible={false}
-									isEndOfMonthVisible={false}
-									numberOfCalendars={Enums.TWO}
-									selectionType={'range'}
-									selectedDateRange={selectedDateRange}
-									setSelectedDateRange={setSelectedDateRange}
-									placeholderText={t('selectedDateRange')}
-									isDatePickerDisable={false}
-								/>
+						</Box>
+						<Box className='settings-card-col' id='timeframe-field'>
+							<Box
+								className={`setting-duration-field helperText-bottom ${
+									(goalFormError?.timeframeStartDate && goalFormError?.timeframeStartDate !== '') ||
+									(goalFormError?.timeframeEndDate && goalFormError?.timeframeEndDate !== '')
+										? 'custom-error-field'
+										: ''
+								}`}
+							>
+								<FormLabel id='add-duration-start' component='legend' className='form-label-required'>
+									<CalendarIcon />
+									{t('timeframeLabel')} <i style={{ color: 'red' }}>*</i>
+								</FormLabel>
+								<Box className='calendar-start-end-fields'>
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										name='startDate'
+										selectedCycleDetails={{}}
+										startDateValue={null}
+										minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+										handleDateSelection={(range: any, start: any, end: any) => {
+											if (range) {
+												console.log('changed');
+												setIsGoalCycleFormEdited(true);
+												setSelectedDurationTimeframeStartDateRange(range);
+												handleGoalCycleValueChange('timeframeStartDate', range);
+											}
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={selectedDurationTimeframeStartDateRange || null}
+										setSelectedDateRange={(range: any) => {
+											if (range) {
+												setSelectedDurationTimeframeStartDateRange(range);
+											}
+										}}
+										calendarTitle={t('singleDateStartDateTitle')}
+										placeholderText={t('selectStartDateLabel')}
+									/>
+									{(goalFormError?.timeframeStartDate && goalFormError?.timeframeStartDate !== '') ||
+									(goalFormError?.timeframeEndDate && goalFormError?.timeframeEndDate !== '') ? (
+										<Typography className='error-field'>
+											<ErrorIcon /> {/* {goalFormError?.timeframeStartDate} */}
+										</Typography>
+									) : (
+										<></>
+									)}
+
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										name='endDate'
+										selectedCycleDetails={{}}
+										startDateValue={null}
+										minimumDate={new Date()}
+										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+										handleDateSelection={(range: any, start: any, end: any) => {
+											if (range) {
+												console.log('changed');
+												setIsGoalCycleFormEdited(true);
+												setSelectedDurationTimeframeEndDateRange(range);
+												handleGoalCycleValueChange('timeframeEndDate', range);
+											}
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={selectedDurationTimeframeEndDateRange || null}
+										setSelectedDateRange={(range: any) => {
+											if (range) {
+												setSelectedDurationTimeframeEndDateRange(range);
+											}
+										}}
+										calendarTitle={t('singleDateTitle')}
+										placeholderText={t('selectEndDateLabel')}
+										//isDatePickerDisable={false}
+									/>
+									{/* {goalFormError?.endDate && goalFormError?.endDate !== '' ? (
+									<Typography className='error-field'>
+										<ErrorIcon /> {goalFormError?.endDate}
+									</Typography>
+								) : (
+									<></>
+								)} */}
+								</Box>
 							</Box>
 						</Box>
+						<Box className='settings-card-col'></Box>
 					</Box>
 					<Box className='settings-card-row settings-card-row-3'>
 						<Box className='settings-card-col' id='duration-field'>
@@ -507,6 +651,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
+												console.log('changed');
 												setIsGoalCycleFormEdited(true);
 												setSelectedDurationStartDateRange(range);
 												handleGoalCycleValueChange('startDate', range);
@@ -546,6 +691,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
+												console.log('changed');
 												setIsGoalCycleFormEdited(true);
 												setSelectedDurationEndDateRange(range);
 												handleGoalCycleValueChange('endDate', range);
@@ -673,10 +819,12 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 											placeholder={t('other')}
 											name={'scoreToBeCalculatedOutOf'}
 											onChange={(e: any) => {
-												handleGoalCycleValueChange('scoreCalculatedUponText', e.target.value, {
-													scoreCalculatedUponRadio: '',
-													scoreCalculatedOn: parseInt(e.target.value),
-												});
+												if (e.target.value !== goalCycleData?.scoreCalculatedUponText) {
+													handleGoalCycleValueChange('scoreCalculatedUponText', e.target.value, {
+														scoreCalculatedUponRadio: '',
+														scoreCalculatedOn: parseInt(e.target.value),
+													});
+												}
 											}}
 											InputLabelProps={{
 												shrink: true,
@@ -752,6 +900,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 						setSelectedUsersOptions={(value: any[]) => {
 							setSelectedUsersOptions(value);
 							setGoalCycleData({ ...goalCycleData, assignedUsers: value });
+							console.log('changed user');
 							setIsGoalCycleFormEdited(true);
 							setGoalCycleAssignedUserError({
 								error: '',
@@ -768,6 +917,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 						setGoalCycleData={setGoalCycleData}
 						handleAllToggleCheck={(value: any) => {
 							setGoalCycleData({ ...goalCycleData, allUsersChecked: value });
+							console.log('changed');
 							setIsGoalCycleFormEdited(true);
 							setGoalCycleAssignedUserError({
 								error: '',
