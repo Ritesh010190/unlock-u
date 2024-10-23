@@ -89,6 +89,7 @@ export const GET_GOALS_CYCLE_LIST = `${UserManagement}/PerformanceGoalCycle/List
 export const GET_GOALS_REVIEW_WORKFLOW_LIST = `${UserManagement}/PerformanceGoalReviewWorkFlow/List`;
 export const GET_REVIEW_USER_LIST = `${UserManagement}/PerformanceGoalCycleEmployee/List`;
 export const POST_GOALS_REVIEW = `${UserManagement}/PerformanceGoalReviewCycle`;
+export const UPDATE_GOALS_REVIEW = `${UserManagement}/PerformanceGoalReviewCycle`;
 export const GET_GOALS_REVIEW_LIST = `${UserManagement}/PerformanceGoalReviewCycle/ReviewCycle`;
 export const GET_SELF_REVIEW_LISTING = `${UserManagement}/PerformanceGoalReviewCycle/ReviewListing`;
 export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/GetDetails`;

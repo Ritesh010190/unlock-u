@@ -366,7 +366,7 @@ export const SelfReview: React.FC<any> = (props) => {
 			const requestParams = {
 				performanceGoalRatingAssessmentId: 0,
 				performanceGoalReviewCycleId: currentGoalReviewCycle?.performanceGoalReviewCycleId,
-				employeeId: userDetails?.employeeId,
+				employeeId: fromTeamDetails ? drUserData?.employeeId : userDetails?.employeeId,
 				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
 				performanceGoalReviewWorkFlowTypeId: fromTeamDetails ? 2 : 1,
 				status: isDraft ? 1 : status,
