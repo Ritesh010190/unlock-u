@@ -2310,5 +2310,6 @@
 	"oneOnOnePermissionSubText": "The authorized person can only view the 1-on-1.",
 	"oneOnOneFullAccessPermissionSubText": "The authorized person can view, edit, delete, add comments, tasks, extend & resolve 1-on-1's.",
 	"allowToReviewComments": "Allow to add review comments",
-	"allowToAddTask": "Allow to add tasks"
+	"allowToAddTask": "Allow to add tasks",
+	"timeframeError": "Please select timeframe duration"
 }
