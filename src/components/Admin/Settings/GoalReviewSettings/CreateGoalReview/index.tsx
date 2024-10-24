@@ -484,13 +484,11 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				...errorsList,
 				[name]: '',
 			});
-			console.log('changed', name);
 			setIsGoalCycleFormEdited(true);
 			setGoalCycleData({ ...goalCycleData, [name]: value, ...extraData });
 		} else {
 			setGoalCycleData({ ...goalCycleData, [name]: '', ...extraData });
 		}
-		console.log('changed', name);
 		setIsGoalCycleFormEdited(true);
 	};
 
