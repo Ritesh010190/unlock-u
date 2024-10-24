@@ -2224,10 +2224,9 @@
 	"goalCycleErrorMssg": "Please select goal cycle",
 	"goalSettingCycleLevel": "Goal setting cycle for which review cycle is being created",
 	"usersInThisCycleLevel": "Users in this cycle",
-	"deleteDraftGoalReviewText": "Are you sure you want to delete this goal review cycle?",
-	"deleteSubmittedGoalReviewText": "You will not be able to retrieve the data added in this cycle",
-	"deleteOngoingGoalReviewText": "This is an Ongoing Goal review cycle. Deleting will remove all assessments done or not done by employee, managers etc. Also, you will not be able to retrieve the data added in this cycle.",
-	"deleteCompletedGoalReviewText": "You will not be able to retrieve the data added in this cycle. However, goals assessed for the employees will continue to show at the user side.",
+	"deleteCommonGoalReviewText": "You will not be able to retrieve the data added in this cycle. <br /> However, goals assessed for the employees will continue to show at the user side.",
+	"deleteOngoingGoalReviewText": "This is an Ongoing Goal review cycle. Deleting will remove all Goal reviews that have been submitted and/or approved for Users. Also, you will not be able to retrieve the data added in this cycle.",
+	"deleteCompletedGoalReviewText": "You will not be able to retrieve the data added in this cycle. However, Goal reviews that have been submitted or approved for users will continue to show.",
 	"fetchAllUsersLevel": "Fetch all users mapped",
 	"fetchAllUsersInfoLevel": "Enabling this will fetch all users who were mapped to the selected Goal setting cycle.",
 	"selectedGoalSettingCycleNote": "Note: Only those users who were mapped to the selected Goal setting cycle can be added for review",
@@ -2314,5 +2313,7 @@
 	"oneOnOnePermissionSubText": "The authorized person can only view the 1-on-1.",
 	"oneOnOneFullAccessPermissionSubText": "The authorized person can view, edit, delete, add comments, tasks, extend & resolve 1-on-1's.",
 	"allowToReviewComments": "Allow to add review comments",
-	"allowToAddTask": "Allow to add tasks"
+	"allowToAddTask": "Allow to add tasks",
+	"timeframeError": "Please select timeframe duration",
+	"reviewScoreInfoText": "Note: Changing the score will update the calculation for the ongoing review cycle. Scores already submitted by users will be automatically updated."
 }

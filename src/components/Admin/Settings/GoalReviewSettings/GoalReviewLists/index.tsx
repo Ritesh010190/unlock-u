@@ -114,18 +114,20 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 	const handleRecordClick = (e: any, record: any, type: string) => {
 		e.preventDefault();
 		e.stopPropagation();
-		if (record && record.performanceGoalCycleId) {
+		if (record && record.performanceGoalReviewCycleId) {
 			if (type === 'Delete') {
 				setModalProps({
 					open: true,
 					message:
-						record.status === EnumPerformanceGoalCycleStatus.Draft
-							? t('deleteDraftGoalReviewText')
-							: record.status === EnumPerformanceGoalCycleStatus.Submitted
-							? t('deleteSubmittedGoalReviewText')
-							: record.status === EnumPerformanceGoalCycleStatus.Published
-							? t('deleteOngoingGoalReviewText')
-							: t('deleteCompletedGoalReviewText'),
+						record.status === EnumPerformanceGoalCycleStatus.Draft ? (
+							<span dangerouslySetInnerHTML={{ __html: t('deleteCommonGoalReviewText') }} />
+						) : record.status === EnumPerformanceGoalCycleStatus.Submitted ? (
+							<span dangerouslySetInnerHTML={{ __html: t('deleteCommonGoalReviewText') }} />
+						) : record.status === EnumPerformanceGoalCycleStatus.Published ? (
+							t('deleteOngoingGoalReviewText')
+						) : (
+							t('deleteCompletedGoalReviewText')
+						),
 					details: record,
 				});
 			} else if (type === 'Edit') {
@@ -288,7 +290,7 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 									</Box>
 								</ListItem>
 								<ListItem className='goal-review-col2'>
-									<Typography>{item.performanceGoalCycleName}</Typography>
+									<Typography>{item?.performanceGoalCycleDetail?.name}</Typography>
 								</ListItem>
 								<ListItem className='goal-review-col3'>
 									<Typography>
