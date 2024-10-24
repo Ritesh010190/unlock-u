@@ -114,7 +114,7 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 	const handleRecordClick = (e: any, record: any, type: string) => {
 		e.preventDefault();
 		e.stopPropagation();
-		if (record && record.performanceGoalCycleId) {
+		if (record && record.performanceGoalReviewCycleId) {
 			if (type === 'Delete') {
 				setModalProps({
 					open: true,

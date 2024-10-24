@@ -1,18 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
 	Box,
+	ClickAwayListener,
 	FormControl,
 	FormControlLabel,
 	FormLabel,
 	Link,
+	Popper,
 	Radio,
 	RadioGroup,
 	TextField,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
-import { CalendarIcon, DummyIcon, NameRenameIcon, TickIcon } from '../../../../../config/svg/CommonSvgIcon';
+import {
+	CalendarIcon,
+	DummyIcon,
+	NameRenameIcon,
+	ReportsTooltipIcon,
+	TickIcon,
+} from '../../../../../config/svg/CommonSvgIcon';
 import { formatFeedbackDate, getRemainingCharacter } from '../../../../../config/utils';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../config/enums';
@@ -44,6 +53,8 @@ import { useSnackbar } from 'notistack';
 import { checkUnSavePopUpVisible } from '../../../../../config/utils';
 import AlertDialog from '../../../../Common/Dialog';
 import moment from 'moment';
+import { AlertInfoIcon } from '../../../../../config/svg/CommonSvg';
+import { HeaderTooltip } from '../../../../Reports/HeaderTooltip';
 
 export const CreateGoalReview: React.FC<any> = (props: any) => {
 	const { goalReviewOpen, setGoalReviewOpen, setTabSelected } = props;
@@ -72,7 +83,8 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		assignedEmployeeIds: [],
 		assignedUsers: [],
 	};
-
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 18);
 	const maxDateValue = new Date();
@@ -108,7 +120,6 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 	});
 
 	useEffect(() => {
-		console.log(goalReviewOpen);
 		if (goalReviewOpen && goalReviewOpen.open && goalReviewOpen.data && goalReviewOpen.data.isEdit === true) {
 			setGoalCycleData({ ...goalReviewOpen.data, scoreCalculatedUponText: goalReviewOpen.data.scoreCalculatedOn });
 			setSelectedDurationStartDateRange(
@@ -265,6 +276,13 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			goalFormErrorCpy.name = t('goalCycleNameErrorMsg');
 			error = false;
 			scrollToId = 'name-field';
+		}
+		if (!goalCycleData.timeframeStartDate || !goalCycleData.timeframeEndDate) {
+			goalFormErrorCpy.timeframeStartDate = t('timeframeError');
+			error = false;
+			if (!scrollToId) {
+				scrollToId = 'timeframe-field';
+			}
 		}
 		if (!goalCycleData.startDate || !goalCycleData.endDate) {
 			goalFormErrorCpy.startDate = t('reviewDuartionErrorMssg');
@@ -426,6 +444,14 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			console.error(e);
 		}
 	};
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	const handleClickOutside = (event: any) => {
 		const datePickerPopup = document.getElementsByClassName('DateRangePicker');
 
@@ -576,7 +602,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 									{(goalFormError?.timeframeStartDate && goalFormError?.timeframeStartDate !== '') ||
 									(goalFormError?.timeframeEndDate && goalFormError?.timeframeEndDate !== '') ? (
 										<Typography className='error-field'>
-											<ErrorIcon /> {/* {goalFormError?.timeframeStartDate} */}
+											<ErrorIcon /> {goalFormError?.timeframeStartDate}
 										</Typography>
 									) : (
 										<></>
@@ -839,6 +865,11 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 											}}
 										/>
 									</Box>
+									<HeaderTooltip
+										tooltipPlacement='bottom-end'
+										infoTooltipClass='score-info-tooltip'
+										tooltipText={t('reviewScoreInfoText')}
+									/>
 									{goalFormError?.scoreCalculatedOn && goalFormError?.scoreCalculatedOn !== '' ? (
 										<Typography className='error-field'>
 											<ErrorIcon /> {goalFormError?.scoreCalculatedOn}

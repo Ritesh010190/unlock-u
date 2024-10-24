@@ -123,6 +123,24 @@
 								}
 							}
 						}
+						.info-icon-btn {
+							margin-left: 10px;
+							padding: 0;
+							svg {
+								width: 14px;
+								height: 14px;
+
+								path {
+									fill: $color-primary1;
+								}
+							}
+							&:hover {
+								background: transparent;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
 					}
 					.okr-team-dropdown {
 						&.review-workflow-dropdown {
@@ -542,6 +560,20 @@
 		&:before {
 			left: auto;
 			right: 37px;
+		}
+		.textarea-expand {
+			min-width: 365px;
+			width: 365px;
+			height: 60px;
+			resize: none;
+		}
+	}
+	&.score-info-tooltip {
+		margin-left: 0;
+		margin-right: -52px;
+		&:before {
+			left: auto;
+			right: 50px;
 		}
 		.textarea-expand {
 			min-width: 365px;
