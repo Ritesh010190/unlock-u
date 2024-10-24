@@ -59,7 +59,9 @@
 }
 .goals-review-stats-area {
 	.goals-review-stats-box-area {
-		//margin-top: 30px;
+		&.team-review-stats-box-area {
+			margin-top: 30px;
+		}
 		@include flex;
 		.self-review-box {
 			@include flex;
@@ -207,6 +209,7 @@
 	}
 	.goals-review-stats-notes {
 		margin-top: 15px;
+		margin-bottom: 15px;
 		@include flex;
 		@include align-items(center);
 		svg {
