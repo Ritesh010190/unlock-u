@@ -396,11 +396,11 @@ export const PermissionBox: React.FC<any> = (props: any) => {
 														<FormControlLabel
 															control={
 																<Switch
-																	name='everyonePermission'
-																	checked={element['everyonePermission']}
+																	name='isAllowToAddComment'
+																	checked={element['isAllowToAddComment']}
 																	onChange={(e) => {
 																		const { checked } = e?.target || {};
-																		handleFieldChange(formIndex, index, 'everyonePermission', checked || false);
+																		handleFieldChange(formIndex, index, 'isAllowToAddComment', checked || false);
 																	}}
 																	//onChange={(e) => handleStatusChange(e, item, itemIndex, feedbackStatusDetails)}
 																/>
