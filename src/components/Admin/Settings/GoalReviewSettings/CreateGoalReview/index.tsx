@@ -54,6 +54,7 @@ import { checkUnSavePopUpVisible } from '../../../../../config/utils';
 import AlertDialog from '../../../../Common/Dialog';
 import moment from 'moment';
 import { AlertInfoIcon } from '../../../../../config/svg/CommonSvg';
+import { HeaderTooltip } from '../../../../Reports/HeaderTooltip';
 
 export const CreateGoalReview: React.FC<any> = (props: any) => {
 	const { goalReviewOpen, setGoalReviewOpen, setTabSelected } = props;
@@ -484,11 +485,13 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				...errorsList,
 				[name]: '',
 			});
+			console.log('changed', name);
 			setIsGoalCycleFormEdited(true);
 			setGoalCycleData({ ...goalCycleData, [name]: value, ...extraData });
 		} else {
 			setGoalCycleData({ ...goalCycleData, [name]: '', ...extraData });
 		}
+		console.log('changed', name);
 		setIsGoalCycleFormEdited(true);
 	};
 
@@ -674,6 +677,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
+												console.log('changed');
 												setIsGoalCycleFormEdited(true);
 												setSelectedDurationStartDateRange(range);
 												handleGoalCycleValueChange('startDate', range);
@@ -861,36 +865,11 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 											}}
 										/>
 									</Box>
-									<Box className='weightage-head'>
-										{' '}
-										<Box
-											aria-owns={open ? 'mouse-over-popover' : undefined}
-											aria-haspopup='true'
-											onClick={handleOpen}
-											//onMouseLeave={handleClose}
-											component={'div'}
-											className='filter-info-box'
-										>
-											<OKRButton id={'btnId'} icon={<ReportsTooltipIcon />} className={'info-icon'} />
-											<Popper
-												className={'role-description-popup point-tooltip'}
-												open={open}
-												anchorEl={anchorEl}
-												transition
-												placement={'bottom-end'}
-											>
-												<ClickAwayListener onClickAway={handleClose}>
-													<Box className='textarea-expand generate-okr-filter-selected'>
-														<Typography variant='body1'>
-															{t(
-																'Note: Changing the score will update the calculation for the ongoing review cycle. Scores already submitted by users will be automatically updated.'
-															)}
-														</Typography>
-													</Box>
-												</ClickAwayListener>
-											</Popper>
-										</Box>
-									</Box>
+									<HeaderTooltip
+										tooltipPlacement='bottom-end'
+										infoTooltipClass='score-info-tooltip'
+										tooltipText={t('reviewScoreInfoText')}
+									/>
 									{goalFormError?.scoreCalculatedOn && goalFormError?.scoreCalculatedOn !== '' ? (
 										<Typography className='error-field'>
 											<ErrorIcon /> {goalFormError?.scoreCalculatedOn}

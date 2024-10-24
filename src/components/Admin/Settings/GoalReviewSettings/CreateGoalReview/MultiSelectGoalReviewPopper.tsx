@@ -33,6 +33,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 		}
 	}, [selCycleValue]);
 
+	console.log('selCycleValue', formObjectData, formObjectData?.performanceGoalCycleId);
 	useEffect(() => {
 		if (formObjectData?.performanceGoalCycleId) {
 			setRatingFormData(formObjectData);
