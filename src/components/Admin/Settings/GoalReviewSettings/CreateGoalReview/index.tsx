@@ -485,11 +485,13 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				...errorsList,
 				[name]: '',
 			});
+			console.log('changed', name);
 			setIsGoalCycleFormEdited(true);
 			setGoalCycleData({ ...goalCycleData, [name]: value, ...extraData });
 		} else {
 			setGoalCycleData({ ...goalCycleData, [name]: '', ...extraData });
 		}
+		console.log('changed', name);
 		setIsGoalCycleFormEdited(true);
 	};
 
@@ -675,6 +677,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
+												console.log('changed');
 												setIsGoalCycleFormEdited(true);
 												setSelectedDurationStartDateRange(range);
 												handleGoalCycleValueChange('startDate', range);
