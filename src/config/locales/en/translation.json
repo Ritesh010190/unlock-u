@@ -2311,5 +2311,6 @@
 	"oneOnOneFullAccessPermissionSubText": "The authorized person can view, edit, delete, add comments, tasks, extend & resolve 1-on-1's.",
 	"allowToReviewComments": "Allow to add review comments",
 	"allowToAddTask": "Allow to add tasks",
-	"timeframeError": "Please select timeframe duration"
+	"timeframeError": "Please select timeframe duration",
+	"reviewScoreInfoText": "Note: Changing the score will update the calculation for the ongoing review cycle. Scores already submitted by users will be automatically updated."
 }
