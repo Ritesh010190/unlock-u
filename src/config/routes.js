@@ -6,7 +6,6 @@ import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
 import TeamView from '../containers/TeamView';
 import Header from '../containers/Header';
-import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
 import Admin from '../containers/Admin';
 import ChatBot from '../containers/ChatBot';
@@ -30,7 +29,6 @@ import {
 	VALID_ROUTES,
 	REPORTS,
 	TEAM_VIEW,
-	FEEDBACK,
 	ENGAGE,
 	DASHBOARD,
 	PERFORM,
@@ -60,24 +58,14 @@ import Forbidden from '../containers/Forbidden';
 import { InternalServerError } from '../components/InternalServerError';
 import { UnderMaintainence } from '../components/UnderMaintainence';
 import { toLower } from 'lodash';
-import {
-	getParameterByName,
-	GAevent,
-	GApageView,
-	isTrialVersion,
-	convertDateTimeToUserTimezone,
-	generateDefaultTimeOptions,
-} from './utils';
+import { getParameterByName, GAevent, isTrialVersion } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
-import { useLocation } from 'react-router-dom';
 import FreeTrial from '../containers/Guest/FreeTrial';
-import Feedback from '../components/Engagement/Feedback';
 import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
-import { Perform } from '../components/Perform';
 import { Recognize } from '../components/Recognize';
 import LetterGen from '../components/LetterGen/LetterGen';
 import { GlobalTask } from '../components/GlobalTask';
@@ -343,7 +331,6 @@ export default function AppRoutes(props) {
 		} else if (urlType === 'recognize') {
 			let recognitionId = 0;
 			let commentDetailsId = 0;
-			let replyDetailsId = 0;
 			if (urlItem.length > 0) {
 				recognitionId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 				setLocalStorageItem(
