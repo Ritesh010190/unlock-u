@@ -81,6 +81,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 			validateManualAssignedUserList(
 				{
 					performanceGoalCycleId: goalCycleData.goalFormCycleId,
+					performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+						? goalCycleData.performanceGoalReviewCycleId
+						: 0,
 					finder: '',
 					pageIndex: Enums.ONE,
 					pageSize: Enums.MAX_USER_SIZE,
@@ -195,6 +198,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 		if (data && data.length >= 3) {
 			getUserListDetails({
 				performanceGoalCycleId: goalCycleDataId,
+				performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+					? goalCycleData.performanceGoalReviewCycleId
+					: 0,
 				finder: data,
 				pageIndex: Enums.ONE,
 				pageSize: Enums.MAX_USER_SIZE,
@@ -211,6 +217,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 			await validateManualAssignedUserList(
 				{
 					performanceGoalCycleId: goalCycleData.goalFormCycleId,
+					performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+						? goalCycleData.performanceGoalReviewCycleId
+						: 0,
 					finder: '',
 					pageIndex: Enums.ONE,
 					pageSize: Enums.MAX_USER_SIZE,
@@ -229,6 +238,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 					joiningDateSelectionType: parseInt(radioButtonDefaultValue),
 					isAssignToAllEmployee: false,
 					performanceGoalCycleId: goalCycleData?.goalCycleData || Enums.ZERO,
+					performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+						? goalCycleData.performanceGoalReviewCycleId
+						: 0,
 					startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
 					endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
 					joiningDateStart: isSingleDateRangePicker
@@ -252,6 +264,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 					joiningDateSelectionType: Enums.ZERO,
 					isAssignToAllEmployee: true,
 					performanceGoalCycleId: goalCycleData?.goalCycleData || Enums.ZERO,
+					performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+						? goalCycleData.performanceGoalReviewCycleId
+						: 0,
 					startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
 					endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
 					joiningDateStart: null,
