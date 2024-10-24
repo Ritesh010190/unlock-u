@@ -2224,7 +2224,7 @@
 	"goalCycleErrorMssg": "Please select goal cycle",
 	"goalSettingCycleLevel": "Goal setting cycle for which review cycle is being created",
 	"usersInThisCycleLevel": "Users in this cycle",
-	"deleteCommonGoalReviewText": "You will not be able to retrieve the data added in this cycle.<br /> However, goals assessed for the employees will continue to show at the user side.",
+	"deleteCommonGoalReviewText": "You will not be able to retrieve the data added in this cycle. <br /> However, goals assessed for the employees will continue to show at the user side.",
 	"deleteOngoingGoalReviewText": "This is an Ongoing Goal review cycle. Deleting will remove all Goal reviews that have been submitted and/or approved for Users. Also, you will not be able to retrieve the data added in this cycle.",
 	"deleteCompletedGoalReviewText": "You will not be able to retrieve the data added in this cycle. However, Goal reviews that have been submitted or approved for users will continue to show.",
 	"fetchAllUsersLevel": "Fetch all users mapped",
