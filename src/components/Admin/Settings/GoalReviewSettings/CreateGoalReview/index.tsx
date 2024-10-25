@@ -121,7 +121,22 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (goalReviewOpen && goalReviewOpen.open && goalReviewOpen.data && goalReviewOpen.data.isEdit === true) {
-			setGoalCycleData({ ...goalReviewOpen.data, scoreCalculatedUponText: goalReviewOpen.data.scoreCalculatedOn });
+			let goalEditFormData = {
+				...goalReviewOpen.data.performanceGoalCycleDetail,
+				name: goalReviewOpen.data.performanceGoalCycleDetail.name,
+				id: goalReviewOpen.data.performanceGoalCycleDetail.performanceGoalCycleId,
+			};
+			setGoalCycleData({
+				...goalReviewOpen.data,
+				scoreCalculatedUponText: goalReviewOpen.data.scoreCalculatedOn,
+				goalForm: [goalEditFormData],
+				...{
+					goalFormCycleId: goalEditFormData.id,
+					allUsersChecked: true,
+					noFormUpdate: true,
+					performanceGoalCycleId: goalEditFormData.id,
+				},
+			});
 			setSelectedDurationStartDateRange(
 				goalReviewOpen.data.startDate ? moment(new Date(goalReviewOpen.data.startDate)) : null
 			);
@@ -135,13 +150,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				goalReviewOpen.data.timeframeEndDate ? moment(new Date(goalReviewOpen.data.timeframeEndDate)) : null
 			);
 			setStatusValue({ ...goalReviewOpen.data, name: goalReviewOpen.data.performanceGoalReviewWorkFlowName });
-			setSelCycleValue([
-				{
-					...goalReviewOpen.data.performanceGoalCycleDetail,
-					name: goalReviewOpen.data.performanceGoalCycleDetail.name,
-					id: goalReviewOpen.data.performanceGoalCycleDetail.performanceGoalCycleId,
-				},
-			]);
+			setSelCycleValue([goalEditFormData]);
 			updateFormObject({
 				...goalReviewOpen.data.performanceGoalCycleDetail,
 				name: goalReviewOpen.data.performanceGoalCycleDetail.name,
@@ -485,13 +494,11 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				...errorsList,
 				[name]: '',
 			});
-			console.log('changed', name);
 			setIsGoalCycleFormEdited(true);
 			setGoalCycleData({ ...goalCycleData, [name]: value, ...extraData });
 		} else {
 			setGoalCycleData({ ...goalCycleData, [name]: '', ...extraData });
 		}
-		console.log('changed', name);
 		setIsGoalCycleFormEdited(true);
 	};
 
@@ -577,7 +584,6 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
-												console.log('changed');
 												setIsGoalCycleFormEdited(true);
 												setSelectedDurationTimeframeStartDateRange(range);
 												handleGoalCycleValueChange('timeframeStartDate', range);
@@ -617,7 +623,6 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
-												console.log('changed');
 												setIsGoalCycleFormEdited(true);
 												setSelectedDurationTimeframeEndDateRange(range);
 												handleGoalCycleValueChange('timeframeEndDate', range);
@@ -677,7 +682,6 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
-												console.log('changed');
 												setIsGoalCycleFormEdited(true);
 												setSelectedDurationStartDateRange(range);
 												handleGoalCycleValueChange('startDate', range);
@@ -717,7 +721,6 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
-												console.log('changed');
 												setIsGoalCycleFormEdited(true);
 												setSelectedDurationEndDateRange(range);
 												handleGoalCycleValueChange('endDate', range);
@@ -930,9 +933,10 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 						selectedUsersOptions={selectedUsersOptions}
 						setSelectedUsersOptions={(value: any[]) => {
 							setSelectedUsersOptions(value);
-							setGoalCycleData({ ...goalCycleData, assignedUsers: value });
-							console.log('changed user');
-							setIsGoalCycleFormEdited(true);
+							if (!goalCycleData.noFormUpdate) {
+								setIsGoalCycleFormEdited(true);
+							}
+							setGoalCycleData({ ...goalCycleData, assignedUsers: value, noFormUpdate: false });
 							setGoalCycleAssignedUserError({
 								error: '',
 								helperText: '',
@@ -948,7 +952,6 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 						setGoalCycleData={setGoalCycleData}
 						handleAllToggleCheck={(value: any) => {
 							setGoalCycleData({ ...goalCycleData, allUsersChecked: value });
-							console.log('changed');
 							setIsGoalCycleFormEdited(true);
 							setGoalCycleAssignedUserError({
 								error: '',
