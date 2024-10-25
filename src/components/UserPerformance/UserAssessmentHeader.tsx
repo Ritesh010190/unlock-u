@@ -412,7 +412,7 @@ export const UserAssessmentHeader = (props: any) => {
 												<Tooltip title={'Today is the last day to complete assessment'} arrow>
 													<Box>{selfAssessmentVisibilityData?.finalRatingAssessment?.isAlert && <AlertInfoIcon />}</Box>
 												</Tooltip>
-												{t('finalRating')}
+												{t('finalAssessment')}
 											</Typography>
 											<Typography variant='h6'>
 												{getMonthDateYearTime(
@@ -439,7 +439,7 @@ export const UserAssessmentHeader = (props: any) => {
 												</Box>
 											</Box>
 											<Box className='box-content'>
-												<Typography variant='h5'>{t('finalRating')}</Typography>
+												<Typography variant='h5'>{t('finalAssessment')}</Typography>
 												<Typography variant='h6'>
 													{getMonthDateYearTime(
 														selfAssessmentVisibilityData?.finalRatingAssessment?.finalRatingStartDate

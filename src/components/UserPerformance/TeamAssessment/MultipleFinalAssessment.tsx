@@ -207,7 +207,7 @@ export const MultipleFinalAssessment = (props: any) => {
 									<TableRow className='team-assessment-row'>
 										<TableCell className='user-col1'>
 											<Box className='cell-wrap'>
-												<Typography>{t('finalRating')}</Typography>
+												<Typography>{t('finalAssessment')}</Typography>
 												<Typography variant='h6' className='font-weight-normal'>
 													{t('overallLabel')}
 												</Typography>

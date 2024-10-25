@@ -979,3 +979,29 @@
 		}
 	}
 }
+
+.user-tabpanel-inner {
+	.user-tabpanel-head {
+		padding: 0 0 20px;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		min-height: 64px;
+		.MuiTypography-h2 {
+			font-weight: $font-weight-black;
+		}
+		.user-tabpanel-head-left {
+			@include flex;
+			@include align-items(baseline);
+			.MuiTabs-root {
+				min-height: auto;
+				.MuiTab-root {
+					max-width: unset;
+				}
+			}
+		}
+		.user-tabpanel-head-right {
+			@include flex;
+		}
+	}
+}

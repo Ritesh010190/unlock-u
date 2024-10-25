@@ -28,6 +28,7 @@ import { setPerformanceGoalForRedirection } from '../../../action/common';
 import { useSnackbar } from 'notistack';
 import { ChangeStatusIcon, ManagerAssessmentIcon, SelfAssessmentIcon } from '../../../config/svg/AssessmentSvg';
 import { ReviewGoalListing } from '../ReviewGoalListing';
+import { TeamFinalRatingTabs } from '../TeamFinalRatingTabs';
 
 export const SelfReview: React.FC<any> = (props) => {
 	const { drUserData, fromTeamDetails } = props;
@@ -480,10 +481,10 @@ export const SelfReview: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 									{/* <Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('performsubText')}
-								</Typography>
-							</Box> */}
+										<Typography variant='h6' className='font-weight-normal'>
+										{t('performsubText')}
+										</Typography>
+									</Box> */}
 									<Box className='box-content'>
 										<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
 										<Typography variant='h6'>{t('achievementReviewAndDevelopment')}</Typography>
@@ -820,7 +821,11 @@ export const SelfReview: React.FC<any> = (props) => {
 							/>
 						)}
 					</div> */}
-					<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
+					{fromTeamDetails ? (
+						<TeamFinalRatingTabs drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
+					) : (
+						<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
+					)}
 				</Box>
 			)}
 
