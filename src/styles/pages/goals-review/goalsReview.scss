@@ -1005,3 +1005,27 @@
 		}
 	}
 }
+.final-ratings-card {
+	.final-ratings-head {
+		margin-bottom: 20px;
+		@include flex;
+		@include justify-content(space-between);
+	}
+	.user-final-review-info-box {
+		padding: 20px;
+		background: $color-bg-form;
+		@include border-radius(6px);
+		.user-info {
+			margin-bottom: 15px;
+		}
+		.user-final-review-info-row {
+			display: -ms-grid;
+			display: grid;
+			grid-gap: 40px;
+			-ms-grid-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(4, 1fr);
+			.user-final-review-info-col {
+			}
+		}
+	}
+}

@@ -4,6 +4,7 @@ import { Box, Tab, Tabs, Badge } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { FinalRatingIcon2, PerformanceAssessmentIcon } from '../../config/svg/CommonSvgIcon';
 import { ReviewGoalListing } from './ReviewGoalListing';
+import { TeamReviewFinalRating } from './TeamReviewFinalRating';
 
 export const TeamFinalRatingTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -60,7 +61,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 				<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
 			</TeamFinalRatingTabPanel>
 			<TeamFinalRatingTabPanel value={tabSelected} index={1}>
-				Test 2
+				<TeamReviewFinalRating />
 			</TeamFinalRatingTabPanel>
 		</Box>
 	);
