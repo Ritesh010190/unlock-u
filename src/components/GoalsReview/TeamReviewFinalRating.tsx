@@ -1,15 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { Avatar, Box, ClickAwayListener, FormLabel, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CheckInCoverageChart } from '../Common/UserSnapshot/CheckInCoverageChart';
 import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
-import { BottomArrowIcon, FinalRatingIcon2 } from '../../config/svg/CommonSvgIcon';
+import { AcceptIcon, BottomArrowIcon, FinalRatingIcon2, SalaryIcon } from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../Common/OKRButton';
+import { RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
+import ReactDateRangePicker from 'react-daterange-picker';
+import { Enums } from '../../config/enums';
+import { NoUnitsIcon } from '../../config/svg/MyGoalSvg';
+import { DesignationIcon } from '../../config/svg/CommonSvg';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [openFinalRating, setOpenFinalRating] = useState<Boolean>(false);
+
+	const minDateValue = new Date();
+	minDateValue.setMonth(minDateValue.getMonth() - 18);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 
 	const handleRatingDropdown = () => {
 		setOpenFinalRating((prev: Boolean) => !prev);
@@ -93,6 +102,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			},
 		],
 	};
+
 	return (
 		<Box className='final-ratings-card full-rectangular-card'>
 			<Box className='final-ratings-head'>
@@ -126,13 +136,13 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 						<Box className='select-rating-box'>
 							<Box className='final-rating-label'>
 								<FinalRatingIcon2 />
-								<Typography variant='h4' className='font-weight-normal'>
+								<Typography>
 									{t('ratingLabel')}
 									<i style={{ color: 'red' }}>*</i>
 								</Typography>
 							</Box>
 							<Box className='final-rating-select-box helperText-bottom'>
-								<Box className={`ques-type-selection custom-type-dropdown-top active`}>
+								<Box className={`ques-type-selection custom-type-dropdown-top`}>
 									<OKRButton
 										//disabled={formDisabled}
 										className={`dropdown-button button-placeholder`}
@@ -140,6 +150,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										icon={<BottomArrowIcon />}
 										handleClick={() => handleRatingDropdown()}
 									/>
+									<Typography variant='body2'>Calculated based on score</Typography>
 									{openFinalRating && (
 										<ClickAwayListener onClickAway={handleRatingClickAway}>
 											<Box className='ques-type-dropdown'>
@@ -157,8 +168,88 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						</Box>
+						<Box className='final-rating-eligible-box'>
+							<Box className='final-rating-label'>
+								<SalaryIcon />
+								<Typography>
+									{t('eligibleForSalaryIncrement')}
+									<i style={{ color: 'red' }}>*</i>
+								</Typography>
+							</Box>
+							<Box className='setting-box-list'>
+								<OKRButton
+									className={`setting-box active`}
+									icon={<AcceptIcon />}
+									text={t('yesLabel')}
+									//disabled={handleSOProgressCheckDisabled()}
+									//handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
+								/>
+								<OKRButton
+									className={`setting-box`}
+									icon={<NoUnitsIcon />}
+									text={t('noLabel')}
+									//disabled={handleSOProgressCheckDisabled()}
+									//handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
+								/>
+							</Box>
+						</Box>
 					</Box>
-					<Box className='user-final-review-info-col'></Box>
+					<Box className='user-final-review-info-col'>
+						<Box className={'final-rating-one-on-one-field helperText-bottom'}>
+							<FormLabel id='one-on-one-duration' component='legend' className='form-label-required'>
+								<RequestOneOnOneIcon2 />
+								{t('requestOnetoOne')} <i style={{ color: 'red' }}>*</i>
+							</FormLabel>
+							<Box className='calendar-start-end-fields'>
+								{/* <ReactDateRangePicker
+									type={'joiningDate'}
+									startDateValue={null}
+									minimumDate={minDateValue}
+									maximumDate={maxDateValue}
+									handleDateSelection={(range: any, start: any, end: any) => {
+										handleEditTieFrameDateRangeSelection && handleEditTieFrameDateRangeSelection(range, start, end);
+									}}
+									isDateRangeTextFieldVisible={true}
+									isOnlyDueDateVisible={false}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.ONE}
+									selectionType={'single'}
+									selectedDateRange={null}
+									setSelectedDateRange={() => {}}
+									placeholderText={t('selectDateLabel')}
+									isDatePickerDisable={false}
+								/> */}
+							</Box>
+							<Typography variant='body2'>Review discussion date with employee</Typography>
+						</Box>
+						<Box className='final-rating-eligible-box'>
+							<Box className='final-rating-label'>
+								<DesignationIcon />
+								<Typography>
+									{t('eligibleForPromotion')}
+									<i style={{ color: 'red' }}>*</i>
+								</Typography>
+							</Box>
+							<Box className='setting-box-list'>
+								<OKRButton
+									className={`setting-box active`}
+									icon={<AcceptIcon />}
+									text={t('yesLabel')}
+									//disabled={handleSOProgressCheckDisabled()}
+									//handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
+								/>
+								<OKRButton
+									className={`setting-box`}
+									icon={<NoUnitsIcon />}
+									text={t('noLabel')}
+									//disabled={handleSOProgressCheckDisabled()}
+									//handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
+								/>
+							</Box>
+						</Box>
+					</Box>
 					<Box className='user-final-review-info-col'></Box>
 				</Box>
 			</Box>
