@@ -6,11 +6,11 @@ import Highcharts from 'highcharts';
 import { AcceptIcon, BottomArrowIcon, FinalRatingIcon2, SalaryIcon } from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
-import ReactDateRangePicker from 'react-daterange-picker';
 import { Enums } from '../../config/enums';
 import { NoUnitsIcon } from '../../config/svg/MyGoalSvg';
 import { CommentIcon, DesignationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
+import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -20,7 +20,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	minDateValue.setMonth(minDateValue.getMonth() - 18);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
-
+	const [selectedTimeframeStartDateRange, setSelectedTimeframeStartDateRange] = useState<any>(null);
+	const [selectedTimeframeEndDateRange, setSelectedTimeframeEndDateRange] = useState<any>(null);
+	const [selectedDurationStartDateRange, setSelectedDurationStartDateRange] = useState<any>(null);
+	const [selectedDurationEndDateRange, setSelectedDurationEndDateRange] = useState<any>(null);
 	const handleRatingDropdown = () => {
 		setOpenFinalRating((prev: Boolean) => !prev);
 	};
@@ -204,26 +207,42 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 								{t('requestOnetoOne')} <i style={{ color: 'red' }}>*</i>
 							</FormLabel>
 							<Box className='calendar-start-end-fields'>
-								{/* <ReactDateRangePicker
-									type={'joiningDate'}
+								<ReactDateRangePicker
+									type={'ContributorList'}
+									name='timeframeStartDate'
+									selectedCycleDetails={{}}
 									startDateValue={null}
-									minimumDate={minDateValue}
-									maximumDate={maxDateValue}
+									minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+									maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 									handleDateSelection={(range: any, start: any, end: any) => {
-										handleEditTieFrameDateRangeSelection && handleEditTieFrameDateRangeSelection(range, start, end);
+										/* if (range) {
+											setIsGoalCycleFormEdited(true);
+											setSelectedTimeframeStartDateRange(range);
+											setGoalCycleData({ ...goalCycleData, startDate: range });
+											setGoalCycleTimeframeError({
+												error: '',
+												helperText: '',
+												type: '',
+											});
+										} */
 									}}
 									isDateRangeTextFieldVisible={true}
 									isOnlyDueDateVisible={false}
 									allCycleDetails={[]}
 									isCycleVisible={false}
 									isEndOfMonthVisible={false}
-									numberOfCalendars={Enums.ONE}
-									selectionType={'single'}
-									selectedDateRange={null}
-									setSelectedDateRange={() => {}}
-									placeholderText={t('selectDateLabel')}
-									isDatePickerDisable={false}
-								/> */}
+									numberOfCalendars={Enums.TWO}
+									selectionType={'range'}
+									selectedDateRange={selectedTimeframeStartDateRange || null}
+									setSelectedDateRange={(range: any) => {
+										if (range) {
+											setSelectedTimeframeStartDateRange(range);
+										}
+									}}
+									calendarTitle={t('singleDateStartDateTitle')}
+									placeholderText={t('selectStartDateLabel')}
+									//isDatePickerDisable={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+								/>
 							</Box>
 							<Typography variant='body2'>Review discussion date with employee</Typography>
 						</Box>
