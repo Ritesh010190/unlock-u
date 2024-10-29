@@ -1,38 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-	Avatar,
-	Badge,
-	Box,
-	Chip,
-	Collapse,
-	Link,
-	List,
-	ListItem,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Avatar, Box, Chip, Link, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
-import { AttachmentIcon, CalendarIcon, KpiIcon, RightArrowIcon } from '../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, KpiIcon } from '../../../config/svg/CommonSvgIcon';
 import '../../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../../styles/pages/user-goals/teams-goals-card.scss';
-import { AlertInfoIcon, ConversationIcon, ResponseLogIcon } from '../../../config/svg/CommonSvg';
-import CkEditor from '../../Common/CkEditor/CkEditor';
-import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { CategorySettings } from '../CategorySettings';
+import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
 import {
-	getGoalAlertConversation,
-	getPerformanceGoalDocument,
-	getPerformanceGoalList,
 	getSelfReviewList,
 	saveGoalReviewSavedApi,
-	saveUserGoalApi,
 	setPerfomanceGoalAttachmentCount,
 } from '../../../action/adminSettings';
 import {
 	checkUnSavePopUpVisible,
-	formatDate,
 	formatFeedbackDate,
 	getMonthDateYearTime,
 	getUserDetails,
@@ -40,22 +20,18 @@ import {
 } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import YetToBeginImage from '../../../images/assessment-yet-to-begin.svg';
 import AlertDialog from '../../Common/Dialog';
 import { setPerformanceGoalForRedirection } from '../../../action/common';
 import { useSnackbar } from 'notistack';
-import { CommonEditorBox } from '../../Common/CommonEditorBox';
-import { GoalSettings } from '../GoalSettings';
-import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { ChangeStatusIcon, ManagerAssessmentIcon, SelfAssessmentIcon } from '../../../config/svg/AssessmentSvg';
-import { StarRating } from './StarRating';
+import { ReviewGoalListing } from '../ReviewGoalListing';
+import { TeamFinalRatingTabs } from '../TeamFinalRatingTabs';
 
 export const SelfReview: React.FC<any> = (props) => {
-	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
-	const [editorText, setEditorText] = useState<any>('');
+	const { drUserData, fromTeamDetails } = props;
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -66,17 +42,13 @@ export const SelfReview: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 	const [performanceGoalsList, setPerformanceGoalsList] = useState<any>({});
 	const [expandedGoalList, setExpandedGoalList] = useState<number[]>([]);
-	const [errorText, setErrorText] = useState<any>('');
-	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, isDraft: false, status: 0 });
 	const { redirectedPerformanceGoalDetails } = useSelector((state: any) => state.commonReducer);
 	const { enqueueSnackbar } = useSnackbar();
 	const ref = useRef<any>(null);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
-	const [goalSettingsOpen, setGoalSettingsOpen] = useState<any>({ open: false });
 	const userDetails = getUserDetails();
 	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
-	const [tooltipId, setTooltipId] = useState<any>('');
 
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
@@ -171,16 +143,6 @@ export const SelfReview: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [redirectedPerformanceGoalDetails, performanceGoalsList]);
 
-	const handleExpandGoals = (e: any, goals: any) => {
-		let list = Object.assign([], expandedGoalList);
-		const elementIndex = list.indexOf(goals.performanceGoalLinkedFormCategoryId);
-		if (elementIndex !== -1) {
-			list.splice(elementIndex, 1);
-		} else {
-			list.push(goals.performanceGoalLinkedFormCategoryId);
-		}
-		setExpandedGoalList(list);
-	};
 	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any, tabToOpen?: string) => {
 		setCategorySettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
 		dispatch(setPerfomanceGoalAttachmentCount(0));
@@ -188,35 +150,7 @@ export const SelfReview: React.FC<any> = (props) => {
 			setCurrentTab(tabToOpen);
 		}
 	};
-	const userDetail = getUserDetails();
 
-	const handleSettingsDrawerClose = (event: any) => {
-		event.preventDefault();
-		event.stopPropagation();
-		setCategorySettingsOpen({ open: false, data: '' });
-		if (currentTab === 'conversation') {
-			getUserPerformanceGoalsList();
-			dispatch(getGoalAlertConversation());
-		}
-	};
-
-	const handleGoalSettingsDrawerOpen = (
-		event: any,
-		performanceGoalSetListingFormDetails: any,
-		tabToOpen?: string,
-		goalList?: any
-	) => {
-		setGoalSettingsOpen({ open: true, data: { ...performanceGoalSetListingFormDetails, goalList: goalList } });
-		if (tabToOpen) {
-			setCurrentTab(tabToOpen);
-		}
-	};
-	const handleGoalSettingsDrawerClose = (event: any) => {
-		event.preventDefault();
-		event.stopPropagation();
-		setGoalSettingsOpen({ open: false, data: '' });
-		//getUserPerformanceGoalsList();
-	};
 	const getUserPerformanceGoalsList = async () => {
 		try {
 			setLoader(true);
@@ -235,51 +169,6 @@ export const SelfReview: React.FC<any> = (props) => {
 				setLoader(false);
 			}
 		} catch (error) {}
-	};
-
-	const handleGoalDetailsChange = (key: string, catIndex: number, goalIndex: number, value: any) => {
-		let goalCopy = { ...performanceGoalsList };
-		let oldValue: any =
-			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key];
-		if (key === 'comment' || key === 'comment') {
-			if (oldValue !== value) {
-				setIsDataChanged(true);
-			}
-			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentError'] =
-				false;
-			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isQuestionError'] =
-				false;
-			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentChanged'] =
-				true;
-		}
-		if (key === 'score' || key === 'score') {
-			if (oldValue !== value) {
-				setIsDataChanged(true);
-			}
-			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isRatingError'] =
-				false;
-			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isQuestionError'] =
-				false;
-			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isRatingChanged'] =
-				true;
-			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
-			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['openComments'] =
-				true;
-			setTooltipId(catIndex + '' + goalIndex);
-			setTimeout(function () {
-				setTooltipId('');
-			}, 5000);
-		}
-		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key] = value;
-		goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isError'] = false;
-
-		setPerformanceGoalsList(goalCopy);
-	};
-	const showSavePopup = (isDraft = false, status: number) => {
-		let formData: any = status !== 3 ? validateForm(isDraft) : {};
-		if (!formData.formError) {
-			setOpenDeleteDialog({ open: true, isDraft: isDraft, status: status });
-		}
 	};
 
 	const handleDialogCancelClick = (e: any, type: any) => {
@@ -391,63 +280,6 @@ export const SelfReview: React.FC<any> = (props) => {
 		} catch (error) {}
 	};
 
-	const getLabelText = (value: number, labels: any) => {
-		return `${labels[value - 1]?.name || ''}`;
-	};
-	const handleChangeStarQuestionValue = (
-		event: any,
-		value: any,
-		question: any,
-		questionIndex: number,
-		section: any,
-		sectionIndex: number
-	) => {
-		try {
-			handleGoalDetailsChange('score', sectionIndex, questionIndex, value);
-			setIsDataChanged(true);
-		} catch (error) {
-			console.error(error);
-		}
-	};
-
-	const handleChangeStarQuestionTextValue = (
-		event: any,
-		value: any,
-		question: any,
-		questionIndex: number,
-		section: any,
-		sectionIndex: number
-	) => {
-		try {
-			handleGoalDetailsChange('comment', sectionIndex, questionIndex, value);
-		} catch (error) {
-			console.error(error);
-		}
-	};
-	const handleChangeStarQuestionHoverValue = (
-		event: any,
-		value: any,
-		question: any,
-		questionIndex: number,
-		section: any,
-		sectionIndex: number,
-		employeeDetails: any,
-		employeeIndex: number
-	) => {
-		try {
-			event.preventDefault();
-			event.stopPropagation();
-			/*updateAssessmentFormDetails(
-				{ employeeDetails, employeeIndex },
-				sectionIndex,
-				questionIndex,
-				'starRatingHoverValue',
-				value
-			);*/
-		} catch (error) {
-			console.error(error);
-		}
-	};
 	const clearForm = () => {
 		let goalCopy = { ...performanceGoalsList };
 		goalCopy.goalListingFormCategories.map((catData: any) => {
@@ -600,11 +432,11 @@ export const SelfReview: React.FC<any> = (props) => {
 											<SelfAssessmentIcon />
 											<Box className='box-head-right'>
 												{performanceGoalsList?.selfReviewStatus === 0 ? (
-													<OKRButton className={`btn-link give-review-btn`} text={t('Give Review')} icon={''} />
+													<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevel')} icon={''} />
 												) : performanceGoalsList?.selfReviewStatus === 1 ? (
-													<OKRButton className={`btn-link give-review-btn`} text={t('Resume Review')} icon={''} />
+													<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
 												) : performanceGoalsList?.selfReviewStatus === 2 ? (
-													<Typography variant='h2'>Done</Typography>
+													<Typography variant='h2'>{t('doneLevel')}</Typography>
 												) : (
 													// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
 													<></>
@@ -641,7 +473,7 @@ export const SelfReview: React.FC<any> = (props) => {
 														--
 													</Typography>
 												) : performanceGoalsList?.selfReviewStatus === 2 ? (
-													<Typography variant='h2'>Done</Typography>
+													<Typography variant='h2'>{t('doneLevel')}</Typography>
 												) : (
 													<></>
 												)}
@@ -649,10 +481,10 @@ export const SelfReview: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 									{/* <Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('performsubText')}
-								</Typography>
-							</Box> */}
+										<Typography variant='h6' className='font-weight-normal'>
+										{t('performsubText')}
+										</Typography>
+									</Box> */}
 									<Box className='box-content'>
 										<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
 										<Typography variant='h6'>{t('achievementReviewAndDevelopment')}</Typography>
@@ -665,7 +497,7 @@ export const SelfReview: React.FC<any> = (props) => {
 										<ChangeStatusIcon />
 										<Box className='box-head-right'>
 											<Typography variant='h6' className='font-weight-normal'>
-												{t('Skip Manager')}
+												{t('skipManagerLabel')}
 											</Typography>
 										</Box>
 									</Box>
@@ -676,8 +508,8 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Typography>
 						</Box> */}
 								<Box className='box-content'>
-									<Typography variant='h5'>{t('Review Status')}</Typography>
-									<Typography variant='h6'>Managerial approval status</Typography>
+									<Typography variant='h5'>{t('reviewStatusLabel')}</Typography>
+									<Typography variant='h6'>{t('managerialApprovalStatus')}</Typography>
 								</Box>
 							</Box>
 						</Box>
@@ -699,7 +531,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Box>
 						)}
 					</Box>
-					<div id='createLinkPopupDetail' ref={ref}>
+					{/* <div id='createLinkPopupDetail' ref={ref}>
 						<Box className='user-goals-section-content'>
 							{performanceGoalsList?.goalListingFormCategories &&
 							performanceGoalsList?.goalListingFormCategories?.length ? (
@@ -829,21 +661,6 @@ export const SelfReview: React.FC<any> = (props) => {
 																	text={`${goalList.weightage}%`}
 																/>
 																<Box className='user-goals-hvr-actions'>
-																	{/* {catIndex + '' + goalIndex === tooltipId ? (
-																		<Tooltip title={'highlightHere'} arrow>
-																			<Box>
-																				I am here
-																				<OKRButton
-																					className={`attachments-btn`}
-																					icon={<AttachmentIcon />}
-																					title={`${t('attachmentsLabel')}`}
-																					handleClick={(event: any) =>
-																						handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
-																					}
-																				/>
-																			</Box>
-																		</Tooltip>
-																	) : ( */}
 																	<OKRButton
 																		className={`attachments-btn`}
 																		icon={<AttachmentIcon />}
@@ -852,7 +669,6 @@ export const SelfReview: React.FC<any> = (props) => {
 																			handleGoalSettingsDrawerOpen(event, item, 'attachments', goalList)
 																		}
 																	/>
-																	{/* )} */}
 																	<OKRButton
 																		className={`conversation-btn`}
 																		icon={<ResponseLogIcon />}
@@ -942,7 +758,7 @@ export const SelfReview: React.FC<any> = (props) => {
 											className={'btn-link'}
 											disabled={!isDataChanged}
 											id='pip_create_submit_form'
-											text={t('Clear Form')}
+											text={t('clearForm')}
 											handleClick={() => {
 												showSavePopup(false, 3);
 											}}
@@ -963,24 +779,14 @@ export const SelfReview: React.FC<any> = (props) => {
 										</>
 									)}
 									{performanceGoalsList?.status === 0 ? (
-										<>
-											{/* <OKRButton
-											className={'btn-link'}
+										<OKRButton
+											className={'btn-primary'}
 											id='pip_create_submit_form'
-											text={t('reconsiderLabel')}
+											text={t('submit')}
 											handleClick={() => {
-												showSavePopup(false, 3);
+												showSavePopup(false, 2);
 											}}
-										/> */}
-											<OKRButton
-												className={'btn-primary'}
-												id='pip_create_submit_form'
-												text={t('submit')}
-												handleClick={() => {
-													showSavePopup(false, 2);
-												}}
-											/>
-										</>
+										/>
 									) : (
 										<OKRButton
 											className={'btn-primary'}
@@ -1014,7 +820,12 @@ export const SelfReview: React.FC<any> = (props) => {
 								performanceGoalsList={performanceGoalsList}
 							/>
 						)}
-					</div>
+					</div> */}
+					{fromTeamDetails ? (
+						<TeamFinalRatingTabs drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
+					) : (
+						<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
+					)}
 				</Box>
 			)}
 

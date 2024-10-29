@@ -182,31 +182,32 @@ export const MultipleFinalAssessment = (props: any) => {
 												</TableCell>
 											))}
 									</TableRow>
-									{checkSupportPermission(supportModuleAlignOkr) && props.teamAssessmentResponse.isOkrProgressPercentage && (
-										<TableRow className='team-assessment-row'>
-											<TableCell className='user-col1'>
-												<Box className='cell-wrap'>
-													<Typography>{t('committedOKRs')}</Typography>
-													<Typography variant='h6' className='font-weight-normal'>
-														{t('performsubText', { performsubText: finalRatingList[0].okrProgressPercentage })}
-														{/* {finalRatingList[0].okrProgressPercentage}% to be considered for final rating */}
-													</Typography>
-												</Box>
-											</TableCell>
-											{finalRatingList.length &&
-												finalRatingList.map((item: any, index: number) => (
-													<TableCell key={index} className='user-col2'>
-														<Box className='cell-wrap'>
-															<Typography>{item.okrScore}</Typography>
-														</Box>
-													</TableCell>
-												))}
-										</TableRow>
-									)}
+									{checkSupportPermission(supportModuleAlignOkr) &&
+										props.teamAssessmentResponse.isOkrProgressPercentage && (
+											<TableRow className='team-assessment-row'>
+												<TableCell className='user-col1'>
+													<Box className='cell-wrap'>
+														<Typography>{t('committedOKRs')}</Typography>
+														<Typography variant='h6' className='font-weight-normal'>
+															{t('performsubText', { performsubText: finalRatingList[0].okrProgressPercentage })}
+															{/* {finalRatingList[0].okrProgressPercentage}% to be considered for final rating */}
+														</Typography>
+													</Box>
+												</TableCell>
+												{finalRatingList.length &&
+													finalRatingList.map((item: any, index: number) => (
+														<TableCell key={index} className='user-col2'>
+															<Box className='cell-wrap'>
+																<Typography>{item.okrScore}</Typography>
+															</Box>
+														</TableCell>
+													))}
+											</TableRow>
+										)}
 									<TableRow className='team-assessment-row'>
 										<TableCell className='user-col1'>
 											<Box className='cell-wrap'>
-												<Typography>{t('finalRating')}</Typography>
+												<Typography>{t('finalAssessment')}</Typography>
 												<Typography variant='h6' className='font-weight-normal'>
 													{t('overallLabel')}
 												</Typography>

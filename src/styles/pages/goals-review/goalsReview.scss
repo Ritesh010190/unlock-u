@@ -59,7 +59,9 @@
 }
 .goals-review-stats-area {
 	.goals-review-stats-box-area {
-		//margin-top: 30px;
+		&.team-review-stats-box-area {
+			margin-top: 30px;
+		}
 		@include flex;
 		.self-review-box {
 			@include flex;
@@ -207,6 +209,7 @@
 	}
 	.goals-review-stats-notes {
 		margin-top: 15px;
+		margin-bottom: 15px;
 		@include flex;
 		@include align-items(center);
 		svg {
@@ -972,6 +975,56 @@
 			color: $color-secondary1;
 			&:last-child {
 				padding-bottom: 0;
+			}
+		}
+	}
+}
+
+.user-tabpanel-inner {
+	.user-tabpanel-head {
+		padding: 0 0 20px;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		min-height: 64px;
+		.MuiTypography-h2 {
+			font-weight: $font-weight-black;
+		}
+		.user-tabpanel-head-left {
+			@include flex;
+			@include align-items(baseline);
+			.MuiTabs-root {
+				min-height: auto;
+				.MuiTab-root {
+					max-width: unset;
+				}
+			}
+		}
+		.user-tabpanel-head-right {
+			@include flex;
+		}
+	}
+}
+.final-ratings-card {
+	.final-ratings-head {
+		margin-bottom: 20px;
+		@include flex;
+		@include justify-content(space-between);
+	}
+	.user-final-review-info-box {
+		padding: 20px;
+		background: $color-bg-form;
+		@include border-radius(6px);
+		.user-info {
+			margin-bottom: 15px;
+		}
+		.user-final-review-info-row {
+			display: -ms-grid;
+			display: grid;
+			grid-gap: 40px;
+			-ms-grid-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(4, 1fr);
+			.user-final-review-info-col {
 			}
 		}
 	}

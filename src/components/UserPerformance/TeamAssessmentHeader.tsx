@@ -445,7 +445,7 @@ export const TeamAssessmentHeader = (props: any) => {
 											<Tooltip title={'Today is the last day to complete assessment'} arrow>
 												<Box>{takeAssessmentData?.isFinalRatingAlert && <AlertInfoIcon />}</Box>
 											</Tooltip>
-											{t('finalRating')}
+											{t('finalAssessment')}
 										</Typography>
 										<Typography variant='h6'>
 											{getMonthDateYearTime(teamAssessmentResponse?.myTeamsAssessment?.finalRatingStartDate)} to{' '}

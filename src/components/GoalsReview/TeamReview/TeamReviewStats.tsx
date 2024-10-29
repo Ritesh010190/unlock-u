@@ -15,7 +15,7 @@ export const TeamReviewStats = (props: any) => {
 
 	return (
 		<>
-			<Box className='goals-review-stats-box-area'>
+			<Box className='goals-review-stats-box-area team-review-stats-box-area'>
 				{teamsReviewHeaderResponse &&
 					teamsReviewHeaderResponse?.reviewWorkFlowResponse &&
 					teamsReviewHeaderResponse?.reviewWorkFlowResponse.map((review: any, index: any) => (

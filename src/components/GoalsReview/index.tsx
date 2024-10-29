@@ -18,7 +18,6 @@ import { setPerformanceReviewDrUserData } from '../../action/adminSettings';
 export const GoalsReview = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const userDetails = getUserDetails();
 	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { currentGoalReviewCycle, performanceReviewDrUserData } = useSelector(
 		(state: any) => state.adminSettingReducer
@@ -26,10 +25,12 @@ export const GoalsReview = (props: any) => {
 
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
+	const [userData, setUserData] = useState<any>(null);
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
 	useEffect(() => {
 		dispatch(hidePerformanceCycle(true));
+		setUserData(getUserDetails());
 	}, []);
 	useEffect(() => {
 		if (dashboardCurrentTab !== tabSelected) {
@@ -64,7 +65,7 @@ export const GoalsReview = (props: any) => {
 							tabSelected={tabSelected}
 							handleTabChange={handleTabChange}
 							{...props}
-							userDetails={userDetails}
+							userDetails={userData}
 						/>
 					</Box>
 					<Box className='page-subheader-right'>
@@ -74,7 +75,7 @@ export const GoalsReview = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<GoalReviewTabPanel value={tabSelected} index={0}>
-					<SelfReview {...props} fromTeamDetails={false} drUserData={userDetails} backClicked={() => {}} />
+					<SelfReview {...props} fromTeamDetails={false} drUserData={userData} backClicked={() => {}} />
 				</GoalReviewTabPanel>
 				<GoalReviewTabPanel value={tabSelected} index={1}>
 					{performanceReviewDrUserData && performanceReviewDrUserData.employeeId ? (
