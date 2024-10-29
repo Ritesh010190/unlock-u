@@ -799,6 +799,7 @@ const getPerformanceGoalReviewCycleSuccess = (payload) => ({
 	type: GET_PERFORMANCE_REVIEW_SUCCESS,
 	payload,
 });
+
 const getPerformanceGoalReviewCycleFailed = (error) => ({
 	type: GET_PERFORMANCE_REVIEW_FAILED,
 	payload: error,

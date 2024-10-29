@@ -12,6 +12,7 @@ import {
 	getSelfReviewList,
 	saveGoalReviewSavedApi,
 	setPerfomanceGoalAttachmentCount,
+	setPerformanceReviewDrUserData,
 } from '../../action/adminSettings';
 import { checkUnSavePopUpVisible, formatFeedbackDate, getMonthDateYearTime, getUserDetails } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
@@ -248,11 +249,11 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 	};
 
 	const handleDialogCancelClick = (e: any, type: any) => {
-		if (type === 1 && openDeleteDialog.status !== 3) {
+		if (type === 1) {
 			saveUserGoalClick(openDeleteDialog.isDraft, openDeleteDialog.status);
 		}
 		if (type === 1 && openDeleteDialog.status === 3) {
-			clearForm();
+			//clearForm();
 		}
 		setOpenDeleteDialog({ open: false, isDraft: false, status: 0 });
 	};
@@ -324,25 +325,29 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 	};
 	const saveUserGoalClick = async (isDraft = false, status: number) => {
 		try {
-			let formData: any = validateForm(isDraft, status);
+			let formData: any = status !== 3 ? validateForm(isDraft, status) : null;
 			//console.log('formData', formData);return false;
-			let postGoalData: any[] = formData.postGoalData;
-			let formError: boolean = formData.formError;
+			let postGoalData: any[] = formData?.postGoalData ? formData?.postGoalData : [];
+			let formError: boolean = formData?.formError ? formData?.formError : false;
 			const requestParams = {
 				performanceGoalRatingAssessmentId: 0,
 				performanceGoalReviewCycleId: currentGoalReviewCycle?.performanceGoalReviewCycleId,
 				employeeId: userDetails?.employeeId,
 				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
-				performanceGoalReviewWorkFlowTypeId: fromTeamDetails ? 2 : 1,
-				status: isDraft ? 1 : status,
+				performanceGoalReviewWorkFlowTypeId: status === 3 ? 1 : fromTeamDetails ? 2 : 1,
+				status: status === 3 ? status : isDraft ? 1 : status,
 				performanceGoalRatingAssessmentDetailRequest: postGoalData,
 				reportingTo: fromTeamDetails ? loggedInUserDetail.employeeId : 0,
 			};
-			if (!formError || isDraft) {
+			if (!formError || isDraft || status === 3) {
 				const response: any = await dispatch(saveGoalReviewSavedApi(requestParams));
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-					setPerformanceGoalsList(response?.data.entity);
-					getUserPerformanceGoalsList();
+					if (status === 3) {
+						dispatch(setPerformanceReviewDrUserData(null));
+					} else {
+						setPerformanceGoalsList(response?.data.entity);
+						getUserPerformanceGoalsList();
+					}
 					enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
 						variant: 'success',
 						autoHideDuration: 3000,
@@ -694,18 +699,20 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 							)}
 							{performanceGoalsList?.status === 0 ? (
 								<>
-									{/* <OKRButton
+									{
+										<OKRButton
 											className={'btn-link'}
 											id='pip_create_submit_form'
 											text={t('reconsiderLabel')}
 											handleClick={() => {
 												showSavePopup(false, 3);
 											}}
-										/> */}
+										/>
+									}
 									<OKRButton
 										className={'btn-primary'}
 										id='pip_create_submit_form'
-										text={t('submit')}
+										text={t('submitnNext')}
 										handleClick={() => {
 											showSavePopup(false, 2);
 										}}
@@ -715,7 +722,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 								<OKRButton
 									className={'btn-primary'}
 									id='pip_create_submit_form'
-									text={t('submit')}
+									text={t('submitnNext')}
 									handleClick={() => {
 										showSavePopup(false, 2);
 									}}
