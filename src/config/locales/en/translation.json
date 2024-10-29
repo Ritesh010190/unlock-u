@@ -2320,5 +2320,6 @@
 	"finalRatings":"Final Ratings",
 	"comprehensiveRatingText":"Comprehensive rating for Salary increments, and promotions",
 	"eligibleForSalaryIncrement":"Eligible for Salary Increment",
-	"eligibleForPromotion":"Eligible for Promotion"
+	"eligibleForPromotion":"Eligible for Promotion",
+	"finalCommentsLabel":"Final Comments"
 }

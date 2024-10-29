@@ -9,7 +9,8 @@ import { RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 import ReactDateRangePicker from 'react-daterange-picker';
 import { Enums } from '../../config/enums';
 import { NoUnitsIcon } from '../../config/svg/MyGoalSvg';
-import { DesignationIcon } from '../../config/svg/CommonSvg';
+import { CommentIcon, DesignationIcon } from '../../config/svg/CommonSvg';
+import CkEditor from '../Common/CkEditor/CkEditor';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -102,6 +103,8 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			},
 		],
 	};
+	const formDisabled = false;
+	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
 
 	return (
 		<Box className='final-ratings-card full-rectangular-card'>
@@ -253,303 +256,41 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 					<Box className='user-final-review-info-col'></Box>
 				</Box>
 			</Box>
-			{/* <Box className='so-setting-card-row'>
-				<Box className='so-setting-card-col so-creator-col'>
-					<Typography variant='h5' className='font-weight-normal'>
-						{t('addCreatorSoLabel')}
-					</Typography>
-					<Box className='creator-info'>
-						{selectedUser && selectedUser.length ? (
-							<Box className='user-info'>
-								<Box className='user-img'>
-									<Tooltip arrow title={`${selectedUser[0]?.firstName} ${selectedUser[0]?.lastName}`}>
-										{selectedUser[0]?.imagePath && selectedUser[0]?.imagePath.trim() !== '' ? (
-											<Avatar className='avatar-default' src={selectedUser[0].imagePath} />
-										) : selectedUser[0].firstName ? (
-											<Avatar className='avatar-default'>{getUserName(selectedUser[0])}</Avatar>
-										) : (
-											<></>
-										)}
-									</Tooltip>
-								</Box>
-							</Box>
-						) : (
-							<UserCirclePlaceholderIcon />
-						)}
-						<OKRButton
-							id='add-creator'
-							className='add-btn2'
-							icon={<AddIconSvg />}
-							disabled={!initialSoSettings?.isSofeature}
-							handleClick={handleAddCreatorClick}
-						/>
-						{addCreatorOpen && (
-							<SearchUserPopover
-								{...props}
-								addContributorAnchorEl={addCreatorAnchorEl}
-								addContributorOpen={addCreatorOpen}
-								setAddContributorOpen={setAddCreatorOpen}
-								setAddContributorAnchorEl={setAddCreatorAnchorEl}
-								isCustomStyle={customStyle}
-								onSelectedUser={onSelectedUser}
-								handleSearchUserInputChange={handleSearchUserInputChange}
-								popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
-								customId={'role-card-src-field'}
-								isOwnerSearch={true}
-							/>
-						)}
-					</Box>
-					<Typography variant='subtitle1'>{t('addCreatorSoNotes')}</Typography>
-				</Box>
-				<Box className='so-setting-card-col'>
-					<Typography variant='h5' className='font-weight-normal'>
-						{t('visibiltySoSettingLabel')}
-					</Typography>
-					<Box className='setting-box-list'>
-						<OKRButton
-							className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
-							icon={<NoUnitsIcon />}
-							text={'None'}
-							disabled={!initialSoSettings?.isSofeature}
-							handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 1)}
-						/>
-						<OKRButton
-							className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.TWO ? 'active' : ''}`}
-							icon={<TeamIcon />}
-							text={'All Users'}
-							disabled={!initialSoSettings?.isSofeature}
-							handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 2)}
-						/>
-						<OKRButton
-							className={`setting-box ${initialSoSettings?.soVisibilityTypeId === Enums.THREE ? 'active' : ''}`}
-							icon={<UserIcon />}
-							text={'Specific Users'}
-							disabled={!initialSoSettings?.isSofeature}
-							handleClick={(event) => handleChangeSoVisibilityForUser(event, 'soVisibilityTypeId', 3)}
-						/>
-					</Box>
-					{initialSoSettings?.soVisibilityTypeId === Enums.THREE ? (
-						<UserAvatarGroup
-							{...props}
-							assignedUserDetails={
-								includedUseList && includedUseList?.selectedUser && includedUseList?.selectedUser.length > 0
-									? includedUseList?.selectedUser.map((item: any) => item)
-									: []
-							}
-							isUserPlaceholder={true}
-							subTitle={' '}
-							helpText={' '}
-							max={6}
-							handleAddUserClick={handleAddUserClick}
-							// handleAddUserClick={handleExcludeUserClick}
-							isOnHoverVisible={false}
-							isUserAvatarClick={true}
-							handleUserAvatarClick={handleUserAvatarClick}
-							isDisabled={!initialSoSettings?.isSofeature}
-						/>
-					) : (
-						<></>
-					)}
-					{openUserDrawer && openUserDrawer?.open && (
-						<MainDrawer
-							open={openUserDrawer?.open || false}
-							loader={loader}
-							transitionDuration={{ enter: 500, exit: 1000 }}
-							headerTitle={
-								openUserDrawer?.type === 'viewSoVisibilitySpecificUsers' ? 'Selected Users' : t('addUserLabel')
-							}
-							children={
-								<Box className='drawer-inner-content'>
-									{openUserDrawer?.type === 'SoVisibilitySpecificUsers' ||
-									openUserDrawer?.type === 'viewSoVisibilitySpecificUsers' ? (
-										<SoAddUserDrawer
-											settingType={'soVisibility'}
-											type={openUserDrawer?.type || ''}
-											selectedUserDetails={openUserDrawer?.selectedUserDetails}
-											includedUseList={includedUseList}
-											setIncludedUseList={setIncludedUseList}
-											localArrList={localArrList}
-											setLocalArrList={setLocalArrList}
-											setLoader={setLoader}
-											isEdited={isSoUsersEdited}
-											setIsEdited={setIsSoUsersEdited}
-											isSoVisibilitySpecificUserSelected={true}
-										/>
-									) : (
-										<></>
-									)}
-								</Box>
-							}
-							saveButtonText={t('saveBtn')}
-							rightCloseBtn={false}
-							drawerClassName={'main-drawer-panel '}
-							isSaveButtonVisible={openUserDrawer?.type !== 'viewSoVisibilitySpecificUsers' ? true : false}
-							handleDrawerClose={(event: any) => handleDrawerClose(event, 'cancel')}
-							handleSaveClick={(event: any) => handleDrawerClose(event, 'include')}
-							handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-						/>
-					)}
-				</Box>
-			</Box>
-			<Box className='so-setting-card-separator'></Box>
-			<Box className='progress-setting-area'>
-				<Box className='so-setting-head'>
-					<Typography variant='h4' className='font-weight-normal'>
-						{t('progress')}
-					</Typography>
-				</Box>
-				<Box className='so-setting-switch'>
-					<FormControlLabel
-						control={
-							<Switch
-								disabled={!initialSoSettings?.isSofeature}
-								name='Set Strategic Objective'
-								checked={initialSoSettings?.calculationTechniqueTypeId === Enums.ZERO ? false : true}
-								onChange={(event) =>
-									handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', event?.target?.checked ? 1 : 0)
-								}
-							/>
-						}
-						label={t('setProgressLabel')}
-						labelPlacement='end'
-						className='toggle-label'
-					/>
-				</Box>
-				<Box className='so-setting-card-row'>
-					<Box className='so-setting-card-col so-creator-col'>
-						<Box className='setting-box-list'>
-							<OKRButton
-								className={`setting-box ${initialSoSettings?.calculationTechniqueTypeId === Enums.ONE ? 'active' : ''}`}
-								icon={<AutoRollUp />}
-								text={'Auto Roll-up'}
-								disabled={handleSOProgressCheckDisabled()}
-								handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
-							/>
-							<OKRButton
-								className={`setting-box ${initialSoSettings?.calculationTechniqueTypeId === Enums.TWO ? 'active' : ''}`}
-								icon={<ManualUpdate />}
-								text={'Manual Update'}
-								disabled={handleSOProgressCheckDisabled()}
-								handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
-							/>
-						</Box>
-					</Box>
-					<Box className='so-setting-card-col'>
-						<Typography variant='h5' className='font-weight-normal'>
-							{t('visibiltyProgresLabel')}
-						</Typography>
-						<Box className='setting-box-list'>
-							<OKRButton
-								className={`setting-box ${initialSoSettings?.progressVisibilityTypeId === Enums.ONE ? 'active' : ''}`}
-								icon={<NoUnitsIcon />}
-								text={'None'}
-								disabled={!initialSoSettings?.isSofeature}
-								handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 1)}
-							/>
-							<OKRButton
-								className={`setting-box  ${initialSoSettings?.progressVisibilityTypeId === Enums.TWO ? 'active' : ''}`}
-								icon={<TeamIcon />}
-								text={'All Users'}
-								disabled={
-									!initialSoSettings?.isSofeature ||
-									initialSoSettings?.soVisibilityTypeId === Enums.THREE ||
-									initialSoSettings?.soVisibilityTypeId === Enums.ONE
-								}
-								handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 2)}
-							/>
-							<OKRButton
-								className={`setting-box  ${
-									initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? 'active' : ''
-								}`}
-								icon={<UserIcon />}
-								text={'Specific Users'}
-								disabled={!initialSoSettings?.isSofeature || initialSoSettings?.soVisibilityTypeId === Enums.ONE}
-								handleClick={(event) => handleChangeSoVisibilityProgressForUser(event, 'progressVisibilityTypeId', 3)}
-							/>
-						</Box>
+			<Box className='final-rating-comment-box'>
+				<Box className='final-rating-label'>
+					<CommentIcon />
 
-						{initialSoSettings?.progressVisibilityTypeId === Enums.THREE ? (
-							<UserAvatarGroup
-								{...props}
-								assignedUserDetails={
-									includedProgressUseList &&
-									includedProgressUseList?.selectedUser &&
-									includedProgressUseList?.selectedUser.length > 0
-										? includedProgressUseList?.selectedUser.map((item: any) => item)
-										: []
-								}
-								isUserPlaceholder={true}
-								subTitle={' '}
-								helpText={' '}
-								max={6}
-								handleAddUserClick={handleAddProgressUserClick}
-								isOnHoverVisible={false}
-								isUserAvatarClick={true}
-								handleUserAvatarClick={handleProgressUserAvatarClick}
-								isDisabled={!initialSoSettings?.isSofeature || initialSoSettings?.soVisibilityTypeId === Enums.THREE}
+					<Typography variant='h4' className='font-weight-normal'>
+						{t('finalCommentsLabel')}
+						<i style={{ color: 'red' }}>*</i>
+					</Typography>
+				</Box>
+				<Box className={`final-rating-comment-field helperText-bottom editior-pane long-text preview-overlay`}>
+					{formDisabled ? (
+						<Box className='view-only-comment long-text'>
+							<span dangerouslySetInnerHTML={{ __html: htmlContent || 'No comment' }}></span>
+						</Box>
+					) : (
+						<>
+							<CkEditor
+								placeholder={t('Enter your final comments')}
+								showEmoticons={true}
+								value={''}
+								// handleEditorChange={(value: string) => {
+								// 	if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
+								// 		setErrorData({ ...errorData, comment: true });
+								// 	} else {
+								// 		setFinalRatingComment(value);
+								// 		setErrorData({ ...errorData, comment: false });
+								// 	}
+								// 	setFinalRatingComment(value);
+								// 	//setIsFormEdited(true);
+								// }}
 							/>
-						) : (
-							<></>
-						)}
-						{openProgressUserDrawer && openProgressUserDrawer?.open && (
-							<MainDrawer
-								open={openProgressUserDrawer?.open || false}
-								loader={loader}
-								transitionDuration={{ enter: 500, exit: 1000 }}
-								headerTitle={
-									openProgressUserDrawer?.type === 'viewProgressVisibilitySpecificUsers'
-										? 'Selected Users'
-										: t('addUserLabel')
-								}
-								children={
-									<Box className='drawer-inner-content'>
-										{openProgressUserDrawer?.type === 'progressVisibilitySpecificUsers' ||
-										openProgressUserDrawer?.type === 'viewProgressVisibilitySpecificUsers' ? (
-											<SoAddUserDrawer
-												settingType={'progressVisibility'}
-												type={openProgressUserDrawer?.type || ''}
-												selectedUserDetails={openProgressUserDrawer?.selectedUserDetails}
-												includedUseList={includedProgressUseList}
-												setIncludedUseList={setIncludedProgressUseList}
-												localArrList={localArrProgressList}
-												setLocalArrList={setLocalArrProgressArrList}
-												setLoader={setLoader}
-												isEdited={isProgressUsersEdited}
-												setIsEdited={setIsProgressUsersEdited}
-												isSoVisibilitySpecificUserSelected={
-													initialSoSettings?.soVisibilityTypeId === Enums.THREE ? false : true
-												}
-											/>
-										) : (
-											<></>
-										)}
-									</Box>
-								}
-								saveButtonText={t('saveBtn')}
-								rightCloseBtn={false}
-								drawerClassName={'main-drawer-panel '}
-								isSaveButtonVisible={
-									openProgressUserDrawer?.type !== 'viewProgressVisibilitySpecificUsers'
-										? initialSoSettings?.soVisibilityTypeId === Enums.THREE
-											? false
-											: true
-										: false
-								}
-								handleDrawerClose={(event: any) => handleProgressDrawerClose(event, 'cancel')}
-								handleSaveClick={(event: any) => handleProgressDrawerClose(event, 'include')}
-								handleCancelClick={(event: any) => handleProgressDrawerClose(event, 'cancel')}
-							/>
-						)}
-					</Box>
+						</>
+					)}
 				</Box>
 			</Box>
-			<Box className='so-setting-card-actions'>
-				<Box className='so-setting-card-actions-left'></Box>
-				<Box className='so-setting-card-actions-right'>
-					<OKRButton className='btn-link' text={t('resetLabel')} handleClick={handleResetSoSettingsForUser} />
-					<OKRButton className='btn-primary' text={t('saveBtn')} handleClick={handleSaveSoSettingsForUser} />
-				</Box>
-			</Box> */}
 		</Box>
 	);
 };
