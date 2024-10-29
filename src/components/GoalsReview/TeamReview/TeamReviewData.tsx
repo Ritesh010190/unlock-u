@@ -49,6 +49,9 @@ export const TeamReviewData = (props: any) => {
 	const giveReview = (data: any) => {
 		dispatch(setPerformanceReviewDrUserData(data));
 	};
+	const goToUserReview = (data: any) => {
+		dispatch(setPerformanceReviewDrUserData(data));
+	};
 
 	return (
 		<>
@@ -134,6 +137,11 @@ export const TeamReviewData = (props: any) => {
 						<Box className='cell-wrap'>
 							<Typography
 								className={`font-weight-bold ${users.selfFinalRatingId > 0 ? 'cursor-pointer clickable-text' : ''}`}
+								onClick={() => {
+									if (users.selfFinalRatingId) {
+										goToUserReview(users);
+									}
+								}}
 							>
 								{users.selfReviewStatus}
 							</Typography>

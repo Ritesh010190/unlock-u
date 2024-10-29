@@ -41,6 +41,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
+	//HERE
 	return (
 		<Box className='user-tabpanel-inner'>
 			<Box className='user-tabpanel-head'>
