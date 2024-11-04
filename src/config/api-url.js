@@ -663,6 +663,7 @@ export const FEEDBACK_AVAILABLE_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/Is
 export const FEEDBACK_SEARCH_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneEmployeeSearch`;
 export const GOAL_REVIEW_SAVE = `${UserManagement}/PerformanceGoalRatingAssessment`;
 export const TEAM_REVIEW_USER_LIST = `${UserManagement}/PerformanceGoalRatingAssessment/TeamsReviewList`;
+export const GET_RATING_DROPDOWN_DATA = `${UserManagement}/PerformanceGoalRatingAssessment/GetFinalRatingMaster`;
 export const FEEDBACK_PERMISSION_SEARCH = `${FEEDBACK_BASE_URL}/EmployeeFeedback/FeedbackEmployeeSearch`;
 export const FEEDBACK_PERMISSION = `${FEEDBACK_BASE_URL}/FeedbackSetting/EmployeeFeedbackPermission`;
 

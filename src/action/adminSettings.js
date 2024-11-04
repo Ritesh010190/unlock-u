@@ -74,6 +74,7 @@ import {
 	getPerformanceGoalReviewCycleAPI,
 	getSelfReviewListAPI,
 	saveGoalReviewSaveAPI,
+	getRatingDropdownDataAPI,
 	getTeamReviewUserListAPI,
 	deleteGoalReviewCycleAPI,
 	getPermissionSearch,
@@ -116,6 +117,7 @@ import {
 	GET_PERFORMANCE_REVIEW_SUCCESS,
 	GET_PERFORMANCE_REVIEW_FAILED,
 	SET_PERFORMANCE_REVIEW_DRUSERDATA,
+	SET_PERFORMANCE_SELF_REVIEW_DRUSERDATA,
 } from './actionTypes';
 const searchPending = () => ({
 	type: actionTypes.SEARCH_PENDING,
@@ -594,6 +596,11 @@ export const saveGoalReviewSavedApi = (payload) => {
 		return saveGoalReviewSaveAPI(payload);
 	};
 };
+export const getRatingDropdownData = (payload) => {
+	return () => {
+		return getRatingDropdownDataAPI(payload);
+	};
+};
 
 export const getTeamReviewUserList = (payload) => {
 	return () => {
@@ -820,3 +827,8 @@ export const getPerformanceGoalReviewCycle = (data) => {
 			});
 	};
 };
+
+export const setPerformanceSelfReviewDrUserData = (payload) => ({
+	type: SET_PERFORMANCE_SELF_REVIEW_DRUSERDATA,
+	payload,
+});

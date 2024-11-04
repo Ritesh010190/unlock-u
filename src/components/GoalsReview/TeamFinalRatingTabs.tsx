@@ -35,11 +35,14 @@ function a11yProps(index: number) {
 }
 
 export const TeamFinalRatingTabs: React.FC<any> = (props) => {
-	const { drUserData, fromTeamDetails } = props;
+	const { drUserData, fromTeamDetails, isDrSelfReviewData } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
+	};
+	const handleNext = () => {
+		setTabSelected(1);
 	};
 	//HERE
 	return (
@@ -59,7 +62,12 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 				<Box className='user-tabpanel-head-right'></Box>
 			</Box>
 			<TeamFinalRatingTabPanel value={tabSelected} index={0}>
-				<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
+				<ReviewGoalListing
+					drUserData={drUserData}
+					fromTeamDetails={fromTeamDetails}
+					isDrSelfReviewData={isDrSelfReviewData}
+					handleNext={handleNext}
+				/>
 			</TeamFinalRatingTabPanel>
 			<TeamFinalRatingTabPanel value={tabSelected} index={1}>
 				<TeamReviewFinalRating />

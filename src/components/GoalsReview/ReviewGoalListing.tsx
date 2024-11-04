@@ -24,7 +24,7 @@ import { GoalSettings } from './GoalSettings';
 import { StarRating } from './SelfReview/StarRating';
 
 export const ReviewGoalListing: React.FC<any> = (props) => {
-	const { drUserData, fromTeamDetails } = props;
+	const { drUserData, fromTeamDetails, isDrSelfReviewData = true, handleNext } = props;
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const loggedInUserDetail = getUserDetails();
@@ -347,6 +347,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 					} else {
 						setPerformanceGoalsList(response?.data.entity);
 						getUserPerformanceGoalsList();
+						handleNext && handleNext();
 					}
 					enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
 						variant: 'success',
@@ -668,8 +669,8 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-
-				{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
+				{console.log('isDrSelfReviewData ---------------', isDrSelfReviewData)}
+				{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 ? (
 					<Box className='performance-goals-action'>
 						<Box>
 							{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
@@ -714,7 +715,8 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 										id='pip_create_submit_form'
 										text={t('submitnNext')}
 										handleClick={() => {
-											showSavePopup(false, 2);
+											//showSavePopup(false, 2);
+											handleNext && handleNext();
 										}}
 									/>
 								</>
@@ -730,6 +732,8 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 							)}
 						</Box>
 					</Box>
+				) : (
+					<></>
 				)}
 				{categorySettingsOpen.open && (
 					<CategorySettings
