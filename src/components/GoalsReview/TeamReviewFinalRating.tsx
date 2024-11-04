@@ -263,7 +263,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										allCycleDetails={[]}
 										isCycleVisible={false}
 										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.ONE}
+										numberOfCalendars={Enums.TWO}
 										selectionType={'range'}
 										placeholderText={t('selectDateLabel')}
 										isDatePickerDisable={false}
