@@ -6,11 +6,13 @@ import Highcharts from 'highcharts';
 import { AcceptIcon, BottomArrowIcon, FinalRatingIcon2, SalaryIcon } from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
-import ReactDateRangePicker from 'react-daterange-picker';
 import { Enums } from '../../config/enums';
 import { NoUnitsIcon } from '../../config/svg/MyGoalSvg';
 import { CommentIcon, DesignationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
+import ReactDateRangePicker from '../Common/ReactDateRangePicker';
+import { useDispatch } from 'react-redux';
+import { getRatingDropdownData } from '../../action/adminSettings';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -20,7 +22,17 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	minDateValue.setMonth(minDateValue.getMonth() - 18);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
+	const [finalRatingData, setFinalRatingData] = useState<any>({
+		salaryIncrement: false,
+		promotion: false,
+		finalComment: '',
+		startDate: null,
+		endDate: null,
+		ratingId: 0,
+	});
 
+	const [ratingDropdownData, setRatingDropdownData] = useState<any[]>([]);
 	const handleRatingDropdown = () => {
 		setOpenFinalRating((prev: Boolean) => !prev);
 	};
@@ -106,6 +118,20 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const formDisabled = false;
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
 
+	useEffect(() => {
+		loadRatingDropdownData('');
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	const dispatch = useDispatch();
+	const loadRatingDropdownData = async (requestPayload: any) => {
+		try {
+			const response: any = await dispatch(getRatingDropdownData(requestPayload));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				setRatingDropdownData(response.data.entityList);
+			} else {
+			}
+		} catch (error) {}
+	};
 	return (
 		<Box className='final-ratings-card full-rectangular-card'>
 			<Box className='final-ratings-head'>
@@ -149,7 +175,11 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									<OKRButton
 										//disabled={formDisabled}
 										className={`dropdown-button button-placeholder`}
-										text={'-- Select --'}
+										text={`${
+											finalRatingData.ratingId && finalRatingData.ratingId !== 0
+												? finalRatingData.ratingName
+												: '-- Select --'
+										}`}
 										icon={<BottomArrowIcon />}
 										handleClick={() => handleRatingDropdown()}
 									/>
@@ -158,12 +188,22 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										<ClickAwayListener onClickAway={handleRatingClickAway}>
 											<Box className='ques-type-dropdown'>
 												<List component='div' disablePadding>
-													<ListItem component='div' className={'active'}>
-														<Typography>Rating 1</Typography>
-													</ListItem>
-													<ListItem component='div'>
-														<Typography>Rating 2</Typography>
-													</ListItem>
+													{ratingDropdownData.map((item: any) => (
+														<ListItem
+															component='div'
+															className={'active'}
+															onClick={(e) => {
+																setFinalRatingData({
+																	...finalRatingData,
+																	ratingId: item.id,
+																	ratingName: item.name,
+																});
+																handleRatingClickAway();
+															}}
+														>
+															<Typography>{item.name}</Typography>
+														</ListItem>
+													))}
 												</List>
 											</Box>
 										</ClickAwayListener>
@@ -181,18 +221,22 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 							</Box>
 							<Box className='setting-box-list'>
 								<OKRButton
-									className={`setting-box active`}
+									className={`setting-box ${finalRatingData.salaryIncrement === true ? 'active' : ''}`}
 									icon={<AcceptIcon />}
 									text={t('yesLabel')}
 									//disabled={handleSOProgressCheckDisabled()}
-									//handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
+									handleClick={(event) => {
+										setFinalRatingData({ ...finalRatingData, salaryIncrement: true });
+									}}
 								/>
 								<OKRButton
-									className={`setting-box`}
+									className={`setting-box ${finalRatingData.salaryIncrement === false ? 'active' : ''}`}
 									icon={<NoUnitsIcon />}
 									text={t('noLabel')}
 									//disabled={handleSOProgressCheckDisabled()}
-									//handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
+									handleClick={(event) => {
+										setFinalRatingData({ ...finalRatingData, salaryIncrement: false });
+									}}
 								/>
 							</Box>
 						</Box>
@@ -204,26 +248,29 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 								{t('requestOnetoOne')} <i style={{ color: 'red' }}>*</i>
 							</FormLabel>
 							<Box className='calendar-start-end-fields'>
-								{/* <ReactDateRangePicker
-									type={'joiningDate'}
-									startDateValue={null}
-									minimumDate={minDateValue}
-									maximumDate={maxDateValue}
-									handleDateSelection={(range: any, start: any, end: any) => {
-										handleEditTieFrameDateRangeSelection && handleEditTieFrameDateRangeSelection(range, start, end);
-									}}
-									isDateRangeTextFieldVisible={true}
-									isOnlyDueDateVisible={false}
-									allCycleDetails={[]}
-									isCycleVisible={false}
-									isEndOfMonthVisible={false}
-									numberOfCalendars={Enums.ONE}
-									selectionType={'single'}
-									selectedDateRange={null}
-									setSelectedDateRange={() => {}}
-									placeholderText={t('selectDateLabel')}
-									isDatePickerDisable={false}
-								/> */}
+								{
+									<ReactDateRangePicker
+										type={'joiningDate'}
+										startDateValue={null}
+										minimumDate={minDateValue}
+										maximumDate={maxDateValue}
+										handleDateSelection={(range: any, start: any, end: any) => {
+											setSelectedKrDateRange(range);
+											setFinalRatingData({ ...finalRatingData, startDate: start, endDate: end });
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'range'}
+										placeholderText={t('selectDateLabel')}
+										isDatePickerDisable={false}
+										selectedDateRange={selectedKrDateRange}
+										setSelectedDateRange={setSelectedKrDateRange}
+									/>
+								}
 							</Box>
 							<Typography variant='body2'>Review discussion date with employee</Typography>
 						</Box>
@@ -237,18 +284,22 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 							</Box>
 							<Box className='setting-box-list'>
 								<OKRButton
-									className={`setting-box active`}
+									className={`setting-box ${finalRatingData.promotion === true ? 'active' : ''}`}
 									icon={<AcceptIcon />}
 									text={t('yesLabel')}
 									//disabled={handleSOProgressCheckDisabled()}
-									//handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 1)}
+									handleClick={(event) => {
+										setFinalRatingData({ ...finalRatingData, promotion: true });
+									}}
 								/>
 								<OKRButton
-									className={`setting-box`}
+									className={`setting-box ${finalRatingData.promotion === false ? 'active' : ''}`}
 									icon={<NoUnitsIcon />}
 									text={t('noLabel')}
 									//disabled={handleSOProgressCheckDisabled()}
-									//handleClick={(event) => handleChangeSoProgressForUser(event, 'calculationTechniqueTypeId', 2)}
+									handleClick={(event) => {
+										setFinalRatingData({ ...finalRatingData, promotion: false });
+									}}
 								/>
 							</Box>
 						</Box>
@@ -275,17 +326,14 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 							<CkEditor
 								placeholder={t('Enter your final comments')}
 								showEmoticons={true}
-								value={''}
-								// handleEditorChange={(value: string) => {
-								// 	if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
-								// 		setErrorData({ ...errorData, comment: true });
-								// 	} else {
-								// 		setFinalRatingComment(value);
-								// 		setErrorData({ ...errorData, comment: false });
-								// 	}
-								// 	setFinalRatingComment(value);
-								// 	//setIsFormEdited(true);
-								// }}
+								value={finalRatingData.finalComment}
+								handleEditorChange={(value: string) => {
+									if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
+									} else {
+									}
+									setFinalRatingData({ ...finalRatingData, finalComment: value });
+									//setIsFormEdited(true);
+								}}
 							/>
 						</>
 					)}

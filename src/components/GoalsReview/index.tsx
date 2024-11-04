@@ -19,7 +19,7 @@ export const GoalsReview = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
-	const { currentGoalReviewCycle, performanceReviewDrUserData } = useSelector(
+	const { performanceSelfReviewDrUserData, performanceReviewDrUserData } = useSelector(
 		(state: any) => state.adminSettingReducer
 	);
 
@@ -78,24 +78,57 @@ export const GoalsReview = (props: any) => {
 					<SelfReview {...props} fromTeamDetails={false} drUserData={userData} backClicked={() => {}} />
 				</GoalReviewTabPanel>
 				<GoalReviewTabPanel value={tabSelected} index={1}>
-					{performanceReviewDrUserData && performanceReviewDrUserData.employeeId ? (
+					{(performanceReviewDrUserData && performanceReviewDrUserData.employeeId) ||
+					(performanceSelfReviewDrUserData && performanceSelfReviewDrUserData.employeeId) ? (
 						<SelfReview
 							{...props}
 							fromTeamDetails={true}
-							drUserData={performanceReviewDrUserData}
+							drUserData={
+								performanceSelfReviewDrUserData !== null ? performanceSelfReviewDrUserData : performanceReviewDrUserData
+							}
+							isDrSelfReviewData={performanceSelfReviewDrUserData !== null}
 							backClicked={() => {
 								giveReviewReset();
 							}}
 						/>
 					) : (
-						<TeamReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+						<TeamReview
+							{...props}
+							fromTeamDetails={false}
+							drUserData={{}}
+							backClicked={() => {}}
+							fromApproval={false}
+						/>
 					)}
 				</GoalReviewTabPanel>
-				{okrMasterData?.isApprovals && (
-					<GoalReviewTabPanel value={tabSelected} index={2}>
-						<SelfReview {...props} fromTeamDetails={false} drUserData={{}} backClicked={() => {}} />
+				{
+					/*okrMasterData?.isApprovals &&*/ <GoalReviewTabPanel value={tabSelected} index={2}>
+						{(performanceReviewDrUserData && performanceReviewDrUserData.employeeId) ||
+						(performanceSelfReviewDrUserData && performanceSelfReviewDrUserData.employeeId) ? (
+							<SelfReview
+								{...props}
+								fromTeamDetails={true}
+								drUserData={
+									performanceSelfReviewDrUserData !== null
+										? performanceSelfReviewDrUserData
+										: performanceReviewDrUserData
+								}
+								isDrSelfReviewData={performanceSelfReviewDrUserData !== null}
+								backClicked={() => {
+									giveReviewReset();
+								}}
+							/>
+						) : (
+							<TeamReview
+								{...props}
+								fromTeamDetails={false}
+								drUserData={{}}
+								backClicked={() => {}}
+								fromApproval={true}
+							/>
+						)}
 					</GoalReviewTabPanel>
-				)}
+				}
 			</Box>
 		</>
 	);
