@@ -11,9 +11,11 @@ import { NoUnitsIcon } from '../../config/svg/MyGoalSvg';
 import { CommentIcon, DesignationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { getRatingDropdownData } from '../../action/adminSettings';
 import { formatFeedbackDate } from '../../config/utils';
+import { saveFinalRatingReview } from '../../services/adminSettingsService';
+import { useSnackbar } from 'notistack';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -33,8 +35,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		promotionDesignation: '',
 		finalComment: '',
 		changedFinalRatingId: 0,
-		status: 0,
+		status: 2,
 	};
+	const { enqueueSnackbar } = useSnackbar();
+
 	const [finalRatingData, setFinalRatingData] = useState<any>({ ...finalRatingDataContent });
 
 	const [ratingDropdownData, setRatingDropdownData] = useState<any[]>([]);
@@ -45,8 +49,19 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		setOpenFinalRating(false);
 	};
 
-	const handleSave = () => {
+	const handleSave = async () => {
 		let postData: any = { ...finalRatingData, oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate) };
+		const response: any = await dispatch(saveFinalRatingReview(postData));
+		console.log(postData, response);
+		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+			enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+			window.scroll({ top: 0, behavior: 'smooth' });
+		} else {
+			window.scroll({ top: 0, behavior: 'smooth' });
+		}
 	};
 
 	const { chartData } = props;
@@ -347,6 +362,16 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 						</>
 					)}
 				</Box>
+			</Box>
+			<Box className='performance-goals-action'>
+				<OKRButton
+					className={'btn-primary'}
+					id='pip_create_submit_form'
+					text={t('submit')}
+					handleClick={() => {
+						handleSave();
+					}}
+				/>
 			</Box>
 		</Box>
 	);
