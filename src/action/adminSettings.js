@@ -82,6 +82,7 @@ import {
 	getSystemPermissionData,
 	getCategoryAdditionalSearch,
 	updatePerformanceGoalReviewCycleAPI,
+	saveFinalRatingReview,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -601,7 +602,11 @@ export const getRatingDropdownData = (payload) => {
 		return getRatingDropdownDataAPI(payload);
 	};
 };
-
+export const saveFinalRatingReviews = (payload) => {
+	return () => {
+		return saveFinalRatingReview(payload);
+	};
+};
 export const getTeamReviewUserList = (payload) => {
 	return () => {
 		return getTeamReviewUserListAPI(payload);
