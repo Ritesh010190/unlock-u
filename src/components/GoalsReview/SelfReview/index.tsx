@@ -821,20 +821,15 @@ export const SelfReview: React.FC<any> = (props) => {
 							/>
 						)}
 					</div> */}
-					{console.log('isDrSelfReviewData', isDrSelfReviewData, fromTeamDetails)}
 					{fromTeamDetails ? (
 						isDrSelfReviewData ? (
 							<TeamFinalRatingTabs
 								drUserData={drUserData}
 								fromTeamDetails={fromTeamDetails}
-								isDrSelfReviewData={isDrSelfReviewData}
+								isDrSelfReviewData={false}
 							/>
 						) : (
-							<ReviewGoalListing
-								drUserData={drUserData}
-								fromTeamDetails={fromTeamDetails}
-								isDrSelfReviewData={isDrSelfReviewData}
-							/>
+							<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} isDrSelfReviewData={false} />
 						)
 					) : (
 						<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} isDrSelfReviewData={true} />
