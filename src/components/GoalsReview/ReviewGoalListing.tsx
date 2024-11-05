@@ -332,7 +332,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			const requestParams = {
 				performanceGoalRatingAssessmentId: 0,
 				performanceGoalReviewCycleId: currentGoalReviewCycle?.performanceGoalReviewCycleId,
-				employeeId: userDetails?.employeeId,
+				employeeId: fromTeamDetails ? drUserData?.employeeId : userDetails?.employeeId,
 				performanceGoalSetId: performanceGoalsList.performanceGoalSetId,
 				performanceGoalReviewWorkFlowTypeId: status === 3 ? 1 : fromTeamDetails ? 2 : 1,
 				status: status === 3 ? status : isDraft ? 1 : status,
@@ -347,6 +347,8 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 					} else {
 						setPerformanceGoalsList(response?.data.entity);
 						getUserPerformanceGoalsList();
+					}
+					if (requestParams?.status === 2) {
 						handleNext && handleNext();
 					}
 					enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
@@ -669,11 +671,10 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				{console.log('isDrSelfReviewData ---------------', isDrSelfReviewData)}
 				{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 ? (
 					<Box className='performance-goals-action'>
 						<Box>
-							{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
+							{!isDrSelfReviewData && (performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
 								<OKRButton
 									className={'btn-link'}
 									disabled={!isDataChanged}
@@ -698,7 +699,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 									/>
 								</>
 							)}
-							{performanceGoalsList?.status === 0 ? (
+							{!isDrSelfReviewData && performanceGoalsList?.status === 0 ? (
 								<>
 									{
 										<OKRButton
@@ -715,8 +716,8 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 										id='pip_create_submit_form'
 										text={t('submitnNext')}
 										handleClick={() => {
-											//showSavePopup(false, 2);
-											handleNext && handleNext();
+											showSavePopup(false, 2);
+											//handleNext && handleNext();
 										}}
 									/>
 								</>
@@ -724,7 +725,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 								<OKRButton
 									className={'btn-primary'}
 									id='pip_create_submit_form'
-									text={t('submitnNext')}
+									text={t('submit')}
 									handleClick={() => {
 										showSavePopup(false, 2);
 									}}

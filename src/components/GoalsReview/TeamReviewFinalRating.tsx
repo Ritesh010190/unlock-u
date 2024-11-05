@@ -11,8 +11,11 @@ import { NoUnitsIcon } from '../../config/svg/MyGoalSvg';
 import { CommentIcon, DesignationIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { getRatingDropdownData } from '../../action/adminSettings';
+import { formatFeedbackDate } from '../../config/utils';
+import { saveFinalRatingReview } from '../../services/adminSettingsService';
+import { useSnackbar } from 'notistack';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -23,14 +26,20 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
-	const [finalRatingData, setFinalRatingData] = useState<any>({
-		salaryIncrement: false,
-		promotion: false,
+	const finalRatingDataContent = {
+		performanceGoalRatingAssessmentId: 0,
+		oneonOneDate: '',
+		eligibleForSalaryIncrement: true,
+		salaryIncrement: '',
+		eligibleForPromotion: true,
+		promotionDesignation: '',
 		finalComment: '',
-		startDate: null,
-		endDate: null,
-		ratingId: 0,
-	});
+		changedFinalRatingId: 0,
+		status: 2,
+	};
+	const { enqueueSnackbar } = useSnackbar();
+
+	const [finalRatingData, setFinalRatingData] = useState<any>({ ...finalRatingDataContent });
 
 	const [ratingDropdownData, setRatingDropdownData] = useState<any[]>([]);
 	const handleRatingDropdown = () => {
@@ -38,6 +47,21 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	};
 	const handleRatingClickAway = () => {
 		setOpenFinalRating(false);
+	};
+
+	const handleSave = async () => {
+		let postData: any = { ...finalRatingData, oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate) };
+		const response: any = await dispatch(saveFinalRatingReview(postData));
+		console.log(postData, response);
+		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+			enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+			window.scroll({ top: 0, behavior: 'smooth' });
+		} else {
+			window.scroll({ top: 0, behavior: 'smooth' });
+		}
 	};
 
 	const { chartData } = props;
@@ -176,7 +200,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										//disabled={formDisabled}
 										className={`dropdown-button button-placeholder`}
 										text={`${
-											finalRatingData.ratingId && finalRatingData.ratingId !== 0
+											finalRatingData.changedFinalRatingId && finalRatingData.changedFinalRatingId !== 0
 												? finalRatingData.ratingName
 												: '-- Select --'
 										}`}
@@ -191,11 +215,11 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 													{ratingDropdownData.map((item: any) => (
 														<ListItem
 															component='div'
-															className={'active'}
+															className={`${finalRatingData?.changedFinalRatingId === item.id ? 'active' : ''}`}
 															onClick={(e) => {
 																setFinalRatingData({
 																	...finalRatingData,
-																	ratingId: item.id,
+																	changedFinalRatingId: item.id,
 																	ratingName: item.name,
 																});
 																handleRatingClickAway();
@@ -221,21 +245,21 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 							</Box>
 							<Box className='setting-box-list'>
 								<OKRButton
-									className={`setting-box ${finalRatingData.salaryIncrement === true ? 'active' : ''}`}
+									className={`setting-box ${finalRatingData.eligibleForSalaryIncrement === true ? 'active' : ''}`}
 									icon={<AcceptIcon />}
 									text={t('yesLabel')}
 									//disabled={handleSOProgressCheckDisabled()}
 									handleClick={(event) => {
-										setFinalRatingData({ ...finalRatingData, salaryIncrement: true });
+										setFinalRatingData({ ...finalRatingData, eligibleForSalaryIncrement: true });
 									}}
 								/>
 								<OKRButton
-									className={`setting-box ${finalRatingData.salaryIncrement === false ? 'active' : ''}`}
+									className={`setting-box ${finalRatingData.eligibleForSalaryIncrement === false ? 'active' : ''}`}
 									icon={<NoUnitsIcon />}
 									text={t('noLabel')}
 									//disabled={handleSOProgressCheckDisabled()}
 									handleClick={(event) => {
-										setFinalRatingData({ ...finalRatingData, salaryIncrement: false });
+										setFinalRatingData({ ...finalRatingData, eligibleForSalaryIncrement: false });
 									}}
 								/>
 							</Box>
@@ -256,7 +280,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										maximumDate={maxDateValue}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											setSelectedKrDateRange(range);
-											setFinalRatingData({ ...finalRatingData, startDate: start, endDate: end });
+											setFinalRatingData({ ...finalRatingData, oneonOneDate: range });
 										}}
 										isDateRangeTextFieldVisible={true}
 										isOnlyDueDateVisible={false}
@@ -264,7 +288,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										isCycleVisible={false}
 										isEndOfMonthVisible={false}
 										numberOfCalendars={Enums.ONE}
-										selectionType={'range'}
+										selectionType={'single'}
 										placeholderText={t('selectDateLabel')}
 										isDatePickerDisable={false}
 										selectedDateRange={selectedKrDateRange}
@@ -284,21 +308,21 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 							</Box>
 							<Box className='setting-box-list'>
 								<OKRButton
-									className={`setting-box ${finalRatingData.promotion === true ? 'active' : ''}`}
+									className={`setting-box ${finalRatingData.eligibleForPromotion === true ? 'active' : ''}`}
 									icon={<AcceptIcon />}
 									text={t('yesLabel')}
 									//disabled={handleSOProgressCheckDisabled()}
 									handleClick={(event) => {
-										setFinalRatingData({ ...finalRatingData, promotion: true });
+										setFinalRatingData({ ...finalRatingData, eligibleForPromotion: true });
 									}}
 								/>
 								<OKRButton
-									className={`setting-box ${finalRatingData.promotion === false ? 'active' : ''}`}
+									className={`setting-box ${finalRatingData.eligibleForPromotion === false ? 'active' : ''}`}
 									icon={<NoUnitsIcon />}
 									text={t('noLabel')}
 									//disabled={handleSOProgressCheckDisabled()}
 									handleClick={(event) => {
-										setFinalRatingData({ ...finalRatingData, promotion: false });
+										setFinalRatingData({ ...finalRatingData, eligibleForPromotion: false });
 									}}
 								/>
 							</Box>
@@ -338,6 +362,16 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 						</>
 					)}
 				</Box>
+			</Box>
+			<Box className='performance-goals-action'>
+				<OKRButton
+					className={'btn-primary'}
+					id='pip_create_submit_form'
+					text={t('submit')}
+					handleClick={() => {
+						handleSave();
+					}}
+				/>
 			</Box>
 		</Box>
 	);

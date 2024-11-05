@@ -44,7 +44,6 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 	const handleNext = () => {
 		setTabSelected(1);
 	};
-	//HERE
 	return (
 		<Box className='user-tabpanel-inner'>
 			<Box className='user-tabpanel-head'>

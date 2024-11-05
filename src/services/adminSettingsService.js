@@ -72,6 +72,7 @@ import {
 	GET_SYSTEM_PERMISSION_DATA,
 	PERMISSION_CATEGORY_SEARCH,
 	UPDATE_GOALS_REVIEW,
+	SAVE_FINAL_RATING_REVIEW,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -167,3 +168,4 @@ export const savePerformanceGoalReviewCycleAPI = (data) => postRequest(`${POST_G
 export const deleteGoalReviewCycleAPI = (data) => deleteRequest(`${GOALS_REVIEW_CYCLE_DELETE}?${data}`, data);
 export const getPerformanceGoalReviewCycleAPI = (data) => getRequest(`${GET_GOALS_REVIEW_LIST}`, data);
 export const updatePerformanceGoalReviewCycleAPI = (data) => putRequest(`${UPDATE_GOALS_REVIEW}`, data);
+export const saveFinalRatingReview = (data) => putRequest(`${SAVE_FINAL_RATING_REVIEW}`, data);
