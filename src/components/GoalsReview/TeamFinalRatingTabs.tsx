@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { FinalRatingIcon2, PerformanceAssessmentIcon } from '../../config/svg/CommonSvgIcon';
 import { ReviewGoalListing } from './ReviewGoalListing';
 import { TeamReviewFinalRating } from './TeamReviewFinalRating';
+import { TeamReviewTrainings } from './TeamReviewTrainings';
 
 export const TeamFinalRatingTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;

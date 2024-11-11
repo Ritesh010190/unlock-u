@@ -1005,13 +1005,159 @@
 		}
 	}
 }
+.personalized-growth-card {
+	.personalized-growth-head {
+		padding-bottom: 25px;
+	}
+	.course-card-panel-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(calc(25% - 10px), 1fr));
+		grid-gap: 10px;
+		.course-card-panel {
+			cursor: pointer;
+			background: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			.courses-img {
+				.MuiSkeleton-text {
+					background: rgba($color-secondary2, 0.5);
+					@include border-radius(6px 0px 0 6px);
+					height: 100%;
+					transform: none;
+				}
+			}
+			.courses-content-section {
+				padding: 15px;
+				h4 {
+					height: 44px;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					display: -webkit-box;
+					-webkit-line-clamp: 2;
+					-webkit-box-orient: vertical;
+				}
+				.course-session {
+					padding: 15px 0;
+					@include flex;
+					@include align-items(center);
+					@include justify-content(space-between);
+					.course-published,
+					.courses-duration {
+						@include flex;
+						@include align-items(center);
+						svg {
+							margin-right: 5px;
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-hint-help-text;
+							}
+						}
+						.MuiTypography-h6 {
+							color: $color-hint-help-text;
+						}
+					}
+				}
+			}
+			.course-description {
+				height: 64px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				display: -webkit-box;
+				-webkit-line-clamp: 4;
+				-webkit-box-orient: vertical;
+			}
+			.MuiSkeleton-text {
+				background: rgba($color-secondary2, 0.5);
+				@include border-radius(9px);
+			}
+		}
+	}
+	.other-trainings-comment-box {
+		margin-top: 25px;
+		.other-trainings-label {
+			@include flex;
+			@include align-items(center);
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+			}
+		}
+		.other-trainings-comment-field {
+			margin-top: 3px;
+			.view-only-comment {
+				border-top: 1.4px solid $color-secondary2;
+				padding-top: 10px;
+				margin-top: 10px;
+			}
+		}
+	}
+}
 .final-ratings-card {
 	.final-ratings-head {
 		margin-bottom: 20px;
 		@include flex;
 		@include justify-content(space-between);
+		.final-ratings-head-right {
+			@include flex;
+			@include align-items(center);
+			ul {
+				@include flex;
+				@include align-items(center);
+				li {
+					padding: 0;
+					padding-right: 13px;
+					margin-right: 10px;
+					position: relative;
+					width: auto;
+					.MuiButton-root {
+						padding: 0;
+						font-size: $font-size-h6;
+						color: $color-primary1;
+						font-weight: $font-weight-bold;
+						.MuiButton-label {
+							@include flex;
+							@include align-items(center);
+							text-transform: capitalize;
+						}
+						svg {
+							margin-right: 5px;
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+						&:hover {
+							background-color: transparent;
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+					&:after {
+						content: '';
+						width: 3px;
+						height: 3px;
+						position: absolute;
+						right: 0;
+						background: rgba($color-secondary1, 0.5);
+						@include border-radius(6px);
+					}
+					&:last-child {
+						padding: 0;
+						margin: 0;
+						&:after {
+							display: none;
+						}
+					}
+				}
+			}
+		}
 	}
 	.final-rating-label {
+		margin-bottom: 3px;
 		@include flex;
 		@include align-items(center);
 		svg {
@@ -1030,7 +1176,7 @@
 		.user-final-review-info-row {
 			display: -ms-grid;
 			display: grid;
-			grid-gap: 40px;
+			grid-gap: 30px;
 			-ms-grid-columns: repeat(4, 1fr);
 			grid-template-columns: repeat(4, 1fr);
 			.user-final-review-info-col {
@@ -1063,6 +1209,17 @@
 					.MuiTypography-body2 {
 						margin-top: 2px;
 						color: $color-threshold;
+					}
+					input {
+						&.form-control {
+							width: 100%;
+							padding: 4px 10px;
+							font-size: $font-size-h5;
+							line-height: $line-height2;
+							border: 1.4px solid rgba($color-input-field, 0.5);
+							@include border-radius(6px);
+							font-family: $font-family-lato;
+						}
 					}
 				}
 				.setting-box-list {
@@ -1118,13 +1275,22 @@
 					.setting-box-list {
 						margin-top: 5px;
 					}
+					.setting-box-field {
+						margin-top: 10px;
+						.MuiTextField-root {
+							width: 100%;
+							.MuiInputBase-root {
+								background: $color-white;
+							}
+						}
+					}
 				}
 			}
 		}
 	}
 	.final-rating-comment-box {
 		margin-top: 20px;
-		s svg {
+		svg {
 			margin-right: 5px;
 			width: 14px;
 			height: 14px;

@@ -3,12 +3,18 @@ import { Avatar, Box, ClickAwayListener, FormLabel, List, ListItem, TextField, T
 import { useTranslation } from 'react-i18next';
 import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
-import { AcceptIcon, BottomArrowIcon, FinalRatingIcon2, SalaryIcon } from '../../config/svg/CommonSvgIcon';
+import {
+	AcceptIcon,
+	BottomArrowIcon,
+	FinalRatingIcon2,
+	RecommendedIcon,
+	SalaryIcon,
+} from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 import { Enums } from '../../config/enums';
 import { NoUnitsIcon } from '../../config/svg/MyGoalSvg';
-import { CommentIcon, DesignationIcon } from '../../config/svg/CommonSvg';
+import { CommentIcon, ConversationIcon, DesignationIcon, ResponseLogIcon } from '../../config/svg/CommonSvg';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { useDispatch, useSelector } from 'react-redux';
@@ -192,7 +198,16 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 						{t('comprehensiveRatingText')}
 					</Typography>
 				</Box>
-				<Box className='final-ratings-head-right'></Box>
+				<Box className='final-ratings-head-right'>
+					<List disablePadding>
+						<ListItem>
+							<OKRButton icon={<ConversationIcon />} text={t('reviewConversation')} />
+						</ListItem>
+						<ListItem>
+							<OKRButton icon={<ResponseLogIcon />} text={t('finalRatingLogLabel')} />
+						</ListItem>
+					</List>
+				</Box>
 			</Box>
 			<Box className='user-final-review-info-box'>
 				<Box className='user-info v-center'>
@@ -232,7 +247,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										icon={<BottomArrowIcon />}
 										handleClick={() => handleRatingDropdown()}
 									/>
-									<Typography variant='body2'>Calculated based on score</Typography>
+									<Typography variant='body2'>{t('calculatedScoreText')}</Typography>
 									{openFinalRating && (
 										<ClickAwayListener onClickAway={handleRatingClickAway}>
 											<Box className='ques-type-dropdown'>
@@ -286,6 +301,34 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									handleClick={(event) => {
 										setFinalRatingData({ ...finalRatingData, eligibleForSalaryIncrement: false });
 									}}
+								/>
+							</Box>
+							<Box className='setting-box-field'>
+								<Box className='final-rating-label'>
+									<RecommendedIcon />
+									<Typography>
+										{t('incrementRecommend')}
+										<i style={{ color: 'red' }}>*</i>
+									</Typography>
+								</Box>
+								<TextField
+									value={''}
+									name='Increment Recommend'
+									placeholder={t('enterValue')}
+									//error={errorMessage}
+									// helperText={
+									// 	errorMessage && (
+									// 		<React.Fragment>
+									// 			<ErrorIcon />
+									// 			{errorMessage}
+									// 		</React.Fragment>
+									// 	)
+									// }
+									// onChange={(e) => {
+									// 	setInputValue(e.target.value);
+									// 	setErrorMessage('');
+									// }}
+									className='helperText-bottom'
 								/>
 							</Box>
 						</Box>
@@ -349,7 +392,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									/>
 								}
 							</Box>
-							<Typography variant='body2'>Review discussion date with employee</Typography>
+							<Typography variant='body2'>{t('reviewDiscussionText')}</Typography>
 						</Box>
 						<Box className='final-rating-eligible-box'>
 							<Box className='final-rating-label'>
@@ -377,6 +420,34 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									handleClick={(event) => {
 										setFinalRatingData({ ...finalRatingData, eligibleForPromotion: false });
 									}}
+								/>
+							</Box>
+							<Box className='setting-box-field'>
+								<Box className='final-rating-label'>
+									<RecommendedIcon />
+									<Typography>
+										{t('recommendedPromotion')}
+										<i style={{ color: 'red' }}>*</i>
+									</Typography>
+								</Box>
+								<TextField
+									value={''}
+									name='Recommended Promotion Position?'
+									placeholder={t('enterDesignation')}
+									//error={errorMessage}
+									// helperText={
+									// 	errorMessage && (
+									// 		<React.Fragment>
+									// 			<ErrorIcon />
+									// 			{errorMessage}
+									// 		</React.Fragment>
+									// 	)
+									// }
+									// onChange={(e) => {
+									// 	setInputValue(e.target.value);
+									// 	setErrorMessage('');
+									// }}
+									className='helperText-bottom'
 								/>
 							</Box>
 						</Box>
