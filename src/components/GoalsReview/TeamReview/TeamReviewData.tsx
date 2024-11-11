@@ -191,6 +191,30 @@ export const TeamReviewData = (props: any) => {
 									<Typography variant='body2' className='font-weight-normal'>
 										{users.selfFinalRatingId > 0 && users.selfFinalRating}
 									</Typography>
+									<Box
+										className=''
+										aria-owns={openRecommendPopup ? 'mouse-over-popover' : undefined}
+										aria-haspopup='true'
+									>
+										<OKRButton
+											handleClick={handleOpenRecommendPopup}
+											className='recommended-btn'
+											icon={<RecommendedIcon />}
+										/>
+										<Popper
+											className='recommend-popper'
+											transition
+											open={openRecommendPopup}
+											anchorEl={anchorElRecommend}
+											placement='bottom-start'
+										>
+											<Paper>
+												<ClickAwayListener onClickAway={handleCloseRecommendPopup}>
+													<Typography>Test</Typography>
+												</ClickAwayListener>
+											</Paper>
+										</Popper>
+									</Box>
 								</Box>
 							)}
 						</Box>

@@ -69,7 +69,11 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 				/>
 			</TeamFinalRatingTabPanel>
 			<TeamFinalRatingTabPanel value={tabSelected} index={1}>
-				<TeamReviewFinalRating />
+				<TeamReviewFinalRating
+					drUserData={drUserData}
+					fromTeamDetails={fromTeamDetails}
+					isDrSelfReviewData={isDrSelfReviewData}
+				/>
 			</TeamFinalRatingTabPanel>
 		</Box>
 	);
