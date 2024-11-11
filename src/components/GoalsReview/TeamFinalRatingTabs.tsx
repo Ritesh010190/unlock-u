@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { FinalRatingIcon2, PerformanceAssessmentIcon } from '../../config/svg/CommonSvgIcon';
 import { ReviewGoalListing } from './ReviewGoalListing';
 import { TeamReviewFinalRating } from './TeamReviewFinalRating';
+import { TeamReviewTrainings } from './TeamReviewTrainings';
 
 export const TeamFinalRatingTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -69,7 +70,11 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 				/>
 			</TeamFinalRatingTabPanel>
 			<TeamFinalRatingTabPanel value={tabSelected} index={1}>
-				<TeamReviewFinalRating />
+				<TeamReviewFinalRating
+					drUserData={drUserData}
+					fromTeamDetails={fromTeamDetails}
+					isDrSelfReviewData={isDrSelfReviewData}
+				/>
 			</TeamFinalRatingTabPanel>
 		</Box>
 	);

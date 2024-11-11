@@ -2322,5 +2322,14 @@
 	"comprehensiveRatingText":"Comprehensive rating for Salary increments, and promotions",
 	"eligibleForSalaryIncrement":"Eligible for Salary Increment",
 	"eligibleForPromotion":"Eligible for Promotion",
-	"finalCommentsLabel":"Final Comments"
+	"finalCommentsLabel":"Final Comments",
+	"otherTrainings":"Other Trainings",
+	"personalizedGrowthPathways":"Personalized Growth Pathways",
+	"personalizedGrowthPathwaysText":"Training for the development and career progression",
+	"incrementRecommend":"Increment Recommend",
+	"recommendedPromotion":"Recommended Promotion Position?",
+	"enterValue":"Enter value",
+	"enterDesignation":"Enter designation",
+	"reviewDiscussionText":"Review discussion date with employee",
+	"calculatedScoreText":"Calculated based on score"
 }
