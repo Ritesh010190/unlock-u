@@ -7,6 +7,8 @@ import DummyImage from '../../images/dummy-training-image.jpg';
 import { GreyLogo } from '../../config/svg/GlobalSvg';
 import { Skeleton } from '@material-ui/lab';
 import { OKRButton } from '../Common/OKRButton';
+import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
+import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 
 export const TeamReviewTrainings: React.FC<any> = (props) => {
 	const { t } = useTranslation();
