@@ -331,42 +331,45 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									className='helperText-bottom'
 								/>
 							</Box>
-						</Box>
-
-						<Box className={'final-rating-one-on-one-field helperText-bottom'}>
-							<FormLabel id='one-on-one-duration' component='legend' className='form-label-required'>
-								<RequestOneOnOneIcon2 />
-								{t('Salary Increment')} <i style={{ color: 'red' }}>*</i>
-							</FormLabel>
-							<Box className='calendar-start-end-fields'>
-								<TextField
-									value={finalRatingData.salaryIncrement}
-									name='deleteInput'
-									helperText={
-										finalRatingDataError &&
-										finalRatingDataError.salaryIncrement && (
-											<React.Fragment>
-												<ErrorIcon />
-												{finalRatingDataError.salaryIncrement}
-											</React.Fragment>
-										)
-									}
-									onChange={(e) => {
-										setFinalRatingData({ ...finalRatingData, salaryIncrement: e.target.value });
-										setFinalRatingDataError({ ...finalRatingDataContentError, salaryIncrement: false });
-									}}
-									className='helperText-bottom'
-								/>
+							<Box className={'setting-box-field helperText-bottom'}>
+								<Box className='final-rating-label'>
+									<RecommendedIcon />
+									<Typography>
+										{t('salaryIncrement')}
+										<i style={{ color: 'red' }}>*</i>
+									</Typography>
+								</Box>
+								<Box className='calendar-start-end-fields'>
+									<TextField
+										value={finalRatingData.salaryIncrement}
+										name='deleteInput'
+										helperText={
+											finalRatingDataError &&
+											finalRatingDataError.salaryIncrement && (
+												<React.Fragment>
+													<ErrorIcon />
+													{finalRatingDataError.salaryIncrement}
+												</React.Fragment>
+											)
+										}
+										onChange={(e) => {
+											setFinalRatingData({ ...finalRatingData, salaryIncrement: e.target.value });
+											setFinalRatingDataError({ ...finalRatingDataContentError, salaryIncrement: false });
+										}}
+										className='helperText-bottom'
+									/>
+								</Box>
 							</Box>
-							<Typography variant='body2'></Typography>
 						</Box>
 					</Box>
 					<Box className='user-final-review-info-col'>
 						<Box className={'final-rating-one-on-one-field helperText-bottom'}>
-							<FormLabel id='one-on-one-duration' component='legend' className='form-label-required'>
+							<Box className='final-rating-label'>
 								<RequestOneOnOneIcon2 />
-								{t('requestOnetoOne')} <i style={{ color: 'red' }}>*</i>
-							</FormLabel>
+								<Typography>
+									{t('requestOnetoOne')} <i style={{ color: 'red' }}>*</i>s
+								</Typography>
+							</Box>
 							<Box className='calendar-start-end-fields'>
 								{
 									<ReactDateRangePicker
@@ -450,36 +453,37 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									className='helperText-bottom'
 								/>
 							</Box>
-						</Box>
-						<Box className={'final-rating-one-on-one-field helperText-bottom'}>
-							<FormLabel id='one-on-one-duration' component='legend' className='form-label-required'>
-								<RequestOneOnOneIcon2 />
-								{t('Promotion Designation')} <i style={{ color: 'red' }}>*</i>
-							</FormLabel>
-							<Box className='calendar-start-end-fields'>
-								<TextField
-									value={finalRatingData.promotionDesignation}
-									name='deleteInput'
-									helperText={
-										finalRatingDataError &&
-										finalRatingDataError.promotionDesignation && (
-											<React.Fragment>
-												<ErrorIcon />
-												{finalRatingDataError.promotionDesignation}
-											</React.Fragment>
-										)
-									}
-									onChange={(e) => {
-										setFinalRatingData({ ...finalRatingData, promotionDesignation: e.target.value });
-										setFinalRatingDataError({ ...finalRatingDataContentError, promotionDesignation: false });
-									}}
-									className='helperText-bottom'
-								/>
+							<Box className={'setting-box-field helperText-bottom'}>
+								<Box className='final-rating-label'>
+									<RecommendedIcon />
+									<Typography>
+										{t('promotionDesignation')}
+										<i style={{ color: 'red' }}>*</i>
+									</Typography>
+								</Box>
+								<Box className='calendar-start-end-fields'>
+									<TextField
+										value={finalRatingData.promotionDesignation}
+										name='deleteInput'
+										helperText={
+											finalRatingDataError &&
+											finalRatingDataError.promotionDesignation && (
+												<React.Fragment>
+													<ErrorIcon />
+													{finalRatingDataError.promotionDesignation}
+												</React.Fragment>
+											)
+										}
+										onChange={(e) => {
+											setFinalRatingData({ ...finalRatingData, promotionDesignation: e.target.value });
+											setFinalRatingDataError({ ...finalRatingDataContentError, promotionDesignation: false });
+										}}
+										className='helperText-bottom'
+									/>
+								</Box>
 							</Box>
-							<Typography variant='body2'></Typography>
 						</Box>
 					</Box>
-					<Box className='user-final-review-info-col'></Box>
 				</Box>
 			</Box>
 			<Box className='final-rating-comment-box'>
@@ -515,14 +519,17 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className='performance-goals-action'>
-				<OKRButton
-					className={'btn-primary'}
-					id='pip_create_submit_form'
-					text={t('submit')}
-					handleClick={() => {
-						handleSave();
-					}}
-				/>
+				<Box></Box>
+				<Box>
+					<OKRButton
+						className={'btn-primary'}
+						id='pip_create_submit_form'
+						text={t('submit')}
+						handleClick={() => {
+							handleSave();
+						}}
+					/>
+				</Box>
 			</Box>
 		</Box>
 	);
