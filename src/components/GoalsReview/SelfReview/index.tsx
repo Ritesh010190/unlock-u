@@ -74,7 +74,6 @@ export const SelfReview: React.FC<any> = (props) => {
 		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
 			getUserPerformanceGoalsList();
 		}
-		console.log(fromTeamDetails, drUserData?.employeeId, userDetails?.employeeId);
 	}, [currentGoalReviewCycle]);
 	const handleCheckUnSaveData = (event: any) => {
 		// if (ref3?.current?.contains(event?.target)) {
@@ -264,8 +263,6 @@ export const SelfReview: React.FC<any> = (props) => {
 				reportingTo: fromTeamDetails ? loggedInUserDetail.employeeId : 0,
 			};
 			if (!formError || isDraft) {
-				console.log(fromTeamDetails, drUserData?.employeeId, userDetails?.employeeId);
-
 				const response: any = await dispatch(saveGoalReviewSavedApi(requestParams));
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					setPerformanceGoalsList(response?.data.entity);
