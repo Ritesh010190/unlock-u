@@ -571,7 +571,30 @@
 			}
 			&.user-col4 {
 				.cell-wrap {
+					.manager-review-status {
+						@include flex;
+						@include align-items(baseline);
+						.MuiTypography-body2 {
+							margin-right: 10px;
+							color: $color-secondary1;
+						}
+					}
+					.recommended-btn {
+						padding: 0;
+						svg {
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
 					.btn-link-type1 {
+						@include justify-content(flex-start);
+						min-width: 62px;
 						&.Mui-disabled {
 							color: rgba($color-primary2, 0.5);
 						}
@@ -1007,7 +1030,10 @@
 }
 .personalized-growth-card {
 	.personalized-growth-head {
-		padding-bottom: 25px;
+		padding-bottom: 15px;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
 	}
 	.course-card-panel-list {
 		display: grid;
@@ -1019,11 +1045,40 @@
 			border: 1.4px solid $color-border-tile;
 			@include border-radius(6px);
 			.courses-img {
+				@include border-radius(6px 6px 0 0);
+				overflow: hidden;
+				img {
+					@include transition-default;
+				}
+				&:hover {
+					img {
+						transform: scale(1.25);
+					}
+				}
 				.MuiSkeleton-text {
 					background: rgba($color-secondary2, 0.5);
 					@include border-radius(6px 0px 0 6px);
 					height: 100%;
 					transform: none;
+				}
+				&.no-course-img {
+					height: 150px;
+					background: rgba($color-secondary2, 0.5);
+					@include border-radius(6px);
+					.no-img-content {
+						@include flex;
+						@include align-items(center);
+						@include justify-content(center);
+						@include flex-direction(column);
+						height: 100%;
+						h6 {
+							margin-top: 4px;
+						}
+						svg {
+							max-width: 40px;
+							min-width: 40px;
+						}
+					}
 				}
 			}
 			.courses-content-section {
@@ -1301,6 +1356,55 @@
 				border-top: 1.4px solid $color-secondary2;
 				padding-top: 10px;
 				margin-top: 10px;
+			}
+		}
+	}
+}
+.recommend-popper {
+	z-index: 99;
+	margin-top: 10px;
+	&::before {
+		content: '';
+		width: 0px;
+		height: 0px;
+		position: absolute;
+		top: -7px;
+		left: 50%;
+		margin-left: -8px;
+		border-left: 8px solid transparent;
+		border-right: 8px solid transparent;
+		border-bottom: 8px solid #ffffff;
+	}
+	&[x-placement~='top'] {
+		margin-top: 0px;
+		margin-bottom: 10px;
+		&::before {
+			bottom: -7px;
+			top: auto;
+			@include transform(rotate(180deg));
+		}
+	}
+	.MuiPaper-root {
+		width: 400px;
+		padding: 10px 15px;
+		box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
+	}
+	.recommend-popup-content {
+		ul {
+			li {
+				padding: 0 0 10px 0;
+				display: block;
+				font-size: $font-size-h6;
+				color: $color-secondary1;
+				line-height: $line-height5;
+				span {
+					margin-right: 5px;
+					font-weight: $font-weight-bold;
+					color: $color-primary2;
+				}
+				&:last-child {
+					padding: 0;
+				}
 			}
 		}
 	}
