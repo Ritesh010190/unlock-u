@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { FinalRatingIcon2, PerformanceAssessmentIcon } from '../../config/svg/CommonSvgIcon';
 import { ReviewGoalListing } from './ReviewGoalListing';
 import { TeamReviewFinalRating } from './TeamReviewFinalRating';
+import { TeamReviewTrainings } from './TeamReviewTrainings';
 
 export const TeamFinalRatingTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -35,13 +36,15 @@ function a11yProps(index: number) {
 }
 
 export const TeamFinalRatingTabs: React.FC<any> = (props) => {
-	const { drUserData, fromTeamDetails } = props;
+	const { drUserData, fromTeamDetails, isDrSelfReviewData } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
-	//HERE
+	const handleNext = () => {
+		setTabSelected(1);
+	};
 	return (
 		<Box className='user-tabpanel-inner'>
 			<Box className='user-tabpanel-head'>
@@ -59,10 +62,20 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 				<Box className='user-tabpanel-head-right'></Box>
 			</Box>
 			<TeamFinalRatingTabPanel value={tabSelected} index={0}>
-				<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
+				<ReviewGoalListing
+					drUserData={drUserData}
+					fromTeamDetails={fromTeamDetails}
+					isDrSelfReviewData={isDrSelfReviewData}
+					handleNext={handleNext}
+				/>
 			</TeamFinalRatingTabPanel>
 			<TeamFinalRatingTabPanel value={tabSelected} index={1}>
-				<TeamReviewFinalRating />
+				<TeamReviewTrainings />
+				<TeamReviewFinalRating
+					drUserData={drUserData}
+					fromTeamDetails={fromTeamDetails}
+					isDrSelfReviewData={isDrSelfReviewData}
+				/>
 			</TeamFinalRatingTabPanel>
 		</Box>
 	);

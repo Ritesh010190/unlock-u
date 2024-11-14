@@ -65,12 +65,15 @@ import {
 	GOALS_REVIEW_CYCLE_DELETE,
 	GET_SELF_REVIEW_LISTING,
 	GOAL_REVIEW_SAVE,
+	GET_RATING_DROPDOWN_DATA,
 	TEAM_REVIEW_USER_LIST,
 	PERMISSION_SEARCH,
 	PERMISSION_FEEDBACK_SAVE,
 	GET_SYSTEM_PERMISSION_DATA,
 	PERMISSION_CATEGORY_SEARCH,
 	UPDATE_GOALS_REVIEW,
+	SAVE_FINAL_RATING_REVIEW,
+	GET_FINAL_RATING_REVIEW,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -142,6 +145,7 @@ export const getPerformanceGoalListAPI = (data) => getRequest(`${PERFORMANCE_GOA
 export const getGoalCycleSelector = (data) => getRequest(`${GOAL_CYCLE_SELECTOR}?${data}`, data);
 export const savePerformanceGoalUserAPI = (data) => postRequest(`${PERFORMANCE_GOAL_SAVE}`, data);
 export const saveGoalReviewSaveAPI = (data) => postRequest(`${GOAL_REVIEW_SAVE}`, data);
+export const getRatingDropdownDataAPI = (data) => getRequest(`${GET_RATING_DROPDOWN_DATA}?${data}`, data);
 export const getTeamReviewUserListAPI = (data) => postRequest(`${TEAM_REVIEW_USER_LIST}`, data);
 export const getPerformanceGoalAttachmentAPI = (data) => getRequest(`${PERFORMANCE_GOAL_DOCUMENT}?${data}`, data);
 export const getPerformanceGoalTeamDetailsAPI = (data) => postRequest(`${PERFORMANCE_GOAL_TEAM_DETAILS}`, data);
@@ -165,3 +169,5 @@ export const savePerformanceGoalReviewCycleAPI = (data) => postRequest(`${POST_G
 export const deleteGoalReviewCycleAPI = (data) => deleteRequest(`${GOALS_REVIEW_CYCLE_DELETE}?${data}`, data);
 export const getPerformanceGoalReviewCycleAPI = (data) => getRequest(`${GET_GOALS_REVIEW_LIST}`, data);
 export const updatePerformanceGoalReviewCycleAPI = (data) => putRequest(`${UPDATE_GOALS_REVIEW}`, data);
+export const saveFinalRatingReview = (data) => putRequest(`${SAVE_FINAL_RATING_REVIEW}`, data);
+export const getFinalRatingReviewAPI = (data) => getRequest(`${GET_FINAL_RATING_REVIEW}?${data}`, data);

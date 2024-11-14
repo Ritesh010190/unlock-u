@@ -31,7 +31,7 @@ import { ReviewGoalListing } from '../ReviewGoalListing';
 import { TeamFinalRatingTabs } from '../TeamFinalRatingTabs';
 
 export const SelfReview: React.FC<any> = (props) => {
-	const { drUserData, fromTeamDetails } = props;
+	const { drUserData, fromTeamDetails, isDrSelfReviewData } = props;
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -377,14 +377,14 @@ export const SelfReview: React.FC<any> = (props) => {
 								)}
 							</Box>
 							<Box className='user-goal-section-head-right'>
-								<Tooltip title={t('goalSettingDuration')} arrow>
+								{/*<Tooltip title={t('goalSettingDuration')} arrow>
 									<Box className='user-goals-setting-duration'>
 										<CalendarIcon />
 										<Typography variant='h6'>{`${getMonthDateYearTime(
 											performanceGoalsList?.settingDurationStartDate
 										)} - ${getMonthDateYearTime(performanceGoalsList?.settingDurationEndDate)}`}</Typography>
 									</Box>
-								</Tooltip>
+								</Tooltip>*/}
 
 								{performanceGoalsList?.goalFormName && (
 									<Box className='user-goal-form-name'>
@@ -822,9 +822,17 @@ export const SelfReview: React.FC<any> = (props) => {
 						)}
 					</div> */}
 					{fromTeamDetails ? (
-						<TeamFinalRatingTabs drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
+						isDrSelfReviewData ? (
+							<TeamFinalRatingTabs
+								drUserData={drUserData}
+								fromTeamDetails={fromTeamDetails}
+								isDrSelfReviewData={false}
+							/>
+						) : (
+							<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} isDrSelfReviewData={false} />
+						)
 					) : (
-						<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} />
+						<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} isDrSelfReviewData={true} />
 					)}
 				</Box>
 			)}

@@ -74,6 +74,7 @@ import {
 	getPerformanceGoalReviewCycleAPI,
 	getSelfReviewListAPI,
 	saveGoalReviewSaveAPI,
+	getRatingDropdownDataAPI,
 	getTeamReviewUserListAPI,
 	deleteGoalReviewCycleAPI,
 	getPermissionSearch,
@@ -81,6 +82,8 @@ import {
 	getSystemPermissionData,
 	getCategoryAdditionalSearch,
 	updatePerformanceGoalReviewCycleAPI,
+	saveFinalRatingReview,
+	getFinalRatingReviewAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -116,6 +119,7 @@ import {
 	GET_PERFORMANCE_REVIEW_SUCCESS,
 	GET_PERFORMANCE_REVIEW_FAILED,
 	SET_PERFORMANCE_REVIEW_DRUSERDATA,
+	SET_PERFORMANCE_SELF_REVIEW_DRUSERDATA,
 } from './actionTypes';
 const searchPending = () => ({
 	type: actionTypes.SEARCH_PENDING,
@@ -594,7 +598,21 @@ export const saveGoalReviewSavedApi = (payload) => {
 		return saveGoalReviewSaveAPI(payload);
 	};
 };
-
+export const getRatingDropdownData = (payload) => {
+	return () => {
+		return getRatingDropdownDataAPI(payload);
+	};
+};
+export const saveFinalRatingReviews = (payload) => {
+	return () => {
+		return saveFinalRatingReview(payload);
+	};
+};
+export const getFinalRatingReview = (payload) => {
+	return () => {
+		return getFinalRatingReviewAPI(payload);
+	};
+};
 export const getTeamReviewUserList = (payload) => {
 	return () => {
 		return getTeamReviewUserListAPI(payload);
@@ -799,6 +817,7 @@ const getPerformanceGoalReviewCycleSuccess = (payload) => ({
 	type: GET_PERFORMANCE_REVIEW_SUCCESS,
 	payload,
 });
+
 const getPerformanceGoalReviewCycleFailed = (error) => ({
 	type: GET_PERFORMANCE_REVIEW_FAILED,
 	payload: error,
@@ -819,3 +838,8 @@ export const getPerformanceGoalReviewCycle = (data) => {
 			});
 	};
 };
+
+export const setPerformanceSelfReviewDrUserData = (payload) => ({
+	type: SET_PERFORMANCE_SELF_REVIEW_DRUSERDATA,
+	payload,
+});

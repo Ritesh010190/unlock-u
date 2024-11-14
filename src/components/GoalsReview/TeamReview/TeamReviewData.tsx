@@ -2,8 +2,12 @@ import {
 	Avatar,
 	Badge,
 	Box,
+	Checkbox,
 	Chip,
 	ClickAwayListener,
+	FormControlLabel,
+	List,
+	ListItem,
 	ListItemText,
 	MenuItem,
 	MenuList,
@@ -19,11 +23,12 @@ import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { RecommendedIcon } from '../../../config/svg/CommonSvgIcon';
 import { ConversationIcon } from '../../../config/svg/CommonSvg';
-import { setPerformanceReviewDrUserData } from '../../../action/adminSettings';
+import { setPerformanceReviewDrUserData, setPerformanceSelfReviewDrUserData } from '../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
+import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamReviewData = (props: any) => {
-	const { users, handleSettingsDrawerOpen, t } = props;
+	const { users, handleSettingsDrawerOpen, t, index, onUserSelect, fromApproval } = props;
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
@@ -47,7 +52,7 @@ export const TeamReviewData = (props: any) => {
 		setOpenRecommendPopup(false);
 	};
 	const giveReview = (data: any) => {
-		dispatch(setPerformanceReviewDrUserData(data));
+		dispatch(setPerformanceSelfReviewDrUserData(data));
 	};
 	const goToUserReview = (data: any) => {
 		dispatch(setPerformanceReviewDrUserData(data));
@@ -59,6 +64,27 @@ export const TeamReviewData = (props: any) => {
 				<TableRow className={'team-review-table-row'}>
 					<TableCell className='user-col1'>
 						<Box className='cell-wrap'>
+							{fromApproval && (
+								<FormControlLabel
+									control={
+										<Checkbox
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											name={'list' + index}
+											checked={users?.isChecked === undefined ? false : users?.isChecked}
+											onChange={(e: any) => onUserSelect(e, index)}
+											key={index}
+											disabled={
+												users.isPerformanceCycleDone ||
+												(users?.isManagerAssessmentCompleted &&
+													users?.managerAssessmentScore &&
+													users.finalRatingId > 0)
+											}
+										/>
+									}
+									label=''
+								/>
+							)}
 							<Box className='user-info v-center'>
 								<Box className='user-img'>
 									<Avatar className='avatar-default' key={`user-icon-${users.employeeId}`} src={users.imagePath || ''}>
@@ -182,11 +208,27 @@ export const TeamReviewData = (props: any) => {
 											transition
 											open={openRecommendPopup}
 											anchorEl={anchorElRecommend}
-											placement='bottom-start'
+											placement='bottom'
 										>
 											<Paper>
 												<ClickAwayListener onClickAway={handleCloseRecommendPopup}>
-													<Typography>Test</Typography>
+													<Box className='recommend-popup-content'>
+														<List disablePadding>
+															<ListItem>
+																<span>Recommended Trainings:</span>5 and Other trainings
+															</ListItem>
+															<ListItem>
+																<span>Salary Increment:</span>Yes (10%)
+															</ListItem>
+															<ListItem>
+																<span>Promotion:</span>Yes (Data Scientist)
+															</ListItem>
+															<ListItem>
+																<span>Comments:</span>Based on the associate's outstanding performance and dedication to
+																their role, they have significant potential for growth ...
+															</ListItem>
+														</List>
+													</Box>
 												</ClickAwayListener>
 											</Paper>
 										</Popper>
