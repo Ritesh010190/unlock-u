@@ -8,7 +8,7 @@ import { TeamReviewFinalRating } from './TeamReviewFinalRating';
 import { TeamReviewTrainings } from './TeamReviewTrainings';
 
 export const TeamFinalRatingTabPanel: React.FC<any> = (props: any) => {
-	const { children, value, index, ...other } = props;
+	const { children, teamReviewUserListResponse, value, index, ...other } = props;
 	return (
 		<Box
 			role='tabpanel'
@@ -36,7 +36,7 @@ function a11yProps(index: number) {
 }
 
 export const TeamFinalRatingTabs: React.FC<any> = (props) => {
-	const { drUserData, fromTeamDetails, isDrSelfReviewData } = props;
+	const { drUserData, fromTeamDetails, isDrSelfReviewData, users } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -66,6 +66,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 					drUserData={drUserData}
 					fromTeamDetails={fromTeamDetails}
 					isDrSelfReviewData={isDrSelfReviewData}
+					fromReviewTab={true}
 					handleNext={handleNext}
 				/>
 			</TeamFinalRatingTabPanel>
@@ -75,6 +76,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 					drUserData={drUserData}
 					fromTeamDetails={fromTeamDetails}
 					isDrSelfReviewData={isDrSelfReviewData}
+					users={users}
 				/>
 			</TeamFinalRatingTabPanel>
 		</Box>

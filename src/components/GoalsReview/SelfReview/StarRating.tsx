@@ -51,6 +51,9 @@ export const StarRating = (props: any) => {
 		getLabelText,
 		t,
 		performanceGoalsList,
+		scorekey = 'score',
+		headerKey = 'selfReviewLevel',
+		fromTeamDetails = false,
 	} = props;
 	const [hover, setHover] = useState<number>(-1);
 	const [openComments, setOpenComments] = useState<boolean>(question.openComments || false);
@@ -66,7 +69,7 @@ export const StarRating = (props: any) => {
 		<Box className='goal-self-review-area'>
 			<Box className='goal-self-review-title'>
 				<SelfReviewIcon />
-				<Typography>{t('selfReviewLevel')}</Typography>
+				<Typography>{t(headerKey)}</Typography>
 			</Box>
 			<Box className={`goal-review-rating-box ${question.isRatingError ? 'goal-review-rating-box-error' : ''}`}>
 				{Object.entries(labels).map(([value, label]) => (
@@ -78,11 +81,11 @@ export const StarRating = (props: any) => {
 											section?.id || sectionIndex
 									  }_${questionIndex}_${question?.name.replaceAll(' ', '_')}`
 									: ''
-							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
-							value={(hover !== -1 ? hover : question.score) >= Number(value) ? 1 : 0}
+							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}_${fromTeamDetails ? 'team' : 'self'}`}
+							value={(hover !== -1 ? hover : question[scorekey]) >= Number(value) ? 1 : 0}
 							max={1}
 							onChange={(event, newValue) => {
-								const newRating = question.score === Number(value) ? 0 : Number(value);
+								const newRating = question[scorekey] === Number(value) ? 0 : Number(value);
 								handleChangeStarQuestionValue(event, newRating, question, questionIndex, section, sectionIndex);
 								setOpenComments(true);
 							}}
@@ -90,7 +93,7 @@ export const StarRating = (props: any) => {
 							onMouseLeave={() => setHover(-1)}
 							icon={<StarFilledIcon />}
 							emptyIcon={<StarBorderIcon />}
-							disabled={!performanceGoalsList?.isEditable}
+							disabled={!performanceGoalsList?.isEditable || fromTeamDetails}
 						/>
 						<Box className='goal-rating-level'>
 							<Typography>{label}</Typography>
@@ -113,20 +116,22 @@ export const StarRating = (props: any) => {
 						<Typography variant='body2'>{t('Comment is required')}</Typography>
 					</Box>
 				)}
-				<OKRButton
-					id='comment-btn'
-					className='btn-small-text goal-review-comments-btn'
-					icon={<CommentIcon />}
-					text={
-						<>
-							{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
-						</>
-					}
-					handleClick={(e: any) => {
-						handleCommentsToggle();
-					}}
-				/>
-				<Collapse in={openComments} className='goal-review-comments-field'>
+				{!fromTeamDetails && (
+					<OKRButton
+						id='comment-btn'
+						className='btn-small-text goal-review-comments-btn'
+						icon={<CommentIcon />}
+						text={
+							<>
+								{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+							</>
+						}
+						handleClick={(e: any) => {
+							handleCommentsToggle();
+						}}
+					/>
+				)}
+				<Collapse in={openComments} className={`${fromTeamDetails ? 'team-class' : ''} goal-review-comments-field`}>
 					<Box className='goal-review-comments-editor-panel editior-pane preview-overlay'>
 						{!performanceGoalsList?.isEditable ? (
 							<Box

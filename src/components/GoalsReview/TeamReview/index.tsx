@@ -733,6 +733,7 @@ export const TeamReview = (props: any) => {
 													<TeamReviewData
 														{...props}
 														users={users}
+														teamReviewUserListResponse={teamReviewUserListResponse}
 														t={t}
 														index={index}
 														onUserSelect={onUserSelect}
