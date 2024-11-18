@@ -28,7 +28,7 @@ import { useDispatch } from 'react-redux';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamReviewData = (props: any) => {
-	const { users, handleSettingsDrawerOpen, t, index, onUserSelect, fromApproval } = props;
+	const { users, handleSettingsDrawerOpen, t, index, onUserSelect, fromApproval, teamReviewUserListResponse } = props;
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
@@ -52,10 +52,10 @@ export const TeamReviewData = (props: any) => {
 		setOpenRecommendPopup(false);
 	};
 	const giveReview = (data: any) => {
-		dispatch(setPerformanceSelfReviewDrUserData(data));
+		dispatch(setPerformanceSelfReviewDrUserData({ ...data, teamReviewUserListResponse: teamReviewUserListResponse }));
 	};
 	const goToUserReview = (data: any) => {
-		dispatch(setPerformanceReviewDrUserData(data));
+		dispatch(setPerformanceReviewDrUserData({ ...data, teamReviewUserListResponse: teamReviewUserListResponse }));
 	};
 
 	return (
