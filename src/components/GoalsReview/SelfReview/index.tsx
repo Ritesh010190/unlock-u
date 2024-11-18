@@ -466,18 +466,32 @@ export const SelfReview: React.FC<any> = (props) => {
 									<Box className='box-outer-head'>
 										<Box className='box-head'>
 											<ManagerAssessmentIcon />
-											<Box className='box-head-right'>
-												{performanceGoalsList?.selfReviewStatus === 0 ||
-												performanceGoalsList?.selfReviewStatus === 1 ? (
-													<Typography variant='h2' className='blank-text'>
-														--
-													</Typography>
-												) : performanceGoalsList?.selfReviewStatus === 2 ? (
-													<Typography variant='h2'>{t('doneLevel')}</Typography>
-												) : (
-													<></>
-												)}
-											</Box>
+											{fromTeamDetails ? (
+												<Box className='box-head-right'>
+													{performanceGoalsList?.managerReviewStatus === 0 ? (
+														<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevel')} icon={''} />
+													) : performanceGoalsList?.managerReviewStatus === 1 ? (
+														<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
+													) : performanceGoalsList?.managerReviewStatus === 2 ? (
+														<Typography variant='h2'>{t('doneLevel')}</Typography>
+													) : (
+														<></>
+													)}
+												</Box>
+											) : (
+												<Box className='box-head-right'>
+													{performanceGoalsList?.selfReviewStatus === 0 ||
+													performanceGoalsList?.selfReviewStatus === 1 ? (
+														<Typography variant='h2' className='blank-text'>
+															--
+														</Typography>
+													) : performanceGoalsList?.selfReviewStatus === 2 ? (
+														<Typography variant='h2'>{t('doneLevel')}</Typography>
+													) : (
+														<></>
+													)}
+												</Box>
+											)}
 										</Box>
 									</Box>
 									{/* <Box className='box-setting-des'>
