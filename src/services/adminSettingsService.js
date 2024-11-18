@@ -74,6 +74,7 @@ import {
 	UPDATE_GOALS_REVIEW,
 	SAVE_FINAL_RATING_REVIEW,
 	GET_FINAL_RATING_REVIEW,
+	FINAL_RATING_LOG_LIST,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -157,6 +158,7 @@ export const savePermissionSearch = (data) => postRequest(`${PERMISSION_FEEDBACK
 
 export const getPerformanceGoalResponseListAPI = (data) =>
 	getRequest(`${PERFORMANCE_GOAL_RESPONSE_LIST}?${data}`, data);
+export const getFinalRatingLogAPI = (data) => getRequest(`${FINAL_RATING_LOG_LIST}?${data}`, data);
 
 export const validateBulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD}`, data);
 export const bulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_BULK_UPLOAD}`, data);

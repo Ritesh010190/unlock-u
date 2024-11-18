@@ -647,6 +647,7 @@ export const SAVE_GOAL_COMMENT = `${okrConversation}/Recognition/PerformanceGoal
 export const LIKE_CONVERSATION_GOAL = `${okrConversation}/conversation/PerformanceGoalLike`;
 export const GET_CONVERSATION_GOAL = `${okrConversation}/recognition/Comments`;
 export const PERFORMANCE_GOAL_RESPONSE_LIST = `${UserManagement}/PerformanceGoalSet/ResponseLog`;
+export const FINAL_RATING_LOG_LIST = `${UserManagement}/PerformanceGoalRatingAssessment/FinalRatingAssessmentLog`;
 
 // Performance Team details API endpoints
 export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;

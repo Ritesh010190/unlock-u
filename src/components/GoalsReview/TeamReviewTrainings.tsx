@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
+import { Box, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { AddIconSvg, CalendarIcon, TimeIcon, TrainingIcon } from '../../config/svg/CommonSvgIcon';
@@ -7,8 +7,6 @@ import DummyImage from '../../images/dummy-training-image.jpg';
 import { GreyLogo } from '../../config/svg/GlobalSvg';
 import { Skeleton } from '@material-ui/lab';
 import { OKRButton } from '../Common/OKRButton';
-import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
-import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 
 export const TeamReviewTrainings: React.FC<any> = (props) => {
 	const { t } = useTranslation();
