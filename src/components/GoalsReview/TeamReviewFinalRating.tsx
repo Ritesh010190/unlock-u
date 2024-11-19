@@ -75,7 +75,6 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		setOpenFinalRating(false);
 	};
 	const handleSettingsDrawerOpen = (event: any, usersDetails: any, tabToOpen?: string) => {
-		console.log(5);
 		setCategorySettingsOpen({ open: true, data: usersDetails });
 		if (tabToOpen) {
 			setCurrentTab(tabToOpen);

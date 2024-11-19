@@ -11,7 +11,6 @@ export const ReviewConversationsSettings: React.FC<any> = (props) => {
 	const { t, categorySettingsOpen, handleSettingsDrawerClose, selectTab, teamReviewUserListResponse } = props;
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [loader, setLoader] = useState<boolean>(false);
-	console.log(teamReviewUserListResponse, ' teamReviewUserListResponse');
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};

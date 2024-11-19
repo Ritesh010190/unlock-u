@@ -7,9 +7,10 @@ import { useSelector } from 'react-redux';
 import LinearLoader from '../../Common/Loader';
 import { getMonthDateYear, getUserName } from '../../../config/utils';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { FinalRatingLog } from './FinalRatingLog';
 
 export const ReviewSettingsTabPanel: React.FC<any> = (props: any) => {
-	const { performanceGoalsList, children, value, index, ...other } = props;
+	const { drUserData, children, value, index, ...other } = props;
 
 	return (
 		<Box
@@ -85,7 +86,7 @@ export const ReviewSettingsDrawer: React.FC<any> = (props) => {
 					<ReviewConversations {...props} tabSelected={tabSelected} kr={kr} />
 				</ReviewSettingsTabPanel>
 				<ReviewSettingsTabPanel value={tabSelected} index={1}>
-					{/* final rating */}
+					<FinalRatingLog {...props} tabSelected={tabSelected} />
 				</ReviewSettingsTabPanel>
 			</Box>
 		</>

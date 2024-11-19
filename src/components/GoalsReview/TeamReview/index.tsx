@@ -653,7 +653,7 @@ export const TeamReview = (props: any) => {
 														id={'manager-review'}
 													>
 														<span className='sortable-label'>
-															<span className='txt-wrap'>{t('managerReviewLevel')}</span> <SortingIcon />
+															<span className='txt-wrap'>{t('managerSkipReviewLevel')}</span> <SortingIcon />
 														</span>
 													</Typography>
 												</Box>

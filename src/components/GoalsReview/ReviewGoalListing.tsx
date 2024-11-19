@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Badge, Box, Collapse, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
-import { AttachmentIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
+import { AttachmentIcon, ManagerReviewIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
 import '../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../styles/pages/user-goals/teams-goals-card.scss';
-import { ConversationIcon, ResponseLogIcon } from '../../config/svg/CommonSvg';
+import { ConversationIcon, ResponseLogIcon, SelfReviewIcon } from '../../config/svg/CommonSvg';
 import { CategorySettings } from './CategorySettings';
 import {
 	getGoalAlertConversation,
@@ -645,8 +645,12 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 																</Box>
 															)}
 
-															<Box className='user-goal-num-date-saved'>
-																<Typography>{goalList?.selfCommentAtManagerReview}</Typography>
+															<Box className='goal-review-comment-box'>
+																<Box
+																	dangerouslySetInnerHTML={{
+																		__html: goalList?.selfCommentAtManagerReview || '',
+																	}}
+																></Box>
 															</Box>
 														</>
 													)}
@@ -659,6 +663,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 																sectionIndex={catIndex}
 																question={goalList}
 																getLabelText={getLabelText}
+																headerIcon={fromReviewTab ? <ManagerReviewIcon /> : <SelfReviewIcon />}
 																headerKey={fromReviewTab ? 'managerReviewLevel' : 'selfReviewLevel'}
 																section={item}
 																isCommentError={goalList?.isCommentError || goalList.isQuestionError}
