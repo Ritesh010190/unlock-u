@@ -672,11 +672,15 @@ export const TeamReviewFilterList = [
 			},
 			{
 				subCategoryId: 3,
-				subCategoryName: 'Skip Pending',
+				subCategoryName: 'Skip Manager Pending',
 			},
 			{
 				subCategoryId: 4,
 				subCategoryName: 'BU Head Pending',
+			},
+			{
+				subCategoryId: 13,
+				subCategoryName: 'HR BP Pending',
 			},
 			{
 				subCategoryId: 5,
@@ -694,7 +698,7 @@ export const TeamReviewFilterList = [
 			},
 			{
 				subCategoryId: 7,
-				subCategoryName: 'Skip Reconsider',
+				subCategoryName: 'Skip Manager Reconsider',
 			},
 			{
 				subCategoryId: 8,
