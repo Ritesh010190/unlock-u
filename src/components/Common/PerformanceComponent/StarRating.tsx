@@ -316,7 +316,7 @@ export const StarRating = (props: any) => {
 										/>
 										<Box className='assess-comment-field editior-pane preview-overlay'>
 											<CkEditor
-												placeholder={t('Write your comments')}
+												placeholder={t('writeYourComments')}
 												showEmoticons={true}
 												value={''}
 												handleEditorChange={(value: string) => {}}
@@ -376,7 +376,7 @@ export const StarRating = (props: any) => {
 													></Box>
 												) : ( */}
 												<CkEditor
-													placeholder={t('Write your comments')}
+													placeholder={t('writeYourComments')}
 													showEmoticons={true}
 													value={getDetailsBasedOnKey('questionCommentBox') || ''}
 													handleEditorChange={(value: string) => {

@@ -52,6 +52,7 @@ export const StarRating = (props: any) => {
 		t,
 		performanceGoalsList,
 		scorekey = 'score',
+		headerIcon = <SelfReviewIcon />,
 		headerKey = 'selfReviewLevel',
 		fromTeamDetails = false,
 	} = props;
@@ -68,7 +69,7 @@ export const StarRating = (props: any) => {
 	return (
 		<Box className='goal-self-review-area'>
 			<Box className='goal-self-review-title'>
-				<SelfReviewIcon />
+				{headerIcon}
 				<Typography>{t(headerKey)}</Typography>
 			</Box>
 			<Box className={`goal-review-rating-box ${question.isRatingError ? 'goal-review-rating-box-error' : ''}`}>
@@ -123,7 +124,7 @@ export const StarRating = (props: any) => {
 						icon={<CommentIcon />}
 						text={
 							<>
-								{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+								{t('commentsText')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
 							</>
 						}
 						handleClick={(e: any) => {
@@ -140,7 +141,7 @@ export const StarRating = (props: any) => {
 							></Box>
 						) : (
 							<CkEditor
-								placeholder={t('Write your comments')}
+								placeholder={t('writeYourComments')}
 								showEmoticons={true}
 								value={question.comment}
 								handleEditorChange={(value: string) => {

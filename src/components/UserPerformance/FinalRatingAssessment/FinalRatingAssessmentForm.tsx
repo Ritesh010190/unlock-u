@@ -279,7 +279,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 							) : (
 								<>
 									<CkEditor
-										placeholder={t('Write your comments')}
+										placeholder={t('writeYourComments')}
 										showEmoticons={true}
 										value={''}
 										handleEditorChange={(value: string) => {

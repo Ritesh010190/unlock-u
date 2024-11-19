@@ -10,7 +10,7 @@ import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 import { FinalRatingLog } from './FinalRatingLog';
 
 export const ReviewSettingsTabPanel: React.FC<any> = (props: any) => {
-	const { performanceGoalsList, children, value, index, ...other } = props;
+	const { drUserData, children, value, index, ...other } = props;
 
 	return (
 		<Box

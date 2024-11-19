@@ -500,7 +500,7 @@ export const SelfReview: React.FC<any> = (props) => {
 										</Typography>
 									</Box> */}
 									<Box className='box-content'>
-										<Typography variant='h5'>{t('managerReviewLevel')}</Typography>
+										<Typography variant='h5'>{t('managerSkipReviewLevel')}</Typography>
 										<Typography variant='h6'>{t('achievementReviewAndDevelopment')}</Typography>
 									</Box>
 								</Box>

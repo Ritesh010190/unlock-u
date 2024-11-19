@@ -8,11 +8,11 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 
 export const FinalRatingLog: React.FC<any> = (props) => {
-	const { performanceGoalsList, t } = props;
+	const { drUserData, t } = props;
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const preventDefault = (event: any) => event.preventDefault();
 	const dispatch = useDispatch();
-	const [performanceGoalsResponse, setPerformanceGoalsResponse] = useState<any[]>([]);
+	const [finalRatingResponse, setFinalRatingResponse] = useState<any[]>([]);
 
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	useEffect(() => {
@@ -21,10 +21,10 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 	const responseLog = async () => {
 		try {
 			//let requestParam: any = `performanceGoalRatingAssessmentId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&performanceGoalSetId=${performanceGoalsList?.performanceGoalSetId}`;
-			let requestParam: any = `performanceGoalRatingAssessmentId=21`;
+			let requestParam: any = `performanceGoalRatingAssessmentId=${props.drUserData.performanceGoalRatingAssessmentId}`;
 			const response: any = await dispatch(getFinalRatingLog(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				setPerformanceGoalsResponse(response?.data.entityList);
+				setFinalRatingResponse(response?.data.entityList);
 				//setLoader(false);
 			} else {
 				//setLoader(false);
@@ -34,9 +34,9 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 
 	return (
 		<Box className='response-log-area'>
-			{performanceGoalsResponse && performanceGoalsResponse?.length ? (
+			{finalRatingResponse && finalRatingResponse?.length ? (
 				<List disablePadding>
-					{performanceGoalsResponse?.map((item: any) => {
+					{finalRatingResponse?.map((item: any) => {
 						return (
 							<ListItem>
 								<Box className='user-info v-center'>
@@ -69,7 +69,7 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 											{getTime(item.createdOn)}
 										</Typography>
 									</Box>
-									{item.responseType === Enums.ONE ? (
+									{/* {item.responseType === Enums.ONE ? (
 										<></>
 									) : item.responseType === Enums.TWO ? (
 										<Box className='response-type-box'>
@@ -118,7 +118,18 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 										</Box>
 									) : (
 										<></>
-									)}
+									)} */}
+									<Box className='response-type-box'>
+										<Typography variant='subtitle1' className='font-weight-normal'>
+											Details:
+										</Typography>
+										<Box
+											className='response-type-content'
+											dangerouslySetInnerHTML={{
+												__html: item.finalComment || '',
+											}}
+										></Box>
+									</Box>
 								</Box>
 							</ListItem>
 						);
