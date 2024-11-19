@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Badge, Box, Collapse, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
-import { AttachmentIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
+import { AttachmentIcon, ManagerReviewIcon, RightArrowIcon } from '../../config/svg/CommonSvgIcon';
 import '../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../styles/pages/user-goals/teams-goals-card.scss';
-import { ConversationIcon, ResponseLogIcon } from '../../config/svg/CommonSvg';
+import { ConversationIcon, ResponseLogIcon, SelfReviewIcon } from '../../config/svg/CommonSvg';
 import { CategorySettings } from './CategorySettings';
 import {
 	getGoalAlertConversation,
@@ -24,7 +24,7 @@ import { GoalSettings } from './GoalSettings';
 import { StarRating } from './SelfReview/StarRating';
 
 export const ReviewGoalListing: React.FC<any> = (props) => {
-	const { drUserData, fromTeamDetails, isDrSelfReviewData = true, handleNext } = props;
+	const { drUserData, fromTeamDetails, isDrSelfReviewData = true, handleNext, fromReviewTab = false } = props;
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const loggedInUserDetail = getUserDetails();
@@ -523,6 +523,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 															</Typography>
 														</Tooltip>
 													</Box>
+
 													{goalList?.description && goalList?.questionType === 2 ? (
 														<Box className='user-goal-description-saved'>
 															<Box
@@ -601,7 +602,58 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 															/>
 														</Box>
 													</Box>
+													{fromReviewTab && (
+														<>
+															{expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1 && (
+																<Box className='goal-review-rating-area'>
+																	<StarRating
+																		t={t}
+																		performanceGoalsList={performanceGoalsList}
+																		questionIndex={goalIndex}
+																		sectionIndex={catIndex}
+																		question={goalList}
+																		getLabelText={getLabelText}
+																		section={item}
+																		scorekey={'selfScoreAtManagerReview'}
+																		isCommentError={false}
+																		handleChangeStarQuestionValue={(
+																			event: any,
+																			value: any,
+																			question: any,
+																			questionIndex: number,
+																			section: any,
+																			sectionIndex: number
+																		) => {}}
+																		fromTeamDetails={fromTeamDetails}
+																		handleChangeStarQuestionTextValue={(
+																			event: any,
+																			value: any,
+																			question: any,
+																			questionIndex: number,
+																			section: any,
+																			sectionIndex: number
+																		) => {}}
+																		handleChangeStarQuestionHoverValue={(
+																			event: any,
+																			value: any,
+																			question: any,
+																			questionIndex: number,
+																			section: any,
+																			sectionIndex: number
+																		) => console.log(event, value, question, questionIndex, section, sectionIndex)}
+																	/>
+																</Box>
+															)}
 
+															<Box className='goal-review-comment-box'>
+																<Box
+																	dangerouslySetInnerHTML={{
+																		__html: goalList?.selfCommentAtManagerReview || '',
+																	}}
+																></Box>
+															</Box>
+														</>
+													)}
 													{expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1 && (
 														<Box className='goal-review-rating-area'>
 															<StarRating
@@ -611,6 +663,8 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 																sectionIndex={catIndex}
 																question={goalList}
 																getLabelText={getLabelText}
+																headerIcon={fromReviewTab ? <ManagerReviewIcon /> : <SelfReviewIcon />}
+																headerKey={fromReviewTab ? 'managerReviewLevel' : 'selfReviewLevel'}
 																section={item}
 																isCommentError={goalList?.isCommentError || goalList.isQuestionError}
 																handleChangeStarQuestionValue={(

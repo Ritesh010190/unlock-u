@@ -84,6 +84,7 @@ import {
 	updatePerformanceGoalReviewCycleAPI,
 	saveFinalRatingReview,
 	getFinalRatingReviewAPI,
+	getFinalRatingLogAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -143,6 +144,11 @@ export const getSelfReviewList = (data) => {
 export const getPerformanceGoalResponseLog = (data) => {
 	return () => {
 		return getPerformanceGoalResponseListAPI(data);
+	};
+};
+export const getFinalRatingLog = (data) => {
+	return () => {
+		return getFinalRatingLogAPI(data);
 	};
 };
 export const getPerformanceGoalDocument = (data) => {

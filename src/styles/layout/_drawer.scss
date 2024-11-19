@@ -211,6 +211,7 @@
 			.drawer-content {
 				.drawer-inner-content {
 					.drawer-tabs-panel {
+						padding: 0;
 						max-height: calc(100vh - 160px);
 						min-height: calc(100vh - 160px);
 					}

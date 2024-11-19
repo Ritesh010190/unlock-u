@@ -2237,7 +2237,8 @@
 	"selfReviewLevel": "Self Review",
 	"teamReviewLevel": "Team Review",
 	"reviewApprovalsLevel": "Review Approvals",
-	"managerReviewLevel": "Manager/Skip Review",
+	"managerSkipReviewLevel": "Manager/Skip Review",
+	"managerReviewLevel": "Manager Review",
 	"giveReviewLevel": "Give Review",
 	"resumeReviewLabel": "Resume Review",
 	"rateOnAchievementsLevel": "Rate own goals achievements",
@@ -2333,5 +2334,7 @@
 	"enterValue":"Enter value",
 	"enterDesignation":"Enter designation",
 	"reviewDiscussionText":"Review discussion date with employee",
-	"calculatedScoreText":"Calculated based on score"
+	"calculatedScoreText":"Calculated based on score",
+	"commentsText":"Comments",
+	"writeYourComments":"Write your comments"
 }
