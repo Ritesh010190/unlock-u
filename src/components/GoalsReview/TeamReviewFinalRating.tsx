@@ -29,10 +29,13 @@ import { saveFinalRatingReview } from '../../services/adminSettingsService';
 import { useSnackbar } from 'notistack';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { ReviewConversationsSettings } from './ReviewConversationsSettings';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const { drUserData, users } = props;
 	const { t } = useTranslation();
+	const moment = extendMoment(Moment);
 	const [openFinalRating, setOpenFinalRating] = useState<Boolean>(false);
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
 	const [currentTab, setCurrentTab] = useState<string>('');
@@ -53,13 +56,13 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		status: 2,
 	};
 	const finalRatingDataContentError = {
-		oneonOneDate: false,
-		eligibleForSalaryIncrement: false,
-		salaryIncrement: false,
-		eligibleForPromotion: false,
-		promotionDesignation: false,
-		finalComment: false,
-		changedFinalRatingId: false,
+		oneonOneDate: '',
+		eligibleForSalaryIncrement: '',
+		salaryIncrement: '',
+		eligibleForPromotion: '',
+		promotionDesignation: '',
+		finalComment: '',
+		changedFinalRatingId: '',
 	};
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -91,6 +94,33 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		}
 	};
 	const handleSave = async () => {
+		let isError = false;
+		let errorObject: any = { ...finalRatingDataContentError };
+		if (!finalRatingData.changedFinalRatingId) {
+			errorObject.changedFinalRatingId = 'Please select Rating Id';
+			isError = true;
+		}
+		if (!finalRatingData.oneonOneDate) {
+			errorObject.oneonOneDate = 'Please select One on one date';
+			isError = true;
+		}
+		if (!finalRatingData.salaryIncrement) {
+			errorObject.salaryIncrement = 'Please select One on one date';
+			isError = true;
+		}
+		if (!finalRatingData.promotionDesignation) {
+			errorObject.promotionDesignation = 'Please select One on one date';
+			isError = true;
+		}
+		if (!finalRatingData.finalComment) {
+			errorObject.finalComment = 'Please select One on one date';
+			isError = true;
+		}
+		console.log('isError', isError);
+		if (isError) {
+			setFinalRatingDataError({ ...errorObject });
+			return false;
+		}
 		let postData: any = { ...finalRatingData, oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate) };
 		const response: any = await dispatch(saveFinalRatingReviews(postData));
 		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -184,25 +214,38 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		loadRatingDropdownData('');
-		loadFinalRatingData();
 	}, []);
 	const dispatch = useDispatch();
 	const loadRatingDropdownData = async (requestPayload: any) => {
 		try {
 			const response: any = await dispatch(getRatingDropdownData(requestPayload));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				console.log(response.data.entityList);
 				setRatingDropdownData(response.data.entityList);
+				loadFinalRatingData(response.data.entityList);
 			} else {
 			}
 		} catch (error) {}
 	};
-	const loadFinalRatingData = async () => {
+	const loadFinalRatingData = async (ratingDropdownList = []) => {
 		try {
 			const response: any = await dispatch(
 				getFinalRatingReview(`PerformanceGoalRatingAssessmentId=${drUserData.performanceGoalRatingAssessmentId}`)
 			);
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				setFinalRatingData(response.data.entity);
+				let selectedRating: any[] =
+					response.data.entity?.changedFinalRatingId && ratingDropdownList && ratingDropdownList.length > 0
+						? ratingDropdownList.filter((item: any) => item.id === response.data.entity.changedFinalRatingId)
+						: [];
+				console.log(selectedRating, ratingDropdownList);
+				let ratingDataObject = { ...response.data.entity };
+				if (selectedRating && selectedRating.length > 0) {
+					ratingDataObject.name = selectedRating[0].name;
+				}
+				if (response.data.entity.oneonOneDate) {
+					setSelectedKrDateRange(moment(new Date(response.data.entity.oneonOneDate)));
+				}
+				setFinalRatingData(ratingDataObject);
 			} else {
 			}
 		} catch (error) {}
@@ -278,8 +321,8 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 											//disabled={formDisabled}
 											className={`dropdown-button button-placeholder`}
 											text={`${
-												finalRatingData.changedFinalRatingId && finalRatingData.changedFinalRatingId !== 0
-													? finalRatingData.ratingName
+												finalRatingData.changedFinalRatingId && finalRatingData.name
+													? finalRatingData.name
 													: '-- Select --'
 											}`}
 											icon={<BottomArrowIcon />}
@@ -298,7 +341,11 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 																	setFinalRatingData({
 																		...finalRatingData,
 																		changedFinalRatingId: item.id,
-																		ratingName: item.name,
+																		name: item.name,
+																	});
+																	setFinalRatingDataError({
+																		...finalRatingDataError,
+																		changedFinalRatingId: '',
 																	});
 																	handleRatingClickAway();
 																}}
@@ -309,6 +356,12 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 													</List>
 												</Box>
 											</ClickAwayListener>
+										)}
+										{finalRatingDataError && finalRatingDataError.changedFinalRatingId && (
+											<React.Fragment>
+												<ErrorIcon />
+												{finalRatingDataError.changedFinalRatingId}
+											</React.Fragment>
 										)}
 									</Box>
 								</Box>
@@ -364,7 +417,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										}
 										onChange={(e) => {
 											setFinalRatingData({ ...finalRatingData, salaryIncrement: e.target.value });
-											setFinalRatingDataError({ ...finalRatingDataContentError, salaryIncrement: false });
+											setFinalRatingDataError({ ...finalRatingDataError, salaryIncrement: '' });
 										}}
 										//error={errorMessage}
 										// helperText={
@@ -384,34 +437,6 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									/>
 								</Box>
 							</Box>
-
-							{/* <Box className={'final-rating-one-on-one-field helperText-bottom'}>
-							<FormLabel id='one-on-one-duration' component='legend' className='form-label-required'>
-								<RequestOneOnOneIcon2 />
-								{t('Salary Increment')} <i style={{ color: 'red' }}>*</i>
-							</FormLabel>
-							<Box className='calendar-start-end-fields'>
-								<TextField
-									value={finalRatingData.salaryIncrement}
-									name='deleteInput'
-									helperText={
-										finalRatingDataError &&
-										finalRatingDataError.salaryIncrement && (
-											<React.Fragment>
-												<ErrorIcon />
-												{finalRatingDataError.salaryIncrement}
-											</React.Fragment>
-										)
-									}
-									onChange={(e) => {
-										setFinalRatingData({ ...finalRatingData, salaryIncrement: e.target.value });
-										setFinalRatingDataError({ ...finalRatingDataContentError, salaryIncrement: false });
-									}}
-									className='helperText-bottom'
-								/>
-							</Box>
-							<Typography variant='body2'></Typography>
-						</Box> */}
 						</Box>
 						<Box className='user-final-review-info-col'>
 							<Box className={'final-rating-one-on-one-field helperText-bottom'}>
@@ -429,6 +454,11 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 											handleDateSelection={(range: any, start: any, end: any) => {
 												setSelectedKrDateRange(range);
 												setFinalRatingData({ ...finalRatingData, oneonOneDate: range });
+
+												setFinalRatingDataError({
+													...finalRatingDataError,
+													oneonOneDate: '',
+												});
 											}}
 											isDateRangeTextFieldVisible={true}
 											isOnlyDueDateVisible={false}
@@ -443,6 +473,13 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 											setSelectedDateRange={setSelectedKrDateRange}
 										/>
 									}
+									{finalRatingDataError && finalRatingDataError.oneonOneDate ? (
+										<Typography className='error-field'>
+											<ErrorIcon /> {'Select a publish date'}
+										</Typography>
+									) : (
+										<></>
+									)}
 								</Box>
 								<Typography variant='body2'>{t('reviewDiscussionText')}</Typography>
 							</Box>
@@ -497,39 +534,12 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										}
 										onChange={(e) => {
 											setFinalRatingData({ ...finalRatingData, promotionDesignation: e.target.value });
-											setFinalRatingDataError({ ...finalRatingDataContentError, promotionDesignation: false });
+											setFinalRatingDataError({ ...finalRatingDataError, promotionDesignation: '' });
 										}}
 										className='helperText-bottom'
 									/>
 								</Box>
 							</Box>
-							{/* <Box className={'final-rating-one-on-one-field helperText-bottom'}>
-							<FormLabel id='one-on-one-duration' component='legend' className='form-label-required'>
-								<RequestOneOnOneIcon2 />
-								{t('Promotion Designation')} <i style={{ color: 'red' }}>*</i>
-							</FormLabel>
-							<Box className='calendar-start-end-fields'>
-								<TextField
-									value={finalRatingData.promotionDesignation}
-									name='deleteInput'
-									helperText={
-										finalRatingDataError &&
-										finalRatingDataError.promotionDesignation && (
-											<React.Fragment>
-												<ErrorIcon />
-												{finalRatingDataError.promotionDesignation}
-											</React.Fragment>
-										)
-									}
-									onChange={(e) => {
-										setFinalRatingData({ ...finalRatingData, promotionDesignation: e.target.value });
-										setFinalRatingDataError({ ...finalRatingDataContentError, promotionDesignation: false });
-									}}
-									className='helperText-bottom'
-								/>
-							</Box>
-							<Typography variant='body2'></Typography>
-						</Box> */}
 						</Box>
 						<Box className='user-final-review-info-col'></Box>
 					</Box>
@@ -560,8 +570,16 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										}
 										setFinalRatingData({ ...finalRatingData, finalComment: value });
 										//setIsFormEdited(true);
+										setFinalRatingDataError({ ...finalRatingDataError, finalComment: '' });
 									}}
 								/>
+
+								{finalRatingDataError && finalRatingDataError.finalComment && (
+									<React.Fragment>
+										<ErrorIcon />
+										{finalRatingDataError.finalComment}
+									</React.Fragment>
+								)}
 							</>
 						)}
 					</Box>
