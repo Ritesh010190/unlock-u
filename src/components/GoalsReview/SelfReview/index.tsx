@@ -480,12 +480,12 @@ export const SelfReview: React.FC<any> = (props) => {
 												</Box>
 											) : (
 												<Box className='box-head-right'>
-													{performanceGoalsList?.selfReviewStatus === 0 ||
-													performanceGoalsList?.selfReviewStatus === 1 ? (
+													{performanceGoalsList?.managerReviewStatus === 0 ||
+													performanceGoalsList?.managerReviewStatus === 1 ? (
 														<Typography variant='h2' className='blank-text'>
 															--
 														</Typography>
-													) : performanceGoalsList?.selfReviewStatus === 2 ? (
+													) : performanceGoalsList?.managerReviewStatus === 2 ? (
 														<Typography variant='h2'>{t('doneLevel')}</Typography>
 													) : (
 														<></>
