@@ -2321,6 +2321,8 @@
 	"finalRatingRecommendationLabel":"Final Rating & Recommendations",
 	"finalRatings":"Final Ratings",
 	"comprehensiveRatingText":"Comprehensive rating for Salary increments, and promotions",
+	"ratingIsRequired":"Rating is required",
+	"commentIsRequired":"Comment is required",
 	"eligibleForSalaryIncrement":"Eligible for Salary Increment",
 	"eligibleForPromotion":"Eligible for Promotion",
 	"finalCommentsLabel":"Final Comments",
