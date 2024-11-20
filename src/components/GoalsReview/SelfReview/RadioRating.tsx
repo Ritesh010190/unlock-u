@@ -74,7 +74,7 @@ export const RadioRating = (props: any) => {
 			</Box>
 			<Box className={`goal-review-radio-box ${question.isRatingError ? 'goal-review-radio-box-error' : ''}`}>
 				<RadioGroup
-					//row
+					row={performanceGoalsList.isHorizontal}
 					aria-label='workflowEmployee'
 					name='workflowEmployee'
 					value={`${question[scorekey]}`}
