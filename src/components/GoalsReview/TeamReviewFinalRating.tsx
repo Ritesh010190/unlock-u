@@ -585,14 +585,17 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 				<Box className='performance-goals-action'>
-					<OKRButton
-						className={'btn-primary'}
-						id='pip_create_submit_form'
-						text={t('submit')}
-						handleClick={() => {
-							handleSave();
-						}}
-					/>
+					<Box></Box>
+					<Box>
+						<OKRButton
+							className={'btn-primary'}
+							id='pip_create_submit_form'
+							text={t('submit')}
+							handleClick={() => {
+								handleSave();
+							}}
+						/>
+					</Box>
 				</Box>
 			</Box>
 			{categorySettingsOpen.open && (

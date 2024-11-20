@@ -72,10 +72,9 @@ export const RadioRating = (props: any) => {
 				{headerIcon}
 				<Typography>{t(headerKey)}</Typography>
 			</Box>
-			<Box className={`goal-review-rating-box ${question.isRatingError ? 'goal-review-rating-box-error' : ''}`}>
-				{console.log(question, scorekey, question[scorekey])}
+			<Box className={`goal-review-radio-box ${question.isRatingError ? 'goal-review-radio-box-error' : ''}`}>
 				<RadioGroup
-					row
+					//row
 					aria-label='workflowEmployee'
 					name='workflowEmployee'
 					value={`${question[scorekey]}`}
@@ -86,23 +85,22 @@ export const RadioRating = (props: any) => {
 						setOpenComments(true);
 					}}
 				>
-					{' '}
 					{Object.entries(labels).map(([value, label]) => (
-						<Box key={value} textAlign='center' className='goal-review-star-rating'>
-							<FormControlLabel
-								disabled={!performanceGoalsList?.isEditable || fromTeamDetails}
-								value={value}
-								control={<Radio />}
-								title={label}
-								label={label}
-							/>{' '}
-						</Box>
+						// <Box key={value} textAlign='center' className='goal-review-star-rating'>
+						<FormControlLabel
+							disabled={!performanceGoalsList?.isEditable || fromTeamDetails}
+							value={value}
+							control={<Radio />}
+							title={label}
+							label={label}
+						/>
+						// </Box>
 					))}
 				</RadioGroup>
 				{question.isRatingError ? (
 					<Box className='error-field'>
 						<ErrorIcon />
-						<Typography variant='body2'>{t('Rating is required')}</Typography>
+						<Typography variant='body2'>{t('ratingIsRequired')}</Typography>
 					</Box>
 				) : (
 					''
@@ -112,7 +110,7 @@ export const RadioRating = (props: any) => {
 				{question.isCommentError && (
 					<Box className='error-field'>
 						<ErrorIcon />
-						<Typography variant='body2'>{t('Comment is required')}</Typography>
+						<Typography variant='body2'>{t('commentIsRequired')}</Typography>
 					</Box>
 				)}
 				{!fromTeamDetails && (
