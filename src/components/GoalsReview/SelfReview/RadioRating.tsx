@@ -82,7 +82,6 @@ export const RadioRating = (props: any) => {
 					onChange={(e) => {
 						let value = e.target.value;
 						const newRating = Number(value);
-						console.log(newRating, value, e);
 						handleChangeStarQuestionValue(e, newRating, question, questionIndex, section, sectionIndex);
 						setOpenComments(true);
 					}}
