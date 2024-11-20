@@ -22,9 +22,18 @@ import { setPerformanceGoalForRedirection } from '../../action/common';
 import { useSnackbar } from 'notistack';
 import { GoalSettings } from './GoalSettings';
 import { StarRating } from './SelfReview/StarRating';
+import { RadioRating } from './SelfReview/RadioRating';
 
 export const ReviewGoalListing: React.FC<any> = (props) => {
-	const { drUserData, fromTeamDetails, isDrSelfReviewData = true, handleNext, fromReviewTab = false } = props;
+	const {
+		drUserData,
+		fromTeamDetails,
+		isDrSelfReviewData = true,
+		handleNext,
+		fromReviewTab = false,
+		performanceGoalsList,
+		setPerformanceGoalsList,
+	} = props;
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const loggedInUserDetail = getUserDetails();
@@ -32,7 +41,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
 	const [currentTab, setCurrentTab] = useState<string>('');
 	const dispatch = useDispatch();
-	const [performanceGoalsList, setPerformanceGoalsList] = useState<any>({});
 	const [expandedGoalList, setExpandedGoalList] = useState<number[]>([]);
 	const { performanceGoalCycle } = useSelector((state: any) => state?.adminSettingReducer);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, isDraft: false, status: 0 });
@@ -606,7 +614,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 														<>
 															{expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1 && (
 																<Box className='goal-review-rating-area'>
-																	<StarRating
+																	<RadioRating
 																		t={t}
 																		performanceGoalsList={performanceGoalsList}
 																		questionIndex={goalIndex}
@@ -656,7 +664,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 													)}
 													{expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1 && (
 														<Box className='goal-review-rating-area'>
-															<StarRating
+															<RadioRating
 																t={t}
 																performanceGoalsList={performanceGoalsList}
 																questionIndex={goalIndex}
