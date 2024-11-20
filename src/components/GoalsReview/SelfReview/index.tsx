@@ -480,12 +480,12 @@ export const SelfReview: React.FC<any> = (props) => {
 												</Box>
 											) : (
 												<Box className='box-head-right'>
-													{performanceGoalsList?.selfReviewStatus === 0 ||
-													performanceGoalsList?.selfReviewStatus === 1 ? (
+													{performanceGoalsList?.managerReviewStatus === 0 ||
+													performanceGoalsList?.managerReviewStatus === 1 ? (
 														<Typography variant='h2' className='blank-text'>
 															--
 														</Typography>
-													) : performanceGoalsList?.selfReviewStatus === 2 ? (
+													) : performanceGoalsList?.managerReviewStatus === 2 ? (
 														<Typography variant='h2'>{t('doneLevel')}</Typography>
 													) : (
 														<></>
@@ -843,10 +843,22 @@ export const SelfReview: React.FC<any> = (props) => {
 								isDrSelfReviewData={false}
 							/>
 						) : (
-							<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} isDrSelfReviewData={false} />
+							<ReviewGoalListing
+								drUserData={drUserData}
+								fromTeamDetails={fromTeamDetails}
+								isDrSelfReviewData={false}
+								performanceGoalsList={performanceGoalsList}
+								setPerformanceGoalsList={setPerformanceGoalsList}
+							/>
 						)
 					) : (
-						<ReviewGoalListing drUserData={drUserData} fromTeamDetails={fromTeamDetails} isDrSelfReviewData={true} />
+						<ReviewGoalListing
+							drUserData={drUserData}
+							fromTeamDetails={fromTeamDetails}
+							isDrSelfReviewData={true}
+							performanceGoalsList={performanceGoalsList}
+							setPerformanceGoalsList={setPerformanceGoalsList}
+						/>
 					)}
 				</Box>
 			)}
