@@ -104,7 +104,7 @@ export const StarRating = (props: any) => {
 				{question.isRatingError ? (
 					<Box className='error-field'>
 						<ErrorIcon />
-						<Typography variant='body2'>{t('Rating is required')}</Typography>
+						<Typography variant='body2'>{t('ratingIsRequired')}</Typography>
 					</Box>
 				) : (
 					''
@@ -114,7 +114,7 @@ export const StarRating = (props: any) => {
 				{question.isCommentError && (
 					<Box className='error-field'>
 						<ErrorIcon />
-						<Typography variant='body2'>{t('Comment is required')}</Typography>
+						<Typography variant='body2'>{t('commentIsRequired')}</Typography>
 					</Box>
 				)}
 				{!fromTeamDetails && (
