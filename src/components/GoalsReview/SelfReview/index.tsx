@@ -841,6 +841,8 @@ export const SelfReview: React.FC<any> = (props) => {
 								drUserData={drUserData}
 								fromTeamDetails={fromTeamDetails}
 								isDrSelfReviewData={false}
+								performanceGoalsList={performanceGoalsList}
+								setPerformanceGoalsList={setPerformanceGoalsList}
 							/>
 						) : (
 							<ReviewGoalListing

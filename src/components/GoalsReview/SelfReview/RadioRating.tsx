@@ -50,6 +50,7 @@ export const RadioRating = (props: any) => {
 		handleChangeStarQuestionHoverValue,
 		getLabelText,
 		t,
+		hideError = false,
 		performanceGoalsList,
 		scorekey = 'score',
 		headerIcon = <SelfReviewIcon />,
@@ -72,7 +73,9 @@ export const RadioRating = (props: any) => {
 				{headerIcon}
 				<Typography>{t(headerKey)}</Typography>
 			</Box>
-			<Box className={`goal-review-radio-box ${question.isRatingError ? 'goal-review-radio-box-error' : ''}`}>
+			<Box
+				className={`goal-review-radio-box ${question.isRatingError && !hideError ? 'goal-review-radio-box-error' : ''}`}
+			>
 				<RadioGroup
 					row={performanceGoalsList.isHorizontal}
 					aria-label='workflowEmployee'
@@ -97,7 +100,7 @@ export const RadioRating = (props: any) => {
 						// </Box>
 					))}
 				</RadioGroup>
-				{question.isRatingError ? (
+				{question.isRatingError && !hideError ? (
 					<Box className='error-field'>
 						<ErrorIcon />
 						<Typography variant='body2'>{t('ratingIsRequired')}</Typography>
@@ -106,8 +109,12 @@ export const RadioRating = (props: any) => {
 					''
 				)}
 			</Box>
-			<Box className={`goal-review-comment-box ${question.isCommentError ? 'goal-review-comment-box-error' : ''}`}>
-				{question.isCommentError && (
+			<Box
+				className={`goal-review-comment-box ${
+					question.isCommentError && !hideError ? 'goal-review-comment-box-error' : ''
+				}`}
+			>
+				{question.isCommentError && !hideError && (
 					<Box className='error-field'>
 						<ErrorIcon />
 						<Typography variant='body2'>{t('commentIsRequired')}</Typography>
