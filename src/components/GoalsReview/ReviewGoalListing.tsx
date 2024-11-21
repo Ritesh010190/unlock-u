@@ -257,11 +257,11 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 	};
 
 	const handleDialogCancelClick = (e: any, type: any) => {
-		if (type === 1) {
+		if (type === 1 && openDeleteDialog.status !== 3) {
 			saveUserGoalClick(openDeleteDialog.isDraft, openDeleteDialog.status);
 		}
 		if (type === 1 && openDeleteDialog.status === 3) {
-			//clearForm();
+			clearForm();
 		}
 		setOpenDeleteDialog({ open: false, isDraft: false, status: 0 });
 	};
@@ -353,7 +353,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 					if (status === 3) {
 						dispatch(setPerformanceReviewDrUserData(null));
 					} else {
-						setPerformanceGoalsList(response?.data.entity);
+						//setPerformanceGoalsList(response?.data.entity);
 						getUserPerformanceGoalsList();
 					}
 					if (requestParams?.status === 2) {
@@ -641,6 +641,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 																			section: any,
 																			sectionIndex: number
 																		) => {}}
+																		hideError={true}
 																		handleChangeStarQuestionHoverValue={(
 																			event: any,
 																			value: any,
@@ -761,7 +762,8 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 									/>
 								</>
 							)}
-							{!isDrSelfReviewData && performanceGoalsList?.status === 0 && performanceGoalsList?.status === 1 ? (
+							{console.log(isDrSelfReviewData)}
+							{!isDrSelfReviewData && (performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) ? (
 								<>
 									{
 										<OKRButton
