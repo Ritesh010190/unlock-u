@@ -1399,6 +1399,36 @@
 						}
 					}
 				}
+				.helperText-bottom {
+					.error-field {
+						top: auto;
+					}
+					.final-rating-label,
+					.form-label-required {
+						color: $color-text-info;
+						svg {
+							path {
+								fill: $color-text-info;
+							}
+						}
+						.MuiTypography-root {
+							color: $color-text-info;
+						}
+					}
+					.final-rating-select-box {
+						.dropdown-button {
+							border: 1.4px solid $color-text-info;
+						}
+					}
+					input {
+						&.form-control {
+							border: 1.4px solid $color-text-info;
+						}
+					}
+					.MuiInputBase-root {
+						border: 1.4px solid $color-text-info;
+					}
+				}
 			}
 		}
 	}
@@ -1415,6 +1445,32 @@
 				border-top: 1.4px solid $color-secondary2;
 				padding-top: 10px;
 				margin-top: 10px;
+			}
+		}
+		&.helperText-bottom {
+			.error-field {
+				top: 0px;
+			}
+			.final-rating-label {
+				color: $color-text-info;
+				svg {
+					path {
+						fill: $color-text-info;
+					}
+				}
+				.MuiTypography-root {
+					color: $color-text-info;
+				}
+			}
+			.final-rating-comment-field {
+				.ck.ck-toolbar {
+					border-color: $color-text-info !important;
+				}
+				.ck.ck-editor__main > .ck-content {
+					border-bottom-color: $color-text-info;
+					border-right-color: $color-text-info;
+					border-left-color: $color-text-info;
+				}
 			}
 		}
 	}
