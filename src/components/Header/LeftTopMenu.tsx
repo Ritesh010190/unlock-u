@@ -660,7 +660,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									)}
 									{checkSupportPermission(supportModuleAlignGoals) && (
 										<Box className='left-sub-menu-row'>
-											<Typography variant='h6'>{t('performanceAssessment')}</Typography>
+											<Typography variant='h6'>{t('goalReviewLevel')}</Typography>
 											<List className='left-sub-menu' disablePadding>
 												<ListItem
 													className={`${

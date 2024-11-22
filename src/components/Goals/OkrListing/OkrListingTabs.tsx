@@ -41,7 +41,7 @@ function a11yProps(index: number) {
 }
 
 export const OkrListingTabs: React.FC<any> = (props) => {
-	const { t, tabValue, handleTabChange, userDetail, okrType, showHideArchiveList, showArchiveList } = props;
+	const { t, tabValue, handleTabChange, userDetail, okrType, showHideArchiveList, showArchiveList, isGoalTabs } = props;
 	const { goalConversationAlert } = useSelector((state: any) => state.adminSettingReducer);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -59,9 +59,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
-	const isGoalTabs = () => {
-		return tabValue === 6 || tabValue === 7;
-	};
+
 	return (
 		<>
 			{!isGoalTabs() && (

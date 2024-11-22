@@ -2293,6 +2293,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 		dispatch(showOnCreatePopup({ open: false, type: 'tab', data: {}, event: null }));
 	};
+
+	const isGoalTabs = () => {
+		return tabValue === 6 || tabValue === 7;
+	};
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -2349,13 +2353,14 @@ export const OkrListing: React.FC<any> = (props) => {
 					<Box className='page-subheader-inner'>
 						<Box className='page-subheader-left'>
 							<Box className='page-subheader-title'>
-								<Typography variant='h2'>{t('alignLabel')}</Typography>
+								<Typography variant='h2'>{`${isGoalTabs() ? t('kpisLabel') : t('okrsLabel')}`}</Typography>
 							</Box>
 
 							<OkrListingTabs
 								t={t}
 								okrType={okrType}
 								handleTabChange={handleTabChange}
+								isGoalTabs={isGoalTabs}
 								tabValue={tabValue}
 								userDetail={userDetail}
 								showHideArchiveList={showHideArchiveList}
