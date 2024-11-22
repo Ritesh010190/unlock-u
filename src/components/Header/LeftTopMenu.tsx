@@ -411,12 +411,17 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											</ListItem>
 											{okrMasterData?.isGoalCycleDrAvailable && (
 												<ListItem
-													className={getActiveClassDashboard(7)}
-													onClick={(e) => handleMenuClick(e, 7, HOME)}
-													id='team-goals-link'
+													className={getActiveClassDashboard(6)}
+													onClick={(e) => handleMenuClick(e, 6, HOME)}
+													id='my-goals-link'
 												>
-													<TeamIcon />
-													<Typography variant='h5'>{t('directReportsGoals')}</Typography>
+													<GoalCycleIcon />
+													<Typography variant='h5'>
+														{goalConversationAlert?.isConversationRedDotAlert && (
+															<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+														)}
+														{t('myGoalsLabel')}
+													</Typography>
 												</ListItem>
 											)}
 										</List>
