@@ -291,7 +291,9 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							isActive={props.currentRoute === HOME}
 							children={
 								<>
-									{checkSupportPermission(supportModuleAlignOkr) && (
+									{/* {checkSupportPermission(supportModuleAlignOkr) && ( */}
+									<Box className='left-sub-menu-row'>
+										<Typography variant='h6'>{t('okrsLabel')}</Typography>
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
 												className={getActiveClassDashboard(0)}
@@ -368,7 +370,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											{/* )} */}
 											{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
 												<ListItem
-													className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+													//className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+													className={`${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
 													onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
 												>
 													<StrategicObjIcon />
@@ -376,7 +379,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												</ListItem>
 											) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
 												<ListItem
-													className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+													//className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+													className={`${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
 													onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
 												>
 													<StrategicObjIcon />
@@ -386,8 +390,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												<></>
 											)}
 										</List>
-									)}
-									{checkSupportPermission(supportModuleAlignGoals) && (
+									</Box>
+									{/* )} */}
+									{/* {checkSupportPermission(supportModuleAlignGoals) && ( */}
+									<Box className='left-sub-menu-row'>
+										<Typography variant='h6'>{t('kpisLabel')}</Typography>
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
 												className={getActiveClassDashboard(6)}
@@ -413,7 +420,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												</ListItem>
 											)}
 										</List>
-									)}
+									</Box>
+									{/* )} */}
 								</>
 							}
 						/>

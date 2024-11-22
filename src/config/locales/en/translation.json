@@ -2286,5 +2286,6 @@
 	"goalSettingConversationInfo":"The goal setting phase has ended. Modifications or deletions of previous conversations are no longer permitted.",
 	"scheduledOnText":"Scheduled on",
 	"dateAndTime":"Date & Time",
-	"minutesOfMeeting":"Minutes of Meetings"
+	"minutesOfMeeting":"Minutes of Meetings",
+	"kpisLabel":"KPIs"
 }
