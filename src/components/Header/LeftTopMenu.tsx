@@ -270,7 +270,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
 					/>
 				</ListItem>
-				{(checkSupportPermission(supportModuleAlignOkr) || checkSupportPermission(supportModuleAlignGoals)) && (
+				{checkSupportPermission(supportModuleAlignGoals) && (
 					<ListItem>
 						<LeftMenuItem
 							btnIcon={<AlignIcon />}
@@ -291,7 +291,9 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							isActive={props.currentRoute === HOME}
 							children={
 								<>
-									{checkSupportPermission(supportModuleAlignOkr) && (
+									{/* {checkSupportPermission(supportModuleAlignOkr) && ( */}
+									<Box className='left-sub-menu-row'>
+										<Typography variant='h6'>{t('okrsLabel')}</Typography>
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
 												className={getActiveClassDashboard(0)}
@@ -368,7 +370,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											{/* )} */}
 											{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
 												<ListItem
-													className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+													//className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+													className={`${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
 													onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
 												>
 													<StrategicObjIcon />
@@ -376,7 +379,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												</ListItem>
 											) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
 												<ListItem
-													className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+													//className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+													className={`${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
 													onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
 												>
 													<StrategicObjIcon />
@@ -386,33 +390,37 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												<></>
 											)}
 										</List>
-									)}
-									{checkSupportPermission(supportModuleAlignGoals) && (
-										<List className='left-sub-menu' disablePadding>
-											<ListItem
-												className={getActiveClassDashboard(6)}
-												onClick={(e) => handleMenuClick(e, 6, HOME)}
-												id='my-goals-link'
-											>
-												<GoalCycleIcon />
-												<Typography variant='h5'>
-													{goalConversationAlert?.isConversationRedDotAlert && (
-														<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-													)}
-													{t('myGoalsLabel')}
-												</Typography>
-											</ListItem>
-											{okrMasterData?.isGoalCycleDrAvailable && (
+									</Box>
+									{/* )} */}
+									{!checkSupportPermission(supportModuleAlignOkr) && (
+										<Box className='left-sub-menu-row'>
+											<Typography variant='h6'>{t('kpisLabel')}</Typography>
+											<List className='left-sub-menu' disablePadding>
 												<ListItem
-													className={getActiveClassDashboard(7)}
-													onClick={(e) => handleMenuClick(e, 7, HOME)}
-													id='team-goals-link'
+													className={getActiveClassDashboard(6)}
+													onClick={(e) => handleMenuClick(e, 6, HOME)}
+													id='my-goals-link'
 												>
-													<TeamIcon />
-													<Typography variant='h5'>{t('directReportsGoals')}</Typography>
+													<GoalCycleIcon />
+													<Typography variant='h5'>
+														{goalConversationAlert?.isConversationRedDotAlert && (
+															<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+														)}
+														{t('myGoalsLabel')}
+													</Typography>
 												</ListItem>
-											)}
-										</List>
+												{okrMasterData?.isGoalCycleDrAvailable && (
+													<ListItem
+														className={getActiveClassDashboard(7)}
+														onClick={(e) => handleMenuClick(e, 7, HOME)}
+														id='team-goals-link'
+													>
+														<TeamIcon />
+														<Typography variant='h5'>{t('directReportsGoals')}</Typography>
+													</ListItem>
+												)}
+											</List>
+										</Box>
 									)}
 								</>
 							}
@@ -652,7 +660,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									)}
 									{checkSupportPermission(supportModuleAlignGoals) && (
 										<Box className='left-sub-menu-row'>
-											<Typography variant='h6'>{t('performanceAssessment')}</Typography>
+											<Typography variant='h6'>{t('goalReviewLevel')}</Typography>
 											<List className='left-sub-menu' disablePadding>
 												<ListItem
 													className={`${
