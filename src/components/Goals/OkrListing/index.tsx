@@ -247,7 +247,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	useEffect(() => {
 		backUrlNavigation();
 		if (!checkSupportPermission(supportModuleAlignOkr) && checkSupportPermission(supportModuleAlignGoals)) {
-			setTabValue(6);
+			//setTabValue(6);
 		}
 		dispatch(hidePerformanceCycle(false));
 	}, []);

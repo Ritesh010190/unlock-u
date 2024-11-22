@@ -59,90 +59,92 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
-
+	const isGoalTabs = () => {
+		return tabValue === 6 || tabValue === 7;
+	};
 	return (
 		<>
-			{/* {checkSupportPermission(supportModuleAlignOkr) && ( */}
-			<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
-				<Tab
-					className={`my-okr-tab not-filled-icon ${showArchiveList ? 'selected' : ''} `}
-					//icon={showArchiveList ? <ArchiveIcon /> : <ObjectiveIcon />}
-					label={
-						<>
-							{showArchiveList ? (
-								t('archive')
-							) : (
-								<Box className='btn-text-wrap'>
-									{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
-									{/* {props.confidenceAlertData?.isNewOkrAlert ? ( */}
-									<Tooltip
-										placement='top'
-										arrow
-										classes={{ popper: 'tooltip-alert' }}
-										title={
-											// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
-											// 	<List>
-											// 		<ListItem>{t('receivedNewRequest')}</ListItem>
-											// 		{/* <ListItem>{t('updateConfidence')}</ListItem> */}
-											// 	</List>
-											// ) :
-											props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
-										}
-									>
-										{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 ? (
-											<Badge
-												className={'badge-icon okr-badge-icon'}
-												overlap='rectangular'
-												badgeContent={<AlertInfoIcon />}
-											></Badge>
-										) : (
-											<></>
-										)}
-									</Tooltip>
-									{/* ) : (
+			{!isGoalTabs() && (
+				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
+					<Tab
+						className={`my-okr-tab not-filled-icon ${showArchiveList ? 'selected' : ''} `}
+						//icon={showArchiveList ? <ArchiveIcon /> : <ObjectiveIcon />}
+						label={
+							<>
+								{showArchiveList ? (
+									t('archive')
+								) : (
+									<Box className='btn-text-wrap'>
+										{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
+										{/* {props.confidenceAlertData?.isNewOkrAlert ? ( */}
+										<Tooltip
+											placement='top'
+											arrow
+											classes={{ popper: 'tooltip-alert' }}
+											title={
+												// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+												// 	<List>
+												// 		<ListItem>{t('receivedNewRequest')}</ListItem>
+												// 		{/* <ListItem>{t('updateConfidence')}</ListItem> */}
+												// 	</List>
+												// ) :
+												props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
+											}
+										>
+											{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 ? (
+												<Badge
+													className={'badge-icon okr-badge-icon'}
+													overlap='rectangular'
+													badgeContent={<AlertInfoIcon />}
+												></Badge>
+											) : (
+												<></>
+											)}
+										</Tooltip>
+										{/* ) : (
 											''
 										)} */}
-									{t('myOkrsLabel')}
-								</Box>
-							)}
-							{props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && (
-								<span className='arrowIcon' onClick={handleClick} id='my-okr-dropdown-icon'>
-									<BottomArrowIcon />
-								</span>
-							)}
-						</>
-					}
-					value={0}
-					{...a11yProps(0)}
-				/>
-				<Tab
-					disabled={okrType === 1}
-					//icon={<TeamIcon />}
-					value={1}
-					label={t('TeamOkrsLabel')}
-					{...a11yProps(1)}
-				/>
-				{props.isFutureCycle !== true && (
-					<Tab
-						className='org-tab'
-						//icon={<OrgChartIcon />}
-						label={t('orgChartLabel')}
-						value={4}
-						{...a11yProps(4)}
+										{t('myOkrsLabel')}
+									</Box>
+								)}
+								{props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && (
+									<span className='arrowIcon' onClick={handleClick} id='my-okr-dropdown-icon'>
+										<BottomArrowIcon />
+									</span>
+								)}
+							</>
+						}
+						value={0}
+						{...a11yProps(0)}
 					/>
-				)}
-				<Tab label={t('alignmentMaps')} value={5} {...a11yProps(5)} />
-				{/* {userDetail.directReports && ( */}
-				<Tab
-					disabled={okrType === 1}
-					//icon={<DirectReportsIcon />}
-					label={t('peoplesProgress')}
-					value={2}
-					{...a11yProps(2)}
-				/>
-				{/* )} */}
+					<Tab
+						disabled={okrType === 1}
+						//icon={<TeamIcon />}
+						value={1}
+						label={t('TeamOkrsLabel')}
+						{...a11yProps(1)}
+					/>
+					{props.isFutureCycle !== true && (
+						<Tab
+							className='org-tab'
+							//icon={<OrgChartIcon />}
+							label={t('orgChartLabel')}
+							value={4}
+							{...a11yProps(4)}
+						/>
+					)}
+					<Tab label={t('alignmentMaps')} value={5} {...a11yProps(5)} />
+					{/* {userDetail.directReports && ( */}
+					<Tab
+						disabled={okrType === 1}
+						//icon={<DirectReportsIcon />}
+						label={t('peoplesProgress')}
+						value={2}
+						{...a11yProps(2)}
+					/>
+					{/* )} */}
 
-				{/* {!props.isFutureCycle && (
+					{/* {!props.isFutureCycle && (
 					<Tab
 						icon={<CheckInsIcon />}
 						label={
@@ -161,36 +163,36 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						{...a11yProps(3)}
 					/>
 				)} */}
-			</Tabs>
-			{/* )} */}
-			{/* {checkSupportPermission(supportModuleAlignGoals) && ( */}
-			<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
-				<Tab
-					value={6}
-					label={
-						<Box className='btn-text-wrap'>
-							{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 && (
-								<Tooltip
-									placement='top'
-									arrow
-									classes={{ popper: 'tooltip-alert' }}
-									title={goalConversationAlert.conversationRedDotAlert + ' new goal message(s)'}
-								>
-									<Badge
-										className={'badge-icon okr-badge-icon'}
-										overlap='rectangular'
-										badgeContent={<AlertInfoIcon />}
-									></Badge>
-								</Tooltip>
-							)}
-							{t('myGoalsLabel')}
-						</Box>
-					}
-					{...a11yProps(6)}
-				/>
-				{okrMasterData?.isGoalCycleDrAvailable && <Tab value={7} label={t('directReportsGoals')} {...a11yProps(7)} />}
-			</Tabs>
-			{/* )} */}
+				</Tabs>
+			)}
+			{isGoalTabs() && (
+				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
+					<Tab
+						value={6}
+						label={
+							<Box className='btn-text-wrap'>
+								{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 && (
+									<Tooltip
+										placement='top'
+										arrow
+										classes={{ popper: 'tooltip-alert' }}
+										title={goalConversationAlert.conversationRedDotAlert + ' new goal message(s)'}
+									>
+										<Badge
+											className={'badge-icon okr-badge-icon'}
+											overlap='rectangular'
+											badgeContent={<AlertInfoIcon />}
+										></Badge>
+									</Tooltip>
+								)}
+								{t('myGoalsLabel')}
+							</Box>
+						}
+						{...a11yProps(6)}
+					/>
+					{okrMasterData?.isGoalCycleDrAvailable && <Tab value={7} label={t('directReportsGoals')} {...a11yProps(7)} />}
+				</Tabs>
+			)}
 
 			<PopperMenu
 				anchorEl={anchorEl}

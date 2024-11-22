@@ -270,7 +270,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
 					/>
 				</ListItem>
-				{(checkSupportPermission(supportModuleAlignOkr) || checkSupportPermission(supportModuleAlignGoals)) && (
+				{checkSupportPermission(supportModuleAlignGoals) && (
 					<ListItem>
 						<LeftMenuItem
 							btnIcon={<AlignIcon />}
@@ -392,36 +392,36 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										</List>
 									</Box>
 									{/* )} */}
-									{/* {checkSupportPermission(supportModuleAlignGoals) && ( */}
-									<Box className='left-sub-menu-row'>
-										<Typography variant='h6'>{t('kpisLabel')}</Typography>
-										<List className='left-sub-menu' disablePadding>
-											<ListItem
-												className={getActiveClassDashboard(6)}
-												onClick={(e) => handleMenuClick(e, 6, HOME)}
-												id='my-goals-link'
-											>
-												<GoalCycleIcon />
-												<Typography variant='h5'>
-													{goalConversationAlert?.isConversationRedDotAlert && (
-														<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-													)}
-													{t('myGoalsLabel')}
-												</Typography>
-											</ListItem>
-											{okrMasterData?.isGoalCycleDrAvailable && (
+									{!checkSupportPermission(supportModuleAlignOkr) && (
+										<Box className='left-sub-menu-row'>
+											<Typography variant='h6'>{t('kpisLabel')}</Typography>
+											<List className='left-sub-menu' disablePadding>
 												<ListItem
-													className={getActiveClassDashboard(7)}
-													onClick={(e) => handleMenuClick(e, 7, HOME)}
-													id='team-goals-link'
+													className={getActiveClassDashboard(6)}
+													onClick={(e) => handleMenuClick(e, 6, HOME)}
+													id='my-goals-link'
 												>
-													<TeamIcon />
-													<Typography variant='h5'>{t('directReportsGoals')}</Typography>
+													<GoalCycleIcon />
+													<Typography variant='h5'>
+														{goalConversationAlert?.isConversationRedDotAlert && (
+															<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+														)}
+														{t('myGoalsLabel')}
+													</Typography>
 												</ListItem>
-											)}
-										</List>
-									</Box>
-									{/* )} */}
+												{okrMasterData?.isGoalCycleDrAvailable && (
+													<ListItem
+														className={getActiveClassDashboard(7)}
+														onClick={(e) => handleMenuClick(e, 7, HOME)}
+														id='team-goals-link'
+													>
+														<TeamIcon />
+														<Typography variant='h5'>{t('directReportsGoals')}</Typography>
+													</ListItem>
+												)}
+											</List>
+										</Box>
+									)}
 								</>
 							}
 						/>
