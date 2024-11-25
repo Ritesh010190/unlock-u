@@ -1,0 +1,340 @@
+import React, { useEffect, useState } from 'react';
+import { Avatar, Box, Link, TextField, Tooltip, Typography } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import CkEditor from '../Common/CkEditor/CkEditor';
+import { AddIconSvg, CalendarIcon, NameRenameIcon, TimeIcon, TrainingIcon } from '../../config/svg/CommonSvgIcon';
+import DummyImage from '../../images/dummy-training-image.jpg';
+import { BackArrow, GreyLogo } from '../../config/svg/GlobalSvg';
+import { Skeleton } from '@material-ui/lab';
+import { OKRButton } from '../Common/OKRButton';
+import { getFullName, getUserName } from '../../config/utils';
+import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
+import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
+import { courseSearch, getAllCourseList } from '../../action/courses';
+import { useDispatch } from 'react-redux';
+import { CoursesToken } from '../../config/url';
+
+export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
+	const { handleAddMoreTrainingCancel, drUserData } = props;
+	const [searchBoxValue, setSearchBoxValue] = useState<string>('');
+	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+
+	const [emptyRecords, setEmptyRecords] = useState<any>({
+		categoryDropdown: false,
+	});
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const formDisabled = false;
+	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
+	useEffect(() => {
+		getCategoryList();
+		getAllList();
+	}, []);
+	const handleGoalCycleValueChange = (e: any) => {
+		setSearchBoxValue(e.target.value);
+	};
+	const getCategoryList = async () => {
+		const courseListing: any = await dispatch(
+			courseSearch(`moodlewsrestformat=json&wsfunction=local_unlockuapis_read_category_list&wstoken=` + CoursesToken)
+		);
+		console.log(courseListing);
+	};
+	const getAllList = async () => {
+		const payload: any = {
+			performanceGoalRatingAssessmentId: drUserData.performanceGoalRatingAssessmentId,
+			pageIndex: 0,
+			pageSize: 10,
+			sortingText: '',
+			order: '',
+			finder: '',
+			category_Ids: [0],
+			course_Ids: [0],
+			competency: '',
+		};
+		const courseListings: any = await dispatch(getAllCourseList(payload));
+		console.log(courseListings);
+	};
+	return (
+		<>
+			<Box className=''>
+				<Box className='admin-tabpanel-inner'>
+					<Box className='admin-tabpanel-head'>
+						<Box
+							className='back-to-main'
+							onClick={() => {
+								console.log('back clicked');
+								handleAddMoreTrainingCancel();
+							}}
+						>
+							<Typography variant='body2'>
+								<Link id='back-btn'>
+									<BackArrow /> {t('back')}
+								</Link>
+							</Typography>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='user-info v-center'>
+					<Box className='user-img'>
+						<Avatar className='avatar-default' src={drUserData?.imagePath || ''}>
+							{getUserName({
+								firstName: drUserData?.firstName || '',
+								lastName: drUserData?.lastName || '',
+								fullName: drUserData?.label || '',
+							})}
+						</Avatar>
+					</Box>
+
+					<Box className='user-info-details'>
+						<Typography variant='body1'>{getFullName(drUserData)}</Typography>
+					</Box>
+				</Box>
+			</Box>
+			<Box>
+				<TextField
+					id='name'
+					fullWidth
+					className='helperText-bottom'
+					placeholder={t('goalCycleNamePlaceholder')}
+					value={searchBoxValue || ''}
+					label={
+						<>
+							<NameRenameIcon /> {t('Search Name')}
+							<i style={{ color: 'red' }}>*</i>
+						</>
+					}
+					name='name'
+					onChange={handleGoalCycleValueChange}
+					inputProps={{ maxLength: 50 }}
+					InputLabelProps={{
+						shrink: true,
+					}}
+					InputProps={{
+						'aria-label': t('nameLabel'),
+						disableUnderline: true,
+					}}
+				/>
+				<Box className={`performance-search-box`}>
+					<MultiSelect
+						key={'categoryDropdown'}
+						id='permission-to-dropdown'
+						selectedOptions={props.selectedUser}
+						optionsList={reportingToOptions}
+						onSelectOption={(value: any) => {
+							props.setSelectedUser(value);
+							setReportingToOptions([]);
+							setEmptyRecords({ ...emptyRecords, reportingTo: false });
+						}}
+						blurCalled={(value: any) => {
+							setReportingToOptions([]);
+						}}
+						setEmptyRecords={setEmptyRecords}
+						blurInputOnSelect={true}
+						isMulti={true}
+						customFilter={() => {}}
+						setOptionsList={setReportingToOptions}
+						isLoadMore={true}
+						placeHolder={t('selectLabel')}
+						noOptionsMessage={<NoSearchRecord />}
+						showNoOptions={emptyRecords.reportingTo === true}
+						fetchAsyncData={true}
+						isSingleSelection={false}
+						closeMenuOnSelect={true}
+						labelTemplate={'avatarLabel'}
+						selectClassName={`select-search-dropdown permission-to-dropdown ${
+							props.selectedUser && props.selectedUser.length === 0 && props.focussed ? 'error' : ''
+						}`}
+						selectClassNamePrefix={'react-select'}
+						error={''}
+						onInputFocus={() => {}}
+						performSearch={getCategoryList}
+						hideLoggedIn={true}
+						fieldLabel={'test 1'}
+						fieldId={'categoryDropdown'}
+						performSearchOnFocus={false}
+					/>
+				</Box>
+			</Box>
+			<Box className='add-new-program-area full-rectangular-card'></Box>
+			<Box className='personalized-growth-card full-rectangular-card'>
+				<Box className='personalized-growth-head'>
+					<Box className='personalized-growth-head-left'>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('personalizedGrowthPathways')}
+						</Typography>
+						<Typography variant='subtitle2' className='subtitle3'>
+							{t('personalizedGrowthPathwaysText')}
+						</Typography>
+					</Box>
+					<Box className='personalized-growth-head-right'>
+						<OKRButton
+							className='add-btn'
+							icon={<AddIconSvg />}
+							title={t('Add Trainings')}
+							handleClick={handleAddMoreTrainingCancel}
+						/>
+					</Box>
+				</Box>
+				<Box className='course-card-panel-list'>
+					<Box className='course-card-panel'>
+						<Box className='courses-img'>
+							<img src={DummyImage} alt='course-img' />
+						</Box>
+						<Box className='courses-content-section'>
+							<Box className='course-content-header'>
+								<Typography variant='subtitle2'>Leadership</Typography>
+								<Tooltip title='Tooltip Text' arrow>
+									<Typography variant='h4' className='font-weight-normal'>
+										A World of Hurt: Central Nervous System Pain A World of Hurt: Central Nervous System Pain
+									</Typography>
+								</Tooltip>
+							</Box>
+							<Box className='course-session'>
+								<Box className='course-published'>
+									<CalendarIcon />
+									<Typography variant='h6'>Apr 24, 2025</Typography>
+								</Box>
+								<Box className='courses-duration'>
+									<TimeIcon />
+									<Typography variant='h6'>06:00</Typography>
+								</Box>
+							</Box>
+							<Box className='course-description'>
+								<Tooltip title='Tooltip Text' arrow>
+									<Typography variant='body2' className='font-weight-normal'>
+										This course delves into the complexities of central nervous system (CNS) pain, exploring the
+										underlying mechanisms, diagnosis, and treatment options. Participants will gain a comprehensive
+										understanding of how pain originates within the CNS, including conditions like neuropathic pain,
+										fibromyalgia, and other chronic pain syndromes. Through a combination of theoretical knowledge and
+										practical applications, this course equips healthcare professionals with the tools to assess,
+										manage, and treat CNS-related pain, ultimately improving patient outcomes. Ideal for physicians,
+										nurses, physical therapists, and other healthcare providers, this course is essential for anyone
+										seeking to deepen their expertise in pain management.
+									</Typography>
+								</Tooltip>
+							</Box>
+						</Box>
+					</Box>
+					<Box className='course-card-panel'>
+						<Box className='courses-img'>
+							<img src={DummyImage} alt='course-img' />
+						</Box>
+						<Box className='courses-content-section'>
+							<Box className='course-content-header'>
+								<Typography variant='subtitle2'>Leadership</Typography>
+								<Tooltip title='Tooltip Text' arrow>
+									<Typography variant='h4' className='font-weight-normal'>
+										A World of Hurt: Central Nervous System Pain A World of Hurt: Central Nervous System Pain
+									</Typography>
+								</Tooltip>
+							</Box>
+							<Box className='course-session'>
+								<Box className='course-published'>
+									<CalendarIcon />
+									<Typography variant='h6'>Apr 24, 2025</Typography>
+								</Box>
+								<Box className='courses-duration'>
+									<TimeIcon />
+									<Typography variant='h6'>06:00</Typography>
+								</Box>
+							</Box>
+							<Box className='course-description'>
+								<Tooltip title='Tooltip Text' arrow>
+									<Typography variant='body2' className='font-weight-normal'>
+										This course delves into the complexities of central nervous system (CNS) pain, exploring the
+										underlying mechanisms, diagnosis, and treatment options. Participants will gain a comprehensive
+										understanding of how pain originates within the CNS, including conditions like neuropathic pain,
+										fibromyalgia, and other chronic pain syndromes. Through a combination of theoretical knowledge and
+										practical applications, this course equips healthcare professionals with the tools to assess,
+										manage, and treat CNS-related pain, ultimately improving patient outcomes. Ideal for physicians,
+										nurses, physical therapists, and other healthcare providers, this course is essential for anyone
+										seeking to deepen their expertise in pain management.
+									</Typography>
+								</Tooltip>
+							</Box>
+						</Box>
+					</Box>
+
+					{/* No Course section */}
+					<Box className='course-card-panel'>
+						<Box className='courses-img no-course-img'>
+							<Box className='no-img-content'>
+								<GreyLogo />
+								<Typography variant='h6'>{t('moreAacademiesText')}</Typography>
+							</Box>
+						</Box>
+						<Box className='courses-content-section'>
+							<Box className='course-content-header'>
+								<Skeleton animation={false} width='70px'>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+							</Box>
+							<Box className='course-session'>
+								<Box className='course-published'>
+									<Skeleton animation={false} width='70px'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+								<Box className='courses-duration'>
+									<Skeleton animation={false} width='70px'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+							</Box>
+							<Box className='course-description'>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+							</Box>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='other-trainings-comment-box'>
+					<Box className='other-trainings-label'>
+						<TrainingIcon />
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('otherTrainings')}
+						</Typography>
+					</Box>
+					<Box className={`other-trainings-comment-field helperText-bottom editior-pane long-text preview-overlay`}>
+						{formDisabled ? (
+							<Box className='view-only-comment long-text'>
+								<span dangerouslySetInnerHTML={{ __html: htmlContent || 'No comment' }}></span>
+							</Box>
+						) : (
+							<>
+								<CkEditor
+									placeholder={t('Recommend some other trainings')}
+									showEmoticons={true}
+									value={''}
+									// handleEditorChange={(value: string) => {
+									// 	if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
+									// 	} else {
+									// 	}
+									// 	setFinalRatingData({ ...finalRatingData, finalComment: value });
+									// 	setIsFormEdited(true);
+									// }}
+								/>
+							</>
+						)}
+					</Box>
+				</Box>
+			</Box>
+		</>
+	);
+};

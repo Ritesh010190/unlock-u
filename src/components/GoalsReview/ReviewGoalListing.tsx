@@ -23,6 +23,7 @@ import { useSnackbar } from 'notistack';
 import { GoalSettings } from './GoalSettings';
 import { StarRating } from './SelfReview/StarRating';
 import { RadioRating } from './SelfReview/RadioRating';
+import { CoursesToken } from '../../config/url';
 
 export const ReviewGoalListing: React.FC<any> = (props) => {
 	const {
@@ -34,6 +35,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		performanceGoalsList,
 		setPerformanceGoalsList,
 	} = props;
+	console.log('CoursesToken', CoursesToken);
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const loggedInUserDetail = getUserDetails();
@@ -199,8 +201,10 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 					? currentGoalReviewCycle.performanceGoalReviewCycleId
 					: 0;
 			let requestParam: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}`;
-			let requestParamManager: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}&isManagerView=true&managerId=${loggedInUserDetail.employeeId}`;
-
+			let requestParamManager: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${
+				drUserData?.employeeId
+			}&isManagerView=${drUserData?.fromManager === true ? true : false}&managerId=${loggedInUserDetail.employeeId}`;
+			console.log('requestParamManager', requestParamManager);
 			const response: any = await dispatch(getSelfReviewList(fromTeamDetails ? requestParamManager : requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
@@ -762,7 +766,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 									/>
 								</>
 							)}
-							{console.log(isDrSelfReviewData)}
 							{!isDrSelfReviewData && (performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) ? (
 								<>
 									{

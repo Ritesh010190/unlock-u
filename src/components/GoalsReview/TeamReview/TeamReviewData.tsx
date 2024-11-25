@@ -52,7 +52,13 @@ export const TeamReviewData = (props: any) => {
 		setOpenRecommendPopup(false);
 	};
 	const giveReview = (data: any) => {
-		dispatch(setPerformanceSelfReviewDrUserData({ ...data, teamReviewUserListResponse: teamReviewUserListResponse }));
+		dispatch(
+			setPerformanceSelfReviewDrUserData({
+				...data,
+				fromManager: true,
+				teamReviewUserListResponse: teamReviewUserListResponse,
+			})
+		);
 	};
 	const goToUserReview = (data: any) => {
 		dispatch(setPerformanceReviewDrUserData({ ...data, teamReviewUserListResponse: teamReviewUserListResponse }));

@@ -9,6 +9,7 @@ import { Skeleton } from '@material-ui/lab';
 import { OKRButton } from '../Common/OKRButton';
 
 export const TeamReviewTrainings: React.FC<any> = (props) => {
+	const { handleAddMoreTraining } = props;
 	const { t } = useTranslation();
 	const formDisabled = false;
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
@@ -31,7 +32,7 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							className='add-btn'
 							icon={<AddIconSvg />}
 							title={t('Add Trainings')}
-							//handleClick={handleCreateFeedbackClick}
+							handleClick={handleAddMoreTraining}
 						/>
 					</Box>
 				</Box>
