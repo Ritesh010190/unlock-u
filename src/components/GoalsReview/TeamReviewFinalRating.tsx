@@ -116,7 +116,6 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			errorObject.finalComment = 'Please enter final comments';
 			isError = true;
 		}
-		console.log('isError', isError);
 		if (isError) {
 			setFinalRatingDataError({ ...errorObject });
 			return false;
@@ -237,7 +236,6 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 					response.data.entity?.changedFinalRatingId && ratingDropdownList && ratingDropdownList.length > 0
 						? ratingDropdownList.filter((item: any) => item.id === response.data.entity.changedFinalRatingId)
 						: [];
-				console.log(selectedRating, ratingDropdownList);
 				let ratingDataObject = { ...response.data.entity };
 				if (selectedRating && selectedRating.length > 0) {
 					ratingDataObject.name = selectedRating[0].name;
@@ -599,7 +597,14 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				<Box className='performance-goals-action'>
 					<Box></Box>
 					<Box>
-						<OKRButton className={'btn-link'} id='final_rating_saveAsDraft_form' text={t('saveDraft')} />
+						<OKRButton
+							className={'btn-link'}
+							id='final_rating_saveAsDraft_form'
+							text={t('saveDraft')}
+							handleClick={() => {
+								handleSave();
+							}}
+						/>
 						<OKRButton
 							className={'btn-primary'}
 							id='final_rating_submit_form'

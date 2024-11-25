@@ -702,6 +702,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										}}
 										calendarTitle={t('singleDateStartDateTitle')}
 										placeholderText={t('selectStartDateLabel')}
+										isDatePickerDisable={goalCycleData.status === 3 || goalCycleData.status === 4}
 									/>
 									{(goalFormError?.startDate && goalFormError?.startDate !== '') ||
 									(goalFormError?.endDate && goalFormError?.endDate !== '') ? (
@@ -717,7 +718,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										name='endDate'
 										selectedCycleDetails={{}}
 										startDateValue={null}
-										minimumDate={new Date()}
+										minimumDate={minDateValue ? goalCycleData.startDate : new Date()}
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
@@ -779,6 +780,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										);
 									}}
 									selValue={statusValue}
+									isDisabled={goalCycleData.status === 3 || goalCycleData.status === 4}
 								/>
 								{goalFormError?.performanceGoalReviewWorkFlowId &&
 								goalFormError?.performanceGoalReviewWorkFlowId !== '' ? (
@@ -915,6 +917,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 								nonRatingQuestion={[]}
 								setNonRatingQuestion={() => {}}
 								selCycleValue={selCycleValue}
+								isDisabled={goalCycleData.status === 3 || goalCycleData.status === 4}
 							/>
 							{goalFormError?.goalForm && goalFormError?.goalForm !== '' ? (
 								<Typography className='error-field'>
