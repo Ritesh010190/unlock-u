@@ -284,25 +284,25 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{checkSupportPermissionType(supportModuleAlignOkr) ? (
-												<ListItem
-													className={currentSettingTab === 'align' ? 'active' : ''}
-													id='align-link'
-													onClick={(e) => {
-														setDefaultOkrOpen(false);
-														dispatch(currentSettingTabs('align'));
-														handleClose(e);
-														handleTabMenuChange(e, 3);
-													}}
-												>
-													<ListItemAvatar>
-														<AlignIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('alignOkrsLabel')} />
-												</ListItem>
-											) : (
+											{/* {checkSupportPermissionType(supportModuleAlignOkr) ? ( */}
+											<ListItem
+												className={currentSettingTab === 'align' ? 'active' : ''}
+												id='align-link'
+												onClick={(e) => {
+													setDefaultOkrOpen(false);
+													dispatch(currentSettingTabs('align'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<AlignIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('alignOkrsLabel')} />
+											</ListItem>
+											{/* ) : (
 												<></>
-											)}
+											)} */}
 											{checkSupportPermissionType(supportModuleAlignGoals) ? (
 												<>
 													<ListItem
