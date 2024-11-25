@@ -599,9 +599,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				<Box className='performance-goals-action'>
 					<Box></Box>
 					<Box>
+						<OKRButton className={'btn-link'} id='final_rating_saveAsDraft_form' text={t('saveDraft')} />
 						<OKRButton
 							className={'btn-primary'}
-							id='pip_create_submit_form'
+							id='final_rating_submit_form'
 							text={t('submit')}
 							handleClick={() => {
 								handleSave();

@@ -2338,5 +2338,6 @@
 	"reviewDiscussionText":"Review discussion date with employee",
 	"calculatedScoreText":"Calculated based on score",
 	"commentsText":"Comments",
-	"writeYourComments":"Write your comments"
+	"writeYourComments":"Write your comments",
+	"programLabel":"Program Name"
 }
