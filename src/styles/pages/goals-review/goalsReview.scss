@@ -1524,3 +1524,22 @@
 		}
 	}
 }
+.add-new-program-area {
+	.add-new-program-row {
+		display: -ms-grid;
+		display: grid;
+		grid-gap: 40px;
+		-ms-grid-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.final-rating-label {
+		margin-bottom: 3px;
+		@include flex;
+		@include align-items(center);
+		svg {
+			margin-right: 5px;
+			width: 14px;
+			height: 14px;
+		}
+	}
+}

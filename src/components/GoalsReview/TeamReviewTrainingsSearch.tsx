@@ -1,8 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, Box, Link, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, InputAdornment, Link, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import CkEditor from '../Common/CkEditor/CkEditor';
-import { AddIconSvg, CalendarIcon, NameRenameIcon, TimeIcon, TrainingIcon } from '../../config/svg/CommonSvgIcon';
+import {
+	AddIconSvg,
+	CalendarIcon,
+	NameRenameIcon,
+	SearchIcon,
+	TimeIcon,
+	TrainingIcon,
+} from '../../config/svg/CommonSvgIcon';
 import DummyImage from '../../images/dummy-training-image.jpg';
 import { BackArrow, GreyLogo } from '../../config/svg/GlobalSvg';
 import { Skeleton } from '@material-ui/lab';
@@ -62,7 +69,6 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						<Box
 							className='back-to-main'
 							onClick={() => {
-								console.log('back clicked');
 								handleAddMoreTrainingCancel();
 							}}
 						>
@@ -90,72 +96,147 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box>
-				<TextField
-					id='name'
-					fullWidth
-					className='helperText-bottom'
-					placeholder={t('goalCycleNamePlaceholder')}
-					value={searchBoxValue || ''}
-					label={
-						<>
-							<NameRenameIcon /> {t('Search Name')}
-							<i style={{ color: 'red' }}>*</i>
-						</>
-					}
-					name='name'
-					onChange={handleGoalCycleValueChange}
-					inputProps={{ maxLength: 50 }}
-					InputLabelProps={{
-						shrink: true,
-					}}
-					InputProps={{
-						'aria-label': t('nameLabel'),
-						disableUnderline: true,
-					}}
-				/>
-				<Box className={`performance-search-box`}>
-					<MultiSelect
-						key={'categoryDropdown'}
-						id='permission-to-dropdown'
-						selectedOptions={props.selectedUser}
-						optionsList={reportingToOptions}
-						onSelectOption={(value: any) => {
-							props.setSelectedUser(value);
-							setReportingToOptions([]);
-							setEmptyRecords({ ...emptyRecords, reportingTo: false });
+			{/* <Box>
+					<TextField
+						id='name'
+						fullWidth
+						className='helperText-bottom'
+						placeholder={t('goalCycleNamePlaceholder')}
+						value={searchBoxValue || ''}
+						label={
+							<>
+								<NameRenameIcon /> {t('Search Name')}
+								<i style={{ color: 'red' }}>*</i>
+							</>
+						}
+						name='name'
+						onChange={handleGoalCycleValueChange}
+						inputProps={{ maxLength: 50 }}
+						InputLabelProps={{
+							shrink: true,
 						}}
-						blurCalled={(value: any) => {
-							setReportingToOptions([]);
+						InputProps={{
+							'aria-label': t('nameLabel'),
+							disableUnderline: true,
 						}}
-						setEmptyRecords={setEmptyRecords}
-						blurInputOnSelect={true}
-						isMulti={true}
-						customFilter={() => {}}
-						setOptionsList={setReportingToOptions}
-						isLoadMore={true}
-						placeHolder={t('selectLabel')}
-						noOptionsMessage={<NoSearchRecord />}
-						showNoOptions={emptyRecords.reportingTo === true}
-						fetchAsyncData={true}
-						isSingleSelection={false}
-						closeMenuOnSelect={true}
-						labelTemplate={'avatarLabel'}
-						selectClassName={`select-search-dropdown permission-to-dropdown ${
-							props.selectedUser && props.selectedUser.length === 0 && props.focussed ? 'error' : ''
-						}`}
-						selectClassNamePrefix={'react-select'}
-						error={''}
-						onInputFocus={() => {}}
-						performSearch={getCategoryList}
-						hideLoggedIn={true}
-						fieldLabel={'test 1'}
-						fieldId={'categoryDropdown'}
-						performSearchOnFocus={false}
 					/>
+					<Box className={`performance-search-box`}>
+						<MultiSelect
+							key={'categoryDropdown'}
+							id='permission-to-dropdown'
+							selectedOptions={props.selectedUser}
+							optionsList={reportingToOptions}
+							onSelectOption={(value: any) => {
+								props.setSelectedUser(value);
+								setReportingToOptions([]);
+								setEmptyRecords({ ...emptyRecords, reportingTo: false });
+							}}
+							blurCalled={(value: any) => {
+								setReportingToOptions([]);
+							}}
+							setEmptyRecords={setEmptyRecords}
+							blurInputOnSelect={true}
+							isMulti={true}
+							customFilter={() => {}}
+							setOptionsList={setReportingToOptions}
+							isLoadMore={true}
+							placeHolder={t('selectLabel')}
+							noOptionsMessage={<NoSearchRecord />}
+							showNoOptions={emptyRecords.reportingTo === true}
+							fetchAsyncData={true}
+							isSingleSelection={false}
+							closeMenuOnSelect={true}
+							labelTemplate={'avatarLabel'}
+							selectClassName={`select-search-dropdown permission-to-dropdown ${
+								props.selectedUser && props.selectedUser.length === 0 && props.focussed ? 'error' : ''
+							}`}
+							selectClassNamePrefix={'react-select'}
+							error={''}
+							onInputFocus={() => {}}
+							performSearch={getCategoryList}
+							hideLoggedIn={true}
+							fieldLabel={'test 1'}
+							fieldId={'categoryDropdown'}
+							performSearchOnFocus={false}
+						/>
+					</Box>
+				</Box> */}
+			<Box className='add-new-program-area full-rectangular-card'>
+				<Box className='add-new-program-row'>
+					<Box className='add-new-program-col'>
+						<Box className='final-rating-label'>
+							<NameRenameIcon />
+							<Typography>{t('programLabel')}</Typography>
+						</Box>
+						<TextField
+							id='name'
+							fullWidth
+							className='helperText-bottom'
+							placeholder={t('searchText')}
+							value={searchBoxValue || ''}
+							name='name'
+							onChange={handleGoalCycleValueChange}
+							inputProps={{ maxLength: 50 }}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<SearchIcon />
+									</InputAdornment>
+								),
+							}}
+						/>
+					</Box>
+					<Box className='add-new-program-col'>
+						<Box className='final-rating-label'>
+							<NameRenameIcon />
+							<Typography>{t('categoryLevel')}</Typography>
+						</Box>
+						<Box className={`performance-search-box`}>
+							<MultiSelect
+								key={'categoryDropdown'}
+								id='permission-to-dropdown'
+								selectedOptions={props.selectedUser}
+								optionsList={reportingToOptions}
+								onSelectOption={(value: any) => {
+									props.setSelectedUser(value);
+									setReportingToOptions([]);
+									setEmptyRecords({ ...emptyRecords, reportingTo: false });
+								}}
+								blurCalled={(value: any) => {
+									setReportingToOptions([]);
+								}}
+								setEmptyRecords={setEmptyRecords}
+								blurInputOnSelect={true}
+								isMulti={true}
+								customFilter={() => {}}
+								setOptionsList={setReportingToOptions}
+								isLoadMore={true}
+								placeHolder={t('selectLabel')}
+								noOptionsMessage={<NoSearchRecord />}
+								showNoOptions={emptyRecords.reportingTo === true}
+								fetchAsyncData={true}
+								isSingleSelection={false}
+								closeMenuOnSelect={true}
+								labelTemplate={'avatarLabel'}
+								selectClassName={`select-search-dropdown permission-to-dropdown ${
+									props.selectedUser && props.selectedUser.length === 0 && props.focussed ? 'error' : ''
+								}`}
+								selectClassNamePrefix={'react-select'}
+								error={''}
+								onInputFocus={() => {}}
+								performSearch={getCategoryList}
+								hideLoggedIn={true}
+								fieldLabel={'test 1'}
+								fieldId={'categoryDropdown'}
+								performSearchOnFocus={false}
+							/>
+						</Box>
+					</Box>
 				</Box>
 			</Box>
-			<Box className='add-new-program-area full-rectangular-card'></Box>
 			<Box className='personalized-growth-card full-rectangular-card'>
 				<Box className='personalized-growth-head'>
 					<Box className='personalized-growth-head-left'>
