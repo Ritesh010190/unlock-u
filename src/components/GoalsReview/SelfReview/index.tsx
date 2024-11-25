@@ -159,7 +159,11 @@ export const SelfReview: React.FC<any> = (props) => {
 					? currentGoalReviewCycle.performanceGoalReviewCycleId
 					: 0;
 			let requestParam: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}`;
-			let requestParamManager: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}&isManagerView=true&managerId=${loggedInUserDetail.employeeId}`;
+			let requestParamManager: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${
+				drUserData?.employeeId
+			}&test1=tu&isManagerView=${drUserData?.fromManager === true ? true : false}&managerId=${
+				loggedInUserDetail.employeeId
+			}`;
 
 			const response: any = await dispatch(getSelfReviewList(fromTeamDetails ? requestParamManager : requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
