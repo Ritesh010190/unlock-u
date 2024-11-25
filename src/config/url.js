@@ -4,11 +4,13 @@ import { unlockLearnChangeUrlForDomains } from './constant';
 const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
 export const BaseUrl = process.env.REACT_APP_API_BASEURL;
 export const BaseBlobUrl = process.env.REACT_APP_BLOB_BASEURL;
+export const CoursesToken = process.env.REACT_APP_COURSES_TOKEN;
+export const coursesBaseURL = process.env.REACT_APP_COURSES_API_ENDPOINT;
 export const BaseUnlockU = Object.values(unlockLearnChangeUrlForDomains).includes(window.location.host.split('.')[0])
 	? process.env.REACT_APP_UNLOCK_U_SERVER_INFO
 	: tenantData?.learnUrl
-		? `${tenantData?.learnUrl}/${process.env.REACT_APP_UNLOCK_U_SERVER}`
-		: '';
+	? `${tenantData?.learnUrl}/${process.env.REACT_APP_UNLOCK_U_SERVER}`
+	: '';
 export const BaseUnlockUToken = process.env.REACT_APP_UNLOCK_U_TOKEN;
 export const apiEndpointSuffix =
 	process.env.REACT_APP_API_END_POINT_SUFFIX === '-' ? '' : process.env.REACT_APP_API_END_POINT_SUFFIX || '';
@@ -106,13 +108,13 @@ export const BulkCsvGoalFormUrl = `${BaseBlobUrl}/common/BulkGoalFormUpload.csv`
 
 //aiBot
 
-export const ubotApiEndpointSuffix = process.env.REACT_APP_UBOT_API_END_POINT_SUFFIX === '-' ? '' : process.env.REACT_APP_UBOT_API_END_POINT_SUFFIX || '';
+export const ubotApiEndpointSuffix =
+	process.env.REACT_APP_UBOT_API_END_POINT_SUFFIX === '-' ? '' : process.env.REACT_APP_UBOT_API_END_POINT_SUFFIX || '';
 export const aiBotBaseUrl = `https://unlockokr-apim-prod.azure-api.net`;
 export const aiBotOKRBaseUrl = `https://aiauthor-api${ubotApiEndpointSuffix}.unlocku.com`;
 export const ubotOKRORGID = process.env.REACT_APP_UBOT_ORGID;
 export const ubotOKRProjectID = process.env.REACT_APP_UBOT_PROJECTID;
 export const ubotOKRORGSecretKey = process.env.REACT_APP_UBOT_ORGSECRETKEY;
-
 
 /**Synergita Feedback Backup Report Url*/
 export const SynergitaFeedbackDumpReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Feedback_Dump_Report.xlsx`;

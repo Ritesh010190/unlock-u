@@ -6,6 +6,7 @@ import { FinalRatingIcon2, PerformanceAssessmentIcon } from '../../config/svg/Co
 import { ReviewGoalListing } from './ReviewGoalListing';
 import { TeamReviewFinalRating } from './TeamReviewFinalRating';
 import { TeamReviewTrainings } from './TeamReviewTrainings';
+import { TeamReviewTrainingsSearch } from './TeamReviewTrainingsSearch';
 
 export const TeamFinalRatingTabPanel: React.FC<any> = (props: any) => {
 	const { children, teamReviewUserListResponse, value, index, ...other } = props;
@@ -40,11 +41,19 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 		props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [addMoreClicked, setAddMoreClicked] = useState<Boolean>(false);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
 	const handleNext = () => {
 		setTabSelected(1);
+	};
+	const handleAddMoreTraining = () => {
+		setAddMoreClicked(true);
+	};
+	const handleAddMoreTrainingCancel = () => {
+		console.log('in here');
+		setAddMoreClicked(false);
 	};
 	return (
 		<Box className='user-tabpanel-inner'>
@@ -73,14 +82,24 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 					setPerformanceGoalsList={setPerformanceGoalsList}
 				/>
 			</TeamFinalRatingTabPanel>
+
 			<TeamFinalRatingTabPanel value={tabSelected} index={1}>
-				<TeamReviewTrainings />
-				<TeamReviewFinalRating
-					drUserData={drUserData}
-					fromTeamDetails={fromTeamDetails}
-					isDrSelfReviewData={isDrSelfReviewData}
-					users={users}
-				/>
+				{addMoreClicked ? (
+					<TeamReviewTrainingsSearch
+						handleAddMoreTrainingCancel={handleAddMoreTrainingCancel}
+						drUserData={drUserData}
+					/>
+				) : (
+					<>
+						<TeamReviewTrainings handleAddMoreTraining={handleAddMoreTraining} />
+						<TeamReviewFinalRating
+							drUserData={drUserData}
+							fromTeamDetails={fromTeamDetails}
+							isDrSelfReviewData={isDrSelfReviewData}
+							users={users}
+						/>
+					</>
+				)}
 			</TeamFinalRatingTabPanel>
 		</Box>
 	);

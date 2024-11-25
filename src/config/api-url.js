@@ -25,6 +25,7 @@ import {
 	ubotApiEndpointSuffix,
 	aiBotBaseUrl,
 	aiBotOKRBaseUrl,
+	coursesBaseURL,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -680,3 +681,6 @@ export const PERMISSION_SEARCH = `${UserManagement}/AdditionalPermission/Search`
 export const PERMISSION_FEEDBACK_SAVE = `${UserManagement}/AdditionalPermission`;
 export const GET_SYSTEM_PERMISSION_DATA = `${UserManagement}/AdditionalPermission/GetModulePermission`;
 export const PERMISSION_CATEGORY_SEARCH = `${UserManagement}/AdditionalPermission/FeedbackCategorySearch`;
+
+export const COURSE_SEARCH_URL = `${coursesBaseURL}`;
+export const GET_ALL_COURSE_LIST = `${UserManagement}/PerformanceGoalReviewTraining/List`;
