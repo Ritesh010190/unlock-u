@@ -93,7 +93,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			dispatch(getGoalAlertConversation());
 		}
 	};
-	const handleSave = async () => {
+	const handleSave = async (isDraft = false) => {
 		let isError = false;
 		let errorObject: any = { ...finalRatingDataContentError };
 		if (!finalRatingData.changedFinalRatingId) {
@@ -116,11 +116,15 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			errorObject.finalComment = 'Please enter final comments';
 			isError = true;
 		}
-		if (isError) {
+		if (isError && !isDraft) {
 			setFinalRatingDataError({ ...errorObject });
 			return false;
 		}
-		let postData: any = { ...finalRatingData, oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate) };
+		let postData: any = {
+			...finalRatingData,
+			status: isDraft ? 1 : 2,
+			oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate),
+		};
 		const response: any = await dispatch(saveFinalRatingReviews(postData));
 		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 			enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
@@ -240,6 +244,13 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				if (selectedRating && selectedRating.length > 0) {
 					ratingDataObject.name = selectedRating[0].name;
 				}
+				if (ratingDataObject.eligibleForSalaryIncrement === null) {
+					ratingDataObject.eligibleForSalaryIncrement = false;
+				}
+				if (ratingDataObject.eligibleForPromotion === null) {
+					ratingDataObject.eligibleForPromotion = false;
+				}
+
 				if (response.data.entity.oneonOneDate) {
 					setSelectedKrDateRange(moment(new Date(response.data.entity.oneonOneDate)));
 				}
@@ -603,7 +614,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 							id='final_rating_saveAsDraft_form'
 							text={t('saveDraft')}
 							handleClick={() => {
-								handleSave();
+								handleSave(true);
 							}}
 						/>
 						<OKRButton
