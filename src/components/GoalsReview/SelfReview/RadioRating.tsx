@@ -69,9 +69,17 @@ export const RadioRating = (props: any) => {
 	};
 	return (
 		<Box className='goal-self-review-area'>
-			<Box className='goal-self-review-title'>
+			<Box className='goal-self-review-title helperText-bottom'>
 				{headerIcon}
 				<Typography>{t(headerKey)}</Typography>
+				{question.isRatingError && !hideError ? (
+					<Box className='error-field'>
+						<ErrorIcon />
+						{t('ratingIsRequired')}
+					</Box>
+				) : (
+					''
+				)}
 			</Box>
 			<Box
 				className={`goal-review-radio-box ${question.isRatingError && !hideError ? 'goal-review-radio-box-error' : ''}`}
@@ -100,14 +108,6 @@ export const RadioRating = (props: any) => {
 						// </Box>
 					))}
 				</RadioGroup>
-				{question.isRatingError && !hideError ? (
-					<Box className='error-field'>
-						<ErrorIcon />
-						<Typography variant='body2'>{t('ratingIsRequired')}</Typography>
-					</Box>
-				) : (
-					''
-				)}
 			</Box>
 			<Box
 				className={`goal-review-comment-box ${

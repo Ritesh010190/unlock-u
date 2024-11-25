@@ -63,7 +63,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Box className=''>
+			{/* <Box className=''>
 				<Box className='admin-tabpanel-inner'>
 					<Box className='admin-tabpanel-head'>
 						<Box
@@ -95,7 +95,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						<Typography variant='body1'>{getFullName(drUserData)}</Typography>
 					</Box>
 				</Box>
-			</Box>
+			</Box> */}
 			{/* <Box>
 					<TextField
 						id='name'

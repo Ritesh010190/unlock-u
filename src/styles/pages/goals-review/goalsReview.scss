@@ -244,6 +244,34 @@
 			width: 14px;
 			height: 14px;
 		}
+		&.helperText-bottom {
+			.error-field {
+				left: -35px;
+				top: auto;
+				bottom: calc(100% + 5px);
+				width: 150px;
+				@include transform(0deg);
+				&::before {
+					top: calc(100% - 1.4px);
+					border-top: 8px solid $color-avatar-disable;
+				}
+				&::after {
+					top: 100%;
+					border-top: 8px solid $color-border-info;
+				}
+
+				&::before,
+				&::after {
+					margin-right: -3px;
+					border-left: 6px solid transparent;
+					border-right: 6px solid transparent;
+					right: 70%;
+				}
+				.MuiTypography-body2 {
+					color: $color-text-info;
+				}
+			}
+		}
 	}
 	.goal-review-rating-box {
 		@include flex;
