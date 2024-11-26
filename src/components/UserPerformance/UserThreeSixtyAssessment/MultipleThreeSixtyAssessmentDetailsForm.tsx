@@ -1087,7 +1087,7 @@ export const MultipleThreeSixtyAssessmentDetailsForm = (props: any) => {
 									<OKRButton
 										className={'btn-link'}
 										id={'btn-save-draft'}
-										text={t('saveDraft')}
+										text={t('saveAsDraft')}
 										disabled={loader}
 										handleClick={handleSaveAsDraftAssessmentForm}
 									/>

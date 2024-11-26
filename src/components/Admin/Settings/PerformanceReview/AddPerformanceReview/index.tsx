@@ -1876,7 +1876,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											handleClick={savePerformanceAsDraft}
 											className={'btn-link'}
 											id={'btn-save-draft'}
-											text={t('saveDraft')}
+											text={t('saveAsDraft')}
 										/>
 
 										{1 || isFormFilled ? (

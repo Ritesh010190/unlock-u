@@ -16,7 +16,6 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<Box className='add-new-program-area full-rectangular-card'></Box>
 			<Box className='personalized-growth-card full-rectangular-card'>
 				<Box className='personalized-growth-head'>
 					<Box className='personalized-growth-head-left'>

@@ -149,7 +149,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 									icon={draftButtonIcon || <DraftIcon />}
 									className={'btn-link'}
 									id={'btn-save-draft'}
-									text={draftButtonText || t('saveDraft')}
+									text={draftButtonText || t('saveAsDraft')}
 								/>
 							)}
 							{isShowSeparator ? <span className='sep-or'>{separatorContent}</span> : <></>}
