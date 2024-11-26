@@ -53,8 +53,8 @@ export const UserAssessmentForm = (props: any) => {
 		isFormEdited,
 		isViewMode = false,
 		isAssessmentPopup = false,
-		handleSectionToggle = () => { },
-		handleOneOnOneClick = () => { },
+		handleSectionToggle = () => {},
+		handleOneOnOneClick = () => {},
 		disableDraftBtn = false,
 		selfAssessmentVisibilityData,
 		selectedUserAssessment,
@@ -91,15 +91,17 @@ export const UserAssessmentForm = (props: any) => {
 			label:
 				index === 0 || index === marksLength?.length - 1 ? (
 					<span
-						className={`${ratingValue ? '' : 'show_slider_label'} ${!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
-							}`}
+						className={`${ratingValue ? '' : 'show_slider_label'} ${
+							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+						}`}
 					>
 						{item?.name || index.toString()}
 					</span>
 				) : (
 					<span
-						className={`${ratingValue ? '' : 'show_slider_label'} ${!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
-							}`}
+						className={`${ratingValue ? '' : 'show_slider_label'} ${
+							!ratingValue ? '' : ratingValue - 1 === index ? 'show-selected-label-value' : 'hide_slider_label'
+						}`}
 					>
 						{item?.name || index.toString()}
 					</span>
@@ -146,7 +148,7 @@ export const UserAssessmentForm = (props: any) => {
 					organizationId: ubotOKRORGID,
 					isSSO: false,
 					projectId: ubotOKRProjectID,
-					OrgSecretKey: ubotOKRORGSecretKey
+					OrgSecretKey: ubotOKRORGSecretKey,
 				};
 
 				const actionResult: any = await dispatch(aiAuthorLogin(userData));
@@ -154,7 +156,7 @@ export const UserAssessmentForm = (props: any) => {
 					setUserId(actionResult.data.entity.userId);
 				}
 			} catch (error) {
-				console.error("Error:", error);
+				console.error('Error:', error);
 			}
 		}
 		if (selectedUserAssessment) {
@@ -185,7 +187,7 @@ export const UserAssessmentForm = (props: any) => {
 			}
 		}
 		if (userId) {
-			console.log("", userId);
+			console.log('', userId);
 			okrDataReader();
 		}
 	}, [userId]);
@@ -495,7 +497,7 @@ export const UserAssessmentForm = (props: any) => {
 								<OKRButton
 									className={'btn-link'}
 									id={'btn-save-draft'}
-									text={t('saveDraft')}
+									text={t('saveAsDraft')}
 									disabled={loader}
 									handleClick={handleSaveAsDraftAssessmentForm}
 								/>

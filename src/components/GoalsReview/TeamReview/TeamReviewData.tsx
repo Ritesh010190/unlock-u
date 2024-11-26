@@ -221,17 +221,25 @@ export const TeamReviewData = (props: any) => {
 													<Box className='recommend-popup-content'>
 														<List disablePadding>
 															<ListItem>
-																<span>{t('recommendedTrainings')}:</span>5 and Other trainings
+																<span>{t('recommendedTrainings')}:</span>
+																{users?.recommendedTrainingCount ? users?.recommendedTrainingCount : ''}{' '}
+																{users?.otherTrainings ? 'and' + ' ' + t('otherTrainings') : ''}
+															</ListItem>
+
+															<ListItem>
+																<span>{t('salaryIncrement')}:</span>
+																{users?.eligibleForSalaryIncrement ? t('yesLabel') : t('noLabel')}{' '}
+																{users?.salaryIncrement ? '(' + users?.salaryIncrement + '%)' : ''}
+															</ListItem>
+
+															<ListItem>
+																<span>{t('promotionLabel')}:</span>
+																{users?.eligibleForPromotion ? t('yesLabel') : t('noLabel')}{' '}
+																{users?.promotionDesignation ? '(' + users?.promotionDesignation + ')' : ''}
 															</ListItem>
 															<ListItem>
-																<span>{t('salaryIncrement')}:</span>Yes (10%)
-															</ListItem>
-															<ListItem>
-																<span>{t('promotionLabel')}:</span>Yes (Data Scientist)
-															</ListItem>
-															<ListItem>
-																<span>{t('commentsText')}:</span>Based on the associate's outstanding performance and
-																dedication to their role, they have significant potential for growth ...
+																<span>{t('commentsText')}:</span>
+																{users?.finalComment ? users?.finalComment : ''}
 															</ListItem>
 														</List>
 													</Box>

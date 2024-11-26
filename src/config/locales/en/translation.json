@@ -1235,7 +1235,6 @@
 	"doneLevel": "Done",
 	"addFormInfo": "Because the performance cycle is still running, the template will not be added in the current cycle.",
 	"quesType": "Questions Type",
-	"saveDraft": "Save as Draft",
 	"performLabel": "Perform",
 	"excludeCurrentCycle": "Exclude from current performance cycle",
 	"noAssessmentTemp": "No Assessment Template Found!",
@@ -2341,5 +2340,5 @@
 	"writeYourComments":"Write your comments",
 	"programLabel":"Program Name",
 	"recommendedTrainings":"Recommended Trainings",
-	"promotionLabel":"Promotion"
+	"promotionLabel":"Promotion"	
 }
