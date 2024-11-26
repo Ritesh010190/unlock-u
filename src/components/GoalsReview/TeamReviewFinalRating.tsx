@@ -93,7 +93,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			dispatch(getGoalAlertConversation());
 		}
 	};
-	const handleSave = async () => {
+	const handleSave = async (isDraft = false) => {
 		let isError = false;
 		let errorObject: any = { ...finalRatingDataContentError };
 		if (!finalRatingData.changedFinalRatingId) {
@@ -116,12 +116,15 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			errorObject.finalComment = 'Please enter final comments';
 			isError = true;
 		}
-		console.log('isError', isError);
-		if (isError) {
+		if (isError && !isDraft) {
 			setFinalRatingDataError({ ...errorObject });
 			return false;
 		}
-		let postData: any = { ...finalRatingData, oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate) };
+		let postData: any = {
+			...finalRatingData,
+			status: isDraft ? 1 : 2,
+			oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate),
+		};
 		const response: any = await dispatch(saveFinalRatingReviews(postData));
 		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 			enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
@@ -237,11 +240,17 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 					response.data.entity?.changedFinalRatingId && ratingDropdownList && ratingDropdownList.length > 0
 						? ratingDropdownList.filter((item: any) => item.id === response.data.entity.changedFinalRatingId)
 						: [];
-				console.log(selectedRating, ratingDropdownList);
 				let ratingDataObject = { ...response.data.entity };
 				if (selectedRating && selectedRating.length > 0) {
 					ratingDataObject.name = selectedRating[0].name;
 				}
+				if (ratingDataObject.eligibleForSalaryIncrement === null) {
+					ratingDataObject.eligibleForSalaryIncrement = false;
+				}
+				if (ratingDataObject.eligibleForPromotion === null) {
+					ratingDataObject.eligibleForPromotion = false;
+				}
+
 				if (response.data.entity.oneonOneDate) {
 					setSelectedKrDateRange(moment(new Date(response.data.entity.oneonOneDate)));
 				}
@@ -599,9 +608,18 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				<Box className='performance-goals-action'>
 					<Box></Box>
 					<Box>
+						<OKRButton className={'btn-link'} id='final_rating_saveAsDraft_form' text={t('saveDraft')} />
+						<OKRButton
+							className={'btn-link'}
+							id='final_rating_saveAsDraft_form'
+							text={t('saveDraft')}
+							handleClick={() => {
+								handleSave(true);
+							}}
+						/>
 						<OKRButton
 							className={'btn-primary'}
-							id='pip_create_submit_form'
+							id='final_rating_submit_form'
 							text={t('submit')}
 							handleClick={() => {
 								handleSave();

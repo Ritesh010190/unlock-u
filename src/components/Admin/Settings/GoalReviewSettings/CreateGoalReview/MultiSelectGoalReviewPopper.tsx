@@ -17,6 +17,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 		nonRatingQuestion,
 		setNonRatingQuestion,
 		selCycleValue = null,
+		isDisabled,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -185,6 +186,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 				isMenuOpen={setIsMenuOpen}
 				handleIconClick={handlOpenDialog}
 				hideLoadMore={true}
+				disabled={isDisabled}
 			/>
 			{assessmentPreview && assessmentPreview?.open ? (
 				<AssessmentPopup

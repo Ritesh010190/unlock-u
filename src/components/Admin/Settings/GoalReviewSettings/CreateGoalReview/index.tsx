@@ -118,7 +118,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		details: '',
 		type: '',
 	});
-
+	console.log(selectedDurationTimeframeStartDateRange, selectedDurationTimeframeEndDateRange);
 	useEffect(() => {
 		if (goalReviewOpen && goalReviewOpen.open && goalReviewOpen.data && goalReviewOpen.data.isEdit === true) {
 			let goalEditFormData = {
@@ -301,8 +301,8 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			}
 		} else {
 			let todaysDate = formatFeedbackDate(new Date());
-			let startDate = formatFeedbackDate(new Date(goalCycleData.startDate?._d));
-			let endDate = formatFeedbackDate(new Date(goalCycleData.endDate?._d));
+			let startDate = formatFeedbackDate(selectedDurationStartDateRange?._d);
+			let endDate = formatFeedbackDate(selectedDurationEndDateRange?._d);
 			if (startDate > endDate) {
 				goalFormErrorCpy.startDate = 'End date should be greater than start date';
 				error = false;
@@ -702,6 +702,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										}}
 										calendarTitle={t('singleDateStartDateTitle')}
 										placeholderText={t('selectStartDateLabel')}
+										isDatePickerDisable={goalCycleData.status === 3 || goalCycleData.status === 4}
 									/>
 									{(goalFormError?.startDate && goalFormError?.startDate !== '') ||
 									(goalFormError?.endDate && goalFormError?.endDate !== '') ? (
@@ -717,7 +718,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										name='endDate'
 										selectedCycleDetails={{}}
 										startDateValue={null}
-										minimumDate={new Date()}
+										minimumDate={minDateValue ? goalCycleData.startDate : new Date()}
 										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 										handleDateSelection={(range: any, start: any, end: any) => {
 											if (range) {
@@ -779,6 +780,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 										);
 									}}
 									selValue={statusValue}
+									isDisabled={goalCycleData.status === 3 || goalCycleData.status === 4}
 								/>
 								{goalFormError?.performanceGoalReviewWorkFlowId &&
 								goalFormError?.performanceGoalReviewWorkFlowId !== '' ? (
@@ -915,6 +917,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 								nonRatingQuestion={[]}
 								setNonRatingQuestion={() => {}}
 								selCycleValue={selCycleValue}
+								isDisabled={goalCycleData.status === 3 || goalCycleData.status === 4}
 							/>
 							{goalFormError?.goalForm && goalFormError?.goalForm !== '' ? (
 								<Typography className='error-field'>

@@ -65,8 +65,15 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 						onChange={handleTabChange}
 						aria-label='Team Final Review and Rating'
 					>
+						{console.log(drUserData, performanceGoalsList)}
 						<Tab icon={<PerformanceAssessmentIcon />} label={t('reviewLabel')} value={0} {...a11yProps(0)} />
-						<Tab icon={<FinalRatingIcon2 />} label={t('finalRatingRecommendationLabel')} value={1} {...a11yProps(1)} />
+						<Tab
+							icon={<FinalRatingIcon2 />}
+							label={t('finalRatingRecommendationLabel')}
+							value={1}
+							{...a11yProps(1)}
+							disabled={performanceGoalsList.status == 0 || performanceGoalsList.status == 1}
+						/>
 					</Tabs>
 				</Box>
 				<Box className='user-tabpanel-head-right'></Box>

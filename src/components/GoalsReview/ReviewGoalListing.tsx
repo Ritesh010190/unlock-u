@@ -35,7 +35,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		performanceGoalsList,
 		setPerformanceGoalsList,
 	} = props;
-	console.log('CoursesToken', CoursesToken);
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const { t } = useTranslation();
 	const loggedInUserDetail = getUserDetails();
@@ -204,7 +203,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			let requestParamManager: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${
 				drUserData?.employeeId
 			}&isManagerView=${drUserData?.fromManager === true ? true : false}&managerId=${loggedInUserDetail.employeeId}`;
-			console.log('requestParamManager', requestParamManager);
 			const response: any = await dispatch(getSelfReviewList(fromTeamDetails ? requestParamManager : requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);

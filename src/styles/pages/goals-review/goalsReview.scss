@@ -244,6 +244,34 @@
 			width: 14px;
 			height: 14px;
 		}
+		&.helperText-bottom {
+			.error-field {
+				left: -35px;
+				top: auto;
+				bottom: calc(100% + 5px);
+				width: 150px;
+				@include transform(0deg);
+				&::before {
+					top: calc(100% - 1.4px);
+					border-top: 8px solid $color-avatar-disable;
+				}
+				&::after {
+					top: 100%;
+					border-top: 8px solid $color-border-info;
+				}
+
+				&::before,
+				&::after {
+					margin-right: -3px;
+					border-left: 6px solid transparent;
+					border-right: 6px solid transparent;
+					right: 70%;
+				}
+				.MuiTypography-body2 {
+					color: $color-text-info;
+				}
+			}
+		}
 	}
 	.goal-review-rating-box {
 		@include flex;
@@ -1521,6 +1549,25 @@
 					padding: 0;
 				}
 			}
+		}
+	}
+}
+.add-new-program-area {
+	.add-new-program-row {
+		display: -ms-grid;
+		display: grid;
+		grid-gap: 40px;
+		-ms-grid-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.final-rating-label {
+		margin-bottom: 3px;
+		@include flex;
+		@include align-items(center);
+		svg {
+			margin-right: 5px;
+			width: 14px;
+			height: 14px;
 		}
 	}
 }
