@@ -2339,5 +2339,7 @@
 	"calculatedScoreText":"Calculated based on score",
 	"commentsText":"Comments",
 	"writeYourComments":"Write your comments",
-	"programLabel":"Program Name"
+	"programLabel":"Program Name",
+	"recommendedTrainings":"Recommended Trainings",
+	"promotionLabel":"Promotion"
 }
