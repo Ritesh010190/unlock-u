@@ -399,7 +399,7 @@ export const CreatePip = (props: any) => {
 						<OKRButton
 							className={'btn-link'}
 							id='pip_create_saveAsDraft_form'
-							text={t('saveDraft')}
+							text={t('saveAsDraft')}
 							disabled={loader}
 							handleClick={(e: any) => handleSaveAsDraftPIPForm(e, pipFormType)}
 						/>
