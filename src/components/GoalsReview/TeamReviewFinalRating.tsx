@@ -104,11 +104,11 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			errorObject.oneonOneDate = 'Please select 1-on-1 date';
 			isError = true;
 		}
-		if (!finalRatingData.salaryIncrement) {
+		if (!finalRatingData.salaryIncrement && finalRatingData.eligibleForSalaryIncrement === true) {
 			errorObject.salaryIncrement = 'Please enter increment value';
 			isError = true;
 		}
-		if (!finalRatingData.promotionDesignation) {
+		if (!finalRatingData.promotionDesignation && finalRatingData.eligibleForPromotion === true) {
 			errorObject.promotionDesignation = 'Please enter designation';
 			isError = true;
 		}
@@ -404,51 +404,58 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										text={t('noLabel')}
 										//disabled={handleSOProgressCheckDisabled()}
 										handleClick={(event) => {
-											setFinalRatingData({ ...finalRatingData, eligibleForSalaryIncrement: false });
-										}}
-									/>
-								</Box>
-								<Box
-									className={`setting-box-field ${
-										finalRatingDataError && finalRatingDataError.salaryIncrement ? 'helperText-bottom' : ''
-									}`}
-								>
-									<Box className='final-rating-label'>
-										<RecommendedIcon />
-										<Typography>
-											{t('incrementRecommend')}
-											<i style={{ color: 'red' }}>*</i>
-										</Typography>
-									</Box>
-									<TextField
-										value={finalRatingData.salaryIncrement}
-										name='Increment Recommend'
-										placeholder={t('enterValue')}
-										onChange={(e) => {
-											setFinalRatingData({ ...finalRatingData, salaryIncrement: e.target.value });
+											setFinalRatingData({
+												...finalRatingData,
+												eligibleForSalaryIncrement: false,
+												salaryIncrement: '',
+											});
 											setFinalRatingDataError({ ...finalRatingDataError, salaryIncrement: '' });
 										}}
-										//error={errorMessage}
-										// helperText={
-										// 	errorMessage && (
-										// 		<React.Fragment>
-										// 			<ErrorIcon />
-										// 			{errorMessage}
-										// 		</React.Fragment>
-										// 	)
-										// }
-										// onChange={(e) => {
-										// 	setInputValue(e.target.value);
-										// 	setErrorMessage('');
-										// }}
 									/>
-									{finalRatingDataError && finalRatingDataError.salaryIncrement && (
-										<Typography className='error-field'>
-											<ErrorIcon />
-											{finalRatingDataError.salaryIncrement}
-										</Typography>
-									)}
 								</Box>
+								{finalRatingData.eligibleForSalaryIncrement === true && (
+									<Box
+										className={`setting-box-field ${
+											finalRatingDataError && finalRatingDataError.salaryIncrement ? 'helperText-bottom' : ''
+										}`}
+									>
+										<Box className='final-rating-label'>
+											<RecommendedIcon />
+											<Typography>
+												{t('incrementRecommend')}
+												<i style={{ color: 'red' }}>*</i>
+											</Typography>
+										</Box>
+										<TextField
+											value={finalRatingData.salaryIncrement}
+											name='Increment Recommend'
+											placeholder={t('enterValue')}
+											onChange={(e) => {
+												setFinalRatingData({ ...finalRatingData, salaryIncrement: e.target.value });
+												setFinalRatingDataError({ ...finalRatingDataError, salaryIncrement: '' });
+											}}
+											//error={errorMessage}
+											// helperText={
+											// 	errorMessage && (
+											// 		<React.Fragment>
+											// 			<ErrorIcon />
+											// 			{errorMessage}
+											// 		</React.Fragment>
+											// 	)
+											// }
+											// onChange={(e) => {
+											// 	setInputValue(e.target.value);
+											// 	setErrorMessage('');
+											// }}
+										/>
+										{finalRatingDataError && finalRatingDataError.salaryIncrement && (
+											<Typography className='error-field'>
+												<ErrorIcon />
+												{finalRatingDataError.salaryIncrement}
+											</Typography>
+										)}
+									</Box>
+								)}
 							</Box>
 						</Box>
 						<Box className='user-final-review-info-col'>
@@ -467,7 +474,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 											type={'joiningDate'}
 											startDateValue={null}
 											minimumDate={minDateValue}
-											maximumDate={maxDateValue}
+											maximumDate={new Date()}
 											handleDateSelection={(range: any, start: any, end: any) => {
 												setSelectedKrDateRange(range);
 												setFinalRatingData({ ...finalRatingData, oneonOneDate: range });
@@ -524,38 +531,44 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										text={t('noLabel')}
 										//disabled={handleSOProgressCheckDisabled()}
 										handleClick={(event) => {
-											setFinalRatingData({ ...finalRatingData, eligibleForPromotion: false });
+											setFinalRatingData({ ...finalRatingData, eligibleForPromotion: false, promotionDesignation: '' });
+											setFinalRatingDataError({
+												...finalRatingDataError,
+												promotionDesignation: '',
+											});
 										}}
 									/>
 								</Box>
-								<Box
-									className={`setting-box-field ${
-										finalRatingDataError && finalRatingDataError.promotionDesignation ? 'helperText-bottom' : ''
-									}`}
-								>
-									<Box className='final-rating-label'>
-										<RecommendedIcon />
-										<Typography>
-											{t('recommendedPromotion')}
-											<i style={{ color: 'red' }}>*</i>
-										</Typography>
+								{finalRatingData.eligibleForPromotion === true && (
+									<Box
+										className={`setting-box-field ${
+											finalRatingDataError && finalRatingDataError.promotionDesignation ? 'helperText-bottom' : ''
+										}`}
+									>
+										<Box className='final-rating-label'>
+											<RecommendedIcon />
+											<Typography>
+												{t('recommendedPromotion')}
+												<i style={{ color: 'red' }}>*</i>
+											</Typography>
+										</Box>
+										<TextField
+											value={finalRatingData.promotionDesignation}
+											name='Recommended Promotion Position?'
+											placeholder={t('enterDesignation')}
+											onChange={(e) => {
+												setFinalRatingData({ ...finalRatingData, promotionDesignation: e.target.value });
+												setFinalRatingDataError({ ...finalRatingDataError, promotionDesignation: '' });
+											}}
+										/>
+										{finalRatingDataError && finalRatingDataError.promotionDesignation && (
+											<Typography className='error-field'>
+												<ErrorIcon />
+												{finalRatingDataError.promotionDesignation}
+											</Typography>
+										)}
 									</Box>
-									<TextField
-										value={finalRatingData.promotionDesignation}
-										name='Recommended Promotion Position?'
-										placeholder={t('enterDesignation')}
-										onChange={(e) => {
-											setFinalRatingData({ ...finalRatingData, promotionDesignation: e.target.value });
-											setFinalRatingDataError({ ...finalRatingDataError, promotionDesignation: '' });
-										}}
-									/>
-									{finalRatingDataError && finalRatingDataError.promotionDesignation && (
-										<Typography className='error-field'>
-											<ErrorIcon />
-											{finalRatingDataError.promotionDesignation}
-										</Typography>
-									)}
-								</Box>
+								)}
 							</Box>
 						</Box>
 						<Box className='user-final-review-info-col'></Box>
@@ -605,28 +618,29 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 						)}
 					</Box>
 				</Box>
-				<Box className='performance-goals-action'>
-					<Box></Box>
-					<Box>
-						<OKRButton className={'btn-link'} id='final_rating_saveAsDraft_form' text={t('saveDraft')} />
-						<OKRButton
-							className={'btn-link'}
-							id='final_rating_saveAsDraft_form'
-							text={t('saveDraft')}
-							handleClick={() => {
-								handleSave(true);
-							}}
-						/>
-						<OKRButton
-							className={'btn-primary'}
-							id='final_rating_submit_form'
-							text={t('submit')}
-							handleClick={() => {
-								handleSave();
-							}}
-						/>
-					</Box>
-				</Box>
+				{finalRatingData.status === 0 ||
+					(finalRatingData.status === 1 && (
+						<Box className='performance-goals-action'>
+							<Box>
+								<OKRButton
+									className={'btn-link'}
+									id='final_rating_saveAsDraft_form'
+									text={t('saveDraft')}
+									handleClick={() => {
+										handleSave(true);
+									}}
+								/>
+								<OKRButton
+									className={'btn-primary'}
+									id='final_rating_submit_form'
+									text={t('submit')}
+									handleClick={() => {
+										handleSave();
+									}}
+								/>
+							</Box>
+						</Box>
+					))}
 			</Box>
 			{categorySettingsOpen.open && (
 				<ReviewConversationsSettings
