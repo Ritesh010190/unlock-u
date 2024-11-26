@@ -35,6 +35,7 @@ export const GoalsReview = (props: any) => {
 	useEffect(() => {
 		if (dashboardCurrentTab !== tabSelected) {
 			setTabSelected(dashboardCurrentTab);
+			dispatch(dispatch(setPerformanceReviewDrUserData({})));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dashboardCurrentTab]);
@@ -42,6 +43,7 @@ export const GoalsReview = (props: any) => {
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
 		dispatch(currentDashboardTab(newValue));
+		dispatch(dispatch(setPerformanceReviewDrUserData({})));
 	};
 
 	const giveReviewReset = () => {
@@ -75,7 +77,13 @@ export const GoalsReview = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<GoalReviewTabPanel value={tabSelected} index={0}>
-					<SelfReview {...props} fromTeamDetails={false} drUserData={userData} backClicked={() => {}} />
+					<SelfReview
+						{...props}
+						fromTeamDetails={false}
+						drUserData={userData}
+						backClicked={() => {}}
+						isDrSelfReviewData={false}
+					/>
 				</GoalReviewTabPanel>
 				<GoalReviewTabPanel value={tabSelected} index={1}>
 					{(performanceReviewDrUserData && performanceReviewDrUserData.employeeId) ||

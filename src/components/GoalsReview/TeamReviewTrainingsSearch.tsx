@@ -54,8 +54,8 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 			sortingText: '',
 			order: '',
 			finder: '',
-			category_Ids: [0],
-			course_Ids: [0],
+			category_Ids: [],
+			course_Ids: [],
 			competency: '',
 		};
 		const courseListings: any = await dispatch(getAllCourseList(payload));

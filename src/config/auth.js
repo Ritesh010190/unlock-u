@@ -40,7 +40,7 @@ axios.interceptors.response.use(
 	function (error) {
 		const originalRequest = error.config;
 		if (error.response.status === 500) {
-			//window.location = '/500';
+			window.location = '/500';
 		} else if (error.response.status === 403) {
 			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
@@ -357,8 +357,8 @@ export const requestOKR = async (path, data, method, axiosConfig) => {
 export const requestAIBot = async (path, data, method, originHost, axiosConfig) => {
 	let headers = {};
 	headers = {
-		'Authorization': '',
-		'AccessTokenId': '',
+		Authorization: '',
+		AccessTokenId: '',
 		OriginHost: originHost,
 		'Ocp-Apim-Subscription-Key': process.env.REACT_APP_AZURE_SUBSCRIPTIONKEYBOT,
 		token: getCryptoToken(),
@@ -379,7 +379,7 @@ export const requestAIBotDataReader = async (path, data, method, originHost, axi
 		origin_host: originHost,
 	};
 	headers = {
-		"Content-Type": "application/json",
+		'Content-Type': 'application/json',
 		'Access-Control-Allow-Origin': '*',
 		'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 	};
