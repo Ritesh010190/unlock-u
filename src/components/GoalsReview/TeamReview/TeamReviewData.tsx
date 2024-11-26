@@ -221,17 +221,17 @@ export const TeamReviewData = (props: any) => {
 													<Box className='recommend-popup-content'>
 														<List disablePadding>
 															<ListItem>
-																<span>Recommended Trainings:</span>5 and Other trainings
+																<span>{t('recommendedTrainings')}:</span>5 and Other trainings
 															</ListItem>
 															<ListItem>
-																<span>Salary Increment:</span>Yes (10%)
+																<span>{t('salaryIncrement')}:</span>Yes (10%)
 															</ListItem>
 															<ListItem>
-																<span>Promotion:</span>Yes (Data Scientist)
+																<span>{t('promotionLabel')}:</span>Yes (Data Scientist)
 															</ListItem>
 															<ListItem>
-																<span>Comments:</span>Based on the associate's outstanding performance and dedication to
-																their role, they have significant potential for growth ...
+																<span>{t('commentsText')}:</span>Based on the associate's outstanding performance and
+																dedication to their role, they have significant potential for growth ...
 															</ListItem>
 														</List>
 													</Box>

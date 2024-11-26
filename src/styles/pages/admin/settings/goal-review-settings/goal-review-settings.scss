@@ -47,6 +47,11 @@
 									@include border-radius(6px);
 									font-family: $font-family-lato;
 								}
+								&[disabled] {
+									opacity: 0.5;
+									cursor: default;
+									background: rgba($color-primary2, 0.1);
+								}
 							}
 							.error-field {
 								width: 220px;
@@ -148,6 +153,13 @@
 							max-width: 100%;
 							.dropdown-button {
 								width: 100%;
+							}
+							&.disabled {
+								.dropdown-button {
+									opacity: 0.5;
+									cursor: default;
+									background: rgba($color-primary2, 0.1);
+								}
 							}
 						}
 					}

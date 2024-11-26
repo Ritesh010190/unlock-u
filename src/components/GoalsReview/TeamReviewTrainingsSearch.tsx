@@ -236,6 +236,13 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				</Box>
+				<Box className='performance-goals-action'>
+					<Box></Box>
+					<Box>
+						<OKRButton className={'btn-link'} id='program_clear_form' text={t('clear')} />
+						<OKRButton className={'btn-primary'} id='program_search_form' text={t('searchText')} />
+					</Box>
+				</Box>
 			</Box>
 			<Box className='personalized-growth-card full-rectangular-card'>
 				<Box className='personalized-growth-head'>
