@@ -797,7 +797,7 @@ export const SelfReview: React.FC<any> = (props) => {
 											<OKRButton
 												className={'btn-link'}
 												id='pip_create_saveAsDraft_form'
-												text={t('saveDraft')}
+												text={t('saveAsDraft')}
 												handleClick={() => {
 													saveUserGoalClick(true, 1);
 												}}
