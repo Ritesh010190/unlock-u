@@ -1978,10 +1978,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setTabButtonFilter('directReport');
 		}
-		if (tabValue === 7) {
-			dispatch(hidePerformanceCycle(true));
-		} else {
+		if (tabValue === 6) {
 			dispatch(hidePerformanceCycle(false));
+		} else {
+			dispatch(hidePerformanceCycle(true));
 		}
 		setShowProgressCard(false);
 	}, [tabValue]);
