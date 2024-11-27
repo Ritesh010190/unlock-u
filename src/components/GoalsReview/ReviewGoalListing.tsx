@@ -764,7 +764,10 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 									/>
 								</>
 							)}
-							{!isDrSelfReviewData && (performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) ? (
+							{console.log(isDrSelfReviewData, performanceGoalsList?.status)}
+							{!isDrSelfReviewData &&
+							fromTeamDetails &&
+							(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) ? (
 								<>
 									{
 										<OKRButton
