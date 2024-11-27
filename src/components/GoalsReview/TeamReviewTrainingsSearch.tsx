@@ -25,6 +25,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const { handleAddMoreTrainingCancel, drUserData } = props;
 	const [searchBoxValue, setSearchBoxValue] = useState<string>('');
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const [selectedUser, setSelectedUser] = useState<any>([]);
 
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		categoryDropdown: false,
@@ -35,7 +36,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
 	useEffect(() => {
 		getCategoryList();
-		getAllList();
+		//getAllList();
 	}, []);
 	const handleGoalCycleValueChange = (e: any) => {
 		setSearchBoxValue(e.target.value);
@@ -44,7 +45,34 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		const courseListing: any = await dispatch(
 			courseSearch(`moodlewsrestformat=json&wsfunction=local_unlockuapis_read_category_list&wstoken=` + CoursesToken)
 		);
-		console.log(courseListing);
+		/* const courseListing = {
+			isSuccess: true,
+			status: 200,
+			messageList: [],
+			messageType: 'Success',
+			entityList: [
+				{ id: 1, name: 'Business' },
+				{ id: 4, name: 'Catalog' },
+				{ id: 12, name: 'catalog1' },
+				{ id: 13, name: 'complianc 1' },
+				{ id: 5, name: 'Compliance' },
+				{ id: 8, name: 'Group of Course Category' },
+				{ id: 14, name: 'IER' },
+				{ id: 9, name: 'PHP' },
+				{ id: 3, name: 'Process' },
+				{ id: 15, name: 'Security' },
+				{ id: 2, name: 'Soft Skills' },
+			],
+		}; */
+		setReportingToOptions(
+			courseListing?.entityList.map((data: any) => {
+				return {
+					...data,
+					label: data.name,
+					value: data.id,
+				};
+			})
+		);
 	};
 	const getAllList = async () => {
 		const payload: any = {
@@ -198,11 +226,10 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 							<MultiSelect
 								key={'categoryDropdown'}
 								id='permission-to-dropdown'
-								selectedOptions={props.selectedUser}
+								selectedOptions={selectedUser}
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
-									props.setSelectedUser(value);
-									setReportingToOptions([]);
+									setSelectedUser(value);
 									setEmptyRecords({ ...emptyRecords, reportingTo: false });
 								}}
 								blurCalled={(value: any) => {
@@ -210,7 +237,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 								}}
 								setEmptyRecords={setEmptyRecords}
 								blurInputOnSelect={true}
-								isMulti={true}
+								isMulti={false}
 								customFilter={() => {}}
 								setOptionsList={setReportingToOptions}
 								isLoadMore={true}
@@ -218,11 +245,11 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 								noOptionsMessage={<NoSearchRecord />}
 								showNoOptions={emptyRecords.reportingTo === true}
 								fetchAsyncData={true}
-								isSingleSelection={false}
+								isSingleSelection={true}
 								closeMenuOnSelect={true}
 								labelTemplate={'avatarLabel'}
 								selectClassName={`select-search-dropdown permission-to-dropdown ${
-									props.selectedUser && props.selectedUser.length === 0 && props.focussed ? 'error' : ''
+									selectedUser && selectedUser.length === 0 && props.focussed ? 'error' : ''
 								}`}
 								selectClassNamePrefix={'react-select'}
 								error={''}
@@ -240,7 +267,12 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 					<Box></Box>
 					<Box>
 						<OKRButton className={'btn-link'} id='program_clear_form' text={t('clear')} />
-						<OKRButton className={'btn-primary'} id='program_search_form' text={t('searchText')} />
+						<OKRButton
+							className={'btn-primary'}
+							id='program_search_form'
+							text={t('searchText')}
+							handleClick={getAllList}
+						/>
 					</Box>
 				</Box>
 			</Box>
