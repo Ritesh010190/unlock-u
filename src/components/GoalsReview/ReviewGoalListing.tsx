@@ -339,7 +339,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			//console.log('formData', formData);return false;
 			let postGoalData: any[] = formData?.postGoalData ? formData?.postGoalData : [];
 			let formError: boolean = formData?.formError ? formData?.formError : false;
-			const requestParams = {
+			const requestParams: any = {
 				performanceGoalRatingAssessmentId: 0,
 				performanceGoalReviewCycleId: currentGoalReviewCycle?.performanceGoalReviewCycleId,
 				employeeId: fromTeamDetails ? drUserData?.employeeId : userDetails?.employeeId,
@@ -349,6 +349,9 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 				performanceGoalRatingAssessmentDetailRequest: postGoalData,
 				reportingTo: fromTeamDetails ? loggedInUserDetail.employeeId : 0,
 			};
+			if (status === 1 && !isDraft) {
+				requestParams.isManagerRatingDone = status === 1 && !isDraft ? true : false;
+			}
 			if (!formError || isDraft || status === 3) {
 				const response: any = await dispatch(saveGoalReviewSavedApi(requestParams));
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -358,7 +361,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 						//setPerformanceGoalsList(response?.data.entity);
 						getUserPerformanceGoalsList();
 					}
-					if (requestParams?.status === 2) {
+					if (status === 1 && !isDraft) {
 						handleNext && handleNext();
 					}
 					enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
@@ -784,7 +787,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 										id='pip_create_submit_form'
 										text={t('submitnNext')}
 										handleClick={() => {
-											showSavePopup(false, 2);
+											showSavePopup(false, 1);
 											//handleNext && handleNext();
 										}}
 									/>
