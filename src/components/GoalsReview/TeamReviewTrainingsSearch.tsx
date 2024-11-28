@@ -1,5 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, Box, InputAdornment, Link, TextField, Tooltip, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Checkbox,
+	FormControlLabel,
+	InputAdornment,
+	Link,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import {
@@ -20,9 +30,10 @@ import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { courseSearch, getAllCourseList } from '../../action/courses';
 import { useDispatch } from 'react-redux';
 import { CoursesToken } from '../../config/url';
+import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIcons';
 
 export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
-	const { handleAddMoreTrainingCancel, drUserData } = props;
+	const { handleAddMoreTrainingCancel, drUserData, users, onUserSelect, index } = props;
 	const [searchBoxValue, setSearchBoxValue] = useState<string>('');
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [coursesDataFinal, setCoursesDataFinal] = useState<any>([]);
@@ -93,104 +104,6 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			{/* <Box className=''>
-				<Box className='admin-tabpanel-inner'>
-					<Box className='admin-tabpanel-head'>
-						<Box
-							className='back-to-main'
-							onClick={() => {
-								handleAddMoreTrainingCancel();
-							}}
-						>
-							<Typography variant='body2'>
-								<Link id='back-btn'>
-									<BackArrow /> {t('back')}
-								</Link>
-							</Typography>
-						</Box>
-					</Box>
-				</Box>
-				<Box className='user-info v-center'>
-					<Box className='user-img'>
-						<Avatar className='avatar-default' src={drUserData?.imagePath || ''}>
-							{getUserName({
-								firstName: drUserData?.firstName || '',
-								lastName: drUserData?.lastName || '',
-								fullName: drUserData?.label || '',
-							})}
-						</Avatar>
-					</Box>
-
-					<Box className='user-info-details'>
-						<Typography variant='body1'>{getFullName(drUserData)}</Typography>
-					</Box>
-				</Box>
-			</Box> */}
-			{/* <Box>
-					<TextField
-						id='name'
-						fullWidth
-						className='helperText-bottom'
-						placeholder={t('goalCycleNamePlaceholder')}
-						value={searchBoxValue || ''}
-						label={
-							<>
-								<NameRenameIcon /> {t('Search Name')}
-								<i style={{ color: 'red' }}>*</i>
-							</>
-						}
-						name='name'
-						onChange={handleGoalCycleValueChange}
-						inputProps={{ maxLength: 50 }}
-						InputLabelProps={{
-							shrink: true,
-						}}
-						InputProps={{
-							'aria-label': t('nameLabel'),
-							disableUnderline: true,
-						}}
-					/>
-					<Box className={`performance-search-box`}>
-						<MultiSelect
-							key={'categoryDropdown'}
-							id='permission-to-dropdown'
-							selectedOptions={props.selectedUser}
-							optionsList={reportingToOptions}
-							onSelectOption={(value: any) => {
-								props.setSelectedUser(value);
-								setReportingToOptions([]);
-								setEmptyRecords({ ...emptyRecords, reportingTo: false });
-							}}
-							blurCalled={(value: any) => {
-								setReportingToOptions([]);
-							}}
-							setEmptyRecords={setEmptyRecords}
-							blurInputOnSelect={true}
-							isMulti={true}
-							customFilter={() => {}}
-							setOptionsList={setReportingToOptions}
-							isLoadMore={true}
-							placeHolder={t('selectLabel')}
-							noOptionsMessage={<NoSearchRecord />}
-							showNoOptions={emptyRecords.reportingTo === true}
-							fetchAsyncData={true}
-							isSingleSelection={false}
-							closeMenuOnSelect={true}
-							labelTemplate={'avatarLabel'}
-							selectClassName={`select-search-dropdown permission-to-dropdown ${
-								props.selectedUser && props.selectedUser.length === 0 && props.focussed ? 'error' : ''
-							}`}
-							selectClassNamePrefix={'react-select'}
-							error={''}
-							onInputFocus={() => {}}
-							performSearch={getCategoryList}
-							hideLoggedIn={true}
-							fieldLabel={'test 1'}
-							fieldId={'categoryDropdown'}
-							performSearchOnFocus={false}
-						/>
-					</Box>
-				</Box> */}
 			<Box className='add-new-program-area full-rectangular-card'>
 				<Box className='add-new-program-row'>
 					<Box className='add-new-program-col'>
@@ -306,6 +219,25 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 									<Box className='courses-img'>
 										<img src={item.thumbnail} alt='' />
 									</Box>
+									<FormControlLabel
+										control={
+											<Checkbox
+												icon={<BorderCheckboxIcon />}
+												checkedIcon={<CheckedIcon />}
+												name={'list' + index}
+												checked={users?.isChecked === undefined ? false : users?.isChecked}
+												onChange={(e: any) => onUserSelect(e, index)}
+												key={index}
+												disabled={
+													users.isPerformanceCycleDone ||
+													(users?.isManagerAssessmentCompleted &&
+														users?.managerAssessmentScore &&
+														users.finalRatingId > 0)
+												}
+											/>
+										}
+										label=''
+									/>
 									<Box className='courses-content-section'>
 										<Box className='course-content-header'>
 											<Typography variant='subtitle2'>{item.category}</Typography>

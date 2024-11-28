@@ -72,7 +72,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 							label={t('finalRatingRecommendationLabel')}
 							value={1}
 							{...a11yProps(1)}
-							disabled={performanceGoalsList.status == 0 || performanceGoalsList.status == 1}
+							disabled={!performanceGoalsList.isManagerRatingDone}
 						/>
 					</Tabs>
 				</Box>
