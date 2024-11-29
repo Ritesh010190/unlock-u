@@ -119,6 +119,7 @@ export const TeamReview = (props: any) => {
 				performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
 				isPublished: isPublished,
 				filterList: finalFilterCondition && finalFilterCondition.map((item: any) => item.subCategoryId),
+				IsReviewApproval: false,
 			};
 			getTeamReviewUserListDetails(requestParam);
 		}

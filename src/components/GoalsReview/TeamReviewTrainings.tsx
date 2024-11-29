@@ -2,18 +2,22 @@ import React, { useEffect, useState } from 'react';
 import { Box, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import CkEditor from '../Common/CkEditor/CkEditor';
-import { AddIconSvg, CalendarIcon, TimeIcon, TrainingIcon } from '../../config/svg/CommonSvgIcon';
+import { AddIconSvg, CalendarIcon, CrossIcon, TimeIcon, TrainingIcon } from '../../config/svg/CommonSvgIcon';
 import DummyImage from '../../images/dummy-training-image.jpg';
 import { GreyLogo } from '../../config/svg/GlobalSvg';
 import { Skeleton } from '@material-ui/lab';
 import { OKRButton } from '../Common/OKRButton';
 
 export const TeamReviewTrainings: React.FC<any> = (props) => {
-	const { handleAddMoreTraining } = props;
+	const { handleAddMoreTraining, trainingDataFinal, setTrainingDataFinal } = props;
 	const { t } = useTranslation();
 	const formDisabled = false;
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
-
+	const removeCourse = (item: any, index: number) => {
+		let trainingDataFinalCopy = [...trainingDataFinal];
+		trainingDataFinalCopy.splice(index, 1);
+		setTrainingDataFinal(trainingDataFinalCopy);
+	};
 	return (
 		<>
 			<Box className='personalized-growth-card full-rectangular-card'>
@@ -36,84 +40,50 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 				<Box className='course-card-panel-list'>
-					<Box className='course-card-panel'>
-						<Box className='courses-img'>
-							<img src={DummyImage} alt='course-img' />
-						</Box>
-						<Box className='courses-content-section'>
-							<Box className='course-content-header'>
-								<Typography variant='subtitle2'>Leadership</Typography>
-								<Tooltip title='Tooltip Text' arrow>
-									<Typography variant='h4' className='font-weight-normal'>
-										A World of Hurt: Central Nervous System Pain A World of Hurt: Central Nervous System Pain
-									</Typography>
-								</Tooltip>
-							</Box>
-							<Box className='course-session'>
-								<Box className='course-published'>
-									<CalendarIcon />
-									<Typography variant='h6'>Apr 24, 2025</Typography>
+					{trainingDataFinal &&
+						trainingDataFinal.map((item: any, index: number) => (
+							<Box className='course-card-panel'>
+								<OKRButton
+									icon={<CrossIcon />}
+									className={'btn-cross'}
+									id={'btn-close'}
+									handleClick={() => {
+										removeCourse(item, index);
+									}}
+								/>
+
+								<Box className='courses-img'>
+									<img src={item.thumbnail} alt='course-img' />
 								</Box>
-								<Box className='courses-duration'>
-									<TimeIcon />
-									<Typography variant='h6'>06:00</Typography>
-								</Box>
-							</Box>
-							<Box className='course-description'>
-								<Tooltip title='Tooltip Text' arrow>
-									<Typography variant='body2' className='font-weight-normal'>
-										This course delves into the complexities of central nervous system (CNS) pain, exploring the
-										underlying mechanisms, diagnosis, and treatment options. Participants will gain a comprehensive
-										understanding of how pain originates within the CNS, including conditions like neuropathic pain,
-										fibromyalgia, and other chronic pain syndromes. Through a combination of theoretical knowledge and
-										practical applications, this course equips healthcare professionals with the tools to assess,
-										manage, and treat CNS-related pain, ultimately improving patient outcomes. Ideal for physicians,
-										nurses, physical therapists, and other healthcare providers, this course is essential for anyone
-										seeking to deepen their expertise in pain management.
-									</Typography>
-								</Tooltip>
-							</Box>
-						</Box>
-					</Box>
-					<Box className='course-card-panel'>
-						<Box className='courses-img'>
-							<img src={DummyImage} alt='course-img' />
-						</Box>
-						<Box className='courses-content-section'>
-							<Box className='course-content-header'>
-								<Typography variant='subtitle2'>Leadership</Typography>
-								<Tooltip title='Tooltip Text' arrow>
-									<Typography variant='h4' className='font-weight-normal'>
-										A World of Hurt: Central Nervous System Pain A World of Hurt: Central Nervous System Pain
-									</Typography>
-								</Tooltip>
-							</Box>
-							<Box className='course-session'>
-								<Box className='course-published'>
-									<CalendarIcon />
-									<Typography variant='h6'>Apr 24, 2025</Typography>
-								</Box>
-								<Box className='courses-duration'>
-									<TimeIcon />
-									<Typography variant='h6'>06:00</Typography>
+								<Box className='courses-content-section'>
+									<Box className='course-content-header'>
+										<Typography variant='subtitle2'>{item.category}</Typography>
+										<Tooltip title='Tooltip Text' arrow>
+											<Typography variant='h4' className='font-weight-normal'>
+												{item.shortName}{' '}
+											</Typography>
+										</Tooltip>
+									</Box>
+									<Box className='course-session'>
+										<Box className='course-published'>
+											<CalendarIcon />
+											<Typography variant='h6'>{item.startDate}</Typography>
+										</Box>
+										<Box className='courses-duration'>
+											<TimeIcon />
+											<Typography variant='h6'>{item.endDate}</Typography>
+										</Box>
+									</Box>
+									<Box className='course-description'>
+										<Tooltip title='Tooltip Text' arrow>
+											<Typography variant='body2' className='font-weight-normal'>
+												{item.description}
+											</Typography>
+										</Tooltip>
+									</Box>
 								</Box>
 							</Box>
-							<Box className='course-description'>
-								<Tooltip title='Tooltip Text' arrow>
-									<Typography variant='body2' className='font-weight-normal'>
-										This course delves into the complexities of central nervous system (CNS) pain, exploring the
-										underlying mechanisms, diagnosis, and treatment options. Participants will gain a comprehensive
-										understanding of how pain originates within the CNS, including conditions like neuropathic pain,
-										fibromyalgia, and other chronic pain syndromes. Through a combination of theoretical knowledge and
-										practical applications, this course equips healthcare professionals with the tools to assess,
-										manage, and treat CNS-related pain, ultimately improving patient outcomes. Ideal for physicians,
-										nurses, physical therapists, and other healthcare providers, this course is essential for anyone
-										seeking to deepen their expertise in pain management.
-									</Typography>
-								</Tooltip>
-							</Box>
-						</Box>
-					</Box>
+						))}
 
 					{/* No Course section */}
 					<Box className='course-card-panel'>

@@ -42,6 +42,8 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [addMoreClicked, setAddMoreClicked] = useState<Boolean>(false);
+	const [trainingDataFinal, setTrainingDataFinal] = useState<any>([]);
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
@@ -52,9 +54,15 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 		setAddMoreClicked(true);
 	};
 	const handleAddMoreTrainingCancel = () => {
-		console.log('in here');
 		setAddMoreClicked(false);
 	};
+	const selectCourses = (data: any) => {
+		const keys = Object.keys(data);
+		const trainingData = keys.map((item) => data[item]);
+		setTrainingDataFinal([...trainingDataFinal, ...trainingData]);
+		setAddMoreClicked(false);
+	};
+
 	return (
 		<Box className='user-tabpanel-inner'>
 			<Box className='user-tabpanel-head'>
@@ -65,7 +73,6 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 						onChange={handleTabChange}
 						aria-label='Team Final Review and Rating'
 					>
-						{console.log(drUserData, performanceGoalsList)}
 						<Tab icon={<PerformanceAssessmentIcon />} label={t('reviewLabel')} value={0} {...a11yProps(0)} />
 						<Tab
 							icon={<FinalRatingIcon2 />}
@@ -95,15 +102,23 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 					<TeamReviewTrainingsSearch
 						handleAddMoreTrainingCancel={handleAddMoreTrainingCancel}
 						drUserData={drUserData}
+						setAddMoreClicked={setAddMoreClicked}
+						selectCourses={selectCourses}
+						trainingDataFinal={trainingDataFinal}
 					/>
 				) : (
 					<>
-						<TeamReviewTrainings handleAddMoreTraining={handleAddMoreTraining} />
+						<TeamReviewTrainings
+							handleAddMoreTraining={handleAddMoreTraining}
+							trainingDataFinal={trainingDataFinal}
+							setTrainingDataFinal={setTrainingDataFinal}
+						/>
 						<TeamReviewFinalRating
 							drUserData={drUserData}
 							fromTeamDetails={fromTeamDetails}
 							isDrSelfReviewData={isDrSelfReviewData}
 							users={users}
+							trainingDataFinal={trainingDataFinal}
 						/>
 					</>
 				)}

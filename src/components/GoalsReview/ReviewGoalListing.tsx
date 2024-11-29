@@ -767,7 +767,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 									/>
 								</>
 							)}
-							{console.log(isDrSelfReviewData, performanceGoalsList?.status)}
 							{!isDrSelfReviewData &&
 							fromTeamDetails &&
 							(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) ? (

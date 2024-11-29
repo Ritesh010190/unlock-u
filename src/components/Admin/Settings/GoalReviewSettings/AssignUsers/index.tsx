@@ -117,7 +117,6 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 	const onSelectedUser = (user: any) => {
 		setSelectedUser(user);
 		setUserListOptions([]);
-		console.log('changed');
 		setIsGoalCycleFormEdited(true);
 		setFocussed(true);
 		setEmptyRecords({ ...emptyRecords, user: false });
