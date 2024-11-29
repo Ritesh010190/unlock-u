@@ -33,7 +33,7 @@ import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
-	const { drUserData, users } = props;
+	const { drUserData, users, trainingDataFinal } = props;
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
 	const [openFinalRating, setOpenFinalRating] = useState<Boolean>(false);
@@ -125,6 +125,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			status: isDraft ? 1 : 2,
 			oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate),
 		};
+		let selectedData: any[] = trainingDataFinal.map((item: any) => item.id);
 		const response: any = await dispatch(saveFinalRatingReviews(postData));
 		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 			enqueueSnackbar(response?.data?.messageList.Ratingassessment, {

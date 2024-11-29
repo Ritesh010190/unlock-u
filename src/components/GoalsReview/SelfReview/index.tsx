@@ -485,7 +485,7 @@ export const SelfReview: React.FC<any> = (props) => {
 														<Box className='goal-review-status'>
 															<Chip
 																className={performanceGoalsList?.managerReviewStatus === Enums.ONE ? 'draft-chip' : ''}
-																label={performanceGoalsList.managerReviewStatusNames}
+																label={'Draft'}
 															/>
 														</Box>
 													)}

@@ -540,7 +540,6 @@ export const CreateThreeSixtyExperienceDrawer: React.FC<any> = (props: any) => {
 																			);
 																			if (!hasAlreadySelectedValue || hasAlreadySelectedValue.length === 0) {
 																				let timeFrameResponse = feedbackFormDetails?.feedbackTimeframeResponse;
-																				console.log(range);
 																				timeFrameResponse.push({
 																					feedbackTimeframeId: Enums.ZERO,
 																					feedbackId: feedbackFormDetails.feedbackId,
