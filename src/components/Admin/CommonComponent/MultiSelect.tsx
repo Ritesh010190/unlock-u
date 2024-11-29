@@ -364,7 +364,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		) : (
 			<components.MenuList {...props1}>
 				<Box className='menu-list'>{props1.children}</Box>
-				{isLoadMore && !apiLoading && paggingInfo.totalPages > 1 && paggingInfo.page !== paggingInfo.totalPages ? (
+				{isLoadMore && !apiLoading && paggingInfo?.totalPages > 1 && paggingInfo?.page !== paggingInfo?.totalPages ? (
 					<Box className='dropdown-footer'>
 						<OKRButton className='btn-link' handleClick={loadMore} text={t('loadMore')}></OKRButton>
 					</Box>

@@ -118,7 +118,6 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 		details: '',
 		type: '',
 	});
-	console.log(selectedDurationTimeframeStartDateRange, selectedDurationTimeframeEndDateRange);
 	useEffect(() => {
 		if (goalReviewOpen && goalReviewOpen.open && goalReviewOpen.data && goalReviewOpen.data.isEdit === true) {
 			let goalEditFormData = {

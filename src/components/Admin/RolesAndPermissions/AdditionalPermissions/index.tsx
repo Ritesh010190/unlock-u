@@ -66,7 +66,6 @@ export const AdditionalPermissions: React.FC<any> = (props: any) => {
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
-				console.log('event', event.target);
 				setModalProps({
 					open: true,
 					type: 'unSaveChange',
