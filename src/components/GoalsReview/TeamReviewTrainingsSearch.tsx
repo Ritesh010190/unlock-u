@@ -78,7 +78,10 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const handleMultipleReconsider = (e: any) => {
 		selectCourses(courseDataSelected);
 	};
-
+	const clearTraining = (e: any) => {
+		setSearchBoxValue('');
+		setSelectedUser([]);
+	};
 	const getCategoryList = async () => {
 		/* const courseListing: any = await dispatch(
 			courseSearch(`moodlewsrestformat=json&wsfunction=local_unlockuapis_read_category_list&wstoken=` + CoursesToken)
@@ -263,7 +266,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 			status: 200,
 			paggingInfo: null,
 		};
-		//const courseListings: any = await dispatch(getAllCourseList(payload));
+		//	const courseListings: any = await dispatch(getAllCourseList(payload));
 		let selectedData: any[] = trainingDataFinal.map((item: any) => item.id);
 		let trainingCourses = courseListings.entity.records.filter((item: any) => !selectedData.includes(item.id));
 		setCoursesDataFinal(trainingCourses);
@@ -346,7 +349,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 				<Box className='performance-goals-action'>
 					<Box></Box>
 					<Box>
-						<OKRButton className={'btn-link'} id='program_clear_form' text={t('clear')} />
+						<OKRButton className={'btn-link'} id='program_clear_form' text={t('clear')} handleClick={clearTraining} />
 						<OKRButton
 							className={'btn-primary'}
 							id='program_search_form'

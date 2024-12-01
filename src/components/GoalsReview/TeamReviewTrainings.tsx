@@ -9,7 +9,7 @@ import { Skeleton } from '@material-ui/lab';
 import { OKRButton } from '../Common/OKRButton';
 
 export const TeamReviewTrainings: React.FC<any> = (props) => {
-	const { handleAddMoreTraining, trainingDataFinal, setTrainingDataFinal } = props;
+	const { handleAddMoreTraining, trainingDataFinal, setTrainingDataFinal, finalRatingData, setFinalRatingData } = props;
 	const { t } = useTranslation();
 	const formDisabled = false;
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
@@ -151,14 +151,13 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 								<CkEditor
 									placeholder={t('Recommend some other trainings')}
 									showEmoticons={true}
-									value={''}
-									// handleEditorChange={(value: string) => {
-									// 	if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
-									// 	} else {
-									// 	}
-									// 	setFinalRatingData({ ...finalRatingData, finalComment: value });
-									// 	setIsFormEdited(true);
-									// }}
+									value={finalRatingData.otherTrainings}
+									handleEditorChange={(value: string) => {
+										if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
+										} else {
+										}
+										setFinalRatingData({ ...finalRatingData, otherTrainings: value });
+									}}
 								/>
 							</>
 						)}

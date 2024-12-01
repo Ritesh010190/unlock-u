@@ -7,6 +7,7 @@ import { ReviewGoalListing } from './ReviewGoalListing';
 import { TeamReviewFinalRating } from './TeamReviewFinalRating';
 import { TeamReviewTrainings } from './TeamReviewTrainings';
 import { TeamReviewTrainingsSearch } from './TeamReviewTrainingsSearch';
+import { TrainingData } from './TrainingData';
 
 export const TeamFinalRatingTabPanel: React.FC<any> = (props: any) => {
 	const { children, teamReviewUserListResponse, value, index, ...other } = props;
@@ -41,26 +42,12 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 		props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
-	const [addMoreClicked, setAddMoreClicked] = useState<Boolean>(false);
-	const [trainingDataFinal, setTrainingDataFinal] = useState<any>([]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
 	const handleNext = () => {
 		setTabSelected(1);
-	};
-	const handleAddMoreTraining = () => {
-		setAddMoreClicked(true);
-	};
-	const handleAddMoreTrainingCancel = () => {
-		setAddMoreClicked(false);
-	};
-	const selectCourses = (data: any) => {
-		const keys = Object.keys(data);
-		const trainingData = keys.map((item) => data[item]);
-		setTrainingDataFinal([...trainingDataFinal, ...trainingData]);
-		setAddMoreClicked(false);
 	};
 
 	return (
@@ -98,30 +85,12 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 			</TeamFinalRatingTabPanel>
 
 			<TeamFinalRatingTabPanel value={tabSelected} index={1}>
-				{addMoreClicked ? (
-					<TeamReviewTrainingsSearch
-						handleAddMoreTrainingCancel={handleAddMoreTrainingCancel}
-						drUserData={drUserData}
-						setAddMoreClicked={setAddMoreClicked}
-						selectCourses={selectCourses}
-						trainingDataFinal={trainingDataFinal}
-					/>
-				) : (
-					<>
-						<TeamReviewTrainings
-							handleAddMoreTraining={handleAddMoreTraining}
-							trainingDataFinal={trainingDataFinal}
-							setTrainingDataFinal={setTrainingDataFinal}
-						/>
-						<TeamReviewFinalRating
-							drUserData={drUserData}
-							fromTeamDetails={fromTeamDetails}
-							isDrSelfReviewData={isDrSelfReviewData}
-							users={users}
-							trainingDataFinal={trainingDataFinal}
-						/>
-					</>
-				)}
+				<TrainingData
+					drUserData={drUserData}
+					fromTeamDetails={fromTeamDetails}
+					isDrSelfReviewData={isDrSelfReviewData}
+					users={users}
+				/>
 			</TeamFinalRatingTabPanel>
 		</Box>
 	);
