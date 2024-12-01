@@ -1,8 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Chip, Link, Tooltip, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Chip,
+	Link,
+	Tooltip,
+	Typography,
+	InputAdornment,
+	Popper,
+	Paper,
+	ClickAwayListener,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
-import { CalendarIcon, KpiIcon } from '../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, KpiIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
 import '../../../styles/pages/user-goals/user-goals-listing.scss';
 import '../../../styles/pages/user-goals/teams-goals-card.scss';
 import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
@@ -31,7 +42,7 @@ import { ReviewGoalListing } from '../ReviewGoalListing';
 import { TeamFinalRatingTabs } from '../TeamFinalRatingTabs';
 
 export const SelfReview: React.FC<any> = (props) => {
-	const { drUserData, fromTeamDetails, isDrSelfReviewData } = props;
+	const { drUserData, fromTeamDetails, isDrSelfReviewData, reviewWorkFlowApprovalList } = props;
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const [loader, setLoader] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -49,6 +60,8 @@ export const SelfReview: React.FC<any> = (props) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const userDetails = getUserDetails();
 	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
+	const [openReviewApproval, setOpenReviewApproval] = useState<boolean>(false);
+	const [anchorElReviewApproval, setAnchorElReviewApproval] = useState<HTMLElement | null>(null);
 
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
@@ -62,6 +75,7 @@ export const SelfReview: React.FC<any> = (props) => {
 		}
 		setPerformanceGoalsList({});
 		setIsDataChanged(false);
+		//console.log(reviewWorkFlowApprovalList, props.reviewWorkFlowApprovalList);
 	}, []);
 	useEffect(() => {
 		document.addEventListener('click', handleCheckUnSaveData, true);
@@ -106,6 +120,14 @@ export const SelfReview: React.FC<any> = (props) => {
 		} else {
 		}
 		// }
+	};
+	const handleReviewApprovalOpen = (event: any) => {
+		setAnchorElReviewApproval(event.currentTarget);
+		setOpenReviewApproval(true);
+	};
+	const handleReviewApprovalClose = () => {
+		setOpenReviewApproval(false);
+		setAnchorElReviewApproval(null);
 	};
 
 	const handleCloseModal = async (e: any, type: any) => {
@@ -529,6 +551,7 @@ export const SelfReview: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Box>
+									{console.log(drUserData)}
 									{/* <Box className='box-setting-des'>
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('performsubText')}
@@ -539,6 +562,42 @@ export const SelfReview: React.FC<any> = (props) => {
 											<Chip className='lagging-chip' label={drUserData.statusName} />
 										</Box>
 									</Box>
+									<OKRButton
+										className='info-icon-btn'
+										id={'my-team-prg-tooltip'}
+										icon={<ReportsTooltipIcon />}
+										handleClick={handleReviewApprovalOpen}
+									/>
+									<Popper
+										className={`review-status-info-tooltip`}
+										open={openReviewApproval}
+										anchorEl={anchorElReviewApproval}
+										transition
+										placement={'bottom-start'}
+									>
+										<ClickAwayListener onClickAway={handleReviewApprovalClose}>
+											<Box className='textarea-expand'>
+												<Typography variant='body2'>{t('reviewApprovalsSequence')}</Typography>
+												<Box className='review-approval-sequence-list '>
+													{reviewWorkFlowApprovalList &&
+														reviewWorkFlowApprovalList.length &&
+														drUserData.map((item: any, index: any) => (
+															<Box className='review-approval-sequence'>
+																<Typography className='review-approval-sequence-index'>{item.workFlowName}</Typography>
+															</Box>
+														))}
+												</Box>
+												<Box className='review-approval-sequence-content'>
+													<Typography variant='body2' className='font-weight-normal'>
+														{t('reviewApprovalsSequenceLineOne')}
+													</Typography>
+													<Typography variant='body2' className='font-weight-normal'>
+														{t('reviewApprovalsSequenceLineTwo')}
+													</Typography>
+												</Box>
+											</Box>
+										</ClickAwayListener>
+									</Popper>
 								</Box>
 							)}
 						</Box>

@@ -33,7 +33,19 @@ import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
-	const { drUserData, users, trainingDataFinal } = props;
+	const {
+		drUserData,
+		users,
+		handleSave,
+		finalRatingData,
+		setFinalRatingData,
+		finalRatingDataError,
+		setFinalRatingDataError,
+		ratingDropdownData,
+		setRatingDropdownData,
+		selectedKrDateRange,
+		setSelectedKrDateRange,
+	} = props;
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
 	const [openFinalRating, setOpenFinalRating] = useState<Boolean>(false);
@@ -43,33 +55,6 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	minDateValue.setMonth(minDateValue.getMonth() - 18);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
-	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
-	const finalRatingDataContent = {
-		performanceGoalRatingAssessmentId: drUserData.performanceGoalRatingAssessmentId,
-		oneonOneDate: '',
-		eligibleForSalaryIncrement: true,
-		salaryIncrement: '',
-		eligibleForPromotion: true,
-		promotionDesignation: '',
-		finalComment: '',
-		changedFinalRatingId: 0,
-		status: 2,
-	};
-	const finalRatingDataContentError = {
-		oneonOneDate: '',
-		eligibleForSalaryIncrement: '',
-		salaryIncrement: '',
-		eligibleForPromotion: '',
-		promotionDesignation: '',
-		finalComment: '',
-		changedFinalRatingId: '',
-	};
-	const { enqueueSnackbar } = useSnackbar();
-
-	const [finalRatingData, setFinalRatingData] = useState<any>({ ...finalRatingDataContent });
-	const [finalRatingDataError, setFinalRatingDataError] = useState<any>({ ...finalRatingDataContentError });
-
-	const [ratingDropdownData, setRatingDropdownData] = useState<any[]>([]);
 
 	const handleRatingDropdown = () => {
 		setOpenFinalRating((prev: Boolean) => !prev);
@@ -91,50 +76,6 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		if (currentTab === 'conversation') {
 			//getUserPerformanceGoalsList();
 			dispatch(getGoalAlertConversation());
-		}
-	};
-	const handleSave = async (isDraft = false) => {
-		let isError = false;
-		let errorObject: any = { ...finalRatingDataContentError };
-		if (!finalRatingData.changedFinalRatingId) {
-			errorObject.changedFinalRatingId = 'Please select rating';
-			isError = true;
-		}
-		if (!finalRatingData.oneonOneDate) {
-			errorObject.oneonOneDate = 'Please select 1-on-1 date';
-			isError = true;
-		}
-		if (!finalRatingData.salaryIncrement && finalRatingData.eligibleForSalaryIncrement === true) {
-			errorObject.salaryIncrement = 'Please enter increment value';
-			isError = true;
-		}
-		if (!finalRatingData.promotionDesignation && finalRatingData.eligibleForPromotion === true) {
-			errorObject.promotionDesignation = 'Please enter designation';
-			isError = true;
-		}
-		if (!finalRatingData.finalComment) {
-			errorObject.finalComment = 'Please enter final comments';
-			isError = true;
-		}
-		if (isError && !isDraft) {
-			setFinalRatingDataError({ ...errorObject });
-			return false;
-		}
-		let postData: any = {
-			...finalRatingData,
-			status: isDraft ? 1 : 2,
-			oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate),
-		};
-		let selectedData: any[] = trainingDataFinal.map((item: any) => item.id);
-		const response: any = await dispatch(saveFinalRatingReviews(postData));
-		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-			enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
-				variant: 'success',
-				autoHideDuration: 3000,
-			});
-			window.scroll({ top: 0, behavior: 'smooth' });
-		} else {
-			window.scroll({ top: 0, behavior: 'smooth' });
 		}
 	};
 
@@ -215,51 +156,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	};
 	const formDisabled = false;
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
-
-	useEffect(() => {
-		loadRatingDropdownData('');
-	}, []);
 	const dispatch = useDispatch();
-	const loadRatingDropdownData = async (requestPayload: any) => {
-		try {
-			const response: any = await dispatch(getRatingDropdownData(requestPayload));
-			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				console.log(response.data.entityList);
-				setRatingDropdownData(response.data.entityList);
-				loadFinalRatingData(response.data.entityList);
-			} else {
-			}
-		} catch (error) {}
-	};
-	const loadFinalRatingData = async (ratingDropdownList = []) => {
-		try {
-			const response: any = await dispatch(
-				getFinalRatingReview(`PerformanceGoalRatingAssessmentId=${drUserData.performanceGoalRatingAssessmentId}`)
-			);
-			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				let selectedRating: any[] =
-					response.data.entity?.changedFinalRatingId && ratingDropdownList && ratingDropdownList.length > 0
-						? ratingDropdownList.filter((item: any) => item.id === response.data.entity.changedFinalRatingId)
-						: [];
-				let ratingDataObject = { ...response.data.entity };
-				if (selectedRating && selectedRating.length > 0) {
-					ratingDataObject.name = selectedRating[0].name;
-				}
-				if (ratingDataObject.eligibleForSalaryIncrement === null) {
-					ratingDataObject.eligibleForSalaryIncrement = false;
-				}
-				if (ratingDataObject.eligibleForPromotion === null) {
-					ratingDataObject.eligibleForPromotion = false;
-				}
-
-				if (response.data.entity.oneonOneDate) {
-					setSelectedKrDateRange(moment(new Date(response.data.entity.oneonOneDate)));
-				}
-				setFinalRatingData(ratingDataObject);
-			} else {
-			}
-		} catch (error) {}
-	};
 	return (
 		<>
 			<Box className='final-ratings-card full-rectangular-card'>
