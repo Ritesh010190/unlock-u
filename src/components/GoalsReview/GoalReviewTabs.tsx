@@ -76,25 +76,28 @@ export const GoalReviewTabs: React.FC<any> = (props) => {
 					{...a11yProps(1)}
 				/>
 			)}
-			<Tab
-				label={
-					<>
-						{
-							/*performanceAlert && performanceAlert.isThreeSixtyAssessmentAlert && tabSelected !== 1 ? (
+			{props.userDetails?.isBuHead ||
+				(props.userDetails?.isHrBp && (
+					<Tab
+						label={
+							<>
+								{
+									/*performanceAlert && performanceAlert.isThreeSixtyAssessmentAlert && tabSelected !== 1 ? (
 							<>
 								<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
 									<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 								</Badge>
 							</>
 						) : (*/
-							<span dangerouslySetInnerHTML={{ __html: t('reviewApprovalsLevel') }}></span>
-							/*)*/
+									<span dangerouslySetInnerHTML={{ __html: t('reviewApprovalsLevel') }}></span>
+									/*)*/
+								}
+							</>
 						}
-					</>
-				}
-				value={2}
-				{...a11yProps(2)}
-			/>
+						value={2}
+						{...a11yProps(2)}
+					/>
+				))}
 		</Tabs>
 	);
 };
