@@ -1,4 +1,4 @@
-import { courseSearchAPI, getAllCourseListAPI } from '../services/courses';
+import { courseSearchAPI, getAllCourseListAPI, getEmployeeCourseListAPI } from '../services/courses';
 
 export const courseSearch = (payload) => {
 	return () => {
@@ -9,5 +9,10 @@ export const courseSearch = (payload) => {
 export const getAllCourseList = (payload) => {
 	return () => {
 		return getAllCourseListAPI(payload);
+	};
+};
+export const getEmployeeTrainingData = (payload) => {
+	return () => {
+		return getEmployeeCourseListAPI(payload);
 	};
 };

@@ -684,3 +684,4 @@ export const PERMISSION_CATEGORY_SEARCH = `${UserManagement}/AdditionalPermissio
 
 export const COURSE_SEARCH_URL = `${coursesBaseURL}`;
 export const GET_ALL_COURSE_LIST = `${UserManagement}/PerformanceGoalReviewTraining/List`;
+export const GET_COURSES_DATA = `${UserManagement}/PerformanceGoalReviewTraining/AssignedTrainings`;
