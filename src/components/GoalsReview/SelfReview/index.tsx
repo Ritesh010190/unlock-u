@@ -548,19 +548,18 @@ export const SelfReview: React.FC<any> = (props) => {
 												<Typography variant='h6' className='font-weight-normal'>
 													{drUserData.performanceGoalReviewWorkFlowType}
 												</Typography>
+												<Box className='goal-review-status'>
+													<Chip
+														className={drUserData.statusName === 'Approved' ? 'on-track-chip' : 'lagging-chip'}
+														label={drUserData.statusName}
+													/>
+												</Box>
 											</Box>
 										</Box>
 									</Box>
-									{console.log(drUserData)}
-									{/* <Box className='box-setting-des'>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('performsubText')}
-							</Typography>
-						</Box> */}
 									<Box className='box-content'>
-										<Box className='team-review-status'>
-											<Chip className='lagging-chip' label={drUserData.statusName} />
-										</Box>
+										<Typography variant='h5'>{t('Review Status')}</Typography>
+										<Typography variant='h6'>{t('managerAbove')}</Typography>
 									</Box>
 									<OKRButton
 										className='info-icon-btn'
