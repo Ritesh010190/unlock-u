@@ -55,7 +55,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
 	useEffect(() => {
 		//getCategoryList();
-		//getAllList();
+		getAllList();
 	}, []);
 	const handleGoalCycleValueChange = (e: any) => {
 		setSearchBoxValue(e.target.value);
@@ -83,10 +83,11 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		setSelectedUser([]);
 	};
 	const getCategoryList = async () => {
-		const courseListing: any = await dispatch(
+		/*const courseListing: any = await dispatch(
 			courseSearch(`moodlewsrestformat=json&wsfunction=local_unlockuapis_read_category_list&wstoken=` + CoursesToken)
-		);
-		/* const courseListing = {
+		);*/
+
+		const courseListing = {
 			isSuccess: true,
 			status: 200,
 			messageList: [],
@@ -104,7 +105,8 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 				{ id: 15, name: 'Security' },
 				{ id: 2, name: 'Soft Skills' },
 			],
-		}; */
+		};
+
 		setReportingToOptions(
 			courseListing?.entityList.map((data: any) => {
 				return {
@@ -128,7 +130,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 			course_Ids: [],
 			competency: '',
 		};
-		const courseListings: any = {
+		/* const courseListings: any = {
 			entity: {
 				pageIndex: 1,
 				pageSize: 10,
@@ -265,10 +267,12 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 			isSuccess: true,
 			status: 200,
 			paggingInfo: null,
-		};
-		//	const courseListings: any = await dispatch(getAllCourseList(payload));
+		}; */
+		const courseListings: any = await dispatch(getAllCourseList(payload));
 		let selectedData: any[] = trainingDataFinal.map((item: any) => item.id);
-		let trainingCourses = courseListings.entity.records.filter((item: any) => !selectedData.includes(item.id));
+		console.log(courseListings.entity.records);
+		let trainingCourses = courseListings.data.entity.records.filter((item: any) => !selectedData.includes(item.id));
+		console.log('trainingCourses', trainingCourses);
 		setCoursesDataFinal(trainingCourses);
 	};
 	return (
