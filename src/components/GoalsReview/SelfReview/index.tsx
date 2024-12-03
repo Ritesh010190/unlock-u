@@ -463,6 +463,8 @@ export const SelfReview: React.FC<any> = (props) => {
 													<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
 												) : performanceGoalsList?.selfReviewStatus === 2 ? (
 													<Typography variant='h2'>{t('doneLevel')}</Typography>
+												) : performanceGoalsList?.selfReviewStatus === 3 ? (
+													<OKRButton className={`btn-link give-review-btn`} text={t('Reconsider')} icon={''} />
 												) : (
 													// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
 													<></>
@@ -550,7 +552,7 @@ export const SelfReview: React.FC<any> = (props) => {
 												</Typography>
 												<Box className='goal-review-status'>
 													<Chip
-														className={drUserData.statusName === 'Approved' ? 'on-track-chip' : 'lagging-chip'}
+														className={drUserData.statusName === 'Publish' ? 'on-track-chip' : 'lagging-chip'}
 														label={drUserData.statusName}
 													/>
 												</Box>
