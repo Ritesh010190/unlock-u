@@ -561,42 +561,6 @@ export const SelfReview: React.FC<any> = (props) => {
 										<Typography variant='h5'>{t('Review Status')}</Typography>
 										<Typography variant='h6'>{t('managerAbove')}</Typography>
 									</Box>
-									<OKRButton
-										className='info-icon-btn'
-										id={'my-team-prg-tooltip'}
-										icon={<ReportsTooltipIcon />}
-										handleClick={handleReviewApprovalOpen}
-									/>
-									<Popper
-										className={`review-status-info-tooltip`}
-										open={openReviewApproval}
-										anchorEl={anchorElReviewApproval}
-										transition
-										placement={'bottom-start'}
-									>
-										<ClickAwayListener onClickAway={handleReviewApprovalClose}>
-											<Box className='textarea-expand'>
-												<Typography variant='body2'>{t('reviewApprovalsSequence')}</Typography>
-												<Box className='review-approval-sequence-list '>
-													{reviewWorkFlowApprovalList &&
-														reviewWorkFlowApprovalList.length &&
-														drUserData.map((item: any, index: any) => (
-															<Box className='review-approval-sequence'>
-																<Typography className='review-approval-sequence-index'>{item.workFlowName}</Typography>
-															</Box>
-														))}
-												</Box>
-												<Box className='review-approval-sequence-content'>
-													<Typography variant='body2' className='font-weight-normal'>
-														{t('reviewApprovalsSequenceLineOne')}
-													</Typography>
-													<Typography variant='body2' className='font-weight-normal'>
-														{t('reviewApprovalsSequenceLineTwo')}
-													</Typography>
-												</Box>
-											</Box>
-										</ClickAwayListener>
-									</Popper>
 								</Box>
 							)}
 						</Box>

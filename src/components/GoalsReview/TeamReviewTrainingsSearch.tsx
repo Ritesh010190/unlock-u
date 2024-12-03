@@ -270,9 +270,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		};
 		//const courseListings: any = await dispatch(getAllCourseList(payload));
 		let selectedData: any[] = trainingDataFinal.map((item: any) => item.id);
-		console.log(courseListings.entity.records);
 		let trainingCourses = courseListings.entity.records.filter((item: any) => !selectedData.includes(item.id));
-		console.log('trainingCourses', trainingCourses);
 		setCoursesDataFinal(trainingCourses);
 	};
 	return (
