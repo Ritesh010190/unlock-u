@@ -83,11 +83,11 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		setSelectedUser([]);
 	};
 	const getCategoryList = async () => {
-		/*const courseListing: any = await dispatch(
+		const courseListing: any = await dispatch(
 			courseSearch(`moodlewsrestformat=json&wsfunction=local_unlockuapis_read_category_list&wstoken=` + CoursesToken)
-		);*/
+		);
 
-		const courseListing = {
+		/* const courseListing = {
 			isSuccess: true,
 			status: 200,
 			messageList: [],
@@ -106,7 +106,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 				{ id: 2, name: 'Soft Skills' },
 			],
 		};
-
+ */
 		setReportingToOptions(
 			courseListing?.entityList.map((data: any) => {
 				return {
