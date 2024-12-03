@@ -88,7 +88,6 @@ export const TrainingData: React.FC<any> = (props) => {
 	useEffect(() => {
 		loadRatingDropdownData('');
 		getTrainingCoursesData();
-		console.log(trainingEmployeeData);
 	}, []);
 	const getTrainingCoursesData = async () => {
 		const payload: any = {
@@ -225,6 +224,7 @@ export const TrainingData: React.FC<any> = (props) => {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
+			loadFinalRatingData();
 			window.scroll({ top: 0, behavior: 'smooth' });
 		} else {
 			window.scroll({ top: 0, behavior: 'smooth' });

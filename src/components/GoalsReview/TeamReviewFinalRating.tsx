@@ -92,7 +92,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			height: '90',
 		},
 		title: {
-			text: '10%',
+			text: finalRatingData.finalScore,
 			align: 'center',
 			verticalAlign: 'middle',
 			y: 35,
@@ -516,29 +516,41 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 						)}
 					</Box>
 				</Box>
-				{finalRatingData.status === 0 ||
-					(finalRatingData.status === 1 && (
-						<Box className='performance-goals-action'>
-							<Box>
-								<OKRButton
-									className={'btn-link'}
-									id='final_rating_saveAsDraft_form'
-									text={t('saveDraft')}
-									handleClick={() => {
-										handleSave(true);
-									}}
-								/>
-								<OKRButton
-									className={'btn-primary'}
-									id='final_rating_submit_form'
-									text={t('submit')}
-									handleClick={() => {
-										handleSave();
-									}}
-								/>
-							</Box>
-						</Box>
-					))}
+
+				<Box className='performance-goals-action'>
+					<Box>
+						{finalRatingData.isReconciderBtnVissible && (
+							<OKRButton
+								className={'btn-link'}
+								id='pip_create_submit_form'
+								text={t('reconsiderLabel')}
+								handleClick={() => {
+									handleSave(false, 3);
+								}}
+							/>
+						)}
+						{finalRatingData.isDraftBtnVissible && (
+							<OKRButton
+								className={'btn-link'}
+								id='final_rating_saveAsDraft_form'
+								text={t('saveDraft')}
+								handleClick={() => {
+									handleSave(true);
+								}}
+							/>
+						)}
+						{finalRatingData.isSubmitBtnVissible && (
+							<OKRButton
+								className={'btn-primary'}
+								id='final_rating_submit_form'
+								text={t('submit')}
+								handleClick={() => {
+									handleSave();
+								}}
+							/>
+						)}
+					</Box>
+				</Box>
 			</Box>
 			{categorySettingsOpen.open && (
 				<ReviewConversationsSettings

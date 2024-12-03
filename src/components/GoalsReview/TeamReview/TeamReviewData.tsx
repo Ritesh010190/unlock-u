@@ -257,7 +257,12 @@ export const TeamReviewData = (props: any) => {
 								{users.performanceGoalReviewWorkFlowType}
 							</Typography>
 							<Box className='team-review-status'>
-								<Chip className='lagging-chip' label={users.statusName} />
+								{
+									<Chip
+										className={users.statusName === 'Publish' ? 'on-track-chip' : 'lagging-chip'}
+										label={users.statusName}
+									/>
+								}
 							</Box>
 						</Box>
 					</TableCell>
