@@ -187,7 +187,7 @@ export const TeamReviewData = (props: any) => {
 							{users.managerReviewStatus && (
 								<OKRButton
 									className='btn-link-type1'
-									disabled={users.selfFinalRatingId <= 0}
+									disabled={!users.isManagerClickable}
 									text={users.managerReviewStatus}
 									handleClick={() => {
 										giveReview(users);
