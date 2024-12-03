@@ -252,17 +252,17 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		setPerformanceGoalsList(goalCopy);
 	};
 	const showSavePopup = (isDraft = false, status: number) => {
-		let formData: any = status !== 3 ? validateForm(isDraft) : {};
+		let formData: any = status !== 4 ? validateForm(isDraft) : {};
 		if (!formData.formError) {
 			setOpenDeleteDialog({ open: true, isDraft: isDraft, status: status });
 		}
 	};
 
 	const handleDialogCancelClick = (e: any, type: any) => {
-		if (type === 1 && openDeleteDialog.status !== 3) {
+		if (type === 1 && openDeleteDialog.status !== 4) {
 			saveUserGoalClick(openDeleteDialog.isDraft, openDeleteDialog.status);
 		}
-		if (type === 1 && openDeleteDialog.status === 3) {
+		if (type === 1 && openDeleteDialog.status === 4) {
 			clearForm();
 		}
 		setOpenDeleteDialog({ open: false, isDraft: false, status: 0 });
@@ -749,7 +749,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 									id='pip_create_submit_form'
 									text={t('clearForm')}
 									handleClick={() => {
-										showSavePopup(false, 3);
+										showSavePopup(false, 4);
 									}}
 								/>
 							)}
@@ -827,15 +827,17 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 					/>
 				)}
 			</div>
-
+			{console.log(openDeleteDialog)}
 			{openDeleteDialog.open && (
 				<AlertDialog
 					module='information'
 					message={
-						openDeleteDialog.status === 3
+						openDeleteDialog.status === 4
 							? t('clearSelfReview')
 							: openDeleteDialog.status === 2
 							? t('selfReviewSubmit')
+							: openDeleteDialog.status === 3
+							? t('reconsiderReview')
 							: t('selfReviewSubmit')
 					}
 					handleCloseModal={handleDialogCancelClick}

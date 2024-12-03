@@ -65,7 +65,7 @@ export const TrainingData: React.FC<any> = (props) => {
 			trainingIds: [], //[trainingDataFinal.map((item: any) => item.id)],
 			removeTrainingIds: [],
 		},
-		otherTrainings: 'vjhv',
+		otherTrainings: '',
 	};
 	const finalRatingDataContentError = {
 		oneonOneDate: '',
@@ -191,6 +191,10 @@ export const TrainingData: React.FC<any> = (props) => {
 			errorObject.finalComment = 'Please enter final comments';
 			isError = true;
 		}
+		if (!finalRatingData.otherTrainings && trainingDataFinal.length === 0) {
+			errorObject.otherTrainings = 'Please enter final comments';
+			isError = true;
+		}
 		if (isError && !isDraft) {
 			setFinalRatingDataError({ ...errorObject });
 			return false;
@@ -205,10 +209,15 @@ export const TrainingData: React.FC<any> = (props) => {
 		} else {
 			let originalIds = trainingEmployeeData.map((item: any) => item.id);
 			let finalIds = trainingDataFinal.map((item: any) => item.id);
-			postData.assignTrainingRequest.removeTrainingIds = [...originalIds].filter((item) => !finalIds.has(item));
-			postData.assignTrainingRequest.trainingIds = [...finalIds].filter((item) => !originalIds.has(item));
+			let removedCourses: any[] = [];
+			originalIds.forEach((courseId: any) => {
+				if (finalIds.indexOf(courseId) === -1) {
+					removedCourses.push(courseId);
+				}
+			});
+			postData.assignTrainingRequest.removeTrainingIds = removedCourses;
+			postData.assignTrainingRequest.trainingIds = finalIds;
 		}
-		console.log(postData);
 		let selectedData: any[] = trainingDataFinal.map((item: any) => item.id);
 		const response: any = await dispatch(saveFinalRatingReviews(postData));
 		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -239,6 +248,7 @@ export const TrainingData: React.FC<any> = (props) => {
 						setTrainingDataFinal={setTrainingDataFinal}
 						finalRatingData={finalRatingData}
 						setFinalRatingData={setFinalRatingData}
+						finalRatingDataError={finalRatingDataError}
 					/>
 					<TeamReviewFinalRating
 						drUserData={drUserData}
