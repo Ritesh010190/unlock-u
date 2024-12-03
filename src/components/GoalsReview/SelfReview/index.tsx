@@ -464,19 +464,22 @@ export const SelfReview: React.FC<any> = (props) => {
 												) : performanceGoalsList?.selfReviewStatus === 2 ? (
 													<Typography variant='h2'>{t('doneLevel')}</Typography>
 												) : performanceGoalsList?.selfReviewStatus === 3 ? (
-													<OKRButton className={`btn-link give-review-btn`} text={t('Reconsider')} icon={''} />
+													<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
 												) : (
 													// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
 													<></>
 												)}
-												{performanceGoalsList?.selfReviewStatus === Enums.ONE && (
-													<Box className='goal-review-status'>
-														<Chip
-															className={performanceGoalsList?.selfReviewStatus === Enums.ONE ? 'draft-chip' : ''}
-															label={performanceGoalsList.selfReviewStatusName}
-														/>
-													</Box>
-												)}
+												{performanceGoalsList?.selfReviewStatus === Enums.ONE ||
+													(performanceGoalsList?.selfReviewStatus === Enums.THREE && (
+														<Box className='goal-review-status'>
+															<Chip
+																className={
+																	performanceGoalsList?.selfReviewStatus === Enums.ONE ? 'draft-chip' : 'lagging-chip'
+																}
+																label={performanceGoalsList.selfReviewStatusName}
+															/>
+														</Box>
+													))}
 											</Box>
 										</Box>
 									</Box>
