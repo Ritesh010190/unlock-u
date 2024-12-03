@@ -56,6 +56,7 @@ export const TeamReviewData = (props: any) => {
 			setPerformanceSelfReviewDrUserData({
 				...data,
 				fromManager: true,
+				fromApproval: fromApproval,
 				teamReviewUserListResponse: teamReviewUserListResponse,
 			})
 		);

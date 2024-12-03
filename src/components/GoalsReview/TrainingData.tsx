@@ -37,7 +37,7 @@ import { TeamReviewTrainingsSearch } from './TeamReviewTrainingsSearch';
 import { getEmployeeTrainingData } from '../../action/courses';
 
 export const TrainingData: React.FC<any> = (props) => {
-	const { drUserData, users, fromTeamDetails, isDrSelfReviewData } = props;
+	const { drUserData, users, fromTeamDetails, isDrSelfReviewData, getUserPerformanceGoalsList } = props;
 
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
@@ -102,9 +102,11 @@ export const TrainingData: React.FC<any> = (props) => {
 			competency: '',
 		};
 		const trainingListings: any = await dispatch(getEmployeeTrainingData(payload));
-		let trainingCourses = trainingListings.data.entity.records;
-		setTrainingEmployeeData(trainingCourses);
-		setTrainingDataFinal([...trainingCourses]);
+		if (trainingListings?.data?.status === 200) {
+			let trainingCourses = trainingListings.data.entity.records;
+			setTrainingEmployeeData(trainingCourses);
+			setTrainingDataFinal([...trainingCourses]);
+		}
 	};
 	const loadRatingDropdownData = async (requestPayload: any) => {
 		try {
@@ -167,7 +169,7 @@ export const TrainingData: React.FC<any> = (props) => {
 		setTrainingDataFinal([...trainingDataFinal, ...trainingData]);
 		setAddMoreClicked(false);
 	};
-	const handleSave = async (isDraft = false) => {
+	const handleSave = async (isDraft = false, status = 0) => {
 		let isError = false;
 		let errorObject: any = { ...finalRatingDataContentError };
 		if (!finalRatingData.changedFinalRatingId) {
@@ -200,7 +202,7 @@ export const TrainingData: React.FC<any> = (props) => {
 		}
 		let postData: any = {
 			...finalRatingData,
-			status: isDraft ? 1 : 2,
+			status: status && status !== 0 ? status : isDraft ? 1 : 2,
 			oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate),
 		};
 		if (trainingDataFinal.length === 0 && trainingEmployeeData.length > 0) {
@@ -224,6 +226,7 @@ export const TrainingData: React.FC<any> = (props) => {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
+			getUserPerformanceGoalsList();
 			loadFinalRatingData();
 			window.scroll({ top: 0, behavior: 'smooth' });
 		} else {

@@ -596,6 +596,7 @@ export const SelfReview: React.FC<any> = (props) => {
 								isDrSelfReviewData={false}
 								performanceGoalsList={performanceGoalsList}
 								setPerformanceGoalsList={setPerformanceGoalsList}
+								getUserPerformanceGoalsList={getUserPerformanceGoalsList}
 							/>
 						) : (
 							<ReviewGoalListing
@@ -617,22 +618,21 @@ export const SelfReview: React.FC<any> = (props) => {
 					)}
 				</Box>
 			)}
-
+			{console.log(openDeleteDialog.status, openDeleteDialog.open, fromTeamDetails)}{' '}
 			{openDeleteDialog.open && (
 				<AlertDialog
 					module='information'
 					message={
 						openDeleteDialog.status === 3
 							? t('clearSelfReview')
-							: openDeleteDialog.status === 2
-							? t('selfReviewSubmit')
+							: openDeleteDialog.status === 2 && fromTeamDetails
+							? t('submitManagerReview')
 							: t('selfReviewSubmit')
 					}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
 				/>
 			)}
-
 			{modalProps && modalProps.open && (
 				<AlertDialog
 					module='PerformanceReviewList'

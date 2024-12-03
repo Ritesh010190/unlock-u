@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs, Badge } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import { TeamReviewFinalRating } from './TeamReviewFinalRating';
 import { TeamReviewTrainings } from './TeamReviewTrainings';
 import { TeamReviewTrainingsSearch } from './TeamReviewTrainingsSearch';
 import { TrainingData } from './TrainingData';
+import { useSelector } from 'react-redux';
 
 export const TeamFinalRatingTabPanel: React.FC<any> = (props: any) => {
 	const { children, teamReviewUserListResponse, value, index, ...other } = props;
@@ -38,11 +39,25 @@ function a11yProps(index: number) {
 }
 
 export const TeamFinalRatingTabs: React.FC<any> = (props) => {
-	const { drUserData, fromTeamDetails, isDrSelfReviewData, users, performanceGoalsList, setPerformanceGoalsList } =
-		props;
+	const {
+		drUserData,
+		fromTeamDetails,
+		isDrSelfReviewData,
+		users,
+		performanceGoalsList,
+		setPerformanceGoalsList,
+		getUserPerformanceGoalsList,
+		teamReviewUserListResponse,
+	} = props;
+	const { performanceSelfReviewDrUserData } = useSelector((state: any) => state.adminSettingReducer);
+	useEffect(() => {
+		if (performanceSelfReviewDrUserData && performanceSelfReviewDrUserData?.fromApproval) {
+			setTabSelected(1);
+		}
+	}, []);
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
-
+	console.log(teamReviewUserListResponse);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
@@ -90,6 +105,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 					fromTeamDetails={fromTeamDetails}
 					isDrSelfReviewData={isDrSelfReviewData}
 					users={users}
+					getUserPerformanceGoalsList={getUserPerformanceGoalsList}
 				/>
 			</TeamFinalRatingTabPanel>
 		</Box>
