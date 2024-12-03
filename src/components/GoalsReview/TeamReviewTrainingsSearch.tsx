@@ -30,7 +30,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { getFullName, getUserName } from '../../config/utils';
 import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
-import { courseSearch, getAllCourseList } from '../../action/courses';
+import { courseSearch, getAllCourseList, getCompunnelTrainingCategoryApi } from '../../action/courses';
 import { useDispatch } from 'react-redux';
 import { CoursesToken } from '../../config/url';
 import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIcons';
@@ -83,9 +83,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		setSelectedUser([]);
 	};
 	const getCategoryList = async () => {
-		const courseListing: any = await dispatch(
-			courseSearch(`moodlewsrestformat=json&wsfunction=local_unlockuapis_read_category_list&wstoken=` + CoursesToken)
-		);
+		const courseListing: any = await dispatch(getCompunnelTrainingCategoryApi());
 
 		/* const courseListing = {
 			isSuccess: true,
@@ -108,7 +106,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		};
  */
 		setReportingToOptions(
-			courseListing?.entityList.map((data: any) => {
+			courseListing?.entity.map((data: any) => {
 				return {
 					...data,
 					label: data.name,
