@@ -106,7 +106,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		};
  */
 		setReportingToOptions(
-			courseListing?.entity.map((data: any) => {
+			courseListing?.data.entity.map((data: any) => {
 				return {
 					...data,
 					label: data.name,
