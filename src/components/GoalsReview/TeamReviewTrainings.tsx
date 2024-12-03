@@ -40,14 +40,16 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							<Typography>Please select either of 2 options</Typography>
 						)}
 					</Box>
-					<Box className='personalized-growth-head-right'>
-						<OKRButton
-							className='add-btn'
-							icon={<AddIconSvg />}
-							title={t('Add Trainings')}
-							handleClick={handleAddMoreTraining}
-						/>
-					</Box>
+					{finalRatingData.status === 2 && finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && (
+						<Box className='personalized-growth-head-right'>
+							<OKRButton
+								className='add-btn'
+								icon={<AddIconSvg />}
+								title={t('Add Trainings')}
+								handleClick={handleAddMoreTraining}
+							/>
+						</Box>
+					)}
 				</Box>
 				<Box className='course-card-panel-list'>
 					{trainingDataFinal &&
@@ -60,6 +62,7 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 									handleClick={() => {
 										removeCourse(item, index);
 									}}
+									disabled={finalRatingData.status === 2 && finalRatingData.performanceGoalReviewWorkFlowTypeId === 5}
 								/>
 
 								<Box className='courses-img'>
