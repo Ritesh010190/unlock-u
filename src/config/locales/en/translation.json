@@ -2341,5 +2341,7 @@
 	"programLabel": "Program Name",
 	"recommendedTrainings": "Recommended Trainings",
 	"promotionLabel": "Promotion",
-	"managerAbove": "Manager and Above"
+	"managerAbove": "Manager and Above",
+	"reconsiderReview": "Your unsaved data will be lost once you send for reconsideration. You will need to add this data again when this review is send again by Direct Report. Do you want to proceed?",
+	"submitManagerReview": " Are you sure you want to Submit the review? <br /> You will not be able to edit once you submit the review."
 }

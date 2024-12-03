@@ -9,7 +9,14 @@ import { Skeleton } from '@material-ui/lab';
 import { OKRButton } from '../Common/OKRButton';
 
 export const TeamReviewTrainings: React.FC<any> = (props) => {
-	const { handleAddMoreTraining, trainingDataFinal, setTrainingDataFinal, finalRatingData, setFinalRatingData } = props;
+	const {
+		handleAddMoreTraining,
+		trainingDataFinal,
+		setTrainingDataFinal,
+		finalRatingData,
+		setFinalRatingData,
+		finalRatingDataError,
+	} = props;
 	const { t } = useTranslation();
 	const formDisabled = false;
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
@@ -29,6 +36,9 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						<Typography variant='subtitle2' className='subtitle3'>
 							{t('personalizedGrowthPathwaysText')}
 						</Typography>
+						{finalRatingDataError && finalRatingDataError.otherTrainings && (
+							<Typography>Please select either of 2 options</Typography>
+						)}
 					</Box>
 					<Box className='personalized-growth-head-right'>
 						<OKRButton
@@ -154,9 +164,10 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 									value={finalRatingData.otherTrainings}
 									handleEditorChange={(value: string) => {
 										if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
+											setFinalRatingData({ ...finalRatingData, otherTrainings: '' });
 										} else {
+											setFinalRatingData({ ...finalRatingData, otherTrainings: value });
 										}
-										setFinalRatingData({ ...finalRatingData, otherTrainings: value });
 									}}
 								/>
 							</>
