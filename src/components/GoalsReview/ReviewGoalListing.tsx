@@ -202,7 +202,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			let requestParam: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}`;
 			let requestParamManager: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${
 				drUserData?.employeeId
-			}&isManagerView=${drUserData?.fromManager === true ? true : false}&managerId=${loggedInUserDetail.employeeId}`;
+			}&isManagerView=${drUserData?.fromManager === true ? true : false}&managerId=${drUserData.reportingTo}`;
 			const response: any = await dispatch(getSelfReviewList(fromTeamDetails ? requestParamManager : requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
@@ -252,7 +252,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		setPerformanceGoalsList(goalCopy);
 	};
 	const showSavePopup = (isDraft = false, status: number) => {
-		let formData: any = status !== 4 ? validateForm(isDraft) : {};
+		let formData: any = status !== 4 && status !== 3 ? validateForm(isDraft) : {};
 		if (!formData.formError) {
 			setOpenDeleteDialog({ open: true, isDraft: isDraft, status: status });
 		}
@@ -742,54 +742,61 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 				{performanceGoalsList?.isEditable && performanceGoalsList?.goalListingFormCategories?.length > 0 ? (
 					<Box className='performance-goals-action'>
 						<Box>
-							{!isDrSelfReviewData && (performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
-								<OKRButton
-									className={'btn-link'}
-									disabled={!isDataChanged}
-									id='pip_create_submit_form'
-									text={t('clearForm')}
-									handleClick={() => {
-										showSavePopup(false, 4);
-									}}
-								/>
-							)}
-						</Box>
-						<Box>
-							{(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
-								<>
+							{!(fromTeamDetails && performanceGoalsList.isManagerRatingDone) &&
+								!isDrSelfReviewData &&
+								(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
 									<OKRButton
 										className={'btn-link'}
-										id='pip_create_saveAsDraft_form'
-										text={t('saveAsDraft')}
+										disabled={!isDataChanged}
+										id='pip_create_submit_form'
+										text={t('clearForm')}
 										handleClick={() => {
-											saveUserGoalClick(true, 1);
+											showSavePopup(false, 4);
 										}}
 									/>
-								</>
-							)}
+								)}
+						</Box>
+						<Box>
+							{!(fromTeamDetails && performanceGoalsList.isManagerRatingDone) &&
+								(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) && (
+									<>
+										<OKRButton
+											className={'btn-link'}
+											id='pip_create_saveAsDraft_form'
+											text={t('saveAsDraft')}
+											handleClick={() => {
+												saveUserGoalClick(true, 1);
+											}}
+										/>
+									</>
+								)}
 							{!isDrSelfReviewData &&
 							fromTeamDetails &&
 							(performanceGoalsList?.status === 0 || performanceGoalsList?.status === 1) ? (
 								<>
-									{
-										<OKRButton
-											className={'btn-link'}
-											id='pip_create_submit_form'
-											text={t('reconsiderLabel')}
-											handleClick={() => {
-												showSavePopup(false, 3);
-											}}
-										/>
-									}
-									<OKRButton
-										className={'btn-primary'}
-										id='pip_create_submit_form'
-										text={t('submitnNext')}
-										handleClick={() => {
-											showSavePopup(false, 1);
-											//handleNext && handleNext();
-										}}
-									/>
+									{!performanceGoalsList.isManagerRatingDone && (
+										<>
+											{
+												<OKRButton
+													className={'btn-link'}
+													id='pip_create_submit_form'
+													text={t('reconsiderLabel')}
+													handleClick={() => {
+														showSavePopup(false, 3);
+													}}
+												/>
+											}
+											<OKRButton
+												className={'btn-primary'}
+												id='pip_create_submit_form'
+												text={t('submitnNext')}
+												handleClick={() => {
+													showSavePopup(false, 1);
+													//handleNext && handleNext();
+												}}
+											/>
+										</>
+									)}
 								</>
 							) : (
 								<OKRButton
@@ -827,15 +834,14 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 					/>
 				)}
 			</div>
-			{console.log(openDeleteDialog)}
 			{openDeleteDialog.open && (
 				<AlertDialog
 					module='information'
 					message={
 						openDeleteDialog.status === 4
 							? t('clearSelfReview')
-							: openDeleteDialog.status === 2
-							? t('selfReviewSubmit')
+							: openDeleteDialog.status === 1 && fromTeamDetails
+							? t('submitManagerReview')
 							: openDeleteDialog.status === 3
 							? t('reconsiderReview')
 							: t('selfReviewSubmit')

@@ -31,7 +31,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { getFullName, getUserName } from '../../config/utils';
 import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
-import { courseSearch, getAllCourseList } from '../../action/courses';
+import { courseSearch, getAllCourseList, getCompunnelTrainingCategoryApi } from '../../action/courses';
 import { useDispatch } from 'react-redux';
 import { CoursesToken } from '../../config/url';
 import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIcons';
@@ -84,32 +84,9 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		setSelectedUser([]);
 	};
 	const getCategoryList = async () => {
-		// const courseListing: any = await dispatch(
-		// 	courseSearch(`moodlewsrestformat=json&wsfunction=local_unlockuapis_read_category_list&wstoken=` + CoursesToken)
-		// );
-
-		const courseListing = {
-			isSuccess: true,
-			status: 200,
-			messageList: [],
-			messageType: 'Success',
-			entityList: [
-				{ id: 1, name: 'Business' },
-				{ id: 4, name: 'Catalog' },
-				{ id: 12, name: 'catalog1' },
-				{ id: 13, name: 'complianc 1' },
-				{ id: 5, name: 'Compliance' },
-				{ id: 8, name: 'Group of Course Category' },
-				{ id: 14, name: 'IER' },
-				{ id: 9, name: 'PHP' },
-				{ id: 3, name: 'Process' },
-				{ id: 15, name: 'Security' },
-				{ id: 2, name: 'Soft Skills' },
-			],
-		};
-
+		const courseListing: any = await dispatch(getCompunnelTrainingCategoryApi());
 		setReportingToOptions(
-			courseListing?.entityList.map((data: any) => {
+			courseListing?.data.entity.map((data: any) => {
 				return {
 					...data,
 					label: data.name,
@@ -131,7 +108,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 			course_Ids: [],
 			competency: '',
 		};
-		const courseListings: any = {
+		/* const courseListings: any = {
 			entity: {
 				pageIndex: 1,
 				pageSize: 10,
@@ -268,10 +245,10 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 			isSuccess: true,
 			status: 200,
 			paggingInfo: null,
-		};
-		//const courseListings: any = await dispatch(getAllCourseList(payload));
+		}; */
+		const courseListings: any = await dispatch(getAllCourseList(payload));
 		let selectedData: any[] = trainingDataFinal.map((item: any) => item.id);
-		let trainingCourses = courseListings.entity.records.filter((item: any) => !selectedData.includes(item.id));
+		let trainingCourses = courseListings.data.entity.records.filter((item: any) => !selectedData.includes(item.id));
 		setCoursesDataFinal(trainingCourses);
 	};
 	return (
