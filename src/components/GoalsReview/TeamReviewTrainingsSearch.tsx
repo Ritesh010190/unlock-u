@@ -55,8 +55,8 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const formDisabled = false;
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
 	useEffect(() => {
-		//getCategoryList();
-		getAllList();
+		getCategoryList();
+		//getAllList();
 	}, []);
 	const handleGoalCycleValueChange = (e: any) => {
 		setSearchBoxValue(e.target.value);
@@ -348,14 +348,6 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						<Typography variant='subtitle2' className='subtitle3'>
 							{t('personalizedGrowthPathwaysText')}
 						</Typography>
-					</Box>
-					<Box className='personalized-growth-head-right'>
-						<OKRButton
-							className='add-btn'
-							icon={<AddIconSvg />}
-							title={t('Add Trainings')}
-							handleClick={handleAddMoreTrainingCancel}
-						/>
 					</Box>
 				</Box>
 				<Box className='course-card-panel-list'>
