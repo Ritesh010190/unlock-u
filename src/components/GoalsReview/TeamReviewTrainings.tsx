@@ -53,18 +53,16 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 					{trainingDataFinal &&
 						trainingDataFinal.map((item: any, index: number) => (
 							<Box className='course-card-panel'>
-								<OKRButton
-									icon={<CrossIcon />}
-									className={'btn-cross'}
-									id={'btn-close'}
-									handleClick={() => {
-										removeCourse(item, index);
-									}}
-									disabled={finalRatingData.status === 2 && finalRatingData.performanceGoalReviewWorkFlowTypeId === 5}
-								/>
-
 								<Box className='courses-img'>
 									<img src={item.thumbnail} alt='course-img' />
+									<OKRButton
+										icon={<CrossIcon />}
+										className={'btn-cross'}
+										id={'btn-close'}
+										handleClick={() => {
+											removeCourse(item, index);
+										}}
+									/>
 								</Box>
 								<Box className='courses-content-section'>
 									<Box className='course-content-header'>

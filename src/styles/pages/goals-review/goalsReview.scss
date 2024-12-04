@@ -1133,6 +1133,7 @@
 			border: 1.4px solid $color-border-tile;
 			@include border-radius(6px);
 			.courses-img {
+				position: relative;
 				@include border-radius(6px 6px 0 0);
 				overflow: hidden;
 				img {
@@ -1167,6 +1168,41 @@
 							min-width: 40px;
 						}
 					}
+				}
+				.training-checkbox {
+					position: absolute;
+					left: 5px;
+					top: 5px;
+					.MuiFormControlLabel-root {
+						margin-left: 0;
+						margin-right: 0;
+					}
+					.MuiCheckbox-root {
+						background-color: rgba($color-primary2, 0.8) !important;
+						@include border-radius(6px);
+						svg {
+							path {
+								fill: $color-white;
+							}
+						}
+						&:hover {
+							background-color: rgba($color-primary2, 0.8) !important;
+						}
+						&.Mui-checked {
+							svg {
+								path {
+									&:last-child {
+										fill: $color-primary1;
+									}
+								}
+							}
+						}
+					}
+				}
+				.btn-cross {
+					position: absolute;
+					top: 5px;
+					right: 5px;
 				}
 			}
 			.courses-content-section {
@@ -1561,10 +1597,50 @@
 		-ms-grid-columns: repeat(2, 1fr);
 		grid-template-columns: repeat(2, 1fr);
 		.add-new-program-col {
-			.select-search-dropdown {
-				.react-select__control {
-					min-height: 33px;
-					max-height: 33px;
+			.select-role-fields {
+				.select-search-dropdown {
+					.react-select__control {
+						min-height: 33px;
+						max-height: 33px;
+						&.react-select__control--menu-is-open {
+							z-index: 8;
+						}
+					}
+					.react-select__menu {
+						.react-select__menu-list {
+							.react-select__option {
+								.search-user-result {
+									@include align-items(center);
+									.form-name {
+										.MuiTypography-body1 {
+											text-overflow: ellipsis;
+											white-space: nowrap;
+											overflow: hidden;
+										}
+									}
+									.section-count {
+										margin-right: 25px;
+									}
+									.section-count,
+									.questions-count {
+										@include flex;
+										@include align-items(center);
+										min-width: calc(50% - 25px);
+										.MuiTypography-body1 {
+											margin-right: 5px;
+										}
+										.MuiTypography-h6 {
+											font-weight: normal;
+										}
+									}
+									.preview {
+										@include flex;
+										@include justify-content(flex-end);
+									}
+								}
+							}
+						}
+					}
 				}
 			}
 		}

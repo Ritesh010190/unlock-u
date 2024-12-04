@@ -532,6 +532,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				</Box>
 
 				<Box className='performance-goals-action'>
+					<Box></Box>
 					<Box>
 						{finalRatingData.isReconciderBtnVissible && (
 							<OKRButton
