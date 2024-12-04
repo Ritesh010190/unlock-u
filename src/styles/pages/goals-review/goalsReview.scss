@@ -1136,6 +1136,10 @@
 				position: relative;
 				@include border-radius(6px 6px 0 0);
 				overflow: hidden;
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				height: 162px;
 				img {
 					@include transition-default;
 				}
@@ -1203,6 +1207,13 @@
 					position: absolute;
 					top: 5px;
 					right: 5px;
+					background-color: rgba($color-primary2, 0.8);
+					@include border-radius(6px);
+					svg {
+						path {
+							fill: $color-white;
+						}
+					}
 				}
 			}
 			.courses-content-section {
