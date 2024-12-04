@@ -146,7 +146,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 		try {
 			if (value && value.length > Enums.ZERO) {
 				addDefaultReviewers(value);
-				console.log(value);
 			} else {
 				updateFeedbackFormDetails('nomineeId', null);
 				setFeedbackReviewersList([]);
@@ -546,7 +545,6 @@ export const CreateFeedbackDrawer: React.FC<any> = (props: any) => {
 																			);
 																			if (!hasAlreadySelectedValue || hasAlreadySelectedValue.length === 0) {
 																				let timeFrameResponse = feedbackFormDetails?.feedbackTimeframeResponse;
-																				console.log(range);
 																				timeFrameResponse.push({
 																					feedbackTimeframeId: Enums.ZERO,
 																					feedbackId: feedbackFormDetails.feedbackId,

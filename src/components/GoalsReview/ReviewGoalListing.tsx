@@ -834,7 +834,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 					/>
 				)}
 			</div>
-			{console.log(openDeleteDialog, 'in')}
 			{openDeleteDialog.open && (
 				<AlertDialog
 					module='information'

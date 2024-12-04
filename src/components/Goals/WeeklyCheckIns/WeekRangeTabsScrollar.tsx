@@ -68,7 +68,6 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 		checkInDates &&
 			checkInDates.length > 0 &&
 			checkInDates.some((element: any) => {
-				console.log(element);
 				if (element.checkInWeekType === -1) {
 					return true;
 				} else {

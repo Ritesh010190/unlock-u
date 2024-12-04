@@ -128,7 +128,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 			course_Ids: [],
 			competency: '',
 		};
-		const courseListings: any = {
+		/* const courseListings: any = {
 			entity: {
 				pageIndex: 1,
 				pageSize: 10,
@@ -265,10 +265,10 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 			isSuccess: true,
 			status: 200,
 			paggingInfo: null,
-		};
-		//const courseListings: any = await dispatch(getAllCourseList(payload));
+		}; */
+		const courseListings: any = await dispatch(getAllCourseList(payload));
 		let selectedData: any[] = trainingDataFinal.map((item: any) => item.id);
-		let trainingCourses = courseListings.entity.records.filter((item: any) => !selectedData.includes(item.id));
+		let trainingCourses = courseListings.data.entity.records.filter((item: any) => !selectedData.includes(item.id));
 		setCoursesDataFinal(trainingCourses);
 	};
 	return (
