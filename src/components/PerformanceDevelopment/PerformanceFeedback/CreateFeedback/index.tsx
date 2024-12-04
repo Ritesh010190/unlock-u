@@ -145,7 +145,6 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				}
 				setMinDateValue(minEndDateValue);
 			}
-			console.log(formData);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openCreatePipForm]);

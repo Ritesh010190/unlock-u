@@ -57,7 +57,6 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 	}, []);
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
-	console.log(teamReviewUserListResponse);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};

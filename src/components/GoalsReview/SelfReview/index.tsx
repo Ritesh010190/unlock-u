@@ -618,7 +618,6 @@ export const SelfReview: React.FC<any> = (props) => {
 					)}
 				</Box>
 			)}
-			{console.log(openDeleteDialog.status, openDeleteDialog.open, fromTeamDetails)}{' '}
 			{openDeleteDialog.open && (
 				<AlertDialog
 					module='information'
