@@ -175,6 +175,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 								<OKRButton
 									icon={<ConversationIcon />}
 									text={t('reviewConversation')}
+									disabled={finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2}
 									handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'conversation')}
 								/>
 							</ListItem>
@@ -183,6 +184,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									icon={<ResponseLogIcon />}
 									text={t('finalRatingLogLabel')}
 									handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'responseLog')}
+									disabled={finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2}
 								/>
 							</ListItem>
 						</List>
@@ -238,6 +240,9 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 											}`}
 											icon={<BottomArrowIcon />}
 											handleClick={() => handleRatingDropdown()}
+											disabled={
+												finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2
+											}
 										/>
 
 										{openFinalRating && (
@@ -291,7 +296,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										className={`setting-box ${finalRatingData.eligibleForSalaryIncrement === true ? 'active' : ''}`}
 										icon={<AcceptIcon />}
 										text={t('yesLabel')}
-										//disabled={handleSOProgressCheckDisabled()}
+										disabled={finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2}
 										handleClick={(event) => {
 											setFinalRatingData({ ...finalRatingData, eligibleForSalaryIncrement: true });
 										}}
@@ -300,7 +305,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										className={`setting-box ${finalRatingData.eligibleForSalaryIncrement === false ? 'active' : ''}`}
 										icon={<NoUnitsIcon />}
 										text={t('noLabel')}
-										//disabled={handleSOProgressCheckDisabled()}
+										disabled={finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2}
 										handleClick={(event) => {
 											setFinalRatingData({
 												...finalRatingData,
@@ -328,6 +333,9 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 											value={finalRatingData.salaryIncrement}
 											name='Increment Recommend'
 											placeholder={t('enterValue')}
+											disabled={
+												finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2
+											}
 											onChange={(e) => {
 												setFinalRatingData({ ...finalRatingData, salaryIncrement: e.target.value });
 												setFinalRatingDataError({ ...finalRatingDataError, salaryIncrement: '' });
@@ -390,7 +398,9 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 											numberOfCalendars={Enums.ONE}
 											selectionType={'single'}
 											placeholderText={t('selectDateLabel')}
-											isDatePickerDisable={false}
+											isDatePickerDisable={
+												finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2
+											}
 											selectedDateRange={selectedKrDateRange}
 											setSelectedDateRange={setSelectedKrDateRange}
 										/>
@@ -418,7 +428,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										className={`setting-box ${finalRatingData.eligibleForPromotion === true ? 'active' : ''}`}
 										icon={<AcceptIcon />}
 										text={t('yesLabel')}
-										//disabled={handleSOProgressCheckDisabled()}
+										disabled={finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2}
 										handleClick={(event) => {
 											setFinalRatingData({ ...finalRatingData, eligibleForPromotion: true });
 										}}
@@ -427,7 +437,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										className={`setting-box ${finalRatingData.eligibleForPromotion === false ? 'active' : ''}`}
 										icon={<NoUnitsIcon />}
 										text={t('noLabel')}
-										//disabled={handleSOProgressCheckDisabled()}
+										disabled={finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2}
 										handleClick={(event) => {
 											setFinalRatingData({ ...finalRatingData, eligibleForPromotion: false, promotionDesignation: '' });
 											setFinalRatingDataError({
@@ -458,6 +468,9 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 												setFinalRatingData({ ...finalRatingData, promotionDesignation: e.target.value });
 												setFinalRatingDataError({ ...finalRatingDataError, promotionDesignation: '' });
 											}}
+											disabled={
+												finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2
+											}
 										/>
 										{finalRatingDataError && finalRatingDataError.promotionDesignation && (
 											<Typography className='error-field'>
@@ -504,6 +517,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										//setIsFormEdited(true);
 										setFinalRatingDataError({ ...finalRatingDataError, finalComment: '' });
 									}}
+									disabled={finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2}
 								/>
 
 								{finalRatingDataError && finalRatingDataError.finalComment && (

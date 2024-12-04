@@ -60,6 +60,7 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 									handleClick={() => {
 										removeCourse(item, index);
 									}}
+									disabled={finalRatingData.status === 2 && finalRatingData.performanceGoalReviewWorkFlowTypeId === 5}
 								/>
 
 								<Box className='courses-img'>
