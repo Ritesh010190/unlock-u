@@ -519,11 +519,12 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				{finalRatingData.status === 0 ||
 					(finalRatingData.status === 1 && (
 						<Box className='performance-goals-action'>
+							<Box></Box>
 							<Box>
 								<OKRButton
 									className={'btn-link'}
 									id='final_rating_saveAsDraft_form'
-									text={t('saveDraft')}
+									text={t('saveAsDraft')}
 									handleClick={() => {
 										handleSave(true);
 									}}

@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import {
 	AddIconSvg,
+	AddTrainingsIcon,
 	CalendarIcon,
 	NameRenameIcon,
 	SearchIcon,
@@ -83,11 +84,11 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		setSelectedUser([]);
 	};
 	const getCategoryList = async () => {
-		const courseListing: any = await dispatch(
-			courseSearch(`moodlewsrestformat=json&wsfunction=local_unlockuapis_read_category_list&wstoken=` + CoursesToken)
-		);
+		// const courseListing: any = await dispatch(
+		// 	courseSearch(`moodlewsrestformat=json&wsfunction=local_unlockuapis_read_category_list&wstoken=` + CoursesToken)
+		// );
 
-		/* const courseListing = {
+		const courseListing = {
 			isSuccess: true,
 			status: 200,
 			messageList: [],
@@ -106,7 +107,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 				{ id: 2, name: 'Soft Skills' },
 			],
 		};
- */
+
 		setReportingToOptions(
 			courseListing?.entityList.map((data: any) => {
 				return {
@@ -311,7 +312,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						<Box className={`select-role-fields ${selectedUser && selectedUser?.length ? 'selected' : ''}`}>
 							<MultiSelect
 								key={'categoryDropdown'}
-								id='permission-to-dropdown'
+								id='category-dropdown'
 								selectedOptions={selectedUser}
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
@@ -323,7 +324,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 								}}
 								setEmptyRecords={setEmptyRecords}
 								blurInputOnSelect={true}
-								isMulti={false}
+								isMulti={true}
 								customFilter={() => {}}
 								setOptionsList={setReportingToOptions}
 								isLoadMore={false}
@@ -380,69 +381,71 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						/>
 					</Box>
 				</Box>
-				{coursesDataFinal &&
-					coursesDataFinal.map((item: any, index: number) => (
-						<>
-							<Box className='course-card-panel-list'>
-								<Box className='course-card-panel'>
-									<Box className='courses-img'>
-										<img src={item.thumbnail} alt='' />
-									</Box>
-									<FormControlLabel
-										control={
-											<Checkbox
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												name={'list' + index}
-												checked={courseDataSelected[item.id] ? true : false}
-												onChange={(e: any) => onUserSelect(e, item)}
-												key={index}
-												/* disabled={
+				<Box className='course-card-panel-list'>
+					{coursesDataFinal &&
+						coursesDataFinal.map((item: any, index: number) => (
+							<Box className='course-card-panel'>
+								<Box className='courses-img'>
+									<img src={item.thumbnail} alt='' />
+
+									<Box className='training-checkbox'>
+										<FormControlLabel
+											control={
+												<Checkbox
+													icon={<BorderCheckboxIcon />}
+													checkedIcon={<CheckedIcon />}
+													name={'list' + index}
+													checked={courseDataSelected[item.id] ? true : false}
+													onChange={(e: any) => onUserSelect(e, item)}
+													key={index}
+													/* disabled={
 													users.isPerformanceCycleDone ||
 													(users?.isManagerAssessmentCompleted &&
 														users?.managerAssessmentScore &&
 														users.finalRatingId > 0)
 												} */
-											/>
-										}
-										label=''
-									/>
-									<Box className='courses-content-section'>
-										<Box className='course-content-header'>
-											<Typography variant='subtitle2'>{item.category}</Typography>
-											<Tooltip title='Tooltip Text' arrow>
-												<Typography variant='h4' className='font-weight-normal'>
-													{item.shortName}
-												</Typography>
-											</Tooltip>
+												/>
+											}
+											label=''
+										/>
+									</Box>
+								</Box>
+
+								<Box className='courses-content-section'>
+									<Box className='course-content-header'>
+										<Typography variant='subtitle2'>{item.category}</Typography>
+										<Tooltip title='Tooltip Text' arrow>
+											<Typography variant='h4' className='font-weight-normal'>
+												{item.shortName}
+											</Typography>
+										</Tooltip>
+									</Box>
+									<Box className='course-session'>
+										<Box className='course-published'>
+											<CalendarIcon />
+											<Typography variant='h6'>{item.startDate}</Typography>
 										</Box>
-										<Box className='course-session'>
-											<Box className='course-published'>
-												<CalendarIcon />
-												<Typography variant='h6'>{item.startDate}</Typography>
-											</Box>
-											<Box className='courses-duration'>
-												<TimeIcon />
-												<Typography variant='h6'>{item.endDate}</Typography>
-											</Box>
+										<Box className='courses-duration'>
+											<TimeIcon />
+											<Typography variant='h6'>{item.endDate}</Typography>
 										</Box>
-										<Box className='course-description'>
-											<Tooltip title='Tooltip Text' arrow>
-												<Typography
-													variant='body2'
-													className='font-weight-normal'
-													dangerouslySetInnerHTML={{ __html: item.description }}
-												></Typography>
-											</Tooltip>
-										</Box>
+									</Box>
+									<Box className='course-description'>
+										<Tooltip title='Tooltip Text' arrow>
+											<Typography
+												variant='body2'
+												className='font-weight-normal'
+												dangerouslySetInnerHTML={{ __html: item.description }}
+											></Typography>
+										</Tooltip>
 									</Box>
 								</Box>
 							</Box>
-						</>
-					))}
+						))}
+				</Box>
 			</Box>
 			{showBulkOption && (
-				<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
+				<Box className='bulk-user-edit-bar bulk-user-edit-bar-type2'>
 					<Box className='bulk-user-selected'>
 						<Typography variant='body1'>
 							<TickIcon />
@@ -453,8 +456,8 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						<List component='ul' disablePadding>
 							<ListItem>
 								<OKRButton
-									icon={<FinalAssessmentIcon />}
-									title={'reconsider'}
+									icon={<AddTrainingsIcon />}
+									title={t('addTrainings')}
 									handleClick={(e) => handleMultipleReconsider(e)}
 									className='action-btn'
 								></OKRButton>
