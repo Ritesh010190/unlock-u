@@ -56,6 +56,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
 	useEffect(() => {
 		getCategoryList();
+		console.log(selectedUser);
 		//getAllList();
 	}, []);
 	const handleGoalCycleValueChange = (e: any) => {
@@ -97,6 +98,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		return { data: courseListing };
 	};
 	const getAllList = async () => {
+		console.log(selectedUser);
 		const payload: any = {
 			performanceGoalRatingAssessmentId: drUserData.performanceGoalRatingAssessmentId,
 			pageIndex: 0,
@@ -104,7 +106,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 			sortingText: searchBoxValue,
 			order: '',
 			finder: '',
-			category_Ids: selectedUser.length > 0 ? [selectedUser.id] : [],
+			category_Ids: selectedUser.length > 0 ? [selectedUser[0].id] : [],
 			course_Ids: [],
 			competency: '',
 		};
@@ -293,7 +295,8 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 								selectedOptions={selectedUser}
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
-									setSelectedUser(value);
+									setSelectedUser([...value]);
+									console.log(value);
 									setEmptyRecords({ ...emptyRecords, reportingTo: false });
 								}}
 								blurCalled={(value: any) => {
