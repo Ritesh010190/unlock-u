@@ -624,7 +624,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 																		performanceGoalsList={performanceGoalsList}
 																		questionIndex={goalIndex}
 																		sectionIndex={catIndex}
-																		question={goalList}
+																		question={{ ...goalList, comment: goalList?.selfCommentAtManagerReview }}
 																		getLabelText={getLabelText}
 																		section={item}
 																		scorekey={'selfScoreAtManagerReview'}
@@ -658,14 +658,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 																	/>
 																</Box>
 															)}
-
-															<Box className='goal-review-comment-box'>
-																<Box
-																	dangerouslySetInnerHTML={{
-																		__html: goalList?.selfCommentAtManagerReview || '',
-																	}}
-																></Box>
-															</Box>
 														</>
 													)}
 													{expandedGoalList.indexOf(item.performanceGoalLinkedFormCategoryId) !== -1 && (

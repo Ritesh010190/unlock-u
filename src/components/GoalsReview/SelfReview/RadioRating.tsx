@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Typography, Collapse, RadioGroup, FormControlLabel, Radio } from '@material-ui/core';
 import { Rating } from '@material-ui/lab';
 
@@ -60,6 +60,11 @@ export const RadioRating = (props: any) => {
 	const [hover, setHover] = useState<number>(-1);
 	const [openComments, setOpenComments] = useState<boolean>(question.openComments || false);
 
+	useEffect(() => {
+		if (!performanceGoalsList?.isEditable) {
+			setOpenComments(true);
+		}
+	}, []);
 	const getDetailsBasedOnKey = (keyName: string) => {
 		return question[keyName];
 	};
