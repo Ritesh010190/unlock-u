@@ -101,7 +101,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		console.log(selectedUser);
 		const payload: any = {
 			performanceGoalRatingAssessmentId: drUserData.performanceGoalRatingAssessmentId,
-			pageIndex: 0,
+			pageIndex: 1,
 			pageSize: 10,
 			sortingText: searchBoxValue,
 			order: '',

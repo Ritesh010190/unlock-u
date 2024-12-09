@@ -588,6 +588,12 @@ export default function Header(props) {
 								<Notification {...props} />
 							</Box>
 						</Box>
+					) : props.isGoalReview && props.currentRoute === GOAL_REVIEW ? (
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<Notification {...props} />
+							</Box>
+						</Box>
 					) : props.isTask && (props.currentRoute === GLOBAL_Task || window?.location?.pathname === GLOBAL_Task) ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>

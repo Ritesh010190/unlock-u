@@ -72,6 +72,7 @@ export const GoalsReview = (props: any) => {
 					</Box>
 					<Box className='page-subheader-right'>
 						<CycleTab {...props} fromReview={true} />
+						<Header {...props} fromTab={true} isGoalReview={true} />
 					</Box>
 				</Box>
 			</Box>
