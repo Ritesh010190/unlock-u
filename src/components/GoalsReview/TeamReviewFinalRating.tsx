@@ -548,7 +548,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 							<OKRButton
 								className={'btn-link'}
 								id='final_rating_saveAsDraft_form'
-								text={t('saveDraft')}
+								text={t('saveAsDraft')}
 								handleClick={() => {
 									handleSave(true);
 								}}

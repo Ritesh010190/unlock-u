@@ -1601,6 +1601,20 @@
 	}
 }
 .add-new-program-area {
+	position: relative;
+	.program-cancel-btn {
+		position: absolute;
+		right: 5px;
+		top: 5px;
+		.btn-cross {
+			width: 24px;
+			height: 24px;
+			svg {
+				width: 14px;
+				height: 14px;
+			}
+		}
+	}
 	.add-new-program-row {
 		display: -ms-grid;
 		display: grid;
