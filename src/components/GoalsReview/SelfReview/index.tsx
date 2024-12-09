@@ -40,6 +40,7 @@ import { useSnackbar } from 'notistack';
 import { ChangeStatusIcon, ManagerAssessmentIcon, SelfAssessmentIcon } from '../../../config/svg/AssessmentSvg';
 import { ReviewGoalListing } from '../ReviewGoalListing';
 import { TeamFinalRatingTabs } from '../TeamFinalRatingTabs';
+import { getOkrMasterData } from '../../../action/myGoal';
 
 export const SelfReview: React.FC<any> = (props) => {
 	const { drUserData, fromTeamDetails, isDrSelfReviewData, reviewWorkFlowApprovalList } = props;
@@ -59,6 +60,7 @@ export const SelfReview: React.FC<any> = (props) => {
 	const ref = useRef<any>(null);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const userDetails = getUserDetails();
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 	const [openReviewApproval, setOpenReviewApproval] = useState<boolean>(false);
 	const [anchorElReviewApproval, setAnchorElReviewApproval] = useState<HTMLElement | null>(null);
@@ -75,7 +77,9 @@ export const SelfReview: React.FC<any> = (props) => {
 		}
 		setPerformanceGoalsList({});
 		setIsDataChanged(false);
-		//console.log(reviewWorkFlowApprovalList, props.reviewWorkFlowApprovalList);
+		if (!okrMasterData) {
+			dispatch(getOkrMasterData());
+		}
 	}, []);
 	useEffect(() => {
 		document.addEventListener('click', handleCheckUnSaveData, true);
