@@ -39,7 +39,6 @@ export const GoalReviewTabs: React.FC<any> = (props) => {
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
-
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
 			<Tab
