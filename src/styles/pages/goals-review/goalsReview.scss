@@ -1627,6 +1627,11 @@
 				}
 				&:last-child {
 					padding: 0;
+					p {
+						font-size: $font-size-h6;
+						color: $color-secondary1;
+						line-height: $line-height5;
+					}
 				}
 			}
 		}

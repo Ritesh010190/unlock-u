@@ -224,7 +224,8 @@ export const TeamReviewData = (props: any) => {
 															<ListItem>
 																<span>{t('recommendedTrainings')}:</span>
 																{users?.recommendedTrainingCount ? users?.recommendedTrainingCount : ''}{' '}
-																{users?.otherTrainings ? 'and' + ' ' + t('otherTrainings') : ''}
+																{users?.recommendedTrainingCount && users?.otherTrainings ? 'and' : ''}{' '}
+																{users?.otherTrainings ? t('otherTrainings') : ''}
 															</ListItem>
 
 															<ListItem>
