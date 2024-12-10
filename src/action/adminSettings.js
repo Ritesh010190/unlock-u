@@ -85,6 +85,7 @@ import {
 	saveFinalRatingReview,
 	getFinalRatingReviewAPI,
 	getFinalRatingLogAPI,
+	saveFinalReconsider,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -654,7 +655,11 @@ export const deleteGoalForm = (payload) => {
 		return deleteGoalFormAPI(payload);
 	};
 };
-
+export const saveFinalReconsiderApi = (payload) => {
+	return () => {
+		return saveFinalReconsider(payload);
+	};
+};
 export const putPerformanceGoalForm = (payload) => {
 	return () => {
 		return updatePerformanceGoalFormAPI(payload);

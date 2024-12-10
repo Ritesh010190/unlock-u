@@ -31,12 +31,14 @@ import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { ReviewConversationsSettings } from './ReviewConversationsSettings';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
+import AlertDialog from '../Common/Dialog';
 
 export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const {
 		drUserData,
 		users,
 		handleSave,
+		handleReconsider,
 		finalRatingData,
 		setFinalRatingData,
 		finalRatingDataError,
@@ -50,6 +52,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const moment = extendMoment(Moment);
 	const [openFinalRating, setOpenFinalRating] = useState<Boolean>(false);
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 	const [currentTab, setCurrentTab] = useState<string>('');
 	const minDateValue = new Date();
 	minDateValue.setMonth(minDateValue.getMonth() - 18);
@@ -157,6 +160,18 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 	const formDisabled = false;
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
 	const dispatch = useDispatch();
+
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'reconsider') {
+				handleReconsider(false, 3);
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
 	return (
 		<>
 			<Box className='final-ratings-card full-rectangular-card'>
@@ -540,7 +555,12 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 								id='pip_create_submit_form'
 								text={t('reconsiderLabel')}
 								handleClick={() => {
-									handleSave(false, 3);
+									setModalProps({
+										open: true,
+										type: 'reconsider',
+										message: t('skipReconsider'),
+										details: null,
+									});
 								}}
 							/>
 						)}
@@ -577,6 +597,16 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 					teamReviewUserListResponse={
 						drUserData?.teamReviewUserListResponse ? drUserData.teamReviewUserListResponse : drUserData
 					}
+				/>
+			)}
+
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</>
