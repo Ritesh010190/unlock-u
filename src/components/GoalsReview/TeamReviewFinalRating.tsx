@@ -88,72 +88,77 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			enabled: false,
 		},
 		chart: {
-			plotBackgroundColor: null,
+			type: 'gauge',
+			plotBackgroundColor: '#416390',
+			plotBackgroundImage: null,
 			plotBorderWidth: 0,
 			plotShadow: false,
-			margin: [0, 0, 0, 0], // top, right, bottom, left
-			height: '90',
+			height: '80%',
 		},
 		title: {
-			text: finalRatingData.finalScore,
-			align: 'center',
-			verticalAlign: 'middle',
-			y: 35,
-			style: {
-				fontWeight: 'bold',
-				fontSize: '28px',
-				fontFamily: 'Lato',
-				color: '#292929',
+			text: 'Score',
+		},
+
+		pane: {
+			startAngle: -90,
+			endAngle: 89.9,
+			background: null,
+			center: ['50%', '80%'],
+			size: '150%',
+		},
+		yAxis: {
+			min: 0,
+			max: 5,
+			tickPixelInterval: 72,
+			tickPosition: 'inside',
+			tickColor: '#FFFFFF',
+			tickLength: 20,
+			tickWidth: 0,
+			minorTickInterval: null,
+			labels: {
+				distance: 20,
+				style: {
+					fontSize: '0px',
+				},
 			},
+			lineWidth: 0,
+			plotBands: [
+				{
+					from: 0,
+					to: 5,
+					color: '#debdff',
+					thickness: 25,
+					borderRadius: '50%',
+				},
+			],
 		},
-		tooltip: {
-			pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>',
-		},
-		accessibility: {
-			point: {
-				valueSuffix: '%',
-			},
-		},
-		plotOptions: {
-			pie: {
-				// dataLabels: {
-				// 	enabled: true,
-				// 	distance: -50,
-				// 	style: {
-				// 		fontWeight: 'bold',
-				// 		color: 'white',
-				// 	},
-				// },
-				startAngle: -102,
-				endAngle: 102,
-				center: ['50%', '100%'],
-				size: '230%',
-			},
-		},
+
 		series: [
 			{
-				type: 'pie',
-				name: 'Check-in Coverage',
-				innerSize: '80%',
-				enableMouseTracking: false,
-				data: [
-					{
-						name: '',
-						y: chartData?.checkInCompletionCount,
-						color: '#0CBC74',
-						dataLabels: {
-							enabled: false,
-						},
+				name: 'Score',
+				data: [finalRatingData.finalScore],
+				tooltip: {
+					valueSuffix: '',
+				},
+				dataLabels: {
+					format: '{y}',
+					borderWidth: 0,
+					color: '#333333',
+					style: {
+						fontSize: '16px',
 					},
-					{
-						name: 'Other',
-						y: chartData?.totalWeekCount - chartData?.checkInCompletionCount,
-						color: '#D5DAE1',
-						dataLabels: {
-							enabled: false,
-						},
-					},
-				],
+				},
+				dial: {
+					radius: '110%',
+					backgroundColor: '#CEE3FF',
+					baseWidth: 12,
+					baseLength: '0%',
+					rearLength: '0%',
+				},
+				pivot: {
+					backgroundColor: '#CEE3FF',
+					radius: 6,
+				},
 			},
 		],
 	};
