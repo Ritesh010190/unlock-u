@@ -39,7 +39,8 @@ import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIco
 import { DirectReportReviewIcon, FinalAssessmentIcon } from '../../config/svg/CommonSvg';
 
 export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
-	const { handleAddMoreTrainingCancel, drUserData, users, index, selectCourses, trainingDataFinal } = props;
+	const { handleAddMoreTrainingCancel, drUserData, users, index, selectCourses, trainingDataFinal, setAddMoreClicked } =
+		props;
 	const [searchBoxValue, setSearchBoxValue] = useState<string>('');
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [coursesDataFinal, setCoursesDataFinal] = useState<any>([]);
@@ -47,7 +48,15 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const [showBulkOption, setShowBulkOption] = useState(false);
 	const [checkedUser, setCheckedUser] = useState(0);
 	const [selectedUser, setSelectedUser] = useState<any>([]);
-
+	const [showLoadMore, setShowLoadMore] = useState(false);
+	const pageSize = 16;
+	const defaultPagingInfo: any = {
+		pageIndex: 0,
+		pageSize: pageSize,
+		totalPages: 1,
+		totalRecords: 0,
+	};
+	const [pagingInfo, setPagingInfo] = useState<any>({ ...defaultPagingInfo });
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		categoryDropdown: false,
 	});
@@ -60,6 +69,12 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		console.log(selectedUser);
 		//getAllList();
 	}, []);
+	useEffect(() => {
+		console.log(pagingInfo, 'pagingInfo');
+		if (pagingInfo && pagingInfo.pageIndex !== 0) {
+			getAllList();
+		}
+	}, [pagingInfo]);
 	const handleGoalCycleValueChange = (e: any) => {
 		setSearchBoxValue(e.target.value);
 	};
@@ -99,14 +114,13 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		return { data: courseListing };
 	};
 	const getAllList = async () => {
-		console.log(selectedUser);
 		const payload: any = {
 			performanceGoalRatingAssessmentId: drUserData.performanceGoalRatingAssessmentId,
-			pageIndex: 1,
-			pageSize: 10,
-			sortingText: searchBoxValue,
+			pageIndex: pagingInfo.pageIndex ? pagingInfo.pageIndex : 1,
+			pageSize: pagingInfo.pageSize ? pagingInfo.pageSize : pageSize,
+			sortingText: '',
 			order: '',
-			finder: '',
+			finder: searchBoxValue,
 			category_Ids: selectedUser.length > 0 ? [selectedUser[0].id] : [],
 			course_Ids: [],
 			competency: '',
@@ -252,7 +266,16 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 		const courseListings: any = await dispatch(getAllCourseList(payload));
 		let selectedData: any[] = trainingDataFinal.map((item: any) => item.id);
 		let trainingCourses = courseListings.data.entity.records.filter((item: any) => !selectedData.includes(item.id));
-		setCoursesDataFinal(trainingCourses);
+		if (courseListings.data.entity.totalPages > 1 && courseListings.data.entity.totalPages > pagingInfo.pageIndex) {
+			setShowLoadMore(true);
+		} else {
+			setShowLoadMore(false);
+		}
+		if (pagingInfo.pageIndex === 1) {
+			setCoursesDataFinal(trainingCourses);
+		} else {
+			setCoursesDataFinal([...coursesDataFinal, ...trainingCourses]);
+		}
 	};
 	return (
 		<>
@@ -263,6 +286,9 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						title={t('backToFinalRatingRecommendations')}
 						className={'btn-cross'}
 						id={'btn-close'}
+						handleClick={(e) => {
+							setAddMoreClicked(false);
+						}}
 					/>
 				</Box>
 				<Box className='add-new-program-row'>
@@ -341,12 +367,20 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 				<Box className='performance-goals-action'>
 					<Box></Box>
 					<Box>
-						<OKRButton className={'btn-link'} id='program_clear_form' text={t('clear')} handleClick={clearTraining} />
+						<OKRButton
+							className={'btn-link'}
+							id='program_clear_form'
+							text={t('clear')}
+							disabled={searchBoxValue == '' && selectedUser && selectedUser.length === 0}
+							handleClick={clearTraining}
+						/>
 						<OKRButton
 							className={'btn-primary'}
 							id='program_search_form'
 							text={t('searchText')}
-							handleClick={getAllList}
+							handleClick={() => {
+								setPagingInfo({ ...defaultPagingInfo, pageIndex: 1 });
+							}}
 						/>
 					</Box>
 				</Box>
@@ -371,7 +405,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 				<Box className='course-card-panel-list'>
-					{coursesDataFinal &&
+					{coursesDataFinal && coursesDataFinal.length > 0 ? (
 						coursesDataFinal.map((item: any, index: number) => (
 							<Box className='course-card-panel'>
 								<Box className='courses-img'>
@@ -429,196 +463,213 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							</Box>
-						))}
-					{/* No Course section */}
-					<Box className='course-card-panel'>
-						<Box className='courses-img no-course-img'>
-							<Box className='no-img-content'>
-								{/* <GreyLogo />
+						))
+					) : (
+						<>
+							{/* No Course section */}
+							<Box className='course-card-panel'>
+								<Box className='courses-img no-course-img'>
+									<Box className='no-img-content'>
+										{/* <GreyLogo />
 								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
-							</Box>
-						</Box>
-						<Box className='courses-content-section'>
-							<Box className='course-content-header'>
-								<Skeleton animation={false} width='70px'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-							</Box>
-							<Box className='course-session'>
-								<Box className='course-published'>
-									<Skeleton animation={false} width='70px'>
-										<Typography>.</Typography>
-									</Skeleton>
+									</Box>
 								</Box>
-								<Box className='courses-duration'>
-									<Skeleton animation={false} width='70px'>
-										<Typography>.</Typography>
-									</Skeleton>
+								<Box className='courses-content-section'>
+									<Box className='course-content-header'>
+										<Skeleton animation={false} width='70px'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
+									<Box className='course-session'>
+										<Box className='course-published'>
+											<Skeleton animation={false} width='70px'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
+										<Box className='courses-duration'>
+											<Skeleton animation={false} width='70px'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
+									</Box>
+									<Box className='course-description'>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
 								</Box>
 							</Box>
-							<Box className='course-description'>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-							</Box>
-						</Box>
-					</Box>
-					<Box className='course-card-panel'>
-						<Box className='courses-img no-course-img'>
-							<Box className='no-img-content'>
-								{/* <GreyLogo />
+							<Box className='course-card-panel'>
+								<Box className='courses-img no-course-img'>
+									<Box className='no-img-content'>
+										{/* <GreyLogo />
 								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
-							</Box>
-						</Box>
-						<Box className='courses-content-section'>
-							<Box className='course-content-header'>
-								<Skeleton animation={false} width='70px'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-							</Box>
-							<Box className='course-session'>
-								<Box className='course-published'>
-									<Skeleton animation={false} width='70px'>
-										<Typography>.</Typography>
-									</Skeleton>
+									</Box>
 								</Box>
-								<Box className='courses-duration'>
-									<Skeleton animation={false} width='70px'>
-										<Typography>.</Typography>
-									</Skeleton>
+								<Box className='courses-content-section'>
+									<Box className='course-content-header'>
+										<Skeleton animation={false} width='70px'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
+									<Box className='course-session'>
+										<Box className='course-published'>
+											<Skeleton animation={false} width='70px'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
+										<Box className='courses-duration'>
+											<Skeleton animation={false} width='70px'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
+									</Box>
+									<Box className='course-description'>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
 								</Box>
 							</Box>
-							<Box className='course-description'>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-							</Box>
-						</Box>
-					</Box>
-					<Box className='course-card-panel'>
-						<Box className='courses-img no-course-img'>
-							<Box className='no-img-content'>
-								{/* <GreyLogo />
+							<Box className='course-card-panel'>
+								<Box className='courses-img no-course-img'>
+									<Box className='no-img-content'>
+										{/* <GreyLogo />
 								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
-							</Box>
-						</Box>
-						<Box className='courses-content-section'>
-							<Box className='course-content-header'>
-								<Skeleton animation={false} width='70px'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-							</Box>
-							<Box className='course-session'>
-								<Box className='course-published'>
-									<Skeleton animation={false} width='70px'>
-										<Typography>.</Typography>
-									</Skeleton>
+									</Box>
 								</Box>
-								<Box className='courses-duration'>
-									<Skeleton animation={false} width='70px'>
-										<Typography>.</Typography>
-									</Skeleton>
+								<Box className='courses-content-section'>
+									<Box className='course-content-header'>
+										<Skeleton animation={false} width='70px'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
+									<Box className='course-session'>
+										<Box className='course-published'>
+											<Skeleton animation={false} width='70px'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
+										<Box className='courses-duration'>
+											<Skeleton animation={false} width='70px'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
+									</Box>
+									<Box className='course-description'>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
 								</Box>
 							</Box>
-							<Box className='course-description'>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-							</Box>
-						</Box>
-					</Box>
-					<Box className='course-card-panel'>
-						<Box className='courses-img no-course-img'>
-							<Box className='no-img-content'>
-								{/* <GreyLogo />
+							<Box className='course-card-panel'>
+								<Box className='courses-img no-course-img'>
+									<Box className='no-img-content'>
+										{/* <GreyLogo />
 								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
-							</Box>
-						</Box>
-						<Box className='courses-content-section'>
-							<Box className='course-content-header'>
-								<Skeleton animation={false} width='70px'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-							</Box>
-							<Box className='course-session'>
-								<Box className='course-published'>
-									<Skeleton animation={false} width='70px'>
-										<Typography>.</Typography>
-									</Skeleton>
+									</Box>
 								</Box>
-								<Box className='courses-duration'>
-									<Skeleton animation={false} width='70px'>
-										<Typography>.</Typography>
-									</Skeleton>
+								<Box className='courses-content-section'>
+									<Box className='course-content-header'>
+										<Skeleton animation={false} width='70px'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
+									<Box className='course-session'>
+										<Box className='course-published'>
+											<Skeleton animation={false} width='70px'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
+										<Box className='courses-duration'>
+											<Skeleton animation={false} width='70px'>
+												<Typography>.</Typography>
+											</Skeleton>
+										</Box>
+									</Box>
+									<Box className='course-description'>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+										<Skeleton animation={false} width='100%'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
 								</Box>
-							</Box>
-							<Box className='course-description'>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-								<Skeleton animation={false} width='100%'>
-									<Typography>.</Typography>
-								</Skeleton>
-							</Box>
-						</Box>
-					</Box>
+							</Box>{' '}
+						</>
+					)}
+					{showLoadMore && (
+						<List className='load-more-ul' disablePadding>
+							<ListItem className='load-more'>
+								<OKRButton
+									handleClick={(e) => {
+										setPagingInfo({ ...pagingInfo, pageIndex: pagingInfo.pageIndex + 1 });
+									}}
+									className={`load-more-btn`}
+									text={t('loadMore')}
+								/>
+							</ListItem>
+						</List>
+					)}
 				</Box>
 			</Box>
 			{showBulkOption && (
