@@ -659,7 +659,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 							</Box>{' '}
 						</>
 					)}
-					<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
+					{/* <NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} /> */}
 				</Box>
 				{showLoadMore && (
 					<Box className='load-more-box'>
