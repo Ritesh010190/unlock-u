@@ -295,7 +295,7 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						</Typography>
 					</Box>
 					<Box className={`other-trainings-comment-field helperText-bottom editior-pane long-text preview-overlay`}>
-						{finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 && finalRatingData.status === 2 ? (
+						{finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 || !finalRatingData.isSubmitBtnVissible ? (
 							<Box className='view-only-comment long-text'>
 								<span dangerouslySetInnerHTML={{ __html: htmlContent || 'No comment' }}></span>
 							</Box>
