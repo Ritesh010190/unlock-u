@@ -23,6 +23,8 @@ import {
 	getGoalAlertConversation,
 	getRatingDropdownData,
 	saveFinalRatingReviews,
+	saveFinalReconsiderApi,
+	setPerformanceReviewDrUserData,
 } from '../../action/adminSettings';
 import { formatFeedbackDate, getFullName, getUserName } from '../../config/utils';
 import { saveFinalRatingReview } from '../../services/adminSettingsService';
@@ -84,6 +86,11 @@ export const TrainingData: React.FC<any> = (props) => {
 	const [ratingDropdownData, setRatingDropdownData] = useState<any[]>([]);
 	const dispatch = useDispatch();
 	const [trainingEmployeeData, setTrainingEmployeeData] = useState<any>([]);
+	const defaultPagingInfo: any = {
+		pageIndex: 0,
+		pageSize: 16,
+	};
+	const [pagingInfo, setPagingInfo] = useState<any>({ ...defaultPagingInfo });
 
 	useEffect(() => {
 		loadRatingDropdownData('');
@@ -233,6 +240,24 @@ export const TrainingData: React.FC<any> = (props) => {
 			window.scroll({ top: 0, behavior: 'smooth' });
 		}
 	};
+
+	const handleReconsider = async (isDraft = false, status = 0) => {
+		let postData: any = {
+			performanceGoalRatingAssessmentId: finalRatingData.performanceGoalRatingAssessmentId,
+			performanceGoalReviewWorkFlowTypeId: finalRatingData.performanceGoalReviewWorkFlowTypeId,
+		};
+		const response: any = await dispatch(saveFinalReconsiderApi(postData));
+		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+			enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+			dispatch(setPerformanceReviewDrUserData({}));
+			window.scroll({ top: 0, behavior: 'smooth' });
+		} else {
+			window.scroll({ top: 0, behavior: 'smooth' });
+		}
+	};
 	return (
 		<>
 			{addMoreClicked ? (
@@ -261,6 +286,7 @@ export const TrainingData: React.FC<any> = (props) => {
 						finalRatingData={finalRatingData}
 						setFinalRatingData={setFinalRatingData}
 						handleSave={handleSave}
+						handleReconsider={handleReconsider}
 						finalRatingDataError={finalRatingDataError}
 						setFinalRatingDataError={setFinalRatingDataError}
 						ratingDropdownData={ratingDropdownData}

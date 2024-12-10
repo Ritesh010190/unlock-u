@@ -1263,6 +1263,38 @@
 			}
 		}
 	}
+	.load-more-box {
+		margin-top: 5px;
+		.load-more-btn {
+			padding: 0 20px;
+			height: 32px;
+			font-size: $font-size-h6;
+			font-weight: $font-weight-bold;
+			border: 1.4px solid $color-border-tile;
+			background: $color-expanded-tiles;
+			@include border-radius(20px);
+			@include transition(0.25s);
+			.MuiButton-label {
+				.icon {
+					margin-left: 5px;
+					display: none;
+					order: 1;
+					svg {
+						width: 14px;
+						height: 14px;
+					}
+				}
+			}
+			&:hover {
+				padding-right: 15px;
+				.MuiButton-label {
+					.icon {
+						display: flex;
+					}
+				}
+			}
+		}
+	}
 	.other-trainings-comment-box {
 		margin-top: 25px;
 		.other-trainings-label {
@@ -1601,6 +1633,20 @@
 	}
 }
 .add-new-program-area {
+	position: relative;
+	.program-cancel-btn {
+		position: absolute;
+		right: 5px;
+		top: 5px;
+		.btn-cross {
+			width: 24px;
+			height: 24px;
+			svg {
+				width: 14px;
+				height: 14px;
+			}
+		}
+	}
 	.add-new-program-row {
 		display: -ms-grid;
 		display: grid;
