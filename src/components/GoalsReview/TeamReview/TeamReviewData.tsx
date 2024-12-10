@@ -240,7 +240,11 @@ export const TeamReviewData = (props: any) => {
 															</ListItem>
 															<ListItem>
 																<span>{t('commentsText')}:</span>
-																{users?.finalComment ? users?.finalComment : ''}
+																<span
+																	dangerouslySetInnerHTML={{
+																		__html: users?.finalComment ? users?.finalComment : '',
+																	}}
+																></span>
 															</ListItem>
 														</List>
 													</Box>
