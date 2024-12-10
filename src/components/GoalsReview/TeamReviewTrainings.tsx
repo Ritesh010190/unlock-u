@@ -85,9 +85,11 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 									</Box>
 									<Box className='course-description'>
 										<Tooltip title='Tooltip Text' arrow>
-											<Typography variant='body2' className='font-weight-normal'>
-												{item.description}
-											</Typography>
+											<Typography
+												variant='body2'
+												className='font-weight-normal'
+												dangerouslySetInnerHTML={{ __html: item.description }}
+											></Typography>
 										</Tooltip>
 									</Box>
 								</Box>
@@ -302,7 +304,7 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						) : (
 							<>
 								<CkEditor
-									placeholder={t('Recommend some other trainings')}
+									placeholder={t('recommendSomeOtherTrainings')}
 									showEmoticons={true}
 									value={finalRatingData.otherTrainings}
 									handleEditorChange={(value: string) => {
