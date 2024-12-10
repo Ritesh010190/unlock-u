@@ -19,6 +19,7 @@ import {
 	AddTrainingsIcon,
 	CalendarIcon,
 	CrossIcon,
+	LoadMoreIcon,
 	NameRenameIcon,
 	SearchIcon,
 	TickIcon,
@@ -37,6 +38,7 @@ import { useDispatch } from 'react-redux';
 import { CoursesToken } from '../../config/url';
 import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIcons';
 import { DirectReportReviewIcon, FinalAssessmentIcon } from '../../config/svg/CommonSvg';
+import { NoRecord } from '../Admin/CommonComponent/NoRecord';
 
 export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const { handleAddMoreTrainingCancel, drUserData, users, index, selectCourses, trainingDataFinal, setAddMoreClicked } =
@@ -657,20 +659,20 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 							</Box>{' '}
 						</>
 					)}
-					{showLoadMore && (
-						<List className='load-more-ul' disablePadding>
-							<ListItem className='load-more'>
-								<OKRButton
-									handleClick={(e) => {
-										setPagingInfo({ ...pagingInfo, pageIndex: pagingInfo.pageIndex + 1 });
-									}}
-									className={`load-more-btn`}
-									text={t('loadMore')}
-								/>
-							</ListItem>
-						</List>
-					)}
+					<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
 				</Box>
+				{showLoadMore && (
+					<Box className='load-more-box'>
+						<OKRButton
+							className='load-more-btn'
+							icon={<LoadMoreIcon />}
+							text={t('loadMore')}
+							handleClick={(e) => {
+								setPagingInfo({ ...pagingInfo, pageIndex: pagingInfo.pageIndex + 1 });
+							}}
+						/>
+					</Box>
+				)}
 			</Box>
 			{showBulkOption && (
 				<Box className='bulk-user-edit-bar bulk-user-edit-bar-type2'>
