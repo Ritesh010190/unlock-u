@@ -190,9 +190,6 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 								<OKRButton
 									icon={<ConversationIcon />}
 									text={t('reviewConversation')}
-									disabled={
-										finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 || !finalRatingData.isSubmitBtnVissible
-									}
 									handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'conversation')}
 								/>
 							</ListItem>
@@ -201,9 +198,6 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									icon={<ResponseLogIcon />}
 									text={t('finalRatingLogLabel')}
 									handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'responseLog')}
-									disabled={
-										finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 || !finalRatingData.isSubmitBtnVissible
-									}
 								/>
 							</ListItem>
 						</List>
