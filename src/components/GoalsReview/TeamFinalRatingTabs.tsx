@@ -42,6 +42,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 	const {
 		drUserData,
 		fromTeamDetails,
+		isEditable = true,
 		isDrSelfReviewData,
 		users,
 		performanceGoalsList,
@@ -95,6 +96,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 					handleNext={handleNext}
 					performanceGoalsList={performanceGoalsList}
 					setPerformanceGoalsList={setPerformanceGoalsList}
+					getUserPerformanceGoalsList={getUserPerformanceGoalsList}
 				/>
 			</TeamFinalRatingTabPanel>
 
@@ -104,6 +106,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 					fromTeamDetails={fromTeamDetails}
 					isDrSelfReviewData={isDrSelfReviewData}
 					users={users}
+					isEditable={isEditable}
 					getUserPerformanceGoalsList={getUserPerformanceGoalsList}
 				/>
 			</TeamFinalRatingTabPanel>

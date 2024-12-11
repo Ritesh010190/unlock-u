@@ -34,6 +34,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		fromReviewTab = false,
 		performanceGoalsList,
 		setPerformanceGoalsList,
+		getUserPerformanceGoalsList,
 	} = props;
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
 	const { t } = useTranslation();
@@ -64,7 +65,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 				dispatch(setPerformanceGoalForRedirection(null));
 			}, 10000);
 		}
-		setPerformanceGoalsList({});
 		setIsDataChanged(false);
 	}, []);
 	useEffect(() => {
@@ -76,7 +76,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 	}, [isDataChanged]);
 	useEffect(() => {
 		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
-			getUserPerformanceGoalsList();
+			//getUserPerformanceGoalsList();
 		}
 	}, [currentGoalReviewCycle]);
 	const handleCheckUnSaveData = (event: any) => {
@@ -192,7 +192,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		setGoalSettingsOpen({ open: false, data: '' });
 		//getUserPerformanceGoalsList();
 	};
-	const getUserPerformanceGoalsList = async () => {
+	/*const getUserPerformanceGoalsList = async () => {
 		try {
 			setLoader(true);
 			let performanceGoalCycleId =
@@ -205,13 +205,14 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			}&isManagerView=${drUserData?.fromManager === true ? true : false}&managerId=${drUserData.reportingTo}`;
 			const response: any = await dispatch(getSelfReviewList(fromTeamDetails ? requestParamManager : requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				setPerformanceGoalsList(response?.data.entity);
+				console.log('KKR');
+				setPerformanceGoalsList({ ...response?.data.entity, isFinalRatingDone: true });
 				setLoader(false);
 			} else {
 				setLoader(false);
 			}
 		} catch (error) {}
-	};
+	};*/
 
 	const handleGoalDetailsChange = (key: string, catIndex: number, goalIndex: number, value: any) => {
 		let goalCopy = { ...performanceGoalsList };

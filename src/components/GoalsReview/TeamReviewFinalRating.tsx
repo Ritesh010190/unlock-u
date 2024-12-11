@@ -47,6 +47,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		setRatingDropdownData,
 		selectedKrDateRange,
 		setSelectedKrDateRange,
+		isEditable,
 	} = props;
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
@@ -173,6 +174,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				handleReconsider(false, 3);
 				setModalProps({ open: false, type: '', message: '', details: '' });
 			}
+			if (modalProps?.type === 'submit') {
+				handleSave();
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
 		} else {
 			setModalProps({ open: false, type: '', message: '', details: '' });
 		}
@@ -192,18 +197,22 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 					<Box className='final-ratings-head-right'>
 						<List disablePadding>
 							<ListItem>
-								<OKRButton
-									icon={<ConversationIcon />}
-									text={t('reviewConversation')}
-									handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'conversation')}
-								/>
+								{isEditable && (
+									<OKRButton
+										icon={<ConversationIcon />}
+										text={t('reviewConversation')}
+										handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'conversation')}
+									/>
+								)}
 							</ListItem>
 							<ListItem>
-								<OKRButton
-									icon={<ResponseLogIcon />}
-									text={t('finalRatingLogLabel')}
-									handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'responseLog')}
-								/>
+								{isEditable && (
+									<OKRButton
+										icon={<ResponseLogIcon />}
+										text={t('finalRatingLogLabel')}
+										handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'responseLog')}
+									/>
+								)}
 							</ListItem>
 						</List>
 					</Box>
@@ -569,7 +578,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										open: true,
 										type: 'reconsider',
 										message: t('skipReconsider'),
-										details: null,
+										details: 3,
 									});
 								}}
 							/>
@@ -590,7 +599,13 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 								id='final_rating_submit_form'
 								text={t('submit')}
 								handleClick={() => {
-									handleSave();
+									setModalProps({
+										open: true,
+										type: 'submit',
+										message:
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 ? t('handle save') : t('handle save 2'),
+										details: null,
+									});
 								}}
 							/>
 						)}
