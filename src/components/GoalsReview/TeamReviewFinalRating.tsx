@@ -173,6 +173,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				handleReconsider(false, 3);
 				setModalProps({ open: false, type: '', message: '', details: '' });
 			}
+			if (modalProps?.type === 'submit') {
+				handleSave();
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
 		} else {
 			setModalProps({ open: false, type: '', message: '', details: '' });
 		}
@@ -569,7 +573,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										open: true,
 										type: 'reconsider',
 										message: t('skipReconsider'),
-										details: null,
+										details: 3,
 									});
 								}}
 							/>
@@ -588,9 +592,24 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 							<OKRButton
 								className={'btn-primary'}
 								id='final_rating_submit_form'
-								text={t('submit')}
+								text={
+									finalRatingData.performanceGoalReviewWorkFlowTypeId === 4
+										? t('Approve')
+										: finalRatingData.performanceGoalReviewWorkFlowTypeId === 5
+										? t('Publish')
+										: t('submit')
+								}
 								handleClick={() => {
-									handleSave();
+									setModalProps({
+										open: true,
+										type: 'submit',
+										message:
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 3 ||
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 4
+												? t('Are you sure you want to submit to next stage of approval?')
+												: t('Are you sure you want to send your rating for skip review?'),
+										details: null,
+									});
 								}}
 							/>
 						)}

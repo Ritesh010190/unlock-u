@@ -40,14 +40,18 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							<Typography>Please select either of 2 options</Typography>
 						)}
 					</Box>
-					<Box className='personalized-growth-head-right'>
-						<OKRButton
-							className='add-btn'
-							icon={<AddIconSvg />}
-							title={t('Add Trainings')}
-							handleClick={handleAddMoreTraining}
-						/>
-					</Box>
+					{finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 ||
+						!finalRatingData.isSubmitBtnVissible ||
+						(!props.performanceGoalsList.isManagerRatingDone && (
+							<Box className='personalized-growth-head-right'>
+								<OKRButton
+									className='add-btn'
+									icon={<AddIconSvg />}
+									title={t('Add Trainings')}
+									handleClick={handleAddMoreTraining}
+								/>
+							</Box>
+						))}
 				</Box>
 				<Box className='course-card-panel-list'>
 					{trainingDataFinal && trainingDataFinal.length > 0 ? (
