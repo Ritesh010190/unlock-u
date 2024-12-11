@@ -198,7 +198,7 @@ export const TeamReviewData = (props: any) => {
 							{users.finalRatingId > 0 && (
 								<Box className='manager-review-status'>
 									<Typography variant='body2' className='font-weight-normal'>
-										{users.selfFinalRatingId > 0 && users.selfFinalRating}
+										{users.selfFinalRatingId > 0 && users.managerFinalRating}
 									</Typography>
 									<Box
 										className=''
