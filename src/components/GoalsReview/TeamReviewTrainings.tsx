@@ -45,7 +45,6 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							<Typography className='error-field'>Please select either of 2 options</Typography>
 						)}
 					</Box>
-					{console.log(finalRatingData.performanceGoalReviewWorkFlowTypeId !== 5)}
 
 					{finalRatingData.isSubmitBtnVissible && (
 						<Box className='personalized-growth-head-right'>
@@ -64,14 +63,16 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							<Box className='course-card-panel'>
 								<Box className='courses-img'>
 									<img src={item.thumbnail} alt='course-img' />
-									<OKRButton
-										icon={<CrossIcon />}
-										className={'btn-cross'}
-										id={'btn-close'}
-										handleClick={() => {
-											removeCourse(item, index);
-										}}
-									/>
+									{finalRatingData.isSubmitBtnVissible && (
+										<OKRButton
+											icon={<CrossIcon />}
+											className={'btn-cross'}
+											id={'btn-close'}
+											handleClick={() => {
+												removeCourse(item, index);
+											}}
+										/>
+									)}
 								</Box>
 								<Box className='courses-content-section'>
 									<Box className='course-content-header'>
@@ -86,10 +87,6 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 										<Box className='course-published'>
 											<CalendarIcon />
 											<Typography variant='h6'>{item.startDate}</Typography>
-										</Box>
-										<Box className='courses-duration'>
-											<TimeIcon />
-											<Typography variant='h6'>{item.endDate}</Typography>
 										</Box>
 									</Box>
 									<Box className='course-description'>
