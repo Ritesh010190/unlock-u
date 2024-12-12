@@ -572,7 +572,12 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									setModalProps({
 										open: true,
 										type: 'reconsider',
-										message: t('skipReconsider'),
+										message:
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 3
+												? t('skipReconsider')
+												: finalRatingData.performanceGoalReviewWorkFlowTypeId === 5
+												? t('buReconsider')
+												: t('skipReconsider'),
 										details: 3,
 									});
 								}}

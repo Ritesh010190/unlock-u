@@ -16,6 +16,7 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 		finalRatingData,
 		setFinalRatingData,
 		finalRatingDataError,
+		performanceGoalsList,
 	} = props;
 	const { t } = useTranslation();
 	const formDisabled = false;
