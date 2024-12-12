@@ -821,24 +821,28 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 											control={<Radio />}
 											label='4'
 											checked={goalCycleData.scoreCalculatedUponRadio === 4}
+											disabled={goalCycleData.status === 3}
 										/>
 										<FormControlLabel
 											value={5}
 											control={<Radio />}
 											label='5'
 											checked={goalCycleData.scoreCalculatedUponRadio === 5}
+											disabled={goalCycleData.status === 3}
 										/>
 										<FormControlLabel
 											value={10}
 											control={<Radio />}
 											label='10'
 											checked={goalCycleData.scoreCalculatedUponRadio === 10}
+											disabled={goalCycleData.status === 3}
 										/>
 										<FormControlLabel
 											value={100}
 											control={<Radio />}
 											label='100'
 											checked={goalCycleData.scoreCalculatedUponRadio === 100}
+											disabled={goalCycleData.status === 3}
 										/>
 									</RadioGroup>
 									<Box className='other-score'>
@@ -867,6 +871,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 												disableUnderline: true,
 												inputComponent: NumberFormatComponent,
 											}}
+											disabled={goalCycleData.status === 3}
 										/>
 									</Box>
 									<HeaderTooltip

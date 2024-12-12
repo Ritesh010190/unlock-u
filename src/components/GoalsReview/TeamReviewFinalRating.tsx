@@ -94,18 +94,21 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			plotBackgroundImage: null,
 			plotBorderWidth: 0,
 			plotShadow: false,
-			height: '80%',
+			height: '90%',
 		},
 		title: {
 			text: 'Score',
+			style: {
+				color: '#FFFFFF',
+			},
 		},
 
 		pane: {
 			startAngle: -90,
 			endAngle: 89.9,
 			background: null,
-			center: ['50%', '80%'],
-			size: '150%',
+			center: ['50%', '65%'],
+			size: '125%',
 		},
 		yAxis: {
 			min: 0,
@@ -144,9 +147,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				dataLabels: {
 					format: '{y}',
 					borderWidth: 0,
-					color: '#333333',
+					color: '#ffffff',
+
 					style: {
-						fontSize: '16px',
+						fontSize: '32px',
 					},
 				},
 				dial: {
@@ -577,7 +581,12 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									setModalProps({
 										open: true,
 										type: 'reconsider',
-										message: t('skipReconsider'),
+										message:
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 3
+												? t('skipReconsider')
+												: finalRatingData.performanceGoalReviewWorkFlowTypeId === 5
+												? t('buReconsider')
+												: t('skipReconsider'),
 										details: 3,
 									});
 								}}
@@ -597,13 +606,22 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 							<OKRButton
 								className={'btn-primary'}
 								id='final_rating_submit_form'
-								text={t('submit')}
+								text={
+									finalRatingData.performanceGoalReviewWorkFlowTypeId === 4
+										? t('Approve')
+										: finalRatingData.performanceGoalReviewWorkFlowTypeId === 5
+										? t('Publish')
+										: t('submit')
+								}
 								handleClick={() => {
 									setModalProps({
 										open: true,
 										type: 'submit',
 										message:
-											finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 ? t('handle save') : t('handle save 2'),
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 3 ||
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 4
+												? t('Are you sure you want to submit to next stage of approval?')
+												: t('Are you sure you want to send your rating for skip review?'),
 										details: null,
 									});
 								}}

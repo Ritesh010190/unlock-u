@@ -64,6 +64,8 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		categoryDropdown: false,
 	});
+	const [noRecordsSearch, setNoRecordsSearch] = useState<any>(null);
+
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const formDisabled = false;
@@ -288,7 +290,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='add-new-program-area full-rectangular-card'>
-				<Box className='program-cancel-btn'>
+				{/* <Box className='program-cancel-btn'>
 					<OKRButton
 						icon={<CrossIcon />}
 						title={t('backToFinalRatingRecommendations')}
@@ -298,7 +300,7 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 							setAddMoreClicked(false);
 						}}
 					/>
-				</Box>
+				</Box> */}
 				<Box className='add-new-program-row'>
 					<Box className='add-new-program-col'>
 						<Box className='final-rating-label'>
@@ -373,7 +375,16 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 				<Box className='performance-goals-action'>
-					<Box></Box>
+					<Box>
+						<OKRButton
+							text={t('backToFinalRatingRecommendations')}
+							className={'btn-link'}
+							id={'btn-close'}
+							handleClick={(e) => {
+								setAddMoreClicked(false);
+							}}
+						/>
+					</Box>
 					<Box>
 						<OKRButton
 							className={'btn-link'}

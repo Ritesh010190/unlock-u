@@ -108,6 +108,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 					users={users}
 					isEditable={isEditable}
 					getUserPerformanceGoalsList={getUserPerformanceGoalsList}
+					performanceGoalsList={performanceGoalsList}
 				/>
 			</TeamFinalRatingTabPanel>
 		</Box>
