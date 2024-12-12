@@ -30,7 +30,11 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 		<>
 			<Box className='personalized-growth-card full-rectangular-card'>
 				<Box className='personalized-growth-head'>
-					<Box className='personalized-growth-head-left'>
+					<Box
+						className={`personalized-growth-head-left ${
+							finalRatingDataError && finalRatingDataError.otherTrainings ? 'helperText-bottom' : ''
+						}`}
+					>
 						<Typography variant='h4' className='font-weight-normal'>
 							{t('personalizedGrowthPathways')}
 						</Typography>
@@ -38,20 +42,21 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							{t('personalizedGrowthPathwaysText')}
 						</Typography>
 						{finalRatingDataError && finalRatingDataError.otherTrainings && (
-							<Typography>Please select either of 2 options</Typography>
+							<Typography className='error-field'>Please select either of 2 options</Typography>
 						)}
 					</Box>
-					{finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 ||
-						(!finalRatingData.isSubmitBtnVissible && (
-							<Box className='personalized-growth-head-right'>
-								<OKRButton
-									className='add-btn'
-									icon={<AddIconSvg />}
-									title={t('Add Trainings')}
-									handleClick={handleAddMoreTraining}
-								/>
-							</Box>
-						))}
+					{console.log(finalRatingData.performanceGoalReviewWorkFlowTypeId !== 5)}
+
+					{finalRatingData.isSubmitBtnVissible && (
+						<Box className='personalized-growth-head-right'>
+							<OKRButton
+								className='add-btn'
+								icon={<AddIconSvg />}
+								title={t('Add Trainings')}
+								handleClick={handleAddMoreTraining}
+							/>
+						</Box>
+					)}
 				</Box>
 				<Box className='course-card-panel-list'>
 					{trainingDataFinal && trainingDataFinal.length > 0 ? (
