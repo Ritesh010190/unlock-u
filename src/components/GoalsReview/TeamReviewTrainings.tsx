@@ -87,10 +87,6 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 											<CalendarIcon />
 											<Typography variant='h6'>{item.startDate}</Typography>
 										</Box>
-										<Box className='courses-duration'>
-											<TimeIcon />
-											<Typography variant='h6'>{item.endDate}</Typography>
-										</Box>
 									</Box>
 									<Box className='course-description'>
 										<Tooltip title='Tooltip Text' arrow>
