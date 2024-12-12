@@ -93,18 +93,21 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			plotBackgroundImage: null,
 			plotBorderWidth: 0,
 			plotShadow: false,
-			height: '80%',
+			height: '90%',
 		},
 		title: {
 			text: 'Score',
+			style: {
+				color: '#FFFFFF',
+			},
 		},
 
 		pane: {
 			startAngle: -90,
 			endAngle: 89.9,
 			background: null,
-			center: ['50%', '80%'],
-			size: '150%',
+			center: ['50%', '65%'],
+			size: '125%',
 		},
 		yAxis: {
 			min: 0,
@@ -143,9 +146,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 				dataLabels: {
 					format: '{y}',
 					borderWidth: 0,
-					color: '#333333',
+					color: '#ffffff',
+
 					style: {
-						fontSize: '16px',
+						fontSize: '32px',
 					},
 				},
 				dial: {

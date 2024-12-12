@@ -59,14 +59,14 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 									</Box>
 									<Box className='user-info-details'>
 										<Typography variant='h4' className='font-weight-normal'>
-											{item.firstName} {item.lastName}
+											{item?.firstName} {item?.lastName}
 										</Typography>
 									</Box>
 								</Box>
 								<Box className='response-details'>
 									<Box className='response-created-on'>
 										<Typography variant='subtitle1' className='font-weight-normal'>
-											{getTime(item.createdOn)}
+											{getTime(item?.createdOn)}
 										</Typography>
 									</Box>
 									{/* {item.responseType === Enums.ONE ? (
@@ -120,13 +120,51 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 										<></>
 									)} */}
 									<Box className='response-type-box'>
+										{item?.oneonOneDate && (
+											<Box className='response-type-box-col'>
+												<Typography variant='subtitle1' className='font-weight-normal'>
+													{t('requestOnetoOne')}:
+												</Typography>
+												<Box className='response-type-content'>{getMonthDateYearTime(item?.oneonOneDate)}</Box>
+											</Box>
+										)}
+										{item?.rating && (
+											<Box className='response-type-box-col'>
+												<Typography variant='subtitle1' className='font-weight-normal'>
+													{t('ratingLabel')}:
+												</Typography>
+												<Box className='response-type-content'>{item?.rating}</Box>
+											</Box>
+										)}
+									</Box>
+									<Box className='response-type-box'>
+										<Box className='response-type-box-col'>
+											<Typography variant='subtitle1' className='font-weight-normal'>
+												{t('salaryIncrement')}:
+											</Typography>
+											<Box className='response-type-content'>
+												{item?.eligibleForSalaryIncrement ? t('yesLabel') : t('noLabel')}{' '}
+												{item?.salaryIncrement ? '(' + item?.salaryIncrement + '%)' : ''}
+											</Box>
+										</Box>
+										<Box className='response-type-box-col'>
+											<Typography variant='subtitle1' className='font-weight-normal'>
+												{t('promotionLabel')}:
+											</Typography>
+											<Box className='response-type-content'>
+												{item?.eligibleForPromotion ? t('yesLabel') : t('noLabel')}{' '}
+												{item?.promotionDesignation ? '(' + item?.promotionDesignation + ')' : ''}
+											</Box>
+										</Box>
+									</Box>
+									<Box className='response-type-box'>
 										<Typography variant='subtitle1' className='font-weight-normal'>
-											Details:
+											{t('commentsText')}:
 										</Typography>
 										<Box
 											className='response-type-content'
 											dangerouslySetInnerHTML={{
-												__html: item.finalComment || '',
+												__html: item?.finalComment || '',
 											}}
 										></Box>
 									</Box>

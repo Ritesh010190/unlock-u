@@ -1122,6 +1122,17 @@
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
+		.personalized-growth-head-left {
+			&.helperText-bottom {
+				.MuiTypography-h4,
+				.subtitle3 {
+					color: $color-text-info;
+				}
+				.error-field {
+					top: 54px;
+				}
+			}
+		}
 	}
 	.course-card-panel-list {
 		display: grid;
@@ -1535,6 +1546,21 @@
 					}
 					.MuiInputBase-root {
 						border: 1.4px solid $color-text-info;
+					}
+				}
+				.pie-chart {
+					.highcharts-container {
+						@include border-radius(6px);
+						.highcharts-background {
+							fill: $color-secondary1;
+						}
+						.highcharts-text-outline {
+							stroke: transparent;
+							fill: transparent;
+						}
+						.highcharts-data-labels {
+							margin-top: 30px;
+						}
 					}
 				}
 			}

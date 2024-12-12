@@ -223,9 +223,15 @@ export const TeamReviewData = (props: any) => {
 														<List disablePadding>
 															<ListItem>
 																<span>{t('recommendedTrainings')}:</span>
+<<<<<<< HEAD
+																{users?.recommendedTrainingCount ? users?.recommendedTrainingCount : '--'}{' '}
+																{/* {users?.recommendedTrainingCount && users?.otherTrainings ? 'and' : ''}{' '} */}
+																{users?.otherTrainings ? 'and' + ' ' + t('otherTrainings') : ''}
+=======
 																{users?.recommendedTrainingCount ? users?.recommendedTrainingCount : ''}{' '}
 																{users?.recommendedTrainingCount && users?.otherTrainings ? 'and' : ''}{' '}
 																{users?.otherTrainings ? t('otherTrainings') : ''}
+>>>>>>> ce48875a9dfe617de9418acd63e81e4c6d72f4ab
 															</ListItem>
 
 															<ListItem>

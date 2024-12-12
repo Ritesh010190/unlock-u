@@ -653,7 +653,8 @@ body {
 					margin-top: 5px;
 					@include flex;
 					.response-type-box-col {
-						width: 200px;
+						min-width: 200px;
+						max-width: 250px;
 						@include flex;
 					}
 					.response-type-content {
