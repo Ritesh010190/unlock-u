@@ -584,8 +584,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										message:
 											finalRatingData.performanceGoalReviewWorkFlowTypeId === 3
 												? t('skipReconsider')
-												: finalRatingData.performanceGoalReviewWorkFlowTypeId === 5
+												: finalRatingData.performanceGoalReviewWorkFlowTypeId === 4
 												? t('buReconsider')
+												: finalRatingData.performanceGoalReviewWorkFlowTypeId === 5
+												? t('hrReconsider')
 												: t('skipReconsider'),
 										details: 3,
 									});
