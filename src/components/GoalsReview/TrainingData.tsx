@@ -236,6 +236,7 @@ export const TrainingData: React.FC<any> = (props) => {
 				autoHideDuration: 3000,
 			});
 			getUserPerformanceGoalsList();
+			dispatch(setPerformanceReviewDrUserData({}));
 			loadFinalRatingData();
 			window.scroll({ top: 0, behavior: 'smooth' });
 		} else {
