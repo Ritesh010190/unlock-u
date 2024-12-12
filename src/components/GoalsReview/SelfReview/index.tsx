@@ -88,11 +88,11 @@ export const SelfReview: React.FC<any> = (props) => {
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isDataChanged]);
-	useEffect(() => {
+	/* useEffect(() => {
 		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
 			getUserPerformanceGoalsList();
 		}
-	}, [currentGoalReviewCycle]);
+	}, [currentGoalReviewCycle]); */
 	const handleCheckUnSaveData = (event: any) => {
 		// if (ref3?.current?.contains(event?.target)) {
 		// 	//
@@ -451,7 +451,7 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					)}
-					<Box className='goals-review-stats-area' id='goals-review-stats-area1'>
+					<Box className='goals-review-stats-area' id='goals-review-stats-area'>
 						<Box className='goals-review-stats-box-area'>
 							<Box className='self-review-box active'>
 								<Box className='goals-review-stats-box'>
