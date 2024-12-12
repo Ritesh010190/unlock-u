@@ -39,7 +39,8 @@ import { TeamReviewTrainingsSearch } from './TeamReviewTrainingsSearch';
 import { getEmployeeTrainingData } from '../../action/courses';
 
 export const TrainingData: React.FC<any> = (props) => {
-	const { drUserData, users, fromTeamDetails, isDrSelfReviewData, getUserPerformanceGoalsList } = props;
+	const { drUserData, users, fromTeamDetails, isDrSelfReviewData, getUserPerformanceGoalsList, performanceGoalsList } =
+		props;
 
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
@@ -277,6 +278,7 @@ export const TrainingData: React.FC<any> = (props) => {
 						finalRatingData={finalRatingData}
 						setFinalRatingData={setFinalRatingData}
 						finalRatingDataError={finalRatingDataError}
+						performanceGoalsList={performanceGoalsList}
 					/>
 					<TeamReviewFinalRating
 						drUserData={drUserData}
