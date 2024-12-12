@@ -423,9 +423,10 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						)}
 					</Box>
 				</Box>
-				<Box className='course-card-panel-list'>
-					{noRecordsSearch !== true ? (
-						coursesDataFinal && coursesDataFinal.length > 0 ? (
+
+				{noRecordsSearch !== true ? (
+					<Box className='course-card-panel-list'>
+						{coursesDataFinal && coursesDataFinal.length > 0 ? (
 							coursesDataFinal.map((item: any, index: number) => (
 								<Box className='course-card-panel'>
 									<Box className='courses-img'>
@@ -672,24 +673,24 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 									</Box>
 								</Box>{' '}
 							</>
-						)
-					) : (
-						noRecordsSearch === true && <NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
-					)}
-				</Box>
-				{showLoadMore && (
-					<Box className='load-more-box'>
-						<OKRButton
-							className='load-more-btn'
-							icon={<LoadMoreIcon />}
-							text={t('loadMore')}
-							handleClick={(e) => {
-								setPagingInfo({ ...pagingInfo, pageIndex: pagingInfo.pageIndex + 1 });
-							}}
-						/>
+						)}
 					</Box>
+				) : (
+					noRecordsSearch === true && <NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
 				)}
 			</Box>
+			{showLoadMore && (
+				<Box className='load-more-box'>
+					<OKRButton
+						className='load-more-btn'
+						icon={<LoadMoreIcon />}
+						text={t('loadMore')}
+						handleClick={(e) => {
+							setPagingInfo({ ...pagingInfo, pageIndex: pagingInfo.pageIndex + 1 });
+						}}
+					/>
+				</Box>
+			)}
 			{showBulkOption && (
 				<Box className='bulk-user-edit-bar bulk-user-edit-bar-type2'>
 					<Box className='bulk-user-selected'>
