@@ -64,7 +64,6 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		categoryDropdown: false,
 	});
-	const [noRecordsSearch, setNoRecordsSearch] = useState<any>(null);
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
