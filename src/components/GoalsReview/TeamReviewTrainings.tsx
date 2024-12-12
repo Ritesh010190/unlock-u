@@ -41,8 +41,7 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						)}
 					</Box>
 					{finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 ||
-						!finalRatingData.isSubmitBtnVissible ||
-						(!props.performanceGoalsList.isManagerRatingDone && (
+						(!finalRatingData.isSubmitBtnVissible && (
 							<Box className='personalized-growth-head-right'>
 								<OKRButton
 									className='add-btn'
