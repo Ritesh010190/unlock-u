@@ -51,6 +51,8 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const [checkedUser, setCheckedUser] = useState(0);
 	const [selectedUser, setSelectedUser] = useState<any>([]);
 	const [showLoadMore, setShowLoadMore] = useState(false);
+	const [noRecordsSearch, setNoRecordsSearch] = useState<any>(null);
+
 	const pageSize = 16;
 	const defaultPagingInfo: any = {
 		pageIndex: 0,
@@ -62,7 +64,6 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		categoryDropdown: false,
 	});
-	const [noRecordsSearch, setNoRecordsSearch] = useState<any>(null);
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -70,11 +71,9 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
 	useEffect(() => {
 		getCategoryList();
-		console.log(selectedUser);
 		//getAllList();
 	}, []);
 	useEffect(() => {
-		console.log(pagingInfo, 'pagingInfo');
 		if (pagingInfo && pagingInfo.pageIndex !== 0) {
 			getAllList();
 		}

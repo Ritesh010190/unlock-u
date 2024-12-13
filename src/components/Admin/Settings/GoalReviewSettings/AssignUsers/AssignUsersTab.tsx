@@ -126,7 +126,7 @@ export const AssignUsersTab: React.FC<any> = (props) => {
 					}`}
 					className='toggle-label'
 					checked={goalCycleData.allUsersChecked === true ? true : false}
-					disabled={disableToggle || !goalCycleData.goalFormCycleId}
+					disabled={disableToggle || !goalCycleData.goalFormCycleId || goalCycleData.status === 4}
 					onChange={(e: any) => {
 						handleIsAllEmployees(e, e.target.checked);
 					}}

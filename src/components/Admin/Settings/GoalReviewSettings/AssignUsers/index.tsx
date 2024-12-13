@@ -404,7 +404,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 							loggedInUserIds={[]}
 							emptyRecords={emptyRecords}
 							setEmptyRecords={setEmptyRecords}
-							disabled={!goalCycleData.goalFormCycleId}
+							disabled={!goalCycleData.goalFormCycleId || goalCycleData.status === 4}
 						/>
 						{selectedUser && selectedUser?.length ? (
 							<Box className='textfield-action-btn'>

@@ -47,6 +47,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		setRatingDropdownData,
 		selectedKrDateRange,
 		setSelectedKrDateRange,
+		isEditable,
 	} = props;
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
@@ -200,18 +201,22 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 					<Box className='final-ratings-head-right'>
 						<List disablePadding>
 							<ListItem>
-								<OKRButton
-									icon={<ConversationIcon />}
-									text={t('reviewConversation')}
-									handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'conversation')}
-								/>
+								{isEditable && (
+									<OKRButton
+										icon={<ConversationIcon />}
+										text={t('reviewConversation')}
+										handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'conversation')}
+									/>
+								)}
 							</ListItem>
 							<ListItem>
-								<OKRButton
-									icon={<ResponseLogIcon />}
-									text={t('finalRatingLogLabel')}
-									handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'responseLog')}
-								/>
+								{isEditable && (
+									<OKRButton
+										icon={<ResponseLogIcon />}
+										text={t('finalRatingLogLabel')}
+										handleClick={(event: any) => handleSettingsDrawerOpen(event, drUserData, 'responseLog')}
+									/>
+								)}
 							</ListItem>
 						</List>
 					</Box>
@@ -579,8 +584,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										message:
 											finalRatingData.performanceGoalReviewWorkFlowTypeId === 3
 												? t('skipReconsider')
-												: finalRatingData.performanceGoalReviewWorkFlowTypeId === 5
+												: finalRatingData.performanceGoalReviewWorkFlowTypeId === 4
 												? t('buReconsider')
+												: finalRatingData.performanceGoalReviewWorkFlowTypeId === 5
+												? t('hrReconsider')
 												: t('skipReconsider'),
 										details: 3,
 									});

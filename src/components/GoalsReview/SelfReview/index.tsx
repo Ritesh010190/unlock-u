@@ -192,13 +192,13 @@ export const SelfReview: React.FC<any> = (props) => {
 			const response: any = await dispatch(getSelfReviewList(fromTeamDetails ? requestParamManager : requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsList(response?.data.entity);
+				//setPerformanceGoalsList({ ...response?.data.entity, isFinalRatingDone: true, isManagerRatingDone: true });
 				setLoader(false);
 			} else {
 				setLoader(false);
 			}
 		} catch (error) {}
 	};
-
 	const handleDialogCancelClick = (e: any, type: any) => {
 		if (type === 1 && openDeleteDialog.status !== 3) {
 			saveUserGoalClick(openDeleteDialog.isDraft, openDeleteDialog.status);
@@ -607,16 +607,36 @@ export const SelfReview: React.FC<any> = (props) => {
 								isDrSelfReviewData={false}
 								performanceGoalsList={performanceGoalsList}
 								setPerformanceGoalsList={setPerformanceGoalsList}
+								getUserPerformanceGoalsList={getUserPerformanceGoalsList}
 							/>
 						)
+					) : performanceGoalsList.isFinalRatingDone ? (
+						<>
+							<TeamFinalRatingTabs
+								drUserData={{
+									...drUserData,
+									performanceGoalRatingAssessmentId: performanceGoalsList.performanceGoalRatingAssessmentId,
+								}}
+								fromTeamDetails={fromTeamDetails}
+								isFinalRatingDone={true}
+								isEditable={false}
+								isDrSelfReviewData={false}
+								performanceGoalsList={performanceGoalsList}
+								setPerformanceGoalsList={setPerformanceGoalsList}
+								getUserPerformanceGoalsList={getUserPerformanceGoalsList}
+							/>
+						</>
 					) : (
-						<ReviewGoalListing
-							drUserData={drUserData}
-							fromTeamDetails={fromTeamDetails}
-							isDrSelfReviewData={isDrSelfReviewData}
-							performanceGoalsList={performanceGoalsList}
-							setPerformanceGoalsList={setPerformanceGoalsList}
-						/>
+						<>
+							<ReviewGoalListing
+								drUserData={drUserData}
+								fromTeamDetails={fromTeamDetails}
+								isDrSelfReviewData={isDrSelfReviewData}
+								performanceGoalsList={performanceGoalsList}
+								getUserPerformanceGoalsList={getUserPerformanceGoalsList}
+								setPerformanceGoalsList={setPerformanceGoalsList}
+							/>
+						</>
 					)}
 				</Box>
 			)}

@@ -16,6 +16,7 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 		finalRatingData,
 		setFinalRatingData,
 		finalRatingDataError,
+		isEditable,
 	} = props;
 	const { t } = useTranslation();
 	const formDisabled = false;
@@ -44,17 +45,17 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							<Typography className='error-field'>Please select either of 2 options</Typography>
 						)}
 					</Box>
-
-					{finalRatingData.isSubmitBtnVissible && (
-						<Box className='personalized-growth-head-right'>
-							<OKRButton
-								className='add-btn'
-								icon={<AddIconSvg />}
-								title={t('Add Trainings')}
-								handleClick={handleAddMoreTraining}
-							/>
-						</Box>
-					)}
+					<Box className='personalized-growth-head-right'>
+						{isEditable ||
+							(finalRatingData.isSubmitBtnVissible && (
+								<OKRButton
+									className='add-btn'
+									icon={<AddIconSvg />}
+									title={t('Add Trainings')}
+									handleClick={handleAddMoreTraining}
+								/>
+							))}
+					</Box>
 				</Box>
 				{trainingDataFinal && trainingDataFinal.length > 0 ? (
 					<Box className='course-card-panel-list'>
@@ -62,16 +63,17 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							<Box className='course-card-panel'>
 								<Box className='courses-img'>
 									<img src={item.thumbnail} alt='course-img' />
-									{finalRatingData.isSubmitBtnVissible && (
-										<OKRButton
-											icon={<CrossIcon />}
-											className={'btn-cross'}
-											id={'btn-close'}
-											handleClick={() => {
-												removeCourse(item, index);
-											}}
-										/>
-									)}
+									{isEditable ||
+										(finalRatingData.isSubmitBtnVissible && (
+											<OKRButton
+												icon={<CrossIcon />}
+												className={'btn-cross'}
+												id={'btn-close'}
+												handleClick={() => {
+													removeCourse(item, index);
+												}}
+											/>
+										))}
 								</Box>
 								<Box className='courses-content-section'>
 									<Box className='course-content-header'>
@@ -308,18 +310,22 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							</Box>
 						) : (
 							<>
-								<CkEditor
-									placeholder={t('recommendSomeOtherTrainings')}
-									showEmoticons={true}
-									value={finalRatingData.otherTrainings}
-									handleEditorChange={(value: string) => {
-										if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
-											setFinalRatingData({ ...finalRatingData, otherTrainings: '' });
-										} else {
-											setFinalRatingData({ ...finalRatingData, otherTrainings: value });
-										}
-									}}
-								/>
+								{isEditable ? (
+									<CkEditor
+										placeholder={t('recommendSomeOtherTrainings')}
+										showEmoticons={true}
+										value={finalRatingData.otherTrainings}
+										handleEditorChange={(value: string) => {
+											if (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>') {
+												setFinalRatingData({ ...finalRatingData, otherTrainings: '' });
+											} else {
+												setFinalRatingData({ ...finalRatingData, otherTrainings: value });
+											}
+										}}
+									/>
+								) : (
+									<span dangerouslySetInnerHTML={{ __html: finalRatingData.otherTrainings }}></span>
+								)}
 							</>
 						)}
 					</Box>
