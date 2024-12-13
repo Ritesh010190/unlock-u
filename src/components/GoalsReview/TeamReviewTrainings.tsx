@@ -46,15 +46,14 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className='personalized-growth-head-right'>
-						{isEditable ||
-							(finalRatingData.isSubmitBtnVissible && (
-								<OKRButton
-									className='add-btn'
-									icon={<AddIconSvg />}
-									title={t('Add Trainings')}
-									handleClick={handleAddMoreTraining}
-								/>
-							))}
+						{finalRatingData.isSubmitBtnVissible && (
+							<OKRButton
+								className='add-btn'
+								icon={<AddIconSvg />}
+								title={t('Add Trainings')}
+								handleClick={handleAddMoreTraining}
+							/>
+						)}
 					</Box>
 				</Box>
 				{trainingDataFinal && trainingDataFinal.length > 0 ? (
@@ -63,17 +62,16 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							<Box className='course-card-panel'>
 								<Box className='courses-img'>
 									<img src={item.thumbnail} alt='course-img' />
-									{isEditable ||
-										(finalRatingData.isSubmitBtnVissible && (
-											<OKRButton
-												icon={<CrossIcon />}
-												className={'btn-cross'}
-												id={'btn-close'}
-												handleClick={() => {
-													removeCourse(item, index);
-												}}
-											/>
-										))}
+									{finalRatingData.isSubmitBtnVissible && (
+										<OKRButton
+											icon={<CrossIcon />}
+											className={'btn-cross'}
+											id={'btn-close'}
+											handleClick={() => {
+												removeCourse(item, index);
+											}}
+										/>
+									)}
 								</Box>
 								<Box className='courses-content-section'>
 									<Box className='course-content-header'>
