@@ -176,8 +176,8 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 			) : (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
-						<Typography variant='h2'>{t('noResponseHead')}</Typography>
-						<Typography>{t('noResponseSubHead')}</Typography>
+						<Typography variant='h2'>{t('noFinalRatingLogHead')}</Typography>
+						<Typography>{t('noFinalRatingLogSubHead')}</Typography>
 						<AnimatedIcon
 							className='no-response-image'
 							width='280px'

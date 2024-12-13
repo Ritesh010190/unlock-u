@@ -51,6 +51,8 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const [checkedUser, setCheckedUser] = useState(0);
 	const [selectedUser, setSelectedUser] = useState<any>([]);
 	const [showLoadMore, setShowLoadMore] = useState(false);
+	const [noRecordsSearch, setNoRecordsSearch] = useState<any>(null);
+
 	const pageSize = 16;
 	const defaultPagingInfo: any = {
 		pageIndex: 0,
@@ -62,7 +64,6 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		categoryDropdown: false,
 	});
-	const [noRecordsSearch, setNoRecordsSearch] = useState<any>(null);
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -70,11 +71,9 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 	const htmlContent = '<b>Approved</b> with <i>minor feedback</i>';
 	useEffect(() => {
 		getCategoryList();
-		console.log(selectedUser);
 		//getAllList();
 	}, []);
 	useEffect(() => {
-		console.log(pagingInfo, 'pagingInfo');
 		if (pagingInfo && pagingInfo.pageIndex !== 0) {
 			getAllList();
 		}
@@ -423,9 +422,10 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 						)}
 					</Box>
 				</Box>
-				<Box className='course-card-panel-list'>
-					{noRecordsSearch !== true ? (
-						coursesDataFinal && coursesDataFinal.length > 0 ? (
+
+				{noRecordsSearch !== true ? (
+					<Box className='course-card-panel-list'>
+						{coursesDataFinal && coursesDataFinal.length > 0 ? (
 							coursesDataFinal.map((item: any, index: number) => (
 								<Box className='course-card-panel'>
 									<Box className='courses-img'>
@@ -672,24 +672,24 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 									</Box>
 								</Box>{' '}
 							</>
-						)
-					) : (
-						noRecordsSearch === true && <NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
-					)}
-				</Box>
-				{showLoadMore && (
-					<Box className='load-more-box'>
-						<OKRButton
-							className='load-more-btn'
-							icon={<LoadMoreIcon />}
-							text={t('loadMore')}
-							handleClick={(e) => {
-								setPagingInfo({ ...pagingInfo, pageIndex: pagingInfo.pageIndex + 1 });
-							}}
-						/>
+						)}
 					</Box>
+				) : (
+					noRecordsSearch === true && <NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
 				)}
 			</Box>
+			{showLoadMore && (
+				<Box className='load-more-box'>
+					<OKRButton
+						className='load-more-btn'
+						icon={<LoadMoreIcon />}
+						text={t('loadMore')}
+						handleClick={(e) => {
+							setPagingInfo({ ...pagingInfo, pageIndex: pagingInfo.pageIndex + 1 });
+						}}
+					/>
+				</Box>
+			)}
 			{showBulkOption && (
 				<Box className='bulk-user-edit-bar bulk-user-edit-bar-type2'>
 					<Box className='bulk-user-selected'>

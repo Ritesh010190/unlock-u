@@ -39,8 +39,7 @@ import { TeamReviewTrainingsSearch } from './TeamReviewTrainingsSearch';
 import { getEmployeeTrainingData } from '../../action/courses';
 
 export const TrainingData: React.FC<any> = (props) => {
-	const { drUserData, users, fromTeamDetails, isDrSelfReviewData, getUserPerformanceGoalsList, performanceGoalsList } =
-		props;
+	const { drUserData, users, fromTeamDetails, isDrSelfReviewData, getUserPerformanceGoalsList, isEditable } = props;
 
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
@@ -166,7 +165,9 @@ export const TrainingData: React.FC<any> = (props) => {
 		} catch (error) {}
 	};
 	const handleAddMoreTraining = () => {
-		setAddMoreClicked(true);
+		if (isEditable) {
+			setAddMoreClicked(true);
+		}
 	};
 	const handleAddMoreTrainingCancel = () => {
 		setAddMoreClicked(false);
@@ -235,6 +236,7 @@ export const TrainingData: React.FC<any> = (props) => {
 				autoHideDuration: 3000,
 			});
 			getUserPerformanceGoalsList();
+			dispatch(setPerformanceReviewDrUserData({}));
 			loadFinalRatingData();
 			window.scroll({ top: 0, behavior: 'smooth' });
 		} else {
@@ -278,7 +280,7 @@ export const TrainingData: React.FC<any> = (props) => {
 						finalRatingData={finalRatingData}
 						setFinalRatingData={setFinalRatingData}
 						finalRatingDataError={finalRatingDataError}
-						performanceGoalsList={performanceGoalsList}
+						isEditable={isEditable}
 					/>
 					<TeamReviewFinalRating
 						drUserData={drUserData}
@@ -295,6 +297,7 @@ export const TrainingData: React.FC<any> = (props) => {
 						setRatingDropdownData={setRatingDropdownData}
 						selectedKrDateRange={selectedKrDateRange}
 						setSelectedKrDateRange={setSelectedKrDateRange}
+						isEditable={isEditable}
 					/>
 				</>
 			)}
