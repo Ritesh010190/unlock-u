@@ -57,9 +57,9 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 							))}
 					</Box>
 				</Box>
-				<Box className='course-card-panel-list'>
-					{trainingDataFinal && trainingDataFinal.length > 0 ? (
-						trainingDataFinal.map((item: any, index: number) => (
+				{trainingDataFinal && trainingDataFinal.length > 0 ? (
+					<Box className='course-card-panel-list'>
+						{trainingDataFinal.map((item: any, index: number) => (
 							<Box className='course-card-panel'>
 								<Box className='courses-img'>
 									<img src={item.thumbnail} alt='course-img' />
@@ -101,201 +101,201 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							</Box>
-						))
-					) : (
-						<>
-							{/* No Course section */}
-							<Box className='course-card-panel'>
-								<Box className='courses-img no-course-img'>
-									<Box className='no-img-content'>
-										{/* <GreyLogo />
+						))}
+					</Box>
+				) : (
+					<Box className='course-card-panel-list'>
+						{/* No Course section */}
+						<Box className='course-card-panel'>
+							<Box className='courses-img no-course-img'>
+								<Box className='no-img-content'>
+									{/* <GreyLogo />
 								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
-									</Box>
 								</Box>
-								<Box className='courses-content-section'>
-									<Box className='course-content-header'>
+							</Box>
+							<Box className='courses-content-section'>
+								<Box className='course-content-header'>
+									<Skeleton animation={false} width='70px'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+								<Box className='course-session'>
+									<Box className='course-published'>
 										<Skeleton animation={false} width='70px'>
 											<Typography>.</Typography>
 										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
 									</Box>
-									<Box className='course-session'>
-										<Box className='course-published'>
-											<Skeleton animation={false} width='70px'>
-												<Typography>.</Typography>
-											</Skeleton>
-										</Box>
-										<Box className='courses-duration'>
-											<Skeleton animation={false} width='70px'>
-												<Typography>.</Typography>
-											</Skeleton>
-										</Box>
-									</Box>
-									<Box className='course-description'>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-									</Box>
-								</Box>
-							</Box>
-							<Box className='course-card-panel'>
-								<Box className='courses-img no-course-img'>
-									<Box className='no-img-content'>
-										{/* <GreyLogo />
-								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
-									</Box>
-								</Box>
-								<Box className='courses-content-section'>
-									<Box className='course-content-header'>
+									<Box className='courses-duration'>
 										<Skeleton animation={false} width='70px'>
 											<Typography>.</Typography>
 										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
 									</Box>
-									<Box className='course-session'>
-										<Box className='course-published'>
-											<Skeleton animation={false} width='70px'>
-												<Typography>.</Typography>
-											</Skeleton>
-										</Box>
-										<Box className='courses-duration'>
-											<Skeleton animation={false} width='70px'>
-												<Typography>.</Typography>
-											</Skeleton>
-										</Box>
-									</Box>
-									<Box className='course-description'>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-									</Box>
+								</Box>
+								<Box className='course-description'>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
 								</Box>
 							</Box>
-							<Box className='course-card-panel'>
-								<Box className='courses-img no-course-img'>
-									<Box className='no-img-content'>
-										{/* <GreyLogo />
+						</Box>
+						<Box className='course-card-panel'>
+							<Box className='courses-img no-course-img'>
+								<Box className='no-img-content'>
+									{/* <GreyLogo />
 								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
-									</Box>
 								</Box>
-								<Box className='courses-content-section'>
-									<Box className='course-content-header'>
+							</Box>
+							<Box className='courses-content-section'>
+								<Box className='course-content-header'>
+									<Skeleton animation={false} width='70px'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+								<Box className='course-session'>
+									<Box className='course-published'>
 										<Skeleton animation={false} width='70px'>
 											<Typography>.</Typography>
 										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
 									</Box>
-									<Box className='course-session'>
-										<Box className='course-published'>
-											<Skeleton animation={false} width='70px'>
-												<Typography>.</Typography>
-											</Skeleton>
-										</Box>
-										<Box className='courses-duration'>
-											<Skeleton animation={false} width='70px'>
-												<Typography>.</Typography>
-											</Skeleton>
-										</Box>
-									</Box>
-									<Box className='course-description'>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-									</Box>
-								</Box>
-							</Box>
-							<Box className='course-card-panel'>
-								<Box className='courses-img no-course-img'>
-									<Box className='no-img-content'>
-										{/* <GreyLogo />
-								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
-									</Box>
-								</Box>
-								<Box className='courses-content-section'>
-									<Box className='course-content-header'>
+									<Box className='courses-duration'>
 										<Skeleton animation={false} width='70px'>
 											<Typography>.</Typography>
 										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
+									</Box>
+								</Box>
+								<Box className='course-description'>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+							</Box>
+						</Box>
+						<Box className='course-card-panel'>
+							<Box className='courses-img no-course-img'>
+								<Box className='no-img-content'>
+									{/* <GreyLogo />
+								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
+								</Box>
+							</Box>
+							<Box className='courses-content-section'>
+								<Box className='course-content-header'>
+									<Skeleton animation={false} width='70px'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+								<Box className='course-session'>
+									<Box className='course-published'>
+										<Skeleton animation={false} width='70px'>
 											<Typography>.</Typography>
 										</Skeleton>
 									</Box>
-									<Box className='course-session'>
-										<Box className='course-published'>
-											<Skeleton animation={false} width='70px'>
-												<Typography>.</Typography>
-											</Skeleton>
-										</Box>
-										<Box className='courses-duration'>
-											<Skeleton animation={false} width='70px'>
-												<Typography>.</Typography>
-											</Skeleton>
-										</Box>
-									</Box>
-									<Box className='course-description'>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
-											<Typography>.</Typography>
-										</Skeleton>
-										<Skeleton animation={false} width='100%'>
+									<Box className='courses-duration'>
+										<Skeleton animation={false} width='70px'>
 											<Typography>.</Typography>
 										</Skeleton>
 									</Box>
 								</Box>
+								<Box className='course-description'>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
 							</Box>
-						</>
-					)}
-				</Box>
+						</Box>
+						<Box className='course-card-panel'>
+							<Box className='courses-img no-course-img'>
+								<Box className='no-img-content'>
+									{/* <GreyLogo />
+								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
+								</Box>
+							</Box>
+							<Box className='courses-content-section'>
+								<Box className='course-content-header'>
+									<Skeleton animation={false} width='70px'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+								<Box className='course-session'>
+									<Box className='course-published'>
+										<Skeleton animation={false} width='70px'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
+									<Box className='courses-duration'>
+										<Skeleton animation={false} width='70px'>
+											<Typography>.</Typography>
+										</Skeleton>
+									</Box>
+								</Box>
+								<Box className='course-description'>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+				)}
 				<Box className='other-trainings-comment-box'>
 					<Box className='other-trainings-label'>
 						<TrainingIcon />
