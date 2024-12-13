@@ -359,8 +359,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										<Box className='final-rating-label'>
 											<RecommendedIcon />
 											<Typography>
-												{t('incrementRecommend')}
-												<i style={{ color: 'red' }}>*</i>
+												{t('incrementRecommended')} (%)<i style={{ color: 'red' }}>*</i>
 											</Typography>
 										</Box>
 										<TextField
