@@ -8,7 +8,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 
 export const FinalRatingLog: React.FC<any> = (props) => {
-	const { drUserData, t } = props;
+	const { drUserData, t, kr } = props;
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const preventDefault = (event: any) => event.preventDefault();
 	const dispatch = useDispatch();
@@ -21,7 +21,7 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 	const responseLog = async () => {
 		try {
 			//let requestParam: any = `performanceGoalRatingAssessmentId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&performanceGoalSetId=${performanceGoalsList?.performanceGoalSetId}`;
-			let requestParam: any = `performanceGoalRatingAssessmentId=${props.drUserData.performanceGoalRatingAssessmentId}`;
+			let requestParam: any = `performanceGoalRatingAssessmentId=${kr.performanceGoalRatingAssessmentId}`;
 			const response: any = await dispatch(getFinalRatingLog(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setFinalRatingResponse(response?.data.entityList);
