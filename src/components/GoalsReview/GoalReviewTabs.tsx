@@ -58,7 +58,7 @@ export const GoalReviewTabs: React.FC<any> = (props) => {
 				}
 				{...a11yProps(0)}
 			/>
-			{props.userDetails?.directReports && (
+			{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
 				<Tab
 					label={
 						<>
