@@ -647,9 +647,11 @@ export const TeamReview = (props: any) => {
 												<Box className='cell-wrap'>
 													<Typography
 														variant='body2'
-														onClick={(e) => sortList(e, 'statusName')}
+														onClick={(e) => sortList(e, 'managerReviewStatus')}
 														className={
-															sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+															sortingData.column === 'managerReviewStatus'
+																? `sort-title ${sortingData.order}`
+																: 'sort-title asc'
 														}
 														id={'manager-review'}
 													>
@@ -663,11 +665,9 @@ export const TeamReview = (props: any) => {
 												<Box className='cell-wrap'>
 													<Typography
 														variant='body2'
-														onClick={(e) => sortList(e, 'performanceGoalReviewWorkFlowType')}
+														onClick={(e) => sortList(e, 'statusName')}
 														className={
-															sortingData.column === 'performanceGoalReviewWorkFlowType'
-																? `sort-title ${sortingData.order}`
-																: 'sort-title asc'
+															sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
 														}
 														id={'review-status'}
 													>
