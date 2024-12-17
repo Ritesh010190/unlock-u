@@ -177,7 +177,7 @@ export const SelfReview: React.FC<any> = (props) => {
 		}
 	};
 
-	const getUserPerformanceGoalsList = async () => {
+	const getUserPerformanceGoalsList = async (status = 0) => {
 		try {
 			setLoader(true);
 			let performanceGoalCycleId =
@@ -191,7 +191,7 @@ export const SelfReview: React.FC<any> = (props) => {
 
 			const response: any = await dispatch(getSelfReviewList(fromTeamDetails ? requestParamManager : requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				setPerformanceGoalsList(response?.data.entity);
+				setPerformanceGoalsList({ ...response?.data.entity, isFinalTab: status === 1 });
 				//setPerformanceGoalsList({ ...response?.data.entity, isFinalRatingDone: true, isManagerRatingDone: true });
 				setLoader(false);
 			} else {

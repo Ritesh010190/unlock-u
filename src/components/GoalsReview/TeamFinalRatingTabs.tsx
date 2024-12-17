@@ -52,7 +52,10 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 	} = props;
 	const { performanceSelfReviewDrUserData } = useSelector((state: any) => state.adminSettingReducer);
 	useEffect(() => {
-		if (performanceSelfReviewDrUserData && performanceSelfReviewDrUserData?.fromApproval) {
+		if (
+			performanceSelfReviewDrUserData &&
+			(performanceSelfReviewDrUserData?.fromApproval || performanceGoalsList?.isFinalTab)
+		) {
 			setTabSelected(1);
 		}
 	}, []);
@@ -62,7 +65,7 @@ export const TeamFinalRatingTabs: React.FC<any> = (props) => {
 		setTabSelected(newValue);
 	};
 	const handleNext = () => {
-		setTabSelected(1);
+		//setTabSelected(1);
 	};
 
 	return (
