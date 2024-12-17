@@ -360,10 +360,10 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 						dispatch(setPerformanceReviewDrUserData(null));
 					} else {
 						//setPerformanceGoalsList(response?.data.entity);
-						getUserPerformanceGoalsList();
+						getUserPerformanceGoalsList(status);
 					}
 					if (status === 1 && !isDraft) {
-						handleNext && handleNext();
+						//handleNext && handleNext();
 					}
 					enqueueSnackbar(response?.data?.messageList.Ratingassessment, {
 						variant: 'success',
@@ -448,6 +448,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			});
 		});
 		setPerformanceGoalsList(goalCopy);
+		console.log('gola 333333');
 		setIsDataChanged(false);
 	};
 	return (
@@ -622,7 +623,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 																<Box className='goal-review-rating-area'>
 																	<RadioRating
 																		t={t}
-																		performanceGoalsList={performanceGoalsList}
+																		performanceGoalsList={{ ...performanceGoalsList, isEditable: false }}
 																		questionIndex={goalIndex}
 																		sectionIndex={catIndex}
 																		question={{ ...goalList, comment: goalList?.selfCommentAtManagerReview }}

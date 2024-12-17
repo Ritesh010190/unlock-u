@@ -48,6 +48,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		selectedKrDateRange,
 		setSelectedKrDateRange,
 		isEditable,
+		validateForm,
 	} = props;
 	const { t } = useTranslation();
 	const moment = extendMoment(Moment);
@@ -611,16 +612,19 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										: t('submit')
 								}
 								handleClick={() => {
-									setModalProps({
-										open: true,
-										type: 'submit',
-										message:
-											finalRatingData.performanceGoalReviewWorkFlowTypeId === 3 ||
-											finalRatingData.performanceGoalReviewWorkFlowTypeId === 4
-												? t('Are you sure you want to submit to next stage of approval?')
-												: t('Are you sure you want to send your rating for skip review?'),
-										details: null,
-									});
+									let isError = validateForm(false);
+									if (!isError) {
+										setModalProps({
+											open: true,
+											type: 'submit',
+											message:
+												finalRatingData.performanceGoalReviewWorkFlowTypeId === 3 ||
+												finalRatingData.performanceGoalReviewWorkFlowTypeId === 4
+													? t('Are you sure you want to submit to next stage of approval?')
+													: t('Are you sure you want to send your rating for skip review?'),
+											details: null,
+										});
+									}
 								}}
 							/>
 						)}
