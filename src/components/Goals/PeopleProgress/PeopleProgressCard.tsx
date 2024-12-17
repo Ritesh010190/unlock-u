@@ -28,6 +28,7 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import ProgressLabel from '../../Common/ProgressLabel';
 import { ProgressBar } from '../../Common/ProgressBar';
 import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { Enums } from '../../../config/enums';
 
 export const PeopleProgressCard: React.FC<any> = (props) => {
 	const { data, t, panelUsed, alignmentmapTab, cardId, handleOnClickPerformanceSnapshot = () => {} } = props;
@@ -141,7 +142,7 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 						<Box className='people-progress-card-actions'>
-							{props.panelUsed && (
+							{props.panelUsed && props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && (
 								<Box
 									onClick={(e: any) => {
 										e.stopPropagation();
