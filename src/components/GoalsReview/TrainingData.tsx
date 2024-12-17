@@ -178,7 +178,7 @@ export const TrainingData: React.FC<any> = (props) => {
 		setTrainingDataFinal([...trainingDataFinal, ...trainingData]);
 		setAddMoreClicked(false);
 	};
-	const handleSave = async (isDraft = false, status = 0) => {
+	const validateForm = (isDraft = false) => {
 		let isError = false;
 		let errorObject: any = { ...finalRatingDataContentError };
 		if (!finalRatingData.changedFinalRatingId) {
@@ -207,13 +207,21 @@ export const TrainingData: React.FC<any> = (props) => {
 		}
 		if (isError && !isDraft) {
 			setFinalRatingDataError({ ...errorObject });
+		}
+		return isError;
+	};
+	const handleSave = async (isDraft = false, status = 0) => {
+		let isError = validateForm(isDraft);
+		if (isError && !isDraft) {
 			return false;
 		}
 		let postData: any = {
 			...finalRatingData,
 			status: status && status !== 0 ? status : isDraft ? 1 : 2,
-			oneonOneDate: formatFeedbackDate(finalRatingData.oneonOneDate),
 		};
+		if (finalRatingData.oneonOneDate) {
+			postData.oneonOneDate = formatFeedbackDate(finalRatingData.oneonOneDate);
+		}
 		if (trainingDataFinal.length === 0 && trainingEmployeeData.length > 0) {
 			postData.assignTrainingRequest.removeTrainingIds = trainingEmployeeData.map((item: any) => item.id);
 		} else {
@@ -235,8 +243,10 @@ export const TrainingData: React.FC<any> = (props) => {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
-			getUserPerformanceGoalsList();
-			dispatch(setPerformanceReviewDrUserData({}));
+			if (!isDraft) {
+				getUserPerformanceGoalsList();
+				dispatch(setPerformanceReviewDrUserData({}));
+			}
 			loadFinalRatingData();
 			window.scroll({ top: 0, behavior: 'smooth' });
 		} else {
@@ -290,6 +300,7 @@ export const TrainingData: React.FC<any> = (props) => {
 						finalRatingData={finalRatingData}
 						setFinalRatingData={setFinalRatingData}
 						handleSave={handleSave}
+						validateForm={validateForm}
 						handleReconsider={handleReconsider}
 						finalRatingDataError={finalRatingDataError}
 						setFinalRatingDataError={setFinalRatingDataError}
