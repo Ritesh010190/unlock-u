@@ -329,7 +329,9 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										className={`setting-box ${finalRatingData.eligibleForSalaryIncrement === true ? 'active' : ''}`}
 										icon={<AcceptIcon />}
 										text={t('yesLabel')}
-										disabled={!finalRatingData.isSubmitBtnVissible}
+										disabled={
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 || !finalRatingData.isSubmitBtnVissible
+										}
 										handleClick={(event) => {
 											setFinalRatingData({ ...finalRatingData, eligibleForSalaryIncrement: true });
 										}}
@@ -338,7 +340,9 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										className={`setting-box ${finalRatingData.eligibleForSalaryIncrement === false ? 'active' : ''}`}
 										icon={<NoUnitsIcon />}
 										text={t('noLabel')}
-										disabled={!finalRatingData.isSubmitBtnVissible}
+										disabled={
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 || !finalRatingData.isSubmitBtnVissible
+										}
 										handleClick={(event) => {
 											setFinalRatingData({
 												...finalRatingData,
@@ -459,7 +463,9 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										className={`setting-box ${finalRatingData.eligibleForPromotion === true ? 'active' : ''}`}
 										icon={<AcceptIcon />}
 										text={t('yesLabel')}
-										disabled={!finalRatingData.isSubmitBtnVissible}
+										disabled={
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 || !finalRatingData.isSubmitBtnVissible
+										}
 										handleClick={(event) => {
 											setFinalRatingData({ ...finalRatingData, eligibleForPromotion: true });
 										}}
@@ -468,7 +474,9 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										className={`setting-box ${finalRatingData.eligibleForPromotion === false ? 'active' : ''}`}
 										icon={<NoUnitsIcon />}
 										text={t('noLabel')}
-										disabled={!finalRatingData.isSubmitBtnVissible}
+										disabled={
+											finalRatingData.performanceGoalReviewWorkFlowTypeId === 5 || !finalRatingData.isSubmitBtnVissible
+										}
 										handleClick={(event) => {
 											setFinalRatingData({ ...finalRatingData, eligibleForPromotion: false, promotionDesignation: '' });
 											setFinalRatingDataError({
