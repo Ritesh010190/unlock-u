@@ -407,6 +407,8 @@ export default function Header(props) {
 		}
 		return true;
 	};
+	const { redirectedPerformanceGoalDetails, hidePerformaceCycle } = useSelector((state) => state.commonReducer);
+
 	return (
 		<Fragment>
 			{userDetail && (
@@ -510,14 +512,19 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
-								{window?.location?.pathname === HOME && checkSupportPermission(supportModuleAlignGoals) && (
+								{window?.location?.pathname === HOME &&
+								!hidePerformaceCycle &&
+								checkSupportPermission(supportModuleAlignGoals) ? (
 									<GoalCycleTab {...props} />
-								)}
-								{window?.location?.pathname === HOME && checkSupportPermission(supportModuleAlignOkr) && (
-									<>
-										<PrimarySearch {...props} />
-										<TenureNavigation {...props} handleToggle={handleToggle} />
-									</>
+								) : (
+									window?.location?.pathname === HOME &&
+									(checkSupportPermission(supportModuleAlignOkr) ||
+										checkSupportPermission(supportModuleAlignGoals)) && (
+										<>
+											<PrimarySearch {...props} />
+											<TenureNavigation {...props} handleToggle={handleToggle} />
+										</>
+									)
 								)}
 								<OKRButton
 									className='global-task-btn'

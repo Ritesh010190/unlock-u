@@ -365,61 +365,62 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{checkSupportPermissionType(supportModuleAlignOkr) ? (
-												<ListItem
-													className={currentSettingTab === 'align' ? 'active' : ''}
-													id='align-link'
-													onClick={(e) => {
-														setDefaultOkrOpen(false);
-														dispatch(currentSettingTabs('align'));
-														handleClose(e);
-														handleTabMenuChange(e, 3);
-													}}
-												>
-													<ListItemAvatar>
-														<AlignIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('alignOkrsLabel')} />
-												</ListItem>
+											{/* {checkSupportPermissionType(supportModuleAlignOkr) ? ( */}
+											<ListItem
+												className={currentSettingTab === 'align' ? 'active' : ''}
+												id='align-link'
+												onClick={(e) => {
+													setDefaultOkrOpen(false);
+													dispatch(currentSettingTabs('align'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<AlignIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('alignOkrsLabel')} />
+											</ListItem>
+											{/* ) : (
+												<></>
+											)} */}
+											{checkSupportPermissionType(supportModuleAlignGoals) ? (
+												<>
+													<ListItem
+														className={currentSettingTab === 'alignGoals' ? 'active' : ''}
+														id='align-goals-link'
+														onClick={(e) => {
+															setGoalFormOpen({ open: false, data: {} });
+															dispatch(currentSettingTabs('alignGoals'));
+															handleClose(e);
+															handleTabMenuChange(e, 3);
+														}}
+													>
+														<ListItemAvatar>
+															<GoalCycleIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('alignGoalsLabel')} />
+													</ListItem>
+													{/* 	<ListItem
+														className={currentSettingTab === 'goalReviews' ? 'active' : ''}
+														id='align-goals-link'
+														onClick={(e) => {
+															setGoalReviewOpen({ open: false, data: {} });
+															dispatch(currentSettingTabs('goalReviews'));
+															handleClose(e);
+															handleTabMenuChange(e, 3);
+														}}
+													>
+														<ListItemAvatar>
+															<GoalReviewIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('goalReviewsLevel')} />
+													</ListItem> 
+												*/}
+												</>
 											) : (
 												<></>
 											)}
-											{/* 	{checkSupportPermissionType(supportModuleAlignGoals) ? (
-												<> */}
-											<ListItem
-												className={currentSettingTab === 'alignGoals' ? 'active' : ''}
-												id='align-goals-link'
-												onClick={(e) => {
-													setGoalFormOpen({ open: false, data: {} });
-													dispatch(currentSettingTabs('alignGoals'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<GoalCycleIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('alignGoalsLabel')} />
-											</ListItem>
-											<ListItem
-												className={currentSettingTab === 'goalReviews' ? 'active' : ''}
-												id='align-goals-link'
-												onClick={(e) => {
-													setGoalReviewOpen({ open: false, data: {} });
-													dispatch(currentSettingTabs('goalReviews'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<GoalReviewIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('goalReviewsLevel')} />
-											</ListItem>
-											{/*</>
-											 ) : (
-												<></>
-											)} */}
 											<ListItem
 												className={currentSettingTab === 'engage' ? 'active' : ''}
 												id='engage-link'
@@ -434,26 +435,25 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('engageLabel')} />
 											</ListItem>
-
-											{checkSupportPermissionType(supportModulePerformAssessment) ? (
-												<ListItem
-													className={currentSettingTab === 'performReview' ? 'active' : ''}
-													id='perform-assessment-link'
-													onClick={(e) => {
-														dispatch(currentSettingTabs('performReview'));
-														handleClose(e);
-														handleTabMenuChange(e, 3);
-													}}
-												>
-													<ListItemAvatar>
-														<PerformanceAssessmentIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('performanceAssessment')} />
-												</ListItem>
-											) : (
+											{/* 											{checkSupportPermissionType(supportModulePerformAssessment) ? (
+											 */}{' '}
+											<ListItem
+												className={currentSettingTab === 'performReview' ? 'active' : ''}
+												id='perform-assessment-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('performReview'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<PerformanceAssessmentIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('performanceAssessment')} />
+											</ListItem>
+											{/* ) : (
 												<></>
-											)}
-
+											)} */}
 											{checkSupportPermissionType(supportModulePerformDevelopment) ? (
 												<ListItem
 													className={currentSettingTab === 'adminPerformanceDevlopment' ? 'active' : ''}
@@ -472,7 +472,6 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-
 											<ListItem
 												className={currentSettingTab === 'recognition' ? 'active' : ''}
 												id='recognition-link'

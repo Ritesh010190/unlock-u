@@ -270,124 +270,131 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
 					/>
 				</ListItem>
-				{(checkSupportPermission(supportModuleAlignOkr) || checkSupportPermission(supportModuleAlignGoals)) && (
-					<ListItem>
-						<LeftMenuItem
-							btnIcon={<AlignIcon />}
-							btnText={
-								<Badge
-									invisible={
-										(!props.confidenceAlertData?.isNewOkrAlert && !goalConversationAlert?.isConversationRedDotAlert) ||
-										props.currentRoute === HOME
-									}
-									//invisible={!props.confidenceAlertData?.isNewOkrAlert}
-									variant='dot'
-									className='dot-bubble'
-									overlap='circular'
-								></Badge>
-							}
-							btnTooltip={t('alignLabel')}
-							btnId={'align-link'}
-							isActive={props.currentRoute === HOME}
-							children={
-								<>
-									{checkSupportPermission(supportModuleAlignOkr) && (
-										<List className='left-sub-menu' disablePadding>
+				{/* {checkSupportPermission(supportModuleAlignGoals) && ( */}
+				<ListItem>
+					<LeftMenuItem
+						btnIcon={<AlignIcon />}
+						btnText={
+							<Badge
+								invisible={
+									(!props.confidenceAlertData?.isNewOkrAlert && !goalConversationAlert?.isConversationRedDotAlert) ||
+									props.currentRoute === HOME
+								}
+								//invisible={!props.confidenceAlertData?.isNewOkrAlert}
+								variant='dot'
+								className='dot-bubble'
+								overlap='circular'
+							></Badge>
+						}
+						btnTooltip={t('alignLabel')}
+						btnId={'align-link'}
+						isActive={props.currentRoute === HOME}
+						children={
+							<>
+								{/* {checkSupportPermission(supportModuleAlignOkr) && ( */}
+								<Box className='left-sub-menu-row'>
+									<Typography variant='h6'>{t('okrsLabel')}</Typography>
+									<List className='left-sub-menu' disablePadding>
+										<ListItem
+											className={getActiveClassDashboard(0)}
+											onClick={(e) => handleMenuClick(e, 0, HOME)}
+											id='my-okr-link'
+										>
+											<CreateOKRIcon />
+											<Typography variant='h5'>
+												{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
+												{props.confidenceAlertData?.isNewOkrAlert ? (
+													<Tooltip
+														placement='top'
+														arrow
+														classes={{ popper: 'tooltip-alert' }}
+														title={
+															// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+															// 	props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+															// 	<List>
+															// 		<ListItem>{t('receivedNewRequest')}</ListItem>
+															// 		<ListItem>{t('updateConfidence')}</ListItem>
+															// 	</List>
+															// ) :
+															props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
+														}
+													>
+														<Badge
+															variant='dot'
+															invisible={!props.confidenceAlertData}
+															className='dot-bubble'
+															overlap='circular'
+														></Badge>
+													</Tooltip>
+												) : (
+													''
+												)}
+												{t('myOkrsLabel')}
+											</Typography>
+										</ListItem>
+										<ListItem
+											className={getActiveClassDashboard(1)}
+											onClick={(e) => handleMenuClick(e, 1, HOME)}
+											id='team-okr-link'
+										>
+											<TeamIcon />
+											<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
+										</ListItem>
+										<ListItem
+											className={getActiveClassDashboard(5)}
+											onClick={(e) => handleMenuClick(e, 5, HOME)}
+											id='alignment-map-link'
+										>
+											<AlignIcon />
+											<Typography variant='h5'>{t('alignmentMaps')}</Typography>
+										</ListItem>
+										{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
 											<ListItem
-												className={getActiveClassDashboard(0)}
-												onClick={(e) => handleMenuClick(e, 0, HOME)}
-												id='my-okr-link'
+												className={getActiveClassDashboard(4)}
+												onClick={(e) => handleMenuClick(e, 4, HOME)}
+												id='org-chart-link'
 											>
-												<CreateOKRIcon />
-												<Typography variant='h5'>
-													{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
-													{props.confidenceAlertData?.isNewOkrAlert ? (
-														<Tooltip
-															placement='top'
-															arrow
-															classes={{ popper: 'tooltip-alert' }}
-															title={
-																// props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
-																// 	props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
-																// 	<List>
-																// 		<ListItem>{t('receivedNewRequest')}</ListItem>
-																// 		<ListItem>{t('updateConfidence')}</ListItem>
-																// 	</List>
-																// ) :
-																props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest') : <></>
-															}
-														>
-															<Badge
-																variant='dot'
-																invisible={!props.confidenceAlertData}
-																className='dot-bubble'
-																overlap='circular'
-															></Badge>
-														</Tooltip>
-													) : (
-														''
-													)}
-													{t('myOkrsLabel')}
-												</Typography>
+												<OrgChartIcon />
+												<Typography variant='h5'>{t('orgChartLabel')}</Typography>
 											</ListItem>
+										)}
+										{/* {props?.userDetail?.directReports && ( */}
+										<ListItem
+											className={getActiveClassDashboard(2)}
+											onClick={(e) => handleMenuClick(e, 2, HOME)}
+											id='direct-report-link'
+										>
+											<PeopleProgressIcon />
+											<Typography variant='h5'>{t('peoplesProgress')}</Typography>
+										</ListItem>
+										{/* )} */}
+										{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
 											<ListItem
-												className={getActiveClassDashboard(1)}
-												onClick={(e) => handleMenuClick(e, 1, HOME)}
-												id='team-okr-link'
+												//className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+												className={`${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+												onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
 											>
-												<TeamIcon />
-												<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
+												<StrategicObjIcon />
+												<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
 											</ListItem>
+										) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
 											<ListItem
-												className={getActiveClassDashboard(5)}
-												onClick={(e) => handleMenuClick(e, 5, HOME)}
-												id='alignment-map-link'
+												//className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+												className={`${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
+												onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
 											>
-												<AlignIcon />
-												<Typography variant='h5'>{t('alignmentMaps')}</Typography>
+												<StrategicObjIcon />
+												<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
 											</ListItem>
-											{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
-												<ListItem
-													className={getActiveClassDashboard(4)}
-													onClick={(e) => handleMenuClick(e, 4, HOME)}
-													id='org-chart-link'
-												>
-													<OrgChartIcon />
-													<Typography variant='h5'>{t('orgChartLabel')}</Typography>
-												</ListItem>
-											)}
-											{/* {props?.userDetail?.directReports && ( */}
-											<ListItem
-												className={getActiveClassDashboard(2)}
-												onClick={(e) => handleMenuClick(e, 2, HOME)}
-												id='direct-report-link'
-											>
-												<PeopleProgressIcon />
-												<Typography variant='h5'>{t('peoplesProgress')}</Typography>
-											</ListItem>
-											{/* )} */}
-											{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
-												<ListItem
-													className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
-													onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
-												>
-													<StrategicObjIcon />
-													<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
-												</ListItem>
-											) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
-												<ListItem
-													className={`so-obj-link ${dashboardCurrentTabForSO ? getActiveClassDashboard(0) : ''}`}
-													onClick={(e) => handleMenuClick(e, 0, HOME, 'SO')}
-												>
-													<StrategicObjIcon />
-													<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
-												</ListItem>
-											) : (
-												<></>
-											)}
-										</List>
-									)}
-									{checkSupportPermission(supportModuleAlignGoals) && (
+										) : (
+											<></>
+										)}
+									</List>
+								</Box>
+								{/* )} */}
+								{!checkSupportPermission(supportModuleAlignOkr) && (
+									<Box className='left-sub-menu-row'>
+										<Typography variant='h6'>{t('kpisLabel')}</Typography>
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
 												className={getActiveClassDashboard(6)}
@@ -413,12 +420,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												</ListItem>
 											)}
 										</List>
-									)}
-								</>
-							}
-						/>
-					</ListItem>
-				)}
+									</Box>
+								)}
+							</>
+						}
+					/>
+				</ListItem>
+				{/* )} */}
 				{checkSupportPermission(supportModuleEngage) && (
 					<ListItem>
 						<LeftMenuItem
@@ -650,21 +658,21 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											</List>
 										</Box>
 									)}
-									{/* {checkSupportPermission(supportModuleAlignGoals) && ( */}
-									<Box className='left-sub-menu-row'>
-										<Typography variant='h6'>{t('performanceAssessment')}</Typography>
-										<List className='left-sub-menu' disablePadding>
-											<ListItem
-												className={`${
-													props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 0 ? 'active' : ''
-												}`}
-												id='self-review'
-												onClick={(e) => handleMenuClick(e, 0, GOAL_REVIEW)}
-											>
-												<SelfReviewIcon />
-												<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
-											</ListItem>
-											{/* <ListItem
+									{checkSupportPermission(supportModuleAlignGoals) && (
+										<Box className='left-sub-menu-row'>
+											<Typography variant='h6'>{t('goalReviewLevel')}</Typography>
+											<List className='left-sub-menu' disablePadding>
+												<ListItem
+													className={`${
+														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 0 ? 'active' : ''
+													}`}
+													id='self-review'
+													onClick={(e) => handleMenuClick(e, 0, GOAL_REVIEW)}
+												>
+													<SelfReviewIcon />
+													<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
+												</ListItem>
+												{/* <ListItem
 													id='team-review'
 													className={`${
 														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
@@ -674,33 +682,34 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 													<TeamUserIcon />
 													<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
 												</ListItem> */}
-											{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
-												<ListItem
-													id='team-review'
-													className={`${
-														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
-													}`}
-													onClick={(e) => handleMenuClick(e, 1, GOAL_REVIEW)}
-												>
-													<TeamUserIcon />
-													<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
-												</ListItem>
-											)}
-											{okrMasterData?.performanceGoalReviewPermission?.isApprovals && (
-												<ListItem
-													className={`${
-														props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''
-													}`}
-													id='review-approvals'
-													onClick={(e) => handleMenuClick(e, 2, GOAL_REVIEW)}
-												>
-													<Perform360Icon />
-													<Typography variant='h5'>{t('Approvals')}</Typography>
-												</ListItem>
-											)}
-										</List>
-									</Box>
-									{/* )} */}
+												{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
+													<ListItem
+														id='team-review'
+														className={`${
+															props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 1 ? 'active' : ''
+														}`}
+														onClick={(e) => handleMenuClick(e, 1, GOAL_REVIEW)}
+													>
+														<TeamUserIcon />
+														<Typography variant='h5'>{t('teamReviewLevel')}</Typography>
+													</ListItem>
+												)}
+												{okrMasterData?.performanceGoalReviewPermission?.isApprovals && (
+													<ListItem
+														className={`${
+															props.currentRoute === GOAL_REVIEW && props.dashboardCurrentTab === 2 ? 'active' : ''
+														}`}
+														id='review-approvals'
+														onClick={(e) => handleMenuClick(e, 2, GOAL_REVIEW)}
+													>
+														<Perform360Icon />
+														<Typography variant='h5'>{t('Approvals')}</Typography>
+													</ListItem>
+												)}
+											</List>
+										</Box>
+									)}
+
 									{checkSupportPermission(supportModulePerformAssessment) && (
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('performanceAssessment')}</Typography>

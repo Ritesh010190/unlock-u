@@ -853,4 +853,11 @@
 }
 .performance-dev-popper-menu {
 	margin-right: 10px !important;
+	.MuiPaper-elevation1 {
+		.MuiList-root {
+			.MuiListItem-root {
+				cursor: pointer;
+			}
+		}
+	}
 }
