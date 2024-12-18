@@ -53,6 +53,7 @@ const INITIAL_STATE = {
 	defaultOkrTagName: '',
 	notificationOKRCycle: 0,
 	hidePerformaceCycle: false,
+	redirectedTeamReviewDetails: null,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -207,6 +208,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, redirectedEmployeeDetails: action.payload };
 		case actionTypes.SET_PERFORMANCE_GOAL_FOR_REDIRECTION:
 			return { ...state, redirectedPerformanceGoalDetails: action.payload };
+		case actionTypes.SET_TEAM_REVIEW_FOR_REDIRECTION:
+			return { ...state, redirectedTeamReviewDetails: action.payload };
 		case actionTypes.CURRENT_ORG_TAB:
 			return { ...state, currentOrgTab: action.payload };
 		case actionTypes.CURRENT_SETTING_TAB:
