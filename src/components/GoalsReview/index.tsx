@@ -29,7 +29,6 @@ export const GoalsReview = (props: any) => {
 
 	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
-		console.log('redirectedTeamReviewDetails', redirectedTeamReviewDetails);
 		if (
 			redirectedTeamReviewDetails &&
 			redirectedTeamReviewDetails.performanceGoalCycleReviewId &&

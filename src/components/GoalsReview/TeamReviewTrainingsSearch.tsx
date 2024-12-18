@@ -340,7 +340,6 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 								optionsList={reportingToOptions}
 								onSelectOption={(value: any) => {
 									setSelectedUser([...value]);
-									console.log(value);
 									setEmptyRecords({ ...emptyRecords, reportingTo: false });
 								}}
 								blurCalled={(value: any) => {

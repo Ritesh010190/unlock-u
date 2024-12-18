@@ -108,7 +108,6 @@ export const TeamReview = (props: any) => {
 	}, []);
 
 	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
-	console.log('redirectedTeamReviewDetails -----------------------', redirectedTeamReviewDetails);
 	useEffect(() => {
 		if (
 			redirectedTeamReviewDetails &&
