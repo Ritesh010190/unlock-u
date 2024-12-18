@@ -29,7 +29,6 @@ export const GoalsReview = (props: any) => {
 
 	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
-		console.log('redirectedTeamReviewDetails', redirectedTeamReviewDetails);
 		if (
 			redirectedTeamReviewDetails &&
 			redirectedTeamReviewDetails.performanceGoalCycleReviewId &&
@@ -107,7 +106,6 @@ export const GoalsReview = (props: any) => {
 					/>
 				</GoalReviewTabPanel>
 				<GoalReviewTabPanel value={tabSelected} index={1}>
-					{console.log('performanceReviewDrUserData', performanceReviewDrUserData, performanceSelfReviewDrUserData)}
 					{(performanceReviewDrUserData && performanceReviewDrUserData.employeeId) ||
 					(performanceSelfReviewDrUserData && performanceSelfReviewDrUserData.employeeId) ? (
 						<SelfReview
