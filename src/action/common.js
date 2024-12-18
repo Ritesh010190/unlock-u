@@ -448,6 +448,12 @@ export const setPerformanceGoalForRedirection = (payload) => {
 		payload,
 	};
 };
+export const setTeamReviewForRedirection = (payload) => {
+	return {
+		type: actionTypes.SET_TEAM_REVIEW_FOR_REDIRECTION,
+		payload,
+	};
+};
 export const setNomineeDetailsForRedirection = (payload) => {
 	return {
 		type: actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION,
