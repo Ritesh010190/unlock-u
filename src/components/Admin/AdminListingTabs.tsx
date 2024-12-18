@@ -401,22 +401,23 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 														</ListItemAvatar>
 														<ListItemText primary={t('alignGoalsLabel')} />
 													</ListItem>
-													{/* 	<ListItem
-														className={currentSettingTab === 'goalReviews' ? 'active' : ''}
-														id='align-goals-link'
-														onClick={(e) => {
-															setGoalReviewOpen({ open: false, data: {} });
-															dispatch(currentSettingTabs('goalReviews'));
-															handleClose(e);
-															handleTabMenuChange(e, 3);
-														}}
-													>
-														<ListItemAvatar>
-															<GoalReviewIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('goalReviewsLevel')} />
-													</ListItem> 
-												*/}
+													{
+														<ListItem
+															className={currentSettingTab === 'goalReviews' ? 'active' : ''}
+															id='align-goals-link'
+															onClick={(e) => {
+																setGoalReviewOpen({ open: false, data: {} });
+																dispatch(currentSettingTabs('goalReviews'));
+																handleClose(e);
+																handleTabMenuChange(e, 3);
+															}}
+														>
+															<ListItemAvatar>
+																<GoalReviewIcon />
+															</ListItemAvatar>
+															<ListItemText primary={t('goalReviewsLevel')} />
+														</ListItem>
+													}
 												</>
 											) : (
 												<></>
