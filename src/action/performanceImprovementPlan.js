@@ -33,6 +33,7 @@ import {
 	deleteUploadedFilesAPI,
 	getFeedbackReasonAPI,
 	getFeedbackPermission,
+	getDownloadPipDetailsAPI,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -356,5 +357,10 @@ export const deleteFeedbackPlan = (data) => {
 export const deleteUploadedFiles = (params, data) => {
 	return () => {
 		return deleteUploadedFilesAPI(params, data);
+	};
+};
+export const getPipDetailsPdf = (data) => {
+	return () => {
+		return getDownloadPipDetailsAPI(data);
 	};
 };

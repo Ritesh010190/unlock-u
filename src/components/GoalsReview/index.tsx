@@ -80,7 +80,7 @@ export const GoalsReview = (props: any) => {
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
-							<Typography variant='h2'>{t('performanceAssessment')}</Typography>
+							<Typography variant='h2'>{t('goalReviewLevel')}</Typography>
 						</Box>
 						<GoalReviewTabs
 							tabSelected={tabSelected}

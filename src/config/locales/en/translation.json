@@ -2005,6 +2005,7 @@
 	"alignOkrsLabel": "Align - OKRs",
 	"alignGoalsLabel": "Goal Settings",
 	"goalReviewsLevel": "Goal Reviews",
+	"goalReviewLevel": "Goal Review",
 	"categoryLabel": "Category",
 	"goalLabel": "Goal",
 	"goalCycleLabel": "Goal cycle",
@@ -2353,6 +2354,7 @@
 	"hrReconsider": "Any changes made by you will be lost & form will be sent back to BU Head for reconsideration. Only conversation messages (if added by you) will be retained. Do you want to continue?",
 	"noFinalRatingLogHead": "No submissions have been made to the final rating fields yet",
 	"noFinalRatingLogSubHead": "You will start seeing the log once ratings are submitted &/or changes are made to the responses.",
-	"finalRatingLogNotes":"The response log will remain confidential to the employee however, the final response submitted will be seen. Only Manager and above reviewers can make changes to the final rating fields which will be logged below.",
-	"justifyCommentTitle":"Justification comment"
+	"finalRatingLogNotes": "The response log will remain confidential to the employee however, the final response submitted will be seen. Only Manager and above reviewers can make changes to the final rating fields which will be logged below.",
+	"justifyCommentTitle": "Justification comment",
+	"kpisLabel": "KPIs"
 }
