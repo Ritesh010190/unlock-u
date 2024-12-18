@@ -460,29 +460,36 @@ export const SelfReview: React.FC<any> = (props) => {
 										<Box className='box-head'>
 											<SelfAssessmentIcon />
 											<Box className='box-head-right'>
-												{performanceGoalsList?.selfReviewStatus === 0 ? (
-													<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevel')} icon={''} />
-												) : performanceGoalsList?.selfReviewStatus === 1 ? (
-													<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
-												) : performanceGoalsList?.selfReviewStatus === 2 ? (
-													<Typography variant='h2'>{t('doneLevel')}</Typography>
-												) : performanceGoalsList?.selfReviewStatus === 3 ? (
-													<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
-												) : (
-													// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
-													<></>
+												<Box className='box-head-right-inner'>
+													{performanceGoalsList?.selfReviewStatus === 0 ? (
+														<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevel')} icon={''} />
+													) : performanceGoalsList?.selfReviewStatus === 1 ? (
+														<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
+													) : performanceGoalsList?.selfReviewStatus === 2 ? (
+														<Typography variant='h2'>{t('doneLevel')}</Typography>
+													) : performanceGoalsList?.selfReviewStatus === 3 ? (
+														<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
+													) : (
+														// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
+														<></>
+													)}
+													{performanceGoalsList?.selfReviewStatus === Enums.ONE ||
+														(performanceGoalsList?.selfReviewStatus === Enums.THREE && (
+															<Box className='goal-review-status'>
+																<Chip
+																	className={
+																		performanceGoalsList?.selfReviewStatus === Enums.ONE ? 'draft-chip' : 'lagging-chip'
+																	}
+																	label={performanceGoalsList.selfReviewStatusName}
+																/>
+															</Box>
+														))}
+												</Box>
+												{performanceGoalsList?.selfScoreRating && (
+													<Typography variant='h6' className='font-weight-normal'>
+														{performanceGoalsList?.selfScoreRating}
+													</Typography>
 												)}
-												{performanceGoalsList?.selfReviewStatus === Enums.ONE ||
-													(performanceGoalsList?.selfReviewStatus === Enums.THREE && (
-														<Box className='goal-review-status'>
-															<Chip
-																className={
-																	performanceGoalsList?.selfReviewStatus === Enums.ONE ? 'draft-chip' : 'lagging-chip'
-																}
-																label={performanceGoalsList.selfReviewStatusName}
-															/>
-														</Box>
-													))}
 											</Box>
 										</Box>
 									</Box>
@@ -502,36 +509,46 @@ export const SelfReview: React.FC<any> = (props) => {
 											<ManagerAssessmentIcon />
 											{fromTeamDetails ? (
 												<Box className='box-head-right'>
-													{performanceGoalsList?.managerReviewStatus === 0 ? (
-														<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevel')} icon={''} />
-													) : performanceGoalsList?.managerReviewStatus === 1 ? (
-														<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
-													) : performanceGoalsList?.managerReviewStatus === 2 ? (
-														<Typography variant='h2'>{t('doneLevel')}</Typography>
-													) : (
-														<></>
-													)}
-													{performanceGoalsList?.managerReviewStatus === Enums.ONE && (
-														<Box className='goal-review-status'>
-															<Chip
-																className={performanceGoalsList?.managerReviewStatus === Enums.ONE ? 'draft-chip' : ''}
-																label={'Draft'}
+													<Box className='box-head-right-inner'>
+														{performanceGoalsList?.managerReviewStatus === 0 ? (
+															<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevel')} icon={''} />
+														) : performanceGoalsList?.managerReviewStatus === 1 ? (
+															<OKRButton
+																className={`btn-link give-review-btn`}
+																text={t('resumeReviewLabel')}
+																icon={''}
 															/>
-														</Box>
-													)}
+														) : performanceGoalsList?.managerReviewStatus === 2 ? (
+															<Typography variant='h2'>{t('doneLevel')}</Typography>
+														) : (
+															<></>
+														)}
+														{performanceGoalsList?.managerReviewStatus === Enums.ONE && (
+															<Box className='goal-review-status'>
+																<Chip
+																	className={
+																		performanceGoalsList?.managerReviewStatus === Enums.ONE ? 'draft-chip' : ''
+																	}
+																	label={'Draft'}
+																/>
+															</Box>
+														)}
+													</Box>
 												</Box>
 											) : (
 												<Box className='box-head-right'>
-													{performanceGoalsList?.managerReviewStatus === 0 ||
-													performanceGoalsList?.managerReviewStatus === 1 ? (
-														<Typography variant='h2' className='blank-text'>
-															--
-														</Typography>
-													) : performanceGoalsList?.managerReviewStatus === 2 ? (
-														<Typography variant='h2'>{t('doneLevel')}</Typography>
-													) : (
-														<></>
-													)}
+													<Box className='box-head-right-inner'>
+														{performanceGoalsList?.managerReviewStatus === 0 ||
+														performanceGoalsList?.managerReviewStatus === 1 ? (
+															<Typography variant='h2' className='blank-text'>
+																--
+															</Typography>
+														) : performanceGoalsList?.managerReviewStatus === 2 ? (
+															<Typography variant='h2'>{t('doneLevel')}</Typography>
+														) : (
+															<></>
+														)}
+													</Box>
 												</Box>
 											)}
 										</Box>
@@ -553,14 +570,16 @@ export const SelfReview: React.FC<any> = (props) => {
 										<Box className='box-head'>
 											<ChangeStatusIcon />
 											<Box className='box-head-right'>
-												<Typography variant='h6' className='font-weight-normal'>
-													{drUserData.performanceGoalReviewWorkFlowType}
-												</Typography>
-												<Box className='goal-review-status'>
-													<Chip
-														className={drUserData.statusName === 'Publish' ? 'on-track-chip' : 'lagging-chip'}
-														label={drUserData.statusName}
-													/>
+												<Box className='box-head-right-inner'>
+													<Typography variant='h6' className='font-weight-normal'>
+														{drUserData.performanceGoalReviewWorkFlowType}
+													</Typography>
+													<Box className='goal-review-status'>
+														<Chip
+															className={drUserData.statusName === 'Publish' ? 'on-track-chip' : 'lagging-chip'}
+															label={drUserData.statusName}
+														/>
+													</Box>
 												</Box>
 											</Box>
 										</Box>
