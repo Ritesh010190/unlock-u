@@ -39,7 +39,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
-import { ENGAGE, HOME, PERFORM, USER_VIEW, RECOGNIZE, PERFORM_DEVELOPMENT } from '../../config/app-url';
+import { ENGAGE, HOME, PERFORM, USER_VIEW, RECOGNIZE, PERFORM_DEVELOPMENT, GOAL_REVIEW } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -60,6 +60,7 @@ import {
 	currentDashboardTabForSONotificationRedirection,
 	setNomineeDetailsForRedirection,
 	setPerformanceGoalForRedirection,
+	setTeamReviewForRedirection,
 	updateRoute,
 	showOnCreatePopup,
 	notificationOkrCycle,
@@ -738,6 +739,31 @@ export default function Notification(props) {
 		}
 	};
 
+	const handleTeamReviewNotification = (e, item) => {
+		const { url } = item || {};
+		//teamreview/2/11/60/708/708
+		const urlValues = url && url.includes('/') ? url.split('/') : [];
+		const tabId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+		const performanceGoalCycleReviewId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+		const assessmentId = urlValues[3] ? parseInt(urlValues[3]) : 0;
+		const employeeId = urlValues[4] ? parseInt(urlValues[4]) : 0;
+
+		handleReadNotification(item);
+		handleNotificationClose();
+		const payload = {
+			tabId: tabId > 0 ? tabId - 1 : 0,
+			performanceGoalCycleReviewId,
+			assessmentId,
+			employeeId,
+			firstName: item.firstName,
+			lastName: item.lastName,
+			imagePath: item.imagePath,
+		};
+		dispatch(setTeamReviewForRedirection(payload));
+		dispatch(updateRoute(GOAL_REVIEW));
+		history.push(GOAL_REVIEW);
+	};
+
 	const handleNotesDifferentCycle = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
@@ -759,6 +785,20 @@ export default function Notification(props) {
 			const type1 = itemArray[5] ? parseInt(itemArray[5]) : 0;
 			let flag = false;
 			if (notification.url && notification.url.toLowerCase().includes('conversations') && type1 > 0) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+	const handleTeamReviewDifferentCycle = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			const type1 = itemArray[5] ? parseInt(itemArray[5]) : 0;
+			let flag = false;
+			if (notification.url && notification.url.toLowerCase().includes('teamreview') && type1 > 0) {
 				flag = true;
 			} else {
 				flag = false;
@@ -1836,6 +1876,24 @@ export default function Notification(props) {
 						</ListItemText>
 					) : handleConversationsDifferentCycle(item) ? (
 						<ListItemText onClick={(e) => handleConversationsDifferentCycleItem(e, item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
+							{item.url.includes('ChangeLeader') && (
+								<Box className='notification-actions'>
+									<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+										{t('viewOkr')}
+									</Button>
+								</Box>
+							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					) : handleTeamReviewDifferentCycle(item) ? (
+						<ListItemText onClick={(e) => handleTeamReviewNotification(e, item)}>
 							<Typography
 								id={`notification-msg-${item.id}`}
 								component='p'

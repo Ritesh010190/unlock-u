@@ -8,12 +8,12 @@ import '../../styles/pages/goals-review/goalsReview.scss';
 import { CycleTab } from './CycleTab';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetails } from '../../config/utils';
-import { currentDashboardTab, hidePerformanceCycle } from '../../action/common';
+import { currentDashboardTab, hidePerformanceCycle, setTeamReviewForRedirection } from '../../action/common';
 import { UserPerformTabPanel, UserPerformTabs } from '../UserPerformance/UserPerformTabs';
 import { SelfReview } from './SelfReview';
 import { TeamReview } from './TeamReview';
 import { GoalReviewTabPanel, GoalReviewTabs } from './GoalReviewTabs';
-import { setPerformanceReviewDrUserData } from '../../action/adminSettings';
+import { setPerformanceReviewDrUserData, setPerformanceSelfReviewDrUserData } from '../../action/adminSettings';
 
 export const GoalsReview = (props: any) => {
 	const { t } = useTranslation();
@@ -22,12 +22,32 @@ export const GoalsReview = (props: any) => {
 	const { performanceSelfReviewDrUserData, performanceReviewDrUserData } = useSelector(
 		(state: any) => state.adminSettingReducer
 	);
-
 	const [tabSelected, setTabSelected] = useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [userData, setUserData] = useState<any>(null);
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 
+	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
+	useEffect(() => {
+		console.log('redirectedTeamReviewDetails', redirectedTeamReviewDetails);
+		if (
+			redirectedTeamReviewDetails &&
+			redirectedTeamReviewDetails.performanceGoalCycleReviewId &&
+			redirectedTeamReviewDetails.employeeId
+		) {
+			setTabSelected(1);
+
+			dispatch(
+				setPerformanceSelfReviewDrUserData({
+					...redirectedTeamReviewDetails,
+					fromManager: true,
+					fromApproval: false,
+					teamReviewUserListResponse: { ...redirectedTeamReviewDetails },
+				})
+			);
+			dispatch(setTeamReviewForRedirection(null));
+		}
+	}, [redirectedTeamReviewDetails]);
 	useEffect(() => {
 		dispatch(hidePerformanceCycle(true));
 		setUserData(getUserDetails());
@@ -87,6 +107,7 @@ export const GoalsReview = (props: any) => {
 					/>
 				</GoalReviewTabPanel>
 				<GoalReviewTabPanel value={tabSelected} index={1}>
+					{console.log('performanceReviewDrUserData', performanceReviewDrUserData, performanceSelfReviewDrUserData)}
 					{(performanceReviewDrUserData && performanceReviewDrUserData.employeeId) ||
 					(performanceSelfReviewDrUserData && performanceSelfReviewDrUserData.employeeId) ? (
 						<SelfReview

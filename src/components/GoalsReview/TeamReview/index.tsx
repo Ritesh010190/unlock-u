@@ -48,7 +48,11 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ConversationIcon, DirectReportReviewIcon, FinalAssessmentIcon } from '../../../config/svg/CommonSvg';
 import { getOkrMasterData } from '../../../action/myGoal';
-import { getTeamReviewUserList, getGoalAlertConversation } from '../../../action/adminSettings';
+import {
+	getTeamReviewUserList,
+	getGoalAlertConversation,
+	setPerformanceSelfReviewDrUserData,
+} from '../../../action/adminSettings';
 import { Enums } from '../../../config/enums';
 import { TeamReviewStats } from './TeamReviewStats';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -63,6 +67,7 @@ import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/
 import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { TeamReviewFilterList } from '../../../config/constant';
+import { setTeamReviewForRedirection } from '../../../action/common';
 
 export const TeamReview = (props: any) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails, fromApproval } =
@@ -102,6 +107,16 @@ export const TeamReview = (props: any) => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
 
+	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
+	console.log('redirectedTeamReviewDetails -----------------------', redirectedTeamReviewDetails);
+	useEffect(() => {
+		if (
+			redirectedTeamReviewDetails &&
+			redirectedTeamReviewDetails.performanceGoalCycleReviewId &&
+			redirectedTeamReviewDetails.employeeId
+		) {
+		}
+	}, [redirectedTeamReviewDetails]);
 	useEffect(() => {
 		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
 			let performanceGoalReviewCycleId =

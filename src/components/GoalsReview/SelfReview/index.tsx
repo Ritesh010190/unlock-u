@@ -64,7 +64,7 @@ export const SelfReview: React.FC<any> = (props) => {
 	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 	const [openReviewApproval, setOpenReviewApproval] = useState<boolean>(false);
 	const [anchorElReviewApproval, setAnchorElReviewApproval] = useState<HTMLElement | null>(null);
-
+	console.log('drUserData', drUserData);
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 20);
 	const maxDateValue = new Date();
@@ -184,6 +184,7 @@ export const SelfReview: React.FC<any> = (props) => {
 				currentGoalReviewCycle && currentGoalReviewCycle.performanceGoalReviewCycleId
 					? currentGoalReviewCycle.performanceGoalReviewCycleId
 					: 0;
+			console.log('drUserData?.employeeId', drUserData, drUserData?.employeeId);
 			let requestParam: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}`;
 			let requestParamManager: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${
 				drUserData?.employeeId
