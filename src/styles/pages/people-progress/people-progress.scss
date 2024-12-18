@@ -1,6 +1,7 @@
 @import '../../sass-utils/variables';
 
 .people-progress-panel-area {
+	margin-top: 15px;
 	.welcome-content {
 		padding-top: 50px;
 		object {
@@ -129,6 +130,13 @@
 					svg {
 						margin-left: 10px;
 					}
+				}
+			}
+		}
+		.user-search {
+			.user-search-chip {
+				.MuiChip-root {
+					padding: 0 0 0 7px;
 				}
 			}
 		}

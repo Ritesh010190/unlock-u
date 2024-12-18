@@ -17,6 +17,7 @@ import {
 	directReportsFeedbackReport,
 	userWiseOkrProgressReport,
 	goalSettingReversalReport,
+	feedbackReportPermission,
 } from '../../Admin/AdminConstant';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { DownloadReportIcon } from '../../../config/svg/CommonSvg';
@@ -1069,7 +1070,6 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-
 						{checkPermission(getPermissionResult?.employeePermissions, goalSettingReversalReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
@@ -1119,7 +1119,6 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-
 						{checkPermission(getPermissionResult?.employeePermissions, userWiseOkrProgressReport) ? (
 							<MenuItem className='reports-download'>
 								<Box className='col col-1'>
@@ -1176,7 +1175,6 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-
 						{checkPermission(getPermissionResult?.employeePermissions, directReportsFeedbackReport) &&
 						okrMasterData?.employeeFeedbackPermission?.isFeedbackVisibleToRM ? (
 							<MenuItem className='reports-download'>
@@ -1219,47 +1217,48 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-						{/* {roleId === 1 ? (
-									<MenuItem className='reports-download'>
-										<Box className='col col-1'>
-											<Typography variant='body1'>{t('orgPersonalFeedbackReport')}</Typography>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('feedbackSubhead')}
-											</Typography>
+						{checkPermission(getPermissionResult?.employeePermissions, feedbackReportPermission) ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('orgPersonalFeedbackReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('feedbackSubhead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleOrgPersonalFeedbackReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setOrgPersonalFeedbackReportData}
+											performList={orgPersonalFeedbackReportData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											feedbackReport(2);
+										}}
+									/>
+									{feedbackLoader === 2 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
 										</Box>
-										<Box className='col col-2'>
-											<Box className='helperText-bottom drawer-date-field'>
-												<CycleDropdownDownloadReport
-													{...props}
-													className={'cycle-dropdown-dl-report'}
-													handleCycleClick={handleOrgPersonalFeedbackReportClick}
-													performanceCycleReportList={daysSelectionList}
-													dropdownType={'performReport'}
-													setPerformList={setOrgPersonalFeedbackReportData}
-													performList={orgPersonalFeedbackReportData}
-												/>
-											</Box>
-										</Box>
-										<Box className='col col-3'>
-											<OKRButton
-												text={'Download'}
-												className='btn-primary'
-												handleClick={() => {
-													feedbackReport(2);
-												}}
-											/>
-											{feedbackLoader === 2 && (
-												<Box className='spinner'>
-													<Box className='bounce1'></Box>
-													<Box className='bounce2'></Box>
-													<Box className='bounce3'></Box>
-												</Box>
-											)}
-										</Box>
-									</MenuItem>
-								) : (
-									<></>
-								)} */}
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+
 						{/* {directReports && okrMasterData?.performanceImprovementPlanPermission?.isPIPVisibleToRM ? (
 									<MenuItem className='reports-download'>
 										<Box className='col col-1'>
@@ -1342,7 +1341,6 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-
 						{checkPermission(getPermissionResult?.employeePermissions, performanceAssessmentQuickStatusReports) &&
 						isAssessmentReportsShow ? (
 							<MenuItem className='reports-download'>
@@ -1415,7 +1413,6 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-
 						{checkPermission(getPermissionResult?.employeePermissions, performanceAssessmentDetailedStatusReports) &&
 						isAssessmentReportsShow ? (
 							<MenuItem className='reports-download'>
@@ -1609,7 +1606,6 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
-
 						{tenantData && tenantData.domainName === CompunnelDomainName ? (
 							<>
 								<MenuItem className='reports-download'>

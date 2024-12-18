@@ -41,7 +41,7 @@ function a11yProps(index: number) {
 }
 
 export const OkrListingTabs: React.FC<any> = (props) => {
-	const { t, tabValue, handleTabChange, userDetail, okrType, showHideArchiveList, showArchiveList } = props;
+	const { t, tabValue, handleTabChange, userDetail, okrType, showHideArchiveList, showArchiveList, isGoalTabs } = props;
 	const { goalConversationAlert } = useSelector((state: any) => state.adminSettingReducer);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -62,7 +62,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{checkSupportPermission(supportModuleAlignOkr) && (
+			{!isGoalTabs() && (
 				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 					<Tab
 						className={`my-okr-tab not-filled-icon ${showArchiveList ? 'selected' : ''} `}
@@ -95,7 +95,9 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 													overlap='rectangular'
 													badgeContent={<AlertInfoIcon />}
 												></Badge>
-											) : <></>}
+											) : (
+												<></>
+											)}
 										</Tooltip>
 										{/* ) : (
 											''
@@ -161,14 +163,19 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				)} */}
 				</Tabs>
 			)}
-			{checkSupportPermission(supportModuleAlignGoals) && (
+			{isGoalTabs() && (
 				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 					<Tab
 						value={6}
 						label={
 							<Box className='btn-text-wrap'>
 								{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 && (
-									<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={goalConversationAlert.conversationRedDotAlert + ' new goal message(s)' }>
+									<Tooltip
+										placement='top'
+										arrow
+										classes={{ popper: 'tooltip-alert' }}
+										title={goalConversationAlert.conversationRedDotAlert + ' new goal message(s)'}
+									>
 										<Badge
 											className={'badge-icon okr-badge-icon'}
 											overlap='rectangular'

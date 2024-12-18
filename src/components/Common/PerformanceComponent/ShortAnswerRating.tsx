@@ -84,7 +84,7 @@ export const ShortAnswerRating = (props: any) => {
 		const empUserId = encodeBase64(`${userId}~${seckey}`);
 
 		setIframeUrl(
-			`https://aiauthor${ubotApiEndpointSuffix}.unlocku.com/loginSSO?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}&empUI=${empUserId}`
+			`https://aiauthor${ubotApiEndpointSuffix}.unlocku.com/login?OrgId=${orgencode}&ProjId=${projectencode}&EmailId=${emailidencode}&MoName=${pms}&Prompt=${prompt}&empN=${empName}&empUI=${empUserId}`
 		);
 	};
 
