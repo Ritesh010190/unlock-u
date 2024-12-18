@@ -113,7 +113,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		},
 		yAxis: {
 			min: 0,
-			max: 5,
+			max: finalRatingData?.scoreCalculatedOn,
 			tickPixelInterval: 72,
 			tickPosition: 'inside',
 			tickColor: '#FFFFFF',
@@ -130,7 +130,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 			plotBands: [
 				{
 					from: 0,
-					to: 5,
+					to: finalRatingData?.scoreCalculatedOn,
 					color: '#debdff',
 					thickness: 25,
 					borderRadius: '50%',
