@@ -68,6 +68,7 @@ export const TrainingData: React.FC<any> = (props) => {
 			removeTrainingIds: [],
 		},
 		otherTrainings: '',
+		justificationToChangeTheRating: '',
 	};
 	const finalRatingDataContentError = {
 		oneonOneDate: '',
@@ -77,6 +78,7 @@ export const TrainingData: React.FC<any> = (props) => {
 		promotionDesignation: '',
 		finalComment: '',
 		changedFinalRatingId: '',
+		justificationToChangeTheRating: '',
 	};
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -155,6 +157,9 @@ export const TrainingData: React.FC<any> = (props) => {
 				if (ratingDataObject.eligibleForPromotion === null) {
 					ratingDataObject.eligibleForPromotion = false;
 				}
+				if (ratingDataObject.justificationToChangeTheRating !== '') {
+					ratingDataObject.isDropDownChanged = true;
+				}
 
 				if (response.data.entity.oneonOneDate) {
 					setSelectedKrDateRange(moment(new Date(response.data.entity.oneonOneDate)));
@@ -205,6 +210,10 @@ export const TrainingData: React.FC<any> = (props) => {
 			errorObject.otherTrainings = 'Please enter final comments';
 			isError = true;
 		}
+		if (finalRatingData.isDropDownChanged && finalRatingData.justificationToChangeTheRating.trim() === '') {
+			errorObject.justificationToChangeTheRating = 'Please select Justification to Change the rating';
+			isError = true;
+		}
 		if (isError && !isDraft) {
 			setFinalRatingDataError({ ...errorObject });
 		}
@@ -247,6 +256,7 @@ export const TrainingData: React.FC<any> = (props) => {
 				getUserPerformanceGoalsList();
 				dispatch(setPerformanceReviewDrUserData({}));
 			}
+			setFinalRatingDataError(finalRatingDataContentError);
 			loadFinalRatingData();
 			window.scroll({ top: 0, behavior: 'smooth' });
 		} else {
