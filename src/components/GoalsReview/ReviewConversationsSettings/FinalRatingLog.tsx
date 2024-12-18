@@ -6,6 +6,7 @@ import { Enums } from '../../../config/enums';
 import { getMonthDateYearTime, getTime, getUserName } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
+import { ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const FinalRatingLog: React.FC<any> = (props) => {
 	const { drUserData, t, kr } = props;
@@ -34,6 +35,12 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 
 	return (
 		<Box className='response-log-area'>
+			{/* <Box className='information-message'>
+				<Typography variant='h6' className='no-sentence-case'>
+					<ReportsTooltipIcon />
+					<span dangerouslySetInnerHTML={{ __html: t('finalRatingLogNotes') }}></span>
+				</Typography>
+			</Box> */}
 			{finalRatingResponse && finalRatingResponse?.length ? (
 				<List disablePadding>
 					{finalRatingResponse?.map((item: any) => {

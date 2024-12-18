@@ -455,11 +455,13 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 									<Box className='courses-content-section'>
 										<Box className='course-content-header'>
 											<Typography variant='subtitle2'>{item.category}</Typography>
-											<Tooltip title='Tooltip Text' arrow>
-												<Typography variant='h4' className='font-weight-normal'>
-													{item.shortName}
-												</Typography>
-											</Tooltip>
+											<Box className='course-title'>
+												<Tooltip classes={{ popper: 'tooltip-layout-trainings' }} title={item.shortName} arrow>
+													<Typography variant='h4' className='font-weight-normal'>
+														{item.shortName}
+													</Typography>
+												</Tooltip>
+											</Box>
 										</Box>
 										<Box className='course-session'>
 											<Box className='course-published'>
@@ -468,7 +470,11 @@ export const TeamReviewTrainingsSearch: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='course-description'>
-											<Tooltip title='Tooltip Text' arrow>
+											<Tooltip
+												classes={{ popper: 'tooltip-layout-trainings' }}
+												title={item?.description && <span dangerouslySetInnerHTML={{ __html: item?.description }} />}
+												arrow
+											>
 												<Typography
 													variant='body2'
 													className='font-weight-normal'

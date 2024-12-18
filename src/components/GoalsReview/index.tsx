@@ -106,6 +106,7 @@ export const GoalsReview = (props: any) => {
 					/>
 				</GoalReviewTabPanel>
 				<GoalReviewTabPanel value={tabSelected} index={1}>
+					{console.log('performanceReviewDrUserData', performanceReviewDrUserData, performanceSelfReviewDrUserData)}
 					{(performanceReviewDrUserData && performanceReviewDrUserData.employeeId) ||
 					(performanceSelfReviewDrUserData && performanceSelfReviewDrUserData.employeeId) ? (
 						<SelfReview

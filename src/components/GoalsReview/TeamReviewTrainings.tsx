@@ -32,7 +32,7 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 				<Box className='personalized-growth-head'>
 					<Box
 						className={`personalized-growth-head-left ${
-							finalRatingDataError && finalRatingDataError.otherTrainings ? 'helperText-bottom' : ''
+							finalRatingDataError && finalRatingDataError?.otherTrainings ? 'helperText-bottom' : ''
 						}`}
 					>
 						<Typography variant='h4' className='font-weight-normal'>
@@ -41,12 +41,12 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						<Typography variant='subtitle2' className='subtitle3'>
 							{t('personalizedGrowthPathwaysText')}
 						</Typography>
-						{finalRatingDataError && finalRatingDataError.otherTrainings && (
+						{finalRatingDataError && finalRatingDataError?.otherTrainings && (
 							<Typography className='error-field'>Please select either of 2 options</Typography>
 						)}
 					</Box>
 					<Box className='personalized-growth-head-right'>
-						{finalRatingData.isSubmitBtnVissible && (
+						{finalRatingData?.isSubmitBtnVissible && (
 							<OKRButton
 								className='add-btn'
 								icon={<AddIconSvg />}
@@ -56,13 +56,13 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						)}
 					</Box>
 				</Box>
-				{trainingDataFinal && trainingDataFinal.length > 0 ? (
+				{trainingDataFinal && trainingDataFinal?.length > 0 ? (
 					<Box className='course-card-panel-list'>
 						{trainingDataFinal.map((item: any, index: number) => (
 							<Box className='course-card-panel'>
 								<Box className='courses-img'>
 									<img src={item.thumbnail} alt='course-img' />
-									{finalRatingData.isSubmitBtnVissible && (
+									{finalRatingData?.isSubmitBtnVissible && (
 										<OKRButton
 											icon={<CrossIcon />}
 											className={'btn-cross'}
@@ -75,26 +75,28 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 								</Box>
 								<Box className='courses-content-section'>
 									<Box className='course-content-header'>
-										<Typography variant='subtitle2'>{item.category}</Typography>
-										<Tooltip title='Tooltip Text' arrow>
-											<Typography variant='h4' className='font-weight-normal'>
-												{item.shortName}{' '}
-											</Typography>
-										</Tooltip>
+										<Typography variant='subtitle2'>{item?.category}</Typography>
+										<Box className='course-title'>
+											<Tooltip classes={{ popper: 'tooltip-layout-trainings' }} title={item?.shortName} arrow>
+												<Typography variant='h4' className='font-weight-normal'>
+													{item?.shortName}{' '}
+												</Typography>
+											</Tooltip>
+										</Box>
 									</Box>
 									<Box className='course-session'>
 										<Box className='course-published'>
 											<CalendarIcon />
-											<Typography variant='h6'>{item.startDate}</Typography>
+											<Typography variant='h6'>{item?.startDate}</Typography>
 										</Box>
 									</Box>
 									<Box className='course-description'>
-										<Tooltip title='Tooltip Text' arrow>
-											<Typography
-												variant='body2'
-												className='font-weight-normal'
-												dangerouslySetInnerHTML={{ __html: item.description }}
-											></Typography>
+										<Tooltip
+											classes={{ popper: 'tooltip-layout-trainings' }}
+											title={item?.description && <span dangerouslySetInnerHTML={{ __html: item?.description }} />}
+											arrow
+										>
+											<Box dangerouslySetInnerHTML={{ __html: item?.description }}></Box>
 										</Tooltip>
 									</Box>
 								</Box>
