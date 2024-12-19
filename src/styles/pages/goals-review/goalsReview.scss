@@ -1417,8 +1417,8 @@
 			display: -ms-grid;
 			display: grid;
 			grid-gap: 30px;
-			-ms-grid-columns: repeat(4, 1fr);
-			grid-template-columns: repeat(4, 1fr);
+			-ms-grid-columns: 1fr 3fr;
+			grid-template-columns: 1fr 3fr;
 			.user-final-review-info-col {
 				.select-rating-box {
 					.MuiTypography-body1 {
@@ -1569,6 +1569,19 @@
 							margin-top: 30px;
 						}
 					}
+				}
+			}
+			.user-final-review-info-col2 {
+				display: -ms-grid;
+				display: grid;
+				grid-gap: 30px;
+				-ms-grid-columns: repeat(2, 1fr);
+				grid-template-columns: repeat(2, 1fr);
+			}
+			.final-rating-justify-comment {
+				margin-top: 25px;
+				.justification-comment-field {
+					width: 100%;
 				}
 			}
 		}
