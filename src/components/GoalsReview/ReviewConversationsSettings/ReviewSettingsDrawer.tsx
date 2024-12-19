@@ -42,6 +42,7 @@ export const ReviewSettingsDrawer: React.FC<any> = (props) => {
 	const { t, handleTabChange = {}, tabSelected = 0, loader, setLoader, kr } = props;
 	const [goalDocumentCount, setGoalDocumentCount] = useState<number>(0);
 	const { goalAttachmentCont } = useSelector((state: any) => state?.adminSettingReducer);
+	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 	useEffect(() => {
 		//setGoalDocumentCount(props.kr.documentCount);
 	}, []);
@@ -70,9 +71,15 @@ export const ReviewSettingsDrawer: React.FC<any> = (props) => {
 				</Box>
 				<Box className='review-period'>
 					<CalendarIcon />
-					{getMonthDateYear(kr.teamReviewUserListResponse?.startDate) +
+					{getMonthDateYear(
+						currentGoalReviewCycle?.startDate
+							? currentGoalReviewCycle.startDate
+							: kr.teamReviewUserListResponse?.startDate
+					) +
 						' - ' +
-						getMonthDateYear(kr.teamReviewUserListResponse?.endDate)}
+						getMonthDateYear(
+							currentGoalReviewCycle?.endDate ? currentGoalReviewCycle.endDate : kr.teamReviewUserListResponse?.endDate
+						)}
 				</Box>
 			</Box>
 
