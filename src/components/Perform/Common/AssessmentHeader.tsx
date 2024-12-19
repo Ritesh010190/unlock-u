@@ -409,7 +409,7 @@ export const AssessmentHeader = (props: any) => {
 							</Box>
 
 							<Box className='box-content'>
-								<Typography variant='h5'>{t('finalRating')}</Typography>
+								<Typography variant='h5'>{t('finalAssessment')}</Typography>
 								<Typography variant='h6'>
 									{okrMasterData?.performanceAssessmentTextResponses[4]?.constantDescription || ''}
 								</Typography>
@@ -438,7 +438,7 @@ export const AssessmentHeader = (props: any) => {
 									)}
 								</Box>
 								<Box className='box-content'>
-									<Typography variant='h5'>{t('finalRating')}</Typography>
+									<Typography variant='h5'>{t('finalAssessment')}</Typography>
 									<Box className='final-assessment-selection-box'>
 										<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
 											<OKRButton

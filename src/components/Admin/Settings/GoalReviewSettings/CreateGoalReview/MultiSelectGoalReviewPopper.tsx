@@ -16,6 +16,8 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 		setIsFormEdited,
 		nonRatingQuestion,
 		setNonRatingQuestion,
+		selCycleValue = null,
+		isDisabled,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -26,6 +28,11 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 	const [selectedValue, setSelectedValue] = useState<any>([]);
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
+	useEffect(() => {
+		if (selCycleValue && selCycleValue.length > 0) {
+			setSelectedValue(selCycleValue);
+		}
+	}, [selCycleValue]);
 
 	useEffect(() => {
 		if (formObjectData?.performanceGoalCycleId) {
@@ -149,7 +156,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 		}
 		setAssessmentPreview({
 			open: true,
-			details: { ...details, formQuestionListRequest: details.ratingFormSectionResponse } || null,
+			//details: { ...details, formQuestionListRequest: details.ratingFormSectionResponse } || null,
 		});
 	};
 	return (
@@ -179,6 +186,7 @@ export const MultiSelectGoalReviewPopper: React.FC<any> = (props: any) => {
 				isMenuOpen={setIsMenuOpen}
 				handleIconClick={handlOpenDialog}
 				hideLoadMore={true}
+				disabled={isDisabled}
 			/>
 			{assessmentPreview && assessmentPreview?.open ? (
 				<AssessmentPopup

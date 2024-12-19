@@ -145,7 +145,6 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 				}
 				setMinDateValue(minEndDateValue);
 			}
-			console.log(formData);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openCreatePipForm]);
@@ -254,7 +253,7 @@ export const CreateFeedback: React.FC<any> = (props: any) => {
 			saveFeedback(postData);
 		} else {
 			if (isFormEdited === true) {
-				setModalProps({ open: true, event: null, message: t('checkinUnsavedMessage'), type: 1 });
+				setModalProps({ open: true, event: null, message: t('unSavedItemAlert'), type: 1 });
 			} else {
 				setOpenFeedbackDrawer({
 					open: false,

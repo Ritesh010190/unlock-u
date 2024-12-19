@@ -598,11 +598,7 @@ export const MultipleAssessment = (props: any) => {
 				)}
 			</div>
 			{modalProps.open && (
-				<AlertDialog
-					message={t('checkinUnsavedMessage')}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
+				<AlertDialog message={t('unSavedItemAlert')} handleCloseModal={handleCloseModal} modalOpen={modalProps.open} />
 			)}
 
 			{modalManagerAssessmentProps.open && (

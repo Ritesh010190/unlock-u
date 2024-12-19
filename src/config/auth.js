@@ -357,8 +357,8 @@ export const requestOKR = async (path, data, method, axiosConfig) => {
 export const requestAIBot = async (path, data, method, originHost, axiosConfig) => {
 	let headers = {};
 	headers = {
-		'Authorization': '',
-		'AccessTokenId': '',
+		Authorization: '',
+		AccessTokenId: '',
 		OriginHost: originHost,
 		'Ocp-Apim-Subscription-Key': process.env.REACT_APP_AZURE_SUBSCRIPTIONKEYBOT,
 		token: getCryptoToken(),
@@ -379,7 +379,7 @@ export const requestAIBotDataReader = async (path, data, method, originHost, axi
 		origin_host: originHost,
 	};
 	headers = {
-		"Content-Type": "application/json",
+		'Content-Type': 'application/json',
 		'Access-Control-Allow-Origin': '*',
 		'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
 	};

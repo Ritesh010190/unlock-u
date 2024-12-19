@@ -254,7 +254,7 @@ export const CreateThreeSixtyExperience: React.FC<any> = (props: any) => {
 			saveFeedback(postData);
 		} else {
 			if (isFormEdited === true) {
-				setModalProps({ open: true, event: null, message: t('checkinUnsavedMessage'), type: 1 });
+				setModalProps({ open: true, event: null, message: t('unSavedItemAlert'), type: 1 });
 			} else {
 				setOpenFeedbackDrawer({
 					open: false,

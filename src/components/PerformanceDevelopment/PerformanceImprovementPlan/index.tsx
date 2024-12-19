@@ -251,7 +251,7 @@ export const PerformanceImprovementPlan = (props: any) => {
 				if (dialogDiv.length === 0) {
 					event.preventDefault();
 					event.stopPropagation();
-					setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+					setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('unSavedItemAlert') });
 				}
 			} else {
 				//
@@ -696,13 +696,13 @@ export const PerformanceImprovementPlan = (props: any) => {
 						  })
 						: [];
 				updatedPipFormDetails.performanceImprovementPlanStatusId = status || Enums.ONE;
-				
-				if (updatedPipFormDetails.reviewers && updatedPipFormDetails.reviewers.length > 0){
+
+				if (updatedPipFormDetails.reviewers && updatedPipFormDetails.reviewers.length > 0) {
 					updatedPipFormDetails.performanceImprovementPlanReviewDates.forEach((revierwes: any) => {
 						updatedPipFormDetails.reviewers.forEach((item: any) => {
-							revierwes.reviewerIds.push(item.id)
-						})
-					})
+							revierwes.reviewerIds.push(item.id);
+						});
+					});
 				}
 				const requestPayload = { ...updatedPipFormDetails };
 				let response: any = null;
@@ -826,7 +826,6 @@ export const PerformanceImprovementPlan = (props: any) => {
 			} else if (modalProps?.type === 'NomineeSearch') {
 				handleSavePIPFormAPICall(Enums.TWO, modalProps?.details);
 				setModalProps({ open: false, event: null, message: '' });
-
 			}
 			setModalProps({ open: false, event: null, message: '' });
 		} else {

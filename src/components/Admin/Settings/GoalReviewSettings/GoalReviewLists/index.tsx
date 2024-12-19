@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Box, Chip, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon, SortingIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon, SortingIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
 import '../../../../../styles/pages/admin/settings/align-goals/goalWorkflowList.scss';
@@ -20,7 +20,14 @@ import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import { useSnackbar } from 'notistack';
 
 export const GoalReviewList: React.FC<any> = (props: any) => {
-	const { setLoader, goalCycleSearchTextArray, pageIndex, pageSize, selectedWorkflowFilterCycleId } = props;
+	const {
+		setLoader,
+		goalCycleSearchTextArray,
+		pageIndex,
+		pageSize,
+		selectedWorkflowFilterCycleId,
+		handleGoalReviewAction,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [goalReviewListData, setGoalReviewListData] = useState<any>(null);
@@ -107,20 +114,21 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 	const handleRecordClick = (e: any, record: any, type: string) => {
 		e.preventDefault();
 		e.stopPropagation();
-		if (record && record.performanceGoalCycleId) {
+		if (record && record.performanceGoalReviewCycleId) {
 			if (type === 'Delete') {
 				setModalProps({
 					open: true,
 					message:
-						record.status === EnumPerformanceGoalCycleStatus.Draft
-							? t('deleteDraftGoalReviewText')
-							: record.status === EnumPerformanceGoalCycleStatus.Submitted
-							? t('deleteSubmittedGoalReviewText')
+						record.status === EnumPerformanceGoalCycleStatus.Draft ||
+						record.status === EnumPerformanceGoalCycleStatus.Submitted
+							? t('deleteCommonGoalReviewText')
 							: record.status === EnumPerformanceGoalCycleStatus.Published
 							? t('deleteOngoingGoalReviewText')
 							: t('deleteCompletedGoalReviewText'),
 					details: record,
 				});
+			} else if (type === 'Edit') {
+				handleGoalReviewAction(record, true, type);
 			}
 		}
 	};
@@ -262,8 +270,15 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 						<Box className={`goal-review-list-content`}>
 							<List component='ul' disablePadding key={`goal-review-list-${index}`}>
 								<ListItem className='goal-review-col1'>
-									<Typography>{item.performanceGoalReviewCycleName}</Typography>
+									<Typography>{item.name}</Typography>
 									<Box className='goal-review-list-actions'>
+										{
+											<OKRButton
+												handleClick={(event: any) => handleRecordClick(event, item, 'Edit')}
+												icon={<EditIcon />}
+												title={t('editLabel')}
+											/>
+										}
 										<OKRButton
 											handleClick={(event: any) => handleRecordClick(event, item, 'Delete')}
 											icon={<DeleteIcon />}
@@ -272,7 +287,7 @@ export const GoalReviewList: React.FC<any> = (props: any) => {
 									</Box>
 								</ListItem>
 								<ListItem className='goal-review-col2'>
-									<Typography>{item.performanceGoalCycleName}</Typography>
+									<Typography>{item?.performanceGoalCycleDetail?.name}</Typography>
 								</ListItem>
 								<ListItem className='goal-review-col3'>
 									<Typography>

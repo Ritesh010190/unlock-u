@@ -46,9 +46,13 @@ import {
 } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { ConversationIcon } from '../../../config/svg/CommonSvg';
+import { ConversationIcon, DirectReportReviewIcon, FinalAssessmentIcon } from '../../../config/svg/CommonSvg';
 import { getOkrMasterData } from '../../../action/myGoal';
-import { getTeamReviewUserList, getGoalAlertConversation } from '../../../action/adminSettings';
+import {
+	getTeamReviewUserList,
+	getGoalAlertConversation,
+	setPerformanceSelfReviewDrUserData,
+} from '../../../action/adminSettings';
 import { Enums } from '../../../config/enums';
 import { TeamReviewStats } from './TeamReviewStats';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -59,13 +63,15 @@ import LinearLoader from '../../Common/Loader';
 import { ReviewConversationsSettings } from '../ReviewConversationsSettings';
 import { HeaderTooltip } from '../../Reports/HeaderTooltip';
 import { TeamReviewData } from './TeamReviewData';
-import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { TeamReviewFilterList } from '../../../config/constant';
+import { setTeamReviewForRedirection } from '../../../action/common';
 
 export const TeamReview = (props: any) => {
-	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails } = props;
+	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails, fromApproval } =
+		props;
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -94,11 +100,22 @@ export const TeamReview = (props: any) => {
 	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
 	const [localFilterCondition, setLocalFilterCondition] = useState<any>([]);
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>([]);
+	const [showBulkOption, setShowBulkOption] = useState(false);
+	const [checkedUser, setCheckedUser] = useState(0);
 
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
 
+	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
+	useEffect(() => {
+		if (
+			redirectedTeamReviewDetails &&
+			redirectedTeamReviewDetails.performanceGoalCycleReviewId &&
+			redirectedTeamReviewDetails.employeeId
+		) {
+		}
+	}, [redirectedTeamReviewDetails]);
 	useEffect(() => {
 		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
 			let performanceGoalReviewCycleId =
@@ -116,6 +133,7 @@ export const TeamReview = (props: any) => {
 				performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
 				isPublished: isPublished,
 				filterList: finalFilterCondition && finalFilterCondition.map((item: any) => item.subCategoryId),
+				IsReviewApproval: fromApproval ? true : false,
 			};
 			getTeamReviewUserListDetails(requestParam);
 		}
@@ -277,6 +295,64 @@ export const TeamReview = (props: any) => {
 		setAnchorElReviewApproval(null);
 	};
 
+	const handleIndeterminate = () => {
+		let findChecked = teamReviewUserList.filter((item: any) => item.isChecked && item.finalRatingId === 0);
+		let checkableItems = teamReviewUserList.filter((item: any) => item.finalRatingId === 1);
+		if (findChecked.length > 0 && findChecked.length !== checkableItems.length) {
+			return true;
+		} else {
+			return false;
+		}
+	};
+
+	const handleAllChecked = () => {
+		let findChecked = teamReviewUserList.filter((item: any) => item.isChecked && item.finalRatingId === 0);
+		let checkableItems = teamReviewUserList.filter((item: any) => item.finalRatingId < 1);
+		if (findChecked.length === checkableItems.length) {
+			return true;
+		} else {
+			return false;
+		}
+	};
+	const onSelectAllClick = (e: any) => {
+		let { checked } = e.target;
+		let updateCheck =
+			teamReviewUserList &&
+			teamReviewUserList?.map((item: any) => {
+				return {
+					...item,
+					isChecked:
+						item.finalRatingId > 0 || (item?.isManagerAssessmentCompleted && item?.managerAssessmentScore)
+							? false
+							: checked,
+				};
+			});
+		setTeamReviewUserList(updateCheck);
+		let checkedLength = updateCheck.filter((user: any) => user.isChecked);
+		setCheckedUser(checkedLength.length);
+		if (checked && teamReviewUserList.length >= 2) {
+			setShowBulkOption(true);
+		} else {
+			setShowBulkOption(false);
+		}
+	};
+
+	const onUserSelect = (e: any, index: number) => {
+		let { checked } = e.target;
+		let updateCheck = [...teamReviewUserList];
+		updateCheck[index].isChecked = checked;
+		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+		setCheckedUser(findChecked);
+		if (findChecked > 1) {
+			setShowBulkOption(true);
+		} else {
+			setShowBulkOption(false);
+		}
+		setTeamReviewUserList(updateCheck);
+	};
+
+	const handleMultipleApprove = () => {};
+	const handleMultipleReconsider = (e: any) => {};
 	return (
 		<>
 			{loader && <LinearLoader />}
@@ -513,6 +589,26 @@ export const TeamReview = (props: any) => {
 										<TableRow>
 											<TableCell align='center' id={`team-review-col-1`} className='user-col1'>
 												<Box className='cell-wrap'>
+													{fromApproval && (
+														<FormControlLabel
+															control={
+																<Checkbox
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																	indeterminateIcon={<UnCheckedIcon />}
+																	indeterminate={handleIndeterminate()}
+																	checked={handleAllChecked()}
+																	onChange={onSelectAllClick}
+																	inputProps={{ 'aria-label': 'select Name' }}
+																	/* disabled={
+																		performanceCycle?.isCycleCompleted ||
+																		!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
+																	} */
+																/>
+															}
+															label=''
+														/>
+													)}
 													<Typography
 														onClick={(e) => sortList(e, 'firstName')}
 														variant='body2'
@@ -565,14 +661,16 @@ export const TeamReview = (props: any) => {
 												<Box className='cell-wrap'>
 													<Typography
 														variant='body2'
-														onClick={(e) => sortList(e, 'statusName')}
+														onClick={(e) => sortList(e, 'managerReviewStatus')}
 														className={
-															sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
+															sortingData.column === 'managerReviewStatus'
+																? `sort-title ${sortingData.order}`
+																: 'sort-title asc'
 														}
 														id={'manager-review'}
 													>
 														<span className='sortable-label'>
-															<span className='txt-wrap'>{t('managerReviewLevel')}</span> <SortingIcon />
+															<span className='txt-wrap'>{t('managerSkipReviewLevel')}</span> <SortingIcon />
 														</span>
 													</Typography>
 												</Box>
@@ -581,11 +679,9 @@ export const TeamReview = (props: any) => {
 												<Box className='cell-wrap'>
 													<Typography
 														variant='body2'
-														onClick={(e) => sortList(e, 'performanceGoalReviewWorkFlowType')}
+														onClick={(e) => sortList(e, 'statusName')}
 														className={
-															sortingData.column === 'performanceGoalReviewWorkFlowType'
-																? `sort-title ${sortingData.order}`
-																: 'sort-title asc'
+															sortingData.column === 'statusName' ? `sort-title ${sortingData.order}` : 'sort-title asc'
 														}
 														id={'review-status'}
 													>
@@ -652,7 +748,11 @@ export const TeamReview = (props: any) => {
 													<TeamReviewData
 														{...props}
 														users={users}
+														teamReviewUserListResponse={teamReviewUserListResponse}
 														t={t}
+														index={index}
+														onUserSelect={onUserSelect}
+														fromApproval={fromApproval}
 														handleSettingsDrawerOpen={handleSettingsDrawerOpen}
 													/>
 												</>
@@ -671,6 +771,38 @@ export const TeamReview = (props: any) => {
 								</>
 							)}
 						</TableContainer>
+
+						{showBulkOption && (
+							<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
+								<Box className='bulk-user-selected'>
+									<Typography variant='body1'>
+										<TickIcon />
+										{checkedUser} {t('selectedLabel')}
+									</Typography>
+								</Box>
+								<Box className='bulk-user-action'>
+									<List component='ul' disablePadding>
+										<ListItem>
+											<OKRButton
+												icon={<DirectReportReviewIcon />}
+												title={'approve'}
+												handleClick={handleMultipleApprove}
+												className='action-btn'
+											></OKRButton>
+										</ListItem>
+
+										<ListItem>
+											<OKRButton
+												icon={<FinalAssessmentIcon />}
+												title={'reconsider'}
+												handleClick={(e) => handleMultipleReconsider(e)}
+												className='action-btn'
+											></OKRButton>
+										</ListItem>
+									</List>
+								</Box>
+							</Box>
+						)}
 					</Box>
 				</>
 			)}

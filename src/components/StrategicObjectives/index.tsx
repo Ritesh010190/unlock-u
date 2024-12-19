@@ -717,7 +717,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	};
 	const handleCancelClick = () => {
 		if (isDetailsEdited) {
-			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'unSaved' });
+			setModalProps({ open: true, message: t('unSavedItemAlert'), details: '', type: 'unSaved' });
 		} else {
 			hideResetAndAttributeDrawer();
 		}

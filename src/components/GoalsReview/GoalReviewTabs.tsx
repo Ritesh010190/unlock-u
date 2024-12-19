@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux';
 
 export const GoalReviewTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
+
 	return (
 		<Box
 			role='tabpanel'
@@ -37,7 +38,7 @@ export const GoalReviewTabs: React.FC<any> = (props) => {
 	const { tabSelected = 0, handleTabChange } = props;
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
-
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
 			<Tab
@@ -57,7 +58,7 @@ export const GoalReviewTabs: React.FC<any> = (props) => {
 				}
 				{...a11yProps(0)}
 			/>
-			{props.userDetails?.directReports && (
+			{okrMasterData?.performanceGoalReviewPermission?.isTeamReview && (
 				<Tab
 					label={
 						<>
@@ -76,25 +77,27 @@ export const GoalReviewTabs: React.FC<any> = (props) => {
 					{...a11yProps(1)}
 				/>
 			)}
-			<Tab
-				label={
-					<>
-						{
-							/*performanceAlert && performanceAlert.isThreeSixtyAssessmentAlert && tabSelected !== 1 ? (
+			{okrMasterData?.performanceGoalReviewPermission?.isApprovals && (
+				<Tab
+					label={
+						<>
+							{
+								/*performanceAlert && performanceAlert.isThreeSixtyAssessmentAlert && tabSelected !== 1 ? (
 							<>
 								<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
 									<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
 								</Badge>
 							</>
 						) : (*/
-							<span dangerouslySetInnerHTML={{ __html: t('reviewApprovalsLevel') }}></span>
-							/*)*/
-						}
-					</>
-				}
-				value={2}
-				{...a11yProps(2)}
-			/>
+								<span dangerouslySetInnerHTML={{ __html: t('reviewApprovalsLevel') }}></span>
+								/*)*/
+							}
+						</>
+					}
+					value={2}
+					{...a11yProps(2)}
+				/>
+			)}
 		</Tabs>
 	);
 };

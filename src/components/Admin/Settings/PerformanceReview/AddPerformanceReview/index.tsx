@@ -1297,7 +1297,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const handleBackButtonOnClick = () => {
 		// console.log('handleBackButtonOnClick ===>', isPerformanceFormEdited);
 		if (isPerformanceFormEdited) {
-			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: '' });
+			setModalProps({ open: true, message: t('unSavedItemAlert'), details: '', type: '' });
 		} else {
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
@@ -1876,7 +1876,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 											handleClick={savePerformanceAsDraft}
 											className={'btn-link'}
 											id={'btn-save-draft'}
-											text={t('saveDraft')}
+											text={t('saveAsDraft')}
 										/>
 
 										{1 || isFormFilled ? (

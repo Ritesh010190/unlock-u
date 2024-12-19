@@ -25,6 +25,7 @@ import {
 	ubotApiEndpointSuffix,
 	aiBotBaseUrl,
 	aiBotOKRBaseUrl,
+	coursesBaseURL,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -89,8 +90,9 @@ export const GET_GOALS_CYCLE_LIST = `${UserManagement}/PerformanceGoalCycle/List
 export const GET_GOALS_REVIEW_WORKFLOW_LIST = `${UserManagement}/PerformanceGoalReviewWorkFlow/List`;
 export const GET_REVIEW_USER_LIST = `${UserManagement}/PerformanceGoalCycleEmployee/List`;
 export const POST_GOALS_REVIEW = `${UserManagement}/PerformanceGoalReviewCycle`;
+export const UPDATE_GOALS_REVIEW = `${UserManagement}/PerformanceGoalReviewCycle`;
 export const GET_GOALS_REVIEW_LIST = `${UserManagement}/PerformanceGoalReviewCycle/ReviewCycle`;
-export const GET_SELF_REVIEW_LISTING = `${UserManagement}/PerformanceGoalRatingAssessment/ReviewListing`;
+export const GET_SELF_REVIEW_LISTING = `${UserManagement}/PerformanceGoalReviewCycle/ReviewListing`;
 export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/GetDetails`;
 export const PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/ValidateBulkUploadGoalForm`;
 export const PERFORMANCE_FORM_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/BulkUploadGoalForm`;
@@ -647,6 +649,7 @@ export const SAVE_GOAL_COMMENT = `${okrConversation}/Recognition/PerformanceGoal
 export const LIKE_CONVERSATION_GOAL = `${okrConversation}/conversation/PerformanceGoalLike`;
 export const GET_CONVERSATION_GOAL = `${okrConversation}/recognition/Comments`;
 export const PERFORMANCE_GOAL_RESPONSE_LIST = `${UserManagement}/PerformanceGoalSet/ResponseLog`;
+export const FINAL_RATING_LOG_LIST = `${UserManagement}/PerformanceGoalRatingAssessment/FinalRatingAssessmentLog`;
 
 // Performance Team details API endpoints
 export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;
@@ -663,9 +666,25 @@ export const FEEDBACK_AVAILABLE_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/Is
 export const FEEDBACK_SEARCH_FOR_ONETOONE = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneEmployeeSearch`;
 export const GOAL_REVIEW_SAVE = `${UserManagement}/PerformanceGoalRatingAssessment`;
 export const TEAM_REVIEW_USER_LIST = `${UserManagement}/PerformanceGoalRatingAssessment/TeamsReviewList`;
+export const GET_RATING_DROPDOWN_DATA = `${UserManagement}/PerformanceGoalRatingAssessment/GetFinalRatingMaster`;
 export const FEEDBACK_PERMISSION_SEARCH = `${FEEDBACK_BASE_URL}/EmployeeFeedback/FeedbackEmployeeSearch`;
 export const FEEDBACK_PERMISSION = `${FEEDBACK_BASE_URL}/FeedbackSetting/EmployeeFeedbackPermission`;
+export const SAVE_FINAL_RATING_REVIEW = `${UserManagement}/PerformanceGoalRatingAssessment/FinalRating`;
+export const GET_FINAL_RATING_REVIEW = `${UserManagement}/PerformanceGoalRatingAssessment/GetFinalRating`;
 
 //Ai Bot
 export const aiBotOKRDataReader = `${aiBotOKRBaseUrl}/okr_data_reader`;
 export const aiBotLogin = `${aiBotBaseUrl}/aiauthor${ubotApiEndpointSuffix}/identity/login`;
+
+//Permission visibility
+
+export const PERMISSION_SEARCH = `${UserManagement}/AdditionalPermission/Search`;
+export const PERMISSION_FEEDBACK_SAVE = `${UserManagement}/AdditionalPermission`;
+export const GET_SYSTEM_PERMISSION_DATA = `${UserManagement}/AdditionalPermission/GetModulePermission`;
+export const PERMISSION_CATEGORY_SEARCH = `${UserManagement}/AdditionalPermission/FeedbackCategorySearch`;
+
+export const COURSE_SEARCH_URL = `${coursesBaseURL}`;
+export const GET_ALL_COURSE_LIST = `${UserManagement}/PerformanceGoalReviewTraining/List`;
+export const GET_COURSES_DATA = `${UserManagement}/PerformanceGoalReviewTraining/AssignedTrainings`;
+export const GET_CATEGORY_COMPUNNEL = `${UserManagement}/PerformanceGoalReviewTraining/Category`;
+export const FINAL_RECONSIDER = `${UserManagement}/PerformanceGoalRatingAssessment/FinalRatingReconsideration`;

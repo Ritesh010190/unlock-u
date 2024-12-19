@@ -51,6 +51,10 @@ export const StarRating = (props: any) => {
 		getLabelText,
 		t,
 		performanceGoalsList,
+		scorekey = 'score',
+		headerIcon = <SelfReviewIcon />,
+		headerKey = 'selfReviewLevel',
+		fromTeamDetails = false,
 	} = props;
 	const [hover, setHover] = useState<number>(-1);
 	const [openComments, setOpenComments] = useState<boolean>(question.openComments || false);
@@ -65,40 +69,32 @@ export const StarRating = (props: any) => {
 	return (
 		<Box className='goal-self-review-area'>
 			<Box className='goal-self-review-title'>
-				<SelfReviewIcon />
-				<Typography>{t('selfReviewLevel')}</Typography>
+				{headerIcon}
+				<Typography>{t(headerKey)}</Typography>
 			</Box>
 			<Box className={`goal-review-rating-box ${question.isRatingError ? 'goal-review-rating-box-error' : ''}`}>
 				{Object.entries(labels).map(([value, label]) => (
 					<Box key={value} textAlign='center' className='goal-review-star-rating'>
 						<Rating
 							name={`${
-								question?.name ? `${question?.performanceGoalSetDetailId}_${question?.name.replaceAll(' ', '_')}` : ''
-							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}`}
-							//value={question.score && question.score >= Number(value) ? 1 : 0}
-							value={(hover !== -1 ? hover : question.score) >= Number(value) ? 1 : 0}
+								question?.name
+									? `${question?.performanceGoalSetDetailId}_${
+											section?.id || sectionIndex
+									  }_${questionIndex}_${question?.name.replaceAll(' ', '_')}`
+									: ''
+							}_${value}_${getDetailsBasedOnKey('performanceGoalSetId')}_${fromTeamDetails ? 'team' : 'self'}`}
+							value={(hover !== -1 ? hover : question[scorekey]) >= Number(value) ? 1 : 0}
 							max={1}
 							onChange={(event, newValue) => {
-								const newRating = question.score === Number(value) ? 0 : Number(value);
+								const newRating = question[scorekey] === Number(value) ? 0 : Number(value);
 								handleChangeStarQuestionValue(event, newRating, question, questionIndex, section, sectionIndex);
 								setOpenComments(true);
-								//handleChangeStarQuestionValue(event, Number(value), question, questionIndex, section, sectionIndex);
 							}}
 							onMouseEnter={() => setHover(Number(value))}
 							onMouseLeave={() => setHover(-1)}
-							//onChangeActive={(event, newHover) => {
-							/*handleChangeStarQuestionHoverValue(
-									event,
-									newHover,
-									question,
-									questionIndex,
-									section,
-									sectionIndex
-								);*/
-							//}}
 							icon={<StarFilledIcon />}
 							emptyIcon={<StarBorderIcon />}
-							disabled={!performanceGoalsList?.isEditable}
+							disabled={!performanceGoalsList?.isEditable || fromTeamDetails}
 						/>
 						<Box className='goal-rating-level'>
 							<Typography>{label}</Typography>
@@ -108,7 +104,7 @@ export const StarRating = (props: any) => {
 				{question.isRatingError ? (
 					<Box className='error-field'>
 						<ErrorIcon />
-						<Typography variant='body2'>{t('Rating is required')}</Typography>
+						<Typography variant='body2'>{t('ratingIsRequired')}</Typography>
 					</Box>
 				) : (
 					''
@@ -118,23 +114,25 @@ export const StarRating = (props: any) => {
 				{question.isCommentError && (
 					<Box className='error-field'>
 						<ErrorIcon />
-						<Typography variant='body2'>{t('Comment is required')}</Typography>
+						<Typography variant='body2'>{t('commentIsRequired')}</Typography>
 					</Box>
 				)}
-				<OKRButton
-					id='comment-btn'
-					className='btn-small-text goal-review-comments-btn'
-					icon={<CommentIcon />}
-					text={
-						<>
-							{t('Comments')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
-						</>
-					}
-					handleClick={(e: any) => {
-						handleCommentsToggle();
-					}}
-				/>
-				<Collapse in={openComments} className='goal-review-comments-field'>
+				{!fromTeamDetails && (
+					<OKRButton
+						id='comment-btn'
+						className='btn-small-text goal-review-comments-btn'
+						icon={<CommentIcon />}
+						text={
+							<>
+								{t('commentsText')} {question?.isCommentBoxMandatory ? <i style={{ color: 'red' }}>*</i> : <></>}
+							</>
+						}
+						handleClick={(e: any) => {
+							handleCommentsToggle();
+						}}
+					/>
+				)}
+				<Collapse in={openComments} className={`${fromTeamDetails ? 'team-class' : ''} goal-review-comments-field`}>
 					<Box className='goal-review-comments-editor-panel editior-pane preview-overlay'>
 						{!performanceGoalsList?.isEditable ? (
 							<Box
@@ -143,7 +141,7 @@ export const StarRating = (props: any) => {
 							></Box>
 						) : (
 							<CkEditor
-								placeholder={t('Write your comments')}
+								placeholder={t('writeYourComments')}
 								showEmoticons={true}
 								value={question.comment}
 								handleEditorChange={(value: string) => {

@@ -280,6 +280,15 @@ body {
 				max-width: 500px;
 			}
 		}
+		&.tooltip-layout-trainings {
+			.MuiTooltip-tooltip {
+				margin: 5px 0;
+				max-width: 350px !important;
+				p {
+					color: $color-white;
+				}
+			}
+		}
 	}
 
 	/**tooltip html css start here**/

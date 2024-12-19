@@ -304,7 +304,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			} else if (type === 'close' || type === 'cancel') {
 				if (krAttributeEdited) {
 					// Need to show unSave popup
-					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'KrAttribute' });
+					setModalPerformanceProps({ open: true, message: t('unSavedItemAlert'), details: '', type: 'KrAttribute' });
 				} else {
 					setIsDefaultOkrFormEdited(true);
 					setOpenDefaultKrDrawer({ open: false, details: null });
@@ -382,7 +382,7 @@ export const CreateDefaultOkr: React.FC<any> = (props: any) => {
 			} else if (type === 'close' || type === 'cancel') {
 				if (defaultOkrFormEdited) {
 					// Need to show unSave popup
-					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'OKR' });
+					setModalPerformanceProps({ open: true, message: t('unSavedItemAlert'), details: '', type: 'OKR' });
 				} else {
 					setOpenDefaultObjDrawer(false);
 					setIsDefaultOkrFormEdited(true);

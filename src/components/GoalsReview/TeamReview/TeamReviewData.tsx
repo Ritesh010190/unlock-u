@@ -2,8 +2,12 @@ import {
 	Avatar,
 	Badge,
 	Box,
+	Checkbox,
 	Chip,
 	ClickAwayListener,
+	FormControlLabel,
+	List,
+	ListItem,
 	ListItemText,
 	MenuItem,
 	MenuList,
@@ -19,14 +23,18 @@ import { getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { RecommendedIcon } from '../../../config/svg/CommonSvgIcon';
 import { ConversationIcon } from '../../../config/svg/CommonSvg';
+import { setPerformanceReviewDrUserData, setPerformanceSelfReviewDrUserData } from '../../../action/adminSettings';
+import { useDispatch } from 'react-redux';
+import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamReviewData = (props: any) => {
-	const { users, handleSettingsDrawerOpen, t } = props;
+	const { users, handleSettingsDrawerOpen, t, index, onUserSelect, fromApproval, teamReviewUserListResponse } = props;
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
 	const [anchorElRecommend, setAnchorElRecommend] = useState<HTMLElement | null>(null);
 
+	const dispatch = useDispatch();
 	const handleOpenTeam = (event: any) => {
 		setAnchorElTeam(event.currentTarget);
 		setOpenTeamMenu(true);
@@ -43,6 +51,19 @@ export const TeamReviewData = (props: any) => {
 		setAnchorElRecommend(null);
 		setOpenRecommendPopup(false);
 	};
+	const giveReview = (data: any) => {
+		dispatch(
+			setPerformanceSelfReviewDrUserData({
+				...data,
+				fromManager: true,
+				fromApproval: fromApproval,
+				teamReviewUserListResponse: teamReviewUserListResponse,
+			})
+		);
+	};
+	const goToUserReview = (data: any) => {
+		dispatch(setPerformanceReviewDrUserData({ ...data, teamReviewUserListResponse: teamReviewUserListResponse }));
+	};
 
 	return (
 		<>
@@ -50,6 +71,27 @@ export const TeamReviewData = (props: any) => {
 				<TableRow className={'team-review-table-row'}>
 					<TableCell className='user-col1'>
 						<Box className='cell-wrap'>
+							{fromApproval && (
+								<FormControlLabel
+									control={
+										<Checkbox
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											name={'list' + index}
+											checked={users?.isChecked === undefined ? false : users?.isChecked}
+											onChange={(e: any) => onUserSelect(e, index)}
+											key={index}
+											disabled={
+												users.isPerformanceCycleDone ||
+												(users?.isManagerAssessmentCompleted &&
+													users?.managerAssessmentScore &&
+													users.finalRatingId > 0)
+											}
+										/>
+									}
+									label=''
+								/>
+							)}
 							<Box className='user-info v-center'>
 								<Box className='user-img'>
 									<Avatar className='avatar-default' key={`user-icon-${users.employeeId}`} src={users.imagePath || ''}>
@@ -128,6 +170,11 @@ export const TeamReviewData = (props: any) => {
 						<Box className='cell-wrap'>
 							<Typography
 								className={`font-weight-bold ${users.selfFinalRatingId > 0 ? 'cursor-pointer clickable-text' : ''}`}
+								onClick={() => {
+									if (users.selfFinalRatingId) {
+										goToUserReview(users);
+									}
+								}}
 							>
 								{users.selfReviewStatus}
 							</Typography>
@@ -141,14 +188,17 @@ export const TeamReviewData = (props: any) => {
 							{users.managerReviewStatus && (
 								<OKRButton
 									className='btn-link-type1'
-									disabled={users.selfFinalRatingId <= 0}
+									disabled={!users.isManagerClickable}
 									text={users.managerReviewStatus}
+									handleClick={() => {
+										giveReview(users);
+									}}
 								/>
 							)}
 							{users.finalRatingId > 0 && (
 								<Box className='manager-review-status'>
 									<Typography variant='body2' className='font-weight-normal'>
-										{users.selfFinalRatingId > 0 && users.selfFinalRating}
+										{users.selfFinalRatingId > 0 && users.managerFinalRating}
 									</Typography>
 									<Box
 										className=''
@@ -165,11 +215,39 @@ export const TeamReviewData = (props: any) => {
 											transition
 											open={openRecommendPopup}
 											anchorEl={anchorElRecommend}
-											placement='bottom-start'
+											placement='bottom'
 										>
 											<Paper>
 												<ClickAwayListener onClickAway={handleCloseRecommendPopup}>
-													<Typography>Test</Typography>
+													<Box className='recommend-popup-content'>
+														<List disablePadding>
+															<ListItem>
+																<span>{t('recommendedTrainings')}:</span>
+																{users?.recommendedTrainingCount ? users?.recommendedTrainingCount : '--'}{' '}
+																{/* {users?.recommendedTrainingCount && users?.otherTrainings ? 'and' : ''}{' '} */}
+																{users?.otherTrainings ? 'and' + ' ' + t('otherTrainings') : ''}
+															</ListItem>
+															<ListItem>
+																<span>{t('salaryIncrement')}:</span>
+																{users?.eligibleForSalaryIncrement ? t('yesLabel') : t('noLabel')}{' '}
+																{users?.salaryIncrement ? '(' + users?.salaryIncrement + '%)' : ''}
+															</ListItem>
+
+															<ListItem>
+																<span>{t('promotionLabel')}:</span>
+																{users?.eligibleForPromotion ? t('yesLabel') : t('noLabel')}{' '}
+																{users?.promotionDesignation ? '(' + users?.promotionDesignation + ')' : ''}
+															</ListItem>
+															<ListItem>
+																<span>{t('commentsText')}:</span>
+																<span
+																	dangerouslySetInnerHTML={{
+																		__html: users?.finalComment ? users?.finalComment : '',
+																	}}
+																></span>
+															</ListItem>
+														</List>
+													</Box>
 												</ClickAwayListener>
 											</Paper>
 										</Popper>
@@ -184,7 +262,12 @@ export const TeamReviewData = (props: any) => {
 								{users.performanceGoalReviewWorkFlowType}
 							</Typography>
 							<Box className='team-review-status'>
-								<Chip className='lagging-chip' label={users.statusName} />
+								{
+									<Chip
+										className={users.statusName === 'Publish' ? 'on-track-chip' : 'lagging-chip'}
+										label={users.statusName}
+									/>
+								}
 							</Box>
 						</Box>
 					</TableCell>

@@ -392,7 +392,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									</List>
 								</Box>
 								{/* )} */}
-								{!checkSupportPermission(supportModuleAlignOkr) && (
+								{checkSupportPermission(supportModuleAlignGoals) && (
 									<Box className='left-sub-menu-row'>
 										<Typography variant='h6'>{t('kpisLabel')}</Typography>
 										<List className='left-sub-menu' disablePadding>
@@ -709,6 +709,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											</List>
 										</Box>
 									)}
+
 									{checkSupportPermission(supportModulePerformAssessment) && (
 										<Box className='left-sub-menu-row'>
 											<Typography variant='h6'>{t('performanceAssessment')}</Typography>

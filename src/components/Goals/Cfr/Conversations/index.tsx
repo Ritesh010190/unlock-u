@@ -936,11 +936,7 @@ export const Conversations: React.FC<any> = (props) => {
 			</Box>
 
 			{modalProps.open && (
-				<AlertDialog
-					message={t('taskUnsavedChanges')}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
+				<AlertDialog message={t('unSavedItemAlert')} handleCloseModal={handleCloseModal} modalOpen={modalProps.open} />
 			)}
 			{openDeleteDialog && (
 				<AlertDialog

@@ -137,7 +137,7 @@ export const ViewPip = (props: any) => {
 				if (dialogDiv.length === 0) {
 					event.preventDefault();
 					event.stopPropagation();
-					setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+					setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('unSavedItemAlert') });
 				}
 			} else {
 				//

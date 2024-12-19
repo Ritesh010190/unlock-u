@@ -242,7 +242,7 @@ body {
 	.error-field {
 		position: absolute;
 		left: calc(100% + 10px);
-		top: 42px;
+		top: 56px;
 		width: 186px;
 		padding: 6px 12px;
 		margin: 0;
@@ -294,8 +294,8 @@ body {
 		.MuiFormHelperText-root,
 		.error-field {
 			left: 0;
-			top: auto;
-			bottom: -30px;
+			//top: auto;
+			bottom: auto;
 			padding: 4px 12px !important;
 			width: auto;
 			@include flex;
@@ -447,7 +447,7 @@ body {
 
 			.helperText-bottom {
 				.MuiFormHelperText-root {
-					bottom: -26px !important;
+					bottom: auto !important;
 					z-index: 9;
 				}
 				.Mui-disabled {
@@ -510,7 +510,7 @@ body {
 			}
 			.helperText-bottom {
 				.MuiFormHelperText-root {
-					bottom: -52px !important;
+					bottom: auto !important;
 					//max-width: 300px;
 					svg {
 						margin-top: 4px !important;
@@ -530,7 +530,8 @@ body {
 			width: calc(50% - 15px);
 			&.add-role-field {
 				.MuiFormHelperText-root.Mui-error {
-					min-width: 208px;
+					min-width: 215px;
+					top: 20px;
 				}
 			}
 		}
@@ -785,7 +786,7 @@ body {
 		padding-top: 0;
 		overflow: hidden;
 		top: 0px;
-		padding-top: 52px;
+		padding-top: 34px;
 		> div {
 			@include custom-scrollbar;
 		}
@@ -799,7 +800,7 @@ body {
 				padding: 14px 65px 14px 20px;
 				@include flex;
 				@include align-items(center);
-				min-height: 50px;
+				min-height: 34px;
 				cursor: pointer;
 				&:last-child {
 					border-bottom: 0px;

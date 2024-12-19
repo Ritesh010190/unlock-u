@@ -108,7 +108,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				if (dialogDiv.length === 0) {
 					event.preventDefault();
 					event.stopPropagation();
-					setGoalCycleModalProps({ open: true, event: event, message: t('taskUnsavedChanges'), details: '', type: '' });
+					setGoalCycleModalProps({ open: true, event: event, message: t('unSavedItemAlert'), details: '', type: '' });
 				}
 			} else {
 				//
@@ -161,7 +161,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 
 	const handleGoalCycleBackButtonOnClick = () => {
 		if (isGoalCycleFormEdited) {
-			setGoalCycleModalProps({ open: true, event: null, message: t('taskUnsavedChanges'), details: '', type: '' });
+			setGoalCycleModalProps({ open: true, event: null, message: t('unSavedItemAlert'), details: '', type: '' });
 		} else {
 			goalCycleBackButtonClick();
 		}
@@ -451,7 +451,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 									</Link>
 								</Typography>
 							</Box>
-							<Typography variant='h2'>{t('goalCycleLable')}</Typography>
+							<Typography variant='h2'>{t('goalCycleLabel')}</Typography>
 						</Box>
 					</Box>
 					<Box className='full-rectangular-card create-cycle-form-card'>

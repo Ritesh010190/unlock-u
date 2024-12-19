@@ -166,7 +166,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 				// || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
-				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('unSavedItemAlert') });
 			}
 		} else {
 			//
@@ -1072,7 +1072,7 @@ export const MultipleUserAssessmentForm = (props: any) => {
 									<OKRButton
 										className={'btn-link'}
 										id={'btn-save-draft'}
-										text={t('saveDraft')}
+										text={t('saveAsDraft')}
 										disabled={loader}
 										handleClick={handleSaveAsDraftAssessmentForm}
 									/>

@@ -639,7 +639,7 @@ body {
 }
 .response-log-area {
 	min-height: 100%;
-	padding: 0 60px 30px;
+	padding: 30px 60px;
 	background: $color-bg-form;
 	ul {
 		li {
@@ -653,7 +653,8 @@ body {
 					margin-top: 5px;
 					@include flex;
 					.response-type-box-col {
-						width: 200px;
+						min-width: 200px;
+						max-width: 250px;
 						@include flex;
 					}
 					.response-type-content {

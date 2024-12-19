@@ -38,10 +38,8 @@ export const PerformanceDevelopment = (props: any) => {
 		feedbackFormEditDetails: null,
 		type: 'Add',
 	});
-	console.log('dashboardCurrentTab--------------', dashboardCurrentTab, tabSelected);
 
 	useEffect(() => {
-		console.log('dashboardCurrentTab', dashboardCurrentTab, tabSelected);
 		if (dashboardCurrentTab !== tabSelected) {
 			setTabSelected(dashboardCurrentTab);
 		}
@@ -75,7 +73,6 @@ export const PerformanceDevelopment = (props: any) => {
 	};
 	const goBackToFeedbackDetails = () => {
 		const goBackToFeedbackDetails = goBackToFeedback ? { ...goBackToFeedback } : null;
-		// console.log(goBackToFeedbackDetails, goBackToFeedbackDetails?.feedbackId);
 		setGoBackToFeedback(null);
 		handleTabChangeDirect(goBackToFeedbackDetails);
 	};

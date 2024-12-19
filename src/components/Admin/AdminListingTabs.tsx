@@ -45,7 +45,7 @@ import {
 	StrategicObjIcon,
 } from '../../config/svg/CommonSvg';
 import { useSelector, useDispatch } from 'react-redux';
-import { currentOrgTabs, currentSettingTabs } from '../../action/common';
+import { currentOrgTabs, currentRolePermissionsTabs, currentSettingTabs } from '../../action/common';
 import { checkSupportPermissionType } from '../../config/utils';
 import { GoalCycleIcon, GoalReviewIcon } from '../../config/svg/MyGoalSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -107,11 +107,17 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		event.stopPropagation();
 		setOpen({ show: true, type: tabId });
 		setAnchorEl(event.currentTarget);
+		if (tabSelected === 1) {
+			dispatch(currentSettingTabs(null));
+			dispatch(currentOrgTabs(null));
+		}
 		if (tabSelected === 2) {
 			dispatch(currentSettingTabs(null));
+			dispatch(currentRolePermissionsTabs(null));
 		}
 		if (tabSelected === 3) {
 			dispatch(currentOrgTabs(null));
+			dispatch(currentRolePermissionsTabs(null));
 		}
 	};
 	const handleClose = (event: any) => {
@@ -119,7 +125,9 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		setOpen({ show: false, type: null });
 		// setDefaultOkrOpen(false);
 	};
-	const { currentOrgTab, currentSettingTab } = useSelector((state: any) => state.commonReducer);
+	const { currentRolePermissionsTab, currentOrgTab, currentSettingTab } = useSelector(
+		(state: any) => state.commonReducer
+	);
 	return (
 		<>
 			<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
@@ -134,8 +142,17 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 				{checkPermission(getPermissionResult?.employeePermissions, viewRoleManagement) && (
 					<Tab
 						//icon={<EditUserIcon />}
-						label={t('role&Permission')}
+						className='arrow-tab'
+						label={
+							<>
+								<span>{t('rolePermissionLabel')}</span>
+								<span className='arrowIcon' id='role-dropdown-icon'>
+									<BottomArrowIcon />
+								</span>
+							</>
+						}
 						value={1}
+						onClick={(e) => handleClick(e, 1)}
 						{...a11yProps(1)}
 					/>
 				)}
@@ -174,6 +191,70 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 					<Tab icon={<OrgIcon />} label={'Org Chart POC'} value={3} {...a11yProps(3)} />
 				)} */}
 			</Tabs>
+			{open.show && open.type === 1 ? (
+				<Popper
+					className={'popper-menu tabs-dropdown-menu'}
+					open={open.show ? true : false}
+					anchorEl={anchorEl}
+					placement={'bottom-end'}
+					modifiers={{
+						preventOverflow: {
+							enabled: false,
+							boundariesElement: window,
+						},
+
+						flip: {
+							enabled: false, // true by default
+						},
+					}}
+					transition
+				>
+					{({ TransitionProps }) => (
+						<Grow {...TransitionProps}>
+							<Paper>
+								<ClickAwayListener
+									onClickAway={(e) => {
+										handleClose(e);
+									}}
+								>
+									<Box className='popper-menu-inner'>
+										<List>
+											<ListItem
+												className={currentRolePermissionsTab === 'systemRolesPermissions' ? 'active' : ''}
+												id='role-permissions-link'
+												onClick={(e) => {
+													dispatch(currentRolePermissionsTabs('systemRolesPermissions'));
+													handleClose(e);
+													handleTabMenuChange(e, 1);
+												}}
+											>
+												<ListItemAvatar>
+													<StrategicObjIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('systemRolePermissionLabel')} />
+											</ListItem>
+											<ListItem
+												className={currentRolePermissionsTab === 'additionalPermissions' ? 'active' : ''}
+												id='additional-permissions-link'
+												onClick={(e) => {
+													dispatch(currentRolePermissionsTabs('additionalPermissions'));
+													handleClose(e);
+													handleTabMenuChange(e, 1);
+												}}
+											>
+												<ListItemAvatar>
+													<StrategicObjIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('additionalPermissions')} />
+											</ListItem>
+										</List>
+									</Box>
+								</ClickAwayListener>
+							</Paper>
+						</Grow>
+					)}
+				</Popper>
+			) : null}
 			{open.show && open.type === 2 ? (
 				<Popper
 					className={'popper-menu tabs-dropdown-menu'}
@@ -284,25 +365,25 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{/* {checkSupportPermissionType(supportModuleAlignOkr) ? ( */}
-											<ListItem
-												className={currentSettingTab === 'align' ? 'active' : ''}
-												id='align-link'
-												onClick={(e) => {
-													setDefaultOkrOpen(false);
-													dispatch(currentSettingTabs('align'));
-													handleClose(e);
-													handleTabMenuChange(e, 3);
-												}}
-											>
-												<ListItemAvatar>
-													<AlignIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('alignOkrsLabel')} />
-											</ListItem>
-											{/* ) : (
+											{checkSupportPermissionType(supportModuleAlignOkr) ? (
+												<ListItem
+													className={currentSettingTab === 'align' ? 'active' : ''}
+													id='align-link'
+													onClick={(e) => {
+														setDefaultOkrOpen(false);
+														dispatch(currentSettingTabs('align'));
+														handleClose(e);
+														handleTabMenuChange(e, 3);
+													}}
+												>
+													<ListItemAvatar>
+														<AlignIcon />
+													</ListItemAvatar>
+													<ListItemText primary={t('alignOkrsLabel')} />
+												</ListItem>
+											) : (
 												<></>
-											)} */}
+											)}
 											{checkSupportPermissionType(supportModuleAlignGoals) ? (
 												<>
 													<ListItem
@@ -320,21 +401,23 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 														</ListItemAvatar>
 														<ListItemText primary={t('alignGoalsLabel')} />
 													</ListItem>
-													{/* 	<ListItem
-														className={currentSettingTab === 'goalReviews' ? 'active' : ''}
-														id='align-goals-link'
-														onClick={(e) => {
-															setGoalReviewOpen({ open: false, data: {} });
-															dispatch(currentSettingTabs('goalReviews'));
-															handleClose(e);
-															handleTabMenuChange(e, 3);
-														}}
-													>
-														<ListItemAvatar>
-															<GoalReviewIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('goalReviewsLevel')} />
-													</ListItem> */}
+													{
+														<ListItem
+															className={currentSettingTab === 'goalReviews' ? 'active' : ''}
+															id='align-goals-link'
+															onClick={(e) => {
+																setGoalReviewOpen({ open: false, data: {} });
+																dispatch(currentSettingTabs('goalReviews'));
+																handleClose(e);
+																handleTabMenuChange(e, 3);
+															}}
+														>
+															<ListItemAvatar>
+																<GoalReviewIcon />
+															</ListItemAvatar>
+															<ListItemText primary={t('goalReviewsLevel')} />
+														</ListItem>
+													}
 												</>
 											) : (
 												<></>

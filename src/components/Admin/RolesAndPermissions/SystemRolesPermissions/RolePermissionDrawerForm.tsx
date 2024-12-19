@@ -13,15 +13,15 @@ import {
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@material-ui/core';
-import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvgIcon';
-import { UserAvatarGroup } from '../CommonComponent/UserAvatarGroup';
+import { AddIconSvg, DashIcon } from '../../../../config/svg/CommonSvgIcon';
+import { UserAvatarGroup } from '../../CommonComponent/UserAvatarGroup';
 import { ManageUserDrawerForm } from './ManageUserDrawerForm';
-import { AddStatusIcon, ErrorIcon, RoleIcon } from '../../../config/svg/formElementIcons';
-import { Enums } from '../../../config/enums';
-import { checkPermission } from '../../../config/rolePermission';
-import { addNewRole, editExistingRole } from '../AdminConstant';
-import CkEditor from '../../Common/CkEditor/CkEditor';
-import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
+import { AddStatusIcon, ErrorIcon, RoleIcon } from '../../../../config/svg/formElementIcons';
+import { Enums } from '../../../../config/enums';
+import { checkPermission } from '../../../../config/rolePermission';
+import { addNewRole, editExistingRole } from '../../AdminConstant';
+import CkEditor from '../../../Common/CkEditor/CkEditor';
+import { roleRemovePlugin } from '../../../Common/CkEditor/CkEditorEnums';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {

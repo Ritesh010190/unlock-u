@@ -448,6 +448,12 @@ export const setPerformanceGoalForRedirection = (payload) => {
 		payload,
 	};
 };
+export const setTeamReviewForRedirection = (payload) => {
+	return {
+		type: actionTypes.SET_TEAM_REVIEW_FOR_REDIRECTION,
+		payload,
+	};
+};
 export const setNomineeDetailsForRedirection = (payload) => {
 	return {
 		type: actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION,
@@ -469,6 +475,12 @@ export const currentOrgTabs = (payload) => {
 export const currentSettingTabs = (payload) => {
 	return {
 		type: actionTypes.CURRENT_SETTING_TAB,
+		payload,
+	};
+};
+export const currentRolePermissionsTabs = (payload) => {
+	return {
+		type: actionTypes.CURRENT_ROLES_PERMISSIONS_TAB,
 		payload,
 	};
 };

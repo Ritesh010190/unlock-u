@@ -132,7 +132,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 				<Tab
 					icon={<PerformReviewRolesIcon />}
 					disabled={type === 'View' || (type === 'Edit' && editableDetails?.status === Enums.TWO) ? true : false}
-					label={t('performReviewRoles')}
+					label={t('gradeLabel')}
 					value={0}
 					{...a11yProps(0)}
 				/>

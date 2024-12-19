@@ -29,7 +29,6 @@ export default function onClick(configOnClick) {
 		// attempt to load using the `loadChildren` config function
 		if (!datum.children && !datum._children && datum.hasChild) {
 			if (!loadChildren) {
-				console.error('react-org-chart.onClick: loadChildren() not found in config');
 				return;
 			}
 

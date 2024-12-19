@@ -6,7 +6,7 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const ReviewWorkflowGroup: React.FC<any> = (props: any) => {
-	const { handleChange, statusValue, type, reversalStatus, errorMessage, reviewWorkflowGroupList } = props;
+	const { handleChange, statusValue, selValue, reviewWorkflowGroupList, isDisabled } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 	const [selectedValue, setSelectedValue] = useState<any>({});
@@ -19,8 +19,18 @@ export const ReviewWorkflowGroup: React.FC<any> = (props: any) => {
 			setSelectedValue({});
 		}
 	}, [statusValue]);
+
+	useEffect(() => {
+		if (selValue && selValue?.performanceGoalReviewWorkFlowId) {
+			setSelectedValue(selValue);
+		} else {
+			setSelectedValue({});
+		}
+	}, [selValue]);
 	const handleClick = () => {
-		setOpen((prev: Boolean) => !prev);
+		if (!isDisabled) {
+			setOpen((prev: Boolean) => !prev);
+		}
 	};
 	const handleClickAway = () => {
 		setOpen(false);
@@ -32,7 +42,9 @@ export const ReviewWorkflowGroup: React.FC<any> = (props: any) => {
 		handleChange(selectedValue);
 	};
 	return (
-		<Box className={`okr-team-dropdown review-workflow-dropdown ${open ? 'active' : ''}`}>
+		<Box
+			className={`okr-team-dropdown review-workflow-dropdown ${open ? 'active' : ''} ${isDisabled ? 'disabled' : ''}`}
+		>
 			<OKRButton
 				className={'dropdown-button'}
 				icon={<BottomArrowIcon />}

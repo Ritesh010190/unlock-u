@@ -262,7 +262,7 @@ export const AssignedTrainings: React.FC<any> = (props: any) => {
 									/>
 								</svg>
 
-								{t('Other Trainings')}
+								{t('otherTrainings')}
 							</>
 						}
 						className='helperText-bottom'

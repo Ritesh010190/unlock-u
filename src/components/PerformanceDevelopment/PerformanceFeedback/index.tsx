@@ -202,7 +202,7 @@ export const PerformanceFeedback = (props: any) => {
 			if (dialogDiv.length === 0) {
 				event.preventDefault();
 				event.stopPropagation();
-				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('checkinUnsavedMessage') });
+				setModalProps({ open: true, event: event, type: 'UnSaveChanges', message: t('unSavedItemAlert') });
 			}
 		} else {
 			//
@@ -637,7 +637,7 @@ export const PerformanceFeedback = (props: any) => {
 				open: true,
 				detail: { newValue },
 				type: 'DirectUnSaveCheck',
-				message: t('checkinUnsavedMessage'),
+				message: t('unSavedItemAlert'),
 			});
 		} else {
 			setSelect1on1Tab(newValue);

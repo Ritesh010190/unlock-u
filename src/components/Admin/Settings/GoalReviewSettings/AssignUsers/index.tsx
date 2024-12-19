@@ -68,6 +68,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 		fileName: '',
 		fileUploaded: false,
 	});
+
 	useEffect(() => {
 		if (currentUsersErrorCount > 0) {
 			setTimeout(() => {
@@ -80,6 +81,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 			validateManualAssignedUserList(
 				{
 					performanceGoalCycleId: goalCycleData.goalFormCycleId,
+					performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+						? goalCycleData.performanceGoalReviewCycleId
+						: 0,
 					finder: '',
 					pageIndex: Enums.ONE,
 					pageSize: Enums.MAX_USER_SIZE,
@@ -117,7 +121,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 		setFocussed(true);
 		setEmptyRecords({ ...emptyRecords, user: false });
 	};
-
+	//here
 	const getUserListDetails = async (requestPayload: any) => {
 		const response: any = await dispatch(goalWorkflowAssignUserListApi(requestPayload));
 		if (response) {
@@ -193,6 +197,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 		if (data && data.length >= 3) {
 			getUserListDetails({
 				performanceGoalCycleId: goalCycleDataId,
+				performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+					? goalCycleData.performanceGoalReviewCycleId
+					: 0,
 				finder: data,
 				pageIndex: Enums.ONE,
 				pageSize: Enums.MAX_USER_SIZE,
@@ -209,6 +216,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 			await validateManualAssignedUserList(
 				{
 					performanceGoalCycleId: goalCycleData.goalFormCycleId,
+					performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+						? goalCycleData.performanceGoalReviewCycleId
+						: 0,
 					finder: '',
 					pageIndex: Enums.ONE,
 					pageSize: Enums.MAX_USER_SIZE,
@@ -227,6 +237,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 					joiningDateSelectionType: parseInt(radioButtonDefaultValue),
 					isAssignToAllEmployee: false,
 					performanceGoalCycleId: goalCycleData?.goalCycleData || Enums.ZERO,
+					performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+						? goalCycleData.performanceGoalReviewCycleId
+						: 0,
 					startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
 					endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
 					joiningDateStart: isSingleDateRangePicker
@@ -250,6 +263,9 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 					joiningDateSelectionType: Enums.ZERO,
 					isAssignToAllEmployee: true,
 					performanceGoalCycleId: goalCycleData?.goalCycleData || Enums.ZERO,
+					performanceGoalReviewCycleId: goalCycleData.performanceGoalReviewCycleId
+						? goalCycleData.performanceGoalReviewCycleId
+						: 0,
 					startDate: goalCycleData?.startDate ? formatFeedbackDate(goalCycleData?.startDate) : null,
 					endDate: goalCycleData?.endDate ? formatFeedbackDate(goalCycleData?.endDate) : null,
 					joiningDateStart: null,
@@ -388,7 +404,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 							loggedInUserIds={[]}
 							emptyRecords={emptyRecords}
 							setEmptyRecords={setEmptyRecords}
-							disabled={!goalCycleData.goalFormCycleId}
+							disabled={!goalCycleData.goalFormCycleId || goalCycleData.status === 4}
 						/>
 						{selectedUser && selectedUser?.length ? (
 							<Box className='textfield-action-btn'>

@@ -47,6 +47,11 @@
 									@include border-radius(6px);
 									font-family: $font-family-lato;
 								}
+								&[disabled] {
+									opacity: 0.5;
+									cursor: default;
+									background: rgba($color-primary2, 0.1);
+								}
 							}
 							.error-field {
 								width: 220px;
@@ -123,6 +128,24 @@
 								}
 							}
 						}
+						.info-icon-btn {
+							margin-left: 10px;
+							padding: 0;
+							svg {
+								width: 14px;
+								height: 14px;
+
+								path {
+									fill: $color-primary1;
+								}
+							}
+							&:hover {
+								background: transparent;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
 					}
 					.okr-team-dropdown {
 						&.review-workflow-dropdown {
@@ -130,6 +153,13 @@
 							max-width: 100%;
 							.dropdown-button {
 								width: 100%;
+							}
+							&.disabled {
+								.dropdown-button {
+									opacity: 0.5;
+									cursor: default;
+									background: rgba($color-primary2, 0.1);
+								}
 							}
 						}
 					}
@@ -198,7 +228,7 @@
 			.error-field {
 				z-index: 1;
 				left: -20px;
-				bottom: -20px;
+				top: 30px;
 			}
 		}
 	}
@@ -542,6 +572,20 @@
 		&:before {
 			left: auto;
 			right: 37px;
+		}
+		.textarea-expand {
+			min-width: 365px;
+			width: 365px;
+			height: 60px;
+			resize: none;
+		}
+	}
+	&.score-info-tooltip {
+		margin-left: 0;
+		margin-right: -52px;
+		&:before {
+			left: auto;
+			right: 50px;
 		}
 		.textarea-expand {
 			min-width: 365px;

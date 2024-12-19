@@ -300,8 +300,7 @@ export const FeedbackReviewersComment = (props: any) => {
 					{feedbackFormType !== 'PIP' &&
 					(feedbackDetails?.feedbackStatusId === Enums.THREE ||
 						feedbackDetails?.feedbackStatusId === Enums.ONE ||
-						feedbackDetails?.feedbackStatusId === Enums.TWO) &&
-					feedbackDetails?.isFeedbackEditRights ? (
+						feedbackDetails?.feedbackStatusId === Enums.TWO) ? (
 						<Box className='reviewers-comment-top'>
 							<Box className='user-info'>
 								<Box className='user-img'>

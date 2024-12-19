@@ -188,7 +188,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 				<Box className='final-rating-head'>
-					<Typography variant='h4'>{t('finalRating')}</Typography>
+					<Typography variant='h4'>{t('finalAssessment')}</Typography>
 				</Box>
 				<Box className='final-rating-panel light-blue-panel'>
 					{showFinalRatingDropdown() && (
@@ -279,7 +279,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 							) : (
 								<>
 									<CkEditor
-										placeholder={t('Write your comments')}
+										placeholder={t('writeYourComments')}
 										showEmoticons={true}
 										value={''}
 										handleEditorChange={(value: string) => {

@@ -260,7 +260,7 @@ export const AddAssessmentForm: React.FC<any> = (props: any) => {
 	};
 	const handleBackButtonOnClick = (direct = false) => {
 		if (isAssessmentFormEdited && direct === false) {
-			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '', type: 'unSave' });
+			setModalProps({ open: true, message: t('unSavedItemAlert'), details: '', type: 'unSave' });
 		} else {
 			setIsAssessmentFormEdited(false);
 			handleBacAssessmentFormButtonClick();

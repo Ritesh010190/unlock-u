@@ -7,9 +7,10 @@ import { useSelector } from 'react-redux';
 import LinearLoader from '../../Common/Loader';
 import { getMonthDateYear, getUserName } from '../../../config/utils';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { FinalRatingLog } from './FinalRatingLog';
 
 export const ReviewSettingsTabPanel: React.FC<any> = (props: any) => {
-	const { performanceGoalsList, children, value, index, ...other } = props;
+	const { drUserData, children, value, index, ...other } = props;
 
 	return (
 		<Box
@@ -41,6 +42,7 @@ export const ReviewSettingsDrawer: React.FC<any> = (props) => {
 	const { t, handleTabChange = {}, tabSelected = 0, loader, setLoader, kr } = props;
 	const [goalDocumentCount, setGoalDocumentCount] = useState<number>(0);
 	const { goalAttachmentCont } = useSelector((state: any) => state?.adminSettingReducer);
+	const { currentGoalReviewCycle } = useSelector((state: any) => state.adminSettingReducer);
 	useEffect(() => {
 		//setGoalDocumentCount(props.kr.documentCount);
 	}, []);
@@ -69,9 +71,15 @@ export const ReviewSettingsDrawer: React.FC<any> = (props) => {
 				</Box>
 				<Box className='review-period'>
 					<CalendarIcon />
-					{getMonthDateYear(kr.teamReviewUserListResponse?.startDate) +
+					{getMonthDateYear(
+						currentGoalReviewCycle?.startDate
+							? currentGoalReviewCycle.startDate
+							: kr.teamReviewUserListResponse?.startDate
+					) +
 						' - ' +
-						getMonthDateYear(kr.teamReviewUserListResponse?.endDate)}
+						getMonthDateYear(
+							currentGoalReviewCycle?.endDate ? currentGoalReviewCycle.endDate : kr.teamReviewUserListResponse?.endDate
+						)}
 				</Box>
 			</Box>
 
@@ -85,7 +93,7 @@ export const ReviewSettingsDrawer: React.FC<any> = (props) => {
 					<ReviewConversations {...props} tabSelected={tabSelected} kr={kr} />
 				</ReviewSettingsTabPanel>
 				<ReviewSettingsTabPanel value={tabSelected} index={1}>
-					{/* final rating */}
+					<FinalRatingLog {...props} tabSelected={tabSelected} kr={kr} />
 				</ReviewSettingsTabPanel>
 			</Box>
 		</>

@@ -264,7 +264,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					event.stopPropagation();
 
 					// console.log('isDefaultOkrFormEdited === OPEN Model ===> ', isDefaultOkrFormEdited);
-					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', event: event });
+					setModalPerformanceProps({ open: true, message: t('unSavedItemAlert'), details: '', event: event });
 				}
 			}
 		}
