@@ -290,6 +290,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 																	setFinalRatingData({
 																		...finalRatingData,
 																		changedFinalRatingId: item.id,
+																		isDropDownChanged: true,
 																		name: item.name,
 																	});
 																	setFinalRatingDataError({
@@ -314,6 +315,39 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 										)}
 									</Box>
 									<Typography variant='body2'>{t('calculatedScoreText')}</Typography>
+									{(finalRatingData.justificationToChangeTheRating || finalRatingData.isDropDownChanged) && (
+										<Box
+											className={`setting-box-field ${
+												finalRatingDataError && finalRatingDataError.justificationToChangeTheRating
+													? 'helperText-bottom'
+													: ''
+											}`}
+										>
+											<Box className='final-rating-label'>
+												<RecommendedIcon />
+												<Typography>
+													{t('incrementRecommended')}
+													<i style={{ color: 'red' }}>*</i>
+												</Typography>
+											</Box>
+											<TextField
+												value={finalRatingData.justificationToChangeTheRating}
+												name='Increment Recommend'
+												placeholder={t('enterValue')}
+												disabled={!finalRatingData.isSubmitBtnVissible}
+												onChange={(e) => {
+													setFinalRatingData({ ...finalRatingData, justificationToChangeTheRating: e.target.value });
+													setFinalRatingDataError({ ...finalRatingDataError, justificationToChangeTheRating: '' });
+												}}
+											/>
+											{finalRatingDataError && finalRatingDataError.justificationToChangeTheRating && (
+												<Typography className='error-field'>
+													<ErrorIcon />
+													{finalRatingDataError.justificationToChangeTheRating}
+												</Typography>
+											)}
+										</Box>
+									)}
 								</Box>
 							</Box>
 							<Box className='final-rating-eligible-box'>
@@ -437,7 +471,11 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 											placeholderText={t('selectDateLabel')}
 											isDatePickerDisable={!finalRatingData.isOneToOneVissible}
 											selectedDateRange={selectedKrDateRange}
-											setSelectedDateRange={setSelectedKrDateRange}
+											setSelectedDateRange={(val: any) => {
+												if (val) {
+													setSelectedKrDateRange(val);
+												}
+											}}
 										/>
 									}
 									{finalRatingDataError && finalRatingDataError.oneonOneDate ? (
