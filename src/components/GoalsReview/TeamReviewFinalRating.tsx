@@ -396,6 +396,10 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 											setFinalRatingData({ ...finalRatingData, justificationToChangeTheRating: e.target.value });
 											setFinalRatingDataError({ ...finalRatingDataError, justificationToChangeTheRating: '' });
 										}}
+										inputProps={{ maxLength: 250 }}
+										InputLabelProps={{
+											shrink: true,
+										}}
 									/>
 									{finalRatingDataError && finalRatingDataError.justificationToChangeTheRating && (
 										<Typography className='error-field'>
