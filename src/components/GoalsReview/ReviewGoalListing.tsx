@@ -170,7 +170,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		event.stopPropagation();
 		setCategorySettingsOpen({ open: false, data: '' });
 		if (currentTab === 'conversation') {
-			getUserPerformanceGoalsList();
+			//getUserPerformanceGoalsList();
 			dispatch(getGoalAlertConversation());
 		}
 	};
@@ -360,7 +360,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 						dispatch(setPerformanceReviewDrUserData(null));
 					} else {
 						//setPerformanceGoalsList(response?.data.entity);
-						getUserPerformanceGoalsList(status);
+						getUserPerformanceGoalsList(status === 1 && !isDraft ? 1 : 0);
 					}
 					if (status === 1 && !isDraft) {
 						//handleNext && handleNext();
