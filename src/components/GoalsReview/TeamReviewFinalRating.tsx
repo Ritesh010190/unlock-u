@@ -141,7 +141,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		series: [
 			{
 				name: 'Score',
-				data: [finalRatingData.finalScore],
+				data: [finalRatingData.changedFinalRatingId],
 				tooltip: {
 					valueSuffix: '',
 				},
