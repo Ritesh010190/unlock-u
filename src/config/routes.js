@@ -401,7 +401,6 @@ export default function AppRoutes(props) {
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
 		let isValidUrl = true;
-		console.log('props,', props);
 		if (props.location.search) {
 			const windowUrl = window.location.href;
 			let redirectUrl = getParameterByName('redirectUrl', windowUrl);

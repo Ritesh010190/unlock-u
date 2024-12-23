@@ -117,7 +117,6 @@ export const TeamReview = (props: any) => {
 					(item: any) => item.employeeId === redirectedTeamReviewDetails.employeeId
 				);
 			}
-			console.log('selectedUser', selectedUser);
 			dispatch(
 				setPerformanceSelfReviewDrUserData({
 					...redirectedTeamReviewDetails,
