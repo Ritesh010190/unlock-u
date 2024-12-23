@@ -181,7 +181,19 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		tabToOpen?: string,
 		goalList?: any
 	) => {
-		setGoalSettingsOpen({ open: true, data: { ...performanceGoalSetListingFormDetails, goalList: goalList } });
+		console.log(
+			{ ...performanceGoalSetListingFormDetails, goalList: goalList },
+			performanceGoalsList,
+			performanceGoalsList?.performanceGoalCycleEmployeeId
+		);
+		setGoalSettingsOpen({
+			open: true,
+			data: {
+				...performanceGoalSetListingFormDetails,
+				performanceGoalCycleEmployeeId: performanceGoalsList?.performanceGoalCycleEmployeeId,
+				goalList: { ...goalList, performanceGoalLinkedFormDetailId: goalList.performanceGoalSetDetailId },
+			},
+		});
 		if (tabToOpen) {
 			setCurrentTab(tabToOpen);
 		}
@@ -824,7 +836,10 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 						goalSettingsOpen={goalSettingsOpen}
 						handleGoalSettingsDrawerClose={handleGoalSettingsDrawerClose}
 						selectTab={currentTab}
-						performanceGoalsList={performanceGoalsList}
+						performanceGoalsList={{
+							...performanceGoalsList,
+							performanceGoalCycleEmployeeId: performanceGoalsList?.performanceGoalCycleEmployeeId,
+						}}
 					/>
 				)}
 			</div>
