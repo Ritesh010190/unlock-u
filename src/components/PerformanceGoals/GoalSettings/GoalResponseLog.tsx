@@ -20,7 +20,9 @@ export const GoalResponseLog: React.FC<any> = (props) => {
 	}, []);
 	const responseLog = async () => {
 		try {
+			console.log(props.kr.goalList, performanceGoalsList, performanceGoalsList?.performanceGoalCycleEmployeeId);
 			let requestParam: any = `performanceGoalLinkedFormDetailId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&performanceGoalCycleEmployeeId=${performanceGoalsList?.performanceGoalCycleEmployeeId}&performanceGoalSetId=${performanceGoalsList?.performanceGoalSetId}`;
+			console.log(requestParam);
 			const response: any = await dispatch(getPerformanceGoalResponseLog(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPerformanceGoalsResponse(response?.data.entityList);

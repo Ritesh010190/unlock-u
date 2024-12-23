@@ -151,7 +151,7 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 											</Typography>
 											<Box className='response-type-content'>
 												{item?.eligibleForSalaryIncrement ? t('yesLabel') : t('noLabel')}{' '}
-												{item?.salaryIncrement ? '(' + item?.salaryIncrement + '%)' : ''}
+												{item?.salaryIncrement ? '(' + item?.salaryIncrement + ')' : ''}
 											</Box>
 										</Box>
 										<Box className='response-type-box-col'>
@@ -164,6 +164,14 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Box>
+									{item?.justificationToChangeTheRating && (
+										<Box className='response-type-box'>
+											<Typography variant='subtitle1' className='font-weight-normal'>
+												{t('justifyCommentTitle')}:
+											</Typography>
+											<Box className='response-type-content'>{item?.justificationToChangeTheRating}</Box>
+										</Box>
+									)}
 									<Box className='response-type-box'>
 										<Typography variant='subtitle1' className='font-weight-normal'>
 											{t('commentsText')}:
@@ -175,14 +183,6 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 											}}
 										></Box>
 									</Box>
-									{item?.justificationToChangeTheRating && (
-										<Box className='response-type-box'>
-											<Typography variant='subtitle1' className='font-weight-normal'>
-												{t('justifyCommentTitle')}:
-											</Typography>
-											<Box className='response-type-content'>{item?.justificationToChangeTheRating}</Box>
-										</Box>
-									)}
 								</Box>
 							</ListItem>
 						);
