@@ -34,17 +34,7 @@ export const GoalsReview = (props: any) => {
 			redirectedTeamReviewDetails.performanceGoalCycleReviewId &&
 			redirectedTeamReviewDetails.employeeId
 		) {
-			setTabSelected(1);
-
-			dispatch(
-				setPerformanceSelfReviewDrUserData({
-					...redirectedTeamReviewDetails,
-					fromManager: true,
-					fromApproval: false,
-					teamReviewUserListResponse: { ...redirectedTeamReviewDetails },
-				})
-			);
-			dispatch(setTeamReviewForRedirection(null));
+			setTabSelected(redirectedTeamReviewDetails?.tabId || 1);
 		}
 	}, [redirectedTeamReviewDetails]);
 	useEffect(() => {
@@ -108,25 +98,31 @@ export const GoalsReview = (props: any) => {
 				<GoalReviewTabPanel value={tabSelected} index={1}>
 					{(performanceReviewDrUserData && performanceReviewDrUserData.employeeId) ||
 					(performanceSelfReviewDrUserData && performanceSelfReviewDrUserData.employeeId) ? (
-						<SelfReview
-							{...props}
-							fromTeamDetails={true}
-							drUserData={
-								performanceSelfReviewDrUserData !== null ? performanceSelfReviewDrUserData : performanceReviewDrUserData
-							}
-							isDrSelfReviewData={performanceSelfReviewDrUserData !== null}
-							backClicked={() => {
-								giveReviewReset();
-							}}
-						/>
+						<>
+							<SelfReview
+								{...props}
+								fromTeamDetails={true}
+								drUserData={
+									performanceSelfReviewDrUserData !== null
+										? performanceSelfReviewDrUserData
+										: performanceReviewDrUserData
+								}
+								isDrSelfReviewData={performanceSelfReviewDrUserData !== null}
+								backClicked={() => {
+									giveReviewReset();
+								}}
+							/>
+						</>
 					) : (
-						<TeamReview
-							{...props}
-							fromTeamDetails={false}
-							drUserData={{}}
-							backClicked={() => {}}
-							fromApproval={false}
-						/>
+						<>
+							<TeamReview
+								{...props}
+								fromTeamDetails={false}
+								drUserData={{}}
+								backClicked={() => {}}
+								fromApproval={false}
+							/>
+						</>
 					)}
 				</GoalReviewTabPanel>
 				{
