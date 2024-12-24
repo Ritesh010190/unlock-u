@@ -1978,7 +1978,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setTabButtonFilter('directReport');
 		}
-		if (tabValue === 6) {
+		if (tabValue === 6 || tabValue === 7) {
 			dispatch(hidePerformanceCycle(false));
 		} else {
 			dispatch(hidePerformanceCycle(true));
@@ -2631,7 +2631,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={7}>
 								<Box className='pad-container'>
-									<PerformanceTeamGoals {...props} setLoader={setLoader} />
+									<PerformanceTeamGoals {...props} setLoader={setLoader} drUserData={userDetail} />
 								</Box>
 							</OkrTabPanel>
 						</>

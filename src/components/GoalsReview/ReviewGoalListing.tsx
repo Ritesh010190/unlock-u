@@ -170,7 +170,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		event.stopPropagation();
 		setCategorySettingsOpen({ open: false, data: '' });
 		if (currentTab === 'conversation') {
-			getUserPerformanceGoalsList();
+			//getUserPerformanceGoalsList();
 			dispatch(getGoalAlertConversation());
 		}
 	};
@@ -181,7 +181,19 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		tabToOpen?: string,
 		goalList?: any
 	) => {
-		setGoalSettingsOpen({ open: true, data: { ...performanceGoalSetListingFormDetails, goalList: goalList } });
+		console.log(
+			{ ...performanceGoalSetListingFormDetails, goalList: goalList },
+			performanceGoalsList,
+			performanceGoalsList?.performanceGoalCycleEmployeeId
+		);
+		setGoalSettingsOpen({
+			open: true,
+			data: {
+				...performanceGoalSetListingFormDetails,
+				performanceGoalCycleEmployeeId: performanceGoalsList?.performanceGoalCycleEmployeeId,
+				goalList: { ...goalList, performanceGoalLinkedFormDetailId: goalList.performanceGoalSetDetailId },
+			},
+		});
 		if (tabToOpen) {
 			setCurrentTab(tabToOpen);
 		}
@@ -360,7 +372,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 						dispatch(setPerformanceReviewDrUserData(null));
 					} else {
 						//setPerformanceGoalsList(response?.data.entity);
-						getUserPerformanceGoalsList(status);
+						getUserPerformanceGoalsList(status === 1 && !isDraft ? 1 : 0);
 					}
 					if (status === 1 && !isDraft) {
 						//handleNext && handleNext();
@@ -824,7 +836,10 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 						goalSettingsOpen={goalSettingsOpen}
 						handleGoalSettingsDrawerClose={handleGoalSettingsDrawerClose}
 						selectTab={currentTab}
-						performanceGoalsList={performanceGoalsList}
+						performanceGoalsList={{
+							...performanceGoalsList,
+							performanceGoalCycleEmployeeId: performanceGoalsList?.performanceGoalCycleEmployeeId,
+						}}
 					/>
 				)}
 			</div>

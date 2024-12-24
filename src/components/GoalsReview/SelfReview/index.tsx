@@ -184,7 +184,6 @@ export const SelfReview: React.FC<any> = (props) => {
 				currentGoalReviewCycle && currentGoalReviewCycle.performanceGoalReviewCycleId
 					? currentGoalReviewCycle.performanceGoalReviewCycleId
 					: 0;
-			console.log('drUserData?.employeeId', drUserData, drUserData?.employeeId);
 			let requestParam: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${drUserData?.employeeId}`;
 			let requestParamManager: any = `performanceGoalCycleReviewId=${performanceGoalCycleId}&employeeId=${
 				drUserData?.employeeId

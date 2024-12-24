@@ -102,20 +102,43 @@ export const TeamReview = (props: any) => {
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>([]);
 	const [showBulkOption, setShowBulkOption] = useState(false);
 	const [checkedUser, setCheckedUser] = useState(0);
-
-	useEffect(() => {
-		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
-	}, []);
-
 	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
 		if (
+			teamReviewUserList &&
+			teamReviewUserList.length > 0 &&
 			redirectedTeamReviewDetails &&
 			redirectedTeamReviewDetails.performanceGoalCycleReviewId &&
 			redirectedTeamReviewDetails.employeeId
 		) {
+			let selectedUser: any = {};
+			if (redirectedTeamReviewDetails && redirectedTeamReviewDetails.employeeId) {
+				selectedUser = teamReviewUserList.find(
+					(item: any) => item.employeeId === redirectedTeamReviewDetails.employeeId
+				);
+			}
+			dispatch(
+				setPerformanceSelfReviewDrUserData({
+					...redirectedTeamReviewDetails,
+					firstName: redirectedTeamReviewDetails.firstName
+						? redirectedTeamReviewDetails.firstName
+						: selectedUser.firstName,
+					lastName: redirectedTeamReviewDetails.lastName ? redirectedTeamReviewDetails.lastName : selectedUser.lastName,
+					imagePath: redirectedTeamReviewDetails.imagePath
+						? redirectedTeamReviewDetails.imagePath
+						: selectedUser.imagePath,
+					fromManager: true,
+					fromApproval: redirectedTeamReviewDetails?.tabId === 3 ? true : false,
+					teamReviewUserListResponse: { ...redirectedTeamReviewDetails },
+				})
+			);
+			dispatch(setTeamReviewForRedirection(null));
 		}
-	}, [redirectedTeamReviewDetails]);
+	}, [teamReviewUserList, redirectedTeamReviewDetails]);
+
+	useEffect(() => {
+		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
+	}, []);
 	useEffect(() => {
 		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
 			let performanceGoalReviewCycleId =
