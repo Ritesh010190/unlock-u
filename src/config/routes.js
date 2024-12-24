@@ -48,6 +48,7 @@ import {
 	setPerformanceGoalForRedirection,
 	currentDashboardTabForSO,
 	setEmployeeDetailsForRedirection,
+	setTeamReviewForRedirection,
 } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
@@ -587,6 +588,28 @@ export default function AppRoutes(props) {
 						store.dispatch(updateRoute(RECOGNIZE));
 					}, 3000);
 					history.push(RECOGNIZE);
+				} else if (urlType === 'teamreview' || urlType === 'reviewapprovals') {
+					const tabId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					const performanceGoalCycleReviewId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					const performanceGoalRatingAssessmentId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+					const reportingTo = urlItem[5] ? parseInt(urlItem[5]) : 0;
+					setTimeout(() => {
+						const payload = {
+							tabId: urlType === 'teamreview' ? 1 : urlType === 'reviewapprovals' ? 2 : 0,
+							performanceGoalCycleReviewId,
+							performanceGoalRatingAssessmentId,
+							employeeId,
+							reportingTo,
+							firstName: urlItem?.firstName,
+							lastName: urlItem?.lastName,
+							imagePath: urlItem?.imagePath,
+						};
+						store.dispatch(setTeamReviewForRedirection(payload));
+						store.dispatch(updateRoute(GOAL_REVIEW));
+						history.push(GOAL_REVIEW);
+					}, 3000);
+					history.push(HOME);
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
