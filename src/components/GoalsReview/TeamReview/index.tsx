@@ -124,9 +124,9 @@ export const TeamReview = (props: any) => {
 						? redirectedTeamReviewDetails.firstName
 						: selectedUser.firstName,
 					lastName: redirectedTeamReviewDetails.lastName ? redirectedTeamReviewDetails.lastName : selectedUser.lastName,
-					imagePath: redirectedTeamReviewDetails.imagePath
-						? redirectedTeamReviewDetails.imagePath
-						: selectedUser.imagePath,
+					imagePath: redirectedTeamReviewDetails?.imagePath
+						? redirectedTeamReviewDetails?.imagePath
+						: selectedUser?.imagePath,
 					fromManager: true,
 					fromApproval: redirectedTeamReviewDetails?.tabId === 3 ? true : false,
 					teamReviewUserListResponse: { ...redirectedTeamReviewDetails },
