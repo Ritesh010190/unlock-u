@@ -757,9 +757,9 @@ export default function Notification(props) {
 			performanceGoalRatingAssessmentId,
 			employeeId,
 			reportingTo,
-			firstName: item.firstName,
-			lastName: item.lastName,
-			imagePath: item.imagePath,
+			firstName: item?.firstName,
+			lastName: item?.lastName,
+			imagePath: item?.imagePath,
 		};
 		dispatch(setTeamReviewForRedirection(payload));
 		dispatch(updateRoute(GOAL_REVIEW));
@@ -1718,8 +1718,8 @@ export default function Notification(props) {
 					style={{ cursor: 'pointer' }}
 					className={!item.isRead ? 'unread-message' : ''}
 				>
-					{item.imagePath ? (
-						<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item.imagePath} />
+					{item?.imagePath ? (
+						<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item?.imagePath} />
 					) : (
 						<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3'>
 							{getUserName(item)}

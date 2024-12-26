@@ -120,10 +120,12 @@ export const TeamReview = (props: any) => {
 			dispatch(
 				setPerformanceSelfReviewDrUserData({
 					...redirectedTeamReviewDetails,
-					firstName: redirectedTeamReviewDetails.firstName
-						? redirectedTeamReviewDetails.firstName
-						: selectedUser.firstName,
-					lastName: redirectedTeamReviewDetails.lastName ? redirectedTeamReviewDetails.lastName : selectedUser.lastName,
+					firstName: redirectedTeamReviewDetails?.firstName
+						? redirectedTeamReviewDetails?.firstName
+						: selectedUser?.firstName,
+					lastName: redirectedTeamReviewDetails?.lastName
+						? redirectedTeamReviewDetails?.lastName
+						: selectedUser?.lastName,
 					imagePath: redirectedTeamReviewDetails?.imagePath
 						? redirectedTeamReviewDetails?.imagePath
 						: selectedUser?.imagePath,
