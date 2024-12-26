@@ -746,8 +746,8 @@ export default function Notification(props) {
 		const tabId = urlValues[1] ? parseInt(urlValues[1]) : 0;
 		const performanceGoalCycleReviewId = urlValues[2] ? parseInt(urlValues[2]) : 0;
 		const performanceGoalRatingAssessmentId = urlValues[3] ? parseInt(urlValues[3]) : 0;
-		const employeeId = urlValues[4] ? parseInt(urlValues[4]) : 0;
-		const reportingTo = urlValues[5] ? parseInt(urlValues[5]) : 0;
+		const employeeId = urlValues[5] ? parseInt(urlValues[5]) : 0;
+		const reportingTo = urlValues[4] ? parseInt(urlValues[4]) : 0;
 
 		handleReadNotification(item);
 		handleNotificationClose();
