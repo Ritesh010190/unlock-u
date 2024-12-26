@@ -592,8 +592,8 @@ export default function AppRoutes(props) {
 					const tabId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					const performanceGoalCycleReviewId = urlItem[2] ? parseInt(urlItem[2]) : 0;
 					const performanceGoalRatingAssessmentId = urlItem[3] ? parseInt(urlItem[3]) : 0;
-					const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
-					const reportingTo = urlItem[5] ? parseInt(urlItem[5]) : 0;
+					const employeeId = urlItem[5] ? parseInt(urlItem[5]) : 0;
+					const reportingTo = urlItem[4] ? parseInt(urlItem[4]) : 0;
 					setTimeout(() => {
 						const payload = {
 							tabId: urlType === 'teamreview' ? 1 : urlType === 'reviewapprovals' ? 2 : 0,
