@@ -745,19 +745,21 @@ export default function Notification(props) {
 		const urlValues = url && url.includes('/') ? url.split('/') : [];
 		const tabId = urlValues[1] ? parseInt(urlValues[1]) : 0;
 		const performanceGoalCycleReviewId = urlValues[2] ? parseInt(urlValues[2]) : 0;
-		const assessmentId = urlValues[3] ? parseInt(urlValues[3]) : 0;
-		const employeeId = urlValues[4] ? parseInt(urlValues[4]) : 0;
+		const performanceGoalRatingAssessmentId = urlValues[3] ? parseInt(urlValues[3]) : 0;
+		const employeeId = urlValues[5] ? parseInt(urlValues[5]) : 0;
+		const reportingTo = urlValues[4] ? parseInt(urlValues[4]) : 0;
 
 		handleReadNotification(item);
 		handleNotificationClose();
 		const payload = {
-			tabId: tabId > 0 ? tabId - 1 : 0,
+			tabId: urlValues[0] === 'teamreview' ? 1 : urlValues[0] === 'reviewapprovals' ? 2 : 0,
 			performanceGoalCycleReviewId,
-			assessmentId,
+			performanceGoalRatingAssessmentId,
 			employeeId,
-			firstName: item.firstName,
-			lastName: item.lastName,
-			imagePath: item.imagePath,
+			reportingTo,
+			firstName: item?.firstName,
+			lastName: item?.lastName,
+			imagePath: item?.imagePath,
 		};
 		dispatch(setTeamReviewForRedirection(payload));
 		dispatch(updateRoute(GOAL_REVIEW));
@@ -798,7 +800,10 @@ export default function Notification(props) {
 		if (itemArray && itemArray.length > 1) {
 			const type1 = itemArray[5] ? parseInt(itemArray[5]) : 0;
 			let flag = false;
-			if (notification.url && notification.url.toLowerCase().includes('teamreview') && type1 > 0) {
+			if (
+				(notification.url && notification.url.toLowerCase().includes('teamreview')) ||
+				(notification.url.toLowerCase().includes('reviewapprovals') && type1 > 0)
+			) {
 				flag = true;
 			} else {
 				flag = false;
@@ -1713,8 +1718,8 @@ export default function Notification(props) {
 					style={{ cursor: 'pointer' }}
 					className={!item.isRead ? 'unread-message' : ''}
 				>
-					{item.imagePath ? (
-						<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item.imagePath} />
+					{item?.imagePath ? (
+						<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item?.imagePath} />
 					) : (
 						<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3'>
 							{getUserName(item)}
