@@ -452,163 +452,179 @@ export const SelfReview: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					)}
-					<Box className='goals-review-stats-area' id='goals-review-stats-area'>
-						<Box className='goals-review-stats-box-area'>
-							<Box className='self-review-box active'>
-								<Box className='goals-review-stats-box'>
-									<Box className='box-outer-head'>
-										<Box className='box-head'>
-											<SelfAssessmentIcon />
-											<Box className='box-head-right'>
-												<Box className='box-head-right-inner'>
-													{performanceGoalsList?.selfReviewStatus === 0 ? (
-														<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevel')} icon={''} />
-													) : performanceGoalsList?.selfReviewStatus === 1 ? (
-														<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
-													) : performanceGoalsList?.selfReviewStatus === 2 ? (
-														<Typography variant='h2'>{t('doneLevel')}</Typography>
-													) : performanceGoalsList?.selfReviewStatus === 3 ? (
-														<OKRButton className={`btn-link give-review-btn`} text={t('resumeReviewLabel')} icon={''} />
-													) : (
-														// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
-														<></>
-													)}
-													{performanceGoalsList?.selfReviewStatus === Enums.ONE ||
-														(performanceGoalsList?.selfReviewStatus === Enums.THREE && (
-															<Box className='goal-review-status'>
-																<Chip
-																	className={
-																		performanceGoalsList?.selfReviewStatus === Enums.ONE ? 'draft-chip' : 'lagging-chip'
-																	}
-																	label={performanceGoalsList.selfReviewStatusName}
-																/>
-															</Box>
-														))}
-												</Box>
-												{performanceGoalsList?.selfScoreRating && (
-													<Typography variant='h6' className='font-weight-normal'>
-														{performanceGoalsList?.selfScoreRating}
-													</Typography>
-												)}
-											</Box>
-										</Box>
-									</Box>
-									{/* <Box className='box-setting-des'>
-								        <Typography variant='h6' className='font-weight-normal'>
-									       {t('performsubText')}
-								        </Typography>
-							        </Box> */}
-									<Box className='box-content'>
-										<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
-										<Typography variant='h6'>{t('rateOnAchievementsLevel')}</Typography>
-									</Box>
-								</Box>
-								<Box className='goals-review-stats-box'>
-									<Box className='box-outer-head'>
-										<Box className='box-head'>
-											<ManagerAssessmentIcon />
-											{fromTeamDetails ? (
+					{performanceGoalsList && performanceGoalsList?.goalListingFormCategories?.length > 0 && (
+						<Box className='goals-review-stats-area' id='goals-review-stats-area'>
+							<Box className='goals-review-stats-box-area'>
+								<Box className='self-review-box active'>
+									<Box className='goals-review-stats-box'>
+										<Box className='box-outer-head'>
+											<Box className='box-head'>
+												<SelfAssessmentIcon />
 												<Box className='box-head-right'>
 													<Box className='box-head-right-inner'>
-														{performanceGoalsList?.managerReviewStatus === 0 ? (
+														{performanceGoalsList?.selfReviewStatus === 0 ? (
 															<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevel')} icon={''} />
-														) : performanceGoalsList?.managerReviewStatus === 1 ? (
+														) : performanceGoalsList?.selfReviewStatus === 1 ? (
 															<OKRButton
 																className={`btn-link give-review-btn`}
 																text={t('resumeReviewLabel')}
 																icon={''}
 															/>
-														) : performanceGoalsList?.managerReviewStatus === 2 ? (
+														) : performanceGoalsList?.selfReviewStatus === 2 ? (
 															<Typography variant='h2'>{t('doneLevel')}</Typography>
+														) : performanceGoalsList?.selfReviewStatus === 3 ? (
+															<OKRButton
+																className={`btn-link give-review-btn`}
+																text={t('resumeReviewLabel')}
+																icon={''}
+															/>
 														) : (
+															// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
 															<></>
 														)}
-														{performanceGoalsList?.managerReviewStatus === Enums.ONE && (
-															<Box className='goal-review-status'>
-																<Chip
-																	className={
-																		performanceGoalsList?.managerReviewStatus === Enums.ONE ? 'draft-chip' : ''
-																	}
-																	label={'Draft'}
-																/>
-															</Box>
-														)}
+														{performanceGoalsList?.selfReviewStatus === Enums.ONE ||
+															(performanceGoalsList?.selfReviewStatus === Enums.THREE && (
+																<Box className='goal-review-status'>
+																	<Chip
+																		className={
+																			performanceGoalsList?.selfReviewStatus === Enums.ONE
+																				? 'draft-chip'
+																				: 'lagging-chip'
+																		}
+																		label={performanceGoalsList.selfReviewStatusName}
+																	/>
+																</Box>
+															))}
 													</Box>
+													{performanceGoalsList?.selfScoreRating && (
+														<Typography variant='h6' className='font-weight-normal'>
+															{performanceGoalsList?.selfScoreRating}
+														</Typography>
+													)}
 												</Box>
-											) : (
-												<Box className='box-head-right'>
-													<Box className='box-head-right-inner'>
-														{performanceGoalsList?.managerReviewStatus === 0 ||
-														performanceGoalsList?.managerReviewStatus === 1 ? (
-															<Typography variant='h2' className='blank-text'>
-																--
-															</Typography>
-														) : performanceGoalsList?.managerReviewStatus === 2 ? (
-															<Typography variant='h2'>{t('doneLevel')}</Typography>
-														) : (
-															<></>
-														)}
-													</Box>
-												</Box>
-											)}
+											</Box>
+										</Box>
+										{/* <Box className='box-setting-des'>
+								        <Typography variant='h6' className='font-weight-normal'>
+									       {t('performsubText')}
+								        </Typography>
+							        </Box> */}
+										<Box className='box-content'>
+											<Typography variant='h5'>{t('selfReviewLevel')}</Typography>
+											<Typography variant='h6'>{t('rateOnAchievementsLevel')}</Typography>
 										</Box>
 									</Box>
-									{/* <Box className='box-setting-des'>
+									<Box className='goals-review-stats-box'>
+										<Box className='box-outer-head'>
+											<Box className='box-head'>
+												<ManagerAssessmentIcon />
+												{fromTeamDetails ? (
+													<Box className='box-head-right'>
+														<Box className='box-head-right-inner'>
+															{performanceGoalsList?.managerReviewStatus === 0 ? (
+																<OKRButton
+																	className={`btn-link give-review-btn`}
+																	text={t('giveReviewLevel')}
+																	icon={''}
+																/>
+															) : performanceGoalsList?.managerReviewStatus === 1 ? (
+																<OKRButton
+																	className={`btn-link give-review-btn`}
+																	text={t('resumeReviewLabel')}
+																	icon={''}
+																/>
+															) : performanceGoalsList?.managerReviewStatus === 2 ? (
+																<Typography variant='h2'>{t('doneLevel')}</Typography>
+															) : (
+																<></>
+															)}
+															{performanceGoalsList?.managerReviewStatus === Enums.ONE && (
+																<Box className='goal-review-status'>
+																	<Chip
+																		className={
+																			performanceGoalsList?.managerReviewStatus === Enums.ONE ? 'draft-chip' : ''
+																		}
+																		label={'Draft'}
+																	/>
+																</Box>
+															)}
+														</Box>
+													</Box>
+												) : (
+													<Box className='box-head-right'>
+														<Box className='box-head-right-inner'>
+															{performanceGoalsList?.managerReviewStatus === 0 ||
+															performanceGoalsList?.managerReviewStatus === 1 ? (
+																<Typography variant='h2' className='blank-text'>
+																	--
+																</Typography>
+															) : performanceGoalsList?.managerReviewStatus === 2 ? (
+																<Typography variant='h2'>{t('doneLevel')}</Typography>
+															) : (
+																<></>
+															)}
+														</Box>
+													</Box>
+												)}
+											</Box>
+										</Box>
+										{/* <Box className='box-setting-des'>
 										<Typography variant='h6' className='font-weight-normal'>
 										{t('performsubText')}
 										</Typography>
 									</Box> */}
-									<Box className='box-content'>
-										<Typography variant='h5'>{t('managerSkipReviewLevel')}</Typography>
-										<Typography variant='h6'>{t('achievementReviewAndDevelopment')}</Typography>
+										<Box className='box-content'>
+											<Typography variant='h5'>{t('managerSkipReviewLevel')}</Typography>
+											<Typography variant='h6'>{t('achievementReviewAndDevelopment')}</Typography>
+										</Box>
 									</Box>
 								</Box>
-							</Box>
-							{fromTeamDetails && (
-								<Box className='goals-review-stats-box'>
-									<Box className='box-outer-head'>
-										<Box className='box-head'>
-											<ChangeStatusIcon />
-											<Box className='box-head-right'>
-												<Box className='box-head-right-inner'>
-													<Typography variant='h6' className='font-weight-normal'>
-														{drUserData.performanceGoalReviewWorkFlowType}
-													</Typography>
-													<Box className='goal-review-status'>
-														<Chip
-															className={drUserData.statusName === 'Publish' ? 'on-track-chip' : 'lagging-chip'}
-															label={drUserData.statusName}
-														/>
+								{fromTeamDetails && (
+									<Box className='goals-review-stats-box'>
+										<Box className='box-outer-head'>
+											<Box className='box-head'>
+												<ChangeStatusIcon />
+												<Box className='box-head-right'>
+													<Box className='box-head-right-inner'>
+														<Typography variant='h6' className='font-weight-normal'>
+															{drUserData.performanceGoalReviewWorkFlowType}
+														</Typography>
+														<Box className='goal-review-status'>
+															<Chip
+																className={drUserData.statusName === 'Publish' ? 'on-track-chip' : 'lagging-chip'}
+																label={drUserData.statusName}
+															/>
+														</Box>
 													</Box>
 												</Box>
 											</Box>
 										</Box>
+										<Box className='box-content'>
+											<Typography variant='h5'>{t('Review Status')}</Typography>
+											<Typography variant='h6'>{t('managerAbove')}</Typography>
+										</Box>
 									</Box>
-									<Box className='box-content'>
-										<Typography variant='h5'>{t('Review Status')}</Typography>
-										<Typography variant='h6'>{t('managerAbove')}</Typography>
-									</Box>
+								)}
+							</Box>
+							{performanceGoalsList?.isAlertMessageVisible ? (
+								<Box className='goals-review-stats-notes goal-review-error-notes'>
+									<AlertInfoIcon />
+									<Typography variant='body2' className='review-days-remaining font-weight-normal'>
+										<strong>{performanceGoalsList.alertMessage}</strong>
+									</Typography>
+									<Typography variant='body2' className='font-weight-normal'>
+										{performanceGoalsList?.dateMessage}
+									</Typography>
+								</Box>
+							) : (
+								<Box className='goals-review-stats-notes'>
+									<Typography variant='body2' className='font-weight-normal'>
+										{performanceGoalsList?.dateMessage}
+									</Typography>
 								</Box>
 							)}
 						</Box>
-						{performanceGoalsList?.isAlertMessageVisible ? (
-							<Box className='goals-review-stats-notes goal-review-error-notes'>
-								<AlertInfoIcon />
-								<Typography variant='body2' className='review-days-remaining font-weight-normal'>
-									<strong>{performanceGoalsList.alertMessage}</strong>
-								</Typography>
-								<Typography variant='body2' className='font-weight-normal'>
-									{performanceGoalsList?.dateMessage}
-								</Typography>
-							</Box>
-						) : (
-							<Box className='goals-review-stats-notes'>
-								<Typography variant='body2' className='font-weight-normal'>
-									{performanceGoalsList?.dateMessage}
-								</Typography>
-							</Box>
-						)}
-					</Box>
+					)}
 
 					{fromTeamDetails ? (
 						isDrSelfReviewData ? (
