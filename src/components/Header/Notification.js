@@ -802,6 +802,7 @@ export default function Notification(props) {
 			let flag = false;
 			if (
 				(notification.url && notification.url.toLowerCase().includes('teamreview')) ||
+				(notification.url && notification.url.toLowerCase().includes('selfreview')) ||
 				(notification.url.toLowerCase().includes('reviewapprovals') && type1 > 0)
 			) {
 				flag = true;
