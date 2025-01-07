@@ -34,7 +34,7 @@ export const GoalsReview = (props: any) => {
 			redirectedTeamReviewDetails.performanceGoalCycleReviewId &&
 			redirectedTeamReviewDetails.employeeId
 		) {
-			setTabSelected(redirectedTeamReviewDetails?.tabId || 1);
+			setTabSelected(redirectedTeamReviewDetails?.tabId);
 		}
 	}, [redirectedTeamReviewDetails]);
 	useEffect(() => {

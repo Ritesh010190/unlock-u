@@ -588,7 +588,7 @@ export default function AppRoutes(props) {
 						store.dispatch(updateRoute(RECOGNIZE));
 					}, 3000);
 					history.push(RECOGNIZE);
-				} else if (urlType === 'teamreview' || urlType === 'reviewapprovals') {
+				} else if (urlType === 'teamreview' || urlType === 'reviewapprovals' || urlType === 'selfreview') {
 					const tabId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 					const performanceGoalCycleReviewId = urlItem[2] ? parseInt(urlItem[2]) : 0;
 					const performanceGoalRatingAssessmentId = urlItem[3] ? parseInt(urlItem[3]) : 0;
