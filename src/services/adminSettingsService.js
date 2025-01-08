@@ -76,6 +76,8 @@ import {
 	GET_FINAL_RATING_REVIEW,
 	FINAL_RATING_LOG_LIST,
 	FINAL_RECONSIDER,
+	REVIEW_BULK_APPROVE,
+	REVIEW_BULK_RECONSIDER,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -175,3 +177,5 @@ export const updatePerformanceGoalReviewCycleAPI = (data) => putRequest(`${UPDAT
 export const saveFinalRatingReview = (data) => putRequest(`${SAVE_FINAL_RATING_REVIEW}`, data);
 export const getFinalRatingReviewAPI = (data) => getRequest(`${GET_FINAL_RATING_REVIEW}?${data}`, data);
 export const saveFinalReconsider = (data) => putRequest(`${FINAL_RECONSIDER}`, data);
+export const reviewApproveBulkAPI = (data) => postRequest(`${REVIEW_BULK_APPROVE}`, data);
+export const reviewReconsiderBulkAPI = (data) => postRequest(`${REVIEW_BULK_RECONSIDER}`, data);

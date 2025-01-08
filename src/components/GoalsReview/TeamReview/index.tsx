@@ -52,6 +52,8 @@ import {
 	getTeamReviewUserList,
 	getGoalAlertConversation,
 	setPerformanceSelfReviewDrUserData,
+	reviewApproveBulk,
+	reviewReconsiderBulk,
 } from '../../../action/adminSettings';
 import { Enums } from '../../../config/enums';
 import { TeamReviewStats } from './TeamReviewStats';
@@ -68,6 +70,7 @@ import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { TeamReviewFilterList } from '../../../config/constant';
 import { setTeamReviewForRedirection } from '../../../action/common';
+import { useSnackbar } from 'notistack';
 
 export const TeamReview = (props: any) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails, fromApproval } =
@@ -88,6 +91,8 @@ export const TeamReview = (props: any) => {
 	const [isMyActionable, setIsMyActionable] = useState<boolean>(false);
 	const [isPublished, setIsPublished] = useState<boolean>(false);
 	const [performanceGoalReviewWorkFlowTypeId, setPerformanceGoalReviewWorkFlowTypeId] = useState<any>(0);
+	const [performanceGoalReviewWorkFlowTypeIdValue, setPerformanceGoalReviewWorkFlowTypeIdValue] = useState<any>(0);
+	const { enqueueSnackbar } = useSnackbar();
 	const [sortingData, setSortingData] = useState<any>({ column: 'firstName', order: 'asc' });
 	const [performanceGoalReviewCycleId, setPerformanceGoalReviewCycleId] = useState<number>(0);
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
@@ -137,7 +142,6 @@ export const TeamReview = (props: any) => {
 			dispatch(setTeamReviewForRedirection(null));
 		}
 	}, [teamReviewUserList, redirectedTeamReviewDetails]);
-
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
@@ -170,6 +174,23 @@ export const TeamReview = (props: any) => {
 		isPublished,
 		finalFilterCondition,
 	]);
+
+	const reloadList = () => {
+		let requestParam: any = {
+			performanceGoalReviewCycleId: performanceGoalReviewCycleId,
+			sortingText: sortingData.column,
+			order: sortingData.order,
+			finder: searchTextArray,
+			isMyActionable: isMyActionable,
+			performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
+			isPublished: isPublished,
+			filterList: finalFilterCondition && finalFilterCondition.map((item: any) => item.subCategoryId),
+			IsReviewApproval: fromApproval ? true : false,
+		};
+		setCheckedUser(0);
+		setShowBulkOption(false);
+		getTeamReviewUserListDetails(requestParam);
+	};
 
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -231,6 +252,11 @@ export const TeamReview = (props: any) => {
 					setTeamReviewUserListResponse(entity);
 					const { reviewEmployeeDetailsResponse, reviewWorkFlowApprovalResponse, teamsReviewHeaderResponse } = entity;
 					setTeamReviewUserList(reviewEmployeeDetailsResponse);
+					if (reviewEmployeeDetailsResponse.length > 0) {
+						setPerformanceGoalReviewWorkFlowTypeIdValue(
+							reviewEmployeeDetailsResponse[0].performanceGoalReviewWorkFlowTypeId
+						);
+					}
 					setReviewWorkFlowApprovalList(reviewWorkFlowApprovalResponse);
 					setTeamsReviewHeaderResponse(teamsReviewHeaderResponse);
 				} else {
@@ -355,7 +381,7 @@ export const TeamReview = (props: any) => {
 		setTeamReviewUserList(updateCheck);
 		let checkedLength = updateCheck.filter((user: any) => user.isChecked);
 		setCheckedUser(checkedLength.length);
-		if (checked && teamReviewUserList.length >= 2) {
+		if (checked && teamReviewUserList.length >= 1) {
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);
@@ -368,16 +394,74 @@ export const TeamReview = (props: any) => {
 		updateCheck[index].isChecked = checked;
 		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
 		setCheckedUser(findChecked);
-		if (findChecked > 1) {
+		if (findChecked > 0) {
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);
 		}
 		setTeamReviewUserList(updateCheck);
 	};
-
-	const handleMultipleApprove = () => {};
-	const handleMultipleReconsider = (e: any) => {};
+	const getSelectedUsers = () => {
+		let selectedUser: any[] = [];
+		if (teamReviewUserList && teamReviewUserList.length > 0) {
+			teamReviewUserList.forEach((item: any) => {
+				if (item.isChecked === true) {
+					selectedUser.push(item.employeeId);
+				}
+			});
+		}
+		return selectedUser;
+	};
+	const handleMultipleApprove = async () => {
+		let selectedUser: any = getSelectedUsers();
+		if (selectedUser?.length === 0) {
+			return false;
+		}
+		setLoader(true);
+		let requestPayload: any = {
+			performanceGoalRatingAssessmentIds: selectedUser,
+			performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeIdValue,
+		};
+		const response: any = await dispatch(reviewApproveBulk(requestPayload));
+		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+			const { messageList } = response.data;
+			const keys = Object.keys(messageList);
+			const messages = keys.map((item) => messageList[item]);
+			enqueueSnackbar(messages || 'Approved successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+			reloadList();
+			setLoader(false);
+		} else {
+			setLoader(false);
+		}
+	};
+	const handleMultipleReconsider = async (e: any) => {
+		let selectedUser: any = getSelectedUsers();
+		if (selectedUser?.length === 0) {
+			return false;
+		}
+		setLoader(true);
+		let requestPayload: any = {
+			performanceGoalRatingAssessmentIds: selectedUser,
+			performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeIdValue,
+		};
+		const response: any = await dispatch(reviewReconsiderBulk(requestPayload));
+		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+			const { messageList } = response.data;
+			const keys = Object.keys(messageList);
+			const messages = keys.map((item) => messageList[item]);
+			enqueueSnackbar(messages || 'Sent for reconsider successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+			reloadList();
+			setLoader(false);
+		} else {
+			setLoader(false);
+		}
+	};
 	return (
 		<>
 			{loader && <LinearLoader />}
