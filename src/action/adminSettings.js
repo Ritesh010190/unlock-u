@@ -86,6 +86,8 @@ import {
 	getFinalRatingReviewAPI,
 	getFinalRatingLogAPI,
 	saveFinalReconsider,
+	reviewApproveBulkAPI,
+	reviewReconsiderBulkAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -854,3 +856,15 @@ export const setPerformanceSelfReviewDrUserData = (payload) => ({
 	type: SET_PERFORMANCE_SELF_REVIEW_DRUSERDATA,
 	payload,
 });
+
+export const reviewApproveBulk = (payload) => {
+	return () => {
+		return reviewApproveBulkAPI(payload);
+	};
+};
+
+export const reviewReconsiderBulk = (payload) => {
+	return () => {
+		return reviewReconsiderBulkAPI(payload);
+	};
+};

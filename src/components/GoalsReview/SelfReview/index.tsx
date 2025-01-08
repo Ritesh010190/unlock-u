@@ -189,7 +189,7 @@ export const SelfReview: React.FC<any> = (props) => {
 				drUserData?.employeeId
 			}&isManagerView=${drUserData?.fromManager === true ? true : false}&managerId=${
 				drUserData.reportingTo
-			}&isFromManagerPage=${drUserData?.fromManager === true ? false : true}`;
+			}&isFromManagerPage=${drUserData?.fromManager === true ? true : false}`;
 
 			const response: any = await dispatch(getSelfReviewList(fromTeamDetails ? requestParamManager : requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {

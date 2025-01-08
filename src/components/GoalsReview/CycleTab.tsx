@@ -37,7 +37,7 @@ export const CycleTab = (props: any) => {
 
 	useEffect(() => {
 		if (goalReviewCycle && goalReviewCycle.length > 0) {
-			let data: any[] = goalReviewCycle.filter((item: any) => item.status === 2 || item.status === 3);
+			let data: any[] = goalReviewCycle; //.filter((item: any) => item.status === 2 || item.status === 3);
 			let currentCycle: number = data.findIndex((item: any) => item.status === 3);
 			if (currentCycle === -1) {
 				currentCycle = data.findIndex((item: any) => item.isLastCompletedCycle);
