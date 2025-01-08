@@ -688,3 +688,5 @@ export const GET_ALL_COURSE_LIST = `${UserManagement}/PerformanceGoalReviewTrain
 export const GET_COURSES_DATA = `${UserManagement}/PerformanceGoalReviewTraining/AssignedTrainings`;
 export const GET_CATEGORY_COMPUNNEL = `${UserManagement}/PerformanceGoalReviewTraining/Category`;
 export const FINAL_RECONSIDER = `${UserManagement}/PerformanceGoalRatingAssessment/FinalRatingReconsideration`;
+export const REVIEW_BULK_APPROVE = `${UserManagement}/PerformanceGoalRatingAssessment/BulkFinalRatingApprove`;
+export const REVIEW_BULK_RECONSIDER = `${UserManagement}/PerformanceGoalRatingAssessment/BulkFinalRatingReconsideration`;
