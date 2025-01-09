@@ -60,6 +60,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		handleWorkflowReversalOpen,
 		setGoalReviewOpen,
 		handleGoalReviewOpen,
+		handleReviewWorkflowReversalOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -441,6 +442,7 @@ export const SubHeader: React.FC<any> = (props) => {
 									<AddIconSvg />
 								</Button>
 								<PopperMenu
+									popperClassName={'popper-menu popper-menu-goal-review'}
 									{...props}
 									anchorEl={anchorEl}
 									open={open}
@@ -448,7 +450,7 @@ export const SubHeader: React.FC<any> = (props) => {
 									children={
 										<>
 											<ListItem
-												id='add-goal-cycle-tab'
+												id='add-review-cycle'
 												onClick={(e: any) => {
 													handleClose(e);
 													handleGoalReviewOpen(e, true, '');
@@ -458,6 +460,18 @@ export const SubHeader: React.FC<any> = (props) => {
 													<GoalReviewColoredIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('goalReviewsLevel')} />
+											</ListItem>
+											<ListItem
+												id='add-review-workflow'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleReviewWorkflowReversalOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<GoalWorkflowColoredIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('reviewWorkflowReversal')} />
 											</ListItem>
 										</>
 									}

@@ -172,7 +172,6 @@ export const FinalRatingLog: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Box>
-
 									<Box className='response-type-box'>
 										<Typography variant='subtitle1' className='font-weight-normal'>
 											{t('commentsText')}:
