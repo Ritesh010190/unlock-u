@@ -7,19 +7,41 @@ import LinearLoader from '../../../Common/Loader';
 import { GoalReviewsSettingsTab } from './GoalReviewsSettingsTab';
 import { SettingsTabPanel } from '..';
 import { GoalReviewList } from './GoalReviewLists';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../../config/enums';
 import { CrossIcon, SearchIcon } from '../../../../config/svg/CommonSvgIcon';
+import { ReviewWorkflowReversalList } from './GoalReviewWorkflow/ReviewWorkflowReversalList';
+import { GoalReviewWorkflow } from './GoalReviewWorkflow';
+import { ReviewWorkflowReversalCycleFilter } from './GoalReviewWorkflow/ReviewWorkflowReversalCycleFilter';
+import { getReviewWorkflowReversalCycleList } from '../../../../action/adminSettings';
 
 export const GoalReviewSettings: React.FC<any> = (props: any) => {
-	const { setTabSelected, tabSelected, handleTabChange, a11yProps, goalReviewOpen, setGoalReviewOpen } = props;
+	const {
+		setTabSelected,
+		tabSelected,
+		handleTabChange,
+		a11yProps,
+		goalReviewOpen,
+		setGoalReviewOpen,
+		reviewWorkflowReversalOpen,
+		setReviewWorkflowReversalOpen,
+	} = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [loader, setLoader] = useState<any>(false);
 	const [pageIndex, setPageIndex] = useState<any>(1);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [goalCycleSearchValue, setGoalCycleSearchValue] = useState<string>('');
 	const [goalCycleSearchTextArray, setGoalCycleSearchTextArray] = useState<string>('');
 	const { paginationData } = useSelector((state: any) => state?.adminSettingReducer);
+	const [reviewWorkflowReversalCycleList, setReviewWorkflowReversalCycleList] = useState([]);
+	const [selectedReviewWorkflowFilterCycleId, setSelectedReviewWorkflowFilterCycleId] = useState<any>(0);
+	let defaultFinalSettings: any[] = [];
+	const [finalFilterCondition, setFinalFilterCondition] = useState<any>(defaultFinalSettings);
+
+	useEffect(() => {
+		getReviewWorkflowReversalCycle();
+	}, []);
 
 	const handleGoalCycleChangePage = (event: any, newPage: number) => {
 		newPage = newPage + 1;
@@ -56,6 +78,48 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 	const handleGoalReviewAction = (record: any, type: string) => {
 		setGoalReviewOpen({ open: true, data: { ...record, isEdit: true } });
 	};
+
+	const getReviewWorkflowReversalCycle = async () => {
+		try {
+			const response: any = await dispatch(getReviewWorkflowReversalCycleList());
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entityList } = response.data;
+					if (entityList) {
+						let records = entityList;
+						if (records && records.length) {
+							let recordsCpy = records.map((item: any) => {
+								return {
+									...item,
+									performanceCycleId: item.performanceGoalReviewCycleId,
+									name: item.performanceGoalReviewCycleIdName,
+								};
+							});
+							setReviewWorkflowReversalCycleList(recordsCpy);
+							//setGoalSettingReversalReportCycle(recordsCpy[0]);
+						} else {
+							setReviewWorkflowReversalCycleList([]);
+						}
+					} else {
+						setReviewWorkflowReversalCycleList([]);
+					}
+				} else {
+					setReviewWorkflowReversalCycleList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
+	const handleWorkflowFilterChanged = (value: number) => {
+		setSelectedReviewWorkflowFilterCycleId(value);
+	};
+
+	const applyFilter = (filterData: any) => {
+		setFinalFilterCondition(filterData);
+	};
+
 	return (
 		<>
 			{loader && (
@@ -71,6 +135,11 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 					setTabSelected={setTabSelected}
 					setGoalReviewOpen={setGoalReviewOpen}
 					goalReviewOpen={goalReviewOpen}
+				/>
+			) : reviewWorkflowReversalOpen && reviewWorkflowReversalOpen.open ? (
+				<GoalReviewWorkflow
+					setTabSelected={setTabSelected}
+					setReviewWorkflowReversalOpen={setReviewWorkflowReversalOpen}
 				/>
 			) : (
 				<Box className='goal-review-settings-area'>
@@ -104,6 +173,15 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 												}}
 											/>
 										</Box>
+									)}
+									{paginationData && paginationData?.totalRecords && tabSelected === 1 && (
+										<ReviewWorkflowReversalCycleFilter
+											reviewWorkflowReversalCycleList={reviewWorkflowReversalCycleList}
+											handleWorkflowFilterChanged={handleWorkflowFilterChanged}
+											selectedReviewWorkflowFilterCycleId={selectedReviewWorkflowFilterCycleId}
+											setFinalFilterCondition={applyFilter}
+											finalFilterCondition={finalFilterCondition}
+										/>
 									)}
 									{!(paginationData && paginationData?.totalRecords) &&
 									goalCycleSearchValue === '' &&
@@ -188,10 +266,21 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 						<SettingsTabPanel value={tabSelected} index={0}>
 							<GoalReviewList
 								goalCycleSearchTextArray={goalCycleSearchTextArray}
+								clearGoalCycleSearch={clearGoalCycleSearch}
 								pageIndex={pageIndex}
 								pageSize={pageSize}
 								setLoader={setLoader}
 								handleGoalReviewAction={handleGoalReviewAction}
+							/>
+						</SettingsTabPanel>
+						<SettingsTabPanel value={tabSelected} index={1}>
+							<ReviewWorkflowReversalList
+								goalCycleSearchTextArray={goalCycleSearchTextArray}
+								pageIndex={pageIndex}
+								pageSize={pageSize}
+								setLoader={setLoader}
+								selectedReviewWorkflowFilterCycleId={selectedReviewWorkflowFilterCycleId}
+								finalFilterCondition={finalFilterCondition}
 							/>
 						</SettingsTabPanel>
 					</Box>

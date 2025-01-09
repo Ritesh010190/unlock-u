@@ -32,6 +32,13 @@ export const GoalReviewsSettingsTab: React.FC<any> = (props) => {
 					value={0}
 					{...a11yProps(0)}
 				/>
+				<Tab
+					icon={<GoalWorkflowIcon />}
+					label={`${t('reviewWorkflowReversal')}`}
+					onClick={(e) => handleTabClick(e, 1)}
+					value={1}
+					{...a11yProps(0)}
+				/>
 			</Tabs>
 		</>
 	);
