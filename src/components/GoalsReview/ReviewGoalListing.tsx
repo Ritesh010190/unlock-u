@@ -191,7 +191,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			data: {
 				...performanceGoalSetListingFormDetails,
 				performanceGoalCycleEmployeeId: performanceGoalsList?.performanceGoalCycleEmployeeId,
-				goalList: { ...goalList, performanceGoalLinkedFormDetailId: goalList.performanceGoalSetDetailId },
+				goalList: { ...goalList, performanceGoalLinkedFormDetailId: goalList.performanceGoalLinkedFormDetailId },
 			},
 		});
 		if (tabToOpen) {
