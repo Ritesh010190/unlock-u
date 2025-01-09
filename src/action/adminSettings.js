@@ -33,6 +33,7 @@ import {
 	goalFormListAPI,
 	goalCycleListAPI,
 	workflowReversalListAPI,
+	reviewWorkflowReversalListAPI,
 	goalReviewListAPI,
 	goalCycleRecordListAPI,
 	getWorkflowReversalCycleListAPI,
@@ -88,6 +89,7 @@ import {
 	saveFinalReconsider,
 	reviewApproveBulkAPI,
 	reviewReconsiderBulkAPI,
+	getReviewWorkflowReversalCycleListAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -344,6 +346,12 @@ export const workflowReversalList = (data) => {
 	};
 };
 
+export const reviewWorkflowReversalList = (data) => {
+	return () => {
+		return reviewWorkflowReversalListAPI(data);
+	};
+};
+
 export const goalReviewList = (data) => {
 	return () => {
 		return goalReviewListAPI(data);
@@ -500,6 +508,11 @@ export const goalCycleRecordList = (data) => {
 export const getWorkflowReversalCycleList = (data) => {
 	return () => {
 		return getWorkflowReversalCycleListAPI(data);
+	};
+};
+export const getReviewWorkflowReversalCycleList = (data) => {
+	return () => {
+		return getReviewWorkflowReversalCycleListAPI(data);
 	};
 };
 const getGoalConversationAlertSuccess = (payload) => ({

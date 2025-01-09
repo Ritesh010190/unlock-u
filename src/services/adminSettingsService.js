@@ -58,6 +58,7 @@ import {
 	SEARCH_ONGOING_EMPLOYEE,
 	GOAL_CONVERSATION_ALERT,
 	GET_WORKFLOW_REVERSAL_LIST,
+	GET_REVIEW_WORKFLOW_REVERSAL_LIST,
 	WORKFLOW_REVERSAL_DOWNLOAD,
 	GET_GOAL_REVIEW_LIST,
 	GET_GOALS_REVIEW_WORKFLOW_LIST,
@@ -78,6 +79,7 @@ import {
 	FINAL_RECONSIDER,
 	REVIEW_BULK_APPROVE,
 	REVIEW_BULK_RECONSIDER,
+	REVIEW_WORKFLOW_REVERSAL_CYCLE_LIST,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -118,10 +120,13 @@ export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`,
 export const goalReviewWorkFlowListAPI = (data) => postRequest(`${GET_GOALS_REVIEW_WORKFLOW_LIST}`, data);
 export const goalReviewAssignUserListAPI = (data) => postRequest(`${GET_REVIEW_USER_LIST}`, data);
 export const workflowReversalListAPI = (data) => postRequest(`${GET_WORKFLOW_REVERSAL_LIST}`, data);
+export const reviewWorkflowReversalListAPI = (data) => postRequest(`${GET_REVIEW_WORKFLOW_REVERSAL_LIST}`, data);
 export const goalReviewListAPI = (data) => postRequest(`${GET_GOAL_REVIEW_LIST}`, data);
 export const goalCycleRecordListAPI = (data) => getRequest(`${GET_GOALS_CYCLE_RECORD_LIST}`, data);
 export const getWorkflowReversalCycleListAPI = (data) =>
 	getRequest(`${GOAL_SETTING_WORKFLOW_REVERSAL_CYCLE_LIST}`, data);
+export const getReviewWorkflowReversalCycleListAPI = (data) =>
+	getRequest(`${REVIEW_WORKFLOW_REVERSAL_CYCLE_LIST}`, data);
 export const goalCycleDetailsAPI = (data) => getRequest(`${GET_GOALS_CYCLE_DETAILS}?${data}`, data);
 export const addGoalCycleAPI = (data) => postRequest(`${PERFORMANCE_GOALS_CYCLE}`, data);
 export const isTimeframeOverlapAPI = (data) => getRequest(`${IS_TIMEFRAME_OVERLAP}?${data}`, data);

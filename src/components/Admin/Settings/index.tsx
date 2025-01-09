@@ -77,6 +77,9 @@ export const Settings: React.FC<any> = (props: any) => {
 		goalReviewOpen,
 		setGoalReviewOpen,
 		handleGoalReviewOpen,
+		reviewWorkflowReversalOpen,
+		setReviewWorkflowReversalOpen,
+		handleReviewWorkflowReversalOpen,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(
@@ -143,6 +146,9 @@ export const Settings: React.FC<any> = (props: any) => {
 						goalReviewOpen={goalReviewOpen}
 						setGoalReviewOpen={setGoalReviewOpen}
 						handleGoalReviewOpen={handleGoalReviewOpen}
+						reviewWorkflowReversalOpen={reviewWorkflowReversalOpen}
+						setReviewWorkflowReversalOpen={setReviewWorkflowReversalOpen}
+						handleReviewWorkflowReversalOpen={handleReviewWorkflowReversalOpen}
 					/>
 				) : (
 					<></>
@@ -193,8 +199,7 @@ export const Settings: React.FC<any> = (props: any) => {
 					<></>
 				)}
 
-				{currentSettingTab === 'lettergen' ? <LetterGeneration 
-					{...props}/> : <></>}
+				{currentSettingTab === 'lettergen' ? <LetterGeneration {...props} /> : <></>}
 			</Box>
 		</Box>
 	);
