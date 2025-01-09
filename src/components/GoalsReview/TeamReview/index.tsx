@@ -106,6 +106,7 @@ export const TeamReview = (props: any) => {
 	const [localFilterCondition, setLocalFilterCondition] = useState<any>([]);
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>([]);
 	const [showBulkOption, setShowBulkOption] = useState(false);
+	const [performanceGoalReviewWorkFlowTypeIdValue, setPerformanceGoalReviewWorkFlowTypeIdValue] = useState(0);
 	const [checkedUser, setCheckedUser] = useState(0);
 	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
@@ -392,6 +393,7 @@ export const TeamReview = (props: any) => {
 		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
 		setCheckedUser(findChecked);
 		if (findChecked > 0) {
+			setPerformanceGoalReviewWorkFlowTypeIdValue(updateCheck[index].performanceGoalReviewWorkFlowTypeId);
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);
@@ -903,7 +905,8 @@ export const TeamReview = (props: any) => {
 													setModalProps({
 														open: true,
 														type: 'approve',
-														message: 'Are you sure you want to approve?',
+														message:
+															performanceGoalReviewWorkFlowTypeIdValue === 4 ? t('bulkBuApprove') : t('bulkHrApprove'),
 														details: '',
 													});
 												}}
@@ -919,7 +922,7 @@ export const TeamReview = (props: any) => {
 													setModalProps({
 														open: true,
 														type: 'reconsider',
-														message: 'Are you sure you want to send for reconsider?',
+														message: t('bulkBuReconsider'),
 														details: '',
 													});
 												}}
