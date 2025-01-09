@@ -83,6 +83,7 @@ export const TeamReviewData = (props: any) => {
 											key={index}
 											disabled={
 												users.isPerformanceCycleDone ||
+												//!users.isCheckboxEnable ||
 												(users?.isManagerAssessmentCompleted &&
 													users?.managerAssessmentScore &&
 													users.finalRatingId > 0)
