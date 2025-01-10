@@ -181,11 +181,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		tabToOpen?: string,
 		goalList?: any
 	) => {
-		console.log(
-			{ ...performanceGoalSetListingFormDetails, goalList: goalList },
-			performanceGoalsList,
-			performanceGoalsList?.performanceGoalCycleEmployeeId
-		);
 		setGoalSettingsOpen({
 			open: true,
 			data: {
