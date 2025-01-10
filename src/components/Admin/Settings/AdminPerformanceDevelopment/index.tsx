@@ -5,7 +5,7 @@ import { SettingsTabPanel } from '..';
 import { AdminPerformanceFeedback } from './AdminPerformanceFeedback';
 import { AdminPerformanceImprovementPlan } from './AdminPerformanceImprovementPlan';
 import { GiveFeedbackIcon } from '../../../../config/svg/PersonalFeedbackSvg';
-import { PipIcon } from '../../../../config/svg/CommonSvgIcon';
+import { PipIcon, ThreeSixtyExperienceIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/adminPerformanceDevelopment.scss';
 import LinearLoader from '../../../Common/Loader';
 import { AdminThreeSixtyExperience } from './AdminThreeSixtyExperience';
@@ -41,7 +41,7 @@ export const AdminPerformanceDevelopment: React.FC<any> = (props: any) => {
 								<Tab icon={<GiveFeedbackIcon />} label={t('feedbackLabel')} value={0} {...a11yProps(0)}></Tab>
 								<Tab icon={<PipIcon />} label={t('prsImprovementPlan')} value={1} {...a11yProps(1)}></Tab>
 								<Tab
-									icon={<GiveFeedbackIcon />}
+									icon={<ThreeSixtyExperienceIcon />}
 									label={<span dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}></span>}
 									value={2}
 									{...a11yProps(2)}
