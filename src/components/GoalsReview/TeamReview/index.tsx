@@ -34,11 +34,13 @@ import {
 import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import {
+	AcceptIcon,
 	CrossIcon,
 	DownloadIcon,
 	NewFilterIcon,
 	Perform360Icon,
 	RecommendedIcon,
+	ReconsiderIcon,
 	ReportsTooltipIcon,
 	SearchIcon,
 	SortingIcon,
@@ -899,8 +901,8 @@ export const TeamReview = (props: any) => {
 									<List component='ul' disablePadding>
 										<ListItem>
 											<OKRButton
-												icon={<DirectReportReviewIcon />}
-												title={'approve'}
+												icon={<AcceptIcon />}
+												title={t('approveLabel')}
 												handleClick={() => {
 													setModalProps({
 														open: true,
@@ -916,8 +918,8 @@ export const TeamReview = (props: any) => {
 
 										<ListItem>
 											<OKRButton
-												icon={<FinalAssessmentIcon />}
-												title={'reconsider'}
+												icon={<ReconsiderIcon />}
+												title={'sendBackForReconsideration'}
 												handleClick={(e) => {
 													setModalProps({
 														open: true,
