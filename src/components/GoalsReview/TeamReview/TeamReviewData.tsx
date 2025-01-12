@@ -28,7 +28,16 @@ import { useDispatch } from 'react-redux';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamReviewData = (props: any) => {
-	const { users, handleSettingsDrawerOpen, t, index, onUserSelect, fromApproval, teamReviewUserListResponse } = props;
+	const {
+		users,
+		handleSettingsDrawerOpen,
+		t,
+		index,
+		onUserSelect,
+		fromApproval,
+		teamReviewUserListResponse,
+		allowOnlyWorkflowId,
+	} = props;
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
@@ -86,7 +95,8 @@ export const TeamReviewData = (props: any) => {
 												!users.isCheckboxEnable ||
 												(users?.isManagerAssessmentCompleted &&
 													users?.managerAssessmentScore &&
-													users.finalRatingId > 0)
+													users.finalRatingId > 0) ||
+												(allowOnlyWorkflowId !== 0 && allowOnlyWorkflowId !== users.performanceGoalReviewWorkFlowTypeId)
 											}
 										/>
 									}
