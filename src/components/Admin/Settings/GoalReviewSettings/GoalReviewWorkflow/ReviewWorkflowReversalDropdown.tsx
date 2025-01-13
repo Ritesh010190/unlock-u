@@ -57,7 +57,8 @@ export const ReviewWorkflowReversalDropdown: React.FC<any> = (props: any) => {
 						: statusValue?.status === 0
 						? ' No option - Cannot be reverted'
 						: t('Select Status')
-				}/>
+				}
+			/>
 			{errorMessage && errorMessage !== '' ? <p className='MuiFormHelperText-root Mui-error'>{errorMessage}</p> : <></>}
 			{type !== 1 && statusValue?.status === 0 ? (
 				<p className='MuiFormHelperText-root Mui-error'>{'This is the first stage, no reversal possible'}</p>

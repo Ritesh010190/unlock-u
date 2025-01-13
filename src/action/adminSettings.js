@@ -90,6 +90,9 @@ import {
 	reviewApproveBulkAPI,
 	reviewReconsiderBulkAPI,
 	getReviewWorkflowReversalCycleListAPI,
+	searchReviewWorkflowOngoingAPI,
+	saveReviewWorkflowReversalAPI,
+	saveReviewWorkflowCurrentStageAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -802,9 +805,20 @@ export const savePerformanceWorkflow = (data) => {
 	};
 };
 
+export const saveReviewWorkflowReversal = (data) => {
+	return () => {
+		return saveReviewWorkflowReversalAPI(data);
+	};
+};
+
 export const searchOngoingEmployee = (data) => {
 	return () => {
 		return searchOngoingApi(data);
+	};
+};
+export const searchReviewWorkflowOngoingEmployee = (data) => {
+	return () => {
+		return searchReviewWorkflowOngoingAPI(data);
 	};
 };
 export const savePerformanceWorkflowCurrentStage = (data) => {
@@ -812,7 +826,11 @@ export const savePerformanceWorkflowCurrentStage = (data) => {
 		return savePerformanceWorkflowCurrentStageAPI(data);
 	};
 };
-
+export const saveReviewWorkflowCurrentStage = (data) => {
+	return () => {
+		return saveReviewWorkflowCurrentStageAPI(data);
+	};
+};
 export const savePerformanceGoalReviewCycle = (data) => {
 	return () => {
 		return savePerformanceGoalReviewCycleAPI(data);

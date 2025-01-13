@@ -20,10 +20,12 @@ import { GoalFormIcon } from '../../../../../config/svg/MyGoalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../../../config/enums';
 import {
+	getReviewWorkflowReversalCycleList,
 	goalCycleRecordList,
-	savePerformanceWorkflow,
-	savePerformanceWorkflowCurrentStage,
-	searchOngoingEmployee,
+	saveReviewWorkflowReversal,
+	saveReviewWorkflowCurrentStage,
+	searchReviewWorkflowOngoingEmployee,
+	goalReviewList,
 } from '../../../../../action/adminSettings';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
@@ -60,38 +62,38 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 			order: 'desc',
 			pageSize: 100,
 		};
+
 		try {
-			const response: any = await dispatch(goalCycleRecordList(requestPayload));
-			if (response) {
-				if (response && response.data && response.data.status === 200) {
-					const { entityList } = response.data;
-					if (entityList) {
-						let records = entityList;
-						if (records && records.length) {
-							records = records.filter((item: any) => item.status !== 1 && item.status !== 2 && item.status !== 4);
-							let recordsCpy = records.map((item: any) => {
-								return {
-									...item,
-									performanceCycleId: item.performanceGoalCycleId,
-									label: item.name,
-									id: item.performanceGoalCycleId,
-								};
-							});
-							setCycleList(recordsCpy);
-						} else {
-							setCycleList([]);
-						}
-					} else {
-						setCycleList([]);
-					}
+			const response: any = await dispatch(goalReviewList(requestPayload));
+
+			if (response?.data?.status === 200) {
+				const records = response.data.entity?.records || [];
+
+				if (records.length) {
+					let filteredRecords = records.filter((item: any) => item.status === 3);
+
+					const recordsCpy = filteredRecords.map((item: any) => ({
+						...item,
+						performanceCycleId: item.performanceGoalReviewCycleId,
+						label: item.name,
+						id: item.performanceGoalReviewCycleId,
+					}));
+
+					// Set the filtered and mapped records to the cycle list
+					setCycleList(recordsCpy);
 				} else {
+					// If no records, set an empty list
 					setCycleList([]);
 				}
+			} else {
+				// If response status is not 200, set an empty list
+				setCycleList([]);
 			}
 		} catch (e) {
-			console.error(e);
+			// Handle any error that occurs during
 		}
 	};
+
 	const handleRadioButtonChange = (e: any) => {
 		const { target } = e;
 		setRadioButtonDefaultValue(target.value);
@@ -113,8 +115,8 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 	};
 	const fetchUserStatus = async (userId: any[]) => {
 		if (formData?.selectedCycle?.id) {
-			let requestParam: any = `performanceGoalCycleId=${formData.selectedCycle.id}&employeeId=${userId[0].employeeId}`;
-			let response: any = await dispatch(savePerformanceWorkflowCurrentStage(requestParam));
+			let requestParam: any = `performanceGoalReviewCycleId=${formData.selectedCycle.id}&employeeId=${userId[0].employeeId}`;
+			let response: any = await dispatch(saveReviewWorkflowCurrentStage(requestParam));
 			if (response) {
 				if (response?.data && response?.data?.status === 200) {
 					const { messageList, isSuccess, entity } = response.data;
@@ -123,6 +125,7 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 						let reversalData: any[] = entity?.reversalStatus?.map((item: any, index: any) => {
 							return { status: index, statusName: item };
 						});
+						console.log(reversalData);
 						setReversalStatus(reversalData);
 					}
 				} else {
@@ -139,7 +142,7 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 		}
 	};
 	const searchCustomEmployee = (searchStr: string) => {
-		return dispatch(searchOngoingEmployee(searchStr));
+		return dispatch(searchReviewWorkflowOngoingEmployee(searchStr));
 	};
 
 	const saveForm = async () => {
@@ -160,10 +163,10 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 		let goalData: any = {
 			employeeId:
 				formData.type === 2 && formData.userData && formData.userData.length > 0 ? formData.userData[0].employeeId : 0,
-			performanceGoalCycleId: formData.selectedCycle.id,
+			performanceGoalReviewCycleId: formData.selectedCycle.id,
 			status: formData.selectedSatus?.status ? formData.selectedSatus?.status : 0,
 		};
-		let response: any = await dispatch(savePerformanceWorkflow(goalData));
+		let response: any = await dispatch(saveReviewWorkflowReversal(goalData));
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
 				const { messageList, isSuccess, entity } = response.data;
@@ -234,7 +237,7 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 								customFilter={() => {}}
 								placeHolder={t('selectCycle')}
 								noOptionsMessage={<NoDataFound />}
-								showNoOptions={!cycleList || cycleList.length === 0}
+								showNoOptions={!cycleList || cycleList?.length === 0}
 								fetchAsyncData={true}
 								isSingleSelection={false}
 								performSearch={() => {}}
@@ -321,7 +324,7 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 									onInputFocus={() => {}}
 									disabled={props.disabled}
 									performSearch={searchCustomEmployee}
-									customQueryString={'&performanceGoalCycleId=' + selectedCycle?.id}
+									customQueryString={'&performanceGoalReviewCycleId=' + selectedCycle?.id}
 								/>
 							</Box>
 						</Box>
