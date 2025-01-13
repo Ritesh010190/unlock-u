@@ -80,6 +80,9 @@ import {
 	REVIEW_BULK_APPROVE,
 	REVIEW_BULK_RECONSIDER,
 	REVIEW_WORKFLOW_REVERSAL_CYCLE_LIST,
+	SEARCH_REVIEW_WORKFLOW_ONGOING_EMPLOYEE,
+	SAVE_REVIEW_WORKFLOW_REVERSAL,
+	SAVE_REVIEW_WORKFLOW_CURRENT_STAGE,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -184,3 +187,8 @@ export const getFinalRatingReviewAPI = (data) => getRequest(`${GET_FINAL_RATING_
 export const saveFinalReconsider = (data) => putRequest(`${FINAL_RECONSIDER}`, data);
 export const reviewApproveBulkAPI = (data) => postRequest(`${REVIEW_BULK_APPROVE}`, data);
 export const reviewReconsiderBulkAPI = (data) => postRequest(`${REVIEW_BULK_RECONSIDER}`, data);
+export const searchReviewWorkflowOngoingAPI = (data) =>
+	getRequest(`${SEARCH_REVIEW_WORKFLOW_ONGOING_EMPLOYEE}?${data}`, data);
+export const saveReviewWorkflowReversalAPI = (data) => putRequest(`${SAVE_REVIEW_WORKFLOW_REVERSAL}`, data);
+export const saveReviewWorkflowCurrentStageAPI = (data) =>
+	getRequest(`${SAVE_REVIEW_WORKFLOW_CURRENT_STAGE}?${data}`, data);
