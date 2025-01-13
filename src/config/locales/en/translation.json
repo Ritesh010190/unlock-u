@@ -2358,12 +2358,12 @@
 	"finalRatingLogNotes": "The response log will remain confidential to the employee however, the final response submitted will be seen. Only Manager and above reviewers can make changes to the final rating fields which will be logged below.",
 	"justifyCommentTitle": "Justification comment",
 	"kpisLabel": "KPIs",
-	"justifyCommentPlaceholder":"Enter your justification comments",
-	"finalCommentsPlaceholder":"Enter your final comments",
-	"noReviewWorkflowReversal":"No review workflow reversals done yet",
+	"justifyCommentPlaceholder": "Enter your justification comments",
+	"finalCommentsPlaceholder": "Enter your final comments",
+	"noReviewWorkflowReversal": "No review workflow reversals done yet",
 	"clickPlusIconToReviewWorkflowReverse": "Click on the + icon to initiate review workflow reversal for user(s)",
 	"bulkBuApprove": "You are approving your BU Head Review. Once approved, this action cannot be undone. Are you sure you want to proceed?",
 	"bulkBuReconsider": "You are sending this back for reconsideration. Once reconsidered, it will return to you for approval. Are you sure you want to proceed?",
 	"bulkHrApprove": "You are publishing the manager review and rating. The employee will be able to view the manager's review and rating. Once published, this actionis final and cannot be undone. Are you sure you want to proceed?",
-	"sendBackForReconsideration":"Send back for reconsideration"
-	}
+	"sendBackForReconsideration": "Send back for reconsideration"
+}

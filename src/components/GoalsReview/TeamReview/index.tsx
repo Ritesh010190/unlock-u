@@ -109,6 +109,7 @@ export const TeamReview = (props: any) => {
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>([]);
 	const [showBulkOption, setShowBulkOption] = useState(false);
 	const [performanceGoalReviewWorkFlowTypeIdValue, setPerformanceGoalReviewWorkFlowTypeIdValue] = useState(0);
+	const [allowOnlyWorkflowId, setAllowOnlyWorkflowId] = useState(0);
 	const [checkedUser, setCheckedUser] = useState(0);
 	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
@@ -391,16 +392,20 @@ export const TeamReview = (props: any) => {
 	const onUserSelect = (e: any, index: number) => {
 		let { checked } = e.target;
 		let updateCheck = [...teamReviewUserList];
-		updateCheck[index].isChecked = checked;
-		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
-		setCheckedUser(findChecked);
-		if (findChecked > 0) {
-			setPerformanceGoalReviewWorkFlowTypeIdValue(updateCheck[index].performanceGoalReviewWorkFlowTypeId);
-			setShowBulkOption(true);
-		} else {
-			setShowBulkOption(false);
+		if (allowOnlyWorkflowId === 0 || allowOnlyWorkflowId === updateCheck[index].performanceGoalReviewWorkFlowTypeId) {
+			updateCheck[index].isChecked = checked;
+			let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+			setCheckedUser(findChecked);
+			if (findChecked > 0) {
+				setPerformanceGoalReviewWorkFlowTypeIdValue(updateCheck[index].performanceGoalReviewWorkFlowTypeId);
+				setAllowOnlyWorkflowId(updateCheck[index].performanceGoalReviewWorkFlowTypeId);
+				setShowBulkOption(true);
+			} else {
+				setShowBulkOption(false);
+				setAllowOnlyWorkflowId(0);
+			}
+			setTeamReviewUserList(updateCheck);
 		}
-		setTeamReviewUserList(updateCheck);
 	};
 	const getSelectedUsers = () => {
 		let selectedUser: any[] = [];
@@ -706,7 +711,7 @@ export const TeamReview = (props: any) => {
 										<TableRow>
 											<TableCell align='center' id={`team-review-col-1`} className='user-col1'>
 												<Box className='cell-wrap'>
-													{fromApproval && (
+													{/*fromApproval && (
 														<FormControlLabel
 															control={
 																<Checkbox
@@ -717,15 +722,15 @@ export const TeamReview = (props: any) => {
 																	checked={handleAllChecked()}
 																	onChange={onSelectAllClick}
 																	inputProps={{ 'aria-label': 'select Name' }}
-																	/* disabled={
+																	disabled={
 																		performanceCycle?.isCycleCompleted ||
 																		!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
-																	} */
+																	} 
 																/>
 															}
 															label=''
 														/>
-													)}
+													)*/}
 													<Typography
 														onClick={(e) => sortList(e, 'firstName')}
 														variant='body2'
@@ -870,6 +875,7 @@ export const TeamReview = (props: any) => {
 														index={index}
 														onUserSelect={onUserSelect}
 														fromApproval={fromApproval}
+														allowOnlyWorkflowId={allowOnlyWorkflowId}
 														handleSettingsDrawerOpen={handleSettingsDrawerOpen}
 													/>
 												</>
@@ -907,8 +913,7 @@ export const TeamReview = (props: any) => {
 													setModalProps({
 														open: true,
 														type: 'approve',
-														message:
-															performanceGoalReviewWorkFlowTypeIdValue === 4 ? t('bulkBuApprove') : t('bulkHrApprove'),
+														message: allowOnlyWorkflowId === 4 ? t('bulkBuApprove') : t('bulkHrApprove'),
 														details: '',
 													});
 												}}

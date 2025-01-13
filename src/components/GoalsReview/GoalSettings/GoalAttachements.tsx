@@ -21,6 +21,7 @@ export const GoalAttachments: React.FC<any> = (props) => {
 	}, []);
 	const getUserPerformanceGoalsList = async () => {
 		try {
+			//HERE
 			setLoader(true);
 			let requestParam: any = `moduleId=6&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${props.performanceGoalsList.performanceGoalCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
