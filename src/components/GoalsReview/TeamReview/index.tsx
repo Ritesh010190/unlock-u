@@ -924,7 +924,8 @@ export const TeamReview = (props: any) => {
 										<ListItem>
 											<OKRButton
 												icon={<ReconsiderIcon />}
-												title={'sendBackForReconsideration'}
+												title={t('sendBackForReconsideration')}
+												tooltipClassName='tooltip-layout-auto'
 												handleClick={(e) => {
 													setModalProps({
 														open: true,
