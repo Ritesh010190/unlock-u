@@ -47,6 +47,7 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 	const [formErrors, setFormErrors] = useState<any>({});
 	const { enqueueSnackbar } = useSnackbar();
 	const [cycleFetched, setCycleFetched] = useState<boolean>(false);
+	const [saveDisabled, setSaveDisabled] = useState<boolean>(false);
 	const [optionsList, setOptionsList] = useState<any>([]);
 
 	useEffect(() => {
@@ -121,11 +122,13 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 				if (response?.data && response?.data?.status === 200) {
 					const { messageList, isSuccess, entity } = response.data;
 					if (isSuccess) {
-						setFormData({ ...formData, userData: userId, status: entity });
-						let reversalData: any[] = entity?.reversalStatus?.map((item: any, index: any) => {
-							return { status: index, statusName: item };
+						setFormData({ ...formData, userData: userId, status: entity, selectedSatus: entity.status });
+						if (entity.status === 1) {
+							setSaveDisabled(true);
+						}
+						let reversalData: any[] = entity?.reversalStatusListResponse?.map((item: any, index: any) => {
+							return { status: item.reversalStatusId, statusName: item.reversalStatusName };
 						});
-						console.log(reversalData);
 						setReversalStatus(reversalData);
 					}
 				} else {
@@ -176,6 +179,7 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 					setFormData({ selectedCycle: [], userData: [], type: 1, status: 0 });
 					setSelectedCycle([]);
 					setRadioButtonDefaultValue('1');
+					handleBackButtonOnClick({});
 					enqueueSnackbar(messages && messages.length > 0 ? messages : `Form Saved Successfully`, {
 						variant: 'success',
 						autoHideDuration: 3000,
@@ -461,6 +465,7 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 					id='cancel-btn'
 					text={t('cancelBtn')}
 					handleClick={() => {
+						handleBackButtonOnClick({});
 						setFormData({ selectedCycle: [], userData: [], type: 1, status: 0 });
 						setSelectedCycle([]);
 						setRadioButtonDefaultValue('1');
@@ -471,7 +476,7 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 					id='save-btn'
 					text={t('saveBtn')}
 					handleClick={saveForm}
-					disabled={formData?.status?.status === Enums.ZERO}
+					disabled={formData?.status?.status === Enums.ZERO || saveDisabled === true}
 				/>
 			</Box>
 		</Box>
