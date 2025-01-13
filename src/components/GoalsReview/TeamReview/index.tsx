@@ -413,7 +413,7 @@ export const TeamReview = (props: any) => {
 			teamReviewUserList.forEach((item: any) => {
 				if (item.isChecked === true) {
 					selectedUser.push({
-						performanceGoalRatingAssessmentId: item.employeeId,
+						performanceGoalRatingAssessmentId: item.performanceGoalRatingAssessmentId,
 						performanceGoalReviewWorkFlowTypeId: item.performanceGoalReviewWorkFlowTypeId,
 					});
 				}
