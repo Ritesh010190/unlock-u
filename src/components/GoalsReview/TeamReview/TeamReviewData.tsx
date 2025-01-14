@@ -90,14 +90,15 @@ export const TeamReviewData = (props: any) => {
 											checked={users?.isChecked === undefined ? false : users?.isChecked}
 											onChange={(e: any) => onUserSelect(e, index)}
 											key={index}
-											disabled={
-												users.isPerformanceCycleDone ||
-												!users.isCheckboxEnable ||
-												(users?.isManagerAssessmentCompleted &&
-													users?.managerAssessmentScore &&
-													users.finalRatingId > 0) ||
-												(allowOnlyWorkflowId !== 0 && allowOnlyWorkflowId !== users.performanceGoalReviewWorkFlowTypeId)
-											}
+											// disabled={
+											// 	users.isPerformanceCycleDone ||
+											// 	!users.isCheckboxEnable ||
+											// 	(users?.isManagerAssessmentCompleted &&
+											// 		users?.managerAssessmentScore &&
+											// 		users.finalRatingId > 0) ||
+											// 	(allowOnlyWorkflowId !== 0 && allowOnlyWorkflowId !== users.performanceGoalReviewWorkFlowTypeId)
+											// }
+											disabled={!users.isCheckboxEnable}
 										/>
 									}
 									label=''

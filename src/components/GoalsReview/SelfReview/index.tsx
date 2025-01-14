@@ -549,6 +549,11 @@ export const SelfReview: React.FC<any> = (props) => {
 																</Box>
 															)}
 														</Box>
+														{performanceGoalsList?.managerScoreRating && (
+															<Typography variant='h6' className='font-weight-normal'>
+																{performanceGoalsList?.managerScoreRating}
+															</Typography>
+														)}
 													</Box>
 												) : (
 													<Box className='box-head-right'>
