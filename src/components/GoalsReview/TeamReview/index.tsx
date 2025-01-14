@@ -142,7 +142,8 @@ export const TeamReview = (props: any) => {
 						: selectedUser?.imagePath,
 					fromManager: true,
 					fromApproval: redirectedTeamReviewDetails?.tabId === 3 ? true : false,
-					teamReviewUserListResponse: { ...redirectedTeamReviewDetails },
+					teamReviewUserListResponse: { ...redirectedTeamReviewDetails, ...selectedUser },
+					...selectedUser,
 				})
 			);
 			dispatch(setTeamReviewForRedirection(null));

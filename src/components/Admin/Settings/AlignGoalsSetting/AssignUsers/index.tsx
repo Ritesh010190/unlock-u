@@ -272,6 +272,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		if (type === 3) {
 			setCurrentUsersRemovedCount(selectedUsersOptions?.length - goalCycleData?.assignedUsersHistory?.length);
 			setSelectedUsersOptions(goalCycleData?.assignedUsersHistory || []);
+			setErrorLogMessage([]);
+			setCurrentUsersErrorCount(0);
 		}
 		if (type === 4) {
 			setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
