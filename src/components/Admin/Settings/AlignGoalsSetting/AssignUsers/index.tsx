@@ -465,33 +465,42 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 					</Box>
 				</AssignUsersTabPanel>
 				<Box className='assigned-users-list-area-outer'>
-					{errorLogMessage && errorLogMessage.length > 0 && currentUsersErrorCount > 0 ? (
+					{errorLogMessage && errorLogMessage.length > 0 && (
 						<Box className='upload-error-result'>
 							<Box className='upload-error-mssg'>
-								<Tooltip
-									placement='right'
-									open={true}
-									arrow
-									classes={{ popper: 'assign-user-error-tooltip' }}
-									title={
-										<Box className='tooltip-text'>
-											<HayHandIcon />
-											<Typography
-												dangerouslySetInnerHTML={{
-													__html: t('assignedUsersErrorText', { userCount: currentUsersErrorCount }),
-												}}
-											></Typography>
+								{currentUsersErrorCount > 0 ? (
+									<Tooltip
+										placement='right'
+										open={true}
+										arrow
+										classes={{ popper: 'assign-user-error-tooltip' }}
+										title={
+											<Box className='tooltip-text'>
+												<HayHandIcon />
+												<Typography
+													dangerouslySetInnerHTML={{
+														__html: t('assignedUsersErrorText', { userCount: currentUsersErrorCount }),
+													}}
+												></Typography>
+											</Box>
+										}
+									>
+										<Box className='upload-error-mssg-title'>
+											<AlertInfoIcon />
+
+											<Typography variant='h6' className='text-upper-case'>
+												{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
+											</Typography>
 										</Box>
-									}
-								>
+									</Tooltip>
+								) : (
 									<Box className='upload-error-mssg-title'>
 										<AlertInfoIcon />
-
 										<Typography variant='h6' className='text-upper-case'>
 											{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
 										</Typography>
 									</Box>
-								</Tooltip>
+								)}
 								<Box className='upload-error-mssg-desc'>
 									<Typography variant='h6'>{t('erroredRecordsNote')}</Typography>
 								</Box>
@@ -504,16 +513,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 								handleClick={exportToExcel}
 							/>
 						</Box>
-					) : (
-						// <Box className='upload-error-mssg-title'>
-						// 	<AlertInfoIcon />
-						// 	<Typography variant='h6' className='text-upper-case'>
-						// 		{errorRecordCount && `${t('erroredRecords')} (${errorRecordCount})`}
-						// 	</Typography>
-						// </Box>
-						<></>
 					)}
-
 					<GoalCycleAssignUsersList
 						{...props}
 						selectedUsersOptions={selectedUsersOptions}

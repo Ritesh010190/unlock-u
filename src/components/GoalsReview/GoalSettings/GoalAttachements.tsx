@@ -23,7 +23,7 @@ export const GoalAttachments: React.FC<any> = (props) => {
 		try {
 			//HERE
 			setLoader(true);
-			let requestParam: any = `moduleId=6&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${props.performanceGoalsList.performanceGoalCycleEmployeeId}`;
+			let requestParam: any = `moduleId=6&moduleDetailsId=${props.kr.goalList.performanceGoalLinkedFormDetailId}&documentLinkId=${props.performanceGoalsList.performanceGoalReviewCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				let docList: any[] = [],
