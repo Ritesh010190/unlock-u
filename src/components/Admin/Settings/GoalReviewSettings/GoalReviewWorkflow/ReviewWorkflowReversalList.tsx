@@ -33,7 +33,7 @@ export const ReviewWorkflowReversalList: React.FC<any> = (props: any) => {
 			finder: goalCycleSearchTextArray,
 			pageIndex: pageIndex,
 			sortingText: sortingData.column,
-			performanceGoalCycleId: selectedReviewWorkflowFilterCycleId,
+			performanceGoalReviewCycleId: selectedReviewWorkflowFilterCycleId,
 			order: sortingData.order,
 			pageSize: pageSize,
 		});
@@ -47,11 +47,11 @@ export const ReviewWorkflowReversalList: React.FC<any> = (props: any) => {
 			startDate: null,
 			endDate: null,
 		};
-		// let filters: any = [];
-		// finalFilterCondition.map((value: any, index: number) => {
-		// 	filters.push(value.performanceCycleId);
-		// });
-		// requestParam.performanceGoalCycleId = filters;
+		let filters: any = [];
+		finalFilterCondition.map((value: any, index: number) => {
+			filters.push(value.performanceCycleId);
+		});
+		requestParam.performanceGoalReviewCycleId = filters;
 		setLoader(true);
 		const response: any = await dispatch(reviewWorkflowReversalList(requestParam));
 		if (response) {
