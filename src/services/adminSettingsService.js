@@ -83,6 +83,7 @@ import {
 	SEARCH_REVIEW_WORKFLOW_ONGOING_EMPLOYEE,
 	SAVE_REVIEW_WORKFLOW_REVERSAL,
 	SAVE_REVIEW_WORKFLOW_CURRENT_STAGE,
+	GOAL_REVIEW_CYCLE_DOWNLOAD,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -192,3 +193,4 @@ export const searchReviewWorkflowOngoingAPI = (data) =>
 export const saveReviewWorkflowReversalAPI = (data) => putRequest(`${SAVE_REVIEW_WORKFLOW_REVERSAL}`, data);
 export const saveReviewWorkflowCurrentStageAPI = (data) =>
 	getRequest(`${SAVE_REVIEW_WORKFLOW_CURRENT_STAGE}?${data}`, data);
+export const exportGoalReviewCycleAPI = (data) => downloadXLSFile(`${GOAL_REVIEW_CYCLE_DOWNLOAD}${data}`, data);
