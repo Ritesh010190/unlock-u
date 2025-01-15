@@ -109,6 +109,7 @@ export const REVIEW_WORKFLOW_REVERSAL_CYCLE_LIST = `${UserManagement}/Performanc
 export const SEARCH_REVIEW_WORKFLOW_ONGOING_EMPLOYEE = `${UserManagement}/PerformanceGoalReviewWorkflowLog/SearchEmployeeOngoing`;
 export const SAVE_REVIEW_WORKFLOW_REVERSAL = `${UserManagement}/PerformanceGoalReviewWorkflowLog`;
 export const SAVE_REVIEW_WORKFLOW_CURRENT_STAGE = `${UserManagement}/PerformanceGoalReviewWorkflowLog/CurrentStage`;
+export const GOAL_REVIEW_CYCLE_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceReviewCycleReport`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;

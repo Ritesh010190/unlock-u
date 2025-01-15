@@ -93,6 +93,7 @@ import {
 	searchReviewWorkflowOngoingAPI,
 	saveReviewWorkflowReversalAPI,
 	saveReviewWorkflowCurrentStageAPI,
+	exportGoalReviewCycleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -699,6 +700,12 @@ export const exportGoalFormListReport = (data) => {
 export const exportGoalCycleListReport = (data) => {
 	return () => {
 		return exportGoalCycleAPI(data);
+	};
+};
+
+export const exportGoalReviewCycleListReport = (data) => {
+	return () => {
+		return exportGoalReviewCycleAPI(data);
 	};
 };
 

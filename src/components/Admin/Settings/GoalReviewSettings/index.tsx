@@ -9,11 +9,12 @@ import { SettingsTabPanel } from '..';
 import { GoalReviewList } from './GoalReviewLists';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../../config/enums';
-import { CrossIcon, SearchIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CrossIcon, DownloadIcon, SearchIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReviewWorkflowReversalList } from './GoalReviewWorkflow/ReviewWorkflowReversalList';
 import { GoalReviewWorkflow } from './GoalReviewWorkflow';
 import { ReviewWorkflowReversalCycleFilter } from './GoalReviewWorkflow/ReviewWorkflowReversalCycleFilter';
-import { getReviewWorkflowReversalCycleList } from '../../../../action/adminSettings';
+import { exportGoalReviewCycleListReport, getReviewWorkflowReversalCycleList } from '../../../../action/adminSettings';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const GoalReviewSettings: React.FC<any> = (props: any) => {
 	const {
@@ -118,6 +119,27 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 
 	const applyFilter = (filterData: any) => {
 		setFinalFilterCondition(filterData);
+	};
+
+	const handleExportGoalReviewCycleReport = async () => {
+		try {
+			const response: any = await dispatch(exportGoalReviewCycleListReport(''));
+			if (response) {
+				const defaultName = 'goalReviewCycleList.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
 	};
 
 	return (
@@ -238,28 +260,22 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									)}
-									{/* {paginationData?.totalRecords > 0 && (
+									{paginationData?.totalRecords > 0 && tabSelected !== 1 && (
 										<Box className='align-goals-download'>
 											<OKRButton
 												className='btn-circle-white download-btn'
 												icon={<DownloadIcon />}
-												title={
-													tabSelected === 1
-														? t('downloadGoalFormsDetails')
-														: tabSelected === 2
-														? t('downloadWorkflowReversalDetails')
-														: t('downloadGoalCycleDetails')
-												}
+												//title={tabSelected === 1 ? t('downloadWorkflowReversalDetails') : t('downloadGoalCycleDetails')}
+												title={t('downloadGoalReviewCycleDetails')}
 												handleClick={
-													tabSelected === 1
-														? handleExportGoalFormReport
-														: tabSelected === 2
-														? handleWorkflowReversalReport
-														: handleExportGoalCycleReport
+													// tabSelected === 1
+													// 	? handleWorkflowReversalReport
+													// 	: handleExportGoalReviewCycleReport
+													handleExportGoalReviewCycleReport
 												}
 											></OKRButton>
 										</Box>
-									)} */}
+									)}
 								</>
 							</Box>
 						</Box>
