@@ -914,7 +914,7 @@ export const TeamReview = (props: any) => {
 													setModalProps({
 														open: true,
 														type: 'approve',
-														message: allowOnlyWorkflowId === 4 ? t('bulkBuApprove') : t('bulkHrApprove'),
+														message: t('bulkHrApprove'),
 														details: '',
 													});
 												}}
