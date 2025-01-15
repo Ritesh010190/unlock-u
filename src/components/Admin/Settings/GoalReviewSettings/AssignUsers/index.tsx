@@ -331,6 +331,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 	const handleAllToggle = (value: any) => {
 		handleAllToggleCheck(value);
 		if (!value) {
+			setCurrentUsersRemovedCount(0);
 			setCurrentUsersAddedCount(0);
 		}
 	};
