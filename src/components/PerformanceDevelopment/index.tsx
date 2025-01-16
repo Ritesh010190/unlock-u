@@ -65,8 +65,8 @@ export const PerformanceDevelopment = (props: any) => {
 				feedbackFormEditDetails: null,
 				type: 'Add',
 			});
-			setTabSelected(Enums.ONE);
-			dispatch(currentDashboardTab(Enums.ONE));
+			setTabSelected(Enums.TWO);
+			dispatch(currentDashboardTab(Enums.TWO));
 		} catch (error) {
 			console.error(error);
 		}
@@ -77,11 +77,11 @@ export const PerformanceDevelopment = (props: any) => {
 		handleTabChangeDirect(goBackToFeedbackDetails);
 	};
 	const handleTabChangeDirect = (goBackToFeedbackDetails: any) => {
-		setTabSelected(0);
+		setTabSelected(1);
 		setTimeout(() => {
 			handleFeedbackItemClick({}, goBackToFeedbackDetails);
 		}, 1000);
-		dispatch(currentDashboardTab(0));
+		dispatch(currentDashboardTab(1));
 	};
 	const handleFeedbackItemClick = (event: any, feedbackItem: any) => {
 		try {

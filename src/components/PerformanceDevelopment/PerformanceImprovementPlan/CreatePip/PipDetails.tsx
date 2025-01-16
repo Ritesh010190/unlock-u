@@ -143,6 +143,15 @@ export const PipDetails = (props: any) => {
 				: null;
 		return selectedItem?.performanceImprovementPlanReasonId || Enums.ONE;
 	};
+	const getSelectedReasonLabel = () => {
+		const selectedItem =
+			pipFormDetails?.extendTimeframes && pipFormDetails?.extendTimeframes?.length
+				? pipFormDetails?.extendTimeframes.find(
+						(item: any) => item?.performanceImprovementPlanTimeframeId === Enums.ZERO
+				  )
+				: null;
+		return selectedItem?.performanceImprovementPlanReasonName || '- Select -';
+	};
 	const handleReasonSelect = (reasonType: any) => {
 		const extendedTimeFrameData = {
 			isTimeFrameChanged: true,
@@ -152,6 +161,7 @@ export const PipDetails = (props: any) => {
 							const item = { ...rec };
 							if (item?.performanceImprovementPlanTimeframeId === Enums.ZERO) {
 								item.performanceImprovementPlanReasonId = reasonType?.performanceImprovementPlanReasonId;
+								item.performanceImprovementPlanReasonName = reasonType?.name;
 							}
 							return item;
 					  })
@@ -545,15 +555,7 @@ export const PipDetails = (props: any) => {
 									<Box className={`ques-type-selection custom-type-dropdown-top ${openReasonDropdown ? 'active' : ''}`}>
 										<OKRButton
 											className={'dropdown-button button-placeholder'}
-											text={
-												pipFormDetails?.extendTimeframes?.length
-													? getSelectedReasonLabelName() === Enums.ONE
-														? t('timeframeExtension')
-														: getSelectedReasonLabelName() === Enums.TWO
-														? t('changeOfPlan')
-														: '- Select -'
-													: '- Select -'
-											}
+											text={pipFormDetails?.extendTimeframes?.length ? getSelectedReasonLabel() : '- Select -'}
 											icon={<BottomArrowIcon />}
 											handleClick={() => handleReasonDropdown()}
 										></OKRButton>
