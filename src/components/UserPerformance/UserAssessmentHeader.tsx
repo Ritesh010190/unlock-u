@@ -505,9 +505,9 @@ export const UserAssessmentHeader = (props: any) => {
 				<Box className='mid-year-review-info'>
 					{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
 						<>
-							<Typography variant='h6' className='font-weight-normal'>
+							{/* <Typography variant='h6' className='font-weight-normal'>
 								{t('Mid-Year Development Review Assessment Period: ')} <strong>{t('January 1 to June 30.')}</strong>
-							</Typography>
+							</Typography> */}
 						</>
 					) : (
 						<>
