@@ -64,12 +64,14 @@ import {
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import {
+	AcceptIcon,
 	OrgReportsIcon,
 	Perform360Icon,
 	PipIcon,
 	ReportsIcon,
 	TeamReportsIcon,
 	TeamUserIcon,
+	ThreeSixtyExperienceIcon,
 } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
@@ -550,7 +552,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 														}`}
 														onClick={(e) => handleMenuClick(e, 0, PERFORM_DEVELOPMENT)}
 													>
-														<GiveFeedbackIcon />
+														<ThreeSixtyExperienceIcon />
 														<Typography
 															variant='h5'
 															dangerouslySetInnerHTML={{ __html: t('threeSixetyExperience') }}
@@ -702,8 +704,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 														id='review-approvals'
 														onClick={(e) => handleMenuClick(e, 2, GOAL_REVIEW)}
 													>
-														<Perform360Icon />
-														<Typography variant='h5'>{t('Approvals')}</Typography>
+														<AcceptIcon />
+														<Typography variant='h5'>{t('reviewApprovalsLevel')}</Typography>
 													</ListItem>
 												)}
 											</List>

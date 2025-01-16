@@ -34,11 +34,13 @@ import {
 import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import {
+	AcceptIcon,
 	CrossIcon,
 	DownloadIcon,
 	NewFilterIcon,
 	Perform360Icon,
 	RecommendedIcon,
+	ReconsiderIcon,
 	ReportsTooltipIcon,
 	SearchIcon,
 	SortingIcon,
@@ -52,6 +54,8 @@ import {
 	getTeamReviewUserList,
 	getGoalAlertConversation,
 	setPerformanceSelfReviewDrUserData,
+	reviewApproveBulk,
+	reviewReconsiderBulk,
 } from '../../../action/adminSettings';
 import { Enums } from '../../../config/enums';
 import { TeamReviewStats } from './TeamReviewStats';
@@ -68,6 +72,8 @@ import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../../config/svg/Action';
 import { TeamReviewFilterList } from '../../../config/constant';
 import { setTeamReviewForRedirection } from '../../../action/common';
+import { useSnackbar } from 'notistack';
+import AlertDialog from '../../Common/Dialog';
 
 export const TeamReview = (props: any) => {
 	const { setImageList, imageList, uploadCase, activeStep, cycleData, drUserData, fromTeamDetails, fromApproval } =
@@ -88,6 +94,7 @@ export const TeamReview = (props: any) => {
 	const [isMyActionable, setIsMyActionable] = useState<boolean>(false);
 	const [isPublished, setIsPublished] = useState<boolean>(false);
 	const [performanceGoalReviewWorkFlowTypeId, setPerformanceGoalReviewWorkFlowTypeId] = useState<any>(0);
+	const { enqueueSnackbar } = useSnackbar();
 	const [sortingData, setSortingData] = useState<any>({ column: 'firstName', order: 'asc' });
 	const [performanceGoalReviewCycleId, setPerformanceGoalReviewCycleId] = useState<number>(0);
 	const [categorySettingsOpen, setCategorySettingsOpen] = useState<any>({ open: false });
@@ -101,8 +108,12 @@ export const TeamReview = (props: any) => {
 	const [localFilterCondition, setLocalFilterCondition] = useState<any>([]);
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>([]);
 	const [showBulkOption, setShowBulkOption] = useState(false);
+	const [performanceGoalReviewWorkFlowTypeIdValue, setPerformanceGoalReviewWorkFlowTypeIdValue] = useState(0);
+	const [allowOnlyWorkflowId, setAllowOnlyWorkflowId] = useState(0);
 	const [checkedUser, setCheckedUser] = useState(0);
 	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+
 	useEffect(() => {
 		if (
 			teamReviewUserList &&
@@ -131,13 +142,13 @@ export const TeamReview = (props: any) => {
 						: selectedUser?.imagePath,
 					fromManager: true,
 					fromApproval: redirectedTeamReviewDetails?.tabId === 3 ? true : false,
-					teamReviewUserListResponse: { ...redirectedTeamReviewDetails },
+					teamReviewUserListResponse: { ...redirectedTeamReviewDetails, ...selectedUser },
+					...selectedUser,
 				})
 			);
 			dispatch(setTeamReviewForRedirection(null));
 		}
 	}, [teamReviewUserList, redirectedTeamReviewDetails]);
-
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
@@ -170,6 +181,23 @@ export const TeamReview = (props: any) => {
 		isPublished,
 		finalFilterCondition,
 	]);
+
+	const reloadList = () => {
+		let requestParam: any = {
+			performanceGoalReviewCycleId: performanceGoalReviewCycleId,
+			sortingText: sortingData.column,
+			order: sortingData.order,
+			finder: searchTextArray,
+			isMyActionable: isMyActionable,
+			performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
+			isPublished: isPublished,
+			filterList: finalFilterCondition && finalFilterCondition.map((item: any) => item.subCategoryId),
+			IsReviewApproval: fromApproval ? true : false,
+		};
+		setCheckedUser(0);
+		setShowBulkOption(false);
+		getTeamReviewUserListDetails(requestParam);
+	};
 
 	const handleToggleFilter = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -321,9 +349,8 @@ export const TeamReview = (props: any) => {
 	};
 
 	const handleIndeterminate = () => {
-		let findChecked = teamReviewUserList.filter((item: any) => item.isChecked && item.finalRatingId === 0);
-		let checkableItems = teamReviewUserList.filter((item: any) => item.finalRatingId === 1);
-		if (findChecked.length > 0 && findChecked.length !== checkableItems.length) {
+		let findChecked = teamReviewUserList.filter((item: any) => item.isChecked);
+		if (findChecked.length > 0 && findChecked.length !== teamReviewUserList.length) {
 			return true;
 		} else {
 			return false;
@@ -331,9 +358,8 @@ export const TeamReview = (props: any) => {
 	};
 
 	const handleAllChecked = () => {
-		let findChecked = teamReviewUserList.filter((item: any) => item.isChecked && item.finalRatingId === 0);
-		let checkableItems = teamReviewUserList.filter((item: any) => item.finalRatingId < 1);
-		if (findChecked.length === checkableItems.length) {
+		let findChecked = teamReviewUserList.filter((item: any) => item.isChecked);
+		if (findChecked.length === teamReviewUserList.length) {
 			return true;
 		} else {
 			return false;
@@ -347,7 +373,9 @@ export const TeamReview = (props: any) => {
 				return {
 					...item,
 					isChecked:
-						item.finalRatingId > 0 || (item?.isManagerAssessmentCompleted && item?.managerAssessmentScore)
+						!item.isCheckboxEnable ||
+						item.finalRatingId > 0 ||
+						(item?.isManagerAssessmentCompleted && item?.managerAssessmentScore)
 							? false
 							: checked,
 				};
@@ -355,7 +383,7 @@ export const TeamReview = (props: any) => {
 		setTeamReviewUserList(updateCheck);
 		let checkedLength = updateCheck.filter((user: any) => user.isChecked);
 		setCheckedUser(checkedLength.length);
-		if (checked && teamReviewUserList.length >= 2) {
+		if (checked && teamReviewUserList.length >= 1) {
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);
@@ -365,19 +393,89 @@ export const TeamReview = (props: any) => {
 	const onUserSelect = (e: any, index: number) => {
 		let { checked } = e.target;
 		let updateCheck = [...teamReviewUserList];
-		updateCheck[index].isChecked = checked;
-		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
-		setCheckedUser(findChecked);
-		if (findChecked > 1) {
-			setShowBulkOption(true);
-		} else {
-			setShowBulkOption(false);
+		if (allowOnlyWorkflowId === 0 || allowOnlyWorkflowId === updateCheck[index].performanceGoalReviewWorkFlowTypeId) {
+			updateCheck[index].isChecked = checked;
+			let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+			setCheckedUser(findChecked);
+			if (findChecked > 0) {
+				setPerformanceGoalReviewWorkFlowTypeIdValue(updateCheck[index].performanceGoalReviewWorkFlowTypeId);
+				setAllowOnlyWorkflowId(updateCheck[index].performanceGoalReviewWorkFlowTypeId);
+				setShowBulkOption(true);
+			} else {
+				setShowBulkOption(false);
+				setAllowOnlyWorkflowId(0);
+			}
+			setTeamReviewUserList(updateCheck);
 		}
-		setTeamReviewUserList(updateCheck);
+	};
+	const getSelectedUsers = () => {
+		let selectedUser: any[] = [];
+		if (teamReviewUserList && teamReviewUserList.length > 0) {
+			teamReviewUserList.forEach((item: any) => {
+				if (item.isChecked === true) {
+					selectedUser.push({
+						performanceGoalRatingAssessmentId: item.performanceGoalRatingAssessmentId,
+						performanceGoalReviewWorkFlowTypeId: item.performanceGoalReviewWorkFlowTypeId,
+					});
+				}
+			});
+		}
+		return selectedUser;
+	};
+	const handleMultipleApprove = async () => {
+		let selectedUser: any = getSelectedUsers();
+		if (selectedUser?.length === 0) {
+			return false;
+		}
+		setLoader(true);
+		const response: any = await dispatch(reviewApproveBulk(selectedUser));
+		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+			const { messageList } = response.data;
+			const keys = Object.keys(messageList);
+			const messages = keys.map((item) => messageList[item]);
+			enqueueSnackbar(messages || 'Approved successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+			reloadList();
+			setLoader(false);
+		} else {
+			setLoader(false);
+		}
+	};
+	const handleMultipleReconsider = async () => {
+		let selectedUser: any = getSelectedUsers();
+		if (selectedUser?.length === 0) {
+			return false;
+		}
+		setLoader(true);
+		const response: any = await dispatch(reviewReconsiderBulk(selectedUser));
+		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+			const { messageList } = response.data;
+			const keys = Object.keys(messageList);
+			const messages = keys.map((item) => messageList[item]);
+			enqueueSnackbar(messages || 'Sent for reconsider successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+			reloadList();
+			setLoader(false);
+		} else {
+			setLoader(false);
+		}
 	};
 
-	const handleMultipleApprove = () => {};
-	const handleMultipleReconsider = (e: any) => {};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'reconsider') {
+				handleMultipleReconsider();
+			} else if (modalProps?.type === 'approve') {
+				handleMultipleApprove();
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', details: '' });
+	};
 	return (
 		<>
 			{loader && <LinearLoader />}
@@ -614,7 +712,7 @@ export const TeamReview = (props: any) => {
 										<TableRow>
 											<TableCell align='center' id={`team-review-col-1`} className='user-col1'>
 												<Box className='cell-wrap'>
-													{fromApproval && (
+													{/*fromApproval && (
 														<FormControlLabel
 															control={
 																<Checkbox
@@ -625,15 +723,15 @@ export const TeamReview = (props: any) => {
 																	checked={handleAllChecked()}
 																	onChange={onSelectAllClick}
 																	inputProps={{ 'aria-label': 'select Name' }}
-																	/* disabled={
+																	disabled={
 																		performanceCycle?.isCycleCompleted ||
 																		!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
-																	} */
+																	} 
 																/>
 															}
 															label=''
 														/>
-													)}
+													)*/}
 													<Typography
 														onClick={(e) => sortList(e, 'firstName')}
 														variant='body2'
@@ -778,6 +876,7 @@ export const TeamReview = (props: any) => {
 														index={index}
 														onUserSelect={onUserSelect}
 														fromApproval={fromApproval}
+														allowOnlyWorkflowId={allowOnlyWorkflowId}
 														handleSettingsDrawerOpen={handleSettingsDrawerOpen}
 													/>
 												</>
@@ -797,7 +896,7 @@ export const TeamReview = (props: any) => {
 							)}
 						</TableContainer>
 
-						{showBulkOption && (
+						{showBulkOption && checkedUser > 0 && (
 							<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
 								<Box className='bulk-user-selected'>
 									<Typography variant='body1'>
@@ -809,18 +908,33 @@ export const TeamReview = (props: any) => {
 									<List component='ul' disablePadding>
 										<ListItem>
 											<OKRButton
-												icon={<DirectReportReviewIcon />}
-												title={'approve'}
-												handleClick={handleMultipleApprove}
+												icon={<AcceptIcon />}
+												title={t('approveLabelandPublishLabel')}
+												handleClick={() => {
+													setModalProps({
+														open: true,
+														type: 'approve',
+														message: t('bulkHrApprove'),
+														details: '',
+													});
+												}}
 												className='action-btn'
 											></OKRButton>
 										</ListItem>
 
 										<ListItem>
 											<OKRButton
-												icon={<FinalAssessmentIcon />}
-												title={'reconsider'}
-												handleClick={(e) => handleMultipleReconsider(e)}
+												icon={<ReconsiderIcon />}
+												title={t('sendBackForReconsideration')}
+												tooltipClassName='tooltip-layout-auto'
+												handleClick={(e) => {
+													setModalProps({
+														open: true,
+														type: 'reconsider',
+														message: t('bulkBuReconsider'),
+														details: '',
+													});
+												}}
 												className='action-btn'
 											></OKRButton>
 										</ListItem>
@@ -830,6 +944,15 @@ export const TeamReview = (props: any) => {
 						)}
 					</Box>
 				</>
+			)}
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
 			)}
 			{categorySettingsOpen.open && (
 				<ReviewConversationsSettings

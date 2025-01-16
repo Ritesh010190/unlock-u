@@ -110,7 +110,7 @@
 				.box-head-right {
 					.box-head-right-inner {
 						@include flex;
-						@include justify-content(center);
+						//@include justify-content(center);
 						.btn-link {
 							.MuiTypography-h2 {
 								color: $color-primary1;

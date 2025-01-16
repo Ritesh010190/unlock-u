@@ -50,7 +50,7 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		user: false,
 	});
 	const [focussed, setFocussed] = React.useState<boolean>(false);
-	const [errorLogMessage, setErrorLogMessage] = useState([]);	
+	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [errorRecordCount, setErrorRecordCount] = useState<any>({});
 	const [isSingleDateRangePicker, setIsSingleDateRangePicker] = useState<boolean>(false);
 	const [radioButtonDefaultValue, setRadioButtonDefaultValue] = useState<any>('1');
@@ -272,6 +272,8 @@ export const AssignUsers: React.FC<any> = (props: any) => {
 		if (type === 3) {
 			setCurrentUsersRemovedCount(selectedUsersOptions?.length - goalCycleData?.assignedUsersHistory?.length);
 			setSelectedUsersOptions(goalCycleData?.assignedUsersHistory || []);
+			setErrorLogMessage([]);
+			setCurrentUsersErrorCount(0);
 		}
 		if (type === 4) {
 			setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });

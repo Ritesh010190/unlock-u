@@ -33,6 +33,7 @@ import {
 	goalFormListAPI,
 	goalCycleListAPI,
 	workflowReversalListAPI,
+	reviewWorkflowReversalListAPI,
 	goalReviewListAPI,
 	goalCycleRecordListAPI,
 	getWorkflowReversalCycleListAPI,
@@ -86,6 +87,13 @@ import {
 	getFinalRatingReviewAPI,
 	getFinalRatingLogAPI,
 	saveFinalReconsider,
+	reviewApproveBulkAPI,
+	reviewReconsiderBulkAPI,
+	getReviewWorkflowReversalCycleListAPI,
+	searchReviewWorkflowOngoingAPI,
+	saveReviewWorkflowReversalAPI,
+	saveReviewWorkflowCurrentStageAPI,
+	exportGoalReviewCycleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -342,6 +350,12 @@ export const workflowReversalList = (data) => {
 	};
 };
 
+export const reviewWorkflowReversalList = (data) => {
+	return () => {
+		return reviewWorkflowReversalListAPI(data);
+	};
+};
+
 export const goalReviewList = (data) => {
 	return () => {
 		return goalReviewListAPI(data);
@@ -498,6 +512,11 @@ export const goalCycleRecordList = (data) => {
 export const getWorkflowReversalCycleList = (data) => {
 	return () => {
 		return getWorkflowReversalCycleListAPI(data);
+	};
+};
+export const getReviewWorkflowReversalCycleList = (data) => {
+	return () => {
+		return getReviewWorkflowReversalCycleListAPI(data);
 	};
 };
 const getGoalConversationAlertSuccess = (payload) => ({
@@ -684,6 +703,12 @@ export const exportGoalCycleListReport = (data) => {
 	};
 };
 
+export const exportGoalReviewCycleListReport = (data) => {
+	return () => {
+		return exportGoalReviewCycleAPI(data);
+	};
+};
+
 export const exportWorkflowReversalReport = (data) => {
 	return () => {
 		return exportWorkflowReversalAPI(data);
@@ -787,9 +812,20 @@ export const savePerformanceWorkflow = (data) => {
 	};
 };
 
+export const saveReviewWorkflowReversal = (data) => {
+	return () => {
+		return saveReviewWorkflowReversalAPI(data);
+	};
+};
+
 export const searchOngoingEmployee = (data) => {
 	return () => {
 		return searchOngoingApi(data);
+	};
+};
+export const searchReviewWorkflowOngoingEmployee = (data) => {
+	return () => {
+		return searchReviewWorkflowOngoingAPI(data);
 	};
 };
 export const savePerformanceWorkflowCurrentStage = (data) => {
@@ -797,7 +833,11 @@ export const savePerformanceWorkflowCurrentStage = (data) => {
 		return savePerformanceWorkflowCurrentStageAPI(data);
 	};
 };
-
+export const saveReviewWorkflowCurrentStage = (data) => {
+	return () => {
+		return saveReviewWorkflowCurrentStageAPI(data);
+	};
+};
 export const savePerformanceGoalReviewCycle = (data) => {
 	return () => {
 		return savePerformanceGoalReviewCycleAPI(data);
@@ -854,3 +894,15 @@ export const setPerformanceSelfReviewDrUserData = (payload) => ({
 	type: SET_PERFORMANCE_SELF_REVIEW_DRUSERDATA,
 	payload,
 });
+
+export const reviewApproveBulk = (payload) => {
+	return () => {
+		return reviewApproveBulkAPI(payload);
+	};
+};
+
+export const reviewReconsiderBulk = (payload) => {
+	return () => {
+		return reviewReconsiderBulkAPI(payload);
+	};
+};

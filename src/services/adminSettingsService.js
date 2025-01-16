@@ -58,6 +58,7 @@ import {
 	SEARCH_ONGOING_EMPLOYEE,
 	GOAL_CONVERSATION_ALERT,
 	GET_WORKFLOW_REVERSAL_LIST,
+	GET_REVIEW_WORKFLOW_REVERSAL_LIST,
 	WORKFLOW_REVERSAL_DOWNLOAD,
 	GET_GOAL_REVIEW_LIST,
 	GET_GOALS_REVIEW_WORKFLOW_LIST,
@@ -76,6 +77,13 @@ import {
 	GET_FINAL_RATING_REVIEW,
 	FINAL_RATING_LOG_LIST,
 	FINAL_RECONSIDER,
+	REVIEW_BULK_APPROVE,
+	REVIEW_BULK_RECONSIDER,
+	REVIEW_WORKFLOW_REVERSAL_CYCLE_LIST,
+	SEARCH_REVIEW_WORKFLOW_ONGOING_EMPLOYEE,
+	SAVE_REVIEW_WORKFLOW_REVERSAL,
+	SAVE_REVIEW_WORKFLOW_CURRENT_STAGE,
+	GOAL_REVIEW_CYCLE_DOWNLOAD,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -116,10 +124,13 @@ export const goalCycleListAPI = (data) => postRequest(`${GET_GOALS_CYCLE_LIST}`,
 export const goalReviewWorkFlowListAPI = (data) => postRequest(`${GET_GOALS_REVIEW_WORKFLOW_LIST}`, data);
 export const goalReviewAssignUserListAPI = (data) => postRequest(`${GET_REVIEW_USER_LIST}`, data);
 export const workflowReversalListAPI = (data) => postRequest(`${GET_WORKFLOW_REVERSAL_LIST}`, data);
+export const reviewWorkflowReversalListAPI = (data) => postRequest(`${GET_REVIEW_WORKFLOW_REVERSAL_LIST}`, data);
 export const goalReviewListAPI = (data) => postRequest(`${GET_GOAL_REVIEW_LIST}`, data);
 export const goalCycleRecordListAPI = (data) => getRequest(`${GET_GOALS_CYCLE_RECORD_LIST}`, data);
 export const getWorkflowReversalCycleListAPI = (data) =>
 	getRequest(`${GOAL_SETTING_WORKFLOW_REVERSAL_CYCLE_LIST}`, data);
+export const getReviewWorkflowReversalCycleListAPI = (data) =>
+	getRequest(`${REVIEW_WORKFLOW_REVERSAL_CYCLE_LIST}`, data);
 export const goalCycleDetailsAPI = (data) => getRequest(`${GET_GOALS_CYCLE_DETAILS}?${data}`, data);
 export const addGoalCycleAPI = (data) => postRequest(`${PERFORMANCE_GOALS_CYCLE}`, data);
 export const isTimeframeOverlapAPI = (data) => getRequest(`${IS_TIMEFRAME_OVERLAP}?${data}`, data);
@@ -175,3 +186,11 @@ export const updatePerformanceGoalReviewCycleAPI = (data) => putRequest(`${UPDAT
 export const saveFinalRatingReview = (data) => putRequest(`${SAVE_FINAL_RATING_REVIEW}`, data);
 export const getFinalRatingReviewAPI = (data) => getRequest(`${GET_FINAL_RATING_REVIEW}?${data}`, data);
 export const saveFinalReconsider = (data) => putRequest(`${FINAL_RECONSIDER}`, data);
+export const reviewApproveBulkAPI = (data) => postRequest(`${REVIEW_BULK_APPROVE}`, data);
+export const reviewReconsiderBulkAPI = (data) => postRequest(`${REVIEW_BULK_RECONSIDER}`, data);
+export const searchReviewWorkflowOngoingAPI = (data) =>
+	getRequest(`${SEARCH_REVIEW_WORKFLOW_ONGOING_EMPLOYEE}?${data}`, data);
+export const saveReviewWorkflowReversalAPI = (data) => putRequest(`${SAVE_REVIEW_WORKFLOW_REVERSAL}`, data);
+export const saveReviewWorkflowCurrentStageAPI = (data) =>
+	getRequest(`${SAVE_REVIEW_WORKFLOW_CURRENT_STAGE}?${data}`, data);
+export const exportGoalReviewCycleAPI = (data) => downloadXLSFile(`${GOAL_REVIEW_CYCLE_DOWNLOAD}${data}`, data);

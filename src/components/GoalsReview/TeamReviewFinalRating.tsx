@@ -48,6 +48,7 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 		selectedKrDateRange,
 		setSelectedKrDateRange,
 		isEditable,
+		fromTeamDetails,
 		validateForm,
 	} = props;
 	const { t } = useTranslation();
@@ -371,44 +372,45 @@ export const TeamReviewFinalRating: React.FC<any> = (props) => {
 									<Typography variant='body2'>{t('reviewDiscussionText')}</Typography>
 								</Box>
 							</Box>
-							{(finalRatingData.justificationToChangeTheRating || finalRatingData.isDropDownChanged) && (
-								<Box
-									className={`final-rating-justify-comment ${
-										finalRatingDataError && finalRatingDataError.justificationToChangeTheRating
-											? 'helperText-bottom'
-											: ''
-									}`}
-								>
-									<Box className='final-rating-label'>
-										<CommentIcon />
-										<Typography>
-											{t('justifyCommentTitle')}
-											<i style={{ color: 'red' }}>*</i>
-										</Typography>
+							{fromTeamDetails &&
+								(finalRatingData.justificationToChangeTheRating || finalRatingData.isDropDownChanged) && (
+									<Box
+										className={`final-rating-justify-comment ${
+											finalRatingDataError && finalRatingDataError.justificationToChangeTheRating
+												? 'helperText-bottom'
+												: ''
+										}`}
+									>
+										<Box className='final-rating-label'>
+											<CommentIcon />
+											<Typography>
+												{t('justifyCommentTitle')}
+												<i style={{ color: 'red' }}>*</i>
+											</Typography>
+										</Box>
+										<TextField
+											className='justification-comment-field'
+											value={finalRatingData.justificationToChangeTheRating}
+											name='Justification comment'
+											placeholder={t('justifyCommentPlaceholder')}
+											disabled={!finalRatingData.isSubmitBtnVissible}
+											onChange={(e) => {
+												setFinalRatingData({ ...finalRatingData, justificationToChangeTheRating: e.target.value });
+												setFinalRatingDataError({ ...finalRatingDataError, justificationToChangeTheRating: '' });
+											}}
+											inputProps={{ maxLength: 250 }}
+											InputLabelProps={{
+												shrink: true,
+											}}
+										/>
+										{finalRatingDataError && finalRatingDataError.justificationToChangeTheRating && (
+											<Typography className='error-field'>
+												<ErrorIcon />
+												{finalRatingDataError.justificationToChangeTheRating}
+											</Typography>
+										)}
 									</Box>
-									<TextField
-										className='justification-comment-field'
-										value={finalRatingData.justificationToChangeTheRating}
-										name='Justification comment'
-										placeholder={t('justifyCommentPlaceholder')}
-										disabled={!finalRatingData.isSubmitBtnVissible}
-										onChange={(e) => {
-											setFinalRatingData({ ...finalRatingData, justificationToChangeTheRating: e.target.value });
-											setFinalRatingDataError({ ...finalRatingDataError, justificationToChangeTheRating: '' });
-										}}
-										inputProps={{ maxLength: 250 }}
-										InputLabelProps={{
-											shrink: true,
-										}}
-									/>
-									{finalRatingDataError && finalRatingDataError.justificationToChangeTheRating && (
-										<Typography className='error-field'>
-											<ErrorIcon />
-											{finalRatingDataError.justificationToChangeTheRating}
-										</Typography>
-									)}
-								</Box>
-							)}
+								)}
 							<Box className='user-final-review-info-col2'>
 								<Box className='final-rating-eligible-box'>
 									<Box className='final-rating-label'>

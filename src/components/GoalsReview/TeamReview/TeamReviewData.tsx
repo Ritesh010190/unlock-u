@@ -28,7 +28,16 @@ import { useDispatch } from 'react-redux';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamReviewData = (props: any) => {
-	const { users, handleSettingsDrawerOpen, t, index, onUserSelect, fromApproval, teamReviewUserListResponse } = props;
+	const {
+		users,
+		handleSettingsDrawerOpen,
+		t,
+		index,
+		onUserSelect,
+		fromApproval,
+		teamReviewUserListResponse,
+		allowOnlyWorkflowId,
+	} = props;
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	const [openRecommendPopup, setOpenRecommendPopup] = useState<boolean>(false);
@@ -81,12 +90,15 @@ export const TeamReviewData = (props: any) => {
 											checked={users?.isChecked === undefined ? false : users?.isChecked}
 											onChange={(e: any) => onUserSelect(e, index)}
 											key={index}
-											disabled={
-												users.isPerformanceCycleDone ||
-												(users?.isManagerAssessmentCompleted &&
-													users?.managerAssessmentScore &&
-													users.finalRatingId > 0)
-											}
+											// disabled={
+											// 	users.isPerformanceCycleDone ||
+											// 	!users.isCheckboxEnable ||
+											// 	(users?.isManagerAssessmentCompleted &&
+											// 		users?.managerAssessmentScore &&
+											// 		users.finalRatingId > 0) ||
+											// 	(allowOnlyWorkflowId !== 0 && allowOnlyWorkflowId !== users.performanceGoalReviewWorkFlowTypeId)
+											// }
+											disabled={!users.isCheckboxEnable}
 										/>
 									}
 									label=''
