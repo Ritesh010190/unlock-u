@@ -909,7 +909,7 @@ export const TeamReview = (props: any) => {
 										<ListItem>
 											<OKRButton
 												icon={<AcceptIcon />}
-												title={t('approveLabel')}
+												title={t('approveLabelandPublishLabel')}
 												handleClick={() => {
 													setModalProps({
 														open: true,
