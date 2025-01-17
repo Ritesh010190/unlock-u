@@ -929,7 +929,10 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							goalSettingsOpen={goalSettingsOpen}
 							handleGoalSettingsDrawerClose={handleGoalSettingsDrawerClose}
 							selectTab={currentTab}
-							performanceGoalsList={performanceGoalsList}
+							performanceGoalsList={{
+								...performanceGoalsList,
+								performanceGoalCycleEmployeeId: performanceGoalsList.performanceGoalCycleEmployeeId,
+							}}
 						/>
 					)}
 				</div>
