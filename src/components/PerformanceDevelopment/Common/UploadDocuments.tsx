@@ -105,7 +105,7 @@ export const UploadDocuments = (props: any) => {
 				urlParams += `&moduleDetailId=${moduleDetailId}`;
 			}
 			if (pipFormDetails?.performanceGoalsList?.performanceGoalCycleEmployeeId) {
-				urlParams += `&documentLinkId=${pipFormDetails?.performanceGoalsList?.performanceGoalReviewCycleEmployeeId}`;
+				urlParams += `&documentLinkId=${pipFormDetails?.performanceGoalsList?.performanceGoalCycleEmployeeId}`;
 			}
 			// const response: any = await dispatch(uploadPIPDocument(formData, featureListType));
 			const response: any = await dispatch(uploadPIPMultiDocument(formData, urlParams));
