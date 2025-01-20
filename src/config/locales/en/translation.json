@@ -2366,6 +2366,7 @@
 	"bulkBuReconsider": "You are sending this back for reconsideration. Are you sure you want to proceed?",
 	"bulkHrApprove": "You are approving/publishing the manager review and rating. Once approved/published your action cannot be undone. Are you sure you want to proceed?",
 	"sendBackForReconsideration": "Send back for reconsideration",
-	"downloadGoalReviewCycleDetails": "Download goal review cycle report",
+	"downloadGoalReviewCycleDetails":"Download goal review cycle report",
+	"downloadReveiwWorkflowReversalDetails": "Download goal review workflow reversal report",
 	"approveLabelandPublishLabel": "Approve/Publish"
 }

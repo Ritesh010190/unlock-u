@@ -641,6 +641,7 @@ export const PERFORMACE_RESPONSE_TYPE = `${UserManagement}/PerformanceGoalForm/R
 export const GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormAdminReport`;
 export const GOAL_CYCLE_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalCycleReport`;
 export const WORKFLOW_REVERSAL_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/GoalSettingReversalReport`;
+
 export const EACH_GOAL_FORM_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormByIdReport`;
 export const PERFORMANCE_GOAL_FORM_DELETE_REPORT = `${FEEDBACK_BASE_URL}/Export/PerformanceGoalFormDeleteReport`;
 export const EMPLOYEE_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/EmployeeStatusReport`;
@@ -665,6 +666,7 @@ export const SAVE_PERFORMANCE_WORKFLOW = `${UserManagement}/PerformanceGoalWorkf
 export const SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE = `${UserManagement}/PerformanceGoalWorkflow/WorkflowCurrentStage`;
 export const SEARCH_ONGOING_EMPLOYEE = `${UserManagement}/PerformanceGoalWorkflow/SearchEmployeeOngoing`;
 export const GOAL_SETTING_WORKFLOW_REVERSAL_CYCLE_LIST = `${UserManagement}/PerformanceGoalWorkflow/WorkflowCycleList`;
+export const GOAL_REVIEW_WORKFLOW_REVERSAL_DOWNLOAD = `${FEEDBACK_BASE_URL}/Export/PerformanceReviewWorkflowReversalReport`;
 
 export const GOAL_CONVERSATION_ALERT = `${UserManagement}/PerformanceGoalSet/RedDotMenu`;
 export const DEFAULT_CC_USER = `${UserManagement}/User/DefaultReviewers`;
