@@ -518,11 +518,18 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			{isTeamReviewConversation && (
+			{isTeamReviewConversation ? (
 				<Box className='information-message'>
 					<Typography variant='h6' className='no-sentence-case'>
 						<ReportsTooltipIcon />
 						<span dangerouslySetInnerHTML={{ __html: t('reviewConversationRedNote') }}></span>
+					</Typography>
+				</Box>
+			) : (
+				<Box className='information-message'>
+					<Typography variant='h6' className='no-sentence-case'>
+						<ReportsTooltipIcon />
+						<span dangerouslySetInnerHTML={{ __html: t('selfReviewConversationRedNote') }}></span>
 					</Typography>
 				</Box>
 			)}
