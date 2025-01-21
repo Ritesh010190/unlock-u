@@ -13,7 +13,11 @@ import { CrossIcon, DownloadIcon, SearchIcon } from '../../../../config/svg/Comm
 import { ReviewWorkflowReversalList } from './GoalReviewWorkflow/ReviewWorkflowReversalList';
 import { GoalReviewWorkflow } from './GoalReviewWorkflow';
 import { ReviewWorkflowReversalCycleFilter } from './GoalReviewWorkflow/ReviewWorkflowReversalCycleFilter';
-import { exportGoalReviewCycleListReport, getReviewWorkflowReversalCycleList } from '../../../../action/adminSettings';
+import {
+	exportGoalReviewCycleListReport,
+	exportReviewWorkflowReversalReport,
+	getReviewWorkflowReversalCycleList,
+} from '../../../../action/adminSettings';
 import { OKRButton } from '../../../Common/OKRButton';
 
 export const GoalReviewSettings: React.FC<any> = (props: any) => {
@@ -126,6 +130,27 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 			const response: any = await dispatch(exportGoalReviewCycleListReport(''));
 			if (response) {
 				const defaultName = 'goalReviewCycleList.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const handleReviewWorkflowReversalReport = async () => {
+		try {
+			const response: any = await dispatch(exportReviewWorkflowReversalReport(''));
+			if (response) {
+				const defaultName = 'reviewWorkflowReversalList.xlsx';
 				const url = window.URL.createObjectURL(new Blob([response.data]));
 				const link = document.createElement('a');
 				link.href = url;
@@ -260,18 +285,18 @@ export const GoalReviewSettings: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									)}
-									{paginationData?.totalRecords > 0 && tabSelected !== 1 && (
+									{paginationData?.totalRecords > 0 && (
 										<Box className='align-goals-download'>
 											<OKRButton
 												className='btn-circle-white download-btn'
 												icon={<DownloadIcon />}
-												//title={tabSelected === 1 ? t('downloadWorkflowReversalDetails') : t('downloadGoalCycleDetails')}
-												title={t('downloadGoalReviewCycleDetails')}
+												title={
+													tabSelected === 1
+														? t('downloadReveiwWorkflowReversalDetails')
+														: t('downloadGoalReviewCycleDetails')
+												}
 												handleClick={
-													// tabSelected === 1
-													// 	? handleWorkflowReversalReport
-													// 	: handleExportGoalReviewCycleReport
-													handleExportGoalReviewCycleReport
+													tabSelected === 1 ? handleReviewWorkflowReversalReport : handleExportGoalReviewCycleReport
 												}
 											></OKRButton>
 										</Box>
