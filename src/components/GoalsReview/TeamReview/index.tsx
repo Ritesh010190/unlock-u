@@ -497,8 +497,18 @@ export const TeamReview = (props: any) => {
 			) : teamReviewUserListResponse && !teamReviewUserListResponse.isUsersAssigned ? (
 				<Box className='welcome-content goals-review-welcome' id='performance-goals-welcome'>
 					<Box textAlign='center' className='pad-container'>
-						<Typography variant='h2'>{t('teamReviewNoDRAssignedForThisCycleTitle')}</Typography>
-						<Typography>{t('teamReviewNoDRAssignedForThisCycleSubTitle')}</Typography>
+						{fromApproval ? (
+							<>
+								<Typography variant='h2'>{t('reveiwApprovalsNoDrTitle')}</Typography>
+								<Typography>{t('reveiwApprovalsNoDrSubtitle')}</Typography>
+							</>
+						) : (
+							<>
+								<Typography variant='h2'>{t('teamReviewNoDRAssignedForThisCycleTitle')}</Typography>
+								<Typography>{t('teamReviewNoDRAssignedForThisCycleSubTitle')}</Typography>
+							</>
+						)}
+
 						<AnimatedIcon
 							className=''
 							width='388'
