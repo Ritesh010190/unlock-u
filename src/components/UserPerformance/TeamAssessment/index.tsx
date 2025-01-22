@@ -811,8 +811,7 @@ export const TeamsAssessment = (props: any) => {
 																			handleClick={(e) => handleTeamFilter(e, item)}
 																			text={
 																				<>
-																					{item.performanceRoleName}
-																					<span className='count'> {item.employeeCount}</span>
+																					{item.performanceRoleName} ({item.employeeCount})
 																				</>
 																			}
 																		/>

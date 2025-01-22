@@ -455,8 +455,7 @@ export const ThreeSixtyList = (props: any) => {
 															handleClick={(e) => handleTeamFilter(e, role)}
 															text={
 																<>
-																	{role?.performanceRoleName}
-																	<span className='count'> {role?.employeeCount}</span>
+																	{role?.performanceRoleName} ({role?.employeeCount})
 																</>
 															}
 														/>

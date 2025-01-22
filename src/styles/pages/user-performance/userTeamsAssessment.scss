@@ -24,20 +24,29 @@
 			margin-right: 20px;
 			width: auto;
 			.filter-grey-btn {
-				background: $color-secondary1;
-				font-size: $font-size-h5;
-				line-height: $line-height2;
+				margin-right: 10px;
+				padding: 7px 19px;
+				min-width: 136px;
+				min-height: 34px;
+				height: 34px;
+				line-height: 34px;
+				opacity: 1;
+				text-align: left;
+				@include transition-default;
+				border: 1.4px solid rgba($color-input-field, 0.5);
+				background: $color-white;
+				color: $color-primary2;
 				font-weight: $font-weight-regular;
-				color: $color-white;
-				padding: 0px 0px 0 10px;
-				@include border-radius(3px);
-				.count {
-					padding: 5px 10px;
-					border-left: 1px solid rgba($color-secondary2, 0.5);
-					margin-left: 10px;
-				}
+				@include border-radius(6px);
+				// .count {
+				// 	padding: 5px 10px;
+				// 	border-left: 1px solid rgba($color-secondary2, 0.5);
+				// 	margin-left: 10px;
+				// }
 				&.active {
-					@include box-shadow((0px 10px 18px rgba($color-primary2, 0.25)));
+					color: $color-primary1;
+					background: $color-secondary2;
+					border: 1.4px solid $color-primary1;
 				}
 			}
 		}
