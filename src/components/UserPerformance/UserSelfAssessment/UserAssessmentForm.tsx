@@ -278,7 +278,7 @@ export const UserAssessmentForm = (props: any) => {
 				{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
 					selfAssessmentVisibilityData?.selfAssessment ? (
 						<>
-							<Typography variant='h5'>
+							{/* <Typography variant='h5'>
 								<Link
 									id={'download-temp-self-assess-guide'}
 									target='_blank'
@@ -290,7 +290,7 @@ export const UserAssessmentForm = (props: any) => {
 									</span>
 									{t('Self Assessment Guide')}
 								</Link>
-							</Typography>
+							</Typography> */}
 						</>
 					) : (
 						<>
