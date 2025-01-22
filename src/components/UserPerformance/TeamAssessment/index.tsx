@@ -1397,12 +1397,13 @@ export const TeamsAssessment = (props: any) => {
 																						)
 																					) : (
 																						<>
-																							<Box
+																							<Typography className='blank-dash'>--</Typography>
+																							{/* <Box
 																								className='text-wrap-box'
 																								onClick={(e) => teamTakeAssessment(e, user, true)}
 																							>
 																								<Typography className='cursor-pointer clickable-text'>Done</Typography>
-																							</Box>
+																							</Box> */}
 																							{/* <OKRButton
 																								className={`${
 																									performanceCycle?.isCycleCompleted && 'grey-btn'
