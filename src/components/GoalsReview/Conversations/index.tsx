@@ -525,13 +525,15 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 						<span dangerouslySetInnerHTML={{ __html: t('reviewConversationRedNote') }}></span>
 					</Typography>
 				</Box>
-			) : (
+			) : conversationCount > 0 ? (
 				<Box className='information-message'>
 					<Typography variant='h6' className='no-sentence-case'>
 						<ReportsTooltipIcon />
 						<span dangerouslySetInnerHTML={{ __html: t('selfReviewConversationRedNote') }}></span>
 					</Typography>
 				</Box>
+			) : (
+				<></>
 			)}
 			<Box className='cfr-tab-inner-head'>
 				<AddText
