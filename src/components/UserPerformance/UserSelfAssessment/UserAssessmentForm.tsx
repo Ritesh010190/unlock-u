@@ -327,7 +327,7 @@ export const UserAssessmentForm = (props: any) => {
 							) : (
 								<></>
 							)}
-							<Typography variant='h5'>
+							{/* <Typography variant='h5'>
 								<Link
 									id={'download-temp-manager-assess-guide'}
 									target='_blank'
@@ -339,7 +339,7 @@ export const UserAssessmentForm = (props: any) => {
 									</span>
 									{t('Manager Guide')}
 								</Link>
-							</Typography>
+							</Typography> */}
 						</>
 					)
 				) : (
