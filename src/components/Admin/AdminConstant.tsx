@@ -37,6 +37,8 @@ export const recognitionReports = 35;
 export const checkInReports = 36;
 export const goalCycleStatusReport = 37;
 export const goalSettingReversalReport = 38;
+export const goalReviewStatusReport = 40;
+export const goalReviewDetailsReport = 41;
 
 export const supportModuleAlignOkr = 1;
 export const supportModuleLearn = 2;

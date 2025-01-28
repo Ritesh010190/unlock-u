@@ -2371,5 +2371,8 @@
 	"sendBackForReconsideration": "Send back for reconsideration",
 	"downloadGoalReviewCycleDetails":"Download goal review cycle report",
 	"downloadReveiwWorkflowReversalDetails": "Download goal review workflow reversal report",
-	"approveLabelandPublishLabel": "Approve/Publish"
+	"approveLabelandPublishLabel": "Approve/Publish",
+	"goalReviewStatusReportTitle": "Goal Review Status Report",
+	"goalReviewDetailReportTitle": "Goal Review Details Report"
+
 }
