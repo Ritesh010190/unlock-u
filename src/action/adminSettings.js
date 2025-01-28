@@ -95,6 +95,8 @@ import {
 	saveReviewWorkflowCurrentStageAPI,
 	exportGoalReviewCycleAPI,
 	exportReviewWorkflowReversalAPI,
+	goalReveiwStatusDownloadReportAPI,
+	goalReveiwDetailsDownloadReportAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -741,6 +743,17 @@ export const performanceGoalFormDownloadStatusReport = (data) => {
 export const performanceGoalSettingReversalDownloadReport = (data) => {
 	return () => {
 		return performanceGoalSettingReversalDownloadReportAPI(data);
+	};
+};
+
+export const goalReveiwStatusDownloadReport = (data) => {
+	return () => {
+		return goalReveiwStatusDownloadReportAPI(data);
+	};
+};
+export const goalReveiwDetailsDownloadReport = (data) => {
+	return () => {
+		return goalReveiwDetailsDownloadReportAPI(data);
 	};
 };
 

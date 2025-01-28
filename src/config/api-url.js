@@ -698,3 +698,6 @@ export const GET_CATEGORY_COMPUNNEL = `${UserManagement}/PerformanceGoalReviewTr
 export const FINAL_RECONSIDER = `${UserManagement}/PerformanceGoalRatingAssessment/FinalRatingReconsideration`;
 export const REVIEW_BULK_APPROVE = `${UserManagement}/PerformanceGoalRatingAssessment/BulkFinalRatingApprove`;
 export const REVIEW_BULK_RECONSIDER = `${UserManagement}/PerformanceGoalRatingAssessment/BulkFinalRatingReconsideration`;
+
+export const GOAL_REVIEW_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/GoalReviewStatusReport`;
+export const GOAL_REVIEW_DETAILS_REPORT = `${FEEDBACK_BASE_URL}/Export/GoalReviewDetailReport`;
