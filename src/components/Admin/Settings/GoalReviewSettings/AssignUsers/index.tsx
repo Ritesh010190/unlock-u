@@ -578,7 +578,7 @@ export const AssignReviewUsers: React.FC<any> = (props: any) => {
 						setCurrentUsersRemovedCount={setCurrentUsersRemovedCount}
 						//tooltipText={'gfkhd ifgu hsd'}
 						handleDelete={(list: any[]) => {
-							setGoalCycleData({ ...goalCycleData, allUsersChecked: false });
+							setGoalCycleData({ ...goalCycleData, assignedUsers: list, allUsersChecked: false });
 							//handleAllToggleCheck(false);
 						}}
 					/>

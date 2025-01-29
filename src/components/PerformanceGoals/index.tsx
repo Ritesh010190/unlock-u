@@ -189,7 +189,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 		setCategorySettingsOpen({ open: false, data: '' });
 		if (currentTab === 'conversation') {
 			//getUserPerformanceGoalsList();
-			dispatch(getGoalAlertConversation());
+			//dispatch(getGoalAlertConversation());
 		}
 	};
 

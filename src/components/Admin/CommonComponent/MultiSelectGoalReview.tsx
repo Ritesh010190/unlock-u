@@ -157,7 +157,7 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 	};
 
 	const delayedQuery = useCallback(
-		_.debounce((q) => _handleSearch(q), 500),
+		_.debounce((q) => _handleSearch(q), 100),
 		[]
 	);
 
@@ -283,7 +283,11 @@ export const MultiSelectGoalReview: React.FC<any> = (props) => {
 					apiLoading === true ? (
 						t('loading')
 					) : (
-						<NoSearchRecord {...props} selectForm={true} noRecordsTitle={t('noGoalSettingCycleMssg')} />
+						<NoSearchRecord
+							{...props}
+							selectForm={true}
+							noRecordsTitle={`${optionsList.length > 0 ? t('noGoalSettingCycleMssg') : t('noSearch')}`}
+						/>
 					)
 				}
 				className={`${selectClassName} ${optionsList.length > 0 ? 'menu-open' : ''}`}
