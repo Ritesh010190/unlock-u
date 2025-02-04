@@ -253,7 +253,11 @@ export function PipDetailPdf(props) {
 								)}
 							</View>
 						</View>
-						<View style={styles.pipSection} break>
+					</View>
+				</Page>
+				<Page size='A4' style={styles.page}>
+					<View style={styles.page_wrap}>
+						<View style={styles.pipSection}>
 							<View style={styles.pipBlock}>
 								<View style={styles.pipSectionTitle}>
 									<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>Tasks</Text>
@@ -305,7 +309,11 @@ export function PipDetailPdf(props) {
 								)}
 							</View>
 						</View>
-						<View style={styles.pipSection} break>
+					</View>
+				</Page>
+				<Page size='A4' style={styles.page}>
+					<View style={styles.page_wrap}>
+						<View style={styles.pipSection}>
 							<View style={styles.pipBlock}>
 								<View style={styles.pipSectionTitle}>
 									<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>Review Details</Text>
@@ -402,7 +410,11 @@ export function PipDetailPdf(props) {
 								})}
 							</View>
 						</View>
-						<View style={styles.pipSection} break>
+					</View>
+				</Page>
+				<Page size='A4' style={styles.page}>
+					<View style={styles.page_wrap}>
+						<View style={styles.pipSection}>
 							<View style={styles.pipBlock}>
 								<View style={styles.pipSectionTitle}>
 									<Text style={[styles.pipSectionTitleText, styles.fontMedium]}>Resolution Details</Text>
