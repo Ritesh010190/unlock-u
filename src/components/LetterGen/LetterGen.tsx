@@ -1,5 +1,24 @@
 import React, { useState, ChangeEvent, FormEvent, useEffect } from 'react';
-import { Box, Input, Button, FormControl, Select, MenuItem, Typography, TextField, InputAdornment, Popper, TablePagination, ListItem, FormControlLabel, Checkbox, List, Paper, Tooltip, Link } from '@material-ui/core';
+import {
+	Box,
+	Input,
+	Button,
+	FormControl,
+	Select,
+	MenuItem,
+	Typography,
+	TextField,
+	InputAdornment,
+	Popper,
+	TablePagination,
+	ListItem,
+	FormControlLabel,
+	Checkbox,
+	List,
+	Paper,
+	Tooltip,
+	Link,
+} from '@material-ui/core';
 
 import LetterTable from './LetterTable';
 import Header from '../../containers/Header';
@@ -19,11 +38,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
 
 const LetterGen: React.FC = (props: any) => {
-	const {
-		selectedFilterDateRange,
-		setSelectedFilterDateRange = () => { },
-		type = 'lg',
-	} = props;
+	const { selectedFilterDateRange, setSelectedFilterDateRange = () => {}, type = 'lg' } = props;
 	const minDateValue = new Date();
 	minDateValue.setFullYear(minDateValue.getFullYear() - 50);
 	const maxDateValue = new Date();
@@ -53,13 +68,13 @@ const LetterGen: React.FC = (props: any) => {
 	const [selectedTemplates, setSelectedTemplates] = useState<string[]>([]);
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<any>(null);
 	const [selectedEndDate, setSelectedEndDate] = useState<any>(null);
-
+	const [appliedFilter, setAppliedFilter] = useState<any>(null);
 
 	const dateChanged = (range: any) => {
 		range && setIsDateRangeChanged(true);
 		range && setSelectedFilterDateRange(range);
 		range && setSelectedEndDate(range);
-		applyFilters();
+		applyFilters(range);
 	};
 	const resetCalendarDate = () => {
 		setIsDateRangeChanged(false);
@@ -67,13 +82,11 @@ const LetterGen: React.FC = (props: any) => {
 		setSelectedEndDate(null);
 	};
 
-
 	const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
 		setSearchTerm(event.target.value);
 	};
 
 	const handleFilterChange = (event: ChangeEvent<HTMLInputElement>) => {
-
 		const templateName = event.target.value;
 		const isChecked = event.target.checked;
 		setFilterType((prevFilterTypes) => {
@@ -95,10 +108,9 @@ const LetterGen: React.FC = (props: any) => {
 		setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
 	};
 
-	const applyFilters = () => {
-		setFilterTrigger(prev => prev + 1);
-
-
+	const applyFilters = (e: any) => {
+		setFilterTrigger((prev) => prev + 1);
+		handleClose(e);
 	};
 	const refreshData = () => {
 		setShouldUpdateData(true);
@@ -131,8 +143,7 @@ const LetterGen: React.FC = (props: any) => {
 		setSelectTemplate(selectedValue);
 	};
 
-	const handleDownload = () => {
-	};
+	const handleDownload = () => {};
 
 	const open = Boolean(anchorEl);
 	const id = open ? 'simple-popper' : undefined;
@@ -153,27 +164,18 @@ const LetterGen: React.FC = (props: any) => {
 		}
 	};
 
-	const handleChangePage = (
-		event: React.MouseEvent<HTMLButtonElement> | null,
-		newPage: number,
-	) => {
+	const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
 		setPage(newPage);
 	};
 
-	const handleChangeRowsPerPage = (
-		event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-	) => {
+	const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 		setRowsPerPage(parseInt(event.target.value, 10));
 		setPage(0);
 	};
 
-	const handleCloseChip = () => {
+	const handleCloseChip = (value: any) => {};
 
-	}
-
-	const clearFilter = () => {
-
-	}
+	const clearFilter = () => {};
 
 	const handleClose = (event: any) => {
 		setAnchorEl(null);
@@ -188,7 +190,7 @@ const LetterGen: React.FC = (props: any) => {
 				</Box>
 			)}
 			<Box className='page-subheader page-subheader-notification' id='page-engagement-subheader'>
-				<Box className='page-subheader-inner' style={{ 'height': '68px' }}>
+				<Box className='page-subheader-inner' style={{ height: '68px' }}>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
 							<Typography variant='h2'>Letter Generation</Typography>
@@ -214,7 +216,6 @@ const LetterGen: React.FC = (props: any) => {
 							rowsPerPage={rowsPerPage}
 							onRowsPerPageChange={handleChangeRowsPerPage}
 						/> */}
-						
 
 						<Box className='lg-area-cal'>
 							<Box className='range-selector-calender'>
@@ -254,26 +255,22 @@ const LetterGen: React.FC = (props: any) => {
 							</Box>
 						</Box>
 
-						<Box className='goal-okr-filter alignment-map-filter lg-okr-filter' style={{ 'display': 'none' }}>
+						<Box className='goal-okr-filter alignment-map-filter lg-okr-filter' style={{ display: 'none' }}>
 							<Box className={`filter-chip `}>
-
 								<List>
-									{selectedTemplates.map((templateName) => (
-										<ListItem>
+									{selectedTemplates.map((templateName, index) => (
+										<ListItem key={index}>
 											<Tooltip arrow title={templateName}>
 												<Typography variant='body2'>{templateName}</Typography>
 											</Tooltip>
-											<Button className='cancel-btn' onClick={() => handleCloseChip()}>
+											<Button className='cancel-btn' onClick={() => handleCloseChip(templateName)}>
 												<CancelIcon />
 											</Button>
 										</ListItem>
-
-
 									))}
 									<ListItem className='clear-all'>
 										<Link onClick={clearFilter}>{t('clearAll')}</Link>
 									</ListItem>
-
 								</List>
 							</Box>
 						</Box>
@@ -290,7 +287,8 @@ const LetterGen: React.FC = (props: any) => {
 								handleClick={handleToggleFilter}
 								id='dashboard-filter-btn'
 							/>
-							<Popper id={id}
+							<Popper
+								id={id}
 								className={`okr-filter alignmentmap-filter-list dashboard-filter-list letter-filter`}
 								open={openFilter}
 								anchorEl={anchorEl}
@@ -314,25 +312,32 @@ const LetterGen: React.FC = (props: any) => {
 																	checkedIcon={<CheckedIcon />}
 																	color='primary'
 																	disabled={props.alignStatus === 'pending'}
-																/>} label={template.name} />
-													</ListItem>))}
+																/>
+															}
+															label={template.name}
+														/>
+													</ListItem>
+												))}
 											</List>
 										</Box>
 										<Box className='action-btn'>
 											<OKRButton
 												className='btn-secondary'
 												text={t('applyLabel')}
-												handleClick={applyFilters}
-											// handleClick={(e: any) => {
-											// 	handleClose(e);
-											// 	applyFilters;
-											// }}
+												//handleClick={applyFilters}
+												handleClick={(e: any) => {
+													applyFilters(e);
+													handleClose(e);
+												}}
+												// handleClick={(e: any) => {
+												// 	handleClose(e);
+												// 	applyFilters;
+												// }}
 											/>
 										</Box>
 									</Box>
 								</Paper>
 							</Popper>
-
 						</Box>
 
 						<Box className='user-search'>
@@ -355,10 +360,9 @@ const LetterGen: React.FC = (props: any) => {
 
 						<LetterColumn />
 						<LetterDrawer onRefreshData={refreshData} templates={templates} setTemplates={setTemplates} />
-
 					</Box>
 				</Box>
-				<Box className='form-outer' style={{ 'display': 'none' }}>
+				<Box className='form-outer' style={{ display: 'none' }}>
 					<form onSubmit={handleSubmit}>
 						<Box>
 							<Box className='select-template full-rectangular-card'>
@@ -403,9 +407,9 @@ const LetterGen: React.FC = (props: any) => {
 					</form>
 				</Box>
 				<Box>
-
 					{recordsAvailable ? (
-						<LetterTable searchTerm={searchTerm}
+						<LetterTable
+							searchTerm={searchTerm}
 							filterType={filterType}
 							sortKey={sortKey}
 							sortDirection={sortDirection}
@@ -418,12 +422,8 @@ const LetterGen: React.FC = (props: any) => {
 					) : (
 						<Box>No match found</Box>
 					)}
-
 				</Box>
-
-
 			</Box>
-
 		</>
 	);
 };
