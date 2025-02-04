@@ -232,7 +232,7 @@ export const GoalCycleAssignUsersList: React.FC<any> = (props: any) => {
 			let updatedList = [...selectedUsersOptions];
 			updatedList = updatedList.filter((rec: any) => !item?.find((role: any) => role?.employeeId === rec.employeeId));
 			setSelectedUsersOptions(updatedList);
-			setGoalCycleData({ ...goalCycleData, assignedUsersHistory: updatedList });
+			setGoalCycleData({ ...goalCycleData, assignedUsers: updatedList, assignedUsersHistory: updatedList });
 			setIsGoalCycleFormEdited(true);
 			setModalProps({ open: false, message: '', details: '', type: '' });
 			handleDelete && handleDelete(updatedList);
