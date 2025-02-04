@@ -168,6 +168,7 @@ export const GoalReviewWorkflow: React.FC<any> = (props) => {
 				formData.type === 2 && formData.userData && formData.userData.length > 0 ? formData.userData[0].employeeId : 0,
 			performanceGoalReviewCycleId: formData.selectedCycle.id,
 			status: formData.selectedSatus?.status ? formData.selectedSatus?.status : 0,
+			oldStatus: formData.selectedSatus?.status ? formData.selectedSatus?.status : 0,
 		};
 		let response: any = await dispatch(saveReviewWorkflowReversal(goalData));
 		if (response) {
