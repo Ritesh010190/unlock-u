@@ -42,7 +42,7 @@ import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 //import {NotesImg} from '../../images/no-found-notes.svg';
-const NotesImg = require('../../images/no-found.svg') as string;
+const NotesImg = require('../../images/no-found-notes.svg') as string;
 
 const LetterTable = (props: any) => {
 	const {
@@ -85,7 +85,8 @@ const LetterTable = (props: any) => {
 	const [selectedLetter, setSelectedLetter] = useState<any>({});
 	const [openModal, setOpenModal] = useState<boolean>(false);
 
-	const handleOpenModal = () => {
+	const handleOpenModal = (filePath: any, templateName: any) => {
+		setSelectedLetter({ filePath, templateName });
 		setOpenModal(true);
 	};
 
@@ -410,7 +411,7 @@ const LetterTable = (props: any) => {
 									className='icon-btn'
 									icon={<PreviewIcon />}
 									title={t('preview')}
-									handleClick={handleOpenModal}
+									handleClick={() => handleOpenModal(emp.filePath, emp.templateName)}
 								/>
 								{/* <OKRButton className={`icon-btn ${!emp.isLetterGenerated ? "disabled" : ""}`} icon={<DownloadIcon />} title={t('download')} handleClick={!emp.isLetterGenerated ? undefined : () => handlePreviewLetter(emp.filePath, emp.templateName)} /> */}
 								{/* <OKRButton className={`icon-btn ${emp.isLetterGenerated ? "disabled" : ""}`} icon={<LetterIcon />} title={t('letterGen')} handleClick={emp.isLetterGenerated ? undefined : () => handleLetterGenerate(emp.letterInformationId, emp.templateId)} /> */}
@@ -726,7 +727,7 @@ const LetterTable = (props: any) => {
 				<Fade in={openModal}>
 					<Box className='modal-content lg-feedback-wrapper' style={{ backgroundColor: 'white', padding: '0' }}>
 						<h2 className='lg-feedback-heading'>
-							Performance Improvement Letter
+							{selectedLetter.templateName}
 							<Box className='close-modal' onClick={handleCloseModal}>
 								<ModalCloseIcon />
 							</Box>
@@ -734,7 +735,7 @@ const LetterTable = (props: any) => {
 						<Box className='lg-feedback-inner-wrapper' style={{ backgroundColor: 'white', padding: '0' }}>
 							<Box className='iframe-wrapper' style={{ width: '100%', maxWidth: '800px', margin: '0 auto' }}>
 								<iframe
-									src='https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/LetterGeneration/20840b57-2216-400a-b075-05823135bd53.pdf#toolbar=0'
+									src={selectedLetter.filePath}
 									style={{ border: 'none', backgroundColor: 'white' }}
 									id='custom-iframe'
 								></iframe>

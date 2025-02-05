@@ -358,6 +358,11 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 			const reviewEndDate = goalCycleData.endDate?._d || goalCycleData.endDate;
 			const timeframeReviewStartDate = goalCycleData.timeframeStartDate?._d || goalCycleData.timeframeStartDate;
 			const timeframeReviewEndDate = goalCycleData.timeframeEndDate?._d || goalCycleData.timeframeEndDate;
+			let users: any[] = goalCycleData.assignedUsers.map((item: any) => {
+				let itemIndex: number = selectedUsersOptions.findIndex((rec: any) => rec.employeeId === item?.employeeId);
+				item.isActive = itemIndex !== -1;
+				return item;
+			});
 			let requestPayload: any = {
 				name: goalCycleData.name,
 				startDate: reviewStartDate ? formatFeedbackDate(reviewStartDate) : null,
@@ -365,7 +370,7 @@ export const CreateGoalReview: React.FC<any> = (props: any) => {
 				timeframeStartDate: timeframeReviewStartDate ? formatFeedbackDate(timeframeReviewStartDate) : null,
 				timeframeEndDate: timeframeReviewEndDate ? formatFeedbackDate(timeframeReviewEndDate) : null,
 				performanceGoalReviewWorkFlowId: goalCycleData.performanceGoalReviewWorkFlowId,
-				assignedUsers: goalCycleData.assignedUsers,
+				assignedUsers: users,
 				scoreCalculatedOn: goalCycleData.scoreCalculatedOn,
 				performanceGoalCycleId: goalCycleData.performanceGoalCycleId,
 				status: status,

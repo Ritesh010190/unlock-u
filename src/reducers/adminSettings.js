@@ -23,6 +23,7 @@ import {
 	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
 	GET_PERFORMANCE_GOAL_CYCLE_DATA,
 	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
+	SET_PERFORMANCE_GOAL_REVIEW_ATTACHMENT_COUNT,
 	GOAL_CONVERSATION_ALERT_SUCCESS,
 	GOAL_CONVERSATION_ALERT_FAILED,
 	REFRESH_GOAL_REVIEW_LIST,
@@ -201,6 +202,11 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				goalUserCycle: [],
 			};
 
+		case SET_PERFORMANCE_GOAL_REVIEW_ATTACHMENT_COUNT:
+			return {
+				...state,
+				goalReviewAttachmentCont: action.payload || 0,
+			};
 		case SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT:
 			return {
 				...state,
