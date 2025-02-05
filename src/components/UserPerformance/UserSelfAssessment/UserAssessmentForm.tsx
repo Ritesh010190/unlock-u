@@ -171,7 +171,7 @@ export const UserAssessmentForm = (props: any) => {
 					orgId: ubotOKRORGID,
 					project_id: ubotOKRProjectID,
 					userId: userId,
-					module_name: 'PMS',
+					module_name: 2,
 					pms_request: {
 						employeeId: selectedUserAssessment.employeeId,
 						cycleId: performanceCycle.performanceCycleId,
