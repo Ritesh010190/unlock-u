@@ -70,7 +70,7 @@ export const ShortAnswerRating = (props: any) => {
 
 	const chatWithBot = () => {
 		const seckey = 'authorkey';
-		const moduleName = 'PMS';
+		const moduleName = 2;
 		const emailId = userDetails.emailId || 'default-email@example.com';
 		const employeeName = selectedUserAssessment.firstName + ' ' + selectedUserAssessment.lastName || '';
 		const promptData = question.questionsName;
