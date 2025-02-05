@@ -324,6 +324,15 @@ $color_1: #416390;
 				.MuiTypography-root {
 					max-width: 180px;
 				}
+
+				.nameId {
+					display: inline-flex;
+					align-items: center;
+
+					h6 {
+						padding-left: 10px;
+					}
+				}
 			}
 		}
 	}
@@ -335,8 +344,8 @@ $color_1: #416390;
 		table {
 			.MuiTableCell-root {
 				&:first-child {
-					width: 320px;
-					min-width: 320px;
+					width: 360px;
+					min-width: 360px;
 				}
 
 				&:last-child {
@@ -349,8 +358,8 @@ $color_1: #416390;
 				}
 
 				&:nth-child(3) {
-					width: 12%;
-					min-width: 12%;
+					width: 20%;
+					min-width: 20%;
 				}
 
 				&:nth-child(4) {
@@ -359,8 +368,8 @@ $color_1: #416390;
 				}
 
 				&:nth-child(5) {
-					width: 20%;
-					min-width: 20%;
+					width: 12%;
+					min-width: 12%;
 				}
 
 				&:nth-child(6) {

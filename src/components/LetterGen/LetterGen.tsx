@@ -221,7 +221,7 @@ const LetterGen: React.FC = (props: any) => {
 							<Box className='range-selector-calender'>
 								<ReactDateRangePicker
 									type={'PipDateRange'}
-									tooltipText={type !== 'feedback' ? t('PipListDateRangeText') : t('FeedbackListDateRangeText')}
+									tooltipText={type !== 'feedback' ? t('PipListDateRangeUpdatedText') : t('FeedbackListDateRangeText')}
 									hideTooltip={type !== 'feedback'}
 									selectedCycleDetails={{}}
 									minimumDate={minDateValue}

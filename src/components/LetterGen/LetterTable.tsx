@@ -383,6 +383,24 @@ const LetterTable = (props: any) => {
 					const effectiveFromStr = emp.letterColumnResponses.find(
 						(response: any) => response.columnPlaceHolder === 'Effective From'
 					)?.columnValue;
+
+          // Format the amounts 
+          if(additionalInfo['annualBasicSalary']) {
+            additionalInfo['annualBasicSalary'] = parseFloat(additionalInfo['annualBasicSalary'])
+            .toLocaleString('en-US', {
+              style: 'currency',
+              currency: "Inr"
+            });
+          }
+
+          if(additionalInfo['revisedCTC']) {
+            additionalInfo['revisedCTC'] = parseFloat(additionalInfo['revisedCTC'])
+            .toLocaleString('en-US', {
+              style: 'currency',
+              currency: "Inr"
+            });
+          }
+
 					const parsedDate = moment(
 						effectiveFromStr,
 						['DD-MM-YYYY', 'DD-MMM-YYYY', 'YYYY-MM-DD', moment.ISO_8601],
@@ -520,7 +538,7 @@ const LetterTable = (props: any) => {
 										</Typography>
 									</Box>
 								</TableCell>
-								<TableCell onClick={() => sortChange('id')}>
+								{/* <TableCell onClick={() => sortChange('id')}>
 									<Box className='cell-wrap'>
 										<Typography variant='body2' id={'sort-name'} className='sort-title'>
 											<span className='sortable-label'>
@@ -531,13 +549,14 @@ const LetterTable = (props: any) => {
 											</span>
 										</Typography>
 									</Box>
-								</TableCell>
+								</TableCell> */}
+                
 								<TableCell onClick={() => sortChange('UpdatedDate')}>
 									<Box className='cell-wrap'>
 										<Typography variant='body2' id={'sort-name'} className='sort-title'>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>
-													{t('updatedLabel')} / {t('refId')}
+													{t('refId')}
 												</span>{' '}
 												<SortingIcon />
 											</span>
@@ -548,7 +567,7 @@ const LetterTable = (props: any) => {
 									<Box className='cell-wrap'>
 										<Typography variant='body2' id={'sort-name'} className='sort-title'>
 											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('competences')}</span> <SortingIcon />
+												<span className='txt-wrap'>{t('letterType')}</span> <SortingIcon />
 											</span>
 										</Typography>
 									</Box>
@@ -558,6 +577,18 @@ const LetterTable = (props: any) => {
 										<Typography variant='body2' id={'sort-name'} className='sort-title'>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>{t('detailLabel')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</Box>
+								</TableCell>
+                <TableCell onClick={() => sortChange('UpdatedDate')}>
+									<Box className='cell-wrap'>
+										<Typography variant='body2' id={'sort-name'} className='sort-title'>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>
+													{t('createdOnLabel')}
+												</span>
+												<SortingIcon />
 											</span>
 										</Typography>
 									</Box>
@@ -604,24 +635,20 @@ const LetterTable = (props: any) => {
 													</Box>
 
 													<Box className='user-info-details'>
-														<Typography className='font-weight-normal'>{employee.name}</Typography>
+														<Typography className='font-weight-normal nameId'>{employee.name} 
+                            {employee.empId && (
+                              <Typography variant='subtitle2'>[{employee.empId}]</Typography>
+                            )}
+                            </Typography>
+                            <Typography variant='subtitle2'>{employee.emailId}</Typography>
 													</Box>
 												</Box>
 												<Box className='letter-action'>{employee.action}</Box>
 											</Box>
 										</Box>
 									</TableCell>
-									<TableCell>
+                  <TableCell>
 										<Box className='cell-wrap letter-cell'>
-											<Typography>{employee.empId}</Typography>
-											<Tooltip title={employee.emailId}>
-												<Typography className='email-cell'>{employee.emailId}</Typography>
-											</Tooltip>
-										</Box>
-									</TableCell>
-									<TableCell>
-										<Box className='cell-wrap letter-cell'>
-											<Typography>{employee.UpdatedDate}</Typography>
 											<Typography>{employee.refId}</Typography>
 										</Box>
 									</TableCell>
@@ -637,6 +664,11 @@ const LetterTable = (props: any) => {
 												<Box>{employee.revisedDesignation ? employee.revisedDesignation : ''}</Box>
 												<Box>{employee.revisedCTC ? employee.revisedCTC : ''}</Box>
 											</Box>
+										</Box>
+									</TableCell>
+                  <TableCell>
+										<Box className='cell-wrap letter-cell'>
+											<Typography>{employee.UpdatedDate}</Typography>
 										</Box>
 									</TableCell>
 									<TableCell>

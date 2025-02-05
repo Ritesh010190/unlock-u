@@ -2373,6 +2373,9 @@
 	"downloadReveiwWorkflowReversalDetails": "Download goal review workflow reversal report",
 	"approveLabelandPublishLabel": "Approve/Publish",
 	"goalReviewStatusReportTitle": "Goal Review Status Report",
-	"goalReviewDetailReportTitle": "Goal Review Details Report"
+	"goalReviewDetailReportTitle": "Goal Review Details Report",
+	"letterType": "Letter Type",
+	"createdOnLabel": "Created On",
+	"PipListDateRangeUpdatedText": "Select date range for the effective period. Ensure they match the employee's contract or planned changes."
 
 }
