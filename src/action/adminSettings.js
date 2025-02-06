@@ -97,6 +97,7 @@ import {
 	exportReviewWorkflowReversalAPI,
 	goalReveiwStatusDownloadReportAPI,
 	goalReveiwDetailsDownloadReportAPI,
+	downloadSelfAssessmentCycleDataAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -755,6 +756,12 @@ export const goalReveiwStatusDownloadReport = (data) => {
 export const goalReveiwDetailsDownloadReport = (data) => {
 	return () => {
 		return goalReveiwDetailsDownloadReportAPI(data);
+	};
+};
+
+export const downloadSelfAssessmentCycleData = (data) => {
+	return () => {
+		return downloadSelfAssessmentCycleDataAPI(data);
 	};
 };
 

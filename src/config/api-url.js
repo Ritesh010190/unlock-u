@@ -701,3 +701,4 @@ export const REVIEW_BULK_RECONSIDER = `${UserManagement}/PerformanceGoalRatingAs
 
 export const GOAL_REVIEW_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/GoalReviewStatusReport`;
 export const GOAL_REVIEW_DETAILS_REPORT = `${FEEDBACK_BASE_URL}/Export/GoalReviewDetailReport`;
+export const DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA = `${FEEDBACK_BASE_URL}/Export/EmployeeOverviewForAI`;
