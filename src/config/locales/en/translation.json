@@ -2376,6 +2376,7 @@
 	"goalReviewDetailReportTitle": "Goal Review Details Report",
 	"letterType": "Letter Type",
 	"createdOnLabel": "Created On",
-	"PipListDateRangeUpdatedText": "Select date range for the effective period. Ensure they match the employee's contract or planned changes."
+	"LgEffectiveDateRangeText": "Select date range for the effective period. Ensure they match the employee's contract or planned changes.",
+	"LgCreatedOnDateRangeText": "Select the date when this record was created."
 
 }

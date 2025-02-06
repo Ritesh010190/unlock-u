@@ -288,8 +288,9 @@ $color_1: #416390;
 	margin-right: 10px;
 
 	.range-selector-calender {
+		display: inline-flex;
 		.form-control {
-			width: 207px;
+			width: 240px;
 			cursor: pointer;
 			height: 32px;
 			padding: 0 7px 0 30px;

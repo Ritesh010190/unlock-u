@@ -55,6 +55,7 @@ const LetterTable = (props: any) => {
 		onUpdated,
 		filterTrigger,
 		selectedDateRange,
+    createdOnFilter
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -75,6 +76,7 @@ const LetterTable = (props: any) => {
 		revisedCTC: String;
 		effectiveFrom: String;
 		letterInformationId: any;
+    createdOnFilter: any;
 	}
 	const [employeesBaseData, setEmployeesBaseData] = useState<employee[]>([]);
 	const [employees, setEmployees] = useState<employee[]>([]);
@@ -119,12 +121,14 @@ const LetterTable = (props: any) => {
 			filteredData = filteredData.filter((employee) => filterType.includes(employee.typeOfLetter));
 		}
 
+    // Filter by Search Text
 		if (searchTerm) {
 			filteredData = filteredData.filter((employee2) =>
 				employee2.name.toLowerCase().includes(searchTerm.toLowerCase())
 			);
 		}
 
+    // Filter by Effective From date range
 		if (selectedDateRange && selectedDateRange.start && selectedDateRange.end) {
 			const { start: startDate, end: endDate } = selectedDateRange;
 			filteredData = filteredData.filter((employee) => {
@@ -132,6 +136,15 @@ const LetterTable = (props: any) => {
 				return effectiveFromDate.isBetween(startDate, endDate, 'day', '[]');
 			});
 		}
+
+    // Filter by CreatedOn date range
+    if (createdOnFilter  && createdOnFilter.start && createdOnFilter.end) {
+      const { start: startDate, end: endDate } = createdOnFilter;
+      filteredData = filteredData.filter((employee) => {
+        const createdOnDate = moment(String(employee.UpdatedDate), 'DD-MMM-YYYY');  
+        return createdOnDate.isBetween(startDate, endDate, 'day', '[]');
+      });
+    }
 
 		filteredData.sort((a: any, b: any) => {
 			let valA = a[sortKey];
@@ -144,7 +157,7 @@ const LetterTable = (props: any) => {
 		});
 
 		setDisplayedEmployees(filteredData);
-	}, [searchTerm, sortKey, sortDirection, employees, filterTrigger, selectedDateRange]);
+	}, [searchTerm, sortKey, sortDirection, employees, filterTrigger, selectedDateRange, createdOnFilter]);
 
 	const parseDate = (dateStr: any) => {
 		const [day, month, year] = dateStr.split('-');
@@ -299,7 +312,11 @@ const LetterTable = (props: any) => {
 					variant: 'success',
 					autoHideDuration: 3000,
 				});
-				setLoader(false);
+
+        // Reset the checked count
+        setCheckedCount(0);
+        setEmployees((prev) => prev.map((emp) => ({...emp, isChecked: false})));
+        setLoader(false);
 			} else {
 				setLoader(false);
 				console.error('Error in Scheduling letter email.');
@@ -338,7 +355,12 @@ const LetterTable = (props: any) => {
 					variant: 'success',
 					autoHideDuration: 3000,
 				});
-				setLoader(false);
+
+        // Reset the checked count
+        setCheckedCount(0);
+        setEmployees((prev) => prev.map((emp) => ({...emp, isChecked: false})));
+        setLoader(false);
+
 			} else {
 				setLoader(false);
 				console.error('Error in downloading letter.');
@@ -353,6 +375,11 @@ const LetterTable = (props: any) => {
 		setLoader(true);
 		const data = processBulkAction().map((item) => item.columnDataMappingId);
 		handleDeleteLetterInformation(data);
+
+    // Reset the checked count
+    setCheckedCount(0);
+    setEmployees((prev) => prev.map((emp) => ({...emp, isChecked: false})));
+    setLoader(false);
 	};
 
 	const handleUserData = async (templateId: number, year: number) => {
@@ -669,6 +696,7 @@ const LetterTable = (props: any) => {
                   <TableCell>
 										<Box className='cell-wrap letter-cell'>
 											<Typography>{employee.UpdatedDate}</Typography>
+                      <Typography variant='subtitle2'></Typography>
 										</Box>
 									</TableCell>
 									<TableCell>
