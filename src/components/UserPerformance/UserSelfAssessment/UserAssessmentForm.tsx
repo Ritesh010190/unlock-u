@@ -26,7 +26,8 @@ import { useSnackbar } from 'notistack';
 import { getDownloadAssessmentData } from '../../../action/UserPerformance';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { AssessmentDetailPdf } from '../TeamAssessment/AssessmentDetailPdf';
-import { formatDateWithoutSpace } from '../../../config/utils';
+import { formatDateWithoutSpace, getUserDetails } from '../../../config/utils';
+import { downloadSelfAssessmentCycleData } from '../../../action/adminSettings';
 
 export const UserAssessmentForm = (props: any) => {
 	const dispatch = useDispatch();
@@ -64,6 +65,7 @@ export const UserAssessmentForm = (props: any) => {
 	const [assesmentPdfData, setAssesmentPdfData] = useState<any>(null); // or useState({})
 	const { enqueueSnackbar } = useSnackbar();
 	const [showDownload, setShowDownload] = useState(false);
+	const userDetails = getUserDetails();
 
 	// const [commentsCollapse, setCommentsCollapse] = useState<any[]>([]);
 	// const [sliderValue, setSliderValue] = useState<any>(0);
@@ -272,13 +274,42 @@ export const UserAssessmentForm = (props: any) => {
 		fetchOkrDetail(e, user); // Ensure fetchOkrDetail completes
 	};
 
+	const handleSelfAssessmentCycleData = async () => {
+		try {
+			const requestParams = `performanceCycleId=${performanceCycle.performanceCycleId}&employeeId=${userDetails?.employeeId}`;
+			const response2: any = await dispatch(downloadSelfAssessmentCycleData(requestParams));
+			if (response2) {
+				const defaultName = 'selfAssessmentCycleData.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response2.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response2.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<Box className='user-assessment-section-area'>
 			<Box className='user-assessment-guide-link'>
 				{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
 					selfAssessmentVisibilityData?.selfAssessment ? (
 						<>
-							<Typography variant='h5'>
+							<Box className='align-goals-download'>
+								<OKRButton
+									className='btn-circle-white download-btn'
+									icon={<DownloadIcon />}
+									handleClick={handleSelfAssessmentCycleData}
+								/>
+							</Box>
+							{/* <Typography variant='h5'>
 								<Link
 									id={'download-temp-self-assess-guide'}
 									target='_blank'
@@ -290,7 +321,7 @@ export const UserAssessmentForm = (props: any) => {
 									</span>
 									{t('Self Assessment Guide')}
 								</Link>
-							</Typography>
+							</Typography> */}
 						</>
 					) : (
 						<>
