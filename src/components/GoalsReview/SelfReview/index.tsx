@@ -463,12 +463,18 @@ export const SelfReview: React.FC<any> = (props) => {
 												<Box className='box-head-right'>
 													<Box className='box-head-right-inner'>
 														{performanceGoalsList?.selfReviewStatus === 0 ? (
-															<OKRButton className={`btn-link give-review-btn`} text={t('giveReviewLevel')} icon={''} />
+															<OKRButton
+																className={`btn-link give-review-btn`}
+																text={t('giveReviewLevel')}
+																icon={''}
+																disabled={performanceGoalsList.isCycleCompleted || !performanceGoalsList.isEditable}
+															/>
 														) : performanceGoalsList?.selfReviewStatus === 1 ? (
 															<OKRButton
 																className={`btn-link give-review-btn`}
 																text={t('resumeReviewLabel')}
 																icon={''}
+																disabled={performanceGoalsList.isCycleCompleted || !performanceGoalsList.isEditable}
 															/>
 														) : performanceGoalsList?.selfReviewStatus === 2 ? (
 															<Typography variant='h2'>{t('doneLevel')}</Typography>
@@ -477,6 +483,7 @@ export const SelfReview: React.FC<any> = (props) => {
 																className={`btn-link give-review-btn`}
 																text={t('resumeReviewLabel')}
 																icon={''}
+																disabled={performanceGoalsList.isCycleCompleted || !performanceGoalsList.isEditable}
 															/>
 														) : (
 															// <Typography variant='h2'>{performanceGoalsList?.selfReviewScore}</Typography>
@@ -526,12 +533,14 @@ export const SelfReview: React.FC<any> = (props) => {
 																	className={`btn-link give-review-btn`}
 																	text={t('giveReviewLevel')}
 																	icon={''}
+																	disabled={performanceGoalsList.isCycleCompleted || !performanceGoalsList.isEditable}
 																/>
 															) : performanceGoalsList?.managerReviewStatus === 1 ? (
 																<OKRButton
 																	className={`btn-link give-review-btn`}
 																	text={t('resumeReviewLabel')}
 																	icon={''}
+																	disabled={performanceGoalsList.isCycleCompleted || !performanceGoalsList.isEditable}
 																/>
 															) : performanceGoalsList?.managerReviewStatus === 2 ? (
 																<Typography variant='h2'>{t('doneLevel')}</Typography>
