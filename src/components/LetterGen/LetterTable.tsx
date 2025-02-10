@@ -77,6 +77,7 @@ const LetterTable = (props: any) => {
 		effectiveFrom: String;
 		letterInformationId: any;
     createdOnFilter: any;
+    createdBy: string;
 	}
 	const [employeesBaseData, setEmployeesBaseData] = useState<employee[]>([]);
 	const [employees, setEmployees] = useState<employee[]>([]);
@@ -449,6 +450,7 @@ const LetterTable = (props: any) => {
 						refId: emp.referenceNumber,
 						letterInformationId: emp.letterInformationId,
 						emailId: emp.emailId,
+            createdBy: emp.createdBy,
 						...additionalInfo,
 						action: (
 							<Box className='cell-wrap'>
@@ -558,7 +560,11 @@ const LetterTable = (props: any) => {
 											label=''
 											labelPlacement='end'
 										/>
-										<Typography variant='body2' id={'sort-name'} className='sort-title'>
+										<Typography 
+                    variant='body2' 
+                    id={'sort-name'} 
+                    className={`sort-title asc ${sortKey === 'name' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
+                    >
 											<span className='sortable-label'>
 												<span className='txt-wrap'>{t('nameLabelLG')}</span> <SortingIcon />
 											</span>
@@ -578,9 +584,11 @@ const LetterTable = (props: any) => {
 									</Box>
 								</TableCell> */}
                 
-								<TableCell onClick={() => sortChange('UpdatedDate')}>
+								<TableCell onClick={() => sortChange('refId')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} className='sort-title'>
+										<Typography variant='body2' id={'sort-name'} 
+                    className={`sort-title asc ${sortKey === 'refId' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
+                    >
 											<span className='sortable-label'>
 												<span className='txt-wrap'>
 													{t('refId')}
@@ -592,16 +600,20 @@ const LetterTable = (props: any) => {
 								</TableCell>
 								<TableCell onClick={() => sortChange('typeOfLetter')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} className='sort-title'>
+										<Typography variant='body2' id={'sort-name'} 
+                    className={`sort-title asc ${sortKey === 'typeOfLetter' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
+                    >
 											<span className='sortable-label'>
 												<span className='txt-wrap'>{t('letterType')}</span> <SortingIcon />
 											</span>
 										</Typography>
 									</Box>
 								</TableCell>
-								<TableCell onClick={() => sortChange('refId')}>
+								<TableCell onClick={() => sortChange('detailLabel')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} className='sort-title'>
+										<Typography variant='body2' id={'sort-name'} 
+                    className={`sort-title asc ${sortKey === 'detailLabel' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
+                    >
 											<span className='sortable-label'>
 												<span className='txt-wrap'>{t('detailLabel')}</span> <SortingIcon />
 											</span>
@@ -610,7 +622,9 @@ const LetterTable = (props: any) => {
 								</TableCell>
                 <TableCell onClick={() => sortChange('UpdatedDate')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} className='sort-title'>
+										<Typography variant='body2' id={'sort-name'} 
+                    className={`sort-title asc ${sortKey === 'UpdatedDate' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
+                    >
 											<span className='sortable-label'>
 												<span className='txt-wrap'>
 													{t('createdOnLabel')}
@@ -620,9 +634,11 @@ const LetterTable = (props: any) => {
 										</Typography>
 									</Box>
 								</TableCell>
-								<TableCell onClick={() => sortChange('refId')}>
+								<TableCell onClick={() => sortChange('effectiveFrom')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} className='sort-title'>
+										<Typography variant='body2' id={'sort-name'} 
+                    className={`sort-title asc ${sortKey === 'effectiveFrom' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
+                    >
 											<span className='sortable-label'>
 												<span className='txt-wrap'>{t('effectiveFrom')}</span> <SortingIcon />
 											</span>
@@ -696,7 +712,7 @@ const LetterTable = (props: any) => {
                   <TableCell>
 										<Box className='cell-wrap letter-cell'>
 											<Typography>{employee.UpdatedDate}</Typography>
-                      <Typography variant='subtitle2'></Typography>
+                      <Typography variant='subtitle2'>{employee.createdBy}</Typography>
 										</Box>
 									</TableCell>
 									<TableCell>
