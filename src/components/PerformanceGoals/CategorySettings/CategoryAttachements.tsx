@@ -77,7 +77,7 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 						performanceGoalsList: performanceGoalsList,
 					}}
 					featureListType={6}
-					moduleDetailId={props.kr.performanceGoalLinkedFormDetailId}
+					moduleDetailId={props.kr.performanceGoalLinkedFormCategoryId}
 					pipFormType={feedbackFormType}
 					setLoader={() => {}}
 					documentList={performanceGoalsDocument}
