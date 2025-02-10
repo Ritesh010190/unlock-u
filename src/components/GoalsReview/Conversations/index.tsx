@@ -43,7 +43,7 @@ import { ReplyArrow } from '../../../config/svg/ArrowSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { getGoalDataApi, saveCommentGoalData, saveLikeGoalData } from '../../../action/perform';
 import { deleteCommentsPost } from '../../../action/recognize';
-import { getPerformanceGoalDocument, setPerfomanceGoalAttachmentCount } from '../../../action/adminSettings';
+import { getPerformanceGoalDocument, setPerfomanceGoalReviewAttachmentCount } from '../../../action/adminSettings';
 
 export const ConversationsGoal: React.FC<any> = (props) => {
 	const {
@@ -203,12 +203,13 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 
 	const getUserPerformanceGoalsList = async () => {
 		try {
-			let requestParam: any = `moduleId=8&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}&documentLinkId=${performanceGoalsList?.performanceGoalReviewCycleEmployeeId}`;
+			let requestParam: any = `moduleId=5&moduleDetailsId=${props.kr.performanceGoalLinkedFormCategoryId}
+				&documentLinkId=${performanceGoalsList.performanceGoalCycleEmployeeId}&documentGoalLinkId=${performanceGoalsList.performanceGoalReviewCycleEmployeeId}`;
 			const response: any = await dispatch(getPerformanceGoalDocument(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
+				dispatch(setPerfomanceGoalReviewAttachmentCount(response?.data.entityList.length));
 			} else {
-				dispatch(setPerfomanceGoalAttachmentCount(0));
+				dispatch(setPerfomanceGoalReviewAttachmentCount(0));
 			}
 		} catch (error) {}
 	};
@@ -518,13 +519,22 @@ export const ConversationsGoal: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			{isTeamReviewConversation && (
+			{isTeamReviewConversation ? (
 				<Box className='information-message'>
 					<Typography variant='h6' className='no-sentence-case'>
 						<ReportsTooltipIcon />
 						<span dangerouslySetInnerHTML={{ __html: t('reviewConversationRedNote') }}></span>
 					</Typography>
 				</Box>
+			) : conversationCount > 0 ? (
+				<Box className='information-message'>
+					<Typography variant='h6' className='no-sentence-case'>
+						<ReportsTooltipIcon />
+						<span dangerouslySetInnerHTML={{ __html: t('selfReviewConversationRedNote') }}></span>
+					</Typography>
+				</Box>
+			) : (
+				<></>
 			)}
 			<Box className='cfr-tab-inner-head'>
 				<AddText

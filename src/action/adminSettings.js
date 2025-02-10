@@ -94,6 +94,10 @@ import {
 	saveReviewWorkflowReversalAPI,
 	saveReviewWorkflowCurrentStageAPI,
 	exportGoalReviewCycleAPI,
+	exportReviewWorkflowReversalAPI,
+	goalReveiwStatusDownloadReportAPI,
+	goalReveiwDetailsDownloadReportAPI,
+	downloadSelfAssessmentCycleDataAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -120,6 +124,7 @@ import {
 	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
 	GET_PERFORMANCE_GOAL_CYCLE_DATA,
 	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
+	SET_PERFORMANCE_GOAL_REVIEW_ATTACHMENT_COUNT,
 	GOAL_CONVERSATION_ALERT_SUCCESS,
 	GOAL_CONVERSATION_ALERT_FAILED,
 	REFRESH_GOAL_REVIEW_LIST,
@@ -714,7 +719,11 @@ export const exportWorkflowReversalReport = (data) => {
 		return exportWorkflowReversalAPI(data);
 	};
 };
-
+export const exportReviewWorkflowReversalReport = (data) => {
+	return () => {
+		return exportReviewWorkflowReversalAPI(data);
+	};
+};
 export const exportEachGoalFormReport = (data) => {
 	return () => {
 		return exportEachGoalFormAPI(data);
@@ -736,6 +745,23 @@ export const performanceGoalFormDownloadStatusReport = (data) => {
 export const performanceGoalSettingReversalDownloadReport = (data) => {
 	return () => {
 		return performanceGoalSettingReversalDownloadReportAPI(data);
+	};
+};
+
+export const goalReveiwStatusDownloadReport = (data) => {
+	return () => {
+		return goalReveiwStatusDownloadReportAPI(data);
+	};
+};
+export const goalReveiwDetailsDownloadReport = (data) => {
+	return () => {
+		return goalReveiwDetailsDownloadReportAPI(data);
+	};
+};
+
+export const downloadSelfAssessmentCycleData = (data) => {
+	return () => {
+		return downloadSelfAssessmentCycleDataAPI(data);
 	};
 };
 
@@ -794,6 +820,10 @@ export const setPerfomanceGoalAttachmentCount = (payload) => ({
 	payload,
 });
 
+export const setPerfomanceGoalReviewAttachmentCount = (payload) => ({
+	type: SET_PERFORMANCE_GOAL_REVIEW_ATTACHMENT_COUNT,
+	payload,
+});
 export const validateBulkUploadGoalForm = (data) => {
 	return () => {
 		return validateBulkUploadGoalFormApi(data);

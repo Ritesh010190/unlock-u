@@ -84,6 +84,10 @@ import {
 	SAVE_REVIEW_WORKFLOW_REVERSAL,
 	SAVE_REVIEW_WORKFLOW_CURRENT_STAGE,
 	GOAL_REVIEW_CYCLE_DOWNLOAD,
+	GOAL_REVIEW_WORKFLOW_REVERSAL_DOWNLOAD,
+	GOAL_REVIEW_STATUS_REPORT,
+	GOAL_REVIEW_DETAILS_REPORT,
+	DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -194,3 +198,11 @@ export const saveReviewWorkflowReversalAPI = (data) => putRequest(`${SAVE_REVIEW
 export const saveReviewWorkflowCurrentStageAPI = (data) =>
 	getRequest(`${SAVE_REVIEW_WORKFLOW_CURRENT_STAGE}?${data}`, data);
 export const exportGoalReviewCycleAPI = (data) => downloadXLSFile(`${GOAL_REVIEW_CYCLE_DOWNLOAD}${data}`, data);
+export const exportReviewWorkflowReversalAPI = (data) =>
+	downloadXLSFile(`${GOAL_REVIEW_WORKFLOW_REVERSAL_DOWNLOAD}${data}`, data);
+export const goalReveiwStatusDownloadReportAPI = (data) =>
+	downloadXLSFile(`${GOAL_REVIEW_STATUS_REPORT}?${data}`, data);
+export const goalReveiwDetailsDownloadReportAPI = (data) =>
+	downloadXLSFile(`${GOAL_REVIEW_DETAILS_REPORT}?${data}`, data);
+export const downloadSelfAssessmentCycleDataAPI = (data) =>
+	downloadXLSFile(`${DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA}?${data}`, data);

@@ -989,6 +989,17 @@
 			}
 		}
 	}
+	.information-message {
+		svg {
+			width: 14px;
+			height: 14px;
+			min-width: 14px;
+			margin-right: 5px;
+			path {
+				fill: $color-text-info;
+			}
+		}
+	}
 }
 
 /**header tooltip css start here**/
