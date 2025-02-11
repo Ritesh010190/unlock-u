@@ -97,6 +97,7 @@ import {
 	exportReviewWorkflowReversalAPI,
 	goalReveiwStatusDownloadReportAPI,
 	goalReveiwDetailsDownloadReportAPI,
+	downloadSelfAssessmentCycleDataAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -123,6 +124,7 @@ import {
 	GET_PERFORMANCE_GOAL_CYCLE_FAILED,
 	GET_PERFORMANCE_GOAL_CYCLE_DATA,
 	SET_PERFORMANCE_GOAL_ATTACHMENT_COUNT,
+	SET_PERFORMANCE_GOAL_REVIEW_ATTACHMENT_COUNT,
 	GOAL_CONVERSATION_ALERT_SUCCESS,
 	GOAL_CONVERSATION_ALERT_FAILED,
 	REFRESH_GOAL_REVIEW_LIST,
@@ -757,6 +759,12 @@ export const goalReveiwDetailsDownloadReport = (data) => {
 	};
 };
 
+export const downloadSelfAssessmentCycleData = (data) => {
+	return () => {
+		return downloadSelfAssessmentCycleDataAPI(data);
+	};
+};
+
 export const setHighlightGoalFormId = (payload) => ({
 	type: HIGHLIGHT_GOAL_FORM_ID,
 	payload,
@@ -812,6 +820,10 @@ export const setPerfomanceGoalAttachmentCount = (payload) => ({
 	payload,
 });
 
+export const setPerfomanceGoalReviewAttachmentCount = (payload) => ({
+	type: SET_PERFORMANCE_GOAL_REVIEW_ATTACHMENT_COUNT,
+	payload,
+});
 export const validateBulkUploadGoalForm = (data) => {
 	return () => {
 		return validateBulkUploadGoalFormApi(data);

@@ -6,7 +6,7 @@ import { DeleteIcon, DownloadIcon } from '../../../config/svg/CommonSvgIcon';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { UploadDocuments } from '../../PerformanceDevelopment/Common/UploadDocuments';
-import { getPerformanceGoalDocument, setPerfomanceGoalAttachmentCount } from '../../../action/adminSettings';
+import { getPerformanceGoalDocument, setPerfomanceGoalReviewAttachmentCount } from '../../../action/adminSettings';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../config/enums';
 
@@ -51,10 +51,10 @@ export const CategoryAttachments: React.FC<any> = (props) => {
 				});
 				setPerformanceGoalsDocument(docList);
 				setPerformanceGoalsDeletedDocument(deletedDocList);
-				dispatch(setPerfomanceGoalAttachmentCount(response?.data.entityList.length));
+				dispatch(setPerfomanceGoalReviewAttachmentCount(response?.data.entityList.length));
 				setLoader(false);
 			} else {
-				dispatch(setPerfomanceGoalAttachmentCount(0));
+				dispatch(setPerfomanceGoalReviewAttachmentCount(0));
 				setLoader(false);
 			}
 		} catch (error) {}

@@ -87,6 +87,7 @@ import {
 	GOAL_REVIEW_WORKFLOW_REVERSAL_DOWNLOAD,
 	GOAL_REVIEW_STATUS_REPORT,
 	GOAL_REVIEW_DETAILS_REPORT,
+	DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -203,3 +204,5 @@ export const goalReveiwStatusDownloadReportAPI = (data) =>
 	downloadXLSFile(`${GOAL_REVIEW_STATUS_REPORT}?${data}`, data);
 export const goalReveiwDetailsDownloadReportAPI = (data) =>
 	downloadXLSFile(`${GOAL_REVIEW_DETAILS_REPORT}?${data}`, data);
+export const downloadSelfAssessmentCycleDataAPI = (data) =>
+	downloadXLSFile(`${DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA}?${data}`, data);

@@ -49,6 +49,7 @@ export const GoalAttachments: React.FC<any> = (props) => {
 		e.preventDefault();
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
+
 	return (
 		<Box className='bulk-user-content category-attachment'>
 			<Box className='drawer-input-field'>

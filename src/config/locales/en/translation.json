@@ -2377,5 +2377,10 @@
 	"orgnizationKpis":"Organization KPIs",
 	"okrSettings":"OKR Settings",
 	"kpiSettings":"KPI Settings",
-	"enableFeatures":"Enable Features"
+	"enableFeatures":"Enable Features",
+	"letterType": "Letter Type",
+	"createdOnLabel": "Created On",
+	"LgEffectiveDateRangeText": "Select date range for the effective period. Ensure they match the employee's contract or planned changes.",
+	"LgCreatedOnDateRangeText": "Select the date when this record was created."
+
 }

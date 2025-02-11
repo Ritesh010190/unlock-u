@@ -37,9 +37,9 @@ function a11yProps(index: number) {
 }
 
 export const CategorySettingsDrawer: React.FC<any> = (props) => {
-	const { t, handleTabChange = {}, tabSelected = 0, loader, setLoader } = props;
+	const { t, handleTabChange = {}, tabSelected = 0, loader, setLoader, isTaskEdited, setIsTaskEdited } = props;
 	const [goalDocumentCount, setGoalDocumentCount] = useState<number>(0);
-	const { goalAttachmentCont } = useSelector((state: any) => state?.adminSettingReducer);
+	const { goalReviewAttachmentCont } = useSelector((state: any) => state?.adminSettingReducer);
 	useEffect(() => {
 		//setGoalDocumentCount(props.kr.documentCount);
 	}, []);
@@ -54,7 +54,7 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 			<Tabs className='okr-tabs drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
 				<Tab
 					className='arrow-tab'
-					label={`${t('attachmentsLabel')} ${goalAttachmentCont ? '(' + goalAttachmentCont + ')' : ''}`}
+					label={`${t('attachmentsLabel')} ${goalReviewAttachmentCont ? '(' + goalReviewAttachmentCont + ')' : ''}`}
 					value={0}
 					{...a11yProps(0)}
 				/>
@@ -72,7 +72,12 @@ export const CategorySettingsDrawer: React.FC<any> = (props) => {
 					/>
 				</CategorySettingsTabPanel>
 				<CategorySettingsTabPanel value={tabSelected} index={1}>
-					<CategoryConversations {...props} tabSelected={tabSelected} />
+					<CategoryConversations
+						{...props}
+						tabSelected={tabSelected}
+						isTaskEdited={isTaskEdited}
+						setIsTaskEdited={setIsTaskEdited}
+					/>
 				</CategorySettingsTabPanel>
 			</Box>
 		</>
