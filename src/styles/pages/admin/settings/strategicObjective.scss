@@ -406,18 +406,41 @@
 		}
 	}
 }
-.align-setting-card,
 .engage-setting-card {
 	.so-setting-card-row {
 		.so-setting-card-col {
 			width: 60%;
 			.settings-fields {
+				.settings-fields-col {
+					width: calc(50% - 10px);
+					max-width: calc(50% - 10px);
+				}
+			}
+		}
+	}
+}
+.align-setting-card {
+	.so-setting-card-row {
+		.so-setting-card-col {
+			width: 100%;
+			.settings-fields {
+				.settings-fields-col {
+					width: calc(33.333% - 10px);
+					max-width: calc(33.333% - 10px);
+				}
+			}
+		}
+	}
+}
+.align-setting-card,
+.engage-setting-card {
+	.so-setting-card-row {
+		.so-setting-card-col {
+			.settings-fields {
 				@include flex;
 				@include justify-content(space-between);
 				margin-bottom: 20px;
 				.settings-fields-col {
-					width: calc(50% - 10px);
-					max-width: calc(50% - 10px);
 					.MuiFormLabel-root {
 						svg {
 							width: 14px;

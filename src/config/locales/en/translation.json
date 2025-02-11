@@ -2373,6 +2373,9 @@
 	"downloadReveiwWorkflowReversalDetails": "Download goal review workflow reversal report",
 	"approveLabelandPublishLabel": "Approve/Publish",
 	"goalReviewStatusReportTitle": "Goal Review Status Report",
-	"goalReviewDetailReportTitle": "Goal Review Details Report"
-
+	"goalReviewDetailReportTitle": "Goal Review Details Report",
+	"orgnizationKpis":"Organization KPIs",
+	"okrSettings":"OKR Settings",
+	"kpiSettings":"KPI Settings",
+	"enableFeatures":"Enable Features"
 }

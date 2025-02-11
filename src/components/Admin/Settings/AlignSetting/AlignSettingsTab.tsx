@@ -96,7 +96,14 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 					value={0}
 					{...a11yProps(0)}
 				/>
-				{parentOrganisation?.defaultOkrTagName && (
+				<Tab
+					icon={<CreateOKRIcon />}
+					label={`${t('orgnizationKpis')}`}
+					onClick={(e) => handleTabClick(e, 1)}
+					value={1}
+					{...a11yProps(1)}
+				/>
+				{/* {parentOrganisation?.defaultOkrTagName && (
 					<Tab
 						className='arrow-tab'
 						icon={<CreateOKRIcon />}
@@ -117,22 +124,8 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 						value={1}
 						{...a11yProps(1)}
 					/>
-				)}
+				)} */}
 			</Tabs>
-			{/* <CycleDropdown
-				allCycleDetails={cycleDetailsForDefaultOkr}
-				currentCycleId={currentCycleId}
-				currentSelectedCycleYear={currentSelectedCycleYear}
-				cycleDuration={cycleDuration}
-				handleCycleChange={handleCycleChange}
-				selectedCycleDetails={selectedCycleDetails}
-				currentCycleYear={currentCycleYear}
-				isCurrentCycle={isCurrentCycle}
-				isCycleDisable={false}
-				editModee={false}
-				setEditModee={() => {}}
-				resToUseInCalendar={() => {}}
-			/> */}
 			{open.show && open.type === 1 ? (
 				<Popper
 					className={'popper-menu tabs-dropdown-menu default-okr-tabs-dropdown'}
