@@ -44,6 +44,8 @@ export const Align: React.FC<any> = (props: any) => {
 		cycleList,
 		setCycleList,
 		selectedDate,
+		selectedKpiDate,
+		setSelectedKpiDate,
 		setDate,
 		handleOrganisationIndustryChange,
 		handleOrganisationFieldsChange,
@@ -317,7 +319,7 @@ export const Align: React.FC<any> = (props: any) => {
 											{t('okrStartFrom')}
 										</FormLabel>
 										<TextField /> */}
-								<DatePickerField {...props} selectedDate={selectedDate} label={t('okrStartFrom')} disabled={true} />
+								<DatePickerField {...props} selectedDate={selectedKpiDate} label={t('okrStartFrom')} disabled={true} />
 							</Box>
 							<Box className='settings-fields-col'>
 								<TextField
@@ -346,7 +348,7 @@ export const Align: React.FC<any> = (props: any) => {
 						<Box className='settings-fields'>
 							<Box className='settings-fields-col'>
 								<TextField
-									id='planningPeriod'
+									id='kpiPlanningPeriod'
 									className=''
 									fullWidth
 									label={
@@ -356,8 +358,8 @@ export const Align: React.FC<any> = (props: any) => {
 										</Fragment>
 									}
 									placeholder={t('planningPeriodPlaceholdar')}
-									value={organisationDetails.planningPeriod}
-									name='planningPeriod'
+									value={organisationDetails.kpiPlanningPeriod}
+									name='kpiPlanningPeriod'
 									InputLabelProps={{
 										shrink: true,
 									}}
@@ -433,6 +435,64 @@ export const Align: React.FC<any> = (props: any) => {
 									<DummyIcon />
 									{t('enableFeatures')}
 								</FormLabel>
+								<FormControlLabel
+									control={
+										<Checkbox
+											id='isWeightageAvailable'
+											name='isWeightageAvailable'
+											checked={Boolean(organisationDetails?.isWeightageAvailable)}
+											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('Weightage')}
+								/>
+								<FormControlLabel
+									control={
+										<Checkbox
+											id='isConfidenceAvailable'
+											name='isConfidenceAvailable'
+											checked={Boolean(organisationDetails?.isConfidenceAvailable)}
+											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('Confidence')}
+								/>
+
+								<FormControlLabel
+									control={
+										<Checkbox
+											id='isTaskAvailable'
+											name='isTaskAvailable'
+											checked={Boolean(organisationDetails?.isTaskAvailable)}
+											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('Tasks')}
+								/>
+
+								<FormControlLabel
+									control={
+										<Checkbox
+											id='isNotesAvailable'
+											name='isNotesAvailable'
+											checked={Boolean(organisationDetails?.isNotesAvailable)}
+											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('Notes')}
+								/>
 							</Box>
 						</Box>
 					</Box>

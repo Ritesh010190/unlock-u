@@ -455,7 +455,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			});
 		});
 		setPerformanceGoalsList(goalCopy);
-		console.log('gola 333333');
 		setIsDataChanged(false);
 	};
 	return (
