@@ -160,6 +160,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 	const handleSettingsDrawerOpen = (event: any, performanceGoalSetListingFormDetails: any, tabToOpen?: string) => {
 		setCategorySettingsOpen({ open: true, data: performanceGoalSetListingFormDetails });
 		dispatch(setPerfomanceGoalAttachmentCount(0));
+
 		if (tabToOpen) {
 			setCurrentTab(tabToOpen);
 		}
@@ -455,7 +456,6 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			});
 		});
 		setPerformanceGoalsList(goalCopy);
-		console.log('gola 333333');
 		setIsDataChanged(false);
 	};
 	return (
