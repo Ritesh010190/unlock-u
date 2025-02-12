@@ -290,7 +290,7 @@ $color_1: #416390;
 	.range-selector-calender {
 		display: inline-flex;
 		.form-control {
-			width: 240px;
+			width: 222px;
 			cursor: pointer;
 			height: 32px;
 			padding: 0 7px 0 30px;
@@ -306,6 +306,18 @@ $color_1: #416390;
 			background-repeat: no-repeat;
 			background-position: 10px center;
 			background-size: 13px;
+		}
+
+		.reset-btn:hover {
+			background: transparent;
+		}
+	}
+}
+
+.createdon-cal {
+	.range-selector-calender {
+		.form-control {
+			width: 200px;
 		}
 	}
 }
@@ -354,8 +366,8 @@ $color_1: #416390;
 				}
 
 				&:nth-child(2) {
-					width: 12%;
-					min-width: 12%;
+					width: 10%;
+					min-width: 10%;
 				}
 
 				&:nth-child(3) {
@@ -374,8 +386,8 @@ $color_1: #416390;
 				}
 
 				&:nth-child(6) {
-					width: 10%;
-					min-width: 10%;
+					width: 12%;
+					min-width: 12%;
 				}
 			}
 

@@ -262,12 +262,12 @@ const LetterGen: React.FC = (props: any) => {
 									// placeholderText={t('dateRangeText')}
 									placeholderText='Date range for effective from'
 								/>
-								{selectedFilterDateRange ? (
+								{isDateRangeChanged  ? (
 									<OKRButton
 										className='btn-circle-blue reset-btn'
 										icon={<ResetIcon />}
 										title={t('resetDates')}
-										handleClick={(e: any) => resetCalendarDate()}
+										handleClick={resetCalendarDate}
 									/>
 								) : (
 									<></>
@@ -275,7 +275,7 @@ const LetterGen: React.FC = (props: any) => {
 							</Box>
 						</Box>
 
-						<Box className='lg-area-cal'>
+						<Box className='lg-area-cal createdon-cal'>
 							<Box className='range-selector-calender'>
 								<ReactDateRangePicker
 									type={'PipDateRange'}
