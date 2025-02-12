@@ -88,6 +88,8 @@ const LetterTable = (props: any) => {
 	const [selectedLetter, setSelectedLetter] = useState<any>({});
 	const [openModal, setOpenModal] = useState<boolean>(false);
 
+  const [checkedCount, setCheckedCount] = useState(0);
+
 	const handleOpenModal = (filePath: any, templateName: any) => {
 		setSelectedLetter({ filePath, templateName });
 		setOpenModal(true);
@@ -253,6 +255,7 @@ const LetterTable = (props: any) => {
 			response = await dispatch(deleteLetterInformation(data));
 			if (response.status === Enums.STATUS_SUCCESS) {
 				toggleListData();
+
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
@@ -260,6 +263,17 @@ const LetterTable = (props: any) => {
 					variant: 'success',
 					autoHideDuration: 3000,
 				});
+
+        // Reset selection after deletion
+        setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+        setSelectedLetter([]);
+
+        setTimeout(() => {
+          setCheckedCount(0);
+        }, 0);
+        
+        // Close the delete modal
+        setOpenDeleteDialog(false);
 			}
 		} catch (error) {
 			console.error('Error delete :', error);
@@ -374,14 +388,31 @@ const LetterTable = (props: any) => {
 
 	const handleBulkDelete = async () => {
 		setLoader(true);
-		const data = processBulkAction().map((item) => item.columnDataMappingId);
-		handleDeleteLetterInformation(data);
+
+    setOpenDeleteDialog(true); // Show the confirmation modal
+
+    const data = processBulkAction().map((item) => item.columnDataMappingId);
+		//handleDeleteLetterInformation(data);
+    setSelectedLetter(data);
 
     // Reset the checked count
-    setCheckedCount(0);
-    setEmployees((prev) => prev.map((emp) => ({...emp, isChecked: false})));
+
+   setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+    // setTimeout(() => {
+    //   setCheckedCount(0);
+    // }, 3000);
+    if(checkedCount === 0) {
+      setCheckedCount(0);
+    }
+
     setLoader(false);
 	};
+
+  const handleBulkDeleteConfirmation = () => {
+    // Proceed with bulk deletion
+    handleDeleteLetterInformation(selectedLetter);
+    setOpenDeleteDialog(false);
+  };
 
 	const handleUserData = async (templateId: number, year: number) => {
 		try {
@@ -474,7 +505,7 @@ const LetterTable = (props: any) => {
 											emp.employeeId
 										)
 									}
-								/>
+								/>  
 								<OKRButton
 									className='icon-btn'
 									icon={<DeleteIcon />}
@@ -506,8 +537,6 @@ const LetterTable = (props: any) => {
 		handleUserData(2, 2024);
 	}, [listUpdated]);
 
-	const [checkedCount, setCheckedCount] = useState(0);
-
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>, checkedEmployee: any) => {
 		const { id, name, checked } = e.target;
 		if (name === 'allSelect') {
@@ -529,6 +558,9 @@ const LetterTable = (props: any) => {
 
 	const handleDialogCancelClick = () => {
 		setOpenDeleteDialog(false);
+    // Reset the checked count
+    setCheckedCount(0);
+    setEmployees((prev) => prev.map((emp) => ({...emp, isChecked: false})));
 	};
 
 	return (
@@ -683,7 +715,14 @@ const LetterTable = (props: any) => {
                               <Typography variant='subtitle2'>[{employee.empId}]</Typography>
                             )}
                             </Typography>
-                            <Typography variant='subtitle2'>{employee.emailId}</Typography>
+                              {employee.emailId.length > 30 ? (
+                                <Tooltip title={employee.emailId} arrow>
+                                <Typography variant='subtitle2'>{employee.emailId}</Typography>
+                                </Tooltip>
+                              ):
+                              (
+                                <Typography variant="subtitle2">{employee.emailId}</Typography>
+                              )}
 													</Box>
 												</Box>
 												<Box className='letter-action'>{employee.action}</Box>
@@ -790,6 +829,7 @@ const LetterTable = (props: any) => {
 				}}
 				headingText={t('deleteLetter')}
 				subHeading={t('deleteLetterSubHead')}
+        message={t('areYouSureBulkDelete')}  // Add a custom message for bulk delete
 			/>
 
 			<Modal
