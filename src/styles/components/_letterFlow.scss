@@ -1,6 +1,5 @@
 $color_1: #416390;
 
-
 .letter-listing-content {
 	min-height: 92px;
 	position: relative;
@@ -31,7 +30,6 @@ $color_1: #416390;
 		}
 	}
 
-
 	.MuiChip-sizeSmall {
 		background: rgba($color-secondary2, 0.7);
 		margin-right: 5px;
@@ -47,7 +45,6 @@ $color_1: #416390;
 			letter-spacing: 0.00714em;
 		}
 	}
-
 }
 
 .column-listing-content {
@@ -170,7 +167,6 @@ $color_1: #416390;
 		.user-search .MuiInputBase-root {
 			max-width: 255px;
 		}
-
 	}
 
 	.btn-circle-white {
@@ -193,23 +189,21 @@ $color_1: #416390;
 
 	.select-template-field,
 	.new-template-field {
-		width: 90%
+		width: 90%;
 	}
 
 	.add-btn2 {
-		margin-bottom: 5px
+		margin-bottom: 5px;
 	}
 }
 
 .letter-filter {
-
 	.action-btn {
 		@include flex;
 		@include justify-content(flex-end);
 		padding: 1em;
 	}
 }
-
 
 .letter-drawer.main-drawer-panel {
 	.drawer-area {
@@ -218,7 +212,6 @@ $color_1: #416390;
 		}
 	}
 }
-
 
 .letter-column-content {
 	.drawer-blue-bg-full {
@@ -230,7 +223,6 @@ $color_1: #416390;
 			.MuiTableCell-root.MuiTableCell-head {
 				background: #f4f8ff;
 			}
-
 		}
 	}
 }
@@ -278,7 +270,6 @@ $color_1: #416390;
 	pointer-events: none;
 }
 
-
 .lg-okr-filter {
 	margin-right: 10px;
 }
@@ -290,7 +281,7 @@ $color_1: #416390;
 	.range-selector-calender {
 		display: inline-flex;
 		.form-control {
-			width: 240px;
+			width: 222px;
 			cursor: pointer;
 			height: 32px;
 			padding: 0 7px 0 30px;
@@ -306,6 +297,18 @@ $color_1: #416390;
 			background-repeat: no-repeat;
 			background-position: 10px center;
 			background-size: 13px;
+		}
+
+		.reset-btn:hover {
+			background: transparent;
+		}
+	}
+}
+
+.createdon-cal {
+	.range-selector-calender {
+		.form-control {
+			width: 200px;
 		}
 	}
 }
@@ -339,7 +342,6 @@ $color_1: #416390;
 	}
 }
 
-
 .team-assessment-listing {
 	&.lg-listing {
 		table {
@@ -354,8 +356,8 @@ $color_1: #416390;
 				}
 
 				&:nth-child(2) {
-					width: 12%;
-					min-width: 12%;
+					width: 10%;
+					min-width: 10%;
 				}
 
 				&:nth-child(3) {
@@ -374,8 +376,8 @@ $color_1: #416390;
 				}
 
 				&:nth-child(6) {
-					width: 10%;
-					min-width: 10%;
+					width: 12%;
+					min-width: 12%;
 				}
 			}
 
@@ -383,7 +385,7 @@ $color_1: #416390;
 				.letter-tag {
 					font-size: 10px !important;
 					text-transform: uppercase;
-					background: #E5F0FF;
+					background: #e5f0ff;
 					border-radius: 30px;
 					height: 16px;
 					line-height: 14px !important;
@@ -416,7 +418,6 @@ $color_1: #416390;
 				&:last-child {
 					border-right: 0px none !important;
 				}
-
 			}
 		}
 	}
@@ -431,7 +432,7 @@ $color_1: #416390;
 	max-width: 800px;
 	height: 90%;
 	background-color: white;
-	border: 1.4px solid #CEE3FF;
+	border: 1.4px solid #cee3ff;
 	box-shadow: 24px;
 	display: flex;
 	flex-direction: column;
@@ -501,7 +502,6 @@ $color_1: #416390;
 
 body {
 	.lg-listing {
-
 		.MuiTypography-subtitle2,
 		.MuiTypography-root.subtitle3 {
 			font-size: 10px;
@@ -518,7 +518,7 @@ body {
 .salary-info-detail {
 	display: block;
 }
-.width-detail{
+.width-detail {
 	width: 250px;
 }
 
@@ -535,7 +535,6 @@ body {
 		display: block;
 	}
 }
-
 
 .email-cell {
 	text-overflow: ellipsis;

@@ -55,7 +55,7 @@ const LetterTable = (props: any) => {
 		onUpdated,
 		filterTrigger,
 		selectedDateRange,
-    createdOnFilter
+		createdOnFilter,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -76,8 +76,8 @@ const LetterTable = (props: any) => {
 		revisedCTC: String;
 		effectiveFrom: String;
 		letterInformationId: any;
-    createdOnFilter: any;
-    createdBy: string;
+		createdOnFilter: any;
+		createdBy: string;
 	}
 	const [employeesBaseData, setEmployeesBaseData] = useState<employee[]>([]);
 	const [employees, setEmployees] = useState<employee[]>([]);
@@ -87,6 +87,8 @@ const LetterTable = (props: any) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedLetter, setSelectedLetter] = useState<any>({});
 	const [openModal, setOpenModal] = useState<boolean>(false);
+
+	const [checkedCount, setCheckedCount] = useState(0);
 
 	const handleOpenModal = (filePath: any, templateName: any) => {
 		setSelectedLetter({ filePath, templateName });
@@ -122,14 +124,14 @@ const LetterTable = (props: any) => {
 			filteredData = filteredData.filter((employee) => filterType.includes(employee.typeOfLetter));
 		}
 
-    // Filter by Search Text
+		// Filter by Search Text
 		if (searchTerm) {
 			filteredData = filteredData.filter((employee2) =>
 				employee2.name.toLowerCase().includes(searchTerm.toLowerCase())
 			);
 		}
 
-    // Filter by Effective From date range
+		// Filter by Effective From date range
 		if (selectedDateRange && selectedDateRange.start && selectedDateRange.end) {
 			const { start: startDate, end: endDate } = selectedDateRange;
 			filteredData = filteredData.filter((employee) => {
@@ -138,14 +140,14 @@ const LetterTable = (props: any) => {
 			});
 		}
 
-    // Filter by CreatedOn date range
-    if (createdOnFilter  && createdOnFilter.start && createdOnFilter.end) {
-      const { start: startDate, end: endDate } = createdOnFilter;
-      filteredData = filteredData.filter((employee) => {
-        const createdOnDate = moment(String(employee.UpdatedDate), 'DD-MMM-YYYY');  
-        return createdOnDate.isBetween(startDate, endDate, 'day', '[]');
-      });
-    }
+		// Filter by CreatedOn date range
+		if (createdOnFilter && createdOnFilter.start && createdOnFilter.end) {
+			const { start: startDate, end: endDate } = createdOnFilter;
+			filteredData = filteredData.filter((employee) => {
+				const createdOnDate = moment(String(employee.UpdatedDate), 'DD-MMM-YYYY');
+				return createdOnDate.isBetween(startDate, endDate, 'day', '[]');
+			});
+		}
 
 		filteredData.sort((a: any, b: any) => {
 			let valA = a[sortKey];
@@ -253,6 +255,7 @@ const LetterTable = (props: any) => {
 			response = await dispatch(deleteLetterInformation(data));
 			if (response.status === Enums.STATUS_SUCCESS) {
 				toggleListData();
+
 				const { messageList } = response?.data || {};
 				const keys = messageList ? Object.keys(messageList) : [];
 				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
@@ -260,6 +263,17 @@ const LetterTable = (props: any) => {
 					variant: 'success',
 					autoHideDuration: 3000,
 				});
+
+				// Reset selection after deletion
+				setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+				setSelectedLetter([]);
+
+				setTimeout(() => {
+					setCheckedCount(0);
+				}, 0);
+
+				// Close the delete modal
+				setOpenDeleteDialog(false);
 			}
 		} catch (error) {
 			console.error('Error delete :', error);
@@ -314,10 +328,10 @@ const LetterTable = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-        // Reset the checked count
-        setCheckedCount(0);
-        setEmployees((prev) => prev.map((emp) => ({...emp, isChecked: false})));
-        setLoader(false);
+				// Reset the checked count
+				setCheckedCount(0);
+				setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+				setLoader(false);
 			} else {
 				setLoader(false);
 				console.error('Error in Scheduling letter email.');
@@ -357,11 +371,10 @@ const LetterTable = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-        // Reset the checked count
-        setCheckedCount(0);
-        setEmployees((prev) => prev.map((emp) => ({...emp, isChecked: false})));
-        setLoader(false);
-
+				// Reset the checked count
+				setCheckedCount(0);
+				setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+				setLoader(false);
 			} else {
 				setLoader(false);
 				console.error('Error in downloading letter.');
@@ -374,13 +387,30 @@ const LetterTable = (props: any) => {
 
 	const handleBulkDelete = async () => {
 		setLoader(true);
-		const data = processBulkAction().map((item) => item.columnDataMappingId);
-		handleDeleteLetterInformation(data);
 
-    // Reset the checked count
-    setCheckedCount(0);
-    setEmployees((prev) => prev.map((emp) => ({...emp, isChecked: false})));
-    setLoader(false);
+		setOpenDeleteDialog(true); // Show the confirmation modal
+
+		const data = processBulkAction().map((item) => item.columnDataMappingId);
+		//handleDeleteLetterInformation(data);
+		setSelectedLetter(data);
+
+		// Reset the checked count
+
+		setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+		// setTimeout(() => {
+		//   setCheckedCount(0);
+		// }, 3000);
+		if (checkedCount === 0) {
+			setCheckedCount(0);
+		}
+
+		setLoader(false);
+	};
+
+	const handleBulkDeleteConfirmation = () => {
+		// Proceed with bulk deletion
+		handleDeleteLetterInformation(selectedLetter);
+		setOpenDeleteDialog(false);
 	};
 
 	const handleUserData = async (templateId: number, year: number) => {
@@ -412,22 +442,23 @@ const LetterTable = (props: any) => {
 						(response: any) => response.columnPlaceHolder === 'Effective From'
 					)?.columnValue;
 
-          // Format the amounts 
-          if(additionalInfo['annualBasicSalary']) {
-            additionalInfo['annualBasicSalary'] = parseFloat(additionalInfo['annualBasicSalary'])
-            .toLocaleString('en-US', {
-              style: 'currency',
-              currency: "Inr"
-            });
-          }
+					// Format the amounts
+					if (additionalInfo['annualBasicSalary']) {
+						additionalInfo['annualBasicSalary'] = parseFloat(additionalInfo['annualBasicSalary']).toLocaleString(
+							'en-US',
+							{
+								style: 'currency',
+								currency: 'Inr',
+							}
+						);
+					}
 
-          if(additionalInfo['revisedCTC']) {
-            additionalInfo['revisedCTC'] = parseFloat(additionalInfo['revisedCTC'])
-            .toLocaleString('en-US', {
-              style: 'currency',
-              currency: "Inr"
-            });
-          }
+					if (additionalInfo['revisedCTC']) {
+						additionalInfo['revisedCTC'] = parseFloat(additionalInfo['revisedCTC']).toLocaleString('en-US', {
+							style: 'currency',
+							currency: 'Inr',
+						});
+					}
 
 					const parsedDate = moment(
 						effectiveFromStr,
@@ -450,7 +481,7 @@ const LetterTable = (props: any) => {
 						refId: emp.referenceNumber,
 						letterInformationId: emp.letterInformationId,
 						emailId: emp.emailId,
-            createdBy: emp.createdBy,
+						createdBy: emp.createdBy,
 						...additionalInfo,
 						action: (
 							<Box className='cell-wrap'>
@@ -506,8 +537,6 @@ const LetterTable = (props: any) => {
 		handleUserData(2, 2024);
 	}, [listUpdated]);
 
-	const [checkedCount, setCheckedCount] = useState(0);
-
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>, checkedEmployee: any) => {
 		const { id, name, checked } = e.target;
 		if (name === 'allSelect') {
@@ -529,6 +558,9 @@ const LetterTable = (props: any) => {
 
 	const handleDialogCancelClick = () => {
 		setOpenDeleteDialog(false);
+		// Reset the checked count
+		setCheckedCount(0);
+		setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
 	};
 
 	return (
@@ -560,11 +592,13 @@ const LetterTable = (props: any) => {
 											label=''
 											labelPlacement='end'
 										/>
-										<Typography 
-                    variant='body2' 
-                    id={'sort-name'} 
-                    className={`sort-title asc ${sortKey === 'name' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
-                    >
+										<Typography
+											variant='body2'
+											id={'sort-name'}
+											className={`sort-title asc ${
+												sortKey === 'name' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''
+											}`}
+										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>{t('nameLabelLG')}</span> <SortingIcon />
 											</span>
@@ -583,26 +617,31 @@ const LetterTable = (props: any) => {
 										</Typography>
 									</Box>
 								</TableCell> */}
-                
+
 								<TableCell onClick={() => sortChange('refId')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} 
-                    className={`sort-title asc ${sortKey === 'refId' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
-                    >
+										<Typography
+											variant='body2'
+											id={'sort-name'}
+											className={`sort-title asc ${
+												sortKey === 'refId' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''
+											}`}
+										>
 											<span className='sortable-label'>
-												<span className='txt-wrap'>
-													{t('refId')}
-												</span>{' '}
-												<SortingIcon />
+												<span className='txt-wrap'>{t('refId')}</span> <SortingIcon />
 											</span>
 										</Typography>
 									</Box>
 								</TableCell>
 								<TableCell onClick={() => sortChange('typeOfLetter')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} 
-                    className={`sort-title asc ${sortKey === 'typeOfLetter' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
-                    >
+										<Typography
+											variant='body2'
+											id={'sort-name'}
+											className={`sort-title asc ${
+												sortKey === 'typeOfLetter' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''
+											}`}
+										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>{t('letterType')}</span> <SortingIcon />
 											</span>
@@ -611,24 +650,30 @@ const LetterTable = (props: any) => {
 								</TableCell>
 								<TableCell onClick={() => sortChange('detailLabel')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} 
-                    className={`sort-title asc ${sortKey === 'detailLabel' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
-                    >
+										<Typography
+											variant='body2'
+											id={'sort-name'}
+											className={`sort-title asc ${
+												sortKey === 'detailLabel' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''
+											}`}
+										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>{t('detailLabel')}</span> <SortingIcon />
 											</span>
 										</Typography>
 									</Box>
 								</TableCell>
-                <TableCell onClick={() => sortChange('UpdatedDate')}>
+								<TableCell onClick={() => sortChange('UpdatedDate')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} 
-                    className={`sort-title asc ${sortKey === 'UpdatedDate' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
-                    >
+										<Typography
+											variant='body2'
+											id={'sort-name'}
+											className={`sort-title asc ${
+												sortKey === 'UpdatedDate' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''
+											}`}
+										>
 											<span className='sortable-label'>
-												<span className='txt-wrap'>
-													{t('createdOnLabel')}
-												</span>
+												<span className='txt-wrap'>{t('createdOnLabel')}</span>
 												<SortingIcon />
 											</span>
 										</Typography>
@@ -636,9 +681,13 @@ const LetterTable = (props: any) => {
 								</TableCell>
 								<TableCell onClick={() => sortChange('effectiveFrom')}>
 									<Box className='cell-wrap'>
-										<Typography variant='body2' id={'sort-name'} 
-                    className={`sort-title asc ${sortKey === 'effectiveFrom' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''}`}
-                    >
+										<Typography
+											variant='body2'
+											id={'sort-name'}
+											className={`sort-title asc ${
+												sortKey === 'effectiveFrom' ? (sortDirection === 'asc' ? 'asc' : 'desc') : ''
+											}`}
+										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>{t('effectiveFrom')}</span> <SortingIcon />
 											</span>
@@ -678,19 +727,24 @@ const LetterTable = (props: any) => {
 													</Box>
 
 													<Box className='user-info-details'>
-														<Typography className='font-weight-normal nameId'>{employee.name} 
-                            {employee.empId && (
-                              <Typography variant='subtitle2'>[{employee.empId}]</Typography>
-                            )}
-                            </Typography>
-                            <Typography variant='subtitle2'>{employee.emailId}</Typography>
+														<Typography className='font-weight-normal nameId'>
+															{employee.name}
+															{employee.empId && <Typography variant='subtitle2'>[{employee.empId}]</Typography>}
+														</Typography>
+														{employee.emailId.length > 30 ? (
+															<Tooltip title={employee.emailId} arrow>
+																<Typography variant='subtitle2'>{employee.emailId}</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='subtitle2'>{employee.emailId}</Typography>
+														)}
 													</Box>
 												</Box>
 												<Box className='letter-action'>{employee.action}</Box>
 											</Box>
 										</Box>
 									</TableCell>
-                  <TableCell>
+									<TableCell>
 										<Box className='cell-wrap letter-cell'>
 											<Typography>{employee.refId}</Typography>
 										</Box>
@@ -709,10 +763,10 @@ const LetterTable = (props: any) => {
 											</Box>
 										</Box>
 									</TableCell>
-                  <TableCell>
+									<TableCell>
 										<Box className='cell-wrap letter-cell'>
 											<Typography>{employee.UpdatedDate}</Typography>
-                      <Typography variant='subtitle2'>{employee.createdBy}</Typography>
+											<Typography variant='subtitle2'>{employee.createdBy}</Typography>
 										</Box>
 									</TableCell>
 									<TableCell>
@@ -790,6 +844,7 @@ const LetterTable = (props: any) => {
 				}}
 				headingText={t('deleteLetter')}
 				subHeading={t('deleteLetterSubHead')}
+				message={t('areYouSureBulkDelete')} // Add a custom message for bulk delete
 			/>
 
 			<Modal

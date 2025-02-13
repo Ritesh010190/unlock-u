@@ -262,12 +262,51 @@ const LetterGen: React.FC = (props: any) => {
 									// placeholderText={t('dateRangeText')}
 									placeholderText='Date range for effective from'
 								/>
-								{selectedFilterDateRange ? (
+								{isDateRangeChanged  ? (
 									<OKRButton
 										className='btn-circle-blue reset-btn'
 										icon={<ResetIcon />}
 										title={t('resetDates')}
-										handleClick={(e: any) => resetCalendarDate()}
+										handleClick={resetCalendarDate}
+									/>
+								) : (
+									<></>
+								)}
+							</Box>
+						</Box>
+
+						<Box className='lg-area-cal createdon-cal'>
+							<Box className='range-selector-calender'>
+								<ReactDateRangePicker
+									type={'PipDateRange'}
+									tooltipText={type !== 'feedback' ? t('LgCreatedOnDateRangeText') : t('FeedbackListDateRangeText')}
+									hideTooltip={type !== 'feedback'}
+									selectedCycleDetails={{}}
+									minimumDate={minDateValue}
+									maximumDate={maxDateValue}
+									handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+										createdDateChanged(range);
+									}}
+									isDateRangeTextFieldVisible={true}
+									isOnlyDueDateVisible={false}
+									allCycleDetails={[]}
+									isCycleVisible={false}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.TWO}
+									selectionType={'range'}
+									selectedDateRange={selectedCreatedDateChange  || null}
+									setSelectedDateRange={(range: any) => {
+										createdDateChanged(range);
+									}}
+									// placeholderText={t('dateRangeText')}
+									placeholderText='Date range for created on'
+								/>
+								{isCreatedDateChanged  ? (
+									<OKRButton
+										className='btn-circle-blue reset-btn'
+										icon={<ResetIcon />}
+										title={t('resetDates')}
+										handleClick={resetCreatedDate}
 									/>
 								) : (
 									<></>

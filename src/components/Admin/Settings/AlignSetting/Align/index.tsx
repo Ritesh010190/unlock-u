@@ -10,7 +10,7 @@ import {
 	Typography,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CalendarIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, DummyIcon, NameRenameIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { MultiSelect } from '../../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../../CommonComponent/NoSearchRecord';
 import {
@@ -44,6 +44,8 @@ export const Align: React.FC<any> = (props: any) => {
 		cycleList,
 		setCycleList,
 		selectedDate,
+		selectedKpiDate,
+		setSelectedKpiDate,
 		setDate,
 		handleOrganisationIndustryChange,
 		handleOrganisationFieldsChange,
@@ -107,13 +109,13 @@ export const Align: React.FC<any> = (props: any) => {
 				<Box className='so-setting-head'>
 					<Box>
 						<Typography variant='h4' className='font-weight-normal'>
-							{t('generalSettings')}
+							{t('okrSettings')}
 						</Typography>
 					</Box>
 				</Box>
 				<Box className='so-setting-card-row'>
 					<Box className='so-setting-card-col'>
-						<Box className='settings-fields settings-fields-col3'>
+						<Box className='settings-fields'>
 							<Box className='settings-fields-col'>
 								<FormLabel id='set-a-duration' component='legend' className='disable-label'>
 									<CalendarIcon />
@@ -262,6 +264,235 @@ export const Align: React.FC<any> = (props: any) => {
 								<Typography variant='h6' className='grace-period-notes'>
 									{t('gracePeriodNotes')}
 								</Typography>
+							</Box>
+							<Box className='settings-fields-col'></Box>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+			<Box className='align-setting-card full-rectangular-card'>
+				<Box className='so-setting-head'>
+					<Box>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('kpiSettings')}
+						</Typography>
+					</Box>
+				</Box>
+				<Box className='so-setting-card-row'>
+					<Box className='so-setting-card-col'>
+						<Box className='settings-fields'>
+							<Box className='settings-fields-col'>
+								<FormLabel id='set-a-duration' component='legend' className='disable-label'>
+									<CalendarIcon />
+									{t('timeFrameLabel')}
+								</FormLabel>
+								<MultiSelect
+									key={'alignCycleDropdown'}
+									disabled={true}
+									id='align-cycle-dropdown'
+									selectedOptions={selectedCycle}
+									optionsList={cycleList}
+									onSelectOption={(value: any) => {
+										onCycleSelect(value);
+									}}
+									customFilter={(option: any, searchText: any) => {
+										if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+											return true;
+										}
+									}}
+									placeHolder={t('timeFramePlaceholdar')}
+									noOptionsMessage={<NoSearchRecord />}
+									fetchAsyncData={false}
+									isSingleSelection={false}
+									performSearch={() => {}}
+									closeMenuOnSelect={true}
+									labelTemplate={'onlyLabel'}
+									isMulti={false}
+									selectClassName={`dropdown-default-wrapper`}
+									selectClassNamePrefix={'dropdown-default'}
+									disableSearch={true}
+								/>
+							</Box>
+							<Box className='settings-fields-col'>
+								{/* <FormLabel id='set-a-duration' component='legend'>
+											<CalendarIcon />
+											{t('okrStartFrom')}
+										</FormLabel>
+										<TextField /> */}
+								<DatePickerField {...props} selectedDate={selectedKpiDate} label={t('okrStartFrom')} disabled={true} />
+							</Box>
+							<Box className='settings-fields-col'>
+								<TextField
+									id='industryType'
+									className=''
+									fullWidth
+									label={
+										<Fragment>
+											<TeamsIcon />
+											{t('industryLabel')}
+										</Fragment>
+									}
+									placeholder={t('industryLabelPlaceholdar')}
+									value={organisationDetails.industryType}
+									name='industryType'
+									InputLabelProps={{
+										shrink: true,
+									}}
+									type='string'
+									onChange={(e) => {
+										handleOrganisationIndustryChange(e);
+									}}
+								/>
+							</Box>
+						</Box>
+						<Box className='settings-fields'>
+							<Box className='settings-fields-col'>
+								<TextField
+									id='kpiPlanningPeriod'
+									className=''
+									fullWidth
+									label={
+										<Fragment>
+											<TimerIcon />
+											{t('planningPeriodLockDate')}
+										</Fragment>
+									}
+									placeholder={t('planningPeriodPlaceholdar')}
+									value={organisationDetails.kpiPlanningPeriod}
+									name='kpiPlanningPeriod'
+									InputLabelProps={{
+										shrink: true,
+									}}
+									type='number'
+									InputProps={{
+										endAdornment: (
+											<InputAdornment position='end'>
+												{
+													<>
+														{t('daysLabel')}
+														{/* <span className='days-short-text'>{t('max90Days')}</span> */}
+													</>
+												}
+											</InputAdornment>
+										),
+									}}
+									onChange={(e) => {
+										let value = parseInt(e.target.value) || 0;
+										value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e); //
+									}}
+									onBlur={(e) => {
+										handleOrganisationFieldsBlur(e);
+									}}
+								/>
+								<Typography variant='h6' className='grace-period-notes'>
+									{t('planningPeriodNotes')}
+								</Typography>
+							</Box>
+							<Box className='settings-fields-col'>
+								<TextField
+									id='gracePeriod'
+									className=''
+									fullWidth
+									label={
+										<Fragment>
+											<TimerIcon />
+											{t('gracePeriodLabel')}
+										</Fragment>
+									}
+									placeholder={t('gracePeriodPlaceholdar')}
+									value={organisationDetails.gracePeriod}
+									name='gracePeriod'
+									InputLabelProps={{
+										shrink: true,
+									}}
+									type='number'
+									InputProps={{
+										endAdornment: (
+											<InputAdornment position='end'>
+												{
+													<>
+														{t('daysLabel')}
+														{/* <span className='days-short-text'>{t('max90Days')}</span> */}
+													</>
+												}
+											</InputAdornment>
+										),
+									}}
+									onChange={(e) => {
+										let value = parseInt(e.target.value) || 0;
+										value >= 0 && value <= Enums.GRACE_PERIOD && handleOrganisationFieldsChange(e);
+									}}
+									onBlur={(e) => {
+										handleOrganisationFieldsBlur(e);
+									}}
+								/>
+								<Typography variant='h6' className='grace-period-notes'>
+									{t('gracePeriodNotes')}
+								</Typography>
+							</Box>
+							<Box className='settings-fields-col'>
+								<FormLabel id='set-a-duration' component='legend'>
+									<DummyIcon />
+									{t('enableFeatures')}
+								</FormLabel>
+								<FormControlLabel
+									control={
+										<Checkbox
+											id='isWeightageAvailable'
+											name='isWeightageAvailable'
+											checked={Boolean(organisationDetails?.isWeightageAvailable)}
+											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('Weightage')}
+								/>
+								<FormControlLabel
+									control={
+										<Checkbox
+											id='isConfidenceAvailable'
+											name='isConfidenceAvailable'
+											checked={Boolean(organisationDetails?.isConfidenceAvailable)}
+											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('Confidence')}
+								/>
+
+								<FormControlLabel
+									control={
+										<Checkbox
+											id='isTaskAvailable'
+											name='isTaskAvailable'
+											checked={Boolean(organisationDetails?.isTaskAvailable)}
+											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('Tasks')}
+								/>
+
+								<FormControlLabel
+									control={
+										<Checkbox
+											id='isNotesAvailable'
+											name='isNotesAvailable'
+											checked={Boolean(organisationDetails?.isNotesAvailable)}
+											onChange={handleOrganisationToggleChange}
+											disabled={!organisationDetails?.isCycleCompletion}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+										/>
+									}
+									label={t('Notes')}
+								/>
 							</Box>
 						</Box>
 					</Box>

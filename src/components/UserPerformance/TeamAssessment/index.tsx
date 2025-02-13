@@ -119,6 +119,7 @@ export const TeamsAssessment = (props: any) => {
 	const [showMultipleFinalAssessment, setShowMultipleFinalAssessment] = useState(false);
 	const [showTeamAssessment, setShowTeamAssessment] = useState(true);
 	const [performanceRoleId, setPerformanceRoleId] = useState(0);
+	const [performanceSelectedRoleId, setPerformanceSelectedRoleId] = useState(-1);
 	const [showFinalAssessmentBtn, setShowFinalAssessmentBtn] = useState(false);
 	const [showAssessment, setShowAssessment] = useState(false);
 	const [managerRatingDateExceeded, setManagerRatingDateExceeded] = useState<boolean>(false);
@@ -135,7 +136,7 @@ export const TeamsAssessment = (props: any) => {
 	const [nominatedUser, setNominatedUser] = React.useState<any>({});
 	const [selfAssessmentSelectedUser, setSelfAssessmentSelectedUser] = useState<any>(null);
 	const [selfAssessmentView, setSelfAssessmentView] = useState<boolean>(false);
-
+	console.log('performanceRoleId', performanceRoleId, performanceSelectedRoleId);
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
@@ -405,14 +406,42 @@ export const TeamsAssessment = (props: any) => {
 	const onUserSelect = (e: any, index: number) => {
 		let { checked } = e.target;
 		let updateCheck = [...userList];
+		const selectedPerformanceRoleId = updateCheck[index].performanceRoleId;
+
+		// Update the selected checkbox
 		updateCheck[index].isChecked = checked;
+
+		// Disable or enable checkboxes based on the selected performanceRoleId
+		updateCheck = updateCheck.map((item) => {
+			if (checked) {
+				// If a checkbox is checked, disable checkboxes with a different performanceRoleId
+				if (item.performanceRoleId !== selectedPerformanceRoleId) {
+					item.disabled = true;
+				} else {
+					item.disabled = false; // Enable checkboxes with the same performanceRoleId
+				}
+			} else {
+				// If the checkbox is unchecked, enable all checkboxes
+				item.disabled = false;
+			}
+			return item;
+		});
+
+		// Count how many checkboxes are checked
 		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+
+		// Set selected performanceRoleId and checked count
+		setPerformanceSelectedRoleId(selectedPerformanceRoleId);
 		setCheckedUser(findChecked);
+
+		// Show or hide the bulk options based on checked count
 		if (findChecked > 1) {
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);
 		}
+
+		// Update the user list
 		setUserList(updateCheck);
 	};
 
@@ -461,12 +490,15 @@ export const TeamsAssessment = (props: any) => {
 		if (item.performanceRoleId !== performanceRoleId) {
 			let data = {
 				performanceCycleId: performanceCycle?.performanceCycleId,
-				performanceRoleId: item.performanceRoleId,
+				performanceRoleId: item.performanceRoleId === -1 ? 0 : item.performanceRoleId,
 				reportingManagerId: userDetail.employeeId,
 				sortingText: sortingColumn,
 				order: sortOrder,
 				finder: '',
 			};
+			if (item.performanceRoleId !== -1) {
+				setPerformanceSelectedRoleId(item.performanceRoleId);
+			}
 			setPerformanceRoleId(item.performanceRoleId);
 			dispatch(showLoader(true));
 			dispatch(getTeamAssessmentList(data));
@@ -783,7 +815,7 @@ export const TeamsAssessment = (props: any) => {
 										<NoRecordPerformance message={'No data found team'} handleOneOnOneClick={handleOneOnOneClick} />
 									) : (
 										<>
-											<Box className='my-teams-assessment-head'>
+											<Box className='my-teams-assessment-head test2'>
 												<Box className='my-teams-assessment-head-left'>
 													<Box className='my-teams-assessment-head-left-inner'>
 														{performanceAlert?.isManagerAssessmentAlert ? (
@@ -798,25 +830,37 @@ export const TeamsAssessment = (props: any) => {
 															<></>
 														)}
 														<List disablePadding>
-															{listFilter.length > 0 &&
-																listFilter.map((item: any, index: any) => (
-																	<ListItem key={index}>
+															{listFilter.length > 0 && (
+																<>
+																	{/* <ListItem key={100}>
 																		<OKRButton
-																			disabled={performanceRoleId === item.performanceRoleId}
 																			className={
-																				performanceRoleId === item.performanceRoleId
-																					? 'filter-grey-btn active'
-																					: 'filter-grey-btn'
+																				performanceRoleId === -1 ? 'filter-grey-btn active' : 'filter-grey-btn'
 																			}
-																			handleClick={(e) => handleTeamFilter(e, item)}
-																			text={
-																				<>
-																					{item.performanceRoleName} ({item.employeeCount})
-																				</>
-																			}
+																			handleClick={(e) => handleTeamFilter(e, { performanceRoleId: -1 })}
+																			text={<>All</>}
 																		/>
-																	</ListItem>
-																))}
+																	</ListItem> */}
+																	{listFilter.map((item: any, index: any) => (
+																		<ListItem key={index}>
+																			<OKRButton
+																				disabled={performanceRoleId === item.performanceRoleId}
+																				className={
+																					performanceRoleId === item.performanceRoleId
+																						? 'filter-grey-btn active'
+																						: 'filter-grey-btn'
+																				}
+																				handleClick={(e) => handleTeamFilter(e, item)}
+																				text={
+																					<>
+																						{item.performanceRoleName} ({item.employeeCount})
+																					</>
+																				}
+																			/>
+																		</ListItem>
+																	))}
+																</>
+															)}
 														</List>
 													</Box>
 													{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
@@ -849,24 +893,27 @@ export const TeamsAssessment = (props: any) => {
 															<TableRow>
 																<TableCell align='center' id={`team-assessment-cell-1`} className='user-col1 '>
 																	<Box className='cell-wrap'>
-																		<FormControlLabel
-																			control={
-																				<Checkbox
-																					icon={<BorderCheckboxIcon />}
-																					checkedIcon={<CheckedIcon />}
-																					indeterminateIcon={<UnCheckedIcon />}
-																					indeterminate={handleIndeterminate()}
-																					checked={handleAllChecked()}
-																					onChange={onSelectAllClick}
-																					inputProps={{ 'aria-label': 'select Name' }}
-																					disabled={
-																						performanceCycle?.isCycleCompleted ||
-																						!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
-																					}
-																				/>
-																			}
-																			label=''
-																		/>
+																		{(performanceRoleId === 0 || performanceRoleId !== -1) && (
+																			<FormControlLabel
+																				control={
+																					<Checkbox
+																						icon={<BorderCheckboxIcon />}
+																						checkedIcon={<CheckedIcon />}
+																						indeterminateIcon={<UnCheckedIcon />}
+																						indeterminate={handleIndeterminate()}
+																						checked={handleAllChecked()}
+																						onChange={onSelectAllClick}
+																						inputProps={{ 'aria-label': 'select Name' }}
+																						disabled={
+																							performanceCycle?.isCycleCompleted ||
+																							!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
+																						}
+																					/>
+																				}
+																				label=''
+																			/>
+																		)}
+
 																		<Typography
 																			variant='body2'
 																			className={
@@ -881,6 +928,30 @@ export const TeamsAssessment = (props: any) => {
 																		</Typography>
 																	</Box>
 																</TableCell>
+
+																<TableCell
+																	align='center'
+																	id={`team-assessment-cell-3`}
+																	className='user-col3 manage-assessment-col'
+																>
+																	<Box className='cell-wrap'>
+																		<Typography
+																			variant='body2'
+																			className={
+																				sortingColumn === 'performanceRoleName'
+																					? `sort-title ${sortOrder}`
+																					: 'sort-title asc'
+																			}
+																			onClick={(e) => sortUserList(e, 'performanceRoleName')}
+																			id={'sort-name'}
+																		>
+																			<span className='sortable-label'>
+																				<span className='txt-wrap'>{'Role / Grade'}</span> <SortingIcon />
+																			</span>
+																		</Typography>
+																	</Box>
+																</TableCell>
+
 																{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 																	<TableCell
 																		align='center'
@@ -927,7 +998,7 @@ export const TeamsAssessment = (props: any) => {
 																		</Typography>
 																	</Box>
 																</TableCell>
-																{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
+																{/* {((0 && teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible) ||
 																	teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen) && (
 																	<TableCell
 																		align='center'
@@ -946,7 +1017,7 @@ export const TeamsAssessment = (props: any) => {
 																			</Typography>
 																		</Box>
 																	</TableCell>
-																)}
+																)} */}
 																{checkSupportPermission(supportModuleAlignOkr) &&
 																	teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																		<TableCell
@@ -1020,12 +1091,20 @@ export const TeamsAssessment = (props: any) => {
 																										?.isManagerAssessmentPeriodOpen ||
 																									(user?.isManagerAssessmentCompleted &&
 																										user?.managerAssessmentScore &&
-																										user.finalRatingId > 0)
+																										user.finalRatingId > 0) ||
+																									(performanceRoleId === -1 &&
+																										performanceSelectedRoleId !== -1 &&
+																										user.performanceRoleId !== performanceSelectedRoleId) ||
+																									user.disabled ||
+																									// Disable checkboxes that do not match the selected performanceRoleId
+																									(user.performanceRoleId !== performanceSelectedRoleId &&
+																										user.isChecked)
 																								}
 																							/>
 																						}
 																						label=''
 																					/>
+
 																					<Box className='user-info'>
 																						{/* <Box className='user-img'>
 																					{user.imagePath ? (
@@ -1051,6 +1130,17 @@ export const TeamsAssessment = (props: any) => {
 																					</Box>
 																				</Box>
 																			</TableCell>
+
+																			<TableCell className='user-col3 manage-assessment-col'>
+																				<Box className='cell-wrap'>
+																					<>
+																						<Typography variant='h5' className='font-weight-normal'>
+																							{user.performanceRoleName}
+																						</Typography>
+																					</>
+																				</Box>
+																			</TableCell>
+
 																			{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 																				<TableCell className='user-col2 col-small self-assessment-col'>
 																					<Box className='cell-wrap'>
@@ -1214,7 +1304,7 @@ export const TeamsAssessment = (props: any) => {
 																					)}
 																				</Box>
 																			</TableCell>
-																			{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
+																			{/* {((0 && teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible) ||
 																				teamAssessmentResponse?.myTeamsAssessment
 																					?.isThreeSixtyAssessmentPeriodOpen) && (
 																				<TableCell className='user-col3-1 three-sixty-column col-small'>
@@ -1297,24 +1387,15 @@ export const TeamsAssessment = (props: any) => {
 																										icon={<Perform360Icon />}
 																										text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
 																									/>
-																									{/* {teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen &&
-																							!performanceCycle?.isCycleCompleted ? (
-																								<OKRButton
-																									className={'btn-link edit-button'}
-																									text={t('manageText')}
-																									handleClick={(e: any) => handleClickNominate(e, user, true)}
-																								/>
-																							) : (
-																								''
-																							)} */}
-																								</Box>
+																									{/*  */}
+																			{/*</Box>
 																							) : (
 																								<></>
 																							)}
 																						</Box>
 																					</Box>
 																				</TableCell>
-																			)}
+																			)} */}
 																			{checkSupportPermission(supportModuleAlignOkr) &&
 																				teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																					<TableCell className='user-col4 blue-color-column col-small'>
@@ -1491,7 +1572,7 @@ export const TeamsAssessment = (props: any) => {
 																					teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate
 																				)}`}
 																			</Typography>
-																			{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible && (
+																			{0 && teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible && (
 																				<Typography variant='h6' className='font-weight-normal'>
 																					<Typography
 																						component={'span'}

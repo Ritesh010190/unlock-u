@@ -113,6 +113,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
 	const [orgOriginalData, setOrgOriginalData] = useState<any>({});
 	const [selectedDate, setDate] = useState(moment('2020-12-12'));
+	const [selectedKpiDate, setSelectedKpiDate] = useState(moment('2020-12-12'));
 	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false);
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [emailPlanningPeriodError, setEmailPlanningPeriodError] = useState<any>({
@@ -208,6 +209,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			setOrganisationDetails(parentOrganisation);
 			setOrgOriginalData(parentOrganisation);
 			setDate(parentOrganisation.cycleStartDate);
+			setSelectedKpiDate(parentOrganisation.kpiCycleStartDate);
 			if (parentOrganisation?.defaultOkrTagName || '') {
 				dispatch(setDefaultOkrName(parentOrganisation?.defaultOkrTagName || ''));
 			}
@@ -344,6 +346,11 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			cycleId: organisationDetails.cycleId,
 			gracePeriod: organisationDetails.gracePeriod,
 			planningPeriod: organisationDetails.planningPeriod,
+			kpiPlanningPeriod: organisationDetails.kpiPlanningPeriod,
+			isWeightageAvailable: organisationDetails.isWeightageAvailable,
+			isConfidenceAvailable: organisationDetails.isConfidenceAvailable,
+			isTaskAvailable: organisationDetails.isTaskAvailable,
+			isNotesAvailable: organisationDetails.isNotesAvailable,
 			cycleStartDate: organisationDetails.cycleStartDate,
 			emailPlanningPeriod: organisationDetails.emailPlanningPeriod,
 			emailExecutionPeriod: organisationDetails.emailExecutionPeriod,
@@ -397,6 +404,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setFormEdited(true);
 	};
 
+	//
 	const handleOrganisationFieldsChange = (e: any) => {
 		const { name, value } = e.target;
 		if (e.target.value !== 0) {
@@ -644,6 +652,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									setCycleList={setCycleList}
 									setDate={setDate}
 									selectedDate={selectedDate}
+									setSelectedKpiDate={setSelectedKpiDate}
+									selectedKpiDate={selectedKpiDate}
 									formEdited={formEdited}
 									setFormEdited={setFormEdited}
 									setOrgOriginalData={setOrgOriginalData}

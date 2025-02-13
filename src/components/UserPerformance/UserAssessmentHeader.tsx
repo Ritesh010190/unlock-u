@@ -271,7 +271,7 @@ export const UserAssessmentHeader = (props: any) => {
 									</Box>
 								}
 
-								{selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
+								{0 && selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
 									<Box
 										className={'assessment-box'}
 										/* onClick={() => {
