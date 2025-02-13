@@ -272,7 +272,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Typography>
 								</Box>
 							</div>
-							{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyTileDisplay && (
+							{/* {teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyTileDisplay && (
 								<div
 									className={`assessment-box ${activeTile === 3 && 'active'} ${
 										takeAssessmentData.isThreeSixtyScoreVisible ? 'enable-box' : ''
@@ -327,7 +327,7 @@ export const TeamAssessmentHeader = (props: any) => {
 										</Typography>
 									</Box>
 								</div>
-							)}
+							)} */}
 							{teamAssessmentResponse?.myTeamsAssessment?.isOkrTileDisplay && (
 								<Box className='assessment-box '>
 									<Box className='box-outer-head'>
