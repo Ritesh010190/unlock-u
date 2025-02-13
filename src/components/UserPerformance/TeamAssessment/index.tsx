@@ -929,31 +929,28 @@ export const TeamsAssessment = (props: any) => {
 																	</Box>
 																</TableCell>
 
-																{performanceRoleId === 0 ||
-																	(performanceRoleId === -1 && (
-																		<TableCell
-																			align='center'
-																			id={`team-assessment-cell-3`}
-																			className='user-col3 manage-assessment-col'
+																<TableCell
+																	align='center'
+																	id={`team-assessment-cell-3`}
+																	className='user-col3 manage-assessment-col'
+																>
+																	<Box className='cell-wrap'>
+																		<Typography
+																			variant='body2'
+																			className={
+																				sortingColumn === 'performanceRoleName'
+																					? `sort-title ${sortOrder}`
+																					: 'sort-title asc'
+																			}
+																			onClick={(e) => sortUserList(e, 'performanceRoleName')}
+																			id={'sort-name'}
 																		>
-																			<Box className='cell-wrap'>
-																				<Typography
-																					variant='body2'
-																					className={
-																						sortingColumn === 'performanceRoleName'
-																							? `sort-title ${sortOrder}`
-																							: 'sort-title asc'
-																					}
-																					onClick={(e) => sortUserList(e, 'performanceRoleName')}
-																					id={'sort-name'}
-																				>
-																					<span className='sortable-label'>
-																						<span className='txt-wrap'>{'Role / Grade'}</span> <SortingIcon />
-																					</span>
-																				</Typography>
-																			</Box>
-																		</TableCell>
-																	))}
+																			<span className='sortable-label'>
+																				<span className='txt-wrap'>{'Role / Grade'}</span> <SortingIcon />
+																			</span>
+																		</Typography>
+																	</Box>
+																</TableCell>
 
 																{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 																	<TableCell
@@ -1133,18 +1130,16 @@ export const TeamsAssessment = (props: any) => {
 																					</Box>
 																				</Box>
 																			</TableCell>
-																			{performanceRoleId === 0 ||
-																				(performanceRoleId === -1 && (
-																					<TableCell className='user-col3 manage-assessment-col'>
-																						<Box className='cell-wrap'>
-																							<>
-																								<Typography variant='h5' className='font-weight-normal'>
-																									{user.performanceRoleName}
-																								</Typography>
-																							</>
-																						</Box>
-																					</TableCell>
-																				))}
+
+																			<TableCell className='user-col3 manage-assessment-col'>
+																				<Box className='cell-wrap'>
+																					<>
+																						<Typography variant='h5' className='font-weight-normal'>
+																							{user.performanceRoleName}
+																						</Typography>
+																					</>
+																				</Box>
+																			</TableCell>
 
 																			{teamAssessmentResponse?.myTeamsAssessment?.isSelfColumnVisible && (
 																				<TableCell className='user-col2 col-small self-assessment-col'>
