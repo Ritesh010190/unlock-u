@@ -927,7 +927,7 @@ export const TeamsAssessment = (props: any) => {
 																		</Typography>
 																	</Box>
 																</TableCell>
-																{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
+																{/* {(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
 																	teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen) && (
 																	<TableCell
 																		align='center'
@@ -946,7 +946,7 @@ export const TeamsAssessment = (props: any) => {
 																			</Typography>
 																		</Box>
 																	</TableCell>
-																)}
+																)} */}
 																{checkSupportPermission(supportModuleAlignOkr) &&
 																	teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																		<TableCell
@@ -1214,7 +1214,7 @@ export const TeamsAssessment = (props: any) => {
 																					)}
 																				</Box>
 																			</TableCell>
-																			{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
+																			{/* {(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
 																				teamAssessmentResponse?.myTeamsAssessment
 																					?.isThreeSixtyAssessmentPeriodOpen) && (
 																				<TableCell className='user-col3-1 three-sixty-column col-small'>
@@ -1297,7 +1297,7 @@ export const TeamsAssessment = (props: any) => {
 																										icon={<Perform360Icon />}
 																										text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
 																									/>
-																									{/* {teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen &&
+																									{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen &&
 																							!performanceCycle?.isCycleCompleted ? (
 																								<OKRButton
 																									className={'btn-link edit-button'}
@@ -1306,7 +1306,7 @@ export const TeamsAssessment = (props: any) => {
 																								/>
 																							) : (
 																								''
-																							)} */}
+																							)} 
 																								</Box>
 																							) : (
 																								<></>
@@ -1314,7 +1314,7 @@ export const TeamsAssessment = (props: any) => {
 																						</Box>
 																					</Box>
 																				</TableCell>
-																			)}
+																			)} */}
 																			{checkSupportPermission(supportModuleAlignOkr) &&
 																				teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																					<TableCell className='user-col4 blue-color-column col-small'>
@@ -1491,7 +1491,7 @@ export const TeamsAssessment = (props: any) => {
 																					teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate
 																				)}`}
 																			</Typography>
-																			{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible && (
+																			{/* {teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible && (
 																				<Typography variant='h6' className='font-weight-normal'>
 																					<Typography
 																						component={'span'}
@@ -1508,7 +1508,7 @@ export const TeamsAssessment = (props: any) => {
 																						teamAssessmentResponse?.myTeamsAssessment?.threeSixtyEndDate
 																					)}`}
 																				</Typography>
-																			)}
+																			)} */}
 																			<Typography variant='h6' className='font-weight-normal'>
 																				{t('FinalLabel')}
 																				<span className='dash'> - </span>
