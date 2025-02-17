@@ -776,7 +776,7 @@ export const Align: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				{/*  */}
-				<Box className='other-settings-area full-rectangular-card'>
+				{/* <Box className='other-settings-area full-rectangular-card'>
 					<Box className='so-setting-head'>
 						<Box>
 							<Typography variant='h4' className='font-weight-normal'>
@@ -788,7 +788,7 @@ export const Align: React.FC<any> = (props: any) => {
 						<Box className='setting-blue-box committed-okr-box'>
 							<Box className='setting-blue-box-head'>
 								<Box className='head-left'>
-									{/* <NameRenameIcon /> */}
+									<NameRenameIcon />
 									{'OKRs by Admin'}
 								</Box>
 							</Box>
@@ -838,7 +838,7 @@ export const Align: React.FC<any> = (props: any) => {
 							</Box>
 						</Box>
 					</Box>
-				</Box>
+				</Box> */}
 			</Box>
 			<Box className='so-setting-card-actions'>
 				<Box className='so-setting-card-actions-left'></Box>
