@@ -380,7 +380,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 					<Box className='no-records-area'>
 						<Box className='no-record-message'>
 							<Typography variant='h2' component='h2'>
-								{t('createCopyDefaultOkrsTitle')}
+								{t('createKpis')}
 							</Typography>
 							<Typography>{t('createCopyDefaultOkrsSubTitle')}</Typography>
 							<Box className='get-started-card'>
