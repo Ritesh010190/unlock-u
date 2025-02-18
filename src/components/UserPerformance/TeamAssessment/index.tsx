@@ -136,7 +136,6 @@ export const TeamsAssessment = (props: any) => {
 	const [nominatedUser, setNominatedUser] = React.useState<any>({});
 	const [selfAssessmentSelectedUser, setSelfAssessmentSelectedUser] = useState<any>(null);
 	const [selfAssessmentView, setSelfAssessmentView] = useState<boolean>(false);
-	console.log('performanceRoleId', performanceRoleId, performanceSelectedRoleId);
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
@@ -502,6 +501,8 @@ export const TeamsAssessment = (props: any) => {
 			setPerformanceRoleId(item.performanceRoleId);
 			dispatch(showLoader(true));
 			dispatch(getTeamAssessmentList(data));
+			setCheckedUser(0);
+			setShowBulkOption(false);
 		}
 	};
 
@@ -893,7 +894,7 @@ export const TeamsAssessment = (props: any) => {
 															<TableRow>
 																<TableCell align='center' id={`team-assessment-cell-1`} className='user-col1 '>
 																	<Box className='cell-wrap'>
-																		{!(performanceSelectedRoleId === -1 || performanceSelectedRoleId === 0) && (
+																		{performanceRoleId !== 0 && (
 																			<FormControlLabel
 																				control={
 																					<Checkbox
@@ -929,7 +930,7 @@ export const TeamsAssessment = (props: any) => {
 																	</Box>
 																</TableCell>
 
-																{(performanceSelectedRoleId === -1 || performanceSelectedRoleId === 0) && (
+																{performanceRoleId === 0 && (
 																	<TableCell
 																		align='center'
 																		id={`team-assessment-cell-3`}
@@ -1133,7 +1134,7 @@ export const TeamsAssessment = (props: any) => {
 																				</Box>
 																			</TableCell>
 
-																			{(performanceSelectedRoleId === -1 || performanceSelectedRoleId === 0) && (
+																			{performanceRoleId === 0 && (
 																				<TableCell className='user-col3 manage-assessment-col'>
 																					<Box className='cell-wrap'>
 																						<>
