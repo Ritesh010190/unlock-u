@@ -541,6 +541,8 @@ export const DOWNLOAD_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrRepor
 export const REPUBLISH_LIST = `${OkrManagement}/DefaultOkr/RePublishOkr`;
 export const VALIDATE_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkValidate`;
 export const UPLOAD_BULK_DEFAULT_OKR = `${FEEDBACK_BASE_URL}/Export/DefaultOkrBulkUpload`;
+export const DEFAULT_KPI_CATEGORIES = `${OkrManagement}/DefaultOkr/GetKpiCategories`;
+
 /**
  * User Assessment Form API endpoints
  */

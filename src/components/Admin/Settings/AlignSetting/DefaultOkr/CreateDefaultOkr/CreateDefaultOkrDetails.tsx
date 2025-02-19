@@ -210,7 +210,7 @@ export const CreateDefaultOkrDetails = (props: any) => {
 							multiline
 							autoFocus={true}
 							maxRows={2}
-							placeholder={t('AddAnobjective')}
+							placeholder={t('addAnObjective')}
 							InputProps={{ 'aria-label': t('addDefaultObj'), disableUnderline: true }}
 							name={'name'}
 							value={defaultOkrFormDetails?.name || ''}
