@@ -326,7 +326,7 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			<OKRDrawer
 				open={true}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('AssignTeamsKr')}
+				headerTitle={t('assignTeamsKr')}
 				children={
 					<Box className='drawer-inner-content'>
 						<Box className='drawer-content-subpanel'>

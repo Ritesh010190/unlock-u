@@ -16,6 +16,7 @@ import {
 	RePublishFromListingApi,
 	validateDefaultOkrReportAPI,
 	uploadDefaultOkrReportAPI,
+	getDefaultKpiCategoriesAPI,
 } from '../services/adminDefaultOkr';
 import {
 	SET_CYCLE_DETAILS_DEFAULT_OKR,
@@ -226,3 +227,9 @@ export const alignSelectedCycle = (payload) => ({
 	type: ALIGN_SELECTED_CYCLE,
 	payload,
 });
+
+export const getDefaultKpiCategories = (payload) => {
+	return () => {
+		return getDefaultKpiCategoriesAPI(payload);
+	};
+};

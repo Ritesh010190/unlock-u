@@ -1158,7 +1158,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								icon={<AddIconSvg />}
 								color='primary'
 								title={
-									!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('AddMoreContributors') : ''
+									!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('addMoreContributors') : ''
 								}
 								handleClick={onHandleAddUserClick}
 								disabled={!Boolean(checkTargetValue()) || isLocked || keyAttribute.isDefaultGoalKey || false}

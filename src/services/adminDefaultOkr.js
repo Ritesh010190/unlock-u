@@ -12,8 +12,8 @@ import {
 	DOWNLOAD_DEFAULT_OKR,
 	REPUBLISH_LIST,
 	VALIDATE_BULK_DEFAULT_OKR,
-	UPLOAD_BULK_DEFAULT_OKR
-
+	UPLOAD_BULK_DEFAULT_OKR,
+	DEFAULT_KPI_CATEGORIES,
 } from '../config/api-url';
 import { deleteRequest, downloadXLSFile, getRequest, postRequest, putRequest } from '../config/auth';
 
@@ -27,6 +27,7 @@ export const ListDefaultOkrAPI = (data) => postRequest(`${LIST_DEFAULT_OKR}`, da
 export const getDefaultOkrDetailsForEditCallAPI = (data) => getRequest(`${LIST_DEFAULT_OKR}/${data}`, data);
 export const copyDefaultOkrAPI = (data) => postRequest(`${COPY_DEFAULT_OKR}`, data);
 export const copyOkrApi = (data) => postRequest(`${COPY_OKR}`, data);
+export const getDefaultKpiCategoriesAPI = (data) => getRequest(`${DEFAULT_KPI_CATEGORIES}`, data);
 
 // export const ratingFormUpdateAPI = (data) => putRequest(`${RATING_FORM}`, data);
 export const defaultOkrDeleteAPI = (data) => deleteRequest(`${CREATE_DEFAULT_OKR}?${data}`, data);
