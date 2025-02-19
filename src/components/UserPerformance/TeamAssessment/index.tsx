@@ -1577,7 +1577,7 @@ export const TeamsAssessment = (props: any) => {
 																					teamAssessmentResponse?.myTeamsAssessment?.managerRatingEndDate
 																				)}`}
 																			</Typography>
-																			{0 && teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible && (
+																			{teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible && (
 																				<Typography variant='h6' className='font-weight-normal'>
 																					<Typography
 																						component={'span'}
