@@ -72,8 +72,24 @@ export const CreateDefaultKpiDetails = (props: any) => {
 		details: null,
 		type: '',
 	});
-	// const [collapse, setCollapse] = useState<boolean>(false);
+	// Organization default category
 	const [categories, setCategories] = useState<any>([]);
+	const [openCategory, setOpenCategory] = useState<boolean>(false);
+	const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+	const [isFieldEnabled, setIsFieldEnabled] = useState<boolean>(false);
+
+	const handleClick = () => {
+		setOpenCategory((prev) => !prev);
+	};
+
+	const handleClickAway = () => {
+		setOpenCategory(false);
+	};
+	const handleCategorySelect = (category: string) => {
+		setSelectedCategory(category);
+		setIsFieldEnabled(true);
+		handleClickAway();
+	};
 
 	const handleCollapse = (e: any, krItem: any, krIndex: number) => {
 		// setCollapse((prev) => !prev);
@@ -250,17 +266,27 @@ export const CreateDefaultKpiDetails = (props: any) => {
 								)
 							}
 						/> */}
-						<KpiCategoryNameDropdown fetchKpiCategories={fetchKpiCategories} categories={categories} />
-						<Box className='default-okr-field-actions'>
-							<OKRButton
-								className='delete-btn'
-								id='objective-delete-btn'
-								icon={<DeleteIcon />}
-								text={t('delete')}
-								title={t('delete')}
-								handleClick={(e: any) => handleOkrDeletionClick(e, defaultOkrFormDetails)}
-							/>
-						</Box>
+						<KpiCategoryNameDropdown
+							fetchKpiCategories={fetchKpiCategories}
+							categories={categories}
+							openCategory={openCategory}
+							selectedCategory={selectedCategory}
+							handleClick={handleClick}
+							handleClickAway={handleClickAway}
+							handleCategorySelect={handleCategorySelect}
+						/>
+						{isFieldEnabled && (
+							<Box className='default-okr-field-actions'>
+								<OKRButton
+									className='delete-btn'
+									id='objective-delete-btn'
+									icon={<DeleteIcon />}
+									text={t('delete')}
+									title={t('delete')}
+									handleClick={(e: any) => handleOkrDeletionClick(e, defaultOkrFormDetails)}
+								/>
+							</Box>
+						)}
 					</Box>
 					{defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys.length ? (
 						defaultOkrFormDetails?.defaultGoalKeys.map((krItem: any, krIndex: number) => {
@@ -286,7 +312,8 @@ export const CreateDefaultKpiDetails = (props: any) => {
 													maxRows={2}
 													placeholder={t('letsAddKpi')}
 													InputProps={{ 'aria-label': t('addDefaultKr'), disableUnderline: true }}
-													disabled={checkKrDIsable()}
+													// disabled={checkKrDIsable()}
+													disabled={!isFieldEnabled}
 													value={krItem?.name || ''}
 													onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
 													error={krItem?.isKrNameError}
@@ -330,7 +357,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 													) : (
 														<></>
 													)}
-													<Box className='set-timeline-area'>
+													{/* <Box className='set-timeline-area'>
 														<Box className='timeline-field'>
 															<Box className='calendar-btn'>
 																<OKRButton
@@ -346,14 +373,14 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																/>
 															</Box>
 														</Box>
-													</Box>
+													</Box> */}
 													<OKRButton
 														className={`settings-btn ${
 															krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'settings-btn-error' : ''
 														}`}
 														id='default-obj-setting-btn'
 														icon={<SettingsIcon />}
-														disabled={checkKrDIsable()}
+														disabled={!isFieldEnabled}
 														handleClick={(e) => {
 															handleKrDrawerOpen(e, krItem, krIndex);
 														}}
@@ -369,7 +396,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 														icon={<DeleteIcon />}
 														text={t('delete')}
 														title={t('delete')}
-														disabled={checkKrDIsable()}
+														disabled={!isFieldEnabled}
 														handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
 													/>
 												</Box>
