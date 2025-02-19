@@ -315,7 +315,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								error={(goalFormError.type === 'objectiveName' && goalFormError?.error) || ''}
 								helperText={(goalFormError.type === 'objectiveName' && goalFormError?.helperText) || ''}
 								minRows={2}
-								placeholder={t('AddAnobjective')} //listOkrResult?.isFirstTimeUser ? t('AddFirstObjective')
+								placeholder={t('addAnObjective')} //listOkrResult?.isFirstTimeUser ? t('AddFirstObjective')
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 								inputRef={inputRefOkrTitle}
 							/>
@@ -477,13 +477,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
 										<Box className='obj-progress-slider'>
-											
 											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
 											<Box className='progress-timestamp-info'>
 												<Typography variant='h2'>
 													0<sup>%</sup>
 												</Typography>
-											</Box></Box>
+											</Box>
+										</Box>
 										{/* <Typography variant='h6'>{t('notSubmitted')}</Typography> */}
 									</Box>
 								</Box>

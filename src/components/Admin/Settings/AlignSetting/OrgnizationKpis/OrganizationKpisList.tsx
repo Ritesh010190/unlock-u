@@ -345,7 +345,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 								/>
 							)}
 						</Box>
-						<Typography variant='h6'>Objective({listingData.length})</Typography>
+						<Typography variant='h6'>{t('keyPerformanceIndicators')}</Typography>
 						{alertMessage && (
 							<Box className='default-okrs-info-mssg'>
 								<AlertInfoIcon />
@@ -377,12 +377,11 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 				</Box>
 			) : listingData.length === 0 ? (
 				selectedCycleDetails?.cycleStatus !== 1 ? (
-					<Box className='no-records-area'>
+					<Box className='no-records-area no-kpis-area'>
 						<Box className='no-record-message'>
 							<Typography variant='h2' component='h2'>
 								{t('createKpis')}
 							</Typography>
-							<Typography>{t('createCopyDefaultOkrsSubTitle')}</Typography>
 							<Box className='get-started-card'>
 								<AnimatedIcon
 									className='add-user-img'
@@ -394,21 +393,21 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 
 								<Box>
 									<Box className='get-started-card-content'>
-										<Typography>{t('createCopyDefaultOkrsCard')}</Typography>
+										<Typography>{t('createDefaultKpisCard')}</Typography>
 									</Box>
 									<Box className='get-started-card-link'>
 										<Link onClick={handleClickDefaultOkr}>
 											<AddIconBlue />
 											{t('letsCreatetxt')}
 										</Link>
-										<Link
+										{/* <Link
 											onClick={() => {
 												dispatch(openAdminCopyOkr(true));
 											}}
 										>
 											<CopyOkrsIcon />
 											{t('copyOKRs')}
-										</Link>
+										</Link> */}
 									</Box>
 								</Box>
 							</Box>

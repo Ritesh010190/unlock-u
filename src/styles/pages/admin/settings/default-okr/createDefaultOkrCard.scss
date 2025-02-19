@@ -50,6 +50,9 @@
 							}
 						}
 					}
+					.create-default-kr-head-inner {
+						@include flex;
+					}
 				}
 				.create-default-kr-content {
 					margin-top: 20px;
@@ -78,9 +81,17 @@
 				}
 			}
 		}
+		.add-objective {
+			width: 100%;
+		}
+		.add-kr {
+			width: 50%;
+			.MuiInputBase-root {
+				width: calc(100% - 20px);
+			}
+		}
 		.add-objective,
 		.add-kr {
-			width: 100%;
 			.MuiInputBase-root {
 				margin-left: -10px;
 				padding: 5px 10px;

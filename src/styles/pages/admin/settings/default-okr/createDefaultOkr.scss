@@ -9,6 +9,9 @@
 			@include justify-content(flex-start);
 			.back-to-main {
 				padding-bottom: 0;
+				a {
+					margin-right: 10px;
+				}
 			}
 		}
 	}

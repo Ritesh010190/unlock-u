@@ -203,4 +203,11 @@
 			padding: 0px !important;
 		}
 	}
+	&.kpi-category-dropdown {
+		min-width: 100%;
+		max-width: 100%;
+		.dropdown-button {
+			width: 100%;
+		}
+	}
 }

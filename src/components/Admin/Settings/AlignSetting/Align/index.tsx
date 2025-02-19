@@ -284,7 +284,7 @@ export const Align: React.FC<any> = (props: any) => {
 							<Box className='settings-fields-col'>
 								<FormLabel id='set-a-duration' component='legend' className='disable-label'>
 									<CalendarIcon />
-									{t('timeFrameLabel')}
+									{t('durationOfKpiCycle')}
 								</FormLabel>
 								<MultiSelect
 									key={'alignCycleDropdown'}
@@ -319,7 +319,7 @@ export const Align: React.FC<any> = (props: any) => {
 											{t('okrStartFrom')}
 										</FormLabel>
 										<TextField /> */}
-								<DatePickerField {...props} selectedDate={selectedKpiDate} label={t('okrStartFrom')} disabled={true} />
+								<DatePickerField {...props} selectedDate={selectedKpiDate} label={t('kpiStartFrom')} disabled={true} />
 							</Box>
 							<Box className='settings-fields-col'>
 								<TextField
@@ -385,7 +385,7 @@ export const Align: React.FC<any> = (props: any) => {
 									}}
 								/>
 								<Typography variant='h6' className='grace-period-notes'>
-									{t('planningPeriodNotes')}
+									{t('kpiPlanningPeriodLockDate')}
 								</Typography>
 							</Box>
 							<Box className='settings-fields-col'>
@@ -427,7 +427,7 @@ export const Align: React.FC<any> = (props: any) => {
 									}}
 								/>
 								<Typography variant='h6' className='grace-period-notes'>
-									{t('gracePeriodNotes')}
+									{t('kpiGracePeriodToUpdateProgress')}
 								</Typography>
 							</Box>
 							<Box className='settings-fields-col'>

@@ -237,7 +237,7 @@ export const SubHeader: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								{currentSettingTab !== 'alignGoals' && currentSettingTab !== 'goalReviews' && (
+								{currentSettingTab === 'performReview' && (
 									<PopperMenu
 										{...props}
 										anchorEl={anchorEl}
@@ -331,9 +331,10 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItemAvatar>
 													<ObjectiveIcon />
 												</ListItemAvatar>
-												<ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} />
+												{/* <ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} /> */}
+												<ListItemText primary={`${t('createNewOrganizationKpi')}`} />
 											</ListItem>
-											<ListItem id='import-okrs-tab' onClick={handleImportDrawerOpen}>
+											{/* <ListItem id='import-okrs-tab' onClick={handleImportDrawerOpen}>
 												<ListItemAvatar>
 													<ImportOkrsIcon />
 												</ListItemAvatar>
@@ -349,7 +350,7 @@ export const SubHeader: React.FC<any> = (props) => {
 													<CopyOkrsIconColored />
 												</ListItemAvatar>
 												<ListItemText primary={t('copyOKRs')} />
-											</ListItem>
+											</ListItem> */}
 										</>
 									}
 									connectorIcon={true}
