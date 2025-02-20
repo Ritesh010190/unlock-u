@@ -522,24 +522,12 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 										<Box className='default-kr-list-inner'>
 											<Box className='default-okr-status-info'>
 												{keyData.status === 2 && <Chip className='published-chip' label={keyData.statusName} />}
-												{keyData.status === 1 && (
-													<Chip
-														className='published-updated-chip'
-														/* label={t('publishedUpdated')} */ label={keyData.statusName}
-													/>
-												)}
+												{keyData.status === 1 && <Chip className='published-updated-chip' label={keyData.statusName} />}
 												{keyData.status === 3 && <Chip className='unpublished-chip' label={keyData.statusName} />}
-												{keyData.status === 4 && (
-													<Chip
-														className='published-updated-chip'
-														/* label={t('publishedUpdated')} */ label={keyData.statusName}
-													/>
-												)}
+												{keyData.status === 4 && <Chip className='published-updated-chip' label={keyData.statusName} />}
 											</Box>
 											<Box className='default-kr-name'>
 												<Typography>{keyData.name}</Typography>
-											</Box>
-											<ListItem className='default-okr-col2'>
 												<OrgKpisAssignChip
 													defaultOkrFormDetails={{
 														assignIds: keyData.defaultGoalKeyAssignDetails,
@@ -549,9 +537,39 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 													keyIndex={keyIndex}
 													hideLabelButton={true}
 												/>
-											</ListItem>
+											</Box>
+											<Box className='default-okr-actions'>
+												<Box className='set-timeline-area'>
+													<Box className='timeline-field'>
+														{keyData?.publishedOn ? (
+															<Box className='set-timeline-area'>
+																<Box className='timeline-field'>
+																	<Box className='calendar-btn'>
+																		<OKRButton
+																			title={t('publishedOn')}
+																			text={
+																				keyData?.publishedOn
+																					? `${getMonthDate(keyData?.publishedOn)} (${
+																							selectedCycleDetails
+																								? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
+																								: ''
+																					  })}`
+																					: ''
+																			}
+																			icon={<CalendarIcon />}
+																			disabled={true}
+																		/>
+																	</Box>
+																</Box>
+															</Box>
+														) : (
+															<></>
+														)}
+													</Box>
+												</Box>
+											</Box>
 										</Box>
-									))}{' '}
+									))}
 								</Collapse>
 							</Box>
 						</Box>

@@ -293,7 +293,7 @@ export const DefaultKpiAttributes = (props: any) => {
 							minRows={2}
 							maxRows={2}
 							value={keyData?.name || ''}
-							InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
+							InputProps={{ 'aria-label': t('kpiLabel'), disableUnderline: true }}
 							id='inputKpiTitle'
 							label={t('kpiLabel')}
 							onChange={handleKrNameChange}
