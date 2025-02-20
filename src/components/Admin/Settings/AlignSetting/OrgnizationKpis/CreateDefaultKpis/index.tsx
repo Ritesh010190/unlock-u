@@ -1646,9 +1646,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						<MainDrawer
 							open={openDefaultObjDrawer}
 							transitionDuration={{ enter: 500, exit: 1000 }}
-							headerTitle={`${
-								okrMasterData?.defaultOkrTagName ? 'Assign ' + okrMasterData?.defaultOkrTagName : t('defaultObjective')
-							}`}
+							headerTitle={t('orgnizationKpi')}
 							loader={showLoader}
 							children={
 								<Box className='drawer-inner-content'>
