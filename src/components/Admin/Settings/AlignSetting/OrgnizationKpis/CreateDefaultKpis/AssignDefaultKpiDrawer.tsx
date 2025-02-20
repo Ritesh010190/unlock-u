@@ -43,9 +43,10 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 		handleAllEmployeeSelection,
 		setAllEmployeeChecked,
 		handleSelectedRoleDeletion,
+		isDefaultOkrFormEditedData,
 	} = props;
 	const { t } = useTranslation();
-
+	console.log('isDefaultOkrFormEditedData', isDefaultOkrFormEditedData);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({
 		open: false,
 		message: '',
@@ -55,6 +56,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
+		console.log(defaultOkrFormDetails, defaultOkrFormDetails?.assignType);
 		if (defaultOkrFormDetails && defaultOkrFormDetails?.assignType) {
 			if (defaultOkrFormDetails?.assignType === Enums.ONE) {
 				setSelectedRoleTab(Enums.ZERO);
@@ -63,7 +65,9 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 				defaultOkrDesignationDetails &&
 					defaultOkrDesignationDetails?.length &&
 					defaultOkrDesignationDetails.forEach((item: any) => {
-						const isExist = defaultOkrFormDetails?.assignIds?.find((rec: any) => rec?.assignId === item?.designationId);
+						const isExist = defaultOkrFormDetails?.defaultGoalKeyAssignMappings?.find(
+							(rec: any) => rec?.assignId === item?.designationId
+						);
 						if (isExist) {
 							updateDetails.push({
 								label: item?.designationName || '',
@@ -81,7 +85,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 				defaultOkPerformanceRoleDetails &&
 					defaultOkPerformanceRoleDetails?.length &&
 					defaultOkPerformanceRoleDetails.forEach((item: any) => {
-						const isExist = defaultOkrFormDetails?.assignIds?.find(
+						const isExist = defaultOkrFormDetails?.defaultGoalKeyAssignMappings?.find(
 							(rec: any) => rec?.assignId === item?.performanceRoleId
 						);
 						if (isExist) {
@@ -96,7 +100,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 				setSelectedPerformanceRoleOptions(updateDetails);
 			} else if (defaultOkrFormDetails?.assignType === Enums.THREE) {
 				setSelectedRoleTab(Enums.TWO);
-				const updateDetails = defaultOkrFormDetails?.assignIds?.map((item: any) => {
+				const updateDetails = defaultOkrFormDetails?.defaultGoalKeyAssignMappings?.map((item: any) => {
 					return {
 						label: item?.name || '',
 						value: item?.assignId || 0,
@@ -119,7 +123,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [isDefaultOkrFormEditedData]);
 
 	const a11yProps = (index: number) => {
 		return {

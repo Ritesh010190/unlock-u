@@ -284,203 +284,111 @@ export const DefaultKpiAttributes = (props: any) => {
 
 	return (
 		<>
-			<Box className='default-kr-panel-head'>
-				<Box className='drawer-input-field helperText-bottom default-kr-name-field'>
-					<KeyResultIcon />
-					<TextField
-						fullWidth
-						multiline
-						minRows={2}
-						maxRows={2}
-						value={keyData?.name || ''}
-						placeholder={t('KeyResultPlaceholderText')}
-						InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
-						id='inputKrTitle'
-						onChange={handleKrNameChange}
-						error={keyData?.isKrNameError}
-						helperText={
-							keyData?.isKrNameError && keyData?.krNameErrorMsg ? (
-								<>
-									<ErrorIcon />
-									{keyData?.krNameErrorMsg}
-								</>
-							) : (
-								''
-							)
-						}
-					/>
-				</Box>
-				<Box className='drawer-input-field'>
-					<Tabs
-						className='okr-drawer-tabs'
-						value={selectedDefaultKrTab}
-						onChange={handleTabChange}
-						aria-label='Admin Tabs'
-					>
-						<Tab label={`${t('attributesLabel')}s`} value={0} {...a11yProps(0)} />
-					</Tabs>
-				</Box>
-			</Box>
-			<DefaultKpiAttributesTabPanel value={selectedDefaultKrTab} index={0}>
-				<Box className='drawer-tabs-panel default-kr-attributes-tabs-panel'>
-					<form className='drawer-form-fields' noValidate autoComplete='off'>
-						<Box className='drawer-input-field'>
-							<Box className={`helperText-bottom drawer-date-field`}>
-								<FormLabel id='set-a-duration' component='legend' className='custom-form-label'>
-									<CalendarIcon />
-									{t('setATimeframe')}
-								</FormLabel>
-								<ReactDateRangePicker
-									type={'KRAttribute'}
-									startDateValue={keyData?.startDate ? new Date(keyData?.startDate) : new Date()}
-									endDateValue={keyData?.endDate ? new Date(keyData?.endDate) : new Date()}
-									minimumDate={
-										defaultOkrFormDetails?.startDate ? new Date(defaultOkrFormDetails?.startDate) : new Date()
-									}
-									maximumDate={defaultOkrFormDetails?.endDate ? new Date(defaultOkrFormDetails?.endDate) : new Date()}
-									handleDateSelection={(
-										range: any,
-										start: any,
-										end: any,
-										selectionType: String,
-										isCycleChanged: Boolean,
-										selectedQuarterData: any
-									) => {
-										// console.log(range, start, end, selectionType, isCycleChanged, selectedQuarterData);
-										if (range && start && end) {
-											setSelectedKrDateRange(range);
-											setKeyData({ ...keyData, startDate: start, endDate: end });
-										}
-									}}
-									bottomChildComponent={<></>}
-									allCycleDetails={allCycleDetails}
-									selectedCycleDetails={selectedKrCycleDetails}
-									setSelectedCycleDetails={setSelectedKrCycleDetails}
-									isCurrentCycle={isCurrentCycle}
-									isCycleVisible={true}
-									numberOfCalendars={Enums.TWO}
-									selectionType={'range'}
-									selectedDateRange={selectedKrDateRange}
-									setSelectedDateRange={setSelectedKrDateRange}
-									isDateRangeTextFieldVisible={true}
-									isOnlyDueDateVisible={false}
-									isCycleDisable={true}
-									resToUseInCalendar={() => {}}
-									editModee={true}
-									setEditModee={() => {}}
-									showBottomText={true}
-								/>
-							</Box>
-						</Box>
-						<Box className='drawer-input-field default-kr-measure-unit'>
-							<FormLabel id='metric-label' className='label-des' component='legend' ref={prgressMeasureRef}>
-								<MetricIcon />
-								{t('progressMeasurement')}
-							</FormLabel>
-							<Box className='choose-metric-msg'>
-								<Typography id='metric-helptext' className='short-des-text'>
-									{t('chooseMetricTypeMessage')}
-								</Typography>
-							</Box>
-							<Box className='default-kr-choose-metric-field'>
-								{metricData.map((item: any, index: number) => {
-									const { Component } = item;
-									return (
-										<OKRButton
-											className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
-											handleClick={(event: any) => {
-												//setCallOut && setCallOut(initialCallout);
-												handleMetric(event, item);
-												//callOutMetricsField(item);
-											}}
-											key={index}
-											id={`measure-btn-${index}`}
-											icon={<Component />}
-											text={
-												item.name === 'Currency' ? (
-													<>
-														{item.description}
-														<KababIcon />
-													</>
-												) : (
-													item.description
-												)
-											}
-											// title={
-											// 	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
-											// 		item.name === 'Percentage' ? (
-											// 			t('percentageMetricText')
-											// 		) : item.name === 'Numbers' ? (
-											// 			t('numberMetricText')
-											// 		) : item.name === 'Currency' ? (
-											// 			t('currencyMetricText')
-											// 		) : item.name === 'Boolean' ? (
-											// 			t('booleanMetricText')
-											// 		) : item.name === 'NoUnits' ? (
-											// 			t('noUnitsMetricText')
-											// 		) : (
-											// 			<></>
-											// 		)
-											// 	) : (
-											// 		''
-											// 	)
-											// }
-											tooltipClassName='tooltip-layout4'
-										/>
-									);
-								})}
-								<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
-									{({ TransitionProps }) => (
-										<Grow {...TransitionProps}>
-											<Paper>
-												<ClickAwayListener onClickAway={handleClose}>
-													<CurrencyList open={openMenu} />
-												</ClickAwayListener>
-											</Paper>
-										</Grow>
-									)}
-								</Popper>
-								{keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? (
-									<Typography style={{ color: 'red' }}>
-										{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || t('metricTypeRequired')}
-									</Typography>
+			<Box className='drawer-content-panel'>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
+					<Box className='drawer-input-field helperText-bottom' id='kpi-name'>
+						<TextField
+							fullWidth
+							multiline
+							minRows={2}
+							maxRows={2}
+							value={keyData?.name || ''}
+							InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
+							id='inputKpiTitle'
+							label={t('kpiLabel')}
+							onChange={handleKrNameChange}
+							error={keyData?.isKrNameError}
+							helperText={
+								keyData?.isKrNameError && keyData?.krNameErrorMsg ? (
+									<>
+										<ErrorIcon />
+										{keyData?.krNameErrorMsg}
+									</>
 								) : (
-									<></>
-								)}
-							</Box>
+									''
+								)
+							}
+						/>
+					</Box>
+					<Box className='drawer-input-field default-kr-measure-unit'>
+						<FormLabel id='metric-label' className='label-des' component='legend' ref={prgressMeasureRef}>
+							<MetricIcon />
+							{t('progressMeasurement')}
+						</FormLabel>
+						<Box className='choose-metric-msg'>
+							<Typography id='metric-helptext' className='short-des-text'>
+								{t('chooseMetricTypeMessage')}
+							</Typography>
 						</Box>
-						{/* <Box className='drawer-input-field allow-users-switch'>
-							<Box className='switch-button'>
-								<FormControlLabel
-									control={
-										<Switch
-											id='isAddContributorAllow'
-											name='isAddContributorAllow'
-											checked={keyData?.isAddContributorAllow}
-											onChange={handleIsAddContributorAllowClick}
-										/>
-									}
-									label={t('Allow users to add contributors')}
-								/>
-							</Box>
-							<OKRButton className='allow-users-info-btn' icon={<ReportsTooltipIcon />} handleClick={handleOpen} />
-							<Popper
-								className={'role-description-popup report-header-tooltip'}
-								open={open}
-								anchorEl={anchorEl}
-								transition
-								placement={'bottom-start'}
-							>
-								<ClickAwayListener onClickAway={handleClose}>
-									<Box className='textarea-expand'>
-										<Typography>Test</Typography>
-									</Box>
-								</ClickAwayListener>
+						<Box className='default-kr-choose-metric-field'>
+							{metricData.map((item: any, index: number) => {
+								const { Component } = item;
+								return (
+									<OKRButton
+										className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
+										handleClick={(event: any) => {
+											//setCallOut && setCallOut(initialCallout);
+											handleMetric(event, item);
+											//callOutMetricsField(item);
+										}}
+										key={index}
+										id={`measure-btn-${index}`}
+										icon={<Component />}
+										text={
+											item.name === 'Currency' ? (
+												<>
+													{item.description}
+													<KababIcon />
+												</>
+											) : (
+												item.description
+											)
+										}
+										// title={
+										// 	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
+										// 		item.name === 'Percentage' ? (
+										// 			t('percentageMetricText')
+										// 		) : item.name === 'Numbers' ? (
+										// 			t('numberMetricText')
+										// 		) : item.name === 'Currency' ? (
+										// 			t('currencyMetricText')
+										// 		) : item.name === 'Boolean' ? (
+										// 			t('booleanMetricText')
+										// 		) : item.name === 'NoUnits' ? (
+										// 			t('noUnitsMetricText')
+										// 		) : (
+										// 			<></>
+										// 		)
+										// 	) : (
+										// 		''
+										// 	)
+										// }
+										tooltipClassName='tooltip-layout4'
+									/>
+								);
+							})}
+							<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<Paper>
+											<ClickAwayListener onClickAway={handleClose}>
+												<CurrencyList open={openMenu} />
+											</ClickAwayListener>
+										</Paper>
+									</Grow>
+								)}
 							</Popper>
-						</Box> */}
-					</form>
-				</Box>
-			</DefaultKpiAttributesTabPanel>
+							{keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? (
+								<Typography style={{ color: 'red' }}>
+									{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || t('metricTypeRequired')}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
+					</Box>
+				</form>
+			</Box>
 
 			{modalProps && modalProps.open && (
 				<DialogComponent

@@ -18,7 +18,7 @@ export const KpiCategoryNameDropdown: React.FC<any> = (props: any) => {
 	// Fetch categories from API
 	useEffect(() => {
 		fetchKpiCategories();
-	}, [categories]);
+	}, []);
 
 	return (
 		<Box className={`okr-team-dropdown kpi-category-dropdown ${openCategory ? 'active' : ''}`}>
@@ -35,7 +35,7 @@ export const KpiCategoryNameDropdown: React.FC<any> = (props: any) => {
 							<Box className='dropdown-multi-list-sub-panel'>
 								<List component='div' disablePadding>
 									{categories.map((category: any, index: any) => (
-										<ListItem key={index} component='div' onClick={() => handleCategorySelect(category?.name)}>
+										<ListItem key={index} component='div' onClick={() => handleCategorySelect(category)}>
 											<ListItemText primary={category?.name} />
 										</ListItem>
 									))}
