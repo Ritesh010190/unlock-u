@@ -18,6 +18,7 @@
 		.default-okrs-info-mssg {
 			@include flex;
 			@include align-items(center);
+			margin-left: 10px;
 			svg {
 				width: 14px;
 				height: 14px;
