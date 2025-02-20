@@ -150,6 +150,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [defaultOkPerformanceRoleDetails, setDefaultOkrPerformanceDetails] = useState([]);
 	const [editDetails, setEditDetails] = useState<any>(null);
 	const [isDefaultOkrFormEdited, setIsDefaultOkrFormEdited] = useState<boolean>(false);
+	const [isDefaultOkrFormEditedData, setIsDefaultOkrFormEditedData] = useState<any>(null);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<any>(0);
 	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
@@ -645,6 +646,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					setSelectedOkrListCycleDetails={setSelectedCycleDetails}
 					showApiMsg={showApiMsg}
 					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
+					isDefaultOkrFormEditedData={isDefaultOkrFormEditedData}
+					setIsDefaultOkrFormEditedData={setIsDefaultOkrFormEditedData}
 					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
 					setHighlightDefaultOkr={setHighlightDefaultOkr}
 					openDefaultObjDrawer={openDefaultObjDrawer}

@@ -320,32 +320,34 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 			{!listLoading && listingData.length > 0 && (
 				<Box className='default-okr-list-head'>
 					<Box className='default-okr-list-head-left'>
-						<Box className='expand-collapse-all'>
+						<Box className='expand-all'>
 							{expandedKrList.length === listingData.length ? (
 								<OKRButton
-									className='expand-collapse-btn'
+									className='expand-all-inner collapse-active'
 									title={
 										<Typography variant='body2' className='expand-txt'>
 											{t('collapseAllLabel')}
 										</Typography>
 									}
-									text={<CollapseAllIcon />}
+									text={<RightArrowIcon />}
 									handleClick={(e) => handleCollapseAll()}
 								/>
 							) : (
 								<OKRButton
-									className='expand-collapse-btn'
+									className='expand-all-inner'
 									title={
 										<Typography variant='body2' className='expand-txt'>
 											{t('expendAllLabel')}
 										</Typography>
 									}
-									text={<ExpandAllIcon />}
+									text={<RightArrowIcon />}
 									handleClick={(e) => handleExpandAll()}
 								/>
 							)}
 						</Box>
-						<Typography variant='h6'>{t('keyPerformanceIndicators')}</Typography>
+						<Typography className='sort-obj-title' variant='h2'>
+							{t('keyPerformanceIndicators')}
+						</Typography>
 						{alertMessage && (
 							<Box className='default-okrs-info-mssg'>
 								<AlertInfoIcon />
@@ -354,12 +356,12 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 					<Box className='default-okr-list-head-right'>
-						<OKRButton
+						{/* <OKRButton
 							className='btn-circle-white download-btn'
 							icon={<DownloadIcon />}
 							title={t('downloadDefaultOKRs')}
 							handleClick={handleExportMyOkrReport}
-						></OKRButton>
+						></OKRButton> */}
 						<OKRButton
 							className='btn-primary'
 							title={republishButton === 4 ? 'Republish' : t('publishLabel')}
@@ -436,12 +438,12 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 								<Box className='default-obj-list-panel'>
 									<List disablePadding>
 										<ListItem className='default-okr-col1'>
-											<Box className='default-okr-status-info'>
+											{/* <Box className='default-okr-status-info'>
 												{objData.status === 2 && <Chip className='published-chip' label={objData.statusName} />}
 												{objData.status === 1 && <Chip className='published-updated-chip' label={objData.statusName} />}
 												{objData.status === 3 && <Chip className='unpublished-chip' label={objData.statusName} />}
 												{objData.status === 4 && <Chip className='published-updated-chip' label={objData.statusName} />}
-											</Box>
+											</Box> */}
 											<Box className='default-okr-name'>
 												<Typography>{objData.name}</Typography>
 											</Box>
@@ -451,11 +453,11 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 														expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1 ? 'expand' : 'collapse'
 													}`}
 													icon={<RightArrowIcon />}
-													text={objData.defaultGoalKeyResponse.length + ' Key Results'}
+													text={objData.defaultGoalKeyResponse.length + ' KPI'}
 													id={`kr-toggle-btn`}
 													handleClick={(e) => handleExpandKeyResult(e, objData)}
 												/>
-												<Box className='set-timeline-area'>
+												{/* <Box className='set-timeline-area'>
 													<Box className='calender-date'>
 														<Box className='timeline-field'>
 															<Box className='calendar-btn'>
@@ -471,10 +473,10 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 															</Box>
 														</Box>
 													</Box>
-												</Box>
+												</Box> */}
 												{selectedCycleDetails?.cycleStatus !== 1 && (
 													<Box className='default-okr-field-actions'>
-														<OKRButton
+														{/* <OKRButton
 															className='clone-btn'
 															id='obj-clone-btn'
 															icon={<CloneIcon />}
@@ -487,7 +489,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 															icon={<EditIcon />}
 															title={t('editLabel')}
 															handleClick={(e: any) => handleEditDefaultOkrClick(e, objData)}
-														/>
+														/> */}
 														<OKRButton
 															className='delete-btn'
 															id='obj-delete-btn'
@@ -536,47 +538,6 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 											</Box>
 											<Box className='default-kr-name'>
 												<Typography>{keyData.name}</Typography>
-											</Box>
-											<Box className='default-okr-actions'>
-												<Box className='set-timeline-area'>
-													<Box className='timeline-field'>
-														{/* {keyData?.publishedOn ? (
-															<Box className='set-timeline-area'>
-																<Box className='timeline-field'>
-																	<Box className='calendar-btn'>
-																		<OKRButton
-																			title={t('Published on')}
-																			text={
-																				keyData?.publishedOn
-																					? `${getMonthDate(keyData?.publishedOn)} (${
-																							selectedCycleDetails
-																								? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
-																								: ''
-																					  })}`
-																					: ''
-																			}
-																			icon={<PublishedOnIcon />}
-																			disabled={true}
-																		/>
-																	</Box>
-																</Box>
-															</Box>
-														) : (
-															<></>
-														)} */}
-														<Box className='calendar-btn'>
-															<OKRButton
-																disabled
-																icon={<CalendarIcon />}
-																text={`${getMonthDate(keyData.endDate)} (${
-																	selectedCycleDetails
-																		? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
-																		: ''
-																})`}
-															/>
-														</Box>
-													</Box>
-												</Box>
 											</Box>
 										</Box>
 									))}{' '}

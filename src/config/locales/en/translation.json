@@ -2361,6 +2361,7 @@
 	"finalRatingLogNotes": "The response log will remain confidential to the employee however, the final response submitted will be seen. Only Manager and above reviewers can make changes to the final rating fields which will be logged below.",
 	"justifyCommentTitle": "Justification comment",
 	"kpisLabel": "KPIs",
+	"kpiLabel": "KPI",
 	"justifyCommentPlaceholder": "Enter your justification comments",
 	"finalCommentsPlaceholder": "Enter your final comments",
 	"noReviewWorkflowReversal": "No review workflow reversals done yet",
@@ -2391,5 +2392,6 @@
 	"kpiGracePeriodToUpdateProgress":"Mention number of days from end of the cycle until which the KPI progress for that cycles KPIs can be added.",
 	"orgnizationKpi":"Organization KPI",
 	"keyPerformanceIndicators":"Key Performance Indicator's",
-	"letsAddKpi":"Let's add a KPI"
+	"letsAddKpi":"Let's add a KPI",
+	"kpiAttributes":"KPI Attributes"
 }
