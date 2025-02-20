@@ -95,6 +95,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 				...defaultOkrFormDetails,
 				kpiCategoryMasterId: category.kpiCategoryMasterId,
 				kpiCategoryMasterName: category.name,
+				name: category.name,
 			});
 		setIsFieldEnabled(true);
 		handleClickAway();
