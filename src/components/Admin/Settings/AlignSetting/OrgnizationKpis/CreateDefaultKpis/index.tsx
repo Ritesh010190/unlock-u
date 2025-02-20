@@ -35,6 +35,8 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 		defaultOkrDesignationDetails,
 		defaultOkPerformanceRoleDetails,
 		selectedCycleDetailsInTab,
+		isDefaultOkrFormEditedData,
+		setIsDefaultOkrFormEditedData,
 		mode = 'Add',
 		// editDetails,
 		showLoader,
@@ -214,8 +216,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 		setIsDefaultOkrFormEdited(false);
 	};
 
-	const handleDrawerOpen = () => {
+	const handleDrawerOpen = (krItem: any, krIndex: any) => {
 		setIsDefaultOkrFormEdited(false);
+		setIsDefaultOkrFormEditedData({ krItem, krIndex });
 		setOpenDefaultObjDrawer(true);
 	};
 	const handleKrDrawerOpen = (e: any, krItem: any, krIndex: number) => {
@@ -329,17 +332,20 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 								value: Enums.ZERO,
 							},
 						],
-						4
+						4,
+						isDefaultOkrFormEditedData?.krIndex
 					);
 					setDefaultOkrFormEdited(false);
+					setIsDefaultOkrFormEditedData(null);
 					setIsDefaultOkrFormEdited(true);
 					setOpenDefaultObjDrawer(false);
 				} else {
 					const message = t('selectRoleMessage');
 					if (selectedRoleTab === 0) {
 						if (selectedDesignationOptions && selectedDesignationOptions?.length) {
-							handleUpdateAssignIds(selectedDesignationOptions, 1);
+							handleUpdateAssignIds(selectedDesignationOptions, 1, isDefaultOkrFormEditedData?.krIndex);
 							setDefaultOkrFormEdited(false);
+							setIsDefaultOkrFormEditedData(null);
 							setIsDefaultOkrFormEdited(true);
 							setOpenDefaultObjDrawer(false);
 						} else {
@@ -351,8 +357,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						}
 					} else if (selectedRoleTab === 1) {
 						if (selectedPerformanceRoleOptions && selectedPerformanceRoleOptions?.length) {
-							handleUpdateAssignIds(selectedPerformanceRoleOptions, 2);
+							handleUpdateAssignIds(selectedPerformanceRoleOptions, 2, isDefaultOkrFormEditedData?.krIndex);
 							setDefaultOkrFormEdited(false);
+							setIsDefaultOkrFormEditedData(null);
 							setIsDefaultOkrFormEdited(true);
 							setOpenDefaultObjDrawer(false);
 						} else {
@@ -364,8 +371,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						}
 					} else if (selectedRoleTab === 2) {
 						if (selectedUsersOptions && selectedUsersOptions?.length) {
-							handleUpdateAssignIds(selectedUsersOptions, 3);
+							handleUpdateAssignIds(selectedUsersOptions, 3, isDefaultOkrFormEditedData?.krIndex);
 							setDefaultOkrFormEdited(false);
+							setIsDefaultOkrFormEditedData(null);
 							setIsDefaultOkrFormEdited(true);
 							setOpenDefaultObjDrawer(false);
 						} else {
@@ -387,6 +395,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					setOpenDefaultObjDrawer(false);
 					setIsDefaultOkrFormEdited(true);
 					setDefaultOkrFormEdited(false);
+					setIsDefaultOkrFormEditedData(null);
 					setSelectedRoleTab(0);
 				}
 			}
@@ -409,6 +418,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				setSelectedUsersOptions([]);
 				setAllEmployeeChecked(false);
 				setDefaultOkrFormEdited(false);
+				setIsDefaultOkrFormEditedData(null);
 				setSelectedRoleTab(0);
 			} else if (modalPerformanceProps?.type === 'KrWeightToggleChange') {
 				const { checked, krItem, krIndex } = modalPerformanceProps?.details || {};
@@ -840,27 +850,14 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					...defaultGoalKeyObject,
 					startDate: selectedCycleDetails?.defaultStartDate || selectedCycleDetails?.startDate,
 					endDate: selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate,
-					defaultGoalKeyAssignMappings:
-						assignType === Enums.FOUR
-							? assignIds
-							: assignIds && assignIds?.length
-							? assignIds?.map((item: any) => {
-									return {
-										...item,
-										defaultGoalKeyAssignMappingId: Enums.ZERO,
-										defaultGoalKeyId: defaultGoalObjectiveId || Enums.ZERO,
-										weight: Enums.ONE,
-										startValue: Enums.ZERO,
-										targetValue: Enums.ZERO,
-									};
-							  })
-							: [],
 				},
 			],
 		});
 	};
-	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number) => {
+	console.log('defaultOkrFormDetails', defaultOkrFormDetails);
+	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number, krIndex = -1) => {
 		try {
+			console.log(isDefaultOkrFormEditedData, krIndex);
 			const { defaultGoalKeys } = defaultOkrFormDetails || {};
 			const updatedAssignIds =
 				assignType === Enums.FOUR
@@ -889,32 +886,39 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					  })
 					: [];
 			let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
-			updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any) => {
-				const updatedDefaultGoalKeyAssignMappings =
-					updatedAssignIds && updatedAssignIds?.length
-						? updatedAssignIds?.map((item: any) => {
-								let findData = null;
-								if (defaultOkrFormDetails?.assignType === assignType) {
-									findData = rec?.defaultGoalKeyAssignMappings.find((re: any) => re?.assignId === item?.assignId);
-								}
+			updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any, recIndex: number) => {
+				if (krIndex !== -1 && krIndex === recIndex) {
+					const updatedDefaultGoalKeyAssignMappings =
+						updatedAssignIds && updatedAssignIds?.length
+							? updatedAssignIds?.map((item: any) => {
+									let findData = null;
+									if (defaultOkrFormDetails?.assignType === assignType) {
+										findData = rec?.defaultGoalKeyAssignMappings.find((re: any) => re?.assignId === item?.assignId);
+									}
 
-								return {
-									...item,
-									defaultGoalKeyAssignMappingId: Enums.ZERO,
-									// assignId: item?.assignId || Enums.ZERO,
-									defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
-									// defaultGoalObjectiveAssignMappingId: item?.defaultGoalObjectiveAssignMappingId || Enums.ZERO,
-									weight: rec?.isWeightSame ? rec?.weight : findData?.weight || Enums.ONE,
-									startValue: rec?.isTargetSame ? rec?.startValue : findData?.startValue || Enums.ZERO,
-									targetValue: rec?.isTargetSame ? rec?.targetValue : findData?.targetValue || Enums.ZERO,
-								};
-						  })
-						: [];
-				return {
-					...rec,
-					isKrEdited: true,
-					defaultGoalKeyAssignMappings: [...updatedDefaultGoalKeyAssignMappings],
-				};
+									return {
+										...item,
+										defaultGoalKeyAssignMappingId: Enums.ZERO,
+										// assignId: item?.assignId || Enums.ZERO,
+										defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
+										// defaultGoalObjectiveAssignMappingId: item?.defaultGoalObjectiveAssignMappingId || Enums.ZERO,
+										weight: rec?.isWeightSame ? rec?.weight : findData?.weight || Enums.ONE,
+										startValue: rec?.isTargetSame ? rec?.startValue : findData?.startValue || Enums.ZERO,
+										targetValue: rec?.isTargetSame ? rec?.targetValue : findData?.targetValue || Enums.ZERO,
+									};
+							  })
+							: [];
+					return {
+						...rec,
+						isKrEdited: true,
+						assignType,
+						defaultGoalKeyAssignMappings: [...updatedDefaultGoalKeyAssignMappings],
+					};
+				} else {
+					return {
+						...rec,
+					};
+				}
 			});
 
 			setDefaultOkrFormDetails({
@@ -1094,7 +1098,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	};
 	const validateDraftForm = (type = 1) => {
 		if (type === Enums.ONE) {
-			if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
+			if (!defaultOkrFormDetails?.kpiCategoryMasterId) {
 				setOkrNameError({ error: true, errorText: t('addObjTitle') });
 				return false;
 			} else {
@@ -1281,6 +1285,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
+			console.log('handleDraftDefaultOkrClick');
 			if (validateDraftForm(Enums.ONE)) {
 				setShowLoader(true);
 				setOkrNameError({ error: false, errorText: '' });
@@ -1615,6 +1620,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						handleKrDrawerOpen={handleKrDrawerOpen}
 						defaultOkrFormDetails={defaultOkrFormDetails}
 						handleObjectiveNameChange={handleObjectiveNameChange}
+						setDefaultOkrFormDetails={setDefaultOkrFormDetails}
 						handleKrNameChange={handleKrNameChange}
 						handleOkrDeletionClick={handleOkrDeletionClick}
 						handleKRDeletionClick={handleKRDeletionClick}
@@ -1650,6 +1656,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 									<AssignDefaultKpiDrawer
 										selectedAssignTab={selectedAssignTab}
 										handleTabChange={handleTabChange}
+										isDefaultOkrFormEditedData={isDefaultOkrFormEditedData}
 										selectedRoleTab={selectedRoleTab}
 										setSelectedRoleTab={setSelectedRoleTab}
 										defaultOkrDesignationDetails={defaultOkrDesignationDetails}
@@ -1661,8 +1668,14 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 										setSelectedPerformanceRoleOptions={setSelectedPerformanceRoleOptions}
 										selectedUsersOptions={selectedUsersOptions}
 										setSelectedUsersOptions={setSelectedUsersOptions}
-										handleUpdateAssignIds={handleUpdateAssignIds}
-										defaultOkrFormDetails={defaultOkrFormDetails}
+										handleUpdateAssignIds={(prop1: any, prop2: number) => {
+											handleUpdateAssignIds(prop1, prop2, isDefaultOkrFormEditedData?.krIndex);
+										}}
+										defaultOkrFormDetails={
+											isDefaultOkrFormEditedData
+												? defaultOkrFormDetails.defaultGoalKeys[isDefaultOkrFormEditedData.krIndex]
+												: []
+										}
 										allEmployeeChecked={allEmployeeChecked}
 										handleAllEmployeeSelection={handleAllEmployeeSelection}
 										setAllEmployeeChecked={setAllEmployeeChecked}
@@ -1681,9 +1694,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (
 						<MainDrawer
 							open={openDefaultKrDrawer.open}
-							drawerClassName={'main-drawer-panel default-kr-attribute-panel'}
+							drawerClassName={'main-drawer-panel main-drawer-titlepanel default-kr-attribute-panel'}
 							transitionDuration={{ enter: 500, exit: 1000 }}
-							headerTitle={t('keyResult')}
+							headerTitle={t('kpiAttributes')}
 							loader={showLoader}
 							children={
 								<Box className='drawer-inner-content'>

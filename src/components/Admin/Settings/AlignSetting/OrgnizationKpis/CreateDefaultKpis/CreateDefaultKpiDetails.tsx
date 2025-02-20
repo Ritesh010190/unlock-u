@@ -36,6 +36,7 @@ import { OrgKpisAssignChip } from '../OrgKpisAssignChip';
 export const CreateDefaultKpiDetails = (props: any) => {
 	const {
 		defaultOkrFormDetails,
+		setDefaultOkrFormDetails,
 		handleObjectiveNameChange,
 		handleKrNameChange,
 		handleKrDrawerOpen,
@@ -76,6 +77,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 	const [categories, setCategories] = useState<any>([]);
 	const [openCategory, setOpenCategory] = useState<boolean>(false);
 	const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+	const [selectedCategoryData, setSelectedCategoryData] = useState<any>({});
 	const [isFieldEnabled, setIsFieldEnabled] = useState<boolean>(false);
 
 	const handleClick = () => {
@@ -85,8 +87,15 @@ export const CreateDefaultKpiDetails = (props: any) => {
 	const handleClickAway = () => {
 		setOpenCategory(false);
 	};
-	const handleCategorySelect = (category: string) => {
-		setSelectedCategory(category);
+	const handleCategorySelect = (category: any) => {
+		setSelectedCategory(category.name);
+		setSelectedCategoryData(category);
+		setDefaultOkrFormDetails &&
+			setDefaultOkrFormDetails({
+				...defaultOkrFormDetails,
+				kpiCategoryMasterId: category.kpiCategoryMasterId,
+				kpiCategoryMasterName: category.name,
+			});
 		setIsFieldEnabled(true);
 		handleClickAway();
 	};
@@ -328,11 +337,16 @@ export const CreateDefaultKpiDetails = (props: any) => {
 														)
 													}
 												/>
-												<OrgKpisAssignChip
-													handleDrawerOpen={handleDrawerOpen}
-													defaultOkrFormDetails={defaultOkrFormDetails}
-													okrRoleError={okrRoleError}
-												/>
+												{krItem?.name && krItem?.name?.trim() !== '' && (
+													<OrgKpisAssignChip
+														handleDrawerOpen={handleDrawerOpen}
+														krItem={krItem}
+														krIndex={krIndex}
+														defaultOkrFormDetails={defaultOkrFormDetails}
+														setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+														okrRoleError={okrRoleError}
+													/>
+												)}
 											</Box>
 											{krItem?.name && krItem?.name?.trim() !== '' ? (
 												<Box className='default-okr-field-actions'>
