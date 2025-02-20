@@ -518,7 +518,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 									timeout='auto'
 									unmountOnExit
 								>
-									{objData.defaultGoalKeyResponse.map((keyData: any) => (
+									{objData.defaultGoalKeyResponse.map((keyData: any, keyIndex: number) => (
 										<Box className='default-kr-list-inner'>
 											<Box className='default-okr-status-info'>
 												{keyData.status === 2 && <Chip className='published-chip' label={keyData.statusName} />}
@@ -528,6 +528,15 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 											</Box>
 											<Box className='default-kr-name'>
 												<Typography>{keyData.name}</Typography>
+												<OrgKpisAssignChip
+													defaultOkrFormDetails={{
+														assignIds: keyData.defaultGoalKeyAssignDetails,
+														assignType: keyData.assignType,
+													}}
+													krItem={keyData}
+													keyIndex={keyIndex}
+													hideLabelButton={true}
+												/>
 											</Box>
 											<Box className='default-okr-actions'>
 												<Box className='set-timeline-area'>

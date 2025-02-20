@@ -1105,10 +1105,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				return true;
 			}
 		} else if (type === Enums.TWO || type === Enums.THREE) {
-			if (!defaultOkrFormDetails?.assignIds || defaultOkrFormDetails?.assignIds?.length === Enums.ZERO) {
-				setOkrRoleError({ error: true, errorText: t('roleRequiredAlertMssg') });
-				return false;
-			} else if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
+			if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
 				setOkrNameError({ error: true, errorText: t('addObjTitle') });
 				return false;
 			} else if (defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length > 1) {
@@ -1120,10 +1117,8 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 							(rec: any) =>
 								!rec?.name ||
 								rec?.name?.trim() === '' ||
-								!rec.metricType ||
-								(rec?.isTargetSame && !rec.targetValue && !rec.startValue) ||
-								(rec?.isTargetSame && rec.targetValue && rec.startValue && rec.targetValue === rec.startValue) ||
-								(rec.metricType === Enums.TWO && !rec?.currencyId)
+								!rec.defaultGoalKeyAssignMappings ||
+								rec?.defaultGoalKeyAssignMappings.length === 0
 					  )
 					: -1;
 				if (krDataWithNoNames > -1) {
@@ -1425,12 +1420,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
-					status:
-						defaultOkrFormDetails?.status === Enums.TWO
-							? Enums.FOUR
-							: defaultOkrFormDetails?.status === Enums.FOUR
-							? Enums.FOUR
-							: Enums.TWO,
+					status: Enums.TWO,
 					isUpdatedNotPublished: false,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
@@ -1439,12 +1429,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 									.map((rec: any) => {
 										return {
 											...rec,
-											status:
-												defaultOkrFormDetails?.status === Enums.TWO
-													? Enums.FOUR
-													: defaultOkrFormDetails?.status === Enums.FOUR
-													? Enums.FOUR
-													: Enums.TWO,
+											status: Enums.TWO,
 											isUpdatedNotPublished: false,
 										};
 									})
