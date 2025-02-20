@@ -423,7 +423,12 @@ export const KpiListRole: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 					{localRoleList && localRoleList?.length === 0 ? (
-						<NoRecord noRecordMessage={t('mainNoRecord')} subHead={t('subNoRecord')} noImg={NouserImg} {...props} />
+						<NoRecord
+							noRecordMessage={t('mainNoRecord')}
+							subHead={t('startAssigningText')}
+							noImg={NouserImg}
+							{...props}
+						/>
 					) : (
 						<></>
 					)}
