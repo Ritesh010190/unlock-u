@@ -212,9 +212,9 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 			if (okrDetails?.status === Enums.ONE) {
 				let msg = '';
 				if (okrDetails?.defaultGoalKeyResponse?.length === Enums.ZERO) {
-					msg = t('deleteOkrAlertMessage');
+					msg = t('deleteKpiCategoryMessage');
 				} else if (okrDetails?.defaultGoalKeyResponse?.length) {
-					msg = t('deleteOkrAlertMessageNew');
+					msg = t('deleteListingKpiCatMessage');
 				}
 				setModalPerformanceProps({
 					open: true,
@@ -229,7 +229,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 					details: {
 						okrDetails: okrDetails,
 						deleteType: 'DefaultOKR',
-						headingText: t('deleteOkrAlertMessageNew'),
+						headingText: t('deleteListingKpiCatMessage'),
 						subHeading: '',
 						matchString: Enums.DELETE_TEXT,
 					},
@@ -553,7 +553,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 																							selectedCycleDetails
 																								? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
 																								: ''
-																					  })}`
+																					  })`
 																					: ''
 																			}
 																			icon={<CalendarIcon />}
