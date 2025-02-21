@@ -491,9 +491,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 							? okrDetails?.defaultGoalKeys?.filter((item: any) => item.name)
 							: [];
 					if (goalKeys?.length === Enums.ZERO) {
-						msg = t('deleteOkrAlertMessage');
+						msg = t('deleteKpiCategoryMessage');
 					} else if (goalKeys?.length) {
-						msg = t('deleteOkrAlertMessageNew');
+						msg = t('deleteListingKpiCatMessage');
 					}
 					setModalPerformanceProps({
 						open: true,
@@ -509,7 +509,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						module: 'confirmation',
 						details: {
 							deleteType: 'OKR',
-							headingText: t('deleteOkrAlertMessage'),
+							headingText: t('deleteKpiCategoryMessage'),
 							okrDetails,
 							//subHeading: t('deletePerformanceCycleSubHead'),
 							//matchString: Enums.DELETE_TEXT,
@@ -519,7 +519,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			} else {
 				setModalPerformanceProps({
 					open: true,
-					message: t('deleteOkrAlertMessage'),
+					message: t('deleteKpiCategoryMessage'),
 					details: '',
 					type: 'OKRDelete',
 				});
@@ -538,7 +538,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					module: 'confirmation',
 					details: {
 						deleteType: 'KR',
-						headingText: t('deleteKeyResultConfirmation'),
+						headingText: t('deleteKpiMessage'),
 						item: krItem,
 						indexValue: krIndex,
 					},
@@ -546,7 +546,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			} else {
 				setModalPerformanceProps({
 					open: true,
-					message: t('deleteKeyResultConfirmation'),
+					message: t('deleteKpiMessage'),
 					details: {
 						item: krItem,
 						indexValue: krIndex,
