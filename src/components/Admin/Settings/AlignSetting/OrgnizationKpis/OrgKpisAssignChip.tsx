@@ -45,7 +45,6 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 		try {
 			const assignIds = krItem?.defaultGoalKeyAssignMappings || [];
 			const max9Items = assignIds && assignIds?.length > maxChipCount ? assignIds.slice(0, maxChipCount) : assignIds;
-
 			return max9Items;
 		} catch (error) {
 			return [];
