@@ -137,6 +137,8 @@
 				@include animation(slide-down 1s);
 				position: relative;
 				.default-kr-list-inner {
+					@include flex;
+					@include justify-content(space-between);
 					min-height: 88px;
 					padding-top: 7px;
 					padding-bottom: 13px;
@@ -145,6 +147,12 @@
 					margin-bottom: 10px;
 					background: $color-bg-form;
 					@include border-radius(6px);
+					.default-kr-list-inner-left {
+						width: 50%;
+					}
+					.default-kr-list-inner-right {
+						width: 50%;
+					}
 					.default-kr-name {
 						margin-bottom: 10px;
 					}

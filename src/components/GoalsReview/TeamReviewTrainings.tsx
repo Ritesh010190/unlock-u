@@ -109,8 +109,8 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						<Box className='course-card-panel'>
 							<Box className='courses-img no-course-img'>
 								<Box className='no-img-content'>
-									{/* <GreyLogo />
-								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
+									<GreyLogo />
+									<Typography variant='h6' dangerouslySetInnerHTML={{ __html: t('noCourseOrTraining') }}></Typography>
 								</Box>
 							</Box>
 							<Box className='courses-content-section'>
@@ -156,8 +156,8 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						<Box className='course-card-panel'>
 							<Box className='courses-img no-course-img'>
 								<Box className='no-img-content'>
-									{/* <GreyLogo />
-								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
+									<GreyLogo />
+									<Typography variant='h6' dangerouslySetInnerHTML={{ __html: t('noCourseOrTraining') }}></Typography>
 								</Box>
 							</Box>
 							<Box className='courses-content-section'>
@@ -203,8 +203,8 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						<Box className='course-card-panel'>
 							<Box className='courses-img no-course-img'>
 								<Box className='no-img-content'>
-									{/* <GreyLogo />
-								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
+									<GreyLogo />
+									<Typography variant='h6' dangerouslySetInnerHTML={{ __html: t('noCourseOrTraining') }}></Typography>
 								</Box>
 							</Box>
 							<Box className='courses-content-section'>
@@ -250,8 +250,8 @@ export const TeamReviewTrainings: React.FC<any> = (props) => {
 						<Box className='course-card-panel'>
 							<Box className='courses-img no-course-img'>
 								<Box className='no-img-content'>
-									{/* <GreyLogo />
-								<Typography variant='h6'>{t('moreAacademiesText')}</Typography> */}
+									<GreyLogo />
+									<Typography variant='h6' dangerouslySetInnerHTML={{ __html: t('noCourseOrTraining') }}></Typography>
 								</Box>
 							</Box>
 							<Box className='courses-content-section'>
