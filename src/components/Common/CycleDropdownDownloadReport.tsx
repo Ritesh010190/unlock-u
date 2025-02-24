@@ -234,7 +234,7 @@ export const CycleDropdownDownloadReport: React.FC<any> = (props) => {
 													onClick={(e: any) => {
 														handleClickAway();
 														setPerformList(item);
-														handleCycleClick(item.performanceCycleId, item.name);
+														handleCycleClick(item.performanceCycleId, item.name, '', item.performanceGoalReviewCycleId); // in here
 													}}
 												>
 													<ListItemText primary={item.name} />
