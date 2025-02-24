@@ -86,13 +86,15 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		const id = document.getElementById('createLinkPopupDetail');
 		const id2 = document.getElementById('back-to-main');
 		const class1 = document.getElementsByClassName('ck-body-wrapper');
+		const class2 = document.getElementsByClassName('category-settings-drawer');
 		if (
 			ref.current &&
 			checkUnSavePopUpVisible(event) &&
 			isDataChanged &&
 			((!ref.current?.contains(event.target) &&
 				!id?.contains(event.target) &&
-				!(class1.length > 0 && class1[0].contains(event.target))) ||
+				!(class1.length > 0 && class1[0].contains(event.target)) &&
+				!(class2.length > 0 && class2[0].contains(event.target))) ||
 				id2?.contains(event.target))
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
