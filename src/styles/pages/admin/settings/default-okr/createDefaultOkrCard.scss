@@ -77,6 +77,17 @@
 								}
 							}
 						}
+						.assign-role-settings-list {
+							&.no-weightage {
+								.okr-list-panel-head,
+								.assign-role-panel-content {
+									.assign-role-col1,
+									.assign-role-col2 {
+										width: 36%;
+									}
+								}
+							}
+						}
 					}
 				}
 			}

@@ -489,7 +489,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																</Box>
 															</Box>
 
-															<Box className='assign-role-settings-list'>
+															<Box className='assign-role-settings-list no-weightage'>
 																<Box className='okr-list-panel-head'>
 																	<List component='ul' disablePadding>
 																		<ListItem className='assign-role-col1'>
@@ -567,7 +567,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																				</Typography>
 																			)}
 																		</ListItem>
-																		<ListItem className='assign-role-col3'>
+																		{/* <ListItem className='assign-role-col3'>
 																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
 																				<Typography variant='body2'>
 																					<span className='txt-wrap'>{t('weightLabel')}</span>
@@ -598,7 +598,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																					</span>
 																				</Typography>
 																			)}
-																		</ListItem>
+																		</ListItem> */}
 																		<ListItem className='assign-role-col4'>
 																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
 																				<Typography variant='body2'>
@@ -647,7 +647,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																					: ''}
 																			</Box>
 																		</ListItem>
-																		<ListItem className='assign-role-col3'>
+																		{/* <ListItem className='assign-role-col3'>
 																			<Box className='weight-box'>
 																				<Box className='weight-field'>
 																					<OKRButton
@@ -677,7 +677,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																					)}
 																				</Box>
 																			</Box>
-																		</ListItem>
+																		</ListItem> */}
 																		<ListItem className='assign-role-col4'>
 																			<Box className='kr-metrics-fileds kr-metrics-full-width'>
 																				<Box className='kr-metrics-fileds-inner'>
@@ -833,7 +833,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																								: role?.userCount || Enums.ZERO}
 																						</Typography>
 																					</ListItem>
-																					<ListItem className='assign-role-col3'>
+																					{/* <ListItem className='assign-role-col3'>
 																						<Box className='weight-box'>
 																							<Box className='weight-field'>
 																								<OKRButton
@@ -846,7 +846,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																								/>
 																							</Box>
 																						</Box>
-																					</ListItem>
+																					</ListItem> */}
 																					<ListItem className='assign-role-col4'>
 																						<Box className='kr-metrics-fileds kr-metrics-full-width'>
 																							<Box className='kr-metrics-fileds-inner'>
