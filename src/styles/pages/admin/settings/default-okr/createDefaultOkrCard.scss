@@ -78,6 +78,16 @@
 							}
 						}
 						.assign-role-settings-list {
+							.okr-list-panel-head {
+								> ul {
+									> li {
+										&:before {
+											bottom: auto;
+											top: 11px;
+										}
+									}
+								}
+							}
 							&.no-weightage {
 								.okr-list-panel-head,
 								.assign-role-panel-content {
