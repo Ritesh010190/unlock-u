@@ -379,7 +379,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<ListItemAvatar>
 														<AlignIcon />
 													</ListItemAvatar>
-													<ListItemText primary={t('alignOkrsLabel')} />
+													<ListItemText primary={t('alignLabel')} />
 												</ListItem>
 											) : (
 												<></>

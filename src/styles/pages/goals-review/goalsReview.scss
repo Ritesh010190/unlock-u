@@ -1188,6 +1188,7 @@
 						@include justify-content(center);
 						@include flex-direction(column);
 						height: 100%;
+						text-align: center;
 						h6 {
 							margin-top: 4px;
 						}

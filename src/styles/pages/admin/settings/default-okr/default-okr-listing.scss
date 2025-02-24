@@ -18,6 +18,7 @@
 		.default-okrs-info-mssg {
 			@include flex;
 			@include align-items(center);
+			margin-left: 10px;
 			svg {
 				width: 14px;
 				height: 14px;
@@ -27,15 +28,54 @@
 				color: $color-text-info;
 			}
 		}
-		.expand-collapse-all {
-			margin-left: -24px;
-			.expand-collapse-btn {
-				padding: 5px;
-				color: $color-bg-filterbtn;
-				@include border-radius(24px);
-				svg {
-					width: 14px;
-					height: 14px;
+		// .expand-collapse-all {
+		// 	margin-left: -24px;
+		// 	.expand-collapse-btn {
+		// 		padding: 5px;
+		// 		color: $color-bg-filterbtn;
+		// 		@include border-radius(24px);
+		// 		svg {
+		// 			width: 14px;
+		// 			height: 14px;
+		// 		}
+		// 	}
+		// }
+		.expand-all {
+			@include flex;
+			@include align-items(center);
+			svg {
+				max-width: 13px;
+			}
+			.expand-txt {
+				opacity: 0;
+				font-size: 0px;
+				text-transform: capitalize;
+			}
+			.expand-all-inner {
+				width: 30px;
+				height: 30px;
+				margin-right: 0.25em;
+				@include flex;
+				@include align-items(center);
+				padding: 0;
+				@include border-radius(1em);
+				cursor: pointer;
+				@include transition-default;
+				background-color: transparent;
+				border: 1.4px solid transparent;
+				&.collapse-active {
+					background: $color-white;
+					border: 1.4px solid $color-border-tile;
+					svg {
+						@include transform(rotate(90deg));
+					}
+				}
+				&:hover {
+					background: $color-white;
+					border: 1.4px solid $color-border-tile;
+					svg {
+						@include transition-rotate;
+					}
 				}
 			}
 		}
@@ -97,6 +137,8 @@
 				@include animation(slide-down 1s);
 				position: relative;
 				.default-kr-list-inner {
+					@include flex;
+					@include justify-content(space-between);
 					min-height: 88px;
 					padding-top: 7px;
 					padding-bottom: 13px;
@@ -105,6 +147,12 @@
 					margin-bottom: 10px;
 					background: $color-bg-form;
 					@include border-radius(6px);
+					.default-kr-list-inner-left {
+						width: 50%;
+					}
+					.default-kr-list-inner-right {
+						width: 50%;
+					}
 					.default-kr-name {
 						margin-bottom: 10px;
 					}

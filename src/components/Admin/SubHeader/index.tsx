@@ -237,7 +237,7 @@ export const SubHeader: React.FC<any> = (props) => {
 								) : (
 									<></>
 								)}
-								{currentSettingTab !== 'alignGoals' && currentSettingTab !== 'goalReviews' && (
+								{currentSettingTab === 'performReview' && (
 									<PopperMenu
 										{...props}
 										anchorEl={anchorEl}
@@ -310,7 +310,7 @@ export const SubHeader: React.FC<any> = (props) => {
 						) : (
 							<></>
 						)}
-						{props.tabSelected === 3 && currentSettingTab === 'align' && !defaultOkrOpen ? (
+						{/* {props.tabSelected === 3 && currentSettingTab === 'align' && !defaultOkrOpen ? (
 							<>
 								<Button
 									className={open ? 'add-btn active' : 'add-btn'}
@@ -332,6 +332,7 @@ export const SubHeader: React.FC<any> = (props) => {
 													<ObjectiveIcon />
 												</ListItemAvatar>
 												<ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} />
+												<ListItemText primary={`${t('createNewOrganizationKpi')}`} />
 											</ListItem>
 											<ListItem id='import-okrs-tab' onClick={handleImportDrawerOpen}>
 												<ListItemAvatar>
@@ -357,7 +358,7 @@ export const SubHeader: React.FC<any> = (props) => {
 							</>
 						) : (
 							<></>
-						)}
+						)} */}
 						{props.tabSelected === 3 && currentSettingTab === 'alignGoals' ? (
 							<>
 								<Button

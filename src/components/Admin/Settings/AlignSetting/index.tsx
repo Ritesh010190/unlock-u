@@ -30,6 +30,8 @@ import { AlignSettingsTab } from './AlignSettingsTab';
 import { getOkrMasterData } from '../../../../action/myGoal';
 import AlertDialog from '../../../Common/Dialog';
 import { ImportOkrMainDrawer } from './AdminImportOkr/ImportOkrMainDrawer';
+import { OrganizationKpis } from './OrgnizationKpis';
+import { CreateDefaultKpi } from './OrgnizationKpis/CreateDefaultKpis';
 
 export const AlignSetting: React.FC<any> = (props: any) => {
 	const {
@@ -113,6 +115,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
 	const [orgOriginalData, setOrgOriginalData] = useState<any>({});
 	const [selectedDate, setDate] = useState(moment('2020-12-12'));
+	const [selectedKpiDate, setSelectedKpiDate] = useState(moment('2020-12-12'));
 	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false);
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [emailPlanningPeriodError, setEmailPlanningPeriodError] = useState<any>({
@@ -147,6 +150,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	const [defaultOkPerformanceRoleDetails, setDefaultOkrPerformanceDetails] = useState([]);
 	const [editDetails, setEditDetails] = useState<any>(null);
 	const [isDefaultOkrFormEdited, setIsDefaultOkrFormEdited] = useState<boolean>(false);
+	const [isDefaultOkrFormEditedData, setIsDefaultOkrFormEditedData] = useState<any>(null);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<any>(0);
 	const [openDefaultObjDrawer, setOpenDefaultObjDrawer] = useState<boolean>(false);
@@ -208,6 +212,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			setOrganisationDetails(parentOrganisation);
 			setOrgOriginalData(parentOrganisation);
 			setDate(parentOrganisation.cycleStartDate);
+			setSelectedKpiDate(parentOrganisation.kpiCycleStartDate);
 			if (parentOrganisation?.defaultOkrTagName || '') {
 				dispatch(setDefaultOkrName(parentOrganisation?.defaultOkrTagName || ''));
 			}
@@ -344,6 +349,11 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 			cycleId: organisationDetails.cycleId,
 			gracePeriod: organisationDetails.gracePeriod,
 			planningPeriod: organisationDetails.planningPeriod,
+			kpiPlanningPeriod: organisationDetails.kpiPlanningPeriod,
+			isWeightageAvailable: organisationDetails.isWeightageAvailable,
+			isConfidenceAvailable: organisationDetails.isConfidenceAvailable,
+			isTaskAvailable: organisationDetails.isTaskAvailable,
+			isNotesAvailable: organisationDetails.isNotesAvailable,
 			cycleStartDate: organisationDetails.cycleStartDate,
 			emailPlanningPeriod: organisationDetails.emailPlanningPeriod,
 			emailExecutionPeriod: organisationDetails.emailExecutionPeriod,
@@ -397,6 +407,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		setFormEdited(true);
 	};
 
+	//
 	const handleOrganisationFieldsChange = (e: any) => {
 		const { name, value } = e.target;
 		if (e.target.value !== 0) {
@@ -580,38 +591,73 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{defaultOkrOpen ? (
-				<CreateDefaultOkr
-					{...props}
-					refObject={refObject}
-					defaultOkrDetailsObj={defaultOkrDetailsObj}
-					setDefaultOkrOpen={setDefaultOkrOpen}
-					setTabSelected={setTabSelected}
-					allCycleDetails={cycleDetailsForDefaultOkr}
-					cycleId={cycleId}
-					defaultGoalKeyObject={defaultGoalKeyObject}
-					defaultOkrFormDetails={defaultOkrFormDetails}
-					setDefaultOkrFormDetails={setDefaultOkrFormDetails}
-					defaultOkrDesignationDetails={defaultOkrDesignationDetails}
-					defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
-					selectedCycleDetailsInTab={selectedCycleDetails}
-					mode={editDetails ? 'Edit' : 'Add'}
-					showLoader={showLoader}
-					setShowLoader={setShowLoader}
-					editDetails={editDetails}
-					setEditDetails={setEditDetails}
-					setSelectedCycle={setSelectedCycle}
-					setSelectedOkrListCycleDetails={setSelectedCycleDetails}
-					showApiMsg={showApiMsg}
-					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
-					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
-					setHighlightDefaultOkr={setHighlightDefaultOkr}
-					openDefaultObjDrawer={openDefaultObjDrawer}
-					setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
-					openDefaultKrDrawer={openDefaultKrDrawer}
-					setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
-					weightSelectionOpen={weightSelectionOpen}
-					setWeightSelectionOpen={setWeightSelectionOpen}
-				/>
+				// <CreateDefaultOkr
+				// 	{...props}
+				// 	refObject={refObject}
+				// 	defaultOkrDetailsObj={defaultOkrDetailsObj}
+				// 	setDefaultOkrOpen={setDefaultOkrOpen}
+				// 	setTabSelected={setTabSelected}
+				// 	allCycleDetails={cycleDetailsForDefaultOkr}
+				// 	cycleId={cycleId}
+				// 	defaultGoalKeyObject={defaultGoalKeyObject}
+				// 	defaultOkrFormDetails={defaultOkrFormDetails}
+				// 	setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+				// 	defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+				// 	defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+				// 	selectedCycleDetailsInTab={selectedCycleDetails}
+				// 	mode={editDetails ? 'Edit' : 'Add'}
+				// 	showLoader={showLoader}
+				// 	setShowLoader={setShowLoader}
+				// 	editDetails={editDetails}
+				// 	setEditDetails={setEditDetails}
+				// 	setSelectedCycle={setSelectedCycle}
+				// 	setSelectedOkrListCycleDetails={setSelectedCycleDetails}
+				// 	showApiMsg={showApiMsg}
+				// 	isDefaultOkrFormEdited={isDefaultOkrFormEdited}
+				// 	setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
+				// 	setHighlightDefaultOkr={setHighlightDefaultOkr}
+				// 	openDefaultObjDrawer={openDefaultObjDrawer}
+				// 	setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
+				// 	openDefaultKrDrawer={openDefaultKrDrawer}
+				// 	setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
+				// 	weightSelectionOpen={weightSelectionOpen}
+				// 	setWeightSelectionOpen={setWeightSelectionOpen}
+				// />
+				// <CreateDefaultKpi
+				// 	{...props}
+				// 	refObject={refObject}
+				// 	defaultOkrDetailsObj={defaultOkrDetailsObj}
+				// 	setDefaultOkrOpen={setDefaultOkrOpen}
+				// 	setTabSelected={setTabSelected}
+				// 	allCycleDetails={cycleDetailsForDefaultOkr}
+				// 	cycleId={cycleId}
+				// 	defaultGoalKeyObject={defaultGoalKeyObject}
+				// 	defaultOkrFormDetails={defaultOkrFormDetails}
+				// 	setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+				// 	defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+				// 	defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+				// 	selectedCycleDetailsInTab={selectedCycleDetails}
+				// 	mode={editDetails ? 'Edit' : 'Add'}
+				// 	showLoader={showLoader}
+				// 	setShowLoader={setShowLoader}
+				// 	editDetails={editDetails}
+				// 	setEditDetails={setEditDetails}
+				// 	setSelectedCycle={setSelectedCycle}
+				// 	setSelectedOkrListCycleDetails={setSelectedCycleDetails}
+				// 	showApiMsg={showApiMsg}
+				// 	isDefaultOkrFormEdited={isDefaultOkrFormEdited}
+				// 	isDefaultOkrFormEditedData={isDefaultOkrFormEditedData}
+				// 	setIsDefaultOkrFormEditedData={setIsDefaultOkrFormEditedData}
+				// 	setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
+				// 	setHighlightDefaultOkr={setHighlightDefaultOkr}
+				// 	openDefaultObjDrawer={openDefaultObjDrawer}
+				// 	setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
+				// 	openDefaultKrDrawer={openDefaultKrDrawer}
+				// 	setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
+				// 	weightSelectionOpen={weightSelectionOpen}
+				// 	setWeightSelectionOpen={setWeightSelectionOpen}
+				// />
+				<></>
 			) : (
 				<>
 					<Box className='align-settings'>
@@ -644,6 +690,8 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									setCycleList={setCycleList}
 									setDate={setDate}
 									selectedDate={selectedDate}
+									setSelectedKpiDate={setSelectedKpiDate}
+									selectedKpiDate={selectedKpiDate}
 									formEdited={formEdited}
 									setFormEdited={setFormEdited}
 									setOrgOriginalData={setOrgOriginalData}
@@ -664,7 +712,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 								/>
 							</SettingsTabPanel>
 							<SettingsTabPanel value={tabSelected} index={1}>
-								<DefaultOkr
+								{/* <DefaultOkr
 									showLoader={showLoader}
 									setShowLoader={setShowLoader}
 									setListLoading={setListLoading}
@@ -675,7 +723,19 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									handleClickDefaultOkr={handleClickDefaultOkr}
 									setHighlightDefaultOkr={setHighlightDefaultOkr}
 									highlightDefaultOkr={highlightDefaultOkr}
-								/>
+								/> */}
+								{/* <OrganizationKpis
+									showLoader={showLoader}
+									setShowLoader={setShowLoader}
+									setListLoading={setListLoading}
+									listLoading={listLoading}
+									selectedCycleDetails={selectedCycleDetails}
+									handleEditDefaultOkrClick={handleEditDefaultOkrClick}
+									showApiMsg={showApiMsg}
+									handleClickDefaultOkr={handleClickDefaultOkr}
+									setHighlightDefaultOkr={setHighlightDefaultOkr}
+									highlightDefaultOkr={highlightDefaultOkr}
+								/> */}
 							</SettingsTabPanel>
 						</Box>
 					</Box>
