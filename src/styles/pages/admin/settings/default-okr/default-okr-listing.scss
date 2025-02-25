@@ -248,6 +248,15 @@
 					}
 				}
 			}
+			.set-timeline-area {
+				.timeline-field {
+					.calendar-btn button {
+						.MuiButton-label {
+							min-width: 90px;
+						}
+					}
+				}
+			}
 		}
 	}
 

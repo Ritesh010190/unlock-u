@@ -24,7 +24,7 @@ import {
 	refreshAdminDefaultOkrList,
 	RePublishObjective,
 } from '../../../../../action/adminDefaultOkr';
-import { getMonthDate, getUserDetails } from '../../../../../config/utils';
+import { getMonthDateYear, getUserDetails } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import { AnimatedIcon } from '../../../../Common/AnimatedIcon';
@@ -355,21 +355,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 							</Box>
 						)}
 					</Box>
-					<Box className='default-okr-list-head-right'>
-						{/* <OKRButton
-							className='btn-circle-white download-btn'
-							icon={<DownloadIcon />}
-							title={t('downloadDefaultOKRs')}
-							handleClick={handleExportMyOkrReport}
-						></OKRButton> */}
-						<OKRButton
-							className='btn-primary'
-							title={republishButton === 4 ? 'Republish' : t('publishLabel')}
-							text={republishButton === 4 ? 'Republish' : t('publishLabel')}
-							handleClick={(e) => handlePublishButton()}
-							disabled={publishDisabled || (publishButton === 0 && republishButton === 0)}
-						/>
-					</Box>
+					<Box className='default-okr-list-head-right'></Box>
 				</Box>
 			)}
 
@@ -543,15 +529,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 																		<Box className='calendar-btn'>
 																			<OKRButton
 																				title={t('publishedOn')}
-																				text={
-																					keyData?.publishedOn
-																						? `${getMonthDate(keyData?.publishedOn)} (${
-																								selectedCycleDetails
-																									? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
-																									: ''
-																						  })`
-																						: ''
-																				}
+																				text={keyData?.publishedOn ? `${getMonthDateYear(keyData?.publishedOn)}` : ''}
 																				icon={<CalendarIcon />}
 																				disabled={true}
 																			/>
