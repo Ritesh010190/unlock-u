@@ -60,6 +60,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 		setWeightSelectionOpen,
 		handleDrawerOpen,
 		okrRoleError,
+		setOkrNameError,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -90,6 +91,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 	const handleCategorySelect = (category: any) => {
 		setSelectedCategory(category.name);
 		setSelectedCategoryData(category);
+		setOkrNameError({ error: false, errorText: '' });
 		setDefaultOkrFormDetails &&
 			setDefaultOkrFormDetails({
 				...defaultOkrFormDetails,
@@ -284,6 +286,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 							handleClick={handleClick}
 							handleClickAway={handleClickAway}
 							handleCategorySelect={handleCategorySelect}
+							okrNameError={okrNameError}
 						/>
 						{isFieldEnabled && (
 							<Box className='default-okr-field-actions'>

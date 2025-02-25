@@ -623,41 +623,40 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				// 	weightSelectionOpen={weightSelectionOpen}
 				// 	setWeightSelectionOpen={setWeightSelectionOpen}
 				// />
-				// <CreateDefaultKpi
-				// 	{...props}
-				// 	refObject={refObject}
-				// 	defaultOkrDetailsObj={defaultOkrDetailsObj}
-				// 	setDefaultOkrOpen={setDefaultOkrOpen}
-				// 	setTabSelected={setTabSelected}
-				// 	allCycleDetails={cycleDetailsForDefaultOkr}
-				// 	cycleId={cycleId}
-				// 	defaultGoalKeyObject={defaultGoalKeyObject}
-				// 	defaultOkrFormDetails={defaultOkrFormDetails}
-				// 	setDefaultOkrFormDetails={setDefaultOkrFormDetails}
-				// 	defaultOkrDesignationDetails={defaultOkrDesignationDetails}
-				// 	defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
-				// 	selectedCycleDetailsInTab={selectedCycleDetails}
-				// 	mode={editDetails ? 'Edit' : 'Add'}
-				// 	showLoader={showLoader}
-				// 	setShowLoader={setShowLoader}
-				// 	editDetails={editDetails}
-				// 	setEditDetails={setEditDetails}
-				// 	setSelectedCycle={setSelectedCycle}
-				// 	setSelectedOkrListCycleDetails={setSelectedCycleDetails}
-				// 	showApiMsg={showApiMsg}
-				// 	isDefaultOkrFormEdited={isDefaultOkrFormEdited}
-				// 	isDefaultOkrFormEditedData={isDefaultOkrFormEditedData}
-				// 	setIsDefaultOkrFormEditedData={setIsDefaultOkrFormEditedData}
-				// 	setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
-				// 	setHighlightDefaultOkr={setHighlightDefaultOkr}
-				// 	openDefaultObjDrawer={openDefaultObjDrawer}
-				// 	setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
-				// 	openDefaultKrDrawer={openDefaultKrDrawer}
-				// 	setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
-				// 	weightSelectionOpen={weightSelectionOpen}
-				// 	setWeightSelectionOpen={setWeightSelectionOpen}
-				// />
-				<></>
+				<CreateDefaultKpi
+					{...props}
+					refObject={refObject}
+					defaultOkrDetailsObj={defaultOkrDetailsObj}
+					setDefaultOkrOpen={setDefaultOkrOpen}
+					setTabSelected={setTabSelected}
+					allCycleDetails={cycleDetailsForDefaultOkr}
+					cycleId={cycleId}
+					defaultGoalKeyObject={defaultGoalKeyObject}
+					defaultOkrFormDetails={defaultOkrFormDetails}
+					setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+					defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+					defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+					selectedCycleDetailsInTab={selectedCycleDetails}
+					mode={editDetails ? 'Edit' : 'Add'}
+					showLoader={showLoader}
+					setShowLoader={setShowLoader}
+					editDetails={editDetails}
+					setEditDetails={setEditDetails}
+					setSelectedCycle={setSelectedCycle}
+					setSelectedOkrListCycleDetails={setSelectedCycleDetails}
+					showApiMsg={showApiMsg}
+					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
+					isDefaultOkrFormEditedData={isDefaultOkrFormEditedData}
+					setIsDefaultOkrFormEditedData={setIsDefaultOkrFormEditedData}
+					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
+					setHighlightDefaultOkr={setHighlightDefaultOkr}
+					openDefaultObjDrawer={openDefaultObjDrawer}
+					setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
+					openDefaultKrDrawer={openDefaultKrDrawer}
+					setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
+					weightSelectionOpen={weightSelectionOpen}
+					setWeightSelectionOpen={setWeightSelectionOpen}
+				/>
 			) : (
 				<>
 					<Box className='align-settings'>
@@ -724,7 +723,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									setHighlightDefaultOkr={setHighlightDefaultOkr}
 									highlightDefaultOkr={highlightDefaultOkr}
 								/> */}
-								{/* <OrganizationKpis
+								<OrganizationKpis
 									showLoader={showLoader}
 									setShowLoader={setShowLoader}
 									setListLoading={setListLoading}
@@ -735,7 +734,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									handleClickDefaultOkr={handleClickDefaultOkr}
 									setHighlightDefaultOkr={setHighlightDefaultOkr}
 									highlightDefaultOkr={highlightDefaultOkr}
-								/> */}
+								/>
 							</SettingsTabPanel>
 						</Box>
 					</Box>
