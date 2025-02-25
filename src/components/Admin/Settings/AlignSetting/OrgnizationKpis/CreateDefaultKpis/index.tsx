@@ -1613,6 +1613,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						handleSaveAndPublishLaterDefaultOkrClick={handleSaveAndPublishLaterDefaultOkrClick}
 						handlePublishDefaultOkrClick={handlePublishDefaultOkrClick}
 						okrNameError={okrNameError}
+						setOkrNameError={setOkrNameError}
 						okrRoleError={okrRoleError}
 						showLoader={showLoader}
 						handleIsWeightSameToggleClick={handleIsWeightSameToggleClick}
