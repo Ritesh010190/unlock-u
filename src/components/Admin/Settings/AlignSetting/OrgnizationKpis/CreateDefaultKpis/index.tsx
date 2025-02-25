@@ -1099,14 +1099,14 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	const validateDraftForm = (type = 1) => {
 		if (type === Enums.ONE) {
 			if (!defaultOkrFormDetails?.kpiCategoryMasterId) {
-				setOkrNameError({ error: true, errorText: t('addObjTitle') });
+				setOkrNameError({ error: true, errorText: t('addKpiCatTitle') });
 				return false;
 			} else {
 				return true;
 			}
 		} else if (type === Enums.TWO || type === Enums.THREE) {
 			if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
-				setOkrNameError({ error: true, errorText: t('addObjTitle') });
+				setOkrNameError({ error: true, errorText: t('addKpiCatTitle') });
 				return false;
 			} else if (defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length > 1) {
 				const { defaultGoalKeys } = defaultOkrFormDetails || {};
