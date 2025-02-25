@@ -292,7 +292,7 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 				</Box>
-				{(employeeAssessmentResponse.isThreeSixtyEnabled || employeeAssessmentResponse.isThreeSixtyVisible) && (
+				{/* {(employeeAssessmentResponse.isThreeSixtyEnabled || employeeAssessmentResponse.isThreeSixtyVisible) && (
 					<Box className={`assessment-box assessment-box-type-1 disable-box`}>
 						<Box className='box-head'>
 							<Assessment360DegreeIcon />
@@ -328,7 +328,7 @@ export const AssessmentHeader = (props: any) => {
 							</Typography>
 						</Box>
 					</Box>
-				)}
+				)} */}
 				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
 					<Box className='assessment-box assessment-box-type-2 disable-box'>
 						<Box className='box-head'>

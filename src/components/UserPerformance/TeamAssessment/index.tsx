@@ -1480,9 +1480,28 @@ export const TeamsAssessment = (props: any) => {
 																						) : (
 																							''
 																						)
+																					) : teamAssessmentResponse?.isFinalScoreVisible ? (
+																						<>
+																							<Box
+																								className='text-wrap-box'
+																								onClick={(e) => teamTakeAssessment(e, user, true)}
+																							>
+																								<>
+																									<Box className='btn-wrap-box '>
+																										<Typography className='cursor-pointer clickable-text'>
+																											{user.finalScore}{' '}
+																										</Typography>
+																									</Box>
+																									<Box className='btn-wrap-box '>
+																										<span className='short-text'>{user.finalRating}</span>
+																									</Box>
+																								</>
+																							</Box>
+																						</>
 																					) : (
 																						<>
 																							<Typography className='blank-dash'>--</Typography>
+
 																							{/* <Box
 																								className='text-wrap-box'
 																								onClick={(e) => teamTakeAssessment(e, user, true)}
