@@ -13,13 +13,14 @@ export const KpiCategoryNameDropdown: React.FC<any> = (props: any) => {
 		handleClick,
 		handleClickAway,
 		handleCategorySelect,
+		okrNameError,
 	} = props;
 
 	// Fetch categories from API
 	useEffect(() => {
 		fetchKpiCategories();
 	}, []);
-
+	//
 	return (
 		<Box className={`okr-team-dropdown kpi-category-dropdown ${openCategory ? 'active' : ''}`}>
 			<OKRButton
@@ -28,6 +29,7 @@ export const KpiCategoryNameDropdown: React.FC<any> = (props: any) => {
 				handleClick={handleClick}
 				text={selectedCategory || 'Select KPI Category'}
 			/>
+			{okrNameError.error && okrNameError.errorText ? okrNameError.errorText : ''}
 			{openCategory && (
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box className='team-dropdown'>
