@@ -803,8 +803,10 @@ export default function DownloadReports(props) {
 	};
 	/* goal setting reversal report end*/
 
-	const handleGoalReviewStatusReportClick = async (performanceCycleId, name) => {
-		let data = goalReviewStatusCycleList.filter((item) => item.performanceCycleId === performanceCycleId);
+	const handleGoalReviewStatusReportClick = async (performanceCycleId, name, label, performanceGoalReviewCycleId) => {
+		let data = goalReviewStatusCycleList.filter(
+			(item) => item.performanceGoalReviewCycleId === performanceGoalReviewCycleId
+		);
 		if (data.length > 0) {
 			setGoalReviewStatusReportCycle({
 				...data[0],
@@ -837,8 +839,10 @@ export default function DownloadReports(props) {
 			console.error(error);
 		}
 	};
-	const handleGoalReviewDetailsReportClick = async (performanceCycleId, name) => {
-		let data = goalReviewDetailsCycleList.filter((item) => item.performanceCycleId === performanceCycleId);
+	const handleGoalReviewDetailsReportClick = async (performanceCycleId, name, label, performanceGoalReviewCycleId) => {
+		let data = goalReviewDetailsCycleList.filter(
+			(item) => item.performanceGoalReviewCycleId === performanceGoalReviewCycleId
+		);
 		if (data.length > 0) {
 			setGoalReviewDetailsReportCycle({
 				...data[0],
