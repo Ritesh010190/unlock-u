@@ -270,7 +270,7 @@ export const Align: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box className='align-setting-card full-rectangular-card'>
+			{/* <Box className='align-setting-card full-rectangular-card'>
 				<Box className='so-setting-head'>
 					<Box>
 						<Typography variant='h4' className='font-weight-normal'>
@@ -314,11 +314,6 @@ export const Align: React.FC<any> = (props: any) => {
 								/>
 							</Box>
 							<Box className='settings-fields-col'>
-								{/* <FormLabel id='set-a-duration' component='legend'>
-											<CalendarIcon />
-											{t('okrStartFrom')}
-										</FormLabel>
-										<TextField /> */}
 								<DatePickerField {...props} selectedDate={selectedKpiDate} label={t('kpiStartFrom')} disabled={true} />
 							</Box>
 							<Box className='settings-fields-col'>
@@ -365,16 +360,7 @@ export const Align: React.FC<any> = (props: any) => {
 									}}
 									type='number'
 									InputProps={{
-										endAdornment: (
-											<InputAdornment position='end'>
-												{
-													<>
-														{t('daysLabel')}
-														{/* <span className='days-short-text'>{t('max90Days')}</span> */}
-													</>
-												}
-											</InputAdornment>
-										),
+										endAdornment: <InputAdornment position='end'>{<>{t('daysLabel')}</>}</InputAdornment>,
 									}}
 									onChange={(e) => {
 										let value = parseInt(e.target.value) || 0;
@@ -407,16 +393,7 @@ export const Align: React.FC<any> = (props: any) => {
 									}}
 									type='number'
 									InputProps={{
-										endAdornment: (
-											<InputAdornment position='end'>
-												{
-													<>
-														{t('daysLabel')}
-														{/* <span className='days-short-text'>{t('max90Days')}</span> */}
-													</>
-												}
-											</InputAdornment>
-										),
+										endAdornment: <InputAdornment position='end'>{<>{t('daysLabel')}</>}</InputAdornment>,
 									}}
 									onChange={(e) => {
 										let value = parseInt(e.target.value) || 0;
@@ -497,7 +474,7 @@ export const Align: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-			</Box>
+			</Box> */}
 			<Box className='align-setting-card email-and-other-setting-card'>
 				<Box className='trigger-for-email-area full-rectangular-card'>
 					<Box className='so-setting-head'>

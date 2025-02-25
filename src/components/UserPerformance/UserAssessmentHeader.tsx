@@ -271,14 +271,14 @@ export const UserAssessmentHeader = (props: any) => {
 									</Box>
 								}
 
-								{/* {0 && selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
+								{/* {selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyTileDisplay && (
 									<Box
 										className={'assessment-box'}
-										onClick={() => {
-										if (selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible) {
-											show360Rating();
-										}
-									}} 
+										// onClick={() => {
+										//if (selfAssessmentVisibilityData?.threeSixtyAssessment?.isThreeSixtyScoreVisible) {
+											//show360Rating();
+										//}
+									//}} 
 									>
 										<Box className='box-outer-head'>
 											<Box className='box-head'>
