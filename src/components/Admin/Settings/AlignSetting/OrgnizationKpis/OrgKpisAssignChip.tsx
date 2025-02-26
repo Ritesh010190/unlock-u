@@ -67,7 +67,7 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 							{!hideLabelButton ? (
 								<OKRButton
 									id='add-member'
-									className={`add-btn2 ${okrRoleError?.error ? 'error-btn' : ''}`}
+									className={`add-btn2 ${krItem?.okrRoleError ? 'error-btn' : ''}`}
 									icon={<AddIconSvg />}
 									handleClick={() => {
 										handleDrawerOpen(krItem, krIndex);
@@ -76,9 +76,9 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 							) : (
 								<></>
 							)}
-							{okrRoleError?.error ? (
+							{krItem?.okrRoleError ? (
 								<Typography className='error-field'>
-									<ErrorIcon /> {okrRoleError?.errorText || ''}
+									<ErrorIcon /> {krItem?.okrRoleErrorText || ''}
 								</Typography>
 							) : (
 								<></>
@@ -227,12 +227,19 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 						{!hideLabelButton && (
 							<OKRButton
 								id='add-member'
-								className='add-btn2'
+								className={`add-btn2 ${krItem?.okrRoleError ? 'error-btn' : ''}`}
 								icon={<AddIconSvg />}
 								handleClick={() => {
 									handleDrawerOpen(krItem, krIndex);
 								}}
 							/>
+						)}
+						{krItem?.okrRoleError ? (
+							<Typography className='error-field'>
+								<ErrorIcon /> {krItem?.okrRoleErrorText || ''}
+							</Typography>
+						) : (
+							<></>
 						)}
 					</Box>
 				)}
