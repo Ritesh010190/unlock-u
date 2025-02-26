@@ -1313,6 +1313,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 
 					selectedOkrListCycleValue && setSelectedOkrListCycleDetails(selectedOkrListCycleValue);
 					handleBackButtonOnClick();
+					showApiMsgs(response?.data?.messageList.Result, 'success');
 				} else {
 					const { messageList } = response?.data || {};
 					const keys = messageList ? Object.keys(messageList) : null;
@@ -1408,6 +1409,12 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			setShowLoader(false);
 		}
 	};
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
 	const handlePublishDefaultOkrClick = async (e: any) => {
 		try {
 			e.preventDefault();
@@ -1450,6 +1457,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					setHighlightDefaultOkr(response?.data?.entity?.defaultGoalObjectiveId);
 					selectedOkrListCycleValue && setSelectedOkrListCycleDetails(selectedOkrListCycleValue);
 					handleBackButtonOnClick();
+					showApiMsgs(response?.data?.messageList.Result, 'success');
 				} else {
 					setShowLoader(false);
 					const { messageList } = response?.data || {};

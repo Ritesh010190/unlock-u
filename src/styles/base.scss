@@ -1897,9 +1897,9 @@ body {
 		width: 84px;
 		height: 42px;
 		justify-content: flex-start;
-		border: 1.4px solid $color-white;
+		border: 1.4px solid $color-border-tile;
 		@include border-radius(42px);
-		background: $color-bg-form;
+		background: $color-white;
 		@include transition(all ease-in-out 0.25s);
 		.chat-bot-img {
 			cursor: pointer;
