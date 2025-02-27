@@ -327,7 +327,13 @@ export const SubHeader: React.FC<any> = (props) => {
 									handleClose={handleClose}
 									children={
 										<>
-											<ListItem id='create-default-okr-tab' onClick={handleClickDefaultOkr}>
+											<ListItem
+												id='create-default-okr-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleClickDefaultOkr();
+												}}
+											>
 												<ListItemAvatar>
 													<ObjectiveIcon />
 												</ListItemAvatar>
