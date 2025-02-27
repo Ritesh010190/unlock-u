@@ -56,7 +56,6 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
-		console.log(defaultOkrFormDetails, defaultOkrFormDetails?.assignType);
 		if (defaultOkrFormDetails && defaultOkrFormDetails?.assignType) {
 			if (defaultOkrFormDetails?.assignType === Enums.ONE) {
 				setSelectedRoleTab(Enums.ZERO);
