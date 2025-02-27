@@ -854,7 +854,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			],
 		});
 	};
-	console.log('defaultOkrFormDetails', defaultOkrFormDetails);
 	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number, krIndex = -1) => {
 		try {
 			console.log(isDefaultOkrFormEditedData, krIndex);
@@ -912,6 +911,8 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						...rec,
 						isKrEdited: true,
 						assignType,
+						okrRoleError: false,
+						okrRoleErrorText: '',
 						defaultGoalKeyAssignMappings: [...updatedDefaultGoalKeyAssignMappings],
 					};
 				} else {
@@ -1112,6 +1113,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				const { defaultGoalKeys } = defaultOkrFormDetails || {};
 				let updatedErrorMessage = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 				const lastUpdatedErrorMessage = updatedErrorMessage.splice(-1); // to remove last blank kr
+				let isErrorUpdate: boolean = false;
 				const krDataWithNoNames = updatedErrorMessage?.length
 					? [...updatedErrorMessage]?.findIndex(
 							(rec: any) =>
@@ -1121,111 +1123,80 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 								rec?.defaultGoalKeyAssignMappings.length === 0
 					  )
 					: -1;
-				if (krDataWithNoNames > -1) {
-					// updatedErrorMessage = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
-					updatedErrorMessage = updatedErrorMessage.map((it: any) => {
-						let data = { ...it };
-						if (!data?.name || data?.name?.trim() === '') {
-							data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: t('addKrTitle') };
-						} else {
-							data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
-						}
-						if (!data.metricType) {
-							data = {
-								...data,
-								isExpand: true,
-								isMetricTypeError: true,
-								krMetricTypeErrorMsg: t('metricTypeRequired'),
-								isMetricCurrencyError: false,
-								krMetricCurrencyErrorMsg: '',
-							};
-						} else if (data.metricType === Enums.TWO && !data?.currencyId) {
-							data = {
-								...data,
-								isExpand: true,
-								isMetricTypeError: false,
-								krMetricTypeErrorMsg: '',
-								isMetricCurrencyError: true,
-								krMetricCurrencyErrorMsg: t('currencyRequired'),
-							};
-						}
-						if (data?.isTargetSame && !data.targetValue && !data.startValue) {
-							data = {
-								...data,
-								isExpand: true,
-								isTargetValueError: true,
-								krTargetValueErrorMsg: t('targetValueRequired'),
-							};
-						} else if (data?.isTargetSame && data.targetValue === data.startValue) {
-							data = {
-								...data,
-								isExpand: true,
-								isTargetValueError: true,
-								krTargetValueErrorMsg: t('startTargetNotSame'),
-							};
-						} else {
-							data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
-						}
-
-						return data;
-					});
-
-					setDefaultOkrFormDetails({
-						...defaultOkrFormDetails,
-						defaultGoalKeys: [...updatedErrorMessage, ...lastUpdatedErrorMessage],
-					});
-
-					return false;
-				} else {
-					const krDetailsCheckForIsTargetSame = updatedErrorMessage?.length
-						? [...updatedErrorMessage]?.findIndex((rec: any) => !rec?.isTargetSame)
-						: -1;
-					if (krDetailsCheckForIsTargetSame > -1) {
-						let returnVal = true;
-						updatedErrorMessage = updatedErrorMessage.map((it: any) => {
-							let data = { ...it };
-							if (!data?.isTargetSame) {
-								data.defaultGoalKeyAssignMappings =
-									data?.defaultGoalKeyAssignMappings && data?.defaultGoalKeyAssignMappings?.length
-										? data?.defaultGoalKeyAssignMappings?.map((role: any) => {
-												let roleData = { ...role };
-												if (!roleData.targetValue && !roleData.startValue) {
-													roleData = {
-														...roleData,
-														isRoleTargetValueError: true,
-														roleTargetValueErrorMsg: t('targetValueRequired'),
-													};
-													data.isExpand = true;
-													returnVal = false;
-												} else if (roleData.targetValue === roleData.startValue) {
-													roleData = {
-														...roleData,
-														isRoleTargetValueError: true,
-														roleTargetValueErrorMsg: t('startTargetNotSame'),
-													};
-													data.isExpand = true;
-													returnVal = false;
-												} else {
-													roleData = { ...roleData, isRoleTargetValueError: false, roleTargetValueErrorMsg: '' };
-												}
-
-												return roleData;
-										  })
-										: [];
-							}
-
-							return data;
-						});
-
-						setDefaultOkrFormDetails({
-							...defaultOkrFormDetails,
-							defaultGoalKeys: [...updatedErrorMessage, ...lastUpdatedErrorMessage],
-						});
-
-						return returnVal;
+				updatedErrorMessage = updatedErrorMessage.map((it: any) => {
+					let data = { ...it };
+					if (!data?.name || data?.name?.trim() === '') {
+						isErrorUpdate = true;
+						data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: t('addKrTitle') };
+					} else {
+						data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
 					}
-					return true;
-				}
+					if (!data.defaultGoalKeyAssignMappings || data.defaultGoalKeyAssignMappings.length === 0) {
+						isErrorUpdate = true;
+						data = {
+							...data,
+							isExpand: true,
+							okrRoleError: true,
+							okrRoleErrorText: t('roleRequiredAlertMssg'),
+						};
+					} else {
+						data = {
+							...data,
+							okrRoleError: false,
+							okrRoleErrorText: '',
+						};
+					}
+					if (!data.metricType) {
+						isErrorUpdate = true;
+						data = {
+							...data,
+							isExpand: true,
+							isMetricTypeError: true,
+							krMetricTypeErrorMsg: t('metricTypeRequired'),
+							isMetricCurrencyError: false,
+							krMetricCurrencyErrorMsg: '',
+						};
+					} else if (data.metricType === Enums.TWO && !data?.currencyId) {
+						isErrorUpdate = true;
+						data = {
+							...data,
+							isExpand: true,
+							isMetricTypeError: false,
+							krMetricTypeErrorMsg: '',
+							isMetricCurrencyError: true,
+							krMetricCurrencyErrorMsg: t('currencyRequired'),
+						};
+					}
+					if (data?.isTargetSame && !data.targetValue && !data.startValue) {
+						isErrorUpdate = true;
+						data = {
+							...data,
+							isExpand: true,
+							isTargetValueError: true,
+							krTargetValueErrorMsg: t('targetValueRequired'),
+						};
+					} else if (data?.isTargetSame && data.targetValue === data.startValue) {
+						isErrorUpdate = true;
+
+						data = {
+							...data,
+							isExpand: true,
+							isTargetValueError: true,
+							krTargetValueErrorMsg: t('startTargetNotSame'),
+						};
+					} else {
+						data = { ...data, isTargetValueError: false, krTargetValueErrorMsg: '' };
+					}
+
+					return data;
+				});
+
+				setDefaultOkrFormDetails({
+					...defaultOkrFormDetails,
+					defaultGoalKeys: [...updatedErrorMessage, ...lastUpdatedErrorMessage],
+				});
+
+				return !isErrorUpdate;
 			} else if (defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length === 1) {
 				const { defaultGoalKeys } = defaultOkrFormDetails || {};
 				let updatedErrorMessage = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
@@ -1235,6 +1206,20 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						data = { ...data, isKrNameError: true, krNameErrorMsg: t('addKrTitle') };
 					} else {
 						data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
+					}
+					if (!data.defaultGoalKeyAssignMappings || data.defaultGoalKeyAssignMappings.length === 0) {
+						data = {
+							...data,
+							isExpand: true,
+							okrRoleError: true,
+							okrRoleErrorText: t('roleRequiredAlertMssg'),
+						};
+					} else {
+						data = {
+							...data,
+							okrRoleError: false,
+							okrRoleErrorText: '',
+						};
 					}
 					if (!data.metricType) {
 						data = {
