@@ -67,7 +67,7 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 							{!hideLabelButton ? (
 								<OKRButton
 									id='add-member'
-									className={`add-btn2 ${okrRoleError?.error ? 'error-btn' : ''}`}
+									className={`add-btn2 ${krItem?.okrRoleError ? 'error-btn' : ''}`}
 									icon={<AddIconSvg />}
 									handleClick={() => {
 										handleDrawerOpen(krItem, krIndex);
@@ -76,9 +76,9 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 							) : (
 								<></>
 							)}
-							{okrRoleError?.error ? (
+							{krItem?.okrRoleError ? (
 								<Typography className='error-field'>
-									<ErrorIcon /> {okrRoleError?.errorText || ''}
+									<ErrorIcon /> {krItem?.okrRoleErrorText || ''}
 								</Typography>
 							) : (
 								<></>
@@ -86,14 +86,14 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 				) : krItem?.assignType === Enums.FOUR ? (
-					<Box className='list-assign-role all-emp'>
+					<Box className={`list-assign-role all-emp`}>
 						<Box className='list-item'>
 							<Chip label={<span>{'All Employee'}</span>} className={`default-chip-avatar default-chip`} />
 						</Box>
 						{!hideLabelButton ? (
 							<OKRButton
 								id='add-member'
-								className='add-btn2'
+								className={`add-btn2 ${krItem?.okrRoleError ? 'error-btn' : ''}`}
 								icon={<AddIconSvg />}
 								handleClick={() => {
 									handleDrawerOpen(krItem, krIndex);
@@ -104,7 +104,7 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 				) : (
-					<Box className='list-assign-role'>
+					<Box className={`list-assign-role  ${krItem?.okrRoleError ? 'helperText-bottom' : ''}`}>
 						{getChipItems()?.length ? (
 							getChipItems().map((rec: any, indexVal: number) => {
 								return (
@@ -227,12 +227,19 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 						{!hideLabelButton && (
 							<OKRButton
 								id='add-member'
-								className='add-btn2'
+								className={`add-btn2 ${krItem?.okrRoleError ? 'error-btn' : ''}`}
 								icon={<AddIconSvg />}
 								handleClick={() => {
 									handleDrawerOpen(krItem, krIndex);
 								}}
 							/>
+						)}
+						{krItem?.okrRoleError ? (
+							<Typography className='error-field'>
+								<ErrorIcon /> {krItem?.okrRoleErrorText || ''}
+							</Typography>
+						) : (
+							<></>
 						)}
 					</Box>
 				)}
