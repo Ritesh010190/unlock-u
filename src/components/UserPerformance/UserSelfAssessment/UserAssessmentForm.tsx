@@ -307,6 +307,7 @@ export const UserAssessmentForm = (props: any) => {
 									className='btn-circle-white download-btn'
 									icon={<DownloadIcon />}
 									handleClick={handleSelfAssessmentCycleData}
+									title={t('downloadPerformanceReport')}
 								/>
 							</Box>
 							{/* <Typography variant='h5'>
