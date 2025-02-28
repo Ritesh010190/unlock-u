@@ -511,8 +511,8 @@ export default function DownloadReports(props) {
 		sortedList = [...list3, ...list2];
 		if (sortedList.length > 0) {
 			setPerformanceCycleList(list);
-			setPerformList(sortedList[0]);
-			setPerformanceCycleQuickReportList(sortedList);
+			setPerformList(list[0]);
+			setPerformanceCycleQuickReportList(list);
 			setPerformanceCycleReportList(list);
 
 			setAssessmentQuickReportFilterValue(list[0].performanceCycleId);
@@ -520,7 +520,7 @@ export default function DownloadReports(props) {
 			setIsAssessmentReportsShow(true);
 			setPerformNameQuickSelectionData({
 				...performNameQuickSelectionData,
-				performanceCycleId: sortedList[0].performanceCycleId,
+				performanceCycleId: list[0].performanceCycleId,
 			});
 		} else {
 			setIsAssessmentReportsShow(false);
