@@ -1309,6 +1309,7 @@ export const TeamsAssessment = (props: any) => {
 																					)}
 																				</Box>
 																			</TableCell>
+
 																			{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
 																				teamAssessmentResponse?.myTeamsAssessment
 																					?.isThreeSixtyAssessmentPeriodOpen) && (
