@@ -856,7 +856,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	};
 	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number, krIndex = -1) => {
 		try {
-			console.log(isDefaultOkrFormEditedData, krIndex);
 			const { defaultGoalKeys } = defaultOkrFormDetails || {};
 			const updatedAssignIds =
 				assignType === Enums.FOUR
@@ -880,6 +879,8 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 								defaultGoalObjectiveAssignMappingId: Enums.ZERO,
 								assignId: rec?.value || Enums.ZERO,
 								name: rec?.label || '',
+								assignType: assignType,
+								assignTypeId: rec?.value || Enums.ZERO,
 								userCount: rec?.userCount || Enums.ZERO,
 							};
 					  })
