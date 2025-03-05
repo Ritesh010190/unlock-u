@@ -21,7 +21,7 @@ export const WeekRangeTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`scrollable-auto-tabpanel-${index}`}
-			aria-labelledby={`scrollable-auto-tab-${index}`}
+			aria-labelledby={value === index ? `scrollable-auto-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}

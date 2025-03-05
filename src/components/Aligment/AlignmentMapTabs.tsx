@@ -26,7 +26,7 @@ export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`alignment-tabpanel-${index}`}
-			aria-labelledby={`alignment-tab-${index}`}
+			aria-labelledby={value === index ? `alignment-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}

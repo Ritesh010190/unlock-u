@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Avatar, Box, Button, Checkbox, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Avatar, Box, Button, Checkbox, FormControlLabel, TextField, Tooltip, Typography } from '@material-ui/core';
 import { BorderCheckboxIcon, CalendarIcon, CheckedIcon, ErrorIcon } from '../../../config/svg/formElementIcons';
 import { getMonthDateYear, getTime, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
@@ -50,14 +50,18 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 							//style={task?.isError ? { border: '1px solid red', borderRadius: '6px 6px 0 6px' } : {}}
 						>
 							<>
-								<Checkbox
-									disabled={isOther || task.disabled || task?.assignedTo !== userDetail?.employeeId}
-									className='task-checkbox'
-									icon={<BorderCheckboxIcon />}
-									checkedIcon={<CheckedIcon />}
-									aria-label='Task Checkbox'
-									checked={task.isCompleted}
-									onChange={handleCompleteTask}
+								<FormControlLabel
+									control={
+										<Checkbox
+											disabled={isOther || task.disabled || task?.assignedTo !== userDetail?.employeeId}
+											className='task-checkbox'
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											checked={task.isCompleted}
+											onChange={handleCompleteTask}
+										/>
+									}
+									label='Task Checkbox'
 								/>
 								{/* {!task.openEditMode && !isOther ? (
 									<Typography onClick={(e) => handleEditMode(e, taskIndex)}>{task.taskName}</Typography>

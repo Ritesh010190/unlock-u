@@ -22,7 +22,7 @@ export const CompetencyTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`competency-tab-${index}`}
-			aria-labelledby={`competency-tab-${index}`}
+			aria-labelledby={value === index ? `competency-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}

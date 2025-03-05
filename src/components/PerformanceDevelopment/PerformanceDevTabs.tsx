@@ -14,7 +14,7 @@ export const PerformanceDevTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`performance-dev-tabpanel-${index}`}
-			aria-labelledby={`performance-dev-tab-${index}`}
+			aria-labelledby={value === index ? `performance-dev-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}

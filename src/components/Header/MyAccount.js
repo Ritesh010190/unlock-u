@@ -54,9 +54,6 @@ function SimpleDialog(props) {
 		}
 	}, [aboutUsDetails]);
 
-
-
-
 	return (
 		<Dialog
 			onClose={(e) => openAboutUs(e, false)}
@@ -189,7 +186,11 @@ export default function MyAccount(props) {
 						id='profile-btn'
 					>
 						{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-							<Avatar className='check-un-save' src={userDetail.imagePath} />
+							<Avatar
+								className='check-un-save'
+								src={userDetail.imagePath}
+								alt={`${userDetail.firstName} ${userDetail.lastName}`}
+							/>
 						) : userDetail && userDetail.firstName ? (
 							<Avatar className='check-un-save'>{getUserName(userDetail)}</Avatar>
 						) : (
@@ -198,11 +199,7 @@ export default function MyAccount(props) {
 					</IconButton>
 				</Tooltip>
 
-				{userVersion?.isRead ? (
-					<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-				) : (
-					<></>
-				)}
+				{userVersion?.isRead ? <Badge variant='dot' className='dot-bubble' overlap='circular'></Badge> : <></>}
 			</Box>
 			{open && (
 				<ClickAwayListener
@@ -232,11 +229,9 @@ export default function MyAccount(props) {
 					showPersonalFeedback={showPersonalFeedback}
 					userDetail={userDetail}
 					resetPFData={resetPFData}
-					setFeedbackData={() => { }}
+					setFeedbackData={() => {}}
 				/>
 			)}
-
-
 
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
 

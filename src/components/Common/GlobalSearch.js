@@ -387,6 +387,9 @@ const GlobalSearch = (props) => {
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<Box className={searchClass ? 'search-menu-active' : ''}>
+				<label htmlFor='search-input' className='hidden-search-label'>
+					Search
+				</label>
 				<AsyncTypeahead
 					{...initial}
 					className={Boolean(customClass) ? customClass : ''}

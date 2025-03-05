@@ -461,10 +461,16 @@ export default function Header(props) {
 									<Box className='app-logo'>
 										<Typography variant='h1'>
 											{/* <Tooltip title={`${t('dashboardLabel')}`} arrow placement={'right'}> */}
-											<IconButton color='inherit' onClick={(e) => navigateToHomePage(e)} id='logo'>
+											<IconButton
+												color='inherit'
+												onClick={(e) => navigateToHomePage(e)}
+												id='logo'
+												aria-label='Unlock:U'
+											>
 												<Logo />
 												<ClientLogo className='client-logo' />
 											</IconButton>
+											<span className='logo-text'>Unlock:U</span>
 											{/* </Tooltip> */}
 										</Typography>
 									</Box>

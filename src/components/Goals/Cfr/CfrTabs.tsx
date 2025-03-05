@@ -13,7 +13,7 @@ export const CfrTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`cfr-tab-${index}`}
-			aria-labelledby={`cfr-tab-${index}`}
+			aria-labelledby={value === index ? `cfr-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
