@@ -17,7 +17,7 @@ export const ReportTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`admin-tab-${index}`}
-			aria-labelledby={`admin-tab-${index}`}
+			aria-labelledby={value === index ? `admin-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}

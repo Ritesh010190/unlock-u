@@ -81,7 +81,7 @@ function NotificationTabPanel(props) {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`notification-tabpanel-${index}`}
-			aria-labelledby={`notification-tab-${index}`}
+			aria-labelledby={value === index ? `notification-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box>{children}</Box>}

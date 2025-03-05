@@ -17,7 +17,7 @@ export const TeamFinalRatingTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`team-final-rating-tabpanel-${index}`}
-			aria-labelledby={`team-final-rating-tab-${index}`}
+			aria-labelledby={value === index ? `team-final-rating-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}

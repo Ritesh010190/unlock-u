@@ -10,7 +10,7 @@ export const TaskTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`task-tabpanel-${index}`}
-			aria-labelledby={`task-tab-${index}`}
+			aria-labelledby={value === index ? `task-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}

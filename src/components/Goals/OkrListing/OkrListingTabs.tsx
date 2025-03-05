@@ -19,7 +19,7 @@ export const OkrTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`align-tabpanel-${index}`}
-			aria-labelledby={`align-tab-${index}`}
+			aria-labelledby={value === index ? `align-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
@@ -114,6 +114,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						}
 						value={0}
 						{...a11yProps(0)}
+						id={`align-tab-0`}
+						aria-controls={`align-tabpanel-0`}
 					/>
 					<Tab
 						disabled={okrType === 1}
@@ -121,6 +123,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						value={1}
 						label={t('TeamOkrsLabel')}
 						{...a11yProps(1)}
+						id={`align-tab-1`}
+						aria-controls={`align-tabpanel-1`}
 					/>
 					{props.isFutureCycle !== true && (
 						<Tab
@@ -129,9 +133,17 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 							label={t('orgChartLabel')}
 							value={4}
 							{...a11yProps(4)}
+							id={`align-tab-4`}
+							aria-controls={`align-tabpanel-4`}
 						/>
 					)}
-					<Tab label={t('alignmentMaps')} value={5} {...a11yProps(5)} />
+					<Tab
+						label={t('alignmentMaps')}
+						value={5}
+						{...a11yProps(5)}
+						id={`align-tab-5`}
+						aria-controls={`align-tabpanel-5`}
+					/>
 					{/* {userDetail.directReports && ( */}
 					<Tab
 						disabled={okrType === 1}
@@ -139,6 +151,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						label={t('peoplesProgress')}
 						value={2}
 						{...a11yProps(2)}
+						id={`align-tab-2`}
+						aria-controls={`align-tabpanel-2`}
 					/>
 					{/* )} */}
 
@@ -187,8 +201,18 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 							</Box>
 						}
 						{...a11yProps(6)}
+						id={`align-tab-6`}
+						aria-controls={`align-tabpanel-6`}
 					/>
-					{okrMasterData?.isGoalCycleDrAvailable && <Tab value={7} label={t('directReportsGoals')} {...a11yProps(7)} />}
+					{okrMasterData?.isGoalCycleDrAvailable && (
+						<Tab
+							value={7}
+							label={t('directReportsGoals')}
+							{...a11yProps(7)}
+							id={`align-tab-7`}
+							aria-controls={`align-tabpanel-7`}
+						/>
+					)}
 				</Tabs>
 			)}
 

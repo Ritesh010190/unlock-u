@@ -17,7 +17,7 @@ export const RolesAndPermissionsTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`roles-permissions-tab-${index}`}
-			aria-labelledby={`roles-permissions-tab-${index}`}
+			aria-labelledby={value === index ? `roles-permissions-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}

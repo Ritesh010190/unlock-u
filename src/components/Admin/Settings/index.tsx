@@ -25,7 +25,7 @@ export const SettingsTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`settings-tab-${index}`}
-			aria-labelledby={`settings-tab-${index}`}
+			aria-labelledby={value === index ? `settings-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
