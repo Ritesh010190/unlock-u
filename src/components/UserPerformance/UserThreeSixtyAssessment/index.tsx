@@ -85,6 +85,7 @@ export const UserThreeSixtyList = (props: any) => {
 	const [checkedUser, setCheckedUser] = useState(0);
 	const [alertPopUp, setAlertPopUp] = useState<boolean>(false);
 	const [bottomMessageDetails, setBottomMessageDetails] = useState<any>(null);
+	const [performanceSelectedRoleId, setPerformanceSelectedRoleId] = useState(-1);
 
 	useEffect(() => {
 		if (redirectedNomineeDetails) {
@@ -335,16 +336,46 @@ export const UserThreeSixtyList = (props: any) => {
 	const onUserSelect = (e: any, index: number) => {
 		const { checked } = e.target;
 		let updateCheck = [...threeSixtyAssessmentUserList];
+
+		const selectedPerformanceRoleId = updateCheck[index].performanceRoleId;
+
+		// Update the selected checkbox
 		updateCheck[index].isChecked = checked;
-		const findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+
+		// Disable or enable checkboxes based on the selected performanceRoleId
+		updateCheck = updateCheck.map((item) => {
+			if (checked) {
+				// If a checkbox is checked, disable checkboxes with a different performanceRoleId
+				if (item.performanceRoleId !== selectedPerformanceRoleId) {
+					item.disabled = true;
+				} else {
+					item.disabled = false; // Enable checkboxes with the same performanceRoleId
+				}
+			} else {
+				// If the checkbox is unchecked, enable all checkboxes
+				item.disabled = false;
+			}
+			return item;
+		});
+
+		// Count how many checkboxes are checked
+		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+
+		// Set selected performanceRoleId and checked count
+		setPerformanceSelectedRoleId(selectedPerformanceRoleId);
 		setCheckedUser(findChecked);
+
+		// Show or hide the bulk options based on checked count
 		if (findChecked > 1) {
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);
 		}
+
+		// Update the user list
 		setThreeSixtyAssessmentUserList(updateCheck);
 	};
+
 	const resetCheckList = () => {
 		let updateList = [...threeSixtyAssessmentUserList].map((item: any) => {
 			return {
@@ -477,7 +508,7 @@ export const UserThreeSixtyList = (props: any) => {
 					/> */}
 				</>
 			) : (
-				<Box className='three-sixty-perform'>
+				<Box className='three-sixty-perform kjkjjjk'>
 					{isThreeSixtyEnabledValue && threeSixtyAssessmentUserList && threeSixtyAssessmentUserList.length ? (
 						<>
 							<Box className='my-teams-assessment-head'>
@@ -548,21 +579,23 @@ export const UserThreeSixtyList = (props: any) => {
 										<TableRow>
 											<TableCell align='center' className='user-col1 '>
 												<Box className='cell-wrap'>
-													<FormControlLabel
-														control={
-															<Checkbox
-																icon={<BorderCheckboxIcon />}
-																checkedIcon={<CheckedIcon />}
-																indeterminateIcon={<UnCheckedIcon />}
-																inputProps={{ 'aria-label': 'select Name' }}
-																indeterminate={handleIndeterminate()}
-																checked={handleAllChecked()}
-																onChange={onSelectAllClick}
-																disabled={performanceCycle?.isCycleCompleted || !isThreeSixtyOpenValue}
-															/>
-														}
-														label=''
-													/>
+													{performanceRoleId !== 0 && (
+														<FormControlLabel
+															control={
+																<Checkbox
+																	icon={<BorderCheckboxIcon />}
+																	checkedIcon={<CheckedIcon />}
+																	indeterminateIcon={<UnCheckedIcon />}
+																	inputProps={{ 'aria-label': 'select Name' }}
+																	indeterminate={handleIndeterminate()}
+																	checked={handleAllChecked()}
+																	onChange={onSelectAllClick}
+																	disabled={performanceCycle?.isCycleCompleted || !isThreeSixtyOpenValue}
+																/>
+															}
+															label=''
+														/>
+													)}
 													<Typography
 														onClick={(e) => sortUserList(e, 'fullName')}
 														variant='body2'
@@ -574,6 +607,28 @@ export const UserThreeSixtyList = (props: any) => {
 													</Typography>
 												</Box>
 											</TableCell>
+											{performanceRoleId === 0 && (
+												<TableCell
+													align='center'
+													id={`team-assessment-cell-3`}
+													className='user-col3 manage-assessment-col'
+												>
+													<Box className='cell-wrap'>
+														<Typography
+															variant='body2'
+															className={
+																sortingColumn === 'performanceRoleName' ? `sort-title ${sortOrder}` : 'sort-title asc'
+															}
+															onClick={(e) => sortUserList(e, 'performanceRoleName')}
+															id={'sort-name'}
+														>
+															<span className='sortable-label'>
+																<span className='txt-wrap'>{'Role / Grade'}</span> <SortingIcon />
+															</span>
+														</Typography>
+													</Box>
+												</TableCell>
+											)}
 											<TableCell align='center' className='user-col2'>
 												<Box className='cell-wrap'>
 													<Typography
@@ -648,7 +703,13 @@ export const UserThreeSixtyList = (props: any) => {
 																		disabled={
 																			rec.threeSixtyStatusId === Enums.TWO ||
 																			performanceCycle?.isCycleCompleted ||
-																			!isThreeSixtyOpenValue
+																			!isThreeSixtyOpenValue ||
+																			(performanceRoleId === -1 &&
+																				performanceSelectedRoleId !== -1 &&
+																				rec.performanceRoleId !== performanceSelectedRoleId) ||
+																			rec.disabled ||
+																			// Disable checkboxes that do not match the selected performanceRoleId
+																			(rec.performanceRoleId !== performanceSelectedRoleId && rec.isChecked)
 																		}
 																	/>
 																}
@@ -675,6 +736,17 @@ export const UserThreeSixtyList = (props: any) => {
 															</Box>
 														</Box>
 													</TableCell>
+													{performanceRoleId === 0 && (
+														<TableCell className='user-col3 manage-assessment-col'>
+															<Box className='cell-wrap'>
+																<>
+																	<Typography variant='h5' className='font-weight-normal'>
+																		{rec.performanceRoleName}
+																	</Typography>
+																</>
+															</Box>
+														</TableCell>
+													)}
 													<TableCell className='user-col2'>
 														<Box className='cell-wrap'>
 															<Box className='user-info'>
