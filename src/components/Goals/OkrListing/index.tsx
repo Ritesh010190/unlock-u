@@ -48,6 +48,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import Header from '../../../containers/Header';
 import { StrategicObjectives } from '../../StrategicObjectives';
+
 import {
 	currentDashboardTabForSO,
 	getChatBot,
@@ -65,6 +66,10 @@ import { PerformanceGoals } from '../../PerformanceGoals';
 import { PerformanceTeamGoals } from '../../PerformanceGoals/PerformanceTeamGoals';
 import { getGoalCycleSelectorApi } from '../../../action/adminSettings';
 import { PeopleProgress } from '../PeopleProgress';
+import { KpiPeopleProgress } from '../../Kpi/PeopleProgress';
+import { KpiOverallProgress } from '../../Kpi/OverallProgress';
+import { MyKpis } from '../../Kpi/MyKpi';
+import { MyProgress } from '../../Kpi/MyProgress';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -1935,7 +1940,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		// 	module: 'myGoal',
 		// 	moduleType: 1,
 		// });
-		console.log(props?.listOkrResult);
 		if (!props?.listOkrResult?.isScoreLocked) {
 			enqueueSnackbar(t('duringGracePeriod'), {
 				variant: 'error',
@@ -1978,7 +1982,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setTabButtonFilter('directReport');
 		}
-		if (tabValue === 6 || tabValue === 7) {
+		if (tabValue === 6 || tabValue === 7 || tabValue === 8) {
 			dispatch(hidePerformanceCycle(false));
 		} else {
 			dispatch(hidePerformanceCycle(true));
@@ -2162,6 +2166,8 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.updateGoalType('organisation');
 		} else if (newValue === 5) {
 			props.updateGoalType('alignmentMaps');
+		} else if (newValue === 9) {
+			props.updateGoalType('userKpi');
 		} else {
 			dispatch(getGoalCycleSelectorApi());
 		}
@@ -2176,6 +2182,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				? 'orgChart'
 				: newValue === 5
 				? 'AlignmentMap'
+				: newValue === 9
+				? 'userKpi'
 				: newValue === 0;
 		setLocalStorageItem(
 			'globalBackUrl',
@@ -2297,6 +2305,10 @@ export const OkrListing: React.FC<any> = (props) => {
 	const isGoalTabs = () => {
 		return tabValue === 6 || tabValue === 7;
 	};
+	const isKpiTabs = () => {
+		return tabValue === 9 || tabValue === 10 || tabValue === 11;
+	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -2353,7 +2365,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					<Box className='page-subheader-inner'>
 						<Box className='page-subheader-left'>
 							<Box className='page-subheader-title'>
-								<Typography variant='h2'>{`${isGoalTabs() ? t('kpisLabel') : t('okrsLabel')}`}</Typography>
+								<Typography variant='h2'>{`${
+									isGoalTabs() ? t('kpisLabel') : isKpiTabs() ? t('kpisLabel') : t('okrsLabel')
+								}`}</Typography>
 							</Box>
 
 							<OkrListingTabs
@@ -2361,6 +2375,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								okrType={okrType}
 								handleTabChange={handleTabChange}
 								isGoalTabs={isGoalTabs}
+								isKpiTabs={isKpiTabs}
 								tabValue={tabValue}
 								userDetail={userDetail}
 								showHideArchiveList={showHideArchiveList}
@@ -2485,6 +2500,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					(props.alignmentFilterData && props.alignmentFilterData.length > 0)) && (
 					<Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />
 				)}
+			{isKpiTabs() && <MyProgress cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />}
 			{((!goalDetail.showAttributeDrawer && (tabValue === 0 || tabValue === 2) && showAddGoal) ||
 				goalDetail.showAttributeDrawer) && (
 				<Fragment>
@@ -2632,6 +2648,21 @@ export const OkrListing: React.FC<any> = (props) => {
 							<OkrTabPanel value={tabValue} index={7}>
 								<Box className='pad-container'>
 									<PerformanceTeamGoals {...props} setLoader={setLoader} drUserData={userDetail} />
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={9}>
+								<Box className='pad-container'>
+									<MyKpis {...props} setLoader={setLoader} drUserData={userDetail} tabValue={tabValue} />
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={10}>
+								<Box className='pad-container'>
+									<KpiPeopleProgress {...props} setLoader={setLoader} drUserData={userDetail} />
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={11}>
+								<Box className='pad-container'>
+									<KpiOverallProgress {...props} setLoader={setLoader} drUserData={userDetail} />
 								</Box>
 							</OkrTabPanel>
 						</>

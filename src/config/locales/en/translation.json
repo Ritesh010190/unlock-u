@@ -2402,5 +2402,11 @@
 	"addKpiCatTitle":"Add KPI Category title",
 	"employeeOverveiw":"Employee Overview",
 	"piReport":"PI Report",
-	"downloadPerformanceReport":"Download performance report"
+	"downloadPerformanceReport":"Download performance report",
+	"objectivesAndKrs":"Objectives and Key Results",
+	"myKpis":"My KPIs",
+	"peopleProgress":"People's progress",
+	"overallProgress":"Overall Progress",
+	"submitKpi":"Submit KPI",
+	"addKpi": "Add KPI"
 }

@@ -52,6 +52,10 @@
 					}
 					.create-default-kr-head-inner {
 						@include flex;
+						@include align-items(center);
+						.progress-bar-section {
+							width: 50%;
+						}
 					}
 				}
 				.create-default-kr-content {
@@ -595,6 +599,14 @@
 			&.active {
 				background-color: $color-secondary2;
 			}
+		}
+	}
+}
+
+.create-kpi-card-wrap {
+	.create-default-okr-card {
+		.create-deafult-okr-actions {
+			margin-right: 10px;
 		}
 	}
 }

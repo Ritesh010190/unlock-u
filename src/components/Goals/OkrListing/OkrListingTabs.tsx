@@ -41,7 +41,17 @@ function a11yProps(index: number) {
 }
 
 export const OkrListingTabs: React.FC<any> = (props) => {
-	const { t, tabValue, handleTabChange, userDetail, okrType, showHideArchiveList, showArchiveList, isGoalTabs } = props;
+	const {
+		t,
+		tabValue,
+		handleTabChange,
+		userDetail,
+		okrType,
+		showHideArchiveList,
+		showArchiveList,
+		isGoalTabs,
+		isKpiTabs,
+	} = props;
 	const { goalConversationAlert } = useSelector((state: any) => state.adminSettingReducer);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -62,7 +72,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{!isGoalTabs() && (
+			{!isGoalTabs() && !isKpiTabs() && (
 				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 					<Tab
 						className={`my-okr-tab not-filled-icon ${showArchiveList ? 'selected' : ''} `}
@@ -178,7 +188,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				</Tabs>
 			)}
 			{isGoalTabs() && (
-				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
+				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='Goal Tabs'>
 					<Tab
 						value={6}
 						label={
@@ -213,6 +223,13 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 							aria-controls={`align-tabpanel-7`}
 						/>
 					)}
+				</Tabs>
+			)}
+			{isKpiTabs() && (
+				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='KPI Tabs'>
+					<Tab value={9} label={t('myKpis')} {...a11yProps(8)} />
+					<Tab value={10} label={t('peopleProgress')} {...a11yProps(9)} />
+					<Tab value={11} label={t('overallProgress')} {...a11yProps(10)} />
 				</Tabs>
 			)}
 

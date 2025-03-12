@@ -32,7 +32,6 @@ export function MeetingDetailPdf(props) {
 	const rowOtherCount = data?.otherEmployeeTasks.length;
 	return (
 		<Fragment>
-			{console.log(data)}
 			<Document>
 				<Page size='A4' style={styles.page} wrap>
 					<View style={styles.page_wrap}>

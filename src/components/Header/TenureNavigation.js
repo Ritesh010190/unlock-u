@@ -139,7 +139,7 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
-	const { getCycleDetails, cycleDetailsAction } = props;
+	const { getCycleDetails, cycleDetailsAction, cycleType } = props;
 	const { t } = useTranslation();
 	const { isCycleChanged, okrCreationInProgress } = useSelector((state) => state.commonReducer);
 
@@ -158,7 +158,14 @@ export default function TenureNavigation(props) {
 	}
 	const [pastCycles, setPastCycles] = useState(false);
 	const dispatch = useDispatch();
-
+	const getCycleKey = () => {
+		let key = cycleType === 2 ? 'cycleDetail2' : 'cycleDetail';
+		return key;
+	};
+	const getCycleIdKey = () => {
+		let key = cycleType === 2 ? 'cycleId2' : 'cycleId';
+		return key;
+	};
 	const showErrorPopup = () => {
 		if (getLocalStorageItem('LoginAs') === 'user') {
 			setModalProps({
@@ -177,11 +184,13 @@ export default function TenureNavigation(props) {
 
 	useEffect(() => {
 		if (openTenureList) {
-			getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
+			let urlParam = cycleType === 2 ? '&cycleType=2' : '';
+			console.log('urlParam', urlParam);
+			getCycleDetails(`organisationId=${userDetail.organisationId}${urlParam}`).then((resp) => {
 				if (resp.status === 200) {
 					try {
 						if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-							setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+							setLocalStorageItem(getCycleKey(), JSON.stringify(resp.data.entity));
 							setOrganizationCycle(resp.data.entity);
 							setStepperDetail(resp.data.entity);
 						} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
@@ -195,12 +204,15 @@ export default function TenureNavigation(props) {
 
 	useEffect(() => {
 		if (userDetail) {
-			if (!getLocalStorageItem('cycleDetail')) {
-				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
+			console.log('urlParamdsad', 'urlParam');
+			if (!getLocalStorageItem(getCycleKey())) {
+				let urlParam = cycleType === 2 ? '&cycleType=2' : '';
+				console.log('urlParamdsad', urlParam);
+				getCycleDetails(`organisationId=${userDetail.organisationId}${urlParam}`).then((resp) => {
 					if (resp.status === 200) {
 						try {
 							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+								setLocalStorageItem(getCycleKey(), JSON.stringify(resp.data.entity));
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
 								props.teamCycleDetails(cycleDetails.cycleDetails);
@@ -211,7 +223,7 @@ export default function TenureNavigation(props) {
 					}
 				});
 			} else {
-				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+				const cycleDetails = JSON.parse(getLocalStorageItem(getCycleKey()));
 				setOrganizationCycle(cycleDetails);
 				setStepperDetail(cycleDetails);
 				props.teamCycleDetails(cycleDetails.cycleDetails);
@@ -291,7 +303,7 @@ export default function TenureNavigation(props) {
 					removeLocalStorageItem('redirectUrl');
 					setLocalStorageItem('reloadComplete', 'user');
 					history.push(HOME);
-				}else if (redirectUrl.url.includes('onetoone')) {
+				} else if (redirectUrl.url.includes('onetoone')) {
 					setLocalStorageItem('LoginAs', 'user');
 					removeLocalStorageItem('redirectUrl');
 					setLocalStorageItem('reloadComplete', 'user');
@@ -335,8 +347,8 @@ export default function TenureNavigation(props) {
 					setLocalStorageItem('currentYear', year);
 					setLocalStorageItem('year', year);
 				}
-				if (!getLocalStorageItem('cycleId')) {
-					setLocalStorageItem('cycleId', organisationCycleId);
+				if (!getLocalStorageItem(getCycleIdKey())) {
+					setLocalStorageItem(getCycleIdKey(), organisationCycleId);
 				}
 				if (!getLocalStorageItem('currentCycleId')) {
 					setLocalStorageItem('currentCycleId', organisationCycleId);
@@ -355,7 +367,7 @@ export default function TenureNavigation(props) {
 
 	useEffect(() => {
 		let saveCycleObject = { index: 0, quarter: {} };
-		let cycleId = getLocalStorageItem('cycleId');
+		let cycleId = getLocalStorageItem(getCycleIdKey());
 		if (organizationCycle.cycleDetails && organizationCycle.cycleDetails.length) {
 			let currentCycleObj = organizationCycle.cycleDetails.filter((item) =>
 				item.quarterDetails.some((quarter, index) => {
@@ -385,7 +397,7 @@ export default function TenureNavigation(props) {
 						// if (q.organisationCycleId <= organisationCycleId) {
 						const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
 						const navId = getLocalStorageItem('navigationId');
-						const cycleId = getLocalStorageItem('cycleId');
+						const cycleId = getLocalStorageItem(getCycleIdKey());
 						// json.active =  navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
 						json.active =
 							navId && navId === `${idx + 1}${item.year}`
@@ -416,7 +428,7 @@ export default function TenureNavigation(props) {
 	let cycleDetails = JSON.parse(getLocalStorageItem('otherCycleObjective')) || {};
 	let cycleId = cycleDetails.cycleId;
 	let cycleYear = cycleDetails.year;
-	let cycleList = JSON.parse(getLocalStorageItem('cycleDetail')) || {};
+	let cycleList = JSON.parse(getLocalStorageItem(getCycleKey())) || {};
 
 	useEffect(() => {
 		if (
@@ -428,7 +440,7 @@ export default function TenureNavigation(props) {
 			cycleList.cycleDetails &&
 			cycleList.cycleDetails.length
 		) {
-			let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
+			let cycleDetail = JSON.parse(getLocalStorageItem(getCycleKey()));
 			let saveCycleObject = { index: 0, quarter: {} };
 			let currentCycleObj = cycleDetail.cycleDetails.filter((item) =>
 				item.quarterDetails.reverse().some((quarter, index) => {
@@ -486,7 +498,7 @@ export default function TenureNavigation(props) {
 		updateCurrentSelected(id);
 		setLocalStorageItem('navigationId', id);
 		setLocalStorageItem('year', year);
-		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
+		setLocalStorageItem(getCycleIdKey(), quarterData.organisationCycleId);
 		// setLocalStorageItem('currentCycleId', quarterData.organisationCycleId);
 		setLocalStorageItem('cycleEndDate', quarterData.endDate);
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);

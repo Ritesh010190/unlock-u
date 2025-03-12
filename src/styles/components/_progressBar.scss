@@ -1,6 +1,8 @@
 /*Progress bar css*/
 .my-obj-listing,
-.create-okr-card {
+.create-okr-card,
+.create-kpi-card-wrap,
+.default-kr-list-panel {
 	.obj-progress {
 		width: 100%;
 		max-width: calc(100% - 40px);

@@ -1,0 +1,278 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import { Box, Chip, Collapse, List, ListItem, Typography, Link, Tooltip } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { OKRButton } from '../../Common/OKRButton';
+import {
+	AlertInfoIcon,
+	CollapseAllIcon,
+	CopyOkrsIcon,
+	DownloadIcon,
+	ExpandAllIcon,
+} from '../../../config/svg/CommonSvg';
+import { AddIconBlue, AddIconSvg, DeleteIcon, EditIcon, PublishedOnIcon } from '../../../config/svg/CommonSvgIcon';
+//import '../../../styles/pages/admin/settings/default-okr/default-okr-listing.scss';
+import '../../../styles/pages/okr-listing/okr-listing.scss';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { CalendarIcon, CloneIcon } from '../../../config/svg/CommonSvgIcon';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	defaultOkrDelete,
+	exportDefaultOkrReport,
+	getAdminDefaultOkrList,
+	openAdminCopyOkr,
+	publishObjective,
+	refreshAdminDefaultOkrList,
+	RePublishObjective,
+} from '../../../action/adminDefaultOkr';
+import { getMonthDateYear, getOkrProgressDetails, getUserDetails } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import AddUserImg from '../../../images/copy-import-previous-goal.svg';
+import DefaultOkrImg from '../../../images/my-goal-bg.svg';
+import AlertDialog from '../../Common/Dialog';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import { getAdminDefaultKpiList, setShowKpiCreateOpen } from '../../../action/MyKpis';
+import { ProgressBar } from './CreateDefaultKpis/ProgressBar';
+import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { KpiActions } from './KpiActions';
+import { KpiProgressBar } from '../MyProgress/KpiProgressBar';
+import { KpiProgressBarMain } from '../MyProgress/KpiProgressBarMain';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { updateKrProgressValue } from '../../../action/myGoal';
+import { UserKpisKrList } from './UserKpisKrList';
+
+export const UserKpisList: React.FC<any> = (props: any) => {
+	const {
+		handleCloneOkr,
+		setListLoading,
+		listLoading,
+		handleEditDefaultOkrClick,
+		showApiMsg,
+		setSelectedCycleDetails,
+		currentCycleId,
+		setCurrentCycleId,
+		selectedCycleDetails,
+		handleClickDefaultOkr,
+		setHighlightDefaultOkr,
+		highlightDefaultOkr,
+		setShowLoader,
+		showLoader,
+		setIsCreateOpen,
+		defaultOkrAPICall,
+		listingData,
+		krAttributeEdited,
+		setKrAttributeEdited,
+		allCycleDetails,
+		setListingData,
+	} = props;
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { refreshDefaultOkr } = useSelector((state: any) => state.adminDefaultOkrReducer);
+
+	const [alertMessage, setAlertMessage] = useState<any>('');
+	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
+	const [publishDisabled, setPublishDisabled] = useState(false);
+
+	useEffect(() => {
+		defaultOkrAPICall();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedCycleDetails]);
+	useEffect(() => {
+		if (refreshDefaultOkr) {
+			dispatch(refreshAdminDefaultOkrList(false));
+			defaultOkrAPICall();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [refreshDefaultOkr]);
+
+	const handlePublishOkr = async () => {
+		setPublishDisabled(true);
+		const response: any = await dispatch(
+			publishObjective({
+				objectiveCycleId: selectedCycleDetails?.organisationCycleId,
+				objectiveId: 0,
+				loginUserId: 0,
+			})
+		);
+		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+			dispatch(refreshAdminDefaultOkrList(true));
+			setPublishDisabled(false);
+		} else {
+		}
+	};
+	const handleExpandAll = () => {
+		let defaultListing: any[] = [];
+		listingData.forEach((okrKey: any) => {
+			defaultListing.push(okrKey.goalObjectiveId);
+		});
+		setExpandedKrList(defaultListing);
+	};
+	const handleCollapseAll = () => {
+		setExpandedKrList([]);
+	};
+
+	const deleteDefaultOkr = async (okrDetails: any) => {
+		try {
+			if (okrDetails?.goalObjectiveId) {
+				setShowLoader(true);
+				const isGoalObjective = true;
+				const requestParams = `id=${okrDetails?.goalObjectiveId}&isGoalObjective=${isGoalObjective}`;
+				const response: any = await dispatch(defaultOkrDelete(requestParams));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					defaultOkrAPICall(false);
+				} else {
+					const { messageList } = response?.data || {};
+					const keys = messageList ? Object.keys(messageList) : null;
+					const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
+					showApiMsg('error', messages || 'Error occurred while fetching default okr details');
+					setShowLoader(false);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const handleExpandKeyResult = (e: any, okr: any) => {
+		let list = Object.assign([], expandedKrList);
+		const elementIndex = list.indexOf(okr.goalObjectiveId);
+		if (elementIndex !== -1) {
+			list.splice(elementIndex, 1);
+		} else {
+			list.push(okr.goalObjectiveId);
+		}
+		setExpandedKrList(list);
+	};
+
+	return (
+		<>
+			{!listLoading && listingData.length > 0 && (
+				<Box className='okr-listing-head'>
+					<Box className='okr-listing-head-left'>
+						<Box className='expand-all'>
+							{expandedKrList.length === listingData.length ? (
+								<OKRButton
+									className='expand-all-inner collapse-active'
+									title={
+										<Typography variant='body2' className='expand-txt'>
+											{t('collapseAllLabel')}
+										</Typography>
+									}
+									text={<RightArrowIcon />}
+									handleClick={(e) => handleCollapseAll()}
+								/>
+							) : (
+								<OKRButton
+									className='expand-all-inner'
+									title={
+										<Typography variant='body2' className='expand-txt'>
+											{t('expendAllLabel')}
+										</Typography>
+									}
+									text={<RightArrowIcon />}
+									handleClick={(e) => handleExpandAll()}
+								/>
+							)}
+							<Typography className='sort-obj-title' variant='h2'>
+								{t('keyPerformanceIndicators')}
+							</Typography>
+						</Box>
+
+						{alertMessage && (
+							<Box className='default-okrs-info-mssg'>
+								<AlertInfoIcon />
+								<Typography variant='body2'>{alertMessage}</Typography>
+							</Box>
+						)}
+					</Box>
+					<Box className='okr-listing-head-right'>
+						<Tooltip title={`${t('Create KPI')}`} arrow>
+							<OKRButton
+								className={'add-btn'}
+								color='primary'
+								handleClick={() => {
+									dispatch(setShowKpiCreateOpen(true));
+								}}
+								id='create-okr-bn'
+								icon={<AddIconSvg />}
+							/>
+						</Tooltip>
+					</Box>
+				</Box>
+			)}
+
+			{listLoading ? (
+				<Box className='loading-center'>
+					<Typography>{t('loading')}</Typography>
+				</Box>
+			) : listingData.length === 0 ? (
+				selectedCycleDetails?.cycleStatus !== 1 ? (
+					<Box className='no-records-area no-kpis-area'>
+						<Box className='no-record-message'>
+							<Typography variant='h2' component='h2'>
+								{t('createKpis')}
+							</Typography>
+							<Box className='get-started-card'>
+								<AnimatedIcon
+									className='add-user-img'
+									width='157'
+									type='image/svg+xml'
+									alt='No user'
+									imagePath={AddUserImg}
+								/>
+
+								<Box>
+									<Box className='get-started-card-content'>
+										<Typography>{t('createDefaultKpisCard')}</Typography>
+									</Box>
+									<Box className='get-started-card-link'>
+										<Link onClick={handleClickDefaultOkr}>
+											<AddIconBlue />
+											{t('letsCreatetxt')}
+										</Link>
+										{/* <Link
+											onClick={() => {
+												dispatch(openAdminCopyOkr(true));
+											}}
+										>
+											<CopyOkrsIcon />
+											{t('copyOKRs')}
+										</Link> */}
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+				) : (
+					<Box className='no-records-area'>
+						<Box className='no-record-message'>
+							<Typography variant='h2' component='h2'>
+								{t('defaultNoRecord')}
+							</Typography>
+							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='No user' imagePath={DefaultOkrImg} />
+						</Box>
+					</Box>
+				)
+			) : (
+				<Box className='my-obj-listing'>
+					{listingData.map((objData: any) => (
+						<UserKpisKrList
+							showApiMsg={showApiMsg}
+							selectedCycleDetails={selectedCycleDetails}
+							highlightDefaultOkr={highlightDefaultOkr}
+							setShowLoader={setShowLoader}
+							showLoader={showLoader}
+							defaultOkrAPICall={defaultOkrAPICall}
+							listingData={listingData}
+							setListingData={setListingData}
+							objData={objData}
+							handleExpandKeyResult={handleExpandKeyResult}
+							expandedKrList={expandedKrList}
+							setExpandedKrList={setExpandedKrList}
+						/>
+					))}
+				</Box>
+			)}
+		</>
+	);
+};

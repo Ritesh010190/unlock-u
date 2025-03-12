@@ -72,6 +72,7 @@ import CryptoJS from 'crypto-js';
 import { LEARNING, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 import { GlobalTask } from './GlobalTask';
 import { supportModuleAlignGoals, supportModuleAlignOkr } from '../Admin/AdminConstant';
+import { searchDirectReporteeSearch } from '../../action/MyKpis';
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
@@ -102,6 +103,7 @@ export default function Header(props) {
 	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 	const [loader, setLoader] = useState(false);
 	const { performanceGoalCycle } = useSelector((state) => state?.adminSettingReducer);
+	const { dashboardCurrentTab } = useSelector((state) => state.commonReducer);
 
 	//SignalR implement
 	useEffect(() => {
@@ -248,7 +250,12 @@ export default function Header(props) {
 			setOpen(false);
 		}
 	};
-
+	const searchKPIUser = (query) => {
+		console.log('in here');
+		return dispatch(
+			searchDirectReporteeSearch({ empId: userDetail.employeeId, finder: query, pagesize: '999', page: '1' })
+		);
+	};
 	const openGuidedMenu = (e) => {
 		e.preventDefault();
 		setOpen(false);
@@ -498,11 +505,31 @@ export default function Header(props) {
 						</>
 					)}
 
-					{props.isDashboard &&
+					{dashboardCurrentTab === 9 &&
 					(props.currentRoute === DASHBOARD ||
 						window?.location?.pathname === DASHBOARD ||
 						window?.location?.pathname === HOME ||
 						props.currentRoute === '/') ? (
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<>
+									<PrimarySearch {...props} module={'kpi'} globalSearchAPIWithTeam={searchKPIUser} />
+									<TenureNavigation {...props} handleToggle={handleToggle} cycleType={2} />
+								</>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isDashboard &&
+					  (props.currentRoute === DASHBOARD ||
+							window?.location?.pathname === DASHBOARD ||
+							window?.location?.pathname === HOME ||
+							props.currentRoute === '/') ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								{/* <PrimarySearch {...props} />
@@ -650,7 +677,6 @@ export default function Header(props) {
 								{/* {checkSupportPermission(supportModuleAlignGoals) ? (
 									<GoalCycleTab {...props} />
 								) : ( */}
-
 								<TenureNavigation {...props} handleToggle={handleToggle} />
 
 								{/* )} */}
