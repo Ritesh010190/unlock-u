@@ -47,89 +47,89 @@ const AddNewKpiKr: React.FC<any> = (props: any) => {
 			{newKeyList &&
 				newKeyList.length > 0 &&
 				newKeyList.map((keyData: any, keyIndex: number) => (
-					<Box className='default-kr-list-inner'>
-						<Box className='default-kr-list-inner-left'>
-							<Box className='default-okr-status-info'>
-								{keyData.status === 2 && <Chip className='published-chip' label={keyData.statusName} />}
-								{keyData.status === 1 && <Chip className='published-updated-chip' label={keyData.statusName} />}
-								{keyData.status === 3 && <Chip className='unpublished-chip' label={keyData.statusName} />}
-								{keyData.status === 4 && <Chip className='published-updated-chip' label={keyData.statusName} />}
-							</Box>
-							<Box className='default-kr-name'>
-								<TextField
-									className='add-kr helperText-bottom'
-									id={`create_default_kr_field_index_${keyIndex}`}
-									multiline
-									maxRows={2}
-									placeholder={t('letsAddKpi')}
-									InputProps={{ 'aria-label': t('addDefaultKr'), disableUnderline: true }}
-									// disabled={checkKrDIsable()}
-									onChange={(e: any) => handleNewKeyResultChange(e.target.value, 'keyDescription', keyData)}
-									error={keyData?.isKrNameError}
-									helperText={
-										keyData?.isKrNameError && keyData?.krNameErrorMsg ? (
-											<>
-												<ErrorIcon />
-												{keyData?.krNameErrorMsg}
-											</>
-										) : (
-											''
-										)
-									}
-								/>
-							</Box>
-							<KpiActions
-								keyDetails={keyData}
-								krIndex={keyIndex}
-								showLoader={showLoader}
-								setShowLoader={setShowLoader}
-								mode={'Add'}
-								defaultOkrFormDetails={{ myGoalsDetails: newKeyList }}
-								setDefaultOkrFormDetails={(data: any) => {
-									setNewKeyList(data.myGoalsDetails);
-								}}
-							/>
-						</Box>
-						<Box className='progress-bar-section'>
-							<Box className='progress-slider'>
-								<KpiProgressBarMain
-									{...props}
-									loginUserAvatar={{
-										...keyData,
-										goalStatusId: Enums.GOAL_STATUS_DRAFT,
-										krId: keyData.goalKeyId,
-										goalKeyId: keyData.goalKeyId,
-									}}
-									parentOkr={{ ...objData, goalStatusId: 2 }}
-									okr={{
-										...keyData,
-										goalStatusId: Enums.GOAL_STATUS_DRAFT,
-										krId: keyData.goalKeyId,
-										goalKeyId: objData.goalObjectiveId,
-									}}
-									kr={{
-										...keyData,
-										goalStatusId: Enums.GOAL_STATUS_DRAFT,
-										krId: keyData.goalKeyId,
-										goalKeyId: keyData.goalKeyId,
-									}}
-									type={'kr'}
-									t={t}
-									updateProgress={updateProgress}
-									showEditLoader={false}
-									currentUser={userDetail}
-									okrMasterData={okrMasterData}
-									showArchiveList={false}
-									isScoreLocked={false}
-									enqueueSnackbar={() => {}}
-									isAnyDrawerOpened={false}
-									appDrawerInfo={props.appDrawerInfo}
-									setOpenKrId={() => {}}
-									setErrorOpen={() => {}}
-									errorOpen={false}
-									isEditable={false}
-								/>
-							</Box>
+					<Box className='okr-listing-wrapper kr-listing-content'>
+						<Box className='okr-listing-wrapper-inner'>
+							<List component='ul'>
+								<ListItem className='okr-col1'>
+									<Box className='add-kr-textfield'>
+										<Box className='kr-field'>
+											<TextField
+												className='add-kr helperText-bottom'
+												id={`create_default_kr_field_index_${keyIndex}`}
+												multiline
+												maxRows={2}
+												placeholder={t('letsAddKpi')}
+												InputProps={{ 'aria-label': t('addDefaultKr'), disableUnderline: true }}
+												// disabled={checkKrDIsable()}
+												onChange={(e: any) => handleNewKeyResultChange(e.target.value, 'keyDescription', keyData)}
+												error={keyData?.isKrNameError}
+												helperText={
+													keyData?.isKrNameError && keyData?.krNameErrorMsg ? (
+														<>
+															<ErrorIcon />
+															{keyData?.krNameErrorMsg}
+														</>
+													) : (
+														''
+													)
+												}
+											/>
+										</Box>
+										<Box className='listing-add-kr card-toggle'>
+											<KpiActions
+												keyDetails={keyData}
+												krIndex={keyIndex}
+												showLoader={showLoader}
+												setShowLoader={setShowLoader}
+												mode={'Add'}
+												defaultOkrFormDetails={{ myGoalsDetails: newKeyList }}
+												setDefaultOkrFormDetails={(data: any) => {
+													setNewKeyList(data.myGoalsDetails);
+												}}
+											/>
+										</Box>
+									</Box>
+								</ListItem>
+								<ListItem className='okr-col2 '>
+									<KpiProgressBarMain
+										{...props}
+										loginUserAvatar={{
+											...keyData,
+											goalStatusId: Enums.GOAL_STATUS_DRAFT,
+											krId: keyData.goalKeyId,
+											goalKeyId: keyData.goalKeyId,
+										}}
+										parentOkr={{ ...objData, goalStatusId: 2 }}
+										okr={{
+											...keyData,
+											goalStatusId: Enums.GOAL_STATUS_DRAFT,
+											krId: keyData.goalKeyId,
+											goalKeyId: objData.goalObjectiveId,
+										}}
+										kr={{
+											...keyData,
+											goalStatusId: Enums.GOAL_STATUS_DRAFT,
+											krId: keyData.goalKeyId,
+											goalKeyId: keyData.goalKeyId,
+										}}
+										type={'kr'}
+										t={t}
+										updateProgress={updateProgress}
+										showEditLoader={false}
+										currentUser={userDetail}
+										okrMasterData={okrMasterData}
+										showArchiveList={false}
+										isScoreLocked={false}
+										enqueueSnackbar={() => {}}
+										isAnyDrawerOpened={false}
+										appDrawerInfo={props.appDrawerInfo}
+										setOpenKrId={() => {}}
+										setErrorOpen={() => {}}
+										errorOpen={false}
+										isEditable={false}
+									/>
+								</ListItem>
+							</List>
 						</Box>
 					</Box>
 				))}

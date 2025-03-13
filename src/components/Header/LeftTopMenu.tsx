@@ -335,14 +335,6 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											</Typography>
 										</ListItem>
 										<ListItem
-											className={getActiveClassDashboard(9)}
-											onClick={(e) => handleMenuClick(e, 9, HOME)}
-											id='my-kpis-link'
-										>
-											<CreateOKRIcon />
-											<Typography variant='h5'>{t('myKpis')}</Typography>
-										</ListItem>
-										<ListItem
 											className={getActiveClassDashboard(1)}
 											onClick={(e) => handleMenuClick(e, 1, HOME)}
 											id='team-okr-link'

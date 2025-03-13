@@ -246,11 +246,6 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 				id={`okr-progress-${kr.goalKeyId || kr.krId}`}
 			>
 				<Box className={`okr-list-progress-head `}>
-					<Box className='contributor-avatar-section'>
-						<Badge color='primary'>
-							<AvatarUser userDetail={currentUser} className='contributor-owner' />
-						</Badge>
-					</Box>
 					<Box className='progress-bar-section'>
 						<Box className='progress-slider'>
 							<KpiProgressBar

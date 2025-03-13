@@ -254,7 +254,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 					</Box>
 				)
 			) : (
-				<Box className='my-obj-listing'>
+				<Box className='my-obj-listing my-kpi-listing'>
 					{listingData.map((objData: any) => (
 						<UserKpisKrList
 							showApiMsg={showApiMsg}

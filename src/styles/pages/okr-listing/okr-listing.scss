@@ -721,6 +721,11 @@
 			}
 		}
 	}
+	&.my-kpi-listing {
+		.progress-bar-section {
+			width: 100%;
+		}
+	}
 }
 
 /**progress bar section css start here **/

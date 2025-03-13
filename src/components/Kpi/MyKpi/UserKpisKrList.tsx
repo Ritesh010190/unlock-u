@@ -561,47 +561,43 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col2'>
-											<Box className='progress-bar-section'>
-												<Box className='progress-slider'>
-													<KpiProgressBarMain
-														{...props}
-														loginUserAvatar={{
-															...keyData,
-															goalStatusId: 2,
-															krId: keyData.goalKeyId,
-															goalKeyId: keyData.goalKeyId,
-														}}
-														parentOkr={{ ...objData, goalStatusId: 2 }}
-														okr={{
-															...keyData,
-															goalStatusId: 2,
-															krId: keyData.goalKeyId,
-															goalKeyId: objData.goalObjectiveId,
-														}}
-														kr={{
-															...keyData,
-															goalStatusId: 2,
-															krId: keyData.goalKeyId,
-															goalKeyId: keyData.goalKeyId,
-														}}
-														type={'kr'}
-														t={t}
-														updateProgress={updateProgress}
-														showEditLoader={false}
-														currentUser={userDetail}
-														okrMasterData={okrMasterData}
-														showArchiveList={false}
-														isScoreLocked={false}
-														enqueueSnackbar={() => {}}
-														isAnyDrawerOpened={false}
-														appDrawerInfo={props.appDrawerInfo}
-														setOpenKrId={() => {}}
-														setErrorOpen={() => {}}
-														errorOpen={false}
-														isEditable={true}
-													/>
-												</Box>
-											</Box>
+											<KpiProgressBarMain
+												{...props}
+												loginUserAvatar={{
+													...keyData,
+													goalStatusId: 2,
+													krId: keyData.goalKeyId,
+													goalKeyId: keyData.goalKeyId,
+												}}
+												parentOkr={{ ...objData, goalStatusId: 2 }}
+												okr={{
+													...keyData,
+													goalStatusId: 2,
+													krId: keyData.goalKeyId,
+													goalKeyId: objData.goalObjectiveId,
+												}}
+												kr={{
+													...keyData,
+													goalStatusId: 2,
+													krId: keyData.goalKeyId,
+													goalKeyId: keyData.goalKeyId,
+												}}
+												type={'kr'}
+												t={t}
+												updateProgress={updateProgress}
+												showEditLoader={false}
+												currentUser={userDetail}
+												okrMasterData={okrMasterData}
+												showArchiveList={false}
+												isScoreLocked={false}
+												enqueueSnackbar={() => {}}
+												isAnyDrawerOpened={false}
+												appDrawerInfo={props.appDrawerInfo}
+												setOpenKrId={() => {}}
+												setErrorOpen={() => {}}
+												errorOpen={false}
+												isEditable={true}
+											/>
 										</ListItem>
 									</List>
 								</Box>
@@ -626,7 +622,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 									addNewKeyResult(e, objData);
 								}}
 								icon={<AddIconSvg />}
-								text={t('addKeyResult')}
+								text={t('addKpi')}
 								id={`add-key-btn-${objData.goalObjectiveId}`}
 							/>
 						</Box>

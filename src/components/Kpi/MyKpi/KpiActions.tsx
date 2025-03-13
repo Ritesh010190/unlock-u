@@ -234,41 +234,38 @@ export const KpiActions: React.FC<any> = (props: any) => {
 	};
 	return (
 		<>
-			<Box className='set-timeline-area'>
-				<Box className='timeline-field'>
-					{keyData?.publishedOn ? (
-						<Box className='set-timeline-area'>
-							<Box className='timeline-field'>
-								<Box className='calendar-btn'>
-									<OKRButton
-										title={t('publishedOn')}
-										text={keyData?.publishedOn ? `${getMonthDateYear(keyData?.publishedOn)}` : ''}
-										icon={<CalendarIcon />}
-										disabled={true}
-									/>
-								</Box>
-							</Box>
+			{keyData?.publishedOn ? (
+				<Box className='set-timeline-area'>
+					<Box className='timeline-field'>
+						<Box className='calendar-btn'>
+							<OKRButton
+								title={t('publishedOn')}
+								text={keyData?.publishedOn ? `${getMonthDateYear(keyData?.publishedOn)}` : ''}
+								icon={<CalendarIcon />}
+								disabled={true}
+							/>
 						</Box>
-					) : (
-						<></>
-					)}
-					<OKRButton
-						className={`settings-btn ${
-							keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? 'settings-btn-error' : ''
-						}`}
-						id='default-obj-setting-btn'
-						icon={<SettingsIcon />}
-						handleClick={(e) => {
-							handleKrDrawerOpen(e, keyDetails, krIndex);
-						}}
-						title={t('okrHoverText')}
-						tooltipClassName={`tooltip-layout3 ${
-							keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? 'tooltip-error-new' : ''
-						}`}
-					/>
+					</Box>
 				</Box>
-			</Box>
+			) : (
+				<></>
+			)}
+
 			<Box className='okr-field-actions'>
+				<OKRButton
+					className={`settings-btn ${
+						keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? 'settings-btn-error' : ''
+					}`}
+					id='default-obj-setting-btn'
+					icon={<SettingsIcon />}
+					handleClick={(e) => {
+						handleKrDrawerOpen(e, keyDetails, krIndex);
+					}}
+					title={t('okrHoverText')}
+					tooltipClassName={`tooltip-layout3 ${
+						keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? 'tooltip-error-new' : ''
+					}`}
+				/>
 				<OKRButton
 					className='delete-btn'
 					id='objective-delete-btn'
