@@ -29,7 +29,7 @@ export const KpiProgressBar: React.FC<any> = (props) => {
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	const { color } = getOkrProgressDetails({
 		value: okr.score || okr.krScore,
-		dueDate: okr.dueDate || okr.krDueDate,
+		dueDate: okr.endDate || okr.dueDate,
 	});
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
@@ -133,7 +133,7 @@ export const KpiProgressBar: React.FC<any> = (props) => {
 								title={
 									<Typography variant='body2' className='progress-currency-tooltip'>
 										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-										{okr?.actualValue}
+										{okr?.currentValue}
 									</Typography>
 								}
 							>
@@ -171,7 +171,7 @@ export const KpiProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-							<Tooltip arrow title={`#${okr?.actualValue}`}>
+							<Tooltip arrow title={`#${okr?.currentValue}`}>
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}
@@ -333,7 +333,7 @@ export const KpiProgressBar: React.FC<any> = (props) => {
 								title={
 									<Typography variant='body2' className='progress-currency-tooltip'>
 										{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-										{okr?.actualValue}
+										{okr?.currentValue}
 									</Typography>
 								}
 							>
@@ -371,7 +371,7 @@ export const KpiProgressBar: React.FC<any> = (props) => {
 					<Fragment>
 						{getKrSettingValue()}
 						<Box className='kr-progress-slider'>
-							<Tooltip arrow title={`#${okr?.actualValue}`}>
+							<Tooltip arrow title={`#${okr?.currentValue}`}>
 								<Slider
 									aria-label={t('MyGoalProgressSlider')}
 									style={{ color }}

@@ -74,10 +74,6 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 	const [publishDisabled, setPublishDisabled] = useState(false);
 
 	useEffect(() => {
-		defaultOkrAPICall();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedCycleDetails]);
-	useEffect(() => {
 		if (refreshDefaultOkr) {
 			dispatch(refreshAdminDefaultOkrList(false));
 			defaultOkrAPICall();
