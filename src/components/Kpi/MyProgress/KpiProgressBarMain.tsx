@@ -116,11 +116,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 	let currentYear = getLocalStorageItem('currentYear');
 	useEffect(() => {
 		if (anchorEl !== null) {
-			if (kr?.isScored) {
-				setScoreInNumber(kr?.currentValue);
-			} else {
-				setScoreInNumber('');
-			}
+			setScoreInNumber(kr?.currentValue);
 
 			let percentage: any;
 			if (kr?.startValue === 0 && kr?.targetValue === 0) {
@@ -142,11 +138,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 
 	const resetProgress = () => {
 		setIsReset(true);
-		if (kr?.isScored) {
-			setScoreInNumber(kr?.currentValue);
-		} else {
-			setScoreInNumber('');
-		}
+		setScoreInNumber(kr?.currentValue);
 
 		let percentage: any;
 		if (kr?.startValue === 0 && kr?.targetValue === 0) {
@@ -251,7 +243,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 							<KpiProgressBar
 								{...props}
 								parentOkr={okr}
-								okr={{ ...kr, score: kr.overallScorePercentage }}
+								okr={{ ...kr, score: kr.score }}
 								type={'kr'}
 								t={t}
 								updateProgress={updateProgress}

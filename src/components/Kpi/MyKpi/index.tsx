@@ -33,17 +33,9 @@ export const MyKpis: React.FC<any> = (props: any) => {
 
 	const { t } = useTranslation();
 	const [isCreateOpen, setIsCreateOpen] = useState<any>(false);
-	const handleCloneOkr = (e: any, goalObjectiveId: number) => {
-		setOpenCloneDialog({
-			...openCloneDialog,
-			open: !openCloneDialog.open,
-			openId: goalObjectiveId,
-		});
-	};
-	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any) => {};
 	const { cycleDetailsForDefaultOkr } = useSelector((state: any) => state.adminDefaultOkrReducer);
 	const { reloadKpiList, showKpiCreateOpen } = useSelector((state: any) => state.kpiReducer);
-	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
+	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
 	const dispatch = useDispatch();
@@ -52,6 +44,43 @@ export const MyKpis: React.FC<any> = (props: any) => {
 	const [kpiProgressCardData, setKpiProgressCardData] = useState<any>({});
 	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<string>('');
 	const userDetail: any = getUserDetails();
+	useEffect(() => {
+		setIsCreateOpen(showKpiCreateOpen);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [showKpiCreateOpen]);
+
+	useEffect(() => {
+		defaultOkrAPICall();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedCycleDetails, cycleId]);
+	useEffect(() => {
+		if (reloadKpiList === true) {
+			defaultOkrAPICall();
+			dispatch(setKpiListReload(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [reloadKpiList]);
+	useEffect(() => {
+		dispatch(getDefaultOkrCycleDetails());
+		dispatch(setShowKpiCreateOpen(false));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
+		if (
+			cycleDetailsForDefaultOkr &&
+			cycleDetailsForDefaultOkr.cycleDetails &&
+			cycleDetailsForDefaultOkr.cycleDetails.length
+		) {
+			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetailsForDefaultOkr.cycleDetails, cycleId);
+			if (currentQuarterDetails) {
+				setSelectedCycleDetails({ ...currentQuarterDetails });
+				setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [cycleDetailsForDefaultOkr]);
+
 	const getPerformanceReviewList = async (requestPayload: any) => {
 		const response: any = await dispatch(getAdminDefaultKpiList(requestPayload));
 		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -98,42 +127,10 @@ export const MyKpis: React.FC<any> = (props: any) => {
 	const defaultOkrAPICall = (showLoading = true) => {
 		if (selectedCycleDetails) {
 			showLoading && setListLoading(true);
-			getPerformanceReviewList(`&cycle=${selectedCycleDetails?.organisationCycleId}&empId=${userDetail.employeeId}`);
+			getPerformanceReviewList(`&cycle=${cycleId}&empId=${userDetail.employeeId}`);
+			//progresscardapi call
 		}
 	};
-
-	useEffect(() => {
-		setIsCreateOpen(showKpiCreateOpen);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [showKpiCreateOpen]);
-	useEffect(() => {
-		if (reloadKpiList === true) {
-			defaultOkrAPICall();
-			dispatch(setKpiListReload(false));
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [reloadKpiList]);
-	useEffect(() => {
-		dispatch(getDefaultOkrCycleDetails());
-		defaultOkrAPICall();
-		dispatch(setShowKpiCreateOpen(false));
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-
-	useEffect(() => {
-		if (
-			cycleDetailsForDefaultOkr &&
-			cycleDetailsForDefaultOkr.cycleDetails &&
-			cycleDetailsForDefaultOkr.cycleDetails.length
-		) {
-			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetailsForDefaultOkr.cycleDetails, cycleId);
-			if (currentQuarterDetails) {
-				setSelectedCycleDetails({ ...currentQuarterDetails });
-				setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
-			}
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [cycleDetailsForDefaultOkr]);
 	return (
 		<>
 			{isCreateOpen && <CreateKpi {...props} setIsCreateOpen={setIsCreateOpen} />}

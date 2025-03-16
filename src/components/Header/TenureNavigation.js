@@ -27,9 +27,10 @@ import { OKRButton } from '../Common/OKRButton';
 import { CycleIcon, PastCycleIcon } from '../../config/svg/CommonSvg';
 import { Enums } from '../../config/enums';
 import { showOnCreatePopup } from '../../action/common';
+import { setKpiListReload } from '../../action/MyKpis';
 
 const TenureStepper = (props) => {
-	const { stepper, handleTenureList, currentCycleId, setSelectedCycle } = props || [];
+	const { stepper, handleTenureList, currentCycleId, setSelectedCycle, cycleType } = props || [];
 
 	const [activeStep, setActiveStep] = useState(stepper.findIndex((item) => item.active));
 	const maxSteps = stepper ? stepper.length : 0;
@@ -59,12 +60,15 @@ const TenureStepper = (props) => {
 			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
 			return false;
 		}
-		props.resetOkr();
-		// if (props.dashboardCurrentTab === 4 && props.currentRoute === HOME) {
-		// 	props.currentDashboardTab(0);
-		// }
-		setActiveStep((prevActiveStep) => prevActiveStep - 1);
-		props.updateStepper(stepper[activeStep - 1]?.id, stepper[activeStep - 1], stepper[activeStep - 1]?.year);
+		if (cycleType === 2) {
+			setActiveStep((prevActiveStep) => prevActiveStep - 1);
+			props.updateStepper(stepper[activeStep - 1]?.id, stepper[activeStep - 1], stepper[activeStep - 1]?.year);
+			dispatch(setKpiListReload(true));
+		} else {
+			props.resetOkr();
+			setActiveStep((prevActiveStep) => prevActiveStep - 1);
+			props.updateStepper(stepper[activeStep - 1]?.id, stepper[activeStep - 1], stepper[activeStep - 1]?.year);
+		}
 	};
 
 	useEffect(() => {
@@ -204,10 +208,8 @@ export default function TenureNavigation(props) {
 
 	useEffect(() => {
 		if (userDetail) {
-			console.log('urlParamdsad', 'urlParam');
 			if (!getLocalStorageItem(getCycleKey())) {
 				let urlParam = cycleType === 2 ? '&cycleType=2' : '';
-				console.log('urlParamdsad', urlParam);
 				getCycleDetails(`organisationId=${userDetail.organisationId}${urlParam}`).then((resp) => {
 					if (resp.status === 200) {
 						try {
@@ -533,6 +535,7 @@ export default function TenureNavigation(props) {
 							currentCycleId={currentCycleId}
 							handleTenureList={handleTenureList}
 							stepper={stepper}
+							cycleType={cycleType}
 							updateStepper={updateStepper}
 							setPastCycles={setPastCycles}
 							setSelectedCycle={setSelectedCycle}

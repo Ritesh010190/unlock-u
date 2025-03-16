@@ -251,9 +251,8 @@ export default function Header(props) {
 		}
 	};
 	const searchKPIUser = (query) => {
-		console.log('in here');
 		return dispatch(
-			searchDirectReporteeSearch({ empId: userDetail.employeeId, finder: query, pagesize: '999', page: '1' })
+			searchDirectReporteeSearch({ empId: userDetail.employeeId, finder: query, pagesize: 999, page: 1 })
 		);
 	};
 	const openGuidedMenu = (e) => {
