@@ -169,7 +169,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedCycleDetails]);
-
 	// const getCycleDetailsForCreateEditOkr = () => {
 	// 	const { status, objectiveCycleId } = defaultOkrFormDetails || {};
 	// 	let updatedAllCycleDetails = { ...allCycleDetails } || {};
