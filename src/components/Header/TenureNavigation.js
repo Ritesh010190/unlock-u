@@ -234,7 +234,7 @@ export default function TenureNavigation(props) {
 				}
 			}
 		}
-	}, [isCycleChanged]);
+	}, [isCycleChanged, cycleType]);
 
 	const redirectToUrl = async () => {
 		let redirectUrl = getLocalStorageItem('redirectUrl');
