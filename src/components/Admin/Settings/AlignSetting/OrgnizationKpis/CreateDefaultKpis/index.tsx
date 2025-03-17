@@ -854,7 +854,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			],
 		});
 	};
-	console.log('defaultOkrFormDetails', defaultOkrFormDetails);
 	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number, krIndex = -1) => {
 		try {
 			const { defaultGoalKeys } = defaultOkrFormDetails || {};
