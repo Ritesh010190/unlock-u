@@ -222,18 +222,14 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 										<Typography>{t('createDefaultKpisCard')}</Typography>
 									</Box>
 									<Box className='get-started-card-link'>
-										<Link onClick={handleClickDefaultOkr}>
+										<Link
+											onClick={() => {
+												dispatch(setShowKpiCreateOpen(true));
+											}}
+										>
 											<AddIconBlue />
 											{t('letsCreatetxt')}
 										</Link>
-										{/* <Link
-											onClick={() => {
-												dispatch(openAdminCopyOkr(true));
-											}}
-										>
-											<CopyOkrsIcon />
-											{t('copyOKRs')}
-										</Link> */}
 									</Box>
 								</Box>
 							</Box>
@@ -243,9 +239,33 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 					<Box className='no-records-area'>
 						<Box className='no-record-message'>
 							<Typography variant='h2' component='h2'>
-								{t('defaultNoRecord')}
+								{t('createKpis')}
 							</Typography>
-							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='No user' imagePath={DefaultOkrImg} />
+							<Box className='get-started-card'>
+								<AnimatedIcon
+									className='add-user-img'
+									width='157'
+									type='image/svg+xml'
+									alt='No user'
+									imagePath={AddUserImg}
+								/>
+
+								<Box>
+									<Box className='get-started-card-content'>
+										<Typography>{t('createDefaultKpisCard')}</Typography>
+									</Box>
+									<Box className='get-started-card-link'>
+										<Link
+											onClick={() => {
+												dispatch(setShowKpiCreateOpen(true));
+											}}
+										>
+											<AddIconBlue />
+											{t('letsCreatetxt')}
+										</Link>
+									</Box>
+								</Box>
+							</Box>
 						</Box>
 					</Box>
 				)
