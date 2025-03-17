@@ -5,6 +5,7 @@ import {
 	searchKpiUserAPI,
 	deleteKpi,
 } from '../services/MyKpiService';
+import { getCycleDetailsApi } from '../services/CommonService';
 import * as actionTypes from './actionTypes';
 
 export const createDefaultKpi = (payload) => {
@@ -48,3 +49,32 @@ export const setShowKpiCreateOpen = (payload) => ({
 	type: actionTypes.SET_SHOW_KPI_CREATE_OPEN,
 	payload,
 });
+
+export const setCycleDetailsForDefaultKpi = (payload) => ({
+	type: actionTypes.SET_CYCLE_DETAILS_DEFAULT_KPI,
+	payload,
+});
+export const failCycleDetailsForDefaultKpi = (payload) => ({
+	type: actionTypes.FAIL_CYCLE_DETAILS_DEFAULT_KPI,
+	payload,
+});
+export const pendingCycleDetailsForDefaultKpi = (payload) => ({
+	type: actionTypes.PENDING_CYCLE_DETAILS_DEFAULT_KPI,
+	payload,
+});
+export const getDefaultKpiCycleDetails = (data) => {
+	return (dispatch) => {
+		return getCycleDetailsApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					const { entity } = response?.data || {};
+					dispatch(setCycleDetailsForDefaultKpi(entity || null));
+				} else {
+					dispatch(failCycleDetailsForDefaultKpi(null));
+				}
+			})
+			.catch((error) => {
+				dispatch(pendingCycleDetailsForDefaultKpi(null));
+			});
+	};
+};

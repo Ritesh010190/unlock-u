@@ -31,18 +31,16 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		cycleDetailsForDefaultOkr,
-		designationDetailsForDefaultOkr,
-		performanceRoleDetailsForDefaultOkr,
-		openCopyOkr,
-	} = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { cycleDetailsForDefaultKpi } = useSelector((state: any) => state.kpiReducer);
+	const { designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr, openCopyOkr } = useSelector(
+		(state: any) => state.adminDefaultOkrReducer
+	);
 
 	const { cycleMasterData } = useSelector((state: any) => state.organizationReducer);
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const userDetail: any = getUserDetails();
 	const moment = extendMoment(Moment);
-	const cycleId = getLocalStorageItem('cycleId') ? parseInt(getLocalStorageItem('cycleId') || '0') : 0;
+	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
 	const currentCycleYear = getLocalStorageItem('year') || null;
 	const defaultGoalKeyObject = {
 		goalKeyId: Enums.ZERO,
@@ -162,11 +160,11 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 	}, [selectedCycleDetails]);
 	useEffect(() => {
 		if (
-			cycleDetailsForDefaultOkr &&
-			cycleDetailsForDefaultOkr.cycleDetails &&
-			cycleDetailsForDefaultOkr.cycleDetails.length
+			cycleDetailsForDefaultKpi &&
+			cycleDetailsForDefaultKpi.cycleDetails &&
+			cycleDetailsForDefaultKpi.cycleDetails.length
 		) {
-			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetailsForDefaultOkr.cycleDetails, cycleId);
+			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetailsForDefaultKpi.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
 				setSelectedCycleDetails({ ...currentQuarterDetails });
 				setIsCurrentCycle({ ...currentQuarterDetails });
@@ -177,7 +175,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [cycleDetailsForDefaultOkr]);
+	}, [cycleDetailsForDefaultKpi]);
 
 	useEffect(() => {
 		setShowLoader(true);
@@ -185,7 +183,6 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 		if (!cycleMasterData.length) {
 			getCyclesData();
 		}
-		dispatch(getDefaultOkrCycleDetails());
 		dispatch(getDefaultOkrPerformanceRole());
 		if (!Boolean(okrMasterData)) {
 			dispatch(getOkrMasterData());
@@ -585,7 +582,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 				defaultOkrDetailsObj={defaultOkrDetailsObj}
 				setDefaultOkrOpen={() => {}}
 				setTabSelected={setTabSelected}
-				allCycleDetails={cycleDetailsForDefaultOkr}
+				allCycleDetails={cycleDetailsForDefaultKpi}
 				cycleId={cycleId}
 				defaultGoalKeyObject={defaultGoalKeyObject}
 				defaultOkrFormDetails={defaultOkrFormDetails}
