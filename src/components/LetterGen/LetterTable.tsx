@@ -386,8 +386,8 @@ const LetterTable = (props: any) => {
 		}
 	};
 
-	const handleBulkDelete = async() => {
-		if(checkedCount === 0) return;
+	const handleBulkDelete = async () => {
+		if (checkedCount === 0) return;
 		setLoader(true);
 		setOpenDeleteDialog(true);
 
@@ -395,13 +395,13 @@ const LetterTable = (props: any) => {
 		setSelectedLetter(data);
 
 		setLoader(false);
-	}
+	};
 
 	const confirmDelete = () => {
 		handleDeleteLetterInformation(selectedLetter);
-		setEmployees((prev) => prev.map((emp) =>({...emp, isChecked:false})));
+		setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
 		setCheckedCount(0);
-	}
+	};
 
 	const handleBulkDeleteConfirmation = () => {
 		// Proceed with bulk deletion
@@ -513,7 +513,6 @@ const LetterTable = (props: any) => {
 					};
 				});
 
-				console.log(formattedData);
 				const initialCheckedCount = employees.filter((employee) => employee.isChecked).length;
 				setCheckedCount(initialCheckedCount);
 				setEmployees(formattedData);

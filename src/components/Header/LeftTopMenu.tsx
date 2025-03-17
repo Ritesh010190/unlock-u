@@ -295,7 +295,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							<>
 								{/* {checkSupportPermission(supportModuleAlignOkr) && ( */}
 								<Box className='left-sub-menu-row'>
-									<Typography variant='h6'>{t('okrsLabel')}</Typography>
+									<Typography variant='h6'>{t('objectivesAndKrs')}</Typography>
 									<List className='left-sub-menu' disablePadding>
 										<ListItem
 											className={getActiveClassDashboard(0)}
@@ -396,7 +396,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								{/* )} */}
 								{checkSupportPermission(supportModuleAlignGoals) && (
 									<Box className='left-sub-menu-row'>
-										<Typography variant='h6'>{t('kpisLabel')}</Typography>
+										<Typography variant='h6'>{t('keyPerformanceIndicators')}</Typography>
 										<List className='left-sub-menu' disablePadding>
 											<ListItem
 												className={getActiveClassDashboard(6)}
@@ -424,6 +424,35 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										</List>
 									</Box>
 								)}
+								<Box className='left-sub-menu-row'>
+									<Typography variant='h6'>{t('keyPerformanceIndicators')}</Typography>
+									<List className='left-sub-menu' disablePadding>
+										<ListItem
+											className={getActiveClassDashboard(9)}
+											onClick={(e) => handleMenuClick(e, 9, HOME)}
+											id='my-kpis-link'
+										>
+											<CreateOKRIcon />
+											<Typography variant='h5'>{t('myKpis')}</Typography>
+										</ListItem>
+										<ListItem
+											className={getActiveClassDashboard(10)}
+											onClick={(e) => handleMenuClick(e, 10, HOME)}
+											id='my-kpis-link'
+										>
+											<CreateOKRIcon />
+											<Typography variant='h5'>{t('peopleProgress')}</Typography>
+										</ListItem>
+										<ListItem
+											className={getActiveClassDashboard(11)}
+											onClick={(e) => handleMenuClick(e, 11, HOME)}
+											id='my-kpis-link'
+										>
+											<CreateOKRIcon />
+											<Typography variant='h5'>{t('overallProgress')}</Typography>
+										</ListItem>
+									</List>
+								</Box>
 							</>
 						}
 					/>

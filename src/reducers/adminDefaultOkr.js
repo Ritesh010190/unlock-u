@@ -22,8 +22,8 @@ const INITIAL_STATE = {
 	openCopyOkr: false,
 	refreshDefaultOkr: false,
 	totalUserCount: 0,
-	selectedPastCycle:false,
-	alignSelectedCycle:{}
+	selectedPastCycle: false,
+	alignSelectedCycle: {},
 };
 
 export default function adminDefaultOkrReducer(state = INITIAL_STATE, action) {

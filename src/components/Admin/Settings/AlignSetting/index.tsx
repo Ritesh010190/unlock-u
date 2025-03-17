@@ -93,6 +93,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		isExpand: true,
 		krSortColumn: '',
 	};
+
 	const defaultOkrDetailsObj = {
 		defaultGoalObjectiveId: Enums.ZERO,
 		teamCycleDetailId: Enums.ZERO,

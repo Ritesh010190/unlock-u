@@ -163,6 +163,59 @@
 						margin-bottom: 0;
 					}
 				}
+				.drafted-okr-actions {
+					@include flex;
+					@include justify-content(flex-end);
+					@include align-items(center);
+					p {
+						margin-bottom: 20px;
+						margin-right: 1em;
+						font-size: $font-size-h5;
+						font-style: italic;
+						color: $color-input-field;
+						text-transform: lowercase;
+					}
+					svg {
+						width: 1em;
+						height: 1em;
+						margin-right: 0.625em;
+					}
+					button {
+						@include transition-default;
+						margin-bottom: 20px;
+						&.draft-btn {
+							margin-right: 2em;
+						}
+						svg {
+							vertical-align: bottom;
+						}
+						&.draft-btn {
+							svg {
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+						&.draft-delete-btn {
+							padding: 0;
+							color: $color-primary2;
+							@include transition-default;
+							opacity: 0.5;
+							svg {
+								path {
+									fill: $color-primary2;
+								}
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+							&:hover {
+								background-color: transparent;
+								opacity: 1;
+							}
+						}
+					}
+				}
 			}
 		}
 		.default-okr-status-info {
