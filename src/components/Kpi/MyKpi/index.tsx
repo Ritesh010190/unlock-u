@@ -1,26 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Button, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import * as Moment from 'moment';
-import { extendMoment } from 'moment-range';
-import AlertDialog from '../../Common/Dialog';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSnackbar } from 'notistack';
-import {
-	createDefaultOkrCall,
-	defaultOkrDelete,
-	editDefaultOkrCall,
-	getDefaultOkrCycleDetails,
-} from '../../../action/adminDefaultOkr';
-import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
-import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserKpisList } from './UserKpisList';
 import { CreateKpi } from './CreateDefaultKpis';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { KpiListHead } from '../KpiListing/KpiListHead';
 import { getCycleDefaultSelection, getUserDetails } from '../../../config/utils';
-import { getAdminDefaultKpiList, setKpiListReload, setShowKpiCreateOpen } from '../../../action/MyKpis';
+import {
+	getAdminDefaultKpiList,
+	getDefaultKpiCycleDetails,
+	setKpiListReload,
+	setShowKpiCreateOpen,
+} from '../../../action/MyKpis';
 import { Enums } from '../../../config/enums';
 
 export const MyKpis: React.FC<any> = (props: any) => {
@@ -33,7 +24,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 
 	const { t } = useTranslation();
 	const [isCreateOpen, setIsCreateOpen] = useState<any>(false);
-	const { cycleDetailsForDefaultOkr } = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const { cycleDetailsForDefaultKpi } = useSelector((state: any) => state.kpiReducer);
 	const { reloadKpiList, showKpiCreateOpen } = useSelector((state: any) => state.kpiReducer);
 	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
@@ -61,25 +52,25 @@ export const MyKpis: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [reloadKpiList]);
 	useEffect(() => {
-		dispatch(getDefaultOkrCycleDetails());
+		dispatch(getDefaultKpiCycleDetails(`organisationId=${userDetail.organisationId}&cycleType=2`));
 		dispatch(setShowKpiCreateOpen(false));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	useEffect(() => {
 		if (
-			cycleDetailsForDefaultOkr &&
-			cycleDetailsForDefaultOkr.cycleDetails &&
-			cycleDetailsForDefaultOkr.cycleDetails.length
+			cycleDetailsForDefaultKpi &&
+			cycleDetailsForDefaultKpi.cycleDetails &&
+			cycleDetailsForDefaultKpi.cycleDetails.length
 		) {
-			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetailsForDefaultOkr.cycleDetails, cycleId);
+			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetailsForDefaultKpi.cycleDetails, cycleId);
 			if (currentQuarterDetails) {
 				setSelectedCycleDetails({ ...currentQuarterDetails });
 				setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [cycleDetailsForDefaultOkr]);
+	}, [cycleDetailsForDefaultKpi]);
 
 	const getPerformanceReviewList = async (requestPayload: any) => {
 		const response: any = await dispatch(getAdminDefaultKpiList(requestPayload));
@@ -128,6 +119,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 		if (selectedCycleDetails) {
 			showLoading && setListLoading(true);
 			getPerformanceReviewList(`&cycle=${cycleId}&empId=${userDetail.employeeId}`);
+			dispatch(setShowKpiCreateOpen(false));
 			//progresscardapi call
 		}
 	};
@@ -146,7 +138,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 				currentCycleId={currentCycleId}
 				setCurrentCycleId={setCurrentCycleId}
 				handleEditOrgKpisClick={handleEditOrgKpisClick}
-				allCycleDetails={cycleDetailsForDefaultOkr}
+				allCycleDetails={cycleDetailsForDefaultKpi}
 				setListingData={setListingData}
 			/>
 		</>
