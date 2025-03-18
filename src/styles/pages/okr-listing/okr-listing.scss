@@ -722,6 +722,44 @@
 		}
 	}
 	&.my-kpi-listing {
+		ul {
+			li {
+				.okr-objective {
+					.okr-after-edit {
+						&:hover {
+							border: 1.4px solid transparent;
+						}
+					}
+				}
+			}
+		}
+		.okr-listing-wrapper {
+			.kr-listing-content {
+				.okr-listing-wrapper-inner {
+					.okr-col1-left {
+						padding-top: 6px;
+						padding-bottom: 6px;
+						.kpi-status-info {
+							.organization-chip {
+								background-color: $color-bg-info;
+								color: $color-tags;
+							}
+							.manager-chip {
+								background-color: $color-new-common5;
+								color: $color-new-common6;
+							}
+							.self-chip {
+								background-color: $color-new-common5;
+								color: $color-new-common6;
+							}
+						}
+					}
+				}
+			}
+		}
+		.card-toggle {
+			padding-top: 7px !important;
+		}
 		.progress-bar-section {
 			width: 100%;
 		}

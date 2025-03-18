@@ -479,19 +479,13 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 				<Box className='okr-listing-wrapper-inner'>
 					<Box className='okr-head'>
 						<List disablePadding component='ul'>
-							<ListItem className='okr-col1'>
+							<ListItem className='okr-col1 okr-drag-wrap'>
 								<Box className='okr-col1-left'>
-									{/* <Box className='okr-status-info'>
-										{objData.status === 2 && <Chip className='draft-chip' label={objData.statusName} />}
-										{objData.status === 1 && <Chip className='default-gray-chip' label={objData.statusName} />}
-										{objData.status === 3 && <Chip className='unpublished-chip' label={objData.statusName} />}
-										{objData.status === 4 && <Chip className='published-updated-chip' label={objData.statusName} />}
-									</Box> */}
 									<Box className='okr-objective'>
 										<Box className='okr-after-edit'>
-											<Tooltip arrow title={objData.objectiveName || ''}>
-												<Typography variant='h4'>{objData.objectiveName || ''}</Typography>
-											</Tooltip>
+											{/* <Tooltip arrow title={objData.objectiveName || ''}> */}
+											<Typography variant='h4'>{objData.objectiveName || ''}</Typography>
+											{/* </Tooltip> */}
 										</Box>
 									</Box>
 									<Box className={`okr-keys card-toggle`}>
@@ -530,15 +524,10 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 									<List component='ul'>
 										<ListItem className='okr-col1 okr-drag-wrap'>
 											<Box className='okr-col1-left'>
-												<Box className='okr-status-info'>
-													{keyData.status === 2 && <Chip className='published-chip' label={keyData.statusName} />}
-													{keyData.status === 1 && (
-														<Chip className='published-updated-chip' label={keyData.statusName} />
-													)}
-													{keyData.status === 3 && <Chip className='unpublished-chip' label={keyData.statusName} />}
-													{keyData.status === 4 && (
-														<Chip className='published-updated-chip' label={keyData.statusName} />
-													)}
+												<Box className='kpi-status-info'>
+													{keyData.kpiType === 1 && <Chip className='organization-chip' label={keyData.kpiTypeName} />}
+													{keyData.kpiType === 2 && <Chip className='manager-chip' label={keyData.kpiTypeName} />}
+													{keyData.kpiType === 3 && <Chip className='self-chip' label={keyData.kpiTypeName} />}
 												</Box>
 												<Box className='okr-objective'>
 													<Box className='okr-after-edit'>
