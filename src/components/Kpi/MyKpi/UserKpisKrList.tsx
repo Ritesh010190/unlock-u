@@ -209,8 +209,8 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 
 			setListingData(updatedList);
 
-			/* const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getDashboardProgress(data, true); */
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardProgress(data, true);
 		} else {
 		}
 	};

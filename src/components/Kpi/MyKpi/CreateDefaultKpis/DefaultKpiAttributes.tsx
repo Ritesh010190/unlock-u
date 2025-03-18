@@ -15,6 +15,7 @@ import {
 	FormControlLabel,
 	Switch,
 	InputAdornment,
+	Avatar,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
@@ -39,6 +40,7 @@ import { extendMoment } from 'moment-range';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent';
 import { NumberFormatComponent } from '../../../Common/NumberFormat';
+import { getUserDetails, getUserName } from '../../../../config/utils';
 
 export const DefaultKpiAttributesTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index } = props;
@@ -106,6 +108,7 @@ export const DefaultKpiAttributes = (props: any) => {
 	const { t } = useTranslation();
 	const prgressMeasureRef: any = useRef();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
+	const loggedInUserDetail = getUserDetails();
 
 	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
@@ -527,6 +530,32 @@ export const DefaultKpiAttributes = (props: any) => {
 					) : (
 						<></>
 					)}
+					<Box className='drawer-input-field'>
+						<Box className='kr-assign-contributor'>
+							<Box className='assign-contributor-label'>
+								<FormLabel component='legend'>{t('ownerLabel')}</FormLabel>
+							</Box>
+						</Box>
+						<Box className='add-more-contri'>
+							<Box className='kr-attribute-avatar-list'>
+								{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+									<Avatar
+										className='avatar-default'
+										alt={`${loggedInUserDetail?.firstName} ${loggedInUserDetail?.lastName}`}
+										src={loggedInUserDetail?.imagePath}
+									/>
+								) : (
+									<Avatar className='avatar-default'>
+										{getUserName({
+											firstName: loggedInUserDetail?.firstName,
+											lastName: loggedInUserDetail?.lastName,
+											fullName: '',
+										})}
+									</Avatar>
+								)}
+							</Box>
+						</Box>
+					</Box>
 				</form>
 			</Box>
 
