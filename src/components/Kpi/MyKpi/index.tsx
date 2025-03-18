@@ -13,6 +13,7 @@ import {
 	setShowKpiCreateOpen,
 } from '../../../action/MyKpis';
 import { Enums } from '../../../config/enums';
+import { getDashboardProgress } from '../../../action/myGoal';
 
 export const MyKpis: React.FC<any> = (props: any) => {
 	const { handleEditOrgKpisClick, showApiMsg } = props;
@@ -35,6 +36,8 @@ export const MyKpis: React.FC<any> = (props: any) => {
 	const [kpiProgressCardData, setKpiProgressCardData] = useState<any>({});
 	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<string>('');
 	const userDetail: any = getUserDetails();
+	const selectedYear = getLocalStorageItem('year') || null;
+
 	useEffect(() => {
 		setIsCreateOpen(showKpiCreateOpen);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -54,6 +57,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		dispatch(getDefaultKpiCycleDetails(`organisationId=${userDetail.organisationId}&cycleType=2`));
 		dispatch(setShowKpiCreateOpen(false));
+
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -120,6 +124,8 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			showLoading && setListLoading(true);
 			getPerformanceReviewList(`&cycle=${cycleId}&empId=${userDetail.employeeId}`);
 			dispatch(setShowKpiCreateOpen(false));
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardProgress(data, true);
 			//progresscardapi call
 		}
 	};
