@@ -231,7 +231,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 		if (!krDetails?.keyDescription || krDetails?.keyDescription?.trim() === '') {
 			const data = {
 				isKrNameError: true,
-				krNameErrorMsg: t('addKrTitle'),
+				krNameErrorMsg: t('addKpiTitle'),
 			};
 			setKeyData({ ...keyData, ...data });
 
@@ -1066,7 +1066,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					let data = { ...it };
 					if (!data?.keyDescription || data?.keyDescription?.trim() === '') {
 						isErrorUpdate = true;
-						data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: t('addKrTitle') };
+						data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: t('addKpiTitle') };
 					} else {
 						data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
 					}
@@ -1127,7 +1127,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				updatedErrorMessage = updatedErrorMessage.map((it: any) => {
 					let data = { ...it };
 					if (!data?.keyDescription || data?.keyDescription?.trim() === '') {
-						data = { ...data, isKrNameError: true, krNameErrorMsg: t('addKrTitle') };
+						data = { ...data, isKrNameError: true, krNameErrorMsg: t('addKpiTitle') };
 					} else {
 						data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
 					}

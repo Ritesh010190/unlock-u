@@ -2409,5 +2409,7 @@
 	"overallProgress": "Overall Progress",
 	"submitKpi": "Submit KPI",
 	"addKpi": "Add KPI",
-	"ownerLabel": "Owner"
+	"ownerLabel": "Owner",
+	"addKpiTitle": "Add KPI title"
+
 }
