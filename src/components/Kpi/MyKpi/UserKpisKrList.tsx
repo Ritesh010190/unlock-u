@@ -367,7 +367,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 			let data = { ...it };
 			if (!data?.keyDescription || data?.keyDescription?.trim() === '') {
 				isErrorUpdate = true;
-				data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: t('addKrTitle') };
+				data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: t('addKpiTitle') };
 			} else {
 				data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
 			}

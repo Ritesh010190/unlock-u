@@ -68,7 +68,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 		if (!krDetails?.keyDescription || krDetails?.keyDescription?.trim() === '') {
 			const data = {
 				isKrNameError: true,
-				krNameErrorMsg: t('addKrTitle'),
+				krNameErrorMsg: t('addKpiTitle'),
 			};
 			setKeyData({ ...keyData, ...data });
 
