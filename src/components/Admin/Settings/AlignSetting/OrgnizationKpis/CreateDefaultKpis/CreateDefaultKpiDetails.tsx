@@ -820,12 +820,26 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																								{role?.isActive ? (
 																									<></>
 																								) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
-																									<Box className='deleted-chip-wrap'>
-																										<Chip className='delete-chip' label={t('deletedLabel')} />
+																									<Box className='user-img'>
+																										{console.log(defaultOkrFormDetails, role)}
+																										<Avatar className='avatar-default' src={role?.imagePath || ''}>
+																											{getUserName({
+																												firstName: role?.firstName || '',
+																												lastName: role?.lastName || '',
+																												fullName: role?.name || '',
+																											})}
+																										</Avatar>
 																									</Box>
 																								) : (
 																									<></>
 																								)}
+																								{/* <Box className='deleted-chip-wrap'>
+																										iuguyguyg
+																										<Chip className='delete-chip' label={t('deletedLabel')} />
+																									</Box> 
+																								) : (
+																									<></>
+																								)}*/}
 																							</Box>
 																						</Box>
 																					</ListItem>
