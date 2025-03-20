@@ -529,7 +529,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 													{keyData.kpiType === 2 && <Chip className='manager-chip' label={keyData.kpiTypeName} />}
 													{keyData.kpiType === 3 && <Chip className='self-chip' label={keyData.kpiTypeName} />}
 												</Box>
-												<Box className='okr-objective'>
+												<Box className='okr-objective kpi-text-field'>
 													<Box className='okr-after-edit'>
 														<Tooltip arrow title={keyData.keyDescription || ''}>
 															<Typography variant='h4'>{keyData.keyDescription || ''}</Typography>

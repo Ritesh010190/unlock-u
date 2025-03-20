@@ -77,7 +77,7 @@
 					@include border-radius(6px);
 					@include flex;
 					width: 100%;
-					cursor: pointer;
+					cursor: default;
 					&:hover {
 						border: 1.4px solid rgba($color-input-field, 0.5);
 					}
@@ -730,6 +730,14 @@
 							border: 1.4px solid transparent;
 						}
 					}
+					&.kpi-text-field {
+						.okr-after-edit {
+							cursor: pointer;
+							&:hover {
+								border: 1.4px solid rgba($color-input-field, 0.5);
+							}
+						}
+					}
 				}
 			}
 		}
@@ -737,9 +745,11 @@
 			.kr-listing-content {
 				.okr-listing-wrapper-inner {
 					.okr-col1-left {
-						padding-top: 6px;
-						padding-bottom: 6px;
+						position: relative;
 						.kpi-status-info {
+							position: absolute;
+							top: 0;
+							z-index: 1;
 							.organization-chip {
 								background-color: $color-bg-info;
 								color: $color-tags;

@@ -296,7 +296,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 									<Box>
 										<Box className={`progress-contributor-list`}>
 											<Box
-												className={`progress-contributor-row ${
+												className={`progress-contributor-row progress-parent-row ${
 													!currentUser && isEditable
 														? 'progress-parent-row'
 														: 'contributor-list-info contributor-list-info-first'
