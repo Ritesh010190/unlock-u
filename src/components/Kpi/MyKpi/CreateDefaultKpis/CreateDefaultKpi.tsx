@@ -1042,7 +1042,30 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				setOkrNameError({ error: true, errorText: t('addKpiCatTitle') });
 				return false;
 			} else {
-				return true;
+				const { myGoalsDetails } = defaultOkrFormDetails || {};
+				let updatedErrorMessage = myGoalsDetails && myGoalsDetails?.length ? [...myGoalsDetails] : [];
+				let lastUpdatedErrorMessage: any[] = [];
+				if (myGoalsDetails.length > 1) {
+					lastUpdatedErrorMessage = updatedErrorMessage.splice(-1); // to remove last blank kr
+				}
+				let isErrorUpdate: boolean = false;
+				updatedErrorMessage = updatedErrorMessage.map((it: any) => {
+					let data = { ...it };
+					if (!data?.keyDescription || data?.keyDescription?.trim() === '') {
+						isErrorUpdate = true;
+						data = { ...data, isExpand: true, isKrNameError: true, krNameErrorMsg: t('addKpiTitle') };
+					} else {
+						data = { ...data, isKrNameError: false, krNameErrorMsg: '' };
+					}
+					return data;
+				});
+
+				setDefaultOkrFormDetails({
+					...defaultOkrFormDetails,
+					myGoalsDetails: [...updatedErrorMessage, ...lastUpdatedErrorMessage],
+				});
+
+				return !isErrorUpdate;
 			}
 		} else if (type === Enums.TWO || type === Enums.THREE) {
 			if (!defaultOkrFormDetails?.name || defaultOkrFormDetails?.name?.trim() === '') {
@@ -1053,15 +1076,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				let updatedErrorMessage = myGoalsDetails && myGoalsDetails?.length ? [...myGoalsDetails] : [];
 				const lastUpdatedErrorMessage = updatedErrorMessage.splice(-1); // to remove last blank kr
 				let isErrorUpdate: boolean = false;
-				const krDataWithNoNames = updatedErrorMessage?.length
-					? [...updatedErrorMessage]?.findIndex(
-							(rec: any) =>
-								!rec?.keyDescription ||
-								rec?.keyDescription?.trim() === '' ||
-								!rec.defaultGoalKeyAssignMappings ||
-								rec?.defaultGoalKeyAssignMappings.length === 0
-					  )
-					: -1;
 				updatedErrorMessage = updatedErrorMessage.map((it: any) => {
 					let data = { ...it };
 					if (!data?.keyDescription || data?.keyDescription?.trim() === '') {

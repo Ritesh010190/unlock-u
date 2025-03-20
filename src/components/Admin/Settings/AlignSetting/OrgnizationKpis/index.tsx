@@ -15,6 +15,7 @@ export const OrganizationKpis: React.FC<any> = (props: any) => {
 		});
 	};
 	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any) => {};
+	//
 	return (
 		<>
 			<OrganizationKpisList

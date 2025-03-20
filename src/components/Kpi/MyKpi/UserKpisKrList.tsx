@@ -615,21 +615,23 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 								id={`add-key-btn-${objData.goalObjectiveId}`}
 							/>
 						</Box>
-						<Box className='drafted-okr-actions'>
-							{/*<OKRButton
+						{newKeyList && newKeyList.length > 0 && (
+							<Box className='drafted-okr-actions'>
+								{/*<OKRButton
 									className='btn-link draft-btn'
 									text={t('saveAsDraft')}
 									id={`save-draft-btn-kpiid`}
 									//disabled={isDataSaving}
 								/>
 								<Typography>{t('orLabel')}</Typography>*/}
-							<OKRButton
-								className='btn-primary'
-								text={t('submitKpi')}
-								id={`save-draft-btn-kpiid`}
-								handleClick={handlePublishDefaultOkrClick}
-							/>
-						</Box>
+								<OKRButton
+									className='btn-primary'
+									text={t('submitKpi')}
+									id={`save-draft-btn-kpiid`}
+									handleClick={handlePublishDefaultOkrClick}
+								/>
+							</Box>
+						)}
 					</Collapse>
 				</Box>
 			</Box>
