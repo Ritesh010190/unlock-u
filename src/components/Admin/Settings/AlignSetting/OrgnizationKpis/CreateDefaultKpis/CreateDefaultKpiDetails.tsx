@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	Box,
 	TextField,
@@ -61,6 +61,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 		handleDrawerOpen,
 		okrRoleError,
 		setOkrNameError,
+		mode,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -80,7 +81,12 @@ export const CreateDefaultKpiDetails = (props: any) => {
 	const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 	const [selectedCategoryData, setSelectedCategoryData] = useState<any>({});
 	const [isFieldEnabled, setIsFieldEnabled] = useState<boolean>(false);
-
+	useEffect(() => {
+		if (defaultOkrFormDetails.name && defaultOkrFormDetails.kpiCategoryMasterId) {
+			setSelectedCategory(defaultOkrFormDetails.name);
+			setIsFieldEnabled(true);
+		}
+	}, []);
 	const handleClick = () => {
 		setOpenCategory((prev) => !prev);
 	};
@@ -279,6 +285,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 							}
 						/> */}
 						<KpiCategoryNameDropdown
+							mode={mode}
 							fetchKpiCategories={fetchKpiCategories}
 							categories={categories}
 							openCategory={openCategory}
@@ -288,7 +295,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 							handleCategorySelect={handleCategorySelect}
 							okrNameError={okrNameError}
 						/>
-						{isFieldEnabled && (
+						{isFieldEnabled && mode !== 'Edit' && (
 							<Box className='default-okr-field-actions'>
 								<OKRButton
 									className='delete-btn'
@@ -802,7 +809,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																								defaultOkrFormDetails?.assignType === Enums.THREE ? 'user-info-tab' : ''
 																							}`}
 																						>
-																							{defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																							{defaultOkrFormDetails?.assignType !== Enums.THREE ? (
 																								<Box className='user-img'>
 																									<Avatar className='avatar-default' src={role?.imagePath || ''}>
 																										{getUserName({
@@ -821,7 +828,6 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																									<></>
 																								) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
 																									<Box className='user-img'>
-																										{console.log(defaultOkrFormDetails, role)}
 																										<Avatar className='avatar-default' src={role?.imagePath || ''}>
 																											{getUserName({
 																												firstName: role?.firstName || '',
