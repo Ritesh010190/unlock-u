@@ -477,6 +477,13 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 															handleClick={(e: any) => handleEditDefaultOkrClick(e, objData)}
 														/> */}
 														<OKRButton
+															className='edit-btn'
+															id='obj-edit-btn'
+															icon={<EditIcon />}
+															title={t('editLabel')}
+															handleClick={(e: any) => handleEditDefaultOkrClick(e, objData)}
+														/>
+														<OKRButton
 															className='delete-btn'
 															id='obj-delete-btn'
 															icon={<DeleteIcon />}

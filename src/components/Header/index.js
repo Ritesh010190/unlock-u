@@ -255,11 +255,6 @@ export default function Header(props) {
 			searchDirectReporteeSearch({ empId: userDetail.employeeId, finder: query, pagesize: 999, page: 1 })
 		);
 	};
-	const openGuidedMenu = (e) => {
-		e.preventDefault();
-		setOpen(false);
-		showGuidedTour(true);
-	};
 
 	const handleDrawerClose = () => {
 		setOpen(false);

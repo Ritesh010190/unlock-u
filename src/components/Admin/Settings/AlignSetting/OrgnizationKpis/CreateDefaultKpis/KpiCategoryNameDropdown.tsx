@@ -14,6 +14,7 @@ export const KpiCategoryNameDropdown: React.FC<any> = (props: any) => {
 		handleClickAway,
 		handleCategorySelect,
 		okrNameError,
+		mode,
 	} = props;
 
 	// Fetch categories from API
@@ -30,6 +31,7 @@ export const KpiCategoryNameDropdown: React.FC<any> = (props: any) => {
 			<OKRButton
 				className={`dropdown-button ${selectedCategory ? 'selected-btn' : ''}`}
 				icon={<BottomArrowIcon />}
+				disabled={mode === 'Edit'}
 				handleClick={handleClick}
 				text={selectedCategory || 'Select KPI Category'}
 			/>

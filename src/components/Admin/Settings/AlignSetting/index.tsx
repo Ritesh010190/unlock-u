@@ -222,7 +222,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	}, [parentOrganisation]);
 
 	useEffect(() => {
-		if (cycleMasterData.length && parentOrganisation.teamId) {
+		if (cycleMasterData.length && parentOrganisation && parentOrganisation.teamId) {
 			// setShowLoader(false);
 			let cycles = cycleMasterData.map((cycle: any) => {
 				return {
@@ -498,21 +498,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 						...defaultGoalKeyObject,
 						startDate: updatedDetails?.startDate || selectedCycleDetails?.startDate,
 						endDate: updatedDetails?.endDate || selectedCycleDetails?.endDate,
-						defaultGoalKeyAssignMappings:
-							updatedDetails?.assignType === Enums.FOUR
-								? updatedDetails?.assignIds
-								: updatedDetails?.assignIds && updatedDetails?.assignIds?.length
-								? updatedDetails?.assignIds?.map((item: any) => {
-										return {
-											...item,
-											defaultGoalKeyAssignMappingId: Enums.ZERO,
-											defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
-											weight: Enums.ONE,
-											startValue: Enums.ZERO,
-											targetValue: Enums.ZERO,
-										};
-								  })
-								: [],
+						defaultGoalKeyAssignMappings: [],
 					};
 					updatedDetails.defaultGoalKeys =
 						updatedDetails?.defaultGoalKeys && updatedDetails?.defaultGoalKeys?.length
@@ -524,35 +510,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									kr.defaultGoalKeyAssignMappings =
 										kr?.defaultGoalKeyAssignMappings && kr?.defaultGoalKeyAssignMappings?.length
 											? kr?.defaultGoalKeyAssignMappings?.map((role: any) => {
-													let extraParam = {};
-													// if (role?.assignId) {
-													const recordData =
-														updatedDetails?.assignIds && updatedDetails?.assignIds?.length
-															? updatedDetails?.assignIds?.find((item: any) => item?.assignId === role?.assignId)
-															: null;
-													extraParam = {
-														...extraParam,
-														name:
-															updatedDetails?.assignType === Enums.FOUR
-																? 'All Employees in the organization'
-																: recordData?.name || '',
-														userCount:
-															updatedDetails?.assignType === Enums.FOUR
-																? okrMasterData?.totalUserCount
-																: recordData?.userCount || Enums.ZERO,
-														value: recordData?.value || '',
-													};
-													if (updatedDetails?.assignType === Enums.THREE) {
-														extraParam = {
-															...extraParam,
-															label: recordData?.label || '',
-															emailId: recordData?.emailId || recordData?.value || '',
-															imagePath: recordData?.imagePath || null,
-															isActive: recordData?.isActive || false,
-														};
-													}
-													// }
-													return { ...role, ...extraParam };
+													return { ...role };
 											  })
 											: [];
 									return kr;
@@ -712,18 +670,6 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 								/>
 							</SettingsTabPanel>
 							<SettingsTabPanel value={tabSelected} index={1}>
-								{/* <DefaultOkr
-									showLoader={showLoader}
-									setShowLoader={setShowLoader}
-									setListLoading={setListLoading}
-									listLoading={listLoading}
-									selectedCycleDetails={selectedCycleDetails}
-									handleEditDefaultOkrClick={handleEditDefaultOkrClick}
-									showApiMsg={showApiMsg}
-									handleClickDefaultOkr={handleClickDefaultOkr}
-									setHighlightDefaultOkr={setHighlightDefaultOkr}
-									highlightDefaultOkr={highlightDefaultOkr}
-								/> */}
 								<OrganizationKpis
 									showLoader={showLoader}
 									setShowLoader={setShowLoader}

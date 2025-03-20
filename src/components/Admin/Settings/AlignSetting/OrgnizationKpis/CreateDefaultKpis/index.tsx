@@ -859,7 +859,12 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			const { defaultGoalKeys } = defaultOkrFormDetails || {};
 			const updatedAssignIds =
 				assignType === Enums.FOUR
-					? assignIdsDetails
+					? assignIdsDetails.map((item: any) => {
+							return {
+								...item,
+								assignType: assignType,
+							};
+					  })
 					: assignIdsDetails && assignIdsDetails?.length
 					? assignIdsDetails.map((item: any) => {
 							const rec = { ...item };
@@ -1401,6 +1406,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			autoHideDuration: 5000,
 		});
 	};
+	console.log('defaultOkrFormDetails', defaultOkrFormDetails);
 	const handlePublishDefaultOkrClick = async (e: any) => {
 		try {
 			e.preventDefault();
@@ -1595,6 +1601,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						/>
 					</Box> */}
 					<CreateDefaultKpiDetails
+						mode={mode}
 						handleKrDrawerOpen={handleKrDrawerOpen}
 						defaultOkrFormDetails={defaultOkrFormDetails}
 						handleObjectiveNameChange={handleObjectiveNameChange}
