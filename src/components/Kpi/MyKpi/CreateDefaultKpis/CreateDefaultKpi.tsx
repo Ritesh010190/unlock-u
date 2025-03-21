@@ -1217,7 +1217,12 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 							? defaultOkrFormDetails?.myGoalsDetails
 									?.filter((rec: any) => rec?.keyDescription || rec?.keyDescription?.trim() !== '')
 									.map((rec: any) => {
-										return { ...rec, status: Enums.ONE, isUpdatedNotPublished: false };
+										return {
+											...rec,
+											status: Enums.ONE,
+											isUpdatedNotPublished: false,
+											goalStatusId: Enums.ONE,
+										};
 									})
 							: [],
 				};
@@ -1270,13 +1275,14 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				setShowLoader(true);
 				setOkrNameError({ error: false, errorText: '' });
 				setOkrRoleError({ error: false, errorText: '' });
+				const statusVal =
+					defaultOkrFormDetails?.goalStatusId === Enums.TWO || defaultOkrFormDetails?.goalStatusId === Enums.FOUR
+						? Enums.FOUR
+						: Enums.THREE;
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
-					status:
-						defaultOkrFormDetails?.goalStatusId === Enums.TWO || defaultOkrFormDetails?.goalStatusId === Enums.FOUR
-							? Enums.FOUR
-							: Enums.THREE,
+					status: statusVal,
 					isUpdatedNotPublished:
 						defaultOkrFormDetails?.goalStatusId === Enums.TWO || defaultOkrFormDetails?.goalStatusId === Enums.FOUR
 							? true
@@ -1288,6 +1294,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 									.map((rec: any) => {
 										return {
 											...rec,
+											goalStatusId: statusVal,
 											krStatusId:
 												defaultOkrFormDetails?.goalStatusId === Enums.TWO ||
 												defaultOkrFormDetails?.goalStatusId === Enums.FOUR
@@ -1368,6 +1375,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 										return {
 											...rec,
 											status: Enums.TWO,
+											goalStatusId: Enums.TWO,
 											isUpdatedNotPublished: false,
 										};
 									})
