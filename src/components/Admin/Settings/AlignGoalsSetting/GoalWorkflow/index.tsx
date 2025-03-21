@@ -270,7 +270,7 @@ export const GoalWorkflow: React.FC<any> = (props) => {
 							value={'1'}
 							control={<Radio />}
 							title={!formData?.selectedCycle?.id ? 'Please select cycle to proceed' : ''}
-							label={t('AllTabLabel')}
+							label={t('allTabLabel')}
 						/>
 						<FormControlLabel
 							disabled={!formData?.selectedCycle?.id}

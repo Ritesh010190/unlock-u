@@ -40,6 +40,7 @@ import { KpiProgressBarMain } from '../MyProgress/KpiProgressBarMain';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { updateKrProgressValue } from '../../../action/myGoal';
 import { UserKpisKrList } from './UserKpisKrList';
+import { clone } from 'lodash';
 
 export const UserKpisList: React.FC<any> = (props: any) => {
 	const {
@@ -68,6 +69,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { refreshDefaultOkr } = useSelector((state: any) => state.adminDefaultOkrReducer);
+	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
 
 	const [alertMessage, setAlertMessage] = useState<any>('');
 	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
@@ -139,6 +141,121 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 		}
 		setExpandedKrList(list);
 	};
+
+	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
+		const updatedList = listingData.map((item: any) => {
+			if (item.goalObjectiveId === goal.goalObjectiveId) {
+				item.edit = false;
+				item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+					keys.edit = false;
+					keys.expand = false;
+					if (keys.goalKeyId === keyData.goalKeyId) {
+						setDataBeforeEdit(clone(keyData));
+						keys.edit = true;
+						keys.expand = true;
+					}
+					return keys;
+				});
+			}
+			return item;
+		});
+		setListingData(updatedList);
+	};
+
+	const updateTextValue = (e: any, data: any, type: number, keyData: any) => {
+		const { value } = e.target;
+		let updatedList = [];
+
+		if (type === 3) {
+			updatedList = listingData.map((item: any) => {
+				if (item.goalObjectiveId === data.goalKeyId) {
+					item.keyDescription = value;
+				}
+				return item;
+			});
+		} else if (type === 2) {
+			updatedList = listingData.map((item: any) => {
+				if (item.goalObjectiveId === data.goalObjectiveId) {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === keyData.goalKeyId) {
+							keys.keyDescription = value;
+						}
+						return keys;
+					});
+				}
+				return item;
+			});
+		} else if (type === 1) {
+			// data.objectiveName = value;
+			updatedList = listingData.map((item: any) => {
+				if (item.goalObjectiveId === data.goalObjectiveId) {
+					item.objectiveName = value;
+				}
+				return item;
+			});
+		}
+
+		setListingData(updatedList);
+	};
+
+	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
+	/* const handleClickInputAway = (e: any, okr: any, type: number, kr: any, textValue: any, showAlert: boolean = true) => {
+		if (
+			showAlert &&
+			((type === 1 && textValue !== dataBeforeEdit.objectiveName) ||
+				(type === 2 && textValue !== dataBeforeEdit.keyDescription))
+		) {
+			setCurrentEditedObjective({ okr, kr, type, updatedDescription: textValue });
+			let showSnackbar = true;
+			if (e?.target?.classList?.contains('MuiButton-label') === true) {
+				showSnackbar = false;
+			}
+			updateName(e, okr, type, kr, textValue, showSnackbar);
+			setNextEditedObjective({
+				okr: null,
+				kr: null,
+				type: null,
+			});
+		}
+		if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
+			enableEdit(nextObjectToEdit.okr, nextObjectToEdit.kr, nextObjectToEdit.type);
+			// return;
+		}
+		if (type === 1) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
+					item.objectiveName = dataBeforeEdit.objectiveName;
+					item.edit = false;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else if (type === 2) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === okr.goalObjectiveId) {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === kr.goalKeyId) {
+							keys.keyDescription = dataBeforeEdit.keyDescription;
+							keys.edit = false;
+						}
+						return keys;
+					});
+				}
+				return item;
+			});
+
+			setMyGoalList(updatedList);
+		} else if (type === 3) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalKeyId === dataBeforeEdit.goalKeyId) {
+					item.keyDescription = dataBeforeEdit.keyDescription;
+					item.edit = false;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		}
+	}; */
 
 	return (
 		<>
@@ -284,6 +401,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 							objData={objData}
 							handleExpandKeyResult={handleExpandKeyResult}
 							expandedKrList={expandedKrList}
+							handleListAction={handleListAction}
 							setExpandedKrList={setExpandedKrList}
 						/>
 					))}

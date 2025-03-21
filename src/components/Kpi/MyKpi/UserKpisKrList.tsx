@@ -47,6 +47,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { updateKrProgressValue } from '../../../action/myGoal';
 import AddNewKpiKr from './AddNewKpiKr';
 import { useSnackbar } from 'notistack';
+import { KpiTextEdit } from './KpiTextEdit';
 
 export const keyDetailObject = {
 	id: createUUID(),
@@ -80,11 +81,17 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		objData,
 		handleExpandKeyResult,
 		expandedKrList,
+		handleListAction,
+		updateName,
+		updateTextValue,
+		handleClickInputAway,
+		showEditLoader,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
 	const dispatch = useDispatch();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
+	const { kpiType } = useSelector((state: any) => state.kpiReducer);
 
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalOpen, setModalOpen] = useState(false);
@@ -322,6 +329,8 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		setIsAddClicked(true);
 		const contData = {
 			employeeId: userDetail.employeeId,
+			goalStatusId: okr.status,
+			kpiType: kpiType,
 			objectiveName: okr.objectiveName,
 			fullName: userDetail.fullName,
 			firstName: userDetail.firstName,
@@ -431,6 +440,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...objData,
 					status: Enums.TWO,
+					kpiType: kpiType,
 					myGoalsDetails: [...okrNewListValidate.data],
 				};
 				// Need to check KR Status based on isKrEdited flag
@@ -529,12 +539,30 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 													{keyData.kpiType === 2 && <Chip className='manager-chip' label={keyData.kpiTypeName} />}
 													{keyData.kpiType === 3 && <Chip className='self-chip' label={keyData.kpiTypeName} />}
 												</Box>
-												<Box className='okr-objective kpi-text-field'>
-													<Box className='okr-after-edit'>
-														<Tooltip arrow title={keyData.keyDescription || ''}>
-															<Typography variant='h4'>{keyData.keyDescription || ''}</Typography>
-														</Tooltip>
-													</Box>
+												<Box className='okr-objective'>
+													{!keyData.edit ? (
+														<Box
+															id={`kr-name-${keyData?.goalKeyId}`}
+															className='okr-after-edit'
+															onClick={(e: any) => {
+																handleListAction(e, objData, keyData, 2);
+															}}
+														>
+															<Tooltip arrow title={keyData.keyDescription || ''}>
+																<Typography variant='h4'>{keyData.keyDescription || ''}</Typography>
+															</Tooltip>
+														</Box>
+													) : (
+														<KpiTextEdit
+															updateName={updateName}
+															updateTextValue={updateTextValue}
+															handleClickInputAway={handleClickInputAway}
+															showEditLoader={showEditLoader}
+															okr={objData}
+															kr={keyData}
+															goalType={2}
+														/>
+													)}
 												</Box>
 												<Box className={`okr-keys card-toggle`}>
 													<KpiActions

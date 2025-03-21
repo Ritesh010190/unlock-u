@@ -50,6 +50,10 @@ export const setShowKpiCreateOpen = (payload) => ({
 	payload,
 });
 
+export const setShowKpiType = (payload) => ({
+	type: actionTypes.SET_KPI_TYPE,
+	payload,
+});
 export const setCycleDetailsForDefaultKpi = (payload) => ({
 	type: actionTypes.SET_CYCLE_DETAILS_DEFAULT_KPI,
 	payload,
