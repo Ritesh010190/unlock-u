@@ -2054,7 +2054,7 @@ export default function Notification(props) {
 						<Box className='notification-tabs-left'>
 							<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 								<Tab
-									label={t('AllTabLabel')}
+									label={t('allTabLabel')}
 									{...a11yProps(0)}
 									onClick={(e) => {
 										setNotificationData([]);

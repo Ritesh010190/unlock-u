@@ -38,6 +38,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 
 	const { cycleMasterData } = useSelector((state: any) => state.organizationReducer);
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
+	const { kpiType } = useSelector((state: any) => state.kpiReducer);
 	const userDetail: any = getUserDetails();
 	const moment = extendMoment(Moment);
 	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
@@ -75,6 +76,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 		goalObjectiveId: Enums.ZERO,
 		employeeId: userDetail?.employeeId,
 		year: 0,
+		kpiType: kpiType,
 		objectiveName: '',
 		objectiveDescription: '',
 		objectiveCycleId: Enums.ZERO,

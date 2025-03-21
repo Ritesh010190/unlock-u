@@ -68,7 +68,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					//icon={<TeamIcon />}
 					label={
 						<>
-							{t('TeamOkrsLabel')}
+							{t('teamOkrsLabel')}
 							<span className='arrowIcon' onClick={handleClick}>
 								<BottomArrowIcon />
 							</span>
@@ -81,7 +81,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					className={`tabs-team-btn ${tabValue === 1 ? 'active' : ''}`}
 					text={
 						<>
-							{t('TeamOkrsLabel')}
+							{t('teamOkrsLabel')}
 							<span className='arrowIcon'>
 								<BottomArrowIcon />
 							</span>

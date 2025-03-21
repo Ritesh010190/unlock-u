@@ -131,7 +131,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						disabled={okrType === 1}
 						//icon={<TeamIcon />}
 						value={1}
-						label={t('TeamOkrsLabel')}
+						label={t('teamOkrsLabel')}
 						{...a11yProps(1)}
 						id={`align-tab-1`}
 						aria-controls={`align-tabpanel-1`}

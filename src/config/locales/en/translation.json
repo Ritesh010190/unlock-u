@@ -43,9 +43,9 @@
 	"reports": "Reports",
 	"manageUserLabel": "Manage Users",
 	"systemRolePermissionLabel": "System Roles & Permissions",
-	"AllTabLabel": "All",
-	"TeamOkrsLabel": "Team OKRs",
-	"DirectReportsLable": "Direct Reports",
+	"allTabLabel": "All",
+	"teamOkrsLabel": "Team OKRs",
+	"directReportsLable": "Direct Reports",
 	"OkrLabel": "Objectives & Key Results",
 	"filterLabel": "Filters",
 	"moreTeams": "More Teams",
@@ -2411,5 +2411,4 @@
 	"addKpi": "Add KPI",
 	"ownerLabel": "Owner",
 	"addKpiTitle": "Add KPI title"
-
 }

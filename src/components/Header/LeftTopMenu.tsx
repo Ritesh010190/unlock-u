@@ -340,7 +340,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											id='team-okr-link'
 										>
 											<TeamIcon />
-											<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
+											<Typography variant='h5'>{t('teamOkrsLabel')}</Typography>
 										</ListItem>
 										<ListItem
 											className={getActiveClassDashboard(5)}

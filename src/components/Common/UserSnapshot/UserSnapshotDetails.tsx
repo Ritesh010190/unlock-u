@@ -563,7 +563,7 @@ export const UserSnapshotDetails = (props: any) => {
 									<FeedbackTile
 										tileIcon={<DirectReportsIcon />}
 										tileScore={lastComponentDetails?.userDirectReportees?.length || Enums.ZERO}
-										tileTitle={t('DirectReportsLable')}
+										tileTitle={t('directReportsLable')}
 										tileSubHead={''}
 										directReporteeList={lastComponentDetails?.userDirectReportees || []}
 									/>
