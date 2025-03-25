@@ -709,3 +709,4 @@ export const LIST_DEFAULT_KPI = `${OkrManagement}/KpiDashboard/List`;
 export const UPDATE_KPI = `${OkrManagement}/MyKpi/KpiKey`;
 export const KPI_DR_SEARCH = `${OkrManagement}/MyKpi/AllReportees`;
 export const DELETE_KPI = `${OkrManagement}/MyKpi`;
+export const KPI_DR_VIEW = `${OkrManagement}/KpiDashboard/kpiPeopleProgress`;

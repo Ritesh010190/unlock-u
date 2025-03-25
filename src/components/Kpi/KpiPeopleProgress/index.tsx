@@ -18,6 +18,7 @@ import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { KpiPeopleProgressCard } from './KpiPeopleProgressCard';
 import { KpiProgressSorting } from './KpiProgressSorting';
+import { getKpiDrApiDetails } from '../../../action/MyKpis';
 
 export const KpiPeopleProgress: React.FC<any> = (props) => {
 	const { userDetail, cycleId, t, pastCycles } = props;
@@ -64,7 +65,7 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 	const getDrDetails = async () => {
 		try {
 			//setLoader(true);
-			//setListLoading(true);
+			setListLoading(true);
 			let requestParam: any = {
 				cycleId: props.userSelectedCycle?.organisationCycleId || cycleId,
 				employeeId: userDetail.employeeId,
@@ -72,9 +73,9 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 				pageSize: 99999,
 				sortingType: peopleProgressFilters.filterDetails.id || 5,
 				finder: peopleProgressFilters.searchText ? [peopleProgressFilters.searchText] : [],
-				teamToFilter: peopleProgressFilters.teamToFilter,
+				//teamToFilter: peopleProgressFilters.teamToFilter,
 			};
-			const response: any = await dispatch(getDrApiDetails(requestParam));
+			const response: any = await dispatch(getKpiDrApiDetails(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setDirectReportResultStatus(true);
 				if (pageIndex !== 1) {
