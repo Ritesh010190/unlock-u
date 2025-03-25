@@ -1367,6 +1367,8 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...defaultOkrFormDetails,
 					status: Enums.TWO,
+					goalStatusId: Enums.TWO,
+					goalTypeId: Enums.TWO,
 					myGoalsDetails:
 						defaultOkrFormDetails?.myGoalsDetails && defaultOkrFormDetails?.myGoalsDetails?.length
 							? defaultOkrFormDetails?.myGoalsDetails
@@ -1376,6 +1378,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 											...rec,
 											status: Enums.TWO,
 											goalStatusId: Enums.TWO,
+											goalTypeId: Enums.TWO,
 											isUpdatedNotPublished: false,
 										};
 									})
