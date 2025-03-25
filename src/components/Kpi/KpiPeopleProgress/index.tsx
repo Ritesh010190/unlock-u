@@ -58,31 +58,29 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 	/*useEffect(() => {
 	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);*/
 	useEffect(() => {
-		setSearchTextArray(peopleProgressFilters.searchText || '');
 		getDrDetails();
-	}, [peopleProgressFilters, props.userSelectedCycle?.organisationCycleId]);
+	}, []);
 
 	const getDrDetails = async () => {
 		try {
 			//setLoader(true);
 			setListLoading(true);
 			let requestParam: any = {
-				cycleId: props.userSelectedCycle?.organisationCycleId || cycleId,
-				employeeId: userDetail.employeeId,
-				pageIndex: peopleProgressFilters.pageIndex,
-				pageSize: 99999,
-				sortingType: peopleProgressFilters.filterDetails.id || 5,
-				finder: peopleProgressFilters.searchText ? [peopleProgressFilters.searchText] : [],
-				//teamToFilter: peopleProgressFilters.teamToFilter,
+				cycleId: 1335,
+				employeeId: 2522,
+				pageIndex: 1,
+				pageSize: 12,
+				sortingType: 2,
+				finder: [],
 			};
 			const response: any = await dispatch(getKpiDrApiDetails(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setDirectReportResultStatus(true);
 				if (pageIndex !== 1) {
-					let currentRecords = [...drUserData, ...response?.data.entity.teamAndDrEmployees];
+					let currentRecords = [...drUserData, ...response?.data.entity.kpiPeopleProgress];
 					setDrUserData(currentRecords);
 				} else {
-					setDrUserData(response?.data.entity.teamAndDrEmployees);
+					setDrUserData(response?.data.entity.kpiPeopleProgress);
 				}
 
 				/*dispatch(
@@ -201,6 +199,7 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 					</Box>
 				) : directReportResultStatus && drUserData && drUserData.length > 0 ? (
 					<Box className='people-progress-listing-area'>
+						{console.log('Direct Reportee', drUserData)}
 						{drUserData.map((item: any, index: any) => (
 							<>
 								<KpiPeopleProgressCard
