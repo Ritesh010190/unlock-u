@@ -477,6 +477,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response?.data || {};
 					const updatedDetails = { ...entity };
+
 					updatedDetails.assignIds =
 						updatedDetails?.assignIds && updatedDetails?.assignIds?.length
 							? updatedDetails?.assignIds.map((role: any) => {

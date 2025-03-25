@@ -539,30 +539,41 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 													{keyData.kpiType === 2 && <Chip className='manager-chip' label={keyData.kpiTypeName} />}
 													{keyData.kpiType === 3 && <Chip className='self-chip' label={keyData.kpiTypeName} />}
 												</Box>
-												<Box className='okr-objective'>
-													{!keyData.edit ? (
-														<Box
-															id={`kr-name-${keyData?.goalKeyId}`}
-															className='okr-after-edit'
-															onClick={(e: any) => {
-																handleListAction(e, objData, keyData, 2);
-															}}
-														>
-															<Tooltip arrow title={keyData.keyDescription || ''}>
-																<Typography variant='h4'>{keyData.keyDescription || ''}</Typography>
-															</Tooltip>
-														</Box>
-													) : (
-														<KpiTextEdit
-															updateName={updateName}
-															updateTextValue={updateTextValue}
-															handleClickInputAway={handleClickInputAway}
-															showEditLoader={showEditLoader}
-															okr={objData}
-															kr={keyData}
-															goalType={2}
-														/>
-													)}
+												{keyData.goalStatusId === 1 && (
+													<Box className='kpi-status-info'>
+														<Chip className='draft-chip' label={t('draft')} />
+													</Box>
+												)}
+												<Box className='okr-objective kpi-text-field'>
+													<Box
+														onClick={(e) => {
+															e.stopPropagation();
+														}}
+													>
+														{!keyData.edit ? (
+															<Box
+																id={`kr-name-${keyData?.goalKeyId}`}
+																className='okr-after-edit'
+																onClick={(e: any) => {
+																	handleListAction(e, objData, keyData, 2);
+																}}
+															>
+																<Tooltip arrow title={keyData.keyDescription || ''}>
+																	<Typography variant='h4'>{keyData.keyDescription || ''}</Typography>
+																</Tooltip>
+															</Box>
+														) : (
+															<KpiTextEdit
+																updateName={updateName}
+																updateTextValue={updateTextValue}
+																handleClickInputAway={handleClickInputAway}
+																showEditLoader={showEditLoader}
+																okr={objData}
+																kr={keyData}
+																goalType={2}
+															/>
+														)}
+													</Box>
 												</Box>
 												<Box className={`okr-keys card-toggle`}>
 													<KpiActions

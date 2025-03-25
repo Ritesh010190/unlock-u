@@ -125,7 +125,7 @@ import {
 	LIKE_CONVERSATION_GOAL,
 	GET_CONVERSATION_GOAL,
 	DR_VIEW,
-	DR_TEAM_VIEW
+	DR_TEAM_VIEW,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);

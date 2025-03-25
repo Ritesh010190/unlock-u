@@ -190,7 +190,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 			if (okrDetails?.defaultGoalObjectiveId) {
 				setShowLoader(true);
 				const isGoalObjective = true;
-				const requestParams = `id=${okrDetails?.defaultGoalObjectiveId}&isGoalObjective=${isGoalObjective}`;
+				const requestParams = `id=${okrDetails?.defaultGoalObjectiveId}&isGoalObjective=${isGoalObjective}&IsApplyInCurrentCycle=true`;
 				const response: any = await dispatch(defaultOkrDelete(requestParams));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					defaultOkrAPICall(false);

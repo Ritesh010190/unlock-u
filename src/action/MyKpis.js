@@ -4,6 +4,7 @@ import {
 	updateDefaultKpiAPI,
 	searchKpiUserAPI,
 	deleteKpi,
+	myKpiDrAPI,
 } from '../services/MyKpiService';
 import { getCycleDetailsApi } from '../services/CommonService';
 import * as actionTypes from './actionTypes';
@@ -40,6 +41,12 @@ export const deleteUserKpi = (payload) => {
 		return deleteKpi(payload);
 	};
 };
+export const getKpiDrApiDetails = (data) => {
+	return () => {
+		return myKpiDrAPI(data);
+	};
+};
+
 export const setKpiListReload = (payload) => ({
 	type: actionTypes.SET_RELOAD_KPI_LIST,
 	payload,

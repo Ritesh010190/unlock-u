@@ -90,7 +90,7 @@ import {
 	fetchUpdatedFeedbackReportAPI,
 	fetchPipReportAPI,
 	myDrAPI,
-	otherTeamDrAPI
+	otherTeamDrAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1329,7 +1329,6 @@ export const dragDisabled = (payload) => ({
 	type: actionTypes.DRAG_DISABLED,
 	payload,
 });
-
 
 export const downloadFile = (data) => {
 	return () => {
