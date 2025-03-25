@@ -141,7 +141,7 @@ export const KpiPeopleProgressCard: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						</Box>
-						<Box className='people-progress-card-actions'>
+						{/* <Box className='people-progress-card-actions'>
 							{props.panelUsed && props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && (
 								<Box
 									onClick={(e: any) => {
@@ -167,7 +167,7 @@ export const KpiPeopleProgressCard: React.FC<any> = (props) => {
 									/>
 								</Box>
 							)}
-						</Box>
+						</Box> */}
 					</Box>
 					<Box className='people-progress-mid'>
 						<Box className='people-progress-slider'>
@@ -189,13 +189,13 @@ export const KpiPeopleProgressCard: React.FC<any> = (props) => {
 					</Box>
 					<Box className='people-progress-bottom'>
 						<Box className='people-okr-count'>
-							<Box className='people-obj-count'>
+							{/* <Box className='people-obj-count'>
 								<ObjectiveIcon />
-								<Typography variant='h6'>{`${directData.okrCount} ${t('objectives')}`}</Typography>
-							</Box>
+								<Typography variant='h6'>{`${directData.okrCount} ${t('categoriesLabel')}`}</Typography>
+							</Box> */}
 							<Box className='people-kr-count'>
 								<KeyResultIcon />
-								<Typography variant='h6'>{`${directData.krCount} ${t('keyResults')}`}</Typography>
+								<Typography variant='h6'>{`${directData.kpiCount} KPI(s)`}</Typography>
 							</Box>
 						</Box>
 						<Box className='user-team-lists'>
