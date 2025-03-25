@@ -102,9 +102,9 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 				const updateDetails = defaultOkrFormDetails?.defaultGoalKeyAssignMappings?.map((item: any) => {
 					return {
 						label: item?.name || '',
-						value: item?.assignId || 0,
+						value: item?.assignTypeId || 0,
 						userCount: item?.userCount || 0,
-						id: item?.assignId || 0,
+						id: item?.assignTypeId || 0,
 						firstName: item?.firstName || '',
 						lastName: item?.lastName || '',
 						employeeId: item?.employeeId || '',

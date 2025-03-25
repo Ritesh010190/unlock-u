@@ -879,13 +879,32 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 									isActive: item?.isActive,
 								};
 							}
+							let assignData: any = {};
+							console.log('rec', rec);
+							if (rec?.assignTypeId) {
+								assignData = {
+									assignId: rec?.assignId || Enums.ZERO,
+									name: rec?.label || '',
+									assignType: assignType,
+									assignTypeId: rec?.assignTypeId ? rec?.assignTypeId : rec?.value || Enums.ZERO,
+									userCount: rec?.userCount || Enums.ZERO,
+								};
+							} else {
+								assignData = {
+									assignId: rec?.value || Enums.ZERO,
+									name: rec?.label || '',
+									assignType: assignType,
+									assignTypeId: rec?.value || Enums.ZERO,
+									userCount: rec?.userCount || Enums.ZERO,
+								};
+							}
 							return {
 								...extraParamForUser,
 								defaultGoalObjectiveAssignMappingId: Enums.ZERO,
 								assignId: rec?.value || Enums.ZERO,
 								name: rec?.label || '',
 								assignType: assignType,
-								assignTypeId: rec?.value || Enums.ZERO,
+								assignTypeId: rec?.assignTypeId ? rec?.assignTypeId : rec?.value || Enums.ZERO,
 								userCount: rec?.userCount || Enums.ZERO,
 							};
 					  })
