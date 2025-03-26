@@ -19,9 +19,14 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { KpiPeopleProgressCard } from './KpiPeopleProgressCard';
 import { KpiProgressSorting } from './KpiProgressSorting';
 import { getKpiDrApiDetails } from '../../../action/MyKpis';
+import { getUserDetails } from '../../../config/utils';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const KpiPeopleProgress: React.FC<any> = (props) => {
-	const { userDetail, cycleId, t, pastCycles } = props;
+	const { t, pastCycles } = props;
+	const userDetail: any = getUserDetails();
+	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
+
 	const [drUserData, setDrUserData] = useState<any>([]);
 	const [loadData, setLoadData] = useState<any>([]);
 
@@ -66,10 +71,10 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 			//setLoader(true);
 			setListLoading(true);
 			let requestParam: any = {
-				cycleId: 1335,
-				employeeId: 2522,
+				cycleId: cycleId,
+				employeeId: userDetail.employeeId,
 				pageIndex: 1,
-				pageSize: 12,
+				pageSize: 999,
 				sortingType: 2,
 				finder: [],
 			};

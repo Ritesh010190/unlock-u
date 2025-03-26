@@ -33,6 +33,7 @@ import AlertDialog from '../../Common/Dialog';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import {
 	createDefaultKpi,
+	deleteUserKpi,
 	editDefaultKpi,
 	getAdminDefaultKpiList,
 	setKpiListReload,
@@ -233,13 +234,12 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		setListingData(updatedList);
 	};
 
-	const deleteDefaultOkr = async (okrDetails: any) => {
+	const deleteDefaultKpiCategory = async (okrDetails: any) => {
 		try {
 			if (okrDetails?.goalObjectiveId) {
 				setShowLoader(true);
-				const isGoalObjective = true;
-				const requestParams = `id=${okrDetails?.goalObjectiveId}&isGoalObjective=${isGoalObjective}`;
-				const response: any = await dispatch(defaultOkrDelete(requestParams));
+				const requestParams = `goalId=${okrDetails?.goalObjectiveId}&goalType=1`;
+				const response: any = await dispatch(deleteUserKpi(requestParams));
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					defaultOkrAPICall(false);
 				} else {
@@ -254,9 +254,9 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleDeleteDefaultOkrClick = (event: any, okrDetails: any) => {
+
+	const handleDeleteKpiCategoryClick = (event: any, okrDetails: any) => {
 		try {
-			// console.log('handleDeleteDefaultOkrClick ===> ', okrDetails);
 			if (okrDetails?.status === Enums.ONE) {
 				let msg = '';
 				if (okrDetails?.myGoalsDetails?.length === Enums.ZERO) {
@@ -295,7 +295,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 			if (details && details?.deleteType === 'DefaultOKR') {
 				const okrDetails = details?.okrDetails || null;
 				if (okrDetails) {
-					deleteDefaultOkr(okrDetails);
+					deleteDefaultKpiCategory(okrDetails);
 				}
 			}
 
@@ -311,7 +311,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 				if (details && details?.deleteType === 'DefaultOKR') {
 					const okrDetails = details?.okrDetails || null;
 					if (okrDetails) {
-						deleteDefaultOkr(okrDetails);
+						deleteDefaultKpiCategory(okrDetails);
 					}
 				}
 				setModalProps({ open: false, message: '', details: '' });
@@ -514,7 +514,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 												id='obj-delete-btn'
 												icon={<DeleteIcon />}
 												title={t('delete')}
-												handleClick={(e: any) => handleDeleteDefaultOkrClick(e, objData)}
+												handleClick={(e: any) => handleDeleteKpiCategoryClick(e, objData)}
 											/>
 										</Box>
 									</Box>
