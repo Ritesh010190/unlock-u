@@ -270,7 +270,7 @@ export const Align: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			{/* <Box className='align-setting-card full-rectangular-card'>
+			<Box className='align-setting-card full-rectangular-card'>
 				<Box className='so-setting-head'>
 					<Box>
 						<Typography variant='h4' className='font-weight-normal'>
@@ -407,7 +407,7 @@ export const Align: React.FC<any> = (props: any) => {
 									{t('kpiGracePeriodToUpdateProgress')}
 								</Typography>
 							</Box>
-							<Box className='settings-fields-col'>
+							{/* <Box className='settings-fields-col'>
 								<FormLabel id='set-a-duration' component='legend'>
 									<DummyIcon />
 									{t('enableFeatures')}
@@ -470,11 +470,11 @@ export const Align: React.FC<any> = (props: any) => {
 									}
 									label={t('Notes')}
 								/>
-							</Box>
+							</Box> */}
 						</Box>
 					</Box>
 				</Box>
-			</Box> */}
+			</Box>
 			<Box className='align-setting-card email-and-other-setting-card'>
 				<Box className='trigger-for-email-area full-rectangular-card'>
 					<Box className='so-setting-head'>

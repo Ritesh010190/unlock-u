@@ -1506,7 +1506,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Box className='create-default-okr'>
+			<Box className='create-default-okr create-default-kpi'>
 				<Box className='admin-tabpanel-inner'>
 					<Box className='admin-tabpanel-head'>
 						<Box className='back-to-main' onClick={handleBackButtonOnClick}>

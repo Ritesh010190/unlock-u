@@ -135,10 +135,10 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 														<span>{rec?.name || ''}</span>
 													</>
 												}
-												className={`default-chip-avatar ${krItem?.assignType === Enums.THREE ? '' : 'default-chip'} ${
-													krItem?.assignType === Enums.THREE && !rec?.isActive ? 'deleted-chip' : ''
-												}`}
-												// deleted-chip
+												className={`default-chip-avatar ${krItem?.assignType === Enums.THREE ? '' : 'default-chip'}`}
+												// className={`default-chip-avatar ${krItem?.assignType === Enums.THREE ? '' : 'default-chip'} ${
+												// 	krItem?.assignType === Enums.THREE && !rec?.isActive ? 'deleted-chip' : ''
+												// }`}
 											/>
 										</Tooltip>
 									</Box>
@@ -176,9 +176,9 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 															return (
 																<ListItem
 																	component='div'
-																	className={
-																		krItem?.assignType === Enums.THREE && !rec?.isActive ? 'deleted-user-row' : ''
-																	}
+																	// className={
+																	// 	krItem?.assignType === Enums.THREE && !rec?.isActive ? 'deleted-user-row' : ''
+																	// }
 																>
 																	<Box className={`user-info ${krItem?.assignType === Enums.THREE ? 'v-center' : ''}`}>
 																		{krItem?.assignType === Enums.THREE ? (
@@ -198,13 +198,13 @@ export const OrgKpisAssignChip: React.FC<any> = (props: any) => {
 																			<Typography variant='h4'>
 																				<span>{rec?.name || ''}</span>
 																			</Typography>
-																			{krItem?.assignType === Enums.THREE && !rec?.isActive ? (
+																			{/* {krItem?.assignType === Enums.THREE && !rec?.isActive ? (
 																				<Box className='deleted-chip-wrap'>
 																					<Chip className='delete-chip' label={t('deletedLabel')} />
 																				</Box>
 																			) : (
 																				<></>
-																			)}
+																			)} */}
 																		</Box>
 																	</Box>
 																</ListItem>
