@@ -796,13 +796,14 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																			<Box className='assign-role-panel-content'>
 																				<List component='ul' disablePadding>
 																					<ListItem
-																						className={`assign-role-col1 ${
-																							role?.isActive
-																								? ''
-																								: defaultOkrFormDetails?.assignType === Enums.THREE
-																								? 'deleted-user-row'
-																								: ''
-																						}`}
+																						className={`assign-role-col1`}
+																						// className={`assign-role-col1 ${
+																						// 	role?.isActive
+																						// 		? ''
+																						// 		: defaultOkrFormDetails?.assignType === Enums.THREE
+																						// 		? 'deleted-user-row'
+																						// 		: ''
+																						// }`}
 																					>
 																						<Box
 																							className={`user-info ${
@@ -823,19 +824,21 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																								<></>
 																							)}
 																							<Box className='user-info-details'>
-																								<Typography>{role?.name || ''}</Typography>
 																								{role?.isActive ? (
 																									<></>
 																								) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
-																									<Box className='user-img'>
-																										<Avatar className='avatar-default' src={role?.imagePath || ''}>
-																											{getUserName({
-																												firstName: role?.firstName || '',
-																												lastName: role?.lastName || '',
-																												fullName: role?.name || '',
-																											})}
-																										</Avatar>
-																									</Box>
+																									<>
+																										<Box className='user-img'>
+																											<Avatar className='avatar-default' src={role?.imagePath || ''}>
+																												{getUserName({
+																													firstName: role?.firstName || '',
+																													lastName: role?.lastName || '',
+																													fullName: role?.name || '',
+																												})}
+																											</Avatar>
+																										</Box>
+																										<Typography>{role?.name || ''}</Typography>
+																									</>
 																								) : (
 																									<></>
 																								)}

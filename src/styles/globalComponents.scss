@@ -818,6 +818,13 @@
 			}
 		}
 	}
+	&.no-kpis-area {
+		.no-record-message {
+			.MuiTypography-h2 {
+				padding-bottom: 15px;
+			}
+		}
+	}
 }
 .unlock-me-wrapper {
 	.no-records-area {
@@ -1646,6 +1653,8 @@ body {
 					.delete-dialog-inner {
 						padding-bottom: 2.5em;
 						p {
+							bottom: auto;
+							top: 32px;
 							margin: 0px !important;
 							padding-bottom: 0;
 							strong {
