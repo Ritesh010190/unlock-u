@@ -19,9 +19,14 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { KpiPeopleProgressCard } from './KpiPeopleProgressCard';
 import { KpiProgressSorting } from './KpiProgressSorting';
 import { getKpiDrApiDetails } from '../../../action/MyKpis';
+import { getUserDetails } from '../../../config/utils';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const KpiPeopleProgress: React.FC<any> = (props) => {
-	const { userDetail, cycleId, t, pastCycles } = props;
+	const { t, pastCycles } = props;
+	const userDetail: any = getUserDetails();
+	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
+
 	const [drUserData, setDrUserData] = useState<any>([]);
 	const [loadData, setLoadData] = useState<any>([]);
 
@@ -58,31 +63,29 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 	/*useEffect(() => {
 	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);*/
 	useEffect(() => {
-		setSearchTextArray(peopleProgressFilters.searchText || '');
 		getDrDetails();
-	}, [peopleProgressFilters, props.userSelectedCycle?.organisationCycleId]);
+	}, []);
 
 	const getDrDetails = async () => {
 		try {
 			//setLoader(true);
 			setListLoading(true);
 			let requestParam: any = {
-				cycleId: props.userSelectedCycle?.organisationCycleId || cycleId,
+				cycleId: cycleId,
 				employeeId: userDetail.employeeId,
-				pageIndex: peopleProgressFilters.pageIndex,
-				pageSize: 99999,
-				sortingType: peopleProgressFilters.filterDetails.id || 5,
-				finder: peopleProgressFilters.searchText ? [peopleProgressFilters.searchText] : [],
-				//teamToFilter: peopleProgressFilters.teamToFilter,
+				pageIndex: 1,
+				pageSize: 999,
+				sortingType: 2,
+				finder: [],
 			};
 			const response: any = await dispatch(getKpiDrApiDetails(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setDirectReportResultStatus(true);
 				if (pageIndex !== 1) {
-					let currentRecords = [...drUserData, ...response?.data.entity.teamAndDrEmployees];
+					let currentRecords = [...drUserData, ...response?.data.entity.kpiPeopleProgress];
 					setDrUserData(currentRecords);
 				} else {
-					setDrUserData(response?.data.entity.teamAndDrEmployees);
+					setDrUserData(response?.data.entity.kpiPeopleProgress);
 				}
 
 				/*dispatch(
@@ -201,6 +204,7 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 					</Box>
 				) : directReportResultStatus && drUserData && drUserData.length > 0 ? (
 					<Box className='people-progress-listing-area'>
+						{console.log('Direct Reportee', drUserData)}
 						{drUserData.map((item: any, index: any) => (
 							<>
 								<KpiPeopleProgressCard

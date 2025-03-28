@@ -251,9 +251,7 @@ export default function Header(props) {
 		}
 	};
 	const searchKPIUser = (query) => {
-		return dispatch(
-			searchDirectReporteeSearch({ empId: userDetail.employeeId, finder: query, pagesize: 999, page: 1 })
-		);
+		return dispatch(searchDirectReporteeSearch(`empId=${userDetail.employeeId}&finder=${query}&pagesize=999&page=1`));
 	};
 
 	const handleDrawerClose = () => {

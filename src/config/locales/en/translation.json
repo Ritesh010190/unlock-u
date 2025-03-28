@@ -2410,5 +2410,7 @@
 	"submitKpi": "Submit KPI",
 	"addKpi": "Add KPI",
 	"ownerLabel": "Owner",
-	"addKpiTitle": "Add KPI title"
+	"addKpiTitle": "Add KPI title",
+	"byStatus":"By Status",
+	"noKpisFound": "No KPIs found for the selected filter"
 }

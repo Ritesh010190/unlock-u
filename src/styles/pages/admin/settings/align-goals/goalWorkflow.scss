@@ -278,6 +278,11 @@
 			left: 100%;
 		}
 	}
+	&.kpi-filter-list-dropdown {
+		.list-filter-btn {
+			margin-right: 0;
+		}
+	}
 }
 .filter-list-popup {
 	width: 208px;

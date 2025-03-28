@@ -19,6 +19,7 @@ import {
 	defaultOkrDelete,
 	exportDefaultOkrReport,
 	getAdminDefaultOkrList,
+	getDefaultKpiCategories,
 	openAdminCopyOkr,
 	publishObjective,
 	refreshAdminDefaultOkrList,
@@ -31,6 +32,8 @@ import { AnimatedIcon } from '../../../../Common/AnimatedIcon';
 import AddUserImg from '../../../../../images/copy-import-previous-goal.svg';
 import DefaultOkrImg from '../../../../../images/my-goal-bg.svg';
 import AlertDialog from '../../../../Common/Dialog';
+import { DefaultKpiFilter } from './DefaultKpiFilter';
+import noRecordFound from '../../../../../images/search-placeholder.svg';
 
 export const OrganizationKpisList: React.FC<any> = (props: any) => {
 	const {
@@ -59,29 +62,63 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 	const [publishButton, setPublishButton] = useState<number>(0);
 	const [republishButton, setReublishButton] = useState<number>(0);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
+	const [categories, setCategories] = useState<any>([]);
+	const defaultSearchFilter: any = {
+		kpiCategoryMasterId: [],
+		assignType: [],
+		status: [],
+		designationAssignId: [],
+		jobLevelAssignId: [],
+		searchText: '',
+	};
+	const [finalFilterCondition, setFinalFilterCondition] = useState<any>({ ...defaultSearchFilter });
+	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
 
 	useEffect(() => {
 		defaultOkrAPICall();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedCycleDetails]);
+	}, [selectedCycleDetails, finalFilterCondition]);
 	useEffect(() => {
 		if (refreshDefaultOkr) {
 			dispatch(refreshAdminDefaultOkrList(false));
+			setFinalFilterCondition({ ...defaultSearchFilter });
 			defaultOkrAPICall();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [refreshDefaultOkr]);
+
+	useEffect(() => {
+		fetchKpiCategories();
+	}, []);
 
 	const defaultOkrAPICall = (showLoading = true) => {
 		if (selectedCycleDetails) {
 			showLoading && setListLoading(true);
 			getPerformanceReviewList({
 				cycleId: selectedCycleDetails?.organisationCycleId,
-				searchText: '',
-				status: [],
-				designationAssignId: [],
-				jobLevelAssignId: [],
+				searchText: finalFilterCondition.searchText,
+				kpiCategoryMasterId: finalFilterCondition.kpiCategoryMasterId,
+				assignType: finalFilterCondition.assignType,
+				status: finalFilterCondition.status,
+				designationAssignId: finalFilterCondition.designationAssignId,
+				jobLevelAssignId: finalFilterCondition.jobLevelAssignId,
 			});
+		}
+	};
+
+	const fetchKpiCategories = async () => {
+		try {
+			const response: any = await dispatch(getDefaultKpiCategories());
+			if (response) {
+				if (response.data && response.data.status === 200) {
+					const { entity } = response.data;
+					setCategories(entity);
+				} else {
+					setCategories([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
 		}
 	};
 	const handlePublishOkr = async () => {
@@ -317,7 +354,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			{!listLoading && listingData.length > 0 && (
+			{((!listLoading && listingData.length > 0) || appliedFilter) && (
 				<Box className='default-okr-list-head'>
 					<Box className='default-okr-list-head-left'>
 						<Box className='expand-all'>
@@ -355,7 +392,26 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 							</Box>
 						)}
 					</Box>
-					<Box className='default-okr-list-head-right'></Box>
+					<Box className='default-okr-list-head-right'>
+						{appliedFilter && (
+							<OKRButton
+								className='btn-link'
+								text={t('clearAll')}
+								handleClick={() => {
+									setFinalFilterCondition({ ...defaultSearchFilter });
+									setAppliedFilter(false);
+								}}
+							/>
+						)}
+						<DefaultKpiFilter
+							categories={categories}
+							appliedFilter={appliedFilter}
+							setAppliedFilter={setAppliedFilter}
+							setFinalFilterCondition={setFinalFilterCondition}
+							finalFilterCondition={finalFilterCondition}
+							defaultSearchFilter={defaultSearchFilter}
+						/>
+					</Box>
 				</Box>
 			)}
 
@@ -366,29 +422,37 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 			) : listingData.length === 0 ? (
 				selectedCycleDetails?.cycleStatus !== 1 ? (
 					<Box className='no-records-area no-kpis-area'>
-						<Box className='no-record-message'>
-							<Typography variant='h2' component='h2'>
-								{t('createKpis')}
-							</Typography>
-							<Box className='get-started-card'>
-								<AnimatedIcon
-									className='add-user-img'
-									width='157'
-									type='image/svg+xml'
-									alt='No user'
-									imagePath={AddUserImg}
-								/>
+						{appliedFilter ? (
+							<Box className='no-record-message'>
+								<Typography variant='h2' component='h2'>
+									{t('noKpisFound')}
+								</Typography>
+								<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+							</Box>
+						) : (
+							<Box className='no-record-message'>
+								<Typography variant='h2' component='h2'>
+									{t('createKpis')}
+								</Typography>
+								<Box className='get-started-card'>
+									<AnimatedIcon
+										className='add-user-img'
+										width='157'
+										type='image/svg+xml'
+										alt='No user'
+										imagePath={AddUserImg}
+									/>
 
-								<Box>
-									<Box className='get-started-card-content'>
-										<Typography>{t('createDefaultKpisCard')}</Typography>
-									</Box>
-									<Box className='get-started-card-link'>
-										<Link onClick={handleClickDefaultOkr}>
-											<AddIconBlue />
-											{t('letsCreatetxt')}
-										</Link>
-										{/* <Link
+									<Box>
+										<Box className='get-started-card-content'>
+											<Typography>{t('createDefaultKpisCard')}</Typography>
+										</Box>
+										<Box className='get-started-card-link'>
+											<Link onClick={handleClickDefaultOkr}>
+												<AddIconBlue />
+												{t('letsCreatetxt')}
+											</Link>
+											{/* <Link
 											onClick={() => {
 												dispatch(openAdminCopyOkr(true));
 											}}
@@ -396,10 +460,11 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 											<CopyOkrsIcon />
 											{t('copyOKRs')}
 										</Link> */}
+										</Box>
 									</Box>
 								</Box>
 							</Box>
-						</Box>
+						)}
 					</Box>
 				) : (
 					<Box className='no-records-area'>
@@ -506,7 +571,7 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 									</List>
 								</Box>
 								<Collapse
-									className='default-kr-list-panel'
+									className='default-kr-list-panel default-kpi-list-panel'
 									in={expandedKrList.indexOf(objData.defaultGoalObjectiveId) !== -1}
 									timeout='auto'
 									unmountOnExit
@@ -514,40 +579,36 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 									{objData.defaultGoalKeyResponse.map((keyData: any, keyIndex: number) => (
 										<Box className='default-kr-list-inner'>
 											<Box className='default-kr-list-inner-left'>
-												<Box className='default-okr-status-info'>
-													{keyData.status === 2 && <Chip className='published-chip' label={keyData.statusName} />}
-													{keyData.status === 1 && (
-														<Chip className='published-updated-chip' label={keyData.statusName} />
-													)}
-													{keyData.status === 3 && <Chip className='unpublished-chip' label={keyData.statusName} />}
-													{keyData.status === 4 && (
-														<Chip className='published-updated-chip' label={keyData.statusName} />
-													)}
-												</Box>
 												<Box className='default-kr-name'>
 													<Typography>{keyData.name}</Typography>
 												</Box>
 												<Box className='default-okr-actions'>
-													<Box className='set-timeline-area'>
-														<Box className='timeline-field'>
-															{keyData?.publishedOn ? (
-																<Box className='set-timeline-area'>
-																	<Box className='timeline-field'>
-																		<Box className='calendar-btn'>
-																			<OKRButton
-																				title={t('publishedOn')}
-																				text={keyData?.publishedOn ? `${getMonthDateYear(keyData?.publishedOn)}` : ''}
-																				icon={<CalendarIcon />}
-																				disabled={true}
-																			/>
-																		</Box>
-																	</Box>
-																</Box>
-															) : (
-																<></>
-															)}
-														</Box>
+													<Box className='default-okr-status-info'>
+														{keyData.status === 2 && <Chip className='published-chip' label={keyData.statusName} />}
+														{keyData.status === 1 && (
+															<Chip className='published-updated-chip' label={keyData.statusName} />
+														)}
+														{keyData.status === 3 && <Chip className='unpublished-chip' label={keyData.statusName} />}
+														{keyData.status === 4 && (
+															<Chip className='published-updated-chip' label={keyData.statusName} />
+														)}
 													</Box>
+													{/* {keyData?.publishedOn ? (
+														<Box className='set-timeline-area'>
+															<Box className='timeline-field'>
+																<Box className='calendar-btn'>
+																	<OKRButton
+																		title={t('publishedOn')}
+																		text={keyData?.publishedOn ? `${getMonthDateYear(keyData?.publishedOn)}` : ''}
+																		icon={<CalendarIcon />}
+																		disabled={true}
+																	/>
+																</Box>
+															</Box>
+														</Box>
+													) : (
+														<></>
+													)} */}
 												</Box>
 											</Box>
 											<Box className='default-kr-list-inner-right'>
