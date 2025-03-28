@@ -129,7 +129,7 @@
 	}
 	&.choose-metric-field {
 		.choose-metric-msg {
-			margin-bottom: 0.3125em;
+			margin-bottom: 5px;
 		}
 		.helperText-bottom {
 			.error-field {
@@ -145,7 +145,7 @@
 }
 .default-kr-measure-unit {
 	.choose-metric-msg {
-		margin-bottom: 20px;
+		margin-bottom: 15px;
 		.short-des-text {
 			font-size: $font-size-h6;
 			font-style: normal;

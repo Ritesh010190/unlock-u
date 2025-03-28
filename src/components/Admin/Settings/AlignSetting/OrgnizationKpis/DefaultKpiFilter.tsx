@@ -41,7 +41,7 @@ export const DefaultKpiFilter: React.FC<any> = (props) => {
 		},
 		{
 			id: 2,
-			name: 'Publish',
+			name: 'Published',
 		},
 	];
 
