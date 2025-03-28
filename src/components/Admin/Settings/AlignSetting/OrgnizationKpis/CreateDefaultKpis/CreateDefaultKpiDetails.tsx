@@ -325,64 +325,54 @@ export const CreateDefaultKpiDetails = (props: any) => {
 												) : (
 													<></>
 												)}
-												<TextField
-													className='add-kr helperText-bottom'
-													id={`create_default_kr_field_index_${krIndex}`}
-													multiline
-													maxRows={2}
-													placeholder={t('letsAddKpi')}
-													InputProps={{ 'aria-label': t('addDefaultKr'), disableUnderline: true }}
-													// disabled={checkKrDIsable()}
-													disabled={!isFieldEnabled}
-													value={krItem?.name || ''}
-													onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
-													error={krItem?.isKrNameError}
-													helperText={
-														krItem?.isKrNameError && krItem?.krNameErrorMsg ? (
-															<>
-																<ErrorIcon />
-																{krItem?.krNameErrorMsg}
-															</>
-														) : (
-															''
-														)
-													}
-												/>
-												{krItem?.name && krItem?.name?.trim() !== '' && (
-													<OrgKpisAssignChip
-														handleDrawerOpen={handleDrawerOpen}
-														krItem={krItem}
-														krIndex={krIndex}
-														defaultOkrFormDetails={defaultOkrFormDetails}
-														setDefaultOkrFormDetails={setDefaultOkrFormDetails}
-														okrRoleError={okrRoleError}
+												<Box className='create-default-kr-head-inner-left'>
+													<TextField
+														className='add-kr helperText-bottom'
+														id={`create_default_kr_field_index_${krIndex}`}
+														multiline
+														maxRows={2}
+														placeholder={t('letsAddKpi')}
+														InputProps={{ 'aria-label': t('addDefaultKr'), disableUnderline: true }}
+														// disabled={checkKrDIsable()}
+														disabled={!isFieldEnabled}
+														value={krItem?.name || ''}
+														onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
+														error={krItem?.isKrNameError}
+														helperText={
+															krItem?.isKrNameError && krItem?.krNameErrorMsg ? (
+																<>
+																	<ErrorIcon />
+																	{krItem?.krNameErrorMsg}
+																</>
+															) : (
+																''
+															)
+														}
 													/>
-												)}
-											</Box>
-											{krItem?.name && krItem?.name?.trim() !== '' ? (
-												<Box className='default-okr-field-actions'>
-													{krItem?.publishedOn ? (
-														<Box className='set-timeline-area'>
-															<Box className='timeline-field'>
-																<Box className='calendar-btn'>
-																	<OKRButton
-																		title={t('publishedOn')}
-																		text={
-																			krItem?.publishedOn
-																				? `${getMonthDate(krItem?.publishedOn)} ${getQuarterDetails()}`
-																				: ''
-																		}
-																		icon={<PublishedOnIcon />}
-																		buttonType={'disableButtonTooltip'}
-																		disabled={true}
-																	/>
+													{krItem?.name && krItem?.name?.trim() !== '' ? (
+														<Box className='default-okr-field-actions'>
+															{krItem?.publishedOn ? (
+																<Box className='set-timeline-area'>
+																	<Box className='timeline-field'>
+																		<Box className='calendar-btn'>
+																			<OKRButton
+																				title={t('lastUpdatedOn')}
+																				text={
+																					krItem?.publishedOn
+																						? `${getMonthDate(krItem?.publishedOn)} ${getQuarterDetails()}`
+																						: ''
+																				}
+																				icon={<PublishedOnIcon />}
+																				buttonType={'disableButtonTooltip'}
+																				disabled={true}
+																			/>
+																		</Box>
+																	</Box>
 																</Box>
-															</Box>
-														</Box>
-													) : (
-														<></>
-													)}
-													{/* <Box className='set-timeline-area'>
+															) : (
+																<></>
+															)}
+															{/* <Box className='set-timeline-area'>
 														<Box className='timeline-field'>
 															<Box className='calendar-btn'>
 																<OKRButton
@@ -399,35 +389,49 @@ export const CreateDefaultKpiDetails = (props: any) => {
 															</Box>
 														</Box>
 													</Box> */}
-													<OKRButton
-														className={`settings-btn ${
-															krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'settings-btn-error' : ''
-														}`}
-														id='default-obj-setting-btn'
-														icon={<SettingsIcon />}
-														disabled={!isFieldEnabled}
-														handleClick={(e) => {
-															handleKrDrawerOpen(e, krItem, krIndex);
-														}}
-														text={t('attributesLabel')}
-														title={t('okrHoverText')}
-														tooltipClassName={`tooltip-layout3 ${
-															krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'tooltip-error-new' : ''
-														}`}
-													/>
-													<OKRButton
-														className='delete-btn'
-														id='objective-delete-btn'
-														icon={<DeleteIcon />}
-														text={t('delete')}
-														title={t('delete')}
-														disabled={!isFieldEnabled}
-														handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
-													/>
+															<OKRButton
+																className={`settings-btn ${
+																	krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'settings-btn-error' : ''
+																}`}
+																id='default-obj-setting-btn'
+																icon={<SettingsIcon />}
+																disabled={!isFieldEnabled}
+																handleClick={(e) => {
+																	handleKrDrawerOpen(e, krItem, krIndex);
+																}}
+																text={t('attributesLabel')}
+																title={t('okrHoverText')}
+																tooltipClassName={`tooltip-layout3 ${
+																	krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'tooltip-error-new' : ''
+																}`}
+															/>
+															<OKRButton
+																className='delete-btn'
+																id='objective-delete-btn'
+																icon={<DeleteIcon />}
+																text={t('delete')}
+																title={t('delete')}
+																disabled={!isFieldEnabled}
+																handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
+															/>
+														</Box>
+													) : (
+														<></>
+													)}
 												</Box>
-											) : (
-												<></>
-											)}
+												<Box className='create-default-kr-head-inner-right'>
+													{krItem?.name && krItem?.name?.trim() !== '' && (
+														<OrgKpisAssignChip
+															handleDrawerOpen={handleDrawerOpen}
+															krItem={krItem}
+															krIndex={krIndex}
+															defaultOkrFormDetails={defaultOkrFormDetails}
+															setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+															okrRoleError={okrRoleError}
+														/>
+													)}
+												</Box>
+											</Box>
 										</Box>
 										<Collapse in={krItem?.isExpand || false}>
 											{krItem?.name && krItem?.name?.trim() !== '' && krItem?.metricType ? (
@@ -499,7 +503,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																</Box>
 															</Box>
 
-															<Box className='assign-role-settings-list no-weightage'>
+															<Box className='assign-role-settings-list assign-kpi-role-settings-list no-weightage'>
 																<Box className='okr-list-panel-head'>
 																	<List component='ul' disablePadding>
 																		<ListItem className='assign-role-col1'>
