@@ -17,6 +17,7 @@ import {
 	Paper,
 	Avatar,
 	Collapse,
+	Checkbox,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
@@ -26,7 +27,12 @@ import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
 import { CalendarIcon, CrossIcon, PublishedOnIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { getCurrencyIcon, getCurrencyName, getMonthDate, getUserName } from '../../../../../../config/utils';
-import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
+import {
+	BorderCheckboxIcon,
+	CheckedIcon,
+	ErrorIcon,
+	UnCheckedIcon,
+} from '../../../../../../config/svg/formElementIcons';
 import { RightArrow } from '../../../../../../config/svg/ArrowSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { KpiCategoryNameDropdown } from './KpiCategoryNameDropdown';
@@ -50,6 +56,8 @@ export const CreateDefaultKpiDetails = (props: any) => {
 		showLoader,
 		handleIsWeightSameToggleClick,
 		handleIsTargetSameToggleClick,
+		handleIsTargetTypeSameClick,
+		onUserSelect,
 		handleKrStartTargetValueChange,
 		handleKrRoleStartTargetValueChange,
 		handleWeightUpdate,
@@ -366,7 +374,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 															<Box className='timeline-field'>
 																<Box className='calendar-btn'>
 																	<OKRButton
-																		title={t('publishedOn')}
+																		title={t('lastUpdatedOn')}
 																		text={
 																			krItem?.publishedOn
 																				? `${getMonthDate(krItem?.publishedOn)} ${getQuarterDetails()}`
@@ -499,7 +507,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																</Box>
 															</Box>
 
-															<Box className='assign-role-settings-list no-weightage'>
+															<Box className='assign-role-settings-list assign-kpi-role-settings-list no-weightage'>
 																<Box className='okr-list-panel-head'>
 																	<List component='ul' disablePadding>
 																		<ListItem className='assign-role-col1'>
@@ -636,6 +644,40 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																					<span className='sortable-label'>
 																						<span className='txt-wrap'>
 																							{t('startTargetLabel')} <SortingIcon />
+																						</span>
+																					</span>
+																				</Typography>
+																			)}
+																		</ListItem>
+																		<ListItem className='assign-role-col5'>
+																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
+																				<Typography variant='body2'>
+																					<span className='sortable-label'>
+																						<span className='txt-wrap'>{t('Edit Status')}</span>
+																					</span>
+																				</Typography>
+																			) : (
+																				<Typography
+																					onClick={(e) =>
+																						sortUserList(
+																							e,
+																							'name',
+																							krItem?.defaultGoalKeyAssignMappings,
+																							krItem,
+																							krIndex
+																						)
+																					}
+																					variant='body2'
+																					className={
+																						krItem.krSortColumn === 'name'
+																							? `sort-title ${sortOrder}`
+																							: 'sort-title asc'
+																					}
+																					// id={'role_name_sort'}
+																				>
+																					<span className='sortable-label'>
+																						<span className='txt-wrap'>
+																							{t('Edit Status')} <SortingIcon />
 																						</span>
 																					</span>
 																				</Typography>
@@ -781,6 +823,22 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																						/>
 																					)}
 																				</Box>
+																			</Box>
+																		</ListItem>
+																		<ListItem className='assign-role-col5 edit-for-all-col'>
+																			<Box className='switch-button'>
+																				<FormControlLabel
+																					control={
+																						<Switch
+																							checked={krItem?.targetSetType === 2 || false}
+																							name='isTargetAllow'
+																							onChange={(e) => handleIsTargetTypeSameClick(e, krItem, krIndex)}
+																						/>
+																					}
+																					label={t('sameForAllLabel')}
+																					labelPlacement='end'
+																					className='toggle-label'
+																				/>
 																			</Box>
 																		</ListItem>
 																	</List>
@@ -962,6 +1020,23 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																								/>
 																							</Box>
 																						</Box>
+																					</ListItem>
+																					<ListItem className='assign-role-col5 assign-kpi-edit-col'>
+																						<FormControlLabel
+																							control={
+																								<Checkbox
+																									checked={role.targetSetType === 2 || false}
+																									onChange={(e) => onUserSelect(e, krIndex, role, roleIndex)}
+																									icon={<BorderCheckboxIcon />}
+																									checkedIcon={<CheckedIcon />}
+																									indeterminateIcon={<UnCheckedIcon />}
+																									// disabled={
+																									// 	goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed
+																									// }
+																								/>
+																							}
+																							label=''
+																						/>
 																					</ListItem>
 																				</List>
 																			</Box>

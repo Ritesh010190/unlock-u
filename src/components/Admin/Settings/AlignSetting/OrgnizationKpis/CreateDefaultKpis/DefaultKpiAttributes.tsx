@@ -14,6 +14,7 @@ import {
 	Typography,
 	FormControlLabel,
 	Switch,
+	ButtonGroup,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
@@ -310,6 +311,35 @@ export const DefaultKpiAttributes = (props: any) => {
 							}
 						/>
 					</Box>
+					{/* <Box className='drawer-input-field'>
+						<Box className='okr-assign-btn-grp kpi-assign-btn-grp helperText-bottom'>
+							<Box className='assigned-btn'>
+								<FormLabel id='nature-of-okr' component='legend'>
+									{t('Editing Status')}
+								</FormLabel>
+								<Box className='choose-edit-action-msg'>
+									<Typography id='metric-helptext' className='short-des-text'>
+										{t('Control whether users can modify the KPI target.')}
+									</Typography>
+								</Box>
+							</Box>
+							<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+								<OKRButton
+									id={'kpi-editable-btn'}
+									title={'KPI is editable. Users can modify the target.'}
+									text={'Editable'}
+									tooltipClassName='tooltip-layout4'
+								/>
+								<OKRButton
+									className='active'
+									id={'kpi-non-editable-btn'}
+									title={'KPI is locked. Users cannot modify the target.'}
+									text={'Non editable'}
+									tooltipClassName='tooltip-layout4'
+								/>
+							</ButtonGroup>
+						</Box>
+					</Box> */}
 					<Box className='drawer-input-field default-kr-measure-unit'>
 						<FormLabel id='metric-label' className='label-des' component='legend' ref={prgressMeasureRef}>
 							<MetricIcon />

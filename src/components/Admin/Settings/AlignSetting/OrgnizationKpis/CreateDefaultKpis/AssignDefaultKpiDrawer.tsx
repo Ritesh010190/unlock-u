@@ -73,6 +73,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 								value: item?.designationId || 0,
 								userCount: item?.userCount || 0,
 								id: item?.designationId || 0,
+								targetSetType: isExist?.targetSetType || 1,
 							});
 						}
 					});
@@ -93,6 +94,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 								value: item?.performanceRoleId || 0,
 								userCount: item?.userCount || 0,
 								id: item?.performanceRoleId || 0,
+								targetSetType: isExist?.targetSetType || 1,
 							});
 						}
 					});
@@ -103,6 +105,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 					return {
 						label: item?.name || '',
 						value: item?.assignTypeId || 0,
+						targetSetType: item?.targetSetType || 1,
 						userCount: item?.userCount || 0,
 						id: item?.assignTypeId || 0,
 						firstName: item?.firstName || '',

@@ -101,6 +101,52 @@
 									}
 								}
 							}
+							&.assign-kpi-role-settings-list {
+								.okr-list-panel-head,
+								.assign-role-panel-content {
+									ul {
+										li {
+											&.assign-role-col1 {
+												width: 25%;
+												padding-left: 0;
+											}
+											&.assign-role-col2 {
+												width: 15%;
+											}
+											&.assign-role-col3 {
+												width: 20%;
+											}
+											&.assign-role-col4 {
+												width: 25%;
+											}
+											&.assign-role-col5 {
+												width: 15%;
+												&.edit-for-all-col {
+													.switch-button {
+														min-height: 60px;
+													}
+												}
+												&.assign-kpi-edit-col {
+													@include justify-content(center);
+												}
+											}
+										}
+									}
+								}
+								&.no-weightage {
+									.okr-list-panel-head,
+									.assign-role-panel-content {
+										ul {
+											li {
+												&.assign-role-col1,
+												&.assign-role-col2 {
+													width: 30%;
+												}
+											}
+										}
+									}
+								}
+							}
 						}
 					}
 				}
@@ -609,4 +655,7 @@
 			margin-right: 10px;
 		}
 	}
+}
+
+.assign-kpi-role-settings-list {
 }
