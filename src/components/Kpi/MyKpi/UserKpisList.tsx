@@ -307,7 +307,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 								handleClick={() => {
 									dispatch(setShowKpiCreateOpen(true));
 								}}
-								id='create-okr-bn'
+								id='create-okr-btn'
 								icon={<AddIconSvg />}
 							/>
 						</Tooltip>

@@ -89,3 +89,24 @@ export const getDefaultKpiCycleDetails = (data) => {
 			});
 	};
 };
+
+export const getKpiProgress = (data, showProgress = false) => {
+	return (dispatch) => {
+		showProgress && dispatch(showLoader(true));
+		dispatch(fetchDaboardProgressPending());
+		return dashboardProgressAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchDaboardProgressCompleted(response.data));
+				} else {
+					dispatch(fetchDaboardProgressFailed('error'));
+				}
+
+				showProgress && dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchDaboardProgressFailed(error));
+				showProgress && dispatch(showLoader(false));
+			});
+	};
+};
