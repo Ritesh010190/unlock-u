@@ -27,7 +27,7 @@ import { CreateDefaultKpi } from './CreateDefaultKpi';
 import { getCyclesData } from '../../../../action/organization';
 
 export const CreateKpi: React.FC<any> = (props: any) => {
-	const { parentOrganisation, setIsCreateOpen } = props;
+	const { parentOrganisation, setIsCreateOpen, getEmployeeId } = props;
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -39,7 +39,6 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 	const { cycleMasterData } = useSelector((state: any) => state.organizationReducer);
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const { kpiType } = useSelector((state: any) => state.kpiReducer);
-	const userDetail: any = getUserDetails();
 	const moment = extendMoment(Moment);
 	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
 	const currentCycleYear = getLocalStorageItem('year') || null;
@@ -74,7 +73,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 
 	const defaultOkrDetailsObj = {
 		goalObjectiveId: Enums.ZERO,
-		employeeId: userDetail?.employeeId,
+		employeeId: getEmployeeId(),
 		year: 0,
 		kpiType: kpiType,
 		objectiveName: '',
@@ -90,7 +89,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 		goalStatusId: 1,
 		goalTypeId: 2,
 		score: 0,
-		owner: userDetail?.employeeId,
+		owner: getEmployeeId(),
 		kpiCategoryMasterId: 0,
 		myGoalsDetails: [],
 

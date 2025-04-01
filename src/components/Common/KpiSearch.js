@@ -3,9 +3,10 @@ import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
 import { Avatar, Typography, ClickAwayListener, Button, Box, Tooltip } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
-import { ALIGNMENT_MAP, USER_VIEW, TEAM_VIEW } from '../../config/app-url';
+import { KPI_PEOPLE_VIEW, HOME, USER_VIEW, TEAM_VIEW } from '../../config/app-url';
 import '../../styles/components/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getRandomBackgroundColor, getRandomColor } from '../../config/utils';
@@ -301,53 +302,23 @@ const KpiSearch = (props) => {
 			}
 		} catch (err) {}
 	};
+	const { dashboardCurrentTab } = useSelector((state) => state.commonReducer);
 
 	const changeRoute = (e, type, option) => {
-		if (module !== 'global') {
-			return false;
-		}
 		e.preventDefault();
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
-
-		const backUrl = getLocalStorageItem('globalBackUrl') || getLocalStorageItem('backUrl');
-		if (backUrl) {
-			setLocalStorageItem('backUrl', backUrl);
-			removeLocalStorageItem('globalBackUrl');
-			removeLocalStorageItem('backUrlAlignmentMaps');
-		}
-
-		try {
-			ref.current.blur();
-			setInitial({
-				isLoading: false,
-				options: [],
-				query: null,
-				page: 1,
-				selected: [],
-			});
-		} catch (err) {}
-		if (type === 1) {
-			props.resetAlignment();
-			props.resetOkr();
-			props.updatePrevRoute(props.currentRoute);
-			history.push(ALIGNMENT_MAP);
-			props.updateRoute(ALIGNMENT_MAP);
-			ref.current.clear();
-		} else if (type === 2) {
-			props.resetOkr();
-			props.updatePrevRoute(props.currentRoute);
-			if (option.searchType === 2) {
-				setLocalStorageItem('currentOrganisation', JSON.stringify(option));
-				props.history.push(TEAM_VIEW);
-				props.updateRoute(TEAM_VIEW);
-			} else {
-				setLocalStorageItem('currentUser', JSON.stringify(option));
-				history.push(USER_VIEW);
-				props.updateRoute(USER_VIEW);
-			}
-			ref.current.clear();
-		}
+		console.log('dashboardCurrentTab', dashboardCurrentTab);
+		setLocalStorageItem(
+			'backUrl',
+			JSON.stringify({
+				url: HOME,
+				tabValue: dashboardCurrentTab,
+				tabToOpen: 'kpiPeopleProgress',
+			})
+		);
+		props.history.push(KPI_PEOPLE_VIEW);
+		props.updateRoute(KPI_PEOPLE_VIEW);
 	};
 
 	const handleEnterClick = (e) => {

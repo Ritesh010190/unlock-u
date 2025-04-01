@@ -16,7 +16,7 @@ import { Enums } from '../../../config/enums';
 import { getDashboardProgress } from '../../../action/myGoal';
 
 export const MyKpis: React.FC<any> = (props: any) => {
-	const { handleEditOrgKpisClick, showApiMsg } = props;
+	const { handleEditOrgKpisClick, showApiMsg, currentUser } = props;
 	const [showLoader, setShowLoader] = useState(false);
 	const [openCloneDialog, setOpenCloneDialog] = useState<any>({
 		open: false,
@@ -76,6 +76,13 @@ export const MyKpis: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cycleDetailsForDefaultKpi]);
 
+	const getEmployeeId = () => {
+		return currentUser ? currentUser.employeeId : userDetail.employeeId;
+	};
+
+	const getKpiUser = () => {
+		return currentUser ? currentUser : userDetail;
+	};
 	const getPerformanceReviewList = async (requestPayload: any) => {
 		const response: any = await dispatch(getAdminDefaultKpiList(requestPayload));
 		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -122,16 +129,18 @@ export const MyKpis: React.FC<any> = (props: any) => {
 	const defaultOkrAPICall = (showLoading = true) => {
 		if (selectedCycleDetails) {
 			showLoading && setListLoading(true);
-			getPerformanceReviewList(`&cycle=${cycleId}&empId=${userDetail.employeeId}`);
+			getPerformanceReviewList(`&cycle=${cycleId}&empId=${getEmployeeId()}`);
 			dispatch(setShowKpiCreateOpen(false));
-			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getDashboardProgress(data, true);
+			const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
+			dispatch(getDashboardProgress(data, true));
 			//progresscardapi call
 		}
 	};
 	return (
 		<>
-			{isCreateOpen && <CreateKpi {...props} setIsCreateOpen={setIsCreateOpen} />}
+			{isCreateOpen && (
+				<CreateKpi {...props} setIsCreateOpen={setIsCreateOpen} getEmployeeId={getEmployeeId} getKpiUser={getKpiUser} />
+			)}
 			<UserKpisList
 				{...props}
 				setIsCreateOpen={setIsCreateOpen}
@@ -146,6 +155,8 @@ export const MyKpis: React.FC<any> = (props: any) => {
 				handleEditOrgKpisClick={handleEditOrgKpisClick}
 				allCycleDetails={cycleDetailsForDefaultKpi}
 				setListingData={setListingData}
+				getEmployeeId={getEmployeeId}
+				getKpiUser={getKpiUser}
 			/>
 		</>
 	);

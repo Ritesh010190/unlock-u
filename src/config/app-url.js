@@ -5,6 +5,7 @@ export const PEOPLE = '/people';
 export const ALIGNMENT_MAP = '/goal-map';
 export const ALIGNMENT_MAP_POC = '/goal-map-poc';
 export const USER_VIEW = '/people-view';
+export const KPI_PEOPLE_VIEW = '/kpi-people-view';
 export const TEAM_VIEW = '/team-view';
 export const ADMIN = '/admin';
 export const ORGANIZATIONS = '/organization';
@@ -28,13 +29,14 @@ export const PERFORM = '/perform';
 export const RECOGNIZE = '/recognize';
 export const GLOBAL_Task = '/task';
 export const PERFORM_DEVELOPMENT = '/perform-development';
-export const LETTER_GEN = "/lettergen"
-export const GOAL_REVIEW = "/goal-review"
+export const LETTER_GEN = '/lettergen';
+export const GOAL_REVIEW = '/goal-review';
 export const USER_ROUTES = [
 	'admin',
 	'unlock-me',
 	'people',
 	'people-view',
+	'kpi-people-view',
 	'goal-map',
 	'insight',
 	'forbidden',
@@ -57,6 +59,7 @@ export const VALID_ROUTES = [
 	'unlock-me',
 	'people',
 	'people-view',
+	'kpi-people-view',
 	'goal-map',
 	'insight',
 	'forbidden',
