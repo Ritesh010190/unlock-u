@@ -507,7 +507,6 @@ export default function Header(props) {
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<>
-									KPI
 									<PrimarySearch {...props} module={'kpi'} globalSearchAPIWithTeam={searchKPIUser} />
 									<TenureNavigation {...props} handleToggle={handleToggle} cycleType={2} />
 								</>
