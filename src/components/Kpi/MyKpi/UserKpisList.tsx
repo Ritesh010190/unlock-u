@@ -65,6 +65,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 		setKrAttributeEdited,
 		allCycleDetails,
 		setListingData,
+		getEmployeeId,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -403,6 +404,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 							expandedKrList={expandedKrList}
 							handleListAction={handleListAction}
 							setExpandedKrList={setExpandedKrList}
+							getEmployeeId={getEmployeeId}
 						/>
 					))}
 				</Box>

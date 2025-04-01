@@ -46,6 +46,7 @@ import {
 	PERFORM_DEVELOPMENT,
 	LETTER_GEN,
 	GOAL_REVIEW,
+	KPI_PEOPLE_VIEW,
 } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
@@ -497,14 +498,16 @@ export default function Header(props) {
 						</>
 					)}
 
-					{dashboardCurrentTab === 9 &&
+					{(dashboardCurrentTab === 9 || dashboardCurrentTab === 10 || dashboardCurrentTab === 11) &&
 					(props.currentRoute === DASHBOARD ||
 						window?.location?.pathname === DASHBOARD ||
 						window?.location?.pathname === HOME ||
+						window?.location?.pathname === KPI_PEOPLE_VIEW ||
 						props.currentRoute === '/') ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<>
+									KPI
 									<PrimarySearch {...props} module={'kpi'} globalSearchAPIWithTeam={searchKPIUser} />
 									<TenureNavigation {...props} handleToggle={handleToggle} cycleType={2} />
 								</>
