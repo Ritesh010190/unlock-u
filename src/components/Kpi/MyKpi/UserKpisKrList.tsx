@@ -87,6 +87,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		updateTextValue,
 		handleClickInputAway,
 		showEditLoader,
+		getEmployeeId,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -217,7 +218,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 
 			setListingData(updatedList);
 
-			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data, true);
 		} else {
 		}
@@ -328,7 +329,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		//handleUserClickOnCard(e);
 		setIsAddClicked(true);
 		const contData = {
-			employeeId: userDetail.employeeId,
+			employeeId: getEmployeeId(),
 			goalStatusId: okr.status,
 			kpiType: kpiType,
 			objectiveName: okr.objectiveName,
@@ -352,7 +353,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 				endDate: selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate,
 				dueDate: selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate,
 				isNewKey: false,
-				owner: userDetail?.employeeId,
+				owner: getEmployeeId(),
 			},
 		]);
 	};

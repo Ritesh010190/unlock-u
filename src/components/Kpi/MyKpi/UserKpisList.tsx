@@ -65,6 +65,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 		setKrAttributeEdited,
 		allCycleDetails,
 		setListingData,
+		getEmployeeId,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -306,7 +307,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 								handleClick={() => {
 									dispatch(setShowKpiCreateOpen(true));
 								}}
-								id='create-okr-bn'
+								id='create-okr-btn'
 								icon={<AddIconSvg />}
 							/>
 						</Tooltip>
@@ -403,6 +404,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 							expandedKrList={expandedKrList}
 							handleListAction={handleListAction}
 							setExpandedKrList={setExpandedKrList}
+							getEmployeeId={getEmployeeId}
 						/>
 					))}
 				</Box>

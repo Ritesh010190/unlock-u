@@ -1390,9 +1390,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					) : (
-						<Box className='kr-settings-value no-right-margin'>
-							<Typography variant='h6'></Typography>
-						</Box>
+						<Box className='kr-settings-value no-right-margin'></Box>
 					)}
 				</Box>
 			</Box>
@@ -1706,9 +1704,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					) : (
-						<Box className='kr-settings-value no-right-margin'>
-							<Typography variant='h6'></Typography>
-						</Box>
+						<Box className='kr-settings-value no-right-margin'></Box>
 					)}
 				</Box>
 			</Box>

@@ -169,7 +169,6 @@ export const DefaultKpiFilter: React.FC<any> = (props) => {
 									<Box className='okr-type-filter'>
 										<Typography variant='body2'>{t('byCategory')}:</Typography>
 										<List disablePadding>
-											{console.log('categories', categories)}
 											{categories &&
 												categories.length &&
 												categories.map((item: any, index: any) => {

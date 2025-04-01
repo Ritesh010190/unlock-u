@@ -328,7 +328,7 @@ export const DefaultKpiAttributes = (props: any) => {
 							}
 						/>
 					</Box>
-					<Box className='drawer-input-field default-kr-measure-unit'>
+					<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
 						<FormLabel id='metric-label' className='label-des' component='legend' ref={prgressMeasureRef}>
 							<MetricIcon />
 							{t('progressMeasurement')}
@@ -338,7 +338,7 @@ export const DefaultKpiAttributes = (props: any) => {
 								{t('chooseMetricTypeMessage')}
 							</Typography>
 						</Box>
-						<Box className='default-kr-choose-metric-field'>
+						<Box className='display-flex'>
 							{metricData.map((item: any, index: number) => {
 								const { Component } = item;
 								return (
@@ -396,13 +396,16 @@ export const DefaultKpiAttributes = (props: any) => {
 									</Grow>
 								)}
 							</Popper>
-							{keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? (
-								<Typography style={{ color: 'red' }}>
-									{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || t('metricTypeRequired')}
-								</Typography>
-							) : (
-								<></>
-							)}
+							<Box className='helperText-bottom'>
+								{keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? (
+									<span className='error-field'>
+										<ErrorIcon />
+										{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || t('metricTypeRequired')}
+									</span>
+								) : (
+									<></>
+								)}
+							</Box>
 						</Box>
 					</Box>
 					{keyData?.metricId ? (

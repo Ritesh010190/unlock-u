@@ -266,19 +266,19 @@
 			}
 			&.green {
 				span {
-					color: rgba($color-white, 0.9);
+					color: $color-white;
 					background-color: $color-on-track;
 				}
 			}
 			&.yellow {
 				span {
-					color: rgba($color-white, 0.9);
+					color: $color-white;
 					background-color: $color-lagging;
 				}
 			}
 			&.red {
 				span {
-					color: rgba($color-white, 0.9);
+					color: $color-white;
 					background-color: $color-text-info;
 				}
 			}

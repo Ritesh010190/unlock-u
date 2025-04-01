@@ -4,6 +4,8 @@ import { Switch } from 'react-router-dom';
 import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
+import { KpiPeopleView } from '../components/Kpi/KpiPeopleView';
+
 import TeamView from '../containers/TeamView';
 import Header from '../containers/Header';
 import AdminHeader from '../containers/AdminHeader';
@@ -23,6 +25,7 @@ import {
 	ADMIN_ROUTES,
 	MY_GOAL,
 	USER_VIEW,
+	KPI_PEOPLE_VIEW,
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
 	SECRET_LOGIN,
@@ -765,6 +768,7 @@ export default function AppRoutes(props) {
 					<PrivateRoute path={GLOBAL_Task} exact component={GlobalTask} />
 					<PrivateRoute path={PERFORM_DEVELOPMENT} exact component={PerformanceDevelopment} />
 					<PrivateRoute path={GOAL_REVIEW} exact component={GoalsReview} />
+					<PrivateRoute path={KPI_PEOPLE_VIEW} exact component={KpiPeopleView} />
 				</RenderRoute>
 			</Switch>
 		</>

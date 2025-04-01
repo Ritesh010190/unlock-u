@@ -265,6 +265,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 					tooltipClassName={`tooltip-layout3 ${
 						keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? 'tooltip-error-new' : ''
 					}`}
+					openTooltip={keyData?.isMetricTypeError || keyData?.isMetricCurrencyError}
 				/>
 				<OKRButton
 					className='delete-btn'

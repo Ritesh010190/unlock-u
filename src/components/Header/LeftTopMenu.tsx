@@ -443,14 +443,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<CreateOKRIcon />
 											<Typography variant='h5'>{t('peopleProgress')}</Typography>
 										</ListItem>
-										<ListItem
+										{/* <ListItem
 											className={getActiveClassDashboard(11)}
 											onClick={(e) => handleMenuClick(e, 11, HOME)}
 											id='my-kpis-link'
 										>
 											<CreateOKRIcon />
 											<Typography variant='h5'>{t('overallProgress')}</Typography>
-										</ListItem>
+										</ListItem> */}
 									</List>
 								</Box>
 							</>

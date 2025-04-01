@@ -128,7 +128,7 @@ export const KpiListHead: React.FC<any> = (props) => {
 						onClick={() => {
 							setIsCreateOpen(true);
 						}}
-						id='create-okr-bn'
+						id='create-okr-btn'
 					>
 						<AddIconSvg />
 					</Button>

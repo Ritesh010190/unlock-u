@@ -15,7 +15,7 @@ import {
 	Chip,
 } from '@material-ui/core';
 import { setLocalStorageItem } from '../../../services/StorageService';
-import { HOME, PEOPLEMAPS, USER_VIEW } from '../../../config/app-url';
+import { HOME, KPI_PEOPLE_VIEW, PEOPLEMAPS, USER_VIEW } from '../../../config/app-url';
 import {
 	formatDate,
 	formatFeedbackDate,
@@ -58,22 +58,15 @@ export const KpiPeopleProgressCard: React.FC<any> = (props) => {
 				'backUrl',
 				JSON.stringify({
 					url: panelUsed || HOME,
-					tabToOpen: 'directReport',
+					tabValue: 10,
+					tabToOpen: 'kpiPeopleProgress',
 				})
 			);
-
-			if (panelUsed === '/alignment-maps') {
-				setLocalStorageItem('currentUser', JSON.stringify(directData));
-				props.history.push(PEOPLEMAPS);
-				props.updateRoute(PEOPLEMAPS);
-			} else {
-				if (resp.data.entityList) {
-					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
-				}
-				props.resetOkr();
-				props.history.push(USER_VIEW);
-				props.updateRoute(USER_VIEW);
+			if (resp.data.entityList) {
+				setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 			}
+			props.history.push(KPI_PEOPLE_VIEW);
+			props.updateRoute(KPI_PEOPLE_VIEW);
 		}
 	};
 

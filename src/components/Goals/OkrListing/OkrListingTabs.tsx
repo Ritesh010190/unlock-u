@@ -229,7 +229,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='KPI Tabs'>
 					<Tab value={9} label={t('myKpis')} {...a11yProps(8)} />
 					<Tab value={10} label={t('peopleProgress')} {...a11yProps(9)} />
-					<Tab value={11} label={t('overallProgress')} {...a11yProps(10)} />
+					{/* <Tab value={11} label={t('overallProgress')} {...a11yProps(10)} /> */}
 				</Tabs>
 			)}
 
