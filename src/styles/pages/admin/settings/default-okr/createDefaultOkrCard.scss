@@ -20,8 +20,8 @@
 			@include animation(slide-down 1s);
 			position: relative;
 			.create-default-kr-inner {
-				min-height: 88px;
-				padding: 13px 20px 13px 32px;
+				min-height: 80px;
+				padding: 10px 20px 10px 32px;
 				background: $color-bg-form;
 				@include border-radius(6px);
 				.create-default-kr-head {
@@ -55,6 +55,20 @@
 						@include align-items(center);
 						.progress-bar-section {
 							width: 50%;
+						}
+						.create-default-kr-head-inner-left,
+						.create-default-kr-head-inner-right {
+							width: 50%;
+						}
+						.create-default-kr-head-inner-left {
+							.add-kr {
+								width: 100%;
+							}
+						}
+						.create-default-kr-head-inner-right {
+							.default-assign {
+								width: 100%;
+							}
 						}
 					}
 				}
