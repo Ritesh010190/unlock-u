@@ -430,11 +430,11 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				if (krItem) {
 					updateIsTargetSameToggleDetails(checked, krItem, krIndex);
 				}
-			} else if (modalPerformanceProps?.type === 'KrTargetTypeToggleChange') {
-				const { checked, krItem, krIndex } = modalPerformanceProps?.details || {};
-				if (krItem) {
-					updateIsTargetTypeToggleDetails(checked, krItem, krIndex);
-				}
+				// } else if (modalPerformanceProps?.type === 'KrTargetTypeToggleChange') {
+				// 	const { checked, krItem, krIndex } = modalPerformanceProps?.details || {};
+				// 	if (krItem) {
+				// 		updateIsTargetTypeToggleDetails(checked, krItem, krIndex);
+				// 	}
 			} else if (modalPerformanceProps?.type === 'ROLE') {
 				const { item, indexVal, deleteType, assignType } = modalPerformanceProps?.details || {};
 				if (assignType === Enums.ONE) {
@@ -645,66 +645,66 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleIsTargetTypeSameClick = (event: any, krItem: any, krIndex: number) => {
-		try {
-			const { checked } = event?.target;
-			if (mode === 'Edit' && defaultOkrFormDetails?.status === Enums.TWO && krItem?.defaultGoalKeyId) {
-				setModalPerformanceProps({
-					open: true,
-					message: t('changeWeightOrTargetToggle'),
-					details: {
-						checked,
-						krItem,
-						krIndex,
-					},
-					type: 'KrTargetTypeToggleChange',
-				});
-			} else {
-				updateIsTargetTypeToggleDetails(checked, krItem, krIndex);
-			}
-		} catch (error) {
-			console.error(error);
-		}
-	};
+	// const handleIsTargetTypeSameClick = (event: any, krItem: any, krIndex: number) => {
+	// 	try {
+	// 		const { checked } = event?.target;
+	// 		if (mode === 'Edit' && defaultOkrFormDetails?.status === Enums.TWO && krItem?.defaultGoalKeyId) {
+	// 			setModalPerformanceProps({
+	// 				open: true,
+	// 				message: t('changeWeightOrTargetToggle'),
+	// 				details: {
+	// 					checked,
+	// 					krItem,
+	// 					krIndex,
+	// 				},
+	// 				type: 'KrTargetTypeToggleChange',
+	// 			});
+	// 		} else {
+	// 			updateIsTargetTypeToggleDetails(checked, krItem, krIndex);
+	// 		}
+	// 	} catch (error) {
+	// 		console.error(error);
+	// 	}
+	// };
 
-	const updateIsTargetTypeToggleDetails = (checked: boolean, krItem: any, krIndex: number) => {
-		const { defaultGoalKeys } = defaultOkrFormDetails;
-		let updatedDefaultGoalKeys = [...defaultGoalKeys];
-		updatedDefaultGoalKeys[krIndex].targetSetType = 2;
-		updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
-			updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
-			updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
-				? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
-						role.targetSetType = checked ? 2 : 1;
-						return role;
-				  })
-				: [];
-		setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
-		setIsDefaultOkrFormEdited(true);
-	};
+	// const updateIsTargetTypeToggleDetails = (checked: boolean, krItem: any, krIndex: number) => {
+	// 	const { defaultGoalKeys } = defaultOkrFormDetails;
+	// 	let updatedDefaultGoalKeys = [...defaultGoalKeys];
+	// 	updatedDefaultGoalKeys[krIndex].targetSetType = 2;
+	// 	updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
+	// 		updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
+	// 		updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
+	// 			? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
+	// 					role.targetSetType = checked ? 2 : 1;
+	// 					return role;
+	// 			  })
+	// 			: [];
+	// 	setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+	// 	setIsDefaultOkrFormEdited(true);
+	// };
 
-	const onUserSelect = (event: any, krIndex: number, user: any, userIndex: number) => {
-		const { checked } = event?.target;
-		const { defaultGoalKeys } = defaultOkrFormDetails;
-		let updatedDefaultGoalKeys = [...defaultGoalKeys];
-		if (
-			updatedDefaultGoalKeys[krIndex] &&
-			updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings &&
-			updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings[userIndex]
-		) {
-			updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings[userIndex].targetSetType = checked ? 2 : 1;
-		}
-		let allChecked: boolean = true;
-		updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.forEach((role: any) => {
-			if (!role.targetSetType || role.targetSetType === 1) {
-				allChecked = false;
-			}
-		});
-		updatedDefaultGoalKeys[krIndex].targetSetType = !allChecked ? 1 : 2;
-		console.log('updatedDefaultGoalKeys', updatedDefaultGoalKeys);
-		setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
-		setIsDefaultOkrFormEdited(true);
-	};
+	// const onUserSelect = (event: any, krIndex: number, user: any, userIndex: number) => {
+	// 	const { checked } = event?.target;
+	// 	const { defaultGoalKeys } = defaultOkrFormDetails;
+	// 	let updatedDefaultGoalKeys = [...defaultGoalKeys];
+	// 	if (
+	// 		updatedDefaultGoalKeys[krIndex] &&
+	// 		updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings &&
+	// 		updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings[userIndex]
+	// 	) {
+	// 		updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings[userIndex].targetSetType = checked ? 2 : 1;
+	// 	}
+	// 	let allChecked: boolean = true;
+	// 	updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.forEach((role: any) => {
+	// 		if (!role.targetSetType || role.targetSetType === 1) {
+	// 			allChecked = false;
+	// 		}
+	// 	});
+	// 	updatedDefaultGoalKeys[krIndex].targetSetType = !allChecked ? 1 : 2;
+	// 	console.log('updatedDefaultGoalKeys', updatedDefaultGoalKeys);
+	// 	setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
+	// 	setIsDefaultOkrFormEdited(true);
+	// };
 	const handleKrStartTargetValueChange = (event: any, krItem: any, krIndex: number, keyName: string) => {
 		try {
 			const { value } = event?.target;
@@ -928,7 +928,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 							return {
 								...item,
 								assignType: assignType,
-								targetSetType: item.targetSetType || 1,
+								//targetSetType: item.targetSetType || 1,
 							};
 					  })
 					: assignIdsDetails && assignIdsDetails?.length
@@ -972,14 +972,14 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 								assignType: assignType,
 								assignTypeId: rec?.assignTypeId ? rec?.assignTypeId : rec?.value || Enums.ZERO,
 								userCount: rec?.userCount || Enums.ZERO,
-								targetSetType: rec.targetSetType || 1,
+								//targetSetType: rec.targetSetType || 1,
 							};
 					  })
 					: [];
 			let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 			updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any, recIndex: number) => {
 				if (krIndex !== -1 && krIndex === recIndex) {
-					let isAllChecked = true;
+					//let isAllChecked = true;
 					const updatedDefaultGoalKeyAssignMappings =
 						updatedAssignIds && updatedAssignIds?.length
 							? updatedAssignIds?.map((item: any) => {
@@ -987,9 +987,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 									if (defaultOkrFormDetails?.assignType === assignType) {
 										findData = rec?.defaultGoalKeyAssignMappings.find((re: any) => re?.assignId === item?.assignId);
 									}
-									if (!item.targetSetType || item.targetSetType === 1) {
-										isAllChecked = false;
-									}
+									// if (!item.targetSetType || item.targetSetType === 1) {
+									// 	isAllChecked = false;
+									// }
 									return {
 										...item,
 										defaultGoalKeyAssignMappingId: Enums.ZERO,
@@ -999,7 +999,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 										weight: rec?.isWeightSame ? rec?.weight : findData?.weight || Enums.ONE,
 										startValue: rec?.isTargetSame ? rec?.startValue : findData?.startValue || Enums.ZERO,
 										targetValue: rec?.isTargetSame ? rec?.targetValue : findData?.targetValue || Enums.ZERO,
-										targetSetType: item.targetSetType || 1,
+										//targetSetType: item.targetSetType || 1,
 									};
 							  })
 							: [];
@@ -1009,7 +1009,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						assignType,
 						okrRoleError: false,
 						okrRoleErrorText: '',
-						targetSetType: isAllChecked ? 2 : 1,
+						//targetSetType: isAllChecked ? 2 : 1,
 						defaultGoalKeyAssignMappings: [...updatedDefaultGoalKeyAssignMappings],
 					};
 				} else {
@@ -1710,8 +1710,8 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						showLoader={showLoader}
 						handleIsWeightSameToggleClick={handleIsWeightSameToggleClick}
 						handleIsTargetSameToggleClick={handleIsTargetSameToggleClick}
-						handleIsTargetTypeSameClick={handleIsTargetTypeSameClick}
-						onUserSelect={onUserSelect}
+						//handleIsTargetTypeSameClick={handleIsTargetTypeSameClick}
+						//onUserSelect={onUserSelect}
 						handleKrStartTargetValueChange={handleKrStartTargetValueChange}
 						handleKrRoleStartTargetValueChange={handleKrRoleStartTargetValueChange}
 						handleWeightUpdate={handleWeightUpdate}

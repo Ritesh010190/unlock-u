@@ -17,7 +17,7 @@ import {
 	Paper,
 	Avatar,
 	Collapse,
-	Checkbox,
+	//Checkbox,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
@@ -28,10 +28,10 @@ import { CalendarIcon, CrossIcon, PublishedOnIcon, SortingIcon } from '../../../
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { getCurrencyIcon, getCurrencyName, getMonthDate, getUserName } from '../../../../../../config/utils';
 import {
-	BorderCheckboxIcon,
-	CheckedIcon,
+	//BorderCheckboxIcon,
+	//CheckedIcon,
 	ErrorIcon,
-	UnCheckedIcon,
+	//UnCheckedIcon,
 } from '../../../../../../config/svg/formElementIcons';
 import { RightArrow } from '../../../../../../config/svg/ArrowSvg';
 import { useDispatch, useSelector } from 'react-redux';
@@ -56,8 +56,8 @@ export const CreateDefaultKpiDetails = (props: any) => {
 		showLoader,
 		handleIsWeightSameToggleClick,
 		handleIsTargetSameToggleClick,
-		handleIsTargetTypeSameClick,
-		onUserSelect,
+		//handleIsTargetTypeSameClick,
+		//onUserSelect,
 		handleKrStartTargetValueChange,
 		handleKrRoleStartTargetValueChange,
 		handleWeightUpdate,
@@ -653,7 +653,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																				</Typography>
 																			)}
 																		</ListItem>
-																		<ListItem className='assign-role-col5'>
+																		{/* <ListItem className='assign-role-col5'>
 																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
 																				<Typography variant='body2'>
 																					<span className='sortable-label'>
@@ -686,7 +686,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																					</span>
 																				</Typography>
 																			)}
-																		</ListItem>
+																		</ListItem> */}
 																	</List>
 																</Box>
 																<Box className='assign-role-panel-content'>
@@ -829,7 +829,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																				</Box>
 																			</Box>
 																		</ListItem>
-																		<ListItem className='assign-role-col5 edit-for-all-col'>
+																		{/* <ListItem className='assign-role-col5 edit-for-all-col'>
 																			<Box className='switch-button'>
 																				<FormControlLabel
 																					control={
@@ -844,7 +844,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																					className='toggle-label'
 																				/>
 																			</Box>
-																		</ListItem>
+																		</ListItem> */}
 																	</List>
 																</Box>
 																{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
@@ -1025,7 +1025,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																							</Box>
 																						</Box>
 																					</ListItem>
-																					<ListItem className='assign-role-col5 assign-kpi-edit-col'>
+																					{/* <ListItem className='assign-role-col5 assign-kpi-edit-col'>
 																						<FormControlLabel
 																							control={
 																								<Checkbox
@@ -1041,7 +1041,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																							}
 																							label=''
 																						/>
-																					</ListItem>
+																					</ListItem> */}
 																				</List>
 																			</Box>
 																		);
