@@ -267,15 +267,17 @@ export const KpiActions: React.FC<any> = (props: any) => {
 					}`}
 					openTooltip={keyData?.isMetricTypeError || keyData?.isMetricCurrencyError}
 				/>
-				<OKRButton
-					className='delete-btn'
-					id='objective-delete-btn'
-					icon={<DeleteIcon />}
-					title={t('delete')}
-					handleClick={(e) => {
-						handleKRDeletionClick(e, keyData, krIndex);
-					}}
-				/>
+				{keyData.isEditable && (
+					<OKRButton
+						className='delete-btn'
+						id='objective-delete-btn'
+						icon={<DeleteIcon />}
+						title={t('delete')}
+						handleClick={(e) => {
+							handleKRDeletionClick(e, keyData, krIndex);
+						}}
+					/>
+				)}
 			</Box>
 
 			{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (

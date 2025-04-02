@@ -218,7 +218,8 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 
 			setListingData(updatedList);
 
-			const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
+			//const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
+			const data = `empId=${getEmployeeId()}&cycle=${cycleId}`;
 			props.getKpiProgress(data, true);
 		} else {
 		}
@@ -509,15 +510,17 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 											id={`kr-toggle-btn-${objData.goalObjectiveId}`}
 											handleClick={(e) => handleExpandKeyResult(e, objData)}
 										/>
-										<Box className='okr-field-actions'>
-											<OKRButton
-												className='delete-btn'
-												id='obj-delete-btn'
-												icon={<DeleteIcon />}
-												title={t('delete')}
-												handleClick={(e: any) => handleDeleteKpiCategoryClick(e, objData)}
-											/>
-										</Box>
+										{objData.isEditable && (
+											<Box className='okr-field-actions'>
+												<OKRButton
+													className='delete-btn'
+													id='obj-delete-btn'
+													icon={<DeleteIcon />}
+													title={t('delete')}
+													handleClick={(e: any) => handleDeleteKpiCategoryClick(e, objData)}
+												/>
+											</Box>
+										)}
 									</Box>
 								</Box>
 							</ListItem>
@@ -535,12 +538,6 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 									<List component='ul'>
 										<ListItem className='okr-col1 okr-drag-wrap'>
 											<Box className='okr-col1-left'>
-												<Box className='kpi-status-info'>
-													{keyData.kpiType === 1 && <Chip className='organization-chip' label={keyData.kpiTypeName} />}
-													{keyData.kpiType === 2 && <Chip className='manager-chip' label={keyData.kpiTypeName} />}
-													{keyData.kpiType === 3 && <Chip className='self-chip' label={keyData.kpiTypeName} />}
-													{keyData.goalStatusId === 1 && <Chip className='draft-chip' label={t('draft')} />}
-												</Box>
 												<Box className='okr-objective kpi-text-field'>
 													<Box
 														onClick={(e) => {
@@ -573,6 +570,14 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 													</Box>
 												</Box>
 												<Box className={`okr-keys card-toggle`}>
+													<Box className='kpi-status-info'>
+														{keyData.kpiType === 1 && (
+															<Chip className='organization-chip' label={keyData.kpiTypeName} />
+														)}
+														{keyData.kpiType === 2 && <Chip className='manager-chip' label={keyData.kpiTypeName} />}
+														{keyData.kpiType === 3 && <Chip className='self-chip' label={keyData.kpiTypeName} />}
+														{keyData.goalStatusId === 1 && <Chip className='draft-chip' label={t('draft')} />}
+													</Box>
 													<KpiActions
 														keyDetails={keyData}
 														krIndex={keyIndex}

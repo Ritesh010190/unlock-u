@@ -109,7 +109,7 @@ export const Align: React.FC<any> = (props: any) => {
 				<Box className='so-setting-head'>
 					<Box>
 						<Typography variant='h4' className='font-weight-normal'>
-							{t('okrSettings')}
+							{t('okrsLabel')}
 						</Typography>
 					</Box>
 				</Box>
@@ -274,7 +274,7 @@ export const Align: React.FC<any> = (props: any) => {
 				<Box className='so-setting-head'>
 					<Box>
 						<Typography variant='h4' className='font-weight-normal'>
-							{t('kpiSettings')}
+							{t('kpisLabel')}
 						</Typography>
 					</Box>
 				</Box>
