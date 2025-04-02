@@ -35,6 +35,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 	const { designationDetailsForDefaultOkr, performanceRoleDetailsForDefaultOkr, openCopyOkr } = useSelector(
 		(state: any) => state.adminDefaultOkrReducer
 	);
+	const userDetail: any = getUserDetails();
 
 	const { cycleMasterData } = useSelector((state: any) => state.organizationReducer);
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
@@ -65,7 +66,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 		isMetricChanged: true,
 		confidenceId: 0,
 		weightId: 0,
-		kpiType: 3,
+		kpiType: getEmployeeId() === userDetail.employeeId ? 3 : 2,
 		isGroupTarget: false,
 		isGroupTargetOn: false,
 		contributorValue: 0,
@@ -75,7 +76,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 		goalObjectiveId: Enums.ZERO,
 		employeeId: getEmployeeId(),
 		year: 0,
-		kpiType: kpiType,
+		kpiType: getEmployeeId() === userDetail.employeeId ? 3 : 2,
 		objectiveName: '',
 		objectiveDescription: '',
 		objectiveCycleId: Enums.ZERO,
