@@ -10,19 +10,7 @@ import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const MyProgress: React.FC<any> = (props) => {
 	const { deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;
-	const {
-		progressCode,
-		avgScore,
-		okrCount,
-		keyCount,
-		atRisk,
-		lagging,
-		notStarted,
-		onTrack,
-		contributorsCount,
-		deltaProgress,
-		isDeltaVisible,
-	} = dashboardProgressData;
+	const { progressCode, avgScore, atRisk, lagging, notStarted, onTrack } = dashboardProgressData;
 
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -66,7 +54,7 @@ export const MyProgress: React.FC<any> = (props) => {
 			<Box
 				className={cardDashboard && cardDashboard[cardType] ? 'progress-card active' : 'progress-card'}
 				id={cardId}
-				onClick={(e) => handleCardClick(e, cardType)}
+				//onClick={(e) => handleCardClick(e, cardType)}
 			>
 				<Box className='progress-card-top'>
 					<Box className='user-progress-text'>
@@ -100,10 +88,10 @@ export const MyProgress: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='okrs-count'>
-						<Typography variant='h6'>{t('categoriesLabel')}</Typography>
+						<Typography variant='h6'>{t('kpisLabel')}</Typography>
 						<Typography variant='h6' id={`cat-count-${cardId}`}>
-							{cardData && cardData.length > 0 && cardData[0] && cardData[0].objectiveCount
-								? cardData[0].objectiveCount
+							{cardData && cardData.length > 0 && cardData[0] && cardData[0].keyResultCount
+								? cardData[0].keyResultCount
 								: 0}
 						</Typography>
 					</Box>
@@ -144,11 +132,11 @@ export const MyProgress: React.FC<any> = (props) => {
 								<Box className='okr-counts-text'>
 									<Typography variant='h6' id='cat-count'>
 										<ObjectiveIcon />
-										{`${okrCount || 0} ${t('categoriesLabel')}`}
+										{`${dashboardProgressData?.categoryCount || 0} ${t('categoriesLabel')}`}
 									</Typography>
 									<Typography variant='h6' id='kpi-count'>
 										<KeyResultIcon />
-										{`${keyCount || 0} ${t('kpisLabel')}`}
+										{`${dashboardProgressData?.kpiCount || 0} ${t('kpisLabel')}`}
 									</Typography>
 								</Box>
 								<Box className='user-count-txt'>

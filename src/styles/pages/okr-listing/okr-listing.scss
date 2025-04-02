@@ -723,6 +723,7 @@
 	}
 	&.my-kpi-listing {
 		ul {
+			padding: 0 0 0 20px;
 			li {
 				.okr-objective {
 					.okr-after-edit {
@@ -742,14 +743,25 @@
 			}
 		}
 		.okr-listing-wrapper {
+			.okr-listing-wrapper-inner {
+				.okr-head {
+					padding-top: 10px;
+					padding-bottom: 15px;
+				}
+				.okr-keys-listing {
+					.MuiCollapse-wrapperInner {
+						padding: 0 10px 20px 20px;
+					}
+				}
+			}
 			.kr-listing-content {
 				.okr-listing-wrapper-inner {
 					.okr-col1-left {
+						padding-left: 15px;
 						position: relative;
 						.kpi-status-info {
-							position: absolute;
-							top: 0;
-							z-index: 1;
+							@include flex;
+							margin-right: 10px;
 							.organization-chip {
 								background-color: $color-bg-info;
 								color: $color-tags;
