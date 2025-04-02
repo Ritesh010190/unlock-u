@@ -5,6 +5,9 @@ import {
 	FAIL_CYCLE_DETAILS_DEFAULT_KPI,
 	PENDING_CYCLE_DETAILS_DEFAULT_KPI,
 	SET_KPI_TYPE,
+	KPI_PROGRESS_PENDING,
+	KPI_PROGRESS_SUCCESS,
+	KPI_PROGRESS_FAILED,
 } from '../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -12,6 +15,7 @@ const INITIAL_STATE = {
 	showKpiCreateOpen: false,
 	cycleDetailsForDefaultKpi: null,
 	kpiType: 3,
+	dashboardProgressData: {},
 };
 
 export default function kpiReducer(state = INITIAL_STATE, action) {
@@ -28,6 +32,23 @@ export default function kpiReducer(state = INITIAL_STATE, action) {
 			return { ...state, cycleDetailsForDefaultKpi: null };
 		case PENDING_CYCLE_DETAILS_DEFAULT_KPI:
 			return { ...state, cycleDetailsForDefaultKpi: null };
+		case KPI_PROGRESS_PENDING: {
+			return { ...state, dashboardProgressStatus: 'pending' };
+		}
+		case KPI_PROGRESS_SUCCESS: {
+			return {
+				...state,
+				dashboardProgressData: action.payload.entity,
+				dashboardProgressStatus: 'success',
+			};
+		}
+		case KPI_PROGRESS_FAILED: {
+			return {
+				...state,
+				dashboardProgressData: {},
+				dashboardProgressStatus: 'error',
+			};
+		}
 		default:
 			return { ...state };
 	}

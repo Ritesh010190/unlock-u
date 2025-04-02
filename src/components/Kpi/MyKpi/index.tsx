@@ -14,6 +14,7 @@ import {
 	setShowKpiCreateOpen,
 } from '../../../action/MyKpis';
 import { Enums } from '../../../config/enums';
+import { MyProgress } from '../MyProgress';
 
 export const MyKpis: React.FC<any> = (props: any) => {
 	const { handleEditOrgKpisClick, showApiMsg, currentUser } = props;
@@ -26,7 +27,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [isCreateOpen, setIsCreateOpen] = useState<any>(false);
 	const { cycleDetailsForDefaultKpi } = useSelector((state: any) => state.kpiReducer);
-	const { reloadKpiList, showKpiCreateOpen } = useSelector((state: any) => state.kpiReducer);
+	const { reloadKpiList, showKpiCreateOpen, dashboardProgressData } = useSelector((state: any) => state.kpiReducer);
 	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
@@ -137,8 +138,18 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			//progresscardapi call
 		}
 	};
+	//handleCardClick
+	console.log('dashboardProgressData---', dashboardProgressData);
 	return (
 		<>
+			{
+				<MyProgress
+					{...props}
+					cardDashboard={dashboardProgressData}
+					dashboardProgressData={dashboardProgressData}
+					handleCardClick={() => {}}
+				/>
+			}
 			{isCreateOpen && (
 				<CreateKpi {...props} setIsCreateOpen={setIsCreateOpen} getEmployeeId={getEmployeeId} getKpiUser={getKpiUser} />
 			)}

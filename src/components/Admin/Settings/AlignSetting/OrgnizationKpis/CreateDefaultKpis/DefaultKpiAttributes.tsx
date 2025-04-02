@@ -229,7 +229,12 @@ export const DefaultKpiAttributes = (props: any) => {
 			if (selectedCurrency) {
 				setSelectedCurrency(selectedCurrency);
 				setIsNoUnitOrBoolean(selectedCurrency);
-				setKeyData({ ...keyData, currencyId: selectedCurrency.dataId || Enums.ZERO, metricType: Enums.TWO });
+				setKeyData({
+					...keyData,
+					currencyId: selectedCurrency.dataId || Enums.ZERO,
+					metricType: Enums.TWO,
+					isMetricChanged: krDetails?.krItem?.metricType !== 2,
+				});
 				setKrAttributeEdited(true);
 				setAnchorEl(null);
 				setOpenMenu(false);
@@ -268,7 +273,12 @@ export const DefaultKpiAttributes = (props: any) => {
 						setAnchorEl(event.currentTarget);
 						setOpenMenu(true);
 					} else {
-						setKeyData({ ...keyData, metricType: item.metricId || Enums.ZERO, currencyId: Enums.ZERO });
+						setKeyData({
+							...keyData,
+							metricType: item.metricId || Enums.ZERO,
+							currencyId: Enums.ZERO,
+							isMetricChanged: item.metricId !== krDetails?.krItem?.metricType,
+						});
 						setKrAttributeEdited(true);
 					}
 				}
@@ -280,6 +290,7 @@ export const DefaultKpiAttributes = (props: any) => {
 			console.error(error);
 		}
 	};
+	console.log('keyData', keyData, keyData?.metricType, krDetails?.krItem?.metricType);
 	// console.log('DefaultKeyResultAttributes ===> ', defaultOkrFormDetails, krDetails);
 	// console.log('DefaultKeyResultAttributes ===> ', keyData, selectedKrCycleDetails, selectedKrDateRange);
 
