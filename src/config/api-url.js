@@ -710,3 +710,4 @@ export const UPDATE_KPI = `${OkrManagement}/MyKpi/KpiKey`;
 export const KPI_DR_SEARCH = `${OkrManagement}/MyKpi/AllReportees`;
 export const DELETE_KPI = `${OkrManagement}/MyKpi`;
 export const KPI_DR_VIEW = `${OkrManagement}/KpiDashboard/kpiPeopleProgress`;
+export const KPI_PROGRESS = `${OkrManagement}/KpiDashboard/AllKpiProgressCard`;

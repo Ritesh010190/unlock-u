@@ -9,11 +9,11 @@ import { getCycleDefaultSelection, getUserDetails } from '../../../config/utils'
 import {
 	getAdminDefaultKpiList,
 	getDefaultKpiCycleDetails,
+	getKpiProgress,
 	setKpiListReload,
 	setShowKpiCreateOpen,
 } from '../../../action/MyKpis';
 import { Enums } from '../../../config/enums';
-import { getDashboardProgress } from '../../../action/myGoal';
 
 export const MyKpis: React.FC<any> = (props: any) => {
 	const { handleEditOrgKpisClick, showApiMsg, currentUser } = props;
@@ -131,8 +131,9 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			showLoading && setListLoading(true);
 			getPerformanceReviewList(`&cycle=${cycleId}&empId=${getEmployeeId()}`);
 			dispatch(setShowKpiCreateOpen(false));
-			const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
-			dispatch(getDashboardProgress(data, true));
+			//const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
+			const data = `empId=${getEmployeeId()}&cycle=${cycleId}`;
+			dispatch(getKpiProgress(data, true));
 			//progresscardapi call
 		}
 	};

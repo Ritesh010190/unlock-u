@@ -313,7 +313,7 @@ export const DefaultKpiAttributes = (props: any) => {
 							value={keyData?.keyDescription || ''}
 							InputProps={{ 'aria-label': t('kpiLabel'), disableUnderline: true }}
 							id='inputKpiTitle'
-							label={t('kpiLabel')}
+							//label={t('kpiLabel')}
 							onChange={handleKrNameChange}
 							error={keyData?.isKrNameError}
 							helperText={
@@ -396,16 +396,16 @@ export const DefaultKpiAttributes = (props: any) => {
 									</Grow>
 								)}
 							</Popper>
-							<Box className='helperText-bottom'>
-								{keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? (
-									<span className='error-field'>
-										<ErrorIcon />
-										{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || t('metricTypeRequired')}
-									</span>
-								) : (
-									<></>
-								)}
-							</Box>
+						</Box>
+						<Box className='helperText-bottom'>
+							{keyData?.isMetricTypeError || keyData?.isMetricCurrencyError ? (
+								<span className='error-field'>
+									<ErrorIcon />
+									{keyData?.krMetricTypeErrorMsg || keyData?.krMetricCurrencyErrorMsg || t('metricTypeRequired')}
+								</span>
+							) : (
+								<></>
+							)}
 						</Box>
 					</Box>
 					{keyData?.metricId ? (
