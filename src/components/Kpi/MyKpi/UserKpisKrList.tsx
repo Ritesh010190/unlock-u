@@ -219,7 +219,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 			setListingData(updatedList);
 
 			const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getDashboardProgress(data, true);
+			props.getKpiProgress(data, true);
 		} else {
 		}
 	};

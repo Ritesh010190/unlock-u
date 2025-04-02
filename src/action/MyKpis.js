@@ -5,9 +5,11 @@ import {
 	searchKpiUserAPI,
 	deleteKpi,
 	myKpiDrAPI,
+	kpiProgressAPI,
 } from '../services/MyKpiService';
 import { getCycleDetailsApi } from '../services/CommonService';
 import * as actionTypes from './actionTypes';
+import { showLoader } from './common';
 
 export const createDefaultKpi = (payload) => {
 	return () => {
@@ -90,11 +92,24 @@ export const getDefaultKpiCycleDetails = (data) => {
 	};
 };
 
+// Dashboard Progress actions
+
+const fetchDaboardProgressPending = () => ({
+	type: actionTypes.DASHBOARD_PROGRESS_PENDING,
+});
+const fetchDaboardProgressCompleted = (payload) => ({
+	type: actionTypes.DASHBOARD_PROGRESS_SUCCESS,
+	payload,
+});
+const fetchDaboardProgressFailed = (error) => ({
+	type: actionTypes.DASHBOARD_PROGRESS_FAILED,
+	error,
+});
 export const getKpiProgress = (data, showProgress = false) => {
 	return (dispatch) => {
 		showProgress && dispatch(showLoader(true));
 		dispatch(fetchDaboardProgressPending());
-		return dashboardProgressAPI(data)
+		return kpiProgressAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchDaboardProgressCompleted(response.data));
