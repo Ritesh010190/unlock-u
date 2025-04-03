@@ -311,7 +311,7 @@ export const DefaultKpiAttributes = (props: any) => {
 							minRows={2}
 							maxRows={2}
 							value={keyData?.keyDescription || ''}
-							InputProps={{ 'aria-label': t('kpiLabel'), disableUnderline: true }}
+							InputProps={{ 'aria-label': t('kpiLabel'), disableUnderline: true, disabled: !keyData.isEditable }}
 							id='inputKpiTitle'
 							//label={t('kpiLabel')}
 							onChange={handleKrNameChange}
@@ -362,6 +362,7 @@ export const DefaultKpiAttributes = (props: any) => {
 												item.description
 											)
 										}
+										disabled={!item.isEditable}
 										// title={
 										// 	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
 										// 		item.name === 'Percentage' ? (
@@ -413,16 +414,8 @@ export const DefaultKpiAttributes = (props: any) => {
 							<Box className='kr-metrics-fileds' /* {...({ ref: metricsFieldRef } as any)} */>
 								<Box className='kr-metrics-fileds-inner'>
 									<TextField
-										// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-										// disabled={goalDetail?.okr?.teamId > 0 && !goalDetail?.kr?.isAssigned}
 										value={keyData?.startValue || ''}
-										/*disabled={
-									(krDetails?.importedId > Enums.ZERO && krDetails?.goalKeyId && krDetails?.isGroupTarget) ||
-									krDetails.isDefaultGoalKey ||
-									isLocked
-										? true
-										: false
-								}*/
+										disabled={!keyData.isEditable}
 										className='current-value helperText-bottom'
 										id={'kr-start-date'}
 										label={t('start')}
@@ -471,16 +464,8 @@ export const DefaultKpiAttributes = (props: any) => {
 										{'/'}
 									</Box>
 									<TextField
-										// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-										// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.kr?.isAssigned}
 										value={keyData?.targetValue || ''}
-										/*disabled={
-									(krDetails?.importedId > Enums.ZERO && krDetails?.goalKeyId && krDetails?.isGroupTarget) ||
-									krDetails.isDefaultGoalKey ||
-									isLocked
-										? true
-										: false
-								}*/
+										disabled={!keyData.isEditable}
 										className='target-value helperText-bottom'
 										id={'kr-target-date'}
 										label={t('target')}

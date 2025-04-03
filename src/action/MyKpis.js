@@ -95,14 +95,14 @@ export const getDefaultKpiCycleDetails = (data) => {
 // Dashboard Progress actions
 
 const fetchDaboardProgressPending = () => ({
-	type: actionTypes.DASHBOARD_PROGRESS_PENDING,
+	type: actionTypes.KPI_PROGRESS_PENDING,
 });
 const fetchDaboardProgressCompleted = (payload) => ({
-	type: actionTypes.DASHBOARD_PROGRESS_SUCCESS,
+	type: actionTypes.KPI_PROGRESS_SUCCESS,
 	payload,
 });
 const fetchDaboardProgressFailed = (error) => ({
-	type: actionTypes.DASHBOARD_PROGRESS_FAILED,
+	type: actionTypes.KPI_PROGRESS_FAILED,
 	error,
 });
 export const getKpiProgress = (data, showProgress = false) => {

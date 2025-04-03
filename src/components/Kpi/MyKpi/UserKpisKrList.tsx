@@ -36,6 +36,7 @@ import {
 	deleteUserKpi,
 	editDefaultKpi,
 	getAdminDefaultKpiList,
+	getKpiProgress,
 	setKpiListReload,
 	setShowKpiCreateOpen,
 } from '../../../action/MyKpis';
@@ -220,7 +221,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 
 			//const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
 			const data = `empId=${getEmployeeId()}&cycle=${cycleId}`;
-			props.getKpiProgress(data, true);
+			dispatch(getKpiProgress(data, true));
 		} else {
 		}
 	};
@@ -332,7 +333,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		const contData = {
 			employeeId: getEmployeeId(),
 			goalStatusId: okr.status,
-			kpiType: kpiType,
+			kpiType: getEmployeeId() === userDetail.employeeId ? 3 : 2,
 			objectiveName: okr.objectiveName,
 			fullName: userDetail.fullName,
 			firstName: userDetail.firstName,
@@ -442,7 +443,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 				const requestPayload = {
 					...objData,
 					status: Enums.TWO,
-					kpiType: kpiType,
+					kpiType: getEmployeeId() === userDetail.employeeId ? 3 : 2,
 					myGoalsDetails: [...okrNewListValidate.data],
 				};
 				// Need to check KR Status based on isKrEdited flag

@@ -2410,5 +2410,6 @@
 	"addKpiTitle": "Add KPI title",
 	"byStatus":"By Status",
 	"noKpisFound": "No KPIs found for the selected filter",
-	"lastUpdatedOn":"Last updated on"
+	"lastUpdatedOn":"Last updated on",
+	"watchingKpis": "You are watching {{name}}'s KPIs"
 }

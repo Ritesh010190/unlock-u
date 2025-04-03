@@ -267,7 +267,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 					}`}
 					openTooltip={keyData?.isMetricTypeError || keyData?.isMetricCurrencyError}
 				/>
-				{keyData.isEditable && (
+				{keyData.isEditable ? (
 					<OKRButton
 						className='delete-btn'
 						id='objective-delete-btn'
@@ -277,6 +277,8 @@ export const KpiActions: React.FC<any> = (props: any) => {
 							handleKRDeletionClick(e, keyData, krIndex);
 						}}
 					/>
+				) : (
+					<></>
 				)}
 			</Box>
 
@@ -307,7 +309,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 					}
-					isSaveButtonDisabled={checkDisableButton()}
+					isSaveButtonDisabled={checkDisableButton() || !keyData.isEditable}
 					saveButtonText={t('saveBtn')}
 					handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}

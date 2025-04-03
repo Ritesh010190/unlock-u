@@ -407,6 +407,7 @@ export const Align: React.FC<any> = (props: any) => {
 									{t('kpiGracePeriodToUpdateProgress')}
 								</Typography>
 							</Box>
+							<Box className='settings-fields-col'></Box>
 							{/* <Box className='settings-fields-col'>
 								<FormLabel id='set-a-duration' component='legend'>
 									<DummyIcon />

@@ -10,6 +10,7 @@ import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const MyProgress: React.FC<any> = (props) => {
 	const { deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;
+	console.log('dashboardProgressData', dashboardProgressData);
 	const { progressCode, avgScore, atRisk, lagging, notStarted, onTrack } = dashboardProgressData;
 
 	const { t } = useTranslation();
@@ -58,10 +59,10 @@ export const MyProgress: React.FC<any> = (props) => {
 			>
 				<Box className='progress-card-top'>
 					<Box className='user-progress-text'>
-						{cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? (
+						{cardData && cardData?.score ? (
 							<>
 								<Typography variant='h2' id={`score-${cardId}`}>
-									{`${cardData[0].score}`}
+									{`${cardData.score}`}
 									<sup>%</sup>
 								</Typography>
 							</>
@@ -80,7 +81,7 @@ export const MyProgress: React.FC<any> = (props) => {
 						<Slider
 							className={cardClassName || ''}
 							id={`kpi-avg-progress-${cardId}`}
-							value={cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? cardData[0].score : 0}
+							value={cardData && cardData?.score ? cardData.score : 0}
 							aria-label=''
 							valueLabelDisplay='off'
 							marks={false}
@@ -90,9 +91,7 @@ export const MyProgress: React.FC<any> = (props) => {
 					<Box className='okrs-count'>
 						<Typography variant='h6'>{t('kpisLabel')}</Typography>
 						<Typography variant='h6' id={`cat-count-${cardId}`}>
-							{cardData && cardData.length > 0 && cardData[0] && cardData[0].keyResultCount
-								? cardData[0].keyResultCount
-								: 0}
+							{cardData && cardData?.keyResultCount ? cardData?.keyResultCount : 0}
 						</Typography>
 					</Box>
 				</Box>
@@ -101,7 +100,7 @@ export const MyProgress: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='pad-container'>
+		<Box className=''>
 			<Box className='progress-cards' id='my-progress-kpi'>
 				<Box className='progress-cards-dashboard'>
 					<Box className='progress-main-card' id='my-progress-kpi-card'>

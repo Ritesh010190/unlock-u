@@ -2500,9 +2500,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					(props.alignmentFilterData && props.alignmentFilterData.length > 0)) && (
 					<Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />
 				)}
-			{isKpiTabs() && tabValue === 9 && (
-				<MyProgress cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />
-			)}
 			{((!goalDetail.showAttributeDrawer && (tabValue === 0 || tabValue === 2) && showAddGoal) ||
 				goalDetail.showAttributeDrawer) && (
 				<Fragment>

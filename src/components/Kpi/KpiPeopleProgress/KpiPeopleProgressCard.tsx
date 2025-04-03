@@ -243,7 +243,7 @@ export const KpiPeopleProgressCard: React.FC<any> = (props) => {
 								>
 									<Typography variant='body2'>{`${directData?.employeeTeams.length - 1}`}</Typography>
 									<Popper
-										className='popper-menu-list team-filter-list-menu'
+										className='popper-menu-list team-filter-list-menu team-list-popper'
 										transition
 										open={openTeamMenu}
 										anchorEl={anchorElTeam}
