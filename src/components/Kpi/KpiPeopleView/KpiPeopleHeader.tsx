@@ -41,7 +41,7 @@ export const KpiPeopleHeader: React.FC<any> = (props) => {
 					<Link onClick={goBack} id='back-btn'>
 						<BackArrow /> {t('back')}
 					</Link>{' '}
-					{t('watchingObjective', { name: currentUser.firstName })}
+					{t('watchingKpis', { name: currentUser.firstName })}
 				</Typography>
 			</Box>
 			<Box className='view-people-info' id='people-info-header'>
