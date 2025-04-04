@@ -309,7 +309,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 					}
-					isSaveButtonDisabled={checkDisableButton() || !keyData.isEditable}
+					isSaveButtonDisabled={checkDisableButton() || keyData.isEditable === false}
 					saveButtonText={t('saveBtn')}
 					handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}
