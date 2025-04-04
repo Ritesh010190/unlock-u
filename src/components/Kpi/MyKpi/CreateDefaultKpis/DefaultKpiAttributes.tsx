@@ -311,7 +311,11 @@ export const DefaultKpiAttributes = (props: any) => {
 							minRows={2}
 							maxRows={2}
 							value={keyData?.keyDescription || ''}
-							InputProps={{ 'aria-label': t('kpiLabel'), disableUnderline: true, disabled: !keyData.isEditable }}
+							InputProps={{
+								'aria-label': t('kpiLabel'),
+								disableUnderline: true,
+								disabled: keyData.isEditable === false,
+							}}
 							id='inputKpiTitle'
 							//label={t('kpiLabel')}
 							onChange={handleKrNameChange}
@@ -362,7 +366,7 @@ export const DefaultKpiAttributes = (props: any) => {
 												item.description
 											)
 										}
-										disabled={!item.isEditable}
+										disabled={keyData.isEditable === false}
 										// title={
 										// 	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
 										// 		item.name === 'Percentage' ? (
@@ -415,7 +419,7 @@ export const DefaultKpiAttributes = (props: any) => {
 								<Box className='kr-metrics-fileds-inner'>
 									<TextField
 										value={keyData?.startValue || ''}
-										disabled={!keyData.isEditable}
+										disabled={keyData.isEditable === false}
 										className='current-value helperText-bottom'
 										id={'kr-start-date'}
 										label={t('start')}
@@ -465,7 +469,7 @@ export const DefaultKpiAttributes = (props: any) => {
 									</Box>
 									<TextField
 										value={keyData?.targetValue || ''}
-										disabled={!keyData.isEditable}
+										disabled={keyData.isEditable === false}
 										className='target-value helperText-bottom'
 										id={'kr-target-date'}
 										label={t('target')}
