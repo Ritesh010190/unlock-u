@@ -42,8 +42,8 @@ AlignmentMapTabPanel.propTypes = {
 
 function a11yProps(index: number) {
 	return {
-		id: `alignment-inner-tab-${index}`,
-		'aria-controls': `alignment-inner-tabpanel-${index}`,
+		id: `alignment-tab-${index}`, // Ensure this matches the aria-labelledby in AlignmentMapTabPanel
+		'aria-controls': `alignment-tabpanel-${index}`,
 	};
 }
 

@@ -351,7 +351,7 @@ const KpiSearch = (props) => {
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<Box className={searchClass ? 'search-menu-active' : ''}>
-				<label htmlFor='search-input' className='hidden-search-label'>
+				<label htmlFor={customId ? customId : 'src-input-field'} className='hidden-search-label'>
 					Search
 				</label>
 				<AsyncTypeahead
