@@ -204,7 +204,6 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 					</Box>
 				) : directReportResultStatus && drUserData && drUserData.length > 0 ? (
 					<Box className='people-progress-listing-area'>
-						{console.log('Direct Reportee', drUserData)}
 						{drUserData.map((item: any, index: any) => (
 							<>
 								<KpiPeopleProgressCard
