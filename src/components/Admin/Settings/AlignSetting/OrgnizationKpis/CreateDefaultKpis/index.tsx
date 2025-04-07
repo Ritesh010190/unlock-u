@@ -714,6 +714,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				const { defaultGoalKeys } = defaultOkrFormDetails;
 				let updatedDefaultGoalKeys = [...defaultGoalKeys];
 				updatedDefaultGoalKeys[krIndex][keyName] = parseInt(newValue);
+				if (keyName === 'targetValue') {
+					updatedDefaultGoalKeys[krIndex].isTargetChanged = true;
+				}
 				updatedDefaultGoalKeys[krIndex].isTargetValueError = false;
 				updatedDefaultGoalKeys[krIndex].krTargetValueErrorMsg = '';
 				updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
@@ -756,6 +759,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((roleVal: any, indexVal: number) => {
 								if (indexVal === roleIndex) {
 									roleVal[keyName] = parseInt(newValue);
+									if (keyName === '') {
+										roleVal.isTargetChanged = false;
+									}
 									roleVal.isRoleTargetValueError = false;
 									roleVal.roleTargetValueErrorMsg = '';
 								}
