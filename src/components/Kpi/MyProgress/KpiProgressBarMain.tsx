@@ -296,11 +296,12 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 									<Box>
 										<Box className={`progress-contributor-list`}>
 											<Box
-												className={`progress-contributor-row progress-parent-row ${
-													!currentUser && isEditable
-														? 'progress-parent-row'
-														: 'contributor-list-info contributor-list-info-first'
-												} `}
+												// className={`progress-contributor-row ${
+												// 	!currentUser && isEditable
+												// 		? 'progress-parent-row'
+												// 		: 'contributor-list-info contributor-list-info-first'
+												// } `}
+												className={`progress-contributor-row`}
 											>
 												<Box className='progress-contributor-left'>
 													{/* add deleted-user class for deleted user */}
