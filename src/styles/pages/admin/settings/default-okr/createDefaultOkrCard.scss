@@ -106,15 +106,6 @@
 									}
 								}
 							}
-							&.no-weightage {
-								.okr-list-panel-head,
-								.assign-role-panel-content {
-									.assign-role-col1,
-									.assign-role-col2 {
-										width: 36%;
-									}
-								}
-							}
 							&.assign-kpi-role-settings-list {
 								.okr-list-panel-head,
 								.assign-role-panel-content {
@@ -154,7 +145,10 @@
 											li {
 												&.assign-role-col1,
 												&.assign-role-col2 {
-													width: 30%;
+													width: 34%;
+												}
+												&.assign-role-col4 {
+													width: 32%;
 												}
 											}
 										}
