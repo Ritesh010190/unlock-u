@@ -2411,5 +2411,7 @@
 	"byStatus":"By Status",
 	"noKpisFound": "No KPIs found for the selected filter",
 	"lastUpdatedOn":"Last updated on",
-	"watchingKpis": "You are watching {{name}}'s KPIs"
+	"watchingKpis": "You are watching {{name}}'s KPIs",
+	"collaboration":"Collaboration",
+	"actions":"Actions"
 }
