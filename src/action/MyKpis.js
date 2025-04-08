@@ -105,6 +105,13 @@ const fetchDaboardProgressFailed = (error) => ({
 	type: actionTypes.KPI_PROGRESS_FAILED,
 	error,
 });
+export const highlightKpi = (currentTab) => {
+	return {
+		type: actionTypes.HIGHTLIGHT_KPI,
+		currentTab,
+	};
+};
+
 export const getKpiProgress = (data, showProgress = false) => {
 	return (dispatch) => {
 		showProgress && dispatch(showLoader(true));

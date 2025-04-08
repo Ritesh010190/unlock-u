@@ -8,6 +8,7 @@ import {
 	KPI_PROGRESS_PENDING,
 	KPI_PROGRESS_SUCCESS,
 	KPI_PROGRESS_FAILED,
+	HIGHTLIGHT_KPI,
 } from '../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -15,6 +16,7 @@ const INITIAL_STATE = {
 	showKpiCreateOpen: false,
 	cycleDetailsForDefaultKpi: null,
 	kpiType: 3,
+	highlightedId: 0,
 	dashboardProgressData: {},
 };
 
@@ -40,6 +42,12 @@ export default function kpiReducer(state = INITIAL_STATE, action) {
 				...state,
 				dashboardProgressData: action.payload.entity,
 				dashboardProgressStatus: 'success',
+			};
+		}
+		case HIGHTLIGHT_KPI: {
+			return {
+				...state,
+				highlightedId: action.currentTab,
 			};
 		}
 		case KPI_PROGRESS_FAILED: {

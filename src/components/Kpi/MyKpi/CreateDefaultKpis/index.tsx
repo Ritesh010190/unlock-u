@@ -45,6 +45,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 	const currentCycleYear = getLocalStorageItem('year') || null;
 	const defaultGoalKeyObject = {
 		goalKeyId: Enums.ZERO,
+		isEditable: true,
 		keyDescription: '',
 		score: 0,
 		startDate: null,
@@ -78,6 +79,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 		year: 0,
 		kpiType: getEmployeeId() === userDetail.employeeId ? 3 : 2,
 		objectiveName: '',
+		isEditable: true,
 		objectiveDescription: '',
 		objectiveCycleId: Enums.ZERO,
 		importedType: 0,
