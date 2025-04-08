@@ -109,7 +109,10 @@ export const DefaultKpiAttributes = (props: any) => {
 	const prgressMeasureRef: any = useRef();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
 	const loggedInUserDetail = getUserDetails();
-
+	const currentUser = getLocalStorageItem('currentUser')
+		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
+		: null;
+	console.log('currentUser', currentUser, loggedInUserDetail);
 	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);
@@ -530,7 +533,23 @@ export const DefaultKpiAttributes = (props: any) => {
 						</Box>
 						<Box className='add-more-contri'>
 							<Box className='kr-attribute-avatar-list'>
-								{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+								{currentUser && currentUser?.employeeId ? (
+									currentUser && currentUser.imagePath ? (
+										<Avatar
+											className='avatar-default'
+											alt={`${currentUser?.firstName} ${currentUser?.lastName}`}
+											src={currentUser?.imagePath}
+										/>
+									) : (
+										<Avatar className='avatar-default'>
+											{getUserName({
+												firstName: currentUser?.firstName,
+												lastName: currentUser?.lastName,
+												fullName: '',
+											})}
+										</Avatar>
+									)
+								) : loggedInUserDetail && loggedInUserDetail.imagePath ? (
 									<Avatar
 										className='avatar-default'
 										alt={`${loggedInUserDetail?.firstName} ${loggedInUserDetail?.lastName}`}

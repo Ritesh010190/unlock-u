@@ -872,19 +872,16 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																								defaultOkrFormDetails?.assignType === Enums.THREE ? 'user-info-tab' : ''
 																							}`}
 																						>
-																							{defaultOkrFormDetails?.assignType !== Enums.THREE ? (
-																								<Box className='user-img'>
-																									<Avatar className='avatar-default' src={role?.imagePath || ''}>
-																										{getUserName({
-																											firstName: role?.firstName || '',
-																											lastName: role?.lastName || '',
-																											fullName: role?.name || '',
-																										})}
-																									</Avatar>
-																								</Box>
-																							) : (
-																								<></>
-																							)}
+																							<Box className='user-img'>
+																								<Avatar className='avatar-default' src={role?.imagePath || ''}>
+																									{getUserName({
+																										firstName: role?.firstName || '',
+																										lastName: role?.lastName || '',
+																										fullName: role?.name || '',
+																									})}
+																								</Avatar>
+																							</Box>
+
 																							<Box className='user-info-details'>
 																								{role?.isActive ? (
 																									<></>

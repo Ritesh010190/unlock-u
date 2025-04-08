@@ -200,64 +200,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 	};
 
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
-	/* const handleClickInputAway = (e: any, okr: any, type: number, kr: any, textValue: any, showAlert: boolean = true) => {
-		if (
-			showAlert &&
-			((type === 1 && textValue !== dataBeforeEdit.objectiveName) ||
-				(type === 2 && textValue !== dataBeforeEdit.keyDescription))
-		) {
-			setCurrentEditedObjective({ okr, kr, type, updatedDescription: textValue });
-			let showSnackbar = true;
-			if (e?.target?.classList?.contains('MuiButton-label') === true) {
-				showSnackbar = false;
-			}
-			updateName(e, okr, type, kr, textValue, showSnackbar);
-			setNextEditedObjective({
-				okr: null,
-				kr: null,
-				type: null,
-			});
-		}
-		if (nextObjectToEdit.okr || nextObjectToEdit.kr) {
-			enableEdit(nextObjectToEdit.okr, nextObjectToEdit.kr, nextObjectToEdit.type);
-			// return;
-		}
-		if (type === 1) {
-			const updatedList = myGoalList.map((item: any) => {
-				if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
-					item.objectiveName = dataBeforeEdit.objectiveName;
-					item.edit = false;
-				}
-				return item;
-			});
-			setMyGoalList(updatedList);
-		} else if (type === 2) {
-			const updatedList = myGoalList.map((item: any) => {
-				if (item.goalObjectiveId === okr.goalObjectiveId) {
-					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
-						if (keys.goalKeyId === kr.goalKeyId) {
-							keys.keyDescription = dataBeforeEdit.keyDescription;
-							keys.edit = false;
-						}
-						return keys;
-					});
-				}
-				return item;
-			});
-
-			setMyGoalList(updatedList);
-		} else if (type === 3) {
-			const updatedList = myGoalList.map((item: any) => {
-				if (item.goalKeyId === dataBeforeEdit.goalKeyId) {
-					item.keyDescription = dataBeforeEdit.keyDescription;
-					item.edit = false;
-				}
-				return item;
-			});
-			setMyGoalList(updatedList);
-		}
-	}; */
-
+	const updateName = (e: any, okr: any, goalType: any, keyData: any, textValue: any) => {};
 	return (
 		<>
 			{!listLoading && listingData.length > 0 && (
@@ -405,6 +348,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 							handleListAction={handleListAction}
 							setExpandedKrList={setExpandedKrList}
 							getEmployeeId={getEmployeeId}
+							updateName={updateName}
 						/>
 					))}
 				</Box>

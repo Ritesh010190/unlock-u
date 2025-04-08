@@ -37,6 +37,7 @@ import {
 	editDefaultKpi,
 	getAdminDefaultKpiList,
 	getKpiProgress,
+	highlightKpi,
 	setKpiListReload,
 	setShowKpiCreateOpen,
 } from '../../../action/MyKpis';
@@ -94,7 +95,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
 	const dispatch = useDispatch();
 	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
-	const { kpiType } = useSelector((state: any) => state.kpiReducer);
+	const { highlightedId } = useSelector((state: any) => state.kpiReducer);
 
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [modalOpen, setModalOpen] = useState(false);
@@ -104,6 +105,15 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 	const [newKeyList, setNewKeyList] = useState<any>([]);
 	const [isAddClicked, setIsAddClicked] = useState<boolean>(false);
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
+
+	useEffect(() => {
+		if (highlightedId) {
+			setTimeout(() => {
+				dispatch(highlightKpi(0));
+			}, 3000);
+		}
+	}, [highlightedId]);
+
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
 			variant: variant,
@@ -351,6 +361,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 				...keyDetailObject,
 				...contData,
 				id: createUUID(),
+				isEditable: true,
 				startDate: selectedCycleDetails?.defaultStartDate || selectedCycleDetails?.startDate,
 				endDate: selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate,
 				dueDate: selectedCycleDetails?.defaultEndDate || selectedCycleDetails?.endDate,
@@ -481,12 +492,11 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 			setShowLoader(false);
 		}
 	};
+	console.log('highlightedId', highlightedId);
 	return (
 		<>
 			<Box
-				className={`okr-listing-wrapper ${
-					highlightDefaultOkr === objData?.goalObjectiveId ? 'highlight-default-row' : ''
-				}`}
+				className={`okr-listing-wrapper ${highlightedId === objData?.goalObjectiveId ? 'highlight-default-row' : ''}`}
 				id={`kpi_list_item_index_${objData?.goalObjectiveId}`}
 			>
 				<Box className='okr-listing-wrapper-inner'>
