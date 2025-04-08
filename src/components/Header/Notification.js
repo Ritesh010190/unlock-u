@@ -54,6 +54,7 @@ import {
 	resetFeedbackRedirectionInfo,
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
+import { highlightKpi } from '../../action/MyKpis';
 import {
 	currentDashboardTab,
 	currentDashboardTabForSO,
@@ -526,6 +527,26 @@ export default function Notification(props) {
 		dispatch(updateRoute(PERFORM_DEVELOPMENT));
 		history.push(PERFORM_DEVELOPMENT);
 	};
+
+	const handleKpiNotification = (item) => {
+		const { url } = item || {};
+		const urlValues = url && url.includes('/') ? url.split('/') : [];
+		const userId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+		const cycleId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+		const kpiId = urlValues[3] ? parseInt(urlValues[3]) : 0;
+		console.log(urlValues, kpiId);
+		dispatch(currentDashboardTab(9));
+		if (kpiId) {
+			dispatch(highlightKpi(kpiId));
+		}
+		if (cycleId) {
+			setLocalStorageItem('cycleId2', cycleId);
+		}
+		handleNotificationClose();
+		dispatch(updateRoute(HOME));
+		history.push(HOME);
+	};
+
 	const handleRecognizeNotification = (item) => {
 		const itemArray = item.url && item.url.split('/');
 		handleNotificationClose();
@@ -1433,6 +1454,19 @@ export default function Notification(props) {
 		}
 		return false;
 	};
+	const checkKpiNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (notification.url && notification.url.includes('MyKpi/')) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
 
 	const checkPerformanceGoalNotification = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
@@ -1752,6 +1786,24 @@ export default function Notification(props) {
 								</Button>
 							</Box>
 							<Typography id={`created-on-${item.id}`} variant='h6'>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					) : checkKpiNotification(item) ? (
+						<ListItemText onClick={(e) => handleKpiNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
+							{item.url.includes('ChangeLeader') && (
+								<Box className='notification-actions'>
+									<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+										{t('viewOkr')}
+									</Button>
+								</Box>
+							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
 								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>

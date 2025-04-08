@@ -53,6 +53,7 @@ export const KpiTextEdit: React.FC<any> = (props) => {
 							dispatch(setOkrCreationInProgress(false));
 							updateName(e, okr, goalType, keyData, textValue);
 						}}
+						//
 					/>
 				</Box>
 			</Box>
