@@ -474,8 +474,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnId={'engage-link'}
 							isActive={props.currentRoute === ENGAGE}
 							children={
-								<List className='left-sub-menu' disablePadding>
-									{/* <ListItem
+								<>
+									<Box className='left-sub-menu-row'>
+										<Typography variant='h6'>{t('collaboration')}</Typography>
+										<List className='left-sub-menu' disablePadding>
+											{/* <ListItem
 									id='one-to-one-link'
 									className={props.currentRoute === ENGAGE && currentEngageTab === 0 ? 'active' : ''}
 									onClick={(e) => handleMenuClick(e, 0, ENGAGE)}
@@ -483,7 +486,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<RequestOneOnOneIcon />
 									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
 								</ListItem> */}
-									{/* <ListItem
+											{/* <ListItem
 										id='feedback-link'
 										className={props.currentRoute === ENGAGE && currentEngageTab === 1 ? 'active' : ''}
 										onClick={(e) => handleMenuClick(e, 1, ENGAGE)}
@@ -491,43 +494,50 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<GiveFeedbackIcon />
 										<Typography variant='h5'>{t('feedbackLabel')}</Typography>
 									</ListItem> */}
-									{!props.isFutureCycle && (
-										<ListItem
-											id='check-ins-link'
-											className={props.currentRoute === ENGAGE && currentEngageTab === 2 ? 'active' : ''}
-											onClick={(e) => handleMenuClick(e, 2, ENGAGE)}
-										>
-											<CheckInsIcon />
-											<Typography variant='h5'>
-												<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={''}>
-													<Badge
-														invisible={!props.checkInResult?.isAlert}
-														variant='dot'
-														className='dot-bubble'
-														overlap='circular'
-													></Badge>
-												</Tooltip>
-												{t('checkInsLabel')}
-											</Typography>
-										</ListItem>
-									)}
-									<ListItem
-										id='one-to-one-link'
-										className={props.currentRoute === ENGAGE && currentEngageTab === 3 ? 'active' : ''}
-										onClick={(e) => handleMenuClick(e, 3, ENGAGE)}
-									>
-										<RequestOneOnOneIcon />
-										<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
-									</ListItem>
-									<ListItem
-										id='global-task'
-										className={props.currentRoute === ENGAGE && currentEngageTab === 4 ? 'active' : ''}
-										onClick={(e) => handleGlobalTaskClick(e)}
-									>
-										<TasksIcon />
-										<Typography variant='h5'>{t('tasksLabel')}</Typography>
-									</ListItem>
-								</List>
+											{!props.isFutureCycle && (
+												<ListItem
+													id='check-ins-link'
+													className={props.currentRoute === ENGAGE && currentEngageTab === 2 ? 'active' : ''}
+													onClick={(e) => handleMenuClick(e, 2, ENGAGE)}
+												>
+													<CheckInsIcon />
+													<Typography variant='h5'>
+														<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={''}>
+															<Badge
+																invisible={!props.checkInResult?.isAlert}
+																variant='dot'
+																className='dot-bubble'
+																overlap='circular'
+															></Badge>
+														</Tooltip>
+														{t('checkInsLabel')}
+													</Typography>
+												</ListItem>
+											)}
+											<ListItem
+												id='one-to-one-link'
+												className={props.currentRoute === ENGAGE && currentEngageTab === 3 ? 'active' : ''}
+												onClick={(e) => handleMenuClick(e, 3, ENGAGE)}
+											>
+												<RequestOneOnOneIcon />
+												<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
+											</ListItem>
+										</List>
+									</Box>
+									<Box className='left-sub-menu-row'>
+										<Typography variant='h6'>{t('actions')}</Typography>
+										<List className='left-sub-menu' disablePadding>
+											<ListItem
+												id='global-task'
+												className={props.currentRoute === ENGAGE && currentEngageTab === 4 ? 'active' : ''}
+												onClick={(e) => handleGlobalTaskClick(e)}
+											>
+												<TasksIcon />
+												<Typography variant='h5'>{t('tasksLabel')}</Typography>
+											</ListItem>
+										</List>
+									</Box>
+								</>
 							}
 						/>
 					</ListItem>
