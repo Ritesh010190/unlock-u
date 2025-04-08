@@ -10,7 +10,6 @@ import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 
 export const MyProgress: React.FC<any> = (props) => {
 	const { deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;
-	console.log('dashboardProgressData', dashboardProgressData);
 	const { progressCode, avgScore, atRisk, lagging, notStarted, onTrack } = dashboardProgressData;
 
 	const { t } = useTranslation();

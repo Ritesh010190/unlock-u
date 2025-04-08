@@ -67,6 +67,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 		updateProgress,
 		showEditLoader,
 		currentUser,
+		kpiUser,
 		okrMasterData,
 		showArchiveList,
 		enqueueSnackbar,
@@ -83,6 +84,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 	const [openProgressDetail, setOpenProgressDetail] = useState(false);
 	const [anchorEl, setAnchorEl] = useState(null);
+	let scoreValue = kr?.myScore ? kr?.myScore : 0;
 	const [progressValuePercentage, setProgressValuePercentage] = useState<any>(kr?.myScore);
 	const [popperError, setPopperError] = useState(false);
 
@@ -109,7 +111,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 		}
 	};
 
-	const [progressValue, setProgressValue] = useState<any>(kr?.myScore);
+	const [progressValue, setProgressValue] = useState<any>(scoreValue);
 	const [isProgressUpdated, setIsProgressUpdated] = useState<boolean>(false);
 	const [isReset, setIsReset] = useState<boolean>(false);
 	const [scoreInNumber, setScoreInNumber] = useState<any>(0);
@@ -216,7 +218,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 		}
 	};
 	const editAllowed = () => {
-		return isEditable; // && !isTeamView;
+		return isEditable && currentUser?.employeeId === kpiUser?.employeeId; // && !isTeamView;
 	};
 	const handlePopperScroll = (event: any, elementId: any) => {
 		setTimeout(function () {
@@ -314,24 +316,22 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 													>
 														<Box className='user-info'>
 															<Box className='user-img'>
-																<AvatarUser userDetail={currentUser} className='contributor-owner' />
+																<AvatarUser userDetail={kpiUser} className='contributor-owner' />
 															</Box>
 															<Box className='user-info-details'>
-																<Tooltip title={getFullName(currentUser)} arrow>
+																<Tooltip title={getFullName(kpiUser)} arrow>
 																	<Typography variant='body1' className='user-name'>
-																		{getFullName(currentUser)}
+																		{getFullName(kpiUser)}
 																	</Typography>
 																</Tooltip>
-																{currentUser.isActive === false && (
-																	<Chip className='delete-chip' label={t('Deleted')} />
-																)}
+																{kpiUser.isActive === false && <Chip className='delete-chip' label={t('Deleted')} />}
 															</Box>
 														</Box>
 													</Box>
 													{/* add deleted-user class for deleted user */}
 													<Box
 														className={`${
-															loginUserAvatar.isActive === false
+															kpiUser.isActive === false
 																? 'progress-contributor-progress deleted-user'
 																: 'progress-contributor-progress'
 														}`}
@@ -367,7 +367,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 																		<Slider
 																			aria-label={t('MyGoalProgressSlider')}
 																			//style={{ color }}
-																			value={!currentUser ? progressValue : loginUserAvatar.score}
+																			value={progressValue}
 																			disabled={kr?.targetValue === 0}
 																			min={0}
 																			max={100}
@@ -454,7 +454,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 																			<Typography variant='h6'>
 																				{kr?.metricId !== Enums.ONE &&
 																					getTargetValueFormated(
-																						loginUserAvatar?.overallScore,
+																						loginUserAvatar?.currentValue,
 																						kr?.metricId,
 																						kr?.currencyId,
 																						props.okrMasterData

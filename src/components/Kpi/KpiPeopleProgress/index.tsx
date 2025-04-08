@@ -19,7 +19,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { KpiPeopleProgressCard } from './KpiPeopleProgressCard';
 import { KpiProgressSorting } from './KpiProgressSorting';
 import { getKpiDrApiDetails } from '../../../action/MyKpis';
-import { getUserDetails } from '../../../config/utils';
+import { getCycleDefaultSelection, getUserDetails } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const KpiPeopleProgress: React.FC<any> = (props) => {
@@ -64,7 +64,7 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 	}, [searchText, pageIndex, filterDetails, teamToFilter, props.userSelectedCycle?.organisationCycleId]);*/
 	useEffect(() => {
 		getDrDetails();
-	}, []);
+	}, [cycleId]);
 
 	const getDrDetails = async () => {
 		try {
