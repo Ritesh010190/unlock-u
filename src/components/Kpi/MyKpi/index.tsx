@@ -48,7 +48,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		setAppliedFilter(false);
-		defaultOkrAPICall();
+		defaultOkrAPICall(true, false);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedCycleDetails, cycleId]);
 	useEffect(() => {
@@ -134,12 +134,19 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			}
 		}, 800);
 	};
-	const defaultOkrAPICall = (showLoading = true) => {
+	const defaultOkrAPICall = (showLoading = true, useFilters = true) => {
 		if (selectedCycleDetails) {
 			showLoading && setListLoading(true);
-			let filters = { ...finalFilterCondition };
-			if (appliedFilter) {
-				console.log('finalFilterCondition', appliedFilter, finalFilterCondition);
+			let filters: any = { ...finalFilterCondition };
+			if (useFilters) {
+				let filterPostData: any = {};
+				if (filters.status) {
+					filterPostData.status = finalFilterCondition.status.map((item: any) => item.id);
+				}
+				if (filters.kpiCategoryMasterId) {
+					filterPostData.kpiCategoryMasterId = finalFilterCondition.kpiCategoryMasterId.map((item: any) => item.id);
+				}
+				console.log('finalFilterCondition', useFilters, filterPostData);
 			}
 			getPerformanceReviewList(`&cycle=${cycleId}&empId=${getEmployeeId()}`);
 			dispatch(setShowKpiCreateOpen(false));

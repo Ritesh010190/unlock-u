@@ -45,10 +45,12 @@ const TenureStepper = (props) => {
 			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
 			return false;
 		}
-		props.resetOkr();
-		// if (props.dashboardCurrentTab === 4 && props.currentRoute === HOME) {
-		// 	props.currentDashboardTab(0);
-		// }
+		if (cycleType === 2) {
+			dispatch(resetKpiFilters());
+			//dispatch(setKpiListReload(true));
+		} else {
+			props.resetOkr();
+		}
 		setActiveStep((prevActiveStep) => prevActiveStep + 1);
 		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
 	};
@@ -64,7 +66,7 @@ const TenureStepper = (props) => {
 			dispatch(resetKpiFilters());
 			setActiveStep((prevActiveStep) => prevActiveStep - 1);
 			props.updateStepper(stepper[activeStep - 1]?.id, stepper[activeStep - 1], stepper[activeStep - 1]?.year);
-			dispatch(setKpiListReload(true));
+			//dispatch(setKpiListReload(true));
 		} else {
 			props.resetOkr();
 			setActiveStep((prevActiveStep) => prevActiveStep - 1);
