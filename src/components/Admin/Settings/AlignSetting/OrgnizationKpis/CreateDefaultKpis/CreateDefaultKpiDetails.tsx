@@ -872,42 +872,21 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																								defaultOkrFormDetails?.assignType === Enums.THREE ? 'user-info-tab' : ''
 																							}`}
 																						>
-																							<Box className='user-img'>
-																								<Avatar className='avatar-default' src={role?.imagePath || ''}>
-																									{getUserName({
-																										firstName: role?.firstName || '',
-																										lastName: role?.lastName || '',
-																										fullName: role?.name || '',
-																									})}
-																								</Avatar>
-																							</Box>
-
+																							{defaultOkrFormDetails?.assignType === Enums.THREE ? (
+																								<Box className='user-img'>
+																									<Avatar className='avatar-default' src={role?.imagePath || ''}>
+																										{getUserName({
+																											firstName: role?.firstName || '',
+																											lastName: role?.lastName || '',
+																											fullName: role?.name || '',
+																										})}
+																									</Avatar>
+																								</Box>
+																							) : (
+																								<></>
+																							)}
 																							<Box className='user-info-details'>
-																								{role?.isActive ? (
-																									<></>
-																								) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
-																									<>
-																										<Box className='user-img'>
-																											<Avatar className='avatar-default' src={role?.imagePath || ''}>
-																												{getUserName({
-																													firstName: role?.firstName || '',
-																													lastName: role?.lastName || '',
-																													fullName: role?.name || '',
-																												})}
-																											</Avatar>
-																										</Box>
-																										<Typography>{role?.name || ''}</Typography>
-																									</>
-																								) : (
-																									<></>
-																								)}
-																								{/* <Box className='deleted-chip-wrap'>
-																										iuguyguyg
-																										<Chip className='delete-chip' label={t('deletedLabel')} />
-																									</Box> 
-																								) : (
-																									<></>
-																								)}*/}
+																								<Typography>{role?.name || ''}</Typography>
 																							</Box>
 																						</Box>
 																					</ListItem>
