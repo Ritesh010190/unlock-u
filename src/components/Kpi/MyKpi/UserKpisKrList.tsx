@@ -90,6 +90,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		handleClickInputAway,
 		showEditLoader,
 		getEmployeeId,
+		getKpiUser,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -492,7 +493,6 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 			setShowLoader(false);
 		}
 	};
-	console.log('highlightedId', highlightedId);
 	return (
 		<>
 			<Box
@@ -628,6 +628,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 												updateProgress={updateProgress}
 												showEditLoader={false}
 												currentUser={userDetail}
+												kpiUser={getKpiUser()}
 												okrMasterData={okrMasterData}
 												showArchiveList={false}
 												isScoreLocked={false}

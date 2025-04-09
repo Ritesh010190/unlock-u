@@ -54,6 +54,13 @@ export const setKpiListReload = (payload) => ({
 	payload,
 });
 
+export const setKpiFilters = (payload) => ({
+	type: actionTypes.SET_KPI_FILTER_CONDITION,
+	payload,
+});
+export const resetKpiFilters = () => ({
+	type: actionTypes.RESET_KPI_FILTER_CONDITION,
+});
 export const setShowKpiCreateOpen = (payload) => ({
 	type: actionTypes.SET_SHOW_KPI_CREATE_OPEN,
 	payload,

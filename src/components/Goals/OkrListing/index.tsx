@@ -70,6 +70,7 @@ import { KpiOverallProgress } from '../../Kpi/OverallProgress';
 import { MyKpis } from '../../Kpi/MyKpi';
 import { MyProgress } from '../../Kpi/MyProgress';
 import { KpiPeopleProgress } from '../../Kpi/KpiPeopleProgress';
+import { resetKpiFilters, setKpiListReload } from '../../../action/MyKpis';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2239,9 +2240,25 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, [openAddContributorDrawer]);
 
 	const handleBackBtn = () => {
-		props.resetOkr();
-		let cycleObj = JSON.parse(JSON.stringify(props.cycleIdDetails));
-		props.updateCurrentCycleId(cycleObj);
+		if (isKpiTabs()) {
+			const allCycleDetails: any = JSON.parse(getLocalStorageItem('cycleDetail2') || '');
+			if (allCycleDetails) {
+				const cycleDetails = allCycleDetails.cycleDetails.find((item: any) => item.isCurrentYear);
+				const currentDetail = cycleDetails.quarterDetails.find((item: any) => item.isCurrentQuarter);
+				if (currentDetail) {
+					const { organisationCycleId } = currentDetail;
+					setLocalStorageItem('cycleId2', organisationCycleId);
+				}
+			}
+			dispatch(resetKpiFilters());
+			dispatch(setKpiListReload(true));
+			let cycleObj = JSON.parse(JSON.stringify(props.cycleIdDetails));
+			props.updateCurrentCycleId(cycleObj);
+		} else {
+			props.resetOkr();
+			let cycleObj = JSON.parse(JSON.stringify(props.cycleIdDetails));
+			props.updateCurrentCycleId(cycleObj);
+		}
 	};
 
 	const scrollToTop = (e: any) => {

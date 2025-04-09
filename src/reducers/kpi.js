@@ -9,6 +9,8 @@ import {
 	KPI_PROGRESS_SUCCESS,
 	KPI_PROGRESS_FAILED,
 	HIGHTLIGHT_KPI,
+	SET_KPI_FILTER_CONDITION,
+	RESET_KPI_FILTER_CONDITION,
 } from '../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -18,6 +20,16 @@ const INITIAL_STATE = {
 	kpiType: 3,
 	highlightedId: 0,
 	dashboardProgressData: {},
+	defaultSearchFilter: {
+		kpiCategoryMasterId: [],
+		status: [],
+		searchText: '',
+	},
+	finalFilterCondition: {
+		kpiCategoryMasterId: [],
+		status: [],
+		searchText: '',
+	},
 };
 
 export default function kpiReducer(state = INITIAL_STATE, action) {
@@ -28,6 +40,10 @@ export default function kpiReducer(state = INITIAL_STATE, action) {
 			return { ...state, showKpiCreateOpen: action.payload };
 		case SET_KPI_TYPE:
 			return { ...state, kpiType: action.payload };
+		case SET_KPI_FILTER_CONDITION:
+			return { ...state, finalFilterCondition: action.payload };
+		case RESET_KPI_FILTER_CONDITION:
+			return { ...state, finalFilterCondition: state.defaultSearchFilter };
 		case SET_CYCLE_DETAILS_DEFAULT_KPI:
 			return { ...state, cycleDetailsForDefaultKpi: action.payload };
 		case FAIL_CYCLE_DETAILS_DEFAULT_KPI:

@@ -41,6 +41,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { updateKrProgressValue } from '../../../action/myGoal';
 import { UserKpisKrList } from './UserKpisKrList';
 import { clone } from 'lodash';
+import { DefaultMyKpiFilter } from './DefaultKpiFilter';
 
 export const UserKpisList: React.FC<any> = (props: any) => {
 	const {
@@ -66,12 +67,17 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 		allCycleDetails,
 		setListingData,
 		getEmployeeId,
+		defaultSearchFilter,
+		finalFilterCondition,
+		setFinalFilterCondition,
+		appliedFilter,
+		setAppliedFilter,
+		getKpiUser,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { refreshDefaultOkr } = useSelector((state: any) => state.adminDefaultOkrReducer);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
-
 	const [alertMessage, setAlertMessage] = useState<any>('');
 	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
 	const [publishDisabled, setPublishDisabled] = useState(false);
@@ -243,6 +249,14 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 					<Box className='okr-listing-head-right'>
+						<DefaultMyKpiFilter
+							showChip={true}
+							appliedFilter={appliedFilter}
+							setAppliedFilter={setAppliedFilter}
+							setFinalFilterCondition={setFinalFilterCondition}
+							finalFilterCondition={finalFilterCondition}
+							defaultSearchFilter={defaultSearchFilter}
+						/>
 						<Tooltip title={`${t('Create KPI')}`} arrow>
 							<OKRButton
 								className={'add-btn'}
@@ -349,6 +363,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 							setExpandedKrList={setExpandedKrList}
 							getEmployeeId={getEmployeeId}
 							updateName={updateName}
+							getKpiUser={getKpiUser}
 						/>
 					))}
 				</Box>
