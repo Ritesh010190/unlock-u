@@ -475,17 +475,6 @@ export const KpiProgressBar: React.FC<any> = (props) => {
 							</Typography>
 						)
 					)}
-					{drawerOpen && okr.metricId !== 1 ? (
-						<Box className='kr-settings-value no-right-margin'>
-							<Typography variant='h6'>
-								{getMetricFullValue(okr.overallScore, okr?.metricId, drawerOpen, okr?.currencyId, okrMasterData)}
-							</Typography>
-						</Box>
-					) : (
-						<Box className='kr-settings-value no-right-margin'>
-							<Typography variant='h6'></Typography>
-						</Box>
-					)}
 				</Box>
 			</Box>
 		);
