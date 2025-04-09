@@ -27,7 +27,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { CycleIcon, PastCycleIcon } from '../../config/svg/CommonSvg';
 import { Enums } from '../../config/enums';
 import { showOnCreatePopup } from '../../action/common';
-import { setKpiListReload } from '../../action/MyKpis';
+import { setKpiListReload, resetKpiFilters } from '../../action/MyKpis';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList, currentCycleId, setSelectedCycle, cycleType } = props || [];
@@ -45,10 +45,12 @@ const TenureStepper = (props) => {
 			dispatch(showOnCreatePopup({ open: true, type: 'tab', data: {}, event: { ...event } }));
 			return false;
 		}
-		props.resetOkr();
-		// if (props.dashboardCurrentTab === 4 && props.currentRoute === HOME) {
-		// 	props.currentDashboardTab(0);
-		// }
+		if (cycleType === 2) {
+			dispatch(resetKpiFilters());
+			//dispatch(setKpiListReload(true));
+		} else {
+			props.resetOkr();
+		}
 		setActiveStep((prevActiveStep) => prevActiveStep + 1);
 		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
 	};
@@ -61,9 +63,10 @@ const TenureStepper = (props) => {
 			return false;
 		}
 		if (cycleType === 2) {
+			dispatch(resetKpiFilters());
 			setActiveStep((prevActiveStep) => prevActiveStep - 1);
 			props.updateStepper(stepper[activeStep - 1]?.id, stepper[activeStep - 1], stepper[activeStep - 1]?.year);
-			dispatch(setKpiListReload(true));
+			//dispatch(setKpiListReload(true));
 		} else {
 			props.resetOkr();
 			setActiveStep((prevActiveStep) => prevActiveStep - 1);
@@ -189,7 +192,6 @@ export default function TenureNavigation(props) {
 	useEffect(() => {
 		if (openTenureList) {
 			let urlParam = cycleType === 2 ? '&cycleType=2' : '';
-			console.log('urlParam', urlParam);
 			getCycleDetails(`organisationId=${userDetail.organisationId}${urlParam}`).then((resp) => {
 				if (resp.status === 200) {
 					try {
@@ -351,6 +353,9 @@ export default function TenureNavigation(props) {
 				}
 				if (!getLocalStorageItem(getCycleIdKey())) {
 					setLocalStorageItem(getCycleIdKey(), organisationCycleId);
+					if (cycleType === 2) {
+						dispatch(resetKpiFilters());
+					}
 				}
 				if (!getLocalStorageItem('currentCycleId')) {
 					setLocalStorageItem('currentCycleId', organisationCycleId);

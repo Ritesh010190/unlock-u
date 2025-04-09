@@ -8,7 +8,12 @@ import { ALIGNMENTMAPS, DASHBOARD, HOME, USER_VIEW } from '../../../config/app-u
 import { PersonalFeedbackAction } from '../../PersonalFeedback/PersonalFeedbackAction';
 import { useHistory, useLocation } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { currentDashboardTab, currentDashboardTabForSO, updateCurrentCycleId } from '../../../action/common';
+import {
+	currentDashboardTab,
+	currentDashboardTabForSO,
+	updateCurrentCycleId,
+	updateRoute,
+} from '../../../action/common';
 
 export const KpiPeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -20,7 +25,7 @@ export const KpiPeopleHeader: React.FC<any> = (props) => {
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
 		dispatch(currentDashboardTab(backUrl?.tabValue || 10));
 		props.history.push(HOME);
-		props.updateRoute(HOME);
+		dispatch(updateRoute(HOME));
 	};
 	const getStatusName = (code: any, statusName: any) => {
 		return (
