@@ -79,29 +79,8 @@ export const KpiPeopleHeader: React.FC<any> = (props) => {
 									{/* <ListItem>{listOkrResult?.department}</ListItem> */}
 								</List>
 							</Box>
-							<List className='view-profiles-okrs'>
-								<ListItem>
-									{listOkrResult?.avgScore}
-									{t('percentScore')}
-								</ListItem>
-								<ListItem>
-									{listOkrResult?.okrCount} {t('objectives')}
-								</ListItem>
-								<ListItem>
-									{listOkrResult?.keyCount} {t('keyResults')}
-								</ListItem>
-							</List>
-							<Box className='view-people-status '>
-								<List className='view-profile-progress'>
-									{listOkrStatusResult?.okrStatusDetails &&
-										listOkrStatusResult.okrStatusDetails
-											.slice(0)
-											.reverse()
-											.map((item: any) => (
-												<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
-											))}
-								</List>
-							</Box>
+							<List className='view-profiles-okrs'></List>
+							<Box className='view-people-status '></Box>
 						</Box>
 					</Box>
 				</Box>
