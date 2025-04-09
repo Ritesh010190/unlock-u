@@ -6,7 +6,6 @@ import { PipDetails } from './PipDetails';
 import LinearLoader from '../../../Common/Loader';
 import {
 	AreaOfConcernIcon,
-	DocumentIcon,
 	ImprovementGoalsIcon,
 	ObjectiveAndExpectationsIcon,
 	RoleExpectationsIcon,
@@ -15,23 +14,18 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { PipTaskDetails } from './PipTaskDetails';
 import { Enums } from '../../../../config/enums';
-import { DueDateIcon, TasksIcon } from '../../../../config/svg/CommonSvg';
-import { AddObjectivesIcon } from '../../../../config/svg/MyGoalSvg';
+import { TasksIcon } from '../../../../config/svg/CommonSvg';
 
 export const CreatePip = (props: any) => {
 	const {
 		pipFormType,
 		loader,
 		setLoader,
-		expanded,
-		handleChange,
 		selectedDateRange,
 		setSelectedDateRange,
 		pipFormDetails,
 		setPIPFormDetails,
 		updatePipFormDetails,
-		isFormEdited,
-		handleClearPIPForm,
 		handleSaveAsDraftPIPForm,
 		handleSubmitPIPForm,
 		allTaskList,

@@ -1,16 +1,5 @@
 // UserSnapshotDetails.tsx
-import {
-	Avatar,
-	Box,
-	Chip,
-	ClickAwayListener,
-	Collapse,
-	Popper,
-	Tab,
-	Tabs,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Avatar, Box, Chip, ClickAwayListener, Collapse, Popper, Tooltip, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OkrSnapshotProgressChart } from './OkrSnapshotProgressChart';
@@ -22,16 +11,10 @@ import '../../../styles/pages/userPerformanceSnapshot.scss';
 import { getMonthDateYear, getUserName } from '../../../config/utils';
 import { OKRButton } from '../OKRButton';
 import { HighPriorityIcon, LowPriorityIcon, MediumPriorityIcon, RewardsIcon } from '../../../config/svg/CommonSvg';
-import { CalanderColorIcon, CrossIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
-import NotesImg from '../../../images/no-found-notes.svg';
-import { ProgressTabPanel, ReflectionsTabs } from './ReflectionsTabs';
-import { AnimatedIcon } from '../AnimatedIcon';
-// import { HeaderTooltip } from '../../Reports/HeaderTooltip';
+import { CalanderColorIcon, ReportsTooltipIcon } from '../../../config/svg/CommonSvgIcon';
 import { FeedbackTile } from './FeedbackTile';
 import {
 	DirectReportsIcon,
-	FeedbackAddressedIcon,
-	GiveFeedbackIcon,
 	RecognizedIcon,
 	RequestOneOnOneIcon2,
 	ViewFeedback,

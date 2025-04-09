@@ -1,50 +1,25 @@
-import React, { Fragment, useCallback, useEffect, useState } from 'react';
-import { Box, Chip, Collapse, List, ListItem, Typography, Link, Tooltip } from '@material-ui/core';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Box, Chip, Collapse, List, ListItem, Typography, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
-import {
-	AlertInfoIcon,
-	CollapseAllIcon,
-	CopyOkrsIcon,
-	DownloadIcon,
-	ExpandAllIcon,
-} from '../../../config/svg/CommonSvg';
-import { AddIconBlue, AddIconSvg, DeleteIcon, EditIcon, PublishedOnIcon } from '../../../config/svg/CommonSvgIcon';
-//import '../../../styles/pages/admin/settings/default-okr/default-okr-listing.scss';
+import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvgIcon';
 import '../../../styles/pages/okr-listing/okr-listing.scss';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { CalendarIcon, CloneIcon } from '../../../config/svg/CommonSvgIcon';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-	defaultOkrDelete,
-	exportDefaultOkrReport,
-	getAdminDefaultOkrList,
-	openAdminCopyOkr,
-	publishObjective,
-	refreshAdminDefaultOkrList,
-	RePublishObjective,
-} from '../../../action/adminDefaultOkr';
-import { createUUID, formatDate, getMonthDateYear, getOkrProgressDetails, getUserDetails } from '../../../config/utils';
+import { publishObjective, refreshAdminDefaultOkrList } from '../../../action/adminDefaultOkr';
+import { createUUID, formatDate, getOkrProgressDetails, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import AddUserImg from '../../../images/copy-import-previous-goal.svg';
-import DefaultOkrImg from '../../../images/my-goal-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 import {
 	createDefaultKpi,
 	deleteUserKpi,
-	editDefaultKpi,
-	getAdminDefaultKpiList,
 	getKpiProgress,
 	highlightKpi,
 	setKpiListReload,
 	setShowKpiCreateOpen,
 } from '../../../action/MyKpis';
-import { ProgressBar } from './CreateDefaultKpis/ProgressBar';
-import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { KpiActions } from './KpiActions';
-import { KpiProgressBar } from '../MyProgress/KpiProgressBar';
 import { KpiProgressBarMain } from '../MyProgress/KpiProgressBarMain';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { updateKrProgressValue } from '../../../action/myGoal';
@@ -75,7 +50,6 @@ export const keyDetailObject = {
 export const UserKpisKrList: React.FC<any> = (props: any) => {
 	const {
 		selectedCycleDetails,
-		highlightDefaultOkr,
 		setShowLoader,
 		showLoader,
 		defaultOkrAPICall,
@@ -446,11 +420,9 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		try {
 			e.preventDefault();
 			e.stopPropagation();
-			console.log('defaultOkrFormDetails', objData);
 			let okrListValidate: any = validateDraftForm(objData.myGoalsDetails);
 			let okrNewListValidate: any = validateDraftForm(newKeyList);
 			if (okrListValidate.isErrorUpdate && okrNewListValidate.isErrorUpdate) {
-				// console.log('handlePublishDefaultOkrClick ===>', defaultOkrFormDetails);
 				setShowLoader(true);
 				const requestPayload = {
 					...objData,
@@ -460,7 +432,6 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 				};
 				// Need to check KR Status based on isKrEdited flag
 				delete requestPayload.selectedListDetails;
-				// console.log('handlePublishDefaultOkrClick ===>', requestPayload);
 				let response: any = await dispatch(createDefaultKpi([requestPayload]));
 				console.log('asfdasfs', response?.data);
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {

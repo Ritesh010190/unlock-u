@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserKpisList } from './UserKpisList';
 import { CreateKpi } from './CreateDefaultKpis';
@@ -186,6 +185,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 				setListingData={setListingData}
 				getEmployeeId={getEmployeeId}
 				getKpiUser={getKpiUser}
+				cycleId={cycleId}
 				defaultSearchFilter={defaultSearchFilter}
 				finalFilterCondition={finalFilterCondition}
 				setFinalFilterCondition={setFinalFilterCondition}

@@ -1,70 +1,33 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Chip, Collapse, List, ListItem, Typography, Link, Tooltip } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { Box, Typography, Link, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
-import {
-	AlertInfoIcon,
-	CollapseAllIcon,
-	CopyOkrsIcon,
-	DownloadIcon,
-	ExpandAllIcon,
-} from '../../../config/svg/CommonSvg';
-import { AddIconBlue, AddIconSvg, DeleteIcon, EditIcon, PublishedOnIcon } from '../../../config/svg/CommonSvgIcon';
-//import '../../../styles/pages/admin/settings/default-okr/default-okr-listing.scss';
+import { AlertInfoIcon, DownloadIcon } from '../../../config/svg/CommonSvg';
+import { AddIconBlue, AddIconSvg } from '../../../config/svg/CommonSvgIcon';
 import '../../../styles/pages/okr-listing/okr-listing.scss';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { CalendarIcon, CloneIcon } from '../../../config/svg/CommonSvgIcon';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-	defaultOkrDelete,
-	exportDefaultOkrReport,
-	getAdminDefaultOkrList,
-	openAdminCopyOkr,
-	publishObjective,
-	refreshAdminDefaultOkrList,
-	RePublishObjective,
-} from '../../../action/adminDefaultOkr';
-import { getMonthDateYear, getOkrProgressDetails, getUserDetails } from '../../../config/utils';
+import { defaultOkrDelete, publishObjective, refreshAdminDefaultOkrList } from '../../../action/adminDefaultOkr';
 import { Enums } from '../../../config/enums';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AddUserImg from '../../../images/copy-import-previous-goal.svg';
-import DefaultOkrImg from '../../../images/my-goal-bg.svg';
-import AlertDialog from '../../Common/Dialog';
-import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
-import { getAdminDefaultKpiList, setShowKpiCreateOpen } from '../../../action/MyKpis';
-import { ProgressBar } from './CreateDefaultKpis/ProgressBar';
-import { SaveAsDraft, SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { KpiActions } from './KpiActions';
-import { KpiProgressBar } from '../MyProgress/KpiProgressBar';
-import { KpiProgressBarMain } from '../MyProgress/KpiProgressBarMain';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { updateKrProgressValue } from '../../../action/myGoal';
+import { exportMyKpiReport, setShowKpiCreateOpen } from '../../../action/MyKpis';
 import { UserKpisKrList } from './UserKpisKrList';
 import { clone } from 'lodash';
+import { getUserDetails } from '../../../config/utils';
 import { DefaultMyKpiFilter } from './DefaultKpiFilter';
 
 export const UserKpisList: React.FC<any> = (props: any) => {
 	const {
-		handleCloneOkr,
-		setListLoading,
 		listLoading,
-		handleEditDefaultOkrClick,
 		showApiMsg,
-		setSelectedCycleDetails,
-		currentCycleId,
-		setCurrentCycleId,
+		cycleId,
 		selectedCycleDetails,
-		handleClickDefaultOkr,
-		setHighlightDefaultOkr,
 		highlightDefaultOkr,
 		setShowLoader,
 		showLoader,
-		setIsCreateOpen,
 		defaultOkrAPICall,
 		listingData,
-		krAttributeEdited,
-		setKrAttributeEdited,
-		allCycleDetails,
 		setListingData,
 		getEmployeeId,
 		defaultSearchFilter,
@@ -207,6 +170,32 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
 	const updateName = (e: any, okr: any, goalType: any, keyData: any, textValue: any) => {};
+	const userDetail: any = getUserDetails();
+
+	const handleExportMyKpiReport = async () => {
+		try {
+			let userId =
+				props.currentUser && props.currentUser.employeeId ? props.currentUser.employeeId : userDetail?.employeeId;
+			let requestParam = `cycleId=${cycleId}&employeeId=${userId}`;
+			const response: any = await dispatch(exportMyKpiReport(requestParam));
+			if (response) {
+				const defaultName = 'myKpiReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			// setListLoading(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<>
 			{!listLoading && listingData.length > 0 && (
@@ -257,7 +246,13 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 							finalFilterCondition={finalFilterCondition}
 							defaultSearchFilter={defaultSearchFilter}
 						/>
-						<Tooltip title={`${t('Create KPI')}`} arrow>
+						<OKRButton
+							handleClick={handleExportMyKpiReport}
+							className='btn-circle-white download-btn'
+							icon={<DownloadIcon />}
+							title={t('downloadKPI')}
+						/>
+						<Tooltip title={`${t('createKpi')}`} arrow>
 							<OKRButton
 								className={'add-btn'}
 								color='primary'

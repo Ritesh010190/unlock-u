@@ -338,3 +338,22 @@
 		}
 	}
 }
+.org-kpi-setting-container {
+	.default-okr-listing {
+		.default-okr-list-panel {
+			.default-okr-actions {
+				.default-okr-field-actions {
+					@include transition(all ease-in-out 0.1s);
+					visibility: hidden;
+				}
+			}
+			&:hover {
+				.default-okr-actions {
+					.default-okr-field-actions {
+						visibility: visible;
+					}
+				}
+			}
+		}
+	}
+}
