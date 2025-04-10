@@ -2413,5 +2413,7 @@
 	"lastUpdatedOn":"Last updated on",
 	"watchingKpis": "You are watching {{name}}'s KPIs",
 	"collaboration":"Collaboration",
-	"actions":"Actions"
+	"actions":"Actions",
+	"createKpi":"Create KPI",
+	"downloadKPI": "Download KPI"
 }

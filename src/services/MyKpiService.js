@@ -1,4 +1,4 @@
-import { postRequest, getRequest, putRequest, deleteRequest } from '../config/auth';
+import { downloadXLSFile, postRequest, getRequest, putRequest, deleteRequest } from '../config/auth';
 import {
 	CREATE_KPI,
 	LIST_DEFAULT_KPI,
@@ -7,6 +7,7 @@ import {
 	DELETE_KPI,
 	KPI_DR_VIEW,
 	KPI_PROGRESS,
+	EXPORT_MY_KPI_REPORT,
 } from '../config/api-url';
 
 export const createDefaultKpiAPI = (data) => postRequest(`${CREATE_KPI}`, data);
@@ -16,3 +17,4 @@ export const searchKpiUserAPI = (data) => getRequest(`${KPI_DR_SEARCH}?${data}`,
 export const deleteKpi = (data) => deleteRequest(`${DELETE_KPI}?${data}`, data);
 export const myKpiDrAPI = (data) => postRequest(`${KPI_DR_VIEW}`, data);
 export const kpiProgressAPI = (data) => getRequest(`${KPI_PROGRESS}?${data}`, data);
+export const exportMyKpiReportAPI = (data) => downloadXLSFile(`${EXPORT_MY_KPI_REPORT}?${data}`, data);

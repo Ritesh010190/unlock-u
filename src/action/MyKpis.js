@@ -6,6 +6,7 @@ import {
 	deleteKpi,
 	myKpiDrAPI,
 	kpiProgressAPI,
+	exportMyKpiReportAPI,
 } from '../services/MyKpiService';
 import { getCycleDetailsApi } from '../services/CommonService';
 import * as actionTypes from './actionTypes';
@@ -137,5 +138,10 @@ export const getKpiProgress = (data, showProgress = false) => {
 				dispatch(fetchDaboardProgressFailed(error));
 				showProgress && dispatch(showLoader(false));
 			});
+	};
+};
+export const exportMyKpiReport = (data) => {
+	return () => {
+		return exportMyKpiReportAPI(data);
 	};
 };
