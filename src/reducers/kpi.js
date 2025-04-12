@@ -18,7 +18,7 @@ const INITIAL_STATE = {
 	showKpiCreateOpen: false,
 	cycleDetailsForDefaultKpi: null,
 	kpiType: 3,
-	highlightedId: 0,
+	highlightedId: {},
 	dashboardProgressData: {},
 	defaultSearchFilter: {
 		kpiCategoryMasterId: [],
