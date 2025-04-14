@@ -131,9 +131,6 @@
 														min-height: 60px;
 													}
 												}
-												&.assign-kpi-edit-col {
-													@include justify-content(center);
-												}
 											}
 										}
 									}
@@ -410,6 +407,47 @@
 			}
 			&.assign-role-col4 {
 				width: 28%;
+				.kr-metrics-fileds {
+					.kr-metrics-fileds-inner {
+						min-height: 45px;
+						@include align-items(center);
+						.matrics-field-seprator {
+							margin: 0 7px;
+						}
+						.MuiFormHelperText-root {
+							&.Mui-error {
+								min-width: 175px;
+								z-index: 9;
+								bottom: auto;
+								top: 100%;
+							}
+						}
+					}
+					.MuiInputBase-root {
+						background: $color-white;
+						.MuiInput-input {
+							color: $color-primary2;
+							background: $color-white;
+							&.Mui-disabled {
+								background: $color-bg-teamstag;
+								border-color: rgba($color-input-field, 0.5);
+								color: rgba($color-primary2, 0.5);
+								box-shadow: none;
+							}
+						}
+						&.Mui-disabled {
+							background: $color-bg-teamstag;
+							svg {
+								path {
+									fill: rgba($color-primary2, 0.5);
+								}
+							}
+						}
+					}
+				}
+				.switch-button {
+					margin-bottom: 15px;
+				}
 			}
 		}
 	}
