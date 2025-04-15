@@ -534,10 +534,10 @@ export default function Notification(props) {
 		const userId = urlValues[1] ? parseInt(urlValues[1]) : 0;
 		const cycleId = urlValues[2] ? parseInt(urlValues[2]) : 0;
 		const kpiId = urlValues[3] ? parseInt(urlValues[3]) : 0;
-		console.log(urlValues, kpiId);
+		const kpiKrId = urlValues[4] ? parseInt(urlValues[4]) : 0;
 		dispatch(currentDashboardTab(9));
 		if (kpiId) {
-			dispatch(highlightKpi(kpiId));
+			dispatch(highlightKpi({ kpiId, kpiKrId }));
 		}
 		if (cycleId) {
 			setLocalStorageItem('cycleId2', cycleId);

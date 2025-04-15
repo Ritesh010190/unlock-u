@@ -137,17 +137,24 @@ export const MyKpis: React.FC<any> = (props: any) => {
 		if (selectedCycleDetails) {
 			showLoading && setListLoading(true);
 			let filters: any = { ...finalFilterCondition };
+			// Parameter for post
+			let filterPostData: any = {
+				cycle: cycleId,
+				empId: getEmployeeId(),
+			};
+			let requestPayload = `&cycle=${cycleId}&empId=${getEmployeeId()}`;
 			if (useFilters) {
-				let filterPostData: any = {};
-				if (filters.status) {
+				if (filters.status && filters?.status.length > 0) {
 					filterPostData.status = finalFilterCondition.status.map((item: any) => item.id);
+					requestPayload += `&kpiTypeId=${filterPostData.status.join(',')}`;
 				}
-				if (filters.kpiCategoryMasterId) {
+				if (filters.kpiCategoryMasterId && filters?.kpiCategoryMasterId.length > 0) {
 					filterPostData.kpiCategoryMasterId = finalFilterCondition.kpiCategoryMasterId.map((item: any) => item.id);
+					requestPayload += `&progressTypeId=${filterPostData.kpiCategoryMasterId.join(',')}`;
 				}
-				console.log('finalFilterCondition', useFilters, filterPostData);
+				console.log('finalFilterCondition', useFilters, filterPostData, requestPayload);
 			}
-			getPerformanceReviewList(`&cycle=${cycleId}&empId=${getEmployeeId()}`);
+			getPerformanceReviewList(requestPayload); //filterPostData
 			dispatch(setShowKpiCreateOpen(false));
 			//const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
 			const data = `empId=${getEmployeeId()}&cycle=${cycleId}`;

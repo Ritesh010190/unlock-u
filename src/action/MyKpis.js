@@ -7,6 +7,7 @@ import {
 	myKpiDrAPI,
 	kpiProgressAPI,
 	exportMyKpiReportAPI,
+	updateKpiDescriptionAPI,
 } from '../services/MyKpiService';
 import { getCycleDetailsApi } from '../services/CommonService';
 import * as actionTypes from './actionTypes';
@@ -143,5 +144,11 @@ export const getKpiProgress = (data, showProgress = false) => {
 export const exportMyKpiReport = (data) => {
 	return () => {
 		return exportMyKpiReportAPI(data);
+	};
+};
+
+export const updateKpiDescription = (requestParam, data) => {
+	return () => {
+		return updateKpiDescriptionAPI(requestParam, data);
 	};
 };

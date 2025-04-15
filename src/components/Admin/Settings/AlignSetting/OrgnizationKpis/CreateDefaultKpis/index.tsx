@@ -952,7 +952,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 								};
 							}
 							let assignData: any = {};
-							console.log('rec', rec);
 							if (rec?.assignTypeId) {
 								assignData = {
 									assignId: rec?.assignId || Enums.ZERO,
