@@ -526,7 +526,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 															e.stopPropagation();
 														}}
 													>
-														{!keyData.edit ? (
+														{!keyData.edit && (keyData.kpiType === 1 || keyData.kpiType === 2) ? (
 															<Box
 																id={`kr-name-${keyData?.goalKeyId}`}
 																className='okr-after-edit'
