@@ -76,6 +76,7 @@ import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
+import { highlightKpi } from '../action/MyKpis';
 import { useLocation } from 'react-router-dom';
 import FreeTrial from '../containers/Guest/FreeTrial';
 import Feedback from '../components/Engagement/Feedback';
@@ -386,6 +387,19 @@ export default function AppRoutes(props) {
 				})
 			);
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'mykpi') {
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			const userId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+			const cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			const kpiId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+			const kpiKrId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+			store.dispatch(currentDashboardTab(9));
+			if (kpiId) {
+				store.dispatch(highlightKpi({ kpiId, kpiKrId }));
+			}
+			if (cycleId) {
+				setLocalStorageItem('cycleId2', cycleId);
+			}
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -611,6 +625,13 @@ export default function AppRoutes(props) {
 						store.dispatch(setTeamReviewForRedirection(payload));
 						store.dispatch(updateRoute(GOAL_REVIEW));
 						history.push(GOAL_REVIEW);
+					}, 3000);
+					history.push(HOME);
+				} else if (urlType === 'mykpi') {
+					setTimeout(() => {
+						store.dispatch(currentDashboardTabForSO(false));
+						store.dispatch(currentDashboardTab(9));
+						store.dispatch(updateRoute(HOME));
 					}, 3000);
 					history.push(HOME);
 				}
