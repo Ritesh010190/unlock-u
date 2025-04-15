@@ -11,11 +11,12 @@ import { defaultOkrDelete, publishObjective, refreshAdminDefaultOkrList } from '
 import { Enums } from '../../../config/enums';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AddUserImg from '../../../images/copy-import-previous-goal.svg';
-import { exportMyKpiReport, setShowKpiCreateOpen } from '../../../action/MyKpis';
+import { exportMyKpiReport, setShowKpiCreateOpen, updateKpiDescription } from '../../../action/MyKpis';
 import { UserKpisKrList } from './UserKpisKrList';
 import { clone } from 'lodash';
 import { getUserDetails } from '../../../config/utils';
 import { DefaultMyKpiFilter } from './DefaultKpiFilter';
+import { useSnackbar } from 'notistack';
 
 export const UserKpisList: React.FC<any> = (props: any) => {
 	const {
@@ -132,14 +133,14 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 		setListingData(updatedList);
 	};
 
-	const updateTextValue = (e: any, data: any, type: number, keyData: any) => {
-		const { value } = e.target;
+	const updateTextValue = (e: any, data: any, type: number, keyData: any, value: string) => {
 		let updatedList = [];
 
 		if (type === 3) {
 			updatedList = listingData.map((item: any) => {
 				if (item.goalObjectiveId === data.goalKeyId) {
 					item.keyDescription = value;
+					item.edit = false;
 				}
 				return item;
 			});
@@ -149,6 +150,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
 						if (keys.goalKeyId === keyData.goalKeyId) {
 							keys.keyDescription = value;
+							keys.edit = false;
 						}
 						return keys;
 					});
@@ -169,7 +171,20 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 	};
 
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
-	const updateName = (e: any, okr: any, goalType: any, keyData: any, textValue: any) => {};
+	const updateName = async (e: any, okr: any, goalType: any, keyData: any, textValue: any) => {
+		let requestParam: any = {
+			kpiDescription: textValue,
+			goalKeyId: keyData.goalKeyId,
+			keyResultId: keyData.goalKeyId,
+		};
+		let reqUri = `kpiDescription=${textValue}&goalKeyId=${keyData.goalKeyId}&keyResultId=${keyData.goalKeyId}`;
+		const response: any = await dispatch(updateKpiDescription(reqUri, requestParam));
+		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+			updateTextValue(e, okr, goalType, keyData, textValue);
+			setShowEditLoader({ status: '', id: 0 });
+			showApiMsgs(response?.data?.messageList.Result, 'success');
+		}
+	};
 	const userDetail: any = getUserDetails();
 
 	const handleExportMyKpiReport = async () => {
@@ -195,7 +210,13 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
-
+	const { enqueueSnackbar } = useSnackbar();
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
 	return (
 		<>
 			{!listLoading && listingData.length > 0 && (

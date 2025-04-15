@@ -82,13 +82,13 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
 
 	useEffect(() => {
-		if (highlightedId) {
+		if (highlightedId?.kpiId && listingData && listingData.length > 0) {
+			handleExpandKeyResult({}, { goalObjectiveId: highlightedId?.kpiId });
 			setTimeout(() => {
-				dispatch(highlightKpi(0));
-			}, 3000);
+				dispatch(highlightKpi({}));
+			}, 5000);
 		}
-	}, [highlightedId]);
-
+	}, [highlightedId, listingData]);
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
 			variant: variant,
@@ -433,7 +433,6 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 				// Need to check KR Status based on isKrEdited flag
 				delete requestPayload.selectedListDetails;
 				let response: any = await dispatch(createDefaultKpi([requestPayload]));
-				console.log('asfdasfs', response?.data);
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					setShowLoader(false);
 					setNewKeyList([]);
@@ -467,7 +466,9 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<Box
-				className={`okr-listing-wrapper ${highlightedId === objData?.goalObjectiveId ? 'highlight-default-row' : ''}`}
+				className={`okr-listing-wrapper ${
+					highlightedId?.kpiId === objData?.goalObjectiveId ? 'highlight-default-row highlighted-okr' : ''
+				}`}
 				id={`kpi_list_item_index_${objData?.goalObjectiveId}`}
 			>
 				<Box className='okr-listing-wrapper-inner'>
@@ -515,7 +516,11 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 						unmountOnExit
 					>
 						{objData.myGoalsDetails.map((keyData: any, keyIndex: number) => (
-							<Box className='okr-listing-wrapper kr-listing-content'>
+							<Box
+								className={`okr-listing-wrapper kr-listing-content ${
+									highlightedId?.kpiKrId === keyData?.goalKeyId ? 'show-highlighted' : ''
+								}`}
+							>
 								<Box className={`okr-listing-wrapper-inner`}>
 									<List component='ul'>
 										<ListItem className='okr-col1 okr-drag-wrap'>

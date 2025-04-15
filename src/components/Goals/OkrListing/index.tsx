@@ -2483,7 +2483,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			)}
-			{props.userSelectedCycle.label &&
+			{props.userSelectedCycle?.label &&
 				(isFutureCycle === true || isPastCycle) &&
 				!currentUser &&
 				!dashboardCurrentTabForSO && (
