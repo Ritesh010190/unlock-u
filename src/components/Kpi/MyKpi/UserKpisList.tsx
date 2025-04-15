@@ -217,39 +217,49 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 			autoHideDuration: 5000,
 		});
 	};
+	const isFilterApplied = () => {
+		return (
+			finalFilterCondition &&
+			(finalFilterCondition?.status.length > 0 || finalFilterCondition?.kpiCategoryMasterId.length > 0)
+		);
+	};
 	return (
 		<>
-			{!listLoading && listingData.length > 0 && (
+			{(!listLoading && listingData.length > 0) || isFilterApplied() ? (
 				<Box className='okr-listing-head'>
 					<Box className='okr-listing-head-left'>
-						<Box className='expand-all'>
-							{expandedKrList.length === listingData.length ? (
-								<OKRButton
-									className='expand-all-inner collapse-active'
-									title={
-										<Typography variant='body2' className='expand-txt'>
-											{t('collapseAllLabel')}
-										</Typography>
-									}
-									text={<RightArrowIcon />}
-									handleClick={(e) => handleCollapseAll()}
-								/>
-							) : (
-								<OKRButton
-									className='expand-all-inner'
-									title={
-										<Typography variant='body2' className='expand-txt'>
-											{t('expendAllLabel')}
-										</Typography>
-									}
-									text={<RightArrowIcon />}
-									handleClick={(e) => handleExpandAll()}
-								/>
-							)}
-							<Typography className='sort-obj-title' variant='h2'>
-								{t('keyPerformanceIndicators')}
-							</Typography>
-						</Box>
+						{listingData.length ? (
+							<Box className='expand-all'>
+								{expandedKrList.length === listingData.length ? (
+									<OKRButton
+										className='expand-all-inner collapse-active'
+										title={
+											<Typography variant='body2' className='expand-txt'>
+												{t('collapseAllLabel')}
+											</Typography>
+										}
+										text={<RightArrowIcon />}
+										handleClick={(e) => handleCollapseAll()}
+									/>
+								) : (
+									<OKRButton
+										className='expand-all-inner'
+										title={
+											<Typography variant='body2' className='expand-txt'>
+												{t('expendAllLabel')}
+											</Typography>
+										}
+										text={<RightArrowIcon />}
+										handleClick={(e) => handleExpandAll()}
+									/>
+								)}
+								<Typography className='sort-obj-title' variant='h2'>
+									{t('keyPerformanceIndicators')}
+								</Typography>
+							</Box>
+						) : (
+							<></>
+						)}
 
 						{alertMessage && (
 							<Box className='default-okrs-info-mssg'>
@@ -267,12 +277,16 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 							finalFilterCondition={finalFilterCondition}
 							defaultSearchFilter={defaultSearchFilter}
 						/>
-						<OKRButton
-							handleClick={handleExportMyKpiReport}
-							className='btn-circle-white download-btn'
-							icon={<DownloadIcon />}
-							title={t('downloadKPI')}
-						/>
+						{listingData.length ? (
+							<OKRButton
+								handleClick={handleExportMyKpiReport}
+								className='btn-circle-white download-btn'
+								icon={<DownloadIcon />}
+								title={t('downloadKPI')}
+							/>
+						) : (
+							<></>
+						)}
 						<Tooltip title={`${t('createKpi')}`} arrow>
 							<OKRButton
 								className={'add-btn'}
@@ -286,6 +300,8 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 						</Tooltip>
 					</Box>
 				</Box>
+			) : (
+				<></>
 			)}
 
 			{listLoading ? (
@@ -293,7 +309,14 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 					<Typography>{t('loading')}</Typography>
 				</Box>
 			) : listingData.length === 0 ? (
-				selectedCycleDetails?.cycleStatus !== 1 ? (
+				isFilterApplied() ? (
+					<Box className='no-records-area'>
+						<Box className='no-record-message'>
+							<Typography variant='h2' component='h2'></Typography>
+							<Box className='get-started-card'>{t('No Records found')}</Box>
+						</Box>
+					</Box>
+				) : selectedCycleDetails?.cycleStatus !== 1 ? (
 					<Box className='no-records-area no-kpis-area'>
 						<Box className='no-record-message'>
 							<Typography variant='h2' component='h2'>
