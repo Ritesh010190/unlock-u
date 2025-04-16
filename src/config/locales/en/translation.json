@@ -2415,5 +2415,6 @@
 	"collaboration":"Collaboration",
 	"actions":"Actions",
 	"createKpi":"Create KPI",
-	"downloadKPI": "Download KPI"
+	"downloadKPI": "Download KPI",
+	"byAssignment":"By Assignment"
 }
