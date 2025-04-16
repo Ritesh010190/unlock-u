@@ -141,16 +141,16 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			let filterPostData: any = {
 				cycle: cycleId,
 				empId: getEmployeeId(),
-				objectiveId: 0,
-				progressTypeIds: [],
-				kpiTypeIds: [],
 			};
+			let requestPayload = `&cycle=${cycleId}&empId=${getEmployeeId()}`;
 			if (useFilters) {
 				if (filters.status && filters?.status.length > 0) {
-					filterPostData.progressTypeIds = finalFilterCondition.status.map((item: any) => item.id);
+					filterPostData.status = finalFilterCondition.status.map((item: any) => item.id);
+					requestPayload += `&kpiTypeId=${filterPostData.status.join(',')}`;
 				}
 				if (filters.kpiCategoryMasterId && filters?.kpiCategoryMasterId.length > 0) {
-					filterPostData.kpiTypeIds = finalFilterCondition.kpiCategoryMasterId.map((item: any) => item.id);
+					filterPostData.kpiCategoryMasterId = finalFilterCondition.kpiCategoryMasterId.map((item: any) => item.id);
+					requestPayload += `&progressTypeId=${filterPostData.kpiCategoryMasterId.join(',')}`;
 				}
 			}
 
