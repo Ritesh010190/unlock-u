@@ -12,7 +12,7 @@ import {
 } from '../config/api-url';
 
 export const createDefaultKpiAPI = (data) => postRequest(`${CREATE_KPI}`, data);
-export const listDefaultOkrAPI = (data) => getRequest(`${LIST_DEFAULT_KPI}?${data}`, data);
+export const listDefaultOkrAPI = (data) => postRequest(`${LIST_DEFAULT_KPI}`, data);
 export const updateDefaultKpiAPI = (data) => putRequest(`${UPDATE_KPI}`, data);
 export const searchKpiUserAPI = (data) => getRequest(`${KPI_DR_SEARCH}?${data}`, data);
 export const deleteKpi = (data) => deleteRequest(`${DELETE_KPI}?${data}`, data);
