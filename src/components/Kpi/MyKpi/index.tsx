@@ -153,6 +153,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 					filterPostData.kpiTypeIds = finalFilterCondition.kpiCategoryMasterId.map((item: any) => item.id);
 				}
 			}
+
 			getPerformanceReviewList(filterPostData);
 			dispatch(setShowKpiCreateOpen(false));
 			//const data = `empId=${getEmployeeId()}&cycle=${cycleId}&year=${selectedYear}`;
