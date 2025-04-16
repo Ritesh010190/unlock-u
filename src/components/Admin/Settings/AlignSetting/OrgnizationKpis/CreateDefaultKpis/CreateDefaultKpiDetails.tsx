@@ -1039,7 +1039,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 								: t('publishLabel')
 						}
 						disabled={showLoader}
-						handleClick={handlePublishDefaultOkrClick}
+						handleClick={(e: any) => handlePublishDefaultOkrClick(e, true)}
 					/>
 				</Box>
 			</Box>

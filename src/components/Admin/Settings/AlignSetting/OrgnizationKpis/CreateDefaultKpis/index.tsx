@@ -468,9 +468,17 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					);
 					setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: updatedDefaultGoalKeys });
 					setIsDefaultOkrFormEdited(true);
+					const updatedDefaultGoalKeys2 = [...updatedDefaultGoalKeys].filter(
+						(rec: any, itemIndex: number) => rec?.name || rec?.name?.trim() !== ''
+					);
+					if (!updatedDefaultGoalKeys2 || updatedDefaultGoalKeys2.length === 0) {
+						handleBackButtonOnClick();
+					}
 				}
 			} else if (modalPerformanceProps?.type === 'DefaultOKR') {
 				deleteDefaultOkr(modalPerformanceProps?.details?.okrDetails?.defaultGoalObjectiveId, 'OKR');
+			} else if (modalPerformanceProps?.type === 'Publish') {
+				handlePublishDefaultOkrClick(modalPerformanceProps.event);
 			}
 
 			setModalPerformanceProps({ open: false, message: '', details: '', type: '' });
@@ -1147,6 +1155,14 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						);
 						setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: updatedDefaultGoalKeys });
 						setIsDefaultOkrFormEdited(true);
+						const updatedDefaultGoalKeys2 = [...updatedDefaultGoalKeys].filter(
+							(rec: any, itemIndex: number) => rec?.name || rec?.name?.trim() !== ''
+						);
+						if (updatedDefaultGoalKeys2.length === 0) {
+							handleBackButtonOnClick();
+						}
+					} else {
+						handleBackButtonOnClick();
 					}
 				} else if (details && details?.deleteType === 'OKRCycleChange') {
 					const { range, start, end, selCycleData } = details;
@@ -1512,10 +1528,20 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 		});
 	};
 	console.log('defaultOkrFormDetails', defaultOkrFormDetails);
-	const handlePublishDefaultOkrClick = async (e: any) => {
+	const handlePublishDefaultOkrClick = async (e: any, showPopup = false) => {
 		try {
-			e.preventDefault();
-			e.stopPropagation();
+			e?.preventDefault();
+			e?.stopPropagation();
+			if (showPopup === true) {
+				setModalPerformanceProps({
+					open: true,
+					message: 'Are you sure you want to publish this OKR?',
+					type: 'Publish',
+					details: { type: 'Publish' },
+					event: e,
+				});
+				return;
+			}
 			if (validateDraftForm(Enums.TWO)) {
 				// console.log('handlePublishDefaultOkrClick ===>', defaultOkrFormDetails);
 				setShowLoader(true);
