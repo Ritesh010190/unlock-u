@@ -207,7 +207,7 @@ export const DefaultMyKpiFilter: React.FC<any> = (props) => {
 							<Paper>
 								<Box className='alignmentFilterWrap'>
 									<Box className='okr-type-filter'>
-										<Typography variant='body2'>{t('byProgress')}:</Typography>
+										<Typography variant='body2'>{t('byProgressLabel')}:</Typography>
 										<List disablePadding>
 											{statusCategory &&
 												statusCategory.length &&

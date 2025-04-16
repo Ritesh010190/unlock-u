@@ -508,12 +508,17 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					updatedDetails.defaultGoalKeys =
 						updatedDetails?.defaultGoalKeys && updatedDetails?.defaultGoalKeys?.length
 							? updatedDetails?.defaultGoalKeys?.map((kr: any) => {
+									let isAllChecked = true;
 									kr.defaultGoalKeyAssignMappings =
 										kr?.defaultGoalKeyAssignMappings && kr?.defaultGoalKeyAssignMappings?.length
 											? kr?.defaultGoalKeyAssignMappings?.map((role: any) => {
+													if (role.targetSetType !== 2) {
+														isAllChecked = false;
+													}
 													return { ...role };
 											  })
 											: [];
+									kr.targetSetType = isAllChecked ? 2 : 1;
 									return kr;
 							  })
 							: [];

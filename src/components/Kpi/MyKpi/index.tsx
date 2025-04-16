@@ -152,7 +152,6 @@ export const MyKpis: React.FC<any> = (props: any) => {
 					filterPostData.kpiCategoryMasterId = finalFilterCondition.kpiCategoryMasterId.map((item: any) => item.id);
 					requestPayload += `&progressTypeId=${filterPostData.kpiCategoryMasterId.join(',')}`;
 				}
-				console.log('finalFilterCondition', useFilters, filterPostData, requestPayload);
 			}
 			getPerformanceReviewList(requestPayload); //filterPostData
 			dispatch(setShowKpiCreateOpen(false));
@@ -178,6 +177,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			)}
 			<UserKpisList
 				{...props}
+				listLoading={listLoading}
 				setIsCreateOpen={setIsCreateOpen}
 				showLoader={showLoader}
 				setShowLoader={setShowLoader}
