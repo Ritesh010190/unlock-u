@@ -594,7 +594,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																			<FormControlLabel
 																				control={
 																					<Checkbox
-																						checked={krItem.targetSetType === 2}
+																						checked={krItem.targetSetType === 1}
 																						onChange={(e) => onUserSelect(e, krIndex, {}, 0, true)}
 																						icon={<BorderCheckboxIcon />}
 																						checkedIcon={<CheckedIcon />}
@@ -844,7 +844,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																						<FormControlLabel
 																							control={
 																								<Checkbox
-																									checked={role.targetSetType === 2 || false}
+																									checked={role.targetSetType === 1 || false}
 																									onChange={(e) => onUserSelect(e, krIndex, role, roleIndex)}
 																									icon={<BorderCheckboxIcon />}
 																									checkedIcon={<CheckedIcon />}
@@ -965,7 +965,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																						<FormControlLabel
 																							control={
 																								<Checkbox
-																									checked={role.targetSetType === 2 || false}
+																									checked={role.targetSetType === 1 || false}
 																									onChange={(e) => onUserSelect(e, krIndex, role, roleIndex)}
 																									icon={<BorderCheckboxIcon />}
 																									checkedIcon={<CheckedIcon />}

@@ -215,6 +215,9 @@
 			height: 14px;
 			margin-right: 10px;
 		}
+		&.align-tab {
+			min-width: 100px;
+		}
 	}
 	&.okr-tab-white-button {
 		.MuiTab-root {

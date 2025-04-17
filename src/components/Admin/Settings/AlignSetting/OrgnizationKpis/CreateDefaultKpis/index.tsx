@@ -678,12 +678,12 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	// const updateIsTargetTypeToggleDetails = (checked: boolean, krItem: any, krIndex: number) => {
 	// 	const { defaultGoalKeys } = defaultOkrFormDetails;
 	// 	let updatedDefaultGoalKeys = [...defaultGoalKeys];
-	// 	updatedDefaultGoalKeys[krIndex].targetSetType = 2;
+	// 	updatedDefaultGoalKeys[krIndex].targetSetType = 1;
 	// 	updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings =
 	// 		updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings &&
 	// 		updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.length
 	// 			? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
-	// 					role.targetSetType = checked ? 2 : 1;
+	// 					role.targetSetType = checked ? 1 : 0;
 	// 					return role;
 	// 			  })
 	// 			: [];
@@ -701,22 +701,23 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings &&
 				updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings[userIndex]
 			) {
-				updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings[userIndex].targetSetType = checked ? 2 : 1;
+				updatedDefaultGoalKeys[krIndex].defaultGoalKeyAssignMappings[userIndex].targetSetType = checked ? 1 : 0;
 			}
 			let allChecked: boolean = true;
 			updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.forEach((role: any) => {
-				if (!role.targetSetType || role.targetSetType === 1) {
+				if (!role.targetSetType || role.targetSetType === 0) {
 					allChecked = false;
 				}
 			});
-			updatedDefaultGoalKeys[krIndex].targetSetType = !allChecked ? 1 : 2;
+			updatedDefaultGoalKeys[krIndex].targetSetType = !allChecked ? 0 : 1;
 		} else {
 			updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
-				role.targetSetType = checked ? 2 : 1;
+				role.targetSetType = checked ? 1 : 0;
 				return role;
 			});
-			updatedDefaultGoalKeys[krIndex].targetSetType = !checked ? 1 : 2;
+			updatedDefaultGoalKeys[krIndex].targetSetType = !checked ? 0 : 1;
 		}
+		updatedDefaultGoalKeys[krIndex].isTargetSetTypeChanged = true;
 		console.log('updatedDefaultGoalKeys', updatedDefaultGoalKeys);
 		setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
 		setIsDefaultOkrFormEdited(true);
@@ -951,7 +952,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 							return {
 								...item,
 								assignType: assignType,
-								targetSetType: item.targetSetType || 1,
+								targetSetType: item.targetSetType || 0,
 							};
 					  })
 					: assignIdsDetails && assignIdsDetails?.length
@@ -994,7 +995,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 								assignType: assignType,
 								assignTypeId: rec?.assignTypeId ? rec?.assignTypeId : rec?.value || Enums.ZERO,
 								userCount: rec?.userCount || Enums.ZERO,
-								targetSetType: rec.targetSetType || 1,
+								targetSetType: rec.targetSetType || 0,
 							};
 					  })
 					: [];
@@ -1009,7 +1010,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 									if (defaultOkrFormDetails?.assignType === assignType) {
 										findData = rec?.defaultGoalKeyAssignMappings.find((re: any) => re?.assignId === item?.assignId);
 									}
-									if (!item.targetSetType || item.targetSetType === 1) {
+									if (!item.targetSetType || item.targetSetType === 0) {
 										isAllChecked = false;
 									}
 									return {
@@ -1021,7 +1022,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 										weight: rec?.isWeightSame ? rec?.weight : findData?.weight || Enums.ONE,
 										startValue: rec?.isTargetSame ? rec?.startValue : findData?.startValue || Enums.ZERO,
 										targetValue: rec?.isTargetSame ? rec?.targetValue : findData?.targetValue || Enums.ZERO,
-										targetSetType: item.targetSetType || 1,
+										targetSetType: item.targetSetType || 0,
 									};
 							  })
 							: [];
@@ -1031,7 +1032,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						assignType,
 						okrRoleError: false,
 						okrRoleErrorText: '',
-						targetSetType: isAllChecked ? 2 : 1,
+						targetSetType: isAllChecked ? 1 : 0,
 						defaultGoalKeyAssignMappings: [...updatedDefaultGoalKeyAssignMappings],
 					};
 				} else {
@@ -1535,7 +1536,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			if (showPopup === true) {
 				setModalPerformanceProps({
 					open: true,
-					message: 'Are you sure you want to publish this OKR?',
+					message: t('kpiPublish'),
 					type: 'Publish',
 					details: { type: 'Publish' },
 					event: e,

@@ -33,6 +33,7 @@ import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotesImg from '../../images/no-found-notes.svg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { KpiApprovals } from './KpiApprovals';
 
 export const GlobalTask: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -1203,6 +1204,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							/>
 						)}
 					</>
+				</TaskTabPanel>
+				<TaskTabPanel value={tabSelected} index={4}>
+					<KpiApprovals />
 				</TaskTabPanel>
 			</Box>
 

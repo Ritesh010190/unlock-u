@@ -17,6 +17,7 @@ import { clone } from 'lodash';
 import { getUserDetails } from '../../../config/utils';
 import { DefaultMyKpiFilter } from './DefaultKpiFilter';
 import { useSnackbar } from 'notistack';
+import noRecordFound from '../../../images/search-placeholder.svg';
 
 export const UserKpisList: React.FC<any> = (props: any) => {
 	const {
@@ -310,10 +311,12 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 				</Box>
 			) : listingData.length === 0 ? (
 				isFilterApplied() ? (
-					<Box className='no-records-area'>
+					<Box className='no-records-area no-kpis-area'>
 						<Box className='no-record-message'>
-							<Typography variant='h2' component='h2'></Typography>
-							<Box className='get-started-card'>{t('No Records found')}</Box>
+							<Typography variant='h2' component='h2'>
+								{t('noKpisFound')}
+							</Typography>
+							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 						</Box>
 					</Box>
 				) : selectedCycleDetails?.cycleStatus !== 1 ? (

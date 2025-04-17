@@ -48,12 +48,14 @@ export const MyKpis: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		setAppliedFilter(false);
 		defaultOkrAPICall(true, false);
+		console.log('selectedCycleDetails, cycleId', selectedCycleDetails, cycleId);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedCycleDetails, cycleId]);
 	useEffect(() => {
 		if (reloadKpiList === true) {
 			defaultOkrAPICall();
 			dispatch(setKpiListReload(false));
+			console.log('reloadKpiList', reloadKpiList);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [reloadKpiList]);
