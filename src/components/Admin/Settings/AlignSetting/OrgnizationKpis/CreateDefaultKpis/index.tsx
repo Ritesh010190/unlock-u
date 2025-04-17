@@ -1536,7 +1536,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			if (showPopup === true) {
 				setModalPerformanceProps({
 					open: true,
-					message: 'Are you sure you want to publish this OKR?',
+					message: t('kpiPublish'),
 					type: 'Publish',
 					details: { type: 'Publish' },
 					event: e,

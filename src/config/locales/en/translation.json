@@ -2408,14 +2408,15 @@
 	"addKpi": "Add KPI",
 	"ownerLabel": "Owner",
 	"addKpiTitle": "Add KPI title",
-	"byStatus":"By Status",
+	"byStatus": "By Status",
 	"noKpisFound": "No KPIs found for the selected filter",
-	"lastUpdatedOn":"Last updated on",
+	"lastUpdatedOn": "Last updated on",
 	"watchingKpis": "You are watching {{name}}'s KPIs",
-	"collaboration":"Collaboration",
-	"actions":"Actions",
-	"createKpi":"Create KPI",
+	"collaboration": "Collaboration",
+	"actions": "Actions",
+	"createKpi": "Create KPI",
 	"downloadKPI": "Download KPI",
-	"byAssignment":"By Assignment",
-	"approvalsLabel":"Approvals"
+	"kpiPublish": "Are you sure you want to publish this KPI?",
+	"byAssignment": "By Assignment",
+	"approvalsLabel": "Approvals"
 }
