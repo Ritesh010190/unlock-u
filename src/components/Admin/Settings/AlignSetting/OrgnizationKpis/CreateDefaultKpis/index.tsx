@@ -718,7 +718,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			updatedDefaultGoalKeys[krIndex].targetSetType = !checked ? 0 : 1;
 		}
 		updatedDefaultGoalKeys[krIndex].isTargetSetTypeChanged = true;
-		console.log('updatedDefaultGoalKeys', updatedDefaultGoalKeys);
 		setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: [...updatedDefaultGoalKeys] });
 		setIsDefaultOkrFormEdited(true);
 	};
@@ -944,7 +943,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	};
 	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number, krIndex = -1) => {
 		try {
-			console.log('assignIdsDetails', assignIdsDetails);
 			const { defaultGoalKeys } = defaultOkrFormDetails || {};
 			const updatedAssignIds =
 				assignType === Enums.FOUR
@@ -1528,7 +1526,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			autoHideDuration: 5000,
 		});
 	};
-	console.log('defaultOkrFormDetails', defaultOkrFormDetails);
 	const handlePublishDefaultOkrClick = async (e: any, showPopup = false) => {
 		try {
 			e?.preventDefault();
