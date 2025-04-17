@@ -2416,6 +2416,7 @@
 	"actions": "Actions",
 	"createKpi": "Create KPI",
 	"downloadKPI": "Download KPI",
+	"kpiPublish": "Are you sure you want to publish this KPI?",
 	"byAssignment": "By Assignment",
-	"kpiPublish": "Are you sure you want to publish this KPI?"
+	"approvalsLabel": "Approvals"
 }
