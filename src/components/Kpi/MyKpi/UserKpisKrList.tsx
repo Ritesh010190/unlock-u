@@ -531,28 +531,36 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 															e.stopPropagation();
 														}}
 													>
-														{!keyData.edit && (keyData.kpiType === 1 || keyData.kpiType === 2) ? (
-															<Box
-																id={`kr-name-${keyData?.goalKeyId}`}
-																className='okr-after-edit'
-																onClick={(e: any) => {
-																	handleListAction(e, objData, keyData, 2);
-																}}
-															>
+														{keyData.kpiType === 3 ? (
+															!keyData.edit ? (
+																<Box
+																	id={`kr-name-${keyData?.goalKeyId}`}
+																	className='okr-after-edit'
+																	onClick={(e: any) => {
+																		handleListAction(e, objData, keyData, 2);
+																	}}
+																>
+																	<Tooltip arrow title={keyData.keyDescription || ''}>
+																		<Typography variant='h4'>{keyData.keyDescription || ''}</Typography>
+																	</Tooltip>
+																</Box>
+															) : (
+																<KpiTextEdit
+																	updateName={updateName}
+																	updateTextValue={updateTextValue}
+																	handleClickInputAway={handleClickInputAway}
+																	showEditLoader={showEditLoader}
+																	okr={objData}
+																	kr={keyData}
+																	goalType={2}
+																/>
+															)
+														) : (
+															<Box id={`kr-name-${keyData?.goalKeyId}`} className='okr-after-edit'>
 																<Tooltip arrow title={keyData.keyDescription || ''}>
 																	<Typography variant='h4'>{keyData.keyDescription || ''}</Typography>
 																</Tooltip>
 															</Box>
-														) : (
-															<KpiTextEdit
-																updateName={updateName}
-																updateTextValue={updateTextValue}
-																handleClickInputAway={handleClickInputAway}
-																showEditLoader={showEditLoader}
-																okr={objData}
-																kr={keyData}
-																goalType={2}
-															/>
 														)}
 													</Box>
 												</Box>
