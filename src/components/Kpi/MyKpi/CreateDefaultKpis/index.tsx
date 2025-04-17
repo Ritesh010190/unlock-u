@@ -216,7 +216,7 @@ export const CreateKpi: React.FC<any> = (props: any) => {
 	}, [parentOrganisation]);
 
 	useEffect(() => {
-		if (cycleMasterData.length && parentOrganisation.teamId) {
+		if (cycleMasterData?.length && parentOrganisation?.teamId) {
 			// setShowLoader(false);
 			let cycles = cycleMasterData.map((cycle: any) => {
 				return {
