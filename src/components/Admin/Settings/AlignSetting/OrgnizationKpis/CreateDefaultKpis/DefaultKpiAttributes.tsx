@@ -290,7 +290,6 @@ export const DefaultKpiAttributes = (props: any) => {
 			console.error(error);
 		}
 	};
-	console.log('keyData', keyData, keyData?.metricType, krDetails?.krItem?.metricType);
 	// console.log('DefaultKeyResultAttributes ===> ', defaultOkrFormDetails, krDetails);
 	// console.log('DefaultKeyResultAttributes ===> ', keyData, selectedKrCycleDetails, selectedKrDateRange);
 
