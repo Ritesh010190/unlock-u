@@ -2416,5 +2416,6 @@
 	"actions":"Actions",
 	"createKpi":"Create KPI",
 	"downloadKPI": "Download KPI",
-	"byAssignment":"By Assignment"
+	"byAssignment":"By Assignment",
+	"approvalsLabel":"Approvals"
 }

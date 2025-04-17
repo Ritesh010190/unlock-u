@@ -177,10 +177,7 @@ export const KpiPeopleProgress: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='okr-tabpanel-actions people-progress-actions'>
-				<>
-					<Typography variant='h2'>{t('directReportsLable')}</Typography>
-				</>
-
+				<Typography variant='h2'>{t('directReportsLable')}</Typography>
 				{(directReportResultStatus && drUserData && drUserData.length > 0) ||
 				(peopleProgressFilters.searchText && peopleProgressFilters.searchText.length) ? (
 					<Box className='pp-sort-search-area'>

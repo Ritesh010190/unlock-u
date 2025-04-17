@@ -663,7 +663,6 @@
 		.MuiTypography-h2 {
 			padding-bottom: 0.25em;
 			margin-bottom: 0;
-			//text-transform: capitalize;
 		}
 		.get-started-card {
 			padding: 20px 13px 13px;
@@ -1775,11 +1774,11 @@ body {
 }
 /**global task page css start here**/
 .global-task-page {
-	padding-top: 30px;
+	padding-top: 25px;
 	.welcome-content {
-		margin-top: 95px;
+		margin-top: 90px;
 		.no-task-image {
-			margin-top: 45px;
+			margin-top: 40px;
 			width: 323px;
 			height: 284px;
 		}
@@ -1787,6 +1786,7 @@ body {
 }
 /**global create task css start here**/
 .create-task-block {
+	margin-bottom: 20px;
 	background: $color-bg-form;
 	border: 1.4px solid $color-border-tile;
 	padding: 30px;
