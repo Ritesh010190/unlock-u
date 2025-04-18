@@ -288,17 +288,19 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 						) : (
 							<></>
 						)}
-						<Tooltip title={`${t('createKpi')}`} arrow>
-							<OKRButton
-								className={'add-btn'}
-								color='primary'
-								handleClick={() => {
-									dispatch(setShowKpiCreateOpen(true));
-								}}
-								id='create-okr-btn'
-								icon={<AddIconSvg />}
-							/>
-						</Tooltip>
+						{!listingData.isLocked && (
+							<Tooltip title={`${t('createKpi')}`} arrow>
+								<OKRButton
+									className={'add-btn'}
+									color='primary'
+									handleClick={() => {
+										dispatch(setShowKpiCreateOpen(true));
+									}}
+									id='create-okr-btn'
+									icon={<AddIconSvg />}
+								/>
+							</Tooltip>
+						)}
 					</Box>
 				</Box>
 			) : (
