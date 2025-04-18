@@ -54,7 +54,7 @@ export const DefaultMyKpiFilter: React.FC<any> = (props) => {
 	];
 	const assignmentCategory: any[] = [
 		{
-			id: 1,
+			id: 3,
 			name: 'Self',
 		},
 		{
@@ -62,7 +62,7 @@ export const DefaultMyKpiFilter: React.FC<any> = (props) => {
 			name: 'Manager',
 		},
 		{
-			id: 3,
+			id: 1,
 			name: 'Organization',
 		},
 	];
