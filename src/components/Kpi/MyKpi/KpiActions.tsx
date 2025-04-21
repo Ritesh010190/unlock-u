@@ -126,7 +126,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 		delete keyDetails.krNameErrorMsg;
 	};
 	const isSendForApproval = () => {
-		return isAllowToSendApproval === true && keyDetails.kpiType === 1 /*&& keyDetails.krStatusId === 4*/;
+		return isAllowToSendApproval === true && keyDetails.kpiType === 1 && keyDetails.krStatusId === 4;
 	};
 	const handleKrDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
@@ -161,7 +161,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 						setOpenDefaultKrDrawer({ open: false, details: null });
 					} else {
 						if (isSendForApproval()) {
-							keyData.krStatus = 1;
+							keyData.krStatusId = 1;
 						}
 						const response: any = await dispatch(updateKpiKey(keyData));
 						if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
