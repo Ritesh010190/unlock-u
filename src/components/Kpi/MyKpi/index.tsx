@@ -35,6 +35,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const [listLoading, setListLoading] = useState(false);
 	const [listingData, setListingData] = useState<any>([]);
+	const [isAllowToSendApproval, setIsAllowToSendApproval] = useState<boolean>(false);
 	const [kpiProgressCardData, setKpiProgressCardData] = useState<any>({});
 	const [highlightDefaultOkr, setHighlightDefaultOkr] = useState<string>('');
 	const userDetail: any = getUserDetails();
@@ -96,6 +97,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 		const response: any = await dispatch(getAdminDefaultKpiList(requestPayload));
 		if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 			setListingData(response.data.entity.myGoalKpiResponse);
+			setIsAllowToSendApproval(response.data.entity?.isAllowToSendApproval || false);
 			setKpiProgressCardData(response.data.entity.kpiProgressCard);
 			let hasRepublish = 0;
 			let hasPublish = 0;
@@ -180,6 +182,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			<UserKpisList
 				{...props}
 				listLoading={listLoading}
+				isAllowToSendApproval={isAllowToSendApproval}
 				setIsCreateOpen={setIsCreateOpen}
 				showLoader={showLoader}
 				setShowLoader={setShowLoader}

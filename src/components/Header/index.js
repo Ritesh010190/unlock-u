@@ -83,6 +83,7 @@ export default function Header(props) {
 		askFeedbackStatus,
 		resetFeedback,
 		showGuidedTour,
+		showKpiCycleSelector = false,
 		guideTourVisible,
 		listOkrSuccess,
 	} = props;
@@ -497,17 +498,19 @@ export default function Header(props) {
 							</Box>
 						</>
 					)}
-
-					{(dashboardCurrentTab === 9 || dashboardCurrentTab === 10 || dashboardCurrentTab === 11) &&
-					(props.currentRoute === DASHBOARD ||
-						window?.location?.pathname === DASHBOARD ||
-						window?.location?.pathname === HOME ||
-						window?.location?.pathname === KPI_PEOPLE_VIEW ||
-						props.currentRoute === '/') ? (
+					{showKpiCycleSelector ||
+					((dashboardCurrentTab === 9 || dashboardCurrentTab === 10 || dashboardCurrentTab === 11) &&
+						(props.currentRoute === DASHBOARD ||
+							window?.location?.pathname === DASHBOARD ||
+							window?.location?.pathname === HOME ||
+							window?.location?.pathname === KPI_PEOPLE_VIEW ||
+							props.currentRoute === '/')) ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<>
-									<PrimarySearch {...props} module={'kpi'} globalSearchAPIWithTeam={searchKPIUser} />
+									{!showKpiCycleSelector && (
+										<PrimarySearch {...props} module={'kpi'} globalSearchAPIWithTeam={searchKPIUser} />
+									)}
 									<TenureNavigation {...props} handleToggle={handleToggle} cycleType={2} />
 								</>
 								<OKRButton

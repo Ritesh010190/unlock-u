@@ -1103,7 +1103,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			});
 		}
 	};
-	const deleteDefaultOkr = async (deletionId: any, deleteType: string) => {
+	const deleteDefaultOkr = async (deletionId: any, deleteType: string, details: any = {}) => {
 		try {
 			if (deletionId) {
 				setShowLoader(true);
@@ -1116,6 +1116,17 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						handleBackButtonOnClick();
 					} else {
 						setShowLoader(false);
+						const { indexValue } = details;
+						const { defaultGoalKeys } = defaultOkrFormDetails;
+						const updatedDefaultGoalKeys = defaultGoalKeys.filter(
+							(rec: any, itemIndex: number) => itemIndex !== indexValue
+						);
+						const updatedDefaultGoalKeys2 = [...updatedDefaultGoalKeys].filter(
+							(rec: any, itemIndex: number) => rec?.name || rec?.name?.trim() !== ''
+						);
+						if (updatedDefaultGoalKeys2.length === 0) {
+							handleBackButtonOnClick();
+						}
 					}
 				} else {
 					const { messageList } = response?.data || {};
@@ -1141,25 +1152,19 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					}
 				} else if (details && details?.deleteType === 'KR') {
 					const { item, indexValue } = details;
+					const { defaultGoalKeys } = defaultOkrFormDetails;
 					if (mode === 'Add' || !item?.defaultGoalKeyId) {
 						// console.log(item, indexValue);
 						// remove locally
 					} else {
-						deleteDefaultOkr(item?.defaultGoalKeyId, details?.deleteType);
+						deleteDefaultOkr(item?.defaultGoalKeyId, details?.deleteType, details);
 					}
-					const { defaultGoalKeys } = defaultOkrFormDetails;
 					if (defaultGoalKeys && defaultGoalKeys?.length) {
 						const updatedDefaultGoalKeys = defaultGoalKeys.filter(
 							(rec: any, itemIndex: number) => itemIndex !== indexValue
 						);
 						setDefaultOkrFormDetails({ ...defaultOkrFormDetails, defaultGoalKeys: updatedDefaultGoalKeys });
 						setIsDefaultOkrFormEdited(true);
-						const updatedDefaultGoalKeys2 = [...updatedDefaultGoalKeys].filter(
-							(rec: any, itemIndex: number) => rec?.name || rec?.name?.trim() !== ''
-						);
-						if (updatedDefaultGoalKeys2.length === 0) {
-							handleBackButtonOnClick();
-						}
 					} else {
 						handleBackButtonOnClick();
 					}
@@ -1271,6 +1276,30 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 							okrRoleError: false,
 							okrRoleErrorText: '',
 						};
+						data.defaultGoalKeyAssignMappings = data.defaultGoalKeyAssignMappings.map((roleData: any) => {
+							if (
+								!data?.isTargetSame &&
+								!roleData.targetValue &&
+								!roleData.startValue &&
+								roleData?.targetSetType !== 1
+							) {
+								isErrorUpdate = true;
+								roleData = {
+									...roleData,
+									isExpand: true,
+									isRoleTargetValueError: true,
+									roleTargetValueErrorMsg: t('targetValueRequired'),
+								};
+							} else {
+								roleData = {
+									...roleData,
+									isExpand: false,
+									isRoleTargetValueError: false,
+									roleTargetValueErrorMsg: '',
+								};
+							}
+							return roleData;
+						});
 					}
 					if (!data.metricType) {
 						isErrorUpdate = true;
@@ -1294,13 +1323,15 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						};
 					}
 					if (data?.isTargetSame && !data.targetValue && !data.startValue) {
-						isErrorUpdate = true;
-						data = {
-							...data,
-							isExpand: true,
-							isTargetValueError: true,
-							krTargetValueErrorMsg: t('targetValueRequired'),
-						};
+						if (data?.targetSetType !== 1) {
+							isErrorUpdate = true;
+							data = {
+								...data,
+								isExpand: true,
+								isTargetValueError: true,
+								krTargetValueErrorMsg: t('targetValueRequired'),
+							};
+						}
 					} else if (data?.isTargetSame && data.targetValue === data.startValue) {
 						isErrorUpdate = true;
 

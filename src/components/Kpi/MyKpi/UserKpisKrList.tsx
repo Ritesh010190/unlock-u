@@ -64,6 +64,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		handleClickInputAway,
 		showEditLoader,
 		getEmployeeId,
+		isAllowToSendApproval,
 		getKpiUser,
 	} = props;
 	const { t } = useTranslation();
@@ -579,6 +580,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 														showLoader={showLoader}
 														setShowLoader={setShowLoader}
 														mode={'Edit'}
+														isAllowToSendApproval={isAllowToSendApproval}
 														defaultOkrFormDetails={{}}
 														setDefaultOkrFormDetails={() => {}}
 													/>
