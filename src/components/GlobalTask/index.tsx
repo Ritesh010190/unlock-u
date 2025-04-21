@@ -900,7 +900,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='page-subheader-right'>
 						<Box className='page-subheader-right-inner'>
-							<Header {...props} fromTab={true} isTask={true} />
+							<Header {...props} fromTab={true} isTask={true} showKpiCycleSelector={tabSelected === 4} />
 						</Box>
 					</Box>
 				</Box>

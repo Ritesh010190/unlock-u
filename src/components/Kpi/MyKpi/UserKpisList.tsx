@@ -22,6 +22,7 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 export const UserKpisList: React.FC<any> = (props: any) => {
 	const {
 		listLoading,
+		isAllowToSendApproval,
 		showApiMsg,
 		cycleId,
 		selectedCycleDetails,
@@ -408,6 +409,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 							getEmployeeId={getEmployeeId}
 							updateName={updateName}
 							getKpiUser={getKpiUser}
+							isAllowToSendApproval={isAllowToSendApproval}
 						/>
 					))}
 				</Box>
