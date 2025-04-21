@@ -713,3 +713,5 @@ export const KPI_DR_VIEW = `${OkrManagement}/KpiDashboard/kpiPeopleProgress`;
 export const KPI_PROGRESS = `${OkrManagement}/KpiDashboard/AllKpiProgressCard`;
 export const EXPORT_MY_KPI_REPORT = `${OkrManagement}/KpiDashboard/MyKpiReport`;
 export const UPDATE_MY_KPI_DESCRIPTION = `${OkrManagement}/MyKpi/KpiDescription`;
+export const KPI_PENDING_APPROVAL_LIST = `${OkrManagement}/KpiDashboard/PendingApprovalList`;
+export const KPI_APPROVAL_REQUEST = `${OkrManagement}/MyKpi/ApprovalRequest`;

@@ -39,7 +39,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const currentUser = getCurrentUserDetails();
 	const onlyConversationVisible = () => {
-		return type === 4;
+		return type === 4 || type === 5;
 	};
 	return (
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
