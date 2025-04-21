@@ -489,12 +489,6 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 								<Box className='default-obj-list-panel'>
 									<List disablePadding>
 										<ListItem className='default-okr-col1'>
-											{/* <Box className='default-okr-status-info'>
-												{objData.status === 2 && <Chip className='published-chip' label={objData.statusName} />}
-												{objData.status === 1 && <Chip className='published-updated-chip' label={objData.statusName} />}
-												{objData.status === 3 && <Chip className='unpublished-chip' label={objData.statusName} />}
-												{objData.status === 4 && <Chip className='published-updated-chip' label={objData.statusName} />}
-											</Box> */}
 											<Box className='default-okr-name'>
 												<Typography>{objData.name}</Typography>
 											</Box>
@@ -508,39 +502,8 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 													id={`kr-toggle-btn`}
 													handleClick={(e) => handleExpandKeyResult(e, objData)}
 												/>
-												{/* <Box className='set-timeline-area'>
-													<Box className='calender-date'>
-														<Box className='timeline-field'>
-															<Box className='calendar-btn'>
-																<OKRButton
-																	disabled
-																	icon={<CalendarIcon />}
-																	text={`${getMonthDate(objData.endDate)} (${
-																		selectedCycleDetails
-																			? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}`
-																			: ''
-																	})`}
-																/>
-															</Box>
-														</Box>
-													</Box>
-												</Box> */}
 												{selectedCycleDetails?.cycleStatus !== 1 && (
 													<Box className='default-okr-field-actions'>
-														{/* <OKRButton
-															className='clone-btn'
-															id='obj-clone-btn'
-															icon={<CloneIcon />}
-															title={t('clone')}
-															handleClick={(e: any) => handleCloneOkr(e, objData.defaultGoalObjectiveId)}
-														/>
-														<OKRButton
-															className='edit-btn'
-															id='obj-edit-btn'
-															icon={<EditIcon />}
-															title={t('editLabel')}
-															handleClick={(e: any) => handleEditDefaultOkrClick(e, objData)}
-														/> */}
 														<OKRButton
 															className='edit-btn'
 															id='obj-edit-btn'

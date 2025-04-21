@@ -290,9 +290,6 @@ export const DefaultKpiAttributes = (props: any) => {
 			console.error(error);
 		}
 	};
-	// console.log('DefaultKeyResultAttributes ===> ', defaultOkrFormDetails, krDetails);
-	// console.log('DefaultKeyResultAttributes ===> ', keyData, selectedKrCycleDetails, selectedKrDateRange);
-
 	return (
 		<>
 			<Box className='drawer-content-panel'>

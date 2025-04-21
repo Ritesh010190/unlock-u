@@ -8,6 +8,8 @@ import {
 	kpiProgressAPI,
 	exportMyKpiReportAPI,
 	updateKpiDescriptionAPI,
+	getKpiPendingApprovalListAPI,
+	approveKpiAPI,
 } from '../services/MyKpiService';
 import { getCycleDetailsApi } from '../services/CommonService';
 import * as actionTypes from './actionTypes';
@@ -150,5 +152,17 @@ export const exportMyKpiReport = (data) => {
 export const updateKpiDescription = (requestParam, data) => {
 	return () => {
 		return updateKpiDescriptionAPI(requestParam, data);
+	};
+};
+
+export const getKpiPendingApprovalList = (data) => {
+	return () => {
+		return getKpiPendingApprovalListAPI(data);
+	};
+};
+
+export const approveGoalKpi = (data) => {
+	return () => {
+		return approveKpiAPI(data);
 	};
 };

@@ -1,27 +1,411 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Badge,
+	Box,
+	Collapse,
+	InputAdornment,
+	List,
+	ListItem,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { TaskHeaderTabs, TaskTabPanel } from './TaskHeaderTabs';
+import '../../styles/pages/global-task/kpiApprovals.scss';
+import { OKRButton } from '../Common/OKRButton';
+import { RightArrow } from '../../config/svg/ArrowSvg';
+import { ConversationIcon } from '../../config/svg/CommonSvg';
+import { approveGoalKpi, getKpiPendingApprovalList } from '../../action/MyKpis';
+import { Enums } from '../../config/enums';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	getCurrencyIcon,
+	getCurrencyName,
+	getCycleDefaultSelection,
+	getUserDetails,
+	getUserName,
+} from '../../config/utils';
+import { ErrorIcon } from '../../config/svg/formElementIcons';
+import { useSnackbar } from 'notistack';
+import { KpiApprovalFilter } from './kpiApprovalFilter';
+import { getDefaultKpiCategories } from '../../action/adminDefaultOkr';
+import { getLocalStorageItem } from '../../services/StorageService';
+import noRecordFound from '../../images/search-placeholder.svg';
 
 export const KpiApprovals: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
+	const loggedInUserDetail = getUserDetails();
 
+	const [pendingApprovalList, setPendingApprovalList] = useState<any[]>([]);
+	const [expandedUsers, setExpandedUsers] = useState<number[]>([]);
+	const [listLoading, setListLoading] = useState(false);
+	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
+	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
+	const [categories, setCategories] = useState<any>([]);
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
+
+	const defaultSearchFilter: any = {
+		kpiCategoryMasterId: [],
+	};
+	const [finalFilterCondition, setFinalFilterCondition] = useState<any>({ ...defaultSearchFilter });
+	const { enqueueSnackbar } = useSnackbar();
+	const { cycleDetailsForDefaultKpi } = useSelector((state: any) => state.kpiReducer);
+
+	useEffect(() => {
+		if (
+			cycleDetailsForDefaultKpi &&
+			cycleDetailsForDefaultKpi.cycleDetails &&
+			cycleDetailsForDefaultKpi.cycleDetails.length
+		) {
+			let currentQuarterDetails: any = getCycleDefaultSelection(cycleDetailsForDefaultKpi.cycleDetails, cycleId);
+			if (currentQuarterDetails) {
+				setSelectedCycleDetails({ ...currentQuarterDetails });
+				//setCurrentCycleId(currentQuarterDetails?.organisationCycleId || currentCycleId);
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [cycleDetailsForDefaultKpi]);
+	useEffect(() => {
+		fetchKpiCategories();
+	}, []);
+
+	useEffect(() => {
+		setFinalFilterCondition({ ...defaultSearchFilter });
+		getKpiApprovalList();
+	}, [cycleId]);
+
+	useEffect(() => {
+		if (appliedFilter) {
+			getKpiApprovalList();
+			setAppliedFilter(false);
+		}
+	}, [finalFilterCondition]);
+
+	useEffect(() => {
+		if (pendingApprovalList.length > 0) {
+			const allEmployeeIds = pendingApprovalList.map((user) => user.userData.employeeId);
+			setExpandedUsers(allEmployeeIds);
+		}
+	}, [pendingApprovalList]);
+
+	const fetchKpiCategories = async () => {
+		try {
+			const response: any = await dispatch(getDefaultKpiCategories());
+			if (response) {
+				if (response.data && response.data.status === 200) {
+					const { entity } = response.data;
+					setCategories(entity);
+				} else {
+					setCategories([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+	const getKpiApprovalList = async () => {
+		try {
+			setListLoading(true);
+			let requestParam: any = {
+				cycleId: cycleId,
+				employeeId: loggedInUserDetail.employeeId,
+				categoryId:
+					finalFilterCondition.kpiCategoryMasterId.length > 0
+						? finalFilterCondition.kpiCategoryMasterId.map((item: any) => item.id)
+						: [],
+			};
+			const response: any = await dispatch(getKpiPendingApprovalList(requestParam));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				setPendingApprovalList(response?.data?.entity?.pendingApprovalList || []);
+			} else {
+				setListLoading(false);
+			}
+		} catch (error) {
+			console.error(error);
+		} finally {
+			setListLoading(false);
+		}
+	};
+
+	const setStartTargetValue = async (
+		userIndex: number,
+		catIndex: number,
+		goalKeyIndex: number,
+		key = '',
+		value = ''
+	) => {
+		let pendingApprovalListCpy = [...pendingApprovalList];
+		if (key === 'startValue') {
+			pendingApprovalListCpy[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails[goalKeyIndex].startValue =
+				value;
+		} else if (key === 'targetValue') {
+			pendingApprovalListCpy[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails[
+				goalKeyIndex
+			].targetValue = value;
+		}
+		setPendingApprovalList(pendingApprovalListCpy);
+	};
+
+	const showApiMsgs = (msg: string, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 5000,
+		});
+	};
+	const approveKpi = async (userIndex: number, catIndex: number, goalKeyIndex: number) => {
+		let payload: any = {
+			goalKeyId:
+				pendingApprovalList[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails[goalKeyIndex].goalKeyId,
+			startValue:
+				pendingApprovalList[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails[goalKeyIndex].startValue,
+			targetValue:
+				pendingApprovalList[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails[goalKeyIndex].targetValue,
+		};
+		const response: any = await dispatch(approveGoalKpi(payload));
+		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+			let pendingApprovalListCpy = [...pendingApprovalList];
+			pendingApprovalListCpy[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails.splice(goalKeyIndex, 1);
+			if (pendingApprovalListCpy[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails.length === 0) {
+				pendingApprovalListCpy[userIndex].allKpiDashBoardKpiKrResponse.splice(catIndex, 1);
+			}
+			if (pendingApprovalListCpy[userIndex].allKpiDashBoardKpiKrResponse.length === 0) {
+				pendingApprovalListCpy.splice(userIndex, 1);
+			}
+			setPendingApprovalList(pendingApprovalListCpy || []);
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'success');
+		} else {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
+		}
+	};
+	if (listLoading) {
+		return (
+			<Box className='loading-center-global'>
+				<Typography>Loading...</Typography>
+			</Box>
+		);
+	}
+
+	const handleExpandCollapse = (employeeId: number) => {
+		setExpandedUsers((prev) =>
+			prev.includes(employeeId) ? prev.filter((id) => id !== employeeId) : [...prev, employeeId]
+		);
+	};
+
+	const isFilterApplied = () => {
+		return finalFilterCondition && finalFilterCondition?.kpiCategoryMasterId.length > 0;
+	};
 	return (
 		<Fragment>
-			<Box className='kpi-approvals-head'>
-				<Box className='kpi-approvals-left'>
-					<Typography variant='h2'>{t('approvalsLabel')}</Typography>
+			{(!listLoading && pendingApprovalList.length > 0) || isFilterApplied() ? (
+				<Box className='kpi-approvals-head'>
+					<Box className='kpi-approvals-left'>
+						<Typography variant='h2'>{t('approvalsLabel')}</Typography>
+					</Box>
+					<Box className='kpi-approvals-right'>
+						<KpiApprovalFilter
+							categories={categories}
+							appliedFilter={appliedFilter}
+							setAppliedFilter={setAppliedFilter}
+							setFinalFilterCondition={setFinalFilterCondition}
+							finalFilterCondition={finalFilterCondition}
+							defaultSearchFilter={defaultSearchFilter}
+						/>
+					</Box>
 				</Box>
-				<Box className='kpi-approvals-right'></Box>
-			</Box>
-			<Box className='kpi-approvals-body'>
-				<Box className='kpi-approvals-list-head'>
-					<Typography variant='h3'>{t('noDataAvailable')}</Typography>
+			) : (
+				<></>
+			)}
+			{listLoading ? (
+				<Box className='loading-center'>
+					<Typography>{t('loading')}</Typography>
 				</Box>
-				<Box className='kpi-approvals-list-content'>
-					<Box className='kpi-approvals-list'></Box>
-				</Box>
-			</Box>
+			) : pendingApprovalList.length === 0 ? (
+				isFilterApplied() ? (
+					<Box className='no-records-area no-kpis-area'>
+						<Box className='no-record-message'>
+							<Typography variant='h2' component='h2'>
+								{t('noKpisFound')}
+							</Typography>
+							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						</Box>
+					</Box>
+				) : selectedCycleDetails?.cycleStatus !== 1 ? (
+					<Box className='no-records-area no-kpis-area'>
+						<Box className='no-record-message'>
+							<Typography variant='h2' component='h2'>
+								{t('noKpisFound')}
+							</Typography>
+							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						</Box>
+					</Box>
+				) : (
+					<Box className='no-records-area no-kpis-area'>
+						<Box className='no-record-message'>
+							<Typography variant='h2' component='h2'>
+								{t('noKpisFound')}
+							</Typography>
+							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						</Box>
+					</Box>
+				)
+			) : (
+				pendingApprovalList.map((user: any, userIndex: number) => (
+					<Box key={user.userData.employeeId} className='kpi-approvals-body'>
+						<Box className='kpi-approvals-list-head'>
+							<OKRButton
+								className={`kr-expand-collapse-btn ${expandedUsers.includes(user.userData.employeeId) ? 'active' : ''}`}
+								title={expandedUsers.includes(user.userData.employeeId) ? t('collapseLabel') : t('expendLabel')}
+								icon={<RightArrow />}
+								handleClick={() => handleExpandCollapse(user.userData.employeeId)}
+							/>
+							<Box className='user-info'>
+								<Box className='user-img'>
+									<Avatar
+										className='avatar-default'
+										key={`user-icon-${user.userData.employeeId}`}
+										src={user.userData.imagePath || ''}
+										alt={user.userData.firstName}
+									>
+										{getUserName({
+											firstName: user.userData.firstName || '',
+											lastName: user.userData.lastName || '',
+											fullName: '',
+										})}
+									</Avatar>
+								</Box>
+							</Box>
+							<Box className='user-info-details'>
+								<Typography variant='h4'>{`${user.userData.firstName} ${user.userData.lastName}`}</Typography>
+								<Typography variant='subtitle2'>{user.userData.emailId}</Typography>
+							</Box>
+						</Box>
+						<Collapse
+							className='kpi-approvals-list-content'
+							in={expandedUsers.includes(user.userData.employeeId)}
+							timeout='auto'
+							unmountOnExit
+						>
+							{user.allKpiDashBoardKpiKrResponse.map((category: any, catIndex: number) => (
+								<Box key={category.goalObjectiveId} className='kpi-approvals-list'>
+									<Typography variant='h4'>{category.objectiveName}</Typography>
+									{category.myGoalsDetails.map((kpi: any, kpiIndex: number) => (
+										<List key={kpi.goalKeyId} disablePadding>
+											<ListItem className='kpi-approvals-list-col1'>
+												<Box className='kpi-name'>
+													<Tooltip arrow title={kpi.keyDescription}>
+														<Typography>{kpi.keyDescription}</Typography>
+													</Tooltip>
+												</Box>
+											</ListItem>
+											<ListItem className='kpi-approvals-list-col2'>
+												<Box className='kpi-metrics-fileds'>
+													<Box className='kpi-metrics-fileds-inner'>
+														<TextField
+															className='current-value helperText-bottom'
+															id={`kpi-start-value-${kpi.goalKeyId}`}
+															placeholder={`${kpi.startValue}`}
+															value={kpi.startValue}
+															onChange={(e) => {
+																setStartTargetValue(userIndex, catIndex, kpiIndex, 'startValue', e.target.value);
+															}}
+															error={kpi.errorStartMessage ? true : false}
+															helperText={
+																kpi.errorStartMessage && (
+																	<React.Fragment>
+																		<ErrorIcon />
+																		{kpi.errorStartMessage}
+																	</React.Fragment>
+																)
+															}
+															fullWidth
+															InputProps={{
+																startAdornment: (
+																	<InputAdornment position='start'>
+																		{kpi?.metricType === 1
+																			? '%'
+																			: kpi?.metricType === 2
+																			? getCurrencyIcon(
+																					getCurrencyName(kpi?.metricType, kpi?.currencyId, okrMasterData)
+																			  )
+																			: '#'}
+																	</InputAdornment>
+																),
+															}}
+														/>
+														<Box className='matrics-field-seprator' component='span'>
+															{'/'}
+														</Box>
+														<TextField
+															className='target-value helperText-bottom'
+															id={`kpi-end-value-${kpi.goalKeyId}`}
+															placeholder={`${kpi.targetValue}`}
+															value={kpi.startValue}
+															onChange={(e) => {
+																setStartTargetValue(userIndex, catIndex, kpiIndex, 'targetValue', e.target.value);
+															}}
+															error={kpi.errorTargetMessage ? true : false}
+															helperText={
+																kpi.errorTargetMessage && (
+																	<React.Fragment>
+																		<ErrorIcon />
+																		{kpi.errorTargetMessage}
+																	</React.Fragment>
+																)
+															}
+															fullWidth
+															InputProps={{
+																startAdornment: (
+																	<InputAdornment position='start'>
+																		{kpi?.metricType === 1
+																			? '%'
+																			: kpi?.metricType === 2
+																			? getCurrencyIcon(
+																					getCurrencyName(kpi?.metricType, kpi?.currencyId, okrMasterData)
+																			  )
+																			: '#'}
+																	</InputAdornment>
+																),
+															}}
+														/>
+													</Box>
+												</Box>
+												<Box className='kpi-approvals-actions'>
+													<OKRButton
+														className={'btn-primary'}
+														id='kpi-target-approve-btn'
+														text={t('approveLabel')}
+														handleClick={() => {
+															approveKpi(userIndex, catIndex, kpiIndex);
+														}}
+													/>
+													<OKRButton
+														className={`conversation-btn`}
+														icon={
+															<Badge variant='dot' className='dot-bubble' overlap='circular'>
+																<ConversationIcon />
+															</Badge>
+														}
+														title={t('conversationLabel')}
+													/>
+												</Box>
+											</ListItem>
+										</List>
+									))}
+								</Box>
+							))}
+						</Collapse>
+					</Box>
+				))
+			)}
 		</Fragment>
 	);
 };
