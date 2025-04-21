@@ -32,6 +32,15 @@ import { KpiApprovalFilter } from './kpiApprovalFilter';
 import { getDefaultKpiCategories } from '../../action/adminDefaultOkr';
 import { getLocalStorageItem } from '../../services/StorageService';
 import noRecordFound from '../../images/search-placeholder.svg';
+import { OKRDrawer } from '../Common/OKRDrawer';
+import { Cfr } from '../Goals/Cfr';
+import {
+	addConversation,
+	deleteConversation,
+	getConversation,
+	likeConversation,
+	UpdateConversation,
+} from '../../action/cfr';
 
 export const KpiApprovals: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -53,6 +62,13 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 	const [finalFilterCondition, setFinalFilterCondition] = useState<any>({ ...defaultSearchFilter });
 	const { enqueueSnackbar } = useSnackbar();
 	const { cycleDetailsForDefaultKpi } = useSelector((state: any) => state.kpiReducer);
+
+	const { conversationList, getConversationStatus } = useSelector((state: any) => state.cfrReducer);
+	const [openCFR, setOpenCFR] = useState<boolean>(false);
+	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
+	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {}, taggedUser: {} });
+	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
+	const [unsavedCfrProps, setUnsavedCfrProps] = React.useState<any>({ open: false, event: null, source: '' });
 
 	useEffect(() => {
 		if (
@@ -203,6 +219,57 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 	const isFilterApplied = () => {
 		return finalFilterCondition && finalFilterCondition?.kpiCategoryMasterId.length > 0;
 	};
+
+	const getConversationData = (data: any) => {
+		dispatch(getConversation(data));
+	};
+	const addConversationData = (data: any) => {
+		return dispatch(addConversation(data));
+	};
+	const updateConversationData = (data: any) => {
+		return dispatch(UpdateConversation(data));
+	};
+	const likeConversationData = (data: any) => {
+		return dispatch(likeConversation(data));
+	};
+	const deleteConversationData = (data: any) => {
+		return dispatch(deleteConversation(data));
+	};
+
+	const handleCfrDrawerClose = (event: any, type: string) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'save') {
+			event.preventDefault();
+			setOpenCFR(false);
+			if (modalCfrData.type === 1 && modalCfrData?.okr?.isUnreadConversation === true) {
+				modalCfrData.okr.isUnreadConversation = false;
+			} else if (modalCfrData.type === 2 && modalCfrData?.kr?.isUnreadConversation === true) {
+				modalCfrData.kr.isUnreadConversation = false;
+			}
+			//props.resetConversation();
+			//props.resetNotes();
+		} else if (type === 'cancel') {
+			if (isTaskModified) {
+				setUnsavedCfrProps({ open: true, event: null, source: 'close' });
+			} else {
+				setOpenCFR(false);
+				setUnsavedCfrProps({ open: false, event: null, source: '' });
+			}
+		}
+	};
+	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string, taggedUser = {}) => {
+		if (Boolean(okr) || Boolean(kr)) {
+			setOpenCFR(true);
+			setModalCfrData({
+				type: type,
+				okr: okr,
+				kr: { ...kr, source: kr.goalKeyId },
+				taggedUser: taggedUser,
+			});
+		}
+	};
+
 	return (
 		<Fragment>
 			{(!listLoading && pendingApprovalList.length > 0) || isFilterApplied() ? (
@@ -348,7 +415,7 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 															className='target-value helperText-bottom'
 															id={`kpi-end-value-${kpi.goalKeyId}`}
 															placeholder={`${kpi.targetValue}`}
-															value={kpi.startValue}
+															value={kpi.targetValue}
 															onChange={(e) => {
 																setStartTargetValue(userIndex, catIndex, kpiIndex, 'targetValue', e.target.value);
 															}}
@@ -394,6 +461,10 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 																<ConversationIcon />
 															</Badge>
 														}
+														handleClick={(e: any) => {
+															handleCfrOpen(e, 5, kpi, category, 'conversation', {});
+															setOpenCFR(true);
+														}}
 														title={t('conversationLabel')}
 													/>
 												</Box>
@@ -405,6 +476,47 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 						</Collapse>
 					</Box>
 				))
+			)}
+
+			{openCFR && (
+				<OKRDrawer
+					open={openCFR}
+					drawerClassName={'main-drawer-panel main-drawer-titlepanel ok-cfr-panel'}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={''}
+					drawerHead={false}
+					children={
+						<Cfr
+							isCfrUpdated={isCfrUpdated}
+							setIsCfrUpdated={setIsCfrUpdated}
+							{...props}
+							kr={modalCfrData.kr}
+							okr={modalCfrData.okr}
+							type={modalCfrData.type}
+							taggedUser={modalCfrData.taggedUser}
+							setIsTaskModified={setIsTaskModified}
+							openCFR={openCFR}
+							setOpenCFR={setOpenCFR}
+							setUnsavedCfrProps={setUnsavedCfrProps}
+							unsavedCfrProps={unsavedCfrProps}
+							getConversation={getConversationData}
+							addConversation={addConversationData}
+							UpdateConversation={updateConversationData}
+							likeConversation={likeConversationData}
+							deleteConversation={deleteConversationData}
+							conversationList={conversationList}
+							getConversationStatus={getConversationStatus}
+							selectTab={'conversation'}
+						/>
+					}
+					moreButton={false}
+					handleDrawerClose={(event: any) => handleCfrDrawerClose(event, 'cancel')}
+					handleSaveClick={(event: any) => handleCfrDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleCfrDrawerClose(event, 'cancel')}
+					hideDefaultButton={true}
+					isAnyDrawerOpened={props.isAnyDrawerOpened}
+					appDrawerInfo={props.appDrawerInfo}
+				/>
 			)}
 		</Fragment>
 	);

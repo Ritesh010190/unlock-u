@@ -190,6 +190,8 @@ export const Conversations: React.FC<any> = (props) => {
 			sourceId = kr.source ? kr.source : kr.goalKeyId;
 		} else if (type === 4) {
 			sourceId = kr.source ? kr.source : kr.taskId;
+		} else if (type === 5) {
+			sourceId = kr.source ? kr.source : kr.goalKeyId;
 		}
 		return sourceId;
 	};
@@ -205,6 +207,8 @@ export const Conversations: React.FC<any> = (props) => {
 			data = `goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		} else if (type === 4) {
 			data = `goalTypeId=4&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
+		} else if (type === 5) {
+			data = `goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		}
 		props.getConversation(data);
 	};

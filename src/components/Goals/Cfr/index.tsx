@@ -157,6 +157,10 @@ export const Cfr: React.FC<any> = (props) => {
 									<>
 										<TaskColoredIcon /> {kr.taskName}
 									</>
+								) : type === 5 ? (
+									<>
+										<KeyResultIcon /> {kr.keyDescription}
+									</>
 								) : (
 									<>
 										<ObjectiveIcon /> {okr?.objectiveName}
