@@ -126,7 +126,14 @@ export const KpiActions: React.FC<any> = (props: any) => {
 		delete keyDetails.krNameErrorMsg;
 	};
 	const isSendForApproval = () => {
-		return isAllowToSendApproval === true && keyDetails.kpiType === 1 && keyDetails.krStatusId === 4;
+		return (
+			isAllowToSendApproval === true &&
+			keyDetails.kpiType === 1 &&
+			keyDetails.krStatusId === 4 &&
+			(keyDetails?.metricId != keyData?.metricId ||
+				keyDetails?.targetValue != keyData?.targetValue ||
+				keyDetails?.startValue != keyData?.startValue)
+		);
 	};
 	const handleKrDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
