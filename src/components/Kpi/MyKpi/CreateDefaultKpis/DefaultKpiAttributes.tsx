@@ -369,7 +369,7 @@ export const DefaultKpiAttributes = (props: any) => {
 												item.description
 											)
 										}
-										disabled={keyData.isEditable === false}
+										disabled={keyData.isEditable === true && keyData.isTargetModificationAllowed === true}
 										// title={
 										// 	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
 										// 		item.name === 'Percentage' ? (
@@ -422,7 +422,7 @@ export const DefaultKpiAttributes = (props: any) => {
 								<Box className='kr-metrics-fileds-inner'>
 									<TextField
 										value={keyData?.startValue || ''}
-										disabled={keyData.isEditable === false}
+										disabled={keyData.isEditable === true && keyData.isTargetModificationAllowed === true}
 										className='current-value helperText-bottom'
 										id={'kr-start-date'}
 										label={t('start')}
@@ -472,7 +472,7 @@ export const DefaultKpiAttributes = (props: any) => {
 									</Box>
 									<TextField
 										value={keyData?.targetValue || ''}
-										disabled={keyData.isEditable === false}
+										disabled={keyData.isEditable === true && keyData.isTargetModificationAllowed === true}
 										className='target-value helperText-bottom'
 										id={'kr-target-date'}
 										label={t('target')}

@@ -624,7 +624,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 												setOpenKrId={() => {}}
 												setErrorOpen={() => {}}
 												errorOpen={false}
-												isEditable={true}
+												isEditable={keyData.isEditable}
 											/>
 										</ListItem>
 									</List>
