@@ -479,19 +479,25 @@ export const DefaultKpiAttributes = (props: any) => {
 										label={t('target')}
 										placeholder={selectedCurrency ? '0' : '0'}
 										fullWidth
-										error={(krAttrDateError?.type === 'targetValue' && krAttrDateError?.error) || ''}
+										error={keyData?.isTargetValueError || ''}
 										helperText={
-											(krAttrDateError?.type === 'targetValue' && krAttrDateError?.helperText && (
+											(keyData?.isTargetValueError && keyData?.krTargetValueErrorMsg && (
 												<>
 													<ErrorIcon />
-													{krAttrDateError?.helperText}
+													{keyData?.krTargetValueErrorMsg}
 												</>
 											)) ||
 											''
 										}
 										// onChange={handelTargetValueChange}
 										onChange={(event: any) => {
-											setKeyData({ ...keyData, targetValue: event.target.value });
+											setKeyData({
+												...keyData,
+												targetValue: event.target.value,
+												isExpand: true,
+												isTargetValueError: false,
+												krTargetValueErrorMsg: '',
+											});
 										}}
 										InputLabelProps={{
 											shrink: true,

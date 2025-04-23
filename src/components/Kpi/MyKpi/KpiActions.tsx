@@ -169,6 +169,8 @@ export const KpiActions: React.FC<any> = (props: any) => {
 					} else {
 						if (isSendForApproval()) {
 							keyData.krStatusId = 1;
+						} else {
+							keyData.krStatusId = 2;
 						}
 						const response: any = await dispatch(updateKpiKey(keyData));
 						if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
@@ -177,8 +179,8 @@ export const KpiActions: React.FC<any> = (props: any) => {
 							setOpenDefaultKrDrawer({ open: false, details: null });
 						} else {
 							const { messageList } = response?.data || {};
-							const keys = messageList ? Object.keys(messageList) : null;
-							const messages = keys && keys?.length ? keys.map((item) => messageList[item]) : [];
+							const keys: any = messageList ? Object.keys(messageList) : null;
+							const messages = keys && keys?.length ? keys.map((item: any) => messageList[item]) : [];
 							showApiMsg('error', messages || 'Error occurred while fetching default okr details');
 						}
 					}
