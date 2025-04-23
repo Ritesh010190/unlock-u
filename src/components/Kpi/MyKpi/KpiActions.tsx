@@ -129,7 +129,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 		return (
 			isAllowToSendApproval === true &&
 			keyDetails.kpiType === 1 &&
-			keyDetails.krStatusId === 4 &&
+			(keyDetails.krStatusId === 4 || keyDetails.krStatusId === 1) &&
 			(keyDetails?.metricId != keyData?.metricId ||
 				keyDetails?.targetValue != keyData?.targetValue ||
 				keyDetails?.startValue != keyData?.startValue)
@@ -326,7 +326,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 						</Box>
 					}
 					isSaveButtonDisabled={isSendForApproval() ? false : checkDisableButton() || keyData.isEditable === false}
-					saveButtonText={isSendForApproval() ? t('Send for Approval') : t('saveBtn')}
+					saveButtonText={isSendForApproval() ? t('Send for Approval') : 'Submit'}
 					handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleKrDrawerClose(event, 'cancel')}
