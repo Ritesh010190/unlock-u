@@ -1015,6 +1015,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 						)}
 					</>
 				</TaskTabPanel>
+				<TaskTabPanel value={tabSelected} index={4}>
+					<KpiApprovals />
+				</TaskTabPanel>
 				<TaskTabPanel value={tabSelected} index={2}>
 					<>
 						<div ref={ref}>
@@ -1204,9 +1207,6 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							/>
 						)}
 					</>
-				</TaskTabPanel>
-				<TaskTabPanel value={tabSelected} index={4}>
-					<KpiApprovals />
 				</TaskTabPanel>
 			</Box>
 
