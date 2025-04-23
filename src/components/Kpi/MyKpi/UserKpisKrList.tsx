@@ -549,7 +549,9 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 																<KpiTextEdit
 																	updateName={updateName}
 																	updateTextValue={updateTextValue}
-																	handleClickInputAway={handleClickInputAway}
+																	handleClickInputAway={(e: any) => {
+																		handleListAction(e, objData, keyData, 2, false);
+																	}}
 																	showEditLoader={showEditLoader}
 																	okr={objData}
 																	kr={keyData}

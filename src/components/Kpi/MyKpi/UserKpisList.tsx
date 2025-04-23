@@ -115,7 +115,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 		setExpandedKrList(list);
 	};
 
-	const handleListAction = (e: any, goal: any, keyData: any, type: any) => {
+	const handleListAction = (e: any, goal: any, keyData: any, type: any, isEdit = true) => {
 		const updatedList = listingData.map((item: any) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
 				item.edit = false;
@@ -124,8 +124,8 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 					keys.expand = false;
 					if (keys.goalKeyId === keyData.goalKeyId) {
 						setDataBeforeEdit(clone(keyData));
-						keys.edit = true;
-						keys.expand = true;
+						keys.edit = isEdit;
+						keys.expand = isEdit;
 					}
 					return keys;
 				});
