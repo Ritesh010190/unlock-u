@@ -2418,5 +2418,9 @@
 	"downloadKPI": "Download KPI",
 	"kpiPublish": "Are you sure you want to publish this KPI?",
 	"byAssignment": "By Assignment",
-	"approvalsLabel": "Approvals"
+	"approvalsLabel": "Approvals",
+	"filterNoPendingApprovalsFound": "No Approvals pending for the selected filter",
+	"noPendingApprovalsFound": "You do not have any Approvals pending",
+	"pendingLabel": "Pending",
+	"approvedLabel": "Approved"
 }

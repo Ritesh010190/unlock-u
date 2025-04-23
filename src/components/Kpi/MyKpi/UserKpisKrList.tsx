@@ -574,7 +574,12 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 														)}
 														{keyData.kpiType === 2 && <Chip className='manager-chip' label={keyData.kpiTypeName} />}
 														{keyData.kpiType === 3 && <Chip className='self-chip' label={keyData.kpiTypeName} />}
-														{keyData.goalStatusId === 1 && <Chip className='draft-chip' label={t('draft')} />}
+														{keyData.krStatusId === 1 && <Chip className='lagging-chip' label={t('pendingLabel')} />}
+														{keyData.krStatusId === 2 && <Chip className='on-track-chip' label={t('approvedLabel')} />}
+														{keyData.krStatusId === 3 && (
+															<Chip className='at-risk-chip' label={t('NotificationDeclined')} />
+														)}
+														{keyData.krStatusId === 4 && <Chip className='draft-chip' label={t('draft')} />}
 													</Box>
 													<KpiActions
 														keyDetails={keyData}

@@ -782,7 +782,9 @@
 								color: $color-new-common6;
 								border: 1px solid $color-new-common6;
 							}
-							.draft-chip {
+							.draft-chip,
+							.on-track-chip,
+							.lagging-chip {
 								margin-left: 5px;
 							}
 						}
