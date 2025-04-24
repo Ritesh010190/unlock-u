@@ -300,7 +300,7 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 					<Box className='no-records-area no-kpis-area'>
 						<Box className='no-record-message'>
 							<Typography variant='h2' component='h2'>
-								{t('noPendingApprovalsFound')}
+								{t('filterNoPendingApprovalsFound')}
 							</Typography>
 							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 						</Box>
@@ -309,7 +309,7 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 					<Box className='no-records-area no-kpis-area'>
 						<Box className='no-record-message'>
 							<Typography variant='h2' component='h2'>
-								{t('filterNoPendingApprovalsFound')}
+								{t('noPendingApprovalsFound')}
 							</Typography>
 							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 						</Box>
@@ -318,7 +318,7 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 					<Box className='no-records-area no-kpis-area'>
 						<Box className='no-record-message'>
 							<Typography variant='h2' component='h2'>
-								{t('filterNoPendingApprovalsFound')}
+								{t('noPendingApprovalsFound')}
 							</Typography>
 							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 						</Box>
