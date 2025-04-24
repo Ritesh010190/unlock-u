@@ -81,6 +81,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 	const [newKeyList, setNewKeyList] = useState<any>([]);
 	const [isAddClicked, setIsAddClicked] = useState<boolean>(false);
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
+	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
 		if (highlightedId?.kpiId && listingData && listingData.length > 0) {
@@ -631,7 +632,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 												setOpenKrId={() => {}}
 												setErrorOpen={() => {}}
 												errorOpen={false}
-												isEditable={keyData.isEditable}
+												isEditable={keyData.krStatusId === 2 && loggedInUserDetail.employeeId === keyData.employeeId}
 											/>
 										</ListItem>
 									</List>
