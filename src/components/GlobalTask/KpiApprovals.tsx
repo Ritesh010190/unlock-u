@@ -179,6 +179,11 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 				pendingApprovalList[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails[goalKeyIndex].startValue,
 			targetValue:
 				pendingApprovalList[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails[goalKeyIndex].targetValue,
+			workFlowId:
+				pendingApprovalList[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails[goalKeyIndex].workFlowId,
+			workFlowTypeId:
+				pendingApprovalList[userIndex].allKpiDashBoardKpiKrResponse[catIndex].myGoalsDetails[goalKeyIndex]
+					.workFlowTypeId,
 		};
 		const response: any = await dispatch(approveGoalKpi(payload));
 		if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
