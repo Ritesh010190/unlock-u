@@ -135,6 +135,12 @@ export const KpiActions: React.FC<any> = (props: any) => {
 				keyDetails?.startValue != keyData?.startValue)
 		);
 	};
+	const showMsg = (variant: any, messages: any) => {
+		enqueueSnackbar(messages || `Error occurred while fetching comments`, {
+			variant: variant || 'success',
+			autoHideDuration: 3000,
+		});
+	};
 	const handleKrDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		try {
 			if (type === 'save') {
@@ -174,6 +180,10 @@ export const KpiActions: React.FC<any> = (props: any) => {
 						}
 						const response: any = await dispatch(updateKpiKey(keyData));
 						if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+							const { messageList } = response?.data || {};
+							const keys = messageList ? Object.keys(messageList) : [];
+							const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
+							showMsg('success', messages || `Performance improvement plan rights settings updated successfully.`);
 							dispatch(setKpiListReload(true));
 							setKrAttributeEdited(false);
 							setOpenDefaultKrDrawer({ open: false, details: null });
