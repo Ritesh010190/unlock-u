@@ -317,9 +317,9 @@ export const DefaultKpiAttributes = (props: any) => {
 							InputProps={{
 								'aria-label': t('kpiLabel'),
 								disableUnderline: true,
-								disabled: keyData.isEditable === false,
+								disabled: keyData.isTargetModificationAllowed === true,
 							}}
-							disabled={keyData.isEditable === false}
+							disabled={keyData.isTargetModificationAllowed === true}
 							id='inputKpiTitle'
 							//label={t('kpiLabel')}
 							onChange={handleKrNameChange}
