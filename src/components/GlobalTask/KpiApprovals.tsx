@@ -263,7 +263,15 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 			}
 		}
 	};
-	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string, taggedUser = {}) => {
+	const handleCfrOpen = (
+		event: any,
+		type: number,
+		kr: any,
+		okr: any,
+		tabToOpen?: string,
+		taggedUser = {},
+		userData = {}
+	) => {
 		if (Boolean(okr) || Boolean(kr)) {
 			setOpenCFR(true);
 			setModalCfrData({
@@ -271,6 +279,7 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 				okr: okr,
 				kr: { ...kr, source: kr.goalKeyId },
 				taggedUser: taggedUser,
+				userData: [userData],
 			});
 		}
 	};
@@ -467,7 +476,7 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 															</Badge>
 														}
 														handleClick={(e: any) => {
-															handleCfrOpen(e, 5, kpi, category, 'conversation', {});
+															handleCfrOpen(e, 5, kpi, category, 'conversation', {}, user.userData);
 															setOpenCFR(true);
 														}}
 														title={t('conversationLabel')}
@@ -499,6 +508,8 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 							okr={modalCfrData.okr}
 							type={modalCfrData.type}
 							taggedUser={modalCfrData.taggedUser}
+							userListingData={modalCfrData.userData}
+							useStaticData={true}
 							setIsTaskModified={setIsTaskModified}
 							openCFR={openCFR}
 							setOpenCFR={setOpenCFR}

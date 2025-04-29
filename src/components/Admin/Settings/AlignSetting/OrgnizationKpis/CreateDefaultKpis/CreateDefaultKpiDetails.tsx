@@ -428,6 +428,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 														<></>
 													)}
 												</Box>
+												1
 												<Box className='create-default-kr-head-inner-right'>
 													{krItem?.name && krItem?.name?.trim() !== '' && (
 														<OrgKpisAssignChip
