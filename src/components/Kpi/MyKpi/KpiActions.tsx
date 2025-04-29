@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box } from '@material-ui/core';
+import { Badge, Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { DeleteIcon } from '../../../config/svg/CommonSvgIcon';
@@ -14,7 +14,16 @@ import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
 import { setKpiListReload, updateKpiKey } from '../../../action/MyKpis';
 import { useSnackbar } from 'notistack';
-
+import { ConversationIcon } from '../../../config/svg/CommonSvg';
+import { Cfr } from '../../Goals/Cfr';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import {
+	addConversation,
+	deleteConversation,
+	getConversation,
+	likeConversation,
+	UpdateConversation,
+} from '../../../action/cfr';
 export const KpiActions: React.FC<any> = (props: any) => {
 	const {
 		keyDetails,
@@ -34,6 +43,13 @@ export const KpiActions: React.FC<any> = (props: any) => {
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [krAttributeEdited, setKrAttributeEdited] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
+	const { conversationList, getConversationStatus } = useSelector((state: any) => state.cfrReducer);
+	const [openCFR, setOpenCFR] = useState<boolean>(false);
+	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
+	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {}, taggedUser: {} });
+	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
+	const [unsavedCfrProps, setUnsavedCfrProps] = React.useState<any>({ open: false, event: null, source: '' });
+	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
 		setShowLoader && setShowLoader(false);
@@ -214,6 +230,64 @@ export const KpiActions: React.FC<any> = (props: any) => {
 			autoHideDuration: 3000,
 		});
 	};
+	const handleCfrOpen = (
+		event: any,
+		type: number,
+		kr: any,
+		okr: any,
+		tabToOpen?: string,
+		taggedUser = {},
+		userData = {}
+	) => {
+		if (Boolean(okr) || Boolean(kr)) {
+			setOpenCFR(true);
+			setModalCfrData({
+				type: type,
+				okr: okr,
+				kr: { ...kr, source: kr.goalKeyId },
+				taggedUser: taggedUser,
+				userData: [userData],
+			});
+		}
+	};
+	const getConversationData = (data: any) => {
+		dispatch(getConversation(data));
+	};
+	const addConversationData = (data: any) => {
+		return dispatch(addConversation(data));
+	};
+	const updateConversationData = (data: any) => {
+		return dispatch(UpdateConversation(data));
+	};
+	const likeConversationData = (data: any) => {
+		return dispatch(likeConversation(data));
+	};
+	const deleteConversationData = (data: any) => {
+		return dispatch(deleteConversation(data));
+	};
+
+	const handleCfrDrawerClose = (event: any, type: string) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'save') {
+			event.preventDefault();
+			setOpenCFR(false);
+			if (modalCfrData.type === 1 && modalCfrData?.okr?.isUnreadConversation === true) {
+				modalCfrData.okr.isUnreadConversation = false;
+			} else if (modalCfrData.type === 2 && modalCfrData?.kr?.isUnreadConversation === true) {
+				modalCfrData.kr.isUnreadConversation = false;
+			}
+			//props.resetConversation();
+			//props.resetNotes();
+		} else if (type === 'cancel') {
+			if (isTaskModified) {
+				setUnsavedCfrProps({ open: true, event: null, source: 'close' });
+			} else {
+				setOpenCFR(false);
+				setUnsavedCfrProps({ open: false, event: null, source: '' });
+			}
+		}
+	};
 	const handlePerformanceCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -306,6 +380,20 @@ export const KpiActions: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
+				<OKRButton
+					className={`conversation-btn`}
+					wrapClassName={'conversation-btn-wrap'}
+					icon={
+						<Badge variant='dot' className='dot-bubble' overlap='circular'>
+							<ConversationIcon />
+						</Badge>
+					}
+					handleClick={(e: any) => {
+						handleCfrOpen(e, 5, keyData, krIndex, 'conversation', {}, keyData.managerDeatils);
+						setOpenCFR(true);
+					}}
+					title={t('conversationLabel')}
+				/>
 			</Box>
 
 			{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (
@@ -352,6 +440,48 @@ export const KpiActions: React.FC<any> = (props: any) => {
 					message={modalPerformanceProps?.message || ''}
 					handleCloseModal={handlePerformanceCloseModal}
 					modalOpen={modalPerformanceProps.open}
+				/>
+			)}
+			{openCFR && (
+				<OKRDrawer
+					open={openCFR}
+					drawerClassName={'main-drawer-panel main-drawer-titlepanel ok-cfr-panel'}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={''}
+					drawerHead={false}
+					children={
+						<Cfr
+							isCfrUpdated={isCfrUpdated}
+							setIsCfrUpdated={setIsCfrUpdated}
+							{...props}
+							kr={modalCfrData.kr}
+							okr={modalCfrData.okr}
+							type={modalCfrData.type}
+							taggedUser={modalCfrData.taggedUser}
+							userListingData={modalCfrData.userData}
+							useStaticData={true}
+							setIsTaskModified={setIsTaskModified}
+							openCFR={openCFR}
+							setOpenCFR={setOpenCFR}
+							setUnsavedCfrProps={setUnsavedCfrProps}
+							unsavedCfrProps={unsavedCfrProps}
+							getConversation={getConversationData}
+							addConversation={addConversationData}
+							UpdateConversation={updateConversationData}
+							likeConversation={likeConversationData}
+							deleteConversation={deleteConversationData}
+							conversationList={conversationList}
+							getConversationStatus={getConversationStatus}
+							selectTab={'conversation'}
+						/>
+					}
+					moreButton={false}
+					handleDrawerClose={(event: any) => handleCfrDrawerClose(event, 'cancel')}
+					handleSaveClick={(event: any) => handleCfrDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleCfrDrawerClose(event, 'cancel')}
+					hideDefaultButton={true}
+					isAnyDrawerOpened={props.isAnyDrawerOpened}
+					appDrawerInfo={props.appDrawerInfo}
 				/>
 			)}
 		</>
