@@ -941,7 +941,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			],
 		});
 	};
-	//Mummy ko bol do hm ghumner jaenge
 	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number, krIndex = -1) => {
 		try {
 			const { defaultGoalKeys } = defaultOkrFormDetails || {};
@@ -998,7 +997,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 							};
 					  })
 					: [];
-			console.log('updatedAssignIds', updatedAssignIds);
 			let updatedDefaultGoalKeys = defaultGoalKeys && defaultGoalKeys?.length ? [...defaultGoalKeys] : [];
 			updatedDefaultGoalKeys = [...defaultGoalKeys]?.map((rec: any, recIndex: number) => {
 				if (krIndex !== -1 && krIndex === recIndex) {
@@ -1012,7 +1010,6 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 									if (!item.targetSetType || item.targetSetType === 0) {
 										isAllChecked = false;
 									}
-									console.log('rec?.defaultGoalKeyAssignMappings', rec?.defaultGoalKeyAssignMappings);
 									return {
 										...item,
 										defaultGoalKeyAssignMappingId: Enums.ZERO,
