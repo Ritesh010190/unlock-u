@@ -142,13 +142,17 @@ export const KpiActions: React.FC<any> = (props: any) => {
 		delete keyDetails.krNameErrorMsg;
 	};
 	const isSendForApproval = () => {
+		const hasChanges =
+			keyDetails?.metricId !== keyData?.metricId ||
+			keyDetails?.targetValue !== keyData?.targetValue ||
+			keyDetails?.startValue !== keyData?.startValue;
+
 		return (
 			isAllowToSendApproval === true &&
 			keyDetails.kpiType === 1 &&
-			(keyDetails.krStatusId === 4 || keyDetails.krStatusId === 1) &&
-			(keyDetails?.metricId != keyData?.metricId ||
-				keyDetails?.targetValue != keyData?.targetValue ||
-				keyDetails?.startValue != keyData?.startValue)
+			// Allow enabling button if there are changes, even in pending state
+			(keyDetails.krStatusId === 1 || keyDetails.krStatusId === 4) &&
+			hasChanges
 		);
 	};
 	const showMsg = (variant: any, messages: any) => {
@@ -288,6 +292,14 @@ export const KpiActions: React.FC<any> = (props: any) => {
 			}
 		}
 	};
+	const isButtonDisabled = () => {
+		// Disable button if in pending state (krStatusId === 1) with no changes
+		if (keyDetails.krStatusId === 1 && !isSendForApproval()) {
+			return true;
+		}
+		// Otherwise, check other conditions
+		return checkDisableButton() || keyData.isEditable === false;
+	};
 	const handlePerformanceCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -423,8 +435,14 @@ export const KpiActions: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 					}
-					isSaveButtonDisabled={isSendForApproval() ? false : checkDisableButton() || keyData.isEditable === false}
-					saveButtonText={isSendForApproval() ? t('Send for Approval') : 'Submit'}
+					isSaveButtonDisabled={isButtonDisabled()}
+					saveButtonText={
+						keyDetails.krStatusId === 1 && !isSendForApproval()
+							? t('Send for Approval')
+							: isSendForApproval()
+							? t('Send for Approval')
+							: t('Submit')
+					}
 					handleDrawerClose={(event: any) => handleKrDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleKrDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleKrDrawerClose(event, 'cancel')}
