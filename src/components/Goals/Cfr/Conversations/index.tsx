@@ -59,6 +59,8 @@ export const Conversations: React.FC<any> = (props) => {
 		hideBox,
 		userTagged,
 		setUserTaggged,
+		useStaticData = false,
+		userListingData = [],
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -516,6 +518,8 @@ export const Conversations: React.FC<any> = (props) => {
 					imageList={imageList}
 					showAvatar={true}
 					avatarUserDetails={loggedInUserDetail}
+					userListingData={userListingData}
+					useStaticData={useStaticData}
 					placeholderText={
 						canEditOrModify() ? t('conversationPlaceholdarText') : t('conversationPeoplePlaceholdarText')
 					}
@@ -598,6 +602,8 @@ export const Conversations: React.FC<any> = (props) => {
 																		isTaskEdited={isTaskEdited}
 																		setIsTaskEdited={setIsTaskEdited}
 																		setUnsavedCfrProps={setUnsavedCfrProps}
+																		userListingData={userListingData}
+																		useStaticData={useStaticData}
 																	/>
 																) : (
 																	<ReadMore {...props} text={item.description} isHtmlContent={true} />
