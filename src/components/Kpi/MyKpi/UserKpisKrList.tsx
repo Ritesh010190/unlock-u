@@ -533,7 +533,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 															e.stopPropagation();
 														}}
 													>
-														{keyData.kpiType === 3 ? (
+														{keyData.isEditable ? (
 															!keyData.edit ? (
 																<Box
 																	id={`kr-name-${keyData?.goalKeyId}`}

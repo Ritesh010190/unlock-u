@@ -20,7 +20,7 @@
 	background: $color-white;
 	border: 1.4px solid $color-border-tile;
 	@include border-radius(6px);
-	padding: 30px;
+	padding: 25px;
 	margin-bottom: 10px;
 	&.general-settings {
 		.col-full {
@@ -64,8 +64,10 @@
 	&.perform-input-stream {
 		position: relative;
 		.setting-blue-box {
+			padding: 10px;
 			margin-right: 5px;
 			min-width: auto;
+			width: 20%;
 			flex: 1 1;
 			&:last-child {
 				margin-right: 0px;
@@ -152,6 +154,15 @@
 				}
 			}
 		}
+		.perform-txt-field {
+			&.drawer-date-field {
+				input {
+					&.form-control {
+						font-size: $font-size-h6;
+					}
+				}
+			}
+		}
 	}
 	.perform-visibility-settings {
 		.setting-row {
@@ -232,7 +243,7 @@
 /**setting blue box css start here**/
 .setting-blue-box {
 	background: $color-bg-form;
-	padding: 20px 15px;
+	padding: 15px;
 	@include border-radius(6px);
 	width: 25%;
 	min-width: 25%;
@@ -241,7 +252,7 @@
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
-		margin-bottom: 20px;
+		margin-bottom: 10px;
 		@media screen and (max-width: 1250px) {
 			@include align-items(flex-start);
 			@include flex-direction(column);
@@ -286,7 +297,7 @@
 		}
 	}
 	.perform-txt-field {
-		margin-top: 15px;
+		margin-top: 20px;
 		display: block;
 		&.drawer-date-field {
 			.error-field {
@@ -333,7 +344,7 @@
 	}
 	&.committed-okr-box {
 		.committed-okr-des-box {
-			margin-top: 50px;
+			margin-top: 20px;
 		}
 	}
 }

@@ -134,75 +134,149 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	return (
 		<Box className='col-full '>
 			{checkSupportPermissionType(supportModuleAlignOkr) ? (
-				<Box className='setting-blue-box committed-okr-box'>
-					<Box className='setting-blue-box-head'>
-						<Box className='head-left'>
-							<CommittedIcon />
-							<Typography>{t('committedOKRsPrg')}</Typography>
-						</Box>
-						<FormControlLabel
-							control={
-								<Switch
-									name='isOkrProgressPercentage'
-									disabled={type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false}
-									checked={Boolean(performanceFormData?.isOkrProgressPercentage)}
-									onChange={handlePerformanceReviewValueChange}
-								/>
-							}
-							label={''}
-							className='toggle-label toggle-no-label'
-						/>
-					</Box>
-
-					<Box className='setting-user-action'>
-						<Box className='setting-des perform-txt-field'>
-							{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
-							<TextField
-								fullWidth
-								className='helperText-bottom'
-								placeholder={t('percentScore')}
-								label={
-									<>
-										<WeightIcon /> {t('weightageLabel')}
-									</>
+				<>
+					<Box className='setting-blue-box committed-okr-box'>
+						<Box className='setting-blue-box-head'>
+							<Box className='head-left'>
+								<CommittedIcon />
+								<Typography>{t('kpisLabel')}</Typography>
+							</Box>
+							<FormControlLabel
+								control={
+									<Switch
+										name='isKpiEnabled'
+										disabled={
+											type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+										}
+										checked={Boolean(performanceFormData?.isKpiEnabled)}
+										onChange={handlePerformanceReviewValueChange} // here
+									/>
 								}
-								disabled={
-									!performanceFormData?.isOkrProgressPercentage ||
-									type === 'View' ||
-									(type === 'Edit' && editableDetails.status === Enums.TWO)
-										? true
-										: false
-								}
-								value={performanceFormData?.okrProgressPercentage || '0'}
-								onChange={handlePerformanceReviewValueChange}
-								name={'okrProgressPercentage'}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								inputProps={{
-									maxLength: Enums.FIVE,
-									inputType: 'numberFieldProgress',
-								}}
-								InputProps={{
-									inputComponent: NumberFormatComponent,
-									'aria-label': t('percentScore'),
-									disableUnderline: true,
-									endAdornment: (
-										<InputAdornment position='end'>
-											<>%</>
-										</InputAdornment>
-									),
-								}}
+								label={''}
+								className='toggle-label toggle-no-label'
 							/>
 						</Box>
+
+						<Box className='setting-user-action'>
+							<Box className='setting-des perform-txt-field'>
+								{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
+								<TextField
+									fullWidth
+									className='helperText-bottom'
+									placeholder={t('percentScore')}
+									label={
+										<>
+											<WeightIcon /> {t('weightageLabel')}
+										</>
+									}
+									disabled={
+										!performanceFormData?.isKpiEnabled ||
+										type === 'View' ||
+										(type === 'Edit' && editableDetails.status === Enums.TWO)
+											? true
+											: false
+									}
+									value={performanceFormData?.kpiPercentage || '0'}
+									onChange={handlePerformanceReviewValueChange}
+									name={'kpiPercentage'}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									inputProps={{
+										maxLength: Enums.FIVE,
+										inputType: 'numberFieldProgress',
+									}}
+									InputProps={{
+										inputComponent: NumberFormatComponent,
+										'aria-label': t('percentScore'),
+										disableUnderline: true,
+										endAdornment: (
+											<InputAdornment position='end'>
+												<>%</>
+											</InputAdornment>
+										),
+									}}
+								/>
+							</Box>
+						</Box>
+						<Box className='committed-okr-des-box'>
+							<Typography variant='h6'>{t('The KPIs have the same duration as the KPI cycle')}</Typography>
+						</Box>
 					</Box>
-					<Box className='committed-okr-des-box'>
-						<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+
+					<Box className='setting-blue-box committed-okr-box'>
+						<Box className='setting-blue-box-head'>
+							<Box className='head-left'>
+								<CommittedIcon />
+								<Typography>{t('okrsLabel')}</Typography>
+							</Box>
+							<FormControlLabel
+								control={
+									<Switch
+										name='isOkrProgressPercentage'
+										disabled={
+											type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+										}
+										checked={Boolean(performanceFormData?.isOkrProgressPercentage)}
+										onChange={handlePerformanceReviewValueChange}
+									/>
+								}
+								label={''}
+								className='toggle-label toggle-no-label'
+							/>
+						</Box>
+
+						<Box className='setting-user-action'>
+							<Box className='setting-des perform-txt-field'>
+								{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
+								<TextField
+									fullWidth
+									className='helperText-bottom'
+									placeholder={t('percentScore')}
+									label={
+										<>
+											<WeightIcon /> {t('weightageLabel')}
+										</>
+									}
+									disabled={
+										!performanceFormData?.isOkrProgressPercentage ||
+										type === 'View' ||
+										(type === 'Edit' && editableDetails.status === Enums.TWO)
+											? true
+											: false
+									}
+									value={performanceFormData?.okrProgressPercentage || '0'}
+									onChange={handlePerformanceReviewValueChange}
+									name={'okrProgressPercentage'}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									inputProps={{
+										maxLength: Enums.FIVE,
+										inputType: 'numberFieldProgress',
+									}}
+									InputProps={{
+										inputComponent: NumberFormatComponent,
+										'aria-label': t('percentScore'),
+										disableUnderline: true,
+										endAdornment: (
+											<InputAdornment position='end'>
+												<>%</>
+											</InputAdornment>
+										),
+									}}
+								/>
+							</Box>
+						</Box>
+						<Box className='committed-okr-des-box'>
+							<Typography variant='h6'>{t('performCommittedOkr')}</Typography>
+						</Box>
 					</Box>
-				</Box>
+				</>
 			) : (
 				<></>
 			)}
+
 			<Box className='setting-blue-box'>
 				<Box className='setting-blue-box-head'>
 					<Box className='head-left'>
