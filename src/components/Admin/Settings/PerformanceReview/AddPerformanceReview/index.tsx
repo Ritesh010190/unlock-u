@@ -1651,7 +1651,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									</Box>
 								</FormControl>
 							</Box>
-							H
 							<PerformanceInputStream
 								{...props}
 								performanceFormData={performanceFormData}
