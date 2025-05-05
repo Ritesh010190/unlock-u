@@ -1745,7 +1745,7 @@ export const TeamsAssessment = (props: any) => {
 						<UserSnapshot
 							openSnapshot={openSnapshot}
 							selectedUser={selectedUser}
-							// performanceCycle={performanceCycle}
+							performanceCycle={performanceCycle}
 							handleDrawerClose={handleDrawerClose}
 							// isTeamAssessment={props.fromTeamAssessment ? true : false}
 						/>

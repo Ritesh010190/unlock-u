@@ -210,7 +210,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											: kr.contributorsContribution + '%'
 									}`}
 								</Typography>
-								<Typography variant='body2'>{t('MyGoalPdfNotStarted')}</Typography>
+								<Typography variant='body2'>{t('notStartedLabel')}</Typography>
 							</Fragment>
 						) : null}
 					</>

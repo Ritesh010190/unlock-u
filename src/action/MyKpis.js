@@ -10,6 +10,7 @@ import {
 	updateKpiDescriptionAPI,
 	getKpiPendingApprovalListAPI,
 	approveKpiAPI,
+	getKpiProgressStatusAndPerformanceAPI,
 } from '../services/MyKpiService';
 import { getCycleDetailsApi } from '../services/CommonService';
 import * as actionTypes from './actionTypes';
@@ -50,6 +51,12 @@ export const deleteUserKpi = (payload) => {
 export const getKpiDrApiDetails = (data) => {
 	return () => {
 		return myKpiDrAPI(data);
+	};
+};
+
+export const getKpiProgressStatusAndPerformance = (data) => {
+	return () => {
+		return getKpiProgressStatusAndPerformanceAPI(data);
 	};
 };
 
