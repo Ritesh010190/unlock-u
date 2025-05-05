@@ -16,6 +16,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { currentOrgTabs, currentRolePermissionsTabs, currentSettingTabs } from '../../action/common';
 import { AddBulkFormDrawer } from './Settings/AlignGoalsSetting/AddBulkForm';
 import { RolesAndPermissions } from './RolesAndPermissions';
+import { AddBulkKpiFormDrawer } from './Settings/AlignGoalsSetting/AddBulkKpi';
 
 interface SettingDropdownSelected {
 	open: boolean;
@@ -311,7 +312,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				)}
 
 				{goalBulkFormOpen.open && (
-					<AddBulkFormDrawer
+					<AddBulkKpiFormDrawer
 						{...props}
 						tabSelected={tabSelected}
 						addUserClick={handleMenuClick}

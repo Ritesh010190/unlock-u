@@ -2140,7 +2140,9 @@
 	"isResponseMandatory": "Is response mandatory?",
 	"bulkGoalFormUploadHeading": " to add or edit “up to 20” forms at once.",
 	"addBulkGoalFormUpload": "Bulk Goal Form Upload",
+	"addBulkKpiFormUpload": "Bulk KPI Form Upload",
 	"addBulkGoalForms": "Add Bulk Goal Forms",
+	"addBulkKpiForms": "Add Bulk KPI Forms",
 	"directReportsGoals": "Direct Reports Goals",
 	"myDirectReportsGoals": "My Direct Reports Goals",
 	"countOfPendingApprovals": "Count of pending approvals",
@@ -2423,6 +2425,8 @@
 	"noPendingApprovalsFound": "You do not have any Approvals pending",
 	"pendingLabel": "Pending",
 	"approvedLabel": "Approved",
-	"okrsProgress":"OKRs Progress",
-	"kpisProgress":"KPIs Progress"
+	"importKpi": "Import KPIs",
+	"committedKpis": "Committed KPIs",
+	"okrsProgress": "OKRs Progress",
+	"kpisProgress": "KPIs Progress"
 }

@@ -96,6 +96,9 @@ export const GET_SELF_REVIEW_LISTING = `${UserManagement}/PerformanceGoalReviewC
 export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/GetDetails`;
 export const PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/ValidateBulkUploadGoalForm`;
 export const PERFORMANCE_FORM_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/BulkUploadGoalForm`;
+
+export const KPI_VALIDATE_BULK_UPLOAD = `${OkrManagement}/DefaultOkr/BulkKpiValidate`;
+export const KPI_BULK_UPLOAD = `${OkrManagement}/DefaultOkr/ImportKpi`;
 export const PERFORMANCE_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
 export const IS_TIMEFRAME_OVERLAP = `${UserManagement}/PerformanceGoalCycle/TimeframeOverlap`;
 export const ASSIGN_USER_SEARCH_BY_NAME = `${UserManagement}/PerformanceGoalCycleEmployee/SearchAssignUserByName`;

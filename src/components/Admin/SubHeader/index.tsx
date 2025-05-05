@@ -340,23 +340,18 @@ export const SubHeader: React.FC<any> = (props) => {
 												{/* <ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} /> */}
 												<ListItemText primary={`${t('createNewOrganizationKpi')}`} />
 											</ListItem>
-											{/* <ListItem id='import-okrs-tab' onClick={handleImportDrawerOpen}>
-												<ListItemAvatar>
-													<ImportOkrsIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('importOkrs')} />
-											</ListItem>
 											<ListItem
-												id='copy-okrs-tab'
-												onClick={() => {
-													dispatch(openAdminCopyOkr(true));
+												id='add-bulk-goal-form-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleBulkGoalFormOpen(e, true, '');
 												}}
 											>
 												<ListItemAvatar>
-													<CopyOkrsIconColored />
+													<ImportOkrsIcon />
 												</ListItemAvatar>
-												<ListItemText primary={t('copyOKRs')} />
-											</ListItem> */}
+												<ListItemText primary={t('importKpi')} />
+											</ListItem>
 										</>
 									}
 									connectorIcon={true}

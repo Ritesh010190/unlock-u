@@ -98,6 +98,8 @@ import {
 	goalReveiwStatusDownloadReportAPI,
 	goalReveiwDetailsDownloadReportAPI,
 	downloadSelfAssessmentCycleDataAPI,
+	validateBulkUploadKpiApi,
+	bulkUploadKpiApi,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -833,6 +835,18 @@ export const validateBulkUploadGoalForm = (data) => {
 export const bulkUploadGoalForm = (data) => {
 	return () => {
 		return bulkUploadGoalFormApi(data);
+	};
+};
+
+export const validateBulkUploadKpiList = (data) => {
+	return () => {
+		return validateBulkUploadKpiApi(data);
+	};
+};
+
+export const bulkUploadKpiList = (data) => {
+	return () => {
+		return bulkUploadKpiApi(data);
 	};
 };
 

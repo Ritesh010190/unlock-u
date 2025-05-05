@@ -49,6 +49,8 @@ import {
 	GOAL_CYCLE_DOWNLOAD,
 	PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD,
 	PERFORMANCE_FORM_BULK_UPLOAD,
+	KPI_VALIDATE_BULK_UPLOAD,
+	KPI_BULK_UPLOAD,
 	SAVE_PERFORMANCE_WORKFLOW,
 	SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE,
 	POST_GOALS_REVIEW,
@@ -178,6 +180,8 @@ export const getFinalRatingLogAPI = (data) => getRequest(`${FINAL_RATING_LOG_LIS
 
 export const validateBulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD}`, data);
 export const bulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_BULK_UPLOAD}`, data);
+export const validateBulkUploadKpiApi = (data) => postRequest(`${KPI_VALIDATE_BULK_UPLOAD}`, data);
+export const bulkUploadKpiApi = (data) => postRequest(`${KPI_BULK_UPLOAD}`, data);
 export const savePerformanceWorkflowAPI = (data) => putRequest(`${SAVE_PERFORMANCE_WORKFLOW}`, data);
 export const savePerformanceWorkflowCurrentStageAPI = (data) =>
 	getRequest(`${SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE}?${data}`, data);
