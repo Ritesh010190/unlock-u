@@ -389,13 +389,27 @@ export default function AppRoutes(props) {
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'mykpi') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
-			const userId = urlItem[1] ? parseInt(urlItem[1]) : 0;
-			const cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
-			const kpiId = urlItem[3] ? parseInt(urlItem[3]) : 0;
-			const kpiKrId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+			let userId = 0;
+			let cycleId = 0;
+			let kpiId = 0;
+			let kpiKrId = 0;
+			let conversationId = 0;
+			if (urlItem[0] === 'mykpi') {
+				userId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+				cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+				kpiId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+				kpiKrId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+				conversationId = urlItem[5] ? parseInt(urlItem[5]) : 0;
+			} else if (urlItem[0] === 'kpi-conversation') {
+				conversationId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+				userId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+				cycleId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+				kpiId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+				kpiKrId = urlItem[5] ? parseInt(urlItem[5]) : 0;
+			}
 			store.dispatch(currentDashboardTab(9));
 			if (kpiId) {
-				store.dispatch(highlightKpi({ kpiId, kpiKrId }));
+				store.dispatch(highlightKpi({ kpiId, kpiKrId, conversationId }));
 			}
 			if (cycleId) {
 				setLocalStorageItem('cycleId2', cycleId);
@@ -647,7 +661,7 @@ export default function AppRoutes(props) {
 						history.push(GOAL_REVIEW);
 					}, 3000);
 					history.push(HOME);
-				} else if (urlType === 'mykpi') {
+				} else if (urlType === 'mykpi' || urlType === 'kpi-conversation') {
 					setTimeout(() => {
 						store.dispatch(currentDashboardTabForSO(false));
 						store.dispatch(currentDashboardTab(9));

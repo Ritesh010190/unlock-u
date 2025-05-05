@@ -61,6 +61,7 @@ export const Conversations: React.FC<any> = (props) => {
 		setUserTaggged,
 		useStaticData = false,
 		userListingData = [],
+		highlightedConversation = 0,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -107,7 +108,14 @@ export const Conversations: React.FC<any> = (props) => {
 			setShowEditor(true);
 		}
 	}, [userTagged]);
-
+	useEffect(() => {
+		if (highlightedConversation) {
+			setSavedId(highlightedConversation);
+			setTimeout(() => {
+				setSavedId(0);
+			}, 5000);
+		}
+	}, [highlightedConversation]);
 	React.useEffect(() => {
 		setListPending(true);
 		getConversation();

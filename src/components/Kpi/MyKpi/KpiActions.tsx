@@ -50,6 +50,28 @@ export const KpiActions: React.FC<any> = (props: any) => {
 	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
 	const [unsavedCfrProps, setUnsavedCfrProps] = React.useState<any>({ open: false, event: null, source: '' });
 	const loggedInUserDetail = getUserDetails();
+	const { highlightedId } = useSelector((state: any) => state.kpiReducer);
+
+	useEffect(() => {
+		if (
+			highlightedId?.conversationId &&
+			highlightedId?.conversationId !== 0 &&
+			mode === 'Edit' &&
+			keyDetails &&
+			keyDetails?.goalKeyId === highlightedId?.kpiKrId
+		) {
+			handleCfrOpen(
+				{},
+				5,
+				{ ...keyData, highlightedId: highlightedId?.conversationId },
+				krIndex,
+				'conversation',
+				{},
+				keyData.managerDetails
+			);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [highlightedId]);
 
 	useEffect(() => {
 		setShowLoader && setShowLoader(false);
