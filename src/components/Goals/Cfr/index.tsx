@@ -204,6 +204,7 @@ export const Cfr: React.FC<any> = (props) => {
 								hideBox={hideBox}
 								userTagged={userTagged}
 								setUserTaggged={setUserTaggged}
+								highlightedConversation={kr?.highlightedId || 0}
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={1}>

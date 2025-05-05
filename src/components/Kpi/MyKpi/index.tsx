@@ -179,7 +179,6 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			setTimeout(() => {
 				console.log('highlightedId - ININ', highlightedId);
 				dispatch(highlightKpi({}));
-				setExpandedKrList([]);
 			}, 5000);
 		}
 	}, [highlightedId, listingData]);
