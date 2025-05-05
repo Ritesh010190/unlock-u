@@ -83,14 +83,6 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 
-	useEffect(() => {
-		if (highlightedId?.kpiId && listingData && listingData.length > 0) {
-			handleExpandKeyResult({}, { goalObjectiveId: highlightedId?.kpiId });
-			setTimeout(() => {
-				dispatch(highlightKpi({}));
-			}, 5000);
-		}
-	}, [highlightedId, listingData]);
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
 			variant: variant,
@@ -533,7 +525,8 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 															e.stopPropagation();
 														}}
 													>
-														{keyData.isEditable ? (
+														{keyData.isTargetModificationAllowed ||
+														keyData.createdBy === loggedInUserDetail.employeeId ? (
 															!keyData.edit ? (
 																<Box
 																	id={`kr-name-${keyData?.goalKeyId}`}

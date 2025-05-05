@@ -65,6 +65,7 @@ import {
 	updateRoute,
 	showOnCreatePopup,
 	notificationOkrCycle,
+	cycleDetailsUpdated,
 } from '../../action/common';
 import {
 	setPipImprovementData,
@@ -541,10 +542,37 @@ export default function Notification(props) {
 		}
 		if (cycleId) {
 			setLocalStorageItem('cycleId2', cycleId);
+			dispatch(cycleDetailsUpdated(true));
 		}
 		handleNotificationClose();
 		dispatch(updateRoute(HOME));
 		history.push(HOME);
+	};
+
+	const handlePendingApprovalNotification = (item) => {
+		const { url } = item || {};
+		const urlValues = url && url.includes('/') ? url.split('/') : [];
+		const userId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+		const cycleId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+		const goalObjectiveId = urlValues[3] ? parseInt(urlValues[3]) : 0;
+		const goalKeyId = urlValues[4] ? parseInt(urlValues[4]) : 0;
+		//  'pending-approval/16276 - userId/1336 - cycleId/80598 - goalObjectiveId/133139 - goalKeyId';
+		dispatch(
+			globalTaskNotificationRedirection({
+				isRedirected: true,
+				taskName: '',
+				userId: userId,
+				cycleId: cycleId,
+				goalObjectiveId: parseInt(goalObjectiveId),
+				goalKeyId: parseInt(goalKeyId),
+				tabId: Enums.FOUR,
+				isCompleted: false,
+			})
+		);
+		setLocalStorageItem('taskRedirected', true);
+		handleNotificationClose();
+		dispatch(updateRoute(GLOBAL_Task));
+		history.push(GLOBAL_Task);
 	};
 
 	const handleRecognizeNotification = (item) => {
@@ -1468,6 +1496,20 @@ export default function Notification(props) {
 		return false;
 	};
 
+	const checkPendingApprovalNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (notification.url && notification.url.includes('pending-approval/')) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+
 	const checkPerformanceGoalNotification = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
@@ -1791,6 +1833,24 @@ export default function Notification(props) {
 						</ListItemText>
 					) : checkKpiNotification(item) ? (
 						<ListItemText onClick={(e) => handleKpiNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
+							{item.url.includes('ChangeLeader') && (
+								<Box className='notification-actions'>
+									<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+										{t('viewOkr')}
+									</Button>
+								</Box>
+							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					) : checkPendingApprovalNotification(item) ? (
+						<ListItemText onClick={(e) => handlePendingApprovalNotification(item)}>
 							<Typography
 								id={`notification-msg-${item.id}`}
 								component='p'

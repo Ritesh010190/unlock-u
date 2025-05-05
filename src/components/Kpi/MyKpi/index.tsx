@@ -9,6 +9,7 @@ import {
 	getAdminDefaultKpiList,
 	getDefaultKpiCycleDetails,
 	getKpiProgress,
+	highlightKpi,
 	setKpiFilters,
 	setKpiListReload,
 	setShowKpiCreateOpen,
@@ -26,12 +27,12 @@ export const MyKpis: React.FC<any> = (props: any) => {
 
 	const { t } = useTranslation();
 	const [isCreateOpen, setIsCreateOpen] = useState<any>(false);
-	const { cycleDetailsForDefaultKpi } = useSelector((state: any) => state.kpiReducer);
+	const { cycleDetailsForDefaultKpi, highlightedId } = useSelector((state: any) => state.kpiReducer);
 	const { reloadKpiList, showKpiCreateOpen, dashboardProgressData, finalFilterCondition, defaultSearchFilter } =
 		useSelector((state: any) => state.kpiReducer);
 	const cycleId = getLocalStorageItem('cycleId2') ? parseInt(getLocalStorageItem('cycleId2') || '0') : 0;
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
-	const [currentCycleId, setCurrentCycleId] = useState(cycleId);
+	const [currentCycleId, setCurrentCycleId] = useState(0);
 	const dispatch = useDispatch();
 	const [listLoading, setListLoading] = useState(false);
 	const [listingData, setListingData] = useState<any>([]);
@@ -48,8 +49,10 @@ export const MyKpis: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		setAppliedFilter(false);
-		defaultOkrAPICall(true, false);
-		console.log('selectedCycleDetails, cycleId', selectedCycleDetails, cycleId);
+		if (currentCycleId !== cycleId) {
+			defaultOkrAPICall(true, false);
+			setCurrentCycleId(cycleId);
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedCycleDetails, cycleId]);
 	useEffect(() => {
@@ -61,6 +64,7 @@ export const MyKpis: React.FC<any> = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [reloadKpiList]);
 	useEffect(() => {
+		setListingData([]);
 		dispatch(getDefaultKpiCycleDetails(`organisationId=${userDetail.organisationId}&cycleType=2`));
 		dispatch(setShowKpiCreateOpen(false));
 
@@ -138,7 +142,8 @@ export const MyKpis: React.FC<any> = (props: any) => {
 		}, 800);
 	};
 	const defaultOkrAPICall = (showLoading = true, useFilters = true) => {
-		if (selectedCycleDetails) {
+		if (1 || selectedCycleDetails) {
+			//console.trace();
 			showLoading && setListLoading(true);
 			let filters: any = { ...finalFilterCondition };
 			// Parameter for post
@@ -165,6 +170,29 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			//progresscardapi call
 		}
 	};
+
+	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
+	useEffect(() => {
+		if (highlightedId?.kpiId && listingData && listingData.length > 0) {
+			setExpandedKrList([...expandedKrList, highlightedId?.kpiId]);
+			console.log('highlightedId', highlightedId);
+			setTimeout(() => {
+				console.log('highlightedId - ININ', highlightedId);
+				dispatch(highlightKpi({}));
+				setExpandedKrList([]);
+			}, 5000);
+		}
+	}, [highlightedId, listingData]);
+	const handleExpandKeyResult = (e: any, okr: any) => {
+		let list = Object.assign([], expandedKrList);
+		const elementIndex = list.indexOf(okr.goalObjectiveId);
+		if (elementIndex !== -1) {
+			list.splice(elementIndex, 1);
+		} else {
+			list.push(okr.goalObjectiveId);
+		}
+		setExpandedKrList(list);
+	};
 	//handleCardClick
 	return (
 		<>
@@ -182,6 +210,9 @@ export const MyKpis: React.FC<any> = (props: any) => {
 			<UserKpisList
 				{...props}
 				listLoading={listLoading}
+				expandedKrList={expandedKrList}
+				setExpandedKrList={setExpandedKrList}
+				handleExpandKeyResult={handleExpandKeyResult}
 				isAllowToSendApproval={isAllowToSendApproval}
 				setIsCreateOpen={setIsCreateOpen}
 				showLoader={showLoader}

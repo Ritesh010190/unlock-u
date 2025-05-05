@@ -39,13 +39,15 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 		appliedFilter,
 		setAppliedFilter,
 		getKpiUser,
+		handleExpandKeyResult,
+		expandedKrList,
+		setExpandedKrList,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { refreshDefaultOkr } = useSelector((state: any) => state.adminDefaultOkrReducer);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
 	const [alertMessage, setAlertMessage] = useState<any>('');
-	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
 	const [publishDisabled, setPublishDisabled] = useState(false);
 
 	useEffect(() => {
@@ -102,17 +104,6 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 		} catch (error) {
 			console.error(error);
 		}
-	};
-
-	const handleExpandKeyResult = (e: any, okr: any) => {
-		let list = Object.assign([], expandedKrList);
-		const elementIndex = list.indexOf(okr.goalObjectiveId);
-		if (elementIndex !== -1) {
-			list.splice(elementIndex, 1);
-		} else {
-			list.push(okr.goalObjectiveId);
-		}
-		setExpandedKrList(list);
 	};
 
 	const handleListAction = (e: any, goal: any, keyData: any, type: any, isEdit = true) => {

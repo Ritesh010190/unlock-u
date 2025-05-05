@@ -401,7 +401,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 						</Badge>
 					}
 					handleClick={(e: any) => {
-						handleCfrOpen(e, 5, keyData, krIndex, 'conversation', {}, keyData.managerDeatils);
+						handleCfrOpen(e, 5, keyData, krIndex, 'conversation', {}, keyData.managerDetails);
 						setOpenCFR(true);
 					}}
 					title={t('conversationLabel')}
