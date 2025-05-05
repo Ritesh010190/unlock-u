@@ -54,7 +54,7 @@ export const TeamAssessmentHeader = (props: any) => {
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const [activeTile, setActiveTile] = useState(2);
 
-	const { employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
+	const { performanceCycle, employeeFinalRatingData, takeAssessmentData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
@@ -515,7 +515,7 @@ export const TeamAssessmentHeader = (props: any) => {
 				<UserSnapshot
 					openSnapshot={openSnapshot}
 					selectedUser={selectedUser}
-					// performanceCycle={performanceCycle}
+					performanceCycle={performanceCycle}
 					handleDrawerClose={handleDrawerClose}
 					// isTeamAssessment={props.fromTeamAssessment ? true : false}
 				/>

@@ -2425,8 +2425,8 @@
 	"noPendingApprovalsFound": "You do not have any Approvals pending",
 	"pendingLabel": "Pending",
 	"approvedLabel": "Approved",
+	"okrsProgress":"OKRs Progress",
+	"kpisProgress":"KPIs Progress",
 	"importKpi": "Import KPIs",
-	"committedKpis": "Committed KPIs",
-	"okrsProgress": "OKRs Progress",
-	"kpisProgress": "KPIs Progress"
+	"committedKpis": "Committed KPIs"
 }

@@ -487,7 +487,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 											id={`kr-toggle-btn-${objData.goalObjectiveId}`}
 											handleClick={(e) => handleExpandKeyResult(e, objData)}
 										/>
-										{objData.isEditable && (
+										{/* {objData.isEditable && (
 											<Box className='okr-field-actions'>
 												<OKRButton
 													className='delete-btn'
@@ -497,7 +497,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 													handleClick={(e: any) => handleDeleteKpiCategoryClick(e, objData)}
 												/>
 											</Box>
-										)}
+										)} */}
 									</Box>
 								</Box>
 							</ListItem>
