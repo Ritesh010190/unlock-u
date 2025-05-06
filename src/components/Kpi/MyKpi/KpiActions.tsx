@@ -167,6 +167,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 		const hasChanges =
 			keyDetails?.metricId !== keyData?.metricId ||
 			keyDetails?.targetValue !== keyData?.targetValue ||
+			keyDetails?.currencyId !== keyData?.currencyId ||
 			keyDetails?.startValue !== keyData?.startValue;
 
 		return (
@@ -417,7 +418,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{keyData.krStatusIdName !== 'Draft' && (
+				{keyData?.krStatusIdName !== 'Draft' && (
 					<OKRButton
 						className={`conversation-btn`}
 						wrapClassName={'conversation-btn-wrap'}
