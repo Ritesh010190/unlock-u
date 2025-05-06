@@ -328,6 +328,29 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 								</div>
 							)} */}
+							{teamAssessmentResponse?.myTeamsAssessment?.isKpiTileDisplay && (
+								<Box className='assessment-box '>
+									<Box className='box-outer-head'>
+										<Box className='box-head'>
+											<CommittedColoredIcon />
+											<Box className='box-head-right'>
+												{<Typography variant='h2'>{takeAssessmentData?.kpiScore}</Typography>}
+											</Box>
+										</Box>
+									</Box>
+									<Box className='box-setting-des'>
+										<Typography variant='h6' className='font-weight-normal'>
+											{t('performsubText', {
+												performsubText: teamAssessmentResponse?.myTeamsAssessment?.kpiProgressPercentage,
+											})}
+										</Typography>
+									</Box>
+									<Box className='box-content'>
+										<Typography variant='h5'>{t('committedKpis')}</Typography>
+										<Typography variant='h6'></Typography>
+									</Box>
+								</Box>
+							)}
 							{teamAssessmentResponse?.myTeamsAssessment?.isOkrTileDisplay && (
 								<Box className='assessment-box '>
 									<Box className='box-outer-head'>
