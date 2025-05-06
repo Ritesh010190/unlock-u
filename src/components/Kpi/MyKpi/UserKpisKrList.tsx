@@ -568,12 +568,12 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 														)}
 														{keyData.kpiType === 2 && <Chip className='manager-chip' label={keyData.kpiTypeName} />}
 														{keyData.kpiType === 3 && <Chip className='self-chip' label={keyData.kpiTypeName} />}
-														{keyData.krStatusId === 1 && keyData?.krStatusIdName ? (
+														{keyData?.krStatusIdName === 'Pending' ? (
 															<Chip className='lagging-chip' label={keyData?.krStatusIdName} />
 														) : (
 															<></>
 														)}
-														{keyData.krStatusId === 2 && keyData?.krStatusIdName ? (
+														{keyData?.krStatusIdName === 'Approved' ? (
 															<Chip className='on-track-chip' label={keyData?.krStatusIdName} />
 														) : (
 															<></>
@@ -583,7 +583,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 														) : (
 															<></>
 														)}
-														{keyData.krStatusId === 4 && keyData?.krStatusIdName ? (
+														{keyData?.krStatusIdName === 'Draft' ? (
 															<Chip className='draft-chip' label={keyData?.krStatusIdName} />
 														) : (
 															<></>
