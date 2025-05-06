@@ -414,20 +414,22 @@ export const KpiActions: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				<OKRButton
-					className={`conversation-btn`}
-					wrapClassName={'conversation-btn-wrap'}
-					icon={
-						<Badge variant='dot' className='dot-bubble' overlap='circular'>
-							<ConversationIcon />
-						</Badge>
-					}
-					handleClick={(e: any) => {
-						handleCfrOpen(e, 5, keyData, krIndex, 'conversation', {}, keyData.managerDetails);
-						setOpenCFR(true);
-					}}
-					title={t('conversationLabel')}
-				/>
+				{keyData.krStatusIdName !== 'Draft' && (
+					<OKRButton
+						className={`conversation-btn`}
+						wrapClassName={'conversation-btn-wrap'}
+						icon={
+							<Badge variant='dot' className='dot-bubble' overlap='circular'>
+								<ConversationIcon />
+							</Badge>
+						}
+						handleClick={(e: any) => {
+							handleCfrOpen(e, 5, keyData, krIndex, 'conversation', {}, keyData.managerDetails);
+							setOpenCFR(true);
+						}}
+						title={t('conversationLabel')}
+					/>
+				)}
 			</Box>
 
 			{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (
