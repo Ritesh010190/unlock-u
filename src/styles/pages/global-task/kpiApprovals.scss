@@ -114,6 +114,11 @@
 					margin: 0;
 					border-bottom: none;
 				}
+				&.highlighted-okr {
+					padding: 0 5px;
+					background-color: $color-okr-highlighter !important;
+					border: 2px solid $color-border-info;
+				}
 			}
 			&:last-child {
 				margin-bottom: 0;
