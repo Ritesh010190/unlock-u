@@ -112,7 +112,6 @@ export const DefaultKpiAttributes = (props: any) => {
 	const currentUser = getLocalStorageItem('currentUser')
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
-	console.log('currentUser', currentUser, loggedInUserDetail);
 	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);

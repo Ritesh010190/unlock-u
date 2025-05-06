@@ -175,7 +175,6 @@ export const MyKpis: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (highlightedId?.kpiId && listingData && listingData.length > 0) {
 			setExpandedKrList([...expandedKrList, highlightedId?.kpiId]);
-			console.log('highlightedId', highlightedId);
 			setTimeout(() => {
 				console.log('highlightedId - ININ', highlightedId);
 				dispatch(highlightKpi({}));
