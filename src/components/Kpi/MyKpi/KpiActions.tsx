@@ -12,7 +12,7 @@ import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
 import { DefaultKpiAttributes } from './CreateDefaultKpis/DefaultKpiAttributes';
 import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
-import { setKpiListReload, updateKpiKey } from '../../../action/MyKpis';
+import { deleteUserKpi, setKpiListReload, updateKpiKey } from '../../../action/MyKpis';
 import { useSnackbar } from 'notistack';
 import { ConversationIcon } from '../../../config/svg/CommonSvg';
 import { Cfr } from '../../Goals/Cfr';
@@ -340,7 +340,10 @@ export const KpiActions: React.FC<any> = (props: any) => {
 						setDefaultOkrFormDetails({ ...defaultOkrFormDetails, myGoalsDetails: updatedDefaultGoalKeys });
 					}
 				} else {
-					//delete KR
+					let data = `goalType=2&goalId=${item.goalKeyId}`;
+
+					dispatch(deleteUserKpi(data));
+
 					dispatch(setKpiListReload(true));
 				}
 			}
