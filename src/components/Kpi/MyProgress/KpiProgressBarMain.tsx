@@ -119,7 +119,11 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 	let currentYear = getLocalStorageItem('currentYear');
 	useEffect(() => {
 		if (anchorEl !== null) {
-			setScoreInNumber(kr?.currentValue);
+			if (kr?.isScored) {
+				setScoreInNumber(kr?.currentValue);
+			} else {
+				setScoreInNumber('');
+			}
 
 			let percentage: any;
 			if (kr?.startValue === 0 && kr?.targetValue === 0) {
