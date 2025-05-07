@@ -525,8 +525,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 															e.stopPropagation();
 														}}
 													>
-														{keyData.isTargetModificationAllowed ||
-														keyData.createdBy === loggedInUserDetail.employeeId ? (
+														{keyData.isInlineEditingAllowed ? (
 															!keyData.edit ? (
 																<Box
 																	id={`kr-name-${keyData?.goalKeyId}`}
