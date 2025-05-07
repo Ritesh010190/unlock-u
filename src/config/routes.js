@@ -394,13 +394,13 @@ export default function AppRoutes(props) {
 			let kpiId = 0;
 			let kpiKrId = 0;
 			let conversationId = 0;
-			if (urlItem[0] === 'mykpi') {
+			if (urlType === 'mykpi') {
 				userId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 				cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
 				kpiId = urlItem[3] ? parseInt(urlItem[3]) : 0;
 				kpiKrId = urlItem[4] ? parseInt(urlItem[4]) : 0;
 				conversationId = urlItem[5] ? parseInt(urlItem[5]) : 0;
-			} else if (urlItem[0] === 'kpi-conversation') {
+			} else if (urlType === 'kpi-conversation') {
 				conversationId = urlItem[1] ? parseInt(urlItem[1]) : 0;
 				userId = urlItem[2] ? parseInt(urlItem[2]) : 0;
 				cycleId = urlItem[3] ? parseInt(urlItem[3]) : 0;
