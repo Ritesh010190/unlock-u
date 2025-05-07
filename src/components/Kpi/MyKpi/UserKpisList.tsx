@@ -42,6 +42,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 		handleExpandKeyResult,
 		expandedKrList,
 		setExpandedKrList,
+		kpiDataList,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -280,7 +281,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 						) : (
 							<></>
 						)}
-						{!listingData.isLocked && (
+						{!kpiDataList.isLocked && (
 							<Tooltip title={`${t('createKpi')}`} arrow>
 								<OKRButton
 									className={'add-btn'}
@@ -401,6 +402,7 @@ export const UserKpisList: React.FC<any> = (props: any) => {
 							updateName={updateName}
 							getKpiUser={getKpiUser}
 							isAllowToSendApproval={isAllowToSendApproval}
+							kpiDataList={kpiDataList}
 						/>
 					))}
 				</Box>

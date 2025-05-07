@@ -346,7 +346,7 @@ export const TeamAssessmentHeader = (props: any) => {
 										</Typography>
 									</Box>
 									<Box className='box-content'>
-										<Typography variant='h5'>{t('committedKpis')}</Typography>
+										<Typography variant='h5'>{t('kpisLabel')}</Typography>
 										<Typography variant='h6'></Typography>
 									</Box>
 								</Box>

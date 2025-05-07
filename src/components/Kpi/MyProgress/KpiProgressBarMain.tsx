@@ -79,6 +79,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 		classNames = '',
 		setErrorOpen,
 		errorOpen,
+		kpiDataList,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -218,7 +219,7 @@ export const KpiProgressBarMain: React.FC<any> = (props) => {
 		}
 	};
 	const editAllowed = () => {
-		return isEditable && currentUser?.employeeId === kpiUser?.employeeId; // && !isTeamView;
+		return !kpiDataList.isScoreLocked && currentUser?.employeeId === kpiUser?.employeeId && kr.isProgressAllowed; // && !isTeamView;
 	};
 	const handlePopperScroll = (event: any, elementId: any) => {
 		setTimeout(function () {

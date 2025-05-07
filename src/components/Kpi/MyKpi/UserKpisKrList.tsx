@@ -66,6 +66,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		getEmployeeId,
 		isAllowToSendApproval,
 		getKpiUser,
+		kpiDataList,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -639,6 +640,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 												setErrorOpen={() => {}}
 												errorOpen={false}
 												isEditable={keyData.krStatusId === 2 && loggedInUserDetail.employeeId === keyData.employeeId}
+												kpiDataList={kpiDataList}
 											/>
 										</ListItem>
 									</List>

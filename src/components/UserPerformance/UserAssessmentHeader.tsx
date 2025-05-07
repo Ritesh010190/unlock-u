@@ -361,7 +361,7 @@ export const UserAssessmentHeader = (props: any) => {
 										</Box>
 									</Box>
 								)}
-								{selfAssessmentVisibilityData?.committedOkrAssessment?.isKpiTileDisplay && (
+								{selfAssessmentVisibilityData?.committedKpiAssessment?.isKpiTileDisplay && (
 									<Box className='assessment-box  '>
 										<Box className='box-outer-head'>
 											<Box className='box-head'>
@@ -381,7 +381,7 @@ export const UserAssessmentHeader = (props: any) => {
 											</Typography>
 										</Box>
 										<Box className='box-content'>
-											<Typography variant='h5'>{t('committedKpis')}</Typography>
+											<Typography variant='h5'>{t('kpisLabel')}</Typography>
 											<Typography variant='h6'></Typography>
 										</Box>
 									</Box>

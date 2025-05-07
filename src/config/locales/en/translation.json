@@ -2427,6 +2427,5 @@
 	"approvedLabel": "Approved",
 	"okrsProgress":"OKRs Progress",
 	"kpisProgress":"KPIs Progress",
-	"importKpi": "Import KPIs",
-	"committedKpis": "Committed KPIs"
+	"importKpi": "Import KPIs"
 }
