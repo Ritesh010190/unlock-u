@@ -549,6 +549,13 @@ export default function Notification(props) {
 			cycleId = urlValues[3] ? parseInt(urlValues[3]) : 0;
 			kpiId = urlValues[4] ? parseInt(urlValues[4]) : 0;
 			kpiKrId = urlValues[5] ? parseInt(urlValues[5]) : 0;
+		} else if (urlValues[0] === 'approval-conversation') {
+			conversationId = urlValues[1] ? parseInt(urlValues[1]) : 0;
+			userId = urlValues[2] ? parseInt(urlValues[2]) : 0;
+			cycleId = urlValues[3] ? parseInt(urlValues[3]) : 0;
+			kpiId = urlValues[4] ? parseInt(urlValues[4]) : 0;
+			kpiKrId = urlValues[5] ? parseInt(urlValues[5]) : 0;
+			//peopleViewId = urlValues[6] ? parseInt(urlValues[6]) : 0;
 		}
 		dispatch(currentDashboardTab(9));
 		if (kpiId) {

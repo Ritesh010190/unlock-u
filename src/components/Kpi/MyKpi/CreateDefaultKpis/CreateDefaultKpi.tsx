@@ -365,6 +365,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				setIsDefaultOkrFormEdited(true);
 			} else if (modalPerformanceProps?.type === 'OKRDelete') {
 				handleBackButtonOnClick();
+				dispatch(setShowKpiCreateOpen(false));
 			} else if (modalPerformanceProps?.type === 'KRDelete') {
 				const { item, indexValue } = modalPerformanceProps?.details;
 
