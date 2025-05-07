@@ -112,7 +112,6 @@ export const DefaultKpiAttributes = (props: any) => {
 	const currentUser = getLocalStorageItem('currentUser')
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
-	console.log('currentUser', currentUser, loggedInUserDetail);
 	const [selectedKrDateRange, setSelectedKrDateRange] = useState<any>(null);
 	const [anchorElCallouts, setAnchorElCallouts] = useState(null);
 	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);
@@ -317,9 +316,9 @@ export const DefaultKpiAttributes = (props: any) => {
 							InputProps={{
 								'aria-label': t('kpiLabel'),
 								disableUnderline: true,
-								disabled: keyData.isTargetModificationAllowed === true,
+								disabled: keyData?.isTargetModificationAllowed === true,
 							}}
-							disabled={keyData.isTargetModificationAllowed === true}
+							disabled={keyData?.isTargetModificationAllowed === true}
 							id='inputKpiTitle'
 							//label={t('kpiLabel')}
 							onChange={handleKrNameChange}
@@ -532,48 +531,50 @@ export const DefaultKpiAttributes = (props: any) => {
 					) : (
 						<></>
 					)}
-					<Box className='drawer-input-field'>
-						<Box className='kr-assign-contributor'>
-							<Box className='assign-contributor-label'>
-								<FormLabel component='legend'>{t('ownerLabel')}</FormLabel>
+					{currentUser && loggedInUserDetail.employeeId != currentUser?.employeeId && (
+						<Box className='drawer-input-field'>
+							<Box className='kr-assign-contributor'>
+								<Box className='assign-contributor-label'>
+									<FormLabel component='legend'>{t('ownerLabel')}</FormLabel>
+								</Box>
 							</Box>
-						</Box>
-						<Box className='add-more-contri'>
-							<Box className='kr-attribute-avatar-list'>
-								{currentUser && currentUser?.employeeId ? (
-									currentUser && currentUser.imagePath ? (
+							<Box className='add-more-contri'>
+								<Box className='kr-attribute-avatar-list'>
+									{currentUser && currentUser?.employeeId ? (
+										currentUser && currentUser.imagePath ? (
+											<Avatar
+												className='avatar-default'
+												alt={`${currentUser?.firstName} ${currentUser?.lastName}`}
+												src={currentUser?.imagePath}
+											/>
+										) : (
+											<Avatar className='avatar-default'>
+												{getUserName({
+													firstName: currentUser?.firstName,
+													lastName: currentUser?.lastName,
+													fullName: '',
+												})}
+											</Avatar>
+										)
+									) : loggedInUserDetail && loggedInUserDetail.imagePath ? (
 										<Avatar
 											className='avatar-default'
-											alt={`${currentUser?.firstName} ${currentUser?.lastName}`}
-											src={currentUser?.imagePath}
+											alt={`${loggedInUserDetail?.firstName} ${loggedInUserDetail?.lastName}`}
+											src={loggedInUserDetail?.imagePath}
 										/>
 									) : (
 										<Avatar className='avatar-default'>
 											{getUserName({
-												firstName: currentUser?.firstName,
-												lastName: currentUser?.lastName,
+												firstName: loggedInUserDetail?.firstName,
+												lastName: loggedInUserDetail?.lastName,
 												fullName: '',
 											})}
 										</Avatar>
-									)
-								) : loggedInUserDetail && loggedInUserDetail.imagePath ? (
-									<Avatar
-										className='avatar-default'
-										alt={`${loggedInUserDetail?.firstName} ${loggedInUserDetail?.lastName}`}
-										src={loggedInUserDetail?.imagePath}
-									/>
-								) : (
-									<Avatar className='avatar-default'>
-										{getUserName({
-											firstName: loggedInUserDetail?.firstName,
-											lastName: loggedInUserDetail?.lastName,
-											fullName: '',
-										})}
-									</Avatar>
-								)}
+									)}
+								</Box>
 							</Box>
 						</Box>
-					</Box>
+					)}
 				</form>
 			</Box>
 

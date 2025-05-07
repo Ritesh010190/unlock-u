@@ -12,7 +12,7 @@ import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
 import { DefaultKpiAttributes } from './CreateDefaultKpis/DefaultKpiAttributes';
 import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
-import { setKpiListReload, updateKpiKey } from '../../../action/MyKpis';
+import { deleteUserKpi, setKpiListReload, updateKpiKey } from '../../../action/MyKpis';
 import { useSnackbar } from 'notistack';
 import { ConversationIcon } from '../../../config/svg/CommonSvg';
 import { Cfr } from '../../Goals/Cfr';
@@ -50,6 +50,28 @@ export const KpiActions: React.FC<any> = (props: any) => {
 	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
 	const [unsavedCfrProps, setUnsavedCfrProps] = React.useState<any>({ open: false, event: null, source: '' });
 	const loggedInUserDetail = getUserDetails();
+	const { highlightedId } = useSelector((state: any) => state.kpiReducer);
+
+	useEffect(() => {
+		if (
+			highlightedId?.conversationId &&
+			highlightedId?.conversationId !== 0 &&
+			mode === 'Edit' &&
+			keyDetails &&
+			keyDetails?.goalKeyId === highlightedId?.kpiKrId
+		) {
+			handleCfrOpen(
+				{},
+				5,
+				{ ...keyData, highlightedId: highlightedId?.conversationId },
+				krIndex,
+				'conversation',
+				{},
+				keyData.managerDetails
+			);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [highlightedId]);
 
 	useEffect(() => {
 		setShowLoader && setShowLoader(false);
@@ -145,6 +167,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 		const hasChanges =
 			keyDetails?.metricId !== keyData?.metricId ||
 			keyDetails?.targetValue !== keyData?.targetValue ||
+			keyDetails?.currencyId !== keyData?.currencyId ||
 			keyDetails?.startValue !== keyData?.startValue;
 
 		return (
@@ -318,7 +341,10 @@ export const KpiActions: React.FC<any> = (props: any) => {
 						setDefaultOkrFormDetails({ ...defaultOkrFormDetails, myGoalsDetails: updatedDefaultGoalKeys });
 					}
 				} else {
-					//delete KR
+					let data = `goalType=2&goalId=${item.goalKeyId}`;
+
+					dispatch(deleteUserKpi(data));
+
 					dispatch(setKpiListReload(true));
 				}
 			}
@@ -379,7 +405,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 					}`}
 					openTooltip={keyData?.isMetricTypeError || keyData?.isMetricCurrencyError}
 				/>
-				{keyData?.isEditable ? (
+				{keyData?.isEditable && keyData.kpiType === 3 ? (
 					<OKRButton
 						className='delete-btn'
 						id='objective-delete-btn'
@@ -392,20 +418,22 @@ export const KpiActions: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				<OKRButton
-					className={`conversation-btn`}
-					wrapClassName={'conversation-btn-wrap'}
-					icon={
-						<Badge variant='dot' className='dot-bubble' overlap='circular'>
-							<ConversationIcon />
-						</Badge>
-					}
-					handleClick={(e: any) => {
-						handleCfrOpen(e, 5, keyData, krIndex, 'conversation', {}, keyData.managerDeatils);
-						setOpenCFR(true);
-					}}
-					title={t('conversationLabel')}
-				/>
+				{keyData?.krStatusIdName !== 'Draft' && (
+					<OKRButton
+						className={`conversation-btn`}
+						wrapClassName={'conversation-btn-wrap'}
+						icon={
+							<Badge variant='dot' className='dot-bubble' overlap='circular'>
+								<ConversationIcon />
+							</Badge>
+						}
+						handleClick={(e: any) => {
+							handleCfrOpen(e, 5, keyData, krIndex, 'conversation', {}, keyData.managerDetails);
+							setOpenCFR(true);
+						}}
+						title={t('conversationLabel')}
+					/>
+				)}
 			</Box>
 
 			{openDefaultKrDrawer && openDefaultKrDrawer?.open ? (

@@ -41,6 +41,7 @@ import {
 	likeConversation,
 	UpdateConversation,
 } from '../../action/cfr';
+import { globalTaskNotificationRedirection } from '../../action/globalTask';
 
 export const KpiApprovals: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -69,6 +70,7 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {}, taggedUser: {} });
 	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
 	const [unsavedCfrProps, setUnsavedCfrProps] = React.useState<any>({ open: false, event: null, source: '' });
+	const { isRedirectedFromNotification } = useSelector((state: any) => state.globalTaskReducer);
 
 	useEffect(() => {
 		if (
@@ -136,6 +138,15 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 			const response: any = await dispatch(getKpiPendingApprovalList(requestParam));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				setPendingApprovalList(response?.data?.entity?.pendingApprovalList || []);
+				const { isRedirected, userId } = isRedirectedFromNotification;
+				if (isRedirected && userId) {
+					if (!expandedUsers.includes(userId)) {
+						handleExpandCollapse(userId);
+					}
+					setTimeout(() => {
+						dispatch(globalTaskNotificationRedirection({}));
+					}, 5000);
+				}
 			} else {
 				setListLoading(false);
 			}
@@ -379,7 +390,14 @@ export const KpiApprovals: React.FC<any> = (props: any) => {
 								<Box key={category.goalObjectiveId} className='kpi-approvals-list'>
 									<Typography variant='h4'>{category.objectiveName}</Typography>
 									{category.myGoalsDetails.map((kpi: any, kpiIndex: number) => (
-										<List key={kpi.goalKeyId} disablePadding>
+										<List
+											key={kpi.goalKeyId}
+											className={` ${
+												isRedirectedFromNotification?.goalKeyId === kpi.goalKeyId ? ' highlighted-okr' : ''
+											}`}
+											id={`kpi_list_item_index_${user.userData.employeeId}_${category?.goalObjectiveId}_${kpi.goalKeyId}`}
+											disablePadding
+										>
 											<ListItem className='kpi-approvals-list-col1'>
 												<Box className='kpi-name'>
 													<Tooltip arrow title={kpi.keyDescription}>

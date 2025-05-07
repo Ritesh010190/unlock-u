@@ -11,6 +11,7 @@ import {
 	UPDATE_MY_KPI_DESCRIPTION,
 	KPI_PENDING_APPROVAL_LIST,
 	KPI_APPROVAL_REQUEST,
+	KPI_PERFORMANCE_SNAPSHOT_PROCESS,
 } from '../config/api-url';
 
 export const createDefaultKpiAPI = (data) => postRequest(`${CREATE_KPI}`, data);
@@ -25,3 +26,5 @@ export const updateKpiDescriptionAPI = (requestParam, data) =>
 	putRequest(`${UPDATE_MY_KPI_DESCRIPTION}?${requestParam}`, data);
 export const getKpiPendingApprovalListAPI = (data) => postRequest(`${KPI_PENDING_APPROVAL_LIST}`, data);
 export const approveKpiAPI = (data) => postRequest(`${KPI_APPROVAL_REQUEST}`, data);
+export const getKpiProgressStatusAndPerformanceAPI = (data) =>
+	getRequest(`${KPI_PERFORMANCE_SNAPSHOT_PROCESS}?${data}`, data);

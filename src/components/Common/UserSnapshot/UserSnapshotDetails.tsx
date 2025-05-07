@@ -25,9 +25,12 @@ import { Enums } from '../../../config/enums';
 import { SnapshotDropdown } from './SnapshotDropdown';
 import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
 import { ReflectionCheckInDetails } from './ReflectionCheckInDetails';
+import { ReportsGaugeChart } from '../../Reports/HighchartReports/ReportsGaugeChart';
+import { KpiSnapshotProgressChart } from './KpiSnapshotProgressChart';
+import { getKpiProgressStatusAndPerformance } from '../../../action/MyKpis';
 
 export const UserSnapshotDetails = (props: any) => {
-	const { selectedUser, setLoader } = props; // performanceCycle, isTeamAssessment,
+	const { selectedUser, setLoader, performanceCycle } = props; // performanceCycle, isTeamAssessment,
 	const PERFORMANCE_CHART_MAX_VAL = 100;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -41,6 +44,7 @@ export const UserSnapshotDetails = (props: any) => {
 	const [selectedStatusType, setSelectedStatusType] = useState<any>(Enums.ONE);
 	const [selectedStatusOkrChartData, setSelectedStatusOkrChartData] = useState<any>([]);
 	const [selectedStatusKrChartData, setSelectedStatusKrChartData] = useState<any>([]);
+	const [kpiData, setKpiData] = useState<any>({});
 
 	useEffect(() => {
 		setLoader(true);
@@ -48,11 +52,31 @@ export const UserSnapshotDetails = (props: any) => {
 		setMiddleComponentDetails(null);
 		setLastComponentDetails(null);
 		getSnapshotOkrProgressStatusAndPerformanceData();
+		getSnapshotKpiProgressStatusAndPerformanceData();
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	// Get First Section Data
+	// Get KPI status and progress Data
+	const getSnapshotKpiProgressStatusAndPerformanceData = async () => {
+		try {
+			if (selectedUser && selectedUser?.employeeId) {
+				const requestParam = `employeeId=${selectedUser.employeeId}&performanceCycleId=${performanceCycle.performanceCycleId}`;
+				const response: any = await dispatch(getKpiProgressStatusAndPerformance(requestParam));
+				if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response.data;
+					setKpiData(entity);
+				} else {
+					console.error('Something went wrong!');
+					setKpiData(null);
+				}
+			}
+		} catch (error) {
+			setKpiData(null);
+			console.error(error);
+		}
+	};
+	// Get OKR status and progress Data
 	const getSnapshotOkrProgressStatusAndPerformanceData = async () => {
 		try {
 			if (selectedUser && selectedUser?.employeeId) {
@@ -223,11 +247,41 @@ export const UserSnapshotDetails = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>
+						<Box className='kpi-progress-chart'>
+							<Box className='status-progress-graph'>
+								<Box className='kpi-tile-head'>
+									<Typography variant='h5'>
+										{t('statusLabel')}({kpiData?.statusXAxis})
+									</Typography>
+								</Box>
+								<ReportsGaugeChart
+									isKpiStatusChart={true}
+									progress={kpiData?.averageScore || Enums.ZERO}
+									opacity={0.5}
+									radialCount={Enums.ONE}
+									colors={[`#${kpiData.progressCode}`]}
+									labels={['My Progress']}
+									chartHight={'145'}
+									paneBackgroundColor={'rgba(225, 225, 225, 1)'}
+								/>
+							</Box>
+							<Box className='kpi-progress-graph'>
+								<Box className='kpi-tile-head'>
+									<Typography variant='h5'>{t('kpisProgress')}</Typography>
+								</Box>
+								<KpiSnapshotProgressChart
+									chartData={{
+										series: getSeriesData(kpiData?.okrProgressResponses),
+										categories: kpiData?.kpiProgressXAxis || [],
+									}}
+								/>
+							</Box>
+						</Box>
 						{startComponentDetails && startComponentDetails?.okrProgressResponses ? (
 							<Box className='okr-progress-chart'>
 								<Box className='okr-progress-graph'>
 									<Box className='okr-tile-head'>
-										<Typography variant='h5'>OKRs Progress</Typography>
+										<Typography variant='h5'>{t('okrsProgress')}</Typography>
 									</Box>
 									<OkrSnapshotProgressChart
 										chartData={{
@@ -238,7 +292,7 @@ export const UserSnapshotDetails = (props: any) => {
 								</Box>
 								<Box className='status-progress-graph'>
 									<Box className='okr-tile-head'>
-										<Typography variant='h5'>Status</Typography>
+										<Typography variant='h5'>{t('statusLabel')}</Typography>
 										<SnapshotDropdown
 											handleStatusTypeSelection={handleStatusTypeSelection}
 											selectedStatusType={selectedStatusType}

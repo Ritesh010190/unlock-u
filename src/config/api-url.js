@@ -96,6 +96,9 @@ export const GET_SELF_REVIEW_LISTING = `${UserManagement}/PerformanceGoalReviewC
 export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/GetDetails`;
 export const PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/ValidateBulkUploadGoalForm`;
 export const PERFORMANCE_FORM_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/BulkUploadGoalForm`;
+
+export const KPI_VALIDATE_BULK_UPLOAD = `${OkrManagement}/DefaultOkr/BulkKpiValidate`;
+export const KPI_BULK_UPLOAD = `${OkrManagement}/DefaultOkr/ImportKpi`;
 export const PERFORMANCE_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
 export const IS_TIMEFRAME_OVERLAP = `${UserManagement}/PerformanceGoalCycle/TimeframeOverlap`;
 export const ASSIGN_USER_SEARCH_BY_NAME = `${UserManagement}/PerformanceGoalCycleEmployee/SearchAssignUserByName`;
@@ -715,3 +718,4 @@ export const EXPORT_MY_KPI_REPORT = `${OkrManagement}/KpiDashboard/MyKpiReport`;
 export const UPDATE_MY_KPI_DESCRIPTION = `${OkrManagement}/MyKpi/KpiDescription`;
 export const KPI_PENDING_APPROVAL_LIST = `${OkrManagement}/KpiDashboard/PendingApprovalList`;
 export const KPI_APPROVAL_REQUEST = `${OkrManagement}/MyKpi/ApprovalRequest`;
+export const KPI_PERFORMANCE_SNAPSHOT_PROCESS = `${UserManagement}/PerformanceSnapshot/KpiSnapshotScore`;

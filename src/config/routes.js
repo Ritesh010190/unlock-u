@@ -94,7 +94,7 @@ import {
 	setThreeSixtyData,
 } from '../action/performanceImprovementPlan';
 import { GoalsReview } from '../components/GoalsReview';
-
+import { globalTaskNotificationRedirection } from '../action/globalTask';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -389,17 +389,51 @@ export default function AppRoutes(props) {
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'mykpi') {
 			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
-			const userId = urlItem[1] ? parseInt(urlItem[1]) : 0;
-			const cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
-			const kpiId = urlItem[3] ? parseInt(urlItem[3]) : 0;
-			const kpiKrId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+			let userId = 0;
+			let cycleId = 0;
+			let kpiId = 0;
+			let kpiKrId = 0;
+			let conversationId = 0;
+			if (urlType === 'mykpi') {
+				userId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+				cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+				kpiId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+				kpiKrId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+				conversationId = urlItem[5] ? parseInt(urlItem[5]) : 0;
+			} else if (urlType === 'kpi-conversation') {
+				conversationId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+				userId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+				cycleId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+				kpiId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+				kpiKrId = urlItem[5] ? parseInt(urlItem[5]) : 0;
+			}
 			store.dispatch(currentDashboardTab(9));
 			if (kpiId) {
-				store.dispatch(highlightKpi({ kpiId, kpiKrId }));
+				store.dispatch(highlightKpi({ kpiId, kpiKrId, conversationId }));
 			}
 			if (cycleId) {
 				setLocalStorageItem('cycleId2', cycleId);
 			}
+		} else if (urlType === 'pending-approval') {
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			const userId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+			const cycleId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+			const goalObjectiveId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+			const goalKeyId = urlItem[4] ? parseInt(urlItem[4]) : 0;
+			//  'pending-approval/16276 - userId/1336 - cycleId/80598 - goalObjectiveId/133139 - goalKeyId';
+			store.dispatch(
+				globalTaskNotificationRedirection({
+					isRedirected: true,
+					taskName: '',
+					userId: userId,
+					cycleId: cycleId,
+					goalObjectiveId: parseInt(goalObjectiveId),
+					goalKeyId: parseInt(goalKeyId),
+					tabId: 4,
+					isCompleted: false,
+				})
+			);
+			setLocalStorageItem('taskRedirected', true);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -627,13 +661,18 @@ export default function AppRoutes(props) {
 						history.push(GOAL_REVIEW);
 					}, 3000);
 					history.push(HOME);
-				} else if (urlType === 'mykpi') {
+				} else if (urlType === 'mykpi' || urlType === 'kpi-conversation') {
 					setTimeout(() => {
 						store.dispatch(currentDashboardTabForSO(false));
 						store.dispatch(currentDashboardTab(9));
 						store.dispatch(updateRoute(HOME));
 					}, 3000);
 					history.push(HOME);
+				} else if (urlType === 'pending-approval') {
+					setTimeout(() => {
+						store.dispatch(updateRoute(GLOBAL_Task));
+					}, 3000);
+					history.push(GLOBAL_Task);
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {

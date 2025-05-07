@@ -66,6 +66,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 		getEmployeeId,
 		isAllowToSendApproval,
 		getKpiUser,
+		kpiDataList,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail: any = getUserDetails();
@@ -83,14 +84,6 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 
-	useEffect(() => {
-		if (highlightedId?.kpiId && listingData && listingData.length > 0) {
-			handleExpandKeyResult({}, { goalObjectiveId: highlightedId?.kpiId });
-			setTimeout(() => {
-				dispatch(highlightKpi({}));
-			}, 5000);
-		}
-	}, [highlightedId, listingData]);
 	const showApiMsgs = (msg: string, variant: any) => {
 		enqueueSnackbar(msg, {
 			variant: variant,
@@ -495,7 +488,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 											id={`kr-toggle-btn-${objData.goalObjectiveId}`}
 											handleClick={(e) => handleExpandKeyResult(e, objData)}
 										/>
-										{objData.isEditable && (
+										{/* {objData.isEditable && (
 											<Box className='okr-field-actions'>
 												<OKRButton
 													className='delete-btn'
@@ -505,7 +498,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 													handleClick={(e: any) => handleDeleteKpiCategoryClick(e, objData)}
 												/>
 											</Box>
-										)}
+										)} */}
 									</Box>
 								</Box>
 							</ListItem>
@@ -533,7 +526,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 															e.stopPropagation();
 														}}
 													>
-														{keyData.kpiType === 3 ? (
+														{keyData.isInlineEditingAllowed ? (
 															!keyData.edit ? (
 																<Box
 																	id={`kr-name-${keyData?.goalKeyId}`}
@@ -575,12 +568,12 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 														)}
 														{keyData.kpiType === 2 && <Chip className='manager-chip' label={keyData.kpiTypeName} />}
 														{keyData.kpiType === 3 && <Chip className='self-chip' label={keyData.kpiTypeName} />}
-														{keyData.krStatusId === 1 && keyData?.krStatusIdName ? (
+														{keyData?.krStatusIdName === 'Pending' ? (
 															<Chip className='lagging-chip' label={keyData?.krStatusIdName} />
 														) : (
 															<></>
 														)}
-														{keyData.krStatusId === 2 && keyData?.krStatusIdName ? (
+														{keyData?.krStatusIdName === 'Approved' ? (
 															<Chip className='on-track-chip' label={keyData?.krStatusIdName} />
 														) : (
 															<></>
@@ -590,7 +583,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 														) : (
 															<></>
 														)}
-														{keyData.krStatusId === 4 && keyData?.krStatusIdName ? (
+														{keyData?.krStatusIdName === 'Draft' ? (
 															<Chip className='draft-chip' label={keyData?.krStatusIdName} />
 														) : (
 															<></>
@@ -647,6 +640,7 @@ export const UserKpisKrList: React.FC<any> = (props: any) => {
 												setErrorOpen={() => {}}
 												errorOpen={false}
 												isEditable={keyData.krStatusId === 2 && loggedInUserDetail.employeeId === keyData.employeeId}
+												kpiDataList={kpiDataList}
 											/>
 										</ListItem>
 									</List>
