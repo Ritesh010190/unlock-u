@@ -11,6 +11,8 @@ export const EditConversations: React.FC<any> = (props) => {
 		canEditOrModify,
 		setIsTaskEdited,
 		setUnsavedCfrProps,
+		useStaticData = false,
+		userListingData = [],
 	} = props;
 	const [showEditEditor, setShowEditEditor] = useState(true);
 	const [editedConversationsContent, setEditedConversationsContent] = React.useState<string>('');
@@ -63,6 +65,8 @@ export const EditConversations: React.FC<any> = (props) => {
 				uploadCase={'CONVERSATION'}
 				avatarUserDetails={editedConversation}
 				setUnsavedCfrProps={setUnsavedCfrProps}
+				userListingData={userListingData}
+				useStaticData={useStaticData}
 			/>
 		</>
 	);

@@ -1004,10 +1004,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					const updatedDefaultGoalKeyAssignMappings =
 						updatedAssignIds && updatedAssignIds?.length
 							? updatedAssignIds?.map((item: any) => {
-									let findData = null;
-									if (defaultOkrFormDetails?.assignType === assignType) {
-										findData = rec?.defaultGoalKeyAssignMappings.find((re: any) => re?.assignId === item?.assignId);
-									}
+									let findData = rec?.defaultGoalKeyAssignMappings.find(
+										(re: any) => re?.assignTypeId === item?.assignId
+									);
 									if (!item.targetSetType || item.targetSetType === 0) {
 										isAllChecked = false;
 									}
@@ -1020,7 +1019,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 										weight: rec?.isWeightSame ? rec?.weight : findData?.weight || Enums.ONE,
 										startValue: rec?.isTargetSame ? rec?.startValue : findData?.startValue || Enums.ZERO,
 										targetValue: rec?.isTargetSame ? rec?.targetValue : findData?.targetValue || Enums.ZERO,
-										targetSetType: item.targetSetType || 0,
+										targetSetType: item.targetSetType || findData?.targetSetType || Enums.ZERO,
 									};
 							  })
 							: [];
