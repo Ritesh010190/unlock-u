@@ -86,6 +86,7 @@ const AddNewKpiKr: React.FC<any> = (props: any) => {
 												setDefaultOkrFormDetails={(data: any) => {
 													setNewKeyList(data.myGoalsDetails);
 												}}
+												newKeyList={newKeyList}
 											/>
 										</Box>
 									</Box>
