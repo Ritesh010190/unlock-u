@@ -406,7 +406,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 					}`}
 					openTooltip={keyData?.isMetricTypeError || keyData?.isMetricCurrencyError}
 				/>
-				{keyData?.isEditable && keyData.kpiType === 3 ? (
+				{keyData?.isEditable && keyData.isDeletable ? (
 					<OKRButton
 						className='delete-btn'
 						id='objective-delete-btn'
