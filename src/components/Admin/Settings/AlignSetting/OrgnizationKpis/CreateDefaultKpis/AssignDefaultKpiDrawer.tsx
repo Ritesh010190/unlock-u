@@ -75,6 +75,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 								assignId: isExist?.assignTypeId || 0,
 								id: isExist?.assignTypeId || 0,
 								targetSetType: isExist?.targetSetType || 0,
+								isTargetChanged: isExist?.isTargetChanged || false,
 							});
 						}
 					});
@@ -98,6 +99,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 								assignTypeId: isExist?.assignTypeId || 0,
 								assignId: isExist?.assignTypeId || 0,
 								targetSetType: isExist?.targetSetType || 0,
+								isTargetChanged: isExist?.isTargetChanged || false,
 							});
 						}
 					});
@@ -117,6 +119,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 						imagePath: item?.imagePath || '',
 						emailId: item?.emailId || '',
 						isActive: item?.isActive,
+						isTargetChanged: item?.isTargetChanged || false,
 					};
 				});
 				setSelectedUsersOptions(updateDetails);
