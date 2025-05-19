@@ -152,6 +152,7 @@ export const Conversations: React.FC<any> = (props) => {
 				}
 				setTimeout(() => {
 					removeLocalStorageItem('isNoteRedirection');
+					console.log('');
 				}, 7000);
 			} else {
 				if (props.conversationList.entityList) {

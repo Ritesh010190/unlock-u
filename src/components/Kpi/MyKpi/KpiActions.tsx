@@ -34,6 +34,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 		defaultOkrFormDetails,
 		setDefaultOkrFormDetails,
 		setShowLoader,
+		newKeyList,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -405,7 +406,7 @@ export const KpiActions: React.FC<any> = (props: any) => {
 					}`}
 					openTooltip={keyData?.isMetricTypeError || keyData?.isMetricCurrencyError}
 				/>
-				{keyData?.isEditable && keyData.kpiType === 3 ? (
+				{keyData?.isEditable && keyData.isDeletable ? (
 					<OKRButton
 						className='delete-btn'
 						id='objective-delete-btn'
@@ -418,15 +419,11 @@ export const KpiActions: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{keyData?.krStatusIdName !== 'Draft' && (
+				{(keyData?.krStatusId === 2 || keyData?.krStatusId === 1) && keyData?.krStatusIdName !== 'Draft' && (
 					<OKRButton
 						className={`conversation-btn`}
 						wrapClassName={'conversation-btn-wrap'}
-						icon={
-							<Badge variant='dot' className='dot-bubble' overlap='circular'>
-								<ConversationIcon />
-							</Badge>
-						}
+						icon={<ConversationIcon />}
 						handleClick={(e: any) => {
 							handleCfrOpen(e, 5, keyData, krIndex, 'conversation', {}, keyData.managerDetails);
 							setOpenCFR(true);
