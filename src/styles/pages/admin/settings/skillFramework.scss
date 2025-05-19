@@ -1,0 +1,281 @@
+@import '../../../sass-utils/variables';
+
+/*Skill Framework List Area UI*/
+.skill-framework-list-area {
+	padding: 15px;
+	background-color: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	.framework-details {
+		margin-bottom: 15px;
+	}
+	.manage-framework-level-area {
+		padding: 20px;
+		margin-bottom: 10px;
+		position: relative;
+		background: $color-bg-form;
+		@include border-radius(6px);
+		.level-attribute-form-area {
+			margin-bottom: 20px;
+			h4 {
+				padding-bottom: 10px;
+			}
+			.level-attributes-form {
+				.level-attribute-form-row {
+					margin-bottom: 15px;
+					@include flex;
+					@include justify-content(space-between);
+					.level-attribute-form-col {
+						width: calc(33.33% - 10px);
+						.level-attribute-field {
+							.MuiInputBase-root {
+								background: $color-white;
+							}
+						}
+					}
+				}
+				.level-dropdown {
+					min-width: 100%;
+					max-width: 100%;
+					background: $color-white;
+					.dropdown-button {
+						width: 100%;
+					}
+					.team-dropdown {
+						padding-top: 32px;
+					}
+				}
+				.level-attribute-action {
+					@include flex;
+					@include justify-content(flex-end);
+				}
+			}
+		}
+		.framework-level-listing-area {
+			padding: 10px 15px;
+			margin-bottom: 10px;
+			position: relative;
+			background: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			.framework-level-listing-head {
+				padding-left: 10px;
+				@include flex;
+				position: relative;
+				.expand-btn {
+					padding: 0;
+					position: absolute;
+					left: -5px;
+					top: 4px;
+					&:hover {
+						background: transparent;
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+					&.active {
+						svg {
+							@include transform(rotate(90deg));
+						}
+					}
+				}
+			}
+			.framework-level-listing-content {
+				margin-top: 10px;
+				padding: 10px;
+				position: relative;
+				background-color: $color-bg-teamstag;
+				@include border-radius(6px);
+				@include transition-default;
+			}
+		}
+	}
+	.no-record-message {
+		padding: 30px 0;
+		text-align: center;
+		.MuiTypography-h2 {
+			padding-bottom: 10px;
+		}
+	}
+}
+
+.skill-framework-panel {
+	background: $color-bg-form;
+}
+.skill-framework-form {
+	.drawer-input-field {
+		@include flex;
+		@include justify-content(flex-start);
+		@include align-items(center);
+		padding-bottom: 15px !important;
+		.field-col2 {
+			width: 50% !important;
+		}
+		.role-status-field {
+			padding-top: 30px;
+			margin-left: 30px;
+			.MuiGrid-container {
+				@include align-items(center);
+				.MuiGrid-item {
+					font-size: $font-size-h5;
+					line-height: $line-height4;
+					&:last-child {
+						padding-left: 10px;
+					}
+				}
+			}
+			.MuiSwitch-root {
+				.MuiSwitch-switchBase {
+					padding: 3px;
+					.MuiSwitch-thumb {
+						width: 8px;
+						height: 8px;
+					}
+					&.Mui-checked + .MuiSwitch-track {
+						background: $color-completed;
+					}
+					&.Mui-disabled + .MuiSwitch-track {
+						opacity: 1;
+					}
+				}
+				.MuiSwitch-track {
+					background: rgba($color-primary2, 0.5);
+				}
+			}
+			&.disable-radio {
+				opacity: 0.5;
+			}
+		}
+		.MuiInputBase-root {
+			padding: 4px 7px;
+			background: $color-white;
+			.MuiInputBase-input {
+				line-height: 22px;
+			}
+		}
+	}
+	.skill-framework-name-field {
+		width: 100%;
+	}
+	.skill-framework-desc-field {
+		width: 100%;
+		.desc-wrap-field {
+			.desc-input-field {
+				width: 100%;
+				padding: 10px 15px;
+				background: $color-white;
+				border: 1.4px solid rgba($color-input-field, 0.5);
+				@include border-radius(6px);
+			}
+		}
+	}
+	.note-text {
+		padding: 0px 3.75em 32px !important;
+		.MuiTypography-h6 {
+			font-weight: normal;
+			max-width: 320px;
+		}
+	}
+
+	.skill-framework-level-form {
+		width: 100%;
+		.skill-framework-level-form-inner {
+			width: 100%;
+			background: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			padding: 20px;
+			margin-bottom: 10px;
+			.framework-level-row {
+				width: 100%;
+				@include flex;
+				margin-bottom: 12px;
+				.framework-level-field {
+					width: 100%;
+					margin-bottom: 10px;
+				}
+				.framework-level-col-1 {
+					width: 100%;
+					position: relative;
+					.expand-collapse-btn {
+						position: absolute;
+						left: -22px;
+						top: 4px;
+						&:hover {
+							background: transparent;
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+						&.active {
+							svg {
+								@include transform(rotate(90deg));
+							}
+						}
+					}
+				}
+				.framework-level-col-2 {
+					@include flex;
+					@include align-items(flex-start);
+				}
+			}
+			.framework-level-attr-row {
+				padding: 15px;
+				margin-top: 10px;
+				margin-bottom: 10px;
+				background: $color-bg-form;
+				@include border-radius(6px);
+				@include flex;
+				.framework-level-attr-col-1 {
+					width: calc(100% - 30px);
+					.MuiTextField-root {
+						width: 100%;
+					}
+				}
+				.framework-level-attr-col-2 {
+					width: 30px;
+					@include flex;
+					@include align-items(center);
+					@include justify-content(flex-end);
+				}
+			}
+		}
+	}
+	.skill-framework-proficiency-form {
+		width: 100%;
+		.skill-framework-proficiency-form-inner {
+			width: 100%;
+			background: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			padding: 25px;
+			margin-bottom: 10px;
+			.framework-proficiency-row {
+				width: 100%;
+				@include flex;
+				.framework-proficiency-field {
+					width: 100%;
+				}
+				.framework-proficiency-col-1 {
+					width: 100%;
+				}
+				.framework-proficiency-col-2 {
+					@include flex;
+					@include align-items(center);
+				}
+			}
+		}
+	}
+	.section-actions {
+		.btn-add-key {
+			padding: 7px 15px;
+			margin-right: 15px;
+			.MuiButton-label {
+				.icon {
+					width: 24px;
+					height: 24px;
+				}
+			}
+		}
+	}
+}

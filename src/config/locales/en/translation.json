@@ -2427,5 +2427,8 @@
 	"approvedLabel": "Approved",
 	"okrsProgress":"OKRs Progress",
 	"kpisProgress":"KPIs Progress",
-	"importKpi": "Import KPIs"
+	"importKpi": "Import KPIs",
+	"skillFramework":"Skill Framework",
+	"noSkillFrameworkCreatedYet": "No Skill framework created yet",
+	"clickPlusIconToAddFramework": "Click on the + icon to start adding framework."
 }
