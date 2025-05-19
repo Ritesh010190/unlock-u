@@ -272,10 +272,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
 					/>
 				</ListItem>
-				<ListItem className={getActiveClassDashboard(9)} onClick={(e) => handleMenuClick(e, 9, HOME)} id='my-kpis-link'>
-					<CreateOKRIcon />
-					<Typography variant='h5'>{t('myKpis')}</Typography>
-				</ListItem>
+
 				{/* {checkSupportPermission(supportModuleAlignGoals) && ( */}
 				<ListItem>
 					<LeftMenuItem
