@@ -1223,6 +1223,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 											status: Enums.ONE,
 											isUpdatedNotPublished: false,
 											goalStatusId: Enums.ONE,
+											krStatusId: Enums.FOUR,
 										};
 									})
 							: [],
