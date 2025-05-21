@@ -125,7 +125,8 @@ import {
 	LIKE_CONVERSATION_GOAL,
 	GET_CONVERSATION_GOAL,
 	DR_VIEW,
-	DR_TEAM_VIEW
+	DR_TEAM_VIEW,
+	TASKDOWNLOADREPORT,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -285,6 +286,7 @@ export const getRecentSearchAndDirectReporterListAPI = (data) =>
 	getRequest(`${GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST}?${data}`);
 export const fetchUpdatedFeedbackReportAPI = (data) => downloadXLSFile(`${UPDATEDFEEDBACKREPORTS}?${data}`, data);
 export const fetchPipReportAPI = (data) => downloadXLSFile(`${PIP_REPORT}?${data}`, data);
+export const fetchDownloadTaskDownload = (data) => downloadXLSFile(`${TASKDOWNLOADREPORT}?${data}`, data);
 
 export const saveLikeGoal = (data) => postRequest(`${LIKE_CONVERSATION_GOAL}`, data);
 export const saveCommentGoal = (data) => postRequest(`${SAVE_GOAL_COMMENT}`, data);

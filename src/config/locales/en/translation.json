@@ -2399,5 +2399,8 @@
 	"deleteListingKpiCatMessage": "Deleting this KPI category will permanently delete all KPI under it. Do you still want to delete it?",
 	"deleteKpiMessage": "Are you sure you want to delete this KPI?",
 	"noCourseOrTraining": "No courses or trainings assigned yet.<br />Click the + button to add relevant courses and trainings for personalized growth.",
-	"downloadPerformanceReport": "Download performance report"
+	"downloadPerformanceReport": "Download performance report",
+	"taskReport":"Task Report",
+	"taskSubHead": "Report of all the task of different source"
+
 }
