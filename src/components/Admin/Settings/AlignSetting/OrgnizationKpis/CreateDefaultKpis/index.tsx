@@ -775,9 +775,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 						? updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((roleVal: any, indexVal: number) => {
 								if (indexVal === roleIndex) {
 									roleVal[keyName] = parseInt(newValue);
-									if (keyName === '') {
-										roleVal.isTargetChanged = false;
-									}
+									roleVal.isTargetChanged = true;
 									roleVal.isRoleTargetValueError = false;
 									roleVal.roleTargetValueErrorMsg = '';
 								}
@@ -792,6 +790,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			console.error(error);
 		}
 	};
+	console.log('defaultOkrFormDetails', defaultOkrFormDetails);
 	const handleWeightUpdate = (selectedWeightDetails: any, selectedWeight: number) => {
 		try {
 			const { details, type } = selectedWeightDetails || {};
@@ -943,6 +942,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	};
 	const handleUpdateAssignIds = (assignIdsDetails: any, assignType: number, krIndex = -1) => {
 		try {
+			console.log('assignIdsDetails', assignIdsDetails);
 			const { defaultGoalKeys } = defaultOkrFormDetails || {};
 			const updatedAssignIds =
 				assignType === Enums.FOUR
@@ -951,6 +951,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 								...item,
 								assignType: assignType,
 								targetSetType: item.targetSetType || 0,
+								isTargetChanged: item.isTargetChanged || false,
 							};
 					  })
 					: assignIdsDetails && assignIdsDetails?.length
@@ -975,12 +976,14 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 									assignType: assignType,
 									assignTypeId: rec?.assignTypeId ? rec?.assignTypeId : rec?.value || Enums.ZERO,
 									userCount: rec?.userCount || Enums.ZERO,
+									isTargetChanged: rec.isTargetChanged || false,
 								};
 							} else {
 								assignData = {
 									assignId: rec?.value || Enums.ZERO,
 									name: rec?.label || '',
 									assignType: assignType,
+									isTargetChanged: rec.isTargetChanged || false,
 									assignTypeId: rec?.value || Enums.ZERO,
 									userCount: rec?.userCount || Enums.ZERO,
 								};
@@ -994,6 +997,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 								assignTypeId: rec?.assignTypeId ? rec?.assignTypeId : rec?.value || Enums.ZERO,
 								userCount: rec?.userCount || Enums.ZERO,
 								targetSetType: rec.targetSetType || 0,
+								isTargetChanged: rec.isTargetChanged || false,
 							};
 					  })
 					: [];
