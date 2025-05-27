@@ -10,6 +10,9 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 	const { framework } = props;
 
 	const { t } = useTranslation();
+
+	const [frameworkListData, setFrameworkListData] = useState<any>(null);
+
 	// State to manage the expanded section (only one at a time)
 	const [expandCategory, setExpandCategory] = useState<number[]>([1, 5]);
 
