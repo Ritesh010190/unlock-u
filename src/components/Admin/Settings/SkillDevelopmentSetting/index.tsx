@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { FrameworkList } from './FrameworkList';
@@ -6,82 +6,201 @@ import { SettingsTabPanel } from '..';
 import '../../../../styles/pages/admin/settings/skillFramework.scss';
 import { SkillDevelopment } from '../../../../config/svg/CommonSvgIcon';
 import { SkillFrameworkDrawer } from './FrameworkList/SkillFrameworkDrawer';
-
-interface FrameworkLevel {
-	name: string;
-}
-
-interface Framework {
-	name: string;
-	description: string;
-	levels: FrameworkLevel[];
-}
+import { createSkillFramework } from '../../../../action/common';
+import { useDispatch } from 'react-redux';
+import { Enums } from '../../../../config/enums';
 
 export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 	const { tabSelected, a11yProps, handleTabChange, skillFrameworkOpen, setSkillFrameworkOpen } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+
+	// State to manage form data
+	const [framework, setFramework] = useState({
+		frameworkName: '',
+		description: '',
+		levels: [
+			{ name: '', description: '', isActive: true }, // Level 1 (enabled)
+			{ name: '', description: '', isActive: false }, // Level 2 (disabled)
+		],
+		proficiencyScales: [{ proficiencyScaleName: '', proficiencyScaleDescription: '' }],
+	});
+
 	const resetTabDetailsAndChange = (event: any, newValue: Number) => {
 		handleTabChange(event, newValue);
 	};
 
-	const [frameworkName, setFrameworkName] = useState('');
-	const [description, setDescription] = useState('');
-	const [levels, setLevels] = useState<FrameworkLevel[]>([{ name: '' }]);
-	const [frameworks, setFrameworks] = useState<Framework[]>([]);
-
-	const handleLevelNameChange = (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
-		const newLevels = [...levels];
-		newLevels[index].name = e.target.value;
-		setLevels(newLevels);
+	// Handle input changes for framework name and description
+	const handleOnChange = (name: string, value: string) => {
+		setFramework((prev) => ({ ...prev, [name]: value }));
 	};
 
-	const handleAddLevel = () => {
-		if (levels.length < 6) {
-			setLevels([...levels, { name: '' }]);
-		}
-	};
-
-	const handleRemoveLevel = (index: number) => {
-		const newLevels = levels.filter((_, i) => i !== index);
-		setLevels(newLevels);
-	};
-
-	const handleSaveFramework = (e: React.FormEvent) => {
-		e.preventDefault();
-		if (!frameworkName.trim() || !description.trim() || levels.some((l) => !l.name.trim())) {
-			alert('Please fill all fields and levels.');
+	const handleSaveFramework = async () => {
+		// Validation
+		if (!framework.frameworkName) {
+			alert('Framework name is required.');
 			return;
 		}
-		const newFramework: Framework = {
-			name: frameworkName,
-			description,
-			levels: levels.map((l) => ({ name: l.name })),
+		if (!framework.levels[0]?.name.trim() || !framework.levels[0]?.description.trim()) {
+			alert('Level 1 must have both name and description filled.');
+			return;
+		}
+		if (framework.proficiencyScales.some((p) => !p.proficiencyScaleName || !p.proficiencyScaleDescription)) {
+			alert('All proficiency scales must have a name and description.');
+			return;
+		}
+
+		// Transform state to API format, setting isLevelXActive based on filled fields
+		const apiData = {
+			skillFrameworkId: 0,
+			frameworkName: framework.frameworkName,
+			description: framework.description || '',
+			isLevelOneActive: !!(framework.levels[0]?.name.trim() && framework.levels[0]?.description.trim()),
+			levelOneName: framework.levels[0]?.name || '',
+			levelOneDescription: framework.levels[0]?.description || '',
+			isLevelTwoActive: !!(framework.levels[1]?.name.trim() && framework.levels[1]?.description.trim()),
+			levelTwoName: framework.levels[1]?.name || '',
+			levelTwoDescription: framework.levels[1]?.description || '',
+			isLevelThreeActive: !!(framework.levels[2]?.name.trim() && framework.levels[2]?.description.trim()),
+			levelThreeName: framework.levels[2]?.name || '',
+			levelThreeDescription: framework.levels[2]?.description || '',
+			isLevelFourActive: !!(framework.levels[3]?.name.trim() && framework.levels[3]?.description.trim()),
+			levelFourName: framework.levels[3]?.name || '',
+			levelFourDescription: framework.levels[3]?.description || '',
+			isLevelFiveActive: !!(framework.levels[4]?.name.trim() && framework.levels[4]?.description.trim()),
+			levelFiveName: framework.levels[4]?.name || '',
+			levelFiveDescription: framework.levels[4]?.description || '',
+			isLevelSixActive: !!(framework.levels[5]?.name.trim() && framework.levels[5]?.description.trim()),
+			levelSixName: framework.levels[5]?.name || '',
+			levelSixDescription: framework.levels[5]?.description || '',
+			proficiencyScales: framework.proficiencyScales.map((p) => ({
+				proficiencyScaleName: p.proficiencyScaleName || '',
+				proficiencyScaleDescription: p.proficiencyScaleDescription || '',
+			})),
 		};
-		setFrameworks([...frameworks, newFramework]);
-		setFrameworkName('');
-		setDescription('');
-		setLevels([{ name: '' }]);
-		setSkillFrameworkOpen(false);
+
+		try {
+			console.log('API Payload:', JSON.stringify(apiData, null, 2));
+			const response: any = await dispatch(createSkillFramework(apiData));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				alert('Skill Framework created successfully!');
+				setSkillFrameworkOpen({ open: false });
+				setFramework({
+					frameworkName: '',
+					description: '',
+					levels: [
+						{ name: '', description: '', isActive: true },
+						{ name: '', description: '', isActive: false },
+					],
+					proficiencyScales: [{ proficiencyScaleName: '', proficiencyScaleDescription: '' }],
+				});
+			} else {
+				console.error('API Error Response:', response?.data);
+				alert(`Failed to create Skill Framework: ${response?.data?.message || 'Unknown error'}`);
+			}
+		} catch (error: any) {
+			console.error('API Request Failed:', error.response?.data || error.message);
+			alert(`An error occurred while saving the framework: ${error.response?.data?.message || error.message}`);
+		}
+	};
+	const handleLevelChange = (index: number, field: string, value: string) => {
+		setFramework((prev) => {
+			const updatedLevels = [...prev.levels];
+			updatedLevels[index] = { ...updatedLevels[index], [field]: value };
+
+			// Enable next row if current row is filled and next row exists
+			if (
+				index < updatedLevels.length - 1 &&
+				updatedLevels[index].name.trim() &&
+				updatedLevels[index].description.trim()
+			) {
+				updatedLevels[index + 1] = { ...updatedLevels[index + 1], isActive: true };
+			}
+
+			// Find the last enabled level and its index
+			let lastEnabledIndex = -1;
+			let lastEnabledLevel = null;
+			for (let i = updatedLevels.length - 1; i >= 0; i--) {
+				if (updatedLevels[i].isActive) {
+					lastEnabledLevel = updatedLevels[i];
+					lastEnabledIndex = i;
+					break;
+				}
+			}
+
+			// Auto-add a new disabled level if the last enabled level is filled and < 6 levels
+			if (
+				updatedLevels.length < 6 &&
+				lastEnabledLevel &&
+				lastEnabledLevel.name.trim() &&
+				lastEnabledLevel.description.trim() &&
+				index === lastEnabledIndex
+			) {
+				updatedLevels.push({ name: '', description: '', isActive: false });
+			}
+
+			return { ...prev, levels: updatedLevels };
+		});
+	};
+
+	// Handle input changes for proficiency scales
+	const handleProficiencyChange = (index: number, field: string, value: string) => {
+		setFramework((prev) => {
+			const updatedProficiencies = [...prev.proficiencyScales];
+			updatedProficiencies[index] = { ...updatedProficiencies[index], [field]: value };
+			return { ...prev, proficiencyScales: updatedProficiencies };
+		});
+	};
+
+	// Add a new level (up to 6)
+	const handleAddLevel = () => {
+		if (framework.levels.length < 6) {
+			setFramework((prev) => ({
+				...prev,
+				levels: [...prev.levels, { name: '', description: '', isActive: true }],
+			}));
+		}
+	};
+
+	// Remove a level (cannot remove the first level)
+	const handleRemoveLevel = (index: number) => {
+		if (index === 0) return; // Prevent removing the first level
+		setFramework((prev) => ({
+			...prev,
+			levels: prev.levels.filter((_, i) => i !== index),
+		}));
+	};
+
+	// Add a new proficiency scale
+	const handleAddProficiency = () => {
+		setFramework((prev) => ({
+			...prev,
+			proficiencyScales: [...prev.proficiencyScales, { proficiencyScaleName: '', proficiencyScaleDescription: '' }],
+		}));
+	};
+
+	// Remove a proficiency scale
+	const handleRemoveProficiency = (index: number) => {
+		setFramework((prev) => ({
+			...prev,
+			proficiencyScales: prev.proficiencyScales.filter((_, i) => i !== index),
+		}));
 	};
 
 	return (
 		<>
 			{skillFrameworkOpen && skillFrameworkOpen.open && (
 				<SkillFrameworkDrawer
-					{...props}
-					skillFrameworkOpen={skillFrameworkOpen}
-					setSkillFrameworkOpen={setSkillFrameworkOpen}
-					frameworkName={frameworkName}
-					setFrameworkName={setFrameworkName}
-					description={description}
-					setDescription={setDescription}
-					levels={levels}
-					setLevels={setLevels}
-					frameworks={frameworks}
-					handleLevelNameChange={handleLevelNameChange}
+					framework={framework}
+					handleOnChange={handleOnChange}
+					handleLevelChange={handleLevelChange}
 					handleAddLevel={handleAddLevel}
 					handleRemoveLevel={handleRemoveLevel}
+					handleProficiencyChange={handleProficiencyChange}
+					handleAddProficiency={handleAddProficiency}
+					handleRemoveProficiency={handleRemoveProficiency}
 					handleSaveFramework={handleSaveFramework}
+					{...props}
 				/>
 			)}
 			<Box className='skill-development-area'>
@@ -101,7 +220,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head-right'></Box>
 					</Box>
 					<SettingsTabPanel value={tabSelected} index={0}>
-						<FrameworkList levels={levels} frameworks={frameworks} {...props} />
+						<FrameworkList framework={framework} {...props} />
 					</SettingsTabPanel>
 					<SettingsTabPanel value={tabSelected} index={1}>
 						<Typography>Skill</Typography>

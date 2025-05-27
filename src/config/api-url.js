@@ -719,3 +719,4 @@ export const UPDATE_MY_KPI_DESCRIPTION = `${OkrManagement}/MyKpi/KpiDescription`
 export const KPI_PENDING_APPROVAL_LIST = `${OkrManagement}/KpiDashboard/PendingApprovalList`;
 export const KPI_APPROVAL_REQUEST = `${OkrManagement}/MyKpi/ApprovalRequest`;
 export const KPI_PERFORMANCE_SNAPSHOT_PROCESS = `${UserManagement}/PerformanceSnapshot/KpiSnapshotScore`;
+export const CREATE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/CreateSkillFramework`;

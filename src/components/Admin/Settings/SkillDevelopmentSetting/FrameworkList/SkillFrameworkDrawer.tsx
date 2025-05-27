@@ -8,16 +8,14 @@ export const SkillFrameworkDrawer: React.FC<any> = (props: any) => {
 	const {
 		skillFrameworkOpen,
 		setSkillFrameworkOpen,
-		frameworkName,
-		setFrameworkName,
-		description,
-		setDescription,
-		levels,
-		setLevels,
-		frameworks,
-		handleLevelNameChange,
+		framework,
+		handleOnChange,
+		handleLevelChange,
 		handleAddLevel,
 		handleRemoveLevel,
+		handleProficiencyChange,
+		handleAddProficiency,
+		handleRemoveProficiency,
 		handleSaveFramework,
 	} = props;
 	const { t } = useTranslation();
@@ -38,17 +36,14 @@ export const SkillFrameworkDrawer: React.FC<any> = (props: any) => {
 			children={
 				<Box className='drawer-inner-content'>
 					<CreateSkillFramework
-						frameworkName={frameworkName}
-						setFrameworkName={setFrameworkName}
-						description={description}
-						setDescription={setDescription}
-						levels={levels}
-						setLevels={setLevels}
-						frameworks={frameworks}
-						handleLevelNameChange={handleLevelNameChange}
+						framework={framework}
+						handleOnChange={handleOnChange}
+						handleLevelChange={handleLevelChange}
 						handleAddLevel={handleAddLevel}
 						handleRemoveLevel={handleRemoveLevel}
-						handleSaveFramework={handleSaveFramework}
+						handleProficiencyChange={handleProficiencyChange}
+						handleAddProficiency={handleAddProficiency}
+						handleRemoveProficiency={handleRemoveProficiency}
 					/>
 				</Box>
 			}
