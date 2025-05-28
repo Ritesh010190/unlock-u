@@ -97,7 +97,7 @@ export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/G
 export const PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/ValidateBulkUploadGoalForm`;
 export const PERFORMANCE_FORM_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/BulkUploadGoalForm`;
 
-export const KPI_VALIDATE_BULK_UPLOAD = `${OkrManagement}/DefaultOkr/BulkKpiValidate`;
+export const KPI_VALIDATE_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/BulkKpiValidate`;
 export const KPI_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/ImportKpi`;
 export const PERFORMANCE_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
 export const IS_TIMEFRAME_OVERLAP = `${UserManagement}/PerformanceGoalCycle/TimeframeOverlap`;

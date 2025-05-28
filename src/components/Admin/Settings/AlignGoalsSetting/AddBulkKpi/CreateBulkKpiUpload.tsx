@@ -9,7 +9,7 @@ import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import exportFromJSON from 'export-from-json';
 import { BulkCsvGoalFormUrl, BulkCsvTemplateUrl } from '../../../../../config/url';
 import { useDispatch } from 'react-redux';
-import { validateBulkUploadGoalForm, validateBulkUploadKpiList } from '../../../../../action/adminSettings';
+import { bulkUploadKpiList, validateBulkUploadKpiList } from '../../../../../action/adminSettings';
 
 export const CreateBulkKpiUpload: React.FC<any> = (props) => {
 	const {
@@ -52,8 +52,10 @@ export const CreateBulkKpiUpload: React.FC<any> = (props) => {
 				setLoader(false);
 				setFormEdited(true);
 				setUploadFileData({ ...uploadFileData, filePath: file.filePath, fileName: file.fileName, fileUploaded: true });
-				showApiMsgs(t('bulkUploadSuccess'), 'success');
-				return response.data;
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				showApiMsgs(`${messages} `, 'Success');				return response.data;
 			} else if (response.data.status === 400) {
 				if (response.data.entity && response.data.entity.errors.length > 0) {
 					const errorDetail = response.data.entity.errors;
