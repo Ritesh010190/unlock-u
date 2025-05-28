@@ -7,7 +7,7 @@ import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import exportFromJSON from 'export-from-json';
-import { BulkCsvGoalFormUrl, BulkCsvTemplateUrl } from '../../../../../config/url';
+import { BulkCsvGoalFormUrl, BulkCsvTemplateUrl, BulkKpiFormUrl } from '../../../../../config/url';
 import { useDispatch } from 'react-redux';
 import { bulkUploadKpiList, validateBulkUploadKpiList } from '../../../../../action/adminSettings';
 
@@ -139,7 +139,7 @@ export const CreateBulkKpiUpload: React.FC<any> = (props) => {
 			<Box className='bulk-user-content'>
 				<Box className='upload-head'>
 					<Typography variant='h5'>
-						<Link id={'download-temp'} target='_blank' rel='noopener noreferrer' href={BulkCsvGoalFormUrl}>
+						<Link id={'download-temp'} target='_blank' rel='noopener noreferrer' href={BulkKpiFormUrl}>
 							{t('downloadTemplate')}
 						</Link>{' '}
 						<span dangerouslySetInnerHTML={{ __html: t('bulkGoalFormUploadHeading') }}></span>

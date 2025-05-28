@@ -105,7 +105,6 @@ export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
 	return (
 		<>
 			<Fragment>
-				{console.log(kpiBulkFormOpen)}
 				<MainDrawer
 					open={kpiBulkFormOpen.open}
 					transitionDuration={{ enter: 500, exit: 1000 }}
