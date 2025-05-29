@@ -5,12 +5,12 @@ import { useSnackbar } from 'notistack';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../../CommonComponent/MainDrawer';
 import { useDispatch } from 'react-redux';
-import { bulkUploadGoalForm, reloadGoalFormList } from '../../../../../action/adminSettings';
+import { bulkUploadGoalForm, reloadGoalFormList, bulkUploadKpiList } from '../../../../../action/adminSettings';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import { CreateBulkKpiUpload } from './CreateBulkKpiUpload';
 
 export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
-	const { goalBulkFormOpen, setGoalBulkFormOpen } = props;
+	const { kpiBulkFormOpen, setKpiBulkFormOpen } = props;
 	const [selectedTab, setSelectedTab] = useState<any>(0);
 	const [validationInProgress, setValidationInProgress] = useState<boolean>(false);
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
@@ -49,7 +49,7 @@ export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
 					message: t('unSavedItemAlert'),
 				});
 			} else {
-				setGoalBulkFormOpen({ open: false, data: {} });
+				setKpiBulkFormOpen({ open: false, data: {} });
 			}
 		}
 	};
@@ -59,7 +59,7 @@ export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
 			try {
 				const formData = new FormData();
 				formData.append('formFile', uploadFileData.filePath);
-				let fileUploadDetails: any = await dispatch(bulkUploadGoalForm(formData));
+				let fileUploadDetails: any = await dispatch(bulkUploadKpiList(formData));
 				fileUploadDetails = fileUploadDetails.data;
 
 				const responseAPI = fileUploadDetails?.messageList;
@@ -87,7 +87,7 @@ export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
 					setLoader(false);
 				}
 
-				setGoalBulkFormOpen({ open: false, data: {} });
+				setKpiBulkFormOpen({ open: false, data: {} });
 			} catch (err) {
 				enqueueSnackbar(t('errorUploadingFile'), { variant: 'error', autoHideDuration: 5000 });
 			}
@@ -98,7 +98,7 @@ export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
 		if (type === 1) {
-			setGoalBulkFormOpen({ open: false, data: {} });
+			setKpiBulkFormOpen({ open: false, data: {} });
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
@@ -106,7 +106,7 @@ export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
 		<>
 			<Fragment>
 				<MainDrawer
-					open={goalBulkFormOpen.open}
+					open={kpiBulkFormOpen.open}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={t('addBulkKpiFormUpload')}
 					loader={loader}

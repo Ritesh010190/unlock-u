@@ -17,6 +17,7 @@ import { currentOrgTabs, currentRolePermissionsTabs, currentSettingTabs } from '
 import { AddBulkFormDrawer } from './Settings/AlignGoalsSetting/AddBulkForm';
 import { RolesAndPermissions } from './RolesAndPermissions';
 import { AddBulkKpiFormDrawer } from './Settings/AlignGoalsSetting/AddBulkKpi';
+import { CreateBulkGoalForm } from './Settings/AlignGoalsSetting/AddBulkForm/CreateBulkGoalForm';
 
 interface SettingDropdownSelected {
 	open: boolean;
@@ -63,6 +64,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [reviewWorkflowReversalOpen, setReviewWorkflowReversalOpen] = useState<any>({ open: false, data: {} });
 	const [skillFrameworkOpen, setSkillFrameworkOpen] = useState<any>({ open: false, data: {} });
 	const [skillDrawerOpen, setSkillDrawerOpen] = useState<any>({ open: false, data: {} });
+	const [kpiBulkFormOpen, setKpiBulkFormOpen] = useState<any>({ open: false, data: {} });
 
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
@@ -168,6 +170,9 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleBulkGoalFormOpen = (event: any) => {
 		setGoalBulkFormOpen({ open: true, data: {} });
 	};
+	const handleKpiBulkFormOpen = (event: any) => {
+		setKpiBulkFormOpen({ open: true, data: {} });
+	};
 	const handleWorkflowReversalOpen = (event: any) => {
 		setWorkflowReversalOpen({ open: true, data: {} });
 	};
@@ -213,6 +218,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				setGoalCycleOpen={setGoalCycleOpen}
 				handleGoalCycleOpen={handleGoalCycleOpen}
 				handleBulkGoalFormOpen={handleBulkGoalFormOpen}
+				handleKpiBulkFormOpen={handleKpiBulkFormOpen}
 				handleWorkflowReversalOpen={handleWorkflowReversalOpen}
 				setGoalReviewOpen={setGoalReviewOpen}
 				handleGoalReviewOpen={handleGoalReviewOpen}
@@ -329,12 +335,21 @@ export const Admin: React.FC<any> = (props: any) => {
 				)}
 
 				{goalBulkFormOpen.open && (
-					<AddBulkKpiFormDrawer
+					<AddBulkFormDrawer
 						{...props}
 						tabSelected={tabSelected}
 						addUserClick={handleMenuClick}
 						goalBulkFormOpen={goalBulkFormOpen}
 						setGoalBulkFormOpen={setGoalBulkFormOpen}
+					/>
+				)}
+				{kpiBulkFormOpen.open && (
+					<AddBulkKpiFormDrawer
+						{...props}
+						tabSelected={tabSelected}
+						addUserClick={handleMenuClick}
+						kpiBulkFormOpen={kpiBulkFormOpen}
+						setKpiBulkFormOpen={setKpiBulkFormOpen}
 					/>
 				)}
 				{/* {openAddTeamDrawer && (
