@@ -29,13 +29,13 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 									fullWidth
 									id='frameworkName'
 									className='field-col2 helperText-bottom'
-									label={t('Framework Name')}
-									placeholder='Enter Framework name'
+									label={t('frameworkName')}
+									placeholder={t('frameworkPlaceholder')}
 									name='frameworkName'
 									value={framework.frameworkName}
 									onChange={(e) => handleOnChange('frameworkName', e.target.value)}
 									InputLabelProps={{ shrink: true }}
-									InputProps={{ 'aria-label': t('Framework Name'), disableUnderline: true }}
+									InputProps={{ 'aria-label': t('frameworkName'), disableUnderline: true }}
 								/>
 							</Box>
 						</Box>
@@ -47,15 +47,15 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 									fullWidth
 									id='frameworkDescription'
 									className='helperText-bottom'
-									label={t('Description')}
+									label={t('frameworkDescription')}
 									name='description'
-									placeholder={t('Type Framework description here')}
+									placeholder={t('descriptionPlaceholder')}
 									multiline
 									minRows={2}
 									value={framework.description}
 									onChange={(e) => handleOnChange('description', e.target.value)}
 									InputLabelProps={{ shrink: true }}
-									InputProps={{ 'aria-label': t('Framework Description'), disableUnderline: true }}
+									InputProps={{ 'aria-label': t('frameworkDescription'), disableUnderline: true }}
 								/>
 							</Box>
 						</Box>
@@ -66,38 +66,40 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 									<Box className='framework-level-row' key={index}>
 										<Box className='framework-level-col-1'>
 											<Box className={`level-title ${!level.isActive ? 'disabled' : ''}`}>
-												<Typography variant='h5'>{`Level ${index + 1}`}</Typography>
+												<Typography variant='h5'>{`${t('levelText')} ${index + 1}`}</Typography>
 											</Box>
 											<TextField
 												fullWidth
 												id={`levelName-${index}`}
 												className='framework-level-field helperText-bottom'
-												placeholder={t(`Add Level ${index + 1}`)}
+												placeholder={`${!level.isActive ? t('addLevelText') : t('levelPlaceholder')}`}
 												value={level.name}
 												onChange={(e) => handleLevelChange(index, 'name', e.target.value)}
 												disabled={!level.isActive}
 												InputLabelProps={{ shrink: true }}
 												InputProps={{
-													'aria-label': t(`Level ${index + 1}`),
+													'aria-label': `${t('levelText')} ${index + 1}`,
 													disableUnderline: true,
 												}}
 											/>
 										</Box>
 										<Box className='framework-level-col-2'>
-											<TextField
-												fullWidth
-												id={`levelDescription-${index}`}
-												className='helperText-bottom'
-												placeholder={t(`Type Level ${index + 1} description here`)}
-												value={level.description}
-												onChange={(e) => handleLevelChange(index, 'description', e.target.value)}
-												disabled={!level.isActive}
-												InputLabelProps={{ shrink: true }}
-												InputProps={{
-													'aria-label': t(`Level ${index + 1} Description`),
-													disableUnderline: true,
-												}}
-											/>
+											{level.isActive && (
+												<TextField
+													fullWidth
+													id={`levelDescription-${index}`}
+													className='helperText-bottom'
+													placeholder={t('levelDescriptionPlaceholder')}
+													value={level.description}
+													onChange={(e) => handleLevelChange(index, 'description', e.target.value)}
+													disabled={!level.isActive}
+													InputLabelProps={{ shrink: true }}
+													InputProps={{
+														'aria-label': t('levelDescription', { level: index + 1 }),
+														disableUnderline: true,
+													}}
+												/>
+											)}
 										</Box>
 									</Box>
 								))}
@@ -106,7 +108,7 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 						{/* Proficiency Scales */}
 						<Box className='drawer-input-field'>
 							<Box className='skill-framework-proficiency-form'>
-								<FormLabel component='legend'>Proficiency</FormLabel>
+								<FormLabel component='legend'>{t('proficiencyLevel')}</FormLabel>
 								<Box className='skill-framework-proficiency-form-inner'>
 									{framework.proficiencyScales.map((proficiency: any, index: number) => (
 										<Box className='framework-proficiency-row' key={index}>
@@ -114,12 +116,12 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 												<TextField
 													id={`proficiencyName-${index}`}
 													className='framework-proficiency-field helperText-bottom'
-													placeholder={t(`Add Proficiency ${index + 1}`)}
+													placeholder={`${t('addProficiencyLevel')}`}
 													value={proficiency.proficiencyScaleName}
 													onChange={(e) => handleProficiencyChange(index, 'proficiencyScaleName', e.target.value)}
 													InputLabelProps={{ shrink: true }}
 													InputProps={{
-														'aria-label': t(`Proficiency ${index + 1}`),
+														'aria-label': `${t('proficiencyLevel')} ${index + 1}`,
 														disableUnderline: true,
 													}}
 												/>
@@ -127,7 +129,7 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 													fullWidth
 													id={`proficiencyDescription-${index}`}
 													className='framework-proficiency-desc-field helperText-bottom'
-													placeholder={t('Type Proficiency description here')}
+													placeholder={t('proficiencyDescriptionPlaceholder')}
 													multiline
 													minRows={2}
 													value={proficiency.proficiencyScaleDescription}
@@ -136,7 +138,7 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 													}
 													InputLabelProps={{ shrink: true }}
 													InputProps={{
-														'aria-label': t(`Proficiency ${index + 1} Description`),
+														'aria-label': t('proficiencyDescripton'),
 														disableUnderline: true,
 													}}
 												/>

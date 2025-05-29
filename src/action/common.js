@@ -28,7 +28,6 @@ import {
 	getOkrProgressStatusAndPerformanceAPI,
 	getDashboardAssessmentDataApi,
 	getPerformanceGoalDashboardWidgetAPI,
-	createSkillFrameworkAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -549,11 +548,5 @@ export const hidePerformanceCycle = (payload) => ({
 export const getPerformanceGoalDashboardWidget = (data) => {
 	return () => {
 		return getPerformanceGoalDashboardWidgetAPI(data);
-	};
-};
-
-export const createSkillFramework = (payload) => {
-	return () => {
-		return createSkillFrameworkAPI(payload);
 	};
 };

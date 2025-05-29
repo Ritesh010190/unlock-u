@@ -63,6 +63,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		handleGoalReviewOpen,
 		handleReviewWorkflowReversalOpen,
 		handleSkillFrameworkOpen,
+		handleSkillDrawerOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -518,7 +519,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												id='add-skill-tab'
 												onClick={(e: any) => {
 													handleClose(e);
-													//handleGoalCycleOpen(e, true, '');
+													handleSkillDrawerOpen(e, true, '');
 												}}
 											>
 												<ListItemAvatar>

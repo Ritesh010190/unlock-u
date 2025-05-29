@@ -83,6 +83,7 @@ export const Settings: React.FC<any> = (props: any) => {
 		handleReviewWorkflowReversalOpen,
 		skillFrameworkOpen,
 		setSkillFrameworkOpen,
+		setSkillDrawerOpen,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(
@@ -110,6 +111,7 @@ export const Settings: React.FC<any> = (props: any) => {
 						a11yProps={a11yProps}
 						skillFrameworkOpen={skillFrameworkOpen}
 						setSkillFrameworkOpen={setSkillFrameworkOpen}
+						setSkillDrawerOpen={setSkillDrawerOpen}
 					/>
 				) : (
 					<></>

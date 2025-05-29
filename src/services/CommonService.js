@@ -25,7 +25,6 @@ import {
 	PERFORMANCE_SNAPSHOT_PROCESS,
 	DASHBOARD_ASSESSMENT_DATA,
 	PERFORMANCE_GOAL_DASHBOARD_WIDGET,
-	CREATE_SKILL_FRAMEWORK,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -82,4 +81,3 @@ export const getOkrProgressStatusAndPerformanceAPI = (data) =>
 // Performance Goals Dashboard Widget
 export const getPerformanceGoalDashboardWidgetAPI = (data) => getRequest(`${PERFORMANCE_GOAL_DASHBOARD_WIDGET}`, data);
 
-export const createSkillFrameworkAPI = (data) => postRequest(`${CREATE_SKILL_FRAMEWORK}`, data);

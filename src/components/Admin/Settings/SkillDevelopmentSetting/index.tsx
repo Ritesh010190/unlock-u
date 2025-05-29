@@ -6,12 +6,14 @@ import { SettingsTabPanel } from '..';
 import '../../../../styles/pages/admin/settings/skillFramework.scss';
 import { SkillDevelopment } from '../../../../config/svg/CommonSvgIcon';
 import { SkillFrameworkDrawer } from './FrameworkList/SkillFrameworkDrawer';
-import { createSkillFramework } from '../../../../action/common';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../../config/enums';
+import { createSkillFramework } from '../../../../action/adminSettings';
+import { SkillDrawer } from './SkillList/SkillDrawer';
 
 export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
-	const { tabSelected, a11yProps, handleTabChange, skillFrameworkOpen, setSkillFrameworkOpen } = props;
+	const { tabSelected, a11yProps, handleTabChange, skillFrameworkOpen, setSkillFrameworkOpen, setSkillDrawerOpen } =
+		props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -51,7 +53,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 		}
 
 		// Transform state to API format, setting isLevelXActive based on filled fields
-		const apiData = {
+		const frameworkData = {
 			skillFrameworkId: 0,
 			frameworkName: framework.frameworkName,
 			description: framework.description || '',
@@ -80,8 +82,8 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 		};
 
 		try {
-			console.log('API Payload:', JSON.stringify(apiData, null, 2));
-			const response: any = await dispatch(createSkillFramework(apiData));
+			console.log('API Payload:', JSON.stringify(frameworkData, null, 2));
+			const response: any = await dispatch(createSkillFramework(frameworkData));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				alert('Skill Framework created successfully!');
 				setSkillFrameworkOpen({ open: false });
@@ -103,40 +105,71 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 			alert(`An error occurred while saving the framework: ${error.response?.data?.message || error.message}`);
 		}
 	};
+	// const handleLevelChange = (index: number, field: string, value: string) => {
+	// 	setFramework((prev) => {
+	// 		const updatedLevels = [...prev.levels];
+	// 		updatedLevels[index] = { ...updatedLevels[index], [field]: value };
+
+	// 		// Enable next row if current row is filled and next row exists
+	// 		if (
+	// 			index < updatedLevels.length - 1 &&
+	// 			updatedLevels[index].name.trim() &&
+	// 			updatedLevels[index].description.trim()
+	// 		) {
+	// 			updatedLevels[index + 1] = { ...updatedLevels[index + 1], isActive: true };
+	// 		}
+
+	// 		// Find the last enabled level and its index
+	// 		let lastEnabledIndex = -1;
+	// 		let lastEnabledLevel = null;
+	// 		for (let i = updatedLevels.length - 1; i >= 0; i--) {
+	// 			if (updatedLevels[i].isActive) {
+	// 				lastEnabledLevel = updatedLevels[i];
+	// 				lastEnabledIndex = i;
+	// 				break;
+	// 			}
+	// 		}
+
+	// 		// Auto-add a new disabled level if the last enabled level is filled and < 6 levels
+	// 		if (
+	// 			updatedLevels.length < 6 &&
+	// 			lastEnabledLevel &&
+	// 			lastEnabledLevel.name.trim() &&
+	// 			lastEnabledLevel.description.trim() &&
+	// 			index === lastEnabledIndex
+	// 		) {
+	// 			updatedLevels.push({ name: '', description: '', isActive: false });
+	// 		}
+
+	// 		return { ...prev, levels: updatedLevels };
+	// 	});
+	// };
+
 	const handleLevelChange = (index: number, field: string, value: string) => {
 		setFramework((prev) => {
 			const updatedLevels = [...prev.levels];
 			updatedLevels[index] = { ...updatedLevels[index], [field]: value };
 
-			// Enable next row if current row is filled and next row exists
+			// Enable next level if current is filled
 			if (
-				index < updatedLevels.length - 1 &&
+				index < 5 && // up to 6 levels (0-based)
 				updatedLevels[index].name.trim() &&
 				updatedLevels[index].description.trim()
 			) {
-				updatedLevels[index + 1] = { ...updatedLevels[index + 1], isActive: true };
-			}
-
-			// Find the last enabled level and its index
-			let lastEnabledIndex = -1;
-			let lastEnabledLevel = null;
-			for (let i = updatedLevels.length - 1; i >= 0; i--) {
-				if (updatedLevels[i].isActive) {
-					lastEnabledLevel = updatedLevels[i];
-					lastEnabledIndex = i;
-					break;
+				// Ensure next level exists
+				if (!updatedLevels[index + 1]) {
+					updatedLevels.push({ name: '', description: '', isActive: false });
 				}
+				updatedLevels[index + 1].isActive = true;
 			}
 
-			// Auto-add a new disabled level if the last enabled level is filled and < 6 levels
-			if (
-				updatedLevels.length < 6 &&
-				lastEnabledLevel &&
-				lastEnabledLevel.name.trim() &&
-				lastEnabledLevel.description.trim() &&
-				index === lastEnabledIndex
-			) {
+			// Always keep at least 2 levels
+			while (updatedLevels.length < 2) {
 				updatedLevels.push({ name: '', description: '', isActive: false });
+			}
+			// Limit to 6 levels
+			if (updatedLevels.length > 6) {
+				updatedLevels.length = 6;
 			}
 
 			return { ...prev, levels: updatedLevels };
@@ -200,6 +233,24 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 					handleAddProficiency={handleAddProficiency}
 					handleRemoveProficiency={handleRemoveProficiency}
 					handleSaveFramework={handleSaveFramework}
+					skillFrameworkOpen={skillFrameworkOpen}
+					setSkillFrameworkOpen={setSkillFrameworkOpen}
+					{...props}
+				/>
+			)}
+			{setSkillDrawerOpen && setSkillDrawerOpen.open && (
+				<SkillDrawer
+					framework={framework}
+					handleOnChange={handleOnChange}
+					handleLevelChange={handleLevelChange}
+					handleAddLevel={handleAddLevel}
+					handleRemoveLevel={handleRemoveLevel}
+					handleProficiencyChange={handleProficiencyChange}
+					handleAddProficiency={handleAddProficiency}
+					handleRemoveProficiency={handleRemoveProficiency}
+					handleSaveFramework={handleSaveFramework}
+					skillDrawerOpen={setSkillDrawerOpen}
+					setSkillDrawerOpen={setSkillDrawerOpen}
 					{...props}
 				/>
 			)}
@@ -214,7 +265,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 								aria-label='Admin Tabs'
 							>
 								<Tab icon={<SkillDevelopment />} label={t('skillFramework')} value={0} {...a11yProps(0)}></Tab>
-								<Tab icon={<SkillDevelopment />} label={t('Skills')} value={1} {...a11yProps(1)}></Tab>
+								<Tab icon={<SkillDevelopment />} label={t('skillLabel')} value={1} {...a11yProps(1)}></Tab>
 							</Tabs>
 						</Box>
 						<Box className='admin-tabpanel-head-right'></Box>

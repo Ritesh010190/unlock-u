@@ -62,6 +62,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [goalReviewOpen, setGoalReviewOpen] = useState<any>({ open: false, data: {} });
 	const [reviewWorkflowReversalOpen, setReviewWorkflowReversalOpen] = useState<any>({ open: false, data: {} });
 	const [skillFrameworkOpen, setSkillFrameworkOpen] = useState<any>({ open: false, data: {} });
+	const [skillDrawerOpen, setSkillDrawerOpen] = useState<any>({ open: false, data: {} });
 
 	const { currentOrgTab } = useSelector((state: any) => state.commonReducer);
 	useEffect(() => {
@@ -96,6 +97,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		setGoalFormOpen({ open: false, data: {} });
 		setGoalCycleOpen({ open: false, data: {} });
 		setSkillFrameworkOpen({ open: false, data: {} });
+		setSkillDrawerOpen({ open: false, data: {} });
 	};
 	const handleTabMenuChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -179,6 +181,9 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleSkillFrameworkOpen = (event: any) => {
 		setSkillFrameworkOpen({ open: true, data: {} });
 	};
+	const handleSkillDrawerOpen = (event: any) => {
+		setSkillDrawerOpen({ open: true, data: {} });
+	};
 
 	return (
 		<Fragment>
@@ -213,6 +218,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				handleGoalReviewOpen={handleGoalReviewOpen}
 				handleReviewWorkflowReversalOpen={handleReviewWorkflowReversalOpen}
 				handleSkillFrameworkOpen={handleSkillFrameworkOpen}
+				handleSkillDrawerOpen={handleSkillDrawerOpen}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -300,6 +306,8 @@ export const Admin: React.FC<any> = (props: any) => {
 						handleReviewWorkflowReversalOpen={handleReviewWorkflowReversalOpen}
 						setSkillFrameworkOpen={setSkillFrameworkOpen}
 						skillFrameworkOpen={skillFrameworkOpen}
+						setSkillDrawerOpen={setSkillDrawerOpen}
+						skillDrawerOpen={skillDrawerOpen}
 					/>
 				</AdminTabPanel>
 
