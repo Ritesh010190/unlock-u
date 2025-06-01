@@ -17,6 +17,8 @@ export const SkillFrameworkDrawer: React.FC<any> = (props: any) => {
 		handleAddProficiency,
 		handleRemoveProficiency,
 		handleSaveFramework,
+		frameworkError,
+		setFrameworkError,
 	} = props;
 	const { t } = useTranslation();
 	const handleDrawerClose = (event: any, type: string) => {
@@ -44,6 +46,8 @@ export const SkillFrameworkDrawer: React.FC<any> = (props: any) => {
 						handleProficiencyChange={handleProficiencyChange}
 						handleAddProficiency={handleAddProficiency}
 						handleRemoveProficiency={handleRemoveProficiency}
+						frameworkError={frameworkError}
+						setFrameworkError={setFrameworkError}
 					/>
 				</Box>
 			}

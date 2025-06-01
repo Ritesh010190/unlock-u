@@ -2,7 +2,7 @@ import React, { Fragment, useState } from 'react';
 import { Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../../CommonComponent/MainDrawer';
-import { CreateSkillFramework } from './CreateSkillFramework';
+//import { CreateSkillFramework } from './CreateSkillFramework';
 
 export const SkillDrawer: React.FC<any> = (props: any) => {
 	const {

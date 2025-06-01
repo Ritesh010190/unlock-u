@@ -721,6 +721,9 @@ export const KPI_APPROVAL_REQUEST = `${OkrManagement}/MyKpi/ApprovalRequest`;
 export const KPI_PERFORMANCE_SNAPSHOT_PROCESS = `${UserManagement}/PerformanceSnapshot/KpiSnapshotScore`;
 export const CREATE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/CreateSkillFramework`;
 export const GET_FRAMEWORK_LIST = `${OkrUserManagement}/skillFramework/GetSkillFramework`;
+export const GEL_LEVELS_BY_PARENT = `${OkrUserManagement}/skillFramework/GetLevelsByParentAndLevel`;
+export const SKILL_ADD_LEVELS_DATA = `${OkrUserManagement}/skillFramework/AddLevelsData`;
+export const SKILL_DELETE_LEVELS_DATA = `${OkrUserManagement}/skillFramework/DeleteLevelsData/`;
 
 
 
