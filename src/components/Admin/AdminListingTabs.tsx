@@ -22,6 +22,7 @@ import {
 	ManageOrgIcon,
 	PerformanceDevelopmentIcon,
 	PerformanceAssessmentIcon,
+	SkillDevelopment,
 } from '../../config/svg/CommonSvgIcon';
 import { checkPermission } from '../../config/rolePermission';
 import {
@@ -347,6 +348,20 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 								>
 									<Box className='popper-menu-inner'>
 										<List>
+											<ListItem
+												className={currentSettingTab === 'skillFramework' ? 'active' : ''}
+												id='skill-development-link'
+												onClick={(e) => {
+													dispatch(currentSettingTabs('skillFramework'));
+													handleClose(e);
+													handleTabMenuChange(e, 3);
+												}}
+											>
+												<ListItemAvatar>
+													<SkillDevelopment />
+												</ListItemAvatar>
+												<ListItemText primary={t('skillFramework')} />
+											</ListItem>
 											{checkSupportPermissionType(supportModuleAlignOkr) ? (
 												<ListItem
 													className={currentSettingTab === 'strategicObj' ? 'active' : ''}

@@ -2427,5 +2427,22 @@
 	"approvedLabel": "Approved",
 	"okrsProgress":"OKRs Progress",
 	"kpisProgress":"KPIs Progress",
-	"importKpi": "Import KPIs"
+	"importKpi": "Import KPIs",
+	"skillFramework":"Skill Framework",
+	"noSkillFrameworkCreatedYet": "No Skill framework created yet",
+	"clickPlusIconToAddFramework": "Click on the + icon to start adding framework.",
+	"frameworkName":"Framework Name",
+	"frameworkDescription":"Framework Description",
+	"frameworkPlaceholder":"Enter framework name",
+	"descriptionPlaceholder":"Type framework description here",
+	"levelText":"Level",
+	"levelPlaceholder":"Enter level name",
+	"levelDescriptionPlaceholder": "Type level description here",
+	"levelDescription": "Level {{level}} description",
+	"addLevelText":"Add level",
+	"proficiencyLevel":"Proficiency",
+	"addProficiencyLevel":"Enter proficiency",
+	"proficiencyDescriptionPlaceholder":"Type proficiency description here",
+	"proficiencyDescripton":"Proficiency description",
+	"manageLevels":"Manage levels"
 }
