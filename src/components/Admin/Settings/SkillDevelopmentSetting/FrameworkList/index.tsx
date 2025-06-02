@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Collapse, IconButton, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Box, Collapse, IconButton, InputAdornment, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
@@ -21,21 +21,6 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 	const [frameworkListData, setFrameworkListData] = useState<any>(null);
 	const [levelNewName, setLevelNewName] = useState<any>('');
 	const [level1Data, setLevel1Data] = useState<any>({});
-	/*
-	{
-		[skillFrameworkId]: {
-			[levelId] : {
-				[parentData]: {
-				},
-				[levelData]: [
-				]
-			}
-		}
-	}
-	*/
-
-	// State to manage the expanded section (only one at a time)
-	const [expandCategory, setExpandCategory] = useState<number[]>([1, 5]);
 
 	useEffect(() => {
 		getFrameworkList();
@@ -51,26 +36,6 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 			);
 		}
 	}, [frameworkListData]);
-	// Toggle function for expanding/collapsing sections
-	const handleLevelToggle = (index: number) => {
-		setExpandCategory((prevState) =>
-			prevState.includes(index) ? prevState.filter((i) => i !== index) : [...prevState, index]
-		);
-	};
-
-	// const [openLevelDropdown, setOpenLevelDropdown] = useState<Boolean>(false);
-	// const [openAttributeDropdown, setOpenAttributeDropdown] = useState<Boolean>(false);
-
-	// const handleLevelDropdown = () => {
-	// 	setOpenLevelDropdown((prev: Boolean) => !prev);
-	// };
-	// const handleAttributeDropdown = () => {
-	// 	setOpenAttributeDropdown((prev: Boolean) => !prev);
-	// };
-	// const handleClickAway = () => {
-	// 	setOpenLevelDropdown(false);
-	// 	setOpenAttributeDropdown(false);
-	// };
 
 	const getFrameworkList = async () => {
 		try {
