@@ -19,8 +19,6 @@ export const SkillList: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 
 	const [skillListData, setSkillListData] = useState<any>(null);
-	
-
 
 	// State to manage the expanded section (only one at a time)
 	const [expandCategory, setExpandCategory] = useState<number[]>([1, 5]);
@@ -40,7 +38,6 @@ export const SkillList: React.FC<any> = (props: any) => {
 			);
 			if (response) {
 				if (response && response.data && response.data.status === 200) {
-					
 					setSkillListData(response.data.entityList || []);
 				}
 			}
@@ -49,15 +46,57 @@ export const SkillList: React.FC<any> = (props: any) => {
 		}
 	};
 	// Toggle function for expanding/collapsing sections
-	
 
-
-	
-	
 	return (
 		<>
 			{skillListData && skillListData.length > 0 ? (
-				<Box className='skill-framework-list-area'>
+				<Box className='skills-listing-area'>
+					<Box className='okr-list-panel-head'>
+						<List component='ul'>
+							<ListItem className='skill-col1'>
+								<Typography variant='body2' className='sort-title'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Skill Code')}</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='skill-col2'>
+								<Typography variant='body2' className='sort-title'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Skill Name')}</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='skill-col3'>
+								<Typography variant='body2' className='sort-title'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Mapped Level')}</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='skill-col4'>
+								<Typography variant='body2' className='sort-title'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('In Demand')}</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='skill-col5'>
+								<Typography variant='body2' className='sort-title'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Status')}</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='skill-col6'>
+								<Typography variant='body2' className='sort-title'>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Number of Roles')}</span>
+									</span>
+								</Typography>
+							</ListItem>
+						</List>
+					</Box>
 					{skillListData.map((item: any) => (
 						<>
 							<>{item.name} </>

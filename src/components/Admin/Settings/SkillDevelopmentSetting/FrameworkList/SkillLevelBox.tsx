@@ -53,7 +53,7 @@ export const SkillLevelBox: React.FC<any> = (props: any) => {
 											<TextField
 												id={`level-attribute`}
 												className='level-attribute-field helperText-bottom'
-												placeholder={t('Add attributes')}
+												placeholder={`Add ${parentLevel.levelName}`}
 												value={levelNewName}
 												onChange={(e: any) => {
 													setLevelNewName(e.target.value);
