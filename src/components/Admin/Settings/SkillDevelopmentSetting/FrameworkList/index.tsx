@@ -179,7 +179,7 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 														<TextField
 															id={`level-attribute`}
 															className='level-attribute-field helperText-bottom'
-															placeholder={t('Add attributes')}
+															placeholder={`Add ${framework.levels[0].levelName}`}
 															value={levelNewName}
 															onChange={(e: any) => {
 																setLevelNewName(e.target.value);

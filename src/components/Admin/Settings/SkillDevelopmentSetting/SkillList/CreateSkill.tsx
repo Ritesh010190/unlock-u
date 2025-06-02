@@ -21,6 +21,7 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openLevels, setOpenLevels] = useState<Boolean>(false);
+	const [openRoles, setOpenRoles] = useState<Boolean>(false);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -31,12 +32,17 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 			'aria-controls': `skill-tabpanel-${index}`,
 		};
 	}
-	const handleClick = () => {
+	const handleClickLevel = () => {
 		setOpenLevels((prev: Boolean) => !prev);
+	};
+	const handleClickRole = () => {
+		setOpenRoles((prev: Boolean) => !prev);
 	};
 	const handleClickAway = () => {
 		setOpenLevels(false);
+		setOpenRoles(false);
 	};
+
 	return (
 		<>
 			<Tabs
@@ -85,20 +91,18 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 								{/* Skill Framework Description */}
 								<Box className='drawer-input-field'>
 									<Box className='skill-framework-desc-field'>
-										<Box className='skill-framework-desc-field'>
-											<TextField
-												fullWidth
-												id='skillDescription'
-												className='helperText-bottom'
-												label={t('Skill Description')}
-												name='skillDescription'
-												placeholder={t('Type skill description here')}
-												multiline
-												minRows={2}
-												InputLabelProps={{ shrink: true }}
-												InputProps={{ 'aria-label': t('skillDescription'), disableUnderline: true }}
-											/>
-										</Box>
+										<TextField
+											fullWidth
+											id='skillDescription'
+											className='helperText-bottom'
+											label={t('Skill Description')}
+											name='skillDescription'
+											placeholder={t('Type skill description here')}
+											multiline
+											minRows={2}
+											InputLabelProps={{ shrink: true }}
+											InputProps={{ 'aria-label': t('skillDescription'), disableUnderline: true }}
+										/>
 									</Box>
 								</Box>
 								{/* Map Skill Framework Description */}
@@ -113,7 +117,7 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 												className={'dropdown-button'}
 												//disabled={customScaleType === 'View' || customScaleType === 'Edit' ? true : false}
 												icon={<BottomArrowIcon />}
-												handleClick={handleClick}
+												handleClick={handleClickLevel}
 												text={t('Select Last Level')}
 											/>
 											{openLevels && (
@@ -145,7 +149,74 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='drawer-input-field'>
-									<Box className='skill-in-demand-field'></Box>
+									<Box className='skill-in-demand-field'>
+										<FormControlLabel
+											control={
+												<Switch
+													name='isAllEmployees'
+													checked={true}
+													//onChange={handleAllEmployeeSelection}
+												/>
+											}
+											label={t('In demand')}
+											labelPlacement='end'
+											className='toggle-label'
+										/>
+										<Typography variant='h6'>
+											Select if the skill is a current priority. Helps filter key skills for workforce planning,
+											training focus, or role mapping.
+										</Typography>
+									</Box>
+								</Box>
+								<Box className='drawer-blue-bg-full map-proficiency-area'>
+									<Box className='map-proficiency-field' onClick={(event: any) => handleTabChange(event, 1)}>
+										<OKRButton className='add-btn2' id={'add-custom-scale-btn'} icon={<AddIconSvg />} color='primary' />
+										<Typography variant='subtitle1'>
+											<em>Map Proficiency with Skill</em>
+										</Typography>
+									</Box>
+								</Box>
+								<Box className='drawer-input-field'>
+									<Box className='map-skill-last-level-field'>
+										<FormLabel>
+											{t('Map role to skill')}
+											<span className='asterisk'>*</span>
+										</FormLabel>
+										<Box className={`okr-team-dropdown scale-type-dropdown  ${openRoles ? 'active' : ''} `}>
+											<OKRButton
+												className={'dropdown-button'}
+												//disabled={customScaleType === 'View' || customScaleType === 'Edit' ? true : false}
+												icon={<BottomArrowIcon />}
+												handleClick={handleClickRole}
+												text={t('Select role')}
+											/>
+											{openRoles && (
+												<ClickAwayListener onClickAway={handleClickAway}>
+													<Box className='team-dropdown'>
+														<Box className='team-dropdown-inner'>
+															<Box className='dropdown-multi-list-sub-panel'>
+																<List component='div' disablePadding>
+																	<ListItem
+																		component='div'
+																		className='active'
+																		// onClick={() => {
+																		// 	handleScaleTypeChange(scaleType?.questionTypeId, scaleType?.name, scaleType);
+																		// 	handleClickAway();
+																		// }}
+																	>
+																		<ListItemText>Role 1</ListItemText>
+																	</ListItem>
+																	<ListItem component='div'>
+																		<ListItemText>Role 2</ListItemText>
+																	</ListItem>
+																</List>
+															</Box>
+														</Box>
+													</Box>
+												</ClickAwayListener>
+											)}
+										</Box>
+									</Box>
 								</Box>
 							</Box>
 						)}
