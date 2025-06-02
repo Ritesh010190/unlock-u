@@ -105,6 +105,7 @@ export const versionDetails = `${UserManagement}/Master`;
 export const BulkUserDefaultCsvTemplateUrl = `${BaseBlobUrl}/common/ImportDefaultOKRTemplate.xlsx`;
 /**Bilk CSV Template url */
 export const BulkCsvGoalFormUrl = `${BaseBlobUrl}/common/BulkGoalFormUpload.csv`;
+export const BulkKpiFormUrl = `${BaseBlobUrl}/common/ImportKpiTemplate.xlsx`;
 
 //aiBot
 

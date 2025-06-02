@@ -61,6 +61,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setGoalReviewOpen,
 		handleGoalReviewOpen,
 		handleReviewWorkflowReversalOpen,
+		handleKpiBulkFormOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -344,7 +345,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												id='add-bulk-goal-form-tab'
 												onClick={(e: any) => {
 													handleClose(e);
-													handleBulkGoalFormOpen(e, true, '');
+													handleKpiBulkFormOpen(e, true, '');
 												}}
 											>
 												<ListItemAvatar>
