@@ -27,6 +27,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		subHeading,
 		dialogFor = '',
 		confirmMsg = '',
+		threeButtonText = { first: '', second: '', third: '' },
 	} = props;
 	const [userInputValue, setInputValue] = React.useState<string>('');
 	const { t } = useTranslation();
@@ -56,6 +57,10 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 			return type === 1 ? t('delete') : t('cancelBtn');
 		} else if (module === 'defaultKR') {
 			return type === 1 ? 'Change' : t('cancelBtn');
+		} else if (module === 'threeButtons') {
+			if (type === 1) return threeButtonText.first || 'First';
+			if (type === 2) return threeButtonText.second || 'Second';
+			if (type === 3) return threeButtonText.third || 'Third';
 		}
 	};
 
@@ -74,6 +79,13 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 							id='alert-dialog-slide-description'
 							dangerouslySetInnerHTML={{ __html: message }}
 						></DialogContentText>
+					) : module === 'threeButtons' ? (
+						<Box className='three-buttons-dialog'>
+							<Box className='three-buttons-text'>
+								<Typography>{headingText}</Typography>
+								<Typography>{subHeading}</Typography>
+							</Box>
+						</Box>
 					) : (
 						<React.Fragment>
 							<Box className='delete-dialog-inner'>
@@ -120,6 +132,18 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 									</Button>
 									<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)}>
 										{getButtonText(2)}
+									</Button>
+								</React.Fragment>
+							) : module === 'threeButtons' ? (
+								<React.Fragment>
+									<Button className='btn-link' onClick={() => props.onFirst && props.onFirst()}>
+										{getButtonText(1)}
+									</Button>
+									<Button className='btn-primary' onClick={() => props.onSecond && props.onSecond()}>
+										{getButtonText(2)}
+									</Button>
+									<Button className='btn-secondary' onClick={() => props.onThird && props.onThird()}>
+										{getButtonText(3)}
 									</Button>
 								</React.Fragment>
 							) : (

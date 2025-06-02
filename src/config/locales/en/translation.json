@@ -2427,5 +2427,6 @@
 	"approvedLabel": "Approved",
 	"okrsProgress":"OKRs Progress",
 	"kpisProgress":"KPIs Progress",
-	"importKpi": "Import KPIs"
+	"importKpi": "Import KPIs",
+	"deleteKpiMsgCycle":"The KPI cycle has already started. <br />Do you want to publish it in the current cycle or the next cycle?"
 }
