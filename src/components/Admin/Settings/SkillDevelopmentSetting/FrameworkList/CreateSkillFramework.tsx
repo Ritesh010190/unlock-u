@@ -135,8 +135,12 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 						{/* Proficiency Scales */}
 						<Box className='drawer-input-field'>
 							<Box className='skill-framework-proficiency-form'>
-								<FormLabel component='legend'>{t('proficiencyLevel')}</FormLabel>
-								{frameworkError?.proficiencyScalesCount && frameworkError?.proficiencyScalesCount}
+								<Box className='skill-level-head helperText-bottom'>
+									<FormLabel component='legend'>{t('proficiencyLevel')}</FormLabel>
+									{frameworkError?.proficiencyScalesCount && (
+										<Typography className='error-field'>{frameworkError?.proficiencyScalesCount}</Typography>
+									)}
+								</Box>
 								<Box className='skill-framework-proficiency-form-inner'>
 									{framework.proficiencyScales.map((proficiency: any, index: number) => (
 										<Box className='framework-proficiency-row' key={index}>
@@ -153,13 +157,13 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 														disableUnderline: true,
 													}}
 													error={frameworkError?.proficiencyScales[index]?.proficiencyScaleName || false}
-													helperText={
-														frameworkError?.proficiencyScales[index]?.proficiencyScaleName ? (
-															<>
-																<ErrorIcon /> {frameworkError?.proficiencyScales[index]?.proficiencyScaleName || ''}
-															</>
-														) : null
-													}
+													// helperText={
+													// 	frameworkError?.proficiencyScales[index]?.proficiencyScaleName ? (
+													// 		<>
+													// 			<ErrorIcon /> {frameworkError?.proficiencyScales[index]?.proficiencyScaleName || ''}
+													// 		</>
+													// 	) : null
+													// }
 												/>
 												<TextField
 													fullWidth
@@ -178,14 +182,14 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 														disableUnderline: true,
 													}}
 													error={frameworkError?.proficiencyScales[index]?.proficiencyScaleDescription || false}
-													helperText={
-														frameworkError?.proficiencyScales[index]?.proficiencyScaleDescription ? (
-															<>
-																<ErrorIcon />{' '}
-																{frameworkError?.proficiencyScales[index]?.proficiencyScaleDescription || ''}
-															</>
-														) : null
-													}
+													// helperText={
+													// 	frameworkError?.proficiencyScales[index]?.proficiencyScaleDescription ? (
+													// 		<>
+													// 			<ErrorIcon />{' '}
+													// 			{frameworkError?.proficiencyScales[index]?.proficiencyScaleDescription || ''}
+													// 		</>
+													// 	) : null
+													// }
 												/>
 											</Box>
 											<Box className='framework-proficiency-col-2'>
