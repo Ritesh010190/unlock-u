@@ -3,6 +3,7 @@ import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg, DeleteIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const CreateSkillFramework: React.FC<any> = (props: any) => {
 	const {
@@ -14,6 +15,8 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 		handleProficiencyChange,
 		handleAddProficiency,
 		handleRemoveProficiency,
+		frameworkError,
+		setFrameworkError,
 	} = props;
 	const { t } = useTranslation();
 
@@ -36,6 +39,14 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 									onChange={(e) => handleOnChange('frameworkName', e.target.value)}
 									InputLabelProps={{ shrink: true }}
 									InputProps={{ 'aria-label': t('frameworkName'), disableUnderline: true }}
+									error={frameworkError?.frameworkName || false}
+									helperText={
+										frameworkError?.frameworkName ? (
+											<>
+												<ErrorIcon /> {frameworkError?.frameworkName || ''}
+											</>
+										) : null
+									}
 								/>
 							</Box>
 						</Box>
@@ -81,6 +92,14 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 													'aria-label': `${t('levelText')} ${index + 1}`,
 													disableUnderline: true,
 												}}
+												error={frameworkError?.levels[index]?.name || false}
+												helperText={
+													frameworkError?.levels[index]?.name ? (
+														<>
+															<ErrorIcon /> {frameworkError?.levels[index]?.name || ''}
+														</>
+													) : null
+												}
 											/>
 										</Box>
 										<Box className='framework-level-col-2'>
@@ -98,6 +117,14 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 														'aria-label': t('levelDescription', { level: index + 1 }),
 														disableUnderline: true,
 													}}
+													error={frameworkError?.levels[index]?.description || false}
+													helperText={
+														frameworkError?.levels[index]?.description ? (
+															<>
+																<ErrorIcon /> {frameworkError?.levels[index]?.description || ''}
+															</>
+														) : null
+													}
 												/>
 											)}
 										</Box>
@@ -109,6 +136,7 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 						<Box className='drawer-input-field'>
 							<Box className='skill-framework-proficiency-form'>
 								<FormLabel component='legend'>{t('proficiencyLevel')}</FormLabel>
+								{frameworkError?.proficiencyScalesCount && frameworkError?.proficiencyScalesCount}
 								<Box className='skill-framework-proficiency-form-inner'>
 									{framework.proficiencyScales.map((proficiency: any, index: number) => (
 										<Box className='framework-proficiency-row' key={index}>
@@ -124,6 +152,14 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 														'aria-label': `${t('proficiencyLevel')} ${index + 1}`,
 														disableUnderline: true,
 													}}
+													error={frameworkError?.proficiencyScales[index]?.proficiencyScaleName || false}
+													helperText={
+														frameworkError?.proficiencyScales[index]?.proficiencyScaleName ? (
+															<>
+																<ErrorIcon /> {frameworkError?.proficiencyScales[index]?.proficiencyScaleName || ''}
+															</>
+														) : null
+													}
 												/>
 												<TextField
 													fullWidth
@@ -141,6 +177,15 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 														'aria-label': t('proficiencyDescripton'),
 														disableUnderline: true,
 													}}
+													error={frameworkError?.proficiencyScales[index]?.proficiencyScaleDescription || false}
+													helperText={
+														frameworkError?.proficiencyScales[index]?.proficiencyScaleDescription ? (
+															<>
+																<ErrorIcon />{' '}
+																{frameworkError?.proficiencyScales[index]?.proficiencyScaleDescription || ''}
+															</>
+														) : null
+													}
 												/>
 											</Box>
 											<Box className='framework-proficiency-col-2'>

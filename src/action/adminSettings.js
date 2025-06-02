@@ -102,6 +102,9 @@ import {
 	bulkUploadKpiApi,
 	createSkillFrameworkAPI,
 	frameworkListAPI,
+	getLevelsByParentAndLevelAPI,
+	addLevelsDataAPI,
+	deleteLevelsDataAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -960,5 +963,21 @@ export const createSkillFramework = (payload) => {
 export const frameworkList = (data) => {
 	return () => {
 		return frameworkListAPI(data);
+	};
+};
+export const getLevelsByParentAndLevel = (data) => {
+	return () => {
+		return getLevelsByParentAndLevelAPI(data);
+	};
+};
+export const addLevelsData = (data) => {
+	return () => {
+		return addLevelsDataAPI(data);
+	};
+};
+
+export const deleteLevelsData = (data) => {
+	return () => {
+		return deleteLevelsDataAPI(data);
 	};
 };

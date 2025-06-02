@@ -92,6 +92,9 @@ import {
 	DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA,
 	CREATE_SKILL_FRAMEWORK,
 	GET_FRAMEWORK_LIST,
+	GEL_LEVELS_BY_PARENT,
+	SKILL_ADD_LEVELS_DATA,
+	SKILL_DELETE_LEVELS_DATA,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -214,5 +217,8 @@ export const downloadSelfAssessmentCycleDataAPI = (data) =>
 	downloadXLSFile(`${DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA}?${data}`, data);
 export const createSkillFrameworkAPI = (data) => postRequest(`${CREATE_SKILL_FRAMEWORK}`, data);
 export const frameworkListAPI = (data) => postRequest(`${GET_FRAMEWORK_LIST}`, data);
+export const getLevelsByParentAndLevelAPI = (data) => postRequest(`${GEL_LEVELS_BY_PARENT}`, data);
+export const addLevelsDataAPI = (data) => postRequest(`${SKILL_ADD_LEVELS_DATA}`, data);
+export const deleteLevelsDataAPI = (data) => deleteRequest(`${SKILL_DELETE_LEVELS_DATA}/${data}`, data);
 
 
