@@ -248,9 +248,6 @@
 		@include justify-content(flex-start);
 		@include align-items(center);
 		padding-bottom: 15px !important;
-		.field-col2 {
-			width: 50% !important;
-		}
 		.role-status-field {
 			padding-top: 30px;
 			margin-left: 30px;
@@ -414,6 +411,11 @@
 	}
 	.skill-framework-name-field {
 		width: 100%;
+		@include flex;
+		@include justify-content(space-between);
+		.skill-status {
+			padding-top: 28px;
+		}
 	}
 	.skill-framework-desc-field {
 		width: 100%;

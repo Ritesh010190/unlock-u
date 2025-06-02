@@ -12,8 +12,15 @@ import { createSkillFramework } from '../../../../action/adminSettings';
 import { SkillDrawer } from './SkillList/SkillDrawer';
 
 export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
-	const { tabSelected, a11yProps, handleTabChange, skillFrameworkOpen, setSkillFrameworkOpen, setSkillDrawerOpen } =
-		props;
+	const {
+		tabSelected,
+		a11yProps,
+		handleTabChange,
+		skillFrameworkOpen,
+		setSkillFrameworkOpen,
+		skillDrawerOpen,
+		setSkillDrawerOpen,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -238,18 +245,10 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 					{...props}
 				/>
 			)}
-			{setSkillDrawerOpen && setSkillDrawerOpen.open && (
+			{skillDrawerOpen && skillDrawerOpen.open && (
 				<SkillDrawer
-					framework={framework}
-					handleOnChange={handleOnChange}
-					handleLevelChange={handleLevelChange}
-					handleAddLevel={handleAddLevel}
-					handleRemoveLevel={handleRemoveLevel}
-					handleProficiencyChange={handleProficiencyChange}
-					handleAddProficiency={handleAddProficiency}
-					handleRemoveProficiency={handleRemoveProficiency}
 					handleSaveFramework={handleSaveFramework}
-					skillDrawerOpen={setSkillDrawerOpen}
+					skillDrawerOpen={skillDrawerOpen}
 					setSkillDrawerOpen={setSkillDrawerOpen}
 					{...props}
 				/>

@@ -7,6 +7,7 @@ import { AddIconSvg, DeleteIcon, RightArrowIcon } from '../../../../../config/sv
 import { OKRButton } from '../../../../Common/OKRButton';
 import { frameworkList } from '../../../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
+import { Enums } from '../../../../../config/enums';
 
 export const FrameworkList: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
