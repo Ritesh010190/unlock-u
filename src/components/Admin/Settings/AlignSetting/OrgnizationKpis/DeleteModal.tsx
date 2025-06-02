@@ -116,7 +116,7 @@ export const DeleteModal: React.FC<any> = (props: any) => {
 					confirmMsg={modalProps?.details?.confirmMsg || ''}
 					headingText={modalProps?.details?.headingText || ''}
 					subHeading={<p dangerouslySetInnerHTML={{ __html: modalProps?.details?.subHeading || '' }} />}
-					threeButtonText={{ first: 'Cancel', second: 'Delete in current cycle', third: 'Delete in next cycle' }}
+					threeButtonText={{ first: 'Cancel', second: 'Delete for current cycle', third: 'Delete for next cycle' }}
 				/>
 			)}
 		</>
