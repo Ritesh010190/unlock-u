@@ -11,6 +11,7 @@ import { Enums } from '../../../../config/enums';
 import { createSkillFramework } from '../../../../action/adminSettings';
 import { SkillDrawer } from './SkillList/SkillDrawer';
 import { useSnackbar } from 'notistack';
+import { SkillList } from './SkillList';
 
 export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 	const {
@@ -335,7 +336,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 						<FrameworkList framework={framework} {...props} />
 					</SettingsTabPanel>
 					<SettingsTabPanel value={tabSelected} index={1}>
-						<Typography>Skill</Typography>
+						<SkillList {...props}></SkillList>
 					</SettingsTabPanel>
 				</Box>
 			</Box>
