@@ -135,7 +135,9 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 						{/* Proficiency Scales */}
 						<Box className='drawer-input-field'>
 							<Box className='skill-framework-proficiency-form'>
-								<Box className='skill-level-head helperText-bottom'>
+								<Box
+									className={`skill-level-head ${frameworkError?.proficiencyScalesCount ? 'helperText-bottom' : ''}`}
+								>
 									<FormLabel component='legend'>{t('proficiencyLevel')}</FormLabel>
 									{frameworkError?.proficiencyScalesCount && (
 										<Typography className='error-field'>{frameworkError?.proficiencyScalesCount}</Typography>

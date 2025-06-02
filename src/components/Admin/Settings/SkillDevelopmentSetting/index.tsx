@@ -77,11 +77,11 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 			isError = true;
 		}
 		if (!framework.levels[0]?.name.trim()) {
-			errorData.levels[0].name = 'Level 1 must have name .';
+			errorData.levels[0].name = 'Level 1 must have name.';
 			isError = true;
 		}
 		if (!framework.levels[0]?.description.trim()) {
-			errorData.levels[0].description = 'Level 1 must have name .';
+			errorData.levels[0].description = 'Level 1 must have description.';
 			isError = true;
 		}
 		if (framework.proficiencyScales.length < 2) {
