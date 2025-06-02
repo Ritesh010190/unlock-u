@@ -333,7 +333,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head-right'></Box>
 					</Box>
 					<SettingsTabPanel value={tabSelected} index={0}>
-						<FrameworkList {...props} />
+						<FrameworkList framework={framework} {...props} />
 					</SettingsTabPanel>
 					<SettingsTabPanel value={tabSelected} index={1}>
 						<SkillList {...props}></SkillList>
