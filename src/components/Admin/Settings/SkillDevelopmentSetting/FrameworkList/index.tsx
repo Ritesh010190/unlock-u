@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Collapse, IconButton, InputAdornment, TextField, Typography } from '@material-ui/core';
+import { Box, Collapse, IconButton, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
@@ -308,6 +308,24 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 												></SkillLevelBox>
 											)}
 										</>
+									))}
+								</Box>
+							</Box>
+
+							<Box className='proficiency-list-area'>
+								<Box className='proficiency-list-head'>
+									<Typography variant='h4'>Proficiency</Typography>
+								</Box>
+								<Box className='proficiency-list-content'>
+									{framework.proficiencyScales.map((proficiency: any, index: number) => (
+										<Box className='proficiency-list-panel'>
+											<Typography variant='h4' className='font-weight-normal'>
+												{proficiency.name}
+											</Typography>
+											<Typography variant='subtitle2' className='subtitle3'>
+												{proficiency.description}
+											</Typography>
+										</Box>
 									))}
 								</Box>
 							</Box>

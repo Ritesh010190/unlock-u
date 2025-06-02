@@ -58,6 +58,10 @@
 			grid-template-columns: repeat(auto-fill, minmax(calc(33% - 15px), 1fr));
 			grid-gap: 15px;
 			.framework-level-list-card {
+				min-height: 280px;
+				max-height: 280px;
+				overflow: auto;
+				@include custom-scrollbar-small-width;
 				@include flex;
 				//padding: 10px 15px;
 				margin-bottom: 10px;
@@ -230,6 +234,32 @@
 							}
 						}
 					}
+				}
+			}
+		}
+	}
+	.proficiency-list-area {
+		.proficiency-list-head {
+			padding-bottom: 5px;
+		}
+		.proficiency-list-content {
+			.proficiency-list-panel {
+				@include flex;
+				@include justify-content(center);
+				@include flex-direction(column);
+				min-height: 60px;
+				position: relative;
+				padding: 10px;
+				margin-bottom: -1px;
+				transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+				transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+				transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+				background-color: $color-white;
+				border: 1.4px solid $color-border-tile;
+				@include border-radius(6px);
+				&:hover {
+					@include default-shadow;
+					z-index: 1;
 				}
 			}
 		}
