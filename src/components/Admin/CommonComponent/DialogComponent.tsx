@@ -67,7 +67,9 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 	return (
 		<React.Fragment>
 			<Dialog
-				className={`default-dialog ${module === 'confirmation' || module === 'defaultKR' ? 'delete-dialog-box' : ''}`}
+				className={`default-dialog ${module === 'confirmation' || module === 'defaultKR' ? 'delete-dialog-box' : ''} ${
+					module === 'threeButtons' ? 'three-button-dialog-box' : ''
+				}`}
 				open={modalOpen}
 				transitionDuration={DrawerTransitionSetting}
 				onClose={handleCloseModal}
@@ -135,17 +137,19 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 									</Button>
 								</React.Fragment>
 							) : module === 'threeButtons' ? (
-								<React.Fragment>
-									<Button className='btn-link' onClick={() => props.onFirst && props.onFirst()}>
+								<Box className='three-button-dialog-actions'>
+									<Box className='dialog-actions-top'>
+										<Button className='btn-link' onClick={() => props.onSecond && props.onSecond()}>
+											{getButtonText(2)}
+										</Button>
+										<Button className='btn-link' onClick={() => props.onThird && props.onThird()}>
+											{getButtonText(3)}
+										</Button>
+									</Box>
+									<Button className='btn-primary' onClick={() => props.onFirst && props.onFirst()}>
 										{getButtonText(1)}
 									</Button>
-									<Button className='btn-primary' onClick={() => props.onSecond && props.onSecond()}>
-										{getButtonText(2)}
-									</Button>
-									<Button className='btn-secondary' onClick={() => props.onThird && props.onThird()}>
-										{getButtonText(3)}
-									</Button>
-								</React.Fragment>
+								</Box>
 							) : (
 								<React.Fragment>
 									<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)}>

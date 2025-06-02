@@ -1,13 +1,3 @@
-import {
-	Dialog,
-	TextField,
-	DialogContent,
-	DialogActions,
-	DialogContentText,
-	Typography,
-	Button,
-	Box,
-} from '@material-ui/core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
@@ -74,7 +64,7 @@ export const DeleteModal: React.FC<any> = (props: any) => {
 		try {
 			if (type === 1 || type === 3) {
 				const { details } = modalProps || {};
-                console.log('details', details, type);
+				console.log('details', details, type);
 				if (details && details?.deleteType === 'OKR') {
 					if (mode === 'Add') {
 						handleBackButtonOnClick();
@@ -90,7 +80,6 @@ export const DeleteModal: React.FC<any> = (props: any) => {
 						//console.log('deleteDefaultOkr222', item?.defaultGoalKeyId, details?.deleteType, details);
 						deleteDefaultOkr(item?.defaultGoalKeyId, details?.deleteType, details, type);
 					}
-					console.log('sdafdsfdsf');
 					if (defaultGoalKeys && defaultGoalKeys?.length) {
 						const updatedDefaultGoalKeys = defaultGoalKeys.filter(
 							(rec: any, itemIndex: number) => itemIndex !== indexValue
@@ -126,7 +115,7 @@ export const DeleteModal: React.FC<any> = (props: any) => {
 					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
 					confirmMsg={modalProps?.details?.confirmMsg || ''}
 					headingText={modalProps?.details?.headingText || ''}
-					subHeading={modalProps?.details?.subHeading || ''}
+					subHeading={<p dangerouslySetInnerHTML={{ __html: modalProps?.details?.subHeading || '' }} />}
 					threeButtonText={{ first: 'Cancel', second: 'Delete in current cycle', third: 'Delete in next cycle' }}
 				/>
 			)}

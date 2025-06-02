@@ -845,6 +845,34 @@ body {
 			}
 		}
 	}
+	&.three-button-dialog-box {
+		.three-buttons-dialog {
+			.three-buttons-text {
+				padding-bottom: 10px;
+				p {
+					padding-bottom: 10px !important;
+				}
+			}
+		}
+		.three-button-dialog-actions {
+			@include flex;
+			@include flex-direction(column);
+			@include align-items(center);
+			.dialog-actions-top {
+				@include flex;
+				@include flex-direction(column);
+			}
+			.btn-link {
+				margin-right: 0 !important;
+				height: 30px !important;
+				line-height: 1 !important;
+			}
+			.btn-primary {
+				margin-top: 10px;
+				margin-left: 0 !important;
+			}
+		}
+	}
 }
 .left-align-dialog {
 	z-index: 99999 !important;
