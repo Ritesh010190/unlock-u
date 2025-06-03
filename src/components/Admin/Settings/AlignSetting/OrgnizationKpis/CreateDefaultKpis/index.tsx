@@ -21,6 +21,7 @@ import { useSnackbar } from 'notistack';
 import { createDefaultOkrCall, defaultOkrDelete, editDefaultOkrCall } from '../../../../../../action/adminDefaultOkr';
 import { getLocalStorageItem } from '../../../../../../services/StorageService';
 import { OrgKpisAssignChip } from '../OrgKpisAssignChip';
+import { DeleteModal } from '../DeleteModal';
 
 export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	const {
@@ -89,6 +90,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	});
 	const [showErrorMessageModal, setShowErrorMessageModal] = useState<any>({ open: false, message: '', details: '' });
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalPropsData, setModalPropsData] = useState<any>({ open: false, message: '', details: '' });
 	const [keyData, setKeyData] = useState<any>(null);
 	const [krAttributeEdited, setKrAttributeEdited] = useState<boolean>(false);
 	const [okrNameError, setOkrNameError] = useState<any>({ error: false, errorText: '' });
@@ -545,17 +547,19 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	const handleKRDeletionClick = (event: any, krItem: any, krIndex: number) => {
 		try {
 			if (mode !== 'Add') {
-				setModalProps({
+				setModalPropsData({
 					open: true,
 					message: '',
-					module: 'confirmation',
+					module: 'threeButtons',
 					details: {
 						deleteType: 'KR',
 						headingText: t('deleteKpiMessage'),
+						subHeading: t('deleteKpiMsgCycle'),
 						item: krItem,
 						indexValue: krIndex,
 					},
 				});
+				console.log('handleKRDeletionClick', krItem, krIndex, modalPropsData);
 			} else {
 				setModalPerformanceProps({
 					open: true,
@@ -710,9 +714,11 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 				}
 			});
 			updatedDefaultGoalKeys[krIndex].targetSetType = !allChecked ? 0 : 1;
+			updatedDefaultGoalKeys[krIndex].isTargetChanged = true;
 		} else {
 			updatedDefaultGoalKeys[krIndex]?.defaultGoalKeyAssignMappings?.map((role: any) => {
 				role.targetSetType = checked ? 1 : 0;
+				role.isTargetChanged = true;
 				return role;
 			});
 			updatedDefaultGoalKeys[krIndex].targetSetType = !checked ? 0 : 1;
@@ -1560,30 +1566,34 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 			autoHideDuration: 5000,
 		});
 	};
-	const handlePublishDefaultOkrClick = async (e: any, showPopup = false) => {
+	const handlePublishDefaultOkrClick = async (e: any, showPopup = false, type = 0) => {
 		try {
 			e?.preventDefault();
 			e?.stopPropagation();
 			if (showPopup === true) {
-				setModalPerformanceProps({
+				setModalPropsData({
 					open: true,
-					message: t('kpiPublish'),
-					type: 'Publish',
-					details: { type: 'Publish' },
-					event: e,
+					message: '',
+					module: 'threeButtons',
+					details: {
+						deleteType: 'publish',
+						headingText: t('deleteKpiMessage'),
+						subHeading: t('deleteKpiMsgCycle'),
+						event: e,
+					},
 				});
 				return;
 			}
 			if (validateDraftForm(Enums.TWO)) {
-				// console.log('handlePublishDefaultOkrClick ===>', defaultOkrFormDetails);
 				setShowLoader(true);
 				setOkrNameError({ error: false, errorText: '' });
 				setOkrRoleError({ error: false, errorText: '' });
-				const requestPayload = {
+				const requestPayload: any = {
 					...defaultOkrFormDetails,
 					natureTypeId: Enums.TWO,
 					status: Enums.TWO,
 					isUpdatedNotPublished: false,
+					isApplyInCurrentCycle: type === 1 ? true : false,
 					defaultGoalKeys:
 						defaultOkrFormDetails?.defaultGoalKeys && defaultOkrFormDetails?.defaultGoalKeys?.length
 							? defaultOkrFormDetails?.defaultGoalKeys
@@ -1597,6 +1607,9 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 									})
 							: [],
 				};
+				if (type !== 0) {
+					requestPayload.isApplyInCurrentCycle = type === 1 ? true : false;
+				}
 				// Need to check KR Status based on isKrEdited flag
 				delete requestPayload.selectedListDetails;
 				// console.log('handlePublishDefaultOkrClick ===>', requestPayload);
@@ -1900,6 +1913,20 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 					modalOpen={showErrorMessageModal.open}
 				/>
 			)}
+			{
+				<DeleteModal
+					modalProps={modalPropsData}
+					setModalProps={setModalPropsData}
+					setShowLoader={setShowLoader}
+					mode={mode}
+					handleBackButtonOnClick={handleBackButtonOnClick}
+					handlePublishDefaultOkrClick={handlePublishDefaultOkrClick}
+					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
+					defaultOkrFormDetails={defaultOkrFormDetails}
+					setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+					showApiMsg={showApiMsg}
+				/>
+			}
 			{modalProps && modalProps.open && (
 				<DialogComponent
 					module={modalProps.module || 'defaultKR'}

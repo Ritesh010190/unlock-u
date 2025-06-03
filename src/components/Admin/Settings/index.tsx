@@ -16,6 +16,7 @@ import { AdminPerformanceDevelopment } from './AdminPerformanceDevelopment';
 import { AlignGoalsSetting } from './AlignGoalsSetting';
 import { LetterGeneration } from './LetterGeneration';
 import { GoalReviewSettings } from './GoalReviewSettings';
+import { SkillDevelopmentSetting } from './SkillDevelopmentSetting';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -80,6 +81,9 @@ export const Settings: React.FC<any> = (props: any) => {
 		reviewWorkflowReversalOpen,
 		setReviewWorkflowReversalOpen,
 		handleReviewWorkflowReversalOpen,
+		skillFrameworkOpen,
+		setSkillFrameworkOpen,
+		setSkillDrawerOpen,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(
@@ -99,6 +103,19 @@ export const Settings: React.FC<any> = (props: any) => {
 	return (
 		<Box className='settings-page-area'>
 			<Box className='settings-tab-panel-wrap'>
+				{currentSettingTab === 'skillFramework' ? (
+					<SkillDevelopmentSetting
+						{...props}
+						tabSelected={tabSelected}
+						handleTabChange={handleTabChange}
+						a11yProps={a11yProps}
+						skillFrameworkOpen={skillFrameworkOpen}
+						setSkillFrameworkOpen={setSkillFrameworkOpen}
+						setSkillDrawerOpen={setSkillDrawerOpen}
+					/>
+				) : (
+					<></>
+				)}
 				{currentSettingTab === 'strategicObj' ? <StrategicObjectiveSetting {...props} /> : <></>}
 				{currentSettingTab === 'align' ? (
 					<AlignSetting
