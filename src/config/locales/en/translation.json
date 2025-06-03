@@ -2444,5 +2444,6 @@
 	"addProficiencyLevel":"Enter proficiency",
 	"proficiencyDescriptionPlaceholder":"Type proficiency description here",
 	"proficiencyDescripton":"Proficiency description",
-	"manageLevels":"Manage levels"
+	"manageLevels":"Manage levels",
+	"skillDevelopment":"skill Development"
 }
