@@ -2428,6 +2428,7 @@
 	"okrsProgress":"OKRs Progress",
 	"kpisProgress":"KPIs Progress",
 	"importKpi": "Import KPIs",
+	"deleteKpiMsgCycle":"The KPI cycle has already started. <br /> Do you want to delete it for the current cycle or the next cycle?",
 	"skillFramework":"Skill Framework",
 	"noSkillFrameworkCreatedYet": "No Skill framework created yet",
 	"clickPlusIconToAddFramework": "Click on the + icon to start adding framework.",

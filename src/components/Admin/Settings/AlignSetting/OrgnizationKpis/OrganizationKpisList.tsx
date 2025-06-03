@@ -511,13 +511,13 @@ export const OrganizationKpisList: React.FC<any> = (props: any) => {
 															title={t('editLabel')}
 															handleClick={(e: any) => handleEditDefaultOkrClick(e, objData)}
 														/>
-														<OKRButton
+														{/* <OKRButton
 															className='delete-btn'
 															id='obj-delete-btn'
 															icon={<DeleteIcon />}
 															title={t('delete')}
 															handleClick={(e: any) => handleDeleteDefaultOkrClick(e, objData)}
-														/>
+														/> */}
 													</Box>
 												)}
 											</Box>
