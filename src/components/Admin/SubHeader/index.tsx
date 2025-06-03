@@ -19,6 +19,7 @@ import {
 	AssessmentFormsColoredIcon,
 	PerformReviewIcon,
 	ResetTypeIcon,
+	SkillDevelopment,
 } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkSupportPermissionType } from '../../../config/utils';
@@ -61,6 +62,8 @@ export const SubHeader: React.FC<any> = (props) => {
 		setGoalReviewOpen,
 		handleGoalReviewOpen,
 		handleReviewWorkflowReversalOpen,
+		handleSkillFrameworkOpen,
+		handleSkillDrawerOpen,
 		handleKpiBulkFormOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -475,6 +478,55 @@ export const SubHeader: React.FC<any> = (props) => {
 													<GoalWorkflowColoredIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('reviewWorkflowReversal')} />
+											</ListItem>
+										</>
+									}
+									connectorIcon={true}
+								/>
+							</>
+						) : (
+							<></>
+						)}
+						{props.tabSelected === 3 && currentSettingTab === 'skillFramework' ? (
+							<>
+								<Button
+									className={open ? 'add-btn active' : 'add-btn'}
+									color='primary'
+									onClick={handleClick}
+									id={'quick-link-add'}
+								>
+									<AddIconSvg />
+								</Button>
+								<PopperMenu
+									{...props}
+									anchorEl={anchorEl}
+									open={open}
+									handleClose={handleClose}
+									children={
+										<>
+											<ListItem
+												id='add-framework-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleSkillFrameworkOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<SkillDevelopment />
+												</ListItemAvatar>
+												<ListItemText primary={t('Add Skill Framework')} />
+											</ListItem>
+											<ListItem
+												id='add-skill-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleSkillDrawerOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<SkillDevelopment />
+												</ListItemAvatar>
+												<ListItemText primary={t('Add Skill')} />
 											</ListItem>
 										</>
 									}

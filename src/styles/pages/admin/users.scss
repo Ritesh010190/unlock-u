@@ -629,10 +629,10 @@
 			}
 		}
 	}
-	.menu-list{
-		.selected-chip{
+	.menu-list {
+		.selected-chip {
 			@include flex;
-			.primary-text{
+			.primary-text {
 				white-space: nowrap;
 				text-overflow: ellipsis;
 				overflow: hidden;
@@ -644,7 +644,7 @@
 			.primary-text {
 				width: 40%;
 				max-width: 40%;
-				padding-right: 20px;	
+				padding-right: 20px;
 			}
 			.secondary-text {
 				width: 60%;
@@ -652,7 +652,6 @@
 			}
 		}
 	}
-	
 }
 .users-listing {
 	//margin-top: 1.5625em;
@@ -809,12 +808,8 @@
 .user-no-record {
 	text-align: center;
 	padding: 1.875em 0 1.875em;
-	.MuiTypography-h2 {
-		text-transform: capitalize;
-	}
 	.MuiTypography-h4 {
 		margin-bottom: 10px;
-		text-transform: capitalize;
 	}
 	object {
 		margin-top: 1.875em;

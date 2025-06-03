@@ -100,6 +100,12 @@ import {
 	downloadSelfAssessmentCycleDataAPI,
 	validateBulkUploadKpiApi,
 	bulkUploadKpiApi,
+	createSkillFrameworkAPI,
+	frameworkListAPI,
+	getLevelsByParentAndLevelAPI,
+	addLevelsDataAPI,
+	deleteLevelsDataAPI,
+	skillListAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -948,5 +954,37 @@ export const reviewApproveBulk = (payload) => {
 export const reviewReconsiderBulk = (payload) => {
 	return () => {
 		return reviewReconsiderBulkAPI(payload);
+	};
+};
+export const createSkillFramework = (payload) => {
+	return () => {
+		return createSkillFrameworkAPI(payload);
+	};
+};
+export const frameworkList = (data) => {
+	return () => {
+		return frameworkListAPI(data);
+	};
+};
+export const getLevelsByParentAndLevel = (data) => {
+	return () => {
+		return getLevelsByParentAndLevelAPI(data);
+	};
+};
+export const addLevelsData = (data) => {
+	return () => {
+		return addLevelsDataAPI(data);
+	};
+};
+
+export const deleteLevelsData = (data) => {
+	return () => {
+		return deleteLevelsDataAPI(data);
+	};
+};
+
+export const skillListDataApi = (data) => {
+	return () => {
+		return skillListAPI(data);
 	};
 };
