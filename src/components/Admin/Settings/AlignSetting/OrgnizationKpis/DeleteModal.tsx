@@ -114,9 +114,28 @@ export const DeleteModal: React.FC<any> = (props: any) => {
 					matchString={modalProps?.details?.matchString || Enums.DELETE_TEXT}
 					handleConfirmClick={(e: any) => handleConfirmationCloseModal(e, 1)}
 					confirmMsg={modalProps?.details?.confirmMsg || ''}
-					headingText={modalProps?.details?.headingText || ''}
-					subHeading={<p dangerouslySetInnerHTML={{ __html: modalProps?.details?.subHeading || '' }} />}
-					threeButtonText={{ first: 'Cancel', second: 'Delete for current cycle', third: 'Delete for next cycle' }}
+					headingText={
+						modalProps?.details && modalProps?.details?.deleteType === 'publish'
+							? t('kpiPublish')
+							: modalProps?.details?.headingText || ''
+					}
+					subHeading={
+						modalProps?.details && modalProps?.details?.deleteType === 'publish' ? (
+							<p
+								dangerouslySetInnerHTML={{
+									__html:
+										'The KPI cycle has already started.<br/>Do you want to publish it in the current cycle or the next cycle?',
+								}}
+							/>
+						) : (
+							<p dangerouslySetInnerHTML={{ __html: modalProps?.details?.subHeading || '' }} />
+						)
+					}
+					threeButtonText={
+						modalProps?.details && modalProps?.details?.deleteType === 'publish'
+							? { first: 'Cancel', second: 'Publish for current cycle', third: 'Publish for next cycle' }
+							: { first: 'Cancel', second: 'Delete for current cycle', third: 'Delete for next cycle' }
+					}
 				/>
 			)}
 		</>
