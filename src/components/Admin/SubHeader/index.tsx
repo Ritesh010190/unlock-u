@@ -514,7 +514,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItemAvatar>
 													<SkillDevelopment />
 												</ListItemAvatar>
-												<ListItemText primary={t('skillFramework')} />
+												<ListItemText primary={t('Add Skill Framework')} />
 											</ListItem>
 											<ListItem
 												id='add-skill-tab'
@@ -526,7 +526,7 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItemAvatar>
 													<SkillDevelopment />
 												</ListItemAvatar>
-												<ListItemText primary={t('skillLabel')} />
+												<ListItemText primary={t('Add Skill')} />
 											</ListItem>
 										</>
 									}

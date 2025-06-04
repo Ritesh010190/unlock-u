@@ -725,6 +725,7 @@ export const GEL_LEVELS_BY_PARENT = `${OkrUserManagement}/skillFramework/GetLeve
 export const SKILL_ADD_LEVELS_DATA = `${OkrUserManagement}/skillFramework/AddLevelsData`;
 export const SKILL_DELETE_LEVELS_DATA = `${OkrUserManagement}/skillFramework/DeleteLevelsData/`;
 export const GET_SKILL_LIST = `${OkrUserManagement}/Skill/GetSkill`;
+export const UPDATE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/UpdateSkillFramework`;
 
 
 

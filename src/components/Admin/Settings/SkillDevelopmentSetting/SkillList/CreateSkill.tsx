@@ -108,10 +108,7 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 								{/* Map Skill Framework Description */}
 								<Box className='drawer-input-field'>
 									<Box className='map-skill-last-level-field'>
-										<FormLabel>
-											{t('Map skill to last level')}
-											<span className='asterisk'>*</span>
-										</FormLabel>
+										<FormLabel>{t('Map skill to last level')}</FormLabel>
 										<Box className={`okr-team-dropdown scale-type-dropdown  ${openLevels ? 'active' : ''} `}>
 											<OKRButton
 												className={'dropdown-button'}
