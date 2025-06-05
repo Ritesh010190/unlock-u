@@ -106,6 +106,8 @@ import {
 	addLevelsDataAPI,
 	deleteLevelsDataAPI,
 	skillListAPI,
+	updateSkillFrameworkAPI,
+	skillMasterDataAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -986,5 +988,16 @@ export const deleteLevelsData = (data) => {
 export const skillListDataApi = (data) => {
 	return () => {
 		return skillListAPI(data);
+	};
+};
+export const updateSkillFramework = (data) => {
+	return () => {
+		return updateSkillFrameworkAPI(data);
+	};
+};
+
+export const skillDrawerDataApi = (data) => {
+	return () => {
+		return skillMasterDataAPI(data);
 	};
 };

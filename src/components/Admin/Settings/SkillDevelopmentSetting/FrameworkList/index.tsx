@@ -3,7 +3,7 @@ import { Box, Collapse, IconButton, InputAdornment, TextField, Typography } from
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
-import { AddIconSvg, DeleteIcon, RightArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, DeleteIcon, EditIcon, RightArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import {
 	addLevelsData,
@@ -15,6 +15,7 @@ import { useDispatch } from 'react-redux';
 import { SkillLevelBox } from './SkillLevelBox';
 
 export const FrameworkList: React.FC<any> = (props: any) => {
+	const { framework, handleEditFramework } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -157,8 +158,19 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 					{frameworkListData.map((framework: any, index: number) => (
 						<>
 							<Box key={index} className='framework-details'>
-								<Typography variant='h2'>{framework.name}</Typography>
-								<Typography variant='h6'>{framework.description}</Typography>
+								<Box className='framework-details-left'>
+									<Typography variant='h2'>{framework.name}</Typography>
+									<Typography variant='h6'>{framework.description}</Typography>
+								</Box>
+								<Box className='framework-details-right'>
+									<OKRButton
+										aria-label={t('Manage Framework')}
+										handleClick={() => handleEditFramework(framework)}
+										icon={<EditIcon />}
+										className='editIcon'
+										title={t('Edit Framework')}
+									/>
+								</Box>
 							</Box>
 
 							<Box

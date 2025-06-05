@@ -96,7 +96,8 @@ import {
 	SKILL_ADD_LEVELS_DATA,
 	SKILL_DELETE_LEVELS_DATA,
 	GET_SKILL_LIST,
-	
+	UPDATE_SKILL_FRAMEWORK,
+	GET_SKILL_MASTER_DATA,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -223,5 +224,9 @@ export const getLevelsByParentAndLevelAPI = (data) => postRequest(`${GEL_LEVELS_
 export const addLevelsDataAPI = (data) => postRequest(`${SKILL_ADD_LEVELS_DATA}`, data);
 export const deleteLevelsDataAPI = (data) => deleteRequest(`${SKILL_DELETE_LEVELS_DATA}/${data}`, data);
 export const skillListAPI = (data) => postRequest(`${GET_SKILL_LIST}`, data);
+export const updateSkillFrameworkAPI = (data) => putRequest(`${UPDATE_SKILL_FRAMEWORK}`, data);
+export const skillMasterDataAPI = (data) => getRequest(`${GET_SKILL_MASTER_DATA}`, data);
+
+
 
 

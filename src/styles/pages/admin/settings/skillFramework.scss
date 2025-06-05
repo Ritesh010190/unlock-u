@@ -8,6 +8,8 @@
 	@include border-radius(6px);
 	.framework-details {
 		margin-bottom: 15px;
+		@include flex;
+		@include justify-content(space-between);
 	}
 	.manage-framework-level-area {
 		//padding: 20px;
@@ -143,6 +145,13 @@
 					//@include border-radius(6px);
 					.framework-level-attr-col-1 {
 						width: calc(100% - 40px);
+						&:hover {
+							cursor: pointer;
+							.MuiTypography-root {
+								color: $color-primary1;
+							}
+						}
+
 						.expand-collapse-btn {
 							width: 24px;
 							height: 24px;
