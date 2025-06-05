@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	Box,
 	ClickAwayListener,
@@ -30,6 +30,11 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 	const [proficiencyDescriptions, setProficiencyDescriptions] = useState(
 		skillDrawerData?.skillFrsmworkProficiencyResponses?.map((item: any) => item.proficiencyScaleDescription) || []
 	);
+	useEffect(() => {
+		setProficiencyDescriptions(
+			skillDrawerData?.skillFrsmworkProficiencyResponses?.map((item: any) => item.proficiencyScaleDescription) || []
+		);
+	}, [skillDrawerData?.skillFrsmworkProficiencyResponses]);
 	const handleProficiencyDescriptionChange = (idx: number, value: string) => {
 		const updated = [...proficiencyDescriptions];
 		updated[idx] = value;
