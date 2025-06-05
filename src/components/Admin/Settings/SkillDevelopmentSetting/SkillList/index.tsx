@@ -98,11 +98,28 @@ export const SkillList: React.FC<any> = (props: any) => {
 						</List>
 					</Box>
 					{skillListData.map((item: any) => (
-						<>
-							<>{item.name} </>
-							<>{item.description} </>
-							<>{item.recommendedCourse}</>
-						</>
+						<Box className='skills-listing-content' key={item.skillId}>
+							<List component='ul' disablePadding>
+								<ListItem className='skill-col1'>
+									<Typography variant='body2'>{item.skillCode}</Typography>
+								</ListItem>
+								<ListItem className='skill-col2'>
+									<Typography variant='body2'>{item.name}</Typography>
+								</ListItem>
+								<ListItem className='skill-col3'>
+									<Typography variant='body2'>{item.mappedLevel}</Typography>
+								</ListItem>
+								<ListItem className='skill-col4'>
+									<Typography variant='body2'>{item.inDemand ? t('Yes') : t('No')}</Typography>
+								</ListItem>
+								<ListItem className='skill-col5'>
+									<Typography variant='body2'>{item.status}</Typography>
+								</ListItem>
+								<ListItem className='skill-col6'>
+									<Typography variant='body2'>{item.numberOfRoles}</Typography>
+								</ListItem>
+							</List>
+						</Box>
 					))}
 				</Box>
 			) : (
