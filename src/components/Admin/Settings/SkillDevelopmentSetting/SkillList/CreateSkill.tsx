@@ -16,15 +16,23 @@ import {
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg, BottomArrowIcon, DeleteIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
+import { SkillProficiencyDrawer } from './SkillProficiencyDrawer';
 
 export const CreateSkill: React.FC<any> = (props: any) => {
+	const { skillDrawerData } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openLevels, setOpenLevels] = useState<Boolean>(false);
 	const [openRoles, setOpenRoles] = useState<Boolean>(false);
+	const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
+	const [openDrawer2, setOpenDrawer2] = useState<any>({ open: false, data: {} });
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
+	};
+	const handleRoleSelect = (roleId: number) => {
+		setSelectedRoleId(roleId);
+		setOpenRoles(false);
 	};
 	function a11yProps(index: number) {
 		return {
@@ -41,6 +49,10 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 	const handleClickAway = () => {
 		setOpenLevels(false);
 		setOpenRoles(false);
+	};
+	console.log('skillDrawerData', skillDrawerData);
+	const handleAddProficiency = (item: any) => {
+		setOpenDrawer2({ open: true, data: item });
 	};
 
 	return (
@@ -108,34 +120,42 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 								{/* Map Skill Framework Description */}
 								<Box className='drawer-input-field'>
 									<Box className='map-skill-last-level-field'>
-										<FormLabel>{t('Map skill to last level')}</FormLabel>
-										<Box className={`okr-team-dropdown scale-type-dropdown  ${openLevels ? 'active' : ''} `}>
+										<FormLabel>
+											{t('Map skill to ')}
+											{skillDrawerData?.skillFrameworkLastLevelAttributeResponses?.length > 0
+												? skillDrawerData.skillFrameworkLastLevelAttributeResponses[0].levelName
+												: ''}
+										</FormLabel>
+										<Box className={`okr-team-dropdown scale-type-dropdown  ${openRoles ? 'active' : ''} `}>
 											<OKRButton
 												className={'dropdown-button'}
-												//disabled={customScaleType === 'View' || customScaleType === 'Edit' ? true : false}
 												icon={<BottomArrowIcon />}
-												handleClick={handleClickLevel}
-												text={t('Select Last Level')}
+												handleClick={handleClickRole}
+												// Show selected role name or default text
+												text={
+													selectedRoleId
+														? skillDrawerData?.performanceRoleResponses?.find(
+																(role: any) => role.performanceRoleId === selectedRoleId
+														  )?.performanceRoleName || t('Select role')
+														: t('Select role')
+												}
 											/>
-											{openLevels && (
+											{openRoles && (
 												<ClickAwayListener onClickAway={handleClickAway}>
 													<Box className='team-dropdown'>
 														<Box className='team-dropdown-inner'>
 															<Box className='dropdown-multi-list-sub-panel'>
 																<List component='div' disablePadding>
-																	<ListItem
-																		component='div'
-																		className='active'
-																		// onClick={() => {
-																		// 	handleScaleTypeChange(scaleType?.questionTypeId, scaleType?.name, scaleType);
-																		// 	handleClickAway();
-																		// }}
-																	>
-																		<ListItemText>Last Level Attribute 1</ListItemText>
-																	</ListItem>
-																	<ListItem component='div'>
-																		<ListItemText>Last Level Attribute 2</ListItemText>
-																	</ListItem>
+																	{skillDrawerData?.performanceRoleResponses?.map((role: any) => (
+																		<ListItem
+																			button
+																			key={role.performanceRoleId}
+																			selected={selectedRoleId === role.performanceRoleId}
+																			onClick={() => handleRoleSelect(role.performanceRoleId)}
+																		>
+																			<ListItemText>{role.performanceRoleName}</ListItemText>
+																		</ListItem>
+																	))}
 																</List>
 															</Box>
 														</Box>
@@ -166,14 +186,31 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='drawer-blue-bg-full map-proficiency-area'>
-									<Box className='map-proficiency-field' onClick={(event: any) => handleTabChange(event, 1)}>
-										<OKRButton className='add-btn2' id={'add-custom-scale-btn'} icon={<AddIconSvg />} color='primary' />
-										<Typography variant='subtitle1'>
-											<em>Map Proficiency with Skill</em>
-										</Typography>
+									<Box className='map-proficiency-field' /* onClick={(event: any) => handleTabChange(event, 1)} */>
+										{skillDrawerData?.skillFrsmworkProficiencyResponses?.map((item: any, idx: number) => (
+											<Box key={item.proficiencyScaleId || idx} display='flex' alignItems='center' mb={2}>
+												<Typography variant='subtitle1' style={{ minWidth: 180, marginRight: 16 }}>
+													<em>{item.proficiencyScaleName}</em>
+												</Typography>
+												<TextField
+													variant='outlined'
+													size='small'
+													value={item.proficiencyScaleDescription}
+													placeholder={t('Enter description')}
+													style={{ flex: 1, marginRight: 16 }}
+												/>
+												<OKRButton
+													className='add-btn2'
+													id={`add-custom-scale-btn-${idx}`}
+													icon={<AddIconSvg />}
+													color='primary'
+													handleClick={() => handleAddProficiency(item)} // implement if needed
+												/>
+											</Box>
+										))}
 									</Box>
 								</Box>
-								<Box className='drawer-input-field'>
+								{/* <Box className='drawer-input-field'>
 									<Box className='map-skill-last-level-field'>
 										<FormLabel>
 											{t('Map role to skill')}
@@ -214,7 +251,7 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 									</Box>
-								</Box>
+								</Box> */}
 							</Box>
 						)}
 						{tabSelected === 1 && (
@@ -227,6 +264,9 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 					</Box>
 				</form>
 			</Box>
+			{openDrawer2.open && (
+				<SkillProficiencyDrawer rolesData={skillDrawerData?.performanceRoleResponses} setOpenDrawer2={setOpenDrawer2} />
+			)}
 		</>
 	);
 };
