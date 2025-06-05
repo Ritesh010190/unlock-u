@@ -7,7 +7,7 @@ import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const CreateSkillFramework: React.FC<any> = (props: any) => {
 	const {
-		framework,
+		skillFramework,
 		handleOnChange,
 		handleLevelChange,
 		handleAddLevel,
@@ -35,7 +35,7 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 									label={t('frameworkName')}
 									placeholder={t('frameworkPlaceholder')}
 									name='frameworkName'
-									value={framework.frameworkName}
+									value={skillFramework.frameworkName}
 									onChange={(e) => handleOnChange('frameworkName', e.target.value)}
 									InputLabelProps={{ shrink: true }}
 									InputProps={{ 'aria-label': t('frameworkName'), disableUnderline: true }}
@@ -63,7 +63,7 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 									placeholder={t('descriptionPlaceholder')}
 									multiline
 									minRows={2}
-									value={framework.description}
+									value={skillFramework.description}
 									onChange={(e) => handleOnChange('description', e.target.value)}
 									InputLabelProps={{ shrink: true }}
 									InputProps={{ 'aria-label': t('frameworkDescription'), disableUnderline: true }}
@@ -73,7 +73,7 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 						{/* Levels */}
 						<Box className='drawer-input-field drawer-blue-bg-full'>
 							<Box className='skill-framework-level-form'>
-								{framework.levels.map((level: any, index: number) => (
+								{skillFramework.levels.map((level: any, index: number) => (
 									<Box className='framework-level-row' key={index}>
 										<Box className='framework-level-col-1'>
 											<Box className={`level-title ${!level.isActive ? 'disabled' : ''}`}>
@@ -144,7 +144,7 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 									)}
 								</Box>
 								<Box className='skill-framework-proficiency-form-inner'>
-									{framework.proficiencyScales.map((proficiency: any, index: number) => (
+									{skillFramework.proficiencyScales.map((proficiency: any, index: number) => (
 										<Box className='framework-proficiency-row' key={index}>
 											<Box className='framework-proficiency-col-1'>
 												<TextField
@@ -195,7 +195,7 @@ export const CreateSkillFramework: React.FC<any> = (props: any) => {
 												/>
 											</Box>
 											<Box className='framework-proficiency-col-2'>
-												{framework.proficiencyScales.length > 1 && (
+												{skillFramework.proficiencyScales.length > 1 && (
 													<OKRButton
 														className='editIcon'
 														icon={<DeleteIcon />}

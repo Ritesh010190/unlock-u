@@ -8,7 +8,7 @@ export const SkillFrameworkDrawer: React.FC<any> = (props: any) => {
 	const {
 		skillFrameworkOpen,
 		setSkillFrameworkOpen,
-		framework,
+		skillFramework,
 		handleOnChange,
 		handleLevelChange,
 		handleAddLevel,
@@ -38,7 +38,7 @@ export const SkillFrameworkDrawer: React.FC<any> = (props: any) => {
 			children={
 				<Box className='drawer-inner-content'>
 					<CreateSkillFramework
-						framework={framework}
+						skillFramework={skillFramework}
 						handleOnChange={handleOnChange}
 						handleLevelChange={handleLevelChange}
 						handleAddLevel={handleAddLevel}
