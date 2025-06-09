@@ -8,7 +8,7 @@ import { SkillDevelopment } from '../../../../config/svg/CommonSvgIcon';
 import { SkillFrameworkDrawer } from './FrameworkList/SkillFrameworkDrawer';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../../config/enums';
-import { createSkillFramework, frameworkList, updateSkillFramework } from '../../../../action/adminSettings';
+import { createSkillFramework, frameworkList, setRelaodSkillFramework, updateSkillFramework } from '../../../../action/adminSettings';
 import { SkillDrawer } from './SkillList/SkillDrawer';
 import { useSnackbar } from 'notistack';
 import { SkillList } from './SkillList';
@@ -153,6 +153,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 				);
 				setSkillFrameworkOpen({ open: false });
 				setSkillFramework({ ...defaultFramework });
+				dispatch(setRelaodSkillFramework(true));
 			} else {
 				console.error('API Error Response:', response?.data);
 				alert(`Failed to save Skill Framework: ${response?.data?.message || 'Unknown error'}`);

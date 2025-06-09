@@ -145,6 +145,7 @@ import {
 	GET_PERFORMANCE_REVIEW_FAILED,
 	SET_PERFORMANCE_REVIEW_DRUSERDATA,
 	SET_PERFORMANCE_SELF_REVIEW_DRUSERDATA,
+	SET_SKILL_FRAMEWORK_LIST_RELOAD,
 } from './actionTypes';
 const searchPending = () => ({
 	type: actionTypes.SEARCH_PENDING,
@@ -1001,3 +1002,7 @@ export const skillDrawerDataApi = (data) => {
 		return skillMasterDataAPI(data);
 	};
 };
+export const setRelaodSkillFramework = (payload) => ({
+	type: SET_SKILL_FRAMEWORK_LIST_RELOAD,
+	payload,
+});
