@@ -645,12 +645,36 @@
 				@include flex;
 				@include align-items(center);
 				flex: auto;
+				&.skill-col2 {
+					@include justify-content(space-between);
+					.skill-listing-actions {
+						@include flex;
+						@include align-items(center);
+						button {
+							padding: 0;
+							min-width: auto;
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							margin-left: 0.5em;
+							@include transition(0.25s);
+							opacity: 0;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 		&:hover {
 			li {
-				&.skill-col1 {
-					.feedback-category-listing-actions {
+				&.skill-col2 {
+					.skill-listing-actions {
 						button {
 							opacity: 1;
 						}

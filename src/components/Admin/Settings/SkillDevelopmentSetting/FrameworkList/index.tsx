@@ -170,6 +170,7 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 										className='editIcon'
 										title={t('Edit Framework')}
 									/>
+									<OKRButton className='editIcon' icon={<DeleteIcon />} title={t('delete')} />
 								</Box>
 							</Box>
 

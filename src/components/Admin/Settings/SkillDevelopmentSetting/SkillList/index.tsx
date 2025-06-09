@@ -3,7 +3,7 @@ import { Box, Collapse, IconButton, InputAdornment, List, ListItem, TextField, T
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
-import { AddIconSvg, DeleteIcon, RightArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, DeleteIcon, EditIcon, RightArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import {
 	addLevelsData,
@@ -70,7 +70,7 @@ export const SkillList: React.FC<any> = (props: any) => {
 							<ListItem className='skill-col3'>
 								<Typography variant='body2' className='sort-title'>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('Mapped Level')}</span>
+										<span className='txt-wrap'> {`Mapped ${skillListData[0]?.lastLevelName}`}</span>
 									</span>
 								</Typography>
 							</ListItem>
@@ -105,12 +105,16 @@ export const SkillList: React.FC<any> = (props: any) => {
 								</ListItem>
 								<ListItem className='skill-col2'>
 									<Typography>{item.name}</Typography>
+									<Box className='skill-listing-actions'>
+										<OKRButton icon={<EditIcon />} title={t('editLabel')} />
+										<OKRButton icon={<DeleteIcon />} title={t('delete')} />
+									</Box>
 								</ListItem>
 								<ListItem className='skill-col3'>
 									<Typography>{item.lastLevelName}</Typography>
 								</ListItem>
 								<ListItem className='skill-col4'>
-									<Typography>{item.isInDemand ? t('Active') : t('Deactive')}</Typography>
+									<Typography>{item.isInDemand ? t('Yes') : t('No')}</Typography>
 								</ListItem>
 								<ListItem className='skill-col5'>
 									<Typography>{item.status}</Typography>
