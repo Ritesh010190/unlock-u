@@ -599,101 +599,57 @@
 /*Skills listing page */
 .skills-listing-area {
 	.okr-list-panel-head,
-	.feedback-category-listing-content {
+	.skills-listing-content {
 		ul {
 			li {
 				padding: 0 15px;
-				&.feedback-category-col1 {
-					width: 39.5%;
-					@include flex;
-					@include justify-content(space-between);
+				&.skill-col1 {
+					width: 10%;
 				}
-				&.feedback-category-col2 {
-					width: 26%;
+				&.skill-col2 {
+					width: 30%;
 				}
-				&.feedback-category-col3 {
-					width: 34.5%;
+				&.skill-col3 {
+					width: 15%;
 				}
-				// &.feedback-category-col4 {
-				// 	width: 14%;
-				// }
-				// &.feedback-category-col5 {
-				// 	width: 14%;
-				// }
-				// &.feedback-category-col6 {
-				// 	width: 10%;
-				// }
-				// &.feedback-category-col7 {
-				// 	width: 18%;
-				// }
+				&.skill-col4 {
+					width: 12.5%;
+				}
+				&.skill-col5 {
+					width: 12.5%;
+				}
+				&.skill-col6 {
+					width: 10%;
+				}
 			}
 		}
 	}
-	.feedback-category-listing-content {
+	.skills-listing-content {
 		@include flex;
 		@include justify-content(center);
 		@include flex-direction(column);
-		min-height: 80px;
+		min-height: 60px;
 		position: relative;
-		padding: 20px 0;
+		padding: 15px 0;
 		margin-bottom: -1px;
 		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
 		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
 		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-		background-color: $color-bg-form;
-		border: 1.4px solid $color-bg-form;
+		background-color: $color-white;
+		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
 		ul {
 			@include flex;
 			@include align-items(center);
-			flex: 1;
-			padding: 0;
 			li {
+				@include flex;
+				@include align-items(center);
 				flex: auto;
-				&.feedback-category-col1 {
-					.feedback-category-listing-actions {
-						@include flex;
-						@include align-items(center);
-						button {
-							padding: 0;
-							min-width: auto;
-							width: 24px;
-							height: 24px;
-							@include border-radius(100%);
-							margin-left: 0.5em;
-							@include transition(0.25s);
-							opacity: 0;
-							svg {
-								width: 14px;
-								height: 14px;
-								path {
-									fill: $color-primary1;
-								}
-							}
-						}
-					}
-				}
-				&.feedback-category-col2 {
-					.feedback-category-chip {
-						.MuiChip-root {
-							.MuiChip-label {
-								line-height: 12px;
-							}
-						}
-					}
-				}
-				&.feedback-category-col3 {
-					.status-switch {
-						.MuiFormControlLabel-root {
-							margin-left: 0;
-						}
-					}
-				}
 			}
 		}
 		&:hover {
 			li {
-				&.feedback-category-col1 {
+				&.skill-col1 {
 					.feedback-category-listing-actions {
 						button {
 							opacity: 1;

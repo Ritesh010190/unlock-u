@@ -91,7 +91,7 @@ export const SkillList: React.FC<any> = (props: any) => {
 							<ListItem className='skill-col6'>
 								<Typography variant='body2' className='sort-title'>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('Number of Roles')}</span>
+										<span className='txt-wrap'>{t('# of Roles')}</span>
 									</span>
 								</Typography>
 							</ListItem>
@@ -101,22 +101,22 @@ export const SkillList: React.FC<any> = (props: any) => {
 						<Box className='skills-listing-content' key={item.skillId}>
 							<List component='ul' disablePadding>
 								<ListItem className='skill-col1'>
-									<Typography variant='body2'>{item.skillCode}</Typography>
+									<Typography>{item.skillCode}</Typography>
 								</ListItem>
 								<ListItem className='skill-col2'>
-									<Typography variant='body2'>{item.name}</Typography>
+									<Typography>{item.name}</Typography>
 								</ListItem>
 								<ListItem className='skill-col3'>
-									<Typography variant='body2'>{item.mappedLevel}</Typography>
+									<Typography>{item.lastLevelName}</Typography>
 								</ListItem>
 								<ListItem className='skill-col4'>
-									<Typography variant='body2'>{item.inDemand ? t('Yes') : t('No')}</Typography>
+									<Typography>{item.isInDemand ? t('Active') : t('Deactive')}</Typography>
 								</ListItem>
 								<ListItem className='skill-col5'>
-									<Typography variant='body2'>{item.status}</Typography>
+									<Typography>{item.status}</Typography>
 								</ListItem>
 								<ListItem className='skill-col6'>
-									<Typography variant='body2'>{item.numberOfRoles}</Typography>
+									<Typography>{item.numberOfRolesMapped}</Typography>
 								</ListItem>
 							</List>
 						</Box>
