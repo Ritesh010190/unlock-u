@@ -111,7 +111,7 @@ export const SkillList: React.FC<any> = (props: any) => {
 									</Box>
 								</ListItem>
 								<ListItem className='skill-col3'>
-									<Typography>{item.lastLevelName}</Typography>
+									<Typography>{item.lastLevelAttributeName}</Typography>
 								</ListItem>
 								<ListItem className='skill-col4'>
 									<Typography>{item.isInDemand ? t('Yes') : t('No')}</Typography>
