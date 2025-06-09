@@ -10,15 +10,17 @@ import {
 	deleteLevelsData,
 	frameworkList,
 	getLevelsByParentAndLevel,
+	setRelaodSkillFramework,
 } from '../../../../../action/adminSettings';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { SkillLevelBox } from './SkillLevelBox';
 
 export const FrameworkList: React.FC<any> = (props: any) => {
-	const { skillFramework, handleEditFramework } = props;
+	const { handleEditFramework } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
+	const { reloadFrameworkListReload } = useSelector((state: any) => state.adminSettingReducer);
 	const [frameworkListData, setFrameworkListData] = useState<any>(null);
 	const [levelNewName, setLevelNewName] = useState<any>('');
 	const [level1Data, setLevel1Data] = useState<any>({});
@@ -26,6 +28,13 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		getFrameworkList();
 	}, []);
+
+	useEffect(() => {
+		if (reloadFrameworkListReload === true) {
+			getFrameworkList();
+			dispatch(setRelaodSkillFramework(false));
+		}
+	}, [reloadFrameworkListReload]);
 
 	useEffect(() => {
 		if (frameworkListData && frameworkListData.length > 0) {
@@ -165,11 +174,12 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 								<Box className='framework-details-right'>
 									<OKRButton
 										aria-label={t('Manage Framework')}
-										handleClick={() => handleEditFramework(skillFramework)}
+										handleClick={() => handleEditFramework(framework)}
 										icon={<EditIcon />}
 										className='editIcon'
 										title={t('Edit Framework')}
 									/>
+									<OKRButton className='editIcon' icon={<DeleteIcon />} title={t('delete')} />
 								</Box>
 							</Box>
 
