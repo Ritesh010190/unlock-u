@@ -183,7 +183,7 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 										className='editIcon'
 										icon={<DeleteIcon />}
 										title={t('delete')}
-										handleClick={() => handleDeleteFramework(framework)}
+										handleClick={() => handleDeleteFramework(framework?.skillFrameworkId)}
 									/>
 								</Box>
 							</Box>
