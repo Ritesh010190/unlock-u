@@ -727,6 +727,9 @@ export const SKILL_DELETE_LEVELS_DATA = `${OkrUserManagement}/skillFramework/Del
 export const GET_SKILL_LIST = `${OkrUserManagement}/Skill/GetSkill`;
 export const UPDATE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/UpdateSkillFramework`;
 export const GET_SKILL_MASTER_DATA = `${OkrUserManagement}/skillFramework/GetSkillAttributeMaster`;
+export const DELETE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/DeleteSkillFramework`;
+
+
 
 
 
