@@ -15,7 +15,7 @@ import { useDispatch } from 'react-redux';
 import { SkillLevelBox } from './SkillLevelBox';
 
 export const FrameworkList: React.FC<any> = (props: any) => {
-	const { skillFramework, handleEditFramework } = props;
+	const { handleEditFramework } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -165,7 +165,7 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 								<Box className='framework-details-right'>
 									<OKRButton
 										aria-label={t('Manage Framework')}
-										handleClick={() => handleEditFramework(skillFramework)}
+										handleClick={() => handleEditFramework(framework)}
 										icon={<EditIcon />}
 										className='editIcon'
 										title={t('Edit Framework')}

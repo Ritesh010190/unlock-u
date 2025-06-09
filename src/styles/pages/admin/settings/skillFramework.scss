@@ -550,6 +550,52 @@
 		}
 	}
 }
+/*Map Proficiency Area */
+.map-proficiency-area {
+	.okr-list-panel-head,
+	.map-proficiency-content {
+		ul {
+			li {
+				padding: 0 15px;
+				&.map-proficiency-col1 {
+					width: 50%;
+				}
+				&.map-proficiency-col2 {
+					width: 50%;
+				}
+				&.map-proficiency-col3 {
+					width: 25%;
+				}
+			}
+		}
+	}
+	.map-proficiency-content {
+		@include flex;
+		@include justify-content(center);
+		@include flex-direction(column);
+		min-height: 80px;
+		position: relative;
+		padding: 20px 0;
+		margin-bottom: -1px;
+		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		background-color: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(6px);
+		ul {
+			@include flex;
+			@include align-items(center);
+			li {
+				&.map-proficiency-col2 {
+					.add-btn2 {
+						margin-right: 10px;
+					}
+				}
+			}
+		}
+	}
+}
 /*Skills listing page */
 .skills-listing-area {
 	.okr-list-panel-head,
