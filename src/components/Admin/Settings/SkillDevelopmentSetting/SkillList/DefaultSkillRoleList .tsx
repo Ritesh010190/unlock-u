@@ -28,10 +28,10 @@ export const DefaultSkillRoleList: React.FC<any> = (props: any) => {
 	return (
 		<>
 			<React.Fragment>
-				<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Admin Tabs'>
-					<Tab label={t('addMembersLabel')} value={0} />
+				<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Role Tabs'>
+					<Tab label={t('Map Roles')} value={0} />
 				</Tabs>
-				<Box className='drawer-tabs-panel'>
+				<Box className='drawer-tabs-panel skill-role-list-panel'>
 					<SkillRoleList
 						rolesData={rolesData}
 						checkedUser={checkedUser}

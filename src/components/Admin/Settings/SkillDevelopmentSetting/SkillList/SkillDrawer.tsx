@@ -16,7 +16,7 @@ export const SkillDrawer: React.FC<any> = (props: any) => {
 		description: '',
 		skillType: 0,
 		isInDemand: false,
-		status: 1,
+		status: 0,
 		skillFrameworkId: 0,
 		recommendedCourse: '',
 		parentLevel: 0,
@@ -28,7 +28,7 @@ export const SkillDrawer: React.FC<any> = (props: any) => {
 		description: '',
 		skillType: 0,
 		isInDemand: false,
-		status: 1,
+		status: 0,
 		skillFrameworkId: 0,
 		recommendedCourse: '',
 		parentLevel: 0,
@@ -65,8 +65,8 @@ export const SkillDrawer: React.FC<any> = (props: any) => {
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'save') {
 			handleSave();
-		}
-		setSkillDrawerOpen(false);
+		}else{
+		setSkillDrawerOpen(false);}
 	};
 
 	const showApiMsgs = (msg: string, variant: any) => {
@@ -113,6 +113,8 @@ export const SkillDrawer: React.FC<any> = (props: any) => {
 				if (response && response.data && response.data.status === 200) {
 					handleSaveSkill();
 					showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
+					setSkillDrawerOpen(false);
+
 				} else {
 					showApiMsgs(response?.data?.messageList.message, 'error');
 					return false;

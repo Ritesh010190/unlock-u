@@ -588,6 +588,13 @@
 			@include align-items(center);
 			li {
 				&.map-proficiency-col2 {
+					.role-content {
+						@include flex;
+						@include align-items(center);
+						.user-role-info {
+							margin-right: 10px;
+						}
+					}
 					.add-btn2 {
 						margin-right: 10px;
 					}
@@ -688,6 +695,108 @@
 		text-align: center;
 		.MuiTypography-h2 {
 			padding-bottom: 10px;
+		}
+	}
+}
+
+/*Skill Role List */
+.skill-role-list-panel {
+	background: $color-bg-form;
+	.default-role-list {
+		padding: 0;
+		.user-no-record {
+			//padding-top: 0px;
+			.MuiTypography-body1 {
+				margin-top: 5px;
+			}
+		}
+		.title-head {
+			margin-bottom: 10px;
+			@include flex;
+			@include justify-content(space-between);
+			@include align-items(center);
+			.MuiTypography-h6 {
+				text-transform: uppercase;
+			}
+			.user-search {
+				.MuiInputBase-root {
+					border-color: rgba($color-input-field, 0.5);
+					background: $color-white;
+					.MuiInputBase-input {
+						padding: 6px 0;
+					}
+					&.Mui-focused {
+						border-color: $color-primary1;
+					}
+				}
+				.user-search-chip {
+					z-index: 9;
+				}
+			}
+		}
+		.users-listing {
+			margin: 0 -10px;
+			width: calc(100% + 20px);
+			.okr-list-panel-head {
+				padding: 0px 10px 5px;
+			}
+
+			.users-list-row {
+				padding: 10px;
+				cursor: default;
+				ul {
+					li {
+						.MuiFormControlLabel-root {
+							margin-top: -6px;
+						}
+						.user-info {
+							@include align-items(initial);
+							.user-img {
+								.MuiAvatar-root {
+									margin-top: 0;
+								}
+							}
+							.user-info-details {
+								@include flex;
+								@include align-items(flex-start);
+							}
+						}
+					}
+				}
+				&.deleted-user-row {
+					background: $color-bg-teamstag;
+					.user-info {
+						.user-img {
+							.MuiAvatar-root {
+								background: $color-avatar-disable;
+								color: rgba($color-primary2, 0.5);
+								img {
+									filter: grayscale(100%);
+									-webkit-filter: grayscale(100%);
+									opacity: 0.7;
+								}
+							}
+						}
+						.user-info-details {
+							.MuiTypography-body1 {
+								opacity: 0.5;
+							}
+							.delete-chip {
+								height: auto;
+								padding: 0 7px;
+								background: $color-okr-highlighter;
+								border: 1px solid #f3c3c3;
+								margin-top: 10px;
+								min-width: 60px;
+								.MuiChip-label {
+									color: $color-tags-new;
+									line-height: $line-height5;
+								}
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }

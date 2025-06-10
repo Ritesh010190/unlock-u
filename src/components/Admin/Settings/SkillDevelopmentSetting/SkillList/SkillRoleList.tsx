@@ -71,8 +71,10 @@ export const SkillRoleList: React.FC<any> = (props: any) => {
 			setCheckedAll(true);
 			//======= filter Already selected userId
 			const newUserList = localRoleList.filter((user: any) => {
-				if (typeof checkedUser.find((item: any) => item.performanceRoleId === user.performanceRoleId) === 'undefined' &&
-					typeof disabledUsers.find((item: any) => item.performanceRoleId === user.performanceRoleId) === 'undefined') {
+				if (
+					typeof checkedUser.find((item: any) => item.performanceRoleId === user.performanceRoleId) === 'undefined' &&
+					typeof disabledUsers.find((item: any) => item.performanceRoleId === user.performanceRoleId) === 'undefined'
+				) {
 					return true;
 				} else {
 					return false;
@@ -133,7 +135,7 @@ export const SkillRoleList: React.FC<any> = (props: any) => {
 					{searchTextArray || (localRoleList && localRoleList?.length) ? (
 						<Box className='title-head'>
 							<Typography variant='h6'>
-								{titleHead || t('RoleListUsers')} ({localRoleList && localRoleList?.length ? localRoleList?.length : 0})
+								{titleHead || t('Roles')} ({localRoleList && localRoleList?.length ? localRoleList?.length : 0})
 							</Typography>
 							<Box className='user-search'>
 								<TextField
@@ -278,12 +280,7 @@ export const SkillRoleList: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 				{localRoleList && localRoleList?.length === 0 ? (
-					<NoRecord
-						noRecordMessage={t('mainNoRecord')}
-						subHead={t('startAssigningText')}
-						noImg={NouserImg}
-						{...props}
-					/>
+					<NoRecord noRecordMessage={t('mainNoRecord')} subHead={t('noRoleLabel')} noImg={NouserImg} {...props} />
 				) : (
 					<></>
 				)}

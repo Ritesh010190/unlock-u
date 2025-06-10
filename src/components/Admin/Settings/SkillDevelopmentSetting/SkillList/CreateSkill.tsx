@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+	Avatar,
 	Box,
 	Chip,
 	ClickAwayListener,
@@ -8,17 +9,22 @@ import {
 	List,
 	ListItem,
 	ListItemText,
+	MenuItem,
+	MenuList,
+	Popper,
 	Switch,
 	Tab,
 	Tabs,
 	TextField,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { AddIconSvg, BottomArrowIcon, DeleteIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, BottomArrowIcon, DeleteIcon, UserAvtarIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { SkillProficiencyDrawer } from './SkillProficiencyDrawer';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
+import { AvatarGroup } from '@material-ui/lab';
 
 export const CreateSkill: React.FC<any> = (props: any) => {
 	const { skillDrawerData, setSkillDrawerData, formPostData, setFormPostData, formValidateData, setFormValidateData } =
@@ -27,18 +33,29 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openLevels, setOpenLevels] = useState<Boolean>(false);
 	const [openRoles, setOpenRoles] = useState<any>({ open: false, data: {} });
-	const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
 	const [selectedLevel, setSelectedLevel] = useState<any>({});
 	const [proficiencyDescriptions, setProficiencyDescriptions] = useState(
 		skillDrawerData?.skillFrsmworkProficiencyResponses?.map((item: any) => item.proficiencyScaleDescription) || []
 	);
+	const [hoveredRoleIdx, setHoveredRoleIdx] = useState<number | null>(null);
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+
+	const handleOpenRolesPopup = (event: any, idx: number) => {
+		setAnchorEl(event.currentTarget);
+		setHoveredRoleIdx(idx);
+	};
+	const handleCloseRolesPopup = () => {
+		setHoveredRoleIdx(null);
+		setAnchorEl(null);
+	};
+
 	useEffect(() => {
 		setProficiencyDescriptions(
 			skillDrawerData?.skillFrsmworkProficiencyResponses?.map((item: any) => item.proficiencyScaleDescription) || []
 		);
 	}, [skillDrawerData?.skillFrsmworkProficiencyResponses]);
+
 	const handleProficiencyFieldChange = (name: string, value: any) => {
-		console.log('handleProficiencyFieldChange', name, value);
 		setFormPostData({ ...formPostData, [name]: value });
 		setFormValidateData({ ...formValidateData, [name]: '' });
 	};
@@ -131,8 +148,8 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 												control={
 													<Switch
 														name='isAllEmployees'
-														//checked={formPostData?.skillType || ''}
-														//onChange={(e) => handleProficiencyFieldChange('skillType', e?.target?.checked || false)}
+														checked={formPostData?.status || ''}
+														onChange={(e) => handleProficiencyFieldChange('status', e?.target?.checked ? 1 : 0)}
 													/>
 												}
 												label={t('Active Skill')}
@@ -274,32 +291,79 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 													/>
 												</ListItem>
 												<ListItem className='map-proficiency-col2'>
-													{item.performanceRoleResponsesUsers && item.performanceRoleResponsesUsers.length > 0 ? (
-														<Box className='map-proficiency-roles'>
-															{item.performanceRoleResponsesUsers.map((role: any, roleIdx: number) => (
-																<Chip
-																	key={roleIdx}
-																	label={role.performanceRoleName}
-																	deleteIcon={<DeleteIcon />}
-																	className='map-role-chip'
-																/>
-															))}
+													<Box className='role-content'>
+														<Box
+															className='user-role-info'
+															aria-haspopup='true'
+															aria-owns={hoveredRoleIdx === idx ? 'mouse-over-popover' : undefined}
+															onMouseOver={(e) => handleOpenRolesPopup(e, idx)}
+															onMouseLeave={handleCloseRolesPopup}
+														>
+															<Box className='user-avatar-count'>
+																<AvatarGroup className='avatar-count-group' max={1}>
+																	<Avatar className='avatar-default-grey' alt='User Avtar'>
+																		<UserAvtarIcon />
+																	</Avatar>
+																	{item.performanceRoleResponsesUsers &&
+																	item.performanceRoleResponsesUsers.length > 0 ? (
+																		<Avatar alt='Role Count'>{item.performanceRoleResponsesUsers?.length}</Avatar>
+																	) : (
+																		<></>
+																	)}
+																</AvatarGroup>
+															</Box>
 														</Box>
-													) : (
-														<Typography variant='body2' className='no-roles-text'>
-															{t('No roles mapped')}
+														<OKRButton
+															className='add-btn2'
+															id={`add-custom-scale-btn-${idx}`}
+															icon={<AddIconSvg />}
+															color='primary'
+															handleClick={() => handleMapRoles(item)}
+														/>
+
+														<Popper
+															className={'assigned-user-popover'}
+															open={hoveredRoleIdx === idx}
+															anchorEl={anchorEl}
+															transition
+															placement={'bottom-start'}
+															id='popoverList'
+														>
+															<ClickAwayListener onClickAway={handleCloseRolesPopup}>
+																<Box className='assignedUser-details-inner'>
+																	{item?.performanceRoleResponsesUsers &&
+																	item?.performanceRoleResponsesUsers?.length > 0 ? (
+																		<MenuList className='assignedUser-details-list'>
+																			{item.performanceRoleResponsesUsers.map((role: any, roleIdx: number) => (
+																				<MenuItem key={roleIdx} id={`assigned-role-${roleIdx}`}>
+																					<Box className={`assignedUser-details-left user-name-only`}>
+																						<Box className='assignedUser-info'>
+																							{role?.performanceRoleName && role?.performanceRoleName?.length > 0 ? (
+																								<Tooltip title={role?.performanceRoleName} arrow>
+																									<Typography variant='h4' className='tooltip-text'>
+																										{role?.performanceRoleName}
+																									</Typography>
+																								</Tooltip>
+																							) : (
+																								<Typography variant='h4'>{role?.performanceRoleName}</Typography>
+																							)}
+																						</Box>
+																					</Box>
+																				</MenuItem>
+																			))}
+																		</MenuList>
+																	) : (
+																		<Box className='user-no-record'>
+																			<Typography variant='body2'>{t('noRoles')}</Typography>
+																		</Box>
+																	)}
+																</Box>
+															</ClickAwayListener>
+														</Popper>
+														<Typography variant='subtitle1'>
+															<em>{t('mapRoles')}</em>
 														</Typography>
-													)}
-													<OKRButton
-														className='add-btn2'
-														id={`add-custom-scale-btn-${idx}`}
-														icon={<AddIconSvg />}
-														color='primary'
-														handleClick={() => handleMapRoles(item)} // implement if needed
-													/>
-													<Typography variant='subtitle1'>
-														<em>{t('mapRoles')}</em>
-													</Typography>
+													</Box>
 												</ListItem>
 												{/* <ListItem className='map-proficiency-col3'>
 													<OKRButton
