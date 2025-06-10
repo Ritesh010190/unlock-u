@@ -108,6 +108,7 @@ import {
 	skillListAPI,
 	updateSkillFrameworkAPI,
 	skillMasterDataAPI,
+	skillDrawerPostAPI,
 	deleteSkillFrameworkAPI,
 } from '../services/adminSettingsService';
 import {
@@ -1009,6 +1010,13 @@ export const skillDrawerDataApi = (data) => {
 		return skillMasterDataAPI(data);
 	};
 };
+
+export const skillDrawerPost = (data) => {
+	return () => {
+		return skillDrawerPostAPI(data);
+	};
+};
+
 export const setRelaodSkillFramework = (payload) => ({
 	type: SET_SKILL_FRAMEWORK_LIST_RELOAD,
 	payload,

@@ -20,13 +20,12 @@ import NouserImg from '../../../../../images/search-no-colleagues.svg';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 
 export const SkillRoleList: React.FC<any> = (props: any) => {
-	const { titleHead, rolesData} = props;
+	const { titleHead, rolesData, checkedUser, setCheckedUser, disabledUsers } = props;
 	const { t } = useTranslation();
 
 	const [localRoleList, setLocalRoleList] = useState<any>([]);
 	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
-	const [checkedUser, setCheckedUser] = useState<any>([]);
 	const [checkedAll, setCheckedAll] = useState(false);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
@@ -39,7 +38,7 @@ export const SkillRoleList: React.FC<any> = (props: any) => {
 	// ===================================================
 	const resetCheckState = () => {
 		setCheckedAll(false);
-		setCheckedUser([]);
+		//setCheckedUser([]);
 	};
 	const clearSearch = () => {
 		setSearchTextArray('');
@@ -56,7 +55,8 @@ export const SkillRoleList: React.FC<any> = (props: any) => {
 				setSearchTextArray(value);
 				let updatedRoleList = rolesData && rolesData?.length ? rolesData : [];
 				updatedRoleList = updatedRoleList?.filter(
-					(rec: any) => rec?.label && rec?.label?.toLowerCase().includes(value.toLowerCase())
+					(rec: any) =>
+						rec?.performanceRoleName && rec?.performanceRoleName?.toLowerCase().includes(value.toLowerCase())
 				);
 				setLocalRoleList(updatedRoleList);
 				resetCheckState();
@@ -71,7 +71,8 @@ export const SkillRoleList: React.FC<any> = (props: any) => {
 			setCheckedAll(true);
 			//======= filter Already selected userId
 			const newUserList = localRoleList.filter((user: any) => {
-				if (typeof checkedUser.find((item: any) => item.performanceRoleId === user.performanceRoleId) === 'undefined') {
+				if (typeof checkedUser.find((item: any) => item.performanceRoleId === user.performanceRoleId) === 'undefined' &&
+					typeof disabledUsers.find((item: any) => item.performanceRoleId === user.performanceRoleId) === 'undefined') {
 					return true;
 				} else {
 					return false;
@@ -238,10 +239,19 @@ export const SkillRoleList: React.FC<any> = (props: any) => {
 													<FormControlLabel
 														control={
 															<Checkbox
+																disabled={
+																	typeof disabledUsers.find(
+																		(user: any) => item.performanceRoleId === user?.performanceRoleId
+																	) !== 'undefined'
+																		? true
+																		: false
+																}
 																checked={
 																	typeof checkedUser.find(
 																		(user: any) => item.performanceRoleId === user?.performanceRoleId
 																	) !== 'undefined'
+																		? true
+																		: false
 																}
 																onChange={(e) => onUserSelect(e, item, indexVal)}
 																icon={<BorderCheckboxIcon />}

@@ -24,7 +24,6 @@ export const SkillLevelBox: React.FC<any> = (props: any) => {
 	const [levelNewName, setLevelNewName] = useState<any>('');
 
 	const { t } = useTranslation();
-	console.log(levelData, parentLevel);
 	return (
 		<Box className='framework-level-list-card'>
 			<Box className='framework-level-list-card-inner'>

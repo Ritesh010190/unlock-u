@@ -389,6 +389,9 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 			{skillDrawerOpen && skillDrawerOpen.open && (
 				<SkillDrawer
 					handleSaveFramework={handleSaveFramework}
+					handleSaveSkill={() => {
+						handleTabChange({}, 1);
+					}}
 					skillDrawerOpen={skillDrawerOpen}
 					setSkillDrawerOpen={setSkillDrawerOpen}
 					{...props}

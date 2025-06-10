@@ -23,7 +23,7 @@ import { NoRecord } from '../../../CommonComponent/NoRecord';
 import { SkillRoleList } from './SkillRoleList';
 
 export const DefaultSkillRoleList: React.FC<any> = (props: any) => {
-	const { titleHead, rolesData } = props;
+	const { titleHead, rolesData, checkedUser, setCheckedUser, disabledUsers } = props;
 	const { t } = useTranslation();
 	return (
 		<>
@@ -32,7 +32,12 @@ export const DefaultSkillRoleList: React.FC<any> = (props: any) => {
 					<Tab label={t('addMembersLabel')} value={0} />
 				</Tabs>
 				<Box className='drawer-tabs-panel'>
-					<SkillRoleList rolesData={rolesData} />
+					<SkillRoleList
+						rolesData={rolesData}
+						checkedUser={checkedUser}
+						setCheckedUser={setCheckedUser}
+						disabledUsers={disabledUsers}
+					/>
 				</Box>
 			</React.Fragment>
 		</>
