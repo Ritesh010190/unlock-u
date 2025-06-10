@@ -108,6 +108,8 @@ import {
 	skillListAPI,
 	updateSkillFrameworkAPI,
 	skillMasterDataAPI,
+	skillDrawerPostAPI,
+	deleteSkillFrameworkAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -997,11 +999,24 @@ export const updateSkillFramework = (data) => {
 	};
 };
 
+export const deleteSkillFramework = (data) => {
+	return () => {
+		return deleteSkillFrameworkAPI(data);
+	};
+};
+
 export const skillDrawerDataApi = (data) => {
 	return () => {
 		return skillMasterDataAPI(data);
 	};
 };
+
+export const skillDrawerPost = (data) => {
+	return () => {
+		return skillDrawerPostAPI(data);
+	};
+};
+
 export const setRelaodSkillFramework = (payload) => ({
 	type: SET_SKILL_FRAMEWORK_LIST_RELOAD,
 	payload,

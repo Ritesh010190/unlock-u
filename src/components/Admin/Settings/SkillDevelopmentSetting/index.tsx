@@ -8,7 +8,13 @@ import { SkillDevelopment } from '../../../../config/svg/CommonSvgIcon';
 import { SkillFrameworkDrawer } from './FrameworkList/SkillFrameworkDrawer';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../../config/enums';
-import { createSkillFramework, frameworkList, setRelaodSkillFramework, updateSkillFramework } from '../../../../action/adminSettings';
+import {
+	createSkillFramework,
+	deleteSkillFramework,
+	frameworkList,
+	setRelaodSkillFramework,
+	updateSkillFramework,
+} from '../../../../action/adminSettings';
 import { SkillDrawer } from './SkillList/SkillDrawer';
 import { useSnackbar } from 'notistack';
 import { SkillList } from './SkillList';
@@ -342,6 +348,21 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 		setSkillFrameworkOpen({ open: true });
 	};
 
+	const handleDeleteFramework = async (frameworkId: number) => {
+		try {
+			const response: any = await dispatch(deleteSkillFramework(frameworkId));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				showApiMsgs(t('Skill Framework deleted successfully!'), 'success');
+				dispatch(setRelaodSkillFramework(true));
+			} else {
+				showApiMsgs(response?.data?.messageList?.messageError || t('Failed to delete Skill Framework.'), 'error');
+			}
+		} catch (e: any) {
+			console.error(e);
+			showApiMsgs(e?.message || t('An error occurred while deleting.'), 'error');
+		}
+	};
+
 	return (
 		<>
 			{skillFrameworkOpen && skillFrameworkOpen.open && (
@@ -365,6 +386,9 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 			{skillDrawerOpen && skillDrawerOpen.open && (
 				<SkillDrawer
 					handleSaveFramework={handleSaveFramework}
+					handleSaveSkill={() => {
+						handleTabChange({}, 1);
+					}}
 					skillDrawerOpen={skillDrawerOpen}
 					setSkillDrawerOpen={setSkillDrawerOpen}
 					{...props}
@@ -387,7 +411,12 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head-right'></Box>
 					</Box>
 					<SettingsTabPanel value={tabSelected} index={0}>
-						<FrameworkList skillFramework={skillFramework} handleEditFramework={handleEditFramework} {...props} />
+						<FrameworkList
+							skillFramework={skillFramework}
+							handleEditFramework={handleEditFramework}
+							handleDeleteFramework={handleDeleteFramework}
+							{...props}
+						/>
 					</SettingsTabPanel>
 					<SettingsTabPanel value={tabSelected} index={1}>
 						<SkillList {...props}></SkillList>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
 	Box,
+	Chip,
 	ClickAwayListener,
 	FormControlLabel,
 	FormLabel,
@@ -17,15 +18,17 @@ import { useTranslation } from 'react-i18next';
 import { AddIconSvg, BottomArrowIcon, DeleteIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { SkillProficiencyDrawer } from './SkillProficiencyDrawer';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const CreateSkill: React.FC<any> = (props: any) => {
-	const { skillDrawerData } = props;
+	const { skillDrawerData, setSkillDrawerData, formPostData, setFormPostData, formValidateData, setFormValidateData } =
+		props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openLevels, setOpenLevels] = useState<Boolean>(false);
 	const [openRoles, setOpenRoles] = useState<any>({ open: false, data: {} });
 	const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
-	const [selectedLevelId, setSelectedLevelId] = useState<number | null>(null);
+	const [selectedLevel, setSelectedLevel] = useState<any>({});
 	const [proficiencyDescriptions, setProficiencyDescriptions] = useState(
 		skillDrawerData?.skillFrsmworkProficiencyResponses?.map((item: any) => item.proficiencyScaleDescription) || []
 	);
@@ -34,17 +37,13 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 			skillDrawerData?.skillFrsmworkProficiencyResponses?.map((item: any) => item.proficiencyScaleDescription) || []
 		);
 	}, [skillDrawerData?.skillFrsmworkProficiencyResponses]);
-	const handleProficiencyDescriptionChange = (idx: number, value: string) => {
-		const updated = [...proficiencyDescriptions];
-		updated[idx] = value;
-		setProficiencyDescriptions(updated);
+	const handleProficiencyFieldChange = (name: string, value: any) => {
+		console.log('handleProficiencyFieldChange', name, value);
+		setFormPostData({ ...formPostData, [name]: value });
+		setFormValidateData({ ...formValidateData, [name]: '' });
 	};
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
-	};
-	const handleRoleSelect = (roleId: number) => {
-		setSelectedRoleId(roleId);
-		setOpenRoles(false);
 	};
 	function a11yProps(index: number) {
 		return {
@@ -55,9 +54,12 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 	const handleClickLevel = () => {
 		setOpenLevels((prev: Boolean) => !prev);
 	};
-	const handleLevelSelect = (levelId: number) => {
-		setSelectedLevelId(levelId);
+
+	const handleLevelSelect = (level: any) => {
+		setSelectedLevel(level);
 		setOpenLevels(false);
+		setFormPostData({ ...formPostData, parentLevelId: level.levelAttributeDataId });
+		setFormValidateData({ ...formValidateData, parentLevelId: '' });
 	};
 	const handleClickAway = () => {
 		setOpenLevels(false);
@@ -65,6 +67,23 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 	};
 	const handleMapRoles = (item: any) => {
 		setOpenRoles({ open: true, data: item });
+	};
+
+	const setProficientyData = (event: any, type: string, checkedUsers: any[]) => {
+		if (type === 'save') {
+			const updatedSkillData = { ...formPostData };
+			updatedSkillData.proficiencyMapping = updatedSkillData.proficiencyMapping.map((item: any, idx: number) => {
+				if (item.proficiencyScaleId === openRoles.data.proficiencyScaleId) {
+					return {
+						...item,
+						performanceRoleResponsesUsers: checkedUsers,
+					};
+				}
+				return item;
+			});
+			setFormPostData({ ...updatedSkillData });
+		}
+		setOpenRoles({ open: false, data: {} });
 	};
 
 	return (
@@ -91,18 +110,29 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 											id='skillName'
 											className='field-col2 helperText-bottom'
 											label={t('Skill Name')}
+											value={formPostData?.name || ''}
+											onChange={(e) => handleProficiencyFieldChange('name', e.target.value)}
 											placeholder={t('Enter skill name')}
 											name='skillName'
 											InputLabelProps={{ shrink: true }}
 											InputProps={{ 'aria-label': t('skillName'), disableUnderline: true }}
+											error={formValidateData.name || ''}
+											helperText={
+												formValidateData.name && (
+													<React.Fragment>
+														<ErrorIcon />
+														{formValidateData.name}
+													</React.Fragment>
+												)
+											}
 										/>
 										<Box className='skill-status field-col2'>
 											<FormControlLabel
 												control={
 													<Switch
 														name='isAllEmployees'
-														checked={true}
-														//onChange={handleAllEmployeeSelection}
+														//checked={formPostData?.skillType || ''}
+														//onChange={(e) => handleProficiencyFieldChange('skillType', e?.target?.checked || false)}
 													/>
 												}
 												label={t('Active Skill')}
@@ -121,6 +151,8 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 											className='helperText-bottom'
 											label={t('Skill Description')}
 											name='skillDescription'
+											value={formPostData?.description || ''}
+											onChange={(e) => handleProficiencyFieldChange('description', e.target.value)}
 											placeholder={t('Type skill description here')}
 											multiline
 											minRows={2}
@@ -141,13 +173,7 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 												className={'dropdown-button'}
 												icon={<BottomArrowIcon />}
 												handleClick={handleClickLevel}
-												text={
-													selectedLevelId
-														? skillDrawerData?.skillFrameworkLastLevelAttributeResponses?.find(
-																(level: any) => level.levelAttributeDataId === selectedLevelId
-														  )?.levelName || t('Select level')
-														: t('Select level')
-												}
+												text={selectedLevel?.levelName ? selectedLevel?.levelName : t('Select level')}
 											/>
 											{openLevels && (
 												<ClickAwayListener onClickAway={() => setOpenLevels(false)}>
@@ -159,8 +185,8 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 																		<ListItem
 																			button
 																			key={level.levelAttributeDataId}
-																			selected={selectedLevelId === level.levelAttributeDataId}
-																			onClick={() => handleLevelSelect(level.levelAttributeDataId)}
+																			selected={selectedLevel?.levelAttributeDataId === level.levelAttributeDataId}
+																			onClick={() => handleLevelSelect(level)}
 																		>
 																			<ListItemText>{level.levelName}</ListItemText>
 																		</ListItem>
@@ -180,8 +206,8 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 											control={
 												<Switch
 													name='isAllEmployees'
-													checked={true}
-													//onChange={handleAllEmployeeSelection}
+													checked={formPostData?.isInDemand || ''}
+													onChange={(e) => handleProficiencyFieldChange('isInDemand', e?.target?.checked || false)}
 												/>
 											}
 											label={t('In demand')}
@@ -226,7 +252,7 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 											</ListItem> */}
 										</List>
 									</Box>
-									{skillDrawerData?.skillFrsmworkProficiencyResponses?.map((item: any, idx: number) => (
+									{formPostData?.proficiencyMapping?.map((item: any, idx: number) => (
 										<Box className='map-proficiency-content' key={item.proficiencyScaleId || idx}>
 											<List disablePadding component='ul'>
 												<ListItem className='map-proficiency-col1'>
@@ -237,11 +263,33 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 														label={item.proficiencyScaleName}
 														placeholder={t('Proficiency scale description')}
 														name='proficiencyName'
+														onChange={(e) => {
+															const updatedMapping = [...formPostData.proficiencyMapping];
+															updatedMapping[idx].proficiencyDescription = e.target.value;
+															setFormPostData({ ...formPostData, proficiencyMapping: updatedMapping });
+														}}
+														value={item.proficiencyScaleDescription || ''}
 														InputLabelProps={{ shrink: true }}
 														InputProps={{ 'aria-label': t('proficiencyName'), disableUnderline: true }}
 													/>
 												</ListItem>
 												<ListItem className='map-proficiency-col2'>
+													{item.performanceRoleResponsesUsers && item.performanceRoleResponsesUsers.length > 0 ? (
+														<Box className='map-proficiency-roles'>
+															{item.performanceRoleResponsesUsers.map((role: any, roleIdx: number) => (
+																<Chip
+																	key={roleIdx}
+																	label={role.performanceRoleName}
+																	deleteIcon={<DeleteIcon />}
+																	className='map-role-chip'
+																/>
+															))}
+														</Box>
+													) : (
+														<Typography variant='body2' className='no-roles-text'>
+															{t('No roles mapped')}
+														</Typography>
+													)}
 													<OKRButton
 														className='add-btn2'
 														id={`add-custom-scale-btn-${idx}`}
@@ -282,7 +330,15 @@ export const CreateSkill: React.FC<any> = (props: any) => {
 				</form>
 			</Box>
 			{openRoles.open && (
-				<SkillProficiencyDrawer rolesData={skillDrawerData?.performanceRoleResponses} setOpenRoles={setOpenRoles} />
+				<SkillProficiencyDrawer
+					rolesData={skillDrawerData?.performanceRoleResponses}
+					handleSaveClick={(event: any, type: string, checkedUsers: any[]) => {
+						setProficientyData(event, type, checkedUsers);
+					}}
+					setOpenRoles={setOpenRoles}
+					openRoles={openRoles}
+					allProficiency={formPostData?.proficiencyMapping}
+				/>
 			)}
 		</>
 	);

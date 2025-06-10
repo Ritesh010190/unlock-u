@@ -98,6 +98,8 @@ import {
 	GET_SKILL_LIST,
 	UPDATE_SKILL_FRAMEWORK,
 	GET_SKILL_MASTER_DATA,
+	DELETE_SKILL_FRAMEWORK,
+	POST_SKILL,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -226,6 +228,8 @@ export const deleteLevelsDataAPI = (data) => deleteRequest(`${SKILL_DELETE_LEVEL
 export const skillListAPI = (data) => postRequest(`${GET_SKILL_LIST}`, data);
 export const updateSkillFrameworkAPI = (data) => putRequest(`${UPDATE_SKILL_FRAMEWORK}`, data);
 export const skillMasterDataAPI = (data) => getRequest(`${GET_SKILL_MASTER_DATA}`, data);
+export const deleteSkillFrameworkAPI = (data) => deleteRequest(`${DELETE_SKILL_FRAMEWORK}?id=${data}`, data);
+export const skillDrawerPostAPI = (data) => postRequest(`${POST_SKILL}`, data);
 
 
 
