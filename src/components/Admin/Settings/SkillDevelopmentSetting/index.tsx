@@ -349,16 +349,13 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 	};
 
 	const handleDeleteFramework = async (frameworkId: number) => {
-		if (!window.confirm('Are you sure you want to delete this Skill Framework?')) {
-			return;
-		}
 		try {
 			const response: any = await dispatch(deleteSkillFramework(frameworkId));
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				showApiMsgs(t('Skill Framework deleted successfully!'), 'success');
 				dispatch(setRelaodSkillFramework(true));
 			} else {
-				showApiMsgs(response?.data?.message || t('Failed to delete Skill Framework.'), 'error');
+				showApiMsgs(response?.data?.messageList?.messageError || t('Failed to delete Skill Framework.'), 'error');
 			}
 		} catch (e: any) {
 			console.error(e);
