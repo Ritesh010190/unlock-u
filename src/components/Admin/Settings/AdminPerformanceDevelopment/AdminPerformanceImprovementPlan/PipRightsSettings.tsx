@@ -175,6 +175,20 @@ export const PipRightsSettings: React.FC<any> = (props: any) => {
 					label={t('allowPastDatesForPip')}
 				/>
 			</Box>
+			<Box className='pd-card-switch'>
+				<FormControlLabel
+					control={
+						<Switch
+							id='isPipAcknowledgementEnabled'
+							name='isPipAcknowledgementEnabled'
+							checked={performancePlanSettingDetails?.isPipAcknowledgementEnabled || false}
+							inputProps={{ 'aria-label': 'controlled' }}
+							onChange={handleIsPastDateAllowedForPIPChange}
+						/>
+					}
+					label={'Allow nominee to acknowledge PIP'}
+				/>
+			</Box>
 			<Box className='pd-setting-card-actions'>
 				<Box className='pd-setting-card-actions-left'></Box>
 				<Box className='pd-setting-card-actions-right'>
