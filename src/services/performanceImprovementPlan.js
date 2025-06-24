@@ -32,6 +32,7 @@ import {
 	FEEDBACK_PERMISSION,
 	FEEDBACK_PERMISSION_SEARCH,
 	PIP_DETAILS_PDF,
+	PIP_ACKNOWLEDGE,
 } from '../config/api-url';
 
 export const getPIPNomineeSearchAPI = (data) => getRequest(`${PIP_NOMINEE_SEARCH}?${data}`, data);
@@ -45,6 +46,7 @@ export const getPIPListing = (data) => postRequest(`${PIP_MY_LISTING}`, data);
 export const getOtherPIPListing = (data) => postRequest(`${PIP_OTHERS_LISTING}`, data);
 export const getPIPDetailsForViewAPI = (data) => getRequest(`${PIP_VIEW_PIP_PLAN}/${data}`, data);
 export const deletePIPPlanAPI = (data) => deleteRequest(`${PIP_CREATE_PIP_PLAN}?${data}`, data);
+export const acknowledgePipApi = (data) => getRequest(`${PIP_ACKNOWLEDGE}/${data}`, data);
 
 export const savePipCommentsAPI = (data) => postRequest(`${PIP_SAVE_COMMENT}`, data);
 export const deletePipCommentAPI = (data) => deleteRequest(`${PIP_DELETE_COMMENT}?${data}`, data);

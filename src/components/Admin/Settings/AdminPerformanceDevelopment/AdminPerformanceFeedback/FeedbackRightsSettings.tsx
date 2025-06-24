@@ -117,6 +117,20 @@ export const FeedbackRightsSettings: React.FC<any> = (props: any) => {
 					label={t('allowAllToCreateFeedback')}
 				/>
 			</Box>
+			<Box className='pd-card-switch'>
+				<FormControlLabel
+					control={
+						<Switch
+							id='isFeedbackAcknowledgementEnabled'
+							name='isFeedbackAcknowledgementEnabled'
+							checked={feedbackSettingDetails?.isFeedbackAcknowledgementEnabled || false}
+							inputProps={{ 'aria-label': 'controlled' }}
+							onChange={handleAllowuserCreateFeedback}
+						/>
+					}
+					label={'Allow nominee to acknowledge feedback'}
+				/>
+			</Box>
 			{!feedbackSettingDetails?.allowAllUsersCreateFeedback ? (
 				<Box className='pd-card-switch'>
 					<FeedbackRightSettingDropdown

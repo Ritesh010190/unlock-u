@@ -3,21 +3,24 @@ import { Box, Collapse, IconButton, InputAdornment, TextField, Typography } from
 import { useTranslation } from 'react-i18next';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
 import NoDataImg from '../../../../../images/my-goal-bg.svg';
-import { AddIconSvg, DeleteIcon, RightArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, DeleteIcon, EditIcon, RightArrowIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import {
 	addLevelsData,
 	deleteLevelsData,
 	frameworkList,
 	getLevelsByParentAndLevel,
+	setRelaodSkillFramework,
 } from '../../../../../action/adminSettings';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { SkillLevelBox } from './SkillLevelBox';
 
 export const FrameworkList: React.FC<any> = (props: any) => {
+	const { handleEditFramework, handleDeleteFramework } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
+	const { reloadFrameworkListReload } = useSelector((state: any) => state.adminSettingReducer);
 	const [frameworkListData, setFrameworkListData] = useState<any>(null);
 	const [levelNewName, setLevelNewName] = useState<any>('');
 	const [level1Data, setLevel1Data] = useState<any>({});
@@ -25,6 +28,13 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		getFrameworkList();
 	}, []);
+
+	useEffect(() => {
+		if (reloadFrameworkListReload === true) {
+			getFrameworkList();
+			dispatch(setRelaodSkillFramework(false));
+		}
+	}, [reloadFrameworkListReload]);
 
 	useEffect(() => {
 		if (frameworkListData && frameworkListData.length > 0) {
@@ -157,8 +167,25 @@ export const FrameworkList: React.FC<any> = (props: any) => {
 					{frameworkListData.map((framework: any, index: number) => (
 						<>
 							<Box key={index} className='framework-details'>
-								<Typography variant='h2'>{framework.name}</Typography>
-								<Typography variant='h6'>{framework.description}</Typography>
+								<Box className='framework-details-left'>
+									<Typography variant='h2'>{framework.name}</Typography>
+									<Typography variant='h6'>{framework.description}</Typography>
+								</Box>
+								<Box className='framework-details-right'>
+									<OKRButton
+										aria-label={t('Manage Framework')}
+										handleClick={() => handleEditFramework(framework)}
+										icon={<EditIcon />}
+										className='editIcon'
+										title={t('Edit Framework')}
+									/>
+									<OKRButton
+										className='editIcon'
+										icon={<DeleteIcon />}
+										title={t('delete')}
+										handleClick={() => handleDeleteFramework(framework?.skillFrameworkId)}
+									/>
+								</Box>
 							</Box>
 
 							<Box

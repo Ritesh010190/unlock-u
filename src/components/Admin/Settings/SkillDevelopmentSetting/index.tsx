@@ -8,7 +8,13 @@ import { SkillDevelopment } from '../../../../config/svg/CommonSvgIcon';
 import { SkillFrameworkDrawer } from './FrameworkList/SkillFrameworkDrawer';
 import { useDispatch } from 'react-redux';
 import { Enums } from '../../../../config/enums';
-import { createSkillFramework } from '../../../../action/adminSettings';
+import {
+	createSkillFramework,
+	deleteSkillFramework,
+	frameworkList,
+	setRelaodSkillFramework,
+	updateSkillFramework,
+} from '../../../../action/adminSettings';
 import { SkillDrawer } from './SkillList/SkillDrawer';
 import { useSnackbar } from 'notistack';
 import { SkillList } from './SkillList';
@@ -27,15 +33,16 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	// State to manage form data
 	const defaultFramework = {
+		skillFrameworkId: 0,
 		frameworkName: '',
 		description: '',
 		levels: [
-			{ name: '', description: '', isActive: true }, // Level 1 (enabled)
-			{ name: '', description: '', isActive: false }, // Level 2 (disabled)
+			{ name: '', description: '', isActive: true },
+			{ name: '', description: '', isActive: false },
 		],
 		proficiencyScales: [{ proficiencyScaleName: '', proficiencyScaleDescription: '' }],
 	};
-	const [framework, setFramework] = useState<any>(defaultFramework);
+	const [skillFramework, setSkillFramework] = useState<any>(defaultFramework);
 	const defaultFrameworkError = {
 		frameworkName: '',
 		description: '',
@@ -47,7 +54,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (!skillFrameworkOpen) {
 			setFrameworkError({ ...defaultFrameworkError });
-			setFramework({ ...defaultFramework });
+			setSkillFramework({ ...defaultFramework });
 		}
 	}, [skillFrameworkOpen]);
 	const { enqueueSnackbar } = useSnackbar();
@@ -63,32 +70,30 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 
 	// Handle input changes for framework name and description
 	const handleOnChange = (name: string, value: string) => {
-		setFramework((prev: any) => ({ ...prev, [name]: value }));
+		setSkillFramework((prev: any) => ({ ...prev, [name]: value }));
 		setFrameworkError({ ...frameworkError, frameworkName: '' });
 	};
 
 	const handleSaveFramework = async () => {
-		// Validation
-		//HERE
 		let errorData = { ...frameworkError };
 		let isError = false;
-		if (!framework.frameworkName || !framework.frameworkName.trim()) {
+		if (!skillFramework.frameworkName || !skillFramework.frameworkName.trim()) {
 			errorData.frameworkName = 'Framework name is required.';
 			isError = true;
 		}
-		if (!framework.levels[0]?.name.trim()) {
+		if (!skillFramework.levels[0]?.name.trim()) {
 			errorData.levels[0].name = 'Level 1 must have name.';
 			isError = true;
 		}
-		if (!framework.levels[0]?.description.trim()) {
+		if (!skillFramework.levels[0]?.description.trim()) {
 			errorData.levels[0].description = 'Level 1 must have description.';
 			isError = true;
 		}
-		if (framework.proficiencyScales.length < 2) {
+		if (skillFramework.proficiencyScales.length < 2) {
 			errorData.proficiencyScalesCount = 'Proficiency scale should have at least 2 entries.';
 			isError = true;
 		}
-		framework.proficiencyScales.forEach((p: any, index: number) => {
+		skillFramework.proficiencyScales.forEach((p: any, index: number) => {
 			if (!errorData.proficiencyScales[index]) {
 				errorData.proficiencyScales[index] = { proficiencyScaleName: '', proficiencyScaleDescription: '' };
 			}
@@ -106,53 +111,58 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 			return;
 		}
 
-		// Transform state to API format, setting isLevelXActive based on filled fields
 		const frameworkData = {
-			skillFrameworkId: 0,
-			frameworkName: framework.frameworkName,
-			description: framework.description || '',
-			isLevelOneActive: !!(framework.levels[0]?.name.trim() && framework.levels[0]?.description.trim()),
-			levelOneName: framework.levels[0]?.name || '',
-			levelOneDescription: framework.levels[0]?.description || '',
-			isLevelTwoActive: !!(framework.levels[1]?.name.trim() && framework.levels[1]?.description.trim()),
-			levelTwoName: framework.levels[1]?.name || '',
-			levelTwoDescription: framework.levels[1]?.description || '',
-			isLevelThreeActive: !!(framework.levels[2]?.name.trim() && framework.levels[2]?.description.trim()),
-			levelThreeName: framework.levels[2]?.name || '',
-			levelThreeDescription: framework.levels[2]?.description || '',
-			isLevelFourActive: !!(framework.levels[3]?.name.trim() && framework.levels[3]?.description.trim()),
-			levelFourName: framework.levels[3]?.name || '',
-			levelFourDescription: framework.levels[3]?.description || '',
-			isLevelFiveActive: !!(framework.levels[4]?.name.trim() && framework.levels[4]?.description.trim()),
-			levelFiveName: framework.levels[4]?.name || '',
-			levelFiveDescription: framework.levels[4]?.description || '',
-			isLevelSixActive: !!(framework.levels[5]?.name.trim() && framework.levels[5]?.description.trim()),
-			levelSixName: framework.levels[5]?.name || '',
-			levelSixDescription: framework.levels[5]?.description || '',
-			proficiencyScales: framework.proficiencyScales.map((p: any) => ({
+			skillFrameworkId: skillFramework.skillFrameworkId || 0,
+			frameworkName: skillFramework.frameworkName,
+			description: skillFramework.description || '',
+			isLevelOneActive: !!(skillFramework.levels[0]?.name.trim() && skillFramework.levels[0]?.description.trim()),
+			levelOneName: skillFramework.levels[0]?.name || '',
+			levelOneDescription: skillFramework.levels[0]?.description || '',
+			isLevelTwoActive: !!(skillFramework.levels[1]?.name.trim() && skillFramework.levels[1]?.description.trim()),
+			levelTwoName: skillFramework.levels[1]?.name || '',
+			levelTwoDescription: skillFramework.levels[1]?.description || '',
+			isLevelThreeActive: !!(skillFramework.levels[2]?.name.trim() && skillFramework.levels[2]?.description.trim()),
+			levelThreeName: skillFramework.levels[2]?.name || '',
+			levelThreeDescription: skillFramework.levels[2]?.description || '',
+			isLevelFourActive: !!(skillFramework.levels[3]?.name.trim() && skillFramework.levels[3]?.description.trim()),
+			levelFourName: skillFramework.levels[3]?.name || '',
+			levelFourDescription: skillFramework.levels[3]?.description || '',
+			isLevelFiveActive: !!(skillFramework.levels[4]?.name.trim() && skillFramework.levels[4]?.description.trim()),
+			levelFiveName: skillFramework.levels[4]?.name || '',
+			levelFiveDescription: skillFramework.levels[4]?.description || '',
+			isLevelSixActive: !!(skillFramework.levels[5]?.name.trim() && skillFramework.levels[5]?.description.trim()),
+			levelSixName: skillFramework.levels[5]?.name || '',
+			levelSixDescription: skillFramework.levels[5]?.description || '',
+			proficiencyScales: skillFramework.proficiencyScales.map((p: any, idx: number) => ({
+				proficiencyScaleId: p.proficiencyScaleGroupMappingId || 0,
 				proficiencyScaleName: p.proficiencyScaleName || '',
 				proficiencyScaleDescription: p.proficiencyScaleDescription || '',
+				sequence: p.sequence || idx,
 			})),
 		};
 
 		try {
-			console.log('API Payload:', JSON.stringify(frameworkData, null, 2));
-			const response: any = await dispatch(createSkillFramework(frameworkData));
+			let response: any;
+			if (skillFramework.skillFrameworkId && skillFramework.skillFrameworkId !== 0) {
+				// Edit mode: call PUT API
+				response = await dispatch(updateSkillFramework(frameworkData));
+			} else {
+				// Create mode: call POST API
+				response = await dispatch(createSkillFramework(frameworkData));
+			}
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
-				showApiMsgs(t('Skill Framework created successfully!'), 'success');
+				showApiMsgs(
+					skillFramework.skillFrameworkId && skillFramework.skillFrameworkId !== 0
+						? t('Skill Framework updated successfully!')
+						: t('Skill Framework created successfully!'),
+					'success'
+				);
 				setSkillFrameworkOpen({ open: false });
-				setFramework({
-					frameworkName: '',
-					description: '',
-					levels: [
-						{ name: '', description: '', isActive: true },
-						{ name: '', description: '', isActive: false },
-					],
-					proficiencyScales: [{ proficiencyScaleName: '', proficiencyScaleDescription: '' }],
-				});
+				setSkillFramework({ ...defaultFramework });
+				dispatch(setRelaodSkillFramework(true));
 			} else {
 				console.error('API Error Response:', response?.data);
-				alert(`Failed to create Skill Framework: ${response?.data?.message || 'Unknown error'}`);
+				alert(`Failed to save Skill Framework: ${response?.data?.message || 'Unknown error'}`);
 			}
 		} catch (error: any) {
 			console.error('API Request Failed:', error.response?.data || error.message);
@@ -200,7 +210,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 	// };
 
 	const handleLevelChange = (index: number, field: string, value: string) => {
-		setFramework((prev: any) => {
+		setSkillFramework((prev: any) => {
 			const updatedLevels = [...prev.levels];
 			updatedLevels[index] = { ...updatedLevels[index], [field]: value };
 
@@ -234,10 +244,9 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 		}
 		setFrameworkError(updatedError);
 	};
-
 	// Handle input changes for proficiency scales
 	const handleProficiencyChange = (index: number, field: string, value: string) => {
-		setFramework((prev: any) => {
+		setSkillFramework((prev: any) => {
 			const updatedProficiencies = [...prev.proficiencyScales];
 			updatedProficiencies[index] = { ...updatedProficiencies[index], [field]: value };
 			return { ...prev, proficiencyScales: updatedProficiencies };
@@ -246,13 +255,17 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 		if (updatedError.proficiencyScales[index]) {
 			updatedError.proficiencyScales[index][field] = ''; // Clear error for this field
 		}
+		// Also clear the count error if present
+		if (updatedError.proficiencyScalesCount) {
+			updatedError.proficiencyScalesCount = '';
+		}
 		setFrameworkError(updatedError);
 	};
 
 	// Add a new level (up to 6)
 	const handleAddLevel = () => {
-		if (framework.levels.length < 6) {
-			setFramework((prev: any) => ({
+		if (skillFramework.levels.length < 6) {
+			setSkillFramework((prev: any) => ({
 				...prev,
 				levels: [...prev.levels, { name: '', description: '', isActive: true }],
 			}));
@@ -262,7 +275,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 	// Remove a level (cannot remove the first level)
 	const handleRemoveLevel = (index: number) => {
 		if (index === 0) return; // Prevent removing the first level
-		setFramework((prev: any) => ({
+		setSkillFramework((prev: any) => ({
 			...prev,
 			levels: prev.levels.filter((_: any, i: number) => i !== index),
 		}));
@@ -270,7 +283,7 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 
 	// Add a new proficiency scale
 	const handleAddProficiency = () => {
-		setFramework((prev: any) => ({
+		setSkillFramework((prev: any) => ({
 			...prev,
 			proficiencyScales: [...prev.proficiencyScales, { proficiencyScaleName: '', proficiencyScaleDescription: '' }],
 		}));
@@ -282,17 +295,79 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 
 	// Remove a proficiency scale
 	const handleRemoveProficiency = (index: number) => {
-		setFramework((prev: any) => ({
+		setSkillFramework((prev: any) => ({
 			...prev,
 			proficiencyScales: prev.proficiencyScales.filter((_: any, i: number) => i !== index),
 		}));
+	};
+
+	const handleEditFramework = (frameworkData: any) => {
+		setSkillFramework({
+			skillFrameworkId: frameworkData.skillFrameworkId || 0,
+			frameworkName: frameworkData.name,
+			description: frameworkData.description,
+			levels: [
+				{
+					name: frameworkData.levelOneName || '',
+					description: frameworkData.levelOneDescription || '',
+					isActive: frameworkData.isLevelOneActive,
+				},
+				{
+					name: frameworkData.levelTwoName || '',
+					description: frameworkData.levelTwoDescription || '',
+					isActive: frameworkData.isLevelTwoActive,
+				},
+				{
+					name: frameworkData.levelThreeName || '',
+					description: frameworkData.levelThreeDescription || '',
+					isActive: frameworkData.isLevelThreeActive,
+				},
+				{
+					name: frameworkData.levelFourName || '',
+					description: frameworkData.levelFourDescription || '',
+					isActive: frameworkData.isLevelFourActive,
+				},
+				{
+					name: frameworkData.levelFiveName || '',
+					description: frameworkData.levelFiveDescription || '',
+					isActive: frameworkData.isLevelFiveActive,
+				},
+				{
+					name: frameworkData.levelSixName || '',
+					description: frameworkData.levelSixDescription || '',
+					isActive: frameworkData.isLevelSixActive,
+				},
+			].filter((lvl) => lvl.name || lvl.description || lvl.isActive),
+			proficiencyScales: (frameworkData.proficiencyScales || []).map((p: any) => ({
+				proficiencyScaleId: p.proficiencyScaleId || 0,
+				proficiencyScaleName: p.proficiencyScaleName || p.name || '',
+				proficiencyScaleDescription: p.proficiencyScaleDescription || p.description || '',
+				sequence: p.sequence || 0,
+			})),
+		});
+		setSkillFrameworkOpen({ open: true });
+	};
+
+	const handleDeleteFramework = async (frameworkId: number) => {
+		try {
+			const response: any = await dispatch(deleteSkillFramework(frameworkId));
+			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
+				showApiMsgs(t('Skill Framework deleted successfully!'), 'success');
+				dispatch(setRelaodSkillFramework(true));
+			} else {
+				showApiMsgs(response?.data?.messageList?.messageError || t('Failed to delete Skill Framework.'), 'error');
+			}
+		} catch (e: any) {
+			console.error(e);
+			showApiMsgs(e?.message || t('An error occurred while deleting.'), 'error');
+		}
 	};
 
 	return (
 		<>
 			{skillFrameworkOpen && skillFrameworkOpen.open && (
 				<SkillFrameworkDrawer
-					framework={framework}
+					skillFramework={skillFramework}
 					frameworkError={frameworkError}
 					setFrameworkError={setFrameworkError}
 					handleOnChange={handleOnChange}
@@ -311,6 +386,9 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 			{skillDrawerOpen && skillDrawerOpen.open && (
 				<SkillDrawer
 					handleSaveFramework={handleSaveFramework}
+					handleSaveSkill={() => {
+						handleTabChange({}, 1);
+					}}
 					skillDrawerOpen={skillDrawerOpen}
 					setSkillDrawerOpen={setSkillDrawerOpen}
 					{...props}
@@ -333,7 +411,12 @@ export const SkillDevelopmentSetting: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head-right'></Box>
 					</Box>
 					<SettingsTabPanel value={tabSelected} index={0}>
-						<FrameworkList framework={framework} {...props} />
+						<FrameworkList
+							skillFramework={skillFramework}
+							handleEditFramework={handleEditFramework}
+							handleDeleteFramework={handleDeleteFramework}
+							{...props}
+						/>
 					</SettingsTabPanel>
 					<SettingsTabPanel value={tabSelected} index={1}>
 						<SkillList {...props}></SkillList>

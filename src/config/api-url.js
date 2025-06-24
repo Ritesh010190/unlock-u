@@ -605,6 +605,7 @@ export const FEEDBACK_PLAN_REASON = `${FEEDBACK_BASE_URL}/FeedbackReason`;
 export const PIP_CHECK_NOMINEE_EXISTS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/IsNomineeExists`;
 export const PIP_ALERT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/RedDotAlert`;
 export const PIP_DETAILS_PDF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/pipPdf`;
+export const PIP_ACKNOWLEDGE = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/Acknowledge`;
 
 // Feedback Tab API endpoints
 export const NOMINEE_FEEDBACK_LIST = `${FEEDBACK_BASE_URL}/EmployeeFeedback/Get`;
@@ -725,6 +726,12 @@ export const GEL_LEVELS_BY_PARENT = `${OkrUserManagement}/skillFramework/GetLeve
 export const SKILL_ADD_LEVELS_DATA = `${OkrUserManagement}/skillFramework/AddLevelsData`;
 export const SKILL_DELETE_LEVELS_DATA = `${OkrUserManagement}/skillFramework/DeleteLevelsData/`;
 export const GET_SKILL_LIST = `${OkrUserManagement}/Skill/GetSkill`;
+export const POST_SKILL = `${OkrUserManagement}/Skill/Create`;
+export const UPDATE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/UpdateSkillFramework`;
+export const GET_SKILL_MASTER_DATA = `${OkrUserManagement}/skillFramework/GetSkillAttributeMaster`;
+export const DELETE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/DeleteSkillFramework`;
+
+
 
 
 

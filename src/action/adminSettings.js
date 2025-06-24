@@ -106,6 +106,10 @@ import {
 	addLevelsDataAPI,
 	deleteLevelsDataAPI,
 	skillListAPI,
+	updateSkillFrameworkAPI,
+	skillMasterDataAPI,
+	skillDrawerPostAPI,
+	deleteSkillFrameworkAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -143,6 +147,7 @@ import {
 	GET_PERFORMANCE_REVIEW_FAILED,
 	SET_PERFORMANCE_REVIEW_DRUSERDATA,
 	SET_PERFORMANCE_SELF_REVIEW_DRUSERDATA,
+	SET_SKILL_FRAMEWORK_LIST_RELOAD,
 } from './actionTypes';
 const searchPending = () => ({
 	type: actionTypes.SEARCH_PENDING,
@@ -988,3 +993,31 @@ export const skillListDataApi = (data) => {
 		return skillListAPI(data);
 	};
 };
+export const updateSkillFramework = (data) => {
+	return () => {
+		return updateSkillFrameworkAPI(data);
+	};
+};
+
+export const deleteSkillFramework = (data) => {
+	return () => {
+		return deleteSkillFrameworkAPI(data);
+	};
+};
+
+export const skillDrawerDataApi = (data) => {
+	return () => {
+		return skillMasterDataAPI(data);
+	};
+};
+
+export const skillDrawerPost = (data) => {
+	return () => {
+		return skillDrawerPostAPI(data);
+	};
+};
+
+export const setRelaodSkillFramework = (payload) => ({
+	type: SET_SKILL_FRAMEWORK_LIST_RELOAD,
+	payload,
+});

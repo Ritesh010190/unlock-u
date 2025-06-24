@@ -34,6 +34,7 @@ import {
 	getFeedbackReasonAPI,
 	getFeedbackPermission,
 	getDownloadPipDetailsAPI,
+	acknowledgePipApi,
 } from '../services/performanceImprovementPlan';
 import {
 	RELOAD_PIP_LIST,
@@ -92,7 +93,11 @@ export const uploadPIPMultiDocument = (data, type) => {
 		return uploadPIPMultiDocumentAPI(data, type);
 	};
 };
-
+export const acknowledgePipUser = (data) => {
+	return () => {
+		return acknowledgePipApi(data);
+	};
+};
 export const getPIPDetailsForView = (data) => {
 	return () => {
 		return getPIPDetailsForViewAPI(data);

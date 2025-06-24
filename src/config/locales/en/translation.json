@@ -2434,10 +2434,10 @@
 	"clickPlusIconToAddFramework": "Click on the + icon to start adding framework.",
 	"frameworkName":"Framework Name",
 	"frameworkDescription":"Framework Description",
-	"frameworkPlaceholder":"Enter framework name",
+	"frameworkPlaceholder":"Enter framework",
 	"descriptionPlaceholder":"Type framework description here",
 	"levelText":"Level",
-	"levelPlaceholder":"Enter level name",
+	"levelPlaceholder":"Enter level",
 	"levelDescriptionPlaceholder": "Type level description here",
 	"levelDescription": "Level {{level}} description",
 	"addLevelText":"Add level",
@@ -2445,5 +2445,8 @@
 	"addProficiencyLevel":"Enter proficiency",
 	"proficiencyDescriptionPlaceholder":"Type proficiency description here",
 	"proficiencyDescripton":"Proficiency description",
-	"manageLevels":"Manage levels"
+	"manageLevels":"Manage levels",
+	"skillDevelopment":"skill Development",
+	"mapRoles":"Map roles",
+	"mapCourses":"Map courses"
 }

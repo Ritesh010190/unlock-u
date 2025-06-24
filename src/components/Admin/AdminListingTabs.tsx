@@ -360,7 +360,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												<ListItemAvatar>
 													<SkillDevelopment />
 												</ListItemAvatar>
-												<ListItemText primary={t('skillFramework')} />
+												<ListItemText primary={t('skillDevelopment')} />
 											</ListItem>
 											{checkSupportPermissionType(supportModuleAlignOkr) ? (
 												<ListItem

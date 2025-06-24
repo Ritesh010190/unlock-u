@@ -46,6 +46,8 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 		searchValue,
 		setSearchValue,
 		defaultLocalSettings,
+		defaultLocalEmptySettings,
+		defaultEmptyFinalSettings,
 		pipFiltersList,
 		type = 'pip',
 	} = props;
@@ -56,6 +58,12 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 	const startDateValue = new Date();
 	startDateValue.setMonth(startDateValue.getMonth() - 6);
 
+	useEffect(() => {
+		if (defaultFinalSettings && defaultFinalSettings.status && defaultFinalSettings.status.length > 0) {
+			setAppliedFilter(true);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [defaultFinalSettings]);
 	const [isDateRangeChanged, setIsDateRangeChanged] = useState<any>(null);
 
 	const dateChanged = (range: any) => {
@@ -132,13 +140,13 @@ export const CommonFilters: React.FC<any> = (props: any) => {
 		setLocalFilterCondition(filterData);
 	};
 	const clearFilter = () => {
-		setLocalFilterCondition(defaultLocalSettings);
-		setFinalFilterCondition(defaultFinalSettings);
+		setLocalFilterCondition(defaultLocalEmptySettings);
+		setFinalFilterCondition(defaultEmptyFinalSettings);
 	};
 
 	const handleApplyFilterClick = (filtersData: any) => {
 		let filters: any = {
-			...defaultLocalSettings,
+			...defaultLocalEmptySettings,
 		};
 		pipFiltersList.forEach((item: any) => {
 			item.values.map((value: any, index: number) => {
