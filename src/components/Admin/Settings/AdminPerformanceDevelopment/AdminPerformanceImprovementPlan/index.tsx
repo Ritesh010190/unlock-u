@@ -145,7 +145,6 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 				delete requestParams.pipTitlePrefilledTextHistory;
 				delete requestParams.isPIPTitlePrefilledEditableHistory;
 				delete requestParams.isPastDateAllowedForPIPHistory;
-				delete requestParams.isPipAcknowledgementEnabled;
 					(requestParams.pipTitlePrefilledText = requestParams.isPIPTitlePrefilled
 						? requestParams.pipTitlePrefilledText
 						: '');
