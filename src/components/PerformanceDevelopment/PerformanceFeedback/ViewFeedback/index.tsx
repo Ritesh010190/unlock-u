@@ -195,7 +195,7 @@ const handleCloseModal1 = (e: any, type: any) => {
 						</Box>
 					</Box>
 					<Box className='pip-view-sub-head-right'>
-						{checkSupportPermission(supportModuleAlignGoals) && feedbackDetails?.isAcknowledgedAlert && (
+						{checkSupportPermission(supportModuleAlignGoals) && (
 							<OKRButton
 								className='btn-link-type1 font-weight-bold'
 								icon={<ResolveIcon />}
