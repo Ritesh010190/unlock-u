@@ -32,6 +32,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 
 	const [feedbackSettingDetails, setFeedbackSettingDetails] = useState<any>({
 		allowAllUsersCreateFeedback: true,
+
 	});
 	const [feedbackStatusDetails, setFeedbackStatusDetails] = useState<any>(null);
 	// const [performancePlanEmailConfDetails, setPerformancePlanEmailConfDetails] = useState<any>(null);
@@ -80,6 +81,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 										isFeedbackVisibleToRMHistory: entity?.isFeedbackVisibleToRM || false,
 										isPastDateFeedbackCreationAllow: entity?.isPastDateFeedbackCreationAllow || false,
 										allowAllUsersCreateFeedback: entity?.allowAllUsersCreateFeedback || false,
+										isFeedbackAcknowledgementEnabled: entity?.isFeedbackAcknowledgementEnabled || false,
 								  }
 								: null;
 							setFeedbackSettingDetails(settingDetails);
@@ -133,6 +135,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 								isFeedbackVisibleToRMHistory: requestParams?.isFeedbackVisibleToRM || false,
 								isPastDateFeedbackCreationAllow: requestParams?.isPastDateFeedbackCreationAllow || false,
 								allowAllUsersCreateFeedback: requestParams?.allowAllUsersCreateFeedback || false,
+								isFeedbackAcknowledgementEnabled: requestParams?.isFeedbackAcknowledgementEnabled || false,
 						  }
 						: null;
 					setFeedbackSettingDetails(settingDetails);
@@ -160,6 +163,7 @@ export const AdminPerformanceFeedback: React.FC<any> = (props: any) => {
 						isFeedbackVisibleToRM: feedbackSettingDetails?.isFeedbackVisibleToRMHistory || false,
 						isPastDateFeedbackCreationAllow: feedbackSettingDetails?.isPastDateFeedbackCreationAllow || false,
 						allowAllUsersCreateFeedback: feedbackSettingDetails?.allowAllUsersCreateFeedback || false,
+						isFeedbackAcknowledgementEnabled: feedbackSettingDetails?.isFeedbackAcknowledgementEnabled || false,
 				  }
 				: null;
 			setFeedbackSettingDetails(settingDetails);

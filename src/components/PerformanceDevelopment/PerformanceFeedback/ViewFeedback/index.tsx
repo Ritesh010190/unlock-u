@@ -33,10 +33,12 @@ import { FeedbackAttachmentList } from './FeedbackAttachmentList';
 import { FeedbackViewTabs } from './FeedbackViewTabs';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../../config/enums';
-import { getFeedbackDetailsForView, reloadDetailsPage } from '../../../../action/performanceImprovementPlan';
-import { getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
+import { acknowledgePipUser, getFeedbackDetailsForView, reloadDetailsPage } from '../../../../action/performanceImprovementPlan';
+import { checkSupportPermission, getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
+import AlertDialog from '../../../Common/Dialog';
+import { supportModuleAlignGoals } from '../../../Admin/AdminConstant';
 
 export const ViewFeedback = (props: any) => {
 	const {
@@ -62,6 +64,7 @@ export const ViewFeedback = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, item: null });
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -83,7 +86,33 @@ export const ViewFeedback = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 	const { reloadFeeback } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
+const handleCloseModal1 = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			handleAcknowledgeClick(feedbackDetails);
+		}
+		setModalOpen(false);
+	};
+	const handleAcknowledge = async (item: any) => {
+		setModalOpen({ open: true, item });
+	};
 
+
+	
+	const handleAcknowledgeClick = async (feedbackDetails: any) => {
+		try {
+			const response: any = await dispatch(acknowledgePipUser(feedbackDetails.feedbackId));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+				showMsg('success', 'Acknowledged successfully.');
+				getFeedbackViewDetails(feedbackItem);
+			} else {
+				showMsg('error', 'Error occurred while acknowledging.');
+			}
+		} catch (error) {
+			console.error(error);
+			showMsg('error', 'Error occurred while acknowledging.');
+		}
+	};
 	useEffect(() => {
 		if (reloadFeeback) {
 			dispatch(reloadDetailsPage(false));
@@ -166,6 +195,16 @@ export const ViewFeedback = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='pip-view-sub-head-right'>
+						{checkSupportPermission(supportModuleAlignGoals) && feedbackDetails?.isAcknowledgedAlert && (
+							<OKRButton
+								className='btn-link-type1 font-weight-bold'
+								icon={<ResolveIcon />}
+								text={feedbackDetails?.isAcknowledgedAlert ? 'Acknowledge ' : 'Acknowledged'}
+								disabled={!feedbackDetails?.isAcknowledgedAlert}
+								handleClick={handleAcknowledge}
+							/>
+						)}
+
 						<OKRButton
 							className='btn-link-type1 font-weight-bold'
 							icon={<RequestOneOnOneIcon2 />}
@@ -513,6 +552,14 @@ export const ViewFeedback = (props: any) => {
 					/>
 				</Box>
 			</Box>
+			{modalOpen.open && (
+				<AlertDialog
+					module='organization'
+					message={'Do you acknowledge and understand the repercussions if you fail to meet the Feedback expectations?'}
+					handleCloseModal={handleCloseModal1}
+					modalOpen={modalOpen.open}
+				/>
+			)}
 		</Box>
 	);
 };
