@@ -41,6 +41,7 @@ import {
 } from '../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+	acknowledgePipUser,
 	getPIPDetailsForView,
 	getPipComments,
 	getReviewerDates,
@@ -51,6 +52,7 @@ import animatedTag from '../../../../images/tag_animation.svg';
 import AlertDialog from '../../../Common/Dialog';
 import PipDownloadPdf from './PipDownloadPdf';
 import { supportModuleAlignGoals } from '../../../Admin/AdminConstant';
+import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent';
 
 export const ViewPip = (props: any) => {
 	const {
@@ -88,6 +90,7 @@ export const ViewPip = (props: any) => {
 	const [reviewerDetailsVal, setReviewerDetailsVal] = useState<any>([]);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {}, message: '' });
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, item: null });
 
 	const { pipImprovementData } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
 	useEffect(() => {
@@ -142,6 +145,35 @@ export const ViewPip = (props: any) => {
 			} else {
 				//
 			}
+		}
+	};
+	const handleCloseModal1 = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			handleAcknowledgeClick(pipDetails);
+		}
+		setModalOpen(false);
+	};
+	const handleAcknowledge = async (item: any) => {
+		setModalOpen({ open: true, item });
+	};
+
+
+	
+	const handleAcknowledgeClick = async (pipDetails: any) => {
+		try {
+			const response: any = await dispatch(acknowledgePipUser(pipDetails.performanceImprovementPlanId));
+			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
+
+				showMsg('success', 'Acknowledged successfully.');
+				getPIPViewDetails(pipItem);
+
+			} else {
+				showMsg('error', 'Error occurred while acknowledging.');
+			}
+		} catch (error) {
+			console.error(error);
+			showMsg('error', 'Error occurred while acknowledging.');
 		}
 	};
 	const handleCloseModal = (e: any, type: any) => {
@@ -344,10 +376,20 @@ export const ViewPip = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='pip-view-sub-head-right'>
+						{checkSupportPermission(supportModuleAlignGoals) && !pipDetails?.isAcknowledgedAlert && (
+							<OKRButton
+								className='btn-link-type1 font-weight-bold'
+								icon={<ResolveIcon />}
+								text={pipDetails?.isAcknowledgedAlert ? 'Acknowledge ' : 'Acknowledged'}
+								disabled={pipDetails?.isAcknowledgedAlert}
+								handleClick={handleAcknowledge}
+							/>
+						)}
 						{checkSupportPermission(supportModuleAlignGoals) &&
 							pipDetails?.performanceImprovementPlanStatusId !== Enums.ONE && (
 								<PipDownloadPdf handleClose={handleClose} setLoader={setLoader} itemDetail={pipDetails} {...props} />
 							)}
+
 						<OKRButton
 							className='btn-link-type1 font-weight-bold'
 							icon={<RequestOneOnOneIcon2 />}
@@ -628,6 +670,15 @@ export const ViewPip = (props: any) => {
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+
+			{modalOpen.open && (
+				<AlertDialog
+					module='organization'
+					message={'Do you acknowledge and understand the repercussions if you fail to meet the PIP expectations?'}
+					handleCloseModal={handleCloseModal1}
+					modalOpen={modalOpen.open}
 				/>
 			)}
 		</>
