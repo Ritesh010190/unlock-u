@@ -376,12 +376,12 @@ export const ViewPip = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='pip-view-sub-head-right'>
-						{checkSupportPermission(supportModuleAlignGoals) && !pipDetails?.isAcknowledgedAlert && (
+						{checkSupportPermission(supportModuleAlignGoals) && pipDetails?.isAcknowledgedAlert && (
 							<OKRButton
 								className='btn-link-type1 font-weight-bold'
 								icon={<ResolveIcon />}
 								text={pipDetails?.isAcknowledgedAlert ? 'Acknowledge ' : 'Acknowledged'}
-								disabled={pipDetails?.isAcknowledgedAlert}
+								disabled={!pipDetails?.isAcknowledgedAlert}
 								handleClick={handleAcknowledge}
 							/>
 						)}
