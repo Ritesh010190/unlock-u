@@ -546,7 +546,7 @@ export const CreateDefaultKpi: React.FC<any> = (props: any) => {
 	};
 	const handleKRDeletionClick = (event: any, krItem: any, krIndex: number) => {
 		try {
-			if (mode !== 'Add') {
+			if (mode !== 'Add' && krItem.status === 2) {
 				setModalPropsData({
 					open: true,
 					message: '',

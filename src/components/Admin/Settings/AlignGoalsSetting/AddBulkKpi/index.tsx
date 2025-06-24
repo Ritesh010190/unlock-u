@@ -8,6 +8,7 @@ import { useDispatch } from 'react-redux';
 import { bulkUploadGoalForm, reloadGoalFormList, bulkUploadKpiList } from '../../../../../action/adminSettings';
 import { DialogComponent } from '../../../CommonComponent/DialogComponent';
 import { CreateBulkKpiUpload } from './CreateBulkKpiUpload';
+import { refreshAdminDefaultOkrList } from '../../../../../action/adminDefaultOkr';
 
 export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
 	const { kpiBulkFormOpen, setKpiBulkFormOpen } = props;
@@ -37,6 +38,8 @@ export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
 		setSelectedTab(newValue);
 	};
 	const handleDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string, noCheck = false) => {
+		dispatch(refreshAdminDefaultOkrList(true));
+
 		if (type === 'save') {
 			uploadBulkUser(event);
 			setValidationInProgress(true);
@@ -72,6 +75,7 @@ export const AddBulkKpiFormDrawer: React.FC<any> = (props) => {
 					setFormError({});
 					setLoader(false);
 					dispatch(reloadGoalFormList(true));
+					dispatch(refreshAdminDefaultOkrList(true));
 				} else {
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 					setFormError({ bulkUserError: messages });
