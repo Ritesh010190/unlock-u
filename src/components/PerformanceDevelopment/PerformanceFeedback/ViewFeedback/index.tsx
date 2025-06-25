@@ -33,7 +33,7 @@ import { FeedbackAttachmentList } from './FeedbackAttachmentList';
 import { FeedbackViewTabs } from './FeedbackViewTabs';
 import { useDispatch, useSelector } from 'react-redux';
 import { Enums } from '../../../../config/enums';
-import { acknowledgePipUser, getFeedbackDetailsForView, reloadDetailsPage } from '../../../../action/performanceImprovementPlan';
+import { acknowledgeFeedbackUser, acknowledgePipUser, getFeedbackDetailsForView, reloadDetailsPage } from '../../../../action/performanceImprovementPlan';
 import { checkSupportPermission, getDateMonthTime, getMonthDateYearTime, getUserName } from '../../../../config/utils';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import animatedTag from '../../../../images/tag_animation.svg';
@@ -101,7 +101,7 @@ const handleCloseModal1 = (e: any, type: any) => {
 	
 	const handleAcknowledgeClick = async (feedbackDetails: any) => {
 		try {
-			const response: any = await dispatch(acknowledgePipUser(feedbackDetails.feedbackId));
+			const response: any = await dispatch(acknowledgeFeedbackUser(feedbackDetails.feedbackId));
 			if (response && response?.data && response.data?.status === Enums.STATUS_SUCCESS) {
 				showMsg('success', 'Acknowledged successfully.');
 				getFeedbackViewDetails(feedbackItem);
