@@ -606,6 +606,7 @@ export const PIP_CHECK_NOMINEE_EXISTS = `${FEEDBACK_BASE_URL}/PerformanceImprove
 export const PIP_ALERT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/RedDotAlert`;
 export const PIP_DETAILS_PDF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/pipPdf`;
 export const PIP_ACKNOWLEDGE = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/Acknowledge`;
+export const FEEDBACK_ACKNOWLEDGE = `${FEEDBACK_BASE_URL}/EmployeeFeedback/AcknowledgeFeedback`;
 
 // Feedback Tab API endpoints
 export const NOMINEE_FEEDBACK_LIST = `${FEEDBACK_BASE_URL}/EmployeeFeedback/Get`;
