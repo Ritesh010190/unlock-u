@@ -39,7 +39,9 @@ export const FeedbackBlock = (props: any) => {
 							<>
 								<Box
 									className={`pip-card-panel  ${
-										item?.feedbackId === highlightedFeedbackId ? 'highlighted-pip-item' : ''
+										item?.feedbackId === highlightedFeedbackId || performanceData.isAcknowledgedAlert
+											? 'highlighted-pip-item'
+											: ''
 									}`}
 								>
 									<Box className='pip-card-header' onClick={(event: any) => handlePIPItemClick(event, item)}>
