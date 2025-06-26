@@ -261,19 +261,7 @@ export const SubHeader: React.FC<any> = (props) => {
 													</ListItemAvatar>
 													<ListItemText primary={t('performanceCycleLevel')} />
 												</ListItem>
-												{/* <ListItem
-											id='add-review-tab'
-											onClick={(e: any) => {
-												handleClose(e);
-												setOpenAssessmentForm({ open: true, ratingFormType: 'Add' });
-												setAssessmentTabSelected({ activeTab: 1 });
-											}}
-										>
-											<ListItemAvatar>
-												<ReviewTempIcon />
-											</ListItemAvatar>
-											<ListItemText primary={t('addReviewTemplate')} />
-										</ListItem> */}
+											
 												<ListItem
 													id='add-review-tab'
 													onClick={(e: any) => {
@@ -314,7 +302,7 @@ export const SubHeader: React.FC<any> = (props) => {
 						) : (
 							<></>
 						)}
-						{props.tabSelected === 3 && currentSettingTab === 'align' && !defaultOkrOpen ? (
+						{/* {props.tabSelected === 3 && currentSettingTab === 'align' && !defaultOkrOpen ? (
 							<>
 								<Button
 									className={open ? 'add-btn active' : 'add-btn'}
@@ -341,7 +329,6 @@ export const SubHeader: React.FC<any> = (props) => {
 												<ListItemAvatar>
 													<ObjectiveIcon />
 												</ListItemAvatar>
-												{/* <ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} /> */}
 												<ListItemText primary={`${t('createNewOrganizationKpi')}`} />
 											</ListItem>
 											<ListItem
@@ -363,7 +350,7 @@ export const SubHeader: React.FC<any> = (props) => {
 							</>
 						) : (
 							<></>
-						)}
+						)} */}
 						{props.tabSelected === 3 && currentSettingTab === 'alignGoals' ? (
 							<>
 								<Button
