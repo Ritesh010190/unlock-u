@@ -261,7 +261,7 @@
 				&.clear-all {
 					padding: 0 1em;
 					a {
-						font-size: $font-size-h5;
+						font-size: $font-size-h6;
 						color: $color-primary1;
 						text-decoration: none;
 						font-weight: $font-weight-bold;
@@ -276,6 +276,11 @@
 			width: 200px;
 			position: absolute;
 			left: 100%;
+		}
+	}
+	&.kpi-filter-list-dropdown {
+		.list-filter-btn {
+			margin-right: 0;
 		}
 	}
 }

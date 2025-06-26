@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Enums } from '../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Box, MobileStepper, Typography } from '@material-ui/core';
+import { Box, MobileStepper } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { getPerfomanceCycleList, setPerformaceCurrentCycle } from '../../action/perform';
-import { DownArrowIcon, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
+import { LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../config/utils';
 import {
 	getGoalAlertConversation,

@@ -1471,6 +1471,10 @@
 							border: 1.4px solid rgba($color-input-field, 0.5);
 							@include border-radius(6px);
 							font-family: $font-family-lato;
+							&[disabled] {
+								background-color: $color-white;
+								color: rgba($color-primary2, 0.5);
+							}
 						}
 					}
 				}

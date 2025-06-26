@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Box, Checkbox, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Box, Checkbox, FormControlLabel, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../Common/OKRButton';
 import { BorderCheckboxIcon, CheckedIcon } from '../../config/svg/formElementIcons';
@@ -89,18 +89,23 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 							globalTaskData?.slice(0, 6)?.map((item: any, index: any) => (
 								<ListItem key={`task-list-${index}`}>
 									<Box className='task-box'>
-										<Checkbox
-											className='task-checkbox'
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-											aria-label='Task Checkbox'
-											checked={item.isCompleted}
-											onChange={(e) => handleCompleteTask(e, item)}
+										<FormControlLabel
+											control={
+												<Checkbox
+													className='task-checkbox'
+													icon={<BorderCheckboxIcon />}
+													checkedIcon={<CheckedIcon />}
+													aria-label='Task Checkbox'
+													checked={item.isCompleted}
+													onChange={(e) => handleCompleteTask(e, item)}
+												/>
+											}
+											label={item.taskName}
 										/>
 
-										<Typography>
-											<span>{item.taskName}</span>
-											{/* {item.taskName.length > 80 ? (
+										{/* <Typography>
+											<span>{item.taskName}</span> */}
+										{/* {item.taskName.length > 80 ? (
 												<Tooltip
 													arrow
 													title={item.taskName}
@@ -112,7 +117,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 											) : (
 												<span>{item.taskName}</span>
 											)} */}
-										</Typography>
+										{/* </Typography> */}
 									</Box>
 									<Box className='dashboard-task-action'>
 										<Box className='quick-links-btn'>

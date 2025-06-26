@@ -338,9 +338,10 @@ export const KpiListRole: React.FC<any> = (props: any) => {
 									{localRoleList?.map((item: any, indexVal: number) => {
 										return (
 											<Box
-												className={`users-list-row ${
-													item?.isActive ? '' : assignType === Enums.THREE ? 'deleted-user-row' : ''
-												}`}
+												className={`users-list-row`}
+												// className={`users-list-row ${
+												// 	item?.isActive ? '' : assignType === Enums.THREE ? 'deleted-user-row' : ''
+												// }`}
 												key={`selected_user_role_designation_index_${indexVal}`}
 												id={`selected_user_role_designation_index_${indexVal}`}
 											>
@@ -382,7 +383,7 @@ export const KpiListRole: React.FC<any> = (props: any) => {
 																		? item?.label || getFullName(item)
 																		: ''}
 																</Typography>
-																{item?.isActive ? (
+																{/* {item?.isActive ? (
 																	<></>
 																) : assignType === Enums.THREE ? (
 																	<Box className='deleted-chip-wrap'>
@@ -390,7 +391,7 @@ export const KpiListRole: React.FC<any> = (props: any) => {
 																	</Box>
 																) : (
 																	<></>
-																)}
+																)} */}
 															</Box>
 														</Box>
 													</ListItem>

@@ -12,7 +12,7 @@ export const PerformTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`perform-tabpanel-${index}`}
-			aria-labelledby={`perform-tab-${index}`}
+			aria-labelledby={value === index ? `perform-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}

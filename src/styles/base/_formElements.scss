@@ -136,18 +136,18 @@ body {
 
 	.MuiInputBase-root {
 		&.Mui-disabled {
-			opacity: 0.8;
+			opacity: 1;
 			color: rgba($color-primary2, 0.5);
 			&.MuiInputBase-adornedEnd {
 				.MuiInputAdornment-positionEnd {
-					opacity: 0.8;
+					opacity: 1;
 					color: rgba($color-primary2, 0.5);
 				}
 			}
 		}
 		.MuiInput-input {
 			&.Mui-disabled {
-				opacity: 0.8;
+				opacity: 1;
 				color: rgba($color-primary2, 0.5);
 			}
 		}

@@ -12,7 +12,7 @@ export const ImportOkrTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`import-okr-tab-${index}`}
-			aria-labelledby={`import-okr-tab-${index}`}
+			aria-labelledby={value === index ? `import-okr-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box>{children}</Box>}

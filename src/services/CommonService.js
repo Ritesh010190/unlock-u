@@ -80,3 +80,4 @@ export const getOkrProgressStatusAndPerformanceAPI = (data) =>
 
 // Performance Goals Dashboard Widget
 export const getPerformanceGoalDashboardWidgetAPI = (data) => getRequest(`${PERFORMANCE_GOAL_DASHBOARD_WIDGET}`, data);
+

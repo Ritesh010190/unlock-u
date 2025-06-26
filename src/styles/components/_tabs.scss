@@ -182,7 +182,7 @@
 		@include border-radius(6px);
 		@include transition-default;
 		font-weight: $font-weight-regular;
-		min-width: 136px;
+		min-width: 100px;
 		min-height: 34px;
 		height: 34px;
 		line-height: 34px;
@@ -197,7 +197,7 @@
 			}
 		}
 		&.MuiTab-labelIcon {
-			padding: 7px 19px;
+			padding: 7px 15px;
 		}
 		&.Mui-selected {
 			//background-color: $color-secondary2;
@@ -214,6 +214,9 @@
 			width: 14px;
 			height: 14px;
 			margin-right: 10px;
+		}
+		&.align-tab {
+			min-width: 100px;
 		}
 	}
 	&.okr-tab-white-button {

@@ -361,6 +361,31 @@ export const UserAssessmentHeader = (props: any) => {
 										</Box>
 									</Box>
 								)}
+								{selfAssessmentVisibilityData?.committedKpiAssessment?.isKpiTileDisplay && (
+									<Box className='assessment-box  '>
+										<Box className='box-outer-head'>
+											<Box className='box-head'>
+												<CommittedColoredIcon />
+												<Box className='box-head-right'>
+													<Typography variant='h2'>
+														{selfAssessmentVisibilityData?.committedKpiAssessment?.kpiScore}
+													</Typography>
+												</Box>
+											</Box>
+										</Box>
+										<Box className='box-setting-des'>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('performsubText', {
+													performsubText: selfAssessmentVisibilityData?.committedKpiAssessment?.kpiProgressPercentage,
+												})}
+											</Typography>
+										</Box>
+										<Box className='box-content'>
+											<Typography variant='h5'>{t('kpisLabel')}</Typography>
+											<Typography variant='h6'></Typography>
+										</Box>
+									</Box>
+								)}
 								<Box
 									className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
 										activeTile === 5 && 'active'

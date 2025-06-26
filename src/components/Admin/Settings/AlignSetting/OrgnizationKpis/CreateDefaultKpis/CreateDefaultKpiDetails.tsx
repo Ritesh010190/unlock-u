@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
 	Box,
 	TextField,
@@ -17,6 +17,8 @@ import {
 	Paper,
 	Avatar,
 	Collapse,
+	Checkbox,
+	//Checkbox,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../../styles/pages/admin/settings/default-okr/createDefaultOkrCard.scss';
@@ -26,7 +28,12 @@ import { DeleteIcon, SearchIcon } from '../../../../../../config/svg/CommonSvg';
 import { CalendarIcon, CrossIcon, PublishedOnIcon, SortingIcon } from '../../../../../../config/svg/CommonSvgIcon';
 import { SettingsIcon } from '../../../../../../config/svg/MyGoalSvg';
 import { getCurrencyIcon, getCurrencyName, getMonthDate, getUserName } from '../../../../../../config/utils';
-import { ErrorIcon } from '../../../../../../config/svg/formElementIcons';
+import {
+	BorderCheckboxIcon,
+	CheckedIcon,
+	ErrorIcon,
+	UnCheckedIcon,
+} from '../../../../../../config/svg/formElementIcons';
 import { RightArrow } from '../../../../../../config/svg/ArrowSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { KpiCategoryNameDropdown } from './KpiCategoryNameDropdown';
@@ -50,6 +57,8 @@ export const CreateDefaultKpiDetails = (props: any) => {
 		showLoader,
 		handleIsWeightSameToggleClick,
 		handleIsTargetSameToggleClick,
+		handleIsTargetTypeSameClick,
+		onUserSelect,
 		handleKrStartTargetValueChange,
 		handleKrRoleStartTargetValueChange,
 		handleWeightUpdate,
@@ -60,6 +69,8 @@ export const CreateDefaultKpiDetails = (props: any) => {
 		setWeightSelectionOpen,
 		handleDrawerOpen,
 		okrRoleError,
+		setOkrNameError,
+		mode,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -79,7 +90,12 @@ export const CreateDefaultKpiDetails = (props: any) => {
 	const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 	const [selectedCategoryData, setSelectedCategoryData] = useState<any>({});
 	const [isFieldEnabled, setIsFieldEnabled] = useState<boolean>(false);
-
+	useEffect(() => {
+		if (defaultOkrFormDetails.name && defaultOkrFormDetails.kpiCategoryMasterId) {
+			setSelectedCategory(defaultOkrFormDetails.name);
+			setIsFieldEnabled(true);
+		}
+	}, []);
 	const handleClick = () => {
 		setOpenCategory((prev) => !prev);
 	};
@@ -90,6 +106,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 	const handleCategorySelect = (category: any) => {
 		setSelectedCategory(category.name);
 		setSelectedCategoryData(category);
+		setOkrNameError({ error: false, errorText: '' });
 		setDefaultOkrFormDetails &&
 			setDefaultOkrFormDetails({
 				...defaultOkrFormDetails,
@@ -277,6 +294,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 							}
 						/> */}
 						<KpiCategoryNameDropdown
+							mode={mode}
 							fetchKpiCategories={fetchKpiCategories}
 							categories={categories}
 							openCategory={openCategory}
@@ -284,8 +302,9 @@ export const CreateDefaultKpiDetails = (props: any) => {
 							handleClick={handleClick}
 							handleClickAway={handleClickAway}
 							handleCategorySelect={handleCategorySelect}
+							okrNameError={okrNameError}
 						/>
-						{isFieldEnabled && (
+						{isFieldEnabled && mode !== 'Edit' && (
 							<Box className='default-okr-field-actions'>
 								<OKRButton
 									className='delete-btn'
@@ -315,64 +334,54 @@ export const CreateDefaultKpiDetails = (props: any) => {
 												) : (
 													<></>
 												)}
-												<TextField
-													className='add-kr helperText-bottom'
-													id={`create_default_kr_field_index_${krIndex}`}
-													multiline
-													maxRows={2}
-													placeholder={t('letsAddKpi')}
-													InputProps={{ 'aria-label': t('addDefaultKr'), disableUnderline: true }}
-													// disabled={checkKrDIsable()}
-													disabled={!isFieldEnabled}
-													value={krItem?.name || ''}
-													onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
-													error={krItem?.isKrNameError}
-													helperText={
-														krItem?.isKrNameError && krItem?.krNameErrorMsg ? (
-															<>
-																<ErrorIcon />
-																{krItem?.krNameErrorMsg}
-															</>
-														) : (
-															''
-														)
-													}
-												/>
-												{krItem?.name && krItem?.name?.trim() !== '' && (
-													<OrgKpisAssignChip
-														handleDrawerOpen={handleDrawerOpen}
-														krItem={krItem}
-														krIndex={krIndex}
-														defaultOkrFormDetails={defaultOkrFormDetails}
-														setDefaultOkrFormDetails={setDefaultOkrFormDetails}
-														okrRoleError={okrRoleError}
+												<Box className='create-default-kr-head-inner-left'>
+													<TextField
+														className='add-kr helperText-bottom'
+														id={`create_default_kr_field_index_${krIndex}`}
+														multiline
+														maxRows={2}
+														placeholder={t('letsAddKpi')}
+														InputProps={{ 'aria-label': t('addDefaultKr'), disableUnderline: true }}
+														// disabled={checkKrDIsable()}
+														disabled={!isFieldEnabled}
+														value={krItem?.name || ''}
+														onChange={(event) => handleKrNameChange(event, krItem, krIndex)}
+														error={krItem?.isKrNameError}
+														helperText={
+															krItem?.isKrNameError && krItem?.krNameErrorMsg ? (
+																<>
+																	<ErrorIcon />
+																	{krItem?.krNameErrorMsg}
+																</>
+															) : (
+																''
+															)
+														}
 													/>
-												)}
-											</Box>
-											{krItem?.name && krItem?.name?.trim() !== '' ? (
-												<Box className='default-okr-field-actions'>
-													{krItem?.publishedOn ? (
-														<Box className='set-timeline-area'>
-															<Box className='timeline-field'>
-																<Box className='calendar-btn'>
-																	<OKRButton
-																		title={t('publishedOn')}
-																		text={
-																			krItem?.publishedOn
-																				? `${getMonthDate(krItem?.publishedOn)} ${getQuarterDetails()}`
-																				: ''
-																		}
-																		icon={<PublishedOnIcon />}
-																		buttonType={'disableButtonTooltip'}
-																		disabled={true}
-																	/>
+													{krItem?.name && krItem?.name?.trim() !== '' ? (
+														<Box className='default-okr-field-actions'>
+															{krItem?.publishedOn ? (
+																<Box className='set-timeline-area'>
+																	<Box className='timeline-field'>
+																		<Box className='calendar-btn'>
+																			<OKRButton
+																				title={t('lastUpdatedOn')}
+																				text={
+																					krItem?.publishedOn
+																						? `${getMonthDate(krItem?.publishedOn)} ${getQuarterDetails()}`
+																						: ''
+																				}
+																				icon={<PublishedOnIcon />}
+																				buttonType={'disableButtonTooltip'}
+																				disabled={true}
+																			/>
+																		</Box>
+																	</Box>
 																</Box>
-															</Box>
-														</Box>
-													) : (
-														<></>
-													)}
-													{/* <Box className='set-timeline-area'>
+															) : (
+																<></>
+															)}
+															{/* <Box className='set-timeline-area'>
 														<Box className='timeline-field'>
 															<Box className='calendar-btn'>
 																<OKRButton
@@ -389,35 +398,50 @@ export const CreateDefaultKpiDetails = (props: any) => {
 															</Box>
 														</Box>
 													</Box> */}
-													<OKRButton
-														className={`settings-btn ${
-															krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'settings-btn-error' : ''
-														}`}
-														id='default-obj-setting-btn'
-														icon={<SettingsIcon />}
-														disabled={!isFieldEnabled}
-														handleClick={(e) => {
-															handleKrDrawerOpen(e, krItem, krIndex);
-														}}
-														text={t('attributesLabel')}
-														title={t('okrHoverText')}
-														tooltipClassName={`tooltip-layout3 ${
-															krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'tooltip-error-new' : ''
-														}`}
-													/>
-													<OKRButton
-														className='delete-btn'
-														id='objective-delete-btn'
-														icon={<DeleteIcon />}
-														text={t('delete')}
-														title={t('delete')}
-														disabled={!isFieldEnabled}
-														handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
-													/>
+															<OKRButton
+																className={`settings-btn ${
+																	krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'settings-btn-error' : ''
+																}`}
+																id='default-obj-setting-btn'
+																icon={<SettingsIcon />}
+																disabled={!isFieldEnabled}
+																handleClick={(e) => {
+																	handleKrDrawerOpen(e, krItem, krIndex);
+																}}
+																text={t('attributesLabel')}
+																title={t('okrHoverText')}
+																tooltipClassName={`tooltip-layout3 ${
+																	krItem?.isMetricTypeError || krItem?.isMetricCurrencyError ? 'tooltip-error-new' : ''
+																}`}
+															/>
+															<OKRButton
+																className='delete-btn'
+																id='objective-delete-btn'
+																icon={<DeleteIcon />}
+																text={t('delete')}
+																title={t('delete')}
+																disabled={!isFieldEnabled}
+																handleClick={(e) => handleKRDeletionClick(e, krItem, krIndex)}
+															/>
+														</Box>
+													) : (
+														<></>
+													)}
 												</Box>
-											) : (
-												<></>
-											)}
+
+												<Box className='create-default-kr-head-inner-right'>
+													{krItem?.name && krItem?.name?.trim() !== '' && (
+														<OrgKpisAssignChip
+															handleDrawerOpen={handleDrawerOpen}
+															krItem={krItem}
+															krIndex={krIndex}
+															defaultOkrFormDetails={defaultOkrFormDetails}
+															setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+															okrRoleError={okrRoleError}
+														/>
+													)}
+												</Box>
+											</Box>
 										</Box>
 										<Collapse in={krItem?.isExpand || false}>
 											{krItem?.name && krItem?.name?.trim() !== '' && krItem?.metricType ? (
@@ -489,7 +513,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																</Box>
 															</Box>
 
-															<Box className='assign-role-settings-list no-weightage'>
+															<Box className='assign-role-settings-list assign-kpi-role-settings-list no-weightage'>
 																<Box className='okr-list-panel-head'>
 																	<List component='ul' disablePadding>
 																		<ListItem className='assign-role-col1'>
@@ -567,6 +591,23 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																				</Typography>
 																			)}
 																		</ListItem>
+																		<ListItem className='assign-role-col5'>
+																			<FormControlLabel
+																				control={
+																					<Checkbox
+																						checked={krItem.targetSetType === 1}
+																						onChange={(e) => onUserSelect(e, krIndex, {}, 0, true)}
+																						icon={<BorderCheckboxIcon />}
+																						checkedIcon={<CheckedIcon />}
+																						indeterminateIcon={<UnCheckedIcon />}
+																						// disabled={
+																						// 	goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed
+																						// }
+																					/>
+																				}
+																				label={<span className='txt-wrap'>{t('Allow Edit')}</span>}
+																			/>
+																		</ListItem>
 																		{/* <ListItem className='assign-role-col3'>
 																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
 																				<Typography variant='body2'>
@@ -598,85 +639,6 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																					</span>
 																				</Typography>
 																			)}
-																		</ListItem> */}
-																		<ListItem className='assign-role-col4'>
-																			{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
-																				<Typography variant='body2'>
-																					<span className='txt-wrap'>{t('startTargetLabel')}</span>
-																				</Typography>
-																			) : (
-																				<Typography
-																					onClick={(e) =>
-																						sortUserList(
-																							e,
-																							'targetValue',
-																							krItem?.defaultGoalKeyAssignMappings,
-																							krItem,
-																							krIndex
-																						)
-																					}
-																					variant='body2'
-																					className={
-																						krItem.krSortColumn === 'targetValue'
-																							? `sort-title ${sortOrder}`
-																							: 'sort-title asc'
-																					}
-																					// id={'role_users_count_sort'}
-																				>
-																					<span className='sortable-label'>
-																						<span className='txt-wrap'>
-																							{t('startTargetLabel')} <SortingIcon />
-																						</span>
-																					</span>
-																				</Typography>
-																			)}
-																		</ListItem>
-																	</List>
-																</Box>
-																<Box className='assign-role-panel-content'>
-																	<List component='ul' disablePadding>
-																		<ListItem className='assign-role-col1'>
-																			<Box>
-																				{defaultOkrFormDetails?.assignType === Enums.FOUR ? t('allEmpInOrgLevel') : ''}
-																			</Box>
-																		</ListItem>
-																		<ListItem className='assign-role-col2'>
-																			<Box>
-																				{defaultOkrFormDetails?.assignType === Enums.FOUR
-																					? okrMasterData?.totalUserCount || Enums.ZERO
-																					: ''}
-																			</Box>
-																		</ListItem>
-																		{/* <ListItem className='assign-role-col3'>
-																			<Box className='weight-box'>
-																				<Box className='weight-field'>
-																					<OKRButton
-																						className='weight-chip'
-																						handleClick={(e) => handleWeightClick(e, krItem, krIndex)}
-																						text={krItem?.isWeightSame ? getWeightName(krItem) : '--'}
-																						disabled={!krItem?.isWeightSame ? true : false}
-																					/>
-																				</Box>
-																				<Box className='switch-button'>
-																					{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
-																						<></>
-																					) : (
-																						<FormControlLabel
-																							control={
-																								<Switch
-																									// id='isWeightSameFOr'
-																									name='isWeightSame'
-																									checked={krItem?.isWeightSame || false}
-																									onChange={(e) => handleIsWeightSameToggleClick(e, krItem, krIndex)}
-																								/>
-																							}
-																							label={t('sameForAllLabel')}
-																							labelPlacement='end'
-																							className='toggle-label'
-																						/>
-																					)}
-																				</Box>
-																			</Box>
 																		</ListItem> */}
 																		<ListItem className='assign-role-col4'>
 																			<Box className='kr-metrics-fileds kr-metrics-full-width'>
@@ -752,6 +714,60 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																						}}
 																					/>
 																				</Box>
+																			</Box>
+																		</ListItem>
+																	</List>
+																</Box>
+																<Box className='assign-role-panel-content'>
+																	<List component='ul' disablePadding>
+																		<ListItem className='assign-role-col1'>
+																			<Box>
+																				{defaultOkrFormDetails?.assignType === Enums.FOUR ? t('allEmpInOrgLevel') : ''}
+																			</Box>
+																		</ListItem>
+																		<ListItem className='assign-role-col2'>
+																			<Box>
+																				{defaultOkrFormDetails?.assignType === Enums.FOUR
+																					? okrMasterData?.totalUserCount || Enums.ZERO
+																					: ''}
+																			</Box>
+																		</ListItem>
+																		<ListItem className='assign-role-col5'>
+																			<Box></Box>
+																		</ListItem>
+																		{/* <ListItem className='assign-role-col3'>
+																			<Box className='weight-box'>
+																				<Box className='weight-field'>
+																					<OKRButton
+																						className='weight-chip'
+																						handleClick={(e) => handleWeightClick(e, krItem, krIndex)}
+																						text={krItem?.isWeightSame ? getWeightName(krItem) : '--'}
+																						disabled={!krItem?.isWeightSame ? true : false}
+																					/>
+																				</Box>
+																				<Box className='switch-button'>
+																					{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
+																						<></>
+																					) : (
+																						<FormControlLabel
+																							control={
+																								<Switch
+																									// id='isWeightSameFOr'
+																									name='isWeightSame'
+																									checked={krItem?.isWeightSame || false}
+																									onChange={(e) => handleIsWeightSameToggleClick(e, krItem, krIndex)}
+																								/>
+																							}
+																							label={t('sameForAllLabel')}
+																							labelPlacement='end'
+																							className='toggle-label'
+																						/>
+																					)}
+																				</Box>
+																			</Box>
+																		</ListItem> */}
+																		<ListItem className='assign-role-col4'>
+																			<Box className='kr-metrics-fileds kr-metrics-full-width'>
 																				<Box className='switch-button'>
 																					{defaultOkrFormDetails?.assignType === Enums.FOUR ? (
 																						<></>
@@ -786,13 +802,14 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																			<Box className='assign-role-panel-content'>
 																				<List component='ul' disablePadding>
 																					<ListItem
-																						className={`assign-role-col1 ${
-																							role?.isActive
-																								? ''
-																								: defaultOkrFormDetails?.assignType === Enums.THREE
-																								? 'deleted-user-row'
-																								: ''
-																						}`}
+																						className={`assign-role-col1`}
+																						// className={`assign-role-col1 ${
+																						// 	role?.isActive
+																						// 		? ''
+																						// 		: defaultOkrFormDetails?.assignType === Enums.THREE
+																						// 		? 'deleted-user-row'
+																						// 		: ''
+																						// }`}
 																					>
 																						<Box
 																							className={`user-info ${
@@ -814,15 +831,6 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																							)}
 																							<Box className='user-info-details'>
 																								<Typography>{role?.name || ''}</Typography>
-																								{role?.isActive ? (
-																									<></>
-																								) : defaultOkrFormDetails?.assignType === Enums.THREE ? (
-																									<Box className='deleted-chip-wrap'>
-																										<Chip className='delete-chip' label={t('deletedLabel')} />
-																									</Box>
-																								) : (
-																									<></>
-																								)}
 																							</Box>
 																						</Box>
 																					</ListItem>
@@ -832,6 +840,23 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																								? role?.emailId || ''
 																								: role?.userCount || Enums.ZERO}
 																						</Typography>
+																					</ListItem>
+																					<ListItem className='assign-role-col5 assign-kpi-edit-col'>
+																						<FormControlLabel
+																							control={
+																								<Checkbox
+																									checked={role.targetSetType === 1 || false}
+																									onChange={(e) => onUserSelect(e, krIndex, role, roleIndex)}
+																									icon={<BorderCheckboxIcon />}
+																									checkedIcon={<CheckedIcon />}
+																									indeterminateIcon={<UnCheckedIcon />}
+																									// disabled={
+																									// 	goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed
+																									// }
+																								/>
+																							}
+																							label=''
+																						/>
 																					</ListItem>
 																					{/* <ListItem className='assign-role-col3'>
 																						<Box className='weight-box'>
@@ -937,6 +962,23 @@ export const CreateDefaultKpiDetails = (props: any) => {
 																							</Box>
 																						</Box>
 																					</ListItem>
+																					{/* <ListItem className='assign-role-col5 assign-kpi-edit-col'>
+																						<FormControlLabel
+																							control={
+																								<Checkbox
+																									checked={role.targetSetType === 1 || false}
+																									onChange={(e) => onUserSelect(e, krIndex, role, roleIndex)}
+																									icon={<BorderCheckboxIcon />}
+																									checkedIcon={<CheckedIcon />}
+																									indeterminateIcon={<UnCheckedIcon />}
+																									// disabled={
+																									// 	goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed
+																									// }
+																								/>
+																							}
+																							label=''
+																						/>
+																					</ListItem> */}
 																				</List>
 																			</Box>
 																		);
@@ -998,7 +1040,7 @@ export const CreateDefaultKpiDetails = (props: any) => {
 								: t('publishLabel')
 						}
 						disabled={showLoader}
-						handleClick={handlePublishDefaultOkrClick}
+						handleClick={(e: any) => handlePublishDefaultOkrClick(e, true)}
 					/>
 				</Box>
 			</Box>

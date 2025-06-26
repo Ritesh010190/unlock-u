@@ -93,6 +93,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 		isExpand: true,
 		krSortColumn: '',
 	};
+
 	const defaultOkrDetailsObj = {
 		defaultGoalObjectiveId: Enums.ZERO,
 		teamCycleDetailId: Enums.ZERO,
@@ -221,7 +222,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 	}, [parentOrganisation]);
 
 	useEffect(() => {
-		if (cycleMasterData.length && parentOrganisation.teamId) {
+		if (cycleMasterData.length && parentOrganisation && parentOrganisation.teamId) {
 			// setShowLoader(false);
 			let cycles = cycleMasterData.map((cycle: any) => {
 				return {
@@ -476,6 +477,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
 					const { entity } = response?.data || {};
 					const updatedDetails = { ...entity };
+
 					updatedDetails.assignIds =
 						updatedDetails?.assignIds && updatedDetails?.assignIds?.length
 							? updatedDetails?.assignIds.map((role: any) => {
@@ -497,21 +499,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 						...defaultGoalKeyObject,
 						startDate: updatedDetails?.startDate || selectedCycleDetails?.startDate,
 						endDate: updatedDetails?.endDate || selectedCycleDetails?.endDate,
-						defaultGoalKeyAssignMappings:
-							updatedDetails?.assignType === Enums.FOUR
-								? updatedDetails?.assignIds
-								: updatedDetails?.assignIds && updatedDetails?.assignIds?.length
-								? updatedDetails?.assignIds?.map((item: any) => {
-										return {
-											...item,
-											defaultGoalKeyAssignMappingId: Enums.ZERO,
-											defaultGoalKeyId: defaultOkrFormDetails?.defaultGoalObjectiveId || Enums.ZERO,
-											weight: Enums.ONE,
-											startValue: Enums.ZERO,
-											targetValue: Enums.ZERO,
-										};
-								  })
-								: [],
+						defaultGoalKeyAssignMappings: [],
 					};
 					updatedDetails.defaultGoalKeys =
 						updatedDetails?.defaultGoalKeys && updatedDetails?.defaultGoalKeys?.length
@@ -520,40 +508,17 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 					updatedDetails.defaultGoalKeys =
 						updatedDetails?.defaultGoalKeys && updatedDetails?.defaultGoalKeys?.length
 							? updatedDetails?.defaultGoalKeys?.map((kr: any) => {
+									let isAllChecked = true;
 									kr.defaultGoalKeyAssignMappings =
 										kr?.defaultGoalKeyAssignMappings && kr?.defaultGoalKeyAssignMappings?.length
 											? kr?.defaultGoalKeyAssignMappings?.map((role: any) => {
-													let extraParam = {};
-													// if (role?.assignId) {
-													const recordData =
-														updatedDetails?.assignIds && updatedDetails?.assignIds?.length
-															? updatedDetails?.assignIds?.find((item: any) => item?.assignId === role?.assignId)
-															: null;
-													extraParam = {
-														...extraParam,
-														name:
-															updatedDetails?.assignType === Enums.FOUR
-																? 'All Employees in the organization'
-																: recordData?.name || '',
-														userCount:
-															updatedDetails?.assignType === Enums.FOUR
-																? okrMasterData?.totalUserCount
-																: recordData?.userCount || Enums.ZERO,
-														value: recordData?.value || '',
-													};
-													if (updatedDetails?.assignType === Enums.THREE) {
-														extraParam = {
-															...extraParam,
-															label: recordData?.label || '',
-															emailId: recordData?.emailId || recordData?.value || '',
-															imagePath: recordData?.imagePath || null,
-															isActive: recordData?.isActive || false,
-														};
+													if (role.targetSetType !== 1) {
+														isAllChecked = false;
 													}
-													// }
-													return { ...role, ...extraParam };
+													return { ...role };
 											  })
 											: [];
+									kr.targetSetType = isAllChecked ? 1 : 0;
 									return kr;
 							  })
 							: [];
@@ -623,41 +588,40 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 				// 	weightSelectionOpen={weightSelectionOpen}
 				// 	setWeightSelectionOpen={setWeightSelectionOpen}
 				// />
-				// <CreateDefaultKpi
-				// 	{...props}
-				// 	refObject={refObject}
-				// 	defaultOkrDetailsObj={defaultOkrDetailsObj}
-				// 	setDefaultOkrOpen={setDefaultOkrOpen}
-				// 	setTabSelected={setTabSelected}
-				// 	allCycleDetails={cycleDetailsForDefaultOkr}
-				// 	cycleId={cycleId}
-				// 	defaultGoalKeyObject={defaultGoalKeyObject}
-				// 	defaultOkrFormDetails={defaultOkrFormDetails}
-				// 	setDefaultOkrFormDetails={setDefaultOkrFormDetails}
-				// 	defaultOkrDesignationDetails={defaultOkrDesignationDetails}
-				// 	defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
-				// 	selectedCycleDetailsInTab={selectedCycleDetails}
-				// 	mode={editDetails ? 'Edit' : 'Add'}
-				// 	showLoader={showLoader}
-				// 	setShowLoader={setShowLoader}
-				// 	editDetails={editDetails}
-				// 	setEditDetails={setEditDetails}
-				// 	setSelectedCycle={setSelectedCycle}
-				// 	setSelectedOkrListCycleDetails={setSelectedCycleDetails}
-				// 	showApiMsg={showApiMsg}
-				// 	isDefaultOkrFormEdited={isDefaultOkrFormEdited}
-				// 	isDefaultOkrFormEditedData={isDefaultOkrFormEditedData}
-				// 	setIsDefaultOkrFormEditedData={setIsDefaultOkrFormEditedData}
-				// 	setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
-				// 	setHighlightDefaultOkr={setHighlightDefaultOkr}
-				// 	openDefaultObjDrawer={openDefaultObjDrawer}
-				// 	setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
-				// 	openDefaultKrDrawer={openDefaultKrDrawer}
-				// 	setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
-				// 	weightSelectionOpen={weightSelectionOpen}
-				// 	setWeightSelectionOpen={setWeightSelectionOpen}
-				// />
-				<></>
+				<CreateDefaultKpi
+					{...props}
+					refObject={refObject}
+					defaultOkrDetailsObj={defaultOkrDetailsObj}
+					setDefaultOkrOpen={setDefaultOkrOpen}
+					setTabSelected={setTabSelected}
+					allCycleDetails={cycleDetailsForDefaultOkr}
+					cycleId={cycleId}
+					defaultGoalKeyObject={defaultGoalKeyObject}
+					defaultOkrFormDetails={defaultOkrFormDetails}
+					setDefaultOkrFormDetails={setDefaultOkrFormDetails}
+					defaultOkrDesignationDetails={defaultOkrDesignationDetails}
+					defaultOkPerformanceRoleDetails={defaultOkPerformanceRoleDetails}
+					selectedCycleDetailsInTab={selectedCycleDetails}
+					mode={editDetails ? 'Edit' : 'Add'}
+					showLoader={showLoader}
+					setShowLoader={setShowLoader}
+					editDetails={editDetails}
+					setEditDetails={setEditDetails}
+					setSelectedCycle={setSelectedCycle}
+					setSelectedOkrListCycleDetails={setSelectedCycleDetails}
+					showApiMsg={showApiMsg}
+					isDefaultOkrFormEdited={isDefaultOkrFormEdited}
+					isDefaultOkrFormEditedData={isDefaultOkrFormEditedData}
+					setIsDefaultOkrFormEditedData={setIsDefaultOkrFormEditedData}
+					setIsDefaultOkrFormEdited={setIsDefaultOkrFormEdited}
+					setHighlightDefaultOkr={setHighlightDefaultOkr}
+					openDefaultObjDrawer={openDefaultObjDrawer}
+					setOpenDefaultObjDrawer={setOpenDefaultObjDrawer}
+					openDefaultKrDrawer={openDefaultKrDrawer}
+					setOpenDefaultKrDrawer={setOpenDefaultKrDrawer}
+					weightSelectionOpen={weightSelectionOpen}
+					setWeightSelectionOpen={setWeightSelectionOpen}
+				/>
 			) : (
 				<>
 					<Box className='align-settings'>
@@ -712,7 +676,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 								/>
 							</SettingsTabPanel>
 							<SettingsTabPanel value={tabSelected} index={1}>
-								{/* <DefaultOkr
+								<OrganizationKpis
 									showLoader={showLoader}
 									setShowLoader={setShowLoader}
 									setListLoading={setListLoading}
@@ -723,19 +687,7 @@ export const AlignSetting: React.FC<any> = (props: any) => {
 									handleClickDefaultOkr={handleClickDefaultOkr}
 									setHighlightDefaultOkr={setHighlightDefaultOkr}
 									highlightDefaultOkr={highlightDefaultOkr}
-								/> */}
-								{/* <OrganizationKpis
-									showLoader={showLoader}
-									setShowLoader={setShowLoader}
-									setListLoading={setListLoading}
-									listLoading={listLoading}
-									selectedCycleDetails={selectedCycleDetails}
-									handleEditDefaultOkrClick={handleEditDefaultOkrClick}
-									showApiMsg={showApiMsg}
-									handleClickDefaultOkr={handleClickDefaultOkr}
-									setHighlightDefaultOkr={setHighlightDefaultOkr}
-									highlightDefaultOkr={highlightDefaultOkr}
-								/> */}
+								/>
 							</SettingsTabPanel>
 						</Box>
 					</Box>

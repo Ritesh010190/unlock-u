@@ -44,7 +44,7 @@ export const DefaultKrAttributesTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`default-kr-attributes-${index}`}
-			aria-labelledby={`default-kr-attributes-${index}`}
+			aria-labelledby={value === index ? `default-kr-attributes-${index}` : undefined}
 			{...props}
 		>
 			{value === index && <Box>{children}</Box>}

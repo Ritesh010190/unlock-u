@@ -93,17 +93,19 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		excludedEmployeeId: [],
 		isOneToOneReview: true,
 		isOkrProgressPercentage: true,
-		okrProgressPercentage: 25,
+		okrProgressPercentage: 20,
+		isKpiEnabled: true,
+		kpiPercentage: 20,
 		isSelfRatingPercentage: true,
-		selfRatingPercentage: 25,
+		selfRatingPercentage: 20,
 		selfRatingStartDate: null,
 		selfRatingEndDate: null,
 		isManagerRatingPercentage: true,
-		managerRatingPercentage: 25,
+		managerRatingPercentage: 20,
 		managerRatingStartDate: null,
 		managerRatingEndDate: null,
 		isThreeSixtyEnabled: true,
-		threeSixtyPercentage: 25,
+		threeSixtyPercentage: 20,
 		threeSixtyStartDate: null,
 		threeSixtyEndDate: null,
 		finalRatingPercentage: 100,
@@ -350,14 +352,17 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				totalValue = totalValue + parseFloat(performanceFormData?.okrProgressPercentage);
 			}
 		}
+		if (performanceFormData?.isThreeSixtyEnabled) {
+			totalValue = totalValue + parseFloat(performanceFormData?.threeSixtyPercentage);
+		}
 		if (performanceFormData?.isSelfRatingPercentage) {
 			totalValue = totalValue + parseFloat(performanceFormData?.selfRatingPercentage);
 		}
 		if (performanceFormData?.isManagerRatingPercentage) {
 			totalValue = totalValue + parseFloat(performanceFormData?.managerRatingPercentage);
 		}
-		if (performanceFormData?.isThreeSixtyEnabled) {
-			totalValue = totalValue + parseFloat(performanceFormData?.threeSixtyPercentage);
+		if (performanceFormData?.isKpiEnabled) {
+			totalValue = totalValue + parseFloat(performanceFormData?.kpiPercentage);
 		}
 		if (
 			!Boolean(performanceFormData?.isVisibleIfEachCompleted) &&
@@ -486,6 +491,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					count = count + 1;
 				}
 			}
+			if (updatedData?.isKpiEnabled) {
+				count = count + 1;
+			}
 			if (updatedData?.isSelfRatingPercentage) {
 				count = count + 1;
 			}
@@ -500,11 +508,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			}
 
 			if (count !== 0) {
-				if (count === 4) {
-					updatedData.okrProgressPercentage = 25;
-					updatedData.selfRatingPercentage = 25;
-					updatedData.managerRatingPercentage = 25;
-					updatedData.threeSixtyPercentage = 25;
+				if (count === 5) {
+					updatedData.okrProgressPercentage = 20;
+					updatedData.selfRatingPercentage = 20;
+					updatedData.managerRatingPercentage = 20;
+					updatedData.threeSixtyPercentage = 20;
+					updatedData.kpiPercentage = 20;
 				} else {
 					const values = totalValue / count;
 					if (updatedData?.isOkrProgressPercentage) {
@@ -521,6 +530,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						updatedData.threeSixtyPercentage = values;
 					} else {
 						updatedData.threeSixtyPercentage = 0;
+					}
+					if (updatedData?.isKpiEnabled) {
+						updatedData.kpiPercentage = values;
+					} else {
+						updatedData.kpiPercentage = 0;
 					}
 
 					updatedData.managerRatingPercentage = values;
@@ -649,6 +663,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			managerRatingPercentage: cycleDetails?.managerRatingPercentage || 100,
 			isThreeSixtyEnabled: cycleDetails?.isThreeSixtyEnabled || false,
 			threeSixtyPercentage: cycleDetails?.threeSixtyPercentage || 0,
+			isKpiEnabled: cycleDetails?.isKpiEnabled || false,
+			kpiPercentage: cycleDetails?.kpiPercentage || 0,
 			finalRatingPercentage: 100,
 			isVisibleIfEachCompleted: cycleDetails?.isVisibleIfEachCompleted || false,
 			isVisibleIfFinalCompleted: cycleDetails?.isVisibleIfFinalCompleted || false,
@@ -1091,6 +1107,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				scoreCalculatedUpon: performanceFormData.scoreCalculatedUpon || editableDetails.scoreCalculatedUpon,
 				isOkrProgressPercentage: performanceFormData?.isOkrProgressPercentage || false,
 				okrProgressPercentage: parseFloat(performanceFormData?.okrProgressPercentage) || 0,
+				isKpiEnabled: performanceFormData?.isKpiEnabled || false,
+				kpiPercentage: parseFloat(performanceFormData?.kpiPercentage) || 0,
 				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || false,
 				selfRatingPercentage: parseFloat(performanceFormData?.selfRatingPercentage) || 0,
 				managerRatingPercentage: parseFloat(performanceFormData?.managerRatingPercentage) || 0,
@@ -1225,11 +1243,20 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			// });
 			setIsPerformanceFormEdited(true);
 			handleRatingInputStreamsCheckClick(event, name, checked);
+		} else if (name === 'isKpiEnabled') {
+			// setPerformanceFormData({
+			// 	...performanceFormData,
+			// 	[name]: checked,
+			// 	// selfRatingPercentage: checked ? performanceFormData?.selfRatingPercentage : 0,
+			// });
+			setIsPerformanceFormEdited(true);
+			handleRatingInputStreamsCheckClick(event, name, checked);
 		} else if (
 			name === 'okrProgressPercentage' ||
 			name === 'selfRatingPercentage' ||
 			name === 'managerRatingPercentage' ||
-			name === 'threeSixtyPercentage'
+			name === 'threeSixtyPercentage' ||
+			name === 'kpiPercentage'
 		) {
 			if (value === '' || regexp.test(value)) {
 				setIsPerformanceFormEdited(true);

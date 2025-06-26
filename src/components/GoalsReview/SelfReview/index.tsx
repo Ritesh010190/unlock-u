@@ -221,6 +221,7 @@ export const SelfReview: React.FC<any> = (props) => {
 			}
 		}, 300);
 	};
+
 	const validateForm = (isDraft = false, status = 0) => {
 		let postGoalData: any[] = [];
 		let formError: boolean = false;

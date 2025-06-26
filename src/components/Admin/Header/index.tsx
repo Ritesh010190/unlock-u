@@ -186,11 +186,10 @@ export const Header: React.FC<any> = (props) => {
 								)}
 								<Box className='app-logo'>
 									<Typography variant='h1'>
-										{/* <Tooltip title={`${t('dashboardLabel')}`} arrow> */}
-										<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
+										<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo' aria-label='Unlock:U'>
 											<Logo />
 										</IconButton>
-										{/* </Tooltip> */}
+										<span className='logo-text'>Unlock:U</span>
 									</Typography>
 								</Box>
 							</Box>

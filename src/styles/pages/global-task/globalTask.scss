@@ -2,7 +2,6 @@
 
 .task-list-area {
 	.task-list-head {
-		margin-top: 25px;
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(flex-start);
@@ -758,4 +757,9 @@
 			}
 		}
 	}
+}
+.kpi-approvals-head {
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(center);
 }

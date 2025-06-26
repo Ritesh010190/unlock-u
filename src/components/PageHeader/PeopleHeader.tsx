@@ -2,18 +2,16 @@ import React, { Fragment, useEffect } from 'react';
 import { Box, List, Link, ListItem, Typography, Avatar } from '@material-ui/core';
 import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { BackArrow } from '../../config/svg/GlobalSvg';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
-import { ALIGNMENTMAPS, DASHBOARD, HOME, USER_VIEW } from '../../config/app-url';
-import { PersonalFeedbackAction } from '../PersonalFeedback/PersonalFeedbackAction';
-import { useHistory, useLocation } from 'react-router-dom';
+import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
+import { useLocation } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { currentDashboardTab, currentDashboardTabForSO, updateCurrentCycleId } from '../../action/common';
 
 export const PeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { currentUser, listOkrResult, listOkrStatusResult, isTeamHeader, userDetail } = props;
-	const history: any = useHistory();
+	const { currentUser, listOkrResult, listOkrStatusResult, isTeamHeader } = props;
 	const location: any = useLocation();
 	const dispatch = useDispatch();
 	const { okrStatusDetails } = listOkrStatusResult;

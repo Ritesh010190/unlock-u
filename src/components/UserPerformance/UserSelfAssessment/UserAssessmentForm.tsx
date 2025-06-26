@@ -338,7 +338,7 @@ export const UserAssessmentForm = (props: any) => {
 									<span>
 										<DownloadIcon />
 									</span>
-									{t('Employee Overview')}
+									{t('employeeOverveiw')}
 								</Link>
 							</Typography>
 
@@ -353,7 +353,7 @@ export const UserAssessmentForm = (props: any) => {
 										<span>
 											<DownloadIcon />
 										</span>
-										{t('PI Report')}
+										{t('piReport')}
 									</Link>
 								</Typography>
 							) : (

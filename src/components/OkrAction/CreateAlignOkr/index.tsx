@@ -71,18 +71,18 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				props.resetOkr();
 				props.history.push(USER_VIEW);
 				props.updateRoute(USER_VIEW);
-				} else {
-					if (selected[0]?.searchType && selected[0]?.searchType === 2) {
-						setLocalStorageItem('currentOrganisation', JSON.stringify(selected[0]));
-						setLocalStorageItem(
-							'backUrl',
-							JSON.stringify({
-								url: HOME,
-							})
-			      );
-						props.resetOkr();
-						props.history.push(TEAM_VIEW);
-						props.updateRoute(TEAM_VIEW);
+			} else {
+				if (selected[0]?.searchType && selected[0]?.searchType === 2) {
+					setLocalStorageItem('currentOrganisation', JSON.stringify(selected[0]));
+					setLocalStorageItem(
+						'backUrl',
+						JSON.stringify({
+							url: HOME,
+						})
+					);
+					props.resetOkr();
+					props.history.push(TEAM_VIEW);
+					props.updateRoute(TEAM_VIEW);
 				} else {
 					setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
 					props.resetOkr();
@@ -128,20 +128,19 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 
 	return (
 		<React.Fragment>
-			{!isLocked &&
-				(
-					<Tooltip title={`${t('createandAlign')}`} arrow>
-						<Button
-							className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
-							color='primary'
-							ref={anchorRef}
-							onClick={handleToggle}
-							id='create-okr-bn'
-						>
-							<AddIconSvg />
-						</Button>
-					</Tooltip>
-				)}
+			{!isLocked && (
+				<Tooltip title={`${t('createandAlign')}`} arrow>
+					<Button
+						className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
+						color='primary'
+						ref={anchorRef}
+						onClick={handleToggle}
+						id='create-okr-btn'
+					>
+						<AddIconSvg />
+					</Button>
+				</Tooltip>
+			)}
 
 			<Popper
 				disablePortal={true}

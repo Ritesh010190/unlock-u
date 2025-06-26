@@ -1119,7 +1119,9 @@ body {
 
 	.app-logo {
 		margin-bottom: 33px;
-
+		.logo-text {
+			display: none;
+		}
 		button {
 			padding: 5px;
 			width: 30px;

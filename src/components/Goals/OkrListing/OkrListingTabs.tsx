@@ -19,7 +19,7 @@ export const OkrTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`align-tabpanel-${index}`}
-			aria-labelledby={`align-tab-${index}`}
+			aria-labelledby={value === index ? `align-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
@@ -41,7 +41,17 @@ function a11yProps(index: number) {
 }
 
 export const OkrListingTabs: React.FC<any> = (props) => {
-	const { t, tabValue, handleTabChange, userDetail, okrType, showHideArchiveList, showArchiveList, isGoalTabs } = props;
+	const {
+		t,
+		tabValue,
+		handleTabChange,
+		userDetail,
+		okrType,
+		showHideArchiveList,
+		showArchiveList,
+		isGoalTabs,
+		isKpiTabs,
+	} = props;
 	const { goalConversationAlert } = useSelector((state: any) => state.adminSettingReducer);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -62,7 +72,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{!isGoalTabs() && (
+			{!isGoalTabs() && !isKpiTabs() && (
 				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 					<Tab
 						className={`my-okr-tab not-filled-icon ${showArchiveList ? 'selected' : ''} `}
@@ -114,13 +124,17 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						}
 						value={0}
 						{...a11yProps(0)}
+						id={`align-tab-0`}
+						aria-controls={`align-tabpanel-0`}
 					/>
 					<Tab
 						disabled={okrType === 1}
 						//icon={<TeamIcon />}
 						value={1}
-						label={t('TeamOkrsLabel')}
+						label={t('teamOkrsLabel')}
 						{...a11yProps(1)}
+						id={`align-tab-1`}
+						aria-controls={`align-tabpanel-1`}
 					/>
 					{props.isFutureCycle !== true && (
 						<Tab
@@ -129,9 +143,17 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 							label={t('orgChartLabel')}
 							value={4}
 							{...a11yProps(4)}
+							id={`align-tab-4`}
+							aria-controls={`align-tabpanel-4`}
 						/>
 					)}
-					<Tab label={t('alignmentMaps')} value={5} {...a11yProps(5)} />
+					<Tab
+						label={t('alignmentMaps')}
+						value={5}
+						{...a11yProps(5)}
+						id={`align-tab-5`}
+						aria-controls={`align-tabpanel-5`}
+					/>
 					{/* {userDetail.directReports && ( */}
 					<Tab
 						disabled={okrType === 1}
@@ -139,6 +161,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						label={t('peoplesProgress')}
 						value={2}
 						{...a11yProps(2)}
+						id={`align-tab-2`}
+						aria-controls={`align-tabpanel-2`}
 					/>
 					{/* )} */}
 
@@ -164,7 +188,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				</Tabs>
 			)}
 			{isGoalTabs() && (
-				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
+				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='Goal Tabs'>
 					<Tab
 						value={6}
 						label={
@@ -187,8 +211,25 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 							</Box>
 						}
 						{...a11yProps(6)}
+						id={`align-tab-6`}
+						aria-controls={`align-tabpanel-6`}
 					/>
-					{okrMasterData?.isGoalCycleDrAvailable && <Tab value={7} label={t('directReportsGoals')} {...a11yProps(7)} />}
+					{okrMasterData?.isGoalCycleDrAvailable && (
+						<Tab
+							value={7}
+							label={t('directReportsGoals')}
+							{...a11yProps(7)}
+							id={`align-tab-7`}
+							aria-controls={`align-tabpanel-7`}
+						/>
+					)}
+				</Tabs>
+			)}
+			{isKpiTabs() && (
+				<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='KPI Tabs'>
+					<Tab value={9} label={t('myKpis')} {...a11yProps(8)} />
+					<Tab value={10} label={t('peopleProgress')} {...a11yProps(9)} />
+					{/* <Tab value={11} label={t('overallProgress')} {...a11yProps(10)} /> */}
 				</Tabs>
 			)}
 

@@ -35,4 +35,12 @@
 	.assignee-data {
 		margin-top: 0.8em;
 	}
+	&.kpi-assign-btn-grp {
+		.MuiFormLabel-root {
+			padding-bottom: 3px;
+		}
+		.choose-edit-action-msg {
+			margin-bottom: 15px;
+		}
+	}
 }

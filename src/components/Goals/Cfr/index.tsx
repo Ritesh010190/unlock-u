@@ -27,6 +27,8 @@ export const Cfr: React.FC<any> = (props) => {
 		setUnsavedCfrProps,
 		unsavedCfrProps,
 		taggedUser,
+		useStaticData = false,
+		userListingData,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>();
@@ -146,7 +148,13 @@ export const Cfr: React.FC<any> = (props) => {
 					<Box className='cfr-head'>
 						<Box className='okr-name'>
 							<Typography variant='h2'>
-								{type === 2 ? t('keyResult') : type === 4 ? t('taskLabel') : t('objectiveName')}
+								{type === 2
+									? t('keyResult')
+									: type === 4
+									? t('taskLabel')
+									: type === 5
+									? t('kpiLabel')
+									: t('objectiveName')}
 							</Typography>
 							<Typography className='title-name'>
 								{type === 2 ? (
@@ -156,6 +164,10 @@ export const Cfr: React.FC<any> = (props) => {
 								) : type === 4 ? (
 									<>
 										<TaskColoredIcon /> {kr.taskName}
+									</>
+								) : type === 5 ? (
+									<>
+										<KeyResultIcon /> {kr.keyDescription}
 									</>
 								) : (
 									<>
@@ -182,6 +194,8 @@ export const Cfr: React.FC<any> = (props) => {
 								setLoader={setLoader}
 								tabSelected={tabSelected}
 								conversationCount={conversationCount}
+								userListingData={userListingData}
+								useStaticData={useStaticData}
 								setConversationCount={setConversationCount}
 								isTaskEdited={isTaskEdited}
 								setIsTaskEdited={setIsTaskEdited}
@@ -190,6 +204,7 @@ export const Cfr: React.FC<any> = (props) => {
 								hideBox={hideBox}
 								userTagged={userTagged}
 								setUserTaggged={setUserTaggged}
+								highlightedConversation={kr?.highlightedId || 0}
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={1}>

@@ -46,6 +46,7 @@ import {
 	PERFORM_DEVELOPMENT,
 	LETTER_GEN,
 	GOAL_REVIEW,
+	KPI_PEOPLE_VIEW,
 } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import '../../styles/layout/global-task.scss';
@@ -72,6 +73,7 @@ import CryptoJS from 'crypto-js';
 import { LEARNING, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 import { GlobalTask } from './GlobalTask';
 import { supportModuleAlignGoals, supportModuleAlignOkr } from '../Admin/AdminConstant';
+import { searchDirectReporteeSearch } from '../../action/MyKpis';
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
@@ -81,6 +83,7 @@ export default function Header(props) {
 		askFeedbackStatus,
 		resetFeedback,
 		showGuidedTour,
+		showKpiCycleSelector = false,
 		guideTourVisible,
 		listOkrSuccess,
 	} = props;
@@ -102,6 +105,7 @@ export default function Header(props) {
 	const { okrCreationInProgress } = useSelector((state) => state.commonReducer);
 	const [loader, setLoader] = useState(false);
 	const { performanceGoalCycle } = useSelector((state) => state?.adminSettingReducer);
+	const { dashboardCurrentTab } = useSelector((state) => state.commonReducer);
 
 	//SignalR implement
 	useEffect(() => {
@@ -248,11 +252,8 @@ export default function Header(props) {
 			setOpen(false);
 		}
 	};
-
-	const openGuidedMenu = (e) => {
-		e.preventDefault();
-		setOpen(false);
-		showGuidedTour(true);
+	const searchKPIUser = (query) => {
+		return dispatch(searchDirectReporteeSearch(`empId=${userDetail.employeeId}&finder=${query}&pagesize=999&page=1`));
 	};
 
 	const handleDrawerClose = () => {
@@ -461,10 +462,16 @@ export default function Header(props) {
 									<Box className='app-logo'>
 										<Typography variant='h1'>
 											{/* <Tooltip title={`${t('dashboardLabel')}`} arrow placement={'right'}> */}
-											<IconButton color='inherit' onClick={(e) => navigateToHomePage(e)} id='logo'>
+											<IconButton
+												color='inherit'
+												onClick={(e) => navigateToHomePage(e)}
+												id='logo'
+												aria-label='Unlock:U'
+											>
 												<Logo />
 												<ClientLogo className='client-logo' />
 											</IconButton>
+											<span className='logo-text'>Unlock:U</span>
 											{/* </Tooltip> */}
 										</Typography>
 									</Box>
@@ -491,12 +498,35 @@ export default function Header(props) {
 							</Box>
 						</>
 					)}
-
-					{props.isDashboard &&
-					(props.currentRoute === DASHBOARD ||
-						window?.location?.pathname === DASHBOARD ||
-						window?.location?.pathname === HOME ||
-						props.currentRoute === '/') ? (
+					{showKpiCycleSelector ||
+					((dashboardCurrentTab === 9 || dashboardCurrentTab === 10 || dashboardCurrentTab === 11) &&
+						(props.currentRoute === DASHBOARD ||
+							window?.location?.pathname === DASHBOARD ||
+							window?.location?.pathname === HOME ||
+							window?.location?.pathname === KPI_PEOPLE_VIEW ||
+							props.currentRoute === '/')) ? (
+						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<>
+									{!showKpiCycleSelector && (
+										<PrimarySearch {...props} module={'kpi'} globalSearchAPIWithTeam={searchKPIUser} />
+									)}
+									<TenureNavigation {...props} handleToggle={handleToggle} cycleType={2} />
+								</>
+								<OKRButton
+									className='global-task-btn'
+									icon={<TasksIcon />}
+									title={t('tasksLabel')}
+									handleClick={handleClickGlobalTask}
+								/>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isDashboard &&
+					  (props.currentRoute === DASHBOARD ||
+							window?.location?.pathname === DASHBOARD ||
+							window?.location?.pathname === HOME ||
+							props.currentRoute === '/') ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								{/* <PrimarySearch {...props} />
@@ -644,7 +674,6 @@ export default function Header(props) {
 								{/* {checkSupportPermission(supportModuleAlignGoals) ? (
 									<GoalCycleTab {...props} />
 								) : ( */}
-
 								<TenureNavigation {...props} handleToggle={handleToggle} />
 
 								{/* )} */}

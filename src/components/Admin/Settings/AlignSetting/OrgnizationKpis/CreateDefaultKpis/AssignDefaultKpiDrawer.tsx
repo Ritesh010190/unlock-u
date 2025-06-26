@@ -46,7 +46,6 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 		isDefaultOkrFormEditedData,
 	} = props;
 	const { t } = useTranslation();
-	console.log('isDefaultOkrFormEditedData', isDefaultOkrFormEditedData);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({
 		open: false,
 		message: '',
@@ -56,7 +55,6 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
-		console.log(defaultOkrFormDetails, defaultOkrFormDetails?.assignType);
 		if (defaultOkrFormDetails && defaultOkrFormDetails?.assignType) {
 			if (defaultOkrFormDetails?.assignType === Enums.ONE) {
 				setSelectedRoleTab(Enums.ZERO);
@@ -66,14 +64,18 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 					defaultOkrDesignationDetails?.length &&
 					defaultOkrDesignationDetails.forEach((item: any) => {
 						const isExist = defaultOkrFormDetails?.defaultGoalKeyAssignMappings?.find(
-							(rec: any) => rec?.assignId === item?.designationId
+							(rec: any) => item?.designationId === rec?.assignTypeId
 						);
 						if (isExist) {
 							updateDetails.push({
 								label: item?.designationName || '',
-								value: item?.designationId || 0,
+								value: isExist?.assignTypeId || 0,
 								userCount: item?.userCount || 0,
-								id: item?.designationId || 0,
+								assignTypeId: isExist?.assignTypeId || 0,
+								assignId: isExist?.assignTypeId || 0,
+								id: isExist?.assignTypeId || 0,
+								targetSetType: isExist?.targetSetType || 0,
+								isTargetChanged: isExist?.isTargetChanged || false,
 							});
 						}
 					});
@@ -86,7 +88,7 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 					defaultOkPerformanceRoleDetails?.length &&
 					defaultOkPerformanceRoleDetails.forEach((item: any) => {
 						const isExist = defaultOkrFormDetails?.defaultGoalKeyAssignMappings?.find(
-							(rec: any) => rec?.assignId === item?.performanceRoleId
+							(rec: any) => rec?.assignTypeId === item?.performanceRoleId
 						);
 						if (isExist) {
 							updateDetails.push({
@@ -94,6 +96,10 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 								value: item?.performanceRoleId || 0,
 								userCount: item?.userCount || 0,
 								id: item?.performanceRoleId || 0,
+								assignTypeId: isExist?.assignTypeId || 0,
+								assignId: isExist?.assignTypeId || 0,
+								targetSetType: isExist?.targetSetType || 0,
+								isTargetChanged: isExist?.isTargetChanged || false,
 							});
 						}
 					});
@@ -103,15 +109,17 @@ export const AssignDefaultKpiDrawer: React.FC<any> = (props: any) => {
 				const updateDetails = defaultOkrFormDetails?.defaultGoalKeyAssignMappings?.map((item: any) => {
 					return {
 						label: item?.name || '',
-						value: item?.assignId || 0,
+						value: item?.assignTypeId || 0,
+						//targetSetType: item?.targetSetType || 0,
 						userCount: item?.userCount || 0,
-						id: item?.assignId || 0,
+						id: item?.assignTypeId || 0,
 						firstName: item?.firstName || '',
 						lastName: item?.lastName || '',
 						employeeId: item?.employeeId || '',
 						imagePath: item?.imagePath || '',
 						emailId: item?.emailId || '',
 						isActive: item?.isActive,
+						isTargetChanged: item?.isTargetChanged || false,
 					};
 				});
 				setSelectedUsersOptions(updateDetails);

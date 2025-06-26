@@ -663,7 +663,6 @@
 		.MuiTypography-h2 {
 			padding-bottom: 0.25em;
 			margin-bottom: 0;
-			text-transform: capitalize;
 		}
 		.get-started-card {
 			padding: 20px 13px 13px;
@@ -818,6 +817,13 @@
 			}
 		}
 	}
+	&.no-kpis-area {
+		.no-record-message {
+			.MuiTypography-h2 {
+				padding-bottom: 15px;
+			}
+		}
+	}
 }
 .unlock-me-wrapper {
 	.no-records-area {
@@ -869,7 +875,7 @@
 		}
 	}
 	p {
-		color: rgba($color-primary2, 0.5);
+		color: rgba($color-primary2, 0.75);
 	}
 	&.cycle-back {
 		padding: 30px 25px 10px;
@@ -1646,6 +1652,8 @@ body {
 					.delete-dialog-inner {
 						padding-bottom: 2.5em;
 						p {
+							bottom: auto;
+							top: 32px;
 							margin: 0px !important;
 							padding-bottom: 0;
 							strong {
@@ -1766,11 +1774,11 @@ body {
 }
 /**global task page css start here**/
 .global-task-page {
-	padding-top: 30px;
+	padding-top: 25px;
 	.welcome-content {
-		margin-top: 95px;
+		margin-top: 90px;
 		.no-task-image {
-			margin-top: 45px;
+			margin-top: 40px;
 			width: 323px;
 			height: 284px;
 		}
@@ -1778,6 +1786,7 @@ body {
 }
 /**global create task css start here**/
 .create-task-block {
+	margin-bottom: 20px;
 	background: $color-bg-form;
 	border: 1.4px solid $color-border-tile;
 	padding: 30px;

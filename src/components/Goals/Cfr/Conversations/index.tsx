@@ -59,6 +59,9 @@ export const Conversations: React.FC<any> = (props) => {
 		hideBox,
 		userTagged,
 		setUserTaggged,
+		useStaticData = false,
+		userListingData = [],
+		highlightedConversation = 0,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -105,7 +108,14 @@ export const Conversations: React.FC<any> = (props) => {
 			setShowEditor(true);
 		}
 	}, [userTagged]);
-
+	useEffect(() => {
+		if (highlightedConversation) {
+			setSavedId(highlightedConversation);
+			setTimeout(() => {
+				setSavedId(0);
+			}, 5000);
+		}
+	}, [highlightedConversation]);
 	React.useEffect(() => {
 		setListPending(true);
 		getConversation();
@@ -142,6 +152,7 @@ export const Conversations: React.FC<any> = (props) => {
 				}
 				setTimeout(() => {
 					removeLocalStorageItem('isNoteRedirection');
+					console.log('');
 				}, 7000);
 			} else {
 				if (props.conversationList.entityList) {
@@ -190,6 +201,8 @@ export const Conversations: React.FC<any> = (props) => {
 			sourceId = kr.source ? kr.source : kr.goalKeyId;
 		} else if (type === 4) {
 			sourceId = kr.source ? kr.source : kr.taskId;
+		} else if (type === 5) {
+			sourceId = kr.source ? kr.source : kr.goalKeyId;
 		}
 		return sourceId;
 	};
@@ -205,6 +218,8 @@ export const Conversations: React.FC<any> = (props) => {
 			data = `goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		} else if (type === 4) {
 			data = `goalTypeId=4&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
+		} else if (type === 5) {
+			data = `goalTypeId=2&pageSize=10&pageIndex=${page}&goalSourceId=${sourceId}`;
 		}
 		props.getConversation(data);
 	};
@@ -512,6 +527,8 @@ export const Conversations: React.FC<any> = (props) => {
 					imageList={imageList}
 					showAvatar={true}
 					avatarUserDetails={loggedInUserDetail}
+					userListingData={userListingData}
+					useStaticData={useStaticData}
 					placeholderText={
 						canEditOrModify() ? t('conversationPlaceholdarText') : t('conversationPeoplePlaceholdarText')
 					}
@@ -594,6 +611,8 @@ export const Conversations: React.FC<any> = (props) => {
 																		isTaskEdited={isTaskEdited}
 																		setIsTaskEdited={setIsTaskEdited}
 																		setUnsavedCfrProps={setUnsavedCfrProps}
+																		userListingData={userListingData}
+																		useStaticData={useStaticData}
 																	/>
 																) : (
 																	<ReadMore {...props} text={item.description} isHtmlContent={true} />

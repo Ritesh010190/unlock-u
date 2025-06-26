@@ -9,9 +9,6 @@
 		.no-record-head {
 			text-align: center;
 			margin-bottom: 30px;
-			.MuiTypography-h2 {
-				text-transform: capitalize;
-			}
 		}
 		.create-align-link-area {
 			@include flex-direction(column!important);

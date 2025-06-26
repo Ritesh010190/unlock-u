@@ -278,7 +278,7 @@ export const ReplyList = (props: any) => {
 								<Box className='recog-user-info'>
 									<Box className='user-img'>
 										{replyData?.imagePath ? (
-											<Avatar src={replyData?.imagePath} />
+											<Avatar src={replyData?.imagePath} alt={`${replyData.firstName} ${replyData.lastName}`} />
 										) : (
 											<Avatar>
 												{getUserName({

@@ -19,6 +19,7 @@ import {
 	AssessmentFormsColoredIcon,
 	PerformReviewIcon,
 	ResetTypeIcon,
+	SkillDevelopment,
 } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkSupportPermissionType } from '../../../config/utils';
@@ -61,6 +62,9 @@ export const SubHeader: React.FC<any> = (props) => {
 		setGoalReviewOpen,
 		handleGoalReviewOpen,
 		handleReviewWorkflowReversalOpen,
+		handleSkillFrameworkOpen,
+		handleSkillDrawerOpen,
+		handleKpiBulkFormOpen,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -310,7 +314,7 @@ export const SubHeader: React.FC<any> = (props) => {
 						) : (
 							<></>
 						)}
-						{/* {props.tabSelected === 3 && currentSettingTab === 'align' && !defaultOkrOpen ? (
+						{props.tabSelected === 3 && currentSettingTab === 'align' && !defaultOkrOpen ? (
 							<>
 								<Button
 									className={open ? 'add-btn active' : 'add-btn'}
@@ -327,29 +331,30 @@ export const SubHeader: React.FC<any> = (props) => {
 									handleClose={handleClose}
 									children={
 										<>
-											<ListItem id='create-default-okr-tab' onClick={handleClickDefaultOkr}>
-												<ListItemAvatar>
-													<ObjectiveIcon />
-												</ListItemAvatar>
-												<ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} />
-												<ListItemText primary={`${t('createNewOrganizationKpi')}`} />
-											</ListItem>
-											<ListItem id='import-okrs-tab' onClick={handleImportDrawerOpen}>
-												<ListItemAvatar>
-													<ImportOkrsIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('importOkrs')} />
-											</ListItem>
 											<ListItem
-												id='copy-okrs-tab'
-												onClick={() => {
-													dispatch(openAdminCopyOkr(true));
+												id='create-default-okr-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleClickDefaultOkr();
 												}}
 											>
 												<ListItemAvatar>
-													<CopyOkrsIconColored />
+													<ObjectiveIcon />
 												</ListItemAvatar>
-												<ListItemText primary={t('copyOKRs')} />
+												{/* <ListItemText primary={`${t('createNewDefaultOKR')} ${defaultOkrTagName || ''}`} /> */}
+												<ListItemText primary={`${t('createNewOrganizationKpi')}`} />
+											</ListItem>
+											<ListItem
+												id='add-bulk-goal-form-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleKpiBulkFormOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<ImportOkrsIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('importKpi')} />
 											</ListItem>
 										</>
 									}
@@ -358,7 +363,7 @@ export const SubHeader: React.FC<any> = (props) => {
 							</>
 						) : (
 							<></>
-						)} */}
+						)}
 						{props.tabSelected === 3 && currentSettingTab === 'alignGoals' ? (
 							<>
 								<Button
@@ -473,6 +478,55 @@ export const SubHeader: React.FC<any> = (props) => {
 													<GoalWorkflowColoredIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('reviewWorkflowReversal')} />
+											</ListItem>
+										</>
+									}
+									connectorIcon={true}
+								/>
+							</>
+						) : (
+							<></>
+						)}
+						{props.tabSelected === 3 && currentSettingTab === 'skillFramework' ? (
+							<>
+								<Button
+									className={open ? 'add-btn active' : 'add-btn'}
+									color='primary'
+									onClick={handleClick}
+									id={'quick-link-add'}
+								>
+									<AddIconSvg />
+								</Button>
+								<PopperMenu
+									{...props}
+									anchorEl={anchorEl}
+									open={open}
+									handleClose={handleClose}
+									children={
+										<>
+											<ListItem
+												id='add-framework-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleSkillFrameworkOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<SkillDevelopment />
+												</ListItemAvatar>
+												<ListItemText primary={t('skillFramework')} />
+											</ListItem>
+											<ListItem
+												id='add-skill-tab'
+												onClick={(e: any) => {
+													handleClose(e);
+													handleSkillDrawerOpen(e, true, '');
+												}}
+											>
+												<ListItemAvatar>
+													<SkillDevelopment />
+												</ListItemAvatar>
+												<ListItemText primary={t('skillLabel')} />
 											</ListItem>
 										</>
 									}

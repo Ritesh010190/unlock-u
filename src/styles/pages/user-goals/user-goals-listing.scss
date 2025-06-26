@@ -452,6 +452,10 @@ body {
 		.drawer-inner-content {
 			.added-category-name {
 				padding: 0 60px;
+				.MuiTypography-h4 {
+					@include flex;
+					@include align-items(center);
+				}
 				svg {
 					margin-right: 10px;
 					width: 16px;

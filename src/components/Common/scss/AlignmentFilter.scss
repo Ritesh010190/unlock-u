@@ -94,6 +94,40 @@
 			}
 		}
 	}
+	&.kpi-filter-list {
+		.MuiPaper-elevation1 {
+			&:before {
+				left: auto;
+				right: 1em;
+			}
+		}
+		&[x-placement~='top-end'] {
+			margin-top: 0;
+			.MuiPaper-elevation1 {
+				&:before {
+					display: none;
+				}
+				&:after {
+					width: 0.75em;
+					height: 0.75em;
+					content: '';
+					position: absolute;
+					right: 1em;
+					bottom: -0.4em;
+					background: $color-white;
+					transform: rotate(45deg);
+				}
+			}
+		}
+		.filter-list-actions {
+			padding: 10px;
+			@include flex;
+			@include justify-content(flex-end);
+		}
+		.alignmentFilterWrap {
+			max-height: 280px;
+		}
+	}
 	.okrDashboard,
 	.alignmentFilterWrap {
 		max-height: 300px;

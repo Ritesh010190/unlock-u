@@ -5,18 +5,12 @@
 	@include justify-content(center);
 	.no-record-message {
 		text-align: center;
-		h2 {
-			text-transform: capitalize;
-		}
 		object {
 			margin-top: 1.5625em;
 		}
 	}
 }
 .no-record-message {
-	h2 {
-		text-transform: capitalize;
-	}
 	.MuiTypography-h3 {
 		font-size: $font-size-h4;
 	}

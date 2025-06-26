@@ -233,7 +233,10 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 												<Box className='user-img'>
 													{recognizeData?.receiverDetails?.length === 1 ? (
 														recognizeData?.receiverDetails[0].receiverImagePath ? (
-															<Avatar src={recognizeData?.receiverDetails[0].receiverImagePath} />
+															<Avatar
+																src={recognizeData?.receiverDetails[0].receiverImagePath}
+																alt={recognizeData?.receiverDetails[0].receiverName}
+															/>
 														) : (
 															<Avatar>
 																{getUserName({
@@ -244,7 +247,11 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 															</Avatar>
 														)
 													) : (
-														<Avatar className='common-avatar' src={teamFilledIcon} />
+														<Avatar
+															className='common-avatar'
+															src={teamFilledIcon}
+															alt={recognizeData?.receiverDetails[0].receiverName}
+														/>
 													)}
 												</Box>
 											</Box>
@@ -327,6 +334,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 																																),
 																																color: getRandomColor(headList?.colorCode),
 																															}}
+																															alt={headList?.receiverName}
 																															src={headList?.receiverImagePath}
 																														>
 																															{getUserName({

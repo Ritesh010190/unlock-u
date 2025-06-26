@@ -92,9 +92,6 @@
 			.radial-chart-area {
 				width: 180px;
 				margin: 0 auto;
-				.highcharts-container {
-					//margin-top: 10px;
-				}
 				.radial-chart-ct-image {
 					background: rgba($color-white, 0.1);
 					color: $color-white;
@@ -149,11 +146,6 @@
 				}
 			}
 		}
-	}
-	.landing-task-section {
-		//width: calc(24.87% - 6px);
-		// width: 30%;
-		// margin-left: 10px;
 	}
 }
 .landing-page-col-layout {
@@ -743,7 +735,10 @@
 			.task-box {
 				padding: 0;
 				position: relative;
-				p {
+				.MuiFormControlLabel-root {
+					margin-left: 0;
+				}
+				.MuiTypography-body1 {
 					width: 100%;
 					padding: 5px 0 5px 28px;
 					@include transition-default;
