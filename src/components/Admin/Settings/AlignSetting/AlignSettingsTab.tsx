@@ -90,8 +90,9 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 		<>
 			<Tabs className='okr-tab-button align-setting-tab-button ' value={tabSelected} aria-label='Align Tabs'>
 				<Tab
+					className='align-tab'
 					icon={<AlignSettingIcon />}
-					label={`${t('alignSettingsLabel')}`}
+					label={`${t('alignLabel')}`}
 					onClick={(e) => handleTabClick(e, 0)}
 					value={0}
 					{...a11yProps(0)}

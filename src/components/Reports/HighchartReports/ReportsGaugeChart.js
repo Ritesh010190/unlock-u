@@ -32,7 +32,7 @@ export const ReportsGaugeChart = (props) => {
 		opacity,
 		chartHight,
 		paneBackgroundColor,
-		isEngagement = false,
+		isKpiStatusChart = false,
 	} = props;
 
 	const { myOrgMemberProgress, myTeamMemberProgress, myProgress } = overAllProgress || {};
@@ -281,9 +281,11 @@ export const ReportsGaugeChart = (props) => {
 
 	return (
 		<>
-			<Box className={`radial-chart radial-high-chart ${isOrgReport ? 'org-report' : ''}`}>
+			<Box className={`radial-chart radial-high-chart ${isOrgReport || isKpiStatusChart ? 'org-report' : ''}`}>
 				<Box className='radial-chart-area'>
-					{!isOrgReport ? (
+					{isOrgReport || isKpiStatusChart ? (
+						<Box className='radial-chart-ct-image'>{progress}%</Box>
+					) : (
 						<Box className='radial-chart-ct-image'>
 							{!teamOkrProgress ? (
 								<Avatar className={'avatar-type1'} src={loginUser.imagePath || ''}>
@@ -313,12 +315,31 @@ export const ReportsGaugeChart = (props) => {
 								<OrgIcon />
 							)}
 						</Box>
-					) : (
-						<Box className='radial-chart-ct-image'>{progress}%</Box>
 					)}
 					<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
 				</Box>
-				{!isOrgReport ? (
+				{isKpiStatusChart === true ? (
+					<Box className='kpi-status-list'>
+						<List className='' disablePadding>
+							<ListItem className='kpi-status'>
+								<span className='on-track'></span>
+								<Typography variant='body2'>{t('onTrackLabel')}</Typography>
+							</ListItem>
+							<ListItem className='kpi-status'>
+								<span className='on-lagging'></span>
+								<Typography variant='body2'>{t('laggingLabel')}</Typography>
+							</ListItem>
+							<ListItem className='kpi-status'>
+								<span className='as-risk'></span>
+								<Typography variant='body2'>{t('atRiskLabel')}</Typography>
+							</ListItem>
+							<ListItem className='kpi-status '>
+								<span className='not-started'></span>
+								<Typography variant='body2'>{t('notStartedLabel')}</Typography>
+							</ListItem>
+						</List>
+					</Box>
+				) : !isOrgReport ? (
 					<Box className={`radial-legend ${teamOkrProgress ? 'radial-legend-team' : ''}`}>
 						<List component='ul' disablePadding>
 							{isTeamReport ? (

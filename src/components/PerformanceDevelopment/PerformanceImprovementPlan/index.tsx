@@ -64,10 +64,38 @@ export const PerformanceImprovementPlan = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { reloadPIP, pipImprovementData } = useSelector((state: any) => state?.performanceImprovementPlanReducer);
+	
 	let defaultFinalSettings = {
 		...{
 			resolvedStatus: [],
+			status: [{ performanceImprovementPlanStatusId: 1, name: 'Active' }],
+			start: [],
+			filterData: [{ performanceImprovementPlanStatusId: 1, name: 'Active', type: 'status' }],
+			timeframe: [],
+		},
+	};
+	let defaultEmptyFinalSettings = {
+		...{
+			resolvedStatus: [],
 			status: [],
+			start: [],
+			filterData: [],
+			timeframe: [],
+		},
+	};
+	let defaultFinalEmptyLocaleSettings = {
+		...{
+			resolvedStatus: [],
+			status: [],
+			start: [],
+			filterData: [],
+			timeframe: [],
+		},
+	};
+	let defaultFinalLocaleSettings = {
+		...{
+			resolvedStatus: [],
+			status: [1],
 			start: [],
 			filterData: [],
 			timeframe: [],
@@ -1628,7 +1656,9 @@ export const PerformanceImprovementPlan = (props: any) => {
 											selectedFilterDateRange={selectedFilterDateRange}
 											minDateValue={new Date(new Date().setFullYear(new Date().getFullYear() - 10))}
 											maxDateValue={new Date(new Date().setFullYear(new Date().getFullYear() + 10))}
-											defaultLocalSettings={defaultFinalSettings}
+											defaultLocalSettings={defaultFinalLocaleSettings}
+											defaultLocalEmptySettings={defaultFinalEmptyLocaleSettings}
+											defaultEmptyFinalSettings={defaultEmptyFinalSettings}
 											pipFiltersList={pipFiltersList}
 										/>
 									) : (

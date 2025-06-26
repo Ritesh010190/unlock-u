@@ -26,7 +26,7 @@ export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`alignment-tabpanel-${index}`}
-			aria-labelledby={`alignment-tab-${index}`}
+			aria-labelledby={value === index ? `alignment-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
@@ -42,8 +42,8 @@ AlignmentMapTabPanel.propTypes = {
 
 function a11yProps(index: number) {
 	return {
-		id: `alignment-inner-tab-${index}`,
-		'aria-controls': `alignment-inner-tabpanel-${index}`,
+		id: `alignment-tab-${index}`, // Ensure this matches the aria-labelledby in AlignmentMapTabPanel
+		'aria-controls': `alignment-tabpanel-${index}`,
 	};
 }
 
@@ -68,7 +68,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					//icon={<TeamIcon />}
 					label={
 						<>
-							{t('TeamOkrsLabel')}
+							{t('teamOkrsLabel')}
 							<span className='arrowIcon' onClick={handleClick}>
 								<BottomArrowIcon />
 							</span>
@@ -81,7 +81,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					className={`tabs-team-btn ${tabValue === 1 ? 'active' : ''}`}
 					text={
 						<>
-							{t('TeamOkrsLabel')}
+							{t('teamOkrsLabel')}
 							<span className='arrowIcon'>
 								<BottomArrowIcon />
 							</span>

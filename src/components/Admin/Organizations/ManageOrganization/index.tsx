@@ -551,7 +551,10 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															{item &&
 															item?.teamHeadResponse?.imagePath &&
 															item?.teamHeadResponse?.imagePath.trim() !== '' ? (
-																<Avatar src={item?.teamHeadResponse?.imagePath} />
+																<Avatar
+																	src={item?.teamHeadResponse?.imagePath}
+																	alt={`${item?.teamHeadResponse?.firstName} ${item?.teamHeadResponse?.lastName}`}
+																/>
 															) : item && item?.teamHeadResponse?.firstName ? (
 																<Avatar>
 																	{getUserName({

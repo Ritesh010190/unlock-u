@@ -78,13 +78,16 @@ export const Goals: React.FC<any> = (props) => {
 	const currentUser: any = getCurrentUserDetails();
 	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
-	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
+	const { userSelectedCycle, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 
 	useEffect(() => {
 		setShowArchiveList(false);
 	}, [userSelectedCycle]);
 
 	useEffect(() => {
+		if (dashboardCurrentTab === 9) {
+			return;
+		}
 		const selectedYear = getLocalStorageItem('year') || year;
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
 		if (!currentUser) {

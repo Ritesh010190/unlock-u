@@ -459,7 +459,7 @@ body {
 		background: $color-white;
 		padding: 0.25em 1.09375em;
 		@include transition-default;
-		border: 1px solid $color-primary1;
+		border: 1.4px solid $color-primary1;
 		&:hover {
 			background-color: $color-white;
 			@include button-shadow;
@@ -467,11 +467,11 @@ body {
 		&.Mui-disabled {
 			background-color: $color-white;
 			color: $color-hover;
-			border: 1px solid $color-hover;
+			border: 1.4px solid $color-hover;
 		}
 	}
 	.btn-add-key {
-		border: 1px solid rgba($color-input-field, 0.5);
+		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		padding: 9px 18px;
 		color: $color-primary1;

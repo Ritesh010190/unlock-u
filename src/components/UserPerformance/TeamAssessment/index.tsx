@@ -1001,7 +1001,7 @@ export const TeamsAssessment = (props: any) => {
 																		</Typography>
 																	</Box>
 																</TableCell>
-																{/* {((0 && teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible) ||
+																{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
 																	teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen) && (
 																	<TableCell
 																		align='center'
@@ -1020,7 +1020,7 @@ export const TeamsAssessment = (props: any) => {
 																			</Typography>
 																		</Box>
 																	</TableCell>
-																)} */}
+																)}
 																{checkSupportPermission(supportModuleAlignOkr) &&
 																	teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																		<TableCell
@@ -1309,7 +1309,8 @@ export const TeamsAssessment = (props: any) => {
 																					)}
 																				</Box>
 																			</TableCell>
-																			{/* {((0 && teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible) ||
+
+																			{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
 																				teamAssessmentResponse?.myTeamsAssessment
 																					?.isThreeSixtyAssessmentPeriodOpen) && (
 																				<TableCell className='user-col3-1 three-sixty-column col-small'>
@@ -1392,15 +1393,14 @@ export const TeamsAssessment = (props: any) => {
 																										icon={<Perform360Icon />}
 																										text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
 																									/>
-																									{/*  */}
-																			{/*</Box>
+																								</Box>
 																							) : (
 																								<></>
 																							)}
 																						</Box>
 																					</Box>
 																				</TableCell>
-																			)} */}
+																			)}
 																			{checkSupportPermission(supportModuleAlignOkr) &&
 																				teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																					<TableCell className='user-col4 blue-color-column col-small'>
@@ -1745,7 +1745,7 @@ export const TeamsAssessment = (props: any) => {
 						<UserSnapshot
 							openSnapshot={openSnapshot}
 							selectedUser={selectedUser}
-							// performanceCycle={performanceCycle}
+							performanceCycle={performanceCycle}
 							handleDrawerClose={handleDrawerClose}
 							// isTeamAssessment={props.fromTeamAssessment ? true : false}
 						/>

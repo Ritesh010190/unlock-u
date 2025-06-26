@@ -1,5 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { OrganizationKpisList } from './OrganizationKpisList';
+import { Box } from '@material-ui/core';
 
 export const OrganizationKpis: React.FC<any> = (props: any) => {
 	const { handleEditOrgKpisClick } = props;
@@ -15,8 +16,9 @@ export const OrganizationKpis: React.FC<any> = (props: any) => {
 		});
 	};
 	const handleCloneSubmit = async (e: React.ChangeEvent<HTMLInputElement>, cloneObj: any) => {};
+	//
 	return (
-		<>
+		<Box className='org-kpi-setting-container'>
 			<OrganizationKpisList
 				{...props}
 				//handleCloneOkr={handleCloneOkr}
@@ -27,6 +29,6 @@ export const OrganizationKpis: React.FC<any> = (props: any) => {
 				handleCloseModal={handleCloneOkr}
 				handleCloneSubmit={handleCloneSubmit}
 			/> */}
-		</>
+		</Box>
 	);
 };

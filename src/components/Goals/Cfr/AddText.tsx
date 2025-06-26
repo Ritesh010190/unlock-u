@@ -38,6 +38,8 @@ export const AddText: React.FC<any> = (props) => {
 		handleEnterClick,
 		setUnsavedCfrProps,
 		taskEditor,
+		useStaticData = false,
+		userListingData = [],
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -54,6 +56,16 @@ export const AddText: React.FC<any> = (props) => {
 	}, [showEditor]);
 
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
+		if (useStaticData === true) {
+			// Simulate async operation (e.g., fetching data)
+			new Promise((resolve) => setTimeout(resolve, 1000));
+			let userListingDataCpy = [...userListingData].filter(
+				(user: any) =>
+					user.firstName.toLowerCase().includes(searchStr.toLowerCase()) ||
+					user.lastName.toLowerCase().includes(searchStr.toLowerCase())
+			);
+			return { data: { entityList: userListingDataCpy } };
+		}
 		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
 
@@ -155,6 +167,8 @@ export const AddText: React.FC<any> = (props) => {
 								uploadImage={true}
 								showEmoticons={true}
 								globalSearchAPIWithTeam={searchCustomEmployee}
+								userListingData={userListingData}
+								useStaticData={useStaticData}
 							/>
 						</Box>
 					</Box>

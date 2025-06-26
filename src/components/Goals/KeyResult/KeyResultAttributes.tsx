@@ -1107,20 +1107,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Grow>
 										)}
 									</Popper>
+									<Box className='helperText-bottom'>
+										{krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
+											<span className='error-field'>
+												<ErrorIcon />
+												{krAttrDateError?.helperText}
+											</span>
+										)}
+									</Box>
 								</Box>
 								{/* {selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 5 ? (
 									<Box className='msg'>{t('trackingProgress')}</Box>
 								) : (
 									<></>
 								)} */}
-								<Box className='helperText-bottom'>
-									{krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
-										<span className='error-field'>
-											<ErrorIcon />
-											{krAttrDateError?.helperText}
-										</span>
-									)}
-								</Box>
 							</Box>
 
 							{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (

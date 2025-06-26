@@ -29,6 +29,21 @@
 			}
 		}
 	}
+	&.create-default-kpi {
+		.create-default-okr-card {
+			.create-default-okr-card-inner {
+				.create-default-kr {
+					.create-default-kr-inner {
+						.create-default-kr-head {
+							.create-default-kr-head-inner {
+								@include align-items(flex-start);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }
 /**default okr assign role**/
 .default-assign {

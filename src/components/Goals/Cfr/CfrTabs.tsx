@@ -13,7 +13,7 @@ export const CfrTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`cfr-tab-${index}`}
-			aria-labelledby={`cfr-tab-${index}`}
+			aria-labelledby={value === index ? `cfr-tab-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
@@ -39,7 +39,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const currentUser = getCurrentUserDetails();
 	const onlyConversationVisible = () => {
-		return type === 4;
+		return type === 4 || type === 5;
 	};
 	return (
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>

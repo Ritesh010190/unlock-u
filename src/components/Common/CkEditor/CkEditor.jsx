@@ -161,6 +161,7 @@ export default class CkEditor extends React.Component {
 	}
 
 	getFeedItems = async (text) => {
+		//here
 		let resp = await this.props.globalSearchAPIWithTeam(text, 1, 15, 1);
 		let entityList = resp.data.entityList;
 		if (entityList) {

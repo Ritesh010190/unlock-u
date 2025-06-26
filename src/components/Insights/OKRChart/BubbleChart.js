@@ -68,7 +68,7 @@ const BubbleChart = ({
 		},
 
 		xAxis: {
-			categories: [t('InsightsCategoriesAtRisk'), t('InsightsCategoriesLagging'), t('InsightsCategoriesOnTrack')],
+			categories: [t('atRiskLabel'), t('laggingLabel'), t('onTrackLabel')],
 			tickmarkPlacement: 'between',
 			min: 0,
 			max: 2,

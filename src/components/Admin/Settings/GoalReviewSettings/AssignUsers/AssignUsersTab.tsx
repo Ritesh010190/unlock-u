@@ -16,7 +16,7 @@ export const AssignUsersTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`assign-user-${index}`}
-			aria-labelledby={`assign-user-${index}`}
+			aria-labelledby={value === index ? `assign-user-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box>{children}</Box>}

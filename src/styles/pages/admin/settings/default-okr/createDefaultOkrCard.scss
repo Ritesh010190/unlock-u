@@ -20,8 +20,8 @@
 			@include animation(slide-down 1s);
 			position: relative;
 			.create-default-kr-inner {
-				min-height: 88px;
-				padding: 13px 20px 13px 32px;
+				min-height: 80px;
+				padding: 10px 20px 10px 32px;
 				background: $color-bg-form;
 				@include border-radius(6px);
 				.create-default-kr-head {
@@ -52,6 +52,24 @@
 					}
 					.create-default-kr-head-inner {
 						@include flex;
+						@include align-items(center);
+						.progress-bar-section {
+							width: 50%;
+						}
+						.create-default-kr-head-inner-left,
+						.create-default-kr-head-inner-right {
+							width: 50%;
+						}
+						.create-default-kr-head-inner-left {
+							.add-kr {
+								width: 100%;
+							}
+						}
+						.create-default-kr-head-inner-right {
+							.default-assign {
+								width: 100%;
+							}
+						}
 					}
 				}
 				.create-default-kr-content {
@@ -78,12 +96,59 @@
 							}
 						}
 						.assign-role-settings-list {
-							&.no-weightage {
+							.okr-list-panel-head {
+								> ul {
+									> li {
+										&:before {
+											bottom: auto;
+											top: 11px;
+										}
+									}
+								}
+							}
+							&.assign-kpi-role-settings-list {
 								.okr-list-panel-head,
 								.assign-role-panel-content {
-									.assign-role-col1,
-									.assign-role-col2 {
-										width: 36%;
+									ul {
+										li {
+											&.assign-role-col1 {
+												width: 25%;
+												padding-left: 0;
+											}
+											&.assign-role-col2 {
+												width: 15%;
+											}
+											&.assign-role-col3 {
+												width: 20%;
+											}
+											&.assign-role-col4 {
+												width: 25%;
+											}
+											&.assign-role-col5 {
+												width: 15%;
+												&.edit-for-all-col {
+													.switch-button {
+														min-height: 60px;
+													}
+												}
+											}
+										}
+									}
+								}
+								&.no-weightage {
+									.okr-list-panel-head,
+									.assign-role-panel-content {
+										ul {
+											li {
+												&.assign-role-col1,
+												&.assign-role-col2 {
+													width: 34%;
+												}
+												&.assign-role-col4 {
+													width: 32%;
+												}
+											}
+										}
 									}
 								}
 							}
@@ -342,6 +407,47 @@
 			}
 			&.assign-role-col4 {
 				width: 28%;
+				.kr-metrics-fileds {
+					.kr-metrics-fileds-inner {
+						min-height: 45px;
+						@include align-items(center);
+						.matrics-field-seprator {
+							margin: 0 7px;
+						}
+						.MuiFormHelperText-root {
+							&.Mui-error {
+								min-width: 175px;
+								z-index: 9;
+								bottom: auto;
+								top: 100%;
+							}
+						}
+					}
+					.MuiInputBase-root {
+						background: $color-white;
+						.MuiInput-input {
+							color: $color-primary2;
+							background: $color-white;
+							&.Mui-disabled {
+								background: $color-bg-teamstag;
+								border-color: rgba($color-input-field, 0.5);
+								color: rgba($color-primary2, 0.5);
+								box-shadow: none;
+							}
+						}
+						&.Mui-disabled {
+							background: $color-bg-teamstag;
+							svg {
+								path {
+									fill: rgba($color-primary2, 0.5);
+								}
+							}
+						}
+					}
+				}
+				.switch-button {
+					margin-bottom: 15px;
+				}
 			}
 		}
 	}
@@ -587,4 +693,15 @@
 			}
 		}
 	}
+}
+
+.create-kpi-card-wrap {
+	.create-default-okr-card {
+		.create-deafult-okr-actions {
+			margin-right: 10px;
+		}
+	}
+}
+
+.assign-kpi-role-settings-list {
 }

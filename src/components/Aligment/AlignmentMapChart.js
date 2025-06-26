@@ -206,9 +206,7 @@ const AlignmentMapChart = (props) => {
 							loadOkr={toggleDetailsCard}
 							loadKRList={toggleKrDetailsCard}
 							toggleVirtualLink={toggleVirtualLink}
-
 						/>
-
 					);
 				})
 				.render(treeData.expand, treeData.screenLevel === 1);
@@ -216,7 +214,6 @@ const AlignmentMapChart = (props) => {
 		}
 	};
 	const toggleDetailsCard = (nodeId) => {
-
 		if (treeData.screenLevel === 1) {
 			const data = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
 			const copy = data.map((item) => ({ ...item }));
@@ -237,7 +234,6 @@ const AlignmentMapChart = (props) => {
 				rootMargin: 10,
 				rootOtherMargin: 10,
 			});
-
 		}
 	};
 
@@ -282,7 +278,7 @@ const AlignmentMapChart = (props) => {
 			if (kr.parent.parentChildContributors && kr.parent.parentChildContributors.length > 0) {
 				data.tileType = 3;
 				data.okrViewKeyResults = kr.parent.parentChildContributors.map((item) => {
-					return { ...item, id: 'parent_' + item.goalKeyId + '_cont', teamId: kr.teamId  };
+					return { ...item, id: 'parent_' + item.goalKeyId + '_cont', teamId: kr.teamId };
 				});
 				if (kr.parent.parentChildContributors.length === 0) {
 					data.isNoParent = true;
@@ -497,19 +493,19 @@ const AlignmentMapChart = (props) => {
 		let selectedData =
 			selectedTeamDetail && selectedTeamDetail.teamId
 				? {
-					...selectedTeamDetail,
-					imagePath: selectedTeamDetail.teamLogo,
-					fullName: selectedTeamDetail.teamName,
-				}
+						...selectedTeamDetail,
+						imagePath: selectedTeamDetail.teamLogo,
+						fullName: selectedTeamDetail.teamName,
+				  }
 				: searchSelectedUser && searchSelectedUser?.employeeId
-					? {
+				? {
 						...searchSelectedUser,
 						fullName: searchSelectedUser.firstName + ' ' + searchSelectedUser.lastName,
-					}
-					: {
+				  }
+				: {
 						...selectedUserDetails,
 						fullName: selectedUserDetails.firstName + ' ' + selectedUserDetails.lastName,
-					};
+				  };
 		let avatarClass = selectedTeamDetail && selectedTeamDetail.teamId ? 'team-avatar-small' : '';
 		return (
 			<>
@@ -554,7 +550,7 @@ const AlignmentMapChart = (props) => {
 						)}
 						<Tooltip arrow title={selectedData.fullName}>
 							{selectedData.imagePath ? (
-								<Avatar src={selectedData.imagePath} className={`${avatarClass}`} />
+								<Avatar src={selectedData.imagePath} className={`${avatarClass}`} alt={selectedData.fullName} />
 							) : (
 								<Avatar
 									style={{
@@ -693,7 +689,7 @@ const AlignmentMapChart = (props) => {
 								{...props}
 								goal={{ selectedUser: [], raisedForId: [] }}
 								onSelectedUser={onSelectedUser}
-								removeUser={() => { }}
+								removeUser={() => {}}
 								addKey={{ type: 'map' }}
 								fieldLabel={''}
 								fetchCycleUsers={true}

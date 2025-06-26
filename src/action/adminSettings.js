@@ -98,6 +98,18 @@ import {
 	goalReveiwStatusDownloadReportAPI,
 	goalReveiwDetailsDownloadReportAPI,
 	downloadSelfAssessmentCycleDataAPI,
+	validateBulkUploadKpiApi,
+	bulkUploadKpiApi,
+	createSkillFrameworkAPI,
+	frameworkListAPI,
+	getLevelsByParentAndLevelAPI,
+	addLevelsDataAPI,
+	deleteLevelsDataAPI,
+	skillListAPI,
+	updateSkillFrameworkAPI,
+	skillMasterDataAPI,
+	skillDrawerPostAPI,
+	deleteSkillFrameworkAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
@@ -135,6 +147,7 @@ import {
 	GET_PERFORMANCE_REVIEW_FAILED,
 	SET_PERFORMANCE_REVIEW_DRUSERDATA,
 	SET_PERFORMANCE_SELF_REVIEW_DRUSERDATA,
+	SET_SKILL_FRAMEWORK_LIST_RELOAD,
 } from './actionTypes';
 const searchPending = () => ({
 	type: actionTypes.SEARCH_PENDING,
@@ -836,6 +849,18 @@ export const bulkUploadGoalForm = (data) => {
 	};
 };
 
+export const validateBulkUploadKpiList = (data) => {
+	return () => {
+		return validateBulkUploadKpiApi(data);
+	};
+};
+
+export const bulkUploadKpiList = (data) => {
+	return () => {
+		return bulkUploadKpiApi(data);
+	};
+};
+
 export const savePerformanceWorkflow = (data) => {
 	return () => {
 		return savePerformanceWorkflowAPI(data);
@@ -936,3 +961,63 @@ export const reviewReconsiderBulk = (payload) => {
 		return reviewReconsiderBulkAPI(payload);
 	};
 };
+export const createSkillFramework = (payload) => {
+	return () => {
+		return createSkillFrameworkAPI(payload);
+	};
+};
+export const frameworkList = (data) => {
+	return () => {
+		return frameworkListAPI(data);
+	};
+};
+export const getLevelsByParentAndLevel = (data) => {
+	return () => {
+		return getLevelsByParentAndLevelAPI(data);
+	};
+};
+export const addLevelsData = (data) => {
+	return () => {
+		return addLevelsDataAPI(data);
+	};
+};
+
+export const deleteLevelsData = (data) => {
+	return () => {
+		return deleteLevelsDataAPI(data);
+	};
+};
+
+export const skillListDataApi = (data) => {
+	return () => {
+		return skillListAPI(data);
+	};
+};
+export const updateSkillFramework = (data) => {
+	return () => {
+		return updateSkillFrameworkAPI(data);
+	};
+};
+
+export const deleteSkillFramework = (data) => {
+	return () => {
+		return deleteSkillFrameworkAPI(data);
+	};
+};
+
+export const skillDrawerDataApi = (data) => {
+	return () => {
+		return skillMasterDataAPI(data);
+	};
+};
+
+export const skillDrawerPost = (data) => {
+	return () => {
+		return skillDrawerPostAPI(data);
+	};
+};
+
+export const setRelaodSkillFramework = (payload) => ({
+	type: SET_SKILL_FRAMEWORK_LIST_RELOAD,
+	payload,
+});

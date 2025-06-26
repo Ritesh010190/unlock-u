@@ -314,7 +314,7 @@ const LetterGen: React.FC = (props: any) => {
 							</Box>
 						</Box>
 
-						<Box className='lg-area-cal'>
+						{/* <Box className='lg-area-cal'>
 							<Box className='range-selector-calender'>
 								<ReactDateRangePicker
 									type={'PipDateRange'}
@@ -351,7 +351,7 @@ const LetterGen: React.FC = (props: any) => {
 									<></>
 								)}
 							</Box>
-						</Box>
+						</Box> */}
 
 						<Box className='goal-okr-filter alignment-map-filter lg-okr-filter' style={{ display: 'none' }}>
 							<Box className={`filter-chip `}>

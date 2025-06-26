@@ -49,6 +49,8 @@ import {
 	GOAL_CYCLE_DOWNLOAD,
 	PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD,
 	PERFORMANCE_FORM_BULK_UPLOAD,
+	KPI_VALIDATE_BULK_UPLOAD,
+	KPI_BULK_UPLOAD,
 	SAVE_PERFORMANCE_WORKFLOW,
 	SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE,
 	POST_GOALS_REVIEW,
@@ -88,6 +90,16 @@ import {
 	GOAL_REVIEW_STATUS_REPORT,
 	GOAL_REVIEW_DETAILS_REPORT,
 	DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA,
+	CREATE_SKILL_FRAMEWORK,
+	GET_FRAMEWORK_LIST,
+	GEL_LEVELS_BY_PARENT,
+	SKILL_ADD_LEVELS_DATA,
+	SKILL_DELETE_LEVELS_DATA,
+	GET_SKILL_LIST,
+	UPDATE_SKILL_FRAMEWORK,
+	GET_SKILL_MASTER_DATA,
+	DELETE_SKILL_FRAMEWORK,
+	POST_SKILL,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
@@ -178,6 +190,8 @@ export const getFinalRatingLogAPI = (data) => getRequest(`${FINAL_RATING_LOG_LIS
 
 export const validateBulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD}`, data);
 export const bulkUploadGoalFormApi = (data) => postRequest(`${PERFORMANCE_FORM_BULK_UPLOAD}`, data);
+export const validateBulkUploadKpiApi = (data) => postRequest(`${KPI_VALIDATE_BULK_UPLOAD}`, data);
+export const bulkUploadKpiApi = (data) => postRequest(`${KPI_BULK_UPLOAD}`, data);
 export const savePerformanceWorkflowAPI = (data) => putRequest(`${SAVE_PERFORMANCE_WORKFLOW}`, data);
 export const savePerformanceWorkflowCurrentStageAPI = (data) =>
 	getRequest(`${SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE}?${data}`, data);
@@ -206,3 +220,17 @@ export const goalReveiwDetailsDownloadReportAPI = (data) =>
 	downloadXLSFile(`${GOAL_REVIEW_DETAILS_REPORT}?${data}`, data);
 export const downloadSelfAssessmentCycleDataAPI = (data) =>
 	downloadXLSFile(`${DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA}?${data}`, data);
+export const createSkillFrameworkAPI = (data) => postRequest(`${CREATE_SKILL_FRAMEWORK}`, data);
+export const frameworkListAPI = (data) => postRequest(`${GET_FRAMEWORK_LIST}`, data);
+export const getLevelsByParentAndLevelAPI = (data) => postRequest(`${GEL_LEVELS_BY_PARENT}`, data);
+export const addLevelsDataAPI = (data) => postRequest(`${SKILL_ADD_LEVELS_DATA}`, data);
+export const deleteLevelsDataAPI = (data) => deleteRequest(`${SKILL_DELETE_LEVELS_DATA}/${data}`, data);
+export const skillListAPI = (data) => postRequest(`${GET_SKILL_LIST}`, data);
+export const updateSkillFrameworkAPI = (data) => putRequest(`${UPDATE_SKILL_FRAMEWORK}`, data);
+export const skillMasterDataAPI = (data) => getRequest(`${GET_SKILL_MASTER_DATA}`, data);
+export const deleteSkillFrameworkAPI = (data) => deleteRequest(`${DELETE_SKILL_FRAMEWORK}?id=${data}`, data);
+export const skillDrawerPostAPI = (data) => postRequest(`${POST_SKILL}`, data);
+
+
+
+

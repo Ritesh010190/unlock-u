@@ -340,7 +340,10 @@ export const CreateComment = (props: any) => {
 								<Box className='recog-user-info'>
 									<Box className='user-img'>
 										{commentsData?.imagePath ? (
-											<Avatar src={commentsData?.imagePath} />
+											<Avatar
+												src={commentsData?.imagePath}
+												alt={`${commentsData.firstName} ${commentsData.lastName}`}
+											/>
 										) : (
 											<Avatar>
 												{getUserName({

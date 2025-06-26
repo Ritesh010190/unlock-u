@@ -33,6 +33,7 @@ import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotesImg from '../../images/no-found-notes.svg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { KpiApprovals } from './KpiApprovals';
 
 export const GlobalTask: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -899,7 +900,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='page-subheader-right'>
 						<Box className='page-subheader-right-inner'>
-							<Header {...props} fromTab={true} isTask={true} />
+							<Header {...props} fromTab={true} isTask={true} showKpiCycleSelector={tabSelected === 4} />
 						</Box>
 					</Box>
 				</Box>
@@ -1013,6 +1014,9 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 							/>
 						)}
 					</>
+				</TaskTabPanel>
+				<TaskTabPanel value={tabSelected} index={4}>
+					<KpiApprovals />
 				</TaskTabPanel>
 				<TaskTabPanel value={tabSelected} index={2}>
 					<>

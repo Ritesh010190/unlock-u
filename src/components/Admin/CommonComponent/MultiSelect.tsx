@@ -72,7 +72,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				<Box className='search-user-result' id={`${'option-' + value}`}>
 					<Box className='search-user-img'>
 						{imagePath ? (
-							<Avatar src={imagePath} />
+							<Avatar src={imagePath} alt={label} />
 						) : (
 							<Avatar
 								style={{
@@ -128,7 +128,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 					<Box className={`search-user-result ${classList}`}>
 						<Box className='search-user-img'>
 							{imagePath ? (
-								<Avatar src={imagePath} />
+								<Avatar src={imagePath} alt={fieldLabelValue} />
 							) : (
 								<Avatar>{getUserName({ fullName: fieldLabelValue, firstName: '', lastName: '' })}</Avatar>
 							)}

@@ -88,7 +88,7 @@ const GlobalSearch = (props) => {
 		}
 	}, [props.globalSearchPage]);
 
-	const makeAndHandleRequest = async (query, page = 1) => {
+	const makeAndHandleRequest = async (query, page = 1, moduleName = 'global') => {
 		setDefaultId(true);
 		setLoading(true);
 		setInitial({ ...initial, isLoading: true });
@@ -96,8 +96,11 @@ const GlobalSearch = (props) => {
 			query = ref.current.getInput().value;
 		}
 		let resp;
+		console.log('search:::', module, moduleName);
 		if (fetchCycleUsers === true && (props.module === 'profile' || props.module === 'myGoal')) {
 			resp = await props.globalSearchAPIWithTeam(query, page, 99999, 1);
+		} else if (moduleName == 'kpi') {
+			resp = await props.globalSearchAPIWithTeam(query, page, 99999, 0);
 		} else if (fetchCycleUsers === true && props.module !== 'profile') {
 			resp = await props.globalSearchAPIWithTeam(query, page, 99999, 0);
 		} else {
@@ -189,9 +192,9 @@ const GlobalSearch = (props) => {
 		}
 	};
 
-	const _handleSearch = async (query) => {
+	const _handleSearch = async (query, moduleName) => {
 		setSearchClass(true);
-		const resp = await makeAndHandleRequest(query);
+		const resp = await makeAndHandleRequest(query, 1, moduleName);
 		setInitial({
 			...initial,
 			isLoading: false,
@@ -218,16 +221,16 @@ const GlobalSearch = (props) => {
 		}
 	};
 
-	const handleInputThrottled = (value) => {
+	const handleInputThrottled = (value, moduleName) => {
 		setSearchTyped(true);
 		setSearchClass(true);
-		delayedQuery(value);
+		delayedQuery(value, moduleName);
 		if (props?.addKey?.type === 'map') {
 			props.handleGlobalSearchClick(false);
 		}
 	};
 	const delayedQuery = useCallback(
-		_.debounce((q) => _handleSearch(q), 500),
+		_.debounce((q, m) => _handleSearch(q, m), 500),
 		[]
 	);
 
@@ -387,6 +390,9 @@ const GlobalSearch = (props) => {
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<Box className={searchClass ? 'search-menu-active' : ''}>
+				<label htmlFor={customId ? customId : 'src-input-field'} className='hidden-search-label'>
+					Search
+				</label>
 				<AsyncTypeahead
 					{...initial}
 					className={Boolean(customClass) ? customClass : ''}
@@ -401,7 +407,9 @@ const GlobalSearch = (props) => {
 					isLoading={loading}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
-					onSearch={handleInputThrottled}
+					onSearch={(value) => {
+						handleInputThrottled(value, module);
+					}}
 					onInputChange={_handleInputChange}
 					emptyLabel={!searchTyped ? <NoRecordFound text={''} /> : t('apiLoading')}
 					placeholder={placeHolderText ? placeHolderText : t('searchText')}

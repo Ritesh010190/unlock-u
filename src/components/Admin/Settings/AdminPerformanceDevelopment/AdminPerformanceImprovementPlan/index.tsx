@@ -95,6 +95,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 										pipTitlePrefilledTextHistory: entity?.pipTitlePrefilledText || '',
 										isPIPTitlePrefilledEditableHistory: entity?.isPIPTitlePrefilledEditable || false,
 										isPastDateAllowedForPIPHistory: entity?.isPastDateAllowedForPIP || false,
+										isPipAcknowledgementEnabled: entity?.isPipAcknowledgementEnabled || false,
 								  }
 								: null;
 							setPerformancePlanSettingDetails(settingDetails);
@@ -144,9 +145,9 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 				delete requestParams.pipTitlePrefilledTextHistory;
 				delete requestParams.isPIPTitlePrefilledEditableHistory;
 				delete requestParams.isPastDateAllowedForPIPHistory;
-				requestParams.pipTitlePrefilledText = requestParams.isPIPTitlePrefilled
-					? requestParams.pipTitlePrefilledText
-					: '';
+					(requestParams.pipTitlePrefilledText = requestParams.isPIPTitlePrefilled
+						? requestParams.pipTitlePrefilledText
+						: '');
 				requestParams.isPIPTitlePrefilledEditable = requestParams.isPIPTitlePrefilled
 					? requestParams.isPIPTitlePrefilledEditable
 					: false;
@@ -170,6 +171,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 									pipTitlePrefilledTextHistory: requestParams?.pipTitlePrefilledText || '',
 									isPIPTitlePrefilledEditableHistory: requestParams?.isPIPTitlePrefilledEditable || false,
 									isPastDateAllowedForPIPHistory: requestParams?.isPastDateAllowedForPIP || false,
+									isPipAcknowledgementEnabled: requestParams?.isPipAcknowledgementEnabled || false,
 							  }
 							: null;
 						setPerformancePlanSettingDetails(settingDetails);
@@ -200,6 +202,7 @@ export const AdminPerformanceImprovementPlan: React.FC<any> = (props: any) => {
 						pipTitlePrefilledText: performancePlanSettingDetails?.pipTitlePrefilledTextHistory || '',
 						isPIPTitlePrefilledEditable: performancePlanSettingDetails?.isPIPTitlePrefilledEditableHistory || false,
 						isPastDateAllowedForPIP: performancePlanSettingDetails?.isPastDateAllowedForPIP || false,
+						isPipAcknowledgementEnabled: performancePlanSettingDetails?.isPipAcknowledgementEnabled || false,
 				  }
 				: null;
 			setPerformancePlanSettingDetails(settingDetails);

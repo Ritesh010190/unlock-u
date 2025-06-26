@@ -13,7 +13,7 @@ export const DefaultKpiTabPanel: React.FC<any> = (props: any) => {
 			role='tabpanel'
 			hidden={value !== index}
 			id={`default-obj-${index}`}
-			aria-labelledby={`default-obj-${index}`}
+			aria-labelledby={value === index ? `default-obj-${index}` : undefined}
 			{...other}
 		>
 			{value === index && <Box>{children}</Box>}

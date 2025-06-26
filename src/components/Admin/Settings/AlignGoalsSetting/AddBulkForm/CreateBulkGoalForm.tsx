@@ -158,14 +158,14 @@ export const CreateBulkGoalForm: React.FC<any> = (props) => {
 						</Typography>
 					</Box>
 				</Box>
-				{uploadFileData.fileName !== '' ? (
+				{uploadFileData?.fileName !== '' ? (
 					<Box className='uploading-content'>
 						<Box className='uploading-bar'>
 							<Box className='bar'>
 								<Box className='success'></Box>
 								<Box className='inner-bar'>
 									<Typography>
-										{t('UsersBulkUploadFileName')} : {uploadFileData.fileName ? uploadFileData.fileName : ''}
+										{t('UsersBulkUploadFileName')} : {uploadFileData?.fileName ? uploadFileData?.fileName : ''}
 									</Typography>
 									<Button
 										className='delete-icon'

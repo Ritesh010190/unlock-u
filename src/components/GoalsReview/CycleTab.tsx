@@ -62,7 +62,6 @@ export const CycleTab = (props: any) => {
 		setActiveStep((prevActiveStep: number) => prevActiveStep - 1);
 		dispatch(getGoalAlertConversation());
 	};
-	console.log('cycleData', cycleData, activeStep);
 	return (
 		<>
 			{cycleData && cycleData.length > 0 && (

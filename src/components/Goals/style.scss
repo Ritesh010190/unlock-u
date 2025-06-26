@@ -127,7 +127,7 @@
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
-		padding-bottom: 0.9375em;
+		padding-bottom: 8px;
 		legend {
 			padding-bottom: 0px !important;
 			margin-left: 5px;

@@ -77,7 +77,7 @@
 					@include border-radius(6px);
 					@include flex;
 					width: 100%;
-					cursor: pointer;
+					cursor: default;
 					&:hover {
 						border: 1.4px solid rgba($color-input-field, 0.5);
 					}
@@ -719,6 +719,84 @@
 					}
 				}
 			}
+		}
+	}
+	&.my-kpi-listing {
+		ul {
+			padding: 0 0 0 20px;
+			li {
+				.okr-objective {
+					.okr-after-edit {
+						&:hover {
+							border: 1.4px solid transparent;
+						}
+					}
+					&.kpi-text-field {
+						.okr-after-edit {
+							cursor: pointer;
+							&:hover {
+								border: 1.4px solid rgba($color-input-field, 0.5);
+							}
+						}
+					}
+				}
+			}
+		}
+		.okr-listing-wrapper {
+			.okr-listing-wrapper-inner {
+				.okr-head {
+					padding-top: 10px;
+					padding-bottom: 15px;
+				}
+				.okr-keys-listing {
+					.MuiCollapse-wrapperInner {
+						padding: 0 10px 20px 20px;
+						.okr-listing-wrapper-inner {
+							ul {
+								min-height: 90px;
+							}
+						}
+					}
+				}
+			}
+			.kr-listing-content {
+				.okr-listing-wrapper-inner {
+					.okr-col1-left {
+						padding-left: 15px;
+						position: relative;
+						.kpi-status-info {
+							@include flex;
+							margin-right: 15px;
+							.organization-chip {
+								background-color: $color-bg-info;
+								color: $color-tags;
+								border: 1px solid $color-tags;
+							}
+							.manager-chip {
+								background-color: $color-new-common7;
+								color: $color-new-common8;
+								border: 1px solid $color-new-common8;
+							}
+							.self-chip {
+								background-color: $color-new-common5;
+								color: $color-new-common6;
+								border: 1px solid $color-new-common6;
+							}
+							.draft-chip,
+							.on-track-chip,
+							.lagging-chip {
+								margin-left: 5px;
+							}
+						}
+					}
+				}
+			}
+		}
+		.card-toggle {
+			padding-top: 7px !important;
+		}
+		.progress-bar-section {
+			width: 100%;
 		}
 	}
 }

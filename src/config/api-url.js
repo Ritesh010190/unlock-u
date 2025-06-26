@@ -96,6 +96,9 @@ export const GET_SELF_REVIEW_LISTING = `${UserManagement}/PerformanceGoalReviewC
 export const GET_GOALS_CYCLE_DETAILS = `${UserManagement}/PerformanceGoalCycle/GetDetails`;
 export const PERFORMANCE_FORM_VALIDATE_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/ValidateBulkUploadGoalForm`;
 export const PERFORMANCE_FORM_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/BulkUploadGoalForm`;
+
+export const KPI_VALIDATE_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/BulkKpiValidate`;
+export const KPI_BULK_UPLOAD = `${UserManagement}/PerformanceGoalForm/ImportKpi`;
 export const PERFORMANCE_GOALS_CYCLE = `${UserManagement}/PerformanceGoalCycle`;
 export const IS_TIMEFRAME_OVERLAP = `${UserManagement}/PerformanceGoalCycle/TimeframeOverlap`;
 export const ASSIGN_USER_SEARCH_BY_NAME = `${UserManagement}/PerformanceGoalCycleEmployee/SearchAssignUserByName`;
@@ -602,6 +605,8 @@ export const FEEDBACK_PLAN_REASON = `${FEEDBACK_BASE_URL}/FeedbackReason`;
 export const PIP_CHECK_NOMINEE_EXISTS = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/IsNomineeExists`;
 export const PIP_ALERT = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/RedDotAlert`;
 export const PIP_DETAILS_PDF = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/pipPdf`;
+export const PIP_ACKNOWLEDGE = `${FEEDBACK_BASE_URL}/PerformanceImprovementPlan/Acknowledge`;
+export const FEEDBACK_ACKNOWLEDGE = `${FEEDBACK_BASE_URL}/EmployeeFeedback/AcknowledgeFeedback`;
 
 // Feedback Tab API endpoints
 export const NOMINEE_FEEDBACK_LIST = `${FEEDBACK_BASE_URL}/EmployeeFeedback/Get`;
@@ -705,3 +710,31 @@ export const REVIEW_BULK_RECONSIDER = `${UserManagement}/PerformanceGoalRatingAs
 export const GOAL_REVIEW_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/GoalReviewStatusReport`;
 export const GOAL_REVIEW_DETAILS_REPORT = `${FEEDBACK_BASE_URL}/Export/GoalReviewDetailReport`;
 export const DOWNLOAD_SELF_ASSESSMENT_CYCLE_DATA = `${FEEDBACK_BASE_URL}/Export/EmployeeOverviewForAI`;
+export const CREATE_KPI = `${OkrManagement}/MyKpi`;
+export const LIST_DEFAULT_KPI = `${OkrManagement}/KpiDashboard/List`;
+export const UPDATE_KPI = `${OkrManagement}/MyKpi/KpiKey`;
+export const KPI_DR_SEARCH = `${OkrManagement}/MyKpi/AllReportees`;
+export const DELETE_KPI = `${OkrManagement}/MyKpi`;
+export const KPI_DR_VIEW = `${OkrManagement}/KpiDashboard/kpiPeopleProgress`;
+export const KPI_PROGRESS = `${OkrManagement}/KpiDashboard/AllKpiProgressCard`;
+export const EXPORT_MY_KPI_REPORT = `${OkrManagement}/KpiDashboard/MyKpiReport`;
+export const UPDATE_MY_KPI_DESCRIPTION = `${OkrManagement}/MyKpi/KpiDescription`;
+export const KPI_PENDING_APPROVAL_LIST = `${OkrManagement}/KpiDashboard/PendingApprovalList`;
+export const KPI_APPROVAL_REQUEST = `${OkrManagement}/MyKpi/ApprovalRequest`;
+export const KPI_PERFORMANCE_SNAPSHOT_PROCESS = `${UserManagement}/PerformanceSnapshot/KpiSnapshotScore`;
+export const CREATE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/CreateSkillFramework`;
+export const GET_FRAMEWORK_LIST = `${OkrUserManagement}/skillFramework/GetSkillFramework`;
+export const GEL_LEVELS_BY_PARENT = `${OkrUserManagement}/skillFramework/GetLevelsByParentAndLevel`;
+export const SKILL_ADD_LEVELS_DATA = `${OkrUserManagement}/skillFramework/AddLevelsData`;
+export const SKILL_DELETE_LEVELS_DATA = `${OkrUserManagement}/skillFramework/DeleteLevelsData/`;
+export const GET_SKILL_LIST = `${OkrUserManagement}/Skill/GetSkill`;
+export const POST_SKILL = `${OkrUserManagement}/Skill/Create`;
+export const UPDATE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/UpdateSkillFramework`;
+export const GET_SKILL_MASTER_DATA = `${OkrUserManagement}/skillFramework/GetSkillAttributeMaster`;
+export const DELETE_SKILL_FRAMEWORK = `${OkrUserManagement}/skillFramework/DeleteSkillFramework`;
+
+
+
+
+
+

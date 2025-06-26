@@ -41,6 +41,7 @@ import { OKRButton } from '../Common/OKRButton';
 import LinearLoader from '../Common/Loader';
 import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
+import { isTemplateExpression } from 'typescript';
 //import {NotesImg} from '../../images/no-found-notes.svg';
 const NotesImg = require('../../images/no-found-notes.svg') as string;
 
@@ -386,25 +387,20 @@ const LetterTable = (props: any) => {
 	};
 
 	const handleBulkDelete = async () => {
+		if (checkedCount === 0) return;
 		setLoader(true);
-
-		setOpenDeleteDialog(true); // Show the confirmation modal
+		setOpenDeleteDialog(true);
 
 		const data = processBulkAction().map((item) => item.columnDataMappingId);
-		//handleDeleteLetterInformation(data);
 		setSelectedLetter(data);
 
-		// Reset the checked count
-
-		setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
-		// setTimeout(() => {
-		//   setCheckedCount(0);
-		// }, 3000);
-		if (checkedCount === 0) {
-			setCheckedCount(0);
-		}
-
 		setLoader(false);
+	};
+
+	const confirmDelete = () => {
+		handleDeleteLetterInformation(selectedLetter);
+		setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+		setCheckedCount(0);
 	};
 
 	const handleBulkDeleteConfirmation = () => {
@@ -517,7 +513,6 @@ const LetterTable = (props: any) => {
 					};
 				});
 
-				console.log(formattedData);
 				const initialCheckedCount = employees.filter((employee) => employee.isChecked).length;
 				setCheckedCount(initialCheckedCount);
 				setEmployees(formattedData);
@@ -840,7 +835,8 @@ const LetterTable = (props: any) => {
 				matchString={Enums.DELETE_TEXT}
 				handleConfirmClick={() => {
 					setOpenDeleteDialog(false);
-					handleDeleteLetterInformation(selectedLetter);
+					// handleDeleteLetterInformation(selectedLetter);
+					confirmDelete();
 				}}
 				headingText={t('deleteLetter')}
 				subHeading={t('deleteLetterSubHead')}
