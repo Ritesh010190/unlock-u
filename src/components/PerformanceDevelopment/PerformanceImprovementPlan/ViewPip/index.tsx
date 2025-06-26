@@ -376,7 +376,7 @@ export const ViewPip = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='pip-view-sub-head-right'>
-						{checkSupportPermission(supportModuleAlignGoals) && pipDetails.showButton && (
+						{checkSupportPermission(supportModuleAlignGoals) && pipDetails?.showButton && (
 							<OKRButton
 								className='btn-link-type1 font-weight-bold'
 								icon={<ResolveIcon />}
