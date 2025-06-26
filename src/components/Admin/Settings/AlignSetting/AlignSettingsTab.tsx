@@ -97,13 +97,13 @@ export const AlignSettingsTab: React.FC<any> = (props) => {
 					value={0}
 					{...a11yProps(0)}
 				/>
-				<Tab
+				{/* <Tab
 					icon={<CreateOKRIcon />}
 					label={`${t('orgnizationKpis')}`}
 					onClick={(e) => handleTabClick(e, 1)}
 					value={1}
 					{...a11yProps(1)}
-				/>
+				/> */}
 				{/* {parentOrganisation?.defaultOkrTagName && (
 					<Tab
 						className='arrow-tab'

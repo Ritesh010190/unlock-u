@@ -348,7 +348,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 								>
 									<Box className='popper-menu-inner'>
 										<List>
-											<ListItem
+											{/* <ListItem
 												className={currentSettingTab === 'skillFramework' ? 'active' : ''}
 												id='skill-development-link'
 												onClick={(e) => {
@@ -361,7 +361,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<SkillDevelopment />
 												</ListItemAvatar>
 												<ListItemText primary={t('skillDevelopment')} />
-											</ListItem>
+											</ListItem> */}
 											{checkSupportPermissionType(supportModuleAlignOkr) ? (
 												<ListItem
 													className={currentSettingTab === 'strategicObj' ? 'active' : ''}
