@@ -41,6 +41,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 		settingDurationStartDate: null,
 		settingDurationEndDate: null,
 		isAssignToAllEmployee: true,
+		isManagerApprovalRequired: false,
 		status: 1,
 		assignedEmployeeIds: [],
 	};
@@ -356,7 +357,11 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 		});
 		exportFromJSON({ data: updatedErrorLogMessage, fileName: 'error_report', exportType: 'csv' });
 	};
-
+	const handleAllowManagerApprovalRequire = (event: any) => {
+		const { checked } = event.target;
+		setIsGoalCycleFormEdited(true);
+		setGoalCycleData({ ...goalCycleData, isManagerApprovalRequired: checked });
+	};
 	const handleGoalCycleForm = async (requestPayload: any, type: string) => {
 		setLoader(true);
 		const updatedRequestPayload = { ...requestPayload };
@@ -457,48 +462,64 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 					<Box className='full-rectangular-card create-cycle-form-card'>
 						<Box className='add-cycle-form-wrapper'>
 							<Box className='add-cycle-form-fields'>
-								<Box
-									className={`add-cycle-name-field ${
-										goalCycleNameError?.type === 'name' && goalCycleNameError?.helperText ? 'custom-error-field' : ''
-									}`}
-								>
-									<TextField
-										id='name'
-										fullWidth
-										className='helperText-bottom'
-										placeholder={t('goalCycleNamePlaceholder')}
-										value={goalCycleData?.name || ''}
-										label={
-											<>
-												<NameRenameIcon /> {t('nameLabel')}
-												<i style={{ color: 'red' }}>*</i>
-											</>
-										}
-										name='name'
-										onChange={handleGoalCycleValueChange}
-										inputProps={{ maxLength: 50 }}
-										InputLabelProps={{
-											shrink: true,
-										}}
-										InputProps={{
-											'aria-label': t('nameLabel'),
-											disableUnderline: true,
-											disabled: goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed,
-										}}
-										error={goalCycleNameError?.type === 'name' && goalCycleNameError?.helperText ? true : false}
-										helperText={
-											goalCycleNameError?.type === 'name' &&
-											goalCycleNameError?.helperText && (
+								<Box className='add-cycle-name-fields-top'>
+									<Box
+										className={`add-cycle-name-field ${
+											goalCycleNameError?.type === 'name' && goalCycleNameError?.helperText ? 'custom-error-field' : ''
+										}`}
+									>
+										<TextField
+											id='name'
+											fullWidth
+											className='helperText-bottom'
+											placeholder={t('goalCycleNamePlaceholder')}
+											value={goalCycleData?.name || ''}
+											label={
 												<>
-													<ErrorIcon />
-													{goalCycleNameError?.helperText}
+													<NameRenameIcon /> {t('nameLabel')}
+													<i style={{ color: 'red' }}>*</i>
 												</>
-											)
-										}
-									/>
-									<Typography variant='h6' className='input-label-pad'>
-										{t('charactersRemaining')}: {getRemainingCharacter(goalCycleData?.name || '', 50)}
-									</Typography>
+											}
+											name='name'
+											onChange={handleGoalCycleValueChange}
+											inputProps={{ maxLength: 50 }}
+											InputLabelProps={{
+												shrink: true,
+											}}
+											InputProps={{
+												'aria-label': t('nameLabel'),
+												disableUnderline: true,
+												disabled: goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed,
+											}}
+											error={goalCycleNameError?.type === 'name' && goalCycleNameError?.helperText ? true : false}
+											helperText={
+												goalCycleNameError?.type === 'name' &&
+												goalCycleNameError?.helperText && (
+													<>
+														<ErrorIcon />
+														{goalCycleNameError?.helperText}
+													</>
+												)
+											}
+										/>
+										<Typography variant='h6' className='input-label-pad'>
+											{t('charactersRemaining')}: {getRemainingCharacter(goalCycleData?.name || '', 50)}
+										</Typography>
+									</Box>
+									<Box className='pd-card-switch'>
+										<FormControlLabel
+											control={
+												<Switch
+													id='isManagerApprovalRequired'
+													name='isManagerApprovalRequired'
+													checked={goalCycleData?.isManagerApprovalRequired || false}
+													inputProps={{ 'aria-label': 'controlled' }}
+													onChange={handleAllowManagerApprovalRequire}
+												/>
+											}
+											label={'Require Manager Approval'}
+										/>
+									</Box>
 								</Box>
 								<Box className={`calendar-fields`}>
 									<Box
