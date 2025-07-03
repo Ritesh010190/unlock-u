@@ -310,6 +310,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 				isAssignToAllEmployee: false,
 				status: statusType,
 				assignedUsers: selectedUsersOptions,
+				isManagerApprovalRequired: goalCycleData?.isManagerApprovalRequired || false,
 			};
 			if (statusType === 1) {
 				//timeframe overlap not check for draft
