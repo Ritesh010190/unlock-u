@@ -41,7 +41,7 @@ export const CreateCycleForm: React.FC<any> = (props: any) => {
 		settingDurationStartDate: null,
 		settingDurationEndDate: null,
 		isAssignToAllEmployee: true,
-		isManagerApprovalRequired: false,
+		isManagerApprovalRequired: true,
 		status: 1,
 		assignedEmployeeIds: [],
 	};
