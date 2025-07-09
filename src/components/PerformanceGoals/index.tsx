@@ -518,7 +518,7 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					) : (
-						<Box className='user-goals-section-content'>
+						<Box className='user-goals-section-content '>
 							{performanceGoalsList?.performanceGoalSetListingCategories &&
 							performanceGoalsList?.performanceGoalSetListingCategories?.length ? (
 								performanceGoalsList?.performanceGoalSetListingCategories?.map((item: any, catIndex: number) => (
@@ -946,7 +946,9 @@ export const PerformanceGoals: React.FC<any> = (props) => {
 							? t('reconsiderGoal')
 							: openDeleteDialog.status === 2
 							? t('userApproval')
-							: t('approveGoal')
+							: openDeleteDialog.isManagerApprovalRequired
+							? t('approveGoal')
+							: t('submitGoalsMyGoals')
 					}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={openDeleteDialog}
