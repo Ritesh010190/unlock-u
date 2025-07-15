@@ -302,15 +302,7 @@ export const UserAssessmentForm = (props: any) => {
 				{tenantData && tenantData.domainName === InfoprolearningDomainName ? (
 					selfAssessmentVisibilityData?.selfAssessment ? (
 						<>
-							<Box className='align-goals-download'>
-								<OKRButton
-									className='btn-circle-white download-btn'
-									icon={<DownloadIcon />}
-									handleClick={handleSelfAssessmentCycleData}
-									title={t('downloadPerformanceReport')}
-								/>
-							</Box>
-							{/* <Typography variant='h5'>
+							<Typography variant='h5'>
 								<Link
 									id={'download-temp-self-assess-guide'}
 									target='_blank'
@@ -322,7 +314,16 @@ export const UserAssessmentForm = (props: any) => {
 									</span>
 									{t('Self Assessment Guide')}
 								</Link>
-							</Typography> */}
+							</Typography>
+							
+							<Box className='align-goals-download'>
+								<OKRButton
+									className='btn-circle-white download-btn'
+									icon={<DownloadIcon />}
+									handleClick={handleSelfAssessmentCycleData}
+									title={t('downloadPerformanceReport')}
+								/>
+							</Box>
 						</>
 					) : (
 						<>
@@ -359,7 +360,7 @@ export const UserAssessmentForm = (props: any) => {
 							) : (
 								<></>
 							)}
-							{/* <Typography variant='h5'>
+							<Typography variant='h5'>
 								<Link
 									id={'download-temp-manager-assess-guide'}
 									target='_blank'
@@ -371,7 +372,7 @@ export const UserAssessmentForm = (props: any) => {
 									</span>
 									{t('Manager Guide')}
 								</Link>
-							</Typography> */}
+							</Typography>
 						</>
 					)
 				) : (
