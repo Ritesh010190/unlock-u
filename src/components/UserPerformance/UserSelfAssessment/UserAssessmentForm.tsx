@@ -316,14 +316,15 @@ export const UserAssessmentForm = (props: any) => {
 								</Link>
 							</Typography>
 							
-							<Box className='align-goals-download'>
+							{/* Hide report download
+							 <Box className='align-goals-download'>
 								<OKRButton
 									className='btn-circle-white download-btn'
 									icon={<DownloadIcon />}
 									handleClick={handleSelfAssessmentCycleData}
 									title={t('downloadPerformanceReport')}
 								/>
-							</Box>
+							</Box> */}
 						</>
 					) : (
 						<>
