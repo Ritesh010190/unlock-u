@@ -30,12 +30,41 @@ axios.interceptors.request.use((req) => {
 		req.headers['Authorization'] = 'Bearer ' + JSON.parse(tokenId);
 		req.headers['AccessTokenId'] = accessTokenId;
 	}
+
+	//get querystring part encrypted but not applicable for okrtrial
+	if (!req.url.includes('okrtrial') && !req.url.includes('tenant')) {
+		let [baseUrl, queryParam] = req.url.split('?');
+		if (queryParam) {
+			const encrypted = encryptXor(queryParam); // XOR + Base64 function
+			req.url = `${baseUrl}?enc=${encodeURIComponent(encrypted)}`;
+		}
+		if (req.method === 'post' || req.method === 'put') {
+			//req.data = encryptXor(req.data);
+		}
+	}
 	return req;
 });
 
 axios.interceptors.response.use(
-	function (response) {
-		return response;
+	async function (response) {
+		try {
+			//get querystring part encrypted but not applicable for okrtrial
+			if (!response.url.includes('okrtrial') && !response.url.includes('tenant')) {
+				if (typeof response.data === 'string') {
+					try {
+						const decryptedText = decryptResponse(response.data);
+						response.data = JSON.parse(decryptedText);
+						return response;
+					} catch (e) {
+						return response;
+					}
+				}
+				return response;
+			}
+			return response;
+		} catch (err) {
+			return response;
+		}
 	},
 	function (error) {
 		const originalRequest = error.config;
@@ -54,6 +83,35 @@ axios.interceptors.response.use(
 		}
 	}
 );
+function decryptResponse(encryptedBase64) {
+	const key = process.env.REACT_APP_ENCODE_DECODE_UNIQUE_KEY;
+
+	// Step 1: Base64 decodes
+	const decodedString = atob(encryptedBase64);
+
+	// Step 2: XOR decrypt
+	let decrypted = '';
+	for (let i = 0; i < decodedString.length; i++) {
+		decrypted += String.fromCharCode(decodedString.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+	}
+
+	return decrypted;
+}
+
+const encryptXor = (text) => {
+	var key = process.env.REACT_APP_ENCODE_DECODE_UNIQUE_KEY;
+	if (typeof text === 'object') {
+		text = JSON.stringify(text);
+	}
+	const encryptedChars = text.split('').map((char, i) => {
+		return String.fromCharCode(char.charCodeAt(0) ^ key.charCodeAt(i % key.length));
+	});
+
+	const xorEncrypted = encryptedChars.join('');
+	const base64Encoded = btoa(xorEncrypted); // Base64 encode
+	return base64Encoded;
+};
+
 // const refreshToken = (orgReq, type, resolve, reject) => {
 // const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 // msalInstance

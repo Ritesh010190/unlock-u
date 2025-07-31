@@ -468,7 +468,8 @@ export const Goals: React.FC<any> = (props) => {
 	const updateExpandOption = (isExpand: boolean) => {
 		const objective = getLocalStorageItem('currentKey');
 		removeLocalStorageItem('currentKey');
-		const allListData = (props.listOkrResult.myGoalOkrResponses && clone(props.listOkrResult.myGoalOkrResponses)) || [];
+		const allListData =
+			(props?.listOkrResult?.myGoalOkrResponses && clone(props?.listOkrResult?.myGoalOkrResponses)) || [];
 		// const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
 		// setArchiveMyGoalList(getUpdatedMainList(allArchiveData, objective, isExpand));
 		const allObjectiveData = clone(allListData).filter((data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE);
