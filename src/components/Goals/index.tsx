@@ -667,7 +667,7 @@ export const Goals: React.FC<any> = (props) => {
 	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
 		let maxGoalObjectiveId = 0;
-		if (listOkrResult.myGoalOkrResponses) {
+		if (listOkrResult?.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
 		}
 		if (parseInt(objectiveDetail.objectiveCycleId) === parseInt(cycleId)) {
