@@ -48,8 +48,7 @@ axios.interceptors.request.use((req) => {
 axios.interceptors.response.use(
 	async function (response) {
 		try {
-			var url = response?.url || response?.config?.url;
-			var url = response?.url || response?.config?.url;
+			let url = response?.url || response?.config?.url;
 			//get querystring part encrypted but not applicable for okrtrial
 			if (!url.includes('okrtrial') && !url.includes('tenant') && !url.includes('user')) {
 				if (typeof response.data === 'string') {
