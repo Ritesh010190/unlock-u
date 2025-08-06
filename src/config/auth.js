@@ -32,7 +32,11 @@ axios.interceptors.request.use((req) => {
 	}
 
 	//get querystring part encrypted but not applicable for okrtrial
-	if (!req.url.includes('okrtrial') && !req.url.includes('tenant') && !req.url.includes('user')) {
+	if (
+		req.url.match(/\bokrtrial\b/) === null &&
+		req.url.match(/\btenant\b/) === null &&
+		req.url.match(/\buser\b/) === null
+	) {
 		let [baseUrl, queryParam] = req.url.split('?');
 		if (queryParam) {
 			const encrypted = encryptXor(queryParam); // XOR + Base64 function
@@ -50,7 +54,7 @@ axios.interceptors.response.use(
 		try {
 			let url = response?.url || response?.config?.url;
 			//get querystring part encrypted but not applicable for okrtrial
-			if (!url.includes('okrtrial') && !url.includes('tenant') && !url.includes('user')) {
+			if (url.match(/\bokrtrial\b/) === null && url.match(/\btenant\b/) === null && url.match(/\buser\b/) === null) {
 				if (typeof response.data === 'string') {
 					try {
 						const decryptedText = decryptResponse(response.data);
@@ -99,7 +103,7 @@ function decryptResponse(encryptedBase64) {
 	// Step 3: XOR decrypt using key
 	const keyBytes = new TextEncoder().encode(key);
 	const decryptedBytes = encryptedBytes.map((byte, i) => byte ^ keyBytes[i % keyBytes.length]);
-	
+
 	// Step 4: Convert decrypted bytes back to string (UTF-8)
 	const decryptedText = new TextDecoder().decode(decryptedBytes);
 	return decryptedText;
