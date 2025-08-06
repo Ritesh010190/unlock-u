@@ -30,12 +30,42 @@ axios.interceptors.request.use((req) => {
 		req.headers['Authorization'] = 'Bearer ' + JSON.parse(tokenId);
 		req.headers['AccessTokenId'] = accessTokenId;
 	}
+
+	//get querystring part encrypted but not applicable for okrtrial
+	if (!req.url.includes('okrtrial') && !req.url.includes('tenant') && !req.url.includes('user')) {
+		let [baseUrl, queryParam] = req.url.split('?');
+		if (queryParam) {
+			const encrypted = encryptXor(queryParam); // XOR + Base64 function
+			req.url = `${baseUrl}?enc=${encodeURIComponent(encrypted)}`;
+		}
+		if (req.method === 'post' || req.method === 'put') {
+			//req.data = encryptXor(req.data);
+		}
+	}
 	return req;
 });
 
 axios.interceptors.response.use(
-	function (response) {
-		return response;
+	async function (response) {
+		try {
+			let url = response?.url || response?.config?.url;
+			//get querystring part encrypted but not applicable for okrtrial
+			if (!url.includes('okrtrial') && !url.includes('tenant') && !url.includes('user')) {
+				if (typeof response.data === 'string') {
+					try {
+						const decryptedText = decryptResponse(response.data);
+						response.data = JSON.parse(decryptedText);
+						return response;
+					} catch (e) {
+						return response;
+					}
+				}
+				return response;
+			}
+			return response;
+		} catch (err) {
+			return response;
+		}
 	},
 	function (error) {
 		const originalRequest = error.config;
@@ -54,6 +84,41 @@ axios.interceptors.response.use(
 		}
 	}
 );
+function decryptResponse(encryptedBase64) {
+	const key = process.env.REACT_APP_ENCODE_DECODE_UNIQUE_KEY;
+	if (!key) throw new Error('Encryption key is not defined.');
+	// Step 1: Decode URL-encoded Base64 string (if applicable)
+	const cleanedBase64 = decodeURIComponent(encryptedBase64);
+	// Step 2: Base64 decodes
+	const binary = atob(cleanedBase64);
+	// Step 3: XOR decrypt
+	const encryptedBytes = new Uint8Array(binary.length);
+	for (let i = 0; i < binary.length; i++) {
+		encryptedBytes[i] = binary.charCodeAt(i);
+	}
+	// Step 3: XOR decrypt using key
+	const keyBytes = new TextEncoder().encode(key);
+	const decryptedBytes = encryptedBytes.map((byte, i) => byte ^ keyBytes[i % keyBytes.length]);
+	
+	// Step 4: Convert decrypted bytes back to string (UTF-8)
+	const decryptedText = new TextDecoder().decode(decryptedBytes);
+	return decryptedText;
+}
+
+const encryptXor = (text) => {
+	var key = process.env.REACT_APP_ENCODE_DECODE_UNIQUE_KEY;
+	if (typeof text === 'object') {
+		text = JSON.stringify(text);
+	}
+	const encryptedChars = text.split('').map((char, i) => {
+		return String.fromCharCode(char.charCodeAt(0) ^ key.charCodeAt(i % key.length));
+	});
+
+	const xorEncrypted = encryptedChars.join('');
+	const base64Encoded = btoa(xorEncrypted); // Base64 encode
+	return base64Encoded;
+};
+
 // const refreshToken = (orgReq, type, resolve, reject) => {
 // const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 // msalInstance

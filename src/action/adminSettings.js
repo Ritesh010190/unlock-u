@@ -36,6 +36,7 @@ import {
 	reviewWorkflowReversalListAPI,
 	goalReviewListAPI,
 	goalCycleRecordListAPI,
+	synergitaReportListAPI,
 	getWorkflowReversalCycleListAPI,
 	goalCycleDetailsAPI,
 	addGoalCycleAPI,
@@ -525,6 +526,12 @@ export const goalWorkflowAssignUserListApi = (data) => {
 export const goalCycleRecordList = (data) => {
 	return () => {
 		return goalCycleRecordListAPI(data);
+	};
+};
+
+export const synergitaReports=(data)=>{
+	return () => {
+		return synergitaReportListAPI(data);
 	};
 };
 export const getWorkflowReversalCycleList = (data) => {
