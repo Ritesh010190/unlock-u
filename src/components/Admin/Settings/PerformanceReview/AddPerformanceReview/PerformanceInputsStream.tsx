@@ -135,7 +135,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		<Box className='col-full '>
 			{checkSupportPermissionType(supportModuleAlignOkr) ? (
 				<>
-					<Box className='setting-blue-box committed-okr-box'>
+					{/* <Box className='setting-blue-box committed-okr-box'>
 						<Box className='setting-blue-box-head'>
 							<Box className='head-left'>
 								<CommittedIcon />
@@ -160,7 +160,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						<Box className='setting-user-action'>
 							<Box className='setting-des perform-txt-field'>
 								{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
-								<TextField
+								{/* <TextField
 									fullWidth
 									className='helperText-bottom'
 									placeholder={t('percentScore')}
@@ -202,7 +202,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						<Box className='committed-okr-des-box'>
 							<Typography variant='h6'>{t('The KPIs have the same duration as the KPI cycle')}</Typography>
 						</Box>
-					</Box>
+					</Box> */}
 
 					<Box className='setting-blue-box committed-okr-box'>
 						<Box className='setting-blue-box-head'>
