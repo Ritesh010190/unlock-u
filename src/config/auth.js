@@ -11,7 +11,7 @@ import { CYCLE_DETAILS, ORG_CURRENT_CYCLE, TENANT_DATA_OKR } from './api-url';
 // import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 // import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin } from '../config/constant';
-import { userIdentity, currentCycle, getCryptoToken } from '../config/utils';
+import { userIdentity, currentCycle, getCryptoToken, decryptResponse, encryptXor } from '../config/utils';
 import CryptoJS from 'crypto-js';
 import store from '../store/configureStore';
 import { cycleDetailsUpdated, showIdleStatePopup } from '../action/common';
@@ -57,8 +57,7 @@ axios.interceptors.response.use(
 			if (url.match(/\bokrtrial\b/) === null && url.match(/\btenant\b/) === null && url.match(/\buser\b/) === null) {
 				if (typeof response.data === 'string') {
 					try {
-						const decryptedText = decryptResponse(response.data);
-						response.data = JSON.parse(decryptedText);
+						response.data = JSON.parse(decryptResponse(response.data));
 						return response;
 					} catch (e) {
 						return response;
@@ -88,40 +87,6 @@ axios.interceptors.response.use(
 		}
 	}
 );
-function decryptResponse(encryptedBase64) {
-	const key = process.env.REACT_APP_ENCODE_DECODE_UNIQUE_KEY;
-	if (!key) throw new Error('Encryption key is not defined.');
-	// Step 1: Decode URL-encoded Base64 string (if applicable)
-	const cleanedBase64 = decodeURIComponent(encryptedBase64);
-	// Step 2: Base64 decodes
-	const binary = atob(cleanedBase64);
-	// Step 3: XOR decrypt
-	const encryptedBytes = new Uint8Array(binary.length);
-	for (let i = 0; i < binary.length; i++) {
-		encryptedBytes[i] = binary.charCodeAt(i);
-	}
-	// Step 3: XOR decrypt using key
-	const keyBytes = new TextEncoder().encode(key);
-	const decryptedBytes = encryptedBytes.map((byte, i) => byte ^ keyBytes[i % keyBytes.length]);
-
-	// Step 4: Convert decrypted bytes back to string (UTF-8)
-	const decryptedText = new TextDecoder().decode(decryptedBytes);
-	return decryptedText;
-}
-
-const encryptXor = (text) => {
-	var key = process.env.REACT_APP_ENCODE_DECODE_UNIQUE_KEY;
-	if (typeof text === 'object') {
-		text = JSON.stringify(text);
-	}
-	const encryptedChars = text.split('').map((char, i) => {
-		return String.fromCharCode(char.charCodeAt(0) ^ key.charCodeAt(i % key.length));
-	});
-
-	const xorEncrypted = encryptedChars.join('');
-	const base64Encoded = btoa(xorEncrypted); // Base64 encode
-	return base64Encoded;
-};
 
 // const refreshToken = (orgReq, type, resolve, reject) => {
 // const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
