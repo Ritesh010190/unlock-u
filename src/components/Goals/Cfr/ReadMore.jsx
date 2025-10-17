@@ -4,7 +4,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { Box } from '@material-ui/core';
 import { USER_VIEW } from '../../../config/app-url';
 import { setLocalStorageItem } from '../../../services/StorageService';
-
+import { sanitizeHTML } from '../../Common/utils';
 export const ReadMore = (props) => {
 	const [clamped, setClamped] = useState(true);
 	const [showButton, setShowButton] = useState(true);
@@ -55,20 +55,21 @@ export const ReadMore = (props) => {
 			});
 		}
 	};
+	const content = props.isHtmlContent ? sanitizeHTML(props.text) : props.text;
 	return (
 		<>
 			{props.isHtmlContent ? (
 				<Box
 					ref={containerRef}
 					className={`long-text ${clamped ? 'truncate' : ''}`}
-					dangerouslySetInnerHTML={{ __html: props.text }}
+					dangerouslySetInnerHTML={{ __html: content }}
 					onClick={(e) => {
 						redirectPeopleTag(e);
 					}}
 				></Box>
 			) : (
 				<Box ref={containerRef} className={`long-text ${clamped ? 'truncate' : ''}`}>
-					{props.text}
+					{content}
 				</Box>
 			)}
 
