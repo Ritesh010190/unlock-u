@@ -234,7 +234,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 												</ListItemAvatar>
 												<ListItemText primary={t('systemRolePermissionLabel')} />
 											</ListItem>
-											{/* <ListItem
+											<ListItem
 												className={currentRolePermissionsTab === 'additionalPermissions' ? 'active' : ''}
 												id='additional-permissions-link'
 												onClick={(e) => {
@@ -247,7 +247,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 													<StrategicObjIcon />
 												</ListItemAvatar>
 												<ListItemText primary={t('additionalPermissions')} />
-											</ListItem> */}
+											</ListItem>
 										</List>
 									</Box>
 								</ClickAwayListener>
