@@ -70,13 +70,13 @@ export const BulkAssignUsersCsvTemplateUrl = `${BaseBlobUrl}/common/AssignBulkUs
 export const BulkTeamCsvTemplateUrl = `${BaseBlobUrl}/common/TeamBulkUploadTemplate.csv`;
 
 /**Self Assessment Guide Template Url */
-export const SelfAssessmentGuideTemplateUrl = `${BaseBlobUrl}/common/Guide_for_Self_Assessment_Rubrics.pdf`;
+export const SelfAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_for_Self_Assessment_Rubrics.pdf`;
 
 /**Manager Assessment Guide Template Url */
-export const ManagerAssessmentGuideTemplateUrl = `${BaseBlobUrl}/common/Guide_for_Managers_Enabling_questions.pdf`;
+export const ManagerAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_for_Managers_Enabling_questions.pdf`;
 
 /**Final Assessment Guide Template Url*/
-export const FinalAssessmentGuideTemplateUrl = `${BaseBlobUrl}/common/Guide_for_Potential_Rating.pdf`;
+export const FinalAssessmentGuideTemplateUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Guide_for_Potential_Rating.pdf`;
 
 /** team management  */
 export const OkrTeamManagement = `${BaseUrl}/user${apiEndpointSuffix}`;
@@ -118,10 +118,8 @@ export const ubotOKRProjectID = process.env.REACT_APP_UBOT_PROJECTID;
 export const ubotOKRORGSecretKey = process.env.REACT_APP_UBOT_ORGSECRETKEY;
 
 /**Synergita Feedback Backup Report Url*/
-export const SynergitaFeedbackDumpReportUrl = `${BaseBlobUrl}/common/Feedback_Dump_Report.xlsx`;
-export const SynergitaPIPSummaryReportUrl = `${BaseBlobUrl}/common/PIP_Summary_Report.xlsx`;
-export const SynergitaPromotionStatusReportUrl = `${BaseBlobUrl}/common/Promotion_Status_Report.xlsx`;
-export const SynergitaContinuousFeedbackReportUrl = `${BaseBlobUrl}/common/Continuous_Feedback_Report.xlsx`;
-export const SynergitaPIPPDFReportUrl = `${BaseBlobUrl}/common/PIP_PDF_Report.zip`;
-
-
+export const SynergitaFeedbackDumpReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Feedback_Dump_Report.xlsx`;
+export const SynergitaPIPSummaryReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/PIP_Summary_Report.xlsx`;
+export const SynergitaPromotionStatusReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Promotion_Status_Report.xlsx`;
+export const SynergitaContinuousFeedbackReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/Continuous_Feedback_Report.xlsx`;
+export const SynergitaPIPPDFReportUrl = `https://unlockokrblobcdnprod.azureedge.net/common/PIP_PDF_Report.zip`;

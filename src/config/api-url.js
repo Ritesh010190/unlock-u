@@ -668,7 +668,6 @@ export const FINAL_RATING_LOG_LIST = `${UserManagement}/PerformanceGoalRatingAss
 // Performance Team details API endpoints
 export const PERFORMANCE_GOAL_TEAM_DETAILS = `${UserManagement}/PerformanceGoalSet/GetDrListing`;
 export const GET_GOALS_CYCLE_RECORD_LIST = `${UserManagement}/PerformanceGoalCycle/PerformanceCycleList`;
-export const GET_SYNERGITA_REPORT_LIST=`${FEEDBACK_BASE_URL}/Export/GetReportDetails`;
 
 export const SAVE_PERFORMANCE_WORKFLOW = `${UserManagement}/PerformanceGoalWorkflow`;
 export const SAVE_PERFORMANCE_WORKFLOW_CURRENT_STAGE = `${UserManagement}/PerformanceGoalWorkflow/WorkflowCurrentStage`;

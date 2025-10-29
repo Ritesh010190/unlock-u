@@ -1848,38 +1848,3 @@ export const calculateTimeDifferenceInMinutes = (startTime, endTime) => {
 	const formattedTimeDifference = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
 	return formattedTimeDifference;
 };
-
-export const decryptResponse = (encryptedBase64) => {
-	const key = process.env.REACT_APP_ENCODE_DECODE_UNIQUE_KEY;
-	if (!key) throw new Error('Encryption key is not defined.');
-	// Step 1: Decode URL-encoded Base64 string (if applicable)
-	const cleanedBase64 = decodeURIComponent(encryptedBase64);
-	// Step 2: Base64 decodes
-	const binary = atob(cleanedBase64);
-	// Step 3: XOR decrypt
-	const encryptedBytes = new Uint8Array(binary.length);
-	for (let i = 0; i < binary.length; i++) {
-		encryptedBytes[i] = binary.charCodeAt(i);
-	}
-	// Step 3: XOR decrypt using key
-	const keyBytes = new TextEncoder().encode(key);
-	const decryptedBytes = encryptedBytes.map((byte, i) => byte ^ keyBytes[i % keyBytes.length]);
-
-	// Step 4: Convert decrypted bytes back to string (UTF-8)
-	const decryptedText = new TextDecoder().decode(decryptedBytes);
-	return decryptedText;
-};
-
-export const encryptXor = (text) => {
-	var key = process.env.REACT_APP_ENCODE_DECODE_UNIQUE_KEY;
-	if (typeof text === 'object') {
-		text = JSON.stringify(text);
-	}
-	const encryptedChars = text.split('').map((char, i) => {
-		return String.fromCharCode(char.charCodeAt(0) ^ key.charCodeAt(i % key.length));
-	});
-
-	const xorEncrypted = encryptedChars.join('');
-	const base64Encoded = btoa(xorEncrypted); // Base64 encode
-	return base64Encoded;
-};

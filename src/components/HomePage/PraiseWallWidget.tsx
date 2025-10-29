@@ -250,7 +250,7 @@ export const PraiseWallWidget: React.FC<any> = (props: any) => {
 														<Avatar
 															className='common-avatar'
 															src={teamFilledIcon}
-															alt={recognizeData?.receiverDetails[0].receiverName}
+															alt={recognizeData?.receiverDetails[0]?.receiverName}
 														/>
 													)}
 												</Box>
