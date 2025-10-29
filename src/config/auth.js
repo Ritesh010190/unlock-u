@@ -11,7 +11,7 @@ import { CYCLE_DETAILS, ORG_CURRENT_CYCLE, TENANT_DATA_OKR } from './api-url';
 // import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 // import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin } from '../config/constant';
-import { userIdentity, currentCycle, getCryptoToken } from '../config/utils';
+import { userIdentity, currentCycle, getCryptoToken, decryptResponse, encryptXor } from '../config/utils';
 import CryptoJS from 'crypto-js';
 import store from '../store/configureStore';
 import { cycleDetailsUpdated, showIdleStatePopup } from '../action/common';
@@ -30,22 +30,40 @@ axios.interceptors.request.use((req) => {
 		req.headers['Authorization'] = 'Bearer ' + JSON.parse(tokenId);
 		req.headers['AccessTokenId'] = accessTokenId;
 	}
-	// const key = 'MyFixedKey123456';
-	// req = encryptXor(req, key);
+
+	//get querystring part encrypted but not applicable for okrtrial
+	if (
+		req.url.match(/\bokrtrial\b/) === null &&
+		req.url.match(/\btenant\b/) === null &&
+		req.url.match(/\buser\b/) === null
+	) {
+		let [baseUrl, queryParam] = req.url.split('?');
+		if (queryParam) {
+			const encrypted = encryptXor(queryParam); // XOR + Base64 function
+			req.url = `${baseUrl}?enc=${encodeURIComponent(encrypted)}`;
+		}
+		if (req.method === 'post' || req.method === 'put') {
+			//req.data = encryptXor(req.data);
+		}
+	}
 	return req;
 });
 
 axios.interceptors.response.use(
 	async function (response) {
 		try {
-			if (typeof response.data === 'string') {
-				try {
-					const decryptedText = decryptResponse(response.data);
-					response.data = JSON.parse(decryptedText);
-					return response;
-				} catch (e) {
-					return response;
+			let url = response?.url || response?.config?.url;
+			//get querystring part encrypted but not applicable for okrtrial
+			if (url.match(/\bokrtrial\b/) === null && url.match(/\btenant\b/) === null && url.match(/\buser\b/) === null) {
+				if (typeof response.data === 'string') {
+					try {
+						response.data = JSON.parse(decryptResponse(response.data));
+						return response;
+					} catch (e) {
+						return response;
+					}
 				}
+				return response;
 			}
 			return response;
 		} catch (err) {
@@ -69,31 +87,6 @@ axios.interceptors.response.use(
 		}
 	}
 );
-function decryptResponse(encryptedBase64) {
-	const key = process.env.REACT_APP_ENCODE_DECODE_UNIQUE_KEY;
-
-	// Step 1: Base64 decodes
-	const decodedString = atob(encryptedBase64);
-
-	// Step 2: XOR decrypt
-	let decrypted = '';
-	for (let i = 0; i < decodedString.length; i++) {
-		decrypted += String.fromCharCode(decodedString.charCodeAt(i) ^ key.charCodeAt(i % key.length));
-	}
-
-	return decrypted;
-}
-
-const encryptXor = (text, key) => {
-	text = JSON.stringify(text);
-	const encryptedChars = text.split('').map((char, i) => {
-		return String.fromCharCode(char.charCodeAt(0) ^ key.charCodeAt(i % key.length));
-	});
-
-	const xorEncrypted = encryptedChars.join('');
-	const base64Encoded = btoa(xorEncrypted); // Base64 encode
-	return base64Encoded;
-};
 
 // const refreshToken = (orgReq, type, resolve, reject) => {
 // const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
