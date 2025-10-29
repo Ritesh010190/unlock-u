@@ -7,7 +7,7 @@
 		"@azure/msal-react": "^1.0.0",
 		"@types/clone": "^2.1.0",
 		"@types/d3": "^7.0.0",
-		"@types/dompurify": "^3.2.0",
+		"@types/dompurify": "^2.3.12",
 		"@types/file-saver": "^2.0.7",
 		"@types/jest": "^26.0.20",
 		"@types/lodash": "^4.14.168",
