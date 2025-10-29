@@ -334,7 +334,7 @@ export const OkrCard: React.FC<any> = (props) => {
 					//Keep an original copy for filter
 					let originalTeamGoalList = clone(response?.data.entity);
 					const confidenceOkr = getLocalStorageItem('confidenceOkr');
-					originalTeamGoalList?.myGoalOkrResponses.map((item: any) => {
+					originalTeamGoalList.myGoalOkrResponses.map((item: any) => {
 						let { okrProgress } = getOkrProgressDetails({
 							value: item.score,
 							dueDate: item.dueDate,
@@ -345,7 +345,7 @@ export const OkrCard: React.FC<any> = (props) => {
 						item.okrProgress = okrProgress;
 						return item;
 					});
-					data?.entity?.myGoalOkrResponses.map((item: any) => {
+					data?.entity.myGoalOkrResponses.map((item: any) => {
 						if (confidenceOkr && parseInt(confidenceOkr) === item.goalObjectiveId) {
 							item.expand = true;
 						}
@@ -376,12 +376,12 @@ export const OkrCard: React.FC<any> = (props) => {
 						setSaveActionType(null);
 					}
 					if (teamDetails.teamFound) {
-						if (teamDetails?.teamFound === 'yes') {
+						if (teamDetails.teamFound === 'yes') {
 							enqueueSnackbar(t('alreadyAlignedToTeam'), {
 								variant: 'success',
 								autoHideDuration: 5000,
 							});
-						} else if (teamDetails?.teamFound === 'no') {
+						} else if (teamDetails.teamFound === 'no') {
 							if (data?.entity?.myGoalOkrResponses?.length > 0) {
 								enqueueSnackbar(t('alreadyAlignedToTeam'), {
 									variant: 'success',
@@ -394,7 +394,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								});
 							}
 						}
-						delete teamDetails?.teamFound;
+						delete teamDetails.teamFound;
 						setLocalStorageItem('teamId', JSON.stringify(teamDetails));
 					}
 					setApiLoading(false);

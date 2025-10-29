@@ -26,7 +26,6 @@ import {
 	GET_GOALS_FORM,
 	GET_GOALS_CYCLE_LIST,
 	GET_GOALS_CYCLE_RECORD_LIST,
-	GET_SYNERGITA_REPORT_LIST,
 	GOAL_SETTING_WORKFLOW_REVERSAL_CYCLE_LIST,
 	GET_GOALS_CYCLE_DETAILS,
 	PERFORMANCE_GOALS_CYCLE,
@@ -144,7 +143,6 @@ export const workflowReversalListAPI = (data) => postRequest(`${GET_WORKFLOW_REV
 export const reviewWorkflowReversalListAPI = (data) => postRequest(`${GET_REVIEW_WORKFLOW_REVERSAL_LIST}`, data);
 export const goalReviewListAPI = (data) => postRequest(`${GET_GOAL_REVIEW_LIST}`, data);
 export const goalCycleRecordListAPI = (data) => getRequest(`${GET_GOALS_CYCLE_RECORD_LIST}`, data);
-export const synergitaReportListAPI=(data)=> getRequest(`${GET_SYNERGITA_REPORT_LIST}`, data);
 export const getWorkflowReversalCycleListAPI = (data) =>
 	getRequest(`${GOAL_SETTING_WORKFLOW_REVERSAL_CYCLE_LIST}`, data);
 export const getReviewWorkflowReversalCycleListAPI = (data) =>
