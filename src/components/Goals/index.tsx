@@ -468,7 +468,8 @@ export const Goals: React.FC<any> = (props) => {
 	const updateExpandOption = (isExpand: boolean) => {
 		const objective = getLocalStorageItem('currentKey');
 		removeLocalStorageItem('currentKey');
-		const allListData = (props.listOkrResult.myGoalOkrResponses && clone(props.listOkrResult.myGoalOkrResponses)) || [];
+		const allListData =
+			(props?.listOkrResult?.myGoalOkrResponses && clone(props?.listOkrResult?.myGoalOkrResponses)) || [];
 		// const allArchiveData = clone(allListData).filter((data: any) => data.goalStatusId === Enums.GOAL_STATUS_ARCHIVE);
 		// setArchiveMyGoalList(getUpdatedMainList(allArchiveData, objective, isExpand));
 		const allObjectiveData = clone(allListData).filter((data: any) => data.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE);
@@ -666,7 +667,7 @@ export const Goals: React.FC<any> = (props) => {
 	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
 		const cycleId: any = getLocalStorageItem('cycleId') || 0;
 		let maxGoalObjectiveId = 0;
-		if (listOkrResult.myGoalOkrResponses) {
+		if (listOkrResult?.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
 		}
 		if (parseInt(objectiveDetail.objectiveCycleId) === parseInt(cycleId)) {

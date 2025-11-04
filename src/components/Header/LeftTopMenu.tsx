@@ -272,7 +272,6 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
 					/>
 				</ListItem>
-
 				{/* {checkSupportPermission(supportModuleAlignGoals) && ( */}
 				<ListItem>
 					<LeftMenuItem

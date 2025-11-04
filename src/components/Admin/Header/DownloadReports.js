@@ -43,6 +43,7 @@ import {
 	goalReviewList,
 	goalReveiwStatusDownloadReport,
 	goalReveiwDetailsDownloadReport,
+	synergitaReports,
 } from '../../../action/adminSettings';
 
 import { fetchDownloadFeedbackReport, getOkrMasterData, fetchDownloadPipReport } from '../../../action/myGoal';
@@ -193,12 +194,14 @@ export default function DownloadReports(props) {
 		name: 'Feedback Dump',
 	});
 	const [synergitaLoader, setSynergitaLoader] = useState(false);
+	const [synergitaReportList, setSynergitaReportList] = useState([]);
 
 	useEffect(() => {
 		getGoalCycleRecordList();
 		getGoalSettingReversalCycleList();
 		getGoalReviewStatusCycleList();
 		getGoalReviewDetailsCycleList();
+		getSynergitaReportList();
 	}, []);
 
 	const getGoalCycleRecordList = async () => {
@@ -511,8 +514,8 @@ export default function DownloadReports(props) {
 		sortedList = [...list3, ...list2];
 		if (sortedList.length > 0) {
 			setPerformanceCycleList(list);
-			setPerformList(sortedList[0]);
-			setPerformanceCycleQuickReportList(sortedList);
+			setPerformList(list[0]);
+			setPerformanceCycleQuickReportList(list);
 			setPerformanceCycleReportList(list);
 
 			setAssessmentQuickReportFilterValue(list[0].performanceCycleId);
@@ -520,7 +523,7 @@ export default function DownloadReports(props) {
 			setIsAssessmentReportsShow(true);
 			setPerformNameQuickSelectionData({
 				...performNameQuickSelectionData,
-				performanceCycleId: sortedList[0].performanceCycleId,
+				performanceCycleId: list[0].performanceCycleId,
 			});
 		} else {
 			setIsAssessmentReportsShow(false);
@@ -1069,26 +1072,45 @@ export default function DownloadReports(props) {
 	};
 
 	/* Synergita report start*/
+	const getSynergitaReportList = async () => {
+		try {
+			const response = await dispatch(synergitaReports());
+			if (response) {
+				if (response && response.data && response.data.status === 200) {
+					const { entityList } = response.data;
+					if (entityList) {
+						let records = entityList;
+						if (records && records.length) {
+							let recordsCpy = records.map((item) => {
+								return {
+									...item,
+									id: item.id,
+									fileDisplayName: item.fileDisplayName,
+									name: item.name,
+									url: item.url,
+								};
+							});
+							setSynergitaReportList(recordsCpy);
+						} else {
+							setSynergitaReportList([]);
+						}
+					} else {
+						setSynergitaReportList([]);
+					}
+				} else {
+					setSynergitaReportList([]);
+				}
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
 	const handleSynergitaReportDownloadClick = async () => {
 		setSynergitaLoader(true);
-		let fileUrl = SynergitaFeedbackDumpReportUrl;
-		let fileName = 'Feedback_Dump_Report.xlsx';
-		if (synergitaReportData.performanceCycleId === '1') {
-			fileUrl = SynergitaFeedbackDumpReportUrl;
-			fileName = 'Feedback_Dump_Report.xlsx';
-		} else if (synergitaReportData.performanceCycleId === '2') {
-			fileUrl = SynergitaPIPSummaryReportUrl;
-			fileName = 'PIP_Summary_Report.xlsx';
-		} else if (synergitaReportData.performanceCycleId === '3') {
-			fileUrl = SynergitaPromotionStatusReportUrl;
-			fileName = 'Promotion_Status_Report.xlsx';
-		} else if (synergitaReportData.performanceCycleId === '4') {
-			fileUrl = SynergitaContinuousFeedbackReportUrl;
-			fileName = 'Continuous_Feedback_Report.xlsx';
-		} else if (synergitaReportData.performanceCycleId === '5') {
-			fileUrl = SynergitaPIPPDFReportUrl;
-			fileName = 'PIP_PDF_Report.zip';
-		}
+		let matchedItem = synergitaReportList.find((x) => x.id == synergitaReportData.performanceCycleId);
+		let fileUrl = matchedItem ? matchedItem?.url : '';
+		let fileName = matchedItem ? matchedItem?.fileDisplayName : '';
 
 		fetch(fileUrl)
 			.then((response) => response.blob())
