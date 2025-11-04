@@ -76,6 +76,7 @@
 		"date-fns": "^2.11.1",
 		"deep-equal": "^1.0.1",
 		"export-from-json": "^1.5.1",
+				"env-cmd": "^10.1.0",
 		"file-saver": "^2.0.5",
 		"highcharts": "^9.3.2",
 		"highcharts-border-radius": "0.0.4",
