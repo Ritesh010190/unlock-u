@@ -2,7 +2,7 @@ import React from 'react';
 import { Box } from '@material-ui/core';
 import * as ClassicEditor from 'ckeditor5-custom-build';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
-import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../config/utils';
+import { getRandomBackgroundColor, getUserName, getRandomColor, decryptResponse } from '../../../config/utils';
 import { UPLOAD_NOTES_FILES, UPLOAD_CONVERSATION_FILES } from '../../../config/api-url';
 import { getHeaders } from '../../../config/auth';
 import * as EmojiJson from './EmojiJson';
@@ -290,7 +290,7 @@ class MyUploadAdapter {
 		// a POST request with JSON as a data structure but your configuration
 		// could be different.
 		xhr.open('POST', this.uploadUrl + `${uploadSuccess.uploadType ? '?type=' + uploadSuccess.uploadType : ''}`, true);
-		xhr.responseType = 'json';
+		xhr.responseType = ''; //'json';
 	}
 	_initListeners(resolve, reject, file, uploadSuccess) {
 		const xhr = this.xhr;
@@ -300,7 +300,7 @@ class MyUploadAdapter {
 		xhr.addEventListener('error', () => reject(genericErrorText));
 		xhr.addEventListener('abort', () => reject());
 		xhr.addEventListener('load', () => {
-			const response = xhr.response;
+			const response = JSON.parse(decryptResponse(xhr.response)); //decrypt response
 			// This example assumes the XHR server's "response" object will come with
 			// an "error" which has its own "message" that can be passed to reject()
 			// in the upload promise.
