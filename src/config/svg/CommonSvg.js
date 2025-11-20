@@ -3457,3 +3457,38 @@ export const PreviewIcon = () => (
 		/>
 	</svg>
 );
+
+export const GoalIcon = () => (
+	<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M10 13.125V17.5" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M3.50384 6.25C2.67836 7.67978 2.34771 9.34199 2.56318 10.9788C2.77865 12.6157 3.5282 14.1357 4.69557 15.3031C5.86295 16.4706 7.38292 17.2202 9.01975 17.4358C10.6566 17.6514 12.3188 17.3208 13.7486 16.4954C15.1785 15.67 16.296 14.3959 16.9279 12.8706C17.5598 11.3454 17.6708 9.65426 17.2437 8.05951C16.8165 6.46476 15.8751 5.05551 14.5654 4.05033C13.2557 3.04515 11.6509 2.5002 9.99994 2.5V6.875C10.6878 6.87515 11.3564 7.10228 11.9021 7.52114C12.4478 7.94001 12.84 8.52722 13.0179 9.1917C13.1958 9.85618 13.1495 10.5608 12.8862 11.1963C12.6229 11.8318 12.1572 12.3626 11.5614 12.7065C10.9657 13.0504 10.2731 13.1881 9.59108 13.0982C8.90908 13.0084 8.27579 12.696 7.7894 12.2096C7.30302 11.7231 6.99073 11.0898 6.90096 10.4078C6.81119 9.7258 6.94896 9.03323 7.29291 8.4375L3.50384 6.25Z" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M6.98047 10.8093L2.75391 11.9414" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+);
+
+export const GoalIconActive = () => (
+	<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path opacity="0.2" d="M10 17.5C11.9891 17.5 13.8968 16.7098 15.3033 15.3033C16.7098 13.8968 17.5 11.9891 17.5 10C17.5 8.01088 16.7098 6.10322 15.3033 4.6967C13.8968 3.29018 11.9891 2.5 10 2.5V6.875C10.8288 6.875 11.6237 7.20424 12.2097 7.79029C12.7958 8.37634 13.125 9.1712 13.125 10C13.125 10.8288 12.7958 11.6237 12.2097 12.2097C11.6237 12.7958 10.8288 13.125 10 13.125V17.5Z" fill="#6A00FF" />
+		<path d="M10 13.125V17.5" stroke="#6A00FF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M3.50384 6.25C2.67836 7.67978 2.34771 9.34199 2.56318 10.9788C2.77865 12.6157 3.5282 14.1357 4.69557 15.3031C5.86295 16.4706 7.38292 17.2202 9.01975 17.4358C10.6566 17.6514 12.3188 17.3208 13.7486 16.4954C15.1785 15.67 16.296 14.3959 16.9279 12.8706C17.5598 11.3454 17.6708 9.65426 17.2437 8.05951C16.8165 6.46476 15.8751 5.05551 14.5654 4.05033C13.2557 3.04515 11.6509 2.5002 9.99994 2.5V6.875C10.6878 6.87515 11.3564 7.10228 11.9021 7.52114C12.4478 7.94001 12.84 8.52722 13.0179 9.1917C13.1958 9.85618 13.1495 10.5608 12.8862 11.1963C12.6229 11.8318 12.1572 12.3626 11.5614 12.7065C10.9657 13.0504 10.2731 13.1881 9.59108 13.0982C8.90908 13.0084 8.27579 12.696 7.7894 12.2096C7.30302 11.7231 6.99073 11.0898 6.90096 10.4078C6.81119 9.7258 6.94896 9.03323 7.29291 8.4375L3.50384 6.25Z" stroke="#6A00FF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M6.98047 10.8094L2.75391 11.9414" stroke="#6A00FF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+);
+
+export const PerformIcon = () => (
+	<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path opacity="0" d="M17.5 8.125H3.75V11.875H17.5V8.125Z" fill="#171717" />
+		<path d="M3.75 16.875V3.125" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M3.75 4.375H13.75V8.125" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M3.75 8.125H17.5V11.875H3.75" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M11.25 11.875V15.625H3.75" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+)
+
+export const ReportIcon = () => (
+	<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M17.917 16.25H2.91699V3.75" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M16.042 5.625L10.417 11.25L7.91699 8.75L2.91699 13.75" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M16.042 8.75V5.625H12.917" stroke="#171717" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+)

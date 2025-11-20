@@ -2383,10 +2383,11 @@ export const OkrListing: React.FC<any> = (props) => {
 						<Box className='page-subheader-left'>
 							<Box className='page-subheader-title'>
 								<Typography variant='h2'>{`${
-									isGoalTabs() ? t('kpisLabel') : isKpiTabs() ? t('kpisLabel') : t('okrsLabel')
+									isGoalTabs() ? t('kpisLabel') : isKpiTabs() ? t('kpisLabel') : 'Goals'
 								}`}</Typography>
 							</Box>
 
+						<Box style={{'display':'none'}}>
 							<OkrListingTabs
 								t={t}
 								okrType={okrType}
@@ -2400,6 +2401,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								handleOkrTypeChange={handleOkrTypeChange}
 								{...props}
 							/>
+						</Box>
 							{/* {!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
 								<Box className='goal-okr-filter alignment-map-filter header-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}

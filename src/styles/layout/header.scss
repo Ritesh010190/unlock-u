@@ -56,7 +56,7 @@ body {
 							min-width: 14px;
 						}
 
-						& > * {
+						&>* {
 							@include transition-default;
 						}
 
@@ -279,6 +279,7 @@ body {
 
 .tenure-navigation {
 	margin: 0 10px;
+
 	&.goal-cycle-tenure {
 		.tenure-stepper {
 			min-width: 215px;
@@ -667,7 +668,7 @@ body {
 				padding: 0;
 				@include align-items(center);
 
-				& > * {
+				&>* {
 					@include transition-default;
 				}
 
@@ -681,7 +682,7 @@ body {
 						margin-right: 0.5em;
 					}
 
-					& > * {
+					&>* {
 						@include transition-default;
 					}
 				}
@@ -768,7 +769,7 @@ body {
 		@include align-items(center);
 		@include justify-content(space-between);
 		position: relative;
-		min-height: 60px;
+		min-height: 68px;
 
 		&::after {
 			content: '';
@@ -849,6 +850,7 @@ body {
 					}
 
 					&.notification-btn-alert {
+
 						/*animation: pulse_animation;
 					animation-duration: 1000ms;
 					animation-iteration-count: infinite;
@@ -1104,7 +1106,7 @@ body {
 	background: $color-white;
 	box-shadow: none;
 	z-index: 9990;
-	padding: 10px 10px;
+	padding: 0px;
 	width: 65px;
 	top: 0px;
 	left: 0px;
@@ -1118,10 +1120,17 @@ body {
 	@include flex-direction(column);
 
 	.app-logo {
-		margin-bottom: 33px;
+		margin-bottom: 30px;
+		height: 68px;
+		border-bottom: 1px solid #ebebeb;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
 		.logo-text {
 			display: none;
 		}
+
 		button {
 			padding: 5px;
 			width: 30px;
@@ -1139,7 +1148,7 @@ body {
 	}
 
 	ul.left-menu-links {
-		> li {
+		>li {
 			padding: 0px;
 			margin-bottom: 11px;
 			@include justify-content(center);
@@ -1155,8 +1164,8 @@ body {
 				@include border-radius(6px);
 
 				svg {
-					width: 14px;
-					height: 14px;
+					width: 15px;
+					height: 15px;
 				}
 
 				&:hover {
@@ -1164,11 +1173,11 @@ body {
 				}
 
 				&.active {
-					background: $color-bg-form;
+					background: $color-menu-bg;
 
 					svg {
 						path {
-							fill: $color-primary1;
+							fill: $color-menu;
 						}
 					}
 				}
@@ -1189,9 +1198,38 @@ body {
 		}
 	}
 
+	.left-menu-goal-icon {
+		button {
+			&.active {
+				svg {
+					path {
+						fill: none !important;
+					}
+				}
+			}
+		}
+	}
+
+	.left-menu-perform-icon {
+		button {
+			&.active {
+				svg {
+					path {
+						stroke: $color-menu;
+						fill: none !important
+					}
+				}
+			}
+		}
+	}
+
 	.user-tab {
 		.profile-btn {
 			padding: 0;
+			width: 52px;
+			height: 52px;
+			border: 1px solid #ebebeb;
+			border-radius: 8px;
 		}
 	}
 
@@ -1240,7 +1278,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	.app-header & {
-		ul.left-menu-links > li {
+		ul.left-menu-links>li {
 			button {
 				width: 24px;
 
@@ -1267,13 +1305,13 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	overflow: hidden;
 
 	.left-sub-menu-row {
-		> h6 {
+		>h6 {
 			text-align: left;
 			padding: 0 10px 10px 10px;
 		}
 
 		&:last-child {
-			> h6 {
+			>h6 {
 				padding: 10px;
 			}
 		}
@@ -1307,7 +1345,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 			}
 
 			&.active {
-				background: $color-bg-form;
+				background: $color-menu-bg;
 			}
 
 			h5 {
@@ -1589,6 +1627,7 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 /**sticky bar active css start here**/
 .sticky-bar-active {
 	.okr-listing-head-right {
+
 		.add-btn,
 		.my-goal-actions {
 			display: none;
@@ -1683,8 +1722,8 @@ li.MuiListItem-root.extra_menu.MuiListItem-gutters {
 	}
 
 	.MuiAvatar-root {
-		width: 40px;
-		height: 40px;
+		width: 36px;
+		height: 36px;
 	}
 }
 
