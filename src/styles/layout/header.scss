@@ -762,7 +762,7 @@ body {
 	left: 0;
 	width: 100%;
 	z-index: 9;
-	// background: $color-secondary2;
+	background: $color-secondary2;
 
 	.page-subheader-inner {
 		@include flex;
@@ -1164,8 +1164,8 @@ body {
 				@include border-radius(6px);
 
 				svg {
-					width: 15px;
-					height: 15px;
+					width: 14px;
+					height: 14px;
 				}
 
 				&:hover {
