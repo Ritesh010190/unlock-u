@@ -99,7 +99,7 @@
 		height: auto;
 		@include border-radius(40px);
 		@include transition(0.25s);
-		background: $color-bg-form;
+		background: $color-white;
 		max-width: 150px;
 		border: 1.4px solid $color-border-tile;
 		&.Mui-focused {
