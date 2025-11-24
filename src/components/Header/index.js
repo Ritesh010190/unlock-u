@@ -67,6 +67,7 @@ import { HayHandIcon, LockIcon, TasksIcon } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentDashboardTabForSO, updateUserVersion, showOnCreatePopup } from '../../action/common';
 import { LeftTopMenu } from './LeftTopMenu';
+import { LeftTopMenuComp } from './LeftTopMenuComp';
 import LeftBottomMenu from './LeftBottomMenu';
 import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
@@ -324,7 +325,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -345,7 +346,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -383,9 +384,8 @@ export default function Header(props) {
 			const company_identifier = unlockEncryptString(tenantData.tenantId);
 			const static_token = unlockEncryptString(UNLOCKUTOKEN);
 			const app_name = unlockEncryptString(UNLOCKAPPNAME);
-			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}${
-				target ? '&okrCurrentState=' + unlockEncryptString(window.location.href) : ''
-			}`;
+			const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}${target ? '&okrCurrentState=' + unlockEncryptString(window.location.href) : ''
+				}`;
 			const params = [];
 			const finalUrl = LEARNINGU ? LEARNINGU : getLearningUUrl();
 			params['requestParams'] = payloadToSend;
@@ -475,13 +475,23 @@ export default function Header(props) {
 											{/* </Tooltip> */}
 										</Typography>
 									</Box>
-									<LeftTopMenu
-										{...props}
-										userDetail={userDetail}
-										handleNavigateToLearning={handleNavigateToLearning}
-										handleNavigateToUnlockU={handleNavigateToUnlockU}
-										checkSupportPermission={checkSupportPermission}
-									/>
+									{checkSupportPermission(supportModuleAlignGoals) ? (
+										<LeftTopMenuComp
+											{...props}
+											userDetail={userDetail}
+											handleNavigateToLearning={handleNavigateToLearning}
+											handleNavigateToUnlockU={handleNavigateToUnlockU}
+											checkSupportPermission={checkSupportPermission}
+										/>
+									) : (
+										<LeftTopMenu
+											{...props}
+											userDetail={userDetail}
+											handleNavigateToLearning={handleNavigateToLearning}
+											handleNavigateToUnlockU={handleNavigateToUnlockU}
+											checkSupportPermission={checkSupportPermission}
+										/>
+									)}
 								</Box>
 								<Box className='left-menu-bottom'>
 									{/* <LeftBottomMenu {...props} checkEditOkr={checkEditOkr} /> */}
@@ -499,12 +509,12 @@ export default function Header(props) {
 						</>
 					)}
 					{showKpiCycleSelector ||
-					((dashboardCurrentTab === 9 || dashboardCurrentTab === 10 || dashboardCurrentTab === 11) &&
-						(props.currentRoute === DASHBOARD ||
-							window?.location?.pathname === DASHBOARD ||
-							window?.location?.pathname === HOME ||
-							window?.location?.pathname === KPI_PEOPLE_VIEW ||
-							props.currentRoute === '/')) ? (
+						((dashboardCurrentTab === 9 || dashboardCurrentTab === 10 || dashboardCurrentTab === 11) &&
+							(props.currentRoute === DASHBOARD ||
+								window?.location?.pathname === DASHBOARD ||
+								window?.location?.pathname === HOME ||
+								window?.location?.pathname === KPI_PEOPLE_VIEW ||
+								props.currentRoute === '/')) ? (
 						<Box onClick={(event) => checkDrawer(event)} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<>
@@ -523,7 +533,7 @@ export default function Header(props) {
 							</Box>
 						</Box>
 					) : props.isDashboard &&
-					  (props.currentRoute === DASHBOARD ||
+						(props.currentRoute === DASHBOARD ||
 							window?.location?.pathname === DASHBOARD ||
 							window?.location?.pathname === HOME ||
 							props.currentRoute === '/') ? (
@@ -543,8 +553,8 @@ export default function Header(props) {
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
 								{window?.location?.pathname === HOME &&
-								!hidePerformaceCycle &&
-								checkSupportPermission(supportModuleAlignGoals) ? (
+									!hidePerformaceCycle &&
+									checkSupportPermission(supportModuleAlignGoals) ? (
 									<GoalCycleTab {...props} />
 								) : (
 									window?.location?.pathname === HOME &&
@@ -649,11 +659,10 @@ export default function Header(props) {
 								{!checkSupportPermission(supportModuleAlignGoals) && <PrimarySearch {...props} />}
 								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 									<Tooltip
-										title={`${
-											props.listOkrResult && props.listOkrResult.isScoreLocked === true
-												? t('lockTooltipText')
-												: t('lockTooltipGraceText')
-										}`}
+										title={`${props.listOkrResult && props.listOkrResult.isScoreLocked === true
+											? t('lockTooltipText')
+											: t('lockTooltipGraceText')
+											}`}
 										classes={{
 											popper:
 												props.listOkrResult && props.listOkrResult.isScoreLocked === true
