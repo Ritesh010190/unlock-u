@@ -1357,9 +1357,9 @@ export const OkrListing: React.FC<any> = (props) => {
 							) : (
 								<Box
 									className={`pad-container ${(cardDashboard && Object.keys(cardDashboard).length > 0) ||
-											(props.alignmentFilterData && props.alignmentFilterData.length > 0)
-											? 'no-okr-area'
-											: 'no-records-area'
+										(props.alignmentFilterData && props.alignmentFilterData.length > 0)
+										? 'no-okr-area'
+										: 'no-records-area'
 										}`}
 								>
 									<Box className='no-record-message'>
@@ -1443,9 +1443,9 @@ export const OkrListing: React.FC<any> = (props) => {
 																	</Box>
 																) : (
 																	<></>
-																)} 
+																)}
 															</>
-														): null }
+														) : null}
 
 													</Box>
 													<SearchUserPopover
@@ -2390,7 +2390,8 @@ export const OkrListing: React.FC<any> = (props) => {
 									}`}</Typography>
 							</Box>
 
-							<Box style={{ 'display': 'none' }}>
+
+							{checkSupportPermission(supportModuleAlignGoals) ? (
 								<OkrListingTabs
 									t={t}
 									okrType={okrType}
@@ -2404,7 +2405,11 @@ export const OkrListing: React.FC<any> = (props) => {
 									handleOkrTypeChange={handleOkrTypeChange}
 									{...props}
 								/>
-							</Box>
+							) : (
+								null
+							)}
+
+
 							{/* {!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
 								<Box className='goal-okr-filter alignment-map-filter header-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
@@ -2418,8 +2423,8 @@ export const OkrListing: React.FC<any> = (props) => {
 									{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 										<Tooltip
 											title={`${props.listOkrResult && props.listOkrResult.isScoreLocked === true
-													? t('lockTooltipText')
-													: t('lockTooltipGraceText')
+												? t('lockTooltipText')
+												: t('lockTooltipGraceText')
 												}`}
 											classes={{
 												popper:
