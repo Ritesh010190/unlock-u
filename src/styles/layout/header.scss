@@ -1107,7 +1107,7 @@ body {
 	box-shadow: none;
 	z-index: 9990;
 	padding: 0px;
-	width: 65px;
+	width: 72px;
 	top: 0px;
 	left: 0px;
 	right: auto;
@@ -1164,8 +1164,8 @@ body {
 				@include border-radius(6px);
 
 				svg {
-					width: 15px;
-					height: 15px;
+					width: 14px;
+					height: 14px;
 				}
 
 				&:hover {
@@ -1226,15 +1226,38 @@ body {
 	.user-tab {
 		.profile-btn {
 			padding: 0;
-			width: 52px;
-			height: 52px;
-			border: 1px solid #ebebeb;
-			border-radius: 8px;
+			width: 48px;
+			height: 48px;
+			border-radius: 4px;
 		}
 	}
 
 	.left-menu-bottom {
 		margin-bottom: 10px;
+	}
+}
+
+
+.infopro-app-header {
+	ul.left-menu-links>li {
+		button {
+			width: 48px;
+			height: 48px;
+
+			svg {
+				width: 24px;
+				height: 24px;
+			}
+		}
+	}
+	.user-tab {
+		.profile-btn {
+			padding: 0;
+			width: 48px;
+			height: 48px;
+			border: 1px solid #ebebeb;
+			border-radius: 4px;
+		}
 	}
 }
 

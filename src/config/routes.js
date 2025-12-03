@@ -12,6 +12,7 @@ import AdminHeader from '../containers/AdminHeader';
 import Dashboard from '../containers/Dashboard';
 import Admin from '../containers/Admin';
 import ChatBot from '../containers/ChatBot';
+
 import {
 	getLocalStorageItem,
 	setLocalStorageItem,
@@ -42,6 +43,7 @@ import {
 	GLOBAL_Task,
 	PERFORM_DEVELOPMENT,
 	GOAL_REVIEW,
+	PERFORM_HOMEPAGE
 } from './app-url';
 import {
 	updateRoute,
@@ -82,6 +84,7 @@ import FreeTrial from '../containers/Guest/FreeTrial';
 import Feedback from '../components/Engagement/Feedback';
 import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
+import PerformHomePage from '../components/PerformHomePage';
 import { Perform } from '../components/Perform';
 import { Recognize } from '../components/Recognize';
 import LetterGen from '../components/LetterGen/LetterGen';
@@ -815,6 +818,7 @@ export default function AppRoutes(props) {
 					<PrivateRoute path={DASHBOARD} exact component={Home} />
 					<PrivateRoute path='/forbidden' exact component={Forbidden} />
 					<PrivateRoute path={HOME} exact component={Dashboard} />
+					<PrivateRoute path={PERFORM_HOMEPAGE} exact component={PerformHomePage} />
 					<PrivateRoute path={MY_GOAL} exact component={MyGoal} />
 					<PrivateRoute path={USER_VIEW} exact component={MyGoal} />
 					{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}

@@ -7,7 +7,7 @@ import { BottomArrowIcon, ReportsIcon, TeamReportsIcon, OrgIcon, OrgReportsIcon 
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, getRandomBackgroundColor, getRandomColor, checkSupportPermission } from '../../config/utils';
 import { DownloadIcon } from '../../config/svg/CommonSvg';
-import { supportModuleAlignOkr } from '../Admin/AdminConstant';
+import { supportModuleAlignGoals, supportModuleAlignOkr } from '../Admin/AdminConstant';
 
 export const ReportTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -73,51 +73,58 @@ export const ReportTabs: React.FC<any> = (props) => {
 	}, [tabSelected]);
 	return (
 		<>
-			{checkSupportPermission(supportModuleAlignOkr) && (
-				<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
-					<Tab
-						//icon={<ReportsIcon />}
-						label={t('myReportsLabel')}
-						value={0}
-						{...a11yProps(0)}
-					/>
-					{/* {loggedInUserDetail.isTeamLeader !== false && ( */}
-					<Tab
-						aria-haspopup='true'
-						//icon={<TeamReportsIcon />}
-						label={
-							<>
-								{t('teamReportsLabel')}
-								{leadingTeams.length > 1 && (
-									<span className='arrowIcon' onClick={handleClick}>
-										<BottomArrowIcon />
-									</span>
-								)}
-							</>
-						}
-						value={1}
-						className={open && leadingTeams.length > 1 ? 'menu-open' : ''}
-						{...a11yProps(1)}
-					/>
-					{/* )} */}
-					{/* {(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && ( */}
-					<Tab
-						//icon={<OrgReportsIcon />}
-						label={t('orgReportLabel')}
-						value={2}
-						{...a11yProps(2)}
-					/>
-					{/* )} */}
-					{/* <Tab icon={<ReportsIcon />} label={'Reports Part 2'} value={3} {...a11yProps(3)} /> */}
-				</Tabs>
+			{checkSupportPermission(supportModuleAlignGoals) ? (
+				<>
+					{checkSupportPermission(supportModuleAlignOkr) && (
+						<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
+							<Tab
+								//icon={<ReportsIcon />}
+								label={t('myReportsLabel')}
+								value={0}
+								{...a11yProps(0)}
+							/>
+							{/* {loggedInUserDetail.isTeamLeader !== false && ( */}
+							<Tab
+								aria-haspopup='true'
+								//icon={<TeamReportsIcon />}
+								label={
+									<>
+										{t('teamReportsLabel')}
+										{leadingTeams.length > 1 && (
+											<span className='arrowIcon' onClick={handleClick}>
+												<BottomArrowIcon />
+											</span>
+										)}
+									</>
+								}
+								value={1}
+								className={open && leadingTeams.length > 1 ? 'menu-open' : ''}
+								{...a11yProps(1)}
+							/>
+							{/* )} */}
+							{/* {(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && ( */}
+							<Tab
+								//icon={<OrgReportsIcon />}
+								label={t('orgReportLabel')}
+								value={2}
+								{...a11yProps(2)}
+							/>
+							{/* )} */}
+							{/* <Tab icon={<ReportsIcon />} label={'Reports Part 2'} value={3} {...a11yProps(3)} /> */}
+						</Tabs>
+					)}
+					<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
+						{isTeamLeader || directReports || roleId === 1 || roleId === 2 ? (
+							<Tab label={t('downloadableReports')} value={3} {...a11yProps(3)} />
+						) : (
+							<></>
+						)}
+					</Tabs>
+				</>
+			) : (
+				null
 			)}
-			<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
-				{isTeamLeader || directReports || roleId === 1 || roleId === 2 ? (
-					<Tab label={t('downloadableReports')} value={3} {...a11yProps(3)} />
-				) : (
-					<></>
-				)}
-			</Tabs>
+
 			<PopperMenu
 				anchorEl={anchorEl}
 				open={open}

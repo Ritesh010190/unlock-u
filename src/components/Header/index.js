@@ -63,7 +63,7 @@ import {
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
-import { HayHandIcon, LockIcon, TasksIcon } from '../../config/svg/CommonSvg';
+import { HayHandIcon, LockIcon, TasksIcon, LogoInfo } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentDashboardTabForSO, updateUserVersion, showOnCreatePopup } from '../../action/common';
 import { LeftTopMenu } from './LeftTopMenu';
@@ -410,6 +410,8 @@ export default function Header(props) {
 	};
 	const { redirectedPerformanceGoalDetails, hidePerformaceCycle } = useSelector((state) => state.commonReducer);
 
+	const headerClass = checkSupportPermission(supportModuleAlignGoals) ? 'app-header' : 'app-header infopro-app-header';
+
 	return (
 		<Fragment>
 			{userDetail && (
@@ -421,7 +423,7 @@ export default function Header(props) {
 					)}
 					{!props.fromTab && (
 						<>
-							<header className='app-header'>
+							<header className={headerClass}>
 								<Box className='left-menu-top'>
 									{/* {userVersion?.showTooltip ? (
 									<Tooltip
@@ -459,22 +461,41 @@ export default function Header(props) {
 										{open ? <LeftArrow /> : <MenuIcon />}
 									</IconButton>
 								)} */}
-									<Box className='app-logo'>
-										<Typography variant='h1'>
-											{/* <Tooltip title={`${t('dashboardLabel')}`} arrow placement={'right'}> */}
-											<IconButton
-												color='inherit'
-												onClick={(e) => navigateToHomePage(e)}
-												id='logo'
-												aria-label='Unlock:U'
-											>
-												<Logo />
-												<ClientLogo className='client-logo' />
-											</IconButton>
-											<span className='logo-text'>Unlock:U</span>
-											{/* </Tooltip> */}
-										</Typography>
-									</Box>
+									{checkSupportPermission(supportModuleAlignGoals) ? (
+										<Box className='app-logo lo'>
+											<Typography variant='h1'>
+												{/* <Tooltip title={`${t('dashboardLabel')}`} arrow placement={'right'}> */}
+												<IconButton
+													color='inherit'
+													onClick={(e) => navigateToHomePage(e)}
+													id='logo'
+													aria-label='Unlock:U'
+												>
+													<Logo />
+													<ClientLogo className='client-logo' />
+												</IconButton>
+												<span className='logo-text'>Unlock:U</span>
+												{/* </Tooltip> */}
+											</Typography>
+										</Box>
+									) : (
+										<Box className='app-logo infopro-logo'>
+											<Typography variant='h1'>
+												{/* <Tooltip title={`${t('dashboardLabel')}`} arrow placement={'right'}> */}
+												<IconButton
+													color='inherit'
+													onClick={(e) => navigateToHomePage(e)}
+													id='logo'
+													aria-label='Unlock:U'
+												>
+													<LogoInfo />
+													<ClientLogo className='client-logo' />
+												</IconButton>
+												<span className='logo-text'>Unlock:U</span>
+												{/* </Tooltip> */}
+											</Typography>
+										</Box>
+									)}
 									{checkSupportPermission(supportModuleAlignGoals) ? (
 										<LeftTopMenuComp
 											{...props}
