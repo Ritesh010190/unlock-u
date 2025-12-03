@@ -294,7 +294,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								overlap='circular'
 							></Badge>
 						}
-						btnTooltip='My Goal'
+						btnTooltip='Goals'
 						btnId={'align-link'}
 						isActive={props.currentRoute === HOME}
 						children={
@@ -336,7 +336,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												) : (
 													''
 												)}
-												My Goal
+												My Goals
 											</Typography>
 										</ListItem>
 										<ListItem
@@ -345,7 +345,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											id='team-okr-link'
 										>
 											<TeamIcon />
-											<Typography variant='h5'>Team Goal</Typography>
+											<Typography variant='h5'>Team Goals</Typography>
 										</ListItem>
 										{/* <ListItem
 											className={getActiveClassDashboard(5)}
@@ -362,7 +362,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 												id='org-chart-link'
 											>
 												<OrgChartIcon />
-												<Typography variant='h5'>Org Goal</Typography>
+												<Typography variant='h5'>Org Goals</Typography>
 											</ListItem>
 										)}
 										{/* {props?.userDetail?.directReports && ( */}
@@ -372,7 +372,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											id='direct-report-link'
 										>
 											<PeopleProgressIcon />
-											<Typography variant='h5'>Team Goal</Typography>
+											<Typography variant='h5'>Team View</Typography>
 										</ListItem>
 										{/* )} */}
 										<Box style={{ display: 'none' }}>

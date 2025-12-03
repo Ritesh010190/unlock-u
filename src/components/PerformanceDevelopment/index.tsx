@@ -25,7 +25,20 @@ export const PerformanceDevelopment = (props: any) => {
 
 	const { dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 
-	const [tabSelected, setTabSelected] = useState(Enums.ZERO);
+	// Tabs reload blank issue fix
+	const hasThreeSixty = checkSupportPermission(supportModuleAlignGoals);
+
+	// const [tabSelected, setTabSelected] = useState(Enums.ZERO);
+	const [tabSelected, setTabSelected] = useState(() => {
+		const savedTab = localStorage.getItem('dashboardCurrentTab');
+		let initialTab = savedTab !== null ? Number(savedTab) : dashboardCurrentTab ?? (hasThreeSixty ? 0 : 1);
+
+		// If 360 tab is hidden, correct tab 0 to 1
+		if (!hasThreeSixty && initialTab === 0) initialTab = 1;
+		return initialTab;
+	});
+	// End of Tabs reload blank issue fix
+
 	const [loader, setLoader] = useState<boolean>(false);
 	const [feedbackDetailsForPip, setFeedbackDetailsForPip] = useState<any>(null);
 	const [goBackToFeedback, setGoBackToFeedback] = useState<any>(null);
@@ -39,12 +52,18 @@ export const PerformanceDevelopment = (props: any) => {
 		type: 'Add',
 	});
 
+	// useEffect(() => {
+	// 	if (dashboardCurrentTab !== tabSelected) {
+	// 		setTabSelected(dashboardCurrentTab);
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [dashboardCurrentTab]);
+
 	useEffect(() => {
-		if (dashboardCurrentTab !== tabSelected) {
-			setTabSelected(dashboardCurrentTab);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [dashboardCurrentTab]);
+		localStorage.setItem('dashboardCurrentTab', String(tabSelected));
+		dispatch(currentDashboardTab(tabSelected));
+	}, [tabSelected]);
+	// End of Tabs reload blank issue fix
 
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);

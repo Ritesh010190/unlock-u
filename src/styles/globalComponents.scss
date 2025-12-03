@@ -1743,16 +1743,17 @@ body {
 	}
 	.okr-popup-link {
 		@include flex;
+		gap: 10px;
 		.create-align-card {
 			@include align-items(center);
 			@include flex-direction(column);
-			max-width: 150px;
+			// max-width: 150px;
 			min-width: 150px;
-			flex: auto;
+			flex: 1;
 			text-align: center;
 			background: $color-white;
 			padding: 25px 20px;
-			margin: 0 5px;
+			// margin: 0 10px;
 			@include flex;
 			@include justify-content(space-between);
 			border: 1.4px solid $color-border-tile;

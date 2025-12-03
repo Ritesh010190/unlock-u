@@ -1,5 +1,6 @@
 export const HOME = '/unlock-me';
 export const DASHBOARD = '/dashboard';
+export const PERFORM_HOMEPAGE = '/performdashboard';
 export const MY_GOAL = '/my-goal';
 export const PEOPLE = '/people';
 export const ALIGNMENT_MAP = '/goal-map';
@@ -79,4 +80,5 @@ export const VALID_ROUTES = [
 	'task',
 	'perform-development',
 	'goal-review',
+	'performdashboard'
 ];
