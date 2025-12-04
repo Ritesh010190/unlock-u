@@ -1107,7 +1107,7 @@ body {
 	box-shadow: none;
 	z-index: 9990;
 	padding: 0px;
-	width: 72px;
+	width: 65px;
 	top: 0px;
 	left: 0px;
 	right: auto;
@@ -1239,6 +1239,7 @@ body {
 
 
 .infopro-app-header {
+	width: 72px;
 	ul.left-menu-links>li {
 		button {
 			width: 48px;
@@ -1258,6 +1259,12 @@ body {
 			border: 1px solid #ebebeb;
 			border-radius: 4px;
 		}
+	}
+}
+
+.infopro-app-header {
+	.left-sub-menu-dropdown {
+		left: 60px !important;
 	}
 }
 
