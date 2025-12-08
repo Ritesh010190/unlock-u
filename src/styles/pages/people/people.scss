@@ -4,6 +4,7 @@
 .view-people-info {
 	width: 100%;
 	padding: 10px 25px 20px;
+
 	// top: 0;
 	// left: 0;
 	// position: sticky;
@@ -23,18 +24,40 @@
 		// 	}
 		// }
 	}
+
 	.view-people-details {
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(flex-start);
 		@include transition-default;
+
 		.view-people-info-wrap {
 			@include flex;
 			@include align-items(flex-start);
 		}
+
 		.people-header-right {
 			margin-top: -4px;
 			@include transition-default;
+		}
+	}
+
+	.kpi-people-view-wrapper {
+		.view-people-details {
+			@include flex;
+			@include justify-content(space-between);
+			@include align-items(flex-start);
+			@include transition-default;
+
+			.view-people-info-wrap {
+				@include flex;
+				@include align-items(flex-start);
+			}
+
+			.people-header-right {
+				margin-top: -4px;
+				@include transition-default;
+			}
 		}
 	}
 
@@ -49,15 +72,19 @@
 		background: $color-bg-info;
 		color: $color-tags;
 	}
+
 	ul {
 		padding: 0;
 		@include flex;
+
 		li {
 			padding: 0;
 			width: auto;
 		}
+
 		&.view-profiles-okrs {
 			margin: 1em 0 0;
+
 			li {
 				margin-right: 1em;
 				background-color: $color-bg-profile;
@@ -71,14 +98,17 @@
 			}
 		}
 	}
+
 	.view-profile-user {
 		.profile-user-text {
 			.MuiTouchRipple-root {
 				display: none;
 			}
 		}
+
 		ul.view-profile-des {
 			padding-top: 0;
+
 			li {
 				font-size: $font-size-subtitle2;
 				font-weight: $font-weight-bold;
@@ -87,6 +117,7 @@
 				margin-right: 0.416em;
 				// border-right: 1px solid $color-secondary1;
 				line-height: 1;
+
 				&:last-child {
 					border: none;
 					padding: 0;
@@ -104,20 +135,24 @@
 	//position: absolute;
 	left: 0;
 	top: 68px;
+
 	p {
 		padding-left: 80px;
 	}
 }
+
 /**people view status css start here**/
 .view-people-status {
 	ul.view-profile-progress {
 		margin-top: 00.625em;
 		@include flex;
 		align-items: center;
+
 		li {
 			margin-right: 0.625em;
 			width: auto;
 			padding: 0;
+
 			span,
 			.MuiTypography-body2 {
 				width: 18px;
@@ -133,33 +168,42 @@
 				display: inline-block;
 				text-align: center;
 			}
+
 			p {
 				font-weight: $font-weight-bold;
 				font-size: $font-size-h6;
 				color: $color-primary2;
 			}
+
 			&.notStarted {
+
 				span,
 				.MuiTypography-body2 {
 					background: rgba($color-input-field, 0.3);
 					color: $color-primary2;
 				}
 			}
+
 			&.atRisk {
+
 				span,
 				.MuiTypography-body2 {
 					background: #ffbbbb;
 					color: $color-text-info;
 				}
 			}
+
 			&.lagging {
+
 				span,
 				.MuiTypography-body2 {
 					background: #ffca99;
 					color: $color-lagging;
 				}
 			}
+
 			&.onTrack {
+
 				span,
 				.MuiTypography-body2 {
 					background: rgba(9, 204, 140, 0.3);
@@ -175,37 +219,45 @@
 	.okr-listing-top-wrap {
 		top: 100px;
 	}
+
 	.page-container {
 		min-height: auto;
 		padding-bottom: 0;
 	}
+
 	.wrapper-container {
 		&.welcome-wrap-content {
 			padding-bottom: 0px;
 			padding-top: 1.5em;
+
 			object {
 				width: 35%;
 			}
 		}
 	}
+
 	.people-action-message-wrap {
 		@include flex;
+
 		.action-message {
 			@include flex;
 			margin-left: 5px;
 			@include align-items(center);
+
 			.MuiTypography-body2 {
 				color: $color-primary2;
 				font-size: $font-size-p-body2;
 				line-height: 18px;
 				font-weight: $font-weight-bold;
 			}
+
 			.declined-text,
 			.accepted-text,
 			.pending-text,
 			.self-text {
 				padding: 0.125em 0.4375em !important;
 			}
+
 			svg {
 				margin-right: 5px;
 				max-width: 1em;
