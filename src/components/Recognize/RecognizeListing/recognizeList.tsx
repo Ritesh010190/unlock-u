@@ -360,7 +360,7 @@ export const RecognizeList = (props: any) => {
 											recognizeData?.receiverDetails[0].receiverImagePath ? (
 												<Avatar
 													src={recognizeData?.receiverDetails[0].receiverImagePath}
-													alt={recognizeData?.receiverDetails[0].receiverName}
+													alt={recognizeData?.receiverDetails[0]?.receiverName}
 												/>
 											) : (
 												<Avatar>
