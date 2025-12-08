@@ -1076,48 +1076,50 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 
 				{/* End of Report icon */}
 
-				<hr className='menu_divider' />
+				<Box style={{ display: 'none' }}>
+					<hr className='menu_divider' />
 
-				{checkSupportPermission(supportModuleLearn) ? (
-					<ListItem
-						className='learn_skills'
-						onMouseEnter={() => setIsHovered(true)}
-						onMouseLeave={() => setIsHovered(false)}
-					>
-						<OKRButton
-							icon={<LearnLinkIconWhite />}
-							title={
-								<Box>
-									{isHovered && (
-										<span style={{ display: 'flex', alignItems: 'center' }} className='skill-icon'>
-											{t('skillLabel')}
-											{/* Add your icon here */}
-											<SkillsIcon />
-										</span>
-									)}
-								</Box>
-							}
-							tooltipPlacement={'right'}
-							handleClick={(e) => {
-								props.handleNavigateToUnlockU(e, true);
-							}}
-						/>
-					</ListItem>
-				) : (
-					<></>
-				)}
+					{checkSupportPermission(supportModuleLearn) ? (
+						<ListItem
+							className='learn_skills'
+							onMouseEnter={() => setIsHovered(true)}
+							onMouseLeave={() => setIsHovered(false)}
+						>
+							<OKRButton
+								icon={<LearnLinkIconWhite />}
+								title={
+									<Box>
+										{isHovered && (
+											<span style={{ display: 'flex', alignItems: 'center' }} className='skill-icon'>
+												{t('skillLabel')}
+												{/* Add your icon here */}
+												<SkillsIcon />
+											</span>
+										)}
+									</Box>
+								}
+								tooltipPlacement={'right'}
+								handleClick={(e) => {
+									props.handleNavigateToUnlockU(e, true);
+								}}
+							/>
+						</ListItem>
+					) : (
+						<></>
+					)}
+				</Box>
 
 
-				{cameFromExternal &&  (
+				{cameFromExternal && (
 					<ListItem className="flex mb-3 px-3 flex-col items-center self-stretch">
 						<OKRButton
-						icon={<BackArrow />}
-						title={t('backToOneGuru')}
-						tooltipPlacement={'right'}
-						handleClick={(e) => {
-							window.location.href = 'https://uat.oneguru.com/home';
-						}}
-					/>
+							icon={<BackArrow />}
+							title={t('backToOneGuru')}
+							tooltipPlacement={'right'}
+							handleClick={(e) => {
+								window.location.href = 'https://uat.oneguru.com/home';
+							}}
+						/>
 
 					</ListItem>
 				)}
