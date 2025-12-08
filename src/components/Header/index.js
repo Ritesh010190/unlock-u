@@ -2,9 +2,8 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
-import { Logo } from '../../config/svg/GlobalSvg';
+import { LeftArrow, Logo } from '../../config/svg/GlobalSvg';
 import { MenuIcon } from '../../config/svg/HeaderActionSvg';
-import { LeftArrow } from '../../config/svg/ArrowSvg';
 import DrawerList from './DrawerList';
 import PrimarySearch from './PrimarySearch';
 import UserNavigation from './UserNavigation';
@@ -412,6 +411,9 @@ export default function Header(props) {
 
 	const headerClass = checkSupportPermission(supportModuleAlignGoals) ? 'app-header' : 'app-header infopro-app-header';
 
+	const cameFromExternal = document.referrer.includes('https://uat.oneguru.ai');
+	console.log(cameFromExternal);
+
 	return (
 		<Fragment>
 			{userDetail && (
@@ -516,6 +518,20 @@ export default function Header(props) {
 								</Box>
 								<Box className='left-menu-bottom'>
 									{/* <LeftBottomMenu {...props} checkEditOkr={checkEditOkr} /> */}
+
+									{cameFromExternal && (
+										<Box className="backto-oneguru-btn">
+											<OKRButton
+												icon={<LeftArrow />}
+												title={t('backToOneGuru')}
+												tooltipPlacement={'right'}
+												handleClick={(e) => {
+													window.location.href = 'https://uat.oneguru.ai';
+												}}
+											/>
+										</Box>
+									)}
+									
 									<MyAccount
 										{...props}
 										profileOpen={profileOpen}

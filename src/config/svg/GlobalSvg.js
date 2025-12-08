@@ -403,8 +403,8 @@ export const GreyLogo = () => (
 				fill='url(#paint0_linear_13324_214031)'
 			/>
 			<path
-				fill-rule='evenodd'
-				clip-rule='evenodd'
+				fillRule='evenodd'
+				clipRule='evenodd'
 				d='M14.5841 30.7598C13.1738 30.8907 11.7154 30.4365 10.6337 29.4049L3.10938 22.1686V19.3818L14.5841 23.0847V30.7598Z'
 				fill='#292929'
 				fill-opacity='0.5'
@@ -422,8 +422,8 @@ export const GreyLogo = () => (
 				fill='url(#paint3_linear_13324_214031)'
 			/>
 			<path
-				fill-rule='evenodd'
-				clip-rule='evenodd'
+				fillRule='evenodd'
+				clipRule='evenodd'
 				d='M14.5841 30.7598C13.1738 30.8907 11.7154 30.4365 10.6337 29.4049L3.10938 22.1686V19.3818L14.5841 23.0847V30.7598Z'
 				fill='#292929'
 				fill-opacity='0.5'
@@ -446,8 +446,8 @@ export const GreyLogo = () => (
 				y2='47.8508'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop stop-color='#3E3E3E' />
-				<stop offset='0.637' stop-color='#919191' stop-opacity='0' />
+				<stop stopColor='#3E3E3E' />
+				<stop offset='0.637' stopColor='#919191' stopOpacity='0' />
 			</linearGradient>
 			<linearGradient
 				id='paint1_linear_13324_214031'
@@ -457,8 +457,8 @@ export const GreyLogo = () => (
 				y2='20.5448'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop offset='0.7292' stop-color='#797979' />
-				<stop offset='1' stop-color='#111111' />
+				<stop offset='0.7292' stopColor='#797979' />
+				<stop offset='1' stopColor='#111111' />
 			</linearGradient>
 			<linearGradient
 				id='paint2_linear_13324_214031'
@@ -468,8 +468,8 @@ export const GreyLogo = () => (
 				y2='27.1984'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop offset='0.4948' stop-color='#929292' />
-				<stop offset='1' stop-color='#515151' />
+				<stop offset='0.4948' stopColor='#929292' />
+				<stop offset='1' stopColor='#515151' />
 			</linearGradient>
 			<linearGradient
 				id='paint3_linear_13324_214031'
@@ -479,8 +479,8 @@ export const GreyLogo = () => (
 				y2='47.8508'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop stop-color='#3E3E3E' />
-				<stop offset='0.637' stop-color='#919191' stop-opacity='0' />
+				<stop stopColor='#3E3E3E' />
+				<stop offset='0.637' stopColor='#919191' stopOpacity='0' />
 			</linearGradient>
 			<linearGradient
 				id='paint4_linear_13324_214031'
@@ -490,8 +490,8 @@ export const GreyLogo = () => (
 				y2='20.5448'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop offset='0.7292' stop-color='#A7A7A7' />
-				<stop offset='1' stop-color='#4F4F4F' />
+				<stop offset='0.7292' stopColor='#A7A7A7' />
+				<stop offset='1' stopColor='#4F4F4F' />
 			</linearGradient>
 			<linearGradient
 				id='paint5_linear_13324_214031'
@@ -501,8 +501,8 @@ export const GreyLogo = () => (
 				y2='27.1984'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop offset='0.4948' stop-color='#929292' />
-				<stop offset='1' stop-color='#515151' />
+				<stop offset='0.4948' stopColor='#929292' />
+				<stop offset='1' stopColor='#515151' />
 			</linearGradient>
 		</defs>
 	</svg>
@@ -510,10 +510,17 @@ export const GreyLogo = () => (
 export const BigBackArrowIcon = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M2.73922 15.5909C1.90024 16.4298 1.90024 17.7901 2.73922 18.6291L13.4809 29.3708C14.3199 30.2097 15.6801 30.2097 16.5191 29.3708L27.2608 18.6291C28.0998 17.7901 28.0998 16.4298 27.2608 15.5909C26.4218 14.7519 25.0616 14.7519 24.2226 15.5909L17.1484 22.6651V2.14834C17.1484 0.961843 16.1865 0 15 0C13.8135 0 12.8517 0.961843 12.8517 2.14834L12.8517 22.6651L5.77743 15.5909C4.93845 14.7519 3.5782 14.7519 2.73922 15.5909Z'
 			fill='#292929'
 		/>
 	</svg>
 );
+
+export const LeftArrow = () => (
+	<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M16.875 10H3.125" stroke="#5C5C5C" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+		<path d="M8.75 4.375L3.125 10L8.75 15.625" stroke="#5C5C5C" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+	</svg>
+)
