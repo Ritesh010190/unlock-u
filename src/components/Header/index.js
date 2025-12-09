@@ -519,19 +519,24 @@ export default function Header(props) {
 								<Box className='left-menu-bottom'>
 									{/* <LeftBottomMenu {...props} checkEditOkr={checkEditOkr} /> */}
 
-									{cameFromExternal && (
-										<Box className="backto-oneguru-btn">
-											<OKRButton
-												icon={<LeftArrow />}
-												title={t('backToOneGuru')}
-												tooltipPlacement={'right'}
-												handleClick={(e) => {
-													window.location.href = 'https://uat.oneguru.ai';
-												}}
-											/>
-										</Box>
+									{checkSupportPermission(supportModuleAlignGoals) ? (
+										<></>
+									) : (
+										cameFromExternal && (
+											<Box className="backto-oneguru-btn">
+												<OKRButton
+													icon={<LeftArrow />}
+													title={t('backToOneGuru')}
+													tooltipPlacement={'right'}
+													handleClick={(e) => {
+														window.location.href = 'https://uat.oneguru.ai';
+													}}
+												/>
+											</Box>
+										) 
 									)}
-									
+
+
 									<MyAccount
 										{...props}
 										profileOpen={profileOpen}
