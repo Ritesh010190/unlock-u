@@ -12,8 +12,8 @@ pool:
 # Set variables
 variables:
   stage: development
-  serviceConnection: unlockokr-ui-prod
-  appServiceName: unlockokr-ui-prod
+  serviceConnection: unlockokr-ui-prod-new
+  appServiceName: unlockokr-ui-prod-new
  
 steps:
 - task: NodeTool@0
