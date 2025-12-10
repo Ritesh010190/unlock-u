@@ -76,6 +76,7 @@
 		"export-from-json": "^1.5.1",
 		"file-saver": "^2.0.5",
 		"highcharts": "^8.2.0",
+		"env-cmd": "^10.1.0",
 		"highcharts-border-radius": "0.0.4",
 		"highcharts-react-official": "^3.0.0",
 		"i18next": "^19.4.5",
