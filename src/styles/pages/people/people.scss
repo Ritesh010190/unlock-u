@@ -266,3 +266,14 @@
 		}
 	}
 }
+
+
+.kpi-people-view-wrapper {
+	.view-people-info {
+		.view-people-details {
+			.view-people-info-wrap {
+				@include align-items(center);
+			}
+		}
+	}
+}
