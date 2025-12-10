@@ -62,7 +62,7 @@ import { DashboardMyGoals } from './DashboardMyGoals';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from '../Header/OneOnOneDrawer';
 
-const PerformHomePage: React.FC<any> = (props: any) => {
+const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -449,10 +449,7 @@ const PerformHomePage: React.FC<any> = (props: any) => {
 				)}
 				<Box className='page-subheader page-subheader-dashboard'>
 					<Box className='page-subheader-inner'>
-						<Box className='page-subheader-left'>
-							<Box className='page-subheader-title'>
-								<Typography variant='h2'>Performance</Typography></Box>
-						</Box>
+						<Box className='page-subheader-left'><Typography variant='h2'>Performance</Typography></Box>
 						<Box className='page-subheader-right'>
 							<Header {...props} fromTab={true} isDashboard={true} />
 						</Box>
@@ -460,8 +457,8 @@ const PerformHomePage: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='landing-container pad-container'>
 					<Box className='landing-subheader'>
-						<Box className='landing-subheader-left'>
-							{/* <Typography variant='h2'>{`Welcome, ${userDetail?.firstName} ${userDetail?.lastName}`}</Typography> */}
+						<Box className='landing-subheader-left hidethis'>
+							<Typography variant='h2'>{`Welcome, ${userDetail?.firstName} ${userDetail?.lastName}`}</Typography>
 							{/* <Typography>We are happy to see you again.</Typography> */}
 						</Box>
 						<Box className='landing-subheader-right'>
@@ -495,22 +492,23 @@ const PerformHomePage: React.FC<any> = (props: any) => {
 							<Box className='goals-dashboard-area perform-dashboard-area'>
 								<Box
 									className={`goal-dashboard-top ${performanceGoalsData?.myGoalsView?.isMyGoalViewVisible &&
-										performanceGoalsData?.reportingManagerView?.isReportingManagerView
-										? 'goal-dashboard-top-col5'
-										: performanceGoalsData?.myGoalsView?.isMyGoalViewVisible ||
 											performanceGoalsData?.reportingManagerView?.isReportingManagerView
-											? ''
-											: 'goal-dashboard-top-col'
+											? 'goal-dashboard-top-col5'
+											: performanceGoalsData?.myGoalsView?.isMyGoalViewVisible ||
+												performanceGoalsData?.reportingManagerView?.isReportingManagerView
+												? ''
+												: ''
 										}`}
 								>
+									<DashboardMyGoals performanceGoalsData={performanceGoalsData} handleCardClick={handleCardClick} />
+
 									<Box className='landing-page-col-layout'>
 										<Box className='landing-page-col-left'>
 											{checkInData && (
 												<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
 											)}
-
-											<DashboardMyGoals performanceGoalsData={performanceGoalsData} handleCardClick={handleCardClick} />
 										</Box>
+
 										<Box className='landing-page-col-right perform-col-right'>
 											<DashboardPillerBox
 												icon={<FeedbackColorIcon />}
@@ -554,11 +552,16 @@ const PerformHomePage: React.FC<any> = (props: any) => {
 															: ''
 												}
 											/>
+
 										</Box>
 									</Box>
+
 								</Box>
 								<Box className='landing-page-col-layout'>
 									<Box className='landing-page-col-left'>
+										<PraiseWallWidget handleCardClick={handleCardClick} />
+									</Box>
+									<Box className='landing-page-col-right'>
 										<Box className='landing-task-section'>
 											<TaskWidget
 												{...props}
@@ -569,28 +572,13 @@ const PerformHomePage: React.FC<any> = (props: any) => {
 											/>
 										</Box>
 									</Box>
-									<Box className='landing-page-col-right'>
-										<PraiseWallWidget handleCardClick={handleCardClick} />
-									</Box>
 								</Box>
 							</Box>
 						</>
 					) : (
-						<Box className='landing-page-col-layout'>
+						<Box className='landing-page-col-layout mm'>
 							<Box className='landing-page-col-left'>
-								<Box className='landing-task-section'>
-									<TaskWidget
-										{...props}
-										globalTaskData={globalTaskData}
-										globalTaskLoading={globalTaskLoading}
-										toDoTaskCount={toDoTaskCount}
-										handleCompleteTask={handleCompleteTask}
-									/>
-								</Box>
-								<PraiseWallWidget handleCardClick={handleCardClick} />
-							</Box>
-							<Box className='landing-page-col-right'>
-								<Box className='landing-page-box landing-page-row-1 landing-page-row'>
+								<Box className='landing-page-box landing-page-row-1 landing-page-row hidethis'>
 									<Box className='landing-progress-section white-box'>
 										<DashboardMyProgress {...props} handleCardClick={handleCardClick} />
 									</Box>
@@ -600,8 +588,8 @@ const PerformHomePage: React.FC<any> = (props: any) => {
 										{isDataLoaded && (
 											<Box
 												className={`${widgetData?.isActiveCycle
-													? 'landing-page-row landing-page-row-2 activeCycle'
-													: 'landing-page-row landing-page-row-2'
+														? 'landing-page-row landing-page-row-2 activeCycle'
+														: 'landing-page-row landing-page-row-2'
 													}`}
 											>
 												<Box className={`middle-widget-wrap`}>
@@ -936,7 +924,7 @@ const PerformHomePage: React.FC<any> = (props: any) => {
 
 										{tenantData.tenantId !== '4f2e7e9e-acd3-4d6a-b83c-216827b87196' && (
 											<Box
-												className='landing-col-row landing-page-row-3'
+												className='landing-col-row landing-page-row-3 hidethis'
 											//style={{ display: coursesDataLoaded && trendingCoursesLoaded ? '' : 'none' }}
 											>
 												<Box className='col-left recommended-courses white-box'>
@@ -954,7 +942,18 @@ const PerformHomePage: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 							</Box>
-
+							<Box className='landing-page-col-right'>
+								<Box className='landing-task-section'>
+									<TaskWidget
+										{...props}
+										globalTaskData={globalTaskData}
+										globalTaskLoading={globalTaskLoading}
+										toDoTaskCount={toDoTaskCount}
+										handleCompleteTask={handleCompleteTask}
+									/>
+								</Box>
+								<PraiseWallWidget handleCardClick={handleCardClick} />
+							</Box>
 						</Box>
 					)}
 				</Box>
@@ -978,4 +977,4 @@ const mapStateToProps = (state: any) => {
 	};
 };
 
-export default withRouter(connect(mapStateToProps, {})(PerformHomePage));
+export default withRouter(connect(mapStateToProps, {})(Home));

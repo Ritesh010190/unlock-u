@@ -193,35 +193,7 @@
 }
 
 
-.perform-dashboard-area {
-	.landing-page-col-layout {
-		@include flex;
 
-		.landing-page-col-left {
-			width: calc(50% - 10px);
-			margin-right: 10px;
-		}
-
-		.landing-page-col-right {
-			width: 50%;
-		}
-	}
-}
-
-.perform-dashboard-area {
-	.perform-col-right {
-		display: flex;
-
-		.half-box-rectangle-info {
-			width: 50%;
-			margin-right: 10px;
-
-			&:last-child {
-				margin-right: 0px;
-			}
-		}
-	}
-}
 
 .performdashboard-wrapper {
 	.page-subheader-dashboard {
@@ -231,7 +203,75 @@
 			}
 		}
 	}
+
+	.perform-dashboard-area {
+		.landing-page-col-layout {
+			@include flex;
+
+			.landing-page-col-left {
+				width: calc(50% - 10px);
+				margin-right: 10px;
+			}
+
+			.landing-page-col-right {
+				width: 50%;
+			}
+		}
+	}
+
+	.perform-dashboard-area {
+		.perform-col-right {
+			display: flex;
+
+			.half-box-rectangle-info {
+				width: 50%;
+				margin-right: 10px;
+			}
+		}
+	}
+
+	.goals-dashboard-area {
+		.landing-page-col-layout {
+			@include flex;
+
+			.landing-page-col-left {
+				width: calc(50% - 10px);
+				margin-right: 10px;
+			}
+
+			.landing-page-col-right {
+				width: 50%;
+
+				.landing-task-section {
+					width: 100%;
+				}
+			}
+		}
+	}
+
+	.landing-page-col-layout {
+		display: block;
+
+		.landing-page-col-left {
+			width: 100%;
+		}
+
+		.landing-page-col-right {
+			display: flex;
+			width: 100%;
+
+			.landing-task-section {
+				width: 50%;
+				margin-right: 10px;
+			}
+
+			.dashboard-praise-wall-widget.white-box {
+				width: 50%;
+			}
+		}
+	}
 }
+
 
 .landing-page-row {
 	margin-bottom: 10px;
