@@ -357,15 +357,15 @@ export const RecognizeList = (props: any) => {
 								<Box className='recog-user-info'>
 									<Box className='user-img'>
 										{recognizeData?.receiverDetails?.length === 1 ? (
-											recognizeData?.receiverDetails[0].receiverImagePath ? (
+											recognizeData?.receiverDetails[0]?.receiverImagePath ? (
 												<Avatar
-													src={recognizeData?.receiverDetails[0].receiverImagePath}
-													alt={recognizeData?.receiverDetails[0].receiverName}
+													src={recognizeData?.receiverDetails[0]?.receiverImagePath}
+													alt={recognizeData?.receiverDetails[0]?.receiverName}
 												/>
 											) : (
 												<Avatar>
 													{getUserName({
-														fullName: recognizeData?.receiverDetails[0].receiverName,
+														fullName: recognizeData?.receiverDetails[0]?.receiverName,
 														firstName: null,
 														lastName: null,
 													})}
