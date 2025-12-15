@@ -16,14 +16,40 @@ export default function SsoLogin(props) {
 	const dispatch = useDispatch();
 	let history = useHistory();
 	useEffect(() => {
-		//clearLocalStorage();
 		removeLocalStorageItem('currentUser');
-		let queryString = props.location.search.split('&appid=');
-		let appId = queryString[1] ? queryString[1] : '';
-		let qsessionId = queryString[0].split('?sessionid=');
-		let sessionId = qsessionId[1] ? qsessionId[1] : '';
 
-		if (sessionId && appId) {
+		// let queryString = props.location.search.split('&appid=');
+		// let appId = queryString[1] ? queryString[1] : '';
+		// let qsessionId = queryString[0].split('?sessionid=');
+		// let sessionId = qsessionId[1] ? qsessionId[1] : '';
+
+		const params = new URLSearchParams(props.location.search);
+		const token = params.get('token');
+		const redirectUrlParam = params.get('redirectUrl');
+		const sessionId = params.get('sessionid');
+		const appId = params.get('appid');
+
+		if (token) {
+			// Token-based SSO
+			props.ssoLoginAction({ token }).then(resp => {
+				if (resp.status === 200 && resp.data.status === 200) {
+					setLocalStorageItem('signInStatus', resp.data.status);
+					setLocalStorageItem('userDetail', JSON.stringify(resp.data.entity));
+					setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.tokenId));
+					setLocalStorageItem('accessTokenId', JSON.stringify(resp.accessToken));
+					setLocalStorageItem('isAbleToDesign', false);
+
+					let redirectTo = DASHBOARD;
+					if (redirectUrlParam && redirectUrlParam.replace(/^\//, '').toLowerCase() === 'performdashboard') {
+						redirectTo = '/performdashboard';
+					}
+					history.push(redirectTo);
+					window.location.reload();
+				} else {
+					window.location = LOGIN_INITIATOR_URL;
+				}
+			});
+		} else if (sessionId && appId) {
 			let data = {
 				sessionId: sessionId,
 				appId: appId,
@@ -32,7 +58,6 @@ export default function SsoLogin(props) {
 		} else {
 			window.location = LOGIN_INITIATOR_URL;
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [history, props.location.search]);
 
 	const ssoLogin = async (data) => {
