@@ -1,7 +1,7 @@
 import React, { useEffect, Fragment } from 'react';
 import { useHistory } from 'react-router-dom';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { DASHBOARD, HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS, PERFORM, RECOGNIZE } from '../../config/app-url';
+import { DASHBOARD, HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS, PERFORM, RECOGNIZE, PERFORM_HOMEPAGE } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import {
