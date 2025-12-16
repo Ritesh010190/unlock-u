@@ -41,10 +41,10 @@ export default function SsoLogin(props) {
 
 					let redirectTo = DASHBOARD;
 					if (redirectUrlParam && redirectUrlParam.replace(/^\//, '').toLowerCase() === 'performdashboard') {
-						redirectTo = '/performdashboard';
+						redirectTo = PERFORM_HOMEPAGE;
 					}
 					history.push(redirectTo);
-					window.location.reload();
+					//window.location.reload();
 				} else {
 					window.location = LOGIN_INITIATOR_URL;
 				}
