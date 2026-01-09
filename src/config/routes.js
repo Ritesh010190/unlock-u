@@ -180,6 +180,9 @@ export default function AppRoutes(props) {
 				);
 			}
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'performdashboard') {
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
+			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'contributor') {
 			const goalId = Boolean(urlItem[1]) ? urlItem[1] : 0;
 			setLocalStorageItem(
@@ -472,7 +475,11 @@ export default function AppRoutes(props) {
 			) {
 				//=== in case of admin redirection to organization
 				setRedirectDetails(redirectUrl, empId, cycleId);
-			} else if (
+			} else if (urlType === 'performdashboard') {
+				history.push(PERFORM_HOMEPAGE);
+				setRedirectDetails(redirectUrl, empId, cycleId);
+			}
+			else if (
 				// if user already logged in
 				Boolean(redirectUrl) &&
 				Boolean(empId) &&
