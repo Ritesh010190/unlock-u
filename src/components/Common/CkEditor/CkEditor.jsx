@@ -3,6 +3,8 @@ import { Box } from '@material-ui/core';
 import * as ClassicEditor from 'ckeditor5-custom-build';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import { getRandomBackgroundColor, getUserName, getRandomColor, decryptResponse } from '../../../config/utils';
+import { sanitizeWithBashCheck } from '../utils';
+import BashScriptAlert from './BashScriptAlert';
 import { UPLOAD_NOTES_FILES, UPLOAD_CONVERSATION_FILES } from '../../../config/api-url';
 import { getHeaders } from '../../../config/auth';
 import * as EmojiJson from './EmojiJson';
@@ -157,7 +159,13 @@ export default class CkEditor extends React.Component {
 			extraConfig: props.extraConfig ? props.extraConfig : {},
 			toolbar: toolbarOptions,
 			mentionSettings: mentionSettings,
+			isBashScriptDetected: false,
+			lastValidContent: props.value || '',
+			showBashAlert: false,
+			bashAlertMessage: '',
+			bashAlertTitle: '',
 		};
+		this.editorInstance = null;
 	}
 
 	getFeedItems = async (text) => {
@@ -185,6 +193,18 @@ export default class CkEditor extends React.Component {
 		this.props.imageList.push(fileData);
 	};
 
+	handleCloseBashAlert = () => {
+		this.setState({ showBashAlert: false, bashAlertMessage: '', bashAlertTitle: '' });
+	};
+
+	showBashAlertDialog = (title, message) => {
+		this.setState({
+			showBashAlert: true,
+			bashAlertTitle: title,
+			bashAlertMessage: message,
+		});
+	};
+
 	render() {
 		return (
 			<Box className='ck-editor-box '>
@@ -196,8 +216,9 @@ export default class CkEditor extends React.Component {
 						onError={(a) => {
 							console.log('Error', a);
 						}}
-						onReady={(a) => {
-							a?.setData && this.props.value && a.setData(this.props.value);
+						onReady={(editor) => {
+							this.editorInstance = editor;
+							editor?.setData && this.props.value && editor.setData(this.props.value);
 						}}
 						data={this.props.value}
 						config={{
@@ -242,7 +263,55 @@ export default class CkEditor extends React.Component {
 						}}
 						onChange={(event, editor) => {
 							const data = editor.getData();
-							this.props.handleEditorChange(data);
+							
+							// Apply bash script detection globally
+							const { sanitized, hasBash, hasOtherDanger } = sanitizeWithBashCheck(data);
+
+							// If bash script was detected before and still detected, block the change
+							if (this.state.isBashScriptDetected && hasBash) {
+								this.showBashAlertDialog(
+									'Security Alert',
+									'<strong>Bash/Shell script content detected!</strong><br/><br/>Please remove the bash/shell script content before continuing to edit. This content has been blocked for security reasons.'
+								);
+								// Revert to last valid content
+								if (this.editorInstance && this.state.lastValidContent !== data) {
+									editor.setData(this.state.lastValidContent);
+								}
+								return;
+							}
+
+							// If bash script detected for the first time
+							if (hasBash && !this.state.isBashScriptDetected) {
+								this.setState({ isBashScriptDetected: true });
+								this.showBashAlertDialog(
+									'Security Warning',
+									'Potentially unsafe shell script content was detected and automatically removed to protect the system.<br/><br/>Please review the content and ensure no bash/shell script content is included before continuing to edit.'
+								);
+								// Revert to last valid content
+								if (this.editorInstance && this.state.lastValidContent !== data) {
+									editor.setData(this.state.lastValidContent);
+								}
+								return;
+							}
+
+							// If bash script was detected before but now removed, clear the flag
+							if (!hasBash && this.state.isBashScriptDetected) {
+								this.setState({ isBashScriptDetected: false });
+							}
+
+							// Alert if DOMPurify removed other dangerous content
+							if (hasOtherDanger && !hasBash) {
+								this.showBashAlertDialog(
+									'Security Alert',
+									'<strong>Potentially dangerous content detected!</strong><br/><br/>Malicious HTML/JavaScript content has been detected and removed for security reasons.'
+								);
+							}
+
+							// Store last valid content
+							this.setState({ lastValidContent: sanitized });
+
+							// Pass sanitized content to parent
+							this.props.handleEditorChange(sanitized);
 						}}
 						onBlur={(event, editor) => {
 							this.props.handleBlur && this.props.handleBlur();
@@ -250,6 +319,12 @@ export default class CkEditor extends React.Component {
 						ImageUploadSuccess={this.imageUploadSuccess}
 					/>
 				}
+				<BashScriptAlert
+					open={this.state.showBashAlert}
+					onClose={this.handleCloseBashAlert}
+					message={this.state.bashAlertMessage}
+					title={this.state.bashAlertTitle}
+				/>
 			</Box>
 		);
 	}
