@@ -491,15 +491,14 @@ const Home: React.FC<any> = (props: any) => {
 						<>
 							<Box className='goals-dashboard-area'>
 								<Box
-									className={`goal-dashboard-top ${
-										performanceGoalsData?.myGoalsView?.isMyGoalViewVisible &&
+									className={`goal-dashboard-top ${performanceGoalsData?.myGoalsView?.isMyGoalViewVisible &&
 										performanceGoalsData?.reportingManagerView?.isReportingManagerView
-											? 'goal-dashboard-top-col5'
-											: performanceGoalsData?.myGoalsView?.isMyGoalViewVisible ||
-											  performanceGoalsData?.reportingManagerView?.isReportingManagerView
+										? 'goal-dashboard-top-col5'
+										: performanceGoalsData?.myGoalsView?.isMyGoalViewVisible ||
+											performanceGoalsData?.reportingManagerView?.isReportingManagerView
 											? 'goal-dashboard-top-col4'
 											: 'goal-dashboard-top-col3'
-									}`}
+										}`}
 								>
 									<DashboardMyGoals performanceGoalsData={performanceGoalsData} handleCardClick={handleCardClick} />
 									<DashboardPillerBox
@@ -514,13 +513,13 @@ const Home: React.FC<any> = (props: any) => {
 										handleCardClick={handleCardClick}
 										customClassName={
 											widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
-											widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+												widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
 												? 'half-box-rectangle-info'
 												: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
-												  !widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
-												  !widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
-												? 'half-box-rectangle-info'
-												: ''
+													!widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+													!widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+													? 'half-box-rectangle-info'
+													: ''
 										}
 									/>
 									<DashboardPillerBox
@@ -535,13 +534,13 @@ const Home: React.FC<any> = (props: any) => {
 										handleCardClick={handleCardClick}
 										customClassName={
 											widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
-											widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+												widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
 												? 'half-box-rectangle-info'
 												: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
-												  !widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
-												  !widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
-												? 'half-box-rectangle-info'
-												: ''
+													!widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+													!widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+													? 'half-box-rectangle-info'
+													: ''
 										}
 									/>
 									{checkInData && (
@@ -578,203 +577,206 @@ const Home: React.FC<any> = (props: any) => {
 									<Box className='landing-page-middle-left'>
 										{isDataLoaded && (
 											<Box
-												className={`${
-													widgetData?.isActiveCycle
-														? 'landing-page-row landing-page-row-2 activeCycle'
-														: 'landing-page-row landing-page-row-2'
-												}`}
+												className={`${widgetData?.isActiveCycle
+													? 'landing-page-row landing-page-row-2 activeCycle'
+													: 'landing-page-row landing-page-row-2'
+													}`}
 											>
-												<Box className={`middle-widget-wrap`} style={{ 'display': 'none' }}>
-													{checkInData && (
-														<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
-													)}
-													<DashboardPillerBox
-														icon={<FeedbackColorIcon />}
-														mainHead={
-															feebackData?.totalFeedbackReceive > 1 ? t('Feedbacks Received') : t('Feedbacks Received')
+												{checkSupportPermission(supportModuleAlignGoals) ? (
+													<Box className={`middle-widget-wrap`}>
+														{checkInData && (
+															<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
+														)}
+														<DashboardPillerBox
+															icon={<FeedbackColorIcon />}
+															mainHead={
+																feebackData?.totalFeedbackReceive > 1 ? t('Feedbacks Received') : t('Feedbacks Received')
+															}
+															subHead={''}
+															description={feebackData.totalFeedbackReceive + ' received in 90 days'}
+															feebackData={feebackData}
+															isAssessment={false}
+															type={'feedBackRequest'}
+															bgColor={'white-color'}
+															handleCardClick={handleCardClick}
+															customClassName={
+																widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
+																	widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+																	? 'half-box-rectangle-info'
+																	: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
+																		!widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+																		!widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+																		? 'half-box-rectangle-info'
+																		: ''
+															}
+														/>
+														<DashboardPillerBox
+															icon={<RequestColorIcon />}
+															mainHead={feebackData?.request1On1 > 1 ? t('1-on-1 Requests') : t('1-on-1 Request')}
+															subHead={''}
+															description={feebackData.totalRequest1On1 + ' requested in 90 days'}
+															feebackData={feebackData}
+															isAssessment={false}
+															type={'requestOneOnOne'}
+															bgColor={'white-color'}
+															handleCardClick={handleCardClick}
+															customClassName={
+																widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
+																	widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+																	? 'half-box-rectangle-info'
+																	: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
+																		!widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+																		!widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+																		? 'half-box-rectangle-info'
+																		: ''
+															}
+														/>
+														{
+															//here
 														}
-														subHead={''}
-														description={feebackData.totalFeedbackReceive + ' received in 90 days'}
-														feebackData={feebackData}
-														isAssessment={false}
-														type={'feedBackRequest'}
-														bgColor={'white-color'}
-														handleCardClick={handleCardClick}
-														customClassName={
-															widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
-															widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
-																? 'half-box-rectangle-info'
-																: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
-																  !widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
-																  !widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
-																? 'half-box-rectangle-info'
-																: ''
-														}
-													/>
-													<DashboardPillerBox
-														icon={<RequestColorIcon />}
-														mainHead={feebackData?.request1On1 > 1 ? t('1-on-1 Requests') : t('1-on-1 Request')}
-														subHead={''}
-														description={feebackData.totalRequest1On1 + ' requested in 90 days'}
-														feebackData={feebackData}
-														isAssessment={false}
-														type={'requestOneOnOne'}
-														bgColor={'white-color'}
-														handleCardClick={handleCardClick}
-														customClassName={
-															widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay ||
-															widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
-																? 'half-box-rectangle-info'
-																: !widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay &&
-																  !widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
-																  !widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
-																? 'half-box-rectangle-info'
-																: ''
-														}
-													/>
-													{
-														//here
-													}
-													{checkSupportPermission(supportModulePerformAssessment) && (
-														<>
-															{widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay && (
-																<DashboardPillerBox
-																	icon={<SelfAssessmentIcon />}
-																	mainHead={t('selfAssessment') || ''}
-																	subHead={''} //widgetData?.performanceCycleName
-																	description={`${getMonthDateYearTime(
-																		widgetAssessmentData?.selfDashboardWidget?.selfRatingStartDate
-																	)} to ${getMonthDateYearTime(
-																		widgetAssessmentData?.selfDashboardWidget?.selfRatingEndDate
-																	)}`}
-																	bgColor={'white-color'}
-																	feebackData={feebackData}
-																	isAssessment={true}
-																	takeAssessmentText={
-																		widgetAssessmentData?.selfDashboardWidget?.isSelfAssessmentDone &&
-																		widgetAssessmentData?.selfDashboardWidget?.isSelfScoreVisible ? (
-																			<>
-																				<Typography variant='h2'>
-																					{widgetAssessmentData?.selfDashboardWidget?.selfAssessmentScore}
-																				</Typography>
-																			</>
-																		) : widgetAssessmentData?.selfDashboardWidget?.isSelfAssessmentDone &&
-																		  !widgetAssessmentData?.selfDashboardWidget?.isSelfScoreVisible ? (
-																			<>
-																				<Typography variant='h2'>Done</Typography>
-																			</>
-																		) : (
-																			<>
-																				<OKRButton
-																					className={`btn-link take-assessment`}
-																					text={
-																						widgetAssessmentData?.selfDashboardWidget?.selfAssessmentStatus === 1
-																							? t('resumeAssessment')
-																							: t('takeAssessment')
-																					}
-																					icon={''}
-																				/>
-																			</>
-																		)
-																	}
-																	type={'assessment'}
-																	widgetData={widgetData}
-																	assessmentText={widgetData?.finalScore || 0}
-																	handleCardClick={() => {
-																		handlePerformNotification(0);
-																	}}
-																	isDirectReports={true}
-																	assessmentFinalRatingText={widgetData?.finalRating || '--'}
-																	customClassName={''}
-																/>
-															)}
-															{widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay && (
-																<DashboardPillerBox
-																	icon={<TeamAssessmentIcon />}
-																	mainHead={t('teamAssessmentText')}
-																	subHead={''} //t('performanceAssessment')
-																	description={`${getMonthDateYearTime(
-																		widgetAssessmentData?.managerDashboardWidget?.managerRatingStartDate
-																	)} to ${getMonthDateYearTime(
-																		widgetAssessmentData?.managerDashboardWidget?.managerRatingEndDate
-																	)}`}
-																	bgColor={'white-color'}
-																	feebackData={feebackData}
-																	isAssessment={true}
-																	takeAssessmentText={
-																		widgetAssessmentData?.managerDashboardWidget?.isManagerAssessmentDone ? (
-																			<>
-																				<Typography variant='h2'>Done</Typography>
-																			</>
-																		) : (
-																			<>
-																				<OKRButton
-																					className={`btn-link take-assessment`}
-																					text={t('takeAssessment')}
-																					icon={''}
-																				/>
-																			</>
-																		)
-																	}
-																	type={'assessment'}
-																	widgetData={widgetData}
-																	isDirectReports={true}
-																	handleCardClick={() => {
-																		handlePerformNotification(1);
-																	}}
-																	customClassName={
-																		widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
-																		widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
-																			? 'half-box-rectangle-info'
-																			: ''
-																	}
-																/>
-															)}
-															{widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay && (
-																<DashboardPillerBox
-																	icon={<Assessment360DegreeIcon />}
-																	mainHead={t('assessment360degree')}
-																	subHead={''} //t('performanceAssessment')
-																	description={`${getMonthDateYearTime(
-																		widgetAssessmentData?.threeSixtyDashboardWidget?.threeSixtyStartDate
-																	)} to ${getMonthDateYearTime(
-																		widgetAssessmentData?.threeSixtyDashboardWidget?.threeSixtyEndDate
-																	)}`}
-																	bgColor={'white-color'}
-																	feebackData={feebackData}
-																	isAssessment={true}
-																	takeAssessmentText={
-																		widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone ? (
-																			<>
-																				<Typography variant='h2'>Done</Typography>
-																			</>
-																		) : (
-																			<>
-																				<OKRButton
-																					className={`btn-link take-assessment`}
-																					text={t('takeAssessment')}
-																					icon={''}
-																				/>
-																			</>
-																		)
-																	}
-																	type={'assessment'}
-																	widgetData={widgetData}
-																	isDirectReports={true}
-																	handleCardClick={() => {
-																		handlePerformNotification(2);
-																	}}
-																	customClassName={
-																		widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
-																		widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
-																			? 'half-box-rectangle-info'
-																			: ''
-																	}
-																/>
-															)}
-														</>
-													)}
-												</Box>
+														{checkSupportPermission(supportModulePerformAssessment) && (
+															<>
+																{widgetAssessmentData?.selfDashboardWidget?.isSelfTileDisplay && (
+																	<DashboardPillerBox
+																		icon={<SelfAssessmentIcon />}
+																		mainHead={t('selfAssessment') || ''}
+																		subHead={''} //widgetData?.performanceCycleName
+																		description={`${getMonthDateYearTime(
+																			widgetAssessmentData?.selfDashboardWidget?.selfRatingStartDate
+																		)} to ${getMonthDateYearTime(
+																			widgetAssessmentData?.selfDashboardWidget?.selfRatingEndDate
+																		)}`}
+																		bgColor={'white-color'}
+																		feebackData={feebackData}
+																		isAssessment={true}
+																		takeAssessmentText={
+																			widgetAssessmentData?.selfDashboardWidget?.isSelfAssessmentDone &&
+																				widgetAssessmentData?.selfDashboardWidget?.isSelfScoreVisible ? (
+																				<>
+																					<Typography variant='h2'>
+																						{widgetAssessmentData?.selfDashboardWidget?.selfAssessmentScore}
+																					</Typography>
+																				</>
+																			) : widgetAssessmentData?.selfDashboardWidget?.isSelfAssessmentDone &&
+																				!widgetAssessmentData?.selfDashboardWidget?.isSelfScoreVisible ? (
+																				<>
+																					<Typography variant='h2'>Done</Typography>
+																				</>
+																			) : (
+																				<>
+																					<OKRButton
+																						className={`btn-link take-assessment`}
+																						text={
+																							widgetAssessmentData?.selfDashboardWidget?.selfAssessmentStatus === 1
+																								? t('resumeAssessment')
+																								: t('takeAssessment')
+																						}
+																						icon={''}
+																					/>
+																				</>
+																			)
+																		}
+																		type={'assessment'}
+																		widgetData={widgetData}
+																		assessmentText={widgetData?.finalScore || 0}
+																		handleCardClick={() => {
+																			handlePerformNotification(0);
+																		}}
+																		isDirectReports={true}
+																		assessmentFinalRatingText={widgetData?.finalRating || '--'}
+																		customClassName={''}
+																	/>
+																)}
+																{widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay && (
+																	<DashboardPillerBox
+																		icon={<TeamAssessmentIcon />}
+																		mainHead={t('teamAssessmentText')}
+																		subHead={''} //t('performanceAssessment')
+																		description={`${getMonthDateYearTime(
+																			widgetAssessmentData?.managerDashboardWidget?.managerRatingStartDate
+																		)} to ${getMonthDateYearTime(
+																			widgetAssessmentData?.managerDashboardWidget?.managerRatingEndDate
+																		)}`}
+																		bgColor={'white-color'}
+																		feebackData={feebackData}
+																		isAssessment={true}
+																		takeAssessmentText={
+																			widgetAssessmentData?.managerDashboardWidget?.isManagerAssessmentDone ? (
+																				<>
+																					<Typography variant='h2'>Done</Typography>
+																				</>
+																			) : (
+																				<>
+																					<OKRButton
+																						className={`btn-link take-assessment`}
+																						text={t('takeAssessment')}
+																						icon={''}
+																					/>
+																				</>
+																			)
+																		}
+																		type={'assessment'}
+																		widgetData={widgetData}
+																		isDirectReports={true}
+																		handleCardClick={() => {
+																			handlePerformNotification(1);
+																		}}
+																		customClassName={
+																			widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+																				widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+																				? 'half-box-rectangle-info'
+																				: ''
+																		}
+																	/>
+																)}
+																{widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay && (
+																	<DashboardPillerBox
+																		icon={<Assessment360DegreeIcon />}
+																		mainHead={t('assessment360degree')}
+																		subHead={''} //t('performanceAssessment')
+																		description={`${getMonthDateYearTime(
+																			widgetAssessmentData?.threeSixtyDashboardWidget?.threeSixtyStartDate
+																		)} to ${getMonthDateYearTime(
+																			widgetAssessmentData?.threeSixtyDashboardWidget?.threeSixtyEndDate
+																		)}`}
+																		bgColor={'white-color'}
+																		feebackData={feebackData}
+																		isAssessment={true}
+																		takeAssessmentText={
+																			widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyDone ? (
+																				<>
+																					<Typography variant='h2'>Done</Typography>
+																				</>
+																			) : (
+																				<>
+																					<OKRButton
+																						className={`btn-link take-assessment`}
+																						text={t('takeAssessment')}
+																						icon={''}
+																					/>
+																				</>
+																			)
+																		}
+																		type={'assessment'}
+																		widgetData={widgetData}
+																		isDirectReports={true}
+																		handleCardClick={() => {
+																			handlePerformNotification(2);
+																		}}
+																		customClassName={
+																			widgetAssessmentData?.managerDashboardWidget?.isManagerTileDisplay &&
+																				widgetAssessmentData?.threeSixtyDashboardWidget?.isThreeSixtyTileDisplay
+																				? 'half-box-rectangle-info'
+																				: ''
+																		}
+																	/>
+																)}
+															</>
+														)}
+													</Box>
+												) : (
+													<></>
+												)}
 												{/* <Box
 											className={`middle-widget-wrap ${
 												widgetData?.isActiveCycle && widgetData?.isSelfRatingPercentage && widgetData?.isDirectReportees
@@ -917,7 +919,7 @@ const Home: React.FC<any> = (props: any) => {
 										{tenantData.tenantId !== '4f2e7e9e-acd3-4d6a-b83c-216827b87196' && (
 											<Box
 												className='landing-col-row landing-page-row-3'
-												//style={{ display: coursesDataLoaded && trendingCoursesLoaded ? '' : 'none' }}
+											//style={{ display: coursesDataLoaded && trendingCoursesLoaded ? '' : 'none' }}
 											>
 												<Box className='col-left recommended-courses white-box'>
 													<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
