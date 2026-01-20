@@ -584,7 +584,7 @@ const Home: React.FC<any> = (props: any) => {
 														: 'landing-page-row landing-page-row-2'
 												}`}
 											>
-												<Box className={`middle-widget-wrap`}>
+												<Box className={`middle-widget-wrap`} style={{ 'display': 'none' }}>
 													{checkInData && (
 														<CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />
 													)}
