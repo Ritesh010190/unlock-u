@@ -516,7 +516,7 @@ export default function Header(props) {
 												{/* <Tooltip title={`${t('dashboardLabel')}`} arrow placement={'right'}> */}
 												<IconButton
 													color='inherit'
-													onClick={(e) => navigateToHomePage(e)}
+													//onClick={(e) => navigateToHomePage(e)}
 													id='logo'
 													aria-label='Unlock:U'
 												>
