@@ -411,8 +411,27 @@ export default function Header(props) {
 
 	const headerClass = checkSupportPermission(supportModuleAlignGoals) ? 'app-header' : 'app-header infopro-app-header';
 
-	const cameFromExternal = document.referrer.includes('https://uat.oneguru.ai');
-	console.log(cameFromExternal);
+	// Check if came from OneGuru - use multiple methods for reliability
+	const cameFromExternal = React.useMemo(() => {
+		// Check referrer
+		if (document.referrer && document.referrer.includes('oneguru.ai')) {
+			setLocalStorageItem('cameFromOneGuru', 'true');
+			return true;
+		}
+		// Check localStorage (persists across navigation)
+		if (getLocalStorageItem('cameFromOneGuru') === 'true') {
+			return true;
+		}
+		// Check URL parameters
+		const urlParams = new URLSearchParams(window.location.search);
+		if (urlParams.get('source') === 'oneguru' || urlParams.get('from') === 'oneguru') {
+			setLocalStorageItem('cameFromOneGuru', 'true');
+			return true;
+		}
+		return false;
+	}, []);
+
+	console.log('cameFromExternal:', cameFromExternal, 'referrer:', document.referrer);
 
 	return (
 		<Fragment>
