@@ -92,6 +92,7 @@ export default function Header(props) {
 	const dispatch = useDispatch();
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
+	const [cameFromExternal, setCameFromExternal] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
 	const [impersonateUserToastOpen, setImpersonateUserToastOpen] = useState(false);
@@ -106,6 +107,36 @@ export default function Header(props) {
 	const [loader, setLoader] = useState(false);
 	const { performanceGoalCycle } = useSelector((state) => state?.adminSettingReducer);
 	const { dashboardCurrentTab } = useSelector((state) => state.commonReducer);
+
+	// Get the correct OneGuru URL based on current environment
+	const getOneGuruUrl = () => {
+		const hostname = window.location.hostname;
+
+		if (hostname.includes('dev.')) {
+			return 'https://dev.oneguru.ai';
+		} else if (hostname.includes('uat.')) {
+			return 'https://uat.oneguru.ai';
+		} else if (hostname.includes('prod.')) {
+			return 'https://prod.oneguru.ai';
+		} else {
+			// Default fallback
+			return 'https://uat.oneguru.ai';
+		}
+	};
+
+	// Check if user came from OneGuru
+	useEffect(() => {
+		const referrer = document.referrer;
+		const storedReferrer = getLocalStorageItem('cameFromOneGuru');
+
+		if (referrer && (referrer.includes('oneguru.ai') || referrer.includes('oneguru.com'))) {
+			setCameFromExternal(true);
+			setLocalStorageItem('cameFromOneGuru', 'true');
+			setLocalStorageItem('oneGuruReferrerUrl', referrer);
+		} else if (storedReferrer === 'true') {
+			setCameFromExternal(true);
+		}
+	}, []);
 
 	//SignalR implement
 	useEffect(() => {
@@ -411,27 +442,7 @@ export default function Header(props) {
 
 	const headerClass = checkSupportPermission(supportModuleAlignGoals) ? 'app-header' : 'app-header infopro-app-header';
 
-	// Check if came from OneGuru - use multiple methods for reliability
-	const cameFromExternal = React.useMemo(() => {
-		// Check referrer
-		if (document.referrer && document.referrer.includes('oneguru.ai')) {
-			setLocalStorageItem('cameFromOneGuru', 'true');
-			return true;
-		}
-		// Check localStorage (persists across navigation)
-		if (getLocalStorageItem('cameFromOneGuru') === 'true') {
-			return true;
-		}
-		// Check URL parameters
-		const urlParams = new URLSearchParams(window.location.search);
-		if (urlParams.get('source') === 'oneguru' || urlParams.get('from') === 'oneguru') {
-			setLocalStorageItem('cameFromOneGuru', 'true');
-			return true;
-		}
-		return false;
-	}, []);
 
-	console.log('cameFromExternal:', cameFromExternal, 'referrer:', document.referrer);
 
 	return (
 		<Fragment>
@@ -537,22 +548,26 @@ export default function Header(props) {
 								</Box>
 								<Box className='left-menu-bottom'>
 									{/* <LeftBottomMenu {...props} checkEditOkr={checkEditOkr} /> */}
-
 									{checkSupportPermission(supportModuleAlignGoals) ? (
 										<></>
 									) : (
-										cameFromExternal && (
-											<Box className="backto-oneguru-btn">
-												<OKRButton
-													icon={<LeftArrow />}
-													title={t('backToOneGuru')}
-													tooltipPlacement={'right'}
-													handleClick={(e) => {
-														window.location.href = 'https://uat.oneguru.ai';
-													}}
-												/>
-											</Box>
-										) 
+										cameFromExternal &&
+
+										<Box className="backto-oneguru-btn">
+											<OKRButton
+												icon={<LeftArrow />}
+												title={t('backToOneGuru')}
+												tooltipPlacement={'right'}
+												handleClick={(e) => {
+													const storedReferrer = getLocalStorageItem('oneGuruReferrerUrl');
+													removeLocalStorageItem('cameFromOneGuru');
+													removeLocalStorageItem('oneGuruReferrerUrl');
+													window.location.href = storedReferrer || getOneGuruUrl();
+												}}
+											/>
+										</Box>
+
+
 									)}
 
 
