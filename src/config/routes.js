@@ -461,11 +461,17 @@ export default function AppRoutes(props) {
 		if (props.location.search) {
 			const windowUrl = window.location.href;
 			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
+			if (!redirectUrl) {
+				// Do NOTHING — allow normal routing
+				return props.children;
+			}
 			const empId = getParameterByName('empId', windowUrl);
 			const cycleId = getParameterByName('cycleId', windowUrl);
 			const year = getParameterByName('year', windowUrl);
 
+
 			const urlItem = redirectUrl.split('/');
+
 			const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
 			if (
 				urlType === 'organization' &&

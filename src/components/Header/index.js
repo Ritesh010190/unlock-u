@@ -126,17 +126,37 @@ export default function Header(props) {
 
 	// Check if user came from OneGuru
 	useEffect(() => {
-		const referrer = document.referrer;
-		const storedReferrer = getLocalStorageItem('cameFromOneGuru');
+		const params = new URLSearchParams(window.location.search);
+		const source = params.get('source');
+		const storedFlag = getLocalStorageItem('cameFromOneGuru');
 
-		if (referrer && (referrer.includes('oneguru.ai') || referrer.includes('oneguru.com'))) {
+		if (source === 'oneguru') {
 			setCameFromExternal(true);
 			setLocalStorageItem('cameFromOneGuru', 'true');
-			setLocalStorageItem('oneGuruReferrerUrl', referrer);
-		} else if (storedReferrer === 'true') {
+			setLocalStorageItem('oneGuruReferrerUrl', getOneGuruUrl());
+		} else if (storedFlag === 'true') {
 			setCameFromExternal(true);
 		}
 	}, []);
+
+
+	// Clean up local storage ONLY if user never came from OneGuru
+	useEffect(() => {
+		const params = new URLSearchParams(window.location.search);
+		const source = params.get('source');
+		const storedFlag = getLocalStorageItem('cameFromOneGuru');
+
+		// Clear ONLY when neither URL param nor stored SSO flag exists
+		if (source !== 'oneguru' && storedFlag !== 'true') {
+			removeLocalStorageItem('cameFromOneGuru');
+			removeLocalStorageItem('oneGuruReferrerUrl');
+		}
+	}, []);
+
+	console.log('HEADER VISIBILITY CHECK', {
+		fromTab: props.fromTab,
+		cameFromExternal,
+	});
 
 	//SignalR implement
 	useEffect(() => {
@@ -443,7 +463,8 @@ export default function Header(props) {
 	const headerClass = checkSupportPermission(supportModuleAlignGoals) ? 'app-header' : 'app-header infopro-app-header';
 
 
-
+	const shouldShowHeader = !props.fromTab || cameFromExternal;
+	
 	return (
 		<Fragment>
 			{userDetail && (
@@ -548,17 +569,13 @@ export default function Header(props) {
 								</Box>
 								<Box className='left-menu-bottom'>
 									{/* <LeftBottomMenu {...props} checkEditOkr={checkEditOkr} /> */}
-									{checkSupportPermission(supportModuleAlignGoals) ? (
-										<></>
-									) : (
-										cameFromExternal &&
-
+									{cameFromExternal && (
 										<Box className="backto-oneguru-btn">
 											<OKRButton
 												icon={<LeftArrow />}
 												title={t('backToOneGuru')}
-												tooltipPlacement={'right'}
-												handleClick={(e) => {
+												tooltipPlacement="right"
+												handleClick={() => {
 													const storedReferrer = getLocalStorageItem('oneGuruReferrerUrl');
 													removeLocalStorageItem('cameFromOneGuru');
 													removeLocalStorageItem('oneGuruReferrerUrl');
@@ -566,8 +583,6 @@ export default function Header(props) {
 												}}
 											/>
 										</Box>
-
-
 									)}
 
 
