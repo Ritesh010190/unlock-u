@@ -57,6 +57,10 @@ const LetterTable = (props: any) => {
 		filterTrigger,
 		selectedDateRange,
 		createdOnFilter,
+		page,
+		rowsPerPage,
+		setTotalCount,
+		setPage,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -88,6 +92,7 @@ const LetterTable = (props: any) => {
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
 	const [selectedLetter, setSelectedLetter] = useState<any>({});
 	const [openModal, setOpenModal] = useState<boolean>(false);
+	const [checkedEmployeeIds, setCheckedEmployeeIds] = useState<Set<any>>(new Set());
 
 	const [checkedCount, setCheckedCount] = useState(0);
 
@@ -161,6 +166,10 @@ const LetterTable = (props: any) => {
 		});
 
 		setDisplayedEmployees(filteredData);
+		// Update total count based on filtered data
+		if (setTotalCount) {
+			setTotalCount(filteredData.length);
+		}
 	}, [searchTerm, sortKey, sortDirection, employees, filterTrigger, selectedDateRange, createdOnFilter]);
 
 	const parseDate = (dateStr: any) => {
@@ -265,9 +274,11 @@ const LetterTable = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				// Reset selection after deletion
+				// Reset selection after deletion and go to first page
 				setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
 				setSelectedLetter([]);
+				setCheckedEmployeeIds(new Set()); // Clear checked IDs
+				if (setPage) setPage(0);
 
 				setTimeout(() => {
 					setCheckedCount(0);
@@ -329,9 +340,11 @@ const LetterTable = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				// Reset the checked count
+				// Reset the checked count and go to first page
 				setCheckedCount(0);
+				setCheckedEmployeeIds(new Set());
 				setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+				if (setPage) setPage(0);
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -372,9 +385,11 @@ const LetterTable = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				// Reset the checked count
+				// Reset the checked count and go to first page
 				setCheckedCount(0);
+				setCheckedEmployeeIds(new Set());
 				setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+				if (setPage) setPage(0);
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -400,6 +415,7 @@ const LetterTable = (props: any) => {
 	const confirmDelete = () => {
 		handleDeleteLetterInformation(selectedLetter);
 		setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+		setCheckedEmployeeIds(new Set()); // Clear checked IDs
 		setCheckedCount(0);
 	};
 
@@ -413,10 +429,26 @@ const LetterTable = (props: any) => {
 		try {
 			setLoader(true);
 			let response: any = {};
-			response = await dispatch(getUploadedLetterInformationByParameters({ templateId, year }));
+			response = await dispatch(getUploadedLetterInformationByParameters({ 
+				templateId, 
+				year,
+				pageNumber: page + 1, // API is 1-indexed, Material-UI pagination is 0-indexed
+				pageSize: rowsPerPage 
+			}));
 			if (response.status === Enums.STATUS_SUCCESS) {
-				console.log(response.data.entityList);
-				const letterList = response.data.entityList.sort((a: any, b: any) => {
+				console.log('API Response:', response.data);
+				// Update total count for pagination - handle different API response structures
+				if (setTotalCount) {
+					const totalRecords = 
+						response.data.totalRecordCount ?? 
+						response.data.pagingInfo?.totalRecords ?? 
+						response.data.paggingInfo?.totalRecords ??
+						response.data.totalCount ??
+						response.data.entityList?.length ?? 
+						0;
+					setTotalCount(totalRecords);
+				}
+				const letterList = (response.data.entityList || []).sort((a: any, b: any) => {
 					const dateA: any = new Date(a.createdOn);
 					const dateB: any = new Date(b.createdOn);
 					return dateB - dateA;
@@ -471,7 +503,7 @@ const LetterTable = (props: any) => {
 						id: `${uuidv4()}`,
 						empId: emp.employeeCode,
 						name: emp.empName,
-						isChecked: false,
+						isChecked: checkedEmployeeIds.has(emp.letterInformationId), // Preserve checked state
 						UpdatedDate: moment(emp.createdOn).format('DD-MMM-YYYY'),
 						typeOfLetter: emp.templateName,
 						refId: emp.referenceNumber,
@@ -513,13 +545,14 @@ const LetterTable = (props: any) => {
 					};
 				});
 
-				const initialCheckedCount = employees.filter((employee) => employee.isChecked).length;
-				setCheckedCount(initialCheckedCount);
+				// Update employees and preserve checked count from Set
 				setEmployees(formattedData);
-				setLoader(false);
+				setCheckedCount(checkedEmployeeIds.size);
 			}
+			setLoader(false);
 		} catch (error) {
 			console.error('Failed to fetch data for template ID:', error);
+			setLoader(false);
 		}
 	};
 
@@ -530,24 +563,52 @@ const LetterTable = (props: any) => {
 
 	useEffect(() => {
 		handleUserData(2, 2024);
-	}, [listUpdated]);
+	}, [listUpdated, page, rowsPerPage]);
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>, checkedEmployee: any) => {
 		const { id, name, checked } = e.target;
 		if (name === 'allSelect') {
+			// Get current page items
+			const currentPageEmployees = displayedEmployees.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
+			const currentPageIds = currentPageEmployees.map(emp => emp.letterInformationId);
+			
+			// Update checked state in Set
+			const newCheckedIds = new Set(checkedEmployeeIds);
+			currentPageIds.forEach(id => {
+				if (checked) {
+					newCheckedIds.add(id);
+				} else {
+					newCheckedIds.delete(id);
+				}
+			});
+			setCheckedEmployeeIds(newCheckedIds);
+			
+			// Update only employees on current page
 			let tempemployee = employees.map((employee) => {
-				return { ...employee, isChecked: checked };
+				if (currentPageIds.includes(employee.letterInformationId)) {
+					return { ...employee, isChecked: checked };
+				}
+				return employee;
 			});
 			setEmployees(tempemployee);
-			setCheckedCount(tempemployee.filter((employee) => employee.isChecked).length);
+			setCheckedCount(newCheckedIds.size);
 		} else {
+			// Update checked state in Set
+			const newCheckedIds = new Set(checkedEmployeeIds);
+			if (checked) {
+				newCheckedIds.add(checkedEmployee.letterInformationId);
+			} else {
+				newCheckedIds.delete(checkedEmployee.letterInformationId);
+			}
+			setCheckedEmployeeIds(newCheckedIds);
+			
 			let tempemployee = employees.map((employee) =>
 				employee.letterInformationId === checkedEmployee.letterInformationId
 					? { ...employee, isChecked: checked }
 					: employee
 			);
 			setEmployees(tempemployee);
-			setCheckedCount(tempemployee.filter((employee) => employee.isChecked).length);
+			setCheckedCount(newCheckedIds.size);
 		}
 	};
 
@@ -555,6 +616,7 @@ const LetterTable = (props: any) => {
 		setOpenDeleteDialog(false);
 		// Reset the checked count
 		setCheckedCount(0);
+		setCheckedEmployeeIds(new Set()); // Clear checked IDs
 		setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
 	};
 
@@ -577,7 +639,15 @@ const LetterTable = (props: any) => {
 												<Checkbox
 													color='primary'
 													name='allSelect'
-													checked={!employees.some((employee) => employee?.isChecked !== true)}
+												checked={(() => {
+													const currentPageEmployees = displayedEmployees.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
+													return currentPageEmployees.length > 0 && !currentPageEmployees.some((employee) => employee?.isChecked !== true);
+												})()}
+												indeterminate={(() => {
+													const currentPageEmployees = displayedEmployees.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
+													const checkedCount = currentPageEmployees.filter((employee) => employee?.isChecked).length;
+													return checkedCount > 0 && checkedCount < currentPageEmployees.length;
+												})()}
 													onChange={handleChange}
 													icon={<BorderCheckboxIcon />}
 													checkedIcon={<CheckedIcon />}
@@ -692,7 +762,7 @@ const LetterTable = (props: any) => {
 							</TableRow>
 						</TableHead>
 						<TableBody>
-							{displayedEmployees.map((employee, index) => (
+						{displayedEmployees.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((employee, index) => (
 								<TableRow key={employee.id} className='team-assessment-row letter-gen-row'>
 									<TableCell>
 										<Box className='cell-wrap'>
