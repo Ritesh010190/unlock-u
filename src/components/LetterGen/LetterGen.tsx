@@ -54,8 +54,9 @@ const LetterGen: React.FC = (props: any) => {
 	const { t } = useTranslation();
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [page, setPage] = React.useState(2);
+	const [page, setPage] = React.useState(0);
 	const [rowsPerPage, setRowsPerPage] = React.useState(10);
+	const [totalCount, setTotalCount] = React.useState(0);
 	const [loader, setLoader] = useState<boolean>(false);
 	const [shouldUpdateData, setShouldUpdateData] = useState(false);
 	const [searchTerm, setSearchTerm] = useState('');
@@ -226,15 +227,23 @@ const LetterGen: React.FC = (props: any) => {
 				<Box className='letter-head-top okr-listing-head'>
 					<Box className='letter-head-left okr-listing-head-left'></Box>
 					<Box className='letter-head-right okr-listing-head-right'>
-						{/* <TablePagination
+						<TablePagination
 							component='div'
 							className='user-list-pagination lg-pagination'
-							count={100}
+							count={totalCount}
 							page={page}
 							onPageChange={handleChangePage}
 							rowsPerPage={rowsPerPage}
 							onRowsPerPageChange={handleChangeRowsPerPage}
-						/> */}
+							labelDisplayedRows={({ from, to, count }) =>
+								`${from}-${to} of ${count !== -1 ? count : `more than ${to}`}`
+							}
+							SelectProps={{
+								MenuProps: {
+									PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+								},
+							}}
+						/>
 
 						<Box className='lg-area-cal'>
 							<Box className='range-selector-calender'>
@@ -517,7 +526,10 @@ const LetterGen: React.FC = (props: any) => {
 							filterTrigger={filterTrigger}
 							selectedDateRange={selectedEndDate}
 							createdOnFilter={selectedCreatedDateChange}
-						/>
+							page={page}
+							rowsPerPage={rowsPerPage}
+							setTotalCount={setTotalCount}						
+							setPage={setPage}						/>
 					) : (
 						<Box>No match found</Box>
 					)}
