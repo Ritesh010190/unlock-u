@@ -20,6 +20,7 @@ export const TeamReviewStats = (props: any) => {
 					teamsReviewHeaderResponse?.reviewWorkFlowResponse &&
 					teamsReviewHeaderResponse?.reviewWorkFlowResponse.map((review: any, index: any) => (
 						<Box
+							key={review?.performanceGoalReviewWorkFlowTypeId || index}
 							className={`team-review-box ${
 								review?.performanceGoalReviewWorkFlowTypeId === performanceGoalReviewWorkFlowTypeId ? 'active' : ''
 							}`}

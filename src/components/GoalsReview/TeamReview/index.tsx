@@ -30,6 +30,7 @@ import {
 	ListItemText,
 	Grow,
 	Button,
+	TablePagination,
 } from '@material-ui/core';
 import { getMonthDate, getMonthDateYear, getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -113,6 +114,9 @@ export const TeamReview = (props: any) => {
 	const [checkedUser, setCheckedUser] = useState(0);
 	const { redirectedTeamReviewDetails } = useSelector((state: any) => state.commonReducer);
 	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+	const [page, setPage] = useState<number>(0);
+	const [rowsPerPage, setRowsPerPage] = useState<number>(10);
+	const [totalCount, setTotalCount] = useState<number>(0);
 
 	useEffect(() => {
 		if (
@@ -261,15 +265,22 @@ export const TeamReview = (props: any) => {
 					setTeamReviewUserList(reviewEmployeeDetailsResponse);
 					setReviewWorkFlowApprovalList(reviewWorkFlowApprovalResponse);
 					setTeamsReviewHeaderResponse(teamsReviewHeaderResponse);
+					// Set total count for pagination
+					if (reviewEmployeeDetailsResponse && reviewEmployeeDetailsResponse.length > 0) {
+						setTotalCount(reviewEmployeeDetailsResponse.length);
+					} else {
+						setTotalCount(0);
+					}
 				} else {
 					setTeamReviewUserListResponse(null);
 					setTeamReviewUserList([]);
+					setTotalCount(0);
 				}
 				setLoader(false);
 			} else {
 				setLoader(false);
 			}
-		} catch (error) {}
+		} catch (error) { }
 	};
 
 	const sortList = (e: any, column: any) => {
@@ -287,6 +298,15 @@ export const TeamReview = (props: any) => {
 			performanceGoalReviewWorkFlowTypeId: performanceGoalReviewWorkFlowTypeId,
 			isPublished: isPublished,
 		});
+	};
+
+	const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
+		setPage(newPage);
+	};
+
+	const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+		setRowsPerPage(parseInt(event.target.value, 10));
+		setPage(0);
 	};
 
 	const handleHeaderFilter = (workFlowTypeId: any, published: boolean) => {
@@ -358,35 +378,63 @@ export const TeamReview = (props: any) => {
 	};
 
 	const handleAllChecked = () => {
-		let findChecked = teamReviewUserList.filter((item: any) => item.isChecked);
-		if (findChecked.length === teamReviewUserList.length) {
-			return true;
-		} else {
+		if (!teamReviewUserList || teamReviewUserList.length === 0) {
 			return false;
 		}
+		// Only consider enabled checkboxes
+		const enabledItems = teamReviewUserList.filter((item: any) => item.isCheckboxEnable);
+		if (enabledItems.length === 0) {
+			return false;
+		}
+		// Check if all enabled items are checked
+		const allEnabledChecked = enabledItems.every((item: any) => item.isChecked === true);
+		return allEnabledChecked;
 	};
 	const onSelectAllClick = (e: any) => {
-		let { checked } = e.target;
+		const checked = e.target.checked;
+
+		// Update items - only check/uncheck enabled items
 		let updateCheck =
 			teamReviewUserList &&
 			teamReviewUserList?.map((item: any) => {
-				return {
-					...item,
-					isChecked:
-						!item.isCheckboxEnable ||
-						item.finalRatingId > 0 ||
-						(item?.isManagerAssessmentCompleted && item?.managerAssessmentScore)
-							? false
-							: checked,
-				};
+				// Only update items that have checkbox enabled
+				if (item.isCheckboxEnable) {
+					return {
+						...item,
+						isChecked: checked,
+					};
+				}
+				// Keep disabled items unchanged
+				return item;
 			});
+
 		setTeamReviewUserList(updateCheck);
-		let checkedLength = updateCheck.filter((user: any) => user.isChecked);
-		setCheckedUser(checkedLength.length);
-		if (checked && teamReviewUserList.length >= 1) {
-			setShowBulkOption(true);
+
+		// Count only checked enabled items
+		let checkedLength = updateCheck.filter((user: any) => user.isChecked && user.isCheckboxEnable).length;
+		const enabledCount = updateCheck.filter((user: any) => user.isCheckboxEnable).length;
+		setCheckedUser(checkedLength);
+
+		// Show bulk options if checked and either has enabled items or all are disabled
+		if (checked) {
+			if (checkedLength > 0) {
+				// Has enabled checked items
+				setShowBulkOption(true);
+				const firstCheckedUser = updateCheck.find((user: any) => user.isChecked && user.isCheckboxEnable);
+				if (firstCheckedUser) {
+					setPerformanceGoalReviewWorkFlowTypeIdValue(firstCheckedUser.performanceGoalReviewWorkFlowTypeId);
+					setAllowOnlyWorkflowId(firstCheckedUser.performanceGoalReviewWorkFlowTypeId);
+				}
+			} else if (enabledCount === 0) {
+				// All checkboxes are disabled, show disabled bulk action bar
+				setShowBulkOption(true);
+			} else {
+				setShowBulkOption(false);
+			}
 		} else {
 			setShowBulkOption(false);
+			setAllowOnlyWorkflowId(0);
+			setPerformanceGoalReviewWorkFlowTypeIdValue(0);
 		}
 	};
 
@@ -549,6 +597,25 @@ export const TeamReview = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='team-review-listing-header-right'>
+								{teamReviewUserList && teamReviewUserList.length > 0 && (
+									<TablePagination
+										component='div'
+										className='user-list-pagination lg-pagination'
+										count={totalCount}
+										page={page}
+										onPageChange={handleChangePage}
+										rowsPerPage={rowsPerPage}
+										onRowsPerPageChange={handleChangeRowsPerPage}
+										labelDisplayedRows={({ from, to, count }) =>
+											`${from}-${to} of ${count !== -1 ? count : `more than ${to}`}`
+										}
+										SelectProps={{
+											MenuProps: {
+												PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+											},
+										}}
+									/>
+								)}
 								<Box className='filter-list-dropdown'>
 									<OKRButton
 										className={`list-filter-btn ${openFilter ? 'active' : ''}`}
@@ -664,6 +731,7 @@ export const TeamReview = (props: any) => {
 										)}
 									</Popper>
 								</Box>
+
 								<Box className='user-search'>
 									<TextField
 										className='search-text-field'
@@ -722,26 +790,20 @@ export const TeamReview = (props: any) => {
 										<TableRow>
 											<TableCell align='center' id={`team-review-col-1`} className='user-col1'>
 												<Box className='cell-wrap'>
-													{/*fromApproval && (
+													{fromApproval && (
 														<FormControlLabel
 															control={
 																<Checkbox
 																	icon={<BorderCheckboxIcon />}
 																	checkedIcon={<CheckedIcon />}
-																	indeterminateIcon={<UnCheckedIcon />}
-																	indeterminate={handleIndeterminate()}
+																	name='selectAll'
 																	checked={handleAllChecked()}
-																	onChange={onSelectAllClick}
-																	inputProps={{ 'aria-label': 'select Name' }}
-																	disabled={
-																		performanceCycle?.isCycleCompleted ||
-																		!teamAssessmentResponse?.myTeamsAssessment?.isManagerAssessmentPeriodOpen
-																	} 
+																	onChange={(e: any) => onSelectAllClick(e)}
 																/>
 															}
 															label=''
 														/>
-													)*/}
+													)}
 													<Typography
 														onClick={(e) => sortList(e, 'firstName')}
 														variant='body2'
@@ -876,21 +938,22 @@ export const TeamReview = (props: any) => {
 									</TableHead>
 									<TableBody>
 										{teamReviewUserList &&
-											teamReviewUserList.map((users: any, index: any) => (
-												<>
+											teamReviewUserList
+												.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+												.map((users: any, index: any) => (
 													<TeamReviewData
+														key={users.employeeId || `user-${page * rowsPerPage + index}`}
 														{...props}
 														users={users}
 														teamReviewUserListResponse={teamReviewUserListResponse}
 														t={t}
-														index={index}
+														index={page * rowsPerPage + index}
 														onUserSelect={onUserSelect}
 														fromApproval={fromApproval}
 														allowOnlyWorkflowId={allowOnlyWorkflowId}
 														handleSettingsDrawerOpen={handleSettingsDrawerOpen}
 													/>
-												</>
-											))}
+												))}
 									</TableBody>
 								</Table>
 							) : (
@@ -906,12 +969,12 @@ export const TeamReview = (props: any) => {
 							)}
 						</TableContainer>
 
-						{showBulkOption && checkedUser > 0 && (
+						{showBulkOption && (
 							<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
 								<Box className='bulk-user-selected'>
 									<Typography variant='body1'>
 										<TickIcon />
-										{checkedUser} {t('selectedLabel')}
+										{checkedUser > 0 ? `${checkedUser} ${t('selectedLabel')}` : '0 selected'}
 									</Typography>
 								</Box>
 								<Box className='bulk-user-action'>
@@ -920,30 +983,36 @@ export const TeamReview = (props: any) => {
 											<OKRButton
 												icon={<AcceptIcon />}
 												title={t('approveLabelandPublishLabel')}
+												disabled={checkedUser === 0}
 												handleClick={() => {
-													setModalProps({
-														open: true,
-														type: 'approve',
-														message: t('bulkHrApprove'),
-														details: '',
-													});
+													if (checkedUser > 0) {
+														setModalProps({
+															open: true,
+															type: 'approve',
+															message: t('bulkHrApprove'),
+															details: '',
+														});
+													}
 												}}
 												className='action-btn'
-											></OKRButton>
+											>
+											</OKRButton>
 										</ListItem>
-
 										<ListItem>
 											<OKRButton
 												icon={<ReconsiderIcon />}
 												title={t('sendBackForReconsideration')}
 												tooltipClassName='tooltip-layout-auto'
+												disabled={checkedUser === 0}
 												handleClick={(e) => {
-													setModalProps({
-														open: true,
-														type: 'reconsider',
-														message: t('bulkBuReconsider'),
-														details: '',
-													});
+													if (checkedUser > 0) {
+														setModalProps({
+															open: true,
+															type: 'reconsider',
+															message: t('bulkBuReconsider'),
+															details: '',
+														});
+													}
 												}}
 												className='action-btn'
 											></OKRButton>
@@ -952,28 +1021,32 @@ export const TeamReview = (props: any) => {
 								</Box>
 							</Box>
 						)}
-					</Box>
+					</Box >
 				</>
 			)}
-			{modalProps && modalProps.open && (
-				<AlertDialog
-					module='PerformanceReviewList'
-					isCancel={false}
-					message={modalProps?.message || ''}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
-			{categorySettingsOpen.open && (
-				<ReviewConversationsSettings
-					{...props}
-					t={t}
-					categorySettingsOpen={categorySettingsOpen}
-					handleSettingsDrawerClose={handleSettingsDrawerClose}
-					selectTab={currentTab}
-					teamReviewUserListResponse={teamReviewUserListResponse}
-				/>
-			)}
+			{
+				modalProps && modalProps.open && (
+					<AlertDialog
+						module='PerformanceReviewList'
+						isCancel={false}
+						message={modalProps?.message || ''}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalProps.open}
+					/>
+				)
+			}
+			{
+				categorySettingsOpen.open && (
+					<ReviewConversationsSettings
+						{...props}
+						t={t}
+						categorySettingsOpen={categorySettingsOpen}
+						handleSettingsDrawerClose={handleSettingsDrawerClose}
+						selectTab={currentTab}
+						teamReviewUserListResponse={teamReviewUserListResponse}
+					/>
+				)
+			}
 		</>
 	);
 };
