@@ -247,7 +247,7 @@ export const UserSnapshotDetails = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='drawer-blue-bg-full'>
-						<Box className='kpi-progress-chart'>
+						{/* <Box className='kpi-progress-chart'>
 							<Box className='status-progress-graph'>
 								<Box className='kpi-tile-head'>
 									<Typography variant='h5'>
@@ -276,7 +276,7 @@ export const UserSnapshotDetails = (props: any) => {
 									}}
 								/>
 							</Box>
-						</Box>
+						</Box> */}
 						{startComponentDetails && startComponentDetails?.okrProgressResponses ? (
 							<Box className='okr-progress-chart'>
 								<Box className='okr-progress-graph'>

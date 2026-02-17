@@ -270,7 +270,7 @@ export const Align: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box className='align-setting-card full-rectangular-card'>
+			{/* <Box className='align-setting-card full-rectangular-card'>
 				<Box className='so-setting-head'>
 					<Box>
 						<Typography variant='h4' className='font-weight-normal'>
@@ -408,74 +408,11 @@ export const Align: React.FC<any> = (props: any) => {
 								</Typography>
 							</Box>
 							<Box className='settings-fields-col'></Box>
-							{/* <Box className='settings-fields-col'>
-								<FormLabel id='set-a-duration' component='legend'>
-									<DummyIcon />
-									{t('enableFeatures')}
-								</FormLabel>
-								<FormControlLabel
-									control={
-										<Checkbox
-											id='isWeightageAvailable'
-											name='isWeightageAvailable'
-											checked={Boolean(organisationDetails?.isWeightageAvailable)}
-											onChange={handleOrganisationToggleChange}
-											disabled={!organisationDetails?.isCycleCompletion}
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-										/>
-									}
-									label={t('Weightage')}
-								/>
-								<FormControlLabel
-									control={
-										<Checkbox
-											id='isConfidenceAvailable'
-											name='isConfidenceAvailable'
-											checked={Boolean(organisationDetails?.isConfidenceAvailable)}
-											onChange={handleOrganisationToggleChange}
-											disabled={!organisationDetails?.isCycleCompletion}
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-										/>
-									}
-									label={t('Confidence')}
-								/>
-
-								<FormControlLabel
-									control={
-										<Checkbox
-											id='isTaskAvailable'
-											name='isTaskAvailable'
-											checked={Boolean(organisationDetails?.isTaskAvailable)}
-											onChange={handleOrganisationToggleChange}
-											disabled={!organisationDetails?.isCycleCompletion}
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-										/>
-									}
-									label={t('Tasks')}
-								/>
-
-								<FormControlLabel
-									control={
-										<Checkbox
-											id='isNotesAvailable'
-											name='isNotesAvailable'
-											checked={Boolean(organisationDetails?.isNotesAvailable)}
-											onChange={handleOrganisationToggleChange}
-											disabled={!organisationDetails?.isCycleCompletion}
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-										/>
-									}
-									label={t('Notes')}
-								/>
-							</Box> */}
+							
 						</Box>
 					</Box>
 				</Box>
-			</Box>
+			</Box> */}
 			<Box className='align-setting-card email-and-other-setting-card'>
 				<Box className='trigger-for-email-area full-rectangular-card'>
 					<Box className='so-setting-head'>

@@ -361,7 +361,7 @@ export const UserAssessmentHeader = (props: any) => {
 										</Box>
 									</Box>
 								)}
-								{selfAssessmentVisibilityData?.committedKpiAssessment?.isKpiTileDisplay && (
+								{/* {selfAssessmentVisibilityData?.committedKpiAssessment?.isKpiTileDisplay && (
 									<Box className='assessment-box  '>
 										<Box className='box-outer-head'>
 											<Box className='box-head'>
@@ -385,7 +385,7 @@ export const UserAssessmentHeader = (props: any) => {
 											<Typography variant='h6'></Typography>
 										</Box>
 									</Box>
-								)}
+								)} */}
 								<Box
 									className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
 										activeTile === 5 && 'active'

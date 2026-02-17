@@ -456,7 +456,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										</List>
 									</Box>
 								)}
-								<Box className='left-sub-menu-row'>
+								{/* <Box className='left-sub-menu-row'>
+									<Typography variant='h6'>{t('keyPerformanceIndicators')}</Typography>
 									<List className='left-sub-menu' disablePadding>
 										{/* <ListItem
 											className={getActiveClassDashboard(9)}
@@ -473,17 +474,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										>
 											<CreateOKRIcon />
 											<Typography variant='h5'>{t('peopleProgress')}</Typography>
-										</ListItem> */}
-										{/* <ListItem
-											className={getActiveClassDashboard(11)}
-											onClick={(e) => handleMenuClick(e, 11, HOME)}
-											id='my-kpis-link'
-										>
-											<CreateOKRIcon />
-											<Typography variant='h5'>{t('overallProgress')}</Typography>
-										</ListItem> */}
+										</ListItem>
+										
 									</List>
-								</Box>
+								</Box> */}
 							</>
 						}
 					/>

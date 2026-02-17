@@ -354,48 +354,41 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 		setIsFormEdited(true);
 	};
 
-	const handleFormCategoryNameChange = (event: any, category: any) => {
+	const handleFormCategoryNameChange = (event: any, category: any, catIndex: number) => {
 		event.preventDefault();
 		event.stopPropagation();
 		const { value } = event?.target || {};
-		updateFormCategory(category, 'name', value, 'category');
+		updateFormCategory(category, 'name', value, 'category', catIndex);
 		// setOpen(true);
 	};
 
-	const updateFormCategory = (category: any, key: string, value: any, updateType: any) => {
+	const updateFormCategory = (category: any, key: string, value: any, updateType: any, catIndex?: number) => {
 		try {
 			const { performanceGoalFormCategoryRequest } = goalFormData;
 			let copyPerformanceGoalFormCategoryRequest =
 				performanceGoalFormCategoryRequest && performanceGoalFormCategoryRequest?.length
 					? [...performanceGoalFormCategoryRequest]
 					: [];
-			if (updateType === 'category') {
-				copyPerformanceGoalFormCategoryRequest = copyPerformanceGoalFormCategoryRequest.map((rec: any) => {
-					if (rec?.sequence === category?.sequence) {
-						if (key === 'name') {
-							rec.name = value;
-							rec.isCategoryNameError = false;
-							rec.categoryNameErrorMessage = '';
-						}
-						if (key === 'description') {
-							rec.description = value;
-							rec.isCategoryDescriptionError = false;
-							rec.categoryNameErrorMessage = '';
-						}
-
-						if (key === 'weightage') {
-							rec.weightage = value;
-							rec.isWeightageError = false;
-							rec.isWeightageErrorMessage = '';
-						}
-						rec.isExpand = true;
+			if (updateType === 'category' && typeof catIndex === 'number') {
+				const rec = copyPerformanceGoalFormCategoryRequest[catIndex];
+				if (rec) {
+					if (key === 'name') {
+						rec.name = value;
+						rec.isCategoryNameError = false;
+						rec.categoryNameErrorMessage = '';
+					}
+					if (key === 'description') {
+						rec.description = value;
+						rec.isCategoryDescriptionError = false;
+						rec.categoryNameErrorMessage = '';
 					}
 					if (key === 'weightage') {
+						rec.weightage = value;
 						rec.isWeightageError = false;
 						rec.isWeightageErrorMessage = '';
 					}
-					return rec;
-				});
+					rec.isExpand = true;
+				}
 			}
 			setGoalFormData({
 				...goalFormData,
@@ -1003,7 +996,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																				event.preventDefault();
 																				event.stopPropagation();
 																			}}
-																			onChange={(e: any) => handleFormCategoryNameChange(e, catItem)}
+																			onChange={(e: any) => handleFormCategoryNameChange(e, catItem, catIndex)}
 																		/>
 																	</Box>
 																</Box>
@@ -1056,7 +1049,7 @@ export const CreateGoalForm: React.FC<any> = (props: any) => {
 																			const regexpNumber = /^[0-9\b]+$/;
 																			let flValue = e?.target?.value;
 																			//if (flValue === '' || (regexpNumber.test(flValue) && flValue <= 100)) {
-																			updateFormCategory(catItem, 'weightage', flValue || '', 'category');
+																			updateFormCategory(catItem, 'weightage', flValue || '', 'category', catIndex);
 																			//}
 																		}}
 																	/>

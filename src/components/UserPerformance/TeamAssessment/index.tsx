@@ -1001,7 +1001,7 @@ export const TeamsAssessment = (props: any) => {
 																		</Typography>
 																	</Box>
 																</TableCell>
-																{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
+															{/* 	{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
 																	teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyAssessmentPeriodOpen) && (
 																	<TableCell
 																		align='center'
@@ -1020,7 +1020,7 @@ export const TeamsAssessment = (props: any) => {
 																			</Typography>
 																		</Box>
 																	</TableCell>
-																)}
+																)} */}
 																{checkSupportPermission(supportModuleAlignOkr) &&
 																	teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																		<TableCell
@@ -1310,7 +1310,7 @@ export const TeamsAssessment = (props: any) => {
 																				</Box>
 																			</TableCell>
 
-																			{(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
+																			{/* {(teamAssessmentResponse?.myTeamsAssessment?.isThreeSixtyColumnVisible ||
 																				teamAssessmentResponse?.myTeamsAssessment
 																					?.isThreeSixtyAssessmentPeriodOpen) && (
 																				<TableCell className='user-col3-1 three-sixty-column col-small'>
@@ -1400,7 +1400,7 @@ export const TeamsAssessment = (props: any) => {
 																						</Box>
 																					</Box>
 																				</TableCell>
-																			)}
+																			)} */}
 																			{checkSupportPermission(supportModuleAlignOkr) &&
 																				teamAssessmentResponse?.myTeamsAssessment?.isOkrColumnVisible && (
 																					<TableCell className='user-col4 blue-color-column col-small'>

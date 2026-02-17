@@ -91,6 +91,7 @@ import {
 	fetchPipReportAPI,
 	myDrAPI,
 	otherTeamDrAPI,
+	fetchDownloadTaskDownload,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1340,6 +1341,11 @@ export const downloadFile = (data) => {
 export const fetchDownloadFeedbackReport = (data) => {
 	return () => {
 		return fetchUpdatedFeedbackReportAPI(data);
+	};
+};
+export const fetchDownloadTaskDataReport = (data) => {
+	return () => {
+		return fetchDownloadTaskDownload(data);
 	};
 };
 export const fetchDownloadPipReport = (data) => {
