@@ -25,7 +25,11 @@ export const PipBlock = (props: any) => {
 					<>
 						{performanceData?.map((item: any) => (
 							<>
-								<Box className={`pip-card-panel ${item?.isHighlighted ? 'highlighted-pip-item' : ''}`}>
+								<Box
+									className={`pip-card-panel ${
+										item?.isHighlighted || performanceData.isAcknowledgedAlert ? 'highlighted-pip-item' : ''
+									}`}
+								>
 									<Box className='pip-card-header' onClick={(event: any) => handlePIPItemClick(event, item)}>
 										<Box
 											className={`user-info v-center ${!item.nomineeDetails.isActive ? 'terminated-user-info' : ''}`}

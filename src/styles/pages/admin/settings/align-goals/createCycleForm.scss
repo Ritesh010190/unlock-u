@@ -29,9 +29,20 @@
 			}
 			.add-cycle-form-fields {
 				width: calc(60% - 15px);
-				.add-cycle-name-field {
-					margin-bottom: 30px;
-					width: 50%;
+				.add-cycle-name-fields-top{
+					@include flex;
+					@include justify-content(space-between);
+					margin-bottom: 20px;
+				}
+				.add-cycle-name-field,
+				.pd-card-switch {
+					width: calc(50% - 15px);
+				}
+				.pd-card-switch{
+					margin-top: 25px;
+					.MuiFormControlLabel-root{
+						margin-left: 0;
+					}
 				}
 				.calendar-fields {
 					@include flex;
