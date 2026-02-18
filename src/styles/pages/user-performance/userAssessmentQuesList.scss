@@ -477,7 +477,15 @@
 		}
 	}
 	.align-goals-download {
-		margin-top: -10px;
+		margin-left: 10px;
+		button {
+			width: 30px;
+			height: 30px;
+			svg {
+				width: 14px;
+				height: 14px;
+			}
+		}
 	}
 }
 

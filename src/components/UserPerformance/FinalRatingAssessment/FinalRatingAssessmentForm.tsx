@@ -171,7 +171,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 				<Box className='role-transition-guide-link'>
 					{tenantData && tenantData.domainName === InfoprolearningDomainName && (
 						<>
-							{/* <Typography variant='h5'>
+							<Typography variant='h5'>
 								<Link
 									id={'download-temp-final-assess-guide'}
 									target='_blank'
@@ -183,7 +183,7 @@ export const FinalRatingAssessmentForm: React.FC<any> = (props: any) => {
 									</span>
 									{t('Potential Rating Guide')}
 								</Link>
-							</Typography> */}
+							</Typography> 
 						</>
 					)}
 				</Box>

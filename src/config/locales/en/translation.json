@@ -2398,10 +2398,12 @@
 	"deleteListingKpiCatMessage": "Deleting this KPI category will permanently delete all the KPIs under it. Do you still want to delete it?",
 	"deleteKpiMessage": "Are you sure you want to delete this KPI?",
 	"noCourseOrTraining": "No courses or trainings assigned yet.<br />Click the + button to add relevant courses and trainings for personalized growth.",
+	"downloadPerformanceReport": "Download performance report",
+	"taskReport":"Task Report",
+	"taskSubHead": "Report of all the task of different source",
 	"addKpiCatTitle": "Add KPI Category title",
 	"employeeOverveiw": "Employee Overview",
 	"piReport": "PI Report",
-	"downloadPerformanceReport": "Download performance report",
 	"objectivesAndKrs": "Objectives and Key Results",
 	"myKpis": "My KPIs",
 	"peopleProgress": "People's progress",
@@ -2449,5 +2451,6 @@
 	"skillDevelopment":"skill Development",
 	"mapRoles":"Map roles",
 	"mapCourses":"Map courses",
-	"backToOneGuru":"Back to OneGuru"
+	"backToOneGuru":"Back to OneGuru",
+	"submitGoalsMyGoals":"Are you sure you want to submit goals?"
 }

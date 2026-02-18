@@ -49,3 +49,4 @@ export const supportModulePerformDevelopment = 6;
 export const supportModuleAlignGoals = 7;
 export const supportModuleLetterGeneration = 8;
 export const feedbackReportPermission = 29;
+export const taskReportPermission = 44;

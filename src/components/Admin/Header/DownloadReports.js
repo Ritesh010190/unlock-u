@@ -20,6 +20,7 @@ import {
 	feedbackReportPermission,
 	goalReviewStatusReport,
 	goalReviewDetailsReport,
+	taskReportPermission,
 } from '../../Admin/AdminConstant';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { DownloadReportIcon } from '../../../config/svg/CommonSvg';
@@ -46,7 +47,12 @@ import {
 	synergitaReports,
 } from '../../../action/adminSettings';
 
-import { fetchDownloadFeedbackReport, getOkrMasterData, fetchDownloadPipReport } from '../../../action/myGoal';
+import {
+	fetchDownloadFeedbackReport,
+	getOkrMasterData,
+	fetchDownloadPipReport,
+	fetchDownloadTaskDataReport,
+} from '../../../action/myGoal';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 import { OKRButton } from '../../Common/OKRButton';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
@@ -646,6 +652,34 @@ export default function DownloadReports(props) {
 			setFeedbackLoader(type);
 			const r = await dispatch(
 				fetchDownloadFeedbackReport(
+					`EmployeeId=` +
+						(type === 1 ? userDetail.employeeId : 0) +
+						`&StartDate=` +
+						(type === 1 ? formatDate(feedBackReportStartDate) : formatDate(orgFeedBackReportStartDate)) +
+						`&EndDate=` +
+						formatDate(reportEndDate)
+				)
+			);
+
+			if (r) {
+				const url = window.URL.createObjectURL(new Blob([r.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(r.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Feedback.xlsx');
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+				setFeedbackLoader(0);
+			}
+		}
+	};
+	const taskDownloadReport = async (type) => {
+		if (!feedbackLoader) {
+			setFeedbackLoader(type);
+			const r = await dispatch(
+				fetchDownloadTaskDataReport(
 					`EmployeeId=` +
 						(type === 1 ? userDetail.employeeId : 0) +
 						`&StartDate=` +
@@ -1912,6 +1946,49 @@ export default function DownloadReports(props) {
 						) : (
 							<></>
 						)}
+
+						{checkPermission(getPermissionResult?.employeePermissions, taskReportPermission) ? (
+							<MenuItem className='reports-download'>
+								<Box className='col col-1'>
+									<Typography variant='body1'>{t('taskReport')}</Typography>
+									<Typography variant='h6' className='font-weight-normal'>
+										{t('taskSubHead')}
+									</Typography>
+								</Box>
+								<Box className='col col-2'>
+									<Box className='helperText-bottom drawer-date-field'>
+										<CycleDropdownDownloadReport
+											{...props}
+											className={'cycle-dropdown-dl-report'}
+											handleCycleClick={handleOrgPersonalFeedbackReportClick}
+											performanceCycleReportList={daysSelectionList}
+											dropdownType={'performReport'}
+											setPerformList={setOrgPersonalFeedbackReportData}
+											performList={orgPersonalFeedbackReportData}
+										/>
+									</Box>
+								</Box>
+								<Box className='col col-3'>
+									<OKRButton
+										text={'Download'}
+										className='btn-primary'
+										handleClick={() => {
+											taskDownloadReport(2);
+										}}
+									/>
+									{feedbackLoader === 2 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+								</Box>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+
 						{tenantData && tenantData.domainName === CompunnelDomainName ? (
 							<>
 								<MenuItem className='reports-download'>

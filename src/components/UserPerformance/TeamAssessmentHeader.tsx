@@ -352,7 +352,7 @@ export const TeamAssessmentHeader = (props: any) => {
 									</Box>
 								</Box>
 							)}
-							{teamAssessmentResponse?.myTeamsAssessment?.isKpiTileDisplay && (
+							{/* {teamAssessmentResponse?.myTeamsAssessment?.isKpiTileDisplay && (
 								<Box className='assessment-box '>
 									<Box className='box-outer-head'>
 										<Box className='box-head'>
@@ -369,12 +369,12 @@ export const TeamAssessmentHeader = (props: any) => {
 											})}
 										</Typography>
 									</Box>
-									<Box className='box-content'>
+									 <Box className='box-content'>
 										<Typography variant='h5'>{t('kpisLabel')}</Typography>
 										<Typography variant='h6'></Typography>
-									</Box>
+									</Box> 
 								</Box>
-							)}
+							)} */}
 							<Box
 								className={`assessment-box assessment-box-type-2
  ${activeTile === 5 && 'active'}
