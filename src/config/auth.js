@@ -20,6 +20,7 @@ import { WithoutHttpDefaultOrigin } from '../config/constant';
 // const msalInstance = new PublicClientApplication(msalConfig);
 const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
 let myToken = '';
+const isEncryptionEnabled = !['local', 'dev'].includes(process.env.REACT_APP_ENV);
 
 axios.interceptors.request.use((req) => {
 	if (!req.isProfileUrl) {
@@ -33,6 +34,7 @@ axios.interceptors.request.use((req) => {
 
 	//get querystring part encrypted but not applicable for okrtrial
 	if (
+		isEncryptionEnabled &&
 		req.url.match(/\bokrtrial\b/) === null &&
 		req.url.match(/\btenant\b/) === null &&
 		req.url.match(/\buser\b/) === null
@@ -54,7 +56,12 @@ axios.interceptors.response.use(
 		try {
 			let url = response?.url || response?.config?.url;
 			//get querystring part encrypted but not applicable for okrtrial
-			if (url.match(/\bokrtrial\b/) === null && url.match(/\btenant\b/) === null && url.match(/\buser\b/) === null) {
+			if (
+				isEncryptionEnabled &&
+				url.match(/\bokrtrial\b/) === null &&
+				url.match(/\btenant\b/) === null &&
+				url.match(/\buser\b/) === null
+			) {
 				if (typeof response.data === 'string') {
 					try {
 						response.data = JSON.parse(decryptResponse(response.data));
