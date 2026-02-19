@@ -471,7 +471,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<div id='createLinkPopupDetail' className='122' ref={ref}>
+			<div id='createLinkPopupDetail' ref={ref}>
 				<Box className='user-goals-section-content'>
 					{performanceGoalsList?.goalListingFormCategories &&
 					performanceGoalsList?.goalListingFormCategories?.length ? (
