@@ -37,6 +37,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		getUserPerformanceGoalsList,
 	} = props;
 	const [isDataChanged, setIsDataChanged] = useState<boolean>(false);
+	const isDataChangedRef = useRef<boolean>(false);
 	const { t } = useTranslation();
 	const loggedInUserDetail = getUserDetails();
 	const [loader, setLoader] = useState<boolean>(false);
@@ -65,6 +66,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 				dispatch(setPerformanceGoalForRedirection(null));
 			}, 10000);
 		}
+		isDataChangedRef.current = false;
 		setIsDataChanged(false);
 	}, []);
 	useEffect(() => {
@@ -73,7 +75,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			document.removeEventListener('click', handleCheckUnSaveData, true);
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isDataChanged]);
+	}, []);
 	useEffect(() => {
 		if (currentGoalReviewCycle && currentGoalReviewCycle?.performanceGoalReviewCycleId) {
 			//getUserPerformanceGoalsList();
@@ -90,7 +92,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		if (
 			ref.current &&
 			checkUnSavePopUpVisible(event) &&
-			isDataChanged &&
+			isDataChangedRef.current &&
 			((!ref.current?.contains(event.target) &&
 				!id?.contains(event.target) &&
 				!(class1.length > 0 && class1[0].contains(event.target)) &&
@@ -118,7 +120,8 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps?.type === 'unSaveChange') {
-				await setIsDataChanged(false);
+				isDataChangedRef.current = false;
+				setIsDataChanged(false);
 				const { target } = modalProps?.event || {};
 				if (target) {
 					const clonedNativeEvent = document.createEvent('HTMLEvents');
@@ -230,6 +233,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex][key];
 		if (key === 'comment' || key === 'comment') {
 			if (oldValue !== value) {
+				isDataChangedRef.current = true;
 				setIsDataChanged(true);
 			}
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isCommentError'] =
@@ -241,6 +245,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 		}
 		if (key === 'score' || key === 'score') {
 			if (oldValue !== value) {
+				isDataChangedRef.current = true;
 				setIsDataChanged(true);
 			}
 			goalCopy.goalListingFormCategories[catIndex].performanceGoalSetListingFormDetails[goalIndex]['isRatingError'] =
@@ -265,6 +270,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 	const showSavePopup = (isDraft = false, status: number) => {
 		let formData: any = status !== 4 && status !== 3 ? validateForm(isDraft) : {};
 		if (!formData.formError) {
+			isDataChangedRef.current = false;
 			setOpenDeleteDialog({ open: true, isDraft: isDraft, status: status });
 		}
 	};
@@ -383,6 +389,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 				} else {
 					window.scroll({ top: 0, behavior: 'smooth' });
 				}
+				isDataChangedRef.current = false;
 				setIsDataChanged(false);
 			}
 		} catch (error) {}
@@ -401,6 +408,7 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 	) => {
 		try {
 			handleGoalDetailsChange('score', sectionIndex, questionIndex, value);
+			isDataChangedRef.current = true;
 			setIsDataChanged(true);
 		} catch (error) {
 			console.error(error);
@@ -458,11 +466,12 @@ export const ReviewGoalListing: React.FC<any> = (props) => {
 			});
 		});
 		setPerformanceGoalsList(goalCopy);
+		isDataChangedRef.current = false;
 		setIsDataChanged(false);
 	};
 	return (
 		<>
-			<div id='createLinkPopupDetail' ref={ref}>
+			<div id='createLinkPopupDetail' className='122' ref={ref}>
 				<Box className='user-goals-section-content'>
 					{performanceGoalsList?.goalListingFormCategories &&
 					performanceGoalsList?.goalListingFormCategories?.length ? (
