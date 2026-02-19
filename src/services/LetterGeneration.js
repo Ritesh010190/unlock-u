@@ -31,7 +31,7 @@ export const getSampleTemplateByTemplateIdAPI = (data) => getRequest(`${GENERATE
 export const uploadTemplateDataAPI = (data) => postRequest(`${UPLOAD_TEMPLATE_DATA}?templateId=${data.templateId}`, data.formData);
 export const getGeneratedLetterAPI = (data) => postRequest(`${GENERATE_LETTER}`, data);
 export const getPreviewLetterAPI = (data) => getRequest(`${PREVIEW_LETTER}?letterInformationId=${data.letterInformationId}`, data);
-export const getUploadedLetterInformationByParametersAPI = (data) => getRequest(`${GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS}?templateId=${data.templateId}&year=${data.year}`, data);
+export const getUploadedLetterInformationByParametersAPI = (data) => getRequest(`${GET_UPLOADED_LETTER_INFORMATION_BY_PARAMETERS}?templateId=${data.templateId}&year=${data.year}&pageIndex=${data.pageIndex}&pageSize=${data.pageSize}`, data);
 export const deleteLetterInformationAPI = (data) => postRequest(`${DELETE_LETTER_INFORMATION}`, data);
 export const sendLetterEmailAPI = (data) => postRequest(`${SEND_LETTER_EMAIL}`, data);
 export const validateLetterAPI = (data) => postRequest(`${VALIDATE_LETTER}?templateId=${data.templateId}`, data.formData);

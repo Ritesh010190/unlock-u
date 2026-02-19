@@ -132,8 +132,11 @@ const LetterTable = (props: any) => {
 
 		// Filter by Search Text
 		if (searchTerm) {
+			const lowerSearch = searchTerm.toLowerCase();
 			filteredData = filteredData.filter((employee2) =>
-				employee2.name.toLowerCase().includes(searchTerm.toLowerCase())
+				employee2.name.toLowerCase().includes(lowerSearch) ||
+				employee2.typeOfLetter?.toLowerCase().includes(lowerSearch) ||
+				employee2.refId?.toLowerCase().includes(lowerSearch)
 			);
 		}
 
@@ -166,10 +169,6 @@ const LetterTable = (props: any) => {
 		});
 
 		setDisplayedEmployees(filteredData);
-		// Update total count based on filtered data
-		if (setTotalCount) {
-			setTotalCount(filteredData.length);
-		}
 	}, [searchTerm, sortKey, sortDirection, employees, filterTrigger, selectedDateRange, createdOnFilter]);
 
 	const parseDate = (dateStr: any) => {
@@ -425,26 +424,26 @@ const LetterTable = (props: any) => {
 		setOpenDeleteDialog(false);
 	};
 
-	const handleUserData = async (templateId: number, year: number) => {
+	const handleUserData = async (templateId: number, year: number, pageIndex: number, pageSize: number) => {
 		try {
 			setLoader(true);
 			let response: any = {};
-			response = await dispatch(getUploadedLetterInformationByParameters({ 
-				templateId, 
+			response = await dispatch(getUploadedLetterInformationByParameters({
+				templateId,
 				year,
-				pageNumber: page + 1, // API is 1-indexed, Material-UI pagination is 0-indexed
-				pageSize: rowsPerPage 
+				pageIndex: page + 1, // API is 1-indexed, Material-UI pagination is 0-indexed
+				pageSize: rowsPerPage,
 			}));
 			if (response.status === Enums.STATUS_SUCCESS) {
 				console.log('API Response:', response.data);
 				// Update total count for pagination - handle different API response structures
 				if (setTotalCount) {
-					const totalRecords = 
-						response.data.totalRecordCount ?? 
-						response.data.pagingInfo?.totalRecords ?? 
+					const totalRecords =
 						response.data.paggingInfo?.totalRecords ??
+						response.data.pagingInfo?.totalRecords ??
+						response.data.totalRecordCount ??
 						response.data.totalCount ??
-						response.data.entityList?.length ?? 
+						response.data.entityList?.length ??
 						0;
 					setTotalCount(totalRecords);
 				}
@@ -562,15 +561,14 @@ const LetterTable = (props: any) => {
 	};
 
 	useEffect(() => {
-		handleUserData(2, 2024);
+		handleUserData(2, 2024, 0, 10); // Default to first page with 10 records
 	}, [listUpdated, page, rowsPerPage]);
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>, checkedEmployee: any) => {
 		const { id, name, checked } = e.target;
 		if (name === 'allSelect') {
-			// Get current page items
-			const currentPageEmployees = displayedEmployees.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
-			const currentPageIds = currentPageEmployees.map(emp => emp.letterInformationId);
+			// Current page items are all of displayedEmployees (API already returns the current page)
+			const currentPageIds = displayedEmployees.map(emp => emp.letterInformationId);
 			
 			// Update checked state in Set
 			const newCheckedIds = new Set(checkedEmployeeIds);
@@ -639,14 +637,12 @@ const LetterTable = (props: any) => {
 												<Checkbox
 													color='primary'
 													name='allSelect'
-												checked={(() => {
-													const currentPageEmployees = displayedEmployees.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
-													return currentPageEmployees.length > 0 && !currentPageEmployees.some((employee) => employee?.isChecked !== true);
-												})()}
+												checked={
+													displayedEmployees.length > 0 && !displayedEmployees.some((employee) => employee?.isChecked !== true)
+												}
 												indeterminate={(() => {
-													const currentPageEmployees = displayedEmployees.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
-													const checkedCount = currentPageEmployees.filter((employee) => employee?.isChecked).length;
-													return checkedCount > 0 && checkedCount < currentPageEmployees.length;
+													const checkedCount = displayedEmployees.filter((employee) => employee?.isChecked).length;
+													return checkedCount > 0 && checkedCount < displayedEmployees.length;
 												})()}
 													onChange={handleChange}
 													icon={<BorderCheckboxIcon />}
@@ -762,7 +758,7 @@ const LetterTable = (props: any) => {
 							</TableRow>
 						</TableHead>
 						<TableBody>
-						{displayedEmployees.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((employee, index) => (
+						{displayedEmployees.map((employee, index) => (
 								<TableRow key={employee.id} className='team-assessment-row letter-gen-row'>
 									<TableCell>
 										<Box className='cell-wrap'>

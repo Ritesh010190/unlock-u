@@ -312,6 +312,7 @@ export default function LetterDrawer(props: any) {
             setSelectedTemplateId(null);
             setSelectTemplate('0');
             setSelectedFile(null);
+            setErrorLogMessage([]);
             removeFile();
         }
     }, [isDrawerOpen]);
