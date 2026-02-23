@@ -88,22 +88,23 @@ const LetterGen: React.FC = (props: any) => {
 	};
 
 	// handle created on date range change
-	const createdDateChanged = (range:any) => {
-		if(range) {
+	const createdDateChanged = (range: any) => {
+		if (range) {
 			range && setIsCreatedDateChanged(true);
 			range && setSelectedCreatedDateChange(range);
 		}
 		applyFilters(range); // apply filters on change
-	}
-		
+	};
+
 	// Reset created date filter
 	const resetCreatedDate = () => {
 		setIsCreatedDateChanged(false);
 		setSelectedCreatedDateChange(null);
-	}
+	};
 
 	const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
 		setSearchTerm(event.target.value);
+		setPage(0); // Reset to first page when search changes
 	};
 
 	const handleFilterChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -271,7 +272,7 @@ const LetterGen: React.FC = (props: any) => {
 									// placeholderText={t('dateRangeText')}
 									placeholderText='Date range for effective from'
 								/>
-								{isDateRangeChanged  ? (
+								{isDateRangeChanged ? (
 									<OKRButton
 										className='btn-circle-blue reset-btn'
 										icon={<ResetIcon />}
@@ -303,14 +304,14 @@ const LetterGen: React.FC = (props: any) => {
 									isEndOfMonthVisible={false}
 									numberOfCalendars={Enums.TWO}
 									selectionType={'range'}
-									selectedDateRange={selectedCreatedDateChange  || null}
+									selectedDateRange={selectedCreatedDateChange || null}
 									setSelectedDateRange={(range: any) => {
 										createdDateChanged(range);
 									}}
 									// placeholderText={t('dateRangeText')}
 									placeholderText='Date range for created on'
 								/>
-								{isCreatedDateChanged  ? (
+								{isCreatedDateChanged ? (
 									<OKRButton
 										className='btn-circle-blue reset-btn'
 										icon={<ResetIcon />}
@@ -528,8 +529,9 @@ const LetterGen: React.FC = (props: any) => {
 							createdOnFilter={selectedCreatedDateChange}
 							page={page}
 							rowsPerPage={rowsPerPage}
-							setTotalCount={setTotalCount}						
-							setPage={setPage}						/>
+							setTotalCount={setTotalCount}
+							setPage={setPage}
+						/>
 					) : (
 						<Box>No match found</Box>
 					)}
