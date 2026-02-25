@@ -1,0 +1,128 @@
+@import '../../../styles/sass-utils/variables';
+
+.kpi-approvals-head {
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(center);
+	margin-bottom: 5px;
+}
+.kpi-approvals-body {
+	.kpi-approvals-list-head {
+		padding: 15px 0;
+		@include flex;
+		@include align-items(center);
+		.kr-expand-collapse-btn {
+			padding: 0;
+			margin-right: 10px;
+			svg {
+				width: 10px;
+				height: 10px;
+				path {
+					stroke: $color-primary2;
+				}
+			}
+			&:hover {
+				background: transparent;
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+			&.active {
+				svg {
+					@include transform(rotate(90deg));
+				}
+			}
+		}
+	}
+	.kpi-approvals-list-content {
+		.kpi-approvals-list {
+			margin-bottom: 5px;
+			padding: 10px 15px;
+			position: relative;
+			@include transition-default;
+			background-color: $color-white;
+			@include border-radius(6px);
+			border: 1.4px solid $color-border-tile;
+			ul {
+				@include flex;
+				@include justify-content(space-between);
+				padding-bottom: 15px;
+				margin-bottom: 15px;
+				border-bottom: 1.4px solid rgba($color-primary2, 0.1);
+				li {
+					width: 47.5%;
+					padding: 0;
+					&.kpi-approvals-list-col2 {
+						@include flex;
+						@include align-items(center);
+						@include justify-content(flex-end);
+						.kpi-metrics-fileds {
+							.kpi-metrics-fileds-inner {
+								@include flex;
+								min-height: 45px;
+								@include align-items(center);
+								.matrics-field-seprator {
+									margin: 0 7px;
+								}
+							}
+							.MuiInputBase-root {
+								background: $color-white;
+								.MuiInput-input {
+									color: $color-primary2;
+									background: $color-white;
+									&.Mui-disabled {
+										background: $color-bg-teamstag;
+										border-color: rgba($color-input-field, 0.5);
+										color: rgba($color-primary2, 0.5);
+										box-shadow: none;
+									}
+								}
+								&.Mui-disabled {
+									background: $color-bg-teamstag;
+									svg {
+										path {
+											fill: rgba($color-primary2, 0.5);
+										}
+									}
+								}
+							}
+						}
+						.kpi-approvals-actions {
+							@include flex;
+							.conversation-btn {
+								margin-left: 15px;
+								padding: 0;
+								&:hover {
+									background: transparent;
+								}
+								.MuiTouchRipple-root {
+									display: none;
+								}
+								svg {
+									width: 20px;
+									height: 20px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+							}
+						}
+					}
+				}
+				&:last-child {
+					padding: 0;
+					margin: 0;
+					border-bottom: none;
+				}
+				&.highlighted-okr {
+					padding: 0 5px;
+					background-color: $color-okr-highlighter !important;
+					border: 2px solid $color-border-info;
+				}
+			}
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+	}
+}

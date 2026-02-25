@@ -1,0 +1,207 @@
+@import '../../../styles/sass-utils/variables';
+/* Bulk user Upload  CSS*/
+.bulk-user-content {
+	padding: 0 60px;
+	.upload-head {
+		padding-bottom: 0.5em;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.MuiLink-root {
+			color: $color-primary1;
+			text-decoration: underline;
+		}
+		strong {
+			font-weight: $font-weight-bold;
+			font-style: italic;
+		}
+	}
+	.upload-file {
+		margin: 1em 0;
+		background-image: url('../../../images/mask-group-upload.svg'), url('../../../images/base-rectangle-upload-img.svg');
+		background-repeat: no-repeat;
+		@include justify-content(center);
+		@include align-items(center);
+		background-size: cover;
+		border: 1px solid $color-input-field;
+		@include border-radius(6px);
+		@include flex;
+		cursor: pointer;
+		min-height: 190px;
+		padding: 10px 0;
+		.upload-file-inner {
+			text-align: center;
+			.upload-img {
+				@include flex;
+				margin: auto;
+				//padding-top: 3em;
+				padding-bottom: 1.25em;
+			}
+
+			h4 {
+				//padding-bottom: 2.5em;
+				a {
+					color: $color-primary1;
+					text-decoration: none;
+				}
+			}
+		}
+	}
+	.download-link {
+		em {
+			font-style: italic;
+		}
+
+		a {
+			margin-left: 0.3em;
+			color: $color-primary1;
+			text-decoration: underline;
+		}
+	}
+	.upload-result {
+		margin-top: 3.125em;
+		padding: 0.9375em 0;
+		@include flex;
+		@include justify-content(space-between);
+		border-top: 1.4px solid rgba($color-primary2, 0.1);
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 0.325em;
+		}
+		.no-error-mssg {
+			@include flex;
+			@include align-items(center);
+			svg {
+				path {
+					fill: $color-text-info;
+				}
+			}
+			.MuiTypography-h5 {
+				color: $color-text-info;
+				line-height: $line-height2;
+			}
+		}
+		.download-error-link {
+			@include flex;
+			@include align-items(center);
+			svg {
+				path {
+					fill: $color-text-info;
+				}
+			}
+			.MuiLink-root {
+				color: $color-text-info;
+				font-weight: $font-weight-bold;
+				font-size: $font-size-h5;
+				line-height: $line-height2;
+			}
+		}
+	}
+	.note-text {
+		margin-top: 1em;
+		font-size: $font-size-h6;
+		font-style: italic;
+		color: rgba(98, 98, 98, 0.8);
+
+		strong {
+			font-weight: $font-weight-bold !important;
+		}
+		ul {
+			padding: 0;
+			margin-left: 13px;
+
+			li {
+				margin: 0;
+				padding-top: 0;
+				padding-bottom: 0;
+				position: relative;
+				display: list-item;
+				list-style-type: disc;
+				padding-left: 0;
+				color: $color-secondary1;
+			}
+		}
+		&.invite-user-text {
+			.invite-user-action {
+				.short-des-text {
+					margin-left: 32px;
+				}
+			}
+		}
+	}
+}
+.uploading-bar {
+	.bar {
+		background-color: $color-input-field;
+		width: 100%;
+		height: 50px;
+		position: relative;
+		margin: 30px 0;
+		@include border-radius(6px);
+
+		.inner-bar {
+			padding: 15px;
+			position: absolute;
+			height: 50px;
+			width: 100%;
+			@include justify-content(space-between);
+			border: 1px solid $color-keyword-highlighter;
+			@include border-radius(6px);
+			@include flex;
+			@include align-items(center);
+			p {
+				color: $color-white;
+				padding: 3px;
+				z-index: 99;
+			}
+			.delete-icon {
+				padding: 0;
+				min-width: auto;
+				z-index: 99;
+				font-size: $font-size-h4;
+				width: 14px;
+				height: 14px;
+				@include border-radius(100%);
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-white;
+					}
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+			}
+		}
+		.success {
+			background-color: $color-completed;
+			position: absolute;
+			width: 100%;
+			height: 50px;
+			z-index: 99;
+			@include border-radius(6px);
+		}
+	}
+}
+.download-status-link {
+	svg {
+		path {
+			fill: $color-primary1;
+		}
+	}
+	a {
+		color: $color-primary1;
+	}
+	&.error {
+		svg {
+			path {
+				fill: $color-text-info;
+			}
+		}
+		a {
+			color: $color-text-info;
+		}
+	}
+}

@@ -1,0 +1,41 @@
+.nodeBase {
+  fill: #777;
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.leafNodeBase {
+  fill: transparent;
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.nodeNameBase {
+  fill: #000;
+
+  stroke: #000;
+  stroke-width: 1;
+}
+
+.nodeAttributesBase {
+  fill: #777;
+  stroke: #777;
+  stroke-width: 1;
+  font-size: smaller;
+}
+
+.parentNodes {
+  g:first-child {
+    display: none;
+  }
+  .view-people-img {
+    display: none;
+  }
+  .current-user-parent {
+    display: none;
+  }
+}
+
+.hide-node{
+    display: none;
+}
