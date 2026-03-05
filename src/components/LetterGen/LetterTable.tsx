@@ -297,20 +297,19 @@ const LetterTable = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				// Reset selection after deletion and go to first page
-				setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
-				setSelectedLetter([]);
-				setCheckedEmployeeIds(new Set()); // Clear checked IDs
-				setIsSelectAllPages(false);
-				setExcludedIds(new Set());
-				if (setPage) setPage(0);
+			// Reset selection after deletion
+			setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
+			setSelectedLetter([]);
+			setCheckedEmployeeIds(new Set()); // Clear checked IDs
+			setIsSelectAllPages(false);
+			setExcludedIds(new Set());
 
-				setTimeout(() => {
-					setCheckedCount(0);
-				}, 0);
+			setTimeout(() => {
+				setCheckedCount(0);
+			}, 0);
 
-				// Close the delete modal
-				setOpenDeleteDialog(false);
+			// Close the delete modal
+			setOpenDeleteDialog(false);
 			}
 		} catch (error) {
 			console.error('Error delete :', error);
@@ -365,13 +364,13 @@ const LetterTable = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				// Reset the checked count and go to first page
+				// Reset the checked count and refresh data
 				setCheckedCount(0);
 				setCheckedEmployeeIds(new Set());
 				setIsSelectAllPages(false);
 				setExcludedIds(new Set());
 				setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
-				if (setPage) setPage(0);
+				toggleListData();
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -412,13 +411,13 @@ const LetterTable = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				// Reset the checked count and go to first page
+				// Reset the checked count and refresh data
 				setCheckedCount(0);
 				setCheckedEmployeeIds(new Set());
 				setIsSelectAllPages(false);
 				setExcludedIds(new Set());
 				setEmployees((prev) => prev.map((emp) => ({ ...emp, isChecked: false })));
-				if (setPage) setPage(0);
+				toggleListData();
 				setLoader(false);
 			} else {
 				setLoader(false);
