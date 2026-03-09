@@ -1,0 +1,36 @@
+@import '../../../styles/sass-utils/variables';
+
+.chart-description-wrapper {
+	@include flex;
+	@include justify-content(center);
+	margin-top: 10px;
+
+	.chart-description {
+		@include flex;
+		@include align-items(center);
+		margin: 0 15px;
+	}
+
+	.chart-description-subtitle {
+		line-height: 1;
+		//color: $color-primary2;
+		cursor: default;
+	}
+
+	.chart-description-dot {
+		background-color: #bbb;
+		border-radius: 50%;
+		display: inline-block;
+
+		&.big {
+			height: 14px;
+			width: 14px;
+			margin-right: 10px;
+		}
+		&.small {
+			height: 8px;
+			width: 8px;
+			margin-right: 10px;
+		}
+	}
+}

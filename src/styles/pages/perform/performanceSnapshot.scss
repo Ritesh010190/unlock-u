@@ -1,0 +1,148 @@
+@import '../../sass-utils/variables';
+.snapshot-content-panel {
+	padding-top: 0px !important;
+	.welcome-content {
+		margin-top: 0px;
+		width: 100%;
+	}
+}
+.drawer-horizontal-space {
+	padding-left: 3.75em !important;
+	padding-right: 3.75em !important;
+}
+.snapshot-drawer-content {
+	.snapshot-user-info {
+		padding-top: 30px;
+		padding-bottom: 30px;
+		.snapshot-user-details {
+			@include flex;
+			@include align-items(center);
+			.user-img {
+				margin-right: 10px;
+				margin-top: 0;
+				.MuiAvatar-root {
+					margin-top: 0;
+					width: 60px;
+					height: 60px;
+					font-size: $font-size-h2;
+				}
+			}
+		}
+	}
+	.snapshot-chart-area {
+		padding-top: 50px;
+		padding-bottom: 50px;
+		background: $color-bg-form;
+		.quarter-info-txt {
+			padding-bottom: 10px;
+			p {
+				font-weight: $font-weight-bold;
+			}
+		}
+		.snapshot-chart-box {
+			padding: 30px;
+			border: 1.4px solid $color-secondary2;
+			@include border-radius(6px);
+			background: rgba($color-white, 0.5);
+			margin-bottom: 30px;
+			&:last-child {
+				margin-bottom: 0px;
+			}
+			.member-count {
+				display: none;
+			}
+			.okr-progress-status {
+				max-width: 250px;
+				ul {
+					li {
+						width: 50%;
+						flex: 50%;
+						@include justify-content(flex-start);
+						h5 {
+							order: initial;
+						}
+					}
+				}
+				.chip-text {
+					margin-left: 10px;
+				}
+			}
+		}
+	}
+	.feedback-states-area {
+		@include flex;
+		@include align-items(center);
+		margin: 25px 0;
+		.feedback-state-box {
+			width: 170px;
+			background: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			padding: 24px 24px 12px 24px;
+			margin-right: 20px;
+			cursor: default;
+			.feedback-state-title {
+				@include flex;
+				@include align-items(center);
+				margin-bottom: 45px;
+				font-size: $font-size-h1;
+				line-height: $line-height1;
+				font-weight: $font-weight-black;
+				svg {
+					margin-right: 10px;
+					width: 24px;
+					height: 24px;
+				}
+			}
+			&:hover {
+				border: 1.4px solid $color-secondary2;
+				box-shadow: none;
+			}
+			&.active {
+				border: 1.4px solid rgba($color-primary1, 0.5);
+				@include default-shadow;
+			}
+		}
+	}
+}
+.radial-chart-box {
+	//@include flex;
+	//@include align-items(flex-start);
+	h6 {
+		text-transform: uppercase;
+		margin-bottom: 20px;
+	}
+	.org-okr-count {
+		margin-top: 20px;
+		ul {
+			li {
+				.member-count {
+					display: none;
+				}
+			}
+		}
+	}
+	.okr-progress-status {
+		margin: 12px auto 0;
+		li {
+			margin-top: 8px;
+			margin-bottom: 0px;
+			.MuiTypography-h5 {
+				width: 16px;
+			}
+			.chip-text {
+				margin-left: 5px;
+			}
+		}
+	}
+	.col-left {
+		padding-right: 15px;
+	}
+	.col-left,
+	.col-right {
+		width: 50%;
+	}
+	.radial-chart-box-inner {
+		@include flex;
+	}
+}

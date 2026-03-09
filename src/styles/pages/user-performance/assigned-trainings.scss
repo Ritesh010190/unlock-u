@@ -1,0 +1,270 @@
+@import '../../../styles/sass-utils/variables';
+
+.assigned-trainings-area {
+	margin-top: 30px;
+	.assigned-trainings-head {
+		padding-bottom: 15px;
+	}
+	.assigned-trainings-panel {
+		.assigned-trainings-panel-list {
+			margin-bottom: 30px;
+		}
+		.assigned-trainings-panel-head {
+			padding-bottom: 10px;
+			@include flex;
+			@include align-items(center);
+			.MuiTypography-h6 {
+				margin-right: 10px;
+			}
+			.training-add-btn {
+				cursor: pointer;
+				@include flex;
+				@include align-items(center);
+				.add-btn2 {
+					width: 14px;
+					height: 14px;
+					padding: 0;
+					margin-right: 5px;
+					svg {
+						width: 9px;
+						height: 9px;
+					}
+				}
+			}
+		}
+		.okr-list-panel-head,
+		.assigned-trainings-lists {
+			ul {
+				li {
+					&.assigned-trainings-col1 {
+						width: 40%;
+					}
+					&.assigned-trainings-col2 {
+						width: 20%;
+					}
+					&.assigned-trainings-col3 {
+						width: 20%;
+					}
+					&.assigned-trainings-col4 {
+						width: 20%;
+					}
+				}
+			}
+		}
+		.okr-list-panel-head {
+			ul {
+				li {
+					&.assigned-trainings-col1 {
+						padding-left: 0;
+					}
+				}
+			}
+		}
+		.assigned-trainings-lists {
+			@include flex;
+			@include align-items(center);
+			min-height: 65px;
+			position: relative;
+			padding: 10px 0;
+			margin-bottom: -1px;
+			transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			background-color: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			ul {
+				width: 100%;
+				@include flex;
+				@include align-items(center);
+				li {
+					padding: 0 12px 0 20px;
+					flex: auto;
+					&.assigned-trainings-col1 {
+						@include flex;
+						@include align-items(center);
+						@include justify-content(space-between);
+						.recognize-review-name {
+							width: 75%;
+						}
+						.recognize-badge-actions {
+							@include flex;
+							@include align-items(center);
+							button {
+								padding: 0;
+								min-width: auto;
+								width: 24px;
+								height: 24px;
+								@include border-radius(100%);
+								margin-left: 0.5em;
+								@include transition(0.25s);
+								opacity: 0;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+							}
+						}
+					}
+					&.assigned-trainings-col2 {
+						.training-type-chip {
+							@include flex;
+							.training-blue-chip {
+								background: $color-secondary2;
+								border: 1px solid $color-secondary2;
+								.MuiChip-label {
+									color: $color-secondary1;
+								}
+							}
+						}
+					}
+					&.assigned-trainings-col4 {
+						.MuiChip-root {
+							padding: 0 7px;
+							line-height: 1;
+							&.training-grey-chip {
+								color: $color-primary2;
+								border: 1.4px solid rgba($color-input-field, 0.5);
+								background-color: $color-okr-highlighter;
+							}
+						}
+					}
+				}
+			}
+			&:hover {
+				@include default-shadow;
+				z-index: 1;
+				li {
+					&.recognize-col1 {
+						.recognize-badge-actions {
+							button {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+.main-drawer-panel {
+	&.other-teams-drawer-panel {
+		.drawer-area {
+			.drawer-content {
+				.drawer-inner-content {
+					.drawer-tabs-panel {
+						background: $color-bg-form;
+					}
+				}
+			}
+		}
+	}
+}
+.users-progress-listing {
+	.users-progress-listing-top {
+		padding: 0 60px;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.user-search {
+			.MuiInputBase-root {
+				background: $color-white;
+			}
+		}
+	}
+	.okr-list-panel-head,
+	.users-progress-list-content {
+		padding: 0 50px;
+		ul {
+			li {
+				height: 30px;
+				margin: 5px 0;
+				&.users-progress-col1 {
+					width: 50%;
+					padding-left: 5px;
+					.MuiFormControlLabel-root {
+						margin-left: -14px;
+					}
+				}
+
+				&.users-progress-col2 {
+					width: 24%;
+				}
+				&.users-progress-col3 {
+					width: 26%;
+				}
+			}
+		}
+	}
+	.okr-list-panel-head {
+		ul {
+			padding: 0 10px;
+			li {
+				.sort-title {
+					.sortable-label {
+						svg {
+							width: 10px;
+							height: 10px;
+						}
+					}
+					&.desc {
+						.sortable-label {
+							svg {
+								@include transform(rotate(-180deg));
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.users-progress-list-content {
+		ul {
+			@include flex;
+			@include align-items(center);
+			li {
+				&.users-progress-col2 {
+					.training-type-chip {
+						@include flex;
+						.training-blue-chip {
+							background: $color-secondary2;
+							border: 1px solid $color-secondary2;
+							.MuiChip-label {
+								color: $color-secondary1;
+							}
+						}
+					}
+				}
+			}
+		}
+		.users-list-row {
+			padding: 0 10px;
+			@include border-radius(6px);
+			&:hover {
+				background: $color-secondary2;
+			}
+		}
+		.view-more-teams {
+			margin: 10px 0 0;
+			padding: 0 10px;
+			.load-more-btn {
+				padding: 0;
+			}
+		}
+	}
+}
+.assigned-other-trainings {
+	.MuiFormLabel-root {
+		svg {
+			margin-right: 5px;
+			width: 14px;
+			height: 14px;
+		}
+	}
+	.MuiInputBase-root {
+		background: $color-white;
+	}
+}

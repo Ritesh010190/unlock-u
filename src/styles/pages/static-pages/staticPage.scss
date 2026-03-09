@@ -1,0 +1,70 @@
+@import '../../sass-utils/variables';
+.app-header-secondary {
+	padding: 0 60px;
+	min-height: 64px;
+	@include flex;
+	@include align-items(center);
+	width: 100%;
+}
+.static-page-wrapper {
+	padding-left: 0px !important;
+	.main-wrapper {
+		padding: 1.5em 0 0;
+		.inner-wrapper {
+			padding: 0 60px;
+		}
+		.global-header {
+			min-height: auto;
+		}
+		.MuiTypography-h2 {
+			padding-bottom: 30px;
+		}
+		.MuiTypography-body1 {
+			padding-bottom: 1em;
+		}
+		.MuiTypography-h4 {
+			padding-bottom: 0.5em;
+		}
+		.MuiList-root {
+			list-style: disc;
+			list-style-type: disc;
+			.MuiListItem-root {
+				padding-top: 0;
+				padding-bottom: 0.5em;
+				display: block;
+				position: relative;
+				.MuiTypography-body1,
+				.MuiTypography-subtitle2 {
+					padding: 0;
+				}
+				&::after {
+					content: '';
+					width: 0.35em;
+					height: 0.35em;
+					position: absolute;
+					left: 0;
+					top: 0.5em;
+					border-radius: 50%;
+					background-color: $color-primary2;
+				}
+			}
+		}
+		a {
+			color: $color-primary1;
+			text-decoration: underline;
+		}
+	}
+	.app-header {
+		.header-left {
+			.app-logo {
+				padding: 0 2em;
+				.logo-text {
+					display: none;
+				}
+				h1 {
+					line-height: 1;
+				}
+			}
+		}
+	}
+}

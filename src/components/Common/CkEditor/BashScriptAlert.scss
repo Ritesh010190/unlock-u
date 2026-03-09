@@ -1,0 +1,105 @@
+/* Bash Script Alert Dialog Styles */
+.bash-script-alert-dialog {
+	.MuiDialog-paper {
+		min-width: 450px;
+		max-width: 550px;
+		border-radius: 12px;
+		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+	}
+
+	.MuiDialogContent-root {
+		padding: 30px 40px;
+		text-align: center;
+
+		.alert-icon-wrapper {
+			margin-bottom: 20px;
+			animation: scaleIn 0.3s ease-out;
+
+			svg {
+				filter: drop-shadow(0 4px 8px rgba(255, 107, 107, 0.2));
+			}
+		}
+
+		.bash-alert-title {
+			font-size: 22px;
+			font-weight: 600;
+			color: #2c3e50;
+			margin-bottom: 15px;
+			margin-top: 0;
+		}
+
+		.bash-alert-message {
+			font-size: 15px;
+			color: #5a6c7d;
+			line-height: 1.6;
+			margin: 0;
+
+			strong {
+				color: #ff6b6b;
+				font-weight: 600;
+			}
+
+			ul {
+				margin: 10px auto;
+				padding-left: 20px;
+				max-width: 380px;
+
+				li {
+					margin-bottom: 8px;
+					text-align: left;
+					color: #7f8c8d;
+				}
+			}
+		}
+	}
+
+	.MuiDialogActions-root {
+		padding: 0 40px 30px 40px;
+		justify-content: center;
+
+		.btn-primary {
+			min-width: 120px;
+			padding: 10px 30px;
+			font-size: 16px;
+			font-weight: 600;
+			border-radius: 8px;
+			text-transform: none;
+			background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+			color: white;
+			box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+			transition: all 0.3s ease;
+
+			&:hover {
+				background: linear-gradient(135deg, #ff5252 0%, #d32f2f 100%);
+				box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+				transform: translateY(-2px);
+			}
+
+			&:active {
+				transform: translateY(0);
+			}
+		}
+	}
+}
+
+@keyframes scaleIn {
+	from {
+		transform: scale(0.5);
+		opacity: 0;
+	}
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+@keyframes slideDown {
+	from {
+		transform: translateY(-30px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
