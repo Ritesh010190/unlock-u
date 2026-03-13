@@ -28,7 +28,7 @@ import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 //import './style.scss';
-import { CommonMessages } from '../../Common/CommonMessages';
+import { CommonMessages } from '../common/GoalsCommonMessages';
 import Feedback from '../../Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
 import { Dashboard } from '../../Dashboard';

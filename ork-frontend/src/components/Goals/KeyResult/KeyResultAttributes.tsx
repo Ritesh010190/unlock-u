@@ -28,7 +28,7 @@ import {
 } from '../../../config/svg/MyGoalSvg';
 import AlertDialog from '../common/GoalsDialog';
 import { AddIconSvg, AspirationalIcon, CommittedIcon, EditIcon } from '../../../config/svg/CommonSvg';
-import { NumberFormatComponent } from '../../Common/NumberFormat';
+import { NumberFormatComponent } from '../common/GoalsNumberFormat';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../Common/assignment/AssignContributors';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -41,7 +41,7 @@ import { KrWeight } from '../../Common/KrWeight';
 import { KrConfidence } from '../../Common/KrConfidence';
 import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 import { KababIcon } from '../../../config/svg/CommonSvgIcon';
-import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
+import { InformationMessage } from '../common/GoalsInformationMessage';
 import { useClickAway } from '../hooks/useClickAway';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {

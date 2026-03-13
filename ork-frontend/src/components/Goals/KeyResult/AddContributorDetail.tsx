@@ -6,7 +6,7 @@ import { Enums } from '../../../config/enums';
 import { formatDate, getDueDays } from '../../../config/utils';
 import '../style.scss';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import { NumberFormatComponent } from '../../Common/NumberFormat';
+import { NumberFormatComponent } from '../common/GoalsNumberFormat';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { KrWeight } from '../../Common/KrWeight';

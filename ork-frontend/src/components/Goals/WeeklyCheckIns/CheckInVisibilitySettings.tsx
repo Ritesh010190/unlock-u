@@ -14,7 +14,7 @@ import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons'
 import { getUserDetails, getUserName } from '../../../config/utils';
 import AlertDialog from '../common/GoalsDialog';
 import { useSnackbar } from 'notistack';
-import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
+import { InformationMessage } from '../common/GoalsInformationMessage';
 import GlobalSearch from '../../Common/GlobalSearch';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {

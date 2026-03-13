@@ -5,7 +5,7 @@ import { SearchIcon, LinkDeleteIcon, SearchBlueIcon, LinkTeamIcon } from '../../
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import _ from 'lodash';
 import { Enums } from '../../config/enums';
-import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
+import { NoSearchRecord } from './common/GoalsNoSearchRecord';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './common/GoalsButton';
 

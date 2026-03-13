@@ -12,7 +12,7 @@ import DatePicker from '../../Common/DatePicker';
 import { Enums } from '../../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
-import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { NoSearchRecord } from '../common/GoalsNoSearchRecord';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamsKr: React.FC<any> = (props) => {

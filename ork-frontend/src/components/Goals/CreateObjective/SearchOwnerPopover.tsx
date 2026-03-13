@@ -4,7 +4,7 @@ import { useClickAway } from '../hooks/useClickAway';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../../../config/svg/CommonSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
-import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { NoSearchRecord } from '../common/GoalsNoSearchRecord';
 
 export const SearchOwnerPopover: React.FC<any> = (props) => {
 	const {

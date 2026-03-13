@@ -19,7 +19,7 @@ import {
 } from '../../../config/utils';
 import { OKRButton } from '../common/GoalsButton';
 import AlertDialog from '../common/GoalsDialog';
-import { CommonMessages } from '../../Common/CommonMessages';
+import { CommonMessages } from '../common/GoalsCommonMessages';
 import { Enums } from '../../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';

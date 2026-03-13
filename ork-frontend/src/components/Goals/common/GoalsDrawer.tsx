@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { OKRButton } from './GoalsButton';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import LinearLoader from '../../Common/Loader';
+import LinearLoader from './GoalsLoader';
 import { DrawerTransitionSetting } from '../../../config/utils';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { useTranslation } from 'react-i18next';

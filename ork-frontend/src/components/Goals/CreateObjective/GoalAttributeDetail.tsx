@@ -27,7 +27,7 @@ import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/c
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { OkrTeamDropdown } from '../../Common/OkrTeamDropdown';
-import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
+import { InformationMessage } from '../common/GoalsInformationMessage';
 import { cn } from '../utils/cn';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {

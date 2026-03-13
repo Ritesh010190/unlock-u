@@ -21,7 +21,7 @@ import {
 	ExternalContributorIcon,
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
-import { NumberFormatComponent } from '../../Common/NumberFormat';
+import { NumberFormatComponent } from '../common/GoalsNumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
 import { OKRDrawer } from '../common/GoalsDrawer';

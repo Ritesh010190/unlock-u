@@ -9,7 +9,7 @@ import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../common/GoalsDialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
-import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { NoSearchRecord } from '../common/GoalsNoSearchRecord';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 

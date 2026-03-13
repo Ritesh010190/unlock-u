@@ -6,7 +6,7 @@ import { Conversations } from './Conversations';
 import { Notes } from './Notes';
 import { Tasks } from './Tasks';
 import { useSnackbar } from 'notistack';
-import LinearLoader from '../../Common/Loader';
+import LinearLoader from '../common/GoalsLoader';
 import AlertDialog from '../common/GoalsDialog';
 import { useEffect } from 'react';
 import { removeLocalStorageItem } from '../../../services/StorageService';

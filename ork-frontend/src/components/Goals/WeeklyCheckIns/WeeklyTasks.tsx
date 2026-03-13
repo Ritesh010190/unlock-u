@@ -21,7 +21,7 @@ import { Enums } from '../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getKrListing } from '../../../action/myGoal';
 import _ from 'lodash';
-import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
+import { NoRecord } from '../common/GoalsNoRecord';
 
 /** Small wrapper so useClickAway can be called per-task inside the map. */
 const ClickAwayDiv: React.FC<{ onClickAway: () => void; className?: string; children: React.ReactNode }> = ({

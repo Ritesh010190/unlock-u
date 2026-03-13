@@ -7,7 +7,7 @@ import { useClickAway } from '../hooks/useClickAway';
 import AlertDialog from '../common/GoalsDialog';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { NoSearchRecord } from '../common/GoalsNoSearchRecord';
 
 export const TeamsOkr: React.FC<any> = (props) => {
 	const {

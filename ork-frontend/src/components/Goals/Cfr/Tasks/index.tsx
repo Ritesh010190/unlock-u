@@ -35,7 +35,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import moment from 'moment';
 import { TaskList } from '../../../GlobalTask/TaskList';
-import LinearLoader from '../../../Common/Loader';
+import LinearLoader from '../../common/GoalsLoader';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import { updateTask } from '../../../../action/myGoal';
 import { useSnackbar } from 'notistack';
