@@ -148,7 +148,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			{/* Backdrop */}
 			{open && (
 				<div
-					className='MuiBackdrop-root'
+					className=''
 					style={{
 						position: 'fixed',
 						inset: 0,
@@ -161,7 +161,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			)}
 			{/* Drawer */}
 			<div
-				className={`MuiDrawer-root MuiDrawer-modal ${drawerClassName || 'main-drawer-panel main-drawer-titlepanel'}`}
+				className={`${drawerClassName || 'main-drawer-panel main-drawer-titlepanel'}`}
 				style={{
 					position: 'fixed',
 					top: 0,
@@ -174,16 +174,15 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				}}
 			>
 				<div
-					className='MuiPaper-root MuiDrawer-paper MuiDrawer-paperAnchorRight MuiPaper-elevation16'
-					style={{ height: '100%', display: 'flex', flexDirection: 'column', outline: 0 }}
+					className='h-full flex flex-col outline-none bg-white shadow-2xl'
 				>
 					<button
-						className='MuiButtonBase-root MuiButton-root MuiButton-text drawer-close-btn'
+						className='drawer-close-btn border-0 bg-transparent cursor-pointer'
 						id='drawer-close-btn'
 						onClick={handleDrawerClose}
 						type='button'
 					>
-						<span className='MuiButton-label'>
+						<span className='flex items-center'>
 							<RightArrowIcon />
 						</span>
 					</button>
@@ -194,7 +193,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 						{drawerHead && (
 							<div className='drawer-head'>
 								<div className='drawer-title'>
-									<h3 className='MuiTypography-root MuiTypography-h3'>
+									<h3>
 										{headerTitle || ''}
 										{headerPostFix && (
 											<span id='assign-target-value'>
@@ -229,7 +228,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 										)}
 									</>
 								</div>
-								<div className='display-flex'>
+								<div className='flex'>
 									{Boolean(showBackButton) && (
 										<>
 											{!Boolean(hideDefaultButton) ? (

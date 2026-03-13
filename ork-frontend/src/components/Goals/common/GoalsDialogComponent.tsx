@@ -77,51 +77,50 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 			}}
 		>
 			<div
-				className='MuiBackdrop-root'
 				style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
 				onClick={handleCloseModal}
 			/>
 			<div
-				className='MuiDialog-paper'
+				className='relative z-[1] bg-white rounded-lg shadow-2xl p-5 min-w-[432px] max-w-[432px]'
 				role='dialog'
-				style={{ position: 'relative', zIndex: 1, animation: `slideDown ${DrawerTransitionSetting.enter}ms ease-out` }}
+				style={{ animation: `slideDown ${DrawerTransitionSetting.enter}ms ease-out` }}
 			>
-				<div className='MuiDialogContent-root'>
+				<div className='p-0 flex flex-col items-center text-center'>
 					<AdminAlertUnsavedIcon />
 					{module === 'information' ? (
 						<p
-							className='MuiTypography-root MuiDialogContentText-root MuiTypography-body1'
+							className='text-okr-base text-okr-secondary1 pb-8 m-0'
 							id='alert-dialog-slide-description'
 							dangerouslySetInnerHTML={{ __html: message }}
 						/>
 					) : module === 'threeButtons' ? (
 						<div className='three-buttons-dialog'>
 							<div className='three-buttons-text'>
-								<p className='MuiTypography-root MuiTypography-body1'>{headingText}</p>
-								<p className='MuiTypography-root MuiTypography-body1'>{subHeading}</p>
+								<p className='text-okr-base'>{headingText}</p>
+								<p className='text-okr-base'>{subHeading}</p>
 							</div>
 						</div>
 					) : (
 						<>
 							<div className='delete-dialog-inner'>
 								<div className='delete-confirm-text'>
-									<p className='MuiTypography-root MuiTypography-body1'>{headingText}</p>
-									<p className='MuiTypography-root MuiTypography-body1'>{subHeading}</p>
+									<p className='text-okr-base'>{headingText}</p>
+									<p className='text-okr-base'>{subHeading}</p>
 								</div>
 								<div className='delete-confirm-text-field'>
-									<p className='MuiTypography-root MuiTypography-body1'>
+									<p className='text-okr-base'>
 										{confirmMsg || t('toConfirmEnter')}
 										<strong> {matchString}!</strong>
 									</p>
 									<div
-										className={`MuiFormControl-root MuiTextField-root helperText-bottom ${
-											errorMessage ? 'Mui-error' : ''
+										className={`w-full helperText-bottom ${
+											errorMessage ? 'error' : ''
 										}`}
 									>
-										<div className='MuiInputBase-root MuiInput-root'>
+										<div className='w-full'>
 											<input
 												type='text'
-												className='MuiInputBase-input MuiInput-input'
+												className='w-full border border-okr-input-field rounded px-3 py-2 text-okr-base outline-none focus:border-okr-primary'
 												value={userInputValue}
 												name='deleteInput'
 												onChange={(e) => {
@@ -131,7 +130,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 											/>
 										</div>
 										{errorMessage && (
-											<p className='MuiFormHelperText-root Mui-error'>
+											<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>
 												<ErrorIcon />
 												{errorMessage}
 											</p>
@@ -142,78 +141,78 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 						</>
 					)}
 				</div>
-				<div className='MuiDialogActions-root'>
+				<div className='p-0 flex justify-center'>
 					{!isCancel ? (
 						<>
 							{module === 'confirmation' || module === 'defaultKR' ? (
 								<>
 									<button
-										className='MuiButtonBase-root MuiButton-root MuiButton-text btn-link'
+										className='btn-link border-0 bg-transparent cursor-pointer inline-flex items-center justify-center'
 										onClick={handleUserConfirmation}
 										type='button'
 									>
-										<span className='MuiButton-label'>{getButtonText(1)}</span>
+										<span className='flex items-center'>{getButtonText(1)}</span>
 									</button>
 									<button
-										className='MuiButtonBase-root MuiButton-root MuiButton-text btn-primary'
+										className='btn-primary border-0 cursor-pointer inline-flex items-center justify-center'
 										onClick={(e) => handleCloseModal(e, 1)}
 										type='button'
 									>
-										<span className='MuiButton-label'>{getButtonText(2)}</span>
+										<span className='flex items-center'>{getButtonText(2)}</span>
 									</button>
 								</>
 							) : module === 'threeButtons' ? (
 								<div className='three-button-dialog-actions'>
 									<div className='dialog-actions-top'>
 										<button
-											className='MuiButtonBase-root MuiButton-root MuiButton-text btn-link'
+											className='btn-link border-0 bg-transparent cursor-pointer inline-flex items-center justify-center'
 											onClick={() => props.onSecond && props.onSecond()}
 											type='button'
 										>
-											<span className='MuiButton-label'>{getButtonText(2)}</span>
+											<span className='flex items-center'>{getButtonText(2)}</span>
 										</button>
 										<button
-											className='MuiButtonBase-root MuiButton-root MuiButton-text btn-link'
+											className='btn-link border-0 bg-transparent cursor-pointer inline-flex items-center justify-center'
 											onClick={() => props.onThird && props.onThird()}
 											type='button'
 										>
-											<span className='MuiButton-label'>{getButtonText(3)}</span>
+											<span className='flex items-center'>{getButtonText(3)}</span>
 										</button>
 									</div>
 									<button
-										className='MuiButtonBase-root MuiButton-root MuiButton-text btn-primary'
+										className='btn-primary border-0 cursor-pointer inline-flex items-center justify-center'
 										onClick={() => props.onFirst && props.onFirst()}
 										type='button'
 									>
-										<span className='MuiButton-label'>{getButtonText(1)}</span>
+										<span className='flex items-center'>{getButtonText(1)}</span>
 									</button>
 								</div>
 							) : (
 								<>
 									<button
-										className='MuiButtonBase-root MuiButton-root MuiButton-text btn-link'
+										className='btn-link border-0 bg-transparent cursor-pointer inline-flex items-center justify-center'
 										onClick={(e) => handleCloseModal(e, 2)}
 										type='button'
 									>
-										<span className='MuiButton-label'>{getButtonText(1)}</span>
+										<span className='flex items-center'>{getButtonText(1)}</span>
 									</button>
 									<button
-										className='MuiButtonBase-root MuiButton-root MuiButton-text btn-primary'
+										className='btn-primary border-0 cursor-pointer inline-flex items-center justify-center'
 										onClick={(e) => handleCloseModal(e, 1)}
 										type='button'
 									>
-										<span className='MuiButton-label'>{getButtonText(2)}</span>
+										<span className='flex items-center'>{getButtonText(2)}</span>
 									</button>
 								</>
 							)}
 						</>
 					) : (
 						<button
-							className='MuiButtonBase-root MuiButton-root MuiButton-text btn-primary'
+							className='btn-primary border-0 cursor-pointer inline-flex items-center justify-center'
 							onClick={(e) => handleCloseModal(e, 2)}
 							type='button'
 						>
-							<span className='MuiButton-label'>{t('okLabel')}</span>
+							<span className='flex items-center'>{t('okLabel')}</span>
 						</button>
 					)}
 				</div>

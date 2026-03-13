@@ -51,19 +51,18 @@ export default function AlertDialog(props: any) {
 		>
 			{/* Backdrop */}
 			<div
-				className='MuiBackdrop-root'
 				style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
 				onClick={(e) => handleCloseModal(e, module === 'deleteMyObjective' ? 1 : 2)}
 			/>
 			{/* Dialog Paper */}
 			<div
-				className='MuiDialog-paper'
+				className='relative z-[1] bg-white rounded-lg shadow-2xl p-5 min-w-[432px] max-w-[432px]'
 				role='dialog'
 				aria-labelledby='alert-dialog-slide-title'
 				aria-describedby='alert-dialog-slide-description'
-				style={{ position: 'relative', zIndex: 1, animation: `slideDown ${DrawerTransitionSetting.enter}ms ease-out` }}
+				style={{ animation: `slideDown ${DrawerTransitionSetting.enter}ms ease-out` }}
 			>
-				<div className='MuiDialogContent-root'>
+				<div className='p-0 flex flex-col items-center text-center'>
 					{module === 'oneToOne' ? (
 						<OneToOneIcon />
 					) : module === 'delete' ? (
@@ -74,59 +73,59 @@ export default function AlertDialog(props: any) {
 						<AlertUnsavedIcon />
 					)}
 					<p
-						className='MuiTypography-root MuiDialogContentText-root MuiTypography-body1 MuiTypography-colorTextSecondary'
+						className='text-okr-base text-okr-secondary1 pb-8 m-0'
 						id='alert-dialog-slide-description'
 						dangerouslySetInnerHTML={{ __html: message }}
 					/>
 					{showDownload && <span onClick={() => handleDownloadUserList()}>{t('downloadUsersList')}</span>}
 				</div>
 
-				<div className='MuiDialogActions-root'>
+				<div className='p-0 flex justify-center'>
 					{!isCancel ? (
 						<Fragment>
 							{module === 'deleteMyObjective' ? (
 								<>
 									<button
-										className='MuiButtonBase-root MuiButton-root MuiButton-text btn-link'
+										className='btn-link border-0 bg-transparent cursor-pointer inline-flex items-center justify-center'
 										onClick={(e) => handleCloseModal(e, 1)}
 										type='button'
 									>
-										<span className='MuiButton-label'>{getButtonText(2)}</span>
+										<span className='flex items-center'>{getButtonText(2)}</span>
 									</button>
 									<button
-										className='MuiButtonBase-root MuiButton-root MuiButton-text btn-primary'
+										className='btn-primary border-0 cursor-pointer inline-flex items-center justify-center'
 										onClick={(e) => handleCloseModal(e, 2)}
 										type='button'
 									>
-										<span className='MuiButton-label'>{getButtonText(1)}</span>
+										<span className='flex items-center'>{getButtonText(1)}</span>
 									</button>
 								</>
 							) : (
 								<>
 									<button
-										className='MuiButtonBase-root MuiButton-root MuiButton-text btn-link'
+										className='btn-link border-0 bg-transparent cursor-pointer inline-flex items-center justify-center'
 										onClick={(e) => handleCloseModal(e, 2)}
 										type='button'
 									>
-										<span className='MuiButton-label'>{getButtonText(1)}</span>
+										<span className='flex items-center'>{getButtonText(1)}</span>
 									</button>
 									<button
-										className='MuiButtonBase-root MuiButton-root MuiButton-text btn-primary'
+										className='btn-primary border-0 cursor-pointer inline-flex items-center justify-center'
 										onClick={(e) => handleCloseModal(e, 1)}
 										type='button'
 									>
-										<span className='MuiButton-label'>{getButtonText(2)}</span>
+										<span className='flex items-center'>{getButtonText(2)}</span>
 									</button>
 								</>
 							)}
 						</Fragment>
 					) : (
 						<button
-							className='MuiButtonBase-root MuiButton-root MuiButton-text btn-primary'
+							className='btn-primary border-0 cursor-pointer inline-flex items-center justify-center'
 							onClick={(e) => handleCloseModal(e, module === 'soPerspective' ? 1 : 2)}
 							type='button'
 						>
-							<span className='MuiButton-label'>{t('okLabel')}</span>
+							<span className='flex items-center'>{t('okLabel')}</span>
 						</button>
 					)}
 				</div>

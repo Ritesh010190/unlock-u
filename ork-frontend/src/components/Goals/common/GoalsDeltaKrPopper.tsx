@@ -33,7 +33,7 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 		<Fragment>
 			<div className='delta-settings' onMouseLeave={handleClose} onMouseOver={showDelta}>
 				{recentContribution?.recentContribution >= 0 ? <ProgressUpArrow /> : <RecentRedIcon />}
-				<span className='MuiTypography-root MuiTypography-body2'>
+				<span className='text-okr-base'>
 					{recentContribution.recentContribution >= 0 ? (
 						<span> {recentContribution.recentContribution}% </span>
 					) : (
@@ -48,26 +48,26 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 				placement='bottom-end'
 			>
 				<div ref={clickAwayRef}>
-					<div className='MuiPaper-root MuiPaper-elevation1'>
-						<p className='MuiTypography-root MuiTypography-body1 recentContrib'>
+					<div className='bg-white rounded shadow-md'>
+						<p className='text-okr-base recentContrib'>
 							Recent Contributions by your Colleagues
 						</p>
-						<ul className='MuiList-root MuiList-padding'>
+						<ul className='list-none p-0 m-0'>
 							{recentContribution?.contributorsRecentProgress.map((item: any, index: number) => (
-								<li className='MuiListItem-root' key={index}>
+								<li className='flex py-2' key={index}>
 									<div style={{ display: 'flex', alignItems: 'center' }} className='usersList'>
 										<div className='userDetails'>
 											{item.imagePath ? (
-												<div className='MuiAvatar-root MuiAvatar-circular avatar-default'>
+												<div className='w-10 h-10 rounded-full overflow-hidden flex items-center justify-center text-sm font-bold avatar-default'>
 													<img
 														alt={`${item.firstName} ${item.lastName}`}
 														src={item.imagePath}
-														className='MuiAvatar-img'
+														className='w-full h-full object-cover'
 													/>
 												</div>
 											) : (
 												<div
-													className='MuiAvatar-root MuiAvatar-circular'
+													className='w-10 h-10 rounded-full overflow-hidden flex items-center justify-center text-sm font-bold'
 													style={{
 														backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
 														color: getRandomColor(item.colorCode),
@@ -78,12 +78,12 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 											)}
 											<div className='employeeDetail'>
 												<NativeTooltip title={`${item.firstName} ${item.lastName}`} arrow>
-													<p className='MuiTypography-root MuiTypography-body1 detail name'>
+													<p className='text-okr-base detail name'>
 														<span>{`${item.firstName} ${item.lastName}`}</span>
 													</p>
 												</NativeTooltip>
 												<NativeTooltip title={`${item.designation}`} arrow>
-													<p className='MuiTypography-root MuiTypography-body1 detail designaton'>
+													<p className='text-okr-base detail designaton'>
 														<span>{`${item.designation}`}</span>
 													</p>
 												</NativeTooltip>

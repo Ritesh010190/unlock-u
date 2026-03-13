@@ -69,7 +69,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 						<NativePaper>
 							<div className='popper-menu-inner' ref={clickAwayRef}>
 								{connectorIcon && <div className='connnector-icon'></div>}
-								<ul className='MuiList-root MuiList-padding'>{children}</ul>
+								<ul className='list-none p-0 m-0'>{children}</ul>
 							</div>
 						</NativePaper>
 					</NativeGrow>

@@ -11,7 +11,7 @@ const ProgressLabel: React.FC<ProgressLabelProps> = (props) => {
 		<Fragment>
 			{percentage && !isNaN(percentage.teamScore) && (
 				<div style={{ background: `#${percentage.progressCode}` }} className='percentage-label flex items-center justify-center rounded-sm min-w-[47px] text-okr-h6'>
-					<p className='MuiTypography-root MuiTypography-body1'>{minTwoDigits(percentage.teamScore)}%</p>
+					<p className='text-white font-bold text-okr-base'>{minTwoDigits(percentage.teamScore)}%</p>
 				</div>
 			)}
 		</Fragment>
