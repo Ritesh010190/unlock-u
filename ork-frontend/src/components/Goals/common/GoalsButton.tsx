@@ -47,8 +47,8 @@ export const GoalsButton: React.FC<GoalsButtonProps> = (props) => {
 
 	const buttonElement = (
 		<button
-			className={`MuiButtonBase-root MuiButton-root MuiButton-text ${className || ''} ${
-				disabled ? 'Mui-disabled' : ''
+			className={`MuiButtonBase-root MuiButton-root MuiButton-text inline-flex items-center justify-center relative box-border bg-transparent cursor-pointer outline-none border-0 m-0 select-none align-middle appearance-none no-underline ${className || ''} ${
+				disabled ? 'Mui-disabled pointer-events-none opacity-50' : ''
 			}`}
 			onClick={disabled ? undefined : handleClick}
 			disabled={disabled || false}
@@ -59,7 +59,7 @@ export const GoalsButton: React.FC<GoalsButtonProps> = (props) => {
 			type='button'
 			aria-label='button'
 		>
-			<span className='MuiButton-label'>
+			<span className='MuiButton-label w-full flex items-center justify-center'>
 				<span className='icon'>{icon}</span> {text || ''}
 				{percentage && !isNaN(percentage?.teamScore) && (
 					<span style={{ background: `#${percentage.progressCode}` }} className='percentage'>
