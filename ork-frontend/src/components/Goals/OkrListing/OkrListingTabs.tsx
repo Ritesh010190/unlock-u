@@ -100,8 +100,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 											}
 										>
 											{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 ? (
-												<span className='MuiBadge-root badge-icon okr-badge-icon'>
-													<span className='MuiBadge-badge'>
+												<span className='relative badge-icon okr-badge-icon'>
+													<span className='inline-flex'>
 														<AlertInfoIcon />
 													</span>
 												</span>
@@ -200,8 +200,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 										classes={{ popper: 'tooltip-alert' }}
 										title={goalConversationAlert.conversationRedDotAlert + ' new goal message(s)'}
 									>
-										<span className='MuiBadge-root badge-icon okr-badge-icon'>
-											<span className='MuiBadge-badge'>
+										<span className='relative badge-icon okr-badge-icon'>
+											<span className='inline-flex'>
 												<AlertInfoIcon />
 											</span>
 										</span>

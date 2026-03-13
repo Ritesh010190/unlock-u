@@ -644,7 +644,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			!id?.contains(event.target) &&
 			!taskLinkTextPopup?.contains(event.target)
 		) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			const dialogDiv = document.getElementsByClassName('goals-dialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();

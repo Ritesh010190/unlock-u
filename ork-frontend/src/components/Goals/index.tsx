@@ -902,11 +902,11 @@ export const Goals: React.FC<any> = (props) => {
 						onClick={handleDialogClose}
 					>
 						<div
-							className='MuiDialog-scrollPaper'
+							className='flex items-start justify-center h-full'
 							style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', height: '100%' }}
 						>
 							<div
-								className='MuiDialog-paper'
+								className='goals-dialog-paper mt-24 shadow-lg rounded-[4em]'
 								onClick={(e: any) => e.stopPropagation()}
 								style={{
 									marginTop: '6em',
@@ -915,7 +915,7 @@ export const Goals: React.FC<any> = (props) => {
 									animation: 'slideDown 0.5s ease-out',
 								}}
 							>
-								<div className='MuiDialogContent-root'>
+								<div className='flex justify-between items-center py-2.5 px-5 min-w-[320px]'>
 									<p>
 										{currentUser
 											? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })

@@ -350,11 +350,11 @@ export const OkrLibrary: React.FC<any> = (props) => {
 															checked={isMainChecked(librarySubData) === 0 ? false : true}
 															indeterminate={isMainChecked(librarySubData) === 2 ? true : false}
 														/>
-														<div className='MuiAccordion-root'>
+														<div className='okr-accordion-root'>
 															<div
-																className={`MuiAccordionSummary-root ${
+																className={`flex items-center justify-between cursor-pointer ${
 																	expanded === `panel${index + '_' + librarySubData.importLibrarySubCategoryId}`
-																		? 'Mui-expanded'
+																		? 'okr-expanded'
 																		: ''
 																}`}
 																onClick={(e: any) => {
@@ -376,9 +376,9 @@ export const OkrLibrary: React.FC<any> = (props) => {
 																	</span>
 																</div>
 																<span
-																	className={`MuiAccordionSummary-expandIcon ${
+																	className={`transition-transform duration-200 ${
 																		expanded === `panel${index + '_' + librarySubData.importLibrarySubCategoryId}`
-																			? 'Mui-expanded'
+																			? 'okr-expanded'
 																			: ''
 																	}`}
 																	style={{
@@ -393,7 +393,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 																</span>
 															</div>
 															{expanded === `panel${index + '_' + librarySubData.importLibrarySubCategoryId}` && (
-																<div className='MuiAccordionDetails-root'>
+																<div className='okr-accordion-details'>
 																	<div className='import-okr-list-outer'>
 																		{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
 																			<div

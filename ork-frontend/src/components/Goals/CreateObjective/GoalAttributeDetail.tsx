@@ -824,14 +824,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							</>
 						)}
 						<div className='drawer-input-field helperText-bottom' id='obj-name'>
-							<div className='MuiFormControl-root MuiTextField-root'>
-								<label className='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-shrink' htmlFor='objective-field'>
+							<div className='w-full'>
+								<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1' htmlFor='objective-field'>
 									{t('objectiveName')}
 								</label>
-								<div className='MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-fullWidth MuiInput-fullWidth MuiInputBase-formControl MuiInput-formControl MuiInputBase-multiline MuiInput-multiline'>
+								<div className='w-full'>
 									<textarea
 										id='objective-field'
-										className='MuiInputBase-input MuiInput-input MuiInputBase-inputMultiline MuiInput-inputMultiline'
+										className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary resize-none'
 										aria-label={t('objective')}
 										autoFocus
 										disabled={isLocked || goalsAttribute.isDefaultGoalObjective}
@@ -846,7 +846,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									/>
 								</div>
 								{goalAttrDateError.type === 'objectiveName' && goalAttrDateError?.helperText && (
-									<p className='MuiFormHelperText-root Mui-error'>
+									<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>
 										<ErrorIcon />
 										{goalAttrDateError?.helperText}
 									</p>
@@ -858,7 +858,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							<div className='drawer-input-field'>
 								<div className='okr-assign-btn-grp helperText-bottom'>
 									<div className='assigned-btn'>
-										<label id='nature-of-okr' className='MuiFormLabel-root'>
+										<label id='nature-of-okr' className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>
 											{t('natureOfOkr')}
 										</label>
 									</div>
@@ -893,7 +893,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								)}
 							>
 								<div>
-									<label className='MuiFormLabel-root' id='team-selection'>
+									<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1' id='team-selection'>
 										{t('okrTeamLabel')}
 									</label>
 									<OkrTeamDropdown
@@ -925,7 +925,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										/*!objectiveDetail.isPrivate && (*/
 										<div className='okr-assign-btn-grp'>
 											<div className='assigned-btn'>
-												<label className='MuiFormLabel-root' ref={inputRefOkrOwner}>
+												<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1' ref={inputRefOkrOwner}>
 													{!selectedTeams[0].organisationHead ? t('withoutOwnerText') : t('behalfOwner')}
 												</label>
 												<div className='owner-main'>
@@ -964,10 +964,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		)}
 																	</div>
 																	<div className='user-info-details'>
-																		<h4 className='MuiTypography-h4'>
+																		<h4 className='text-okr-h4 font-bold'>
 																			{selectedTeams[0].leaderFirstName} {selectedTeams[0].leaderLastName}
 																		</h4>
-																		<span className='MuiTypography-subtitle2'>
+																		<span className='text-okr-h6'>
 																			{selectedTeams[0].leaderDesignation}
 																		</span>
 																	</div>
@@ -990,7 +990,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								(isLocked || goalsAttribute.isDefaultGoalObjective) && 'disabled-virtual'
 							)}
 						>
-							<label id='obj-set-timeframe' className='MuiFormLabel-root'>
+							<label id='obj-set-timeframe' className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>
 								{t('setATimeframe')}
 							</label>
 							<ReactDateRangePicker
@@ -1106,7 +1106,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														<VirtualLinkContributorIcon />
 														{t('linkObjeativeTitle')}
 													</div>
-													<label className='MuiFormLabel-root link_objective_desc'>
+													<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1 link_objective_desc'>
 														{t('linkObjeativeDescription')}
 													</label>
 												</div>

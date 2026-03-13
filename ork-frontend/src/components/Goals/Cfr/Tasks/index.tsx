@@ -210,7 +210,7 @@ export const Tasks: React.FC<any> = (props) => {
 			!id2?.contains(event.target) &&
 			!(class1.length > 0 && class1[0].contains(event.target))
 		) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			const dialogDiv = document.getElementsByClassName('goals-dialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();

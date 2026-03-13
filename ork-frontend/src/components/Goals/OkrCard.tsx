@@ -724,7 +724,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								isAnyOkrCreatedBefore(6) ? (
 									<div className='nudge-bar'>
 										<AlertInfoIcon />
-										<p className='MuiTypography-body2'>{t('teamOkrInfoMsg')}</p>
+										<p className='text-okr-h6'>{t('teamOkrInfoMsg')}</p>
 										{/* <OKRButton
 											className='cancel-btn'
 											icon={<CancelIcon />}
@@ -739,7 +739,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								teamDetails?.length > 0 && (
 									<div className='nudge-bar'>
 										<AlertInfoIcon />
-										<p className='MuiTypography-body2'>{`${getAttentionTeamsCount()} ${t('teamOkrInfoMsg2')}`}</p>
+										<p className='text-okr-h6'>{`${getAttentionTeamsCount()} ${t('teamOkrInfoMsg2')}`}</p>
 										{/* <OKRButton
 											className='cancel-btn'
 											icon={<CancelIcon />}
@@ -878,7 +878,7 @@ export const OkrCard: React.FC<any> = (props) => {
 												</p>
 											))
 										) : (
-											<p className='MuiTypography-body2'>{`OKRs not yet created`}</p>
+											<p className='text-okr-h6'>{`OKRs not yet created`}</p>
 										)} */}
 										<h2>{`${team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}%`}</h2>
 									</div>

@@ -58,11 +58,11 @@ export const CfrTabs: React.FC<any> = (props) => {
 							// 	</Badge>
 							// }
 							label={
-								<span className='MuiBadge-root dot-bubble' style={{ position: 'relative', display: 'inline-flex' }}>
+								<span className='relative inline-flex dot-bubble' style={{ position: 'relative', display: 'inline-flex' }}>
 									{t('conversationLabel')}
 									{isConversationUnread(type, okr, kr) && (
 										<span
-											className='MuiBadge-dot MuiBadge-anchorOriginTopRightRectangle'
+											className='cfr-badge-dot'
 											style={{
 												position: 'absolute',
 												top: 0,
@@ -85,11 +85,11 @@ export const CfrTabs: React.FC<any> = (props) => {
 			) : (
 				<Tab
 					label={
-						<span className='MuiBadge-root dot-bubble' style={{ position: 'relative', display: 'inline-flex' }}>
+						<span className='relative inline-flex dot-bubble' style={{ position: 'relative', display: 'inline-flex' }}>
 							{t('conversationLabel')}
 							{isConversationUnread(type, okr, kr) && (
 								<span
-									className='MuiBadge-dot MuiBadge-anchorOriginTopRightRectangle'
+									className='cfr-badge-dot'
 									style={{
 										position: 'absolute',
 										top: 0,
@@ -119,7 +119,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 					// }
 					label={
 						<>
-							<span className='MuiBadge-root dot-bubble'>{t('tasksLabel')}</span>
+							<span className='relative inline-flex dot-bubble'>{t('tasksLabel')}</span>
 						</>
 					}
 					value={2}
@@ -130,7 +130,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 				<Tab
 					label={
 						<>
-							<span className='MuiBadge-root dot-bubble'>{t('notesLabel')}</span>
+							<span className='relative inline-flex dot-bubble'>{t('notesLabel')}</span>
 						</>
 					}
 					value={3}

@@ -34,11 +34,11 @@ export const Conversation: React.FC<any> = (props) => {
 				id={`conv-btn-${id}`}
 				disabled={isConversationDisabled(type, okr, kr, currentUser)}
 				icon={
-					<span className='MuiBadge-root dot-bubble' style={{ position: 'relative', display: 'inline-flex' }}>
+					<span className='relative inline-flex dot-bubble' style={{ position: 'relative', display: 'inline-flex' }}>
 						<ConversationIcon />
 						{isConversationUnread(type, okr, kr) && (
 							<span
-								className='MuiBadge-dot MuiBadge-anchorOriginTopRightRectangle'
+								className='cfr-badge-dot'
 								style={{
 									position: 'absolute',
 									top: 0,

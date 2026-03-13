@@ -329,8 +329,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		classes={{ popper: 'tooltip-alert' }}
 																		title={t('pendingTargetDistributionMsg')}
 																	>
-																		<span className='MuiBadge-root badge-icon okr-badge-icon'>
-																			<span className='MuiBadge-badge'>
+																		<span className='relative badge-icon okr-badge-icon'>
+																			<span className='inline-flex'>
 																				<AlertInfoIcon />
 																			</span>
 																		</span>
@@ -471,15 +471,15 @@ export const KrContributorList: React.FC<any> = (props) => {
 																				<div
 																					className={cn(
 																						'current-value helperText-bottom',
-																						item.startErrorText && 'Mui-error'
+																						item.startErrorText && 'error'
 																					)}
 																				>
-																					<div className='MuiInputBase-root'>
-																						<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+																					<div className='w-full'>
+																						<span className='inline-flex items-center mr-2'>
 																							{getMetricCurrencyIcon(item)}
 																						</span>
 																						<input
-																							className='MuiInputBase-input'
+																							className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary'
 																							id='current-value'
 																							placeholder='0'
 																							value={item.startValue}
@@ -491,7 +491,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																						/>
 																					</div>
 																					{item.startErrorText && (
-																						<p className='MuiFormHelperText-root Mui-error'>
+																						<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>
 																							<ErrorIcon /> {item.startErrorText}
 																						</p>
 																					)}
@@ -500,15 +500,15 @@ export const KrContributorList: React.FC<any> = (props) => {
 																				<div
 																					className={cn(
 																						'target-value helperText-bottom',
-																						item.targetErrorText && 'Mui-error'
+																						item.targetErrorText && 'error'
 																					)}
 																				>
-																					<div className='MuiInputBase-root'>
-																						<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+																					<div className='w-full'>
+																						<span className='inline-flex items-center mr-2'>
 																							{getMetricCurrencyIcon(item)}
 																						</span>
 																						<input
-																							className='MuiInputBase-input'
+																							className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary'
 																							id='target-value'
 																							placeholder='0'
 																							value={item.targetValue}
@@ -519,7 +519,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																						/>
 																					</div>
 																					{item.targetErrorText && (
-																						<p className='MuiFormHelperText-root Mui-error'>
+																						<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>
 																							<ErrorIcon /> {item.targetErrorText}
 																						</p>
 																					)}

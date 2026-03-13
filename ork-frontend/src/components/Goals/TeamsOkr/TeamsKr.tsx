@@ -416,7 +416,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 										<div className='k-treeview teams-list matListTeams' id='custom-scroll'>
 											{treeNodesData.map((item: any) => (
 												<div>
-													<li className='MuiListItem-root' id={`custom-scroll-id-${item.id}`}>
+													<li className='okr-list-item' id={`custom-scroll-id-${item.id}`}>
 														<span className='list-item-icon'>
 															{isParentOpen ? (
 																<span
@@ -471,8 +471,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 													)}
 													{item.children.map((child: any) => (
 														<Collapse className='tree-child' in={isParentOpen} timeout='auto' unmountOnExit>
-															<ul className='MuiList-root' component-attr='div' id={`custom-scroll-id-${child.id}`}>
-																<li className='MuiListItem-root'>
+															<ul className='okr-list-root' component-attr='div' id={`custom-scroll-id-${child.id}`}>
+																<li className='okr-list-item'>
 																	<span className='list-item-icon'>
 																		<Checkbox
 																			icon={<BorderCheckboxIcon />}
@@ -591,7 +591,7 @@ export const UserInfo = (props: any) => {
 					<h4>{kr.fullName}</h4>
 					{kr.isParent && (
 						<p
-							className='MuiTypography-body2'
+							className='text-okr-h6'
 							style={{
 								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 								color: getRandomColor(kr.parentTeamColorCode),
@@ -602,7 +602,7 @@ export const UserInfo = (props: any) => {
 					)}
 
 					{kr.isParent ? (
-						<h6 className='MuiTypography-subtitle2'>
+						<h6 className='text-okr-h6'>
 							{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 							{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 								<span className='secondary-text-span'> | </span>
@@ -616,7 +616,7 @@ export const UserInfo = (props: any) => {
 							)}
 						</h6>
 					) : (
-						<h6 className='MuiTypography-subtitle2'>
+						<h6 className='text-okr-h6'>
 							{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
 						</h6>
 					)}
@@ -709,9 +709,9 @@ export const PageFormSection = (props: any) => {
 			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
 				<div className='kr-metrics-fileds'>
 					<div className='kr-metrics-fileds-inner'>
-						<div className='current-value MuiTextField-root'>
+						<div className='current-value w-full'>
 							<label htmlFor='start-value'>Current</label>
-							<div className='MuiInputBase-root'>
+							<div className='w-full'>
 								<span className='input-adornment start'>
 									{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
 										<PercentageIcon />
@@ -737,13 +737,13 @@ export const PageFormSection = (props: any) => {
 								/>
 							</div>
 							{props.data['invalid'] && props.data['invalid']['startValue'] && (
-								<p className='MuiFormHelperText-root Mui-error'>{props.data['invalid']['startValue']}</p>
+								<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>{props.data['invalid']['startValue']}</p>
 							)}
 						</div>
 						<span className='matrics-field-seprator'>{'/'}</span>
-						<div className='target-value MuiTextField-root'>
+						<div className='target-value w-full'>
 							<label htmlFor='target-date'>Target</label>
-							<div className='MuiInputBase-root'>
+							<div className='w-full'>
 								<span className='input-adornment start'>
 									{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
 										<PercentageIcon />
@@ -769,7 +769,7 @@ export const PageFormSection = (props: any) => {
 								/>
 							</div>
 							{props.data['invalid'] && props.data['invalid']['targetValue'] && (
-								<p className='MuiFormHelperText-root Mui-error'>{props.data['invalid']['targetValue']}</p>
+								<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>{props.data['invalid']['targetValue']}</p>
 							)}
 						</div>
 					</div>

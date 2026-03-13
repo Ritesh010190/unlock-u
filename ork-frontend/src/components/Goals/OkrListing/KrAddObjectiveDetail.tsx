@@ -47,7 +47,7 @@ export const KrAddObjectiveDetail: React.FC<any> = (props) => {
 											</div>
 										</div>
 										<div className='kr-add-objective-right'>
-											<div className='MuiListItemAvatar-root'>
+											<div className='kr-list-item-avatar'>
 												<UserAvatarGroup
 													contributorDetails={item.contributors}
 													avatarClassName='contributor-people-img'

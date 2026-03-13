@@ -504,15 +504,15 @@ export const ContributorList: React.FC<any> = (props) => {
 											<div className='kr-contributor-list-head'>
 												<ul>
 													<li className='user-col1'>
-														<span className='MuiTypography-body2'>{t('nameLabel')}</span>
+														<span className='text-okr-h6'>{t('nameLabel')}</span>
 													</li>
 													{isGroupTarget ? null : (
 														<li className='user-col2'>
-															<span className='MuiTypography-body2'>{t('startTarget')}</span>
+															<span className='text-okr-h6'>{t('startTarget')}</span>
 														</li>
 													)}
 													<li className='user-col3'>
-														<span className='MuiTypography-body2'>{t('dueDate')}</span>
+														<span className='text-okr-h6'>{t('dueDate')}</span>
 													</li>
 												</ul>
 											</div>
@@ -594,18 +594,18 @@ export const ContributorList: React.FC<any> = (props) => {
 																					selectedUser?.emailId.length > 25 &&
 																					!isGroupTarget ? (
 																						<Tooltip title={selectedUser.emailId} arrow>
-																							<span className='MuiTypography-subtitle2'>
+																							<span className='text-okr-h6'>
 																								{selectedUser.emailId.substring(0, 25) + '...'}
 																							</span>
 																						</Tooltip>
 																					) : (
-																						<span className='MuiTypography-subtitle2'>{selectedUser.emailId}</span>
+																						<span className='text-okr-h6'>{selectedUser.emailId}</span>
 																					))}
 																				{/* {selectedUser.secondaryText ? (
 																					selectedUser?.secondaryText && selectedUser?.secondaryText.length > 25 ? (
 																						<Tooltip title={selectedUser.secondaryText} arrow>
 																							<span
-																								className='MuiTypography-subtitle2'
+																								className='text-okr-h6'
 																								id={`kr-contributor-designation-${selectedUser.employeeId}`}
 																							>
 																								<span className='secondary-text-span'>
@@ -615,7 +615,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																						</Tooltip>
 																					) : (
 																						<span
-																							className='MuiTypography-subtitle2'
+																							className='text-okr-h6'
 																							id={`kr-contributor-designation-${selectedUser.employeeId}`}
 																						>
 																							<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
@@ -630,12 +630,12 @@ export const ContributorList: React.FC<any> = (props) => {
 																						userDetail?.emailId.length > 25 &&
 																						!isGroupTarget ? (
 																							<Tooltip title={userDetail.emailId} arrow>
-																								<span className='MuiTypography-subtitle2'>
+																								<span className='text-okr-h6'>
 																									{userDetail.emailId.substring(0, 25) + '...'}
 																								</span>
 																							</Tooltip>
 																						) : (
-																							<span className='MuiTypography-subtitle2'>{userDetail.emailId}</span>
+																							<span className='text-okr-h6'>{userDetail.emailId}</span>
 																						)}
 																						<div className='owner-tag'>
 																							<span className='owner-chip'>{t('mySelfTab')}</span>
@@ -863,9 +863,9 @@ export const CurrentInputValue = (props: any) => {
 	const hasError = props.data['invalid'] && props.data['invalid']['startValue'] ? true : false;
 
 	return (
-		<div className={`current-value helperText-bottom${hasError ? ' Mui-error' : ''}`}>
-			<div className='MuiInputBase-root MuiOutlinedInput-root' style={{ width: '100%' }}>
-				<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+		<div className={`current-value helperText-bottom${hasError ? ' error' : ''}`}>
+			<div className='w-full' style={{ width: '100%' }}>
+				<span className='inline-flex items-center mr-2'>
 					{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
 						<PercentageIcon />
 					) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
@@ -879,7 +879,7 @@ export const CurrentInputValue = (props: any) => {
 					)}
 				</span>
 				<input
-					className='MuiInputBase-input'
+					className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary'
 					id='current-value'
 					placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 					value={props.data['startValue'] || ''}
@@ -891,7 +891,7 @@ export const CurrentInputValue = (props: any) => {
 				/>
 			</div>
 			{hasError && (
-				<p className='MuiFormHelperText-root Mui-error'>
+				<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>
 					<ErrorIcon /> {props.data['invalid']['startValue']}
 				</p>
 			)}
@@ -904,9 +904,9 @@ export const TargetInputValue = (props: any) => {
 	const hasError = props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false;
 
 	return (
-		<div className={`target-value helperText-bottom${hasError ? ' Mui-error' : ''}`}>
-			<div className='MuiInputBase-root MuiOutlinedInput-root' style={{ width: '100%' }}>
-				<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+		<div className={`target-value helperText-bottom${hasError ? ' error' : ''}`}>
+			<div className='w-full' style={{ width: '100%' }}>
+				<span className='inline-flex items-center mr-2'>
 					{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
 						<PercentageIcon />
 					) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
@@ -920,7 +920,7 @@ export const TargetInputValue = (props: any) => {
 					)}
 				</span>
 				<input
-					className='MuiInputBase-input'
+					className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary'
 					id='target-value'
 					placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 					value={props.data['targetValue'] || ''}
@@ -932,7 +932,7 @@ export const TargetInputValue = (props: any) => {
 				/>
 			</div>
 			{hasError && (
-				<p className='MuiFormHelperText-root Mui-error'>
+				<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>
 					<ErrorIcon /> {props.data['invalid']['targetValue']}
 				</p>
 			)}

@@ -101,7 +101,7 @@ export const QuesAns: React.FC<any> = (props) => {
 					editorPopup = false;
 				}
 			}
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			const dialogDiv = document.getElementsByClassName('goals-dialog-paper');
 			if (editorPopup && (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target))) {
 				event.preventDefault();
 				event.stopPropagation();

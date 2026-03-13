@@ -902,19 +902,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								{krNatureData && krNatureData.name && (
 									<div id={`kr-nature`} className='okr-nature-type-tag kr-nature-type'>
 										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
-										<h6 className='MuiTypography-subtitle2'>{krNatureData.name}</h6>
+										<h6 className='text-okr-h6'>{krNatureData.name}</h6>
 									</div>
 								)}
 							</div>
 							<div className='drawer-input-field helperText-bottom'>
-								<div className='MuiFormControl-root MuiTextField-root' style={{ width: '100%' }}>
-									<label className='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-shrink' htmlFor='inputKrTitle'>
+								<div className='w-full' style={{ width: '100%' }}>
+									<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1' htmlFor='inputKrTitle'>
 										{t('keyResult')}
 									</label>
-									<div className='MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-formControl MuiInput-formControl'>
+									<div className='w-full'>
 										<textarea
 											id='inputKrTitle'
-											className='MuiInputBase-input MuiInput-input MuiInputBase-inputMultiline MuiInput-inputMultiline'
+											className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary resize-none'
 											rows={2}
 											aria-label={t('keyResult')}
 											placeholder={t('KeyResultPlaceholderText')}
@@ -927,7 +927,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										/>
 									</div>
 									{krAttrDateError.type === 'keyDescription' && krAttrDateError?.error && (
-										<p className='MuiFormHelperText-root Mui-error'>
+										<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>
 											<ErrorIcon />
 											{krAttrDateError?.helperText}
 										</p>
@@ -952,7 +952,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''
 								}`}
 							>
-								<label id='kr-set-timeframe' className='MuiFormLabel-root'>
+								<label id='kr-set-timeframe' className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>
 									{t('setATimeframe')}
 								</label>
 								<ReactDateRangePicker
@@ -1028,11 +1028,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''
 								}`}
 							>
-								<label id='metric-label' className='MuiFormLabel-root label-des' ref={porgressMeasureRef}>
+								<label id='metric-label' className='block text-okr-h6 font-bold text-okr-secondary1 mb-1 label-des' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
 								</label>
 								<div className='choose-metric-msg'>
-									<p id='metric-helptext' className='short-des-text MuiTypography-body1'>
+									<p id='metric-helptext' className='short-des-text text-okr-base'>
 										{t('chooseMetricMessage')}
 									</p>
 								</div>
@@ -1125,17 +1125,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<div className='kr-metrics-fileds' ref={metricsFieldRef}>
 										<div className='kr-metrics-fileds-inner'>
 											<div
-												className='MuiFormControl-root MuiTextField-root current-value helperText-bottom'
+												className='w-full current-value helperText-bottom'
 												style={{ width: '100%' }}
 											>
 												<label
-													className='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-shrink'
+													className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'
 													htmlFor='kr-start-date'
 												>
 													{t('start')}
 												</label>
-												<div className='MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-formControl MuiInput-formControl'>
-													<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+												<div className='w-full'>
+													<span className='inline-flex items-center mr-2'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
 															<PercentageIcon />
 														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
@@ -1151,7 +1151,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name !== 'Percentage' ? (
 														<NumberFormatComponent
 															id='kr-start-date'
-															className='MuiInputBase-input MuiInput-input'
+															className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary'
 															value={
 																keyAttribute.startValue
 																	? keyAttribute.startValue
@@ -1199,7 +1199,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													) : (
 														<input
 															id='kr-start-date'
-															className='MuiInputBase-input MuiInput-input'
+															className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary'
 															type='text'
 															value={
 																keyAttribute.startValue
@@ -1248,7 +1248,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													)}
 												</div>
 												{krAttrDateError.type === 'startValue' && krAttrDateError?.error && (
-													<p className='MuiFormHelperText-root Mui-error'>
+													<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>
 														<ErrorIcon />
 														{krAttrDateError?.helperText}
 													</p>
@@ -1256,17 +1256,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</div>
 											<span className='matrics-field-seprator'>{'/'}</span>
 											<div
-												className='MuiFormControl-root MuiTextField-root target-value helperText-bottom'
+												className='w-full target-value helperText-bottom'
 												style={{ width: '100%' }}
 											>
 												<label
-													className='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-shrink'
+													className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'
 													htmlFor='kr-target-date'
 												>
 													{t('target')}
 												</label>
-												<div className='MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-formControl MuiInput-formControl'>
-													<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+												<div className='w-full'>
+													<span className='inline-flex items-center mr-2'>
 														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
 															<PercentageIcon />
 														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
@@ -1282,7 +1282,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name !== 'Percentage' ? (
 														<NumberFormatComponent
 															id='kr-target-date'
-															className='MuiInputBase-input MuiInput-input'
+															className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary'
 															name='currency'
 															value={
 																keyAttribute.targetValue
@@ -1331,7 +1331,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													) : (
 														<input
 															id='kr-target-date'
-															className='MuiInputBase-input MuiInput-input'
+															className='w-full border-0 border-b border-okr-input-field/50 py-1 text-okr-base outline-none focus:border-okr-primary'
 															type='text'
 															value={
 																keyAttribute.targetValue
@@ -1380,7 +1380,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													)}
 												</div>
 												{krAttrDateError.type === 'targetValue' && krAttrDateError?.error && (
-													<p className='MuiFormHelperText-root Mui-error'>
+													<p className='text-red-500 text-okr-h6 flex items-center gap-1 mt-1'>
 														<ErrorIcon />
 														{krAttrDateError?.helperText}
 													</p>
@@ -1417,7 +1417,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																disabled={keyAttribute.isDefaultGoalKey || isLocked}
 																id={'add-contributor-btn'}
 															/>
-															<label className='MuiFormLabel-root'>{t('contributorsLabel')}</label>
+															<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>{t('contributorsLabel')}</label>
 														</Fragment>
 													</div>
 													<div>
@@ -1430,7 +1430,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														/>
 													</div>
 												</div>
-												<p className='short-des-text MuiTypography-body1'>{t('noGoalTypeContributor')}</p>
+												<p className='short-des-text text-okr-base'>{t('noGoalTypeContributor')}</p>
 											</div>
 										</div>
 									) : objectiveDetail.owner !== loggedInUserDetail.employeeId &&
@@ -1511,7 +1511,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																	disabled={false}
 																	id={'add-contributor-btn'}
 																/>
-																<label className='MuiFormLabel-root'>{t('contributorsLabel')}</label>
+																<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>{t('contributorsLabel')}</label>
 															</Fragment>
 														</div>
 														<div>
@@ -1524,7 +1524,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															/>
 														</div>
 													</div>
-													<p className='short-des-text MuiTypography-body1'>{t('noMetricContributor')}</p>
+													<p className='short-des-text text-okr-base'>{t('noMetricContributor')}</p>
 												</div>
 											)}
 										</div>

@@ -116,7 +116,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 					autoComplete='off'
 				>
 					<div className='kr-field-row kr-assign-type'>
-						<label className='MuiFormLabel-root'>{t('KRAssignmentType')}</label>
+						<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>{t('KRAssignmentType')}</label>
 						<div className='button-group kr-btn-group'>
 							<OKRButton key={'type'} text={'Standalone'} />
 							<OKRButton key={'type'} text={'With Parent Objective'} />
@@ -125,14 +125,14 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 
 					<div className='kr-field-row'>
 						<div className='kr-text-field'>
-							<label className='MuiFormLabel-root'>Objective</label>
+							<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>Objective</label>
 							<textarea className='kr-text-field' value='' rows={2} aria-label='Objective' readOnly />
 						</div>
 					</div>
 
 					<div className='kr-field-row'>
 						<div className='kr-text-field'>
-							<label className='MuiFormLabel-root'>Key Result</label>
+							<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>Key Result</label>
 							<textarea className='kr-text-field' value='' rows={2} aria-label='key result' readOnly />
 						</div>
 					</div>
@@ -165,7 +165,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 						/>
 					</div>
 					<div className='kr-field-row kr-measure-unit'>
-						<label className='MuiFormLabel-root'>How will you measure progress?</label>
+						<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>How will you measure progress?</label>
 						<div className='flex'>
 							<OKRButton
 								className={`measure-btn active`}
@@ -193,7 +193,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 							<div className='kr-metrics-fileds'>
 								<div className='kr-metrics-fileds-inner'>
 									<div className='current-value'>
-										<label className='MuiFormLabel-root' htmlFor='start-value'>
+										<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1' htmlFor='start-value'>
 											Current
 										</label>
 										{krAttrDateError.type === 'startValue' && krAttrDateError?.error && (
@@ -226,7 +226,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 									</div>
 									<span className='matrics-field-seprator'>{'/'}</span>
 									<div className='target-value'>
-										<label className='MuiFormLabel-root' htmlFor='target-value'>
+										<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1' htmlFor='target-value'>
 											Target
 										</label>
 										{krAttrDateError.type === 'targetValue' && krAttrDateError?.error && (
@@ -264,13 +264,13 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 					</div>
 					<div className='kr-field-row'>
 						<div className='kr-text-field'>
-							<label className='MuiFormLabel-root'>Message</label>
+							<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>Message</label>
 							<textarea className='kr-text-field' value='' rows={2} aria-label='Message' readOnly />
 						</div>
 					</div>
 
 					<div className='kr-field-row add-objective-dropdown'>
-						<label className='MuiFormLabel-root'>Would you like to move this Key Result in an existing Objective</label>
+						<label className='block text-okr-h6 font-bold text-okr-secondary1 mb-1'>Would you like to move this Key Result in an existing Objective</label>
 						<ul aria-label='Device settings' className='add-objective-select' onClick={handleClickListItem}>
 							{selectedGoalData === null ? (
 								<li className='choose-txt'>
@@ -317,7 +317,7 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 							)}
 						</ul>
 						{Boolean(anchorEl) && (
-							<div className='MuiMenu-root' onClick={handleClose}>
+							<div className='kr-menu-root' onClick={handleClose}>
 								<div role='menuitem' className='kr-add-objective kr-add-existing-objective'>
 									<div role='menu' className='kr-add-objective-wrap-list'>
 										{filterGoal &&

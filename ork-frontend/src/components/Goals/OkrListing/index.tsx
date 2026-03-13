@@ -953,7 +953,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		) {
 			setCurrentEditedObjective({ okr, kr, type, updatedDescription: textValue });
 			let showSnackbar = true;
-			if (e?.target?.classList?.contains('MuiButton-label') === true) {
+			if (e?.target?.closest('button') !== null) {
 				showSnackbar = false;
 			}
 			updateName(e, okr, type, kr, textValue, showSnackbar);
