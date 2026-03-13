@@ -7,7 +7,7 @@ import AlertDialog from '../common/GoalsDialog';
 import { TeamContributorDetail } from '../KeyResult/TeamContributorDetail';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
 import _ from 'lodash';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import DatePicker from '../../Common/DatePicker';
 import { Enums } from '../../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';

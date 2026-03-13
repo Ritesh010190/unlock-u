@@ -5,12 +5,12 @@ import { OKRButton } from '../common/GoalsButton';
 import { Enums } from '../../../config/enums';
 import { formatDate, getDueDays } from '../../../config/utils';
 import '../style.scss';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import { NumberFormatComponent } from '../common/GoalsNumberFormat';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { KrWeight } from '../../Common/KrWeight';
-import { KrConfidence } from '../../Common/KrConfidence';
+import { KrConfidence } from '../common/GoalsKrConfidence';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {

@@ -7,7 +7,7 @@ import {
 } from '../utils/NativeMui';
 import { OKRButton } from '../common/GoalsButton';
 import { AlertInfoIcon, DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../config/svg/CommonSvg';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import {
 	abbreviateNumber,
 	getCurrentQuarterAndYear,

@@ -3,7 +3,7 @@ import { OKRButton } from './GoalsButton';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import LinearLoader from './GoalsLoader';
 import { DrawerTransitionSetting } from '../../../config/utils';
-import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
+import { CallOutTooltip } from './GoalsCallOutTooltip';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { defaultCalloutProps } from '../../../config/constant';

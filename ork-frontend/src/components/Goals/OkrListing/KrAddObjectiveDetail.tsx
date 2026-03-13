@@ -5,7 +5,7 @@ import { OKRButton } from '../common/GoalsButton';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import { getMonthDate } from '../../../config/utils';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 
 export const KrAddObjectiveDetail: React.FC<any> = (props) => {
 	const { t, standAloneKRDetail, goalList, selectedGoalDetail, onHandleSelectGoal, onHandleCreateGoalWithKR } = props;

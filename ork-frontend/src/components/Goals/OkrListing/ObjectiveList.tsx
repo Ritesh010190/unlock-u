@@ -29,13 +29,13 @@ import {
 	getDueDaysText,
 } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { Enums } from '../../../config/enums';
 import { SaveAsDraft } from '../../../config/svg/MyGoalSvg';
 import AlertDialog from '../common/GoalsDialog';
-import { ListTooltip } from '../../OkrAction/ListTooltip';
+import { ListTooltip } from '../common/GoalsListTooltip';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import DeltaKrPopper from '../common/GoalsDeltaKrPopper';
 import { OKRDrawer } from '../common/GoalsDrawer';

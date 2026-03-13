@@ -22,7 +22,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../common/GoalsDialog';
 import { LinkObjectivePopover } from '../LinkObjectivePopover';
 import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
-import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
+import { CallOutTooltip } from '../common/GoalsCallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';

@@ -4,7 +4,7 @@ import DatePicker from '../../Common/DatePicker';
 import { OKRButton } from '../common/GoalsButton';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { getCurrencyIcon, getMonthDate } from '../../../config/utils';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import { Enums } from '../../../config/enums';
 // import { AddIconSvg } from '../../../../config/svg/CommonSvg';
 

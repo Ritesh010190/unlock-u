@@ -20,10 +20,10 @@ import {
 } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { Enums } from '../../../config/enums';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
-import { ListTooltip } from '../../OkrAction/ListTooltip';
+import { ListTooltip } from '../common/GoalsListTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import DeltaKrPopper from '../common/GoalsDeltaKrPopper';
 import DatePicker from '../../Common/DatePicker';

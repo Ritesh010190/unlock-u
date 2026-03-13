@@ -4,7 +4,7 @@ import { LinkIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../common/GoalsButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-import { ListTooltip } from '../../OkrAction/ListTooltip';
+import { ListTooltip } from '../common/GoalsListTooltip';
 import { useTranslation } from 'react-i18next';
 import { OkrListingHead } from '../OkrListing/OkrListHead';
 

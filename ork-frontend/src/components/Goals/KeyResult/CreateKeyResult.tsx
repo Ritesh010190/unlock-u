@@ -23,7 +23,7 @@ import { CommonMessages } from '../common/GoalsCommonMessages';
 import { Enums } from '../../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
 import { useSelector } from 'react-redux';

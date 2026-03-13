@@ -29,7 +29,7 @@ import {
 import AlertDialog from '../common/GoalsDialog';
 import { AddIconSvg, AspirationalIcon, CommittedIcon, EditIcon } from '../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../common/GoalsNumberFormat';
-import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
+import { CallOutTooltip } from '../common/GoalsCallOutTooltip';
 import { AssignContributors } from '../../Common/assignment/AssignContributors';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { calloutsDataForKeyResult, defaultCalloutProps } from '../../../config/constant';
@@ -38,7 +38,7 @@ import { assignOkr } from '../../Admin/AdminConstant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { KrWeight } from '../../Common/KrWeight';
-import { KrConfidence } from '../../Common/KrConfidence';
+import { KrConfidence } from '../common/GoalsKrConfidence';
 import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 import { KababIcon } from '../../../config/svg/CommonSvgIcon';
 import { InformationMessage } from '../common/GoalsInformationMessage';
